@@ -1,3 +1,8 @@
+## Visual redesign v3 round 3: real 3D, new buildings, roles, gloss (2026-12-06)
+- Civilisation: real 3D map view (default) with shadows, day/night, seasons, procedural animation and picking; automatic fallback to the diorama. Settings: map style 3D, warm colour grade, subtle gloss.
+- Game: orchard, irrigation channel, footbridge, watermill and gatehouse (unlocked by discoveries); villager roles (hunter, toolmaker, builder, gatherer, elder); children shown and growing. Saves stay compatible.
+- Merge: family palette tints the item glow. Limits: `docs/visual-redesign/IMPLEMENTATION.md` section 6.
+
 ## Visual redesign v3: isometric diorama + 40 material families (2026-12-06)
 - Civilisation: new default "Diorama" map style, a warm painterly isometric view (2:1 projection) of the same simulation, with sprites cut from the v3 bundle (`public/assets/civ-iso`, rebuilt by `tools/civ-iso/build.py`). Settings > Map style switches back to "Classic". Placement, pathing, saves and the 32 px grid are unchanged.
 - Merge: every item is classified into exactly one of 40 visual families (`lib/families`); the exhibit panel shows the family, its palette and a blueprint backdrop. Items keep their own SVG; the family sheet is only a fallback for missing or invalid art.

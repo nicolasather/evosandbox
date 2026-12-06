@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ROLE_LABEL, roleOf } from '@/lib/civ/roles';
 import { BUILDINGS, BUILD_ORDER } from '@/lib/civ/data/buildings';
 import { SPEEDS } from '@/lib/civ/data/config';
 import { computeAlerts } from '@/lib/civ/hints';
@@ -357,6 +358,7 @@ export function Inspector({ rt, sel, onClose, onFollow }: { rt: CivRuntime; sel:
         <Bar label="Hunger" value={c.hunger} /><span className="cw-note">Hunger is {needWord(c.hunger)}</span>
         <Bar label="Energy" value={c.energy} good />
         <span>Sleeps at {home}</span>
+        <span>Role: {ROLE_LABEL[roleOf(c, s)]}</span>
         <span>Skills: gather {c.skill.gather.toFixed(1)}, build {c.skill.build.toFixed(1)}, craft {c.skill.craft.toFixed(1)}</span>
         <div className="cw-seg" role="group" aria-label="Ask for a one-off priority (lasts a day)">
           {JOB_CATEGORIES.map((k: JobCategory) => (
@@ -376,10 +378,12 @@ export function Inspector({ rt, sel, onClose, onFollow }: { rt: CivRuntime; sel:
         <strong>{label}</strong>
         <span>{b.state === 'site' ? `Under construction: ${Math.round(b.progress * 100)}%` : b.kind === 'campfire' ? 'Warmth, cooking and the place everyone gathers.' : def?.purpose}</span>
         {b.state === 'site' && <span>{b.workers > 0 ? 'Builders at work' : s.priorities.build === 0 ? 'Blocked: Build jobs are switched off' : 'Waiting for a builder'}</span>}
-        {b.state === 'done' && (b.kind === 'workshop' || b.kind === 'forge' || b.kind === 'farm') && <button type="button" onClick={() => rt.pauseBuilding(b.id)}>{b.paused ? 'Resume work here' : 'Pause work here'}</button>}
+        {b.state === 'done' && (b.kind === 'workshop' || b.kind === 'forge' || b.kind === 'farm' || b.kind === 'orchard') && <button type="button" onClick={() => rt.pauseBuilding(b.id)}>{b.paused ? 'Resume work here' : 'Pause work here'}</button>}
         {b.paused && <span>Paused by you: nobody works here.</span>}
         {b.kind === 'workshop' && <span>{b.note ? `Idle: ${b.note}` : `Tools made: ${s.stock.tools}`}</span>}
         {b.kind === 'farm' && b.state === 'done' && <span>Harvest ready: {b.amount ?? 0} of {b.max ?? 0}</span>}
+        {b.kind === 'orchard' && b.state === 'done' && <span>Fruit ready: {b.amount ?? 0} of {b.max ?? 0}</span>}
+        {b.kind === 'watermill' && b.state === 'done' && <span>Grinding: {s.buildings.some(q => (q.kind === 'farm' || q.kind === 'orchard') && q.state === 'done') ? 'working, +2 food a day' : 'idle, no field or orchard yet'}</span>}
         {b.kind === 'storage' && <span>Raises capacity to {capacity(s)} of each good</span>}
         {b.state === 'site' && <button type="button" onClick={() => { rt.cancel(b.id); onClose(); }}>Cancel construction (75% of materials returned)</button>}
       </>

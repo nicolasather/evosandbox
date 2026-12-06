@@ -7,11 +7,12 @@ export type Quality = 'low' | 'medium' | 'high';
 export type HintMode = 'bubbles' | 'compact' | 'off';
 
 export interface AudioPrefs { master: number; effects: number; ambience: number; muted: boolean }
-export type ViewStyle = 'diorama' | 'classic';
-export interface UiPrefs { style: ViewStyle; quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
+/** '3d' is the real WebGL view; 'diorama' is the sprite isometric fallback; 'classic' is the original top-down view. */
+export type ViewStyle = '3d' | 'diorama' | 'classic';
+export interface UiPrefs { style: ViewStyle; /** warm colour grade over the 3D view, close to the concept art */ warm: boolean; /** subtle sheen on every Civilisation view */ gloss: boolean; quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
 
 export const DEFAULT_UI: UiPrefs = {
-  style: 'diorama', quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
+  style: '3d', warm: true, gloss: true, quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
   audio: { master: 0.6, effects: 0.8, ambience: 0.4, muted: true }, // muted until the player turns sound on
 };
 
@@ -27,7 +28,10 @@ export function parseUiPrefs(raw: string | null | undefined): UiPrefs {
     if (!isObj(o)) return JSON.parse(JSON.stringify(DEFAULT_UI)) as UiPrefs;
     const a = isObj(o.audio) ? o.audio : {};
     return {
-      style: o.style === 'classic' ? 'classic' : 'diorama',
+      // saves from before the 3D view stored 'diorama' as the default: those move to 3D once, an explicit later choice sticks (styleV 2)
+      style: o.style === 'classic' ? 'classic' : o.style === 'diorama' && o.styleV === 2 ? 'diorama' : '3d',
+      warm: o.warm !== false,
+      gloss: o.gloss !== false,
       quality: o.quality === 'low' || o.quality === 'medium' || o.quality === 'high' ? o.quality : DEFAULT_UI.quality,
       uiScale: (UI_SCALES as readonly number[]).includes(o.uiScale as number) ? (o.uiScale as number) : 1,
       compact: o.compact === true,
@@ -44,7 +48,7 @@ export function parseUiPrefs(raw: string | null | undefined): UiPrefs {
   }
 }
 
-export const serializeUiPrefs = (p: UiPrefs) => JSON.stringify(p);
+export const serializeUiPrefs = (p: UiPrefs) => JSON.stringify({ ...p, styleV: 2 });
 
 /** What each quality tier draws (master design section 15). */
 export function qualityFlags(q: Quality) {

@@ -52,14 +52,21 @@ Scope kept as briefed: item ids, recipes, gameplay, saves and discovery data are
 | Stock props | woodpile / stonepile sprites appear beside a finished storage when wood / stone > 5 |
 | Savannah blueprint backdrop (supp-04) | cropped copy `public/assets/merge-backdrop-savannah.png`, shown at low contrast behind the Merge workspace and lower inventory, dark theme only |
 
-## 5. Known limits (honest list)
-- Three bundle sheets are placeholders and not used: civ-06, supp-07, supp-08 (the bundle README says to wait for regeneration).
-- Not used in the game because the game has no such object: `gatehouse`, `watermill`, `orchard`, `prop_bridge`, `prop_channel`, `npc_child`, `npc_hunter`, `npc_toolmaker` (sprites are cut and ready in `public/assets/civ-iso`).
-- Sprites are 2D painted art projected into a 3D-looking scene; there is no real 3D geometry or dynamic lighting.
-- A few sprites carry a faint baked ground shadow from the source sheets.
-- Villager animation is a 2-frame walk and a 2-frame work swing built from single poses, not a 6-10 FPS multi-frame cycle (the source sheets hold one pose per direction).
-- Farm sprites: only plowed / grow / ripe / bare are used (the strip split of `farm_furrow` is imperfect).
-- The legacy villager portrait in the inspector is still the old pixel art.
-- Merge: the family palette tints the exhibit backdrop and badge; the item's own SVG / Plate3D is not recoloured (to keep every unique drawing intact).
-- Verified only in Chrome (headless, localhost, dark scheme) at 1715x917 and 390x844. Not verified: real touch gestures, Safari / Firefox, long sessions on weak phones, pixel-diff against the reference screenshot.
-- Explore and Note on the dock arm a map tool (existing behaviour): the next click on the map is consumed by that tool, so the villager cannot be picked until Cancel.
+## 5. Round 3 (06/12/2026): real 3D, new buildings, roles, gloss
+- **Real 3D view** (new default, Settings > Map style > 3D). three.js orthographic scene, same 2:1 camera angle, real soft shadows, day/night and season light, procedural walk/work animation, analytic picking. Falls back to the diorama if WebGL is missing or lost; prefs are not touched. Code: `components/civworld/gl/`.
+- **Warm colour grade** (Settings, 3D only) tuned to the reference image statistics.
+- **Five new buildings** now part of the simulation (unlocked by discoveries, see `lib/civ/data/discoveryMap.ts`): Orchard (food, regrows, doubles with a channel), Irrigation channel (regrowth x2 within 4 tiles), Footbridge (crosses water), Watermill (+2 food/day while a field or orchard stands, beside the river), Gatehouse. Tests: `lib/civ/__tests__/newbuildings.test.ts`.
+- **Roles** (`lib/civ/roles.ts`): hunter, toolmaker, builder, gatherer, elder; shown in the villager inspector; hunter/toolmaker sprites in the diorama, spear/hammer in 3D.
+- **Children** from `state.children` are drawn playing around the fire (3D and diorama) and grow with age.
+- **Subtle gloss** (Settings > Subtle gloss, default on): 3D sky reflection and lower roughness, glossier water; diorama sprites get a cached soft top-left light. Not applied in the Classic view.
+- **Merge tint** now also reaches the item SVG / Plate3D glow (`--plate-line`, `--plate-spark`).
+
+## 6. Known limits (honest list)
+- Three bundle sheets stay unused placeholders: civ-06, supp-07, supp-08 (the bundle README says to wait for regeneration).
+- Not tested: real touch devices, Safari, Firefox, long sessions on weak machines. Only Chrome (headless, software WebGL, localhost, dark) at 1715x917 and 390x844. Firefox/WebKit browsers could not be downloaded in the build sandbox.
+- Performance of the 3D view was measured only on a software rasteriser (about 11 fps at 390x844 @2x; CPU draw about 1.5-1.9 ms/frame). Real GPU numbers: [dang xac minh]. Settings > Visual quality lowers pixel ratio and shadow size.
+- A pixel-exact match to the reference screenshot is not possible: colour statistics match through the warm grade, painterly texture does not.
+- Villager animation in 3D is procedural (walk, chop, crouch, hammer, sow, eat, rest, hungry, tired, carry). The diorama and Classic views still use 1-2 frames per pose (the sheets hold one pose per direction).
+- Faint baked ground shadows remain in some diorama sprites; the 3D view has real shadows.
+- Classic view has no gloss; new buildings there use tinted placeholder blocks.
+- Villager portrait in the inspector is still the old pixel art.

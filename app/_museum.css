@@ -612,6 +612,7 @@
   background-size:auto,22px 22px,22px 22px;
   border:1px solid #34312D;border-radius:6px;
 }
+.exh-art[data-family] .glyph-host,.exh-art[data-family] .p3d-art{color:var(--plate-line);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--fam-1,#C4642C) 45%,transparent))}
 .fam-badge{display:flex;align-items:center;gap:8px;margin:-6px 0 12px;padding:6px 10px;border:1px solid #34312D;border-radius:4px;background:#111315;color:#A6A199;font-size:11px;letter-spacing:.04em}
 .fam-badge .fam-no{color:#C4642C}
 .fam-badge .fam-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#E9E5DD}

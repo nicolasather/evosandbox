@@ -6,3 +6,6 @@
 2026-12-06 INFO v3-round2 added Ivo card, civ-12 states, 34% build stage, seasonal trees, procedural weather, world palette, supp-04 backdrop
 2026-12-06 INFO v3-round2 playwright suite (Chrome, dark): 28/28 checks pass - zoom, pause, 1x/4x, 8 dock drawers, 5 layouts, pick, autumn, winter, reload persistence, classic switch
 2026-12-06 INFO v3-round2 live check: https://evosandbox.vercel.app/assets/civ-iso/manifest.json served 104 sprites (commit a45c12d); round-2 commit pending push
+2026-12-06 INFO v3-round3 three.js 3D view added (components/civworld/gl); Chrome swiftshader checks: render, pick, day/night, winter, mobile, fallback, context loss OK
+2026-12-06 INFO v3-round3 5 new buildings + roles + children + gloss integrated; newbuildings 9 tests, roles 3 tests
+2026-12-06 WARN v3-round3 not tested: Firefox, Safari, real touch devices, real GPU performance

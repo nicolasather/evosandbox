@@ -1,6 +1,6 @@
 import { BUILDINGS } from './data/buildings';
 import {
-  BUSH_REGROW_TICKS, CITIZEN, COOKED_FOOD_MULT, DAY_TICKS, EVENT_LOG_MAX, FARM_REGROW_TICKS, MAX_CITIZENS,
+  BUSH_REGROW_TICKS, CITIZEN, COOKED_FOOD_MULT, DAY_TICKS, EVENT_LOG_MAX, FARM_REGROW_TICKS, MAX_CITIZENS, ORCHARD_MAX, ORCHARD_REGROW_TICKS,
   ARRIVAL_MIN_TICKS, NIGHT_FRACTION, REFUND_FRACTION, SHELTER_SLEEPERS, STOCK, TOOL_GATHER_MULT,
 } from './data/config';
 import { nearestOf, pathTo, reachFrom, ringAround, type Grid, type Reach } from './path';
@@ -8,7 +8,7 @@ import {
   JOB_CATEGORIES, RESOURCES, type BuildingState, type CivEvent, type CivState, type Citizen, type EventKind, type JobCategory,
   type NodeState, type ResourceId, type Stock, type Task,
 } from './types';
-import { fireLit, coldFactor, isYieldBuilding, isRestDay, lawBuildMult, lawCostMult, lawGatherMult, moduleOn, thirsty } from './modules';
+import { fireLit, coldFactor, irrigated, isYieldBuilding, isRestDay, lawBuildMult, lawCostMult, lawGatherMult, moduleOn, thirsty } from './modules';
 import { childPressure, floodActive, focusBonus, reachFor, stockLimit } from './extras';
 import { createWorld, type MapKind, isLand, tileAt, type WorldMap } from './world';
 
@@ -137,7 +137,9 @@ export function buildGrid(sim: CivSim): Grid {
   }
   for (const n of s.nodes) if (n.amount > 0 || n.kind === 'bush') blocked[n.y * map.w + n.x] = 1;
   for (const b of s.buildings) {
-    if (b.kind === 'road' || (isYieldBuilding(b.kind) && b.state === 'done')) continue;
+    // a finished footbridge is a walkable deck over the water (not while the river is in flood); a channel is a ditch people step over
+    if (b.kind === 'bridge' && b.state === 'done' && !flooding) { for (let j = 0; j < b.h; j++) for (let i = 0; i < b.w; i++) blocked[(b.y + j) * map.w + b.x + i] = 0; continue; }
+    if (b.kind === 'road' || b.kind === 'channel' || (isYieldBuilding(b.kind) && b.state === 'done')) continue;
     for (let j = 0; j < b.h; j++) for (let i = 0; i < b.w; i++) blocked[(b.y + j) * map.w + b.x + i] = 1;
   }
   return { w: map.w, h: map.h, blocked };
@@ -168,11 +170,22 @@ export function validatePlacement(sim: CivSim, kind: string, x: number, y: numbe
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const t = tileAt(map, x + i, y + j);
     if (t === null) return { ok: false, reason: 'Outside the map' };
-    if (t === 'water') return { ok: false, reason: 'Cannot build on water' };
-    if (!def.terrain.includes(t)) return { ok: false, reason: `A ${def.name.toLowerCase()} needs grass or dirt` };
+    if (kind === 'bridge') { if (t !== 'water') return { ok: false, reason: 'A footbridge must cross water' }; }
+    else {
+      if (t === 'water') return { ok: false, reason: 'Cannot build on water' };
+      if (!def.terrain.includes(t)) return { ok: false, reason: `A ${def.name.toLowerCase()} needs grass or dirt` };
+    }
     if (s.nodes.some(n => n.amount > 0 && n.x === x + i && n.y === y + j)) return { ok: false, reason: 'A tree, bush or rock is in the way' };
     if (s.buildings.some(b => x + i >= b.x && x + i < b.x + b.w && y + j >= b.y && y + j < b.y + b.h)) return { ok: false, reason: 'Another building is there' };
   }
+  // rules that depend on the neighbours: the river for a mill, a channel head or a bridge end
+  const edge: [number, number][] = [];
+  for (let i = 0; i < w; i++) edge.push([x + i, y - 1], [x + i, y + h]);
+  for (let j = 0; j < h; j++) edge.push([x - 1, y + j], [x + w, y + j]);
+  const wet = edge.some(([ex, ey]) => tileAt(map, ex, ey) === 'water');
+  if (kind === 'watermill' && !wet) return { ok: false, reason: 'A watermill must stand beside the river' };
+  if (kind === 'channel' && !wet && !edge.some(([ex, ey]) => s.buildings.some(c => c.kind === 'channel' && c.x === ex && c.y === ey))) return { ok: false, reason: 'A channel must start at the river or join another channel' };
+  if (kind === 'bridge' && !edge.some(([ex, ey]) => { const t = tileAt(map, ex, ey); return t !== null && t !== 'water'; }) && !edge.some(([ex, ey]) => s.buildings.some(c => c.kind === 'bridge' && ex >= c.x && ex < c.x + c.w && ey >= c.y && ey < c.y + c.h))) return { ok: false, reason: 'A footbridge needs solid ground, or another bridge, at one end' };
   const g = buildGrid(sim);
   const fire = s.buildings[0];
   const who = s.citizens[0];
@@ -300,7 +313,7 @@ function decide(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>
       const need = foodDays(s) < s.settings.foodReserveDays ? 14 : 0;
       for (const n of s.nodes) if (n.kind === 'bush' && n.amount > 0 && (workers.get(n.id) ?? 0) < 2) pushNode(n, base + need, 'food');
       if (moduleOn(s, 'hunting') && hasCapability(s, 'hunting')) for (const n of s.nodes) if (n.kind === 'game' && n.amount > 0 && (workers.get(n.id) ?? 0) < 1) pushNode(n, base - 2, 'food');
-      for (const b of [...doneBuildings(s, 'farm'), ...doneBuildings(s, 'animal_pen')]) if (!b.paused && (b.amount ?? 0) > 0 && (workers.get(b.id) ?? 0) < BUILDINGS[b.kind].workerSlots) pushBuilding(b, base + 6 + (foodDays(s) < s.settings.foodReserveDays ? 14 : 0), 'gather', 'food', 'Harvesting the farm plot');
+      for (const b of [...doneBuildings(s, 'farm'), ...doneBuildings(s, 'orchard'), ...doneBuildings(s, 'animal_pen')]) if (!b.paused && (b.amount ?? 0) > 0 && (workers.get(b.id) ?? 0) < BUILDINGS[b.kind].workerSlots) pushBuilding(b, base + 6 + (foodDays(s) < s.settings.foodReserveDays ? 14 : 0), 'gather', 'food', b.kind === 'orchard' ? 'Picking fruit in the orchard' : 'Harvesting the farm plot');
     } else if (cat === 'wood') {
       if (s.stock.wood >= stockLimit(s, cap)) return;
       const need = scarcity(s.stock.wood);
@@ -410,7 +423,8 @@ export function stepSim(sim: CivSim): void {
     if (n.kind === 'bush' && n.amount < n.max && activeSeason(s) !== 'Winter' && s.tick % BUSH_REGROW_TICKS === 0 && (workers.get(n.id) ?? 0) === 0) n.amount++;
   }
   for (const b of s.buildings) {
-    if (b.kind === 'farm' && b.state === 'done' && (b.amount ?? 0) < (b.max ?? 0) && s.tick % FARM_REGROW_TICKS === 0 && !thirsty(s)) b.amount = (b.amount ?? 0) + 1;
+    if (b.kind === 'farm' && b.state === 'done' && (b.amount ?? 0) < (b.max ?? 0) && s.tick % (irrigated(s, b) ? Math.ceil(FARM_REGROW_TICKS / 2) : FARM_REGROW_TICKS) === 0 && !thirsty(s)) b.amount = (b.amount ?? 0) + 1;
+    if (b.kind === 'orchard' && b.state === 'done' && (b.amount ?? 0) < (b.max ?? 0) && s.tick % (irrigated(s, b) ? ORCHARD_REGROW_TICKS / 2 : ORCHARD_REGROW_TICKS) === 0 && !thirsty(s)) b.amount = (b.amount ?? 0) + 1;
     if (b.kind === 'animal_pen' && b.state === 'done' && (b.amount ?? 0) < (b.max ?? 0) && s.tick % 40 === 0 && s.stock.food > 0) b.amount = (b.amount ?? 0) + 1;
   }
   for (const n of s.nodes) if (n.kind === 'tree' && n.amount <= 0) s.stumps.push(n.y * sim.map.w + n.x);
@@ -563,6 +577,7 @@ function completeBuilding(sim: CivSim, b: BuildingState, by: Citizen) {
   b.state = 'done';
   b.progress = 1;
   if (b.kind === 'animal_pen') { b.max = 4; b.amount = 4; }
+  if (b.kind === 'orchard') { b.max = ORCHARD_MAX + (hasCapability(s, 'irrigation') ? 1 : 0); b.amount = 1; }
   if (b.kind === 'farm') {
     const meadow = s.poi.some(p => p.kind === 'fertile_meadow' && p.found && Math.hypot(p.x - b.x, p.y - b.y) <= 6);
     b.max = (hasCapability(s, 'irrigation') ? 9 : 6) + (meadow ? 3 : 0); // fertile ground found by an expedition
@@ -577,7 +592,7 @@ function completeBuilding(sim: CivSim, b: BuildingState, by: Citizen) {
 
 function maybeArrival(sim: CivSim) {
   const { s } = sim;
-  if (s.tick % DAY_TICKS !== 0 || s.tick < ARRIVAL_MIN_TICKS || s.citizens.length >= MAX_CITIZENS + 4 * doneBuildings(s, 'assembly').length + 2 * doneBuildings(s, 'well').length) return;
+  if (s.tick % DAY_TICKS !== 0 || s.tick < ARRIVAL_MIN_TICKS || s.citizens.length >= MAX_CITIZENS + 4 * doneBuildings(s, 'assembly').length + 2 * doneBuildings(s, 'well').length + 3 * doneBuildings(s, 'gatehouse').length) return;
   const last = [...s.events].reverse().find(e => e.kind === 'arrival');
   if (last && s.tick - last.tick < ARRIVAL_MIN_TICKS) return;
   const free = sleepCapacity(s) - s.citizens.length - s.children.length;

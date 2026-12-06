@@ -7,6 +7,8 @@ import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
 import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
 import { seasonIndex } from './decor';
+import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
+import { childGrowth, roleOf } from '@/lib/civ/roles';
 
 import type { FrameState } from './render';
 
@@ -199,6 +201,11 @@ function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageE
     case 'drying_rack': case 'loom': return a.first('prop_rack');
     case 'animal_pen': return a.first('prop_fence');
     case 'road': return a.first('prop_cobble');
+    case 'orchard': return a.first('orchard');
+    case 'channel': return a.first('prop_channel');
+    case 'bridge': return a.first('prop_bridge');
+    case 'watermill': return a.first('watermill');
+    case 'gatehouse': return a.first('gatehouse');
     case 'farm': {
       const ratio = (b.amount ?? 0) / Math.max(1, b.max ?? 1);
       return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0 ? 'farm_grow' : 'farm_plowed', 'farm_plowed');
@@ -207,7 +214,7 @@ function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageE
   }
 }
 
-const FLAT_KINDS = new Set(['road', 'farm']);
+const FLAT_KINDS = new Set(['road', 'farm', 'channel', 'bridge']);
 
 /** A tinted rhombus block: the stand-in for any building whose sprite is missing. */
 function placeholderBox(ctx: CanvasRenderingContext2D, b: BuildingState, ph: number) {
@@ -320,6 +327,10 @@ function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, anima
   const side = c.facing === 'w' || c.facing === 'n';
   if (c.age === 'elder' && kind !== 'rest') return { img: a.get('npc_elder'), flip: c.facing === 'w' || c.facing === 'n', h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
   if (kind === 'rest') return { img: a.get('v_sleep'), flip: false, h: 40, bob: 0 };
+  if ((kind === 'walk' && !c.carrying) || kind === 'idle') {
+    const role = roleOf(c, s); const img = role === 'hunter' ? a.get('npc_hunter') : role === 'toolmaker' ? a.get('npc_toolmaker') : null;
+    if (img) return { img, flip: side, h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
+  }
   if (kind === 'walk' && c.carrying) {
     const img = c.carrying.res === 'wood' ? a.first(side ? 'v_carry_wood_b' : 'v_carry_wood') : c.carrying.res === 'stone' ? a.get('v_haul_stone') : a.first(`v_walk_${d}`);
     return { img, flip: c.facing === 'w', h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
@@ -504,6 +515,16 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   }
   for (const b of s.buildings) if (inView(b.x, b.y, b.w, b.h)) list.push({ d: FLAT_KINDS.has(b.kind) ? b.x + b.y - 0.4 : depthOf(b.x + b.w - 0.5, b.y + b.h - 0.5), draw: () => drawBuildingIso(ctx, a, s, b, f.now, f.animate, phIdx) });
   for (const c of s.citizens) { const ix = c.px + (c.x - c.px) * f.alpha; const iy = c.py + (c.y - c.py) * f.alpha; list.push({ d: depthOf(ix + 0.5, iy + 0.5) + 0.5, draw: () => drawCitizenIso(ctx, a, assets, c, s, f.alpha, f.now, f.animate) }); }
+  { // children play around the fire and grow with their age
+    const fire = s.buildings[0];
+    (s.children ?? []).forEach((born, i) => {
+      const t = f.animate ? f.now : 0; const sgn = i % 2 ? 1 : -1; const ang = t / (2600 + i * 450) * sgn + i * 1.9; const rad = 1.6 + (i % 3) * 0.7;
+      const tx = fire.x + fire.w / 2 + Math.cos(ang) * rad - 0.5; const ty = fire.y + fire.h / 2 + Math.sin(ang) * rad - 0.5;
+      if (!inView(tx, ty)) return;
+      const k = childGrowth(born, s.tick, CHILD_GROWTH_TICKS); const hgt = 34 + 24 * k; const hop = f.animate ? Math.abs(Math.sin(t / 130 + i)) * 2 : 0;
+      list.push({ d: depthOf(tx + 0.5, ty + 0.5) + 0.5, draw: () => { const p = center(tx, ty); shadow(ctx, p.x, p.y + 6, 9 + 4 * k, 3.5); spr(ctx, a.get('npc_child'), p.x, p.y + 8 - hop, hgt, -Math.sin(ang) * sgn < 0); } });
+    });
+  }
   if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan')) {
     const fire = s.buildings[0];
     list.push({ d: depthOf(fire.x + 2.5, fire.y + 2.5), draw: () => { const p = center(fire.x + 2, fire.y + 2); shadow(ctx, p.x, p.y + 6, 22, 8); spr(ctx, a.get('npc_trader'), p.x, p.y + 8, 76, false); } });

@@ -33,11 +33,13 @@ const TAU = Math.PI * 2;
 /** Perspective focal length in drawing units — smaller is a stronger lens. */
 const FOCAL = 230;
 
-function readPalette(): Palette {
+/** Read from the plate's own element, so a family palette set on an ancestor (--plate-line / --plate-spark) tints the drawing itself. */
+function readPalette(el?: Element | null): Palette {
   const theme = document.documentElement.dataset.theme;
+  const own = (name: string, fb: string) => { const v = el ? getComputedStyle(el).getPropertyValue(name).trim() : ''; return v || cssVar(name, fb); };
   return {
-    line: cssVar('--plate-line', '#e9e5dd'),
-    spark: cssVar('--plate-spark', '#c4642c'),
+    line: own('--plate-line', '#e9e5dd'),
+    spark: own('--plate-spark', '#c4642c'),
     glow: parseFloat(cssVar('--plate-glow', '0')) || 0,
     light: isLightTheme(theme),
   };
@@ -126,7 +128,7 @@ export function Plate3D({
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const R = model.radius;
 
-    let pal = readPalette();
+    let pal = readPalette(wrap);
     let sprite = makeSprite(pal.spark, pal.light);
     const particles = seededParticles(locked ? (card ? 6 : 18) : (card ? 18 : 78), R, hashStr(key));
 
@@ -392,7 +394,7 @@ export function Plate3D({
     canvas.addEventListener('dblclick', onDbl);
     wrap.addEventListener('keydown', onKey);
 
-    const onTheme = () => { pal = readPalette(); sprite = makeSprite(pal.spark, pal.light); if (!st.raf) draw(); };
+    const onTheme = () => { pal = readPalette(wrap); sprite = makeSprite(pal.spark, pal.light); if (!st.raf) draw(); };
     window.addEventListener(THEME_EVENT, onTheme);
 
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;

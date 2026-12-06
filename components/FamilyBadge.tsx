@@ -34,13 +34,22 @@ export function FamilyFallbackArt({ sheet, qx, qy, label }: { sheet: string; qx:
   return <div className="fam-fallback" role="img" aria-label={label} style={{ backgroundImage: `url(${sheet})`, backgroundPosition: `${qx * 100}% ${qy * 100}%` }} />;
 }
 
+/** Plain hex blend (the 3D plate reads these values as colours, so they must already be resolved). */
+export function mixHex(a: string, b: string, t: number): string {
+  const p = (h: string) => { const m = /^#?([0-9a-f]{6})$/i.exec(h.trim()); const n = m ? parseInt(m[1], 16) : 0xe9e5dd; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const x = p(a); const y = p(b);
+  return `#${x.map((v, i) => Math.round(v * t + y[i] * (1 - t)).toString(16).padStart(2, '0')).join('')}`;
+}
+
 /** The exhibit picture: the item's own drawing on a blueprint backdrop tinted with its family palette, plus the family label. */
 export function ExhibitArt({ node, known }: { node: Discovery; known: boolean }) {
   const family = useFamily(node);
   const style = known && family.info ? ({ ['--fam-1' as string]: family.info.palette[0]?.hex, ['--fam-2' as string]: family.info.palette[1]?.hex ?? family.info.palette[0]?.hex } as CSSProperties) : undefined;
+  // the drawing itself takes the family palette: strokes lean to the second colour, sparks and particles use the first
+  const tint = known && family.info ? ({ ['--plate-line' as string]: mixHex(family.info.palette[1]?.hex ?? family.info.palette[0]?.hex ?? '#E9E5DD', '#E9E5DD', 0.38), ['--plate-spark' as string]: family.info.palette[0]?.hex } as CSSProperties) : undefined;
   return (
     <>
-      <div className="exh-art" data-family={known ? family.id : undefined} style={style}>
+      <div className="exh-art" data-family={known ? family.id : undefined} style={{ ...style, ...tint }}>
         {known && family.fallback
           ? <FamilyFallbackArt sheet={family.fallback.sheet} qx={family.fallback.qx} qy={family.fallback.qy} label={`${node.n}: ${family.fallback.family.name} reference`} />
           : <Plate3D node={node} locked={!known} label={known ? node.n : 'Undiscovered entry'} />}

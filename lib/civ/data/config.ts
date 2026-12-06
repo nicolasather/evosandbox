@@ -42,6 +42,9 @@ export const STOCK = {
 
 export const BUSH_REGROW_TICKS = 60;
 export const FARM_REGROW_TICKS = 30;
+/** Orchards bear slowly: one harvest unit every this many ticks (halved beside an irrigation channel). */
+export const ORCHARD_REGROW_TICKS = 60;
+export const ORCHARD_MAX = 4;
 export const COOKED_FOOD_MULT = 1.5;
 export const TOOL_GATHER_MULT = 1.5;
 export const SHELTER_SLEEPERS = 3;

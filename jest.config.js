@@ -8,6 +8,8 @@ module.exports = {
   transform: {
     '^.+\.(js|jsx|ts|tsx)$': ['babel-jest', { presets: ['next/babel'] }],
   },
+  // three.js ships ES modules: let babel compile it for the tests that build the 3D models
+  transformIgnorePatterns: ['/node_modules/(?!three/)'],
   testPathIgnorePatterns: ['<rootDir>/.next/', '<rootDir>/node_modules/', '<rootDir>/tests/e2e/', '\\.db\\.test\\.ts$'],
   collectCoverageFrom: [
     'components/**/*.{js,jsx,ts,tsx}',

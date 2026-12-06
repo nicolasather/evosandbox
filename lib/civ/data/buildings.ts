@@ -4,7 +4,7 @@ import type { ResourceId } from '../types';
    docs/civilization-overhaul/ASSET_MANIFEST.md. */
 
 export interface BuildingDef {
-  id: 'shelter' | 'storage' | 'workshop' | 'farm' | 'granary' | 'forge' | 'road' | 'market' | 'assembly' | 'house' | 'pottery_kiln' | 'drying_rack' | 'well' | 'records_hall' | 'animal_pen' | 'loom';
+  id: 'shelter' | 'storage' | 'workshop' | 'farm' | 'granary' | 'forge' | 'road' | 'market' | 'assembly' | 'house' | 'pottery_kiln' | 'drying_rack' | 'well' | 'records_hall' | 'animal_pen' | 'loom' | 'orchard' | 'channel' | 'bridge' | 'watermill' | 'gatehouse';
   name: string;
   description: string;
   footprint: { w: number; h: number };
@@ -15,7 +15,7 @@ export interface BuildingDef {
   /** Capability id that must be unlocked (null = available from the start). */
   requires: string | null;
   /** Terrain the footprint may sit on. */
-  terrain: ('grass' | 'dirt' | 'sand' | 'path')[];
+  terrain: ('grass' | 'dirt' | 'sand' | 'path' | 'water')[];
   unlockHint: string;
   visualAssetId: string;
   /** Row of the sprite sheet cell that sits on the footprint's bottom edge (default 57). */
@@ -117,6 +117,36 @@ export const BUILDINGS: Record<string, BuildingDef> = {
     terrain: ['grass', 'dirt'], unlockHint: 'Discover Herding in Merging.', visualAssetId: 'bld_animal_pen',
     purpose: 'Gives food again and again, but the animals eat one food a day: no food, and they wander off.',
   },
+  orchard: {
+    id: 'orchard', name: 'Orchard', description: 'Rows of fruit and nut trees that bear year after year.',
+    footprint: { w: 3, h: 2 }, cost: { wood: 8 }, buildTicks: 34, workerSlots: 2, requires: 'orchard', rotatable: true,
+    terrain: ['grass', 'dirt'], unlockHint: 'Discover the Orchard Irrigation Basin in Merging.', visualAssetId: 'orchard',
+    purpose: 'Gives food again and again, slowly and with no tilling. A nearby irrigation channel doubles the pace.',
+  },
+  channel: {
+    id: 'channel', name: 'Irrigation channel', description: 'A narrow ditch that leads river water to the fields.',
+    footprint: { w: 1, h: 1 }, cost: { wood: 3, stone: 2 }, buildTicks: 12, workerSlots: 1, requires: 'irrigation',
+    terrain: ['grass', 'dirt', 'sand', 'path'], unlockHint: 'Discover Irrigation in Merging.', visualAssetId: 'prop_channel',
+    purpose: 'Farm plots and orchards within 4 tiles regrow twice as fast. It must start at the river or join another channel. People can step over it.',
+  },
+  bridge: {
+    id: 'bridge', name: 'Footbridge', description: 'A timber deck that carries people across the river.',
+    footprint: { w: 1, h: 2 }, cost: { wood: 14 }, buildTicks: 40, workerSlots: 2, requires: 'bridge', rotatable: true,
+    terrain: ['water'], unlockHint: 'Discover the Rural Footpath Bridge in Merging.', visualAssetId: 'prop_bridge',
+    purpose: 'Lets people walk across the river, so far banks come within reach. Place it on water with one end on solid ground.',
+  },
+  watermill: {
+    id: 'watermill', name: 'Watermill', description: 'A wheel in the current turns a millstone.',
+    footprint: { w: 2, h: 2 }, cost: { wood: 20, stone: 10 }, buildTicks: 60, workerSlots: 1, requires: 'watermill',
+    terrain: ['grass', 'dirt', 'sand', 'path'], unlockHint: 'Discover the Water-Powered Grain Mill in Merging.', visualAssetId: 'watermill',
+    purpose: 'Grinds the harvest: 2 more food a day while any farm plot or orchard stands. It must stand beside the river.',
+  },
+  gatehouse: {
+    id: 'gatehouse', name: 'Gatehouse', description: 'A guarded gate and watch room at the edge of the settlement.',
+    footprint: { w: 2, h: 2 }, cost: { wood: 18, stone: 14 }, buildTicks: 56, workerSlots: 2, requires: 'gatehouse',
+    terrain: ['grass', 'dirt', 'sand', 'path'], unlockHint: 'Discover the Defensive Gatehouse Passage in Merging.', visualAssetId: 'gatehouse',
+    purpose: 'Newcomers trust a guarded gate: the settlement can hold 3 more people.',
+  },
   records_hall: {
     id: 'records_hall', name: 'Records hall', description: 'A hall where accounts and knowledge are kept.',
     footprint: { w: 2, h: 2 }, cost: { wood: 20, stone: 10 }, buildTicks: 64, workerSlots: 2, requires: 'records',
@@ -125,4 +155,4 @@ export const BUILDINGS: Record<string, BuildingDef> = {
   },
 };
 
-export const BUILD_ORDER = ['shelter', 'house', 'storage', 'workshop', 'farm', 'road', 'well', 'drying_rack', 'pottery_kiln', 'granary', 'forge', 'market', 'animal_pen', 'loom', 'records_hall', 'assembly'] as const;
+export const BUILD_ORDER = ['shelter', 'house', 'storage', 'workshop', 'farm', 'road', 'well', 'drying_rack', 'pottery_kiln', 'granary', 'forge', 'market', 'animal_pen', 'loom', 'records_hall', 'assembly', 'orchard', 'channel', 'bridge', 'watermill', 'gatehouse'] as const;

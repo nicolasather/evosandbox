@@ -267,7 +267,22 @@ export function stepFuel(sim: CivSim) {
 
 export const GAME_REGROW_TICKS = 150;
 export const PEN_REGROW_TICKS = 40;
-export const isYieldBuilding = (kind: string) => kind === 'farm' || kind === 'animal_pen';
+export const isYieldBuilding = (kind: string) => kind === 'farm' || kind === 'animal_pen' || kind === 'orchard';
+
+/** A finished irrigation channel within 4 tiles of a field or orchard doubles its regrowth. */
+export const IRRIGATION_REACH = 4;
+export const irrigated = (s: CivState, b: { x: number; y: number }) => s.buildings.some(c => c.kind === 'channel' && c.state === 'done' && Math.hypot(c.x - b.x, c.y - b.y) <= IRRIGATION_REACH);
+
+/** A watermill grinds the harvest: each finished mill adds food once a day while some farm plot or orchard stands. */
+export const MILL_FOOD_PER_DAY = 2;
+export function stepMills(sim: CivSim) {
+  const { s } = sim;
+  if (s.tick % DAY_TICKS !== 0 || s.tick === 0) return;
+  const mills = doneBuildings(s, 'watermill').filter(b => !b.paused).length;
+  if (!mills || !(doneBuildings(s, 'farm').length + doneBuildings(s, 'orchard').length)) return;
+  const add = Math.max(0, Math.min(mills * MILL_FOOD_PER_DAY, capacity(s) - s.stock.food));
+  if (add > 0) { s.stock.food += add; s.counters.gathered.food += add; }
+}
 
 /** Pens need feeding each day; if the food is not there, animals wander off. A herd that is hunted out comes back only slowly. */
 export function stepHerds(sim: CivSim) {
@@ -292,7 +307,7 @@ export function stepWater(sim: CivSim) {
   if (!moduleOn(s, 'water') || s.tick % DAY_TICKS !== 0 || s.tick === 0) return;
   const wells = doneBuildings(s, 'well').length;
   const people = s.citizens.reduce((a) => a + 1, 0) + s.children.length * 0.5;
-  const farms = doneBuildings(s, 'farm').length;
+  const farms = doneBuildings(s, 'farm').length + doneBuildings(s, 'orchard').length;
   const need = people + 2 * farms;
   // people carry water from the river (up to ten a day); wells add much more and are needed once the settlement outgrows the carrying
   s.water = Math.min(waterCapacity(s), s.water + Math.min(need, 10) + 8 * wells);
@@ -311,5 +326,6 @@ export function stepModules(sim: CivSim) {
   stepFuel(sim);
   stepHerds(sim);
   stepWater(sim);
+  stepMills(sim);
   void nextRand; void foodDays; void foodPerDay;
 }

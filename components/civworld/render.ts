@@ -107,7 +107,7 @@ function drawNode(ctx: CanvasRenderingContext2D, assets: AssetStore, n: NodeStat
 
 const PLACEHOLDER_COLOR: Record<string, [string, string]> = {
   animal_pen: ['#7a5a3a', '#a08a60'], records_hall: ['#8a7a60', '#5a7a9a'], house: ['#9a7a52', '#b46a3a'], pottery_kiln: ['#8a5a48', '#c0704a'], drying_rack: ['#7a5a3a', '#b8a060'], well: ['#7d7d78', '#4a7aa0'], market: ['#8a6a3c', '#c0503a'], assembly: ['#8a7a60', '#6a8a5a'],
-  granary: ['#8a7a4c', '#c9a85a'], forge: ['#5a5550', '#c0562a'], shelter: ['#8a6a3c', '#b8863c'], storage: ['#7a5a3a', '#9c7a4a'], workshop: ['#6d6a62', '#a05a32'], farm: ['#6b4a2c', '#3f7a35'],
+  granary: ['#8a7a4c', '#c9a85a'], forge: ['#5a5550', '#c0562a'], shelter: ['#8a6a3c', '#b8863c'], storage: ['#7a5a3a', '#9c7a4a'], workshop: ['#6d6a62', '#a05a32'], farm: ['#6b4a2c', '#3f7a35'], orchard: ['#4e6e36', '#c9452f'], channel: ['#55534d', '#526d73'], bridge: ['#7a5a3a', '#a08a60'], watermill: ['#8a7a60', '#526d73'], gatehouse: ['#7a766b', '#5e3f27'],
 };
 
 function drawBuilding(ctx: CanvasRenderingContext2D, assets: AssetStore, b: BuildingState, now: number, animate: boolean, phase = 0, hasCap: (id: string) => boolean = () => false, foodFull = false) {

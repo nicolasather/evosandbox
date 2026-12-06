@@ -78,10 +78,13 @@ export function SettingsSection({ ui, setUi }: { ui: UiPrefs; setUi: (p: UiPrefs
       <h3>Display and sound</h3>
       <label className="cw-field">Map style
         <select value={ui.style} onChange={e => setUi({ ...ui, style: e.target.value as UiPrefs['style'] })}>
-          <option value="diorama">Diorama: warm painterly isometric 3D view</option>
+          <option value="3d">3D: real 3D diorama with shadows and day-night light (needs WebGL)</option>
+          <option value="diorama">Diorama: painted isometric sprite view (works everywhere)</option>
           <option value="classic">Classic: flat pixel-art top-down view</option>
         </select>
       </label>
+      <label className="cw-check"><input type="checkbox" checked={ui.warm} disabled={ui.style !== '3d'} onChange={e => setUi({ ...ui, warm: e.target.checked })} /> <span>Warm colour grade (3D view only): earthier, closer to the concept art</span></label>
+      <label className="cw-check"><input type="checkbox" checked={ui.gloss} disabled={ui.style === 'classic'} onChange={e => setUi({ ...ui, gloss: e.target.checked })} /> <span>Subtle gloss (3D and diorama): a soft sheen on buildings, people and water</span></label>
       <label className="cw-field">Visual quality
         <select value={ui.quality} onChange={e => setUi({ ...ui, quality: e.target.value as UiPrefs['quality'] })}>
           <option value="low">Low: no ambient loops, 20 fps</option>
