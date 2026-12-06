@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
-import { Plate3D } from './Plate3D';
+import { ExhibitArt } from './FamilyBadge';
 import { Reconstruction3D } from './Reconstruction3D';
 import { cn } from '@/lib/utils';
 import { routePaths } from '@/lib/routes';
@@ -233,9 +233,7 @@ export function ExhibitPanel({
           <span>NO. {String(node.no).padStart(3, '0')}</span>
           <span>{eraName}</span>
         </div>
-        <div className="exh-art">
-          <Plate3D node={node} locked={!known} label={known ? node.n : 'Undiscovered entry'} />
-        </div>
+        <ExhibitArt node={node} known={known} />
         {known && node.visualArchetype && (
           <Reconstruction3D itemId={node.id} archetype={node.visualArchetype}
             family={String(node.physicalProperties?.family ?? 'stone')} name={node.n} />

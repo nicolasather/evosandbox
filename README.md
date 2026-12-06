@@ -72,6 +72,10 @@ Status and test evidence: `docs/TD_IMPLEMENTATION_STATUS.md`.
 
 ---
 
+## Visual redesign v3 (Civilisation diorama and Merge families)
+
+Civilisation draws as a warm painterly isometric diorama by default (Settings > Map style > Classic restores the flat view). Merge items are routed into 40 material families. Build notes, rebuild commands, evidence and known limits: [`docs/visual-redesign/IMPLEMENTATION.md`](docs/visual-redesign/IMPLEMENTATION.md).
+
 ## Architecture
 
 ```

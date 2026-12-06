@@ -5,7 +5,7 @@ import { BUILDINGS } from '@/lib/civ/data/buildings';
 import { TICKS_PER_SECOND } from '@/lib/civ/data/config';
 import type { CivRuntime } from '@/lib/civ/runtime';
 import { validatePlacement } from '@/lib/civ/sim';
-import { clampCamera, clampZoom, recenter, screenToWorld, zoomAt, type Camera, type Size } from '@/lib/civ/camera';
+import { clampCamera, clampZoom, screenToWorld, zoomAt, type Camera, type Size } from '@/lib/civ/camera';
 import { TILE, hitTest, type Hit, type MapLike } from '@/lib/civ/world';
 import { AssetStore } from './assets';
 import db from '@/data/db.json';
@@ -15,6 +15,10 @@ import { SaveSection, FamilySection, GovernanceSection, MapSection, ModulesSecti
 import { ExplorePanel, NotesSection, PinsSection, PoliciesSection, SettingsSection, TutorialTip } from './panels2';
 import { BuildDrawer, GoalsDrawer, HelpDrawer, Hud, HintCard, DiscoveryToast, Inspector, JobsDrawer, JournalDrawer, LogDrawer, Notice, MigrantCard, Toolbar, TradeCard, type DrawerId, type Tool } from './panels';
 import { buildTerrainLayer, drawFrame, type Ghost } from './render';
+import { IsoAssets } from './isoAssets';
+import { buildIsoGround, drawFrameIso, isoGroundKey, isoPick, type IsoGround } from './renderIso';
+import { ISO_START_ZOOM, isoClampCamera, isoScreenToWorld, isoZoomAt, screenDeltaToWorld } from '@/lib/civ/iso';
+import { seasonIndex } from './decor';
 import { useCivVersion } from './useCiv';
 
 /* The settlement viewport: canvas rendering, pan/zoom, hover, selection and build placement.
@@ -24,7 +28,7 @@ const START_ZOOM = 2;
 const CAM_KEY = 'evo.civworld.cam';
 
 function loadCam(): Camera {
-  const fallback = { cx: 19.5 * TILE, cy: 12.5 * TILE, zoom: START_ZOOM };
+  const fallback = { cx: 19.5 * TILE, cy: 12.5 * TILE, zoom: ISO_START_ZOOM };
   try {
     const o = JSON.parse(window.localStorage.getItem(CAM_KEY) ?? 'null') as Partial<Camera> | null;
     if (o && Number.isFinite(o.cx) && Number.isFinite(o.cy) && Number.isFinite(o.zoom)) return { cx: Number(o.cx), cy: Number(o.cy), zoom: clampZoom(Number(o.zoom)) };
@@ -47,6 +51,12 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   // display and sound preferences live on this device only (never in the simulation save)
   const [ui, setUiState] = useState<UiPrefs>(() => { try { return parseUiPrefs(window.localStorage.getItem(UI_PREFS_KEY)); } catch { return parseUiPrefs(null); } });
   const uiRef = useRef(ui);
+  const isoOn = ui.style === 'diorama';
+  const clampC = useCallback((c: Camera, v: Size, m: Size) => (uiRef.current.style === 'diorama' ? isoClampCamera(c, v, m) : clampCamera(c, v, m)), []);
+  const toWorld = useCallback((c: Camera, v: Size, sx: number, sy: number) => (uiRef.current.style === 'diorama' ? isoScreenToWorld(c, v, sx, sy) : screenToWorld(c, v, sx, sy)), []);
+  const zoomTo = useCallback((c: Camera, v: Size, m: Size, z: number, sx: number, sy: number) => (uiRef.current.style === 'diorama' ? isoZoomAt(c, v, m, z, sx, sy) : zoomAt(c, v, m, z, sx, sy)), []);
+  const panDelta = useCallback((dx: number, dy: number) => (uiRef.current.style === 'diorama' ? screenDeltaToWorld(dx, dy) : { x: dx, y: dy }), []);
+  const startZoom = () => (uiRef.current.style === 'diorama' ? ISO_START_ZOOM : START_ZOOM);
   const audio = useMemo(() => new CivAudio(ui.audio), []); // eslint-disable-line react-hooks/exhaustive-deps
   const setUi = useCallback((p: UiPrefs) => {
     setUiState(p); uiRef.current = p; audio.setPrefs(p.audio);
@@ -69,6 +79,9 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const assets = useMemo(() => new AssetStore(), []);
   const ground = useRef<HTMLCanvasElement | null>(null);
   const groundVersion = useRef(-1);
+  const isoAssets = useMemo(() => new IsoAssets(), []);
+  const isoGround = useRef<IsoGround | null>(null);
+  const lastStyle = useRef(ui.style);
   const view = useRef<Size>({ w: 800, h: 600 });
   const dpr = useRef(1);
   // the last camera position is remembered per device, so coming back from another tab or mode lands where you were
@@ -87,7 +100,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const [ghostMsg, setGhostMsg] = useState<string>('');
   const rotated = useRef(false);
   const kbCursor = useRef<{ x: number; y: number } | null>(null); // the keyboard placement outline, in tiles
-  const [zoomLabel, setZoomLabel] = useState(START_ZOOM);
+  const [zoomLabel, setZoomLabel] = useState(ISO_START_ZOOM);
   const live = useRef({ selected: null as Hit | null, visible, drawer: null as DrawerId | null });
   useEffect(() => { live.current = { selected, visible, drawer }; }, [selected, visible, drawer]);
 
@@ -110,13 +123,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       dpr.current = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(r.width * dpr.current);
       canvas.height = Math.round(r.height * dpr.current);
-      cam.current = clampCamera(cam.current, view.current, mapSize);
+      cam.current = clampC(cam.current, view.current, mapSize);
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(host);
     return () => ro.disconnect();
-  }, [mapSize]);
+  }, [mapSize, clampC]);
 
   // drawing loop: runs only while the pane is on screen and the tab is visible
   useEffect(() => {
@@ -131,21 +144,29 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       if (!lv.visible || document.hidden) return;
       if (now - lastDraw < 1000 / qualityFlags(uiRef.current.quality).maxFps - 1) return; // low quality caps the frame rate
       lastDraw = now;
-      if (!ground.current || groundVersion.current !== assets.version) {
+      if (lastStyle.current !== uiRef.current.style) { lastStyle.current = uiRef.current.style; cam.current = clampC({ ...cam.current, zoom: startZoom() }, view.current, mapSize); setZoomLabel(cam.current.zoom); }
+      const diorama = uiRef.current.style === 'diorama';
+      if (!diorama && (!ground.current || groundVersion.current !== assets.version)) {
         ground.current = buildTerrainLayer(rt.sim.map, assets);
         groundVersion.current = assets.version;
       }
+      if (diorama) {
+        const key = isoGroundKey(rt.sim.map, rt.state, assets.version + isoAssets.version);
+        if (!isoGround.current || isoGround.current.key !== key) isoGround.current = buildIsoGround(rt.sim.map, seasonIndex(rt.state), key);
+      }
       if (follow.current) {
         const c = rt.state.citizens.find(q => q.id === follow.current);
-        if (c) cam.current = clampCamera({ ...cam.current, cx: cam.current.cx + ((c.x + 0.5) * TILE - cam.current.cx) * 0.12, cy: cam.current.cy + ((c.y + 0.5) * TILE - cam.current.cy) * 0.12 }, view.current, mapSize);
+        if (c) cam.current = clampC({ ...cam.current, cx: cam.current.cx + ((c.x + 0.5) * TILE - cam.current.cx) * 0.12, cy: cam.current.cy + ((c.y + 0.5) * TILE - cam.current.cy) * 0.12 }, view.current, mapSize);
         else follow.current = null;
       }
       const alpha = rt.paused ? 1 : Math.max(0, Math.min(1, (now - rt.lastTickAt) / (TICK_MS / rt.speed)));
       const t0 = process.env.NODE_ENV !== 'production' ? performance.now() : 0;
-      drawFrame(ctx, rt.sim.map, rt.state, assets, ground.current, {
+      const fs = {
         cam: cam.current, view: view.current, dpr: dpr.current, now, alpha, animate: animationOn(reduced.current, uiRef.current), quality: uiRef.current.quality,
         hover: hover.current, selected: lv.selected, ghost: ghost.current, overlays: lv.drawer === 'build' || uiRef.current.overlays,
-      });
+      };
+      if (diorama) drawFrameIso(ctx, rt.sim.map, rt.state, assets, isoAssets, isoGround.current, fs);
+      else drawFrame(ctx, rt.sim.map, rt.state, assets, ground.current, fs);
       if (process.env.NODE_ENV !== 'production') {
         // development and test builds record the pure draw cost, which does not depend on the browser's frame throttling
         const w = window as unknown as { __civperf?: { n: number; total: number } };
@@ -155,20 +176,21 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [rt, assets, mapSize]);
+  }, [rt, assets, isoAssets, mapSize, clampC]);
 
   const posOf = (e: { clientX: number; clientY: number }) => {
     const r = canvasRef.current!.getBoundingClientRect();
     return { sx: e.clientX - r.left, sy: e.clientY - r.top };
   };
   const hitAt = (sx: number, sy: number): Hit | null => {
-    const w = screenToWorld(cam.current, view.current, sx, sy);
     const m: MapLike = { w: map.w, h: map.h, terrain: map.terrain, nodes: rt.state.nodes, buildings: rt.state.buildings };
+    if (uiRef.current.style === 'diorama') return isoPick(cam.current, view.current, sx, sy, m, rt.state.citizens);
+    const w = screenToWorld(cam.current, view.current, sx, sy);
     return hitTest(m, w.x, w.y, rt.state.citizens);
   };
   const ghostAt = (sx: number, sy: number) => {
     if (!buildKind) { ghost.current = null; return; }
-    const w = screenToWorld(cam.current, view.current, sx, sy);
+    const w = toWorld(cam.current, view.current, sx, sy);
     const d = BUILDINGS[buildKind];
     const gx = Math.floor(w.x / TILE) - Math.floor(d.footprint.w / 2);
     const gy = Math.floor(w.y / TILE) - Math.floor(d.footprint.h / 2);
@@ -198,7 +220,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       if (touches.current.size === 2 && pinch.current) {
         const [a, b] = [...touches.current.values()];
         const r = canvasRef.current!.getBoundingClientRect();
-        cam.current = zoomAt(cam.current, view.current, mapSize, pinch.current.zoom * (pinchDist() / Math.max(1, pinch.current.dist)), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+        cam.current = zoomTo(cam.current, view.current, mapSize, pinch.current.zoom * (pinchDist() / Math.max(1, pinch.current.dist)), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
         setZoomLabel(cam.current.zoom);
         return;
       }
@@ -208,7 +230,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       const dx = e.clientX - d.x;
       const dy = e.clientY - d.y;
       if (!d.moved && Math.hypot(dx, dy) > 4) d.moved = true;
-      if (d.moved) cam.current = clampCamera({ ...cam.current, cx: d.cx - dx / cam.current.zoom, cy: d.cy - dy / cam.current.zoom }, view.current, mapSize);
+      if (d.moved) { const wd = panDelta(dx / cam.current.zoom, dy / cam.current.zoom); cam.current = clampC({ ...cam.current, cx: d.cx - wd.x, cy: d.cy - wd.y }, view.current, mapSize); }
       return;
     }
     const { sx, sy } = posOf(e);
@@ -237,9 +259,9 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       }
       return;
     }
-    if (tool === 'explore') { const w = screenToWorld(cam.current, view.current, sx, sy); setTarget({ tx: Math.floor(w.x / TILE), ty: Math.floor(w.y / TILE) }); return; }
+    if (tool === 'explore') { const w = toWorld(cam.current, view.current, sx, sy); setTarget({ tx: Math.floor(w.x / TILE), ty: Math.floor(w.y / TILE) }); return; }
     if (tool === 'note') {
-      const w = screenToWorld(cam.current, view.current, sx, sy);
+      const w = toWorld(cam.current, view.current, sx, sy);
       if (rt.note(Math.floor(w.x / TILE), Math.floor(w.y / TILE), noteText || 'Note')) { setTool('none'); setNoteText(''); }
       return;
     }
@@ -249,24 +271,24 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   };
   const onWheel = (e: WheelEvent<HTMLCanvasElement>) => {
     const { sx, sy } = posOf(e);
-    cam.current = zoomAt(cam.current, view.current, mapSize, cam.current.zoom + (e.deltaY < 0 ? 1 : -1), sx, sy);
+    cam.current = zoomTo(cam.current, view.current, mapSize, cam.current.zoom + (e.deltaY < 0 ? 1 : -1), sx, sy);
     setZoomLabel(cam.current.zoom);
     saveCam(cam.current);
   };
   const zoomBy = (dz: number) => {
-    cam.current = zoomAt(cam.current, view.current, mapSize, cam.current.zoom + dz, view.current.w / 2, view.current.h / 2);
+    cam.current = zoomTo(cam.current, view.current, mapSize, cam.current.zoom + dz, view.current.w / 2, view.current.h / 2);
     setZoomLabel(cam.current.zoom);
   };
   const focusOn = useCallback((x: number, y: number) => {
     follow.current = null;
-    cam.current = recenter({ x: x + TILE / 2, y: y + TILE / 2 }, cam.current.zoom, view.current, mapSize);
-  }, [mapSize]);
+    cam.current = clampC({ cx: x + TILE / 2, cy: y + TILE / 2, zoom: cam.current.zoom }, view.current, mapSize);
+  }, [mapSize, clampC]);
   const goHome = useCallback(() => {
     const fire = rt.state.buildings[0];
     follow.current = null;
-    cam.current = recenter({ x: (fire.x + 0.5) * TILE, y: (fire.y + 0.5) * TILE }, START_ZOOM, view.current, mapSize);
+    cam.current = clampC({ cx: (fire.x + 0.5) * TILE, cy: (fire.y + 0.5) * TILE, zoom: clampZoom(startZoom()) }, view.current, mapSize);
     setZoomLabel(cam.current.zoom);
-  }, [rt, mapSize]);
+  }, [rt, mapSize, clampC]);
   const cancelBuild = () => { setBuildKind(null); ghost.current = null; kbCursor.current = null; setGhostMsg(''); };
   // keyboard placement: arrows move the outline one tile (validated like the pointer), Enter places it
   const ghostAtTile = (gx: number, gy: number) => {
@@ -287,7 +309,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       e.preventDefault();
       if (e.key === 'Enter') { placeAtGhost(); return; }
       const d = BUILDINGS[buildKind];
-      const start = kbCursor.current ?? (() => { const c = screenToWorld(cam.current, view.current, view.current.w / 2, view.current.h / 2); return { x: Math.floor(c.x / TILE) - Math.floor(d.footprint.w / 2), y: Math.floor(c.y / TILE) - Math.floor(d.footprint.h / 2) }; })();
+      const start = kbCursor.current ?? (() => { const c = toWorld(cam.current, view.current, view.current.w / 2, view.current.h / 2); return { x: Math.floor(c.x / TILE) - Math.floor(d.footprint.w / 2), y: Math.floor(c.y / TILE) - Math.floor(d.footprint.h / 2) }; })();
       const dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
       const dy = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
       kbCursor.current = { x: start.x + dx, y: start.y + dy };
@@ -300,7 +322,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       return;
     }
     const step = 48 / cam.current.zoom;
-    const move = (dx: number, dy: number) => { follow.current = null; cam.current = clampCamera({ ...cam.current, cx: cam.current.cx + dx, cy: cam.current.cy + dy }, view.current, mapSize); };
+    const move = (dx: number, dy: number) => { follow.current = null; const wd = panDelta(dx, dy); cam.current = clampC({ ...cam.current, cx: cam.current.cx + wd.x, cy: cam.current.cy + wd.y }, view.current, mapSize); };
     if (e.key === 'ArrowLeft') move(-step, 0);
     else if (e.key === 'ArrowRight') move(step, 0);
     else if (e.key === 'ArrowUp') move(0, -step);
@@ -327,7 +349,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
         : drawer === 'help' ? <><HelpDrawer rt={rt} /><PoliciesSection rt={rt} /><GovernanceSection rt={rt} /><ModulesSection rt={rt} /><MapSection rt={rt} /><SaveSection rt={rt} /><SettingsSection ui={ui} setUi={setUi} /></> : null;
 
   return (
-    <div className="cw-root" data-visible={visible ? '1' : '0'} data-compact={ui.compact ? '1' : '0'} style={{ ['--cw-scale' as string]: ui.uiScale }} ref={hostRef} onKeyDown={onKey}>
+    <div className="cw-root" data-style={isoOn ? "diorama" : "classic"} data-visible={visible ? "1" : "0"} data-compact={ui.compact ? '1' : '0'} style={{ ['--cw-scale' as string]: ui.uiScale }} ref={hostRef} onKeyDown={onKey}>
       <canvas ref={canvasRef} className="cw-canvas" tabIndex={0} role="application" data-build={buildKind ? '1' : '0'}
         aria-label="Settlement map. Arrow keys pan, or move the placement outline while building; Enter places it. Plus and minus zoom, Home recentres, Space pauses."
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}

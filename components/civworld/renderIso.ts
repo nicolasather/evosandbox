@@ -1,0 +1,508 @@
+import { BUILDINGS } from '@/lib/civ/data/buildings';
+import { DAY_TICKS, NIGHT_FRACTION } from '@/lib/civ/data/config';
+import type { BuildingState, Citizen, CivState, NodeState } from '@/lib/civ/types';
+import { TILE, hitTest, tileAt, isWater, type Hit, type MapLike, type Terrain, type WorldMap } from '@/lib/civ/world';
+import { project, unproject, depthOf, footprintCorners, type Pt } from '@/lib/civ/iso';
+import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
+import type { AssetStore } from './assets';
+import type { IsoAssets } from './isoAssets';
+import { seasonIndex, weatherOverlay } from './decor';
+import type { FrameState } from './render';
+
+/* Isometric "warm painterly diorama" renderer. It reads the same simulation state as the legacy renderer and decides nothing.
+   The camera is still in legacy world px; every thing is projected with lib/civ/iso.ts. Ground is a cached offscreen layer;
+   sprites come from public/assets/civ-iso and each has a procedural stand-in, so a missing file never breaks the scene.
+   Hit regions are recorded while drawing, so picking matches exactly what the player sees. */
+
+const BG = '#0C0D0E';
+const PAD = 48;
+const SLAB = 34;
+
+/* ---------- ground ---------- */
+
+const GROUND: Record<Terrain, string> = { grass: '#6f9446', dirt: '#9c6c42', water: '#3a7d9c', path: '#b8935c', sand: '#d8be85' };
+const AUTUMN = '#a8873c';
+const WINTER = '#cfd8d6';
+
+const hash = (x: number, y: number, k = 0) => ((Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791)) >>> 0);
+
+function shade(hex: string, f: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v: number) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+}
+
+const center = (x: number, y: number): Pt => project((x + 0.5) * TILE, (y + 0.5) * TILE);
+
+function diamond(ctx: CanvasRenderingContext2D, cx: number, cy: number, grow = 0.6) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 16 - grow); ctx.lineTo(cx + 32 + grow, cy); ctx.lineTo(cx, cy + 16 + grow); ctx.lineTo(cx - 32 - grow, cy);
+  ctx.closePath();
+}
+
+export interface IsoGround { canvas: HTMLCanvasElement; ox: number; oy: number; key: string }
+
+/** The whole map as a floating diorama slab: painted tiles on top, earth cut-away on the two front faces. */
+export function buildIsoGround(m: WorldMap, season: number, key: string): IsoGround {
+  const W = m.w * TILE; const H = m.h * TILE;
+  const ox = H + PAD; const oy = PAD;
+  const c = document.createElement('canvas');
+  c.width = W + H + PAD * 2;
+  c.height = Math.ceil((W + H) / 2) + SLAB + PAD * 2;
+  const ctx = c.getContext('2d');
+  if (!ctx) return { canvas: c, ox, oy, key };
+  const base = (t: Terrain) => (t === 'grass' ? (season === 0 ? AUTUMN : season === 1 ? WINTER : GROUND.grass) : GROUND[t]);
+  // front faces first (so the top diamonds overlap the seam)
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const onRight = x === m.w - 1; const onLeft = y === m.h - 1;
+    if (!onRight && !onLeft) continue;
+    const t = m.terrain[y * m.w + x];
+    const p = center(x, y); const cx = p.x + ox; const cy = p.y + oy;
+    const earth = t === 'water' ? '#244a60' : '#5b4128';
+    const g = ctx.createLinearGradient(0, cy, 0, cy + SLAB + 16);
+    if (onLeft) { // bottom-left edge: from left corner to bottom corner
+      g.addColorStop(0, shade(earth, 0.78)); g.addColorStop(1, shade(earth, 0.42));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx - 32, cy); ctx.lineTo(cx, cy + 16); ctx.lineTo(cx, cy + 16 + SLAB); ctx.lineTo(cx - 32, cy + SLAB); ctx.closePath(); ctx.fill();
+    }
+    if (onRight) { // bottom-right edge: from bottom corner to right corner
+      g.addColorStop(0, shade(earth, 0.95)); g.addColorStop(1, shade(earth, 0.52));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx, cy + 16); ctx.lineTo(cx + 32, cy); ctx.lineTo(cx + 32, cy + SLAB); ctx.lineTo(cx, cy + 16 + SLAB); ctx.closePath(); ctx.fill();
+    }
+    // strata bands for a hand-painted cut-away
+    ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1;
+    for (const d of [10, 20]) {
+      if (onLeft) { ctx.beginPath(); ctx.moveTo(cx - 32, cy + d); ctx.lineTo(cx, cy + 16 + d); ctx.stroke(); }
+      if (onRight) { ctx.beginPath(); ctx.moveTo(cx, cy + 16 + d); ctx.lineTo(cx + 32, cy + d); ctx.stroke(); }
+    }
+  }
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const t = m.terrain[y * m.w + x];
+    const p = center(x, y); const cx = p.x + ox; const cy = p.y + oy;
+    const h = hash(x, y);
+    ctx.fillStyle = shade(base(t), 0.94 + (h % 100) / 800);
+    diamond(ctx, cx, cy);
+    ctx.fill();
+    // painterly blotches and tufts, clipped to the tile
+    ctx.save(); diamond(ctx, cx, cy, 0); ctx.clip();
+    for (let i = 0; i < 3; i++) {
+      const hh = hash(x, y, i + 1);
+      const bx = cx + ((hh % 41) - 20); const by = cy + (((hh >> 6) % 17) - 8);
+      ctx.fillStyle = (hh >> 3) & 1 ? 'rgba(255,240,190,0.10)' : 'rgba(30,40,10,0.10)';
+      ctx.beginPath(); ctx.ellipse(bx, by, 9 + (hh % 7), 3 + ((hh >> 4) % 3), 0, 0, Math.PI * 2); ctx.fill();
+    }
+    if (t === 'grass' && season !== 1) {
+      ctx.strokeStyle = season === 0 ? 'rgba(120,70,20,0.35)' : 'rgba(35,70,25,0.4)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const hh = hash(x, y, 9 + i);
+        const tx = cx + ((hh % 44) - 22); const ty = cy + (((hh >> 5) % 16) - 8);
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 1, ty - 4); ctx.moveTo(tx + 2, ty); ctx.lineTo(tx + 3, ty - 3); ctx.stroke();
+      }
+    }
+    if (t === 'water') {
+      const up = tileAt(m, x, y - 1); const left = tileAt(m, x - 1, y);
+      if (!isWater(up) || !isWater(left)) { ctx.strokeStyle = 'rgba(235,245,240,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); if (!isWater(up)) { ctx.moveTo(cx - 32, cy); ctx.lineTo(cx, cy - 16); } if (!isWater(left)) { ctx.moveTo(cx, cy - 16); ctx.lineTo(cx + 32, cy); } ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  // dark rim under the top edge: lifts the diorama off the background
+  ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1.5;
+  const q = footprintCorners(0, 0, m.w, m.h);
+  ctx.beginPath(); ctx.moveTo(q[3].x + ox, q[3].y + oy); ctx.lineTo(q[2].x + ox, q[2].y + oy); ctx.lineTo(q[1].x + ox, q[1].y + oy); ctx.stroke();
+  return { canvas: c, ox, oy, key };
+}
+
+export const isoGroundKey = (m: WorldMap, s: CivState, version: number) => `${m.seed}:${m.w}x${m.h}:${seasonIndex(s)}:${version}`;
+
+/* ---------- sprites and hit regions ---------- */
+
+interface Region { hit: Hit; x0: number; y0: number; x1: number; y1: number; depth: number }
+let regions: Region[] = [];
+
+/** Draw a sprite with its bottom-centre at (bx, by), scaled so it is `h` px tall (or `w` px wide when `byWidth`). Returns its box. */
+function spr(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, bx: number, by: number, size: number, byWidth: boolean, flip = false, alpha = 1) {
+  if (!img) return null;
+  const k = byWidth ? size / img.width : size / img.height;
+  const w = img.width * k; const h = img.height * k;
+  ctx.save();
+  if (alpha < 1) ctx.globalAlpha = alpha;
+  if (flip) { ctx.translate(bx, 0); ctx.scale(-1, 1); ctx.translate(-bx, 0); }
+  ctx.drawImage(img, bx - w / 2, by - h, w, h);
+  ctx.restore();
+  return { x0: bx - w / 2, y0: by - h, x1: bx + w / 2, y1: by };
+}
+
+function addRegion(hit: Hit, box: { x0: number; y0: number; x1: number; y1: number } | null, depth: number, shrink = 0.14) {
+  if (!box) return;
+  const w = box.x1 - box.x0; const h = box.y1 - box.y0;
+  regions.push({ hit, x0: box.x0 + w * shrink, x1: box.x1 - w * shrink, y0: box.y0 + h * 0.06, y1: box.y1, depth });
+}
+
+/** Ground contact shadow: a soft ellipse, warm-dark rather than black. */
+function shadow(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, a = 0.28) {
+  ctx.fillStyle = `rgba(30,22,12,${a})`;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+}
+
+
+/** A column of soft round puffs rising from (x, y): size grows and alpha fades over the life of each puff. */
+function puffs(ctx: CanvasRenderingContext2D, x: number, y: number, now: number, n: number, rise: number, r0: number, a0: number, drift: number, color = '#cfcac0') {
+  ctx.save();
+  for (let i = 0; i < n; i++) {
+    const t = ((now / 2600 + i / n) % 1);
+    const px = x + Math.sin(now / 900 + i * 2.1) * 4 * drift + t * 10 * drift;
+    const py = y - t * rise;
+    const r = r0 * (0.5 + t * 0.9);
+    ctx.globalAlpha = a0 * Math.sin(Math.PI * Math.min(1, t * 1.15));
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(px, py, Math.max(1, r), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ---------- what each thing looks like ---------- */
+
+const STAGED: Record<string, string> = { shelter: 'bld_shelter', storage: 'bld_storage', workshop: 'bld_workshop', granary: 'bld_granary', market: 'bld_market', well: 'bld_well', assembly: 'bld_assembly', forge: 'bld_forge' };
+
+function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageElement | null {
+  const site = b.state === 'site';
+  const stage = site ? (b.progress < 0.5 ? 0 : 1) : 2;
+  const staged = STAGED[b.kind];
+  if (staged) {
+    if (b.kind === 'forge') return a.first(site ? 'bld_forge_0' : 'bld_forge_2', 'bld_forge_2');
+    return a.first(`${staged}_${stage}`, `${staged}_2`, `${staged}_1`, `${staged}_0`);
+  }
+  switch (b.kind) {
+    case 'house': return a.first(site ? 'bld_shelter_1' : 'bld_shelter_2', 'bld_workshop_2');
+    case 'pottery_kiln': return a.first(site ? 'bld_pottery_kiln_0' : 'bld_pottery_kiln_2');
+    case 'records_hall': return a.first(site ? 'bld_assembly_1' : 'bld_records_hall_2');
+    case 'drying_rack': case 'loom': return a.first('prop_rack');
+    case 'animal_pen': return a.first('prop_fence');
+    case 'road': return a.first('prop_cobble');
+    case 'farm': {
+      const ratio = (b.amount ?? 0) / Math.max(1, b.max ?? 1);
+      return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0 ? 'farm_grow' : 'farm_plowed', 'farm_plowed');
+    }
+    default: void s; return null;
+  }
+}
+
+const FLAT_KINDS = new Set(['road', 'farm']);
+
+/** A tinted rhombus block: the stand-in for any building whose sprite is missing. */
+function placeholderBox(ctx: CanvasRenderingContext2D, b: BuildingState, ph: number) {
+  const c = footprintCorners(b.x, b.y, b.w, b.h);
+  const hgt = 26 + ph * 6;
+  const col = b.kind === 'farm' ? '#6b5a30' : '#9a7a52';
+  ctx.fillStyle = shade(col, 0.7); ctx.beginPath(); ctx.moveTo(c[3].x, c[3].y); ctx.lineTo(c[2].x, c[2].y); ctx.lineTo(c[2].x, c[2].y - hgt); ctx.lineTo(c[3].x, c[3].y - hgt); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = shade(col, 0.9); ctx.beginPath(); ctx.moveTo(c[2].x, c[2].y); ctx.lineTo(c[1].x, c[1].y); ctx.lineTo(c[1].x, c[1].y - hgt); ctx.lineTo(c[2].x, c[2].y - hgt); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = b.kind === 'farm' ? '#4f7f3a' : '#b4663a'; ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y - hgt); ctx.lineTo(c[1].x, c[1].y - hgt); ctx.lineTo(c[2].x, c[2].y - hgt); ctx.lineTo(c[3].x, c[3].y - hgt); ctx.closePath(); ctx.fill();
+}
+
+function drawBuildingIso(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivState, b: BuildingState, now: number, animate: boolean, ph: number) {
+  const fw = b.w; const fh = b.h;
+  const cp = project((b.x + b.w / 2) * TILE, (b.y + b.h / 2) * TILE);
+  const depth = FLAT_KINDS.has(b.kind) ? b.x + b.y - 0.4 : depthOf(b.x + b.w - 0.5, b.y + b.h - 0.5);
+  const site = b.state === 'site';
+  const span = fw + fh;
+  const by = cp.y + span * 8 * 0.82;
+  let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
+  if (b.kind === 'campfire') {
+    const fr = animate ? 1 + (Math.floor(now / 130) % 3) : 2;
+    const img = a.first(`fire_${fr}`, 'fire_2');
+    shadow(ctx, cp.x, cp.y + 4, 34, 13, 0.3);
+    box = spr(ctx, img, cp.x, cp.y + 14, 86, true);
+    if (!img) { ctx.fillStyle = '#e8943a'; ctx.beginPath(); ctx.arc(cp.x, cp.y, 9, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 16, y0: cp.y - 16, x1: cp.x + 16, y1: cp.y + 16 }; }
+  } else {
+    const img = buildingSprite(a, b, s);
+    const flat = FLAT_KINDS.has(b.kind);
+    if (!flat) shadow(ctx, cp.x + 6, cp.y + span * 3.5, span * 17, span * 6.4, 0.24);
+    if (img) {
+      const target = b.kind === 'road' ? 66 : flat ? span * 30 : b.kind === 'records_hall' ? 150 : b.kind === 'pottery_kiln' || b.kind === 'well' ? 82 : Math.min(span * 36, 190);
+      box = spr(ctx, img, cp.x, flat ? cp.y + span * 8 * 0.7 : by, target, true, false, site ? 0.8 + 0.2 * b.progress : 1);
+      if (box && !flat && box.y1 - box.y0 > 210) { /* tall sprites are fine; nothing to do */ }
+    } else {
+      placeholderBox(ctx, b, ph);
+      const c = footprintCorners(b.x, b.y, b.w, b.h);
+      box = { x0: c[3].x, y0: c[0].y - 40, x1: c[1].x, y1: c[2].y };
+    }
+  }
+  if (site) { // progress strip above the build
+    const top = box ? box.y0 - 10 : cp.y - 40;
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(cp.x - 24, top, 48, 6);
+    ctx.fillStyle = '#C4642C'; ctx.fillRect(cp.x - 23, top + 1, Math.round(46 * b.progress), 4);
+  } else if (b.kind === 'workshop' && b.note && box) { ctx.fillStyle = '#e07a5f'; ctx.fillRect(box.x1 - 14, box.y0 + 4, 8, 8); }
+  if (b.kind !== 'campfire' || box) {
+    const cheap = b.kind === 'road' || b.kind === 'farm';
+    // hit area: the sprite's box plus the footprint rhombus, so clicking the ground part of a building also selects it
+    if (box) regions.push({ hit: { type: 'building', building: b as unknown as import('@/lib/civ/world').Building }, x0: box.x0 + (cheap ? 0 : (box.x1 - box.x0) * 0.12), x1: box.x1 - (cheap ? 0 : (box.x1 - box.x0) * 0.12), y0: cheap ? cp.y - span * 8 : box.y0 + (box.y1 - box.y0) * 0.12, y1: Math.max(box.y1, cp.y + span * 8), depth: depth + 0.1 });
+  }
+}
+
+const NODE_H = { bush: 52, rock: 56 };
+
+function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, now: number) {
+  const cp = center(n.x, n.y);
+  const depth = depthOf(n.x + 0.5, n.y + 0.5);
+  const by = cp.y + 8;
+  const ratio = n.max > 0 ? n.amount / n.max : 0;
+  const state = ratio > 0.5 ? 'full' : ratio > 0 ? 'part' : 'empty';
+  const hit = { type: 'node' as const, node: { id: n.id, kind: n.kind, x: n.x, y: n.y, amount: n.amount } };
+  const hv = hash(n.x, n.y);
+  let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
+  if (n.kind === 'game') {
+    if (n.amount <= 0) return;
+    shadow(ctx, cp.x, by - 2, 20, 7);
+    const sw = Math.sin(now / 220) * 1.5;
+    ctx.save(); ctx.translate(cp.x, by - 4);
+    const body = '#9a6a3c'; const dark = '#6d4524';
+    ctx.strokeStyle = dark; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (const [lx, o] of [[-10, 0], [-6, 1], [8, 1], [12, 0]] as const) { ctx.beginPath(); ctx.moveTo(lx, -14); ctx.lineTo(lx + (o ? sw : -sw), 0); ctx.stroke(); }
+    ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(1, -19, 17, 8.5, -0.05, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,180,0.28)'; ctx.beginPath(); ctx.ellipse(-1, -22, 12, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = body; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(14, -22); ctx.lineTo(20, -33); ctx.stroke();
+    ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(23, -35, 5.5, 3.6, -0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(21, -38); ctx.lineTo(19, -46); ctx.moveTo(24, -38); ctx.lineTo(27, -46); ctx.stroke();
+    ctx.restore();
+    box = { x0: cp.x - 18, y0: by - 52, x1: cp.x + 28, y1: by };
+  } else if (n.kind === 'tree') {
+    if (n.amount <= 0) { box = spr(ctx, a.get('res_stump'), cp.x, by, 46, true); }
+    else {
+      const key = hv % 2 ? `tree_con_${hv % 4}` : `tree_br_${hv % 4}`;
+      shadow(ctx, cp.x + 4, by - 1, 22, 8, 0.26);
+      box = spr(ctx, a.get(key), cp.x, by + 2, 104 + (hv % 5) * 4, false);
+      if (!box) { ctx.fillStyle = '#5a3b26'; ctx.fillRect(cp.x - 3, by - 24, 6, 24); ctx.fillStyle = '#3f7a35'; ctx.beginPath(); ctx.ellipse(cp.x, by - 42, 20, 26, 0, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 20, y0: by - 70, x1: cp.x + 20, y1: by }; }
+    }
+  } else {
+    const key = `res_${n.kind}_${state}`;
+    shadow(ctx, cp.x, by - 1, 22, 8, 0.24);
+    box = spr(ctx, a.get(key), cp.x, by + 2, n.kind === 'rock' ? 62 : 58, true);
+    if (!box) {
+      ctx.fillStyle = n.kind === 'bush' ? '#2f6b34' : '#8b8b86'; ctx.beginPath(); ctx.ellipse(cp.x, by - 10, 18, 11, 0, 0, Math.PI * 2); ctx.fill();
+      box = { x0: cp.x - 18, y0: by - 22, x1: cp.x + 18, y1: by };
+    }
+    void NODE_H;
+  }
+  addRegion(hit, box, depth + 0.05, 0.22);
+}
+
+const FACE: Record<Citizen['facing'], string> = { s: 's', n: 'n', e: 'e', w: 'w' };
+
+function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | null; flip: boolean; h: number; bob: number } {
+  const d = FACE[c.facing];
+  const kind = c.task.kind;
+  const tgt = c.task.targetId ? s.nodes.find(q => q.id === c.task.targetId) : undefined;
+  const side = c.facing === 'w' || c.facing === 'n';
+  if (c.age === 'elder' && kind !== 'rest') return { img: a.get('npc_elder'), flip: c.facing === 'w' || c.facing === 'n', h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
+  if (kind === 'rest') return { img: a.get('v_sleep'), flip: false, h: 40, bob: 0 };
+  if (kind === 'walk' && c.carrying) {
+    const img = c.carrying.res === 'wood' ? a.first(side ? 'v_carry_wood_b' : 'v_carry_wood') : c.carrying.res === 'stone' ? a.get('v_haul_stone') : a.first(`v_walk_${d}`);
+    return { img, flip: c.facing === 'w', h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
+  }
+  if (kind === 'walk') {
+    const step = Math.floor(c.dist * 2) % 2 === 0;
+    return { img: a.first(step ? `v_walk_${d}` : `v_idle_${d}`, `v_idle_${d}`), flip: false, h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0 };
+  }
+  if (kind === 'gather') {
+    const swing = animate ? Math.floor(now / 260) % 2 : 0;
+    if (tgt?.kind === 'tree') return { img: a.first(`v_chop_${d}`), flip: false, h: 58 + swing * 2, bob: swing };
+    if (tgt?.kind === 'bush' || tgt?.kind === 'game') return { img: a.first(`v_crouch_${d}`), flip: false, h: 52, bob: 0 };
+    if (tgt?.kind === 'rock') return { img: a.first(`v_chop_${d}`), flip: false, h: 58, bob: swing };
+    return { img: a.first('v_harvest', `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
+  }
+  if (kind === 'build' || kind === 'craft') { const sw = animate ? Math.floor(now / 240) % 2 : 0; return { img: a.first(kind === 'craft' ? 'v_cook' : `v_chop_${d}`, `v_idle_${d}`), flip: false, h: 58, bob: sw }; }
+  if (kind === 'eat') return { img: a.first('v_cook', `v_crouch_${d}`), flip: false, h: 50, bob: 0 };
+  return { img: a.get(`v_idle_${d}`), flip: false, h: 58, bob: 0 };
+}
+
+function drawCitizenIso(ctx: CanvasRenderingContext2D, a: IsoAssets, assets: AssetStore, c: Citizen, s: CivState, alpha: number, now: number, animate: boolean) {
+  const ix = c.px + (c.x - c.px) * alpha; const iy = c.py + (c.y - c.py) * alpha;
+  const p = project((ix + 0.5) * TILE, (iy + 0.5) * TILE);
+  const feet = p.y + 6;
+  const { img, flip, h, bob } = citizenSprite(a, c, s, now, animate);
+  shadow(ctx, p.x, feet, 14, 5, 0.3);
+  let box = spr(ctx, img, p.x, feet - bob, h, false, flip);
+  if (!img) {
+    ctx.fillStyle = '#4a704f'; ctx.fillRect(p.x - 6, feet - 28, 12, 22); ctx.fillStyle = '#da9a63'; ctx.fillRect(p.x - 4, feet - 38, 8, 10);
+    box = { x0: p.x - 8, y0: feet - 40, x1: p.x + 8, y1: feet };
+  }
+  if (box) { const r = { x0: box.x0 - 6, x1: box.x1 + 6, y0: box.y0 - 4, y1: box.y1 + 4 }; regions.push({ hit: { type: 'citizen', id: c.id }, ...r, depth: depthOf(ix + 0.5, iy + 0.5) + 0.9 }); }
+  const top = box ? box.y0 : feet - 50;
+  if (c.task.kind === 'rest') {
+    const zz = assets.get('fx_sleep_z');
+    if (zz) ctx.drawImage(zz, (animate ? Math.floor(now / 330) % 4 : 0) * 32, 0, 32, 32, p.x - 8, top - 30, 32, 32);
+    return;
+  }
+  const em = c.hunger >= 55 ? 'ui_emote_hungry' : c.energy <= 30 ? 'ui_emote_tired' : c.task.kind === 'craft' ? 'ui_emote_idea' : c.task.kind === 'idle' && c.idleReason ? 'ui_emote_alert' : null;
+  const eimg = em ? assets.get(em) : null;
+  if (eimg) ctx.drawImage(eimg, p.x + 4, top - 22, 22, 22);
+}
+
+/* ---------- overlays ---------- */
+
+function tileDiamond(ctx: CanvasRenderingContext2D, x: number, y: number, w = 1, h = 1) {
+  const c = footprintCorners(x, y, w, h);
+  ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y); ctx.lineTo(c[1].x, c[1].y); ctx.lineTo(c[2].x, c[2].y); ctx.lineTo(c[3].x, c[3].y); ctx.closePath();
+}
+
+function outlineIso(ctx: CanvasRenderingContext2D, h: Hit, s: CivState, color: string, lw: number, alpha: number) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw;
+  if (h.type === 'tile') { tileDiamond(ctx, h.x, h.y); ctx.stroke(); }
+  else if (h.type === 'node') { tileDiamond(ctx, h.node.x, h.node.y); ctx.stroke(); }
+  else if (h.type === 'building') { tileDiamond(ctx, h.building.x, h.building.y, h.building.w, h.building.h); ctx.stroke(); }
+  else {
+    const c = s.citizens.find(q => q.id === h.id); if (!c) return;
+    const p = project((c.px + (c.x - c.px) * alpha + 0.5) * TILE, (c.py + (c.y - c.py) * alpha + 0.5) * TILE);
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 18, 7, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+const same = (a: Hit | null, b: Hit | null) => !!a && !!b && a.type === b.type && (a.type === 'node' ? a.node.id === (b as typeof a).node.id : a.type === 'building' ? a.building.id === (b as typeof a).building.id : a.type === 'citizen' ? a.id === (b as typeof a).id : a.x === (b as typeof a).x && a.y === (b as typeof a).y);
+
+/* ---------- picking ---------- */
+
+/** What is under a screen point: the nearest recorded sprite box first, then the ground tile (with its building or node). */
+export function isoPick(cam: { cx: number; cy: number; zoom: number }, view: { w: number; h: number }, sx: number, sy: number, m: MapLike, citizens: readonly { id: string; x: number; y: number }[]): Hit | null {
+  const p0 = project(cam.cx, cam.cy);
+  const px = p0.x + (sx - view.w / 2) / cam.zoom; const py = p0.y + (sy - view.h / 2) / cam.zoom;
+  let best: Region | null = null;
+  for (const r of regions) if (px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1 && (!best || r.depth > best.depth)) best = r;
+  if (best) return best.hit;
+  const w = unproject(px, py);
+  const tx = Math.floor(w.x / TILE); const ty = Math.floor(w.y / TILE);
+  if (tx < 0 || ty < 0 || tx >= m.w || ty >= m.h) return null;
+  for (const b of m.buildings) if (tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h) return { type: 'building', building: b };
+  const nd = m.nodes.find(q => q.x === tx && q.y === ty);
+  if (nd) return { type: 'node', node: nd };
+  void citizens;
+  return hitTest({ ...m, nodes: [], buildings: [] }, w.x, w.y, []);
+}
+
+/* ---------- frame ---------- */
+
+export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivState, assets: AssetStore, a: IsoAssets, ground: IsoGround | null, f: FrameState) {
+  const { cam, view, dpr } = f;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, view.w, view.h);
+  const g = ctx.createRadialGradient(view.w / 2, view.h / 2, 0, view.w / 2, view.h / 2, Math.max(view.w, view.h) * 0.7);
+  g.addColorStop(0, '#191B1D'); g.addColorStop(1, BG);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, view.w, view.h);
+  regions = [];
+  const p0 = project(cam.cx, cam.cy);
+  ctx.save();
+  ctx.translate(Math.round(view.w / 2 - p0.x * cam.zoom), Math.round(view.h / 2 - p0.y * cam.zoom));
+  ctx.scale(cam.zoom, cam.zoom);
+  if (ground) ctx.drawImage(ground.canvas, -ground.ox, -ground.oy);
+
+  // which tiles can be on screen: the view corners, unprojected, give a tile box with a margin for tall sprites
+  const cs = [[0, 0], [view.w, 0], [0, view.h], [view.w, view.h]].map(([sx, sy]) => unproject(p0.x + (sx - view.w / 2) / cam.zoom, p0.y + (sy - view.h / 2) / cam.zoom));
+  const x0 = Math.floor(Math.min(...cs.map(q => q.x)) / TILE) - 4; const x1 = Math.ceil(Math.max(...cs.map(q => q.x)) / TILE) + 4;
+  const y0 = Math.floor(Math.min(...cs.map(q => q.y)) / TILE) - 4; const y1 = Math.ceil(Math.max(...cs.map(q => q.y)) / TILE) + 4;
+  const inView = (x: number, y: number, w = 1, h = 1) => x + w >= x0 && x <= x1 && y + h >= y0 && y <= y1;
+  const mid = f.quality !== 'low';
+
+  // shimmer on open water
+  if (mid && f.animate) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.2;
+    for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) {
+      if (map.terrain[y * map.w + x] !== 'water') continue;
+      const o = (Math.floor(f.now / 500 + x * 3 + y * 5) % 4) * 6; const p = center(x, y);
+      ctx.beginPath(); ctx.moveTo(p.x - 14 + o, p.y - 3 + (x % 2) * 5); ctx.lineTo(p.x - 4 + o, p.y - 3 + (x % 2) * 5); ctx.stroke();
+    }
+  }
+
+  if (f.overlays) {
+    ctx.strokeStyle = 'rgba(120,200,255,0.6)'; ctx.lineWidth = 1.2;
+    for (const c of s.citizens) {
+      if (c.path.length === 0) continue;
+      const q = center(c.x, c.y); ctx.beginPath(); ctx.moveTo(q.x, q.y);
+      for (const [px2, py2] of c.path) { const r = center(px2, py2); ctx.lineTo(r.x, r.y); }
+      ctx.stroke();
+    }
+    const fire = s.buildings[0];
+    ctx.save(); const o = project((fire.x + 0.5) * TILE, (fire.y + 0.5) * TILE);
+    ctx.transform(1, 0.5, -1, 0.5, o.x, o.y); // a world circle is an ellipse on the diorama
+    ctx.strokeStyle = 'rgba(255,209,102,0.5)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 12 * TILE, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+
+  // stumps are small ground details: part of the scene, drawn first
+  type Drawable = { d: number; draw: () => void };
+  const list: Drawable[] = [];
+  const phIdx = Math.min(4, s.capabilities.length > 8 ? 3 : s.capabilities.length > 4 ? 2 : 1);
+  void hasCapability; void capacity; void activeSeason;
+  for (const n of s.nodes) if (inView(n.x, n.y) && s.revealed[n.y * map.w + n.x] === '1') list.push({ d: depthOf(n.x + 0.5, n.y + 0.5), draw: () => drawNodeIso(ctx, a, n, f.now) });
+  for (const st of s.stumps ?? []) {
+    const x = st % map.w; const y = Math.floor(st / map.w);
+    if (inView(x, y) && s.revealed[st] === '1' && !s.nodes.some(q => q.x === x && q.y === y)) list.push({ d: depthOf(x + 0.5, y + 0.5) - 0.2, draw: () => { const p = center(x, y); spr(ctx, a.get('res_stump'), p.x, p.y + 8, 40, true); } });
+  }
+  for (const b of s.buildings) if (inView(b.x, b.y, b.w, b.h)) list.push({ d: FLAT_KINDS.has(b.kind) ? b.x + b.y - 0.4 : depthOf(b.x + b.w - 0.5, b.y + b.h - 0.5), draw: () => drawBuildingIso(ctx, a, s, b, f.now, f.animate, phIdx) });
+  for (const c of s.citizens) { const ix = c.px + (c.x - c.px) * f.alpha; const iy = c.py + (c.y - c.py) * f.alpha; list.push({ d: depthOf(ix + 0.5, iy + 0.5) + 0.5, draw: () => drawCitizenIso(ctx, a, assets, c, s, f.alpha, f.now, f.animate) }); }
+  if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan')) {
+    const fire = s.buildings[0];
+    list.push({ d: depthOf(fire.x + 2.5, fire.y + 2.5), draw: () => { const p = center(fire.x + 2, fire.y + 2); shadow(ctx, p.x, p.y + 6, 22, 8); spr(ctx, a.get('npc_trader'), p.x, p.y + 8, 76, false); } });
+  }
+  // soft painted smoke and dust: translucent puffs that rise and fade (no pixel-art sheets, so nothing clashes with the 3D look)
+  if (mid && f.animate) {
+    const fire = s.buildings[0];
+    { const p = center(fire.x, fire.y); list.push({ d: depthOf(fire.x + 1, fire.y + 1), draw: () => puffs(ctx, p.x + 4, p.y - 18, f.now, 5, 70, 9, 0.22, 1) }); }
+    for (const b of s.buildings) {
+      if (!inView(b.x, b.y, b.w, b.h)) continue;
+      const p = project((b.x + b.w / 2) * TILE, (b.y + b.h / 2) * TILE);
+      if (b.state === 'site' && b.workers > 0) list.push({ d: depthOf(b.x + b.w, b.y + b.h), draw: () => puffs(ctx, p.x, p.y + 6, f.now + b.x * 90, 4, 26, 7, 0.28, 0.45, '#d9c7a0') });
+      else if (b.state === 'done' && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln')) list.push({ d: depthOf(b.x + b.w, b.y + b.h) + 0.3, draw: () => puffs(ctx, p.x + 12, p.y - 52, f.now + b.x * 130, 4, 44, 6, 0.16, 0.8) });
+    }
+  }
+  list.sort((p, q) => p.d - q.d);
+  for (const d of list) d.draw();
+
+  // discovery ring at the fire
+  const lastFind = [...s.events].reverse().find(e => e.kind === 'discovery');
+  if (lastFind && s.tick - lastFind.tick < 80 && f.animate) {
+    const fire = s.buildings[0]; const k = (s.tick - lastFind.tick) / 80; const o = project((fire.x + 0.5) * TILE, (fire.y + 0.5) * TILE);
+    ctx.strokeStyle = `rgba(196,100,44,${(0.8 * (1 - k)).toFixed(2)})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(o.x, o.y, (10 + k * 60) * 1.4, (10 + k * 60) * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  // flood tint / warning
+  if (s.hazard && (s.hazard.phase === 'active' || s.hazard.phase === 'warned')) {
+    for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) {
+      const t = tileAt(map, x, y); if (t === 'water' || t === null) continue;
+      let near = false; for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) if (tileAt(map, x + dx, y + dy) === 'water') { near = true; break; }
+      if (!near) continue;
+      if (s.hazard.phase === 'active') { ctx.fillStyle = 'rgba(40,110,170,0.38)'; tileDiamond(ctx, x, y); ctx.fill(); } else { ctx.strokeStyle = 'rgba(255,193,7,0.55)'; ctx.lineWidth = 1; tileDiamond(ctx, x, y); ctx.stroke(); }
+    }
+  }
+  for (const n of s.notes) { if (!inView(n.x, n.y)) continue; const p = center(n.x, n.y); ctx.fillStyle = '#E9E5DD'; ctx.fillRect(p.x - 1, p.y - 30, 2, 32); ctx.fillStyle = '#C4642C'; ctx.beginPath(); ctx.moveTo(p.x + 1, p.y - 30); ctx.lineTo(p.x + 16, p.y - 25); ctx.lineTo(p.x + 1, p.y - 20); ctx.fill(); }
+  // fog of war: unseen ground is dark and soft-edged
+  ctx.fillStyle = 'rgba(8,10,8,0.88)';
+  ctx.beginPath(); // one path: neighbouring diamonds never double the alpha, so no grid shows through
+  for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) if (s.revealed[y * map.w + x] !== '1') { const p = center(x, y); ctx.moveTo(p.x, p.y - 17); ctx.lineTo(p.x + 33, p.y); ctx.lineTo(p.x, p.y + 17); ctx.lineTo(p.x - 33, p.y); ctx.closePath(); }
+  ctx.fill('nonzero');
+
+  if (f.ghost) {
+    const def = BUILDINGS[f.ghost.kind];
+    ctx.fillStyle = f.ghost.valid ? (f.ghost.far ? 'rgba(255,193,7,0.38)' : 'rgba(76,175,80,0.38)') : 'rgba(229,57,53,0.42)';
+    tileDiamond(ctx, f.ghost.x, f.ghost.y, def.footprint.w, def.footprint.h); ctx.fill();
+    ctx.strokeStyle = f.ghost.valid ? (f.ghost.far ? '#ffc107' : '#66bb6a') : '#ef5350'; ctx.lineWidth = 2; ctx.stroke();
+    if (f.ghost.valid) { // a faint preview of the finished building
+      const fake = { id: 'ghost', kind: f.ghost.kind, x: f.ghost.x, y: f.ghost.y, w: def.footprint.w, h: def.footprint.h, state: 'done', progress: 1, paid: {}, workers: 0 } as BuildingState;
+      const img = buildingSprite(a, fake, s);
+      if (img) { const cp = project((fake.x + fake.w / 2) * TILE, (fake.y + fake.h / 2) * TILE); const span = fake.w + fake.h; spr(ctx, img, cp.x, cp.y + span * 8 * 0.82, Math.min(span * 36, 190), true, false, 0.5); }
+    }
+  }
+  if (f.hover && !same(f.hover, f.selected)) outlineIso(ctx, f.hover, s, 'rgba(233,229,221,0.7)', 1.5, f.alpha);
+  if (f.selected) outlineIso(ctx, f.selected, s, '#C4642C', 2.5, f.alpha);
+  ctx.restore();
+
+  // night, weather and dawn: screen-space, shared with the legacy view
+  const t = (s.tick % DAY_TICKS) / DAY_TICKS;
+  const start = 1 - NIGHT_FRACTION;
+  const night = t >= start ? Math.min(1, (t - start) / 0.06, (1 - t) / 0.04) : 0;
+  weatherOverlay(ctx, assets, s, view, f.now, f.quality, f.animate);
+  if (night > 0) { ctx.fillStyle = `rgba(14,22,56,${(0.36 * night).toFixed(3)})`; ctx.fillRect(0, 0, view.w, view.h); }
+  if (t < 0.06) { ctx.fillStyle = `rgba(255,190,120,${((1 - t / 0.06) * 0.12).toFixed(3)})`; ctx.fillRect(0, 0, view.w, view.h); }
+  // soft vignette keeps the eye on the diorama
+  const vg = ctx.createRadialGradient(view.w / 2, view.h / 2, Math.min(view.w, view.h) * 0.45, view.w / 2, view.h / 2, Math.max(view.w, view.h) * 0.8);
+  vg.addColorStop(0, 'rgba(12,13,14,0)'); vg.addColorStop(1, 'rgba(12,13,14,0.45)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, view.w, view.h);
+}

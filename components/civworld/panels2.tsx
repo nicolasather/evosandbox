@@ -74,6 +74,12 @@ export function SettingsSection({ ui, setUi }: { ui: UiPrefs; setUi: (p: UiPrefs
   return (
     <div className="cw-drawer-body">
       <h3>Display and sound</h3>
+      <label className="cw-field">Map style
+        <select value={ui.style} onChange={e => setUi({ ...ui, style: e.target.value as UiPrefs['style'] })}>
+          <option value="diorama">Diorama: warm painterly isometric 3D view</option>
+          <option value="classic">Classic: flat pixel-art top-down view</option>
+        </select>
+      </label>
       <label className="cw-field">Visual quality
         <select value={ui.quality} onChange={e => setUi({ ...ui, quality: e.target.value as UiPrefs['quality'] })}>
           <option value="low">Low: no ambient loops, 20 fps</option>

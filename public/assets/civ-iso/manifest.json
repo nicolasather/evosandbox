@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "source": "Evolution Sandbox Visual Assets Bundle v3",
+ "sprites": {
+  "tree_con_0": {
+   "w": 106,
+   "h": 204
+  },
+  "tree_con_1": {
+   "w": 112,
+   "h": 198
+  },
+  "tree_con_2": {
+   "w": 88,
+   "h": 164
+  },
+  "tree_con_3": {
+   "w": 87,
+   "h": 155
+  },
+  "tree_br_0": {
+   "w": 120,
+   "h": 163
+  },
+  "tree_br_1": {
+   "w": 129,
+   "h": 158
+  },
+  "tree_br_2": {
+   "w": 127,
+   "h": 198
+  },
+  "tree_br_3": {
+   "w": 120,
+   "h": 191
+  },
+  "rock_0": {
+   "w": 66,
+   "h": 51
+  },
+  "rock_1": {
+   "w": 90,
+   "h": 76
+  },
+  "rock_2": {
+   "w": 152,
+   "h": 127
+  },
+  "bush_0": {
+   "w": 53,
+   "h": 46
+  },
+  "bush_1": {
+   "w": 55,
+   "h": 41
+  },
+  "bush_2": {
+   "w": 113,
+   "h": 93
+  },
+  "bush_3": {
+   "w": 153,
+   "h": 110
+  },
+  "res_bush_full": {
+   "w": 180,
+   "h": 134
+  },
+  "res_bush_part": {
+   "w": 151,
+   "h": 101
+  },
+  "res_bush_empty": {
+   "w": 106,
+   "h": 75
+  },
+  "res_rock_full": {
+   "w": 169,
+   "h": 126
+  },
+  "res_rock_part": {
+   "w": 164,
+   "h": 110
+  },
+  "res_rock_empty": {
+   "w": 91,
+   "h": 59
+  },
+  "res_stump": {
+   "w": 170,
+   "h": 92
+  },
+  "res_wood_full": {
+   "w": 180,
+   "h": 146
+  },
+  "res_wood_part": {
+   "w": 191,
+   "h": 127
+  },
+  "bld_shelter_0": {
+   "w": 205,
+   "h": 117
+  },
+  "bld_shelter_1": {
+   "w": 194,
+   "h": 184
+  },
+  "bld_shelter_2": {
+   "w": 224,
+   "h": 185
+  },
+  "bld_storage_0": {
+   "w": 246,
+   "h": 137
+  },
+  "bld_storage_1": {
+   "w": 184,
+   "h": 169
+  },
+  "bld_workshop_2": {
+   "w": 197,
+   "h": 163
+  },
+  "bld_storage_2": {
+   "w": 238,
+   "h": 191
+  },
+  "bld_workshop_0": {
+   "w": 217,
+   "h": 111
+  },
+  "bld_workshop_1": {
+   "w": 214,
+   "h": 184
+  },
+  "farm_plowed": {
+   "w": 196,
+   "h": 113
+  },
+  "farm_bare": {
+   "w": 133,
+   "h": 112
+  },
+  "farm_furrow": {
+   "w": 135,
+   "h": 124
+  },
+  "farm_grow": {
+   "w": 134,
+   "h": 128
+  },
+  "farm_ripe": {
+   "w": 134,
+   "h": 138
+  },
+  "bld_granary_0": {
+   "w": 148,
+   "h": 100
+  },
+  "bld_granary_1": {
+   "w": 111,
+   "h": 152
+  },
+  "bld_granary_2": {
+   "w": 137,
+   "h": 172
+  },
+  "bld_forge_0": {
+   "w": 124,
+   "h": 108
+  },
+  "bld_forge_1": {
+   "w": 323,
+   "h": 150
+  },
+  "bld_forge_2": {
+   "w": 153,
+   "h": 165
+  },
+  "bld_market_0": {
+   "w": 124,
+   "h": 113
+  },
+  "bld_market_1": {
+   "w": 126,
+   "h": 118
+  },
+  "bld_market_2": {
+   "w": 125,
+   "h": 127
+  },
+  "bld_well_0": {
+   "w": 135,
+   "h": 84
+  },
+  "bld_well_1": {
+   "w": 67,
+   "h": 106
+  },
+  "bld_well_2": {
+   "w": 97,
+   "h": 127
+  },
+  "bld_pottery_kiln_0": {
+   "w": 218,
+   "h": 107
+  },
+  "bld_pottery_kiln_1": {
+   "w": 218,
+   "h": 107
+  },
+  "bld_pottery_kiln_2": {
+   "w": 118,
+   "h": 112
+  },
+  "bld_assembly_0": {
+   "w": 265,
+   "h": 134
+  },
+  "bld_assembly_1": {
+   "w": 252,
+   "h": 181
+  },
+  "bld_assembly_2": {
+   "w": 175,
+   "h": 197
+  },
+  "bld_records_hall_2": {
+   "w": 330,
+   "h": 327
+  },
+  "gatehouse": {
+   "w": 320,
+   "h": 375
+  },
+  "watermill": {
+   "w": 368,
+   "h": 334
+  },
+  "orchard": {
+   "w": 325,
+   "h": 292
+  },
+  "prop_fence": {
+   "w": 382,
+   "h": 229
+  },
+  "prop_woodpile": {
+   "w": 177,
+   "h": 159
+  },
+  "prop_stonepile": {
+   "w": 153,
+   "h": 111
+  },
+  "prop_bridge": {
+   "w": 208,
+   "h": 157
+  },
+  "prop_cobble": {
+   "w": 302,
+   "h": 186
+  },
+  "prop_channel": {
+   "w": 193,
+   "h": 144
+  },
+  "prop_rack": {
+   "w": 150,
+   "h": 159
+  },
+  "fire_0": {
+   "w": 173,
+   "h": 104
+  },
+  "fire_1": {
+   "w": 174,
+   "h": 118
+  },
+  "fire_2": {
+   "w": 173,
+   "h": 165
+  },
+  "fire_3": {
+   "w": 166,
+   "h": 161
+  },
+  "v_idle_s": {
+   "w": 88,
+   "h": 154
+  },
+  "v_idle_n": {
+   "w": 91,
+   "h": 154
+  },
+  "v_idle_w": {
+   "w": 51,
+   "h": 153
+  },
+  "v_idle_e": {
+   "w": 51,
+   "h": 154
+  },
+  "v_walk_s": {
+   "w": 96,
+   "h": 190
+  },
+  "v_walk_n": {
+   "w": 117,
+   "h": 189
+  },
+  "v_walk_w": {
+   "w": 107,
+   "h": 191
+  },
+  "v_walk_e": {
+   "w": 90,
+   "h": 181
+  },
+  "v_crouch_s": {
+   "w": 96,
+   "h": 154
+  },
+  "v_crouch_n": {
+   "w": 94,
+   "h": 146
+  },
+  "v_crouch_w": {
+   "w": 86,
+   "h": 123
+  },
+  "v_crouch_e": {
+   "w": 73,
+   "h": 164
+  },
+  "v_chop_s": {
+   "w": 85,
+   "h": 167
+  },
+  "v_chop_n": {
+   "w": 92,
+   "h": 160
+  },
+  "v_chop_w": {
+   "w": 122,
+   "h": 128
+  },
+  "v_chop_e": {
+   "w": 105,
+   "h": 154
+  },
+  "v_carry_wood": {
+   "w": 89,
+   "h": 141
+  },
+  "v_carry_wood_b": {
+   "w": 96,
+   "h": 131
+  },
+  "v_haul_stone": {
+   "w": 138,
+   "h": 171
+  },
+  "v_sow": {
+   "w": 123,
+   "h": 192
+  },
+  "v_harvest": {
+   "w": 123,
+   "h": 153
+  },
+  "v_cook": {
+   "w": 116,
+   "h": 115
+  },
+  "v_sleep": {
+   "w": 183,
+   "h": 94
+  },
+  "npc_elder": {
+   "w": 128,
+   "h": 195
+  },
+  "npc_trader": {
+   "w": 266,
+   "h": 265
+  },
+  "npc_child": {
+   "w": 70,
+   "h": 133
+  },
+  "npc_toolmaker": {
+   "w": 108,
+   "h": 213
+  },
+  "npc_hunter": {
+   "w": 133,
+   "h": 213
+  },
+  "bust_elder": {
+   "w": 121,
+   "h": 142
+  },
+  "bust_toolmaker": {
+   "w": 130,
+   "h": 156
+  },
+  "bust_child": {
+   "w": 70,
+   "h": 97
+  },
+  "bust_trader": {
+   "w": 125,
+   "h": 150
+  },
+  "bust_hunter": {
+   "w": 124,
+   "h": 143
+  }
+ }
+}

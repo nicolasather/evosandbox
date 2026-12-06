@@ -1,0 +1,974 @@
+{
+ "version": 1,
+ "source": "Evolution Sandbox Visual Assets Bundle v3 / visual-families.csv",
+ "families": [
+  {
+   "id": "01",
+   "name": "Raw stone, minerals & earth",
+   "coverage": "Raw geological specimens, ores, clays, pigments, soil and mineral feedstocks.",
+   "routing": "Stone, flint, chert, obsidian, quartz, clay, ore, ochre, mineral, prepared earth.",
+   "palette": [
+    {
+     "name": "Slate",
+     "hex": "#777B78"
+    },
+    {
+     "name": "limestone",
+     "hex": "#B6AA91"
+    },
+    {
+     "name": "ochre",
+     "hex": "#C4642C"
+    },
+    {
+     "name": "dark mineral",
+     "hex": "#45494A"
+    }
+   ],
+   "shape": "Single irregular specimen or small raw-material cluster; asymmetrical natural fracture planes; visible grain, strata and mineral inclusions; no manufactured geometry.",
+   "sheet": "/assets/visual-reference/families/family-01-raw-stone.png"
+  },
+  {
+   "id": "02",
+   "name": "Flaked stone & lithic tools",
+   "coverage": "Cores, flakes, handaxes, blades, scrapers, points and knapping stages.",
+   "routing": "stone_tool, stone_flake, sharp_stone, handaxe, scraper, lithic, knapping, flint tool.",
+   "palette": [
+    {
+     "name": "Flint",
+     "hex": "#9B9A8D"
+    },
+    {
+     "name": "obsidian",
+     "hex": "#33383B"
+    },
+    {
+     "name": "edge highlight",
+     "hex": "#D8D2C4"
+    },
+    {
+     "name": "ochre",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "One knapped object with readable cutting edge, conchoidal scars and chipped facets; show edge geometry, not a generic rock.",
+   "sheet": "/assets/visual-reference/families/family-02-flaked-stone.png"
+  },
+  {
+   "id": "03",
+   "name": "Bone, antler, shell & ivory",
+   "coverage": "Worked and unworked animal hard materials, teeth, horns, shell and bone tools.",
+   "routing": "bone, antler, ivory, shell, tooth, horn, marrow, awl, needle, fishhook.",
+   "palette": [
+    {
+     "name": "Bone",
+     "hex": "#D7C9AD"
+    },
+    {
+     "name": "aged shadow",
+     "hex": "#887B66"
+    },
+    {
+     "name": "dark cavity",
+     "hex": "#49423A"
+    }
+   ],
+   "shape": "Organic tapered form with pores, growth rings or joint ends; preserve anatomical plausibility; never turn bone into smooth plastic.",
+   "sheet": "/assets/visual-reference/families/family-03-bone-antler.png"
+  },
+  {
+   "id": "04",
+   "name": "Timber, branches & woodwork",
+   "coverage": "Raw wood, poles, handles, planks, beams, shafts and worked timber.",
+   "routing": "wood, timber, branch, log, plank, beam, handle, shaft, peg, joinery.",
+   "palette": [
+    {
+     "name": "Wood",
+     "hex": "#8B6544"
+    },
+    {
+     "name": "end grain",
+     "hex": "#C49A70"
+    },
+    {
+     "name": "shadow",
+     "hex": "#3F3027"
+    }
+   ],
+   "shape": "Show longitudinal grain, knots, end grain and tool marks; wood must read as wood at thumbnail size.",
+   "sheet": "/assets/visual-reference/families/family-04-timber-woodwork.png"
+  },
+  {
+   "id": "05",
+   "name": "Fibre, cordage & rope",
+   "coverage": "Plant bast, sinew, twisted strands, cord, rope, lashings and nets.",
+   "routing": "fiber, fibre, cordage_and_rope, cord, rope, twine, lashing, net, sinew.",
+   "palette": [
+    {
+     "name": "Hemp",
+     "hex": "#B59A6C"
+    },
+    {
+     "name": "dark fibre",
+     "hex": "#6F5A3E"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Twisted strands with visible ply direction and tension; show loops, knots or braided cross-section; avoid smooth cables.",
+   "sheet": "/assets/visual-reference/families/family-05-fibre-cordage.png"
+  },
+  {
+   "id": "06",
+   "name": "Textiles, weaving & sewing",
+   "coverage": "Linen, wool, woven panels, garments, thread, needles and textile production.",
+   "routing": "linen_textile, wool_manufacture, textile, weave, loom, cloth, linen, wool, sewing, stitch.",
+   "palette": [
+    {
+     "name": "Linen",
+     "hex": "#C9BFA7"
+    },
+    {
+     "name": "wool",
+     "hex": "#8D887B"
+    },
+    {
+     "name": "thread",
+     "hex": "#A78A60"
+    }
+   ],
+   "shape": "Clearly visible weave structure, warp/weft, seams or fibre fuzz; folds should be restrained and physically plausible.",
+   "sheet": "/assets/visual-reference/families/family-06-textiles-weaving.png"
+  },
+  {
+   "id": "07",
+   "name": "Hide, leather & fur",
+   "coverage": "Raw hides, scraped/softened leather, fur, skins, parchment and leather goods.",
+   "routing": "leather_crafting, hide, leather, fur, skin, pelt, parchment, tanning.",
+   "palette": [
+    {
+     "name": "Hide",
+     "hex": "#9A7655"
+    },
+    {
+     "name": "leather",
+     "hex": "#684A36"
+    },
+    {
+     "name": "fur",
+     "hex": "#8A8170"
+    }
+   ],
+   "shape": "Show irregular hide edge, grain, pores, fur direction or stitching; never render as a flat brown rectangle.",
+   "sheet": "/assets/visual-reference/families/family-07-hide-leather.png"
+  },
+  {
+   "id": "08",
+   "name": "Plants, seeds & cultivation",
+   "coverage": "Seeds, crops, fields, plant fibres, cultivated plants and agricultural stages.",
+   "routing": "cereal_cultivation, seed, grain, crop, plant, field, harvest, orchard, cultivation.",
+   "palette": [
+    {
+     "name": "Leaf",
+     "hex": "#697B53"
+    },
+    {
+     "name": "seed",
+     "hex": "#C5A66D"
+    },
+    {
+     "name": "soil",
+     "hex": "#70543D"
+    }
+   ],
+   "shape": "Botanical silhouette with seed heads, roots or leaf veins; avoid generic green blobs; keep species-specific form where identifiable.",
+   "sheet": "/assets/visual-reference/families/family-08-plants-seeds.png"
+  },
+  {
+   "id": "09",
+   "name": "Food, cooking & preservation",
+   "coverage": "Foodstuffs, cooking equipment, dried foods, fermentation, milling and storage for consumption.",
+   "routing": "food_drying, fermented_foods, cooking_equipment, grain, bread, fruit, meat, hearth cooking, food storage.",
+   "palette": [
+    {
+     "name": "Food warm",
+     "hex": "#C58B4B"
+    },
+    {
+     "name": "toasted",
+     "hex": "#8C5635"
+    },
+    {
+     "name": "ceramic",
+     "hex": "#A96B4A"
+    }
+   ],
+   "shape": "Edible material must be identifiable by shape and surface; show cut surfaces, crust, moisture or drying texture as appropriate.",
+   "sheet": "/assets/visual-reference/families/family-09-food-cooking.png"
+  },
+  {
+   "id": "10",
+   "name": "Ceramics, pottery & vessels",
+   "coverage": "Clay preparation, pots, bowls, jars, kilns, fired ceramics and glass-like ceramic wares.",
+   "routing": "clay_vessels, pottery_kilns, ceramic, pottery, vessel, pot, bowl, jar, kiln, amphora.",
+   "palette": [
+    {
+     "name": "Terracotta",
+     "hex": "#A95F43"
+    },
+    {
+     "name": "clay",
+     "hex": "#B77A59"
+    },
+    {
+     "name": "fired edge",
+     "hex": "#D1A17C"
+    }
+   ],
+   "shape": "One vessel or kiln object with rim, wall thickness, foot/base and firing variation; no modern glossy glaze unless historically appropriate.",
+   "sheet": "/assets/visual-reference/families/family-10-ceramics-pottery.png"
+  },
+  {
+   "id": "11",
+   "name": "Brick, adobe & earth construction",
+   "coverage": "Sun-dried brick, fired brick, rammed earth, mud walls and earth architecture materials.",
+   "routing": "architectural_ceramics, earth_construction, brick, adobe, rammed earth, mudbrick, cob.",
+   "palette": [
+    {
+     "name": "Earth",
+     "hex": "#987452"
+    },
+    {
+     "name": "brick",
+     "hex": "#A96349"
+    },
+    {
+     "name": "mortar",
+     "hex": "#C0A27C"
+    }
+   ],
+   "shape": "Show modular brick courses, compressed earth layers or wall section; distinguish raw earth from fired masonry.",
+   "sheet": "/assets/visual-reference/families/family-11-brick-adobe.png"
+  },
+  {
+   "id": "12",
+   "name": "Stone architecture & masonry",
+   "coverage": "Dressed stone, ashlar, megaliths, foundations, stone chambers and monumental masonry.",
+   "routing": "stone_construction, stone_architecture_ancient, ashlar, megalith, masonry, stone wall, lintel.",
+   "palette": [
+    {
+     "name": "Stone",
+     "hex": "#8D8C83"
+    },
+    {
+     "name": "pale edge",
+     "hex": "#C7C3B8"
+    },
+    {
+     "name": "joint shadow",
+     "hex": "#454642"
+    }
+   ],
+   "shape": "Show believable block joints, dressing marks, mass and load-bearing structure; no fantasy castle styling.",
+   "sheet": "/assets/visual-reference/families/family-12-stone-architecture.png"
+  },
+  {
+   "id": "13",
+   "name": "Timber architecture & joinery",
+   "coverage": "Huts, timber frames, roof structures, granaries, wooden joints and structural carpentry.",
+   "routing": "timber_joinery, urban_housing, timber frame, wattle, daub, roof, granary, wooden structure.",
+   "palette": [
+    {
+     "name": "Timber",
+     "hex": "#79583D"
+    },
+    {
+     "name": "straw",
+     "hex": "#B39A66"
+    },
+    {
+     "name": "shadow",
+     "hex": "#3D3027"
+    }
+   ],
+   "shape": "Readable joinery, pegs, mortise/tenon, lashings and roof structure; maintain historical construction logic.",
+   "sheet": "/assets/visual-reference/families/family-13-timber-architecture.png"
+  },
+  {
+   "id": "14",
+   "name": "Settlement & civic infrastructure",
+   "coverage": "Houses, street grids, gates, markets, civic buildings, districts and settlement layouts.",
+   "routing": "urban_housing, city_infrastructure, settlement, city, market, street grid, gate, civic, village.",
+   "palette": [
+    {
+     "name": "Earth",
+     "hex": "#765B43"
+    },
+    {
+     "name": "timber",
+     "hex": "#806044"
+    },
+    {
+     "name": "stone",
+     "hex": "#85847A"
+    },
+    {
+     "name": "window light",
+     "hex": "#D49A55"
+    }
+   ],
+   "shape": "Small architectural diorama or isolated building block; show human scale and coherent site plan; avoid modern skyline unless item is modern.",
+   "sheet": "/assets/visual-reference/families/family-14-settlement-civic.png"
+  },
+  {
+   "id": "15",
+   "name": "Waterworks, irrigation & sanitation",
+   "coverage": "Wells, channels, canals, reservoirs, drains, toilets, water networks and lifting systems.",
+   "routing": "irrigation_works, irrigation_civilizations, public_water_systems, sanitation_urban, water_collection, canal, drain, well, cistern.",
+   "palette": [
+    {
+     "name": "Water",
+     "hex": "#557985"
+    },
+    {
+     "name": "stone",
+     "hex": "#88877D"
+    },
+    {
+     "name": "earth",
+     "hex": "#806449"
+    },
+    {
+     "name": "highlight",
+     "hex": "#9CB7B4"
+    }
+   ],
+   "shape": "Water should be a contained reflective surface or clear channel; show flow direction, channel walls and functional engineering.",
+   "sheet": "/assets/visual-reference/families/family-15-waterworks-irrigation.png"
+  },
+  {
+   "id": "16",
+   "name": "Boats, sails & maritime craft",
+   "coverage": "Rafts, dugouts, hulls, boats, ships, sails, rigging and maritime construction.",
+   "routing": "watercraft_hulls, sail_technology, river_boats, sea_vessels, boat, canoe, ship, sail, hull, mast.",
+   "palette": [
+    {
+     "name": "Hull",
+     "hex": "#79563D"
+    },
+    {
+     "name": "sail",
+     "hex": "#C8BFA8"
+    },
+    {
+     "name": "water accent",
+     "hex": "#64838A"
+    }
+   ],
+   "shape": "Accurate hull profile, seams, ribs, mast and rigging; isolate the vessel in a three-quarter view, not a seascape.",
+   "sheet": "/assets/visual-reference/families/family-16-boats-sails.png"
+  },
+  {
+   "id": "17",
+   "name": "Roads, bridges & land transport",
+   "coverage": "Road beds, tracks, bridges, carts, wheels, axles, harnesses and transport structures.",
+   "routing": "road_making, roads_land, bridges_and_spans, bridges_water_crossings, wheel_carts, railway_mechanics, road, bridge, cart, wheel, rail.",
+   "palette": [
+    {
+     "name": "Timber",
+     "hex": "#805C3E"
+    },
+    {
+     "name": "iron",
+     "hex": "#7C8588"
+    },
+    {
+     "name": "gravel",
+     "hex": "#928B7A"
+    }
+   ],
+   "shape": "Show the structural system and connection points; for routes use a compact physical section or model, not a map unless the item is a route.",
+   "sheet": "/assets/visual-reference/families/family-17-roads-bridges.png"
+  },
+  {
+   "id": "18",
+   "name": "Animals, livestock & animal products",
+   "coverage": "Animal bodies, domestication, herding equipment, animal-derived materials and husbandry objects.",
+   "routing": "pastoral_tools, draft_animals_ancient, animal, livestock, herd, domestication, fur, horn, wool, hide.",
+   "palette": [
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Anatomically credible animal or clearly identifiable husbandry tool; no anthropomorphic faces or fantasy proportions.",
+   "sheet": "/assets/visual-reference/families/family-18-animals-livestock.png"
+  },
+  {
+   "id": "19",
+   "name": "Fire, hearth & thermal processes",
+   "coverage": "Fire, controlled hearths, kilns, furnaces, lamps, combustion and heat-treatment stages.",
+   "routing": "fire, controlled_fire, hearth, kiln, furnace, combustion, heat, lamp, fire setting.",
+   "palette": [
+    {
+     "name": "Ember",
+     "hex": "#C4642C"
+    },
+    {
+     "name": "flame",
+     "hex": "#E49A4E"
+    },
+    {
+     "name": "charcoal",
+     "hex": "#292A28"
+    },
+    {
+     "name": "ash",
+     "hex": "#77736B"
+    }
+   ],
+   "shape": "Use restrained emissive ember cores and smoke only where physically justified; never turn the whole object into a flame icon.",
+   "sheet": "/assets/visual-reference/families/family-19-fire-hearth.png"
+  },
+  {
+   "id": "20",
+   "name": "Ores, mining & metallurgy",
+   "coverage": "Mining tools, ores, smelting, bloomery stages, copper, bronze and iron production.",
+   "routing": "ore_mines, copper_technology, copper_fabrication, bronze_industry, iron_industry, iron_blacksmithing, ore, smelting, bloom, ingot.",
+   "palette": [
+    {
+     "name": "Copper",
+     "hex": "#B8734D"
+    },
+    {
+     "name": "bronze",
+     "hex": "#9A865A"
+    },
+    {
+     "name": "iron",
+     "hex": "#777E80"
+    },
+    {
+     "name": "ore",
+     "hex": "#625B50"
+    }
+   ],
+   "shape": "Show material state and process stage; metal should have directional highlights, hammer marks and oxidation, not chrome mirror finish.",
+   "sheet": "/assets/visual-reference/families/family-20-ores-metallurgy.png"
+  },
+  {
+   "id": "21",
+   "name": "Metal tools, weapons & fittings",
+   "coverage": "Metal blades, tools, fasteners, armour, weapons, hardware and fabricated metal objects.",
+   "routing": "metal tool, blade, axe, knife, spear, armour, fittings, fastener, copper, bronze, iron object.",
+   "palette": [
+    {
+     "name": "Steel",
+     "hex": "#899195"
+    },
+    {
+     "name": "bronze",
+     "hex": "#9A865A"
+    },
+    {
+     "name": "iron",
+     "hex": "#545B5D"
+    },
+    {
+     "name": "edge",
+     "hex": "#D8D4C9"
+    }
+   ],
+   "shape": "One clear functional silhouette, bevels and joins; avoid gore, fantasy ornament and exaggerated weapon styling.",
+   "sheet": "/assets/visual-reference/families/family-21-metal-tools.png"
+  },
+  {
+   "id": "22",
+   "name": "Mechanisms, gears & mechanical linkages",
+   "coverage": "Levers, pulleys, cranes, cams, gears, locks, flywheels and mechanical assemblies.",
+   "routing": "mechanism, ancient_mechanics, hydraulic_machines_ancient, pulley, lever, crane, gear, cam, flywheel, lock.",
+   "palette": [
+    {
+     "name": "Iron",
+     "hex": "#788184"
+    },
+    {
+     "name": "timber",
+     "hex": "#795A3E"
+    },
+    {
+     "name": "brass",
+     "hex": "#A68A53"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Expose the motion path and joints; use a few precise parts, visible pivots and believable mechanical relationships.",
+   "sheet": "/assets/visual-reference/families/family-22-mechanisms-gears.png"
+  },
+  {
+   "id": "23",
+   "name": "Glass, optics & lenses",
+   "coverage": "Glass batches, beads, vessels, lenses, mirrors, optical toys and transparent components.",
+   "routing": "glass_vessels, optical_apparatus, glass, lens, mirror, prism, magnifier, optical toy.",
+   "palette": [
+    {
+     "name": "Glass",
+     "hex": "#8EB8B5"
+    },
+    {
+     "name": "edge",
+     "hex": "#C5E0D8"
+    },
+    {
+     "name": "shadow",
+     "hex": "#3D5656"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Transparent object with controlled refraction and crisp rim highlights; never use excessive bloom or rainbow effects.",
+   "sheet": "/assets/visual-reference/families/family-23-glass-optics.png"
+  },
+  {
+   "id": "24",
+   "name": "Writing, records & books",
+   "coverage": "Clay tablets, writing systems, papyrus, paper, manuscripts, books, ledgers and bindings.",
+   "routing": "writing_and_binding, ancient_writing, writing, tablet, manuscript, paper, book, ledger, inscription, quipu.",
+   "palette": [
+    {
+     "name": "Papyrus",
+     "hex": "#B7A47E"
+    },
+    {
+     "name": "clay",
+     "hex": "#A8795A"
+    },
+    {
+     "name": "ink",
+     "hex": "#34312D"
+    },
+    {
+     "name": "paper",
+     "hex": "#D6CBB6"
+    }
+   ],
+   "shape": "Show the writing surface and marks as texture, not legible generated text; no fake alphabet pretending to be historical script.",
+   "sheet": "/assets/visual-reference/families/family-24-writing-records.png"
+  },
+  {
+   "id": "25",
+   "name": "Printing, photography & visual media",
+   "coverage": "Printing plates, presses, photographic plates, cameras, projection and image-making devices.",
+   "routing": "printing_processes, photography_technology, photography, print, camera, projector, film, image plate, media.",
+   "palette": [
+    {
+     "name": "Ink",
+     "hex": "#343638"
+    },
+    {
+     "name": "paper",
+     "hex": "#D7CCB7"
+    },
+    {
+     "name": "metal",
+     "hex": "#7C8588"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Show the device or matrix and its physical image-making principle; no UI screens unless the item is explicitly digital.",
+   "sheet": "/assets/visual-reference/families/family-25-printing-photography.png"
+  },
+  {
+   "id": "26",
+   "name": "Measurement, weights & timekeeping",
+   "coverage": "Scales, standards, clocks, calendars, gauges and measuring tools.",
+   "routing": "timekeeping_devices, weights_measures_ancient, measurement, balance, scale, weight, clock, sundial, gauge.",
+   "palette": [
+    {
+     "name": "Bronze",
+     "hex": "#9A865A"
+    },
+    {
+     "name": "wood",
+     "hex": "#805D3F"
+    },
+    {
+     "name": "ivory",
+     "hex": "#D5C8AF"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use calibrated markings, pivots, hands or graduated surfaces; no random numbers or decorative dials.",
+   "sheet": "/assets/visual-reference/families/family-26-measurement-timekeeping.png"
+  },
+  {
+   "id": "27",
+   "name": "Astronomy, surveying & navigation instruments",
+   "coverage": "Gnomons, sighting tools, astronomical instruments, surveying devices and navigation apparatus.",
+   "routing": "navigation_instruments, ancient_navigation, observational_astronomy, astronomy, gnomon, astrolabe, compass, surveying.",
+   "palette": [
+    {
+     "name": "Brass",
+     "hex": "#A68A53"
+    },
+    {
+     "name": "dark metal",
+     "hex": "#586165"
+    },
+    {
+     "name": "paper",
+     "hex": "#CFC4AD"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Show sight line, angle scale, alignment axis or observational aperture; avoid sci-fi holograms.",
+   "sheet": "/assets/visual-reference/families/family-27-astronomy-navigation.png"
+  },
+  {
+   "id": "28",
+   "name": "Medicine, anatomy & surgical instruments",
+   "coverage": "Medical practice, diagnostic instruments, surgical tools, anatomy and clinical equipment.",
+   "routing": "medical_instruments, medical_practice, surgical, stethoscope, forceps, probe, anatomy, medicine.",
+   "palette": [
+    {
+     "name": "Bone",
+     "hex": "#D4C7B0"
+    },
+    {
+     "name": "steel",
+     "hex": "#879093"
+    },
+    {
+     "name": "glass",
+     "hex": "#8EB8B5"
+    },
+    {
+     "name": "muted red",
+     "hex": "#985B50"
+    }
+   ],
+   "shape": "Clean museum reconstruction, anatomically respectful and non-graphic; show functional tip, grip and connection.",
+   "sheet": "/assets/visual-reference/families/family-28-medicine-surgical.png"
+  },
+  {
+   "id": "29",
+   "name": "Chemistry & laboratory apparatus",
+   "coverage": "Retorts, test tubes, crucibles, balances, distillation, laboratory glassware and chemical processes.",
+   "routing": "chemistry_instruments, chemistry, laboratory, test tube, retort, flask, crucible, distillation, reagent.",
+   "palette": [
+    {
+     "name": "Glass",
+     "hex": "#8EB8B5"
+    },
+    {
+     "name": "ceramic",
+     "hex": "#A96B4A"
+    },
+    {
+     "name": "metal",
+     "hex": "#7C8588"
+    },
+    {
+     "name": "liquid",
+     "hex": "#A6A36B"
+    }
+   ],
+   "shape": "Show apparatus assembly, vessel shape and fluid level; keep liquids subtle and never invent labels or formulas.",
+   "sheet": "/assets/visual-reference/families/family-29-chemistry-laboratory.png"
+  },
+  {
+   "id": "30",
+   "name": "Mathematics & scientific models",
+   "coverage": "Geometric instruments, calculation aids, diagrams, scientific models and abstract measurable systems.",
+   "routing": "ancient_mathematics, geometry, mathematics, measurement, model, calculation, number system, physics.",
+   "palette": [
+    {
+     "name": "Ivory",
+     "hex": "#D6D0C3"
+    },
+    {
+     "name": "graphite",
+     "hex": "#596064"
+    },
+    {
+     "name": "ochre",
+     "hex": "#C4642C"
+    },
+    {
+     "name": "blue-grey",
+     "hex": "#70858A"
+    }
+   ],
+   "shape": "Represent the principle with a physical model or clean engraved diagram; no arbitrary equations or illegible pseudo-text.",
+   "sheet": "/assets/visual-reference/families/family-30-mathematics-models.png"
+  },
+  {
+   "id": "31",
+   "name": "Energy, steam & power machinery",
+   "coverage": "Steam engines, turbines, boilers, water power, engines, generators and industrial energy systems.",
+   "routing": "steam_engineering, water_machinery, hydraulic_machines_ancient, engine, turbine, boiler, generator, power.",
+   "palette": [
+    {
+     "name": "Iron",
+     "hex": "#5E6669"
+    },
+    {
+     "name": "copper",
+     "hex": "#B8734D"
+    },
+    {
+     "name": "soot",
+     "hex": "#34312D"
+    },
+    {
+     "name": "steam",
+     "hex": "#A9AAA4"
+    }
+   ],
+   "shape": "Show casing, cylinders, pipes, rotor or power-transfer shaft; restrained steam plume, mechanically credible.",
+   "sheet": "/assets/visual-reference/families/family-31-energy-steam.png"
+  },
+  {
+   "id": "32",
+   "name": "Electrical machines & circuit components",
+   "coverage": "Coils, batteries, motors, generators, circuit assemblies and electrical components.",
+   "routing": "electrical_machines, semiconductor_devices, electrical, coil, battery, circuit, motor, resistor, wafer.",
+   "palette": [
+    {
+     "name": "Copper",
+     "hex": "#B8734D"
+    },
+    {
+     "name": "ceramic",
+     "hex": "#B8B0A0"
+    },
+    {
+     "name": "graphite",
+     "hex": "#343A3D"
+    },
+    {
+     "name": "signal accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Show terminals, winding, insulating body and conductor path; no neon cyberpunk glow.",
+   "sheet": "/assets/visual-reference/families/family-32-electrical-circuits.png"
+  },
+  {
+   "id": "33",
+   "name": "Communications, telegraph & radio",
+   "coverage": "Telegraph keys, wires, antennas, radio apparatus, signalling devices and communications networks.",
+   "routing": "wired_communications, radio_technologies, telegraph, antenna, radio, signal, transmitter, receiver.",
+   "palette": [
+    {
+     "name": "Metal",
+     "hex": "#7D8588"
+    },
+    {
+     "name": "bakelite",
+     "hex": "#55483E"
+    },
+    {
+     "name": "copper",
+     "hex": "#B8734D"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Show the physical signal mechanism: key contacts, antenna loop, coil or receiver; no abstract Wi-Fi icon unless concept-only.",
+   "sheet": "/assets/visual-reference/families/family-33-communications-radio.png"
+  },
+  {
+   "id": "34",
+   "name": "Computing hardware & electronic devices",
+   "coverage": "Circuit boards, processors, computers, storage media and hardware infrastructure.",
+   "routing": "computing_infrastructure, computer, circuit board, chip, semiconductor, processor, hardware, storage.",
+   "palette": [
+    {
+     "name": "PCB",
+     "hex": "#365B50"
+    },
+    {
+     "name": "copper",
+     "hex": "#B8734D"
+    },
+    {
+     "name": "silicon",
+     "hex": "#6D777A"
+    },
+    {
+     "name": "ceramic",
+     "hex": "#B7B1A4"
+    }
+   ],
+   "shape": "Show board layers, components and connectors in a compact isometric technical specimen; avoid generic glowing cube.",
+   "sheet": "/assets/visual-reference/families/family-34-computing-hardware.png"
+  },
+  {
+   "id": "35",
+   "name": "Software, interfaces & digital systems",
+   "coverage": "Software concepts, command interpreters, interfaces, protocols, networks and digital systems.",
+   "routing": "software_and_interfaces, software, interface, operating system, command line, protocol, algorithm, digital.",
+   "palette": [
+    {
+     "name": "Graphite",
+     "hex": "#34383B"
+    },
+    {
+     "name": "ivory",
+     "hex": "#E9E5DD"
+    },
+    {
+     "name": "muted teal",
+     "hex": "#718F8C"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use a precise abstract interface plate or data-flow diagram; no fake screenshots, random code or unreadable text.",
+   "sheet": "/assets/visual-reference/families/family-35-software-interfaces.png"
+  },
+  {
+   "id": "36",
+   "name": "Techniques, processes & transformations",
+   "coverage": "Non-object techniques, processing stages and methods that are better represented as an action or sequence.",
+   "routing": "cat=technique; tags include technique, processing, preparation, shaping, joining, heating, polishing.",
+   "palette": [
+    {
+     "name": "Ivory",
+     "hex": "#D6D0C3"
+    },
+    {
+     "name": "graphite",
+     "hex": "#697075"
+    },
+    {
+     "name": "action accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Represent the action with a before/after pair, directional force lines or 2–3 sequential frames; keep it as a museum diagram, not a literal tool.",
+   "sheet": "/assets/visual-reference/families/family-36-techniques-processes.png"
+  },
+  {
+   "id": "37",
+   "name": "Knowledge, cognition & planning",
+   "coverage": "Ideas, observation, memory, learning, planning, reasoning and non-physical knowledge systems.",
+   "routing": "cat=knowledge; planning, landscape knowledge, collective knowledge, observation, cognition, memory.",
+   "palette": [
+    {
+     "name": "Ivory",
+     "hex": "#E9E5DD"
+    },
+    {
+     "name": "muted slate",
+     "hex": "#78868A"
+    },
+    {
+     "name": "ochre",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use a disciplined engraved symbol, linked nodes or layered information diagram; no human brain clipart.",
+   "sheet": "/assets/visual-reference/families/family-37-knowledge-cognition.png"
+  },
+  {
+   "id": "38",
+   "name": "Society, culture, ritual & music",
+   "coverage": "Social practices, cooperation, rituals, performance, music and symbolic culture.",
+   "routing": "cat=culture or society; ritual_social_artifacts, music_and_performing, cooperation, law, gathering.",
+   "palette": [
+    {
+     "name": "Warm ivory",
+     "hex": "#D8CDBA"
+    },
+    {
+     "name": "timber",
+     "hex": "#806044"
+    },
+    {
+     "name": "muted red",
+     "hex": "#A56A51"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use small groups, instruments or ritual artifacts with human scale; dignified and historically grounded, never cartoonish.",
+   "sheet": "/assets/visual-reference/families/family-38-society-culture.png"
+  },
+  {
+   "id": "39",
+   "name": "Economy, trade, law & governance",
+   "coverage": "Markets, exchange, money, accounting, taxation, contracts, councils and institutions.",
+   "routing": "cat=economy; trade_networks_ancient, money_ledgers, ancient_governance, ancient_law, trade, currency.",
+   "palette": [
+    {
+     "name": "Bronze",
+     "hex": "#9A865A"
+    },
+    {
+     "name": "paper",
+     "hex": "#D6CBB6"
+    },
+    {
+     "name": "graphite",
+     "hex": "#4B4D4B"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use tokens, balances, seals, ledgers or network routes; make exchange and record-keeping visually legible.",
+   "sheet": "/assets/visual-reference/families/family-39-economy-governance.png"
+  },
+  {
+   "id": "40",
+   "name": "Games, simulation & virtual systems",
+   "coverage": "Games, play systems, simulations, interactive models and digital/virtual abstractions.",
+   "routing": "cat=computing with game/simulation tags; games, simulation, virtual, interactive system.",
+   "palette": [
+    {
+     "name": "Graphite",
+     "hex": "#34383B"
+    },
+    {
+     "name": "ivory",
+     "hex": "#E9E5DD"
+    },
+    {
+     "name": "muted teal",
+     "hex": "#718F8C"
+    },
+    {
+     "name": "accent",
+     "hex": "#C4642C"
+    }
+   ],
+   "shape": "Use a compact rule-board, model-world or layered simulation diagram; avoid generic controller icon unless the item is a controller.",
+   "sheet": "/assets/visual-reference/families/family-40-games-simulation.png"
+  }
+ ]
+}

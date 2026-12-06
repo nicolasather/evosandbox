@@ -1,3 +1,8 @@
+## Visual redesign v3: isometric diorama + 40 material families (2026-12-06)
+- Civilisation: new default "Diorama" map style, a warm painterly isometric view (2:1 projection) of the same simulation, with sprites cut from the v3 bundle (`public/assets/civ-iso`, rebuilt by `tools/civ-iso/build.py`). Settings > Map style switches back to "Classic". Placement, pathing, saves and the 32 px grid are unchanged.
+- Merge: every item is classified into exactly one of 40 visual families (`lib/families`); the exhibit panel shows the family, its palette and a blueprint backdrop. Items keep their own SVG; the family sheet is only a fallback for missing or invalid art.
+- No change to item ids, recipes, saves or discovery data. Details, evidence and known limits: `docs/visual-redesign/IMPLEMENTATION.md`.
+
 ## Quiz Studio: Obstacle Survival + Swarm Survival fixes (2026-10-20)
 - Added: Obstacle Survival (game 3) — server-authoritative co-op/relay obstacle course with 4 maps, 12 hazards, 5 roles, quiz barriers, perk shop, projector screen, practice mode, migration 009 (+ down). See `docs/obstacle-survival/`. Not yet applied to any hosted database.
 - Fixed (Swarm Survival SW-01..04, SW-08, SW-09): worker secret must be ≥32 chars in production; Postgres TLS always verified (optional `SWARM_PG_CA_PEM`); `/metrics` closed in production unless a token is set; worker URL is an https origin; teacher preflight probes worker health and migration 008; seat-token storage fallback. Details in `docs/swarm-survival/DEPLOYMENT.md`.

@@ -1,0 +1,5 @@
+2026-12-06 INFO v3-redesign tools/civ-iso/build.py: 104 sprites cut from 10 sheets -> public/assets/civ-iso (2.6 MB)
+2026-12-06 INFO v3-redesign lib/civ/iso.ts: projection + camera tests 7/7 pass
+2026-12-06 INFO v3-redesign diorama renderer wired; Playwright localhost 1715x917 and 390x844 OK; pick/place OK
+2026-12-06 INFO v3-redesign lib/families: 2959 items -> 40 families, 1 default fallback; 10 tests pass
+2026-12-06 INFO v3-redesign full verification: tsc OK, eslint OK, jest 219 suites / 1945 tests OK, data:validate OK

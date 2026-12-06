@@ -7,10 +7,11 @@ export type Quality = 'low' | 'medium' | 'high';
 export type HintMode = 'bubbles' | 'compact' | 'off';
 
 export interface AudioPrefs { master: number; effects: number; ambience: number; muted: boolean }
-export interface UiPrefs { quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
+export type ViewStyle = 'diorama' | 'classic';
+export interface UiPrefs { style: ViewStyle; quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
 
 export const DEFAULT_UI: UiPrefs = {
-  quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
+  style: 'diorama', quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
   audio: { master: 0.6, effects: 0.8, ambience: 0.4, muted: true }, // muted until the player turns sound on
 };
 
@@ -26,6 +27,7 @@ export function parseUiPrefs(raw: string | null | undefined): UiPrefs {
     if (!isObj(o)) return JSON.parse(JSON.stringify(DEFAULT_UI)) as UiPrefs;
     const a = isObj(o.audio) ? o.audio : {};
     return {
+      style: o.style === 'classic' ? 'classic' : 'diorama',
       quality: o.quality === 'low' || o.quality === 'medium' || o.quality === 'high' ? o.quality : DEFAULT_UI.quality,
       uiScale: (UI_SCALES as readonly number[]).includes(o.uiScale as number) ? (o.uiScale as number) : 1,
       compact: o.compact === true,
