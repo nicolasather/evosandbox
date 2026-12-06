@@ -6,7 +6,8 @@ import { project, unproject, depthOf, footprintCorners, type Pt } from '@/lib/ci
 import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
 import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
-import { seasonIndex, weatherOverlay } from './decor';
+import { seasonIndex } from './decor';
+
 import type { FrameState } from './render';
 
 /* Isometric "warm painterly diorama" renderer. It reads the same simulation state as the legacy renderer and decides nothing.
@@ -20,7 +21,7 @@ const SLAB = 34;
 
 /* ---------- ground ---------- */
 
-const GROUND: Record<Terrain, string> = { grass: '#6f9446', dirt: '#9c6c42', water: '#3a7d9c', path: '#b8935c', sand: '#d8be85' };
+const GROUND: Record<Terrain, string> = { grass: '#687448', dirt: '#8B6A49', water: '#526D73', path: '#A7835B', sand: '#C9B27F' }; // v3 world palette
 const AUTUMN = '#a8873c';
 const WINTER = '#cfd8d6';
 
@@ -119,7 +120,7 @@ interface Region { hit: Hit; x0: number; y0: number; x1: number; y1: number; dep
 let regions: Region[] = [];
 
 /** Draw a sprite with its bottom-centre at (bx, by), scaled so it is `h` px tall (or `w` px wide when `byWidth`). Returns its box. */
-function spr(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, bx: number, by: number, size: number, byWidth: boolean, flip = false, alpha = 1) {
+function spr(ctx: CanvasRenderingContext2D, img: HTMLImageElement | HTMLCanvasElement | null, bx: number, by: number, size: number, byWidth: boolean, flip = false, alpha = 1) {
   if (!img) return null;
   const k = byWidth ? size / img.width : size / img.height;
   const w = img.width * k; const h = img.height * k;
@@ -129,6 +130,26 @@ function spr(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, bx: nu
   ctx.drawImage(img, bx - w / 2, by - h, w, h);
   ctx.restore();
   return { x0: bx - w / 2, y0: by - h, x1: bx + w / 2, y1: by };
+}
+
+/* Seasonal foliage: broadleaf trees go autumn gold, every tree gets a snow cap in winter (cached per image and season). */
+let curSeason = -1;
+const tinted = new Map<string, HTMLCanvasElement>();
+function seasonal(img: HTMLImageElement | null, broadleaf: boolean): HTMLImageElement | HTMLCanvasElement | null {
+  if (!img || curSeason < 0 || typeof document === 'undefined' || (curSeason === 0 && !broadleaf)) return img;
+  const k = `${img.src}|${curSeason}`;
+  let c = tinted.get(k);
+  if (!c) {
+    c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d');
+    if (!g) return img;
+    g.drawImage(img, 0, 0);
+    g.globalCompositeOperation = 'source-atop';
+    if (curSeason === 0) { g.fillStyle = 'rgba(214,132,38,0.42)'; g.fillRect(0, 0, c.width, c.height); }
+    else { const gr = g.createLinearGradient(0, 0, 0, c.height); gr.addColorStop(0, 'rgba(240,244,244,0.62)'); gr.addColorStop(0.7, 'rgba(240,244,244,0.18)'); gr.addColorStop(1, 'rgba(240,244,244,0)'); g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height); }
+    tinted.set(k, c);
+  }
+  return c;
 }
 
 function addRegion(hit: Hit, box: { x0: number; y0: number; x1: number; y1: number } | null, depth: number, shrink = 0.14) {
@@ -165,7 +186,7 @@ const STAGED: Record<string, string> = { shelter: 'bld_shelter', storage: 'bld_s
 
 function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageElement | null {
   const site = b.state === 'site';
-  const stage = site ? (b.progress < 0.5 ? 0 : 1) : 2;
+  const stage = site ? (b.progress < 0.34 ? 0 : 1) : 2; // 0-33 % foundation, 34-99 % frame, 100 % finished
   const staged = STAGED[b.kind];
   if (staged) {
     if (b.kind === 'forge') return a.first(site ? 'bld_forge_0' : 'bld_forge_2', 'bld_forge_2');
@@ -219,7 +240,12 @@ function drawBuildingIso(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivStat
     if (img) {
       const target = b.kind === 'road' ? 66 : flat ? span * 30 : b.kind === 'records_hall' ? 150 : b.kind === 'pottery_kiln' || b.kind === 'well' ? 82 : Math.min(span * 36, 190);
       box = spr(ctx, img, cp.x, flat ? cp.y + span * 8 * 0.7 : by, target, true, false, site ? 0.8 + 0.2 * b.progress : 1);
-      if (box && !flat && box.y1 - box.y0 > 210) { /* tall sprites are fine; nothing to do */ }
+      if (b.kind === 'storage' && !site) { // stock shows as piles beside the store
+        const st = s.stock as unknown as Record<string, number>;
+        const wp = (st.wood ?? 0) > 5 ? a.get('prop_woodpile') : null; const sp = (st.stone ?? 0) > 5 ? a.get('prop_stonepile') : null;
+        if (wp) spr(ctx, wp, cp.x - span * 17, by + 6, 34, true);
+        if (sp) spr(ctx, sp, cp.x + span * 17, by + 8, 30, true);
+      }
     } else {
       placeholderBox(ctx, b, ph);
       const c = footprintCorners(b.x, b.y, b.w, b.h);
@@ -269,7 +295,7 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
     else {
       const key = hv % 2 ? `tree_con_${hv % 4}` : `tree_br_${hv % 4}`;
       shadow(ctx, cp.x + 4, by - 1, 22, 8, 0.26);
-      box = spr(ctx, a.get(key), cp.x, by + 2, 104 + (hv % 5) * 4, false);
+      box = spr(ctx, seasonal(a.get(key), key.startsWith('tree_br')), cp.x, by + 2, 104 + (hv % 5) * 4, false);
       if (!box) { ctx.fillStyle = '#5a3b26'; ctx.fillRect(cp.x - 3, by - 24, 6, 24); ctx.fillStyle = '#3f7a35'; ctx.beginPath(); ctx.ellipse(cp.x, by - 42, 20, 26, 0, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 20, y0: by - 70, x1: cp.x + 20, y1: by }; }
     }
   } else {
@@ -307,10 +333,16 @@ function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, anima
     if (tgt?.kind === 'tree') return { img: a.first(`v_chop_${d}`), flip: false, h: 58 + swing * 2, bob: swing };
     if (tgt?.kind === 'bush' || tgt?.kind === 'game') return { img: a.first(`v_crouch_${d}`), flip: false, h: 52, bob: 0 };
     if (tgt?.kind === 'rock') return { img: a.first(`v_chop_${d}`), flip: false, h: 58, bob: swing };
+    const farm = c.task.targetId ? s.buildings.find(q => q.id === c.task.targetId && q.kind === 'farm') : undefined;
+    if (farm) return { img: a.first(farm.progress < 1 ? 'v_sow' : 'v_harvest', `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
     return { img: a.first('v_harvest', `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
   }
   if (kind === 'build' || kind === 'craft') { const sw = animate ? Math.floor(now / 240) % 2 : 0; return { img: a.first(kind === 'craft' ? 'v_cook' : `v_chop_${d}`, `v_idle_${d}`), flip: false, h: 58, bob: sw }; }
   if (kind === 'eat') return { img: a.first('v_cook', `v_crouch_${d}`), flip: false, h: 50, bob: 0 };
+  if (kind === 'idle') {
+    if (c.hunger >= 70 && a.get('v_hungry')) return { img: a.get('v_hungry'), flip: false, h: 56, bob: 0 };
+    if (c.energy <= 25 && a.get('v_tired')) return { img: a.get('v_tired'), flip: false, h: 56, bob: 0 };
+  }
   return { img: a.get(`v_idle_${d}`), flip: false, h: 58, bob: 0 };
 }
 
@@ -379,8 +411,42 @@ export function isoPick(cam: { cx: number; cy: number; zoom: number }, view: { w
 
 /* ---------- frame ---------- */
 
+/** Painted weather: soft drifting snow in winter, slanted rain during a flood, fireflies at night. Procedural, so it has no tiling. */
+function weatherIso(ctx: CanvasRenderingContext2D, s: CivState, view: { w: number; h: number }, now: number, quality: string, animate: boolean) {
+  if (quality === 'low' || !animate) return;
+  const raining = !!s.hazard && s.hazard.phase !== 'scheduled';
+  const night = (s.tick % DAY_TICKS) / DAY_TICKS >= 1 - NIGHT_FRACTION;
+  const rnd = (i: number, k: number) => { let h = Math.imul(i + 1, 374761393) ^ Math.imul(k + 11, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  ctx.save();
+  if (raining) {
+    ctx.strokeStyle = 'rgba(190,210,220,0.38)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 0; i < 110; i++) {
+      const x = (rnd(i, 1) * (view.w + 80) + now * 0.05) % (view.w + 80) - 40; const y = ((rnd(i, 2) * view.h) + now * (0.55 + rnd(i, 3) * 0.3)) % (view.h + 30) - 15;
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 14);
+    }
+    ctx.stroke();
+  } else if (activeSeason(s) === 'Winter') {
+    ctx.fillStyle = 'rgba(240,244,246,0.8)';
+    for (let i = 0; i < 90; i++) {
+      const sz = 1 + rnd(i, 4) * 1.8; const sp = 0.03 + rnd(i, 5) * 0.04;
+      const x = (rnd(i, 1) * view.w + Math.sin(now / 900 + i) * 14) % view.w; const y = (rnd(i, 2) * view.h + now * sp) % view.h;
+      ctx.beginPath(); ctx.arc(x < 0 ? x + view.w : x, y, sz, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  if (night && quality === 'high') {
+    for (let i = 0; i < 9; i++) {
+      const x = rnd(i, 8) * view.w + Math.sin(now / 1300 + i * 2) * 26; const y = view.h * (0.3 + rnd(i, 9) * 0.55) + Math.cos(now / 1700 + i) * 18;
+      const a = 0.35 + 0.35 * Math.sin(now / 420 + i * 3);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, `rgba(245,214,120,${a})`); g.addColorStop(1, 'rgba(245,214,120,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 9, y - 9, 18, 18);
+    }
+  }
+  ctx.restore();
+}
+
 export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivState, assets: AssetStore, a: IsoAssets, ground: IsoGround | null, f: FrameState) {
   const { cam, view, dpr } = f;
+  curSeason = seasonIndex(s);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -498,7 +564,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   const t = (s.tick % DAY_TICKS) / DAY_TICKS;
   const start = 1 - NIGHT_FRACTION;
   const night = t >= start ? Math.min(1, (t - start) / 0.06, (1 - t) / 0.04) : 0;
-  weatherOverlay(ctx, assets, s, view, f.now, f.quality, f.animate);
+  weatherIso(ctx, s, view, f.now, f.quality, f.animate);
   if (night > 0) { ctx.fillStyle = `rgba(14,22,56,${(0.36 * night).toFixed(3)})`; ctx.fillRect(0, 0, view.w, view.h); }
   if (t < 0.06) { ctx.fillStyle = `rgba(255,190,120,${((1 - t / 0.06) * 0.12).toFixed(3)})`; ctx.fillRect(0, 0, view.w, view.h); }
   // soft vignette keeps the eye on the diorama

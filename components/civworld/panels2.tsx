@@ -17,6 +17,8 @@ export function TutorialTip({ rt }: { rt: CivRuntime }) {
   if (!step) return null;
   return (
     <div className="cw-tip" role="status">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="cw-tip-ivo" src="/assets/civ-iso/bust_ivo.png" alt="" aria-hidden="true" width={56} height={64} onError={e => { e.currentTarget.style.display = 'none'; }} />
       <small>Getting started {t.step + 1} of {TUTORIAL_STEPS.length}</small>
       <span>{step.text}</span>
       <button type="button" onClick={() => rt.skipTutorial()}>Skip</button>

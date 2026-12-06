@@ -40,10 +40,26 @@ Scope kept as briefed: item ids, recipes, gameplay, saves and discovery data are
 | 6 | No change to ids, recipes, saves, discovery data | `npm run data:validate`, full `jest` (219 suites, 1,945 tests) |
 | 7 | typecheck and lint clean | `tsc --noEmit`, `npm run lint` |
 
-## 4. Known limits (honest list)
-- The three placeholder sheets in the bundle (civ-06, supp-07, supp-08) are not used.
-- Sprites are 2D painted art projected into a 3D-looking scene; there is no real 3D geometry or lighting. Houses and farms reuse the nearest delivered building/crop sprite (no dedicated art for every kind).
-- A few sprites carry a faint baked ground shadow from the source sheets (visible as a grey arc beside some thatched buildings).
-- The legacy inspector portrait for villagers is still the old pixel art.
-- Seasons recolour the ground only, not the tree sprites.
-- Not tested: real-device touch gestures, Safari/Firefox rendering, long-session performance on low-end phones. Only Chrome (headless, localhost) was exercised.
+## 4. Round 2 (06/12/2026): items closed after checking the spec line by line
+| Spec item | Done |
+|---|---|
+| Ivo's portrait in a dark translucent tutorial card (Phase C.7) | `bust_ivo` sliced from civ-10; `TutorialTip` + `.cw-tip` restyled |
+| Villager status states from civ-12 (hungry, tired, alert, celebrate) | sliced to `v_hungry`, `v_tired`, `v_alert`, `v_celebrate`; hungry/tired are drawn when idle (hunger >= 70 / energy <= 25); sowing pose on unfinished farms |
+| Building stages 0-33 % / 34-99 % / 100 % | `buildingSprite` thresholds changed from 50 % to 34 % |
+| Seasonal foliage (civ-11) | broadleaf trees gold in autumn, snow cap on every tree in winter (cached tinted canvases); ground tints already existed |
+| Weather | legacy tiled pixel overlay replaced by procedural snow, rain (flood) and fireflies (night) |
+| World colour tokens (Phase D) | ground now uses #687448 / #8B6A49 / #526D73 / #A7835B |
+| Stock props | woodpile / stonepile sprites appear beside a finished storage when wood / stone > 5 |
+| Savannah blueprint backdrop (supp-04) | cropped copy `public/assets/merge-backdrop-savannah.png`, shown at low contrast behind the Merge workspace and lower inventory, dark theme only |
+
+## 5. Known limits (honest list)
+- Three bundle sheets are placeholders and not used: civ-06, supp-07, supp-08 (the bundle README says to wait for regeneration).
+- Not used in the game because the game has no such object: `gatehouse`, `watermill`, `orchard`, `prop_bridge`, `prop_channel`, `npc_child`, `npc_hunter`, `npc_toolmaker` (sprites are cut and ready in `public/assets/civ-iso`).
+- Sprites are 2D painted art projected into a 3D-looking scene; there is no real 3D geometry or dynamic lighting.
+- A few sprites carry a faint baked ground shadow from the source sheets.
+- Villager animation is a 2-frame walk and a 2-frame work swing built from single poses, not a 6-10 FPS multi-frame cycle (the source sheets hold one pose per direction).
+- Farm sprites: only plowed / grow / ripe / bare are used (the strip split of `farm_furrow` is imperfect).
+- The legacy villager portrait in the inspector is still the old pixel art.
+- Merge: the family palette tints the exhibit backdrop and badge; the item's own SVG / Plate3D is not recoloured (to keep every unique drawing intact).
+- Verified only in Chrome (headless, localhost, dark scheme) at 1715x917 and 390x844. Not verified: real touch gestures, Safari / Firefox, long sessions on weak phones, pixel-diff against the reference screenshot.
+- Explore and Note on the dock arm a map tool (existing behaviour): the next click on the map is consumed by that tool, so the villager cannot be picked until Cancel.

@@ -125,6 +125,12 @@
 .cw-root[data-compact="1"] .cw-note,.cw-root[data-compact="1"] .cw-goal span{display:none}
 .cw-tip{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;gap:4px;padding:8px 12px;background:#26402e;border:1px solid var(--cw-gold);border-radius:8px}
 .cw-tip button{align-self:flex-start}
+/* v3 redesign: dark translucent guide card with Ivo's portrait (replaces the green bubble) */
+.cw-tip{display:grid;grid-template-columns:56px 1fr;column-gap:12px;align-items:start;background:rgba(17,19,21,.88);border:1px solid #34312D;border-left:2px solid #C4642C;border-radius:6px;color:#E9E5DD;backdrop-filter:blur(4px)}
+.cw-tip>small{grid-column:2;color:#A6A199;font:600 10px/1.2 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.cw-tip>span{grid-column:2}
+.cw-tip>button{grid-column:2;background:#191B1D;color:#E9E5DD;border:1px solid #34312D;border-radius:4px}
+.cw-tip-ivo{grid-row:1/4;grid-column:1;width:56px;height:auto;object-fit:contain;align-self:end;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .cw-hint-compact{position:absolute;left:10px;bottom:56px;max-width:calc(100% - 20px)}
 .cw-root input[type="text"],.cw-root input:not([type]){font:13px var(--font-sans,system-ui);color:#f3f7ef;background:#0c120e;border:1px solid var(--cw-line);border-radius:6px;padding:6px 8px}
 

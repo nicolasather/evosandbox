@@ -34,6 +34,7 @@ SHEETS = {
     "c14": ("civ-14-era4-civic-landmarks.png", []),
     "c05": ("civ-05-human-villager-directions-anim.png", ["--grid", "4x4"]),
     "c09": ("civ-09-villager-task-animations.png", ["--grid", "4x4"]),
+    "c12": ("civ-12-villager-idle-emotional-states.png", ["--grid", "6x4"]),
 }
 COMMON = ["--dilate", "7", "--rowtol", "55"]
 
@@ -97,7 +98,7 @@ def main():
     def put(key, arr):
         sp[key] = trim(arr)
 
-    c02, c03, c04, c05, c07, c08, c09, c10, c13, c14 = (S[k] for k in ["c02", "c03", "c04", "c05", "c07", "c08", "c09", "c10", "c13", "c14"])
+    c02, c03, c04, c05, c07, c08, c09, c10, c12, c13, c14 = (S[k] for k in ["c02", "c03", "c04", "c05", "c07", "c08", "c09", "c10", "c12", "c13", "c14"])
     for i, n in enumerate([0, 1, 2, 3]):
         put(f"tree_con_{i}", c02[n])
     for i, n in enumerate([5, 6, 7, 8]):
@@ -146,6 +147,12 @@ def main():
         put(f"npc_{k}", c10[n])
     for k, n in [("elder", 5), ("toolmaker", 9), ("child", 7), ("trader", 3), ("hunter", 11)]:
         put(f"bust_{k}", c10[n])
+
+    # Ivo (hướng dẫn viên): người áo cam trên cùng bên trái của civ-10
+    put("npc_ivo", c10[0]); put("bust_ivo", c10[1])
+    # civ-12: lưới 6x4 -> trạng thái nhu cầu / cảm xúc
+    for k, n in [("hungry", 7), ("tired", 8), ("alert", 15), ("celebrate", 19)]:
+        put(f"v_{k}", c12[n])
 
     manifest = {}
     for k, a in sp.items():

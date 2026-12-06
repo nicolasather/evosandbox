@@ -618,3 +618,10 @@
 .fam-badge .fam-sw{display:inline-flex;gap:3px}
 .fam-badge .fam-sw i{width:12px;height:12px;border-radius:2px;border:1px solid rgba(233,229,221,.25)}
 .fam-fallback{width:72%;aspect-ratio:1;background-size:200% 200%;background-repeat:no-repeat;border-radius:4px}
+
+/* ---- v3: savannah blueprint line-art behind the empty Merge workspace and the lower inventory (very low contrast, never behind text) ---- */
+:root[data-theme="dark"] #bench-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url(/assets/merge-backdrop-savannah.png) center 78%/cover no-repeat;opacity:.3;mix-blend-mode:screen}
+:root[data-theme="dark"] #rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:-1;pointer-events:none;
+  background:url(/assets/merge-backdrop-savannah.png) center bottom/cover no-repeat;opacity:.22;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}

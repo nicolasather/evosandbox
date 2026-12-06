@@ -3,3 +3,6 @@
 2026-12-06 INFO v3-redesign diorama renderer wired; Playwright localhost 1715x917 and 390x844 OK; pick/place OK
 2026-12-06 INFO v3-redesign lib/families: 2959 items -> 40 families, 1 default fallback; 10 tests pass
 2026-12-06 INFO v3-redesign full verification: tsc OK, eslint OK, jest 219 suites / 1945 tests OK, data:validate OK
+2026-12-06 INFO v3-round2 added Ivo card, civ-12 states, 34% build stage, seasonal trees, procedural weather, world palette, supp-04 backdrop
+2026-12-06 INFO v3-round2 playwright suite (Chrome, dark): 28/28 checks pass - zoom, pause, 1x/4x, 8 dock drawers, 5 layouts, pick, autumn, winter, reload persistence, classic switch
+2026-12-06 INFO v3-round2 live check: https://evosandbox.vercel.app/assets/civ-iso/manifest.json served 104 sprites (commit a45c12d); round-2 commit pending push
