@@ -325,3 +325,8 @@ See `CHANGELOG.md` for what changed in 1.1.0.
 Code is yours, except `components/vengeance/`, which is MIT-licensed by its
 author (see the LICENSE file there). The cited sources belong to the
 institutions that hold them and are linked, not reproduced.
+
+## Civilisation art pipeline (tools/civ-frames)
+- `clean_sheets.py <folder of generated_sheet_NN.png>` removes the flat background of each AI sheet cell and writes `gNN.png` + `cells.json`.
+- `public/assets/civ-frames/g01-g03` (villager animation frames, played by `citizenSprite`) are copied from that output.
+- `build_iso.py <cleaned folder>` rewrites the static sprites in `public/assets/civ-iso` (ground, trees, buildings, props) from the same sheets; the cell-to-key table is at the top of the script. The v4 art stays in git history.
