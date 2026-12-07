@@ -43,6 +43,8 @@ export class IsoAssets {
   /** First loaded key of a preference list. */
   first(...keys: string[]): HTMLImageElement | null { for (const k of keys) { const i = this.pick(k); if (i) return i; } return null; }
   get loaded() { return this.images.size; }
+  /** How many sprites the manifest lists (known once the manifest has arrived). */
+  get total() { return Object.keys(this.sizes).length; }
 }
 
 const NO_GLOSS = /^(fire|res|bust|smoke|foam|tile|puddle|snow)_?/;
@@ -52,14 +54,21 @@ function glossCopy(key: string, img: HTMLImageElement): HTMLImageElement | null 
   const w = img.naturalWidth || img.width; const h = img.naturalHeight || img.height; if (!w || !h) return null;
   try {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); if (!x) return null;
-    x.drawImage(img, 0, 0);
+    try { x.filter = 'saturate(1.14) contrast(1.07)'; } catch { /* older browsers: no colour boost */ }
+    x.drawImage(img, 0, 0); x.filter = 'none';
     x.globalCompositeOperation = 'source-atop';
+    // key light from the upper left, a cool bounce from the lower right
     const g = x.createLinearGradient(0, 0, w * 0.8, h * 0.9);
-    g.addColorStop(0, 'rgba(255,244,222,0.17)'); g.addColorStop(0.38, 'rgba(255,244,222,0.05)'); g.addColorStop(0.62, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,20,10,0.12)');
+    g.addColorStop(0, 'rgba(255,246,226,0.30)'); g.addColorStop(0.4, 'rgba(255,246,226,0.08)'); g.addColorStop(0.62, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,24,48,0.22)');
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const r = x.createRadialGradient(w * 0.3, h * 0.2, 0, w * 0.3, h * 0.2, Math.max(w, h) * 0.38);
-    r.addColorStop(0, 'rgba(255,255,255,0.10)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    // wet specular glints: a soft hot spot and a thin streak
+    const r = x.createRadialGradient(w * 0.32, h * 0.2, 0, w * 0.32, h * 0.2, Math.max(w, h) * 0.34);
+    r.addColorStop(0, 'rgba(255,255,255,0.36)'); r.addColorStop(0.5, 'rgba(255,255,255,0.1)'); r.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = r; x.fillRect(0, 0, w, h);
+    x.save(); x.translate(w * 0.5, h * 0.5); x.rotate(-0.6);
+    const st = x.createLinearGradient(0, -h * 0.5, 0, h * 0.5);
+    st.addColorStop(0.3, 'rgba(255,255,255,0)'); st.addColorStop(0.42, 'rgba(255,255,255,0.16)'); st.addColorStop(0.5, 'rgba(255,255,255,0)');
+    x.fillStyle = st; x.fillRect(-w, -h, w * 2, h * 2); x.restore();
     return c as unknown as HTMLImageElement;
   } catch { return null; }
 }

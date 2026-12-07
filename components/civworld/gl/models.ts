@@ -79,7 +79,7 @@ export function tuftGeo(): THREE.BufferGeometry {
 
 /* ---------------- buildings ---------------- */
 
-export interface BuildingModel { group: THREE.Group; chimneys: THREE.Vector3[]; anim: ((now: number, night: number) => void) | null }
+export interface BuildingModel { group: THREE.Group; chimneys: THREE.Vector3[]; anim: ((now: number, night: number) => void) | null; /** painted-sprite models: height in scene units, used for picking */ hgt?: number }
 export interface BuildStage { site: boolean; progress: number; ratio: number; paused?: boolean }
 
 function finish(body: Acc, glass: Acc | null, extra?: THREE.Object3D[]): THREE.Group {

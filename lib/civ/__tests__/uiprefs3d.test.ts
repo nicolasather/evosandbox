@@ -21,3 +21,11 @@ describe('gloss preference', () => {
     expect(off.gloss).toBe(false); expect(parseUiPrefs('{}').gloss).toBe(true);
   });
 });
+
+describe('painted art preference', () => {
+  it('defaults to on and survives a round trip', () => {
+    expect(DEFAULT_UI.art).toBe(true);
+    const off = parseUiPrefs(serializeUiPrefs({ ...DEFAULT_UI, art: false }));
+    expect(off.art).toBe(false); expect(parseUiPrefs('{}').art).toBe(true);
+  });
+});

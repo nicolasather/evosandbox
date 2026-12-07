@@ -85,6 +85,7 @@ export function SettingsSection({ ui, setUi }: { ui: UiPrefs; setUi: (p: UiPrefs
       </label>
       <label className="cw-check"><input type="checkbox" checked={ui.warm} disabled={ui.style !== '3d'} onChange={e => setUi({ ...ui, warm: e.target.checked })} /> <span>Warm colour grade (3D view only): earthier, closer to the concept art</span></label>
       <label className="cw-check"><input type="checkbox" checked={ui.gloss} disabled={ui.style === 'classic'} onChange={e => setUi({ ...ui, gloss: e.target.checked })} /> <span>Subtle gloss (3D and diorama): a soft sheen on buildings, people and water</span></label>
+      <label className="cw-check"><input type="checkbox" checked={ui.art} disabled={ui.style === 'diorama'} onChange={e => setUi({ ...ui, art: e.target.checked })} /> <span>Painted art (3D and classic views): the new sprites for ground, trees, buildings and villagers; off keeps the low-poly models and the old pixel art</span></label>
       <label className="cw-field">Visual quality
         <select value={ui.quality} onChange={e => setUi({ ...ui, quality: e.target.value as UiPrefs['quality'] })}>
           <option value="low">Low: no ambient loops, 20 fps</option>

@@ -3,13 +3,17 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { BUILDINGS } from '@/lib/civ/data/buildings';
 import { DAY_TICKS, NIGHT_FRACTION } from '@/lib/civ/data/config';
 import { GL_ELEV_DEG } from '@/lib/civ/iso';
-import { activeSeason } from '@/lib/civ/sim';
+import { activeSeason, hasCapability } from '@/lib/civ/sim';
 import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
 import { roleOf, childGrowth } from '@/lib/civ/roles';
-import type { Citizen, CivState } from '@/lib/civ/types';
-import { TILE, hitTest, type Hit, type MapLike, type Terrain, type WorldMap } from '@/lib/civ/world';
+import type { BuildingState, Citizen, CivState } from '@/lib/civ/types';
+import { TILE, hitTest, isWater, tileAt, type Hit, type MapLike, type Terrain, type WorldMap } from '@/lib/civ/world';
 import type { FrameState } from '../render';
+import type { IsoAssets } from '../isoAssets';
+import { buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
 import { Acc } from './acc';
+import { decalCanvas, decorList, paintGround, type DecorItem } from '../flatArt';
+import { Billboard, COS_EL, FLAT, PX_PER_UNIT, SpriteKit, TOWARD, towardCamera, UNIT, unitsOf, YAW } from './sprites';
 import { C, GROUND_BY_SEASON, hash01, type SeasonName } from './palette';
 import { MAT_GLASS, MAT_V, lam, bushGeo, berryGeo, makeBuilding, makeDeer, makeMule, makePerson, rockGeo, stumpGeo, treeCanopy, treeTrunk, tuftGeo, type BuildingModel, type Person } from './models';
 
@@ -24,7 +28,13 @@ const tmpV = new THREE.Vector3();
 export interface Stats { calls: number; triangles: number }
 
 interface BuildingEntry { sig: string; group: THREE.Group; model: BuildingModel; box: THREE.Box3 }
-interface PersonEntry { p: Person; yaw: number; phase: number; lastNow: number }
+/** A villager: a procedural model (`p`) or a painted billboard (`bb`), never both. `h` is its height in scene units (picking). */
+interface PersonEntry { p: Person | null; bb: Billboard | null; h: number; yaw: number; phase: number; lastNow: number }
+type Img = HTMLImageElement | HTMLCanvasElement;
+const QY = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, YAW, 0));
+
+/** Free a group's GPU geometry, except the unit planes every sprite shares. */
+function freeObj(g: THREE.Object3D) { g.traverse(o => { const m = o as THREE.Mesh; if (m.geometry && m.geometry !== UNIT && m.geometry !== FLAT) m.geometry.dispose(); }); }
 interface PickRect { hit: Hit; box: THREE.Box3; depth: number; pad: number }
 
 function campfireModel(): BuildingModel {
@@ -82,7 +92,9 @@ export class Diorama3D {
   private buildings = new Map<string, BuildingEntry>();
   private people = new Map<string, PersonEntry>();
   private trader: THREE.Group | null = null;
-  private kids: { p: Person; born: number }[] = [];
+  private kids: { p: Person | null; bb: Billboard | null; born: number }[] = [];
+  private pier: { key: string; g: THREE.Group } | null = null;
+  private traderArt = false;
   private notesG = new THREE.Group();
   private notesKey = '';
   private smokeTex = radialTexture('rgba(235,232,225,0.9)', 'rgba(235,232,225,0)');
@@ -95,6 +107,16 @@ export class Diorama3D {
   private floodMesh: THREE.Mesh | null = null; private floodKey = '';
   private discRing: THREE.Mesh;
   private fire: BuildingEntry | null = null;
+  /* painted v4 sprites (null until the pane hands them over) */
+  private art: IsoAssets | null = null; private artWant = true;
+  private kit = new SpriteKit();
+  private groundTex: THREE.CanvasTexture | null = null; private waterTex: THREE.CanvasTexture | null = null;
+  private terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+  private decor: { im: THREE.InstancedMesh; items: { m: THREE.Matrix4; tile: number }[] }[] = [];
+  private nodeH = new Map<string, number>();
+  private mode = 'proc';
+  private glow: THREE.Sprite;
+  private tmpC = new THREE.Color(); private nightC = new THREE.Color('#6672b0');
   private onLost = (e: Event) => { e.preventDefault(); this.lost = true; };
 
   constructor(readonly canvas: HTMLCanvasElement) {
@@ -123,18 +145,28 @@ export class Diorama3D {
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(160 * 6), 3));
     const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: '#bcd0da', transparent: true, opacity: 0.4 })); rain.frustumCulled = false; rain.visible = false; this.scene.add(rain);
     this.weather = { snow: mkPts(420, 3, '#f4f8f8', false), rain, flies: mkPts(14, 5, '#f5d678', true) };
+    this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTexture('rgba(255,176,90,0.95)', 'rgba(255,120,40,0)'), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    this.glow.visible = false; this.glow.renderOrder = 5; this.scene.add(this.glow);
+    this.kit.setAnisotropy(Math.min(8, this.renderer.capabilities.getMaxAnisotropy()));
   }
 
   /** Sharpness follows the quality setting: weak machines get a lower pixel ratio and a smaller shadow map. */
-  private glossOn: boolean | null = null; private envTex: THREE.Texture | null = null;
+  private glossOn: boolean | null = null; private glossArt = false; private envTex: THREE.Texture | null = null;
   /** A subtle sheen: soft sky reflections and a lower roughness on every model, a little more on the river. Off restores the matte look. */
   setGloss(on: boolean) {
-    if (this.glossOn === on) return; this.glossOn = on;
+    const art = this.artWant && !!this.art; if (this.glossOn === on && this.glossArt === art) return; this.glossOn = on; this.glossArt = art;
     if (on && !this.envTex) { const pm = new THREE.PMREMGenerator(this.renderer); this.envTex = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
-    this.scene.environment = on ? this.envTex : null; this.scene.environmentIntensity = 0.1;
+    this.scene.environment = on ? this.envTex : null; this.scene.environmentIntensity = art ? 0.25 : 0.1;
     MAT_V.roughness = on ? 0.62 : 1; MAT_V.envMapIntensity = on ? 0.07 : 0; MAT_V.needsUpdate = true;
-    const wm = this.water?.material as THREE.MeshStandardMaterial | undefined; if (wm) { wm.roughness = on ? 0.14 : 0.28; wm.envMapIntensity = on ? 0.9 : 0; wm.needsUpdate = true; }
+    this.terrainMat.roughness = on ? (art ? 0.4 : 0.62) : 1; this.terrainMat.envMapIntensity = on ? (art ? 0.2 : 0.07) : 0; this.terrainMat.needsUpdate = true;
+    const wm = this.water?.material as THREE.MeshStandardMaterial | undefined; if (wm) { wm.roughness = on ? (art ? 0.05 : 0.14) : 0.28; wm.envMapIntensity = on ? (art ? 1.5 : 0.9) : 0; wm.needsUpdate = true; }
   }
+
+  /** Hand over the painted v4 sprites. With `on` false (or while they load) the scene keeps its low-poly models. */
+  setArt(a: IsoAssets | null, on: boolean) { this.art = a; this.artWant = on; }
+  private artReady(): boolean { return this.artWant && !!this.art && !!this.art.get('tile_grass_0'); }
+  /** Changes as sprites finish loading (in coarse steps), so the scene rebuilds a handful of times rather than once per file. */
+  private artStamp(): string { const a = this.art; if (!this.artReady() || !a) return 'p'; return a.loaded >= a.total ? 'f' : String(Math.floor(a.loaded / 20)); }
 
   resize(w: number, h: number, dpr: number, quality: 'low' | 'medium' | 'high' = 'high') {
     this.renderer.setPixelRatio(Math.min(dpr, quality === 'low' ? 1 : quality === 'medium' ? 1.4 : 1.75));
@@ -146,6 +178,7 @@ export class Diorama3D {
   dispose() {
     this.canvas.removeEventListener('webglcontextlost', this.onLost);
     this.scene.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
+    this.kit.dispose(); this.groundTex?.dispose(); this.waterTex?.dispose(); this.terrainMat.dispose();
     this.renderer.dispose();
   }
 
@@ -173,15 +206,18 @@ export class Diorama3D {
 
   private buildGround(map: WorldMap, season: SeasonName, key: string) {
     for (const o of [this.terrain, this.water, this.rippleMesh, this.tufts]) if (o) { this.world.remove(o); o.geometry.dispose(); }
+    this.clearDecor();
     const { w, h } = map; const T = map.terrain;
-    const pos: number[] = []; const col: number[] = []; const base: number[] = [];
-    const push = (x: number, y: number, z: number, c: THREE.Color, k = 1) => { pos.push(x, y, z); col.push(c.r * k, c.g * k, c.b * k); };
-    const quad = (p: number[][], c: THREE.Color, k = 1) => { for (const i of [0, 2, 1, 0, 3, 2]) push(p[i][0], p[i][1], p[i][2], c, k); };
+    const si = season === 'Autumn' ? 0 : season === 'Winter' ? 1 : -1;
+    const tex = this.artReady() ? this.groundTextures(map, si) : null; // painted v4 tiles seen from above, or null for the flat-colour ground
+    const pos: number[] = []; const col: number[] = []; const base: number[] = []; const uv: number[] = [];
+    const push = (x: number, y: number, z: number, c: THREE.Color, k = 1, u = 0, v = 0) => { pos.push(x, y, z); col.push(c.r * k, c.g * k, c.b * k); uv.push(u, v); };
+    const quad = (p: number[][], c: THREE.Color, k = 1, uvs?: number[][]) => { for (const i of [0, 2, 1, 0, 3, 2]) push(p[i][0], p[i][1], p[i][2], c, k, uvs?.[i][0] ?? 0, uvs?.[i][1] ?? 0); };
     const at = (x: number, y: number): Terrain | null => (x < 0 || y < 0 || x >= w || y >= h ? null : T[y * w + x]);
     const topY = (t: Terrain | null) => (t === 'water' ? -0.18 : 0);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const t = T[y * w + x]; const c = this.tileBase(t, x, y, season); const yy = topY(t);
-      quad([[x, yy, y], [x + 1, yy, y], [x + 1, yy, y + 1], [x, yy, y + 1]], c);
+      const t = T[y * w + x]; const c = tex ? new THREE.Color().setScalar(0.95 + hash01(x, y, 5) * 0.07) : this.tileBase(t, x, y, season); const yy = topY(t);
+      quad([[x, yy, y], [x + 1, yy, y], [x + 1, yy, y + 1], [x, yy, y + 1]], c, 1, [[x / w, y / h], [(x + 1) / w, y / h], [(x + 1) / w, (y + 1) / h], [x / w, (y + 1) / h]]);
       base.push(c.r, c.g, c.b);
     }
     // banks: land next to water drops to the river bed; the slab's two front faces are layered earth
@@ -207,19 +243,21 @@ export class Diorama3D {
     };
     face(w, h, w, 0, h); face(0, h, w, h, w);
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
-    this.terrain = new THREE.Mesh(g, MAT_V); this.terrain.receiveShadow = true; this.terrain.castShadow = false; this.world.add(this.terrain);
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+    if (tex) { g.addGroup(0, w * h * 6, 0); g.addGroup(w * h * 6, pos.length / 3 - w * h * 6, 1); this.terrainMat.map = tex.ground; this.terrainMat.needsUpdate = true; } // tops are painted, banks and slab faces stay coloured
+    this.terrain = new THREE.Mesh(g, tex ? [this.terrainMat, MAT_V] : MAT_V); this.terrain.receiveShadow = true; this.terrain.castShadow = false; this.world.add(this.terrain);
     this.terrainBase = new Float32Array(base);
 
     // water: a translucent sheet plus a scrolling ripple layer
-    const wp: number[] = []; const wu: number[] = [];
+    const wp: number[] = []; const wu: number[] = []; const wt: number[] = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (T[y * w + x] !== 'water') continue;
-      for (const [i, j] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { wp.push(x + i, WATER_Y + 0.12, y + j); wu.push((x + i) * 0.35, (y + j) * 0.35); }
+      for (const [i, j] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { wp.push(x + i, WATER_Y + 0.12, y + j); wu.push((x + i) * 0.35, (y + j) * 0.35); wt.push((x + i) / w, (y + j) / h); }
     }
     if (wp.length) {
       const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('uv', new THREE.Float32BufferAttribute(wu, 2)); wg.computeVertexNormals();
-      this.water = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: C.water, transparent: true, opacity: 0.86, roughness: this.glossOn ? 0.14 : 0.28, envMapIntensity: this.glossOn ? 0.9 : 0, metalness: 0.05 })); this.water.receiveShadow = true; this.world.add(this.water);
+      let wb = wg; if (tex) { wb = wg.clone(); wb.setAttribute('uv', new THREE.Float32BufferAttribute(wt, 2)); } // painted water + shore foam, one texel per map tile
+      this.water = new THREE.Mesh(wb, new THREE.MeshStandardMaterial({ color: tex ? '#ffffff' : C.water, map: tex?.water ?? null, transparent: true, opacity: tex ? 0.95 : 0.86, roughness: this.glossOn ? (tex ? 0.05 : 0.14) : 0.28, envMapIntensity: this.glossOn ? (tex ? 1.5 : 0.9) : 0, metalness: 0.05 })); this.water.receiveShadow = true; this.world.add(this.water);
       const rg = wg.clone(); rg.translate(0, 0.012, 0);
       this.rippleMesh = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ map: this.ripple, transparent: true, depthWrite: false, opacity: 0.75 })); this.world.add(this.rippleMesh);
     } else { this.water = null; this.rippleMesh = null; }
@@ -227,11 +265,14 @@ export class Diorama3D {
     // grass tufts
     const spots: [number, number, number][] = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (T[y * w + x] === 'grass') for (let k = 0; k < 2; k++) if (hash01(x, y, k + 40) > 0.3) spots.push([x + 0.1 + hash01(x, y, k + 50) * 0.8, y + 0.1 + hash01(x, y, k + 60) * 0.8, y * w + x]);
-    const tg = tuftGeo(); const tm = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, emissive: new THREE.Color(season === 'Winter' ? '#6f7c70' : '#000000') });
-    this.tufts = new THREE.InstancedMesh(tg, tm, Math.max(1, spots.length)); this.tufts.receiveShadow = true;
-    const mat = new THREE.Matrix4(); const q = new THREE.Quaternion(); const sc = new THREE.Vector3();
-    spots.forEach(([x, z], i) => { const s = 0.8 + hash01(i, 3) * 0.7; q.setFromEuler(new THREE.Euler(0, hash01(i, 4) * 6.28, 0)); mat.compose(new THREE.Vector3(x, 0, z), q, sc.set(s, s, s)); this.tufts!.setMatrixAt(i, mat); });
-    this.tufts.userData.spots = spots; this.world.add(this.tufts);
+    if (tex) { this.tufts = null; this.buildDecor(map, si); } // the painted grass already has its own tufts
+    else {
+      const tg = tuftGeo(); const tm = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, emissive: new THREE.Color(season === 'Winter' ? '#6f7c70' : '#000000') });
+      this.tufts = new THREE.InstancedMesh(tg, tm, Math.max(1, spots.length)); this.tufts.receiveShadow = true;
+      const mat = new THREE.Matrix4(); const q = new THREE.Quaternion(); const sc = new THREE.Vector3();
+      spots.forEach(([x, z], i) => { const s = 0.8 + hash01(i, 3) * 0.7; q.setFromEuler(new THREE.Euler(0, hash01(i, 4) * 6.28, 0)); mat.compose(new THREE.Vector3(x, 0, z), q, sc.set(s, s, s)); this.tufts!.setMatrixAt(i, mat); });
+      this.tufts.userData.spots = spots; this.world.add(this.tufts);
+    }
     this.terrainKey = key; this.revealedSeen = '';
 
     // shadow frustum covers the whole map
@@ -241,12 +282,57 @@ export class Diorama3D {
     this.sun.position.set(w / 2 - 34, 46, h / 2 + 9);
   }
 
+  /** The map's top faces as two canvases: the land (v4 tile sprites turned from their isometric diamonds into top-down squares, season tint like the
+      diorama) and the water with its shore foam. One texel block per tile, so a tile's art never bleeds into its neighbour's cell. */
+  private groundTextures(map: WorldMap, si: number): { ground: THREE.CanvasTexture; water: THREE.CanvasTexture } | null {
+    const A = this.art; if (!A || typeof document === 'undefined') return null;
+    const S = Math.max(24, Math.min(64, Math.floor(4096 / Math.max(map.w, map.h))));
+    const mk = () => { const c = document.createElement('canvas'); c.width = map.w * S; c.height = map.h * S; return c; };
+    const gc = mk(); const wc = mk(); const g = gc.getContext('2d'); const w = wc.getContext('2d'); if (!g || !w) return null;
+    g.imageSmoothingQuality = 'high'; w.imageSmoothingQuality = 'high';
+    const names = ['Spring', 'Autumn', 'Winter'] as const;
+    if (!paintGround(g, w, map, A, si, S, C.waterBed, (t, x, y) => (t === 'water' ? C.water : this.tileBase(t as Terrain, x, y, names[si + 1]).getStyle()))) return null;
+    const mkT = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy()); return t; };
+    this.groundTex?.dispose(); this.waterTex?.dispose();
+    this.groundTex = mkT(gc); this.waterTex = mkT(wc);
+    return { ground: this.groundTex, water: this.waterTex };
+  }
+
+  private clearDecor() { for (const d of this.decor) { this.world.remove(d.im); d.im.dispose(); } this.decor = []; }
+
+  /** Small painted ground details (flowers, reeds, snow, fallen leaves, puddles), seeded per tile exactly as in the sprite view. */
+  private buildDecor(map: WorldMap, si: number) {
+    const groups = new Map<string, DecorItem[]>();
+    for (const d of decorList(map, this.art!, si)) { const l = groups.get(d.key); if (l) l.push(d); else groups.set(d.key, [d]); }
+    for (const list of groups.values()) {
+      const first = list[0]; const flat = first.flat;
+      const mat = flat
+        ? this.kit.track(new THREE.MeshBasicMaterial({ map: this.decalTex(first.img), transparent: true, depthWrite: false, toneMapped: false, opacity: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
+        : this.kit.pack(first.img).mat;
+      const im = new THREE.InstancedMesh(flat ? FLAT : UNIT, mat, list.length); im.frustumCulled = false; im.castShadow = false; im.receiveShadow = false;
+      const items = list.map(d => {
+        const m = new THREE.Matrix4();
+        if (flat) { const u = d.px / 64; m.compose(new THREE.Vector3(d.x, 0.012, d.z), new THREE.Quaternion(), new THREE.Vector3(u, 1, u)); }
+        else { const u = unitsOf(d.img, d.px); m.compose(new THREE.Vector3(d.x, 0, d.z), QY, new THREE.Vector3(u.w, u.h, 1)); }
+        return { m, tile: d.tile };
+      });
+      items.forEach((it, i) => im.setMatrixAt(i, it.m));
+      this.world.add(im); this.decor.push({ im, items });
+    }
+  }
+  private decalCache = new WeakMap<object, THREE.CanvasTexture>();
+  private decalTex(img: Img): THREE.CanvasTexture { let t = this.decalCache.get(img); if (!t) { t = new THREE.CanvasTexture(decalCanvas(img)); t.colorSpace = THREE.SRGBColorSpace; this.decalCache.set(img, t); } return t; }
+
   private syncReveal(map: WorldMap, revealed: string) {
     if (revealed === this.revealedSeen || !this.terrain) return;
     this.revealedSeen = revealed;
     const col = this.terrain.geometry.attributes.color as THREE.BufferAttribute; const n = map.w * map.h;
     for (let i = 0; i < n; i++) { const k = revealed[i] === '1' ? 1 : 0.07; for (let v = 0; v < 6; v++) col.setXYZ(i * 6 + v, this.terrainBase[i * 3] * k, this.terrainBase[i * 3 + 1] * k, this.terrainBase[i * 3 + 2] * k); }
     col.needsUpdate = true;
+    if (this.decor.length) {
+      const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+      for (const d of this.decor) { d.items.forEach((it, i) => d.im.setMatrixAt(i, revealed[it.tile] === '1' ? it.m : zero)); d.im.instanceMatrix.needsUpdate = true; }
+    }
     if (this.tufts) {
       const spots = this.tufts.userData.spots as [number, number, number][]; const m = new THREE.Matrix4(); const q = new THREE.Quaternion();
       spots.forEach(([x, z, tile], i) => { const vis = revealed[tile] === '1'; const s = vis ? 0.8 + hash01(i, 3) * 0.7 : 0.0001; q.setFromEuler(new THREE.Euler(0, hash01(i, 4) * 6.28, 0)); m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s, s)); this.tufts!.setMatrixAt(i, m); });
@@ -272,9 +358,13 @@ export class Diorama3D {
     let h = s.nodes.length * 31 + (s.stumps?.length ?? 0) * 17;
     for (const n of s.nodes) h = (Math.imul(h, 31) + n.x * 97 + n.y * 13 + (s.revealed[n.y * map.w + n.x] === '1' ? 1 : 0) + (n.amount > n.max * 0.4 ? 3 : 0) + (n.amount > 0 ? 5 : 0)) | 0;
     for (const st of s.stumps ?? []) h = (Math.imul(h, 31) + st + (s.revealed[st] === '1' ? 1 : 0)) | 0;
-    const sig = `${map.seed}|${season}|${h}|${s.revealed.length}`;
+    const sig = `${map.seed}|${season}|${h}|${s.revealed.length}|${this.artStamp()}`;
     if (sig === this.nodeSig) return;
-    this.nodeSig = sig;
+    this.nodeSig = sig; this.nodeH.clear();
+    const A = this.artReady() ? this.art! : null; const si = season === 'Autumn' ? 0 : season === 'Winter' ? 1 : -1;
+    const sprites = new Map<Img, [number, number, number, number][]>(); // painted trees, rocks, bushes and stumps, grouped by image
+    const spr = (img: Img, x: number, z: number, w: number, hg: number) => { let l = sprites.get(img); if (!l) { l = []; sprites.set(img, l); } l.push([x, z, w, hg]); };
+    const sh = towardCamera(8) * TOWARD; // the sprite's feet sit a little in front of the tile centre
     for (const m of Object.values(this.inst)) { this.nodeGroup.remove(m); m.dispose(); }
     this.inst = {};
     for (const [, g] of this.deer) this.nodeGroup.remove(g);
@@ -285,12 +375,29 @@ export class Diorama3D {
       if (!vis(n.x, n.y)) continue;
       const r = hash01(n.x, n.y, 9); const sc = 0.88 + hash01(n.x, n.y, 4) * 0.4; const rot = hash01(n.x, n.y, 6) * 6.28;
       const cx = n.x + 0.5 + (hash01(n.x, n.y, 21) - 0.5) * 0.3; const cz = n.y + 0.5 + (hash01(n.x, n.y, 22) - 0.5) * 0.3;
-      if (n.kind === 'tree') { const k = r < 0.55 ? 'Con' : 'Br'; groups[`trunk${k}`].push([cx, cz, sc, rot]); groups[`canopy${k}`].push([cx, cz, sc, rot]); }
+      const tx = A && n.kind === 'tree' ? treeSprite(A, n.x, n.y, si).img : null;
+      const rx = A && (n.kind === 'rock' || n.kind === 'bush') ? A.get(resourceSpriteKey(n.kind, n.max > 0 ? n.amount / n.max : 0)) : null;
+      if (tx) { const u = unitsOf(tx, treeHeightPx(n.x, n.y), true); spr(tx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      else if (rx) { const u = unitsOf(rx, resourceWidthPx(n.kind)); spr(rx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      else if (n.kind === 'tree') { const k = r < 0.55 ? 'Con' : 'Br'; groups[`trunk${k}`].push([cx, cz, sc, rot]); groups[`canopy${k}`].push([cx, cz, sc, rot]); }
       else if (n.kind === 'rock') groups.rock.push([cx, cz, sc * 0.95, rot]);
       else if (n.kind === 'bush') { groups.bush.push([cx, cz, sc, rot]); if (n.amount > n.max * 0.4) groups.berry.push([cx, cz, sc, rot]); }
       else if (n.kind === 'game') { const d = makeDeer(); d.position.set(cx, 0, cz); d.rotation.y = rot; d.userData.id = n.id; d.userData.ph = r * 9; this.nodeGroup.add(d); this.deer.set(n.id, d); }
     }
-    for (const st of s.stumps ?? []) { const x = st % map.w; const y = Math.floor(st / map.w); if (vis(x, y) && !s.nodes.some(q => q.x === x && q.y === y)) groups.stump.push([x + 0.5, y + 0.5, 0.9 + hash01(x, y, 3) * 0.3, hash01(x, y, 6) * 6.28]); }
+    const stump = A?.get('res_stump');
+    for (const st of s.stumps ?? []) {
+      const x = st % map.w; const y = Math.floor(st / map.w);
+      if (!vis(x, y) || s.nodes.some(q => q.x === x && q.y === y)) continue;
+      if (stump) { const u = unitsOf(stump, 40); spr(stump, x + 0.5 + sh, y + 0.5 + sh, u.w, u.h); } else groups.stump.push([x + 0.5, y + 0.5, 0.9 + hash01(x, y, 3) * 0.3, hash01(x, y, 6) * 6.28]);
+    }
+    let si2 = 0;
+    for (const [img, list] of sprites) {
+      const pk = this.kit.pack(img); const im = new THREE.InstancedMesh(UNIT, pk.mat, list.length);
+      const m4s = new THREE.Matrix4(); const pv2 = new THREE.Vector3(); const sv2 = new THREE.Vector3();
+      list.forEach(([x, z, w, hg], i) => { m4s.compose(pv2.set(x, 0, z), QY, sv2.set(w, hg, 1)); im.setMatrixAt(i, m4s); });
+      im.customDepthMaterial = pk.depth; im.castShadow = true; im.frustumCulled = false;
+      this.nodeGroup.add(im); this.inst[`spr${si2++}`] = im;
+    }
     const mats: Record<string, THREE.Material> = { berry: lam('#b83a3a') };
     const q = new THREE.Quaternion(); const m4 = new THREE.Matrix4(); const e = new THREE.Euler(); const sv = new THREE.Vector3(); const pv = new THREE.Vector3();
     for (const [key, list] of Object.entries(groups)) {
@@ -314,11 +421,13 @@ export class Diorama3D {
     for (const b of s.buildings) {
       seen.add(b.id);
       const site = b.state === 'site';
-      const sig = `${b.kind}|${site ? 's' : 'd'}|${site ? Math.floor(b.progress * 12) : b.kind === 'farm' ? Math.floor(b.progress * 4) : b.kind === 'orchard' ? Math.floor(((b.amount ?? 0) / Math.max(1, b.max ?? 1)) * 4) : 0}|${b.paused ? 1 : 0}|${b.w}x${b.h}|${b.x},${b.y}`;
+      const stock = s.stock as unknown as Record<string, number>;
+      const piles = b.kind === 'storage' && !site ? (stock.wood > 5 ? 1 : 0) + (stock.stone > 5 ? 2 : 0) : 0;
+      const sig = `${this.artStamp()}|${piles}|${b.kind}|${site ? 's' : 'd'}|${site ? Math.floor(b.progress * 12) : b.kind === 'farm' ? Math.floor(b.progress * 4) : b.kind === 'orchard' ? Math.floor(((b.amount ?? 0) / Math.max(1, b.max ?? 1)) * 4) : 0}|${b.paused ? 1 : 0}|${b.w}x${b.h}|${b.x},${b.y}`;
       let e = this.buildings.get(b.id);
       if (!e || e.sig !== sig) {
-        if (e) { this.world.remove(e.group); e.group.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); }); }
-        const model = b.kind === 'campfire' && !site ? campfireModel() : makeBuilding(b.kind, b.w, b.h, { site, progress: b.progress, ratio: b.kind === 'farm' ? b.progress : b.kind === 'orchard' ? (b.amount ?? 0) / Math.max(1, b.max ?? 1) : 0, paused: b.paused });
+        if (e) { this.world.remove(e.group); freeObj(e.group); }
+        const model = this.artBuilding(b, s, site, piles) ?? (b.kind === 'campfire' && !site ? campfireModel() : makeBuilding(b.kind, b.w, b.h, { site, progress: b.progress, ratio: b.kind === 'farm' ? b.progress : b.kind === 'orchard' ? (b.amount ?? 0) / Math.max(1, b.max ?? 1) : 0, paused: b.paused }));
         model.group.position.set(b.x + b.w / 2, 0, b.y + b.h / 2);
         this.world.add(model.group);
         e = { sig, group: model.group, model, box: new THREE.Box3() };
@@ -328,13 +437,59 @@ export class Diorama3D {
       if (animate) e.model.anim?.(now, night);
       if (b.kind === 'campfire') this.fire = e;
     }
-    for (const [id, e] of this.buildings) if (!seen.has(id)) { this.world.remove(e.group); e.group.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); }); this.buildings.delete(id); if (this.fire === e) this.fire = null; }
+    for (const [id, e] of this.buildings) if (!seen.has(id)) { this.world.remove(e.group); freeObj(e.group); this.buildings.delete(id); if (this.fire === e) this.fire = null; }
+    this.syncPier(s);
+  }
+
+  /** A painted building (or the campfire) as an upright sprite in front of its footprint centre, sized like the sprite view; null while its image is missing. */
+  private artBuilding(b: BuildingState, s: CivState, site: boolean, piles: number): BuildingModel | null {
+    const A = this.artReady() ? this.art : null; if (!A) return null;
+    const g = new THREE.Group();
+    if (b.kind === 'campfire' && !site) {
+      const bb = new Billboard(this.kit, true); const f0 = towardCamera(14) * TOWARD; bb.mesh.position.set(f0, 0, f0); g.add(bb.mesh);
+      const frame = (now: number) => { const img = A.first(`fire_${1 + (Math.floor(now / 130) % 3)}`, 'fire_2'); if (img) { const u = unitsOf(img, 86); bb.set(img, u.w, u.h); } };
+      frame(0);
+      return { group: g, chimneys: [], anim: now => frame(now), hgt: 1.6 };
+    }
+    const img = buildingSprite(A, b, s); if (!img) return null;
+    const flat = FLAT_KINDS.has(b.kind); const span = b.w + b.h;
+    const bb = new Billboard(this.kit, !flat); const u = unitsOf(img, buildingWidthPx(b)); bb.set(img, u.w, u.h);
+    const sh = towardCamera(span * 8 * (flat ? 0.7 : 0.82)) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh);
+    if (piles) { // stock shows as piles beside the store
+      for (const [bit, key, dir, size, off] of [[1, 'prop_woodpile', -1, 34, 6], [2, 'prop_stonepile', 1, 30, 8]] as const) {
+        const pi = A.get(key); if (!(piles & bit) || !pi) continue;
+        const pu = unitsOf(pi, size); const pb = new Billboard(this.kit); pb.set(pi, pu.w, pu.h);
+        const across = (dir * span * 17) / PX_PER_UNIT * TOWARD; const down = towardCamera(span * 8 * 0.82 + off) * TOWARD;
+        pb.mesh.position.set(across + down, 0, -across + down); g.add(pb.mesh);
+      }
+    }
+    if (site) { // progress strip above the build
+      const bar = new THREE.Group(); bar.rotation.y = YAW; bar.position.set(sh, u.h + 0.3, sh);
+      const bg = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.14), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.6, depthTest: false }));
+      const fw = Math.max(0.001, 1.04 * b.progress); const fill = new THREE.Mesh(new THREE.PlaneGeometry(fw, 0.09), new THREE.MeshBasicMaterial({ color: '#C4642C', depthTest: false }));
+      fill.position.set(-0.52 + fw / 2, 0, 0.001); bg.renderOrder = 30; fill.renderOrder = 31; bar.add(bg, fill); g.add(bar);
+    }
+    const smokes = !site && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln');
+    return { group: g, chimneys: smokes ? [new THREE.Vector3(sh + 0.15, u.h * 0.8, sh)] : [], anim: null, hgt: flat ? Math.min(u.h, 0.6) : u.h };
+  }
+
+  /** A wooden pier at the river bank once traders come by water. */
+  private syncPier(s: CivState) {
+    const map = this.lastMap; const A = this.artReady() ? this.art : null;
+    const at = A && map && hasCapability(s, 'trade') && A.get('prop_pier') ? findPier(map, s.buildings[0]) : null;
+    const key = at && s.revealed[at.y * (map as WorldMap).w + at.x] === '1' ? `${at.x},${at.y}|${this.artStamp()}` : '';
+    if (this.pier?.key === key) return;
+    if (this.pier) { this.world.remove(this.pier.g); this.pier = null; }
+    if (!key || !at || !A) return;
+    const img = A.get('prop_pier')!; const u = unitsOf(img, 72); const bb = new Billboard(this.kit); bb.set(img, u.w, u.h);
+    const sh = towardCamera(21) * TOWARD; const g = new THREE.Group(); bb.mesh.position.set(sh, 0.04, sh); g.add(bb.mesh); g.position.set(at.x + 0.5, 0, at.y + 0.5);
+    this.world.add(g); this.pier = { key, g };
   }
 
   /* ---------------- people ---------------- */
 
   private animPerson(pe: PersonEntry, c: Citizen, s: CivState, now: number, animate: boolean) {
-    const P = pe.p; const t = animate ? now : 0;
+    const P = pe.p!; const t = animate ? now : 0;
     P.body.position.set(0, 0, 0); P.body.rotation.set(0, 0, 0); P.head.rotation.set(0, 0, 0);
     P.armL.rotation.set(0, 0, 0); P.armR.rotation.set(0, 0, 0); P.legL.rotation.set(0, 0, 0); P.legR.rotation.set(0, 0, 0);
     for (const [k, o] of Object.entries(P.tools)) o.visible = k === 'staff' ? c.age === 'elder' : false;
@@ -372,42 +527,78 @@ export class Diorama3D {
   /** Children are a cohort of birth ticks, so each small figure plays near the fire and grows with its age. */
   private syncChildren(s: CivState, f: FrameState) {
     const fire = s.buildings[0]; const list = fire ? (s.children ?? []) : [];
-    while (this.kids.length > list.length) { const k = this.kids.pop()!; this.world.remove(k.p.group); k.p.group.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); }); }
+    const A = this.artReady() ? this.art : null;
+    while (this.kids.length > list.length) { const k = this.kids.pop()!; const o = k.p?.group ?? k.bb!.mesh; this.world.remove(o); freeObj(o); }
     for (let i = 0; i < list.length; i++) {
       let k = this.kids[i];
-      if (!k) { const p = makePerson('child' + i + ':' + list[i], false); p.body.scale.setScalar(1); this.world.add(p.group); k = { p, born: list[i] }; this.kids[i] = k; }
-      k.born = list[i]; const grow = childGrowth(k.born, s.tick, CHILD_GROWTH_TICKS); const P = k.p;
-      for (const o of Object.values(P.tools)) o.visible = false;
+      if (!k) {
+        if (A) { const bb = new Billboard(this.kit); this.world.add(bb.mesh); k = { p: null, bb, born: list[i] }; }
+        else { const p = makePerson('child' + i + ':' + list[i], false); p.body.scale.setScalar(1); this.world.add(p.group); k = { p, bb: null, born: list[i] }; }
+        this.kids[i] = k;
+      }
+      k.born = list[i]; const grow = childGrowth(k.born, s.tick, CHILD_GROWTH_TICKS);
       const t = f.animate ? f.now : 0; const rad = 1.6 + (i % 3) * 0.7; const sp = 1 / (2600 + i * 450); const a = t * sp * (i % 2 ? 1 : -1) + i * 1.9;
       const x = fire!.x + fire!.w / 2 + Math.cos(a) * rad; const z = fire!.y + fire!.h / 2 + Math.sin(a) * rad;
       const sw = f.animate ? Math.sin(t / 130 + i) : 0;
-      P.group.scale.setScalar(0.5 + 0.38 * grow); P.group.position.set(x, 0, z); P.group.rotation.y = Math.atan2(-Math.sin(a) * (i % 2 ? 1 : -1), Math.cos(a) * (i % 2 ? 1 : -1)) + (i % 2 ? Math.PI / 2 : -Math.PI / 2) * 0;
+      if (k.bb) {
+        const img = A?.get('npc_child') ?? null; const u = img ? unitsOf(img, 34 + 24 * grow, true) : { w: 0, h: 0 };
+        const sgn = i % 2 ? 1 : -1; k.bb.set(img, u.w, u.h, -Math.sin(a) * sgn < 0);
+        const sh = towardCamera(5) * TOWARD; k.bb.mesh.position.set(x + sh, Math.abs(sw) * 0.05, z + sh);
+        continue;
+      }
+      const P = k.p!;
+      for (const o of Object.values(P.tools)) o.visible = false;
+      P.group.scale.setScalar(0.5 + 0.38 * grow); P.group.position.set(x, 0, z); P.group.rotation.y = Math.atan2(-Math.sin(a) * (i % 2 ? 1 : -1), Math.cos(a) * (i % 2 ? 1 : -1));
       P.body.position.set(0, Math.abs(sw) * 0.05, 0); P.body.rotation.set(0, 0, 0); P.legL.rotation.x = sw * 0.8; P.legR.rotation.x = -sw * 0.8; P.armL.rotation.x = -sw * 0.6; P.armR.rotation.x = sw * 0.6;
     }
   }
 
+  private dropPerson(pe: PersonEntry) { const o = pe.p?.group ?? pe.bb!.mesh; this.world.remove(o); freeObj(o); }
+
   private syncPeople(s: CivState, f: FrameState) {
     const seen = new Set<string>();
+    const A = this.artReady() ? this.art : null;
     for (const c of s.citizens) {
       seen.add(c.id);
       let pe = this.people.get(c.id);
-      if (!pe) { const p = makePerson(c.id, c.age === 'elder'); this.world.add(p.group); pe = { p, yaw: 0, phase: hash01(c.id.length, c.id.charCodeAt(c.id.length - 1)) * 6.28, lastNow: f.now }; this.people.set(c.id, pe); }
+      if (!pe) {
+        const phase = hash01(c.id.length, c.id.charCodeAt(c.id.length - 1)) * 6.28;
+        if (A) { const bb = new Billboard(this.kit); this.world.add(bb.mesh); pe = { p: null, bb, h: 1.6, yaw: 0, phase, lastNow: f.now }; }
+        else { const p = makePerson(c.id, c.age === 'elder'); this.world.add(p.group); pe = { p, bb: null, h: 1.2, yaw: 0, phase, lastNow: f.now }; }
+        this.people.set(c.id, pe);
+      }
       const ix = c.px + (c.x - c.px) * f.alpha; const iy = c.py + (c.y - c.py) * f.alpha;
       const dx = c.x - c.px; const dy = c.y - c.py;
+      const onBridge = s.buildings.some(b => b.kind === 'bridge' && b.state === 'done' && ix + 0.5 >= b.x && ix + 0.5 <= b.x + b.w && iy + 0.5 >= b.y && iy + 0.5 <= b.y + b.h);
+      if (pe.bb && A) { // a painted villager: the sprite view's pose, direction and walk cycle, standing in the 3D scene
+        const sp = citizenSprite(A, c, s, f.now, f.animate);
+        const u = sp.img ? unitsOf(sp.img, sp.h, true) : { w: 0, h: 0 };
+        pe.bb.set(sp.img, u.w, u.h, sp.flip); pe.h = u.h || 1.6;
+        const sh = towardCamera(5) * TOWARD;
+        pe.bb.mesh.position.set(ix + 0.5 + sh, (onBridge ? 0.45 : 0) + sp.bob / (PX_PER_UNIT * COS_EL), iy + 0.5 + sh);
+        continue;
+      }
       const want = Math.hypot(dx, dy) > 0.01 ? Math.atan2(dx, dy) : ({ e: Math.PI / 2, w: -Math.PI / 2, s: 0, n: Math.PI } as const)[c.facing];
       let d = want - pe.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); pe.yaw += d * (f.animate ? 0.25 : 1);
-      const onBridge = s.buildings.some(b => b.kind === 'bridge' && b.state === 'done' && ix + 0.5 >= b.x && ix + 0.5 <= b.x + b.w && iy + 0.5 >= b.y && iy + 0.5 <= b.y + b.h);
-      pe.p.group.position.set(ix + 0.5, onBridge ? 0.45 : 0, iy + 0.5); pe.p.group.rotation.y = pe.yaw;
+      const P = pe.p!;
+      P.group.position.set(ix + 0.5, onBridge ? 0.45 : 0, iy + 0.5); P.group.rotation.y = pe.yaw;
       this.animPerson(pe, c, s, f.now, f.animate);
     }
-    for (const [id, pe] of this.people) if (!seen.has(id)) { this.world.remove(pe.p.group); pe.p.group.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); }); this.people.delete(id); }
+    for (const [id, pe] of this.people) if (!seen.has(id)) { this.dropPerson(pe); this.people.delete(id); }
     this.syncChildren(s, f);
     // a visiting trader with a mule, beside the fire
     const fire = s.buildings[0];
     const show = !!s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && !!fire;
-    if (show && !this.trader) { const g = new THREE.Group(); const p = makePerson('trader', false); p.group.position.x = -0.5; p.tools.staff.visible = true; const mule = makeMule(); mule.position.x = 0.5; mule.rotation.y = -0.6; g.add(p.group, mule); this.world.add(g); this.trader = g; }
+    if (this.trader && this.traderArt !== !!A) { this.world.remove(this.trader); freeObj(this.trader); this.trader = null; }
+    if (show && !this.trader) {
+      const g = new THREE.Group();
+      const ti = A?.get('npc_trader');
+      if (A && ti) { const u = unitsOf(ti, 76, true); const bb = new Billboard(this.kit); bb.set(ti, u.w, u.h); const sh = towardCamera(8) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh); this.traderArt = true; }
+      else { const p = makePerson('trader', false); p.group.position.x = -0.5; p.tools.staff.visible = true; const mule = makeMule(); mule.position.x = 0.5; mule.rotation.y = -0.6; g.add(p.group, mule); this.traderArt = false; }
+      this.world.add(g); this.trader = g;
+    }
     if (!show && this.trader) { this.world.remove(this.trader); this.trader = null; }
-    if (this.trader && fire) this.trader.position.set(fire.x + 3, 0, fire.y + 3);
+    if (this.trader && fire) { const o = this.traderArt ? 2.5 : 3; this.trader.position.set(fire.x + o, 0, fire.y + o); }
   }
 
   /* ---------------- sky, fire, smoke, weather ---------------- */
@@ -424,6 +615,29 @@ export class Diorama3D {
     this.fireLight.intensity = (3 + night * 38) * fl;
     const fire = s.buildings[0]; if (fire) this.fireLight.position.set(fire.x + fire.w / 2, 0.9, fire.y + fire.h / 2);
     return night;
+  }
+
+  /** Painted sprites are unlit, so the day-night cycle reaches them as a tint, and the campfire gets a warm glow after dark. */
+  private tintArt(night: number, s: CivState, f: FrameState) {
+    this.tmpC.setRGB(1, 1, 1).lerp(this.nightC, night * 0.85); this.kit.tint(this.tmpC);
+    const fire = s.buildings[0]; const on = this.mode === 'art' && !!fire && night > 0.02;
+    this.glow.visible = on;
+    if (on) {
+      const fl = f.animate ? 1 + Math.sin(f.now / 90) * 0.08 + Math.sin(f.now / 37) * 0.05 : 1; const r = 9 * fl;
+      this.glow.position.set(fire.x + fire.w / 2, 0.8, fire.y + fire.h / 2); this.glow.scale.set(r, r, 1); (this.glow.material as THREE.SpriteMaterial).opacity = night * 0.5;
+    }
+  }
+
+  /** Painted and low-poly actors are different objects: when the art becomes available (or is switched off) every one is rebuilt. */
+  private resetActors() {
+    for (const pe of this.people.values()) this.dropPerson(pe);
+    this.people.clear();
+    for (const k of this.kids) { const o = k.p?.group ?? k.bb!.mesh; this.world.remove(o); freeObj(o); }
+    this.kids = [];
+    if (this.trader) { this.world.remove(this.trader); freeObj(this.trader); this.trader = null; }
+    for (const e of this.buildings.values()) { this.world.remove(e.group); freeObj(e.group); }
+    this.buildings.clear(); this.fire = null; this.ghostKey = ''; this.nodeSig = '';
+    if (this.pier) { this.world.remove(this.pier.g); this.pier = null; }
   }
 
   private puff(i: number): THREE.Sprite {
@@ -483,12 +697,19 @@ export class Diorama3D {
     const g = f.ghost;
     if (!g) { this.ghostG.visible = false; return; }
     const def = BUILDINGS[g.kind as keyof typeof BUILDINGS]; if (!def) { this.ghostG.visible = false; return; }
-    const key = `${g.kind}|${g.valid}|${g.far}`;
+    const A = this.artReady() ? this.art : null;
+    const key = `${g.kind}|${g.valid}|${g.far}|${this.artStamp()}`;
     if (key !== this.ghostKey) {
       this.ghostKey = key; this.ghostG.clear();
       const { w, h } = def.footprint; const col = g.valid ? (g.far ? '#ffc107' : '#4caf50') : '#e53935';
       const slab = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.4, depthWrite: false })); slab.rotation.x = -Math.PI / 2; slab.position.y = 0.04; this.ghostG.add(slab);
-      if (g.valid) {
+      const fake = { id: 'ghost', kind: g.kind, x: g.x, y: g.y, w, h, state: 'done', progress: 1, paid: {}, workers: 0 } as unknown as BuildingState;
+      const gi = g.valid && A ? buildingSprite(A, fake, s) : null;
+      if (gi) { // a faint preview of the painted building
+        const u = unitsOf(gi, buildingWidthPx(fake)); const sp = towardCamera((w + h) * 8 * 0.82) * TOWARD;
+        const m = new THREE.Mesh(UNIT, new THREE.MeshBasicMaterial({ map: this.kit.pack(gi).tex, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+        m.rotation.y = YAW; m.scale.set(u.w, u.h, 1); m.position.set(sp, 0, sp); this.ghostG.add(m);
+      } else if (g.valid) {
         const m = makeBuilding(g.kind, w, h, { site: false, progress: 1, ratio: 0 }).group;
         m.traverse(o => { const me = o as THREE.Mesh; if (me.isMesh) { const mat = (me.material as THREE.Material).clone(); mat.transparent = true; (mat as THREE.MeshLambertMaterial).opacity = 0.55; mat.depthWrite = false; me.material = mat; me.castShadow = false; } });
         this.ghostG.add(m);
@@ -496,7 +717,6 @@ export class Diorama3D {
     }
     this.ghostG.visible = true;
     const fp = def.footprint; this.ghostG.position.set(g.x + fp.w / 2, 0, g.y + fp.h / 2);
-    void s;
   }
 
   private syncNotes(s: CivState) {
@@ -511,7 +731,7 @@ export class Diorama3D {
 
   private syncFlood(map: WorldMap, s: CivState) {
     const ph = s.hazard && (s.hazard.phase === 'active' || s.hazard.phase === 'warned') ? s.hazard.phase : '';
-    const key = `${map.seed}|${ph}`;
+    const key = `${map.seed}|${ph}|${this.artStamp()}`;
     if (key === this.floodKey) return; this.floodKey = key;
     if (this.floodMesh) { this.scene.remove(this.floodMesh); this.floodMesh.geometry.dispose(); this.floodMesh = null; }
     if (!ph) return;
@@ -524,6 +744,16 @@ export class Diorama3D {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     this.floodMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: ph === 'active' ? '#286eaa' : '#ffc107', transparent: true, opacity: ph === 'active' ? 0.42 : 0.2, depthWrite: false }));
     this.scene.add(this.floodMesh);
+    const pud = this.artReady() && ph === 'active' ? this.art!.get('puddle') : null;
+    if (pud) { // a few painted puddles on the flooded ground, as in the sprite view
+      const spots: [number, number][] = [];
+      for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) if (T[y * map.w + x] !== 'water' && isoHash(x, y, 5) % 4 === 0 && [-2, -1, 0, 1, 2].some(dy => [-2, -1, 0, 1, 2].some(dx => isWater(tileAt(map, x + dx, y + dy))))) spots.push([x + 0.5, y + 0.55]);
+      if (spots.length) {
+        const im = new THREE.InstancedMesh(FLAT, this.kit.track(new THREE.MeshBasicMaterial({ map: this.decalTex(pud), transparent: true, depthWrite: false, toneMapped: false, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2 })), spots.length);
+        const m4 = new THREE.Matrix4(); spots.forEach(([x, z], i) => { m4.compose(new THREE.Vector3(x, 0.035, z), new THREE.Quaternion(), new THREE.Vector3(0.9, 1, 0.9)); im.setMatrixAt(i, m4); });
+        im.frustumCulled = false; this.floodMesh.add(im);
+      }
+    }
   }
 
   private syncOverlays(s: CivState, f: FrameState) {
@@ -550,12 +780,15 @@ export class Diorama3D {
     if (this.lost) return;
     this.lastS = s; this.lastMap = map; this.lastAlpha = f.alpha;
     const season = activeSeason(s) as SeasonName;
-    const key = `${map.seed}|${map.w}x${map.h}|${season}`;
+    const key = `${map.seed}|${map.w}x${map.h}|${season}|${this.artStamp()}`;
+    const mode = this.artReady() ? 'art' : 'proc';
+    if (mode !== this.mode) { this.mode = mode; this.resetActors(); }
     if (key !== this.terrainKey) { this.buildGround(map, season, key); this.nodeSig = ''; }
     this.syncReveal(map, s.revealed);
     if (this.rippleMesh) this.ripple.offset.set((f.now / 14000) % 1, (f.now / 23000) % 1);
     this.syncCamera(f.cam, f.view);
     const night = this.lights(s, f.now, f.animate);
+    this.tintArt(night, s, f);
     const wantShadow = f.quality !== 'low';
     if (wantShadow !== this.shadowOn) { this.shadowOn = wantShadow; this.sun.castShadow = wantShadow; this.renderer.shadowMap.needsUpdate = true; }
     this.syncNodes(map, s, season);
@@ -591,9 +824,9 @@ export class Diorama3D {
       const sh = (c - a) * 0.08; rects.push({ hit, box, depth, pad: 0 });
       const r = rects[rects.length - 1] as PickRect & { r?: number[] }; r.r = [a + sh - pad, b - pad, c - sh + pad, d + pad];
     };
-    for (const n of s.nodes) if (s.revealed[n.y * map.w + n.x] === '1') add({ type: 'node', node: n as never }, n.x + 0.2, n.y + 0.2, n.x + 0.8, n.y + 0.8, n.kind === 'tree' ? 2.3 : n.kind === 'rock' ? 0.7 : 0.8, n.x + n.y + 1, 4);
-    for (const b of s.buildings) add({ type: 'building', building: b as never }, b.x, b.y, b.x + b.w, b.y + b.h, this.heightOf(b.kind), b.x + b.w + b.y + b.h - 0.5 - (b.kind === 'road' || b.kind === 'farm' || b.kind === 'channel' || b.kind === 'bridge' || b.kind === 'orchard' ? 3 : 0), 0);
-    for (const c of s.citizens) { const ix = c.px + (c.x - c.px) * this.lastAlpha + 0.5; const iy = c.py + (c.y - c.py) * this.lastAlpha + 0.5; add({ type: 'citizen', id: c.id }, ix - 0.3, iy - 0.3, ix + 0.3, iy + 0.3, 1.2, ix + iy + 20, 8); }
+    for (const n of s.nodes) if (s.revealed[n.y * map.w + n.x] === '1') add({ type: 'node', node: n as never }, n.x + 0.2, n.y + 0.2, n.x + 0.8, n.y + 0.8, this.nodeH.get(`${n.x},${n.y}`) ?? (n.kind === 'tree' ? 2.3 : n.kind === 'rock' ? 0.7 : 0.8), n.x + n.y + 1, this.mode === 'art' ? 14 : 4);
+    for (const b of s.buildings) add({ type: 'building', building: b as never }, b.x, b.y, b.x + b.w, b.y + b.h, this.buildings.get(b.id)?.model.hgt ?? this.heightOf(b.kind), b.x + b.w + b.y + b.h - 0.5 - (b.kind === 'road' || b.kind === 'farm' || b.kind === 'channel' || b.kind === 'bridge' || b.kind === 'orchard' ? 3 : 0), this.mode === 'art' ? 12 : 0);
+    for (const c of s.citizens) { const ix = c.px + (c.x - c.px) * this.lastAlpha + 0.5; const iy = c.py + (c.y - c.py) * this.lastAlpha + 0.5; add({ type: 'citizen', id: c.id }, ix - 0.3, iy - 0.3, ix + 0.3, iy + 0.3, this.people.get(c.id)?.h ?? 1.2, ix + iy + 20, 8); }
     let best: PickRect | null = null;
     for (const r of rects) { const q = (r as PickRect & { r: number[] }).r; if (sx >= q[0] && sx <= q[2] && sy >= q[1] && sy <= q[3] && (!best || r.depth > best.depth)) best = r; }
     if (best) return best.hit;

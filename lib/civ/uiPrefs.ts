@@ -9,10 +9,10 @@ export type HintMode = 'bubbles' | 'compact' | 'off';
 export interface AudioPrefs { master: number; effects: number; ambience: number; muted: boolean }
 /** '3d' is the real WebGL view; 'diorama' is the sprite isometric fallback; 'classic' is the original top-down view. */
 export type ViewStyle = '3d' | 'diorama' | 'classic';
-export interface UiPrefs { style: ViewStyle; /** warm colour grade over the 3D view, close to the concept art */ warm: boolean; /** subtle sheen on every Civilisation view */ gloss: boolean; quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
+export interface UiPrefs { style: ViewStyle; /** warm colour grade over the 3D view, close to the concept art */ warm: boolean; /** subtle sheen on every Civilisation view */ gloss: boolean; /** the painted v4 sprite art in the 3D and classic views (off: low-poly models and the old pixel art) */ art: boolean; quality: Quality; uiScale: number; compact: boolean; hints: HintMode; reduceMotion: boolean; overlays: boolean; audio: AudioPrefs }
 
 export const DEFAULT_UI: UiPrefs = {
-  style: '3d', warm: true, gloss: true, quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
+  style: '3d', warm: true, gloss: true, art: true, quality: 'high', uiScale: 1, compact: false, hints: 'bubbles', reduceMotion: false, overlays: false,
   audio: { master: 0.6, effects: 0.8, ambience: 0.4, muted: true }, // muted until the player turns sound on
 };
 
@@ -32,6 +32,7 @@ export function parseUiPrefs(raw: string | null | undefined): UiPrefs {
       style: o.style === 'classic' ? 'classic' : o.style === 'diorama' && o.styleV === 2 ? 'diorama' : '3d',
       warm: o.warm !== false,
       gloss: o.gloss !== false,
+      art: o.art !== false,
       quality: o.quality === 'low' || o.quality === 'medium' || o.quality === 'high' ? o.quality : DEFAULT_UI.quality,
       uiScale: (UI_SCALES as readonly number[]).includes(o.uiScale as number) ? (o.uiScale as number) : 1,
       compact: o.compact === true,

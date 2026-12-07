@@ -1,3 +1,9 @@
+## Painted v4 art in 3D and classic views, one character style, stronger gloss (2026-12-07)
+- 3D view: ground, water, trees, bushes, rocks, buildings, storage piles, fire, pier, villagers, children and trader now use the v4 sprites as lit billboards (day/night tint, shadows, fog of war, picking and seasons kept). Classic view paints the same ground and sprites. Settings > "Painted art" turns it off (low-poly and old pixel art return); the 3D models remain the per-object fallback while sprites load.
+- Every adult villager now uses the painted character set (elder, hunter, toolmaker, Ivo), so no blocky voxel figures are mixed with painted ones in any view; work shows as bobbing.
+- Gloss: stronger sprite highlights and colour boost, sheen on the painted ground, glossier water and ground materials in 3D.
+- No change to simulation or saves.
+
 ## Civilisation sprites v4 (2026-12-07)
 - Art: the 12 Civilisation sheets in `public/assets/visual-reference/civilisation/` are replaced by the v4 set (4096 px wide). `tools/civ-iso/build.py` was rewritten for the new layouts (cells and boxes are declared per sprite) and now cuts 177 sprites into `public/assets/civ-iso` (about 5 MB after 256-colour quantising); `--contact` writes a review sheet.
 - Diorama view: real 3D-looking ground tiles (grass x5, dirt, sand, water, cobble, cliff edges on the map border, shore foam), flowers, reeds, snow piles, leaf piles and puddles, winter/autumn/fruit trees, house in 3 stages, pier, painted smoke, two-frame walk/chop/crouch/sow/harvest/cook/sleep animation, new portraits and NPCs, 8 cobble and 2 bridge and 2 channel variants.

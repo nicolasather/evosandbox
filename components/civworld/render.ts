@@ -6,7 +6,11 @@ import { visibleTiles, type Camera, type Size } from '@/lib/civ/camera';
 import type { AssetStore } from './assets';
 import { ambientAnimals, buildingFx, groundDecor, seasonIndex, weatherOverlay, workDust, worldDecor } from './decor';
 import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
-import { phaseOf } from '@/lib/civ/extras';
+import { CHILD_GROWTH_TICKS, phaseOf } from '@/lib/civ/extras';
+import { childGrowth } from '@/lib/civ/roles';
+import type { IsoAssets } from './isoAssets';
+import { buildArtGround, drawBuildingArt, drawCitizenArt, drawNodeArt } from './renderArt';
+import { findPier, puffs, smoke as paintSmoke } from './renderIso';
 
 /* Canvas renderer for the settlement. It only READS simulation state; it never decides
    outcomes. Static terrain is cached on an offscreen canvas and rebuilt only when a
@@ -49,7 +53,9 @@ function drawTile(ctx: CanvasRenderingContext2D, assets: AssetStore, m: WorldMap
 }
 
 /** Build (or rebuild) the cached ground layer for the whole map. */
-export function buildTerrainLayer(m: WorldMap, assets: AssetStore, season = -1): HTMLCanvasElement {
+export function buildTerrainLayer(m: WorldMap, assets: AssetStore, season = -1, art: IsoAssets | null = null, artSeason = season): HTMLCanvasElement {
+  const painted = art ? buildArtGround(m, art, artSeason) : null; // the v4 painted tiles, seen from above
+  if (painted) return painted;
   const c = document.createElement('canvas');
   c.width = m.w * TILE;
   c.height = m.h * TILE;
@@ -214,7 +220,7 @@ function paintTint(ctx: CanvasRenderingContext2D, tint: HTMLImageElement, view: 
 
 const ROW: Record<Citizen['facing'], number> = { s: 0, n: 1, e: 2, w: 3 };
 
-function drawCitizen(ctx: CanvasRenderingContext2D, assets: AssetStore, c: Citizen, alpha: number, now: number, animate: boolean) {
+function drawCitizen(ctx: CanvasRenderingContext2D, assets: AssetStore, c: Citizen, alpha: number, now: number, animate: boolean, art: { a: IsoAssets; s: CivState } | null = null) {
   const ix = c.px + (c.x - c.px) * alpha;
   const iy = c.py + (c.y - c.py) * alpha;
   const fx = Math.round(ix * TILE + TILE / 2);
@@ -222,6 +228,14 @@ function drawCitizen(ctx: CanvasRenderingContext2D, assets: AssetStore, c: Citiz
   const kind = c.task.kind;
   const working = kind === 'gather' || kind === 'build' || kind === 'craft';
   const sleeping = kind === 'rest';
+  const top = art ? drawCitizenArt(ctx, art.a, art.s, c, alpha, now, animate) : null;
+  if (top !== null) { // painted villager: only the sleep marker and the need emote are left to draw
+    const z = assets.get('fx_sleep_z');
+    if (sleeping) { if (z) ctx.drawImage(z, (animate ? Math.floor(now / 330) % 4 : 0) * 32, 0, 32, 32, fx - 4, top - 26, 32, 32); return; }
+    const emo = c.hunger >= 55 ? 'ui_emote_hungry' : c.energy <= 30 ? 'ui_emote_tired' : c.task.kind === 'craft' ? 'ui_emote_idea' : c.task.kind === 'idle' && c.idleReason ? 'ui_emote_alert' : null;
+    const eimg = emo ? assets.get(emo) : null; if (eimg) ctx.drawImage(eimg, fx + 4, top - 14, 16, 16);
+    return;
+  }
   ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
   const role = c.age === 'elder' ? 'elder' : kind === 'build' || (kind === 'walk' && c.task.purpose === 'build') ? 'builder'
     : kind === 'craft' || (kind === 'walk' && c.task.purpose === 'craft') ? 'toolmaker' : 'gatherer';
@@ -291,6 +305,8 @@ export interface FrameState {
   overlays: boolean;
   /** low: no ambient loops, medium: water and smoke, high: everything including wind and wildlife. */
   quality: 'low' | 'medium' | 'high';
+  /** The painted v4 sprites for the classic view, or null for the old pixel art. */
+  art?: IsoAssets | null;
 }
 
 function nearWaterTile(map: WorldMap, x: number, y: number): boolean {
@@ -330,15 +346,21 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   // snap the camera to whole screen pixels so pixel art never shimmers
   ctx.translate(Math.round(view.w / 2 - cam.cx * cam.zoom), Math.round(view.h / 2 - cam.cy * cam.zoom));
   ctx.scale(cam.zoom, cam.zoom);
-  if (ground) ctx.drawImage(ground, 0, 0);
+  const art = f.art && f.art.get('tile_grass_0') ? f.art : null; // painted v4 art for the ground, objects and people; the old pixel art when null
+  if (ground) {
+    const big = ground.width > map.w * TILE;
+    if (big) ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(ground, 0, 0, map.w * TILE, map.h * TILE);
+    if (big) ctx.imageSmoothingEnabled = false;
+  }
 
   const { x0, x1, y0, y1 } = visibleTiles(cam, view, TILE);
 
   // looping environment sheets (shore foam, wind in the grass). Reduced motion draws frame 0 only, so nothing flickers.
   const mid = f.quality !== 'low';
   const hi = f.quality === 'high';
-  const shore = mid ? assets.get('fx_shore_water') : null;
-  const wind = hi ? assets.get('fx_grass_wind') : null;
+  const shore = mid && !art ? assets.get('fx_shore_water') : null;
+  const wind = hi && !art ? assets.get('fx_grass_wind') : null;
   if (shore || wind) {
     for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) {
       const t = tileAt(map, x, y);
@@ -354,14 +376,14 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
 
   // deep water: the delivered loop when available (frame 0 under reduced motion), else cheap line glints
   const still = assets.get('terrain_water_quiet');
-  const deep = mid ? (f.animate ? assets.get('terrain_water_deep') : still ?? assets.get('terrain_water_deep')) : null;
+  const deep = mid && !art ? (f.animate ? assets.get('terrain_water_deep') : still ?? assets.get('terrain_water_deep')) : null;
   if (deep) {
     const fr = f.animate && deep.width >= 192 ? Math.floor(f.now / 160) % 6 : 0;
     for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) {
       if (tileAt(map, x, y) === 'water' && isWater(tileAt(map, x, y - 1)) && isWater(tileAt(map, x, y + 1))) ctx.drawImage(deep, fr * 32, 0, 32, 32, x * TILE, y * TILE, TILE, TILE);
     }
   }
-  if (f.animate && !deep && mid) {
+  if (f.animate && !deep && mid && !art) {
     ctx.fillStyle = 'rgba(255,255,255,0.10)';
     for (let y = Math.max(0, y0); y < Math.min(map.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(map.w, x1); x++) {
       if (tileAt(map, x, y) === 'water' && isWater(tileAt(map, x, y - 1))) {
@@ -389,11 +411,11 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   const phaseIdx = phaseOf(s).index;
   const hc = (id: string) => hasCapability(s, id);
   const foodFull = s.stock.food >= capacity(s) * 0.5;
-  worldDecor(ctx, assets, map, s, x0, x1, y0, y1);
-  for (const n of s.nodes) if (n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1 && s.revealed[n.y * map.w + n.x] === '1') list.push({ y: n.y + 1, draw: () => drawNode(ctx, assets, n, seasonIndex(s)) });
+  if (!art) worldDecor(ctx, assets, map, s, x0, x1, y0, y1);
+  for (const n of s.nodes) if (n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1 && s.revealed[n.y * map.w + n.x] === '1') list.push({ y: n.y + 1, draw: () => { if (!(art && drawNodeArt(ctx, art, n, seasonIndex(s)))) drawNode(ctx, assets, n, seasonIndex(s)); } });
   for (const b of s.buildings) {
     if (b.x + b.w >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1) {
-      list.push({ y: b.kind === 'farm' && b.state === 'done' ? b.y - 1 : b.y + b.h, draw: () => drawBuilding(ctx, assets, b, f.now, f.animate, phaseIdx, hc, foodFull) });
+      list.push({ y: b.kind === 'farm' && b.state === 'done' ? b.y - 1 : b.y + b.h, draw: () => { if (!(art && drawBuildingArt(ctx, art, s, b, f.now, f.animate))) drawBuilding(ctx, assets, b, f.now, f.animate, phaseIdx, hc, foodFull); } });
     }
   }
   // ambient wildlife (cosmetic, no resource accounting): a goat and a sheep wander the eastern meadow in high quality
@@ -409,11 +431,22 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
       list.push({ y: by + 1, draw: () => ctx.drawImage(sheet, fr * 32, 0, 32, 48, Math.round(wx), by * TILE - 20, 32, 48) });
     });
   }
+  if (art) { // children play around the fire and a pier reaches into the river, as in the sprite view
+    const fire = s.buildings[0]; const ci = art.get('npc_child');
+    if (ci) (s.children ?? []).forEach((born, i) => {
+      const t = f.animate ? f.now : 0; const sgn = i % 2 ? 1 : -1; const ang = t / (2600 + i * 450) * sgn + i * 1.9; const rad = 1.6 + (i % 3) * 0.7;
+      const tx = fire.x + fire.w / 2 + Math.cos(ang) * rad; const ty = fire.y + fire.h / 2 + Math.sin(ang) * rad;
+      const k = childGrowth(born, s.tick, CHILD_GROWTH_TICKS); const hgt = 17 + 12 * k;
+      list.push({ y: ty + 0.5, draw: () => { const w = ci.width * hgt / ci.height; ctx.save(); ctx.translate(tx * TILE, 0); if (-Math.sin(ang) * sgn < 0) ctx.scale(-1, 1); ctx.drawImage(ci, -w / 2, ty * TILE + 4 - hgt, w, hgt); ctx.restore(); } });
+    });
+    const pier = hasCapability(s, 'trade') ? findPier(map, fire) : null; const pi = art.get('prop_pier');
+    if (pier && pi && s.revealed[pier.y * map.w + pier.x] === '1') list.push({ y: pier.y + 0.4, draw: () => { const w = 36; ctx.drawImage(pi, (pier.x + 0.5) * TILE - w / 2, (pier.y + 1) * TILE + 6 - pi.height * w / pi.width, w, pi.height * w / pi.width); } });
+  }
   for (const c of s.citizens) {
     const iy = c.py + (c.y - c.py) * f.alpha;
-    list.push({ y: iy + 1, draw: () => drawCitizen(ctx, assets, c, f.alpha, f.now, f.animate) });
+    list.push({ y: iy + 1, draw: () => drawCitizen(ctx, assets, c, f.alpha, f.now, f.animate, art ? { a: art, s } : null) });
   }
-  const dust = assets.get('fx_build_dust');
+  const dust = art ? null : assets.get('fx_build_dust');
   if (dust && f.animate && mid) {
     for (const b of s.buildings) {
       if (b.state === 'site' && b.workers > 0 && b.x + b.w >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1) {
@@ -421,16 +454,30 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
       }
     }
   }
-  const smoke = assets.get('fx_smoke');
+  if (art && f.animate && mid) { // painted soft smoke and dust, scaled to the 32 px tile
+    const fire = s.buildings[0];
+    const at = (px: number, py: number, d: number, draw: () => void) => list.push({ y: d, draw: () => { ctx.save(); ctx.translate(px, py); ctx.scale(TILE / 64, TILE / 64); draw(); ctx.restore(); } });
+    at((fire.x + 0.5) * TILE, (fire.y + 0.2) * TILE, fire.y + 2, () => paintSmoke(ctx, art, 4, -18, f.now, 4, 80, 34, 0.22, 1));
+    for (const b of s.buildings) {
+      if (b.x + b.w < x0 || b.x > x1 || b.y + b.h < y0 || b.y > y1) continue;
+      const cx = (b.x + b.w / 2) * TILE; const cy = (b.y + b.h / 2) * TILE;
+      if (b.state === 'site' && b.workers > 0) at(cx, cy + 3, b.y + b.h + 0.5, () => puffs(ctx, 0, 6, f.now + b.x * 90, 4, 26, 7, 0.28, 0.45, '#d9c7a0'));
+      else if (b.state === 'done' && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln')) at(cx, cy, b.y + b.h + 0.3, () => paintSmoke(ctx, art, 12, -52, f.now + b.x * 130, 3, 50, 22, 0.16, 0.8));
+    }
+  }
+  const smoke = art ? null : assets.get('fx_smoke');
   if (smoke && f.animate && mid) {
     const fire = s.buildings[0];
     list.push({ y: fire.y + 2, draw: () => ctx.drawImage(smoke, (Math.floor(f.now / 125) % 6) * 32, 0, 32, 32, fire.x * TILE, fire.y * TILE - 26, TILE, TILE) });
   }
-  if (mid) buildingFx(list, ctx, assets, s, f.now, (s.tick % DAY_TICKS) / DAY_TICKS >= 1 - NIGHT_FRACTION);
-  if (mid && f.animate && f.quality !== 'low') workDust(list, ctx, assets, s, f.now);
+  if (mid && !art) buildingFx(list, ctx, assets, s, f.now, (s.tick % DAY_TICKS) / DAY_TICKS >= 1 - NIGHT_FRACTION);
+  if (mid && !art && f.animate && f.quality !== 'low') workDust(list, ctx, assets, s, f.now);
   if (hi && f.animate) ambientAnimals(list, ctx, assets, map, s, f.now);
   // a visiting trader waits by the fire (and a caravan stands beside the market)
-  if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && assets.get('char_trader_directional')) {
+  if (art && s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && art.get('npc_trader')) {
+    const fire = s.buildings[0]; const ti = art.get('npc_trader')!;
+    list.push({ y: fire.y + 2, draw: () => { const h = 38; const w = ti.width * h / ti.height; ctx.drawImage(ti, (fire.x + 2.5) * TILE - w / 2, (fire.y + 3) * TILE - 2 - h, w, h); } });
+  } else if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && assets.get('char_trader_directional')) {
     const fire = s.buildings[0];
     list.push({ y: fire.y + 2, draw: () => { const tr = assets.get('char_trader_directional')!; ctx.drawImage(tr, 2 * 32, 0, 32, 48, (fire.x + 2) * TILE, (fire.y + 2) * TILE - 46, 32, 48); } });
   }

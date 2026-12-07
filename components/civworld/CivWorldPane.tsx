@@ -16,6 +16,7 @@ import { ExplorePanel, NotesSection, PinsSection, PoliciesSection, SettingsSecti
 import { BuildDrawer, GoalsDrawer, HelpDrawer, Hud, HintCard, DiscoveryToast, Inspector, JobsDrawer, JournalDrawer, LogDrawer, Notice, MigrantCard, Toolbar, TradeCard, type DrawerId, type Tool } from './panels';
 import { buildTerrainLayer, drawFrame, type Ghost } from './render';
 import { IsoAssets } from './isoAssets';
+import { artStamp } from './renderArt';
 import { buildIsoGround, drawFrameIso, isoGroundKey, isoPick, type IsoGround } from './renderIso';
 import { GL_T, ISO_START_ZOOM, ISO_T, isoClampCamera, isoScreenToWorld, isoZoomAt, screenDeltaToWorld } from '@/lib/civ/iso';
 import type { Diorama3D } from './gl/scene';
@@ -91,7 +92,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const assets = useMemo(() => new AssetStore(), []);
   const ground = useRef<HTMLCanvasElement | null>(null);
-  const groundVersion = useRef(-1);
+  const groundVersion = useRef('');
   const isoGround = useRef<IsoGround | null>(null);
   const lastStyle = useRef<ViewStyle>(ui.style);
   const view = useRef<Size>({ w: 800, h: 600 });
@@ -169,9 +170,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       if (effRef.current !== eff) { effRef.current = eff; setEffStyle(eff); }
       if (lastStyle.current !== eff) { lastStyle.current = eff; cam.current = clampC({ ...cam.current, zoom: startZoom() }, view.current, mapSize); setZoomLabel(cam.current.zoom); }
       const diorama = eff === 'diorama';
-      if (!diorama && (!ground.current || groundVersion.current !== assets.version)) {
-        ground.current = buildTerrainLayer(rt.sim.map, assets);
-        groundVersion.current = assets.version;
+      if (eff === 'classic') {
+        const art = uiRef.current.art ? isoAssets : null; // painted v4 ground when wanted and loaded, else the old pixel tiles
+        const gv = `${assets.version}|${artStamp(art)}|${art ? seasonIndex(rt.state) : 0}|${isoAssets.gloss}`;
+        if (!ground.current || groundVersion.current !== gv) {
+          ground.current = buildTerrainLayer(rt.sim.map, assets, -1, art && art.get('tile_grass_0') ? art : null, seasonIndex(rt.state));
+          groundVersion.current = gv;
+        }
       }
       if (diorama) {
         const key = isoGroundKey(rt.sim.map, rt.state, assets.version + isoAssets.version);
@@ -186,7 +191,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       const t0 = process.env.NODE_ENV !== 'production' ? performance.now() : 0;
       const fs = {
         cam: cam.current, view: view.current, dpr: dpr.current, now, alpha, animate: animationOn(reduced.current, uiRef.current), quality: uiRef.current.quality,
-        hover: hover.current, selected: lv.selected, ghost: ghost.current, overlays: lv.drawer === 'build' || uiRef.current.overlays,
+        hover: hover.current, selected: lv.selected, ghost: ghost.current, overlays: lv.drawer === 'build' || uiRef.current.overlays, art: uiRef.current.art ? isoAssets : null,
       };
       if (eff === '3d') {
         // real 3D: the WebGL canvas draws the world, this 2D canvas on top only carries the emote bubbles
@@ -198,7 +203,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
           if (!g || g.lost) { glFail.current = true; glInst.current?.dispose(); glInst.current = null; return; }
           const sz = glSize.current; const v = view.current;
           const q = uiRef.current.quality; if (sz.w !== v.w || sz.h !== v.h || sz.d !== dpr.current || sz.q !== q) { g.resize(v.w, v.h, dpr.current, q); glSize.current = { w: v.w, h: v.h, d: dpr.current, q }; }
-          g.setGloss(uiRef.current.gloss); g.render(rt.sim.map, rt.state, fs);
+          g.setGloss(uiRef.current.gloss); g.setArt(isoAssets, uiRef.current.art); g.render(rt.sim.map, rt.state, fs);
           ctx.setTransform(dpr.current, 0, 0, dpr.current, 0, 0); ctx.clearRect(0, 0, v.w, v.h);
           for (const c of rt.state.citizens) {
             const ix = c.px + (c.x - c.px) * alpha + 0.5; const iy = c.py + (c.y - c.py) * alpha + 0.5;

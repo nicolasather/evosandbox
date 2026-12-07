@@ -27,7 +27,7 @@ const GROUND: Record<Terrain, string> = { grass: '#687448', dirt: '#8B6A49', wat
 const AUTUMN = '#a8873c';
 const WINTER = '#cfd8d6';
 
-const hash = (x: number, y: number, k = 0) => ((Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791)) >>> 0);
+export const isoHash = (x: number, y: number, k = 0) => ((Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(k, 83492791)) >>> 0);
 
 function shade(hex: string, f: number): string {
   const n = parseInt(hex.slice(1), 16);
@@ -102,7 +102,7 @@ export function buildIsoGround(m: WorldMap, season: number, key: string, a: IsoA
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const t = m.terrain[y * m.w + x];
     const p = center(x, y); const cx = p.x + ox; const cy = p.y + oy;
-    const h = hash(x, y);
+    const h = isoHash(x, y);
     const onEdge = x === m.w - 1 || y === m.h - 1;
     let spriteKey: string | null = null;
     if (t === 'grass') spriteKey = onEdge && cliffOn(t) ? (y === m.h - 1 ? 'tile_cliff_edge_L' : 'tile_cliff_edge_R') : `tile_grass_${h % 5}`;
@@ -131,7 +131,7 @@ export function buildIsoGround(m: WorldMap, season: number, key: string, a: IsoA
     // painterly blotches and tufts, clipped to the tile
     ctx.save(); diamond(ctx, cx, cy, 0); ctx.clip();
     for (let i = 0; i < 3; i++) {
-      const hh = hash(x, y, i + 1);
+      const hh = isoHash(x, y, i + 1);
       const bx = cx + ((hh % 41) - 20); const by = cy + (((hh >> 6) % 17) - 8);
       ctx.fillStyle = (hh >> 3) & 1 ? 'rgba(255,240,190,0.10)' : 'rgba(30,40,10,0.10)';
       ctx.beginPath(); ctx.ellipse(bx, by, 9 + (hh % 7), 3 + ((hh >> 4) % 3), 0, 0, Math.PI * 2); ctx.fill();
@@ -139,7 +139,7 @@ export function buildIsoGround(m: WorldMap, season: number, key: string, a: IsoA
     if (t === 'grass' && season !== 1) {
       ctx.strokeStyle = season === 0 ? 'rgba(120,70,20,0.35)' : 'rgba(35,70,25,0.4)'; ctx.lineWidth = 1;
       for (let i = 0; i < 4; i++) {
-        const hh = hash(x, y, 9 + i);
+        const hh = isoHash(x, y, 9 + i);
         const tx = cx + ((hh % 44) - 22); const ty = cy + (((hh >> 5) % 16) - 8);
         ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 1, ty - 4); ctx.moveTo(tx + 2, ty); ctx.lineTo(tx + 3, ty - 3); ctx.stroke();
       }
@@ -152,7 +152,7 @@ export function buildIsoGround(m: WorldMap, season: number, key: string, a: IsoA
   }
   // seasonal and wetland ground details: flowers, reeds, snow, fallen leaves, puddles (static, seeded per tile)
   if (a) for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
-    const t = m.terrain[y * m.w + x]; const h = hash(x, y, 77);
+    const t = m.terrain[y * m.w + x]; const h = isoHash(x, y, 77);
     const p = center(x, y); const cx = p.x + ox + ((h >> 8) % 17) - 8; const by = p.y + oy + 9 + ((h >> 12) % 5);
     const nearWater = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => isWater(tileAt(m, x + dx, y + dy)));
     if (t === 'grass') {
@@ -223,7 +223,7 @@ function shadow(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number,
 
 
 /** A column of soft round puffs rising from (x, y): size grows and alpha fades over the life of each puff. */
-function puffs(ctx: CanvasRenderingContext2D, x: number, y: number, now: number, n: number, rise: number, r0: number, a0: number, drift: number, color = '#cfcac0') {
+export function puffs(ctx: CanvasRenderingContext2D, x: number, y: number, now: number, n: number, rise: number, r0: number, a0: number, drift: number, color = '#cfcac0') {
   ctx.save();
   for (let i = 0; i < n; i++) {
     const t = ((now / 2600 + i / n) % 1);
@@ -238,7 +238,7 @@ function puffs(ctx: CanvasRenderingContext2D, x: number, y: number, now: number,
 }
 
 /** Painted smoke sprites (smoke_0..5) rising and fading from (x, y); falls back to the soft procedural puffs when they are missing. */
-function smoke(ctx: CanvasRenderingContext2D, a: IsoAssets, x: number, y: number, now: number, n: number, rise: number, w0: number, a0: number, drift: number, fallbackColor = '#cfcac0') {
+export function smoke(ctx: CanvasRenderingContext2D, a: IsoAssets, x: number, y: number, now: number, n: number, rise: number, w0: number, a0: number, drift: number, fallbackColor = '#cfcac0') {
   if (!a.get('smoke_0')) { puffs(ctx, x, y, now, n, rise, w0 * 0.45, a0, drift, fallbackColor); return; }
   ctx.save();
   for (let i = 0; i < n; i++) {
@@ -256,11 +256,10 @@ function smoke(ctx: CanvasRenderingContext2D, a: IsoAssets, x: number, y: number
 const STAGED: Record<string, string> = { shelter: 'bld_shelter', storage: 'bld_storage', workshop: 'bld_workshop', granary: 'bld_granary', market: 'bld_market', well: 'bld_well', assembly: 'bld_assembly', forge: 'bld_forge' };
 
 /** Second frame of a two-frame pose (`key_1`) on odd beats when the sprite exists, else the plain pose. */
-const beat = (a: IsoAssets, key: string, on: boolean) => (on && a.get(`${key}_1`) ? `${key}_1` : key);
 
 let pierCache: { key: string; x: number; y: number } | null = null;
 /** The river-bank water tile closest to the fire whose west neighbour is land, so a pier can reach out from the shore. */
-function findPier(m: WorldMap, fire: { x: number; y: number }): { x: number; y: number } | null {
+export function findPier(m: WorldMap, fire: { x: number; y: number }): { x: number; y: number } | null {
   const key = `${m.seed}:${m.w}x${m.h}`;
   if (pierCache?.key === key) return pierCache.x < 0 ? null : pierCache;
   let best: { x: number; y: number } | null = null; let bd = Infinity;
@@ -273,7 +272,7 @@ function findPier(m: WorldMap, fire: { x: number; y: number }): { x: number; y: 
   return best;
 }
 
-function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageElement | null {
+export function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageElement | null {
   const site = b.state === 'site';
   const stage = site ? (b.progress < 0.34 ? 0 : 1) : 2; // 0-33 % foundation, 34-99 % frame, 100 % finished
   const staged = STAGED[b.kind];
@@ -286,21 +285,27 @@ function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageE
     case 'records_hall': return a.first(site ? 'bld_assembly_1' : 'bld_records_hall_2');
     case 'drying_rack': case 'loom': return a.first('prop_rack');
     case 'animal_pen': return a.first('prop_fence');
-    case 'road': return a.first(`prop_cobble_${hash(b.x, b.y) % 8}`, 'prop_cobble_0');
+    case 'road': return a.first(`prop_cobble_${isoHash(b.x, b.y) % 8}`, 'prop_cobble_0');
     case 'orchard': return a.first('orchard');
-    case 'channel': return a.first(hash(b.x, b.y) % 2 ? 'prop_channel_1' : 'prop_channel', 'prop_channel');
+    case 'channel': return a.first(isoHash(b.x, b.y) % 2 ? 'prop_channel_1' : 'prop_channel', 'prop_channel');
     case 'bridge': return a.first(b.h > b.w ? 'prop_bridge' : 'prop_bridge_1', 'prop_bridge');
     case 'watermill': return a.first('watermill');
     case 'gatehouse': return a.first('gatehouse');
     case 'farm': {
       const ratio = (b.amount ?? 0) / Math.max(1, b.max ?? 1);
-      return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0.33 ? 'farm_grow_1' : ratio > 0 ? 'farm_grow' : hash(b.x, b.y) % 2 ? 'farm_furrow' : 'farm_plowed', 'farm_grow', 'farm_plowed');
+      return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0.33 ? 'farm_grow_1' : ratio > 0 ? 'farm_grow' : isoHash(b.x, b.y) % 2 ? 'farm_furrow' : 'farm_plowed', 'farm_grow', 'farm_plowed');
     }
     default: void s; return null;
   }
 }
 
-const FLAT_KINDS = new Set(['road', 'farm', 'channel', 'bridge']);
+export const FLAT_KINDS = new Set(['road', 'farm', 'channel', 'bridge']);
+
+/** Width in diorama px a building sprite is drawn at (shared with the 3D view so both size the art the same way). */
+export function buildingWidthPx(b: { kind: string; w: number; h: number }): number {
+  const span = b.w + b.h; const flat = FLAT_KINDS.has(b.kind);
+  return b.kind === 'road' ? 66 : flat ? span * 30 : b.kind === 'records_hall' ? 150 : b.kind === 'pottery_kiln' || b.kind === 'well' ? 82 : Math.min(span * 36, 190);
+}
 
 /** A tinted rhombus block: the stand-in for any building whose sprite is missing. */
 function placeholderBox(ctx: CanvasRenderingContext2D, b: BuildingState, ph: number) {
@@ -331,7 +336,7 @@ function drawBuildingIso(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivStat
     const flat = FLAT_KINDS.has(b.kind);
     if (!flat) shadow(ctx, cp.x + 6, cp.y + span * 3.5, span * 17, span * 6.4, 0.24);
     if (img) {
-      const target = b.kind === 'road' ? 66 : flat ? span * 30 : b.kind === 'records_hall' ? 150 : b.kind === 'pottery_kiln' || b.kind === 'well' ? 82 : Math.min(span * 36, 190);
+      const target = buildingWidthPx(b);
       box = spr(ctx, img, cp.x, flat ? cp.y + span * 8 * 0.7 : by, target, true, false, site ? 0.8 + 0.2 * b.progress : 1);
       if (b.kind === 'storage' && !site) { // stock shows as piles beside the store
         const st = s.stock as unknown as Record<string, number>;
@@ -357,6 +362,24 @@ function drawBuildingIso(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivStat
   }
 }
 
+/** Which painted tree a map cell grows (`season`: -1 spring/summer, 0 autumn, 1 winter). Shared by the diorama and the 3D view. */
+export function treeSprite(a: IsoAssets, x: number, y: number, season: number): { img: HTMLImageElement | HTMLCanvasElement | null; conifer: boolean } {
+  const hv = isoHash(x, y);
+  const conifer = hv % 2 === 1;
+  const fruit = !conifer && hv % 7 === 0 && season !== 1 && a.get('tree_fruit_0') ? `tree_fruit_${(hv >> 3) % 2}` : null;
+  const key = conifer ? `tree_con_${hv % 4}` : fruit ?? `tree_br_${hv % 4}`;
+  // winter / autumn have their own painted trees; the tint is only the fallback when those sprites are missing
+  const own = season === 1 ? (conifer ? a.get('tree_con_winter') : a.get('tree_br_winter')) : season === 0 && !conifer ? a.get('tree_br_autumn') : null;
+  const prev = curSeason; curSeason = season;
+  const img = own ?? seasonal(a.get(key), key.startsWith('tree_br') || key.startsWith('tree_fruit'));
+  curSeason = prev;
+  return { img, conifer };
+}
+export const treeHeightPx = (x: number, y: number) => 104 + (isoHash(x, y) % 5) * 4;
+/** Size in diorama px of a resource sprite (rock/bush), by width. */
+export const resourceWidthPx = (kind: string) => (kind === 'rock' ? 62 : 58);
+export const resourceSpriteKey = (kind: string, ratio: number) => `res_${kind}_${ratio > 0.5 ? 'full' : ratio > 0 ? 'part' : 'empty'}`;
+
 const NODE_H = { bush: 52, rock: 56 };
 
 function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, now: number) {
@@ -366,7 +389,6 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
   const ratio = n.max > 0 ? n.amount / n.max : 0;
   const state = ratio > 0.5 ? 'full' : ratio > 0 ? 'part' : 'empty';
   const hit = { type: 'node' as const, node: { id: n.id, kind: n.kind, x: n.x, y: n.y, amount: n.amount } };
-  const hv = hash(n.x, n.y);
   let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
   if (n.kind === 'game') {
     if (n.amount <= 0) return;
@@ -386,13 +408,9 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
   } else if (n.kind === 'tree') {
     if (n.amount <= 0) { box = spr(ctx, a.get('res_stump'), cp.x, by, 46, true); }
     else {
-      const conifer = hv % 2 === 1;
-      const fruit = !conifer && hv % 7 === 0 && curSeason !== 1 && a.get('tree_fruit_0') ? `tree_fruit_${(hv >> 3) % 2}` : null;
-      const key = conifer ? `tree_con_${hv % 4}` : fruit ?? `tree_br_${hv % 4}`;
-      // winter / autumn have their own painted trees; the tint is only the fallback when those sprites are missing
-      const own = curSeason === 1 ? (conifer ? a.get('tree_con_winter') : a.get('tree_br_winter')) : curSeason === 0 && !conifer ? a.get('tree_br_autumn') : null;
+      const { img: timg } = treeSprite(a, n.x, n.y, curSeason);
       shadow(ctx, cp.x + 4, by - 1, 22, 8, 0.26);
-      box = spr(ctx, own ?? seasonal(a.get(key), key.startsWith('tree_br') || key.startsWith('tree_fruit')), cp.x, by + 2, 104 + (hv % 5) * 4, false);
+      box = spr(ctx, timg, cp.x, by + 2, treeHeightPx(n.x, n.y), false);
       if (!box) { ctx.fillStyle = '#5a3b26'; ctx.fillRect(cp.x - 3, by - 24, 6, 24); ctx.fillStyle = '#3f7a35'; ctx.beginPath(); ctx.ellipse(cp.x, by - 42, 20, 26, 0, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 20, y0: by - 70, x1: cp.x + 20, y1: by }; }
     }
   } else {
@@ -408,45 +426,18 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
   addRegion(hit, box, depth + 0.05, 0.22);
 }
 
-const FACE: Record<Citizen['facing'], string> = { s: 's', n: 'n', e: 'e', w: 'w' };
+/* One painted look for every adult: the v4 character set (elder, hunter, toolmaker, Ivo) so no villager
+   is blocky while another is hand-painted. Work is shown by bobbing, not by swapping to another art style. */
+const PAINTED = ['npc_ivo', 'npc_hunter', 'npc_toolmaker'] as const;
 
-function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | null; flip: boolean; h: number; bob: number } {
-  const d = FACE[c.facing];
+export function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | null; flip: boolean; h: number; bob: number } {
   const kind = c.task.kind;
-  const tgt = c.task.targetId ? s.nodes.find(q => q.id === c.task.targetId) : undefined;
   const side = c.facing === 'w' || c.facing === 'n';
-  if (c.age === 'elder' && kind !== 'rest') return { img: a.get('npc_elder'), flip: c.facing === 'w' || c.facing === 'n', h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
-  if (kind === 'rest') return { img: a.get(beat(a, 'v_sleep', animate && Math.floor(now / 900) % 2 === 1)), flip: false, h: 40, bob: 0 };
-  if ((kind === 'walk' && !c.carrying) || kind === 'idle') {
-    const role = roleOf(c, s); const img = role === 'hunter' ? a.get('npc_hunter') : role === 'toolmaker' ? a.get('npc_toolmaker') : null;
-    if (img) return { img, flip: side, h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
-  }
-  if (kind === 'walk' && c.carrying) {
-    const img = c.carrying.res === 'wood' ? a.first(side ? 'v_carry_wood_b' : 'v_carry_wood') : c.carrying.res === 'stone' ? a.get('v_haul_stone') : a.first(`v_walk_${d}`);
-    return { img, flip: c.facing === 'w', h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
-  }
-  if (kind === 'walk') {
-    const step = Math.floor(c.dist * 2) % 2 === 0;
-    const two = !!a.get(`v_walk_${d}_1`); // v4 sheets have both stride frames; older sets alternate stride and stand
-    return { img: a.first(two ? (step ? `v_walk_${d}` : `v_walk_${d}_1`) : step ? `v_walk_${d}` : `v_idle_${d}`, `v_idle_${d}`), flip: false, h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0 };
-  }
-  if (kind === 'gather') {
-    const swing = animate ? Math.floor(now / 260) % 2 : 0;
-    const on = swing === 1;
-    if (tgt?.kind === 'tree') return { img: a.first(beat(a, `v_chop_${d}`, on)), flip: false, h: 58 + swing * 2, bob: swing };
-    if (tgt?.kind === 'bush' || tgt?.kind === 'game') return { img: a.first(beat(a, `v_crouch_${d}`, on)), flip: false, h: 52, bob: 0 };
-    if (tgt?.kind === 'rock') return { img: a.first(beat(a, `v_chop_${d}`, on)), flip: false, h: 58, bob: swing };
-    const farm = c.task.targetId ? s.buildings.find(q => q.id === c.task.targetId && q.kind === 'farm') : undefined;
-    if (farm) return { img: a.first(beat(a, farm.progress < 1 ? 'v_sow' : 'v_harvest', on), `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
-    return { img: a.first(beat(a, 'v_harvest', on), `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
-  }
-  if (kind === 'build' || kind === 'craft') { const sw = animate ? Math.floor(now / 240) % 2 : 0; return { img: a.first(kind === 'craft' ? beat(a, 'v_cook', sw === 1) : beat(a, `v_chop_${d}`, sw === 1), `v_idle_${d}`), flip: false, h: 58, bob: sw }; }
-  if (kind === 'eat') return { img: a.first(beat(a, 'v_cook', animate && Math.floor(now / 500) % 2 === 1), `v_crouch_${d}`), flip: false, h: 50, bob: 0 };
-  if (kind === 'idle') {
-    if (c.hunger >= 70 && a.get('v_hungry')) return { img: a.get('v_hungry'), flip: false, h: 56, bob: 0 };
-    if (c.energy <= 25 && a.get('v_tired')) return { img: a.get('v_tired'), flip: false, h: 56, bob: 0 };
-  }
-  return { img: a.get(`v_idle_${d}`), flip: false, h: 58, bob: 0 };
+  const walkBob = kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0;
+  const workBob = animate && (kind === 'gather' || kind === 'build' || kind === 'craft') ? Math.abs(Math.sin(now / 150)) * 2.5 : 0;
+  const key = c.age === 'elder' ? 'npc_elder' : roleOf(c, s) === 'hunter' ? 'npc_hunter' : roleOf(c, s) === 'toolmaker' ? 'npc_toolmaker' : PAINTED[isoHash([...c.id].reduce((n, ch) => n + ch.charCodeAt(0), 0), 7, 3) % PAINTED.length];
+  const img = a.get(key) ?? a.get('npc_ivo');
+  return { img, flip: side, h: kind === 'rest' ? 56 : 70, bob: walkBob + workBob };
 }
 
 function drawCitizenIso(ctx: CanvasRenderingContext2D, a: IsoAssets, assets: AssetStore, c: Citizen, s: CivState, alpha: number, now: number, animate: boolean) {
@@ -652,7 +643,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
       const t = tileAt(map, x, y); if (t === 'water' || t === null) continue;
       let near = false; for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) if (tileAt(map, x + dx, y + dy) === 'water') { near = true; break; }
       if (!near) continue;
-      if (s.hazard.phase === 'active') { ctx.fillStyle = 'rgba(40,110,170,0.38)'; tileDiamond(ctx, x, y); ctx.fill(); if (hash(x, y, 5) % 4 === 0) { const q = center(x, y); groundSprite(ctx, a, 'puddle', q.x, q.y + 9, 44); } } else { ctx.strokeStyle = 'rgba(255,193,7,0.55)'; ctx.lineWidth = 1; tileDiamond(ctx, x, y); ctx.stroke(); }
+      if (s.hazard.phase === 'active') { ctx.fillStyle = 'rgba(40,110,170,0.38)'; tileDiamond(ctx, x, y); ctx.fill(); if (isoHash(x, y, 5) % 4 === 0) { const q = center(x, y); groundSprite(ctx, a, 'puddle', q.x, q.y + 9, 44); } } else { ctx.strokeStyle = 'rgba(255,193,7,0.55)'; ctx.lineWidth = 1; tileDiamond(ctx, x, y); ctx.stroke(); }
     }
   }
   for (const n of s.notes) { if (!inView(n.x, n.y)) continue; const p = center(n.x, n.y); ctx.fillStyle = '#E9E5DD'; ctx.fillRect(p.x - 1, p.y - 30, 2, 32); ctx.fillStyle = '#C4642C'; ctx.beginPath(); ctx.moveTo(p.x + 1, p.y - 30); ctx.lineTo(p.x + 16, p.y - 25); ctx.lineTo(p.x + 1, p.y - 20); ctx.fill(); }
