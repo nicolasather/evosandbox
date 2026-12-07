@@ -8,6 +8,7 @@ import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
 import { seasonIndex } from './decor';
 import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
+import { drawFx, fxFrame } from './fx';
 import { childGrowth, roleOf } from '@/lib/civ/roles';
 
 import type { FrameState } from './render';
@@ -666,6 +667,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   }
   if (f.hover && !same(f.hover, f.selected)) outlineIso(ctx, f.hover, s, 'rgba(233,229,221,0.7)', 1.5, f.alpha);
   if (f.selected) outlineIso(ctx, f.selected, s, '#C4642C', 2.5, f.alpha);
+  for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) { const q = project(p.x * TILE, p.y * TILE); drawFx(ctx, p, q.x, q.y - p.z * 36, 24); }
   ctx.restore();
 
   // night, weather and dawn: screen-space, shared with the legacy view

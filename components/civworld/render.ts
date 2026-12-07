@@ -9,6 +9,7 @@ import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
 import { CHILD_GROWTH_TICKS, phaseOf } from '@/lib/civ/extras';
 import { childGrowth } from '@/lib/civ/roles';
 import type { IsoAssets } from './isoAssets';
+import { drawFx, fxFrame } from './fx';
 import { buildArtGround, drawBuildingArt, drawCitizenArt, drawNodeArt } from './renderArt';
 import { findPier, puffs, smoke as paintSmoke } from './renderIso';
 
@@ -539,6 +540,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   }
   if (f.hover && !sameTarget(f.hover, f.selected)) outline(ctx, f.hover, s, 'rgba(255,255,255,0.55)', 1, f.alpha);
   if (f.selected) outline(ctx, f.selected, s, '#ffd166', 2, f.alpha);
+  if (art) for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) drawFx(ctx, p, p.x * TILE, p.y * TILE - p.z * TILE * 0.55, TILE * 0.62);
   ctx.restore();
 
   // night: a soft cool tint that eases in and out (visual only; the sim decides what night means)

@@ -1,3 +1,9 @@
+## Particles and wind in all three views (2026-12-07)
+- New shared particle layer (`components/civworld/fx.ts`): falling leaves in autumn, petals in spring, a few green leaves in summer, campfire embers, dust (snow in winter) behind walking villagers, wood and stone chips while chopping, mining and building, glints on the river and drifting pollen. Everything is a pure function of the clock (nothing saved), off with reduced motion and capped by the quality setting.
+- 3D view draws them as tumbling instanced quads (day-night tinted, additive embers and glints); diorama and classic draw the same particles on the canvas.
+- 3D painted trees and bushes now sway in the wind (vertex shader, each tree on its own phase, foot planted).
+- Not in this change: the 35 AI sheets (the zip held only the instructions and slicer, no images).
+
 ## Painted v4 art in 3D and classic views, one character style, stronger gloss (2026-12-07)
 - 3D view: ground, water, trees, bushes, rocks, buildings, storage piles, fire, pier, villagers, children and trader now use the v4 sprites as lit billboards (day/night tint, shadows, fog of war, picking and seasons kept). Classic view paints the same ground and sprites. Settings > "Painted art" turns it off (low-poly and old pixel art return); the 3D models remain the per-object fallback while sprites load.
 - Every adult villager now uses the painted character set (elder, hunter, toolmaker, Ivo), so no blocky voxel figures are mixed with painted ones in any view; work shows as bobbing.

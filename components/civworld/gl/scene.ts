@@ -10,6 +10,8 @@ import type { BuildingState, Citizen, CivState } from '@/lib/civ/types';
 import { TILE, hitTest, isWater, tileAt, type Hit, type MapLike, type Terrain, type WorldMap } from '@/lib/civ/world';
 import type { FrameState } from '../render';
 import type { IsoAssets } from '../isoAssets';
+import { FxLayer } from './particles';
+import { fxFrame } from '../fx';
 import { buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
 import { Acc } from './acc';
 import { decalCanvas, decorList, paintGround, type DecorItem } from '../flatArt';
@@ -110,6 +112,7 @@ export class Diorama3D {
   /* painted v4 sprites (null until the pane hands them over) */
   private art: IsoAssets | null = null; private artWant = true;
   private kit = new SpriteKit();
+  private swayImgs = new Set<object>(); private fx: FxLayer | null = null;
   private groundTex: THREE.CanvasTexture | null = null; private waterTex: THREE.CanvasTexture | null = null;
   private terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
   private decor: { im: THREE.InstancedMesh; items: { m: THREE.Matrix4; tile: number }[] }[] = [];
@@ -178,7 +181,7 @@ export class Diorama3D {
   dispose() {
     this.canvas.removeEventListener('webglcontextlost', this.onLost);
     this.scene.traverse(o => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
-    this.kit.dispose(); this.groundTex?.dispose(); this.waterTex?.dispose(); this.terrainMat.dispose();
+    this.fx?.dispose(); this.kit.dispose(); this.groundTex?.dispose(); this.waterTex?.dispose(); this.terrainMat.dispose();
     this.renderer.dispose();
   }
 
@@ -377,8 +380,8 @@ export class Diorama3D {
       const cx = n.x + 0.5 + (hash01(n.x, n.y, 21) - 0.5) * 0.3; const cz = n.y + 0.5 + (hash01(n.x, n.y, 22) - 0.5) * 0.3;
       const tx = A && n.kind === 'tree' ? treeSprite(A, n.x, n.y, si).img : null;
       const rx = A && (n.kind === 'rock' || n.kind === 'bush') ? A.get(resourceSpriteKey(n.kind, n.max > 0 ? n.amount / n.max : 0)) : null;
-      if (tx) { const u = unitsOf(tx, treeHeightPx(n.x, n.y), true); spr(tx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
-      else if (rx) { const u = unitsOf(rx, resourceWidthPx(n.kind)); spr(rx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      if (tx) { this.swayImgs.add(tx); const u = unitsOf(tx, treeHeightPx(n.x, n.y), true); spr(tx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      else if (rx) { if (n.kind === 'bush') this.swayImgs.add(rx); const u = unitsOf(rx, resourceWidthPx(n.kind)); spr(rx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
       else if (n.kind === 'tree') { const k = r < 0.55 ? 'Con' : 'Br'; groups[`trunk${k}`].push([cx, cz, sc, rot]); groups[`canopy${k}`].push([cx, cz, sc, rot]); }
       else if (n.kind === 'rock') groups.rock.push([cx, cz, sc * 0.95, rot]);
       else if (n.kind === 'bush') { groups.bush.push([cx, cz, sc, rot]); if (n.amount > n.max * 0.4) groups.berry.push([cx, cz, sc, rot]); }
@@ -392,7 +395,7 @@ export class Diorama3D {
     }
     let si2 = 0;
     for (const [img, list] of sprites) {
-      const pk = this.kit.pack(img); const im = new THREE.InstancedMesh(UNIT, pk.mat, list.length);
+      const pk = this.kit.pack(img, this.swayImgs.has(img)); const im = new THREE.InstancedMesh(UNIT, pk.mat, list.length);
       const m4s = new THREE.Matrix4(); const pv2 = new THREE.Vector3(); const sv2 = new THREE.Vector3();
       list.forEach(([x, z, w, hg], i) => { m4s.compose(pv2.set(x, 0, z), QY, sv2.set(w, hg, 1)); im.setMatrixAt(i, m4s); });
       im.customDepthMaterial = pk.depth; im.castShadow = true; im.frustumCulled = false;
@@ -665,6 +668,14 @@ export class Diorama3D {
     for (let i = used; i < this.smoke.length; i++) this.smoke[i].visible = false;
   }
 
+  /** Leaves, petals, embers, dust, chips, glints and pollen (shared with the 2D views); painted-art mode only, so the low-poly look stays as it was. */
+  private particles(map: WorldMap, s: CivState, f: FrameState) {
+    if (!this.fx) this.fx = new FxLayer(this.scene);
+    const on = this.mode === 'art';
+    const tx = f.cam.cx / TILE; const tz = f.cam.cy / TILE; const span = Math.max(9, Math.min(26, f.view.w / (TILE * Math.SQRT2 * f.cam.zoom) * 0.75));
+    this.fx.update(on ? fxFrame(map, s, f.now, f.animate, { x0: tx - span, x1: tx + span, y0: tz - span, y1: tz + span }, f.quality) : [], this.camera, this.kit.color);
+  }
+
   private weatherFx(s: CivState, f: FrameState, night: number, season: SeasonName) {
     const W = this.weather; const raining = !!s.hazard && s.hazard.phase !== 'scheduled';
     const snowing = season === 'Winter' && !raining;
@@ -796,7 +807,8 @@ export class Diorama3D {
     this.syncBuildings(s, night, f.now, f.animate);
     this.syncPeople(s, f);
     this.syncNotes(s); this.syncFlood(map, s); this.syncGhost(f, s); this.syncOverlays(s, f);
-    this.effects(s, f); this.weatherFx(s, f, night, season);
+    this.effects(s, f); this.weatherFx(s, f, night, season); this.particles(map, s, f);
+    this.kit.setTime(f.animate ? f.now / 1000 : 0);
     const mk = (m: typeof this.markSel, h: Hit | null) => this.placeMarker(m, h, s, f.alpha);
     mk(this.markSel, f.selected); mk(this.markHov, f.hover && !this.sameHit(f.hover, f.selected) ? f.hover : null);
     this.renderer.render(this.scene, this.camera);

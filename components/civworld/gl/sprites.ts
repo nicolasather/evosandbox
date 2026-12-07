@@ -40,11 +40,31 @@ export class SpriteKit {
   private aniso = 4;
   setAnisotropy(n: number) { this.aniso = n; }
 
-  pack(img: Img): Pack {
+  /** Seconds, shared by every swaying sprite. */
+  private time = { value: 0 };
+  setTime(t: number) { this.time.value = t; }
+
+  pack(img: Img, sway = false): Pack {
     let p = this.packs.get(img);
     if (!p) {
       const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = this.aniso; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.needsUpdate = true;
       const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.4, alphaToCoverage: true, toneMapped: false, side: THREE.DoubleSide });
+      if (sway) { // wind: the top of the sprite leans and eases, the foot stays planted, every instance on its own phase
+        const uT = this.time;
+        mat.onBeforeCompile = sh => {
+          sh.uniforms.uTime = uT;
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime;').replace('#include <begin_vertex>', `#include <begin_vertex>
+#ifdef USE_INSTANCING
+  vec3 swP = instanceMatrix[3].xyz;
+#else
+  vec3 swP = modelMatrix[3].xyz;
+#endif
+  float swH = position.y * position.y;
+  float swW = sin(uTime * 1.5 + swP.x * 0.85 + swP.z * 0.6) + 0.45 * sin(uTime * 3.3 + swP.x * 2.1 + swP.z * 1.3);
+  transformed.x += swW * 0.022 * swH;
+  transformed.y -= abs(swW) * 0.006 * swH;`);
+        };
+      }
       const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
       p = { tex, mat, depth }; this.packs.set(img, p); this.all.push(p);
     }
