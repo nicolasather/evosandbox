@@ -394,6 +394,8 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
   let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
   if (n.kind === 'game') {
     if (n.amount <= 0) return;
+    const dsp = a.get('critter_deer');
+    if (dsp) { a.setClock(now, 0); shadow(ctx, cp.x, by - 2, 20, 7); box = spr(ctx, dsp, cp.x, by + 2, 54, true, n.x % 2 === 0); addRegion(hit, box, depthOf(n.x + 0.5, n.y + 0.5)); return; }
     shadow(ctx, cp.x, by - 2, 20, 7);
     const sw = Math.sin(now / 220) * 1.5;
     ctx.save(); ctx.translate(cp.x, by - 4);
@@ -455,16 +457,30 @@ function clipOf(c: Citizen, s: CivState): string {
   }
 }
 
+/** Realistic set: the elder (g14) and the child (g16) only have idle and walk clips; every adult villager uses g17, g21, g23 (same clip table as g01-g03). */
+const REAL_ELDER: Record<string, [number, number]> = { idle_se: [0, 4], walk_se: [4, 4], idle_ne: [32, 4], walk_ne: [32, 4], sit: [24, 4] };
+export function childImage(a: IsoAssets, now: number, i: number, moving: boolean): HTMLImageElement | HTMLCanvasElement | null {
+  if (a.chars === 'real') { const f = moving ? 4 + (Math.floor(now / 110) + i) % 8 : Math.floor(now / 260 + i) % 4; const fr = a.frame('g16', f); if (fr) return fr; }
+  return a.get('npc_child');
+}
+
 export function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | HTMLCanvasElement | null; flip: boolean; h: number; bob: number } {
-  const clip = clipOf(c, s);
+  const clip = clipOf(c, s); const real = a.chars === 'real';
   const away = c.facing === 'n' || c.facing === 'w'; const flip = c.facing === 'w' || c.facing === 's';
   const dir = away && clip !== 'sleep' ? 'ne' : 'se';
+  const moving = c.task.kind === 'walk' || c.task.kind === 'deposit' || c.task.kind === 'away';
+  if (real && c.age === 'elder') {
+    const resting = clip === 'sleep' || clip === 'eat'; const name = resting ? 'sit' : moving || clip.startsWith('carry') ? `walk_${dir}` : `idle_${dir}`;
+    const [st, n] = REAL_ELDER[name] ?? REAL_ELDER.idle_se; const i = animate ? Math.floor(moving ? c.dist * 2 : now / 260) % n : 0;
+    const fr = a.frame('g14', st + i); if (fr) return { img: fr, flip, h: 78, bob: 0 };
+  }
   const [start, n] = VIL[`${clip}_${dir}`] ?? VIL.idle_se;
   // walking is driven by distance so feet never slide; work and idle loops by the clock
   const walking = clip === 'walk' || clip.startsWith('carry');
-  const t = c.task.kind === 'walk' || c.task.kind === 'deposit' || c.task.kind === 'away' ? c.dist * (n / 2) : now / (clip === 'sleep' ? 520 : walking ? 110 : 150);
+  const t = moving ? c.dist * (n / 2) : now / (clip === 'sleep' ? 520 : walking ? 110 : 150);
   const i = animate ? Math.floor(Math.abs(t)) % n : 0;
-  const frame = a.frame(`g0${1 + Math.floor((start + i) / 64)}`, (start + i) % 64);
+  const sheets = real ? ['g17', 'g21', 'g23'] : ['g01', 'g02', 'g03'];
+  const frame = a.frame(sheets[Math.floor((start + i) / 64)], (start + i) % 64);
   if (frame) return { img: frame, flip, h: FRAME_H, bob: 0 };
   // sheets still loading, or missing: the painted v4 figure
   const key = c.age === 'elder' ? 'npc_elder' : roleOf(c, s) === 'hunter' ? 'npc_hunter' : roleOf(c, s) === 'toolmaker' ? 'npc_toolmaker' : PAINTED[isoHash([...c.id].reduce((q, ch) => q + ch.charCodeAt(0), 0), 7, 3) % PAINTED.length];
@@ -647,7 +663,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
       const tx = fire.x + fire.w / 2 + Math.cos(ang) * rad - 0.5; const ty = fire.y + fire.h / 2 + Math.sin(ang) * rad - 0.5;
       if (!inView(tx, ty)) return;
       const k = childGrowth(born, s.tick, CHILD_GROWTH_TICKS); const hgt = 34 + 24 * k; const hop = f.animate ? Math.abs(Math.sin(t / 130 + i)) * 2 : 0;
-      list.push({ d: depthOf(tx + 0.5, ty + 0.5) + 0.5, draw: () => { const p = center(tx, ty); shadow(ctx, p.x, p.y + 6, 9 + 4 * k, 3.5); spr(ctx, a.get('npc_child'), p.x, p.y + 8 - hop, hgt, -Math.sin(ang) * sgn < 0); } });
+      list.push({ d: depthOf(tx + 0.5, ty + 0.5) + 0.5, draw: () => { const p = center(tx, ty); shadow(ctx, p.x, p.y + 6, 9 + 4 * k, 3.5); spr(ctx, childImage(a, f.now, i, true), p.x, p.y + 8 - hop, hgt, -Math.sin(ang) * sgn < 0); } });
     });
   }
   if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan')) {

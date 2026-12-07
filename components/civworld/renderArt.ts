@@ -48,7 +48,7 @@ export function buildArtGround(m: WorldMap, a: IsoAssets, si: number): HTMLCanva
 
 /** A tree, rock or bush. Game animals keep their old pixel art (v4 has none), so they return false. */
 export function drawNodeArt(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, season: number): boolean {
-  if (n.kind === 'game') return false;
+  if (n.kind === 'game') { const d = a.get('critter_deer'); if (!d || n.amount <= 0) return false; return !!spr(ctx, d, n.x * TILE + TILE / 2, (n.y + 1) * TILE - 2, 40 * K, true, n.x % 2 === 0); }
   const bx = n.x * TILE + TILE / 2; const by = (n.y + 1) * TILE - 2;
   if (n.kind === 'tree') {
     if (n.amount <= 0) return !!spr(ctx, a.get('res_stump'), bx, by, 46 * K, true);

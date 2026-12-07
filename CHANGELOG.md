@@ -1,3 +1,8 @@
+## Realistic villagers option and deer sprites (2026-12-07)
+- Settings > "Villager art": Blocky (default, voxel villagers that match the concept picture) or Realistic (semi-realistic adult villagers from sheets g17/g21/g23 with the same clips, the elder from g14 and children from g16). Not mixed on purpose: one style at a time.
+- Hunting game is now the animated grazing deer from the new sheet in all three views (3D keeps the deer still, in its first frame).
+- Left out: trader with donkey (g15, the frames are split across cells), women (g13/g22/g24), hunter, smith and fisher sets (clip orders not verified), bird perch and torch frames, lantern post, deer walking and running frames.
+
 ## Rippling water, swaying trees and ambient animals (2026-12-07)
 - Water and shore foam are 8-frame animations (repainted about 4 times a second) in 3D, diorama and classic.
 - Trees, bushes, flowers and reeds have 8 sway frames from the sheets (each variant starts on a different frame); the 3D wind shader still sways them as well.

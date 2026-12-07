@@ -70,10 +70,10 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const glSize = useRef({ w: 0, h: 0, d: 0, q: '' });
   const [glKey, setGlKey] = useState(0); // a fresh canvas after a lost context, because a lost one cannot be reused
   const audio = useMemo(() => new CivAudio(ui.audio), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const isoAssets = useMemo(() => { const a = new IsoAssets(); a.setGloss(ui.gloss); return a; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const isoAssets = useMemo(() => { const a = new IsoAssets(); a.setGloss(ui.gloss); a.setChars(ui.chars); return a; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const setUi = useCallback((p: UiPrefs) => {
     if (p.style === '3d' && uiRef.current.style !== '3d' && glFail.current) { glFail.current = false; glInst.current = null; glSize.current = { w: 0, h: 0, d: 0, q: '' }; setGlKey(k => k + 1); } // choosing 3D again retries WebGL on a new canvas
-    setUiState(p); uiRef.current = p; isoAssets.setGloss(p.gloss); audio.setPrefs(p.audio);
+    setUiState(p); uiRef.current = p; isoAssets.setGloss(p.gloss); isoAssets.setChars(p.chars); audio.setPrefs(p.audio);
     try { window.localStorage.setItem(UI_PREFS_KEY, serializeUiPrefs(p)); } catch { /* not remembered */ }
   }, [audio, isoAssets]);
   const [tool, setTool] = useState<Tool>('none');

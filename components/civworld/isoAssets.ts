@@ -27,6 +27,9 @@ export class IsoAssets {
   /** Subtle sheen on the sprites: a soft top-left light and a faint dark underside, painted only where the sprite has pixels. */
   get gloss() { return this.on; }
   setGloss(v: boolean) { if (v !== this.on) { this.on = v; this.version++; } }
+  /** Which villager set is drawn: voxel ('blocky') or semi-realistic ('real'). */
+  chars: 'blocky' | 'real' = 'blocky';
+  setChars(v: 'blocky' | 'real') { if (v !== this.chars) { this.chars = v; this.version++; } }
   /** Bumped whenever an image finishes loading, so cached layers know to rebuild. */
   version = 0;
   ready = false;

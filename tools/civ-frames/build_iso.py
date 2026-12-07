@@ -167,6 +167,7 @@ ANIMS = {
     'critter_bird': (F('g37', 0, 1, 2, 3), 8, None),
     'critter_butterfly': (F('g37', 16, 17, 20, 21, 22, 23), 10, None),
     'critter_fish': (F('g37', 6, 7, 8, 9, 10, 11), 9, None),
+    'critter_deer': (F('g41', 16, 17, 18, 19, 20, 21), 3, None),
 }
 def raw(g, idx, fix=False):
     m = META[g]; cw, ch = m['cw'], m['ch']; col, row = idx % m['cols'], idx // m['cols']

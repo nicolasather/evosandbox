@@ -13,7 +13,7 @@ import type { IsoAssets } from '../isoAssets';
 import { FxLayer } from './particles';
 import { critterList } from '../critters';
 import { fxFrame } from '../fx';
-import { buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
+import { childImage, buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
 import { Acc } from './acc';
 import { paintWaterTiles, decalCanvas, decorList, paintGround, type DecorItem } from '../flatArt';
 import { Billboard, COS_EL, FLAT, PX_PER_UNIT, SpriteKit, TOWARD, towardCamera, UNIT, unitsOf, YAW } from './sprites';
@@ -382,7 +382,9 @@ export class Diorama3D {
       const cx = n.x + 0.5 + (hash01(n.x, n.y, 21) - 0.5) * 0.3; const cz = n.y + 0.5 + (hash01(n.x, n.y, 22) - 0.5) * 0.3;
       const tx = A && n.kind === 'tree' ? treeSprite(A, n.x, n.y, si).img : null;
       const rx = A && (n.kind === 'rock' || n.kind === 'bush') ? A.get(resourceSpriteKey(n.kind, n.max > 0 ? n.amount / n.max : 0)) : null;
-      if (tx) { this.swayImgs.add(tx); const u = unitsOf(tx, treeHeightPx(n.x, n.y), true); spr(tx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      const gx = A && n.kind === 'game' && n.amount > 0 ? A.get('critter_deer') : null;
+      if (gx) { const u = unitsOf(gx, 54); spr(gx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
+      else if (tx) { this.swayImgs.add(tx); const u = unitsOf(tx, treeHeightPx(n.x, n.y), true); spr(tx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
       else if (rx) { if (n.kind === 'bush') this.swayImgs.add(rx); const u = unitsOf(rx, resourceWidthPx(n.kind)); spr(rx, n.x + 0.5 + sh, n.y + 0.5 + sh, u.w, u.h); this.nodeH.set(`${n.x},${n.y}`, u.h); }
       else if (n.kind === 'tree') { const k = r < 0.55 ? 'Con' : 'Br'; groups[`trunk${k}`].push([cx, cz, sc, rot]); groups[`canopy${k}`].push([cx, cz, sc, rot]); }
       else if (n.kind === 'rock') groups.rock.push([cx, cz, sc * 0.95, rot]);
@@ -556,7 +558,7 @@ export class Diorama3D {
       const x = fire!.x + fire!.w / 2 + Math.cos(a) * rad; const z = fire!.y + fire!.h / 2 + Math.sin(a) * rad;
       const sw = f.animate ? Math.sin(t / 130 + i) : 0;
       if (k.bb) {
-        const img = A?.get('npc_child') ?? null; const u = img ? unitsOf(img, 34 + 24 * grow, true) : { w: 0, h: 0 };
+        const img = (A ? childImage(A, f.now, i, true) : null) as HTMLImageElement | null; const u = img ? unitsOf(img, 34 + 24 * grow, true) : { w: 0, h: 0 };
         const sgn = i % 2 ? 1 : -1; k.bb.set(img, u.w, u.h, -Math.sin(a) * sgn < 0);
         const sh = towardCamera(5) * TOWARD; k.bb.mesh.position.set(x + sh, Math.abs(sw) * 0.05, z + sh);
         continue;
