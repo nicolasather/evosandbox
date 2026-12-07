@@ -8,6 +8,7 @@ import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
 import { seasonIndex } from './decor';
 import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
+import { critterList } from './critters';
 import { drawFx, fxFrame, nightOf } from './fx';
 import { childGrowth, roleOf } from '@/lib/civ/roles';
 
@@ -571,6 +572,7 @@ function weatherIso(ctx: CanvasRenderingContext2D, s: CivState, view: { w: numbe
 export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivState, assets: AssetStore, a: IsoAssets, ground: IsoGround | null, f: FrameState) {
   const { cam, view, dpr } = f;
   curSeason = seasonIndex(s);
+  a.setClock(f.animate ? f.now : 0, nightOf(s));
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -584,6 +586,16 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   ctx.translate(Math.round(view.w / 2 - p0.x * cam.zoom), Math.round(view.h / 2 - p0.y * cam.zoom));
   ctx.scale(cam.zoom, cam.zoom);
   if (ground) ctx.drawImage(ground.canvas, -ground.ox, -ground.oy);
+  if (ground && f.animate && a.animated && a.get('tile_water')) { // rippling water and shore foam, drawn over the baked ground
+    a.setClock(f.now, 0);
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (map.terrain[y * map.w + x] !== 'water') continue;
+      const upLand = !isWater(tileAt(map, x, y - 1)); const leftLand = !isWater(tileAt(map, x - 1, y)); const p = center(x, y);
+      const key = upLand && leftLand ? 'foam_corner' : leftLand || upLand ? 'foam_straight' : 'tile_water';
+      if (key === 'foam_straight' && upLand && !leftLand) { ctx.save(); ctx.translate(p.x, 0); ctx.scale(-1, 1); ctx.translate(-p.x, 0); tileSprite(ctx, a, key, p.x, p.y); ctx.restore(); }
+      else tileSprite(ctx, a, key, p.x, p.y);
+    }
+  }
 
   // which tiles can be on screen: the view corners, unprojected, give a tile box with a margin for tall sprites
   const cs = [[0, 0], [view.w, 0], [0, view.h], [view.w, view.h]].map(([sx, sy]) => unproject(p0.x + (sx - view.w / 2) / cam.zoom, p0.y + (sy - view.h / 2) / cam.zoom));
@@ -697,6 +709,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   if (f.hover && !same(f.hover, f.selected)) outlineIso(ctx, f.hover, s, 'rgba(233,229,221,0.7)', 1.5, f.alpha);
   if (f.selected) outlineIso(ctx, f.selected, s, '#C4642C', 2.5, f.alpha);
   for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) { const q = project(p.x * TILE, p.y * TILE); drawFx(ctx, p, q.x, q.y - p.z * 36, 24); }
+  if (a.animated) for (const c of critterList(map, s, f.now, f.animate, f.quality)) { const img = a.get(c.key); if (img) { const q = project(c.x * TILE, c.y * TILE); spr(ctx, img, q.x, q.y - c.z * 36, c.size * 66, true, c.flip); } }
   ctx.restore();
 
   // night, weather and dawn: screen-space, shared with the legacy view

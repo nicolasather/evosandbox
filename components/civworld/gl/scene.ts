@@ -11,10 +11,11 @@ import { TILE, hitTest, isWater, tileAt, type Hit, type MapLike, type Terrain, t
 import type { FrameState } from '../render';
 import type { IsoAssets } from '../isoAssets';
 import { FxLayer } from './particles';
+import { critterList } from '../critters';
 import { fxFrame } from '../fx';
 import { buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
 import { Acc } from './acc';
-import { decalCanvas, decorList, paintGround, type DecorItem } from '../flatArt';
+import { paintWaterTiles, decalCanvas, decorList, paintGround, type DecorItem } from '../flatArt';
 import { Billboard, COS_EL, FLAT, PX_PER_UNIT, SpriteKit, TOWARD, towardCamera, UNIT, unitsOf, YAW } from './sprites';
 import { C, GROUND_BY_SEASON, hash01, type SeasonName } from './palette';
 import { MAT_GLASS, MAT_V, lam, bushGeo, berryGeo, makeBuilding, makeDeer, makeMule, makePerson, rockGeo, stumpGeo, treeCanopy, treeTrunk, tuftGeo, type BuildingModel, type Person } from './models';
@@ -114,6 +115,7 @@ export class Diorama3D {
   private kit = new SpriteKit();
   private swayImgs = new Set<object>(); private fx: FxLayer | null = null;
   private groundTex: THREE.CanvasTexture | null = null; private waterTex: THREE.CanvasTexture | null = null;
+  private wCtx: CanvasRenderingContext2D | null = null; private wS = 0; private wMap: WorldMap | null = null; private wFrame = -1;
   private terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
   private decor: { im: THREE.InstancedMesh; items: { m: THREE.Matrix4; tile: number }[] }[] = [];
   private nodeH = new Map<string, number>();
@@ -297,7 +299,7 @@ export class Diorama3D {
     if (!paintGround(g, w, map, A, si, S, C.waterBed, (t, x, y) => (t === 'water' ? C.water : this.tileBase(t as Terrain, x, y, names[si + 1]).getStyle()))) return null;
     const mkT = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy()); return t; };
     this.groundTex?.dispose(); this.waterTex?.dispose();
-    this.groundTex = mkT(gc); this.waterTex = mkT(wc);
+    this.groundTex = mkT(gc); this.waterTex = mkT(wc); this.wCtx = w; this.wS = S; this.wMap = map; this.wFrame = -1;
     return { ground: this.groundTex, water: this.waterTex };
   }
 
@@ -419,7 +421,16 @@ export class Diorama3D {
     switch (kind) { case 'road': return 0.05; case 'farm': return 0.5; case 'campfire': return 0.9; case 'well': case 'drying_rack': case 'loom': return 1.2; case 'animal_pen': return 0.7; case 'orchard': return 1.1; case 'channel': return 0.15; case 'bridge': return 0.7; case 'watermill': return 2.0; case 'gatehouse': return 2.4; case 'granary': case 'records_hall': case 'assembly': return 2.4; default: return 1.9; }
   }
 
+  /** Rippling water: the water canvas is repainted a few times a second from the water / foam frame strips. */
+  private animWater(now: number, animate: boolean) {
+    const A = this.art; if (!A || !this.wCtx || !this.wMap || !animate || !A.animated || !this.waterTex) return;
+    const f = Math.floor(now / 250); if (f === this.wFrame) return; this.wFrame = f;
+    A.setClock(now, 0); this.wCtx.clearRect(0, 0, this.wMap.w * this.wS, this.wMap.h * this.wS);
+    paintWaterTiles(this.wCtx, this.wMap, A, this.wS); this.waterTex.needsUpdate = true;
+  }
+
   private syncBuildings(s: CivState, night: number, now: number, animate: boolean) {
+    this.animWater(now, animate);
     const seen = new Set<string>();
     for (const b of s.buildings) {
       seen.add(b.id);
@@ -677,6 +688,20 @@ export class Diorama3D {
     this.fx.update(on ? fxFrame(map, s, f.now, f.animate, { x0: tx - span, x1: tx + span, y0: tz - span, y1: tz + span }, f.quality) : [], this.camera, this.kit.color);
   }
 
+  private critterPool: Billboard[] = [];
+  /** Butterflies, birds and jumping fish as small upright sprites. */
+  private critters(map: WorldMap, s: CivState, f: FrameState, night: number) {
+    const A = this.artReady() && this.mode === 'art' ? this.art : null; const list = A && A.animated ? critterList(map, s, f.now, f.animate, f.quality) : [];
+    if (A) A.setClock(f.now, night);
+    list.forEach((c, i) => {
+      let bb = this.critterPool[i];
+      if (!bb) { bb = new Billboard(this.kit, false); this.critterPool[i] = bb; this.world.add(bb.mesh); }
+      const img = A?.get(c.key); if (!img) { bb.mesh.visible = false; return; }
+      const u = unitsOf(img, c.size * 66); bb.set(img, u.w, u.h, c.flip); bb.mesh.position.set(c.x, c.z, c.y);
+    });
+    for (let i = list.length; i < this.critterPool.length; i++) this.critterPool[i].mesh.visible = false;
+  }
+
   private weatherFx(s: CivState, f: FrameState, night: number, season: SeasonName) {
     const W = this.weather; const raining = !!s.hazard && s.hazard.phase !== 'scheduled';
     const snowing = season === 'Winter' && !raining;
@@ -808,7 +833,7 @@ export class Diorama3D {
     this.syncBuildings(s, night, f.now, f.animate);
     this.syncPeople(s, f);
     this.syncNotes(s); this.syncFlood(map, s); this.syncGhost(f, s); this.syncOverlays(s, f);
-    this.effects(s, f); this.weatherFx(s, f, night, season); this.particles(map, s, f);
+    this.effects(s, f); this.weatherFx(s, f, night, season); this.particles(map, s, f); this.critters(map, s, f, night);
     this.kit.setTime(f.animate ? f.now / 1000 : 0);
     const mk = (m: typeof this.markSel, h: Hit | null) => this.placeMarker(m, h, s, f.alpha);
     mk(this.markSel, f.selected); mk(this.markHov, f.hover && !this.sameHit(f.hover, f.selected) ? f.hover : null);

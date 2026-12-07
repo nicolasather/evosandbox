@@ -1,3 +1,9 @@
+## Rippling water, swaying trees and ambient animals (2026-12-07)
+- Water and shore foam are 8-frame animations (repainted about 4 times a second) in 3D, diorama and classic.
+- Trees, bushes, flowers and reeds have 8 sway frames from the sheets (each variant starts on a different frame); the 3D wind shader still sways them as well.
+- New `critters.ts`: butterflies over the grass, birds crossing the sky, fish jumping in the river (day only for butterflies and birds, none of the first two in winter, nothing under fog of war). Pure function of the clock, drawn in all three views, off with reduced motion and on low quality.
+- Not done: the lantern post (its sheet frames carry a grass plot that does not fit on roads) and the realistic character set (left out on purpose, one character style only).
+
 ## Animated buildings and night variants (2026-12-07)
 - Sprites can now be frame strips (`anim_<key>.png`, listed under `anims` in the manifest): campfire (10 frames), market awning, watermill wheel, well bucket, pier boat, house and barn doors, gatehouse, ripe wheat, assembly banner and kiln fire. Frames follow the clock in all three views; reduced motion shows frame 0.
 - Houses, hut, workshop, forge, market, well, barn, farm and mill switch to their lit night picture after dusk (brightened so the existing night tint does not darken them twice).

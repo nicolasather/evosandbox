@@ -32,6 +32,20 @@ export function decalCanvas(img: Img, S = 128): HTMLCanvasElement {
 
 /** Paint every tile of the map seen from above: land into `land` (water tiles get `bed` there), water and shore foam into `water`.
     Season tint follows the diorama (`si`: -1 spring/summer, 0 autumn, 1 winter). `S` is the cell size in px. Returns false when the tile art is missing. */
+/** Paint just the water tiles (the animated frame of the water / shore foam art) into `ctx`; the land is untouched. */
+export function paintWaterTiles(ctx: CanvasRenderingContext2D, map: WorldMap, A: IsoAssets, S: number, fallback?: (x: number, y: number) => string) {
+  const put = (key: string, x: number, y: number, mirror = false) => {
+    const img = A.get(key); const sz = A.sizes[key]; if (!img || !sz) return false;
+    diamondToCell(ctx, img, sz.ax ?? sz.w / 2, sz.ay ?? 32, sz.w / 2, x * S, y * S, S, mirror); return true;
+  };
+  for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+    if (map.terrain[y * map.w + x] !== 'water') continue;
+    const upLand = !isWater(tileAt(map, x, y - 1)); const leftLand = !isWater(tileAt(map, x - 1, y));
+    const key = upLand && leftLand ? 'foam_corner' : leftLand || upLand ? 'foam_straight' : 'tile_water';
+    if (!put(key, x, y, upLand && !leftLand) && !put('tile_water', x, y) && fallback) { ctx.fillStyle = fallback(x, y); ctx.fillRect(x * S, y * S, S, S); }
+  }
+}
+
 export function paintGround(land: CanvasRenderingContext2D, water: CanvasRenderingContext2D, map: WorldMap, A: IsoAssets, si: number, S: number, bed: string, fallback: (t: string, x: number, y: number) => string): boolean {
   if (!A.get('tile_grass_0')) return false;
   const tile = (ctx: CanvasRenderingContext2D, key: string, x: number, y: number, mirror = false) => {
@@ -43,15 +57,13 @@ export function paintGround(land: CanvasRenderingContext2D, water: CanvasRenderi
     const t = map.terrain[y * map.w + x]; const h = isoHash(x, y);
     if (t === 'water') {
       land.fillStyle = bed; land.fillRect(x * S, y * S, S, S);
-      const upLand = !isWater(tileAt(map, x, y - 1)); const leftLand = !isWater(tileAt(map, x - 1, y));
-      const key = upLand && leftLand ? 'foam_corner' : leftLand || upLand ? 'foam_straight' : 'tile_water';
-      if (!tile(water, key, x, y, upLand && !leftLand) && !tile(water, 'tile_water', x, y)) { water.fillStyle = fallback('water', x, y); water.fillRect(x * S, y * S, S, S); }
-      continue;
+      continue; // painted below by paintWaterTiles
     }
     const key = t === 'grass' ? `tile_grass_${h % 5}` : t === 'dirt' ? 'tile_dirt' : t === 'path' ? 'tile_cobble' : h % 3 === 0 ? 'tile_sand_1' : 'tile_sand';
     if (!tile(land, key, x, y)) { land.fillStyle = fallback(t, x, y); land.fillRect(x * S, y * S, S, S); }
     if (t === 'grass' && tint) { land.fillStyle = tint; land.fillRect(x * S, y * S, S, S); }
   }
+  paintWaterTiles(water, map, A, S, (x, y) => fallback('water', x, y));
   if (A.gloss) { const W = map.w * S; const H = map.h * S; const g = land.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(255,248,230,0.14)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(10,20,40,0.10)'); land.fillStyle = g; land.fillRect(0, 0, W, H); }
   return true;
 }

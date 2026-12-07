@@ -153,6 +153,20 @@ ANIMS = {
     'bld_forge_2': (F('g30', 3), 1, ('g33', 7)),
     'bld_shelter_2': (F('g07', 4), 1, ('g33', 1)),
     'bld_workshop_2': (F('g28', 8), 1, ('g33', 5)),
+    # wind: the sheets hold 8 sway frames per tree; each variant starts at a different frame so trees do not move in unison
+    **{f'tree_con_{i}': (F('g31', *[(j + 2 * i) % 8 for j in range(8)]), 5, None) for i in range(4)},
+    **{f'tree_br_{i}': (F('g31', *[8 + (j + 2 * i) % 8 for j in range(8)]), 5, None) for i in range(4)},
+    'tree_fruit_0': (F('g32', 0, 1, 2, 3), 4, None), 'tree_fruit_1': (F('g32', 4, 5, 6, 7), 4, None),
+    'tree_br_autumn': (F('g27', *range(8)), 5, None), 'tree_br_winter': (F('g27', *range(8, 16)), 4, None),
+    'bush_0': (F('g38', *range(6)), 4, None), 'bush_1': (F('g38', *range(8, 14)), 4, None),
+    'bush_2': (F('g38', 2, 3, 4, 5, 0, 1), 4, None), 'bush_3': (F('g38', 10, 11, 12, 13, 8, 9), 4, None),
+    'flowers_0': (F('g38', *range(24, 30)), 4, None), 'flowers_1': (F('g38', *range(32, 38)), 4, None),
+    'flowers_2': (F('g38', *range(40, 46)), 4, None), 'flowers_3': (F('g38', 27, 28, 29, 24, 25, 26), 4, None),
+    'reeds_0': (F('g38', *range(16, 24)), 5, None), 'reeds_1': (F('g38', 20, 21, 22, 23, 16, 17, 18, 19), 5, None),
+    # ambient animals (drawn by critters.ts)
+    'critter_bird': (F('g37', 0, 1, 2, 3), 8, None),
+    'critter_butterfly': (F('g37', 16, 17, 20, 21, 22, 23), 10, None),
+    'critter_fish': (F('g37', 6, 7, 8, 9, 10, 11), 9, None),
 }
 def raw(g, idx, fix=False):
     m = META[g]; cw, ch = m['cw'], m['ch']; col, row = idx % m['cols'], idx // m['cols']
@@ -173,5 +187,16 @@ for key, (frames, fps, night) in ANIMS.items():
     ims[0].save(os.path.join(DST, f'{key}.png'), optimize=True)
     man['sprites'][key] = {'w': w, 'h': h}
     man['anims'][key] = {'n': len(frames), 'night': bool(night), 'w': w, 'h': h, 'fps': fps}
+# water tiles: 8 rippling frames of the water tile and of the two foam tiles (same anchor and size as the static ones)
+for key, foam in (('tile_water', None), ('foam_straight', 'foam_straight'), ('foam_corner', 'foam_corner')):
+    ims = []
+    for c in range(8):
+        im, _ = tile('g20', c, lip=14)
+        ims.append(add_foam(im, foam) if foam else im)
+    w, h = ims[0].size; strip = Image.new('RGBA', (w * 8, h))
+    for i, im in enumerate(ims): strip.paste(im, (i * w, 0))
+    strip.quantize(256, method=Image.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(DST, f'anim_{key}.png'), optimize=True)
+    ims[0].save(os.path.join(DST, f'{key}.png'), optimize=True)
+    man['anims'][key] = {'n': 8, 'night': False, 'w': w, 'h': h, 'fps': 4}
 json.dump(man, open(os.path.join(DST, 'manifest.json'), 'w'), indent=1)
 print(len(MAP), 'sprites swapped,', len(ANIMS), 'animated')

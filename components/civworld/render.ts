@@ -9,7 +9,9 @@ import { activeSeason, hasCapability, capacity } from '@/lib/civ/sim';
 import { CHILD_GROWTH_TICKS, phaseOf } from '@/lib/civ/extras';
 import { childGrowth } from '@/lib/civ/roles';
 import type { IsoAssets } from './isoAssets';
-import { drawFx, fxFrame } from './fx';
+import { drawFx, fxFrame, nightOf } from './fx';
+import { critterList } from './critters';
+import { paintWaterTiles } from './flatArt';
 import { buildArtGround, drawBuildingArt, drawCitizenArt, drawNodeArt } from './renderArt';
 import { findPier, puffs, smoke as paintSmoke } from './renderIso';
 
@@ -337,6 +339,7 @@ function outline(ctx: CanvasRenderingContext2D, p: Hit, s: CivState, color: stri
   }
 }
 
+const waterFrame = new WeakMap<HTMLCanvasElement, number>();
 export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivState, assets: AssetStore, ground: HTMLCanvasElement | null, f: FrameState) {
   const { cam, view, dpr } = f;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -347,9 +350,13 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   // snap the camera to whole screen pixels so pixel art never shimmers
   ctx.translate(Math.round(view.w / 2 - cam.cx * cam.zoom), Math.round(view.h / 2 - cam.cy * cam.zoom));
   ctx.scale(cam.zoom, cam.zoom);
-  const art = f.art && f.art.get('tile_grass_0') ? f.art : null; // painted v4 art for the ground, objects and people; the old pixel art when null
+  const art = f.art && f.art.get('tile_grass_0') ? f.art : null; art?.setClock(f.animate ? f.now : 0, nightOf(s)); // painted v4 art for the ground, objects and people; the old pixel art when null
   if (ground) {
     const big = ground.width > map.w * TILE;
+    if (art && big && f.animate && art.animated) { // rippling water: repaint the water cells of the cached ground a few times a second
+      const fr = Math.floor(f.now / 250);
+      if (waterFrame.get(ground) !== fr) { waterFrame.set(ground, fr); art.setClock(f.now, 0); const g2 = ground.getContext('2d'); if (g2) paintWaterTiles(g2, map, art, ground.width / map.w); }
+    }
     if (big) ctx.imageSmoothingEnabled = true;
     ctx.drawImage(ground, 0, 0, map.w * TILE, map.h * TILE);
     if (big) ctx.imageSmoothingEnabled = false;
@@ -541,6 +548,10 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   if (f.hover && !sameTarget(f.hover, f.selected)) outline(ctx, f.hover, s, 'rgba(255,255,255,0.55)', 1, f.alpha);
   if (f.selected) outline(ctx, f.selected, s, '#ffd166', 2, f.alpha);
   if (art) for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) drawFx(ctx, p, p.x * TILE, p.y * TILE - p.z * TILE * 0.55, TILE * 0.62);
+  if (art && art.animated) for (const c of critterList(map, s, f.now, f.animate, f.quality)) {
+    const img = art.get(c.key); if (!img) continue; const w = c.size * TILE * 1.1; const h = (img.height / img.width) * w; const cx = c.x * TILE; const cy = c.y * TILE - c.z * TILE * 0.55;
+    ctx.save(); if (c.flip) { ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0); } ctx.drawImage(img, cx - w / 2, cy - h, w, h); ctx.restore();
+  }
   ctx.restore();
 
   // night: a soft cool tint that eases in and out (visual only; the sim decides what night means)

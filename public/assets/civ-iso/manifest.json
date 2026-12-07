@@ -3,59 +3,59 @@
  "source": "Evolution Sandbox Civilisation sprite sheets v4",
  "sprites": {
   "tree_con_0": {
-   "w": 151,
-   "h": 247
+   "w": 157,
+   "h": 248
   },
   "tree_br_0": {
-   "w": 205,
-   "h": 239
+   "w": 215,
+   "h": 244
   },
   "tree_con_1": {
-   "w": 153,
-   "h": 246
+   "w": 157,
+   "h": 248
   },
   "tree_br_1": {
-   "w": 206,
-   "h": 233
+   "w": 215,
+   "h": 244
   },
   "tree_con_2": {
-   "w": 155,
-   "h": 246
+   "w": 157,
+   "h": 248
   },
   "tree_br_2": {
-   "w": 214,
-   "h": 238
+   "w": 215,
+   "h": 244
   },
   "tree_con_3": {
-   "w": 156,
-   "h": 247
+   "w": 157,
+   "h": 248
   },
   "tree_br_3": {
-   "w": 206,
-   "h": 231
+   "w": 215,
+   "h": 244
   },
   "tree_fruit_0": {
-   "w": 171,
-   "h": 228
+   "w": 187,
+   "h": 234
   },
   "tree_fruit_1": {
-   "w": 174,
-   "h": 230
+   "w": 186,
+   "h": 235
   },
   "bush_0": {
-   "w": 108,
-   "h": 93
+   "w": 110,
+   "h": 99
   },
   "bush_1": {
-   "w": 105,
-   "h": 95
+   "w": 107,
+   "h": 98
   },
   "bush_2": {
-   "w": 108,
-   "h": 94
+   "w": 110,
+   "h": 99
   },
   "bush_3": {
-   "w": 105,
+   "w": 107,
    "h": 98
   },
   "rock_0": {
@@ -71,40 +71,40 @@
    "h": 95
   },
   "flowers_0": {
-   "w": 112,
-   "h": 88
+   "w": 115,
+   "h": 98
   },
   "flowers_1": {
-   "w": 117,
-   "h": 94
+   "w": 118,
+   "h": 99
   },
   "flowers_2": {
-   "w": 92,
-   "h": 100
+   "w": 105,
+   "h": 102
   },
   "flowers_3": {
-   "w": 105,
-   "h": 93
+   "w": 115,
+   "h": 98
   },
   "reeds_0": {
-   "w": 81,
-   "h": 119
+   "w": 95,
+   "h": 121
   },
   "reeds_1": {
-   "w": 90,
-   "h": 114
+   "w": 95,
+   "h": 121
   },
   "tree_br_winter": {
-   "w": 172,
-   "h": 212
+   "w": 209,
+   "h": 215
   },
   "tree_con_winter": {
    "w": 151,
    "h": 247
   },
   "tree_br_autumn": {
-   "w": 175,
-   "h": 229
+   "w": 190,
+   "h": 238
   },
   "snow_pile": {
    "w": 185,
@@ -741,6 +741,18 @@
   "fire_loop": {
    "w": 93,
    "h": 77
+  },
+  "critter_bird": {
+   "w": 87,
+   "h": 69
+  },
+  "critter_butterfly": {
+   "w": 63,
+   "h": 56
+  },
+  "critter_fish": {
+   "w": 79,
+   "h": 91
   }
  },
  "anims": {
@@ -841,6 +853,202 @@
    "w": 251,
    "h": 236,
    "fps": 1
+  },
+  "tile_water": {
+   "n": 8,
+   "night": false,
+   "w": 128,
+   "h": 72,
+   "fps": 4
+  },
+  "foam_straight": {
+   "n": 8,
+   "night": false,
+   "w": 128,
+   "h": 72,
+   "fps": 4
+  },
+  "foam_corner": {
+   "n": 8,
+   "night": false,
+   "w": 128,
+   "h": 72,
+   "fps": 4
+  },
+  "tree_con_0": {
+   "n": 8,
+   "night": false,
+   "w": 157,
+   "h": 248,
+   "fps": 5
+  },
+  "tree_con_1": {
+   "n": 8,
+   "night": false,
+   "w": 157,
+   "h": 248,
+   "fps": 5
+  },
+  "tree_con_2": {
+   "n": 8,
+   "night": false,
+   "w": 157,
+   "h": 248,
+   "fps": 5
+  },
+  "tree_con_3": {
+   "n": 8,
+   "night": false,
+   "w": 157,
+   "h": 248,
+   "fps": 5
+  },
+  "tree_br_0": {
+   "n": 8,
+   "night": false,
+   "w": 215,
+   "h": 244,
+   "fps": 5
+  },
+  "tree_br_1": {
+   "n": 8,
+   "night": false,
+   "w": 215,
+   "h": 244,
+   "fps": 5
+  },
+  "tree_br_2": {
+   "n": 8,
+   "night": false,
+   "w": 215,
+   "h": 244,
+   "fps": 5
+  },
+  "tree_br_3": {
+   "n": 8,
+   "night": false,
+   "w": 215,
+   "h": 244,
+   "fps": 5
+  },
+  "tree_fruit_0": {
+   "n": 4,
+   "night": false,
+   "w": 187,
+   "h": 234,
+   "fps": 4
+  },
+  "tree_fruit_1": {
+   "n": 4,
+   "night": false,
+   "w": 186,
+   "h": 235,
+   "fps": 4
+  },
+  "tree_br_autumn": {
+   "n": 8,
+   "night": false,
+   "w": 190,
+   "h": 238,
+   "fps": 5
+  },
+  "tree_br_winter": {
+   "n": 8,
+   "night": false,
+   "w": 209,
+   "h": 215,
+   "fps": 4
+  },
+  "bush_0": {
+   "n": 6,
+   "night": false,
+   "w": 110,
+   "h": 99,
+   "fps": 4
+  },
+  "bush_1": {
+   "n": 6,
+   "night": false,
+   "w": 107,
+   "h": 98,
+   "fps": 4
+  },
+  "bush_2": {
+   "n": 6,
+   "night": false,
+   "w": 110,
+   "h": 99,
+   "fps": 4
+  },
+  "bush_3": {
+   "n": 6,
+   "night": false,
+   "w": 107,
+   "h": 98,
+   "fps": 4
+  },
+  "flowers_0": {
+   "n": 6,
+   "night": false,
+   "w": 115,
+   "h": 98,
+   "fps": 4
+  },
+  "flowers_1": {
+   "n": 6,
+   "night": false,
+   "w": 118,
+   "h": 99,
+   "fps": 4
+  },
+  "flowers_2": {
+   "n": 6,
+   "night": false,
+   "w": 105,
+   "h": 102,
+   "fps": 4
+  },
+  "flowers_3": {
+   "n": 6,
+   "night": false,
+   "w": 115,
+   "h": 98,
+   "fps": 4
+  },
+  "reeds_0": {
+   "n": 8,
+   "night": false,
+   "w": 95,
+   "h": 121,
+   "fps": 5
+  },
+  "reeds_1": {
+   "n": 8,
+   "night": false,
+   "w": 95,
+   "h": 121,
+   "fps": 5
+  },
+  "critter_bird": {
+   "n": 4,
+   "night": false,
+   "w": 87,
+   "h": 69,
+   "fps": 8
+  },
+  "critter_butterfly": {
+   "n": 6,
+   "night": false,
+   "w": 63,
+   "h": 56,
+   "fps": 10
+  },
+  "critter_fish": {
+   "n": 6,
+   "night": false,
+   "w": 79,
+   "h": 91,
+   "fps": 9
   }
  }
 }
