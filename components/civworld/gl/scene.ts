@@ -450,9 +450,9 @@ export class Diorama3D {
     const g = new THREE.Group();
     if (b.kind === 'campfire' && !site) {
       const bb = new Billboard(this.kit, true); const f0 = towardCamera(14) * TOWARD; bb.mesh.position.set(f0, 0, f0); g.add(bb.mesh);
-      const frame = (now: number) => { const img = A.first(`fire_${1 + (Math.floor(now / 130) % 3)}`, 'fire_2'); if (img) { const u = unitsOf(img, 86); bb.set(img, u.w, u.h); } };
-      frame(0);
-      return { group: g, chimneys: [], anim: now => frame(now), hgt: 1.6 };
+      const frame = () => { const img = A.first('fire_loop', 'fire_2'); if (img) { const u = unitsOf(img, 86); bb.set(img, u.w, u.h); } };
+      frame();
+      return { group: g, chimneys: [], anim: (now, night) => { A.setClock(now, night); frame(); }, hgt: 1.6 };
     }
     const img = buildingSprite(A, b, s); if (!img) return null;
     const flat = FLAT_KINDS.has(b.kind); const span = b.w + b.h;
@@ -473,7 +473,8 @@ export class Diorama3D {
       fill.position.set(-0.52 + fw / 2, 0, 0.001); bg.renderOrder = 30; fill.renderOrder = 31; bar.add(bg, fill); g.add(bar);
     }
     const smokes = !site && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln');
-    return { group: g, chimneys: smokes ? [new THREE.Vector3(sh + 0.15, u.h * 0.8, sh)] : [], anim: null, hgt: flat ? Math.min(u.h, 0.6) : u.h };
+    const anim = A.animated && !site ? (now: number, night?: number) => { A.setClock(now, night ?? 0); const im = buildingSprite(A, b, s); if (im) bb.set(im, u.w, u.h); } : null;
+    return { group: g, chimneys: smokes ? [new THREE.Vector3(sh + 0.15, u.h * 0.8, sh)] : [], anim, hgt: flat ? Math.min(u.h, 0.6) : u.h };
   }
 
   /** A wooden pier at the river bank once traders come by water. */

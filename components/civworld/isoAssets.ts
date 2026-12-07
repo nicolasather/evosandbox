@@ -16,7 +16,9 @@ function groundOf(m: SheetMeta): number {
 
 /** `ax`/`ay`: for ground tiles, the centre of the top diamond inside the sprite (px), so the tile can be pinned to a map cell. */
 export interface IsoSize { w: number; h: number; ax?: number; ay?: number }
-interface Manifest { sprites: Record<string, IsoSize> }
+interface AnimInfo { n: number; night: boolean; w: number; h: number; fps: number }
+interface Manifest { sprites: Record<string, IsoSize>; anims?: Record<string, AnimInfo> }
+interface Anim extends AnimInfo { strip: HTMLImageElement | null; cuts: (HTMLCanvasElement | null)[]; glossy: (HTMLCanvasElement | null)[] }
 
 export class IsoAssets {
   private images = new Map<string, HTMLImageElement>();
@@ -37,6 +39,10 @@ export class IsoAssets {
     fetch(`${base}/manifest.json`).then(r => (r.ok ? (r.json() as Promise<Manifest>) : Promise.reject(new Error(String(r.status)))))
       .then(m => {
         this.sizes = m.sprites;
+        for (const [key, info] of Object.entries(m.anims ?? {})) {
+          const an: Anim = { ...info, strip: null, cuts: [], glossy: [] };
+          const img = new Image(); img.onload = () => { an.strip = img; this.anims.set(key, an); this.version++; }; img.src = `${base}/anim_${key}.png`;
+        }
         for (const key of Object.keys(m.sprites)) {
           const img = new Image();
           img.onload = () => { this.images.set(key, img); const g = glossCopy(key, img); if (g) this.glossy.set(key, g); this.version++; };
@@ -48,7 +54,27 @@ export class IsoAssets {
       .catch(() => { this.failed = true; });
   }
 
-  private pick(k: string) { return (this.on ? this.glossy.get(k) : undefined) ?? this.images.get(k) ?? null; }
+  private anims = new Map<string, Anim>();
+  private clockNow = 0; private clockNight = 0;
+  /** Time (ms) and darkness (0..1) for animated sprites: set by each renderer once per frame. */
+  setClock(now: number, night: number) { this.clockNow = now; this.clockNight = night; }
+  get animated() { return this.anims.size; }
+  private animFrame(k: string): HTMLCanvasElement | HTMLImageElement | null {
+    const an = this.anims.get(k); if (!an || !an.strip) return null;
+    const i = an.night && this.clockNight > 0.5 ? an.n : Math.floor(this.clockNow / 1000 * an.fps) % an.n;
+    let c = an.cuts[i];
+    if (!c) {
+      if (typeof document === 'undefined') return null;
+      c = document.createElement('canvas'); c.width = an.w; c.height = an.h;
+      c.getContext('2d')?.drawImage(an.strip, i * an.w, 0, an.w, an.h, 0, 0, an.w, an.h); an.cuts[i] = c;
+      an.glossy[i] = glossCopy(k, c as unknown as HTMLImageElement) as unknown as HTMLCanvasElement | null;
+    }
+    return (this.on ? an.glossy[i] : null) ?? c;
+  }
+  private pick(k: string): HTMLImageElement | null {
+    if (this.anims.size) { const f = this.animFrame(k); if (f) return f as HTMLImageElement; }
+    return (this.on ? this.glossy.get(k) : undefined) ?? this.images.get(k) ?? null;
+  }
   get(key: string): HTMLImageElement | null { return this.pick(key); }
   /** First loaded key of a preference list. */
   first(...keys: string[]): HTMLImageElement | null { for (const k of keys) { const i = this.pick(k); if (i) return i; } return null; }

@@ -136,5 +136,42 @@ for key, g, idx, o in MAP:
         if o.get('snowy'): im = snowy(im)
         man['sprites'][key] = {'w': im.width, 'h': im.height}
     im.save(os.path.join(DST, f'{key}.png'), optimize=True)
+# ---- animated sprites: key -> (frames [(sheet, cell)...], fps, optional night frame). Written as a strip anim_<key>.png (day frames, then the night one) ----
+def F(g, *cells): return [(g, c) for c in cells]
+ANIMS = {
+    'fire_loop': (F('g25', *range(10)), 12, None),
+    'bld_market_2': (F('g26', 7, 8, 9, 10, 11), 5, ('g33', 8)),
+    'watermill': (F('g26', 0, 1, 2, 1), 4, ('g33', 13)),
+    'bld_well_2': (F('g35', 4, 5, 6, 7), 1.5, ('g33', 10)),
+    'prop_pier': (F('g35', 9, 10, 11, 12, 13, 14), 3, ('g33', 11)),
+    'bld_house_2': (F('g36', 14, 14, 15, 15), 1, ('g33', 3)),
+    'bld_storage_2': (F('g36', 12, 13), 0.8, ('g33', 6)),
+    'gatehouse': (F('g42', 1, 2, 3, 2), 1, None),
+    'farm_ripe': (F('g36', *range(3, 11)), 4, ('g33', 9)),
+    'bld_assembly_2': (F('g35', 0, 1, 2, 1), 3, None),
+    'bld_pottery_kiln_2': (F('g25', *range(36, 42)), 8, None),
+    'bld_forge_2': (F('g30', 3), 1, ('g33', 7)),
+    'bld_shelter_2': (F('g07', 4), 1, ('g33', 1)),
+    'bld_workshop_2': (F('g28', 8), 1, ('g33', 5)),
+}
+def raw(g, idx, fix=False):
+    m = META[g]; cw, ch = m['cw'], m['ch']; col, row = idx % m['cols'], idx // m['cols']
+    a = np.asarray(sheet(g).crop((col * cw, row * ch, (col + 1) * cw, (row + 1) * ch))).copy()
+    if fix: a = fix_bg(a)
+    return despill(a)
+man.setdefault('anims', {})
+for key, (frames, fps, night) in ANIMS.items():
+    def lift(a):   # the renderers already darken at night, so the painted night frame is brightened to avoid a double dusk
+        a = a.copy(); a[:, :, :3] = np.clip(a[:, :, :3].astype(float) * 1.9 + 14, 0, 255).astype(np.uint8); return a
+    cells = [raw(g, c, fix=(g, c) == ('g30', 3)) for g, c in frames] + ([lift(raw(*night))] if night else [])
+    ys = np.concatenate([np.where(c[:, :, 3] > 24)[0] for c in cells]); xs = np.concatenate([np.where(c[:, :, 3] > 24)[1] for c in cells])
+    y0, y1, x0, x1 = max(0, ys.min() - 2), ys.max() + 3, max(0, xs.min() - 2), xs.max() + 3
+    ims = [Image.fromarray(c[y0:y1, x0:x1]) for c in cells]; w, h = ims[0].size
+    strip = Image.new('RGBA', (w * len(ims), h))
+    for i, im in enumerate(ims): strip.paste(im, (i * w, 0))
+    strip.quantize(256, method=Image.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(DST, f'anim_{key}.png'), optimize=True)
+    ims[0].save(os.path.join(DST, f'{key}.png'), optimize=True)
+    man['sprites'][key] = {'w': w, 'h': h}
+    man['anims'][key] = {'n': len(frames), 'night': bool(night), 'w': w, 'h': h, 'fps': fps}
 json.dump(man, open(os.path.join(DST, 'manifest.json'), 'w'), indent=1)
-print(len(MAP), 'sprites swapped')
+print(len(MAP), 'sprites swapped,', len(ANIMS), 'animated')

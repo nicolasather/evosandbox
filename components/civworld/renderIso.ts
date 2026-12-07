@@ -8,7 +8,7 @@ import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
 import { seasonIndex } from './decor';
 import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
-import { drawFx, fxFrame } from './fx';
+import { drawFx, fxFrame, nightOf } from './fx';
 import { childGrowth, roleOf } from '@/lib/civ/roles';
 
 import type { FrameState } from './render';
@@ -325,10 +325,10 @@ function drawBuildingIso(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivStat
   const site = b.state === 'site';
   const span = fw + fh;
   const by = cp.y + span * 8 * 0.82;
+  a.setClock(animate ? now : 0, nightOf(s));
   let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
   if (b.kind === 'campfire') {
-    const fr = animate ? 1 + (Math.floor(now / 130) % 3) : 2;
-    const img = a.first(`fire_${fr}`, 'fire_2');
+    const img = a.first('fire_loop', 'fire_2');
     shadow(ctx, cp.x, cp.y + 4, 34, 13, 0.3);
     box = spr(ctx, img, cp.x, cp.y + 14, 86, true);
     if (!img) { ctx.fillStyle = '#e8943a'; ctx.beginPath(); ctx.arc(cp.x, cp.y, 9, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 16, y0: cp.y - 16, x1: cp.x + 16, y1: cp.y + 16 }; }

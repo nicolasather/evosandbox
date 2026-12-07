@@ -1,3 +1,8 @@
+## Animated buildings and night variants (2026-12-07)
+- Sprites can now be frame strips (`anim_<key>.png`, listed under `anims` in the manifest): campfire (10 frames), market awning, watermill wheel, well bucket, pier boat, house and barn doors, gatehouse, ripe wheat, assembly banner and kiln fire. Frames follow the clock in all three views; reduced motion shows frame 0.
+- Houses, hut, workshop, forge, market, well, barn, farm and mill switch to their lit night picture after dusk (brightened so the existing night tint does not darken them twice).
+- Still not animated: ground water tiles (baked into the ground layer), tree and bush frames (the wind shader sways them), animals, lantern post.
+
 ## All Civilisation art replaced by the new AI sheets (2026-12-07)
 - Ground (grass, dirt, sand, cobble, water, shore foam, cliff edges), trees (spruce, broadleaf, fruit, autumn, winter), bushes, flowers, reeds, rocks, fire and smoke, piles, stump, pier, bridge, channel, fence, rack, farm stages and every building (hut, house, barn, workshop, granary, forge, market, well, assembly, kiln, records hall, gatehouse, watermill, orchard) with its foundation / frame / finished stages now come from the new sheets, so all three views share the miniature-diorama look of the reference picture. Sprite keys are unchanged, so no renderer code changed.
 - `tools/civ-frames/build_iso.py` rebuilds those sprites from the cleaned sheets: it squashes the AI ground tiles (steeper than the game's 2:1 grid) onto the grid, fixes tile anchors, removes pink fringes, snows the winter spruce, greys the smoke and lays the old foam shape over the new water.

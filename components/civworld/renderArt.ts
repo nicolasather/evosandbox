@@ -2,6 +2,7 @@ import type { BuildingState, Citizen, CivState, NodeState } from '@/lib/civ/type
 import { TILE, type WorldMap } from '@/lib/civ/world';
 import { decalCanvas, decorList, paintGround } from './flatArt';
 import type { IsoAssets } from './isoAssets';
+import { nightOf } from './fx';
 import { buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from './renderIso';
 
 /* The v4 painted art in the classic top-down view. The sprites are drawn for a tile 64 px wide; here a tile is 32 px, so every size is halved.
@@ -61,8 +62,9 @@ export function drawNodeArt(ctx: CanvasRenderingContext2D, a: IsoAssets, n: Node
 /** A building (or the campfire) standing on its footprint, with the construction strip while it is a site. */
 export function drawBuildingArt(ctx: CanvasRenderingContext2D, a: IsoAssets, s: CivState, b: BuildingState, now: number, animate: boolean): boolean {
   const px = b.x * TILE; const py = b.y * TILE; const w = b.w * TILE; const h = b.h * TILE; const cx = px + w / 2;
+  a.setClock(animate ? now : 0, nightOf(s));
   if (b.kind === 'campfire') {
-    const img = a.first(`fire_${animate ? 1 + (Math.floor(now / 130) % 3) : 2}`, 'fire_2'); if (!img) return false;
+    const img = a.first('fire_loop', 'fire_2'); if (!img) return false;
     shadow(ctx, cx, py + h - 4, 17, 6.5, 0.3); return !!spr(ctx, img, cx, py + h + 3, 43, true);
   }
   const img = buildingSprite(a, b, s); if (!img) return false;

@@ -191,8 +191,8 @@
    "h": 41
   },
   "prop_pier": {
-   "w": 250,
-   "h": 199
+   "w": 252,
+   "h": 212
   },
   "res_bush_full": {
    "w": 112,
@@ -240,7 +240,7 @@
   },
   "bld_shelter_2": {
    "w": 251,
-   "h": 216
+   "h": 224
   },
   "bld_storage_0": {
    "w": 252,
@@ -252,7 +252,7 @@
   },
   "bld_storage_2": {
    "w": 252,
-   "h": 233
+   "h": 239
   },
   "bld_workshop_0": {
    "w": 252,
@@ -263,8 +263,8 @@
    "h": 229
   },
   "bld_workshop_2": {
-   "w": 250,
-   "h": 234
+   "w": 251,
+   "h": 236
   },
   "bld_granary_0": {
    "w": 251,
@@ -288,7 +288,7 @@
   },
   "bld_forge_2": {
    "w": 252,
-   "h": 231
+   "h": 239
   },
   "bld_market_0": {
    "w": 252,
@@ -300,7 +300,7 @@
   },
   "bld_market_2": {
    "w": 252,
-   "h": 219
+   "h": 222
   },
   "bld_assembly_0": {
    "w": 251,
@@ -311,8 +311,8 @@
    "h": 212
   },
   "bld_assembly_2": {
-   "w": 250,
-   "h": 233
+   "w": 247,
+   "h": 212
   },
   "bld_well_0": {
    "w": 252,
@@ -324,7 +324,7 @@
   },
   "bld_well_2": {
    "w": 252,
-   "h": 209
+   "h": 229
   },
   "bld_pottery_kiln_0": {
    "w": 252,
@@ -336,7 +336,7 @@
   },
   "bld_pottery_kiln_2": {
    "w": 85,
-   "h": 109
+   "h": 110
   },
   "bld_records_hall_2": {
    "w": 252,
@@ -360,7 +360,7 @@
   },
   "watermill": {
    "w": 252,
-   "h": 241
+   "h": 243
   },
   "gatehouse": {
    "w": 252,
@@ -444,7 +444,7 @@
   },
   "farm_ripe": {
    "w": 252,
-   "h": 210
+   "h": 221
   },
   "tile_grass_0": {
    "w": 128,
@@ -737,6 +737,110 @@
   "bust_ivo": {
    "w": 146,
    "h": 174
+  },
+  "fire_loop": {
+   "w": 93,
+   "h": 77
+  }
+ },
+ "anims": {
+  "fire_loop": {
+   "n": 10,
+   "night": false,
+   "w": 93,
+   "h": 77,
+   "fps": 12
+  },
+  "bld_market_2": {
+   "n": 5,
+   "night": true,
+   "w": 252,
+   "h": 222,
+   "fps": 5
+  },
+  "watermill": {
+   "n": 4,
+   "night": true,
+   "w": 252,
+   "h": 243,
+   "fps": 4
+  },
+  "bld_well_2": {
+   "n": 4,
+   "night": true,
+   "w": 252,
+   "h": 229,
+   "fps": 1.5
+  },
+  "prop_pier": {
+   "n": 6,
+   "night": true,
+   "w": 252,
+   "h": 212,
+   "fps": 3
+  },
+  "bld_house_2": {
+   "n": 4,
+   "night": true,
+   "w": 252,
+   "h": 237,
+   "fps": 1
+  },
+  "bld_storage_2": {
+   "n": 2,
+   "night": true,
+   "w": 252,
+   "h": 239,
+   "fps": 0.8
+  },
+  "gatehouse": {
+   "n": 4,
+   "night": false,
+   "w": 252,
+   "h": 232,
+   "fps": 1
+  },
+  "farm_ripe": {
+   "n": 8,
+   "night": true,
+   "w": 252,
+   "h": 221,
+   "fps": 4
+  },
+  "bld_assembly_2": {
+   "n": 4,
+   "night": false,
+   "w": 247,
+   "h": 212,
+   "fps": 3
+  },
+  "bld_pottery_kiln_2": {
+   "n": 6,
+   "night": false,
+   "w": 85,
+   "h": 110,
+   "fps": 8
+  },
+  "bld_forge_2": {
+   "n": 1,
+   "night": true,
+   "w": 252,
+   "h": 239,
+   "fps": 1
+  },
+  "bld_shelter_2": {
+   "n": 1,
+   "night": true,
+   "w": 251,
+   "h": 224,
+   "fps": 1
+  },
+  "bld_workshop_2": {
+   "n": 1,
+   "night": true,
+   "w": 251,
+   "h": 236,
+   "fps": 1
   }
  }
 }
