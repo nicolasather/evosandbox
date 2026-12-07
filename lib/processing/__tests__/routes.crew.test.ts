@@ -1,0 +1,38 @@
+import rawDb from '@/data/db.json';
+import { baseProcessingData, earlyRoutes, playDb, stateRoutes } from '@/lib/processing';
+import { applyProcessing, multiKey } from '@/lib/processing/overlay';
+import type { Db } from '@/lib/types';
+
+const base = applyProcessing(rawDb as unknown as Db, baseProcessingData);
+const baseDepth = new Map(base.nodes.map(n => [n.id, n.depth]));
+
+describe('generated early routes', () => {
+  it('there are plenty, and every one of them reached the game', () => {
+    expect(earlyRoutes.length).toBeGreaterThan(800);
+    expect(stateRoutes.length).toBeGreaterThan(1000);
+    const played = new Map(playDb.nodes.map(n => [n.id, new Set(n.rec.map(r => multiKey(r)))]));
+    for (const r of [...earlyRoutes, ...stateRoutes]) expect(played.get(r.targetId)!.has(multiKey(r.ingredientIds))).toBe(true);
+  });
+
+  it('keeps the old logic: no item becomes shallower, and every base recipe is still there', () => {
+    for (const n of playDb.nodes) {
+      expect(n.depth ?? 0).toBeGreaterThanOrEqual(baseDepth.get(n.id) ?? 0);
+      expect(n.depth ?? 0).toBeLessThanOrEqual(baseDepth.get(n.id) ?? 99);
+    }
+    const had = new Map(base.nodes.map(n => [n.id, n.rec.map(r => multiKey(r))]));
+    for (const n of playDb.nodes) { const now = new Set(n.rec.map(r => multiKey(r))); for (const k of had.get(n.id)!) expect(now.has(k)).toBe(true); }
+  });
+
+  it('one pair still gives exactly one answer: no multiset is claimed by two different items', () => {
+    const owner = new Map<string, string>();
+    for (const n of playDb.nodes) for (const r of n.rec) {
+      const k = multiKey(r);
+      if (owner.has(k)) expect(owner.get(k)).toBe(n.id); else owner.set(k, n.id);
+    }
+  });
+
+  it('no route names its own target, and every ingredient exists', () => {
+    const ids = new Set([...playDb.nodes.map(n => n.id), ...(playDb.states ?? []).map(s => s.id)]);
+    for (const r of [...earlyRoutes, ...stateRoutes]) { expect(r.ingredientIds).not.toContain(r.targetId); for (const i of r.ingredientIds) expect(ids.has(i)).toBe(true); }
+  });
+});

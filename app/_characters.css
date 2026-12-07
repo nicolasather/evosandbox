@@ -102,3 +102,16 @@
 
 @media (prefers-reduced-motion:reduce){.crew-actor,.crew-bubble,.crew-ceremony{transition:none;animation:none}}
 @media print{.crew-lane,.crew-chip,.crew-panel,.crew-ask{display:none}}
+
+/* ── status from the world: a creature that touched something hot, wet, cold, shocking… (opacity only) ── */
+.crew-actor[data-status]::after{content:"";position:absolute;inset:6% 12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--st,#ff8a3d) 0%,transparent 70%);opacity:.35;animation:crew-status .5s ease-in-out infinite alternate}
+.crew-actor[data-status="burning"]{--st:#ff7a1a}
+.crew-actor[data-status="wet"]{--st:#4ab4ff}
+.crew-actor[data-status="cold"]{--st:#9fe3ff}
+.crew-actor[data-status="shocked"]{--st:#ffe94a}
+.crew-actor[data-status="stuck"]{--st:#8a6a3d}
+.crew-actor[data-status="dizzy"]{--st:#c79bff}
+.crew-actor[data-status="dusty"]{--st:#b9a889}
+.crew-actor[data-status="sooty"]{--st:#3a3a3a}
+@keyframes crew-status{from{opacity:.18}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.crew-actor[data-status]::after{animation:none}}

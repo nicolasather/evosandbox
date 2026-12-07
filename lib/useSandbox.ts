@@ -50,8 +50,8 @@ const SETTLE_MS = 520;
  * read the engine directly and re-render when its version changes — through
  * useSyncExternalStore, which is also what keeps hydration honest.
  */
-export function useSandbox() {
-  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks }));
+export function useSandbox(opts: { reactions?: boolean } = {}) {
+  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
 
   // Developer Beta only: a changed override re-derives the era/tier gates, and the console can reach this engine.

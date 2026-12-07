@@ -1,0 +1,6292 @@
+{
+ "schemaVersion": 1,
+ "note": "Sinh bởi tools/crew/gen-early-routes.ts — không sửa tay",
+ "routes": [
+  {
+   "targetId": "burial_layer",
+   "ingredientIds": [
+    "boiling_slate",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "burial_layer",
+   "ingredientIds": [
+    "knapping_stone",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "burial_layer",
+   "ingredientIds": [
+    "digging_ochre",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "burial_layer",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "burial_layer",
+   "ingredientIds": [
+    "smoking_granite",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "squirrel_fur",
+   "ingredientIds": [
+    "binding",
+    "pigment_preparation"
+   ]
+  },
+  {
+   "targetId": "obsidian_nodule",
+   "ingredientIds": [
+    "scraping_wood",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "shovel_handle",
+   "ingredientIds": [
+    "scraping",
+    "pigment_compound"
+   ]
+  },
+  {
+   "targetId": "plain_feature",
+   "ingredientIds": [
+    "scraping_wood",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "plain_feature",
+   "ingredientIds": [
+    "binding",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "plain_feature",
+   "ingredientIds": [
+    "scraping",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "plain_feature",
+   "ingredientIds": [
+    "hammering",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "awl_bit",
+   "ingredientIds": [
+    "scraping_wood",
+    "phosphate_piece"
+   ]
+  },
+  {
+   "targetId": "awl_bit",
+   "ingredientIds": [
+    "scraping",
+    "phosphate_piece"
+   ]
+  },
+  {
+   "targetId": "frog_horn",
+   "ingredientIds": [
+    "binding",
+    "oldowan_handaxe"
+   ]
+  },
+  {
+   "targetId": "mammoth_fur",
+   "ingredientIds": [
+    "hammering",
+    "frog_horn"
+   ]
+  },
+  {
+   "targetId": "mammoth_fur",
+   "ingredientIds": [
+    "squirrel_fur",
+    "scraping"
+   ]
+  },
+  {
+   "targetId": "mammoth_fur",
+   "ingredientIds": [
+    "squirrel_fur",
+    "meat_processing"
+   ]
+  },
+  {
+   "targetId": "binding_clay",
+   "ingredientIds": [
+    "scraping_wood",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "binding_clay",
+   "ingredientIds": [
+    "hammering",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "binding_clay",
+   "ingredientIds": [
+    "scraping_wood",
+    "mammoth_fur"
+   ]
+  },
+  {
+   "targetId": "binding_clay",
+   "ingredientIds": [
+    "scraping",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "binding_clay",
+   "ingredientIds": [
+    "binding",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "aurochs_tooth",
+   "ingredientIds": [
+    "binding_clay",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation",
+   "ingredientIds": [
+    "piercing_bark",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "salting_bark",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "salting_bark",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "boiling_stone_1",
+   "ingredientIds": [
+    "salting_flint",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "boiling_stone_1",
+   "ingredientIds": [
+    "piercing_tar",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "boiling_stone_1",
+   "ingredientIds": [
+    "smoking_sediment",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "boiling_stone_1",
+   "ingredientIds": [
+    "scraping",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "boiling_stone_1",
+   "ingredientIds": [
+    "scraping_wood",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "workshop_area",
+   "ingredientIds": [
+    "salting_flint",
+    "boiling_stone_1"
+   ]
+  },
+  {
+   "targetId": "workshop_area",
+   "ingredientIds": [
+    "scraping_wood",
+    "boiling_stone_1"
+   ]
+  },
+  {
+   "targetId": "workshop_area",
+   "ingredientIds": [
+    "piercing_tar",
+    "honey_storage"
+   ]
+  },
+  {
+   "targetId": "workshop_area",
+   "ingredientIds": [
+    "salting_flint",
+    "honey_storage"
+   ]
+  },
+  {
+   "targetId": "workshop_area",
+   "ingredientIds": [
+    "hammering",
+    "honey_storage"
+   ]
+  },
+  {
+   "targetId": "cutting_hide",
+   "ingredientIds": [
+    "awl_bit",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "cutting_hide",
+   "ingredientIds": [
+    "rake_blank",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "roasting_calcium",
+   "ingredientIds": [
+    "piercing_bark",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "roasting_calcium",
+   "ingredientIds": [
+    "drying_wood",
+    "stone_flake"
+   ]
+  },
+  {
+   "targetId": "roasting_calcium",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "roasting_calcium",
+   "ingredientIds": [
+    "drying_wood",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "roots_storage",
+   "ingredientIds": [
+    "awl_bit",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "hoe_bit",
+   "ingredientIds": [
+    "salting_flint",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "hoe_bit",
+   "ingredientIds": [
+    "drying_wood",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "hoe_bit",
+   "ingredientIds": [
+    "piercing_tar",
+    "workshop_area"
+   ]
+  },
+  {
+   "targetId": "hoe_bit",
+   "ingredientIds": [
+    "scraping",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "hoe_bit",
+   "ingredientIds": [
+    "piercing_bark",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "blade_blank",
+   "ingredientIds": [
+    "obsidian_core",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "blade_blank",
+   "ingredientIds": [
+    "blade_blank_3",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "blade_blank",
+   "ingredientIds": [
+    "blade_blank_2",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "blade_blank",
+   "ingredientIds": [
+    "sinew_fragment",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "blade_blank",
+   "ingredientIds": [
+    "awl_head",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "wolf_fur",
+   "ingredientIds": [
+    "horse_fur",
+    "valley_layer"
+   ]
+  },
+  {
+   "targetId": "wolf_fur",
+   "ingredientIds": [
+    "mammoth_fur",
+    "valley_layer"
+   ]
+  },
+  {
+   "targetId": "wolf_fur",
+   "ingredientIds": [
+    "bear_tooth",
+    "valley_layer"
+   ]
+  },
+  {
+   "targetId": "wolf_fur",
+   "ingredientIds": [
+    "deer_horn",
+    "valley_layer"
+   ]
+  },
+  {
+   "targetId": "wolf_fur",
+   "ingredientIds": [
+    "hyena_tooth",
+    "valley_layer"
+   ]
+  },
+  {
+   "targetId": "piercing_ash",
+   "ingredientIds": [
+    "boiling_iron_ore",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "piercing_ash",
+   "ingredientIds": [
+    "smoking_sediment",
+    "cutting_hide"
+   ]
+  },
+  {
+   "targetId": "piercing_ash",
+   "ingredientIds": [
+    "grinding_clay",
+    "cutting_hide"
+   ]
+  },
+  {
+   "targetId": "piercing_ash",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "piercing_ash",
+   "ingredientIds": [
+    "binding_clay",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "ochre_core",
+   "ingredientIds": [
+    "honey_cache_1",
+    "sharp_stone"
+   ]
+  },
+  {
+   "targetId": "shovel_bit",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "shovel_bit",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "shovel_bit",
+   "ingredientIds": [
+    "boiling_slate",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "shovel_bit",
+   "ingredientIds": [
+    "smoking_granite",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "shovel_bit",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "cooling_iron_ore",
+   "ingredientIds": [
+    "marrow_preparation",
+    "stone_flake"
+   ]
+  },
+  {
+   "targetId": "drying_wood",
+   "ingredientIds": [
+    "marrow_preparation",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "drying_wood",
+   "ingredientIds": [
+    "bark_preparation",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "turtle_bone",
+   "ingredientIds": [
+    "binding",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "turtle_bone",
+   "ingredientIds": [
+    "scraping",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "turtle_bone",
+   "ingredientIds": [
+    "piercing_tar",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "turtle_bone",
+   "ingredientIds": [
+    "hammering",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "tar_chunk",
+   "ingredientIds": [
+    "ochre_shard",
+    "hammering"
+   ]
+  },
+  {
+   "targetId": "tar_chunk",
+   "ingredientIds": [
+    "scraping",
+    "sediment_chunk"
+   ]
+  },
+  {
+   "targetId": "tar_chunk",
+   "ingredientIds": [
+    "piercing_tar",
+    "sediment_chunk"
+   ]
+  },
+  {
+   "targetId": "tar_chunk",
+   "ingredientIds": [
+    "scraping_wood",
+    "sediment_chunk"
+   ]
+  },
+  {
+   "targetId": "tar_chunk",
+   "ingredientIds": [
+    "grinding_clay",
+    "sediment_chunk"
+   ]
+  },
+  {
+   "targetId": "kidney_container",
+   "ingredientIds": [
+    "hare_horn",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "kidney_container",
+   "ingredientIds": [
+    "mammoth_fur",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "campfire_layer",
+   "ingredientIds": [
+    "pigment_preparation_2",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "campfire_layer",
+   "ingredientIds": [
+    "ochre_compound_8",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "hafting_shell",
+   "ingredientIds": [
+    "boiling_iron_ore",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "rake_head",
+   "ingredientIds": [
+    "drying_wood",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "rake_head",
+   "ingredientIds": [
+    "piercing_tar",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "rake_head",
+   "ingredientIds": [
+    "smoking_sediment",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "rake_head",
+   "ingredientIds": [
+    "scraping",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "rake_head",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "smoking_sediment",
+   "ingredientIds": [
+    "binding",
+    "piercing_tar"
+   ]
+  },
+  {
+   "targetId": "smoking_sediment",
+   "ingredientIds": [
+    "hammering",
+    "piercing_tar"
+   ]
+  },
+  {
+   "targetId": "beach_feature",
+   "ingredientIds": [
+    "quartz_piece",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "salting_flint",
+   "ingredientIds": [
+    "hammering",
+    "ochre_core"
+   ]
+  },
+  {
+   "targetId": "salting_flint",
+   "ingredientIds": [
+    "piercing_tar",
+    "ochre_core"
+   ]
+  },
+  {
+   "targetId": "berries_container_1",
+   "ingredientIds": [
+    "awl_head_1",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "berries_container_1",
+   "ingredientIds": [
+    "blade_head",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "berries_container_1",
+   "ingredientIds": [
+    "hook_handle",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "berries_container_1",
+   "ingredientIds": [
+    "hoe_bit",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "berries_container_1",
+   "ingredientIds": [
+    "blade_preform",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "eggs_preparation",
+   "ingredientIds": [
+    "bear_claw",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "eggs_preparation",
+   "ingredientIds": [
+    "turtle_bone",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "eggs_preparation",
+   "ingredientIds": [
+    "phosphate_piece",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "eggs_preparation",
+   "ingredientIds": [
+    "mammoth_fur",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "eggs_preparation",
+   "ingredientIds": [
+    "hare_horn",
+    "food_processing"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage",
+   "ingredientIds": [
+    "phosphate_piece",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage",
+   "ingredientIds": [
+    "ochre_shard",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "leaves_cache",
+   "ingredientIds": [
+    "retiarius_trap",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "nuts_storage",
+   "ingredientIds": [
+    "salting_flint",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "nuts_storage",
+   "ingredientIds": [
+    "knapping_bark",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "nuts_storage",
+   "ingredientIds": [
+    "grinding_clay",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "nuts_storage",
+   "ingredientIds": [
+    "scraping_wood",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation",
+   "ingredientIds": [
+    "heating_sinew",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "harpoon_blank",
+   "ingredientIds": [
+    "grinding_clay",
+    "nuts_storage"
+   ]
+  },
+  {
+   "targetId": "harpoon_blank",
+   "ingredientIds": [
+    "hammering",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "harpoon_blank",
+   "ingredientIds": [
+    "piercing_tar",
+    "nuts_storage"
+   ]
+  },
+  {
+   "targetId": "harpoon_blank",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "harpoon_blank",
+   "ingredientIds": [
+    "drying_wood",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "shellfish_storage",
+   "ingredientIds": [
+    "liver_container_1",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "shellfish_storage",
+   "ingredientIds": [
+    "roots_cache",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "shellfish_storage",
+   "ingredientIds": [
+    "mushrooms_storage_1",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "deer_horn",
+   "ingredientIds": [
+    "phosphate_piece",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "deer_horn",
+   "ingredientIds": [
+    "ochre_shard",
+    "flake_tool"
+   ]
+  },
+  {
+   "targetId": "offal_container",
+   "ingredientIds": [
+    "marrow_preparation",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "offal_container",
+   "ingredientIds": [
+    "chalk_compound",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "offal_container",
+   "ingredientIds": [
+    "bark_preparation",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "offal_container",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "offal_container",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "drying_tar",
+   "ingredientIds": [
+    "hammering",
+    "harpoon_blank"
+   ]
+  },
+  {
+   "targetId": "drying_tar",
+   "ingredientIds": [
+    "smoking_sediment",
+    "harpoon_blank"
+   ]
+  },
+  {
+   "targetId": "drying_tar",
+   "ingredientIds": [
+    "roasting_calcium",
+    "harpoon_blank"
+   ]
+  },
+  {
+   "targetId": "drying_tar",
+   "ingredientIds": [
+    "salting_flint",
+    "harpoon_blank"
+   ]
+  },
+  {
+   "targetId": "drying_tar",
+   "ingredientIds": [
+    "piercing_tar",
+    "harpoon_blank"
+   ]
+  },
+  {
+   "targetId": "quarry_context",
+   "ingredientIds": [
+    "berries_container",
+    "stone_flake"
+   ]
+  },
+  {
+   "targetId": "clay_core",
+   "ingredientIds": [
+    "piercing_tar",
+    "ochre_blend"
+   ]
+  },
+  {
+   "targetId": "clay_core",
+   "ingredientIds": [
+    "scraping",
+    "ochre_blend"
+   ]
+  },
+  {
+   "targetId": "awl_head",
+   "ingredientIds": [
+    "hedgehog_hide",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "blade_preform",
+   "ingredientIds": [
+    "liver_container",
+    "wildfire"
+   ]
+  },
+  {
+   "targetId": "blade_preform",
+   "ingredientIds": [
+    "berries_container_2",
+    "wildfire"
+   ]
+  },
+  {
+   "targetId": "blade_preform",
+   "ingredientIds": [
+    "kidney_container",
+    "wildfire"
+   ]
+  },
+  {
+   "targetId": "blade_preform",
+   "ingredientIds": [
+    "nuts_storage",
+    "wildfire"
+   ]
+  },
+  {
+   "targetId": "blade_preform",
+   "ingredientIds": [
+    "offal_container",
+    "wildfire"
+   ]
+  },
+  {
+   "targetId": "seeds_container",
+   "ingredientIds": [
+    "retiarius_trap",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "hyena_hide",
+   "ingredientIds": [
+    "sinew_fragment",
+    "meat_processing"
+   ]
+  },
+  {
+   "targetId": "hyena_hide",
+   "ingredientIds": [
+    "hook_handle",
+    "meat_processing"
+   ]
+  },
+  {
+   "targetId": "hyena_hide",
+   "ingredientIds": [
+    "awl_head_1",
+    "meat_processing"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_1",
+   "ingredientIds": [
+    "needle_head",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_1",
+   "ingredientIds": [
+    "awl_blank",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_1",
+   "ingredientIds": [
+    "hook_preform",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_1",
+   "ingredientIds": [
+    "shovel_handle",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_1",
+   "ingredientIds": [
+    "blade_blank_3",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "bird_claw",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "scraping_stone"
+   ]
+  },
+  {
+   "targetId": "bird_claw",
+   "ingredientIds": [
+    "pigment_mixture",
+    "scraping_stone"
+   ]
+  },
+  {
+   "targetId": "bird_claw",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "scraping_stone"
+   ]
+  },
+  {
+   "targetId": "bird_claw",
+   "ingredientIds": [
+    "ochre_compound_1",
+    "scraping_stone"
+   ]
+  },
+  {
+   "targetId": "bird_claw",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "scraping_stone"
+   ]
+  },
+  {
+   "targetId": "stone_chunk",
+   "ingredientIds": [
+    "shovel_handle",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "stone_chunk",
+   "ingredientIds": [
+    "awl_blank",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "stone_chunk",
+   "ingredientIds": [
+    "hook_preform",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "stone_chunk",
+   "ingredientIds": [
+    "needle_head",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "cache_area",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "cache_area",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "tubers_cache",
+   "ingredientIds": [
+    "iron_ore_fragment",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "hook_preform",
+   "ingredientIds": [
+    "pigment_compound",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "valley_context",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "valley_context",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "valley_context",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "valley_context",
+   "ingredientIds": [
+    "leaves_preparation",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "valley_context",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "wood"
+   ]
+  },
+  {
+   "targetId": "digging_wood",
+   "ingredientIds": [
+    "leaves_cache",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "digging_wood",
+   "ingredientIds": [
+    "honey_storage",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "digging_wood",
+   "ingredientIds": [
+    "liver_container_1",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "digging_wood",
+   "ingredientIds": [
+    "mushrooms_storage_1",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "digging_wood",
+   "ingredientIds": [
+    "roots_cache",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "boiling_iron_ore",
+   "ingredientIds": [
+    "rake_blank",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "boiling_iron_ore",
+   "ingredientIds": [
+    "bone_piece",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "boiling_iron_ore",
+   "ingredientIds": [
+    "spokeshave_head",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "boiling_iron_ore",
+   "ingredientIds": [
+    "awl_bit",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "boiling_iron_ore",
+   "ingredientIds": [
+    "burin_blank_1",
+    "round_headed_hammerstone"
+   ]
+  },
+  {
+   "targetId": "berries_container_2",
+   "ingredientIds": [
+    "tongue_cache_1",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "stone_core",
+   "ingredientIds": [
+    "knapping_bark",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "stone_core",
+   "ingredientIds": [
+    "scraping_wood",
+    "acheulean_handaxe"
+   ]
+  },
+  {
+   "targetId": "marrow_cache",
+   "ingredientIds": [
+    "offal_container",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "marrow_cache",
+   "ingredientIds": [
+    "liver_container",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "marrow_cache",
+   "ingredientIds": [
+    "tongue_cache",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "insects_preparation",
+   "ingredientIds": [
+    "bone_piece",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "insects_preparation",
+   "ingredientIds": [
+    "hand_axe_handle",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "insects_preparation",
+   "ingredientIds": [
+    "hook_preform_2",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "insects_preparation",
+   "ingredientIds": [
+    "arrow_blank",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "insects_preparation",
+   "ingredientIds": [
+    "awl_bit",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "boiling_slate",
+   "ingredientIds": [
+    "bark_preparation",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "boiling_slate",
+   "ingredientIds": [
+    "marrow_preparation",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "boiling_slate",
+   "ingredientIds": [
+    "ochre_blend_1",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "plain_area",
+   "ingredientIds": [
+    "berries_container_2",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "plain_area",
+   "ingredientIds": [
+    "tongue_cache",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "plain_area",
+   "ingredientIds": [
+    "kidney_container",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "plain_area",
+   "ingredientIds": [
+    "liver_container",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "plain_area",
+   "ingredientIds": [
+    "offal_container",
+    "fiber"
+   ]
+  },
+  {
+   "targetId": "nuts_cache",
+   "ingredientIds": [
+    "offal_container",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "nuts_cache",
+   "ingredientIds": [
+    "kidney_container_1",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "nuts_cache",
+   "ingredientIds": [
+    "liver_container",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "nuts_cache",
+   "ingredientIds": [
+    "tongue_cache",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "nuts_cache",
+   "ingredientIds": [
+    "mushrooms_storage",
+    "bone"
+   ]
+  },
+  {
+   "targetId": "leaves_preparation",
+   "ingredientIds": [
+    "grinding_clay",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "leaves_preparation",
+   "ingredientIds": [
+    "knapping_bark",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_1",
+   "ingredientIds": [
+    "berries_container",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_1",
+   "ingredientIds": [
+    "brain_storage",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "smoking_charcoal",
+   "ingredientIds": [
+    "chalk_compound",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "smoking_charcoal",
+   "ingredientIds": [
+    "bark_preparation",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "smoking_charcoal",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "smoking_charcoal",
+   "ingredientIds": [
+    "marrow_preparation",
+    "cleaver_axe"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_2",
+   "ingredientIds": [
+    "hook_preform_2",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_2",
+   "ingredientIds": [
+    "rake_blank",
+    "quartzite_cleaver"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece",
+   "ingredientIds": [
+    "knapping_stone",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece",
+   "ingredientIds": [
+    "smoking_granite",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "calcium_fragment",
+   "ingredientIds": [
+    "drying_wood",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "calcium_fragment",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "horse_fur",
+   "ingredientIds": [
+    "mammoth_claw",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "horse_fur",
+   "ingredientIds": [
+    "iron_ore_shard",
+    "oldowan_handaxe"
+   ]
+  },
+  {
+   "targetId": "horse_fur",
+   "ingredientIds": [
+    "aurochs_tooth",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "horse_fur",
+   "ingredientIds": [
+    "obsidian_piece_1",
+    "oldowan_handaxe"
+   ]
+  },
+  {
+   "targetId": "horse_fur",
+   "ingredientIds": [
+    "bear_claw",
+    "heavy_flint_chopper"
+   ]
+  },
+  {
+   "targetId": "rake_blank",
+   "ingredientIds": [
+    "heating_sinew",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "rake_blank",
+   "ingredientIds": [
+    "mammoth_fur",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "rake_blank",
+   "ingredientIds": [
+    "hare_horn",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "rake_blank",
+   "ingredientIds": [
+    "bear_claw",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "rake_blank",
+   "ingredientIds": [
+    "turtle_bone",
+    "hammerstone"
+   ]
+  },
+  {
+   "targetId": "iron_ore_piece",
+   "ingredientIds": [
+    "honey_cache_1",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "iron_ore_piece",
+   "ingredientIds": [
+    "mushrooms_cache",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "iron_ore_piece",
+   "ingredientIds": [
+    "insects_cache",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "iron_ore_piece",
+   "ingredientIds": [
+    "marrow_cache",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "pigment_blend",
+   "ingredientIds": [
+    "chalk_compound_3",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "pigment_blend",
+   "ingredientIds": [
+    "sinew_shard",
+    "art"
+   ]
+  },
+  {
+   "targetId": "pigment_blend",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "pigment_blend",
+   "ingredientIds": [
+    "sand_core",
+    "art"
+   ]
+  },
+  {
+   "targetId": "pigment_blend",
+   "ingredientIds": [
+    "chalk_compound",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "hook_handle",
+   "ingredientIds": [
+    "tar_chunk",
+    "workshop_area"
+   ]
+  },
+  {
+   "targetId": "hook_handle",
+   "ingredientIds": [
+    "quartz_piece",
+    "workshop_area"
+   ]
+  },
+  {
+   "targetId": "hook_handle",
+   "ingredientIds": [
+    "iron_ore_fragment",
+    "workshop_area"
+   ]
+  },
+  {
+   "targetId": "mammoth_claw",
+   "ingredientIds": [
+    "shale_piece",
+    "sand_core"
+   ]
+  },
+  {
+   "targetId": "mammoth_claw",
+   "ingredientIds": [
+    "ochre_shard",
+    "sand_core"
+   ]
+  },
+  {
+   "targetId": "hafting_sediment",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "knapping_stone"
+   ]
+  },
+  {
+   "targetId": "hafting_sediment",
+   "ingredientIds": [
+    "scraping_wood",
+    "knapping_stone"
+   ]
+  },
+  {
+   "targetId": "hafting_sediment",
+   "ingredientIds": [
+    "boiling_slate",
+    "binding"
+   ]
+  },
+  {
+   "targetId": "hafting_sediment",
+   "ingredientIds": [
+    "scraping",
+    "knapping_stone"
+   ]
+  },
+  {
+   "targetId": "hafting_sediment",
+   "ingredientIds": [
+    "salting_plant_fiber",
+    "knapping_stone"
+   ]
+  },
+  {
+   "targetId": "river_context",
+   "ingredientIds": [
+    "tongue_container",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "river_context",
+   "ingredientIds": [
+    "honey_cache_1",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "river_context",
+   "ingredientIds": [
+    "mushrooms_cache",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "river_context",
+   "ingredientIds": [
+    "insects_cache",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "river_context",
+   "ingredientIds": [
+    "roots_storage_1",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "elk_claw",
+   "ingredientIds": [
+    "ochre_compound_4",
+    "berries_container_2"
+   ]
+  },
+  {
+   "targetId": "elk_claw",
+   "ingredientIds": [
+    "ochre_compound_5",
+    "berries_container_2"
+   ]
+  },
+  {
+   "targetId": "elk_claw",
+   "ingredientIds": [
+    "ochre_compound_7",
+    "berries_container_2"
+   ]
+  },
+  {
+   "targetId": "elk_claw",
+   "ingredientIds": [
+    "ochre_compound_1",
+    "berries_container_2"
+   ]
+  },
+  {
+   "targetId": "elk_claw",
+   "ingredientIds": [
+    "ochre_compound_9",
+    "berries_container_2"
+   ]
+  },
+  {
+   "targetId": "granite_fragment",
+   "ingredientIds": [
+    "hyena_tooth",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "granite_fragment",
+   "ingredientIds": [
+    "hyena_tooth_1",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "granite_fragment",
+   "ingredientIds": [
+    "horse_tooth",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "granite_fragment",
+   "ingredientIds": [
+    "hyena_hide",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "granite_fragment",
+   "ingredientIds": [
+    "elk_claw",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "iron_ore_shard",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "iron_ore_shard",
+   "ingredientIds": [
+    "hedgehog_hide",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "iron_ore_shard",
+   "ingredientIds": [
+    "piercing_bone",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "berries_cache",
+   "ingredientIds": [
+    "salting_flint",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "berries_cache",
+   "ingredientIds": [
+    "drying_wood",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "berries_cache",
+   "ingredientIds": [
+    "cooling_charcoal",
+    "cache_area"
+   ]
+  },
+  {
+   "targetId": "berries_cache",
+   "ingredientIds": [
+    "binding_clay",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "berries_cache",
+   "ingredientIds": [
+    "piercing_tar",
+    "cache_area"
+   ]
+  },
+  {
+   "targetId": "bear_claw",
+   "ingredientIds": [
+    "thread_and_needle",
+    "berries_container"
+   ]
+  },
+  {
+   "targetId": "bear_claw",
+   "ingredientIds": [
+    "arrow_bit",
+    "berries_container"
+   ]
+  },
+  {
+   "targetId": "bear_claw",
+   "ingredientIds": [
+    "retiarius_trap",
+    "berries_container"
+   ]
+  },
+  {
+   "targetId": "burin_blank",
+   "ingredientIds": [
+    "reindeer_bone",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "burin_blank",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "burin_blank",
+   "ingredientIds": [
+    "heating_sinew",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "burin_blank",
+   "ingredientIds": [
+    "piercing_bone",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "burin_blank",
+   "ingredientIds": [
+    "bear_claw",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "roasting_charcoal",
+   "ingredientIds": [
+    "knapping_bark",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "roasting_charcoal",
+   "ingredientIds": [
+    "salting_flint",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "roasting_charcoal",
+   "ingredientIds": [
+    "grinding_clay",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "roasting_charcoal",
+   "ingredientIds": [
+    "scraping_wood",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "blade_head",
+   "ingredientIds": [
+    "awl_bit",
+    "harpoon_bit"
+   ]
+  },
+  {
+   "targetId": "blade_head",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "stone_spearhead"
+   ]
+  },
+  {
+   "targetId": "blade_head",
+   "ingredientIds": [
+    "stone_core",
+    "arrow_blank"
+   ]
+  },
+  {
+   "targetId": "blade_head",
+   "ingredientIds": [
+    "hand_axe_handle",
+    "arrow_blank"
+   ]
+  },
+  {
+   "targetId": "blade_head",
+   "ingredientIds": [
+    "sand_core_1",
+    "harpoon_bit"
+   ]
+  },
+  {
+   "targetId": "reindeer_tooth",
+   "ingredientIds": [
+    "knapping_stone",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "reindeer_tooth",
+   "ingredientIds": [
+    "smoking_granite",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "reindeer_tooth",
+   "ingredientIds": [
+    "boiling_slate",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "reindeer_tooth",
+   "ingredientIds": [
+    "salting_plant_fiber",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "reindeer_tooth",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "insects_cache",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "insects_cache",
+   "ingredientIds": [
+    "binding_clay",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "insects_cache",
+   "ingredientIds": [
+    "scraping_wood",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "insects_cache",
+   "ingredientIds": [
+    "knapping_bark",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "insects_cache",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "pigment_preparation_2"
+   ]
+  },
+  {
+   "targetId": "elk_bone",
+   "ingredientIds": [
+    "binding_clay",
+    "piercing_bark"
+   ]
+  },
+  {
+   "targetId": "elk_bone",
+   "ingredientIds": [
+    "smoking_granite",
+    "piercing_bark"
+   ]
+  },
+  {
+   "targetId": "elk_bone",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "piercing_bark"
+   ]
+  },
+  {
+   "targetId": "elk_bone",
+   "ingredientIds": [
+    "digging_ochre",
+    "cooling_pebble"
+   ]
+  },
+  {
+   "targetId": "elk_bone",
+   "ingredientIds": [
+    "digging_ochre",
+    "piercing_bark"
+   ]
+  },
+  {
+   "targetId": "roasting_sand",
+   "ingredientIds": [
+    "ochre_compound",
+    "aurochs_tooth_1"
+   ]
+  },
+  {
+   "targetId": "roasting_sand",
+   "ingredientIds": [
+    "pigment_compound_1",
+    "aurochs_tooth_1"
+   ]
+  },
+  {
+   "targetId": "roasting_sand",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "aurochs_tooth_1"
+   ]
+  },
+  {
+   "targetId": "roasting_sand",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "aurochs_tooth_1"
+   ]
+  },
+  {
+   "targetId": "roasting_sand",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "aurochs_tooth_1"
+   ]
+  },
+  {
+   "targetId": "berries_container_3",
+   "ingredientIds": [
+    "honey_cache",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "berries_container_3",
+   "ingredientIds": [
+    "shale_fragment",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "berries_container_3",
+   "ingredientIds": [
+    "fish_cache",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "berries_container_3",
+   "ingredientIds": [
+    "bark_storage",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "berries_container_3",
+   "ingredientIds": [
+    "smoking_pebble",
+    "plant_processing"
+   ]
+  },
+  {
+   "targetId": "rake_blank_1",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "rake_blank_1",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage_1",
+   "ingredientIds": [
+    "hammering",
+    "river_context"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage_1",
+   "ingredientIds": [
+    "piercing_tar",
+    "river_context"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage_1",
+   "ingredientIds": [
+    "cooling_pebble",
+    "controlled_fire"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage_1",
+   "ingredientIds": [
+    "hammering",
+    "controlled_fire"
+   ]
+  },
+  {
+   "targetId": "mushrooms_storage_1",
+   "ingredientIds": [
+    "piercing_tar",
+    "controlled_fire"
+   ]
+  },
+  {
+   "targetId": "shale_fragment",
+   "ingredientIds": [
+    "spokeshave_head",
+    "piercing_bone"
+   ]
+  },
+  {
+   "targetId": "shale_fragment",
+   "ingredientIds": [
+    "needle_blank",
+    "piercing_bone"
+   ]
+  },
+  {
+   "targetId": "shale_fragment",
+   "ingredientIds": [
+    "hand_axe_handle",
+    "piercing_bone"
+   ]
+  },
+  {
+   "targetId": "shale_fragment",
+   "ingredientIds": [
+    "arrow_blank",
+    "piercing_bone"
+   ]
+  },
+  {
+   "targetId": "shale_fragment",
+   "ingredientIds": [
+    "stone_core",
+    "piercing_bone"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_3",
+   "ingredientIds": [
+    "ochre_blend",
+    "cooling_pebble"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_2",
+   "ingredientIds": [
+    "honey_storage",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_2",
+   "ingredientIds": [
+    "liver_container_1",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_2",
+   "ingredientIds": [
+    "sediment_chunk",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_2",
+   "ingredientIds": [
+    "ochre_shard",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_2",
+   "ingredientIds": [
+    "shale_piece",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "hearth_layer",
+   "ingredientIds": [
+    "resin_piece",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "hearth_layer",
+   "ingredientIds": [
+    "bone_nodule",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "hearth_layer",
+   "ingredientIds": [
+    "obsidian_nodule",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "hearth_layer",
+   "ingredientIds": [
+    "quartz_nodule_1",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "hearth_layer",
+   "ingredientIds": [
+    "silica_nodule",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cooling_charcoal",
+   "ingredientIds": [
+    "arrow_bit",
+    "kindling"
+   ]
+  },
+  {
+   "targetId": "cooling_charcoal",
+   "ingredientIds": [
+    "thread_and_needle",
+    "kindling"
+   ]
+  },
+  {
+   "targetId": "cooling_charcoal",
+   "ingredientIds": [
+    "retiarius_trap",
+    "kindling"
+   ]
+  },
+  {
+   "targetId": "tongue_container",
+   "ingredientIds": [
+    "chalk_preparation",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "tongue_container",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "tongue_container",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "tongue_container",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "tongue_container",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "tar_chunk"
+   ]
+  },
+  {
+   "targetId": "blade_blank_1",
+   "ingredientIds": [
+    "ash_nodule",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "blade_blank_1",
+   "ingredientIds": [
+    "sediment_chunk",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "blade_blank_1",
+   "ingredientIds": [
+    "silica_fragment",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "blade_blank_1",
+   "ingredientIds": [
+    "phosphate_piece",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "blade_blank_1",
+   "ingredientIds": [
+    "ochre_shard",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw",
+   "ingredientIds": [
+    "sinew_fragment",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw",
+   "ingredientIds": [
+    "hook_handle",
+    "salting_bark"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw",
+   "ingredientIds": [
+    "hook_preform_2",
+    "salting_bark"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw",
+   "ingredientIds": [
+    "hoe_bit",
+    "salting_bark"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw",
+   "ingredientIds": [
+    "hoe_preform",
+    "salting_bark"
+   ]
+  },
+  {
+   "targetId": "bark_storage",
+   "ingredientIds": [
+    "horse_horn",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "bark_storage",
+   "ingredientIds": [
+    "reindeer_horn",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "bark_storage",
+   "ingredientIds": [
+    "bird_fur",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "bark_storage",
+   "ingredientIds": [
+    "reindeer_bone",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "bark_storage",
+   "ingredientIds": [
+    "awl_head",
+    "hedgehog_hide"
+   ]
+  },
+  {
+   "targetId": "forest_feature_1",
+   "ingredientIds": [
+    "scraping_wood",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "forest_feature_1",
+   "ingredientIds": [
+    "grinding_clay",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "forest_feature_1",
+   "ingredientIds": [
+    "phosphate_piece",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "forest_feature_1",
+   "ingredientIds": [
+    "smoking_sediment",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "forest_feature_1",
+   "ingredientIds": [
+    "knapping_bark",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "liver_container",
+   "ingredientIds": [
+    "smoking_sediment",
+    "hearth_layer"
+   ]
+  },
+  {
+   "targetId": "liver_container",
+   "ingredientIds": [
+    "grinding_clay",
+    "bear_claw"
+   ]
+  },
+  {
+   "targetId": "liver_container",
+   "ingredientIds": [
+    "piercing_tar",
+    "bear_claw"
+   ]
+  },
+  {
+   "targetId": "liver_container",
+   "ingredientIds": [
+    "knapping_bark",
+    "hearth_layer"
+   ]
+  },
+  {
+   "targetId": "liver_container",
+   "ingredientIds": [
+    "hammering",
+    "bear_claw"
+   ]
+  },
+  {
+   "targetId": "tongue_cache",
+   "ingredientIds": [
+    "hammering",
+    "digging_wood"
+   ]
+  },
+  {
+   "targetId": "tongue_cache",
+   "ingredientIds": [
+    "smoking_sediment",
+    "plant_processing"
+   ]
+  },
+  {
+   "targetId": "tongue_cache",
+   "ingredientIds": [
+    "scraping",
+    "digging_wood"
+   ]
+  },
+  {
+   "targetId": "tongue_cache",
+   "ingredientIds": [
+    "salting_flint",
+    "digging_wood"
+   ]
+  },
+  {
+   "targetId": "tongue_cache",
+   "ingredientIds": [
+    "knapping_bark",
+    "digging_wood"
+   ]
+  },
+  {
+   "targetId": "burial_layer_1",
+   "ingredientIds": [
+    "chalk_compound",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "burial_layer_1",
+   "ingredientIds": [
+    "bark_preparation",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "burial_layer_1",
+   "ingredientIds": [
+    "ochre_blend_1",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "burial_layer_1",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "burial_layer_1",
+   "ingredientIds": [
+    "pigment_blend_1",
+    "horse_fur"
+   ]
+  },
+  {
+   "targetId": "honey_cache_1",
+   "ingredientIds": [
+    "hook_preform_2",
+    "flint_and_hematite"
+   ]
+  },
+  {
+   "targetId": "honey_cache_1",
+   "ingredientIds": [
+    "stone_core",
+    "flint_and_hematite"
+   ]
+  },
+  {
+   "targetId": "honey_cache_1",
+   "ingredientIds": [
+    "sand_core_1",
+    "flint_and_hematite"
+   ]
+  },
+  {
+   "targetId": "boiling_hide",
+   "ingredientIds": [
+    "bark_storage_1",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "boiling_hide",
+   "ingredientIds": [
+    "ochre_shard",
+    "spear"
+   ]
+  },
+  {
+   "targetId": "boiling_hide",
+   "ingredientIds": [
+    "sediment_chunk",
+    "spear"
+   ]
+  },
+  {
+   "targetId": "boiling_hide",
+   "ingredientIds": [
+    "liver_container_1",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "boiling_hide",
+   "ingredientIds": [
+    "roots_cache",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_1",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_1",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_1",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_1",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_1",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "smoking_pebble",
+   "ingredientIds": [
+    "spokeshave_head",
+    "rake_blank_1"
+   ]
+  },
+  {
+   "targetId": "smoking_pebble",
+   "ingredientIds": [
+    "hoe_bit",
+    "rake_blank_1"
+   ]
+  },
+  {
+   "targetId": "smoking_pebble",
+   "ingredientIds": [
+    "hook_handle",
+    "hafted_tool"
+   ]
+  },
+  {
+   "targetId": "smoking_pebble",
+   "ingredientIds": [
+    "bone_piece",
+    "rake_blank_1"
+   ]
+  },
+  {
+   "targetId": "smoking_pebble",
+   "ingredientIds": [
+    "blade_head",
+    "rake_blank_1"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_3",
+   "ingredientIds": [
+    "boiling_slate",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_3",
+   "ingredientIds": [
+    "hafting_sediment",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_3",
+   "ingredientIds": [
+    "knapping_stone",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_3",
+   "ingredientIds": [
+    "piercing_stone",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_3",
+   "ingredientIds": [
+    "digging_ochre",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "cache_feature",
+   "ingredientIds": [
+    "mushrooms_container",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "cache_feature",
+   "ingredientIds": [
+    "honey_cache_1",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "fermenting_quartz",
+   "ingredientIds": [
+    "wood_piece",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "fermenting_quartz",
+   "ingredientIds": [
+    "bone_nodule",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture",
+   "ingredientIds": [
+    "stone_core",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture",
+   "ingredientIds": [
+    "hook_preform_2",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture",
+   "ingredientIds": [
+    "sand_core_1",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "piercing_stone",
+   "ingredientIds": [
+    "retiarius_trap",
+    "liver_container"
+   ]
+  },
+  {
+   "targetId": "piercing_stone",
+   "ingredientIds": [
+    "sand_core",
+    "liver_container"
+   ]
+  },
+  {
+   "targetId": "piercing_stone",
+   "ingredientIds": [
+    "awl_bit",
+    "liver_container"
+   ]
+  },
+  {
+   "targetId": "piercing_stone",
+   "ingredientIds": [
+    "arrow_blank",
+    "liver_container"
+   ]
+  },
+  {
+   "targetId": "piercing_stone",
+   "ingredientIds": [
+    "arrow_bit",
+    "liver_container"
+   ]
+  },
+  {
+   "targetId": "forest_area_1",
+   "ingredientIds": [
+    "pigment_preparation_2",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "forest_area_1",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "forest_area_1",
+   "ingredientIds": [
+    "ochre_preparation_2",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "forest_area_1",
+   "ingredientIds": [
+    "leaves_preparation",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "forest_area_1",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "cutting_tar",
+   "ingredientIds": [
+    "insects_preparation",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "cutting_tar",
+   "ingredientIds": [
+    "pigment_blend_1",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "cutting_tar",
+   "ingredientIds": [
+    "ochre_compound_7",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "cutting_tar",
+   "ingredientIds": [
+    "sinew_fragment",
+    "ochre_preparation_1"
+   ]
+  },
+  {
+   "targetId": "cutting_tar",
+   "ingredientIds": [
+    "blade_bit",
+    "ochre_preparation_1"
+   ]
+  },
+  {
+   "targetId": "awl_head_1",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "awl_head_1",
+   "ingredientIds": [
+    "leaves_preparation",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "awl_head_1",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "awl_head_1",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "awl_head_1",
+   "ingredientIds": [
+    "ochre_compound",
+    "forest_area"
+   ]
+  },
+  {
+   "targetId": "roots_cache_1",
+   "ingredientIds": [
+    "wood_piece",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "roots_cache_1",
+   "ingredientIds": [
+    "bone_nodule",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "roots_cache_1",
+   "ingredientIds": [
+    "shale_chunk",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "valley_feature",
+   "ingredientIds": [
+    "mammoth_claw",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "valley_feature",
+   "ingredientIds": [
+    "deer_horn",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "valley_feature",
+   "ingredientIds": [
+    "hedgehog_hide",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "valley_feature",
+   "ingredientIds": [
+    "piercing_bone",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "valley_feature",
+   "ingredientIds": [
+    "rabbit_claw_1",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "horse_horn",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "horse_horn",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "horse_horn",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "horse_horn",
+   "ingredientIds": [
+    "leaves_preparation",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "horse_horn",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "fish_cache_1",
+   "ingredientIds": [
+    "pigment_blend_1",
+    "blade_blank_2"
+   ]
+  },
+  {
+   "targetId": "fish_cache_1",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "blade_blank_2"
+   ]
+  },
+  {
+   "targetId": "fish_cache_1",
+   "ingredientIds": [
+    "sinew_shard",
+    "pigment_compound_1"
+   ]
+  },
+  {
+   "targetId": "fish_cache_1",
+   "ingredientIds": [
+    "ochre_compound",
+    "blade_blank_2"
+   ]
+  },
+  {
+   "targetId": "fish_cache_1",
+   "ingredientIds": [
+    "shovel_bit",
+    "pigment_compound_1"
+   ]
+  },
+  {
+   "targetId": "bison_tooth",
+   "ingredientIds": [
+    "piercing_stone",
+    "roots_cache"
+   ]
+  },
+  {
+   "targetId": "bison_tooth",
+   "ingredientIds": [
+    "mushrooms_storage",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "bison_tooth",
+   "ingredientIds": [
+    "mushrooms_cache",
+    "roasting_calcium"
+   ]
+  },
+  {
+   "targetId": "bison_tooth",
+   "ingredientIds": [
+    "boiling_iron_ore",
+    "roots_cache"
+   ]
+  },
+  {
+   "targetId": "bison_tooth",
+   "ingredientIds": [
+    "smoking_obsidian",
+    "roots_cache"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_2",
+   "ingredientIds": [
+    "bird_fur",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_2",
+   "ingredientIds": [
+    "fermenting_charcoal",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_2",
+   "ingredientIds": [
+    "fish_fur",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_2",
+   "ingredientIds": [
+    "fermenting_quartz",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_2",
+   "ingredientIds": [
+    "wrapping_bone",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "blade_blank_2",
+   "ingredientIds": [
+    "hook_preform_2",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "blade_blank_2",
+   "ingredientIds": [
+    "quartz_piece",
+    "scraper"
+   ]
+  },
+  {
+   "targetId": "blade_blank_2",
+   "ingredientIds": [
+    "sand_core_1",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "blade_blank_2",
+   "ingredientIds": [
+    "stone_chunk",
+    "scraper"
+   ]
+  },
+  {
+   "targetId": "blade_blank_2",
+   "ingredientIds": [
+    "rake_blank",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "smoking_obsidian",
+   "ingredientIds": [
+    "thread_and_needle",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "smoking_obsidian",
+   "ingredientIds": [
+    "hook_preform_2",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "smoking_obsidian",
+   "ingredientIds": [
+    "hook_preform",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "smoking_obsidian",
+   "ingredientIds": [
+    "needle_head",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "smoking_obsidian",
+   "ingredientIds": [
+    "arrow_blank",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw_1",
+   "ingredientIds": [
+    "shale_piece",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw_1",
+   "ingredientIds": [
+    "ochre_shard",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw_1",
+   "ingredientIds": [
+    "ash_nodule",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw_1",
+   "ingredientIds": [
+    "silica_fragment",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "rabbit_claw_1",
+   "ingredientIds": [
+    "phosphate_piece",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "sinew_fragment",
+   "ingredientIds": [
+    "granite_piece",
+    "heating_sinew"
+   ]
+  },
+  {
+   "targetId": "sinew_fragment",
+   "ingredientIds": [
+    "boiling_hide",
+    "obsidian_nodule"
+   ]
+  },
+  {
+   "targetId": "sinew_fragment",
+   "ingredientIds": [
+    "hare_horn",
+    "obsidian_nodule"
+   ]
+  },
+  {
+   "targetId": "sinew_fragment",
+   "ingredientIds": [
+    "bear_claw",
+    "obsidian_nodule"
+   ]
+  },
+  {
+   "targetId": "sinew_fragment",
+   "ingredientIds": [
+    "reindeer_horn",
+    "obsidian_nodule"
+   ]
+  },
+  {
+   "targetId": "plain_feature_1",
+   "ingredientIds": [
+    "leaves_preparation",
+    "rake_blank"
+   ]
+  },
+  {
+   "targetId": "plain_feature_1",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "rake_blank"
+   ]
+  },
+  {
+   "targetId": "plain_feature_1",
+   "ingredientIds": [
+    "marrow_preparation",
+    "rake_blank"
+   ]
+  },
+  {
+   "targetId": "plain_feature_1",
+   "ingredientIds": [
+    "ochre_blend_1",
+    "rake_blank"
+   ]
+  },
+  {
+   "targetId": "plain_feature_1",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "rake_blank"
+   ]
+  },
+  {
+   "targetId": "pigment_preparation_3",
+   "ingredientIds": [
+    "chalk_compound_3",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "pigment_preparation_3",
+   "ingredientIds": [
+    "hook_preform",
+    "pigment_compound"
+   ]
+  },
+  {
+   "targetId": "pigment_preparation_3",
+   "ingredientIds": [
+    "ochre_blend",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "pigment_preparation_3",
+   "ingredientIds": [
+    "blade_blank_3",
+    "pigment_compound"
+   ]
+  },
+  {
+   "targetId": "pigment_preparation_3",
+   "ingredientIds": [
+    "broom_handle",
+    "pigment_compound"
+   ]
+  },
+  {
+   "targetId": "fermenting_charcoal",
+   "ingredientIds": [
+    "leaves_cache_2",
+    "seeds_container"
+   ]
+  },
+  {
+   "targetId": "fermenting_charcoal",
+   "ingredientIds": [
+    "elk_claw",
+    "kindling"
+   ]
+  },
+  {
+   "targetId": "fermenting_charcoal",
+   "ingredientIds": [
+    "eggs_container",
+    "seeds_container"
+   ]
+  },
+  {
+   "targetId": "fermenting_charcoal",
+   "ingredientIds": [
+    "kidney_container",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "fermenting_charcoal",
+   "ingredientIds": [
+    "mushrooms_container",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "river_area",
+   "ingredientIds": [
+    "ochre_compound_5",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "river_area",
+   "ingredientIds": [
+    "pigment_compound_3",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "river_area",
+   "ingredientIds": [
+    "offal_preparation",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "river_area",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "river_area",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_2",
+   "ingredientIds": [
+    "grinding_clay",
+    "scraping_wood"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_2",
+   "ingredientIds": [
+    "smoking_sediment",
+    "scraping_wood"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_2",
+   "ingredientIds": [
+    "knapping_bark",
+    "cooling_pebble"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_2",
+   "ingredientIds": [
+    "salting_flint",
+    "scraping_wood"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_2",
+   "ingredientIds": [
+    "knapping_bark",
+    "scraping_wood"
+   ]
+  },
+  {
+   "targetId": "cave_area_1",
+   "ingredientIds": [
+    "resin_piece",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "cave_area_1",
+   "ingredientIds": [
+    "roasting_ochre",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cave_area_1",
+   "ingredientIds": [
+    "granite_nodule",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "cave_area_1",
+   "ingredientIds": [
+    "piercing_ash",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cave_area_1",
+   "ingredientIds": [
+    "bone_nodule",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "cache_layer",
+   "ingredientIds": [
+    "aurochs_tooth",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cache_layer",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cache_layer",
+   "ingredientIds": [
+    "elk_bone",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cache_layer",
+   "ingredientIds": [
+    "deer_horn",
+    "landscape_knowledge"
+   ]
+  },
+  {
+   "targetId": "cache_layer",
+   "ingredientIds": [
+    "reindeer_tooth",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "obsidian_core",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "obsidian_core",
+   "ingredientIds": [
+    "hedgehog_hide",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "obsidian_core",
+   "ingredientIds": [
+    "deer_horn",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "awl_handle",
+   "ingredientIds": [
+    "knapping_stone",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "awl_handle",
+   "ingredientIds": [
+    "roasting_sand",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "awl_handle",
+   "ingredientIds": [
+    "boiling_iron_ore",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "awl_handle",
+   "ingredientIds": [
+    "boiling_slate",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "awl_handle",
+   "ingredientIds": [
+    "hafting_sediment",
+    "sinew_chunk"
+   ]
+  },
+  {
+   "targetId": "blade_blank_3",
+   "ingredientIds": [
+    "pigment_compound",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "ochre_piece",
+   "ingredientIds": [
+    "obsidian_core",
+    "cave_context"
+   ]
+  },
+  {
+   "targetId": "ochre_piece",
+   "ingredientIds": [
+    "hoe_bit",
+    "cave_context"
+   ]
+  },
+  {
+   "targetId": "ochre_piece",
+   "ingredientIds": [
+    "sinew_shard",
+    "cave_context"
+   ]
+  },
+  {
+   "targetId": "ochre_piece",
+   "ingredientIds": [
+    "roasting_sand",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "ochre_piece",
+   "ingredientIds": [
+    "sand_core_1",
+    "cave_context"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_3",
+   "ingredientIds": [
+    "knapping_stone",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "pigment_compound_3",
+   "ingredientIds": [
+    "boiling_slate",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "sinew_shard",
+   "ingredientIds": [
+    "kidney_container_1",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "sinew_shard",
+   "ingredientIds": [
+    "liver_container",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "sinew_shard",
+   "ingredientIds": [
+    "offal_container",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_4",
+   "ingredientIds": [
+    "tar_chunk",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_4",
+   "ingredientIds": [
+    "stone_chunk",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_4",
+   "ingredientIds": [
+    "iron_ore_piece",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_4",
+   "ingredientIds": [
+    "iron_ore_fragment",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_4",
+   "ingredientIds": [
+    "quartz_piece",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "valley_area_1",
+   "ingredientIds": [
+    "rake_blank_1",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "valley_area_1",
+   "ingredientIds": [
+    "sand_core_1",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "valley_area_1",
+   "ingredientIds": [
+    "awl_head",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "valley_area_1",
+   "ingredientIds": [
+    "hoe_bit",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "valley_area_1",
+   "ingredientIds": [
+    "obsidian_core",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "arrow_blank_1",
+   "ingredientIds": [
+    "sinew_fragment",
+    "honey_cache"
+   ]
+  },
+  {
+   "targetId": "arrow_blank_1",
+   "ingredientIds": [
+    "ochre_core",
+    "honey_cache"
+   ]
+  },
+  {
+   "targetId": "arrow_blank_1",
+   "ingredientIds": [
+    "blade_bit",
+    "scraper"
+   ]
+  },
+  {
+   "targetId": "arrow_blank_1",
+   "ingredientIds": [
+    "hook_preform_1",
+    "scraper"
+   ]
+  },
+  {
+   "targetId": "arrow_blank_1",
+   "ingredientIds": [
+    "arrow_bit",
+    "honey_cache"
+   ]
+  },
+  {
+   "targetId": "smoking_granite",
+   "ingredientIds": [
+    "shovel_handle",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "smoking_granite",
+   "ingredientIds": [
+    "hook_preform",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "smoking_granite",
+   "ingredientIds": [
+    "broom_handle",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "chalk_blend",
+   "ingredientIds": [
+    "chalk_preparation_1",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "chalk_blend",
+   "ingredientIds": [
+    "shellfish_preparation",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "chalk_blend",
+   "ingredientIds": [
+    "ochre_compound_6",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "chalk_blend",
+   "ingredientIds": [
+    "pigment_blend",
+    "stone_butchering_slab"
+   ]
+  },
+  {
+   "targetId": "chalk_blend",
+   "ingredientIds": [
+    "hoe_bit",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "hedgehog_tooth",
+   "ingredientIds": [
+    "knapping_stone",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "hedgehog_tooth",
+   "ingredientIds": [
+    "knapping_charcoal",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "hedgehog_tooth",
+   "ingredientIds": [
+    "roasting_sand",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "hedgehog_tooth",
+   "ingredientIds": [
+    "digging_ochre",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "hedgehog_tooth",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "hunting"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_3",
+   "ingredientIds": [
+    "sediment_chunk",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_3",
+   "ingredientIds": [
+    "calcium_fragment",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_3",
+   "ingredientIds": [
+    "phosphate_piece",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_3",
+   "ingredientIds": [
+    "wrapping_resin",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_3",
+   "ingredientIds": [
+    "tar_chunk",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "hedgehog_bone",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "hedgehog_bone",
+   "ingredientIds": [
+    "grinding_clay",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "hedgehog_bone",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "hedgehog_bone",
+   "ingredientIds": [
+    "knapping_bark",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "hedgehog_bone",
+   "ingredientIds": [
+    "drying_wood",
+    "mountain_feature"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_5",
+   "ingredientIds": [
+    "spokeshave_head",
+    "grinding_clay"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_5",
+   "ingredientIds": [
+    "burin_blank_1",
+    "grinding_clay"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_5",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "awl_bit"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_5",
+   "ingredientIds": [
+    "digging_wood",
+    "awl_bit"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_5",
+   "ingredientIds": [
+    "hand_axe_handle",
+    "grinding_clay"
+   ]
+  },
+  {
+   "targetId": "wood_piece",
+   "ingredientIds": [
+    "elk_bone",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "wood_piece",
+   "ingredientIds": [
+    "bird_fur",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "wood_piece",
+   "ingredientIds": [
+    "reindeer_horn",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "wood_piece",
+   "ingredientIds": [
+    "horse_horn",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "hare_horn",
+   "ingredientIds": [
+    "retiarius_trap",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_4",
+   "ingredientIds": [
+    "ochre_compound_9",
+    "calcium_fragment"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_4",
+   "ingredientIds": [
+    "ochre_compound_4",
+    "calcium_fragment"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_4",
+   "ingredientIds": [
+    "ochre_compound_5",
+    "calcium_fragment"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_4",
+   "ingredientIds": [
+    "ochre_compound_7",
+    "calcium_fragment"
+   ]
+  },
+  {
+   "targetId": "ochre_preparation_4",
+   "ingredientIds": [
+    "ochre_compound_1",
+    "calcium_fragment"
+   ]
+  },
+  {
+   "targetId": "quarry_context_1",
+   "ingredientIds": [
+    "horse_tooth",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "quarry_context_1",
+   "ingredientIds": [
+    "elk_claw",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "quarry_context_1",
+   "ingredientIds": [
+    "bird_claw",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "quarry_context_1",
+   "ingredientIds": [
+    "hyena_tooth",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "quarry_context_1",
+   "ingredientIds": [
+    "hafting_shell",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "quartz_nodule_1",
+   "ingredientIds": [
+    "leaves_cache_2",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "quartz_nodule_1",
+   "ingredientIds": [
+    "marrow_cache",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "quartz_nodule_1",
+   "ingredientIds": [
+    "honey_cache_1",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "quartz_nodule_1",
+   "ingredientIds": [
+    "tongue_container",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "quartz_nodule_1",
+   "ingredientIds": [
+    "berries_container_3",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_4",
+   "ingredientIds": [
+    "ochre_shard",
+    "nutcracking_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_4",
+   "ingredientIds": [
+    "ash_nodule",
+    "nutcracking_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_4",
+   "ingredientIds": [
+    "hand_axe_handle",
+    "mushrooms_container_1"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_4",
+   "ingredientIds": [
+    "silica_fragment",
+    "nutcracking_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_4",
+   "ingredientIds": [
+    "spokeshave_head",
+    "mushrooms_container_1"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth",
+   "ingredientIds": [
+    "pigment_preparation_2",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth",
+   "ingredientIds": [
+    "ochre_compound_7",
+    "piercing_ash"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_1",
+   "ingredientIds": [
+    "digging_ochre",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_1",
+   "ingredientIds": [
+    "piercing_bark",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_1",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_1",
+   "ingredientIds": [
+    "binding_clay",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_1",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_5",
+   "ingredientIds": [
+    "hedgehog_hide",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "quarry_area",
+   "ingredientIds": [
+    "leaves_cache_2",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "quarry_area",
+   "ingredientIds": [
+    "bark_storage",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "quarry_feature",
+   "ingredientIds": [
+    "roasting_charcoal",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_feature",
+   "ingredientIds": [
+    "drying_wood",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_feature",
+   "ingredientIds": [
+    "smoking_obsidian",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_feature",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_feature",
+   "ingredientIds": [
+    "roasting_sand",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "hearth_layer_1",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "hearth_layer_1",
+   "ingredientIds": [
+    "awl_head_1",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "hearth_layer_1",
+   "ingredientIds": [
+    "awl_bit",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "hearth_layer_1",
+   "ingredientIds": [
+    "stone_core",
+    "planning"
+   ]
+  },
+  {
+   "targetId": "hearth_layer_1",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "workshop"
+   ]
+  },
+  {
+   "targetId": "valley_area_2",
+   "ingredientIds": [
+    "hook_preform",
+    "quarry"
+   ]
+  },
+  {
+   "targetId": "valley_area_2",
+   "ingredientIds": [
+    "blade_blank_3",
+    "quarry"
+   ]
+  },
+  {
+   "targetId": "valley_area_2",
+   "ingredientIds": [
+    "broom_handle",
+    "quarry"
+   ]
+  },
+  {
+   "targetId": "valley_area_2",
+   "ingredientIds": [
+    "shovel_handle",
+    "quarry"
+   ]
+  },
+  {
+   "targetId": "hook_preform_1",
+   "ingredientIds": [
+    "obsidian_core",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "hook_preform_1",
+   "ingredientIds": [
+    "awl_head_1",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "hook_preform_1",
+   "ingredientIds": [
+    "broom_handle",
+    "ochre_compound_3"
+   ]
+  },
+  {
+   "targetId": "hook_preform_1",
+   "ingredientIds": [
+    "stone_core",
+    "ochre_compound_3"
+   ]
+  },
+  {
+   "targetId": "hook_preform_1",
+   "ingredientIds": [
+    "sinew_shard",
+    "ochre_compound_3"
+   ]
+  },
+  {
+   "targetId": "bird_fur",
+   "ingredientIds": [
+    "burin_blank_1",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "bird_fur",
+   "ingredientIds": [
+    "spokeshave_head",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "bird_fur",
+   "ingredientIds": [
+    "awl_bit",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "bird_fur",
+   "ingredientIds": [
+    "needle_blank",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "bird_fur",
+   "ingredientIds": [
+    "rake_blank",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "bear_tooth",
+   "ingredientIds": [
+    "fish_cache",
+    "rake_head"
+   ]
+  },
+  {
+   "targetId": "bear_tooth",
+   "ingredientIds": [
+    "blade_preform",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "bear_tooth",
+   "ingredientIds": [
+    "burin_blank",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "bear_tooth",
+   "ingredientIds": [
+    "awl_handle",
+    "berries_container_1"
+   ]
+  },
+  {
+   "targetId": "bear_tooth",
+   "ingredientIds": [
+    "berries_cache",
+    "rake_head"
+   ]
+  },
+  {
+   "targetId": "granite_nodule",
+   "ingredientIds": [
+    "pigment_compound_3",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "granite_nodule",
+   "ingredientIds": [
+    "boiling_hide",
+    "binding_granite"
+   ]
+  },
+  {
+   "targetId": "granite_nodule",
+   "ingredientIds": [
+    "hare_horn",
+    "binding_granite"
+   ]
+  },
+  {
+   "targetId": "granite_nodule",
+   "ingredientIds": [
+    "ochre_compound_4",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "granite_nodule",
+   "ingredientIds": [
+    "cutting_hide",
+    "binding_granite"
+   ]
+  },
+  {
+   "targetId": "honey_preparation",
+   "ingredientIds": [
+    "roots_storage_1",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "honey_preparation",
+   "ingredientIds": [
+    "mushrooms_container",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "hook_preform_2",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "hook_preform_2",
+   "ingredientIds": [
+    "ochre_blend_1",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "hook_preform_2",
+   "ingredientIds": [
+    "bark_preparation",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "hook_preform_2",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "hook_preform_2",
+   "ingredientIds": [
+    "chalk_compound",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "spokeshave_head",
+   "ingredientIds": [
+    "marrow_preparation",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "spokeshave_head",
+   "ingredientIds": [
+    "chalk_compound",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "spokeshave_head",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "spokeshave_head",
+   "ingredientIds": [
+    "chalk_compound_3",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "spokeshave_head",
+   "ingredientIds": [
+    "bark_preparation",
+    "carving_knife"
+   ]
+  },
+  {
+   "targetId": "plain_feature_2",
+   "ingredientIds": [
+    "mammoth_fur",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "charcoal_nodule",
+   "ingredientIds": [
+    "mushrooms_container",
+    "reindeer_horn"
+   ]
+  },
+  {
+   "targetId": "charcoal_nodule",
+   "ingredientIds": [
+    "liver_container",
+    "reindeer_horn"
+   ]
+  },
+  {
+   "targetId": "charcoal_nodule",
+   "ingredientIds": [
+    "tubers_cache",
+    "reindeer_horn"
+   ]
+  },
+  {
+   "targetId": "charcoal_nodule",
+   "ingredientIds": [
+    "berries_container_2",
+    "reindeer_horn"
+   ]
+  },
+  {
+   "targetId": "charcoal_nodule",
+   "ingredientIds": [
+    "roots_storage",
+    "reindeer_horn"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_6",
+   "ingredientIds": [
+    "horse_horn",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_6",
+   "ingredientIds": [
+    "reindeer_tooth",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_6",
+   "ingredientIds": [
+    "elk_bone",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_compound_6",
+   "ingredientIds": [
+    "reindeer_horn",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "salting_plant_fiber",
+   "ingredientIds": [
+    "roots_cache",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "salting_plant_fiber",
+   "ingredientIds": [
+    "tongue_cache_1",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "salting_plant_fiber",
+   "ingredientIds": [
+    "liver_container_1",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "salting_plant_fiber",
+   "ingredientIds": [
+    "mushrooms_storage_1",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "salting_plant_fiber",
+   "ingredientIds": [
+    "honey_storage",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "blade_bit",
+   "ingredientIds": [
+    "leaves_preparation",
+    "burial_layer"
+   ]
+  },
+  {
+   "targetId": "blade_bit",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "burial_layer"
+   ]
+  },
+  {
+   "targetId": "blade_bit",
+   "ingredientIds": [
+    "ochre_preparation_2",
+    "burial_layer"
+   ]
+  },
+  {
+   "targetId": "blade_bit",
+   "ingredientIds": [
+    "pigment_preparation_1",
+    "burial_layer"
+   ]
+  },
+  {
+   "targetId": "blade_bit",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "burial_layer"
+   ]
+  },
+  {
+   "targetId": "knapping_charcoal",
+   "ingredientIds": [
+    "pigment_mixture",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "knapping_charcoal",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "knapping_charcoal",
+   "ingredientIds": [
+    "awl_head_1",
+    "leaves_preparation"
+   ]
+  },
+  {
+   "targetId": "knapping_charcoal",
+   "ingredientIds": [
+    "rake_blank_1",
+    "leaves_preparation"
+   ]
+  },
+  {
+   "targetId": "knapping_charcoal",
+   "ingredientIds": [
+    "insects_preparation",
+    "hoe_bit"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_6",
+   "ingredientIds": [
+    "ochre_compound_5",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_6",
+   "ingredientIds": [
+    "ochre_compound_9",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_6",
+   "ingredientIds": [
+    "pigment_mixture",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_6",
+   "ingredientIds": [
+    "ochre_mixture",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_6",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "quarry_context"
+   ]
+  },
+  {
+   "targetId": "leaves_cache_2",
+   "ingredientIds": [
+    "burin_blank_1",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "leaves_cache_2",
+   "ingredientIds": [
+    "shovel_bit",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "leaves_cache_2",
+   "ingredientIds": [
+    "reindeer_bone",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "leaves_cache_2",
+   "ingredientIds": [
+    "hook_preform_2",
+    "aurochs_tooth"
+   ]
+  },
+  {
+   "targetId": "leaves_cache_2",
+   "ingredientIds": [
+    "elk_bone",
+    "shovel_handle"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_7",
+   "ingredientIds": [
+    "blade_blank_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_7",
+   "ingredientIds": [
+    "awl_bit",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_7",
+   "ingredientIds": [
+    "stone_core",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_7",
+   "ingredientIds": [
+    "sand_core_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_7",
+   "ingredientIds": [
+    "burin_blank_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "shellfish_cache",
+   "ingredientIds": [
+    "ochre_preparation_3",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "shellfish_cache",
+   "ingredientIds": [
+    "ochre_compound_6",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "shellfish_cache",
+   "ingredientIds": [
+    "chalk_compound_4",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "shellfish_cache",
+   "ingredientIds": [
+    "ochre_blend_2",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "shellfish_cache",
+   "ingredientIds": [
+    "chalk_compound_6",
+    "throwing_stone"
+   ]
+  },
+  {
+   "targetId": "rake_bit",
+   "ingredientIds": [
+    "fish_cache_1",
+    "drying_tar"
+   ]
+  },
+  {
+   "targetId": "rake_bit",
+   "ingredientIds": [
+    "sinew_fragment",
+    "language"
+   ]
+  },
+  {
+   "targetId": "rake_bit",
+   "ingredientIds": [
+    "piercing_ash",
+    "roots_storage"
+   ]
+  },
+  {
+   "targetId": "rake_bit",
+   "ingredientIds": [
+    "salting_bark",
+    "roots_storage"
+   ]
+  },
+  {
+   "targetId": "rake_bit",
+   "ingredientIds": [
+    "leaves_cache_2",
+    "drying_tar"
+   ]
+  },
+  {
+   "targetId": "eggs_container",
+   "ingredientIds": [
+    "awl_head",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "eggs_container",
+   "ingredientIds": [
+    "hoe_bit",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "eggs_container",
+   "ingredientIds": [
+    "blade_blank_3",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "eggs_container",
+   "ingredientIds": [
+    "obsidian_core",
+    "symbolic_thought"
+   ]
+  },
+  {
+   "targetId": "eggs_container",
+   "ingredientIds": [
+    "hoe_bit",
+    "stone_spearhead"
+   ]
+  },
+  {
+   "targetId": "kidney_container_1",
+   "ingredientIds": [
+    "bark_storage_1",
+    "spit"
+   ]
+  },
+  {
+   "targetId": "kidney_container_1",
+   "ingredientIds": [
+    "roots_cache",
+    "spit"
+   ]
+  },
+  {
+   "targetId": "kidney_container_1",
+   "ingredientIds": [
+    "liver_container_1",
+    "spit"
+   ]
+  },
+  {
+   "targetId": "kidney_container_1",
+   "ingredientIds": [
+    "honey_storage",
+    "spit"
+   ]
+  },
+  {
+   "targetId": "kidney_container_1",
+   "ingredientIds": [
+    "tongue_cache_1",
+    "spit"
+   ]
+  },
+  {
+   "targetId": "ochre_blend_2",
+   "ingredientIds": [
+    "sinew_fragment",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_blend_2",
+   "ingredientIds": [
+    "blade_bit",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_blend_2",
+   "ingredientIds": [
+    "burin_blank",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_blend_2",
+   "ingredientIds": [
+    "awl_handle",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "piercing_granite",
+   "ingredientIds": [
+    "rake_head",
+    "ochre_blend_2"
+   ]
+  },
+  {
+   "targetId": "piercing_granite",
+   "ingredientIds": [
+    "hook_preform",
+    "ochre_blend_2"
+   ]
+  },
+  {
+   "targetId": "piercing_granite",
+   "ingredientIds": [
+    "blade_preform",
+    "ochre_blend_2"
+   ]
+  },
+  {
+   "targetId": "piercing_granite",
+   "ingredientIds": [
+    "arrow_blank",
+    "ochre_blend_2"
+   ]
+  },
+  {
+   "targetId": "piercing_granite",
+   "ingredientIds": [
+    "blade_head",
+    "ochre_blend_2"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece_1",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece_1",
+   "ingredientIds": [
+    "binding_clay",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece_1",
+   "ingredientIds": [
+    "smoking_granite",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece_1",
+   "ingredientIds": [
+    "salting_plant_fiber",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "obsidian_piece_1",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation_1",
+   "ingredientIds": [
+    "tongue_cache",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation_1",
+   "ingredientIds": [
+    "fish_cache",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation_1",
+   "ingredientIds": [
+    "berries_container_3",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation_1",
+   "ingredientIds": [
+    "eggs_container",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "chalk_preparation_1",
+   "ingredientIds": [
+    "bark_storage",
+    "hyena_hide"
+   ]
+  },
+  {
+   "targetId": "offal_container_1",
+   "ingredientIds": [
+    "piercing_granite",
+    "collective_knowledge"
+   ]
+  },
+  {
+   "targetId": "offal_container_1",
+   "ingredientIds": [
+    "cutting_tar",
+    "collective_knowledge"
+   ]
+  },
+  {
+   "targetId": "offal_container_1",
+   "ingredientIds": [
+    "knapping_charcoal",
+    "collective_knowledge"
+   ]
+  },
+  {
+   "targetId": "offal_container_1",
+   "ingredientIds": [
+    "smoking_pebble",
+    "collective_knowledge"
+   ]
+  },
+  {
+   "targetId": "offal_container_1",
+   "ingredientIds": [
+    "roasting_calcium",
+    "collective_knowledge"
+   ]
+  },
+  {
+   "targetId": "wrapping_resin",
+   "ingredientIds": [
+    "boiling_slate",
+    "marrow_cache"
+   ]
+  },
+  {
+   "targetId": "wrapping_resin",
+   "ingredientIds": [
+    "stone_core",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "wrapping_resin",
+   "ingredientIds": [
+    "rake_blank",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "wrapping_resin",
+   "ingredientIds": [
+    "knapping_stone",
+    "marrow_cache"
+   ]
+  },
+  {
+   "targetId": "wrapping_resin",
+   "ingredientIds": [
+    "awl_bit",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "shellfish_preparation",
+   "ingredientIds": [
+    "offal_preparation",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "shellfish_preparation",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "shellfish_preparation",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "shellfish_preparation",
+   "ingredientIds": [
+    "ochre_compound_5",
+    "ash"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_8",
+   "ingredientIds": [
+    "tongue_cache_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_8",
+   "ingredientIds": [
+    "honey_storage",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_8",
+   "ingredientIds": [
+    "mushrooms_storage_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_8",
+   "ingredientIds": [
+    "liver_container_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "ochre_compound_8",
+   "ingredientIds": [
+    "roots_cache",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "sand_core_1",
+   "ingredientIds": [
+    "liver_container_1",
+    "scraper"
+   ]
+  },
+  {
+   "targetId": "reindeer_bone",
+   "ingredientIds": [
+    "stone_core",
+    "spear"
+   ]
+  },
+  {
+   "targetId": "reindeer_bone",
+   "ingredientIds": [
+    "rake_blank",
+    "spear"
+   ]
+  },
+  {
+   "targetId": "reindeer_bone",
+   "ingredientIds": [
+    "sand_core_1",
+    "spear"
+   ]
+  },
+  {
+   "targetId": "shale_chunk",
+   "ingredientIds": [
+    "roasting_sand",
+    "leaves_container"
+   ]
+  },
+  {
+   "targetId": "shale_chunk",
+   "ingredientIds": [
+    "leaves_cache_2",
+    "scraping_wood"
+   ]
+  },
+  {
+   "targetId": "shale_chunk",
+   "ingredientIds": [
+    "digging_wood",
+    "leaves_container"
+   ]
+  },
+  {
+   "targetId": "shale_chunk",
+   "ingredientIds": [
+    "binding_clay",
+    "leaves_container"
+   ]
+  },
+  {
+   "targetId": "shale_chunk",
+   "ingredientIds": [
+    "hafting_sediment",
+    "leaves_container"
+   ]
+  },
+  {
+   "targetId": "granite_piece",
+   "ingredientIds": [
+    "piercing_bark",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "granite_piece",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "quarry"
+   ]
+  },
+  {
+   "targetId": "granite_piece",
+   "ingredientIds": [
+    "smoking_charcoal",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "granite_piece",
+   "ingredientIds": [
+    "roasting_charcoal",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "granite_piece",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "ochre_grinding_stone"
+   ]
+  },
+  {
+   "targetId": "burial_area",
+   "ingredientIds": [
+    "sinew_fragment",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "burial_area",
+   "ingredientIds": [
+    "awl_handle",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "burial_area",
+   "ingredientIds": [
+    "burin_blank",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_1",
+   "ingredientIds": [
+    "pigment_blend_2",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_1",
+   "ingredientIds": [
+    "pigment_mixture",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_1",
+   "ingredientIds": [
+    "chalk_compound_2",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_1",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_1",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "hearth"
+   ]
+  },
+  {
+   "targetId": "pigment_mixture",
+   "ingredientIds": [
+    "sand_core_1",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "pigment_mixture",
+   "ingredientIds": [
+    "hook_preform_2",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "pigment_mixture",
+   "ingredientIds": [
+    "rake_blank",
+    "cooking"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_1",
+   "ingredientIds": [
+    "frog_horn",
+    "marrow_preparation"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_1",
+   "ingredientIds": [
+    "turtle_bone",
+    "marrow_preparation"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_1",
+   "ingredientIds": [
+    "ochre_preparation_1",
+    "squirrel_fur"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_1",
+   "ingredientIds": [
+    "chalk_compound_3",
+    "squirrel_fur"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_1",
+   "ingredientIds": [
+    "ochre_blend_1",
+    "squirrel_fur"
+   ]
+  },
+  {
+   "targetId": "resin_piece",
+   "ingredientIds": [
+    "shovel_bit",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "resin_piece",
+   "ingredientIds": [
+    "hoe_bit",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "resin_piece",
+   "ingredientIds": [
+    "awl_head",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "resin_piece",
+   "ingredientIds": [
+    "sinew_shard",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "resin_piece",
+   "ingredientIds": [
+    "rake_head",
+    "forest_feature"
+   ]
+  },
+  {
+   "targetId": "blade_bit_1",
+   "ingredientIds": [
+    "sinew_fragment",
+    "smoking_pebble"
+   ]
+  },
+  {
+   "targetId": "blade_bit_1",
+   "ingredientIds": [
+    "bone_piece",
+    "smoking_pebble"
+   ]
+  },
+  {
+   "targetId": "blade_bit_1",
+   "ingredientIds": [
+    "honey_preparation",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "blade_bit_1",
+   "ingredientIds": [
+    "awl_bit",
+    "smoking_pebble"
+   ]
+  },
+  {
+   "targetId": "blade_bit_1",
+   "ingredientIds": [
+    "rake_blank",
+    "smoking_pebble"
+   ]
+  },
+  {
+   "targetId": "bone_piece",
+   "ingredientIds": [
+    "grinding_clay",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "bone_piece",
+   "ingredientIds": [
+    "smoking_sediment",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "bone_piece",
+   "ingredientIds": [
+    "scraping_wood",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "bone_piece",
+   "ingredientIds": [
+    "knapping_bark",
+    "composite_tool"
+   ]
+  },
+  {
+   "targetId": "quarry_layer",
+   "ingredientIds": [
+    "knapping_bark",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_layer",
+   "ingredientIds": [
+    "grinding_clay",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_layer",
+   "ingredientIds": [
+    "smoking_sediment",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "quarry_layer",
+   "ingredientIds": [
+    "scraping_wood",
+    "beach_feature"
+   ]
+  },
+  {
+   "targetId": "hammer_blank",
+   "ingredientIds": [
+    "tongue_cache_1",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "hammer_blank",
+   "ingredientIds": [
+    "bark_storage_1",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "hammer_blank",
+   "ingredientIds": [
+    "liver_container_1",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "hammer_blank",
+   "ingredientIds": [
+    "honey_storage",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "hammer_blank",
+   "ingredientIds": [
+    "mushrooms_storage_1",
+    "stone_point"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_2",
+   "ingredientIds": [
+    "cooling_iron_ore",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_2",
+   "ingredientIds": [
+    "drying_wood",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_2",
+   "ingredientIds": [
+    "boiling_stone_1",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_2",
+   "ingredientIds": [
+    "smoking_granite",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "chalk_blend_2",
+   "ingredientIds": [
+    "roasting_charcoal",
+    "charcoal"
+   ]
+  },
+  {
+   "targetId": "pebble_piece",
+   "ingredientIds": [
+    "granite_piece",
+    "shovel_bit"
+   ]
+  },
+  {
+   "targetId": "pebble_piece",
+   "ingredientIds": [
+    "obsidian_nodule",
+    "shovel_bit"
+   ]
+  },
+  {
+   "targetId": "pebble_piece",
+   "ingredientIds": [
+    "rake_blank_1",
+    "obsidian_piece"
+   ]
+  },
+  {
+   "targetId": "pebble_piece",
+   "ingredientIds": [
+    "shale_fragment",
+    "shovel_bit"
+   ]
+  },
+  {
+   "targetId": "pebble_piece",
+   "ingredientIds": [
+    "iron_ore_shard",
+    "shovel_bit"
+   ]
+  },
+  {
+   "targetId": "campfire_area",
+   "ingredientIds": [
+    "charcoal_nodule",
+    "social_gathering"
+   ]
+  },
+  {
+   "targetId": "bone_nodule",
+   "ingredientIds": [
+    "reindeer_horn",
+    "smoking_charcoal"
+   ]
+  },
+  {
+   "targetId": "bone_nodule",
+   "ingredientIds": [
+    "reindeer_bone",
+    "smoking_charcoal"
+   ]
+  },
+  {
+   "targetId": "bone_nodule",
+   "ingredientIds": [
+    "elk_bone",
+    "smoking_charcoal"
+   ]
+  },
+  {
+   "targetId": "bone_nodule",
+   "ingredientIds": [
+    "bird_fur",
+    "smoking_charcoal"
+   ]
+  },
+  {
+   "targetId": "bone_nodule",
+   "ingredientIds": [
+    "hafting_sediment",
+    "cutting_hide"
+   ]
+  },
+  {
+   "targetId": "burin_head",
+   "ingredientIds": [
+    "hook_handle",
+    "quartz_nodule_2"
+   ]
+  },
+  {
+   "targetId": "burin_head",
+   "ingredientIds": [
+    "burin_blank",
+    "quartz_nodule_2"
+   ]
+  },
+  {
+   "targetId": "burin_head",
+   "ingredientIds": [
+    "thread_and_needle",
+    "quartz_nodule_2"
+   ]
+  },
+  {
+   "targetId": "burin_head",
+   "ingredientIds": [
+    "clay_core",
+    "quartz_nodule_2"
+   ]
+  },
+  {
+   "targetId": "burin_head",
+   "ingredientIds": [
+    "harpoon_blank",
+    "quartz_nodule_2"
+   ]
+  },
+  {
+   "targetId": "horse_tooth",
+   "ingredientIds": [
+    "mushrooms_container",
+    "cooked_marrow"
+   ]
+  },
+  {
+   "targetId": "horse_tooth",
+   "ingredientIds": [
+    "chalk_compound_5",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "horse_tooth",
+   "ingredientIds": [
+    "pigment_mixture_1",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "horse_tooth",
+   "ingredientIds": [
+    "pigment_compound_3",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "horse_tooth",
+   "ingredientIds": [
+    "offal_preparation",
+    "bone_marrow_scraper_stone"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_2",
+   "ingredientIds": [
+    "bark_storage",
+    "teaching"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_2",
+   "ingredientIds": [
+    "eggs_container",
+    "teaching"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_2",
+   "ingredientIds": [
+    "roots_storage_1",
+    "teaching"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_2",
+   "ingredientIds": [
+    "fish_cache",
+    "teaching"
+   ]
+  },
+  {
+   "targetId": "ochre_mixture_2",
+   "ingredientIds": [
+    "berries_cache",
+    "teaching"
+   ]
+  },
+  {
+   "targetId": "tar_fragment",
+   "ingredientIds": [
+    "charcoal_nodule",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "tar_fragment",
+   "ingredientIds": [
+    "wood_piece",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "tar_fragment",
+   "ingredientIds": [
+    "silica_nodule",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "tar_fragment",
+   "ingredientIds": [
+    "bone_nodule",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "tar_fragment",
+   "ingredientIds": [
+    "pebble_piece",
+    "stone"
+   ]
+  },
+  {
+   "targetId": "roasting_ochre",
+   "ingredientIds": [
+    "bird_fur",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "roasting_ochre",
+   "ingredientIds": [
+    "reindeer_tooth",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "roasting_ochre",
+   "ingredientIds": [
+    "elk_bone",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "roasting_ochre",
+   "ingredientIds": [
+    "horse_horn",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "roasting_ochre",
+   "ingredientIds": [
+    "reindeer_horn",
+    "smoke"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth_1",
+   "ingredientIds": [
+    "offal_container_1",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth_1",
+   "ingredientIds": [
+    "roots_storage_1",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth_1",
+   "ingredientIds": [
+    "leaves_container",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth_1",
+   "ingredientIds": [
+    "mushrooms_container",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "hyena_tooth_1",
+   "ingredientIds": [
+    "roots_cache_1",
+    "wolf_fur"
+   ]
+  },
+  {
+   "targetId": "binding_bark",
+   "ingredientIds": [
+    "hook_preform_1",
+    "stone_throwing_wedge"
+   ]
+  },
+  {
+   "targetId": "binding_bark",
+   "ingredientIds": [
+    "sand_core_1",
+    "stone_throwing_wedge"
+   ]
+  },
+  {
+   "targetId": "binding_bark",
+   "ingredientIds": [
+    "sinew_fragment",
+    "stone_throwing_wedge"
+   ]
+  },
+  {
+   "targetId": "binding_bark",
+   "ingredientIds": [
+    "needle_blank",
+    "stone_throwing_wedge"
+   ]
+  },
+  {
+   "targetId": "binding_bark",
+   "ingredientIds": [
+    "awl_handle",
+    "stone_throwing_wedge"
+   ]
+  },
+  {
+   "targetId": "roots_storage_1",
+   "ingredientIds": [
+    "pigment_preparation_3",
+    "javelin"
+   ]
+  },
+  {
+   "targetId": "roots_storage_1",
+   "ingredientIds": [
+    "pigment_compound_2",
+    "javelin"
+   ]
+  },
+  {
+   "targetId": "roots_storage_1",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "javelin"
+   ]
+  },
+  {
+   "targetId": "roots_storage_1",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "javelin"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_2",
+   "ingredientIds": [
+    "eggs_preparation",
+    "turtle_bone"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_2",
+   "ingredientIds": [
+    "chalk_compound_1",
+    "turtle_bone"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_2",
+   "ingredientIds": [
+    "ochre_mixture_1",
+    "turtle_bone"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_2",
+   "ingredientIds": [
+    "aurochs_tooth_1",
+    "pigment_preparation_2"
+   ]
+  },
+  {
+   "targetId": "pigment_blend_2",
+   "ingredientIds": [
+    "pigment_compound_4",
+    "turtle_bone"
+   ]
+  },
+  {
+   "targetId": "scythe",
+   "ingredientIds": [
+    "thread_and_needle",
+    "microblade"
+   ]
+  },
+  {
+   "targetId": "fence",
+   "ingredientIds": [
+    "thread_and_needle",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "trench",
+   "ingredientIds": [
+    "binding",
+    "shelter"
+   ]
+  },
+  {
+   "targetId": "brand",
+   "ingredientIds": [
+    "thread_and_needle",
+    "torch"
+   ]
+  },
+  {
+   "targetId": "workshop",
+   "ingredientIds": [
+    "thread_and_needle",
+    "stone_hut"
+   ]
+  },
+  {
+   "targetId": "flax_fiber",
+   "ingredientIds": [
+    "piercing_tar",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "flax_fiber",
+   "ingredientIds": [
+    "cooling_pebble",
+    "plant"
+   ]
+  },
+  {
+   "targetId": "embroidery",
+   "ingredientIds": [
+    "arrow_bit",
+    "cloth"
+   ]
+  },
+  {
+   "targetId": "embroidery",
+   "ingredientIds": [
+    "retiarius_trap",
+    "cloth"
+   ]
+  },
+  {
+   "targetId": "hammerstone",
+   "ingredientIds": [
+    "scraping",
+    "meat_processing"
+   ]
+  },
+  {
+   "targetId": "hammerstone",
+   "ingredientIds": [
+    "scraping",
+    "stone_tool"
+   ]
+  },
+  {
+   "targetId": "stone_mortar",
+   "ingredientIds": [
+    "piercing_tar",
+    "mortar"
+   ]
+  },
+  {
+   "targetId": "stone_mortar",
+   "ingredientIds": [
+    "scraping",
+    "mortar"
+   ]
+  },
+  {
+   "targetId": "stone_mortar",
+   "ingredientIds": [
+    "cooling_pebble",
+    "mortar"
+   ]
+  },
+  {
+   "targetId": "obsidian_knife",
+   "ingredientIds": [
+    "binding",
+    "flint"
+   ]
+  },
+  {
+   "targetId": "digging_stick_weight",
+   "ingredientIds": [
+    "thread_and_needle",
+    "weight"
+   ]
+  },
+  {
+   "targetId": "stone_saw",
+   "ingredientIds": [
+    "binding",
+    "microblade"
+   ]
+  },
+  {
+   "targetId": "stone_leather_burnisher",
+   "ingredientIds": [
+    "cooling_pebble",
+    "clothing"
+   ]
+  },
+  {
+   "targetId": "stone_leather_burnisher",
+   "ingredientIds": [
+    "piercing_tar",
+    "clothing"
+   ]
+  },
+  {
+   "targetId": "stone_leather_burnisher",
+   "ingredientIds": [
+    "hammering",
+    "clothing"
+   ]
+  },
+  {
+   "targetId": "rock_chisel",
+   "ingredientIds": [
+    "binding",
+    "chisel"
+   ]
+  },
+  {
+   "targetId": "rock_chisel",
+   "ingredientIds": [
+    "cooling_pebble",
+    "chisel"
+   ]
+  },
+  {
+   "targetId": "rock_chisel",
+   "ingredientIds": [
+    "piercing_tar",
+    "chisel"
+   ]
+  },
+  {
+   "targetId": "quartzite_cleaver",
+   "ingredientIds": [
+    "piercing_tar",
+    "handaxe"
+   ]
+  },
+  {
+   "targetId": "leather_wrapped_axe_handle",
+   "ingredientIds": [
+    "thread_and_needle",
+    "clothing"
+   ]
+  },
+  {
+   "targetId": "leather_wrapped_axe_handle",
+   "ingredientIds": [
+    "arrow_bit",
+    "clothing"
+   ]
+  },
+  {
+   "targetId": "leather_wrapped_axe_handle",
+   "ingredientIds": [
+    "retiarius_trap",
+    "clothing"
+   ]
+  }
+ ]
+}

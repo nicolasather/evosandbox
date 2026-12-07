@@ -10,6 +10,8 @@ export const DEFAULT_SETTINGS: CrewSettings = {
   autonomousTurns: true,
   objectPranks: true,
   answerPranks: true,
+  worldPlay: true,
+  pressButtons: true,
   ambientSkits: true,
   dialogue: true,
   reducedMotion: false,
@@ -45,7 +47,7 @@ export function sanitize(raw: unknown): CrewSave {
       enabled: bool(s.enabled, d.enabled),
       perCharacter: { kip: bool(pc.kip, true), vex: bool(pc.vex, true), orra: bool(pc.orra, true) },
       autonomousTurns: bool(s.autonomousTurns, d.autonomousTurns), objectPranks: bool(s.objectPranks, d.objectPranks),
-      answerPranks: bool(s.answerPranks, d.answerPranks), ambientSkits: bool(s.ambientSkits, d.ambientSkits),
+      answerPranks: bool(s.answerPranks, d.answerPranks), worldPlay: bool(s.worldPlay, d.worldPlay), pressButtons: bool(s.pressButtons, d.pressButtons), ambientSkits: bool(s.ambientSkits, d.ambientSkits),
       dialogue: bool(s.dialogue, d.dialogue), reducedMotion: bool(s.reducedMotion, d.reducedMotion),
     };
   }

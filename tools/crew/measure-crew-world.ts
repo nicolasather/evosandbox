@@ -1,0 +1,10 @@
+import { catalogue, CLASSES, HAZARDS } from '../../lib/characters/world/catalogue';
+const c = catalogue();
+const by = (f: (i: (typeof c)[number]) => string) => { const m = new Map<string, number>(); for (const i of c) m.set(f(i), (m.get(f(i)) ?? 0) + 1); return m; };
+const kinds = by(i => i.target.split(':')[0]);
+console.log('interactions (unique target×verb×character×clips):', c.length);
+console.log('by kind:', Object.fromEntries(kinds));
+console.log('distinct clip sequences:', new Set(c.map(i => i.clips.join('>'))).size, '| distinct clips used:', new Set(c.flatMap(i => i.clips)).size);
+console.log('classes:', CLASSES.length, 'hazards:', HAZARDS.length, '| with apology:', c.filter(i => i.sorry).length, '| with line:', c.filter(i => i.say).length);
+const words = c.flatMap(i => [i.say, i.sorry]).filter(Boolean).map(t => t!.trim().split(/\s+/).length);
+console.log('max words in a line:', Math.max(...words));

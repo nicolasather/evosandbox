@@ -1,0 +1,777 @@
+{
+ "version": 1,
+ "classes": [
+  "mineral",
+  "wood",
+  "bone",
+  "fibre",
+  "earth",
+  "liquid",
+  "flame",
+  "living",
+  "tool",
+  "edge",
+  "place",
+  "idea",
+  "metal",
+  "glass",
+  "machine",
+  "energy",
+  "signal"
+ ],
+ "rows": [
+  [
+   "mineral",
+   "mineral",
+   "rx_stone_grit",
+   "Stone Grit",
+   "Fine grit knocked off when rock grinds on rock.",
+   "{a} and {b} grind together. Fine grit sifts out.",
+   "dust"
+  ],
+  [
+   "mineral",
+   "wood",
+   "rx_wood_shavings",
+   "Wood Shavings",
+   "Curled shavings rasped off a stick by a rough stone.",
+   "{a} rasps against {b}. Shavings curl away.",
+   "dust"
+  ],
+  [
+   "mineral",
+   "bone",
+   "rx_bone_dust",
+   "Bone Dust",
+   "Pale powder scraped from bone.",
+   "{a} scrapes {b}. A pale dust settles.",
+   "dust"
+  ],
+  [
+   "mineral",
+   "fibre",
+   "rx_frayed_strands",
+   "Frayed Strands",
+   "Fibre rubbed ragged over a rough edge.",
+   "{a} saws through the ends of {b}. They fray.",
+   "rustle"
+  ],
+  [
+   "mineral",
+   "earth",
+   "rx_gritty_paste",
+   "Gritty Paste",
+   "A rough paste of earth and crushed rock.",
+   "{a} is ground into {b}. A gritty paste forms.",
+   "dust"
+  ],
+  [
+   "mineral",
+   "liquid",
+   "rx_rinsed_gravel",
+   "Rinsed Gravel",
+   "Clean gravel, washed free of dirt.",
+   "{b} runs over {a}. The dirt washes off.",
+   "splash"
+  ],
+  [
+   "mineral",
+   "flame",
+   "rx_heated_stone",
+   "Heated Stone",
+   "A stone that holds heat long after the flame is gone.",
+   "{b} warms {a}. It keeps the heat.",
+   "smoke"
+  ],
+  [
+   "mineral",
+   "living",
+   "rx_pounded_hide",
+   "Pounded Hide",
+   "Hide softened by pounding.",
+   "{a} pounds {b}. It goes soft and flat.",
+   "snap"
+  ],
+  [
+   "mineral",
+   "tool",
+   "rx_knapping_flakes",
+   "Knapping Flakes",
+   "Sharp little flakes struck off a stone.",
+   "{b} strikes {a}. Flakes fly.",
+   "spark"
+  ],
+  [
+   "mineral",
+   "edge",
+   "rx_honing_dust",
+   "Honing Dust",
+   "The dust left when an edge is sharpened on stone.",
+   "{b} is drawn across {a}. A fine dust rises.",
+   "dust"
+  ],
+  [
+   "mineral",
+   "place",
+   "rx_stone_cairn",
+   "Stone Cairn",
+   "Stones stacked to mark a spot.",
+   "{a} is stacked at {b}. It marks the place.",
+   "thud"
+  ],
+  [
+   "mineral",
+   "idea",
+   "rx_scratch_mark",
+   "Scratch Mark",
+   "A line scratched into stone to hold a thought.",
+   "{a} is scratched with {b}. A mark stays.",
+   "spark"
+  ],
+  [
+   "wood",
+   "wood",
+   "rx_kindling",
+   "Kindling",
+   "Dry sticks gathered ready to catch.",
+   "{a} and {b} are stacked. Good kindling, if only there were a spark.",
+   "snap"
+  ],
+  [
+   "wood",
+   "bone",
+   "rx_wooden_peg",
+   "Wooden Peg",
+   "A short peg to fasten things.",
+   "{b} is pushed into {a}. A peg takes shape.",
+   "snap"
+  ],
+  [
+   "wood",
+   "fibre",
+   "rx_tied_bundle",
+   "Tied Bundle",
+   "Sticks tied up so they can be carried.",
+   "{b} is wound round {a}. A bundle holds together.",
+   "rustle"
+  ],
+  [
+   "wood",
+   "earth",
+   "rx_mud_daub",
+   "Mud Daub",
+   "Mud smeared on wood to seal it.",
+   "{b} is smeared over {a}. It begins to set.",
+   "thud"
+  ],
+  [
+   "wood",
+   "liquid",
+   "rx_soaked_wood",
+   "Soaked Wood",
+   "Wood that has drunk its fill and bends more easily.",
+   "{a} soaks in {b}. It darkens and softens.",
+   "splash"
+  ],
+  [
+   "wood",
+   "flame",
+   "rx_embers",
+   "Glowing Embers",
+   "Red coals, still alive.",
+   "{b} licks at {a}. Embers glow in the ash.",
+   "smoke"
+  ],
+  [
+   "wood",
+   "living",
+   "rx_pegged_hide",
+   "Pegged Hide",
+   "A hide pegged out flat to dry.",
+   "{b} is stretched on {a}.",
+   "snap"
+  ],
+  [
+   "wood",
+   "tool",
+   "rx_notched_stick",
+   "Notched Stick",
+   "A stick cut with notches for counting or gripping.",
+   "{b} bites into {a}. Notches line up.",
+   "snap"
+  ],
+  [
+   "wood",
+   "edge",
+   "rx_wood_chips",
+   "Wood Chips",
+   "Chips cut from a branch.",
+   "{b} cuts into {a}. Chips fall.",
+   "snap"
+  ],
+  [
+   "wood",
+   "place",
+   "rx_brush_pile",
+   "Brush Pile",
+   "Branches heaped for shelter or fuel.",
+   "{a} is piled at {b}.",
+   "thud"
+  ],
+  [
+   "wood",
+   "idea",
+   "rx_marked_stick",
+   "Marked Stick",
+   "A stick cut with a sign to remember.",
+   "{b} is cut into {a} as a sign.",
+   "snap"
+  ],
+  [
+   "bone",
+   "bone",
+   "rx_bone_splinters",
+   "Bone Splinters",
+   "Sharp little splinters of bone.",
+   "{a} cracks against {b}. Splinters scatter.",
+   "snap"
+  ],
+  [
+   "bone",
+   "fibre",
+   "rx_bone_rattle",
+   "Bone Rattle",
+   "Bones strung to clatter.",
+   "{a} is strung on {b}. It clatters.",
+   "clink"
+  ],
+  [
+   "bone",
+   "earth",
+   "rx_bone_meal",
+   "Bone Meal",
+   "Crushed bone mixed into the soil.",
+   "{a} is crushed into {b}.",
+   "dust"
+  ],
+  [
+   "bone",
+   "liquid",
+   "rx_bone_broth",
+   "Bone Broth",
+   "A thin broth, rich with marrow.",
+   "{a} steeps in {b}. The water turns cloudy.",
+   "splash"
+  ],
+  [
+   "bone",
+   "flame",
+   "rx_burnt_bone",
+   "Burnt Bone",
+   "Bone blackened and hardened by fire.",
+   "{b} blackens {a}. It turns hard and dark.",
+   "smoke"
+  ],
+  [
+   "bone",
+   "living",
+   "rx_marrow_scrapings",
+   "Marrow Scrapings",
+   "Scraps of marrow and sinew.",
+   "{a} scrapes {b} clean.",
+   "snap"
+  ],
+  [
+   "bone",
+   "tool",
+   "rx_bone_chips",
+   "Bone Chips",
+   "Chips struck from a bone.",
+   "{b} chips {a}.",
+   "snap"
+  ],
+  [
+   "bone",
+   "edge",
+   "rx_bone_slivers",
+   "Bone Slivers",
+   "Thin slivers shaved from bone.",
+   "{b} shaves {a}. Slivers curl off.",
+   "snap"
+  ],
+  [
+   "bone",
+   "place",
+   "rx_midden_heap",
+   "Midden Heap",
+   "A heap of scraps left where people ate.",
+   "{a} is tossed onto {b}. A heap begins.",
+   "thud"
+  ],
+  [
+   "bone",
+   "idea",
+   "rx_notched_bone",
+   "Notched Bone",
+   "A bone cut with tally marks.",
+   "{b} is tallied on {a}.",
+   "snap"
+  ],
+  [
+   "fibre",
+   "fibre",
+   "rx_twisted_strand",
+   "Twisted Strand",
+   "Fibres twisted together, not yet a cord.",
+   "{a} and {b} twist together.",
+   "rustle"
+  ],
+  [
+   "fibre",
+   "earth",
+   "rx_fibre_daub",
+   "Fibre Daub",
+   "Fibres worked into mud to hold it together.",
+   "{a} is kneaded into {b}. It holds.",
+   "thud"
+  ],
+  [
+   "fibre",
+   "liquid",
+   "rx_wet_fibre",
+   "Wet Fibre",
+   "Fibre soaked supple.",
+   "{a} soaks in {b}. It turns supple.",
+   "splash"
+  ],
+  [
+   "fibre",
+   "flame",
+   "rx_tinder_fluff",
+   "Tinder Fluff",
+   "Dry fluff that catches at a spark.",
+   "{b} singes {a}. It curls into fluff.",
+   "smoke"
+  ],
+  [
+   "fibre",
+   "living",
+   "rx_rough_felt",
+   "Rough Felt",
+   "Fur and fibre matted into a rough cloth.",
+   "{a} is pressed into {b}. It mats.",
+   "rustle"
+  ],
+  [
+   "fibre",
+   "tool",
+   "rx_fibre_shreds",
+   "Fibre Shreds",
+   "Fibre pulled into shreds.",
+   "{b} drags through {a}. It shreds.",
+   "rustle"
+  ],
+  [
+   "fibre",
+   "edge",
+   "rx_cut_lengths",
+   "Cut Lengths",
+   "Fibre cut to even lengths.",
+   "{b} slices {a} into even lengths.",
+   "snap"
+  ],
+  [
+   "fibre",
+   "place",
+   "rx_bedding",
+   "Nest Bedding",
+   "A soft bed laid in a corner.",
+   "{a} is spread at {b}.",
+   "rustle"
+  ],
+  [
+   "fibre",
+   "idea",
+   "rx_knot",
+   "Knot",
+   "A knot that means something.",
+   "{a} is tied in a pattern.",
+   "rustle"
+  ],
+  [
+   "earth",
+   "earth",
+   "rx_packed_earth",
+   "Packed Earth",
+   "Earth pressed hard.",
+   "{a} and {b} are pressed together.",
+   "thud"
+  ],
+  [
+   "earth",
+   "liquid",
+   "rx_mud",
+   "Mud",
+   "Wet, heavy, good for sticking things.",
+   "{b} soaks {a}. Mud.",
+   "splash"
+  ],
+  [
+   "earth",
+   "flame",
+   "rx_baked_clod",
+   "Baked Clod",
+   "Earth baked hard by fire.",
+   "{b} bakes {a}. It hardens.",
+   "smoke"
+  ],
+  [
+   "earth",
+   "living",
+   "rx_dung_cake",
+   "Dung Cake",
+   "Dried dung that burns slow.",
+   "{a} and {b} are pressed into a cake.",
+   "thud"
+  ],
+  [
+   "earth",
+   "tool",
+   "rx_spoil_heap",
+   "Spoil Heap",
+   "The earth turned out of a dig.",
+   "{b} turns {a} over. A heap forms.",
+   "thud"
+  ],
+  [
+   "earth",
+   "edge",
+   "rx_furrow",
+   "Furrow",
+   "A cut line in the soil.",
+   "{b} draws a line through {a}.",
+   "thud"
+  ],
+  [
+   "earth",
+   "place",
+   "rx_levelled_ground",
+   "Levelled Ground",
+   "Flat, cleared ground.",
+   "{a} is smoothed at {b}.",
+   "thud"
+  ],
+  [
+   "earth",
+   "idea",
+   "rx_clay_impression",
+   "Clay Impression",
+   "A shape pressed into soft earth.",
+   "{b} is pressed into {a}. The shape stays.",
+   "thud"
+  ],
+  [
+   "liquid",
+   "liquid",
+   "rx_pooled_water",
+   "Pooled Water",
+   "Water gathered in one place.",
+   "{a} and {b} run together.",
+   "splash"
+  ],
+  [
+   "liquid",
+   "flame",
+   "rx_steam_puff",
+   "Steam Puff",
+   "A hiss of steam.",
+   "{a} meets {b}. It hisses into steam.",
+   "steam"
+  ],
+  [
+   "liquid",
+   "living",
+   "rx_washed_pelt",
+   "Washed Pelt",
+   "A pelt rinsed clean.",
+   "{a} rinses {b} clean.",
+   "splash"
+  ],
+  [
+   "liquid",
+   "tool",
+   "rx_clean_tool",
+   "Rinsed Tool",
+   "A tool washed free of grime.",
+   "{a} rinses {b}.",
+   "splash"
+  ],
+  [
+   "liquid",
+   "edge",
+   "rx_honing_water",
+   "Honing Water",
+   "Water used to sharpen with.",
+   "{a} wets {b}.",
+   "splash"
+  ],
+  [
+   "liquid",
+   "place",
+   "rx_spring_seep",
+   "Spring Seep",
+   "A place where water seeps up.",
+   "{a} gathers at {b}.",
+   "splash"
+  ],
+  [
+   "liquid",
+   "idea",
+   "rx_ripple",
+   "Ripple Mark",
+   "A ripple that holds a thought.",
+   "{a} ripples. {b} floats up in it.",
+   "splash"
+  ],
+  [
+   "flame",
+   "flame",
+   "rx_blaze",
+   "Blaze",
+   "A bigger flame.",
+   "{a} and {b} join into a blaze.",
+   "smoke"
+  ],
+  [
+   "flame",
+   "living",
+   "rx_scorched_hide",
+   "Scorched Hide",
+   "A hide singed stiff.",
+   "{a} singes {b}.",
+   "smoke"
+  ],
+  [
+   "flame",
+   "tool",
+   "rx_hardened_point",
+   "Fire-Hardened Point",
+   "A tip hardened in the flame.",
+   "{a} hardens {b}'s tip.",
+   "smoke"
+  ],
+  [
+   "flame",
+   "edge",
+   "rx_dull_edge",
+   "Heat-Dulled Edge",
+   "An edge ruined by too much heat.",
+   "{a} dulls {b}.",
+   "smoke"
+  ],
+  [
+   "flame",
+   "place",
+   "rx_ash_circle",
+   "Ash Circle",
+   "A ring of ash where a fire was.",
+   "{a} burns at {b}. It leaves a ring of ash.",
+   "smoke"
+  ],
+  [
+   "flame",
+   "idea",
+   "rx_smoke_signal",
+   "Smoke Signal",
+   "A column of smoke that says something.",
+   "{a} sends up {b}.",
+   "smoke"
+  ],
+  [
+   "living",
+   "living",
+   "rx_pelt_bundle",
+   "Pelt Bundle",
+   "Skins bundled together.",
+   "{a} and {b} are bundled.",
+   "rustle"
+  ],
+  [
+   "living",
+   "tool",
+   "rx_raw_hide",
+   "Raw Hide",
+   "A hide, not yet worked.",
+   "{b} strips {a}. Raw hide.",
+   "snap"
+  ],
+  [
+   "living",
+   "edge",
+   "rx_meat_strips",
+   "Meat Strips",
+   "Thin strips, ready to dry or cook.",
+   "{b} cuts {a} into strips.",
+   "snap"
+  ],
+  [
+   "living",
+   "place",
+   "rx_game_trail",
+   "Game Trail",
+   "A trail worn by animals.",
+   "{a} passes {b}.",
+   "thud"
+  ],
+  [
+   "living",
+   "idea",
+   "rx_animal_totem",
+   "Animal Totem",
+   "A sign that stands for an animal.",
+   "{a} becomes {b}.",
+   "thud"
+  ],
+  [
+   "tool",
+   "tool",
+   "rx_tool_chips",
+   "Tool Chips",
+   "Chips knocked off when tools clash.",
+   "{a} clashes with {b}. Chips fly.",
+   "clink"
+  ],
+  [
+   "tool",
+   "edge",
+   "rx_honed_edge",
+   "Honed Edge",
+   "An edge sharpened on another tool.",
+   "{a} and {b} trade a few strokes.",
+   "spark"
+  ],
+  [
+   "tool",
+   "place",
+   "rx_work_spot",
+   "Marked Work Spot",
+   "A place worn smooth by work.",
+   "{a} is set down at {b}.",
+   "thud"
+  ],
+  [
+   "tool",
+   "idea",
+   "rx_rough_method",
+   "Rough Method",
+   "A way of doing it, not yet perfected.",
+   "{a} is tried with {b} in mind.",
+   "snap"
+  ],
+  [
+   "edge",
+   "edge",
+   "rx_chipped_edge",
+   "Chipped Edge",
+   "An edge nicked by another.",
+   "{a} clashes with {b}. Both are nicked.",
+   "clink"
+  ],
+  [
+   "edge",
+   "place",
+   "rx_blaze_mark",
+   "Blaze Mark",
+   "A cut on a tree that marks the way.",
+   "{a} marks {b}.",
+   "snap"
+  ],
+  [
+   "edge",
+   "idea",
+   "rx_scored_line",
+   "Scored Line",
+   "A line scored to guide a cut.",
+   "{a} scores {b}.",
+   "snap"
+  ],
+  [
+   "place",
+   "place",
+   "rx_worn_path",
+   "Worn Path",
+   "A path trodden between two places.",
+   "{a} and {b} are connected.",
+   "thud"
+  ],
+  [
+   "place",
+   "idea",
+   "rx_landmark",
+   "Landmark",
+   "A place that stands for an idea.",
+   "{b} settles on {a}.",
+   "thud"
+  ],
+  [
+   "idea",
+   "idea",
+   "rx_hunch",
+   "Hunch",
+   "Not an idea yet. A hunch.",
+   "{a} and {b} nearly click.",
+   "snap"
+  ]
+ ],
+ "generic": [
+  [
+   "metal",
+   "rx_metal_filings",
+   "Metal Filings",
+   "Bright filings rasped off metal.",
+   "{a} and {b} rasp. Filings fall.",
+   "spark"
+  ],
+  [
+   "glass",
+   "rx_glass_shards",
+   "Glass Shards",
+   "Sharp shards. Careful.",
+   "{a} and {b} clink. Shards fall.",
+   "clink"
+  ],
+  [
+   "machine",
+   "rx_worn_parts",
+   "Worn Parts",
+   "Bits worn off moving parts.",
+   "{a} and {b} grind. Worn parts drop out.",
+   "clink"
+  ],
+  [
+   "energy",
+   "rx_static_spark",
+   "Static Spark",
+   "A crackle with nowhere to go.",
+   "{a} and {b} crackle.",
+   "spark"
+  ],
+  [
+   "signal",
+   "rx_noise_burst",
+   "Noise Burst",
+   "A burst of noise on the line.",
+   "{a} and {b} cross. Noise.",
+   "spark"
+  ]
+ ],
+ "inert": {
+  "default": 25,
+  "idea|idea": 45,
+  "place|place": 40,
+  "place|idea": 35,
+  "tool|tool": 30,
+  "edge|edge": 30,
+  "tool|edge": 25
+ }
+}

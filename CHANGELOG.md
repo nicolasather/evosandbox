@@ -1,3 +1,10 @@
+## Crew plays with the screen; far fewer dead-end crafts (2026-12-07)
+- Craft: a pair with no recipe now reacts by what the two pieces are made of (stone + wood gives Wood Shavings, fibre + fire gives Blaze…). The by-product is a held state, outside the archive and the counts, and feeds 2,344 new alternative routes (898 early-game merges, 1,446 from by-products). Recipes still win; depth and the 101-step path are unchanged; Civilization keeps the old behaviour (`reactions` engine option off). Measured on all 2,959 items: 54.8% of pairs now give something (was 5-10%); in the early game (tiers olduvai + middle + primitives) 74-82%.
+- Crew: Kip, Vex and Orra wander up to bench pieces, marked buttons and hazards. 1,059 interactions (17 item classes, 8 hazards, 2 button kinds x 3 characters, 115 clip sequences): soft things get knocked or tossed, hard things patted or measured, hot things burn, wet things splash; a creature that touches fire runs off alight. Annoying moves may end in an apology line.
+- Pieces are shoved with the Workbench's own physics (`BenchHandle.nudge`). Buttons are pressed only if marked `data-crew-press` (QuestionCard answers, the technique rail toggle), re-checked at press time, never reset/delete/buy (`ui.pressSafeButton` on the allowlist).
+- Settings: "Play with the screen" and "Press harmless buttons". Off in Civilization (its tab, the legacy variant and `data-crew-skip`), off with reduced motion.
+- Not done yet: new discovery nodes (overlay) beyond the routes above; button marking for the other modes' answer buttons; spawned hazard props and background-scene hazards (the SVG scenes have no fire).
+
 ## Merchant, lantern posts, deer on the move, perched birds, hunter and smith (2026-12-07)
 - Gemini green-screen sheets (merchant + donkey, lantern post, deer, bird on a twig) cut by `tools/civ-frames/build_gemini.py`. The old slice script used the wrong grids: the real ones are 6x6 (merchant), 4x4 (lantern), 8x8 (deer/bird). Sheet corners carry a Gemini watermark, so those frames are left out.
 - Visiting trader now talks and offers wares beside his donkey (6-frame strip, all three views).

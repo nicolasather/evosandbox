@@ -28,6 +28,8 @@ export interface BenchHandle {
   returnHome?(): string | null;
   /** Send these items back home (used to put a failed autonomous attempt right). */
   returnItems?(ids: string[]): number;
+  /** A creature's bump: give ONE loose, unheld piece of this item a shove (viewport px/s) and a spin. Nothing else moves. */
+  nudge?(itemId: string, vx: number, vy: number, spin: number): boolean;
 }
 
 let handle: BenchHandle | null = null;
@@ -44,4 +46,5 @@ export const benchElement = (): HTMLElement | null => handle?.element() ?? null;
 export const benchCanAct = (): boolean => handle?.canAct?.() ?? false;
 export const benchMergePair = (a: string, b: string): boolean => handle?.mergePair?.(a, b) ?? false;
 export const benchReturnHome = (): string | null => handle?.returnHome?.() ?? null;
+export const benchNudge = (id: string, vx: number, vy: number, spin = 0): boolean => handle?.nudge?.(id, vx, vy, spin) ?? false;
 export const benchReturnItems = (ids: string[]): number => handle?.returnItems?.(ids) ?? 0;

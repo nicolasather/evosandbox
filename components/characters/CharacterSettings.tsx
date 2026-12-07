@@ -40,6 +40,8 @@ export function CharacterSettings({ save, onClose }: { save: CrewSave; onClose: 
       <h3>What they do</h3>
       <Toggle label="Autonomous bench turns" hint="Now and then a creature may try a real combination for you. It uses only items you own, follows the normal rules and puts failed pieces back." checked={s.autonomousTurns && save.disclosureSeen} disabled={off} onChange={v => crewStore.acceptDisclosure(v)} />
       <Toggle label="Object pranks" hint="Vex may send a loose bench piece home. You can pick it up again at once." checked={s.objectPranks} disabled={off} onChange={v => set({ objectPranks: v })} />
+      <Toggle label="Play with the screen" hint="They bump, pat and knock the pieces about, and sometimes wander into a hazard. Never in Civilization." checked={s.worldPlay} disabled={off} onChange={v => set({ worldPlay: v })} />
+      <Toggle label="Press harmless buttons" hint="They may tap answer buttons and panel toggles. Never reset, delete or buy anything." checked={s.pressButtons} disabled={off || !s.worldPlay} onChange={v => set({ pressButtons: v })} />
       <Toggle label="Wrong-answer pranks" hint="Vex may point at a clearly marked joke choice. It never selects or submits anything." checked={s.answerPranks} disabled={off} onChange={v => set({ answerPranks: v })} />
       <Toggle label="Play and skits" hint="They wander, joke around and put on little scenes between themselves." checked={s.ambientSkits} disabled={off} onChange={v => set({ ambientSkits: v })} />
       <Toggle label="Speech bubbles" hint="A few words, one at a time." checked={s.dialogue} disabled={off} onChange={v => set({ dialogue: v })} />
