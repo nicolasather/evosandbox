@@ -2,6 +2,7 @@
 - 3D view: ground, water, trees, bushes, rocks, buildings, storage piles, fire, pier, villagers, children and trader now use the v4 sprites as lit billboards (day/night tint, shadows, fog of war, picking and seasons kept). Classic view paints the same ground and sprites. Settings > "Painted art" turns it off (low-poly and old pixel art return); the 3D models remain the per-object fallback while sprites load.
 - Every adult villager now uses the painted character set (elder, hunter, toolmaker, Ivo), so no blocky voxel figures are mixed with painted ones in any view; work shows as bobbing.
 - Gloss: stronger sprite highlights and colour boost, sheen on the painted ground, glossier water and ground materials in 3D.
+- Contact shadows under villagers, children and the trader in 3D, so figures stand on the ground instead of floating.
 - No change to simulation or saves.
 
 ## Civilisation sprites v4 (2026-12-07)

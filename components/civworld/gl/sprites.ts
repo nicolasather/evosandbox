@@ -62,11 +62,25 @@ export class SpriteKit {
   dispose() { for (const p of this.all) { p.tex.dispose(); p.mat.dispose(); p.depth.dispose(); } for (const m of this.extra) { m.map?.dispose(); m.dispose(); } this.all = []; this.extra = []; this.packs = new WeakMap(); }
 }
 
+/** A soft round contact shadow under walking figures, so they stand on the ground instead of floating over it. */
+let blobMat: THREE.MeshBasicMaterial | null = null;
+function blobMaterial(): THREE.MeshBasicMaterial {
+  if (blobMat) return blobMat;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!;
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(27,42,11,0.62)'); g.addColorStop(0.55, 'rgba(27,42,11,0.34)'); g.addColorStop(1, 'rgba(27,42,11,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  blobMat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  return blobMat;
+}
+
 /** A single upright sprite. `set` swaps its image, size and facing; it keeps its mesh. */
 export class Billboard {
   readonly mesh: THREE.Mesh;
-  constructor(private kit: SpriteKit, readonly shadow = true) {
+  private blob: THREE.Mesh | null = null;
+  constructor(private kit: SpriteKit, readonly shadow = true, withBlob = false) {
     this.mesh = new THREE.Mesh(UNIT, undefined);
+    if (withBlob && typeof document !== 'undefined') { this.blob = new THREE.Mesh(FLAT, blobMaterial()); this.blob.renderOrder = -1; this.blob.frustumCulled = false; this.mesh.add(this.blob); }
     this.mesh.rotation.y = YAW; this.mesh.castShadow = shadow; this.mesh.frustumCulled = false; this.mesh.visible = false;
   }
   private img: Img | null = null;
@@ -75,6 +89,7 @@ export class Billboard {
     if (!img) { m.visible = false; return; }
     if (img !== this.img) { const p = this.kit.pack(img); m.material = p.mat; m.customDepthMaterial = p.depth; this.img = img; }
     m.scale.set(flip ? -w : w, h, 1); m.visible = true;
+    if (this.blob) { this.blob.position.set(0, 0.03 / h, 0); this.blob.scale.set(0.85, 1, Math.max(0.3, w * 0.55)); }
   }
 }
 

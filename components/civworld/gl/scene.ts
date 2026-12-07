@@ -532,7 +532,7 @@ export class Diorama3D {
     for (let i = 0; i < list.length; i++) {
       let k = this.kids[i];
       if (!k) {
-        if (A) { const bb = new Billboard(this.kit); this.world.add(bb.mesh); k = { p: null, bb, born: list[i] }; }
+        if (A) { const bb = new Billboard(this.kit, true, true); this.world.add(bb.mesh); k = { p: null, bb, born: list[i] }; }
         else { const p = makePerson('child' + i + ':' + list[i], false); p.body.scale.setScalar(1); this.world.add(p.group); k = { p, bb: null, born: list[i] }; }
         this.kids[i] = k;
       }
@@ -563,7 +563,7 @@ export class Diorama3D {
       let pe = this.people.get(c.id);
       if (!pe) {
         const phase = hash01(c.id.length, c.id.charCodeAt(c.id.length - 1)) * 6.28;
-        if (A) { const bb = new Billboard(this.kit); this.world.add(bb.mesh); pe = { p: null, bb, h: 1.6, yaw: 0, phase, lastNow: f.now }; }
+        if (A) { const bb = new Billboard(this.kit, true, true); this.world.add(bb.mesh); pe = { p: null, bb, h: 1.6, yaw: 0, phase, lastNow: f.now }; }
         else { const p = makePerson(c.id, c.age === 'elder'); this.world.add(p.group); pe = { p, bb: null, h: 1.2, yaw: 0, phase, lastNow: f.now }; }
         this.people.set(c.id, pe);
       }
@@ -593,7 +593,7 @@ export class Diorama3D {
     if (show && !this.trader) {
       const g = new THREE.Group();
       const ti = A?.get('npc_trader');
-      if (A && ti) { const u = unitsOf(ti, 76, true); const bb = new Billboard(this.kit); bb.set(ti, u.w, u.h); const sh = towardCamera(8) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh); this.traderArt = true; }
+      if (A && ti) { const u = unitsOf(ti, 76, true); const bb = new Billboard(this.kit, true, true); bb.set(ti, u.w, u.h); const sh = towardCamera(8) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh); this.traderArt = true; }
       else { const p = makePerson('trader', false); p.group.position.x = -0.5; p.tools.staff.visible = true; const mule = makeMule(); mule.position.x = 0.5; mule.rotation.y = -0.6; g.add(p.group, mule); this.traderArt = false; }
       this.world.add(g); this.trader = g;
     }
