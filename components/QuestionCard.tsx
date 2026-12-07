@@ -75,7 +75,7 @@ export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: En
         <ul className="qc-a">
           {shown.order.map(a => (
             <li key={a}>
-              <button type="button" className={shown.faded.includes(a) ? 'is-faded' : ''} disabled={phase === 'wrong'}
+              <button type="button" data-crew-press="answer" className={shown.faded.includes(a) ? 'is-faded' : ''} disabled={phase === 'wrong'}
                 onClick={() => { const r = tutor.answer(a, Date.now(), { knows: k => engine.knows(k), isPending: k => engine.isPending(k) }, k => engine.teach(k)); /* the real result of the tutor, never the button that was pressed */ if (r) emitHere('question-answer-correct-or-wrong', { correct: r === 'right' }); }}>
                 {a}
               </button>

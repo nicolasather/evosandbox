@@ -46,7 +46,7 @@ function RatioStation({ puzzle, solved, hint, onSubmit, onHint }: {
           </div>
           <div className="er-station-actions">
             <button className="chip" onClick={() => draft !== '' && onSubmit(Number(draft))} disabled={draft === ''}>Submit</button>
-            <button className="chip er-hint-btn" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
+            <button className="chip er-hint-btn" data-crew-press="ui" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
           </div>
           {hint && <p className="er-hint-text">{puzzle.hint}</p>}
         </div>
@@ -92,7 +92,7 @@ function SequenceStation({ puzzle, solved, hint, onSubmit, onHint }: {
           </ol>
           <div className="er-station-actions">
             <button className="chip" onClick={() => onSubmit(order)}>Submit order</button>
-            <button className="chip er-hint-btn" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
+            <button className="chip er-hint-btn" data-crew-press="ui" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
           </div>
           {hint && <p className="er-hint-text">{puzzle.hint}</p>}
         </div>
@@ -135,7 +135,7 @@ function MatchStation({ puzzle, solved, hint, onSubmit, onHint }: {
           </div>
           <div className="er-station-actions">
             <button className="chip" onClick={() => onSubmit(matches)} disabled={!allChosen}>Submit matches</button>
-            <button className="chip er-hint-btn" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
+            <button className="chip er-hint-btn" data-crew-press="ui" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
           </div>
           {hint && <p className="er-hint-text">{puzzle.hint}</p>}
         </div>
@@ -165,7 +165,7 @@ function CodeStation({ puzzle, solved, hint, unlocked, onSubmit, onHint }: {
           </div>
           <div className="er-station-actions">
             <button className="chip" onClick={() => draft && onSubmit(draft)} disabled={!unlocked || !draft}>Open the door</button>
-            <button className="chip er-hint-btn" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
+            <button className="chip er-hint-btn" data-crew-press="ui" onClick={onHint}>{hint ? 'Hint shown' : 'Show a hint'}</button>
           </div>
           {hint && <p className="er-hint-text">{puzzle.hint}</p>}
         </div>

@@ -67,7 +67,7 @@ export function ActionRail({ engine, mode, hintAction = null, working, onPick, o
 
   return (
     <nav className="wb-rail" data-wb-avoid="off" data-folded={folded ? 'true' : 'false'} aria-label="Techniques: choose how to work one thing, oldest to newest">
-      <button type="button" className="wb-rail-tab mono" onClick={toggle} aria-expanded={!folded}
+      <button type="button" data-crew-press="ui" className="wb-rail-tab mono" onClick={toggle} aria-expanded={!folded}
         title={folded ? 'Show the techniques' : 'Fold the techniques away'}>
         <span aria-hidden="true">{folded ? (mode ? ACTIONS[mode].label : 'Hands') : 'Hands'}</span>
         <i aria-hidden="true">{folded ? '‹' : '›'}</i>

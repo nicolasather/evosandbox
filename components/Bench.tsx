@@ -24,7 +24,17 @@ function OutcomeCard({
   if (result.status === 'error') return null;
   // The workbench answers a refusal where it happens (a quiet note by the things themselves);
   // only finds get a card. The old boxed cards stay below for callers without a workbench.
-  if (SPEAK_IN_PLACE && (result.status === 'fail' || result.status === 'tier_locked' || result.status === 'era_locked' || result.status === 'region_locked')) return null;
+  if (SPEAK_IN_PLACE && (result.status === 'fail' || result.status === 'react' || result.status === 'tier_locked' || result.status === 'era_locked' || result.status === 'region_locked')) return null;
+
+  if (result.status === 'react') {
+    return (
+      <motion.div key={result.key} className="oc oc-fail" role="status"
+        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+        <p className="oc-msg">{result.message}</p>
+        <p className="oc-nudge mono">{result.fresh ? `You now hold: ${result.product.n}.` : `${result.product.n} again.`}</p>
+      </motion.div>
+    );
+  }
 
   if (result.status === 'fail') {
     return (

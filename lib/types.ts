@@ -1,5 +1,6 @@
 /** Shapes of the discovery database. Mirrors data/sources.json + data/nodes/*.json. */
 import type { EraGate, GeoId } from './world/types';
+import type { ReactionFx } from './processing/reactions';
 
 export type EraId =
   | 'origins' | 'fire' | 'settlement' | 'agriculture' | 'civilization' | 'trade'
@@ -260,6 +261,8 @@ export type CombineResult =
    *  appeared — only ever produced when a regionGate was passed to the Engine
    *  (lib/trade/, off by default). See RegionLockInfo. */
   | { status: 'region_locked'; message: string; a: Discovery; b: Discovery; items: Discovery[]; region: RegionLockInfo }
+  /** No recipe, but the pieces did something physical: a by-product (a worked state) came out. Never a discovery. */
+  | { status: 'react'; message: string; a: Discovery; b: Discovery; items: Discovery[]; product: Discovery; fresh: boolean; fx: ReactionFx; info: FailInfo; nudge: string | null }
   | { status: 'error' };
 
 /** The answer to working one resource with one action. */

@@ -19,6 +19,7 @@
 import { ACTIONS, capabilityNote, refusal } from './processing/actions';
 import { assess as assessSet, probe as probeSet, type AssessCtx, type Pull, type RecipeRow } from './processing/assess';
 import { multiKey } from './processing/overlay';
+import { makeReactor, type Reactor } from './processing/reactions';
 import { actionLine, behaviourLine, coachLine, level2Form, likeLine } from './processing/coach';
 import { insightFor } from './processing/insights';
 import { physicsOf } from './processing/physics';
@@ -209,12 +210,20 @@ export class Engine {
     this.listeners.forEach(fn => fn());
   }
 
-  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks }) {
+  /** Material reactions: a pair with no recipe may still give a by-product (see processing/reactions.ts). Civilization turns it off. */
+  private reactions = true;
+  private readonly reactor: Reactor;
+  setReactions(on: boolean) { this.reactions = on; }
+  reactionsEnabled(): boolean { return this.reactions; }
+
+  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean }) {
+    this.reactions = opts?.reactions ?? true;
     this.db = db;
     this.regionGate = opts?.regionGate ?? (() => null);
     this.dev = opts?.dev;
     this.allErasOpen = db.eras.map(() => true);
     this.proc = db.proc;
+    this.reactor = makeReactor({ get: id => this.byId[id], eraIndex: e => this.eraIndex[e] ?? 0, proc: db.proc });
     this.primitives = new Set(db.primitives);
     db.nodes.forEach(n => { this.byId[n.id] = n; });
     db.states?.forEach(n => { this.byId[n.id] = n; });
@@ -697,6 +706,22 @@ export class Engine {
     if (!this.coached) this.coached = 1;
 
     const rid = this.pairIndex.get(pk);
+    if (!rid && this.reactions && ids.length === 2) {
+      const rx = this.reactor.find(ids[0], ids[1]);
+      const product = rx ? this.byId[rx.product] : undefined;
+      if (rx && product) {
+        const fresh = this.addState(product.id);
+        if (fresh) this.steps.push({ a: ids[0], b: ids[1], r: product.id });
+        this.streak++;      // a by-product is not progress: hints still count it as being stuck
+        this.hintTry();
+        const info = this.assess(ids);
+        this.save(); this.emit();
+        return {
+          status: 'react', message: rx.message, a: A, b: B, items, product, fresh, fx: rx.fx, info,
+          nudge: this.nudge(A, B),
+        };
+      }
+    }
     if (!rid) {
       const repeat = this.failedPairs.has(pk);
       if (!repeat) { this.failedPairs.add(pk); this.failed++; }

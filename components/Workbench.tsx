@@ -599,6 +599,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       const res = latest.current.onCombine(c.map(b => b.itemId));
       if (res.status === 'error') { for (const b of c) world.remove(b, true); return; }
       if (res.status === 'new' || res.status === 'known') { finishWith(c, res); return; }
+      if (res.status === 'react') { reactWith(c, res); return; }
       // a refusal: they shove apart, dull and short
       const mx = c.reduce((s, b) => s + b.x, 0) / c.length, my = c.reduce((s, b) => s + b.y, 0) / c.length;
       if (c.length === 2) world.repel(c[0], c[1], 320);
@@ -682,6 +683,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         const res = latest.current.onCombine(r.ids);
         if (res.status === 'error') { for (const b of bs) world.remove(b, true); return; }
         if (res.status === 'new' || res.status === 'known') { finishWith(bs, res, r.tier); return; }
+        if (res.status === 'react') { reactWith(bs, res); return; }
         // the answer changed under us: put them down and let them part
         for (const b of bs) { b.locked = false; b.grabbable = true; }
         if (bs.length === 2) world.repel(bs[0], bs[1], 300);
@@ -692,6 +694,30 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     function clearResolveMark(bs: Body[]) {
       delete host.dataset.resolve;
       for (const b of bs) b.el.removeAttribute('data-res');
+    }
+
+    /** No recipe, but the pieces did something physical: they are used up, a by-product stays on the ground. Never a discovery. */
+    function reactWith(bs: Body[], res: Extract<CombineResult, { status: 'react' }>) {
+      const mx = bs.reduce((s, b) => s + b.x, 0) / bs.length, my = bs.reduce((s, b) => s + b.y, 0) / bs.length;
+      for (const b of bs) { b.el.removeAttribute('data-unstable'); b.el.removeAttribute('data-hold'); b.locked = false; world.remove(b, true); }
+      const nb = world.spawn(res.product.id, mx, my, { pop: true, angle: 0 });
+      if (nb) { nb.q = 0.2; nb.angle = 0; nb.targetAngle = 0; }
+      const FX: Record<typeof res.fx, { sound: 'clack' | 'knock' | 'click' | 'rustle' | 'ring' | 'splash' | 'hiss' | 'thud'; color: 'ochre' | 'bone3' | 'water' }> = {
+        dust: { sound: 'thud', color: 'bone3' }, spark: { sound: 'clack', color: 'ochre' }, splash: { sound: 'splash', color: 'water' },
+        smoke: { sound: 'hiss', color: 'bone3' }, snap: { sound: 'knock', color: 'ochre' }, rustle: { sound: 'rustle', color: 'ochre' },
+        thud: { sound: 'thud', color: 'bone3' }, clink: { sound: 'ring', color: 'bone3' }, steam: { sound: 'hiss', color: 'water' },
+      };
+      const f = FX[res.fx];
+      fx.sound(f.sound, { vol: 0.55 });
+      fx.burst(mx, my, { n: 9, color: f.color, speed: 70, life: 0.45, size: 2 });
+      fx.shake(0.8);
+      say_(res.message, 'info', res.fresh ? `You now hold ${res.product.n}.` : res.nudge ?? undefined);
+      if (res.fresh) emitHere('technique-produced', { product: res.product.id });
+      lastTap = null;
+      sel = null;
+      cool = 0.3;
+      dirty = true;
+      wake();
     }
 
     /** The engine said yes: the pieces become one, and the result stays on the ground. */
@@ -1575,6 +1601,14 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         const id = b.itemId;
         sendHome(b, 'quick');
         return id;
+      },
+      nudge: (itemId, vx, vy, spin) => {
+        const b = world.bodies.find(x => x.itemId === itemId && !x.temp && !x.held && !x.locked && drag?.body !== x && sel !== x && act?.b !== x && trial?.body !== x && !(session && (session.a === x || session.b === x)));
+        if (!b || session || resolving || mode) return false;
+        const k = 1 / Math.max(0.6, b.mass);
+        b.vx += (vx / zoom) * k; b.vy += (vy / zoom) * k; b.av += spin * k;
+        dirty = true; wake();
+        return true;
       },
       returnItems: ids => {
         let n = 0;

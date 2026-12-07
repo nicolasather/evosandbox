@@ -29,11 +29,11 @@ export const PRIORITY_RANK: Record<Priority, number> = { critical: 3, major: 2, 
 
 export type CharacterActionId =
   | 'bench.tryRandomMerge' | 'bench.returnItemHome' | 'bench.requestHint'
-  | 'mode.requestHint' | 'mode.showGuideTarget' | 'visual.returnOwnedItemProxy';
+  | 'mode.requestHint' | 'mode.showGuideTarget' | 'visual.returnOwnedItemProxy' | 'ui.pressSafeButton';
 
 export const ACTION_ALLOWLIST: readonly CharacterActionId[] = [
   'bench.tryRandomMerge', 'bench.returnItemHome', 'bench.requestHint',
-  'mode.requestHint', 'mode.showGuideTarget', 'visual.returnOwnedItemProxy',
+  'mode.requestHint', 'mode.showGuideTarget', 'visual.returnOwnedItemProxy', 'ui.pressSafeButton',
 ] as const;
 
 export interface CharacterResponse {
@@ -115,6 +115,10 @@ export interface CrewSettings {
   autonomousTurns: boolean;
   objectPranks: boolean;
   answerPranks: boolean;
+  /** They bump, pat and knock the pieces on screen, and wander into hazards. Never in Civilization. */
+  worldPlay: boolean;
+  /** They may press the marked, harmless buttons (answers and panel toggles; never reset/delete). */
+  pressButtons: boolean;
   ambientSkits: boolean;
   dialogue: boolean;
   /** Never forces motion on: only ever *reduces* it further than the OS preference. */

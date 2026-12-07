@@ -71,7 +71,8 @@ const VIEW_FEATURE: Partial<Record<ViewId, FeatureId>> = {
 
 export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onDiscoveries, inputActive = true }: { onLaunchMode?: (mode: ModeId) => void; variant?: GuideVariant; openHubSignal?: number; onDiscoveries?: (found: ReadonlySet<string>) => void; inputActive?: boolean } = {}) {
   const [panelOpen, setPanelOpen] = useState(false);
-  const s = useSandbox();
+  /* Material reactions (by-products for pairs with no recipe) are for the main bench; Civilization keeps its bench exactly as it was. */
+  const s = useSandbox({ reactions: variant !== 'civilization' });
   const { engine, version, view, setView, open, clearSlots, setEnding, reset } = s;
   // the Humanity Museum follows the canonical timeline even while the player is elsewhere
   useMuseumSync(engine, version, s.entered);

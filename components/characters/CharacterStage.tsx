@@ -18,6 +18,10 @@ import type { ShownLine } from '@/lib/characters/speech';
 import { crewStore } from '@/lib/characters/store';
 import { CHARACTER_IDS, PRIORITY_RANK, type CharacterId, type CharacterMode, type Priority } from '@/lib/characters/types';
 import { benchElement } from '@/lib/craft/bus';
+import { forTarget, hazardStatus, pick, STATUS_FX } from '@/lib/characters/world/catalogue';
+import { applyEffect, pressSafe } from '@/lib/characters/world/effects';
+import { scanTargets, type Target } from '@/lib/characters/world/scan';
+import { clearHazardProps, spawnHazardProp } from '@/lib/characters/world/props';
 
 /* ============================================================================
    THE CREW STAGE — mounted ONCE, from AppRoot, so it survives every mode swap.
@@ -147,6 +151,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const dragItem = useRef(0);
   const lastCraft = useRef(0);
   const restAt = useRef<Partial<Record<CharacterId, { s: number; t: number }>>>({});
+  const recentWorld = useRef(new Set<string>());
+  const laneRef = useRef<HTMLDivElement>(null);
 
   const reduced = osReduced || save.settings.reducedMotion;
   const size = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 64 : 84);
@@ -406,6 +412,80 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return returnToLoop(c);
   }, [getGeo, pickRoomSpot, play, returnToLoop, runKeys, stopGlide]);
 
+  /** A visit to something on the screen: walk up to a piece, a button or a hazard, play one of the catalogue's interactions on
+   *  it (a pat, a shove, a press, a scorched tail), maybe say sorry, then go back to the border. Never in Civilization. */
+  const worldVisit = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled' | 'skipped'> => {
+    const st = crewStore.get().settings;
+    // Civilization is left alone: its own mode, its workspace tab, and the legacy merge-style variant
+    if (!st.worldPlay || modeRef.current === 'civilization' || reducedRef.current || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
+    const d = dir();
+    if (!d.safe()) return 'skipped';
+    const all = scanTargets().filter(t => st.pressButtons || !t.kind.startsWith('button:'));
+    if (!all.length) return 'skipped';
+    const weight = (t: Target) => (t.kind.startsWith('item:') ? 1 : t.kind.startsWith('hazard:') ? 0.7 : 0.35);
+    let r = Math.random() * all.reduce((a, t) => a + weight(t), 0);
+    let t = all[all.length - 1];
+    for (const x of all) { r -= weight(x); if (r <= 0) { t = x; break; } }
+    const it = pick(forTarget(t.kind, c), recentWorld.current);
+    if (!it) return 'skipped';
+    recentWorld.current.add(it.verb + '|' + it.clips.join('>'));
+    if (recentWorld.current.size > 40) recentWorld.current.delete(recentWorld.current.values().next().value as string);
+    stopGlide(c);
+    const my = epoch.current;
+    const g = getGeo(); const cur = place.current[c];
+    const hz = t.kind.startsWith('hazard:');
+    const side: 1 | -1 = t.x < g.W / 2 ? 1 : -1;
+    const to = {
+      x: Math.min(g.W - g.h - 8, Math.max(g.h + 8, hz ? t.x : t.x - side * (t.rect.width / 2 + g.h * 0.9))),
+      y: Math.min(g.H - 8, Math.max(g.S + 8, t.rect.bottom + 4)),
+    };
+    const from = cur.free ?? pointAt(g, cur.s);
+    const rot0 = cur.free ? cur.rot : normalise(g, 0, rotAt(g, cur.s)).rot;
+    const sNear = cur.s;
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: rot0 }, { x: to.x, y: to.y, rot: 0 }), Math.max(900, (dist / 190) * 1000), k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
+    if (!m) return 'skipped';
+    if (await m.done !== 'done' || my !== epoch.current) return 'cancelled';
+    const facing: 1 | -1 = hz ? (Math.random() < 0.5 ? 1 : -1) : (side > 0 ? 1 : -1);
+    face(c, facing);
+    const el = actors.current[c];
+    if (el) { el.dataset.world = `${t.kind}/${it.verb}`; el.dataset.worldLast = el.dataset.world; } // a hook for tests and styling
+    const say = (text: string | undefined, prio: Priority = 'normal') => {
+      if (!text || !st.dialogue || Math.random() > 0.65) return;
+      d.speech.offer({ speakerId: c, lineId: `world.${it.verb}`, text, priority: prio, expiresAt: Date.now() + 2500, voiceCueId: `vc.${c}.world.${it.verb}` });
+    };
+    let applied = false;
+    for (let i = 0; i < it.clips.length; i++) {
+      if (my !== epoch.current || !place.current[c].free) return 'cancelled';
+      if (i === it.clips.length - 1) {
+        if (t.kind.startsWith('button:')) { const run = await actionRegistry.run(modeRef.current, 'ui.pressSafeButton', { key: t.key }); applied = run.ok; }
+        else if (!hz) applied = applyEffect(t, it.effect, facing).applied;
+        else applied = true;
+        say(it.say);
+      }
+      if (await play([c], it.clips[i], 'ambient', undefined, undefined, true, true) !== 'done') return 'cancelled';
+    }
+    if (hz) {
+      const { status, flee } = hazardStatus(t.hazard!, it.verb);
+      if (status && el) {
+        el.dataset.status = status;
+        later(() => { if (actors.current[c]?.dataset.status === status) delete actors.current[c]!.dataset.status; }, STATUS_FX[status].ms);
+      }
+      if (flee) {
+        const away = Math.min(g.W - g.h - 8, Math.max(g.h + 8, to.x + (to.x < g.W / 2 ? 1 : -1) * (g.W * 0.35)));
+        const run = runKeys(c, freePath({ x: to.x, y: to.y, rot: 0 }, { x: away, y: to.y, rot: 0 }), Math.max(500, (Math.abs(away - to.x) / 430) * 1000), k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
+        if (run && await run.done !== 'done') return 'cancelled';
+      }
+    }
+    if (it.mood === 'annoy' && (applied || hz) && it.sorry && Math.random() < 0.55) {
+      await play([c], 'emotion-apologetic', 'ambient', undefined, undefined, true, true);
+      say(it.sorry, 'major');
+    }
+    await new Promise<void>(res => window.setTimeout(res, 500));
+    if (el) delete el.dataset.world;
+    return place.current[c].free ? returnToLoop(c) : 'done';
+  }, [dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
+
   /** Go to s1 along the border in one continuous glide, running the given walk poses in place on top. */
   const travelTo = useCallback(async (c: CharacterId, s1: number, clips: string[], prio: Priority, quiet: boolean, speed: number): Promise<'done' | 'cancelled' | 'skipped'> => {
     const my = epoch.current;
@@ -446,7 +526,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       for (let trip = 0; trip < 60 && free(); trip++) {
         // out in the room (an interrupted visit) they come back first; now and then a visit starts
         if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return; }
-        else if (Math.random() < 0.3) { if (await excursion(c) !== 'done') return; continue; }
+        else if (Math.random() < 0.45) {
+          // with something on screen to play with, most visits go to it; otherwise the old visit to the quiet middle
+          const w = await worldVisit(c);
+          if (w === 'cancelled') return;
+          if (w === 'skipped' && Math.random() < 0.6 && await excursion(c) !== 'done') return;
+          continue;
+        }
         const g = getGeo(); const from = place.current[c].s;
         const resting = Math.random() < 0.6; // most trips end at the quiet spot; the rest patrol the border
         const r = Math.random();
@@ -470,7 +556,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         } else await new Promise<void>(res2 => window.setTimeout(res2, 250 + Math.random() * 700));
       }
     } finally { if (my === epoch.current) roaming.current[c] = false; }
-  }, [dir, excursion, getGeo, play, restSpot, returnToLoop, travelTo]);
+  }, [dir, excursion, getGeo, play, restSpot, returnToLoop, travelTo, worldVisit]);
 
   /** Someone gave one of them something (an inventory item or a bench piece dropped on them): they catch it, react, and the others come over. */
   const receive = useCallback((c: CharacterId) => {
@@ -552,6 +638,19 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     d.setRoster(CHARACTER_IDS.filter(c => save.unlocked[c] !== undefined && (appeared[c] || c === 'kip')));
     if (!save.settings.enabled) cancelAll();
   }, [save, appeared, dir, cancelAll]);
+
+  // the one button action: press a marked, harmless control. Re-scans and re-validates at press time; never in Civilization.
+  useEffect(() => {
+    if (mode === 'civilization') return;
+    return actionRegistry.registerMode(mode, {
+      'ui.pressSafeButton': arg => {
+        const st = crewStore.get().settings;
+        if (!st.worldPlay || !st.pressButtons || !dir().safe()) return { ok: false, reason: 'not-now' };
+        const t = scanTargets().find(x => x.key === arg?.key && x.kind.startsWith('button:'));
+        return t && pressSafe(t.el) ? { ok: true } : { ok: false, reason: 'gone' };
+      },
+    });
+  }, [mode, dir]);
 
   // mode change: cancel everything, tell the director, announce
   useEffect(() => {
@@ -676,6 +775,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const free = d.active().filter(c => actors.current[c] && !slots.current[c] && !held.current[c]);
         if (free.length) void play([free[Math.floor(Math.random() * free.length)]], CRAFT_HOPS[Math.floor(Math.random() * CRAFT_HOPS.length)], 'ambient', undefined, undefined, true, true);
       }
+      // now and then something hazardous is left lying about for them to find (never in Civilization, never with reduced motion)
+      const stw = crewStore.get().settings;
+      if (laneRef.current && stw.worldPlay && !reducedRef.current && modeRef.current !== 'civilization' && !document.querySelector('#ws-tab-civ[aria-selected="true"]') && d.safe() && d.active().length && Math.random() < 0.05) {
+        const gg = getGeo();
+        spawnHazardProp(laneRef.current, gg.W * (0.2 + Math.random() * 0.6), gg.H * (0.55 + Math.random() * 0.3));
+      } else if (laneRef.current && (!stw.worldPlay || modeRef.current === 'civilization')) clearHazardProps(laneRef.current);
       // keep each speech bubble on the screen side of its creature, whichever edge it is on
       const g = getGeo();
       for (const c of CHARACTER_IDS) {
@@ -749,7 +854,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   return (
     <>
-      <div className="crew-lane" data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
+      <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" ref={el => { actors.current[c.id] = el; }}>
             <div className="crew-rot">

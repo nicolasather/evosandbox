@@ -227,6 +227,7 @@ export function DecipherMode({ onExit }: { onExit: () => void }) {
                     {NOUN_CONCEPTS.map(c => (
                       <button
                         key={c}
+                        data-crew-press="answer"
                         className={'chip' + (current === c ? ' dph-chosen' : '') + (usedConcepts.has(c) && current !== c ? ' dph-used-elsewhere' : '')}
                         onClick={() => assign(g.id, current === c ? null : c)}
                       >{CONCEPT_GLOSS[c]}</button>

@@ -4,8 +4,8 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
 import { Engine } from '../../engine';
-import { playDb } from '../../processing';
-import { applyProcessing } from '../../processing/overlay';
+import { playDb, earlyRoutes, stateRoutes, eraRoutes } from '../../processing';
+import { applyProcessing, multiKey } from '../../processing/overlay';
 import type { ProcessingData } from '../../processing/types';
 import type { Db, Discovery } from '../../types';
 import { planFor, meshFor } from '../../visual3d/plan';
@@ -29,6 +29,9 @@ const REAL_FILES = ['data/db.json', 'data/processing.json', 'data/sources.json',
 const realHash = () => Object.fromEntries(REAL_FILES.map(f => [f, sha(path.join(ROOT, f))]));
 const run = (args: string[], env: Record<string, string> = {}) =>
   spawnSync(PY, ['tools/verified_content.py', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, ...env } });
+
+const later = new Set([...earlyRoutes, ...stateRoutes, ...eraRoutes].map(r => multiKey(r.ingredientIds)));
+const laterTarget = new Map([...earlyRoutes, ...stateRoutes, ...eraRoutes].map(r => [multiKey(r.ingredientIds), r.targetId] as const));
 
 describe('pilot fixture → sandbox → engine → 3D → motion → modes → rollback', () => {
   const before = realHash();
@@ -64,7 +67,9 @@ describe('pilot fixture → sandbox → engine → 3D → motion → modes → r
     expect(db.nodes.length).toBe(playDb.nodes.length + 5);
     for (const o of playDb.nodes) {
       const n = db.nodes.find(x => x.id === o.id)!;
-      expect(n).toBeDefined(); expect(n.no).toBe(o.no); expect(n.rec).toEqual(o.rec);
+      expect(n).toBeDefined(); expect(n.no).toBe(o.no);
+      // the fixture sandbox ships the base processing; the early/state routes added later are additive overlays on top of it
+      expect(n.rec).toEqual(o.rec.filter(r => !later.has(multiKey(r)) || o.id !== (laterTarget.get(multiKey(r)) ?? '')));
     }
     const next = Math.max(...playDb.nodes.map(o => o.no)) + 1;
     expect(db.nodes.filter(n => n.id.startsWith('fx_')).map(n => n.no).sort((a, b) => a - b)).toEqual([next, next + 1, next + 2, next + 3, next + 4]);

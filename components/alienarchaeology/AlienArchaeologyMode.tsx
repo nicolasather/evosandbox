@@ -176,6 +176,7 @@ export function AlienArchaeologyMode({ onExit }: { onExit: () => void }) {
                 {options.map((opt: AxisValue) => (
                   <button
                     key={opt}
+                    data-crew-press="answer"
                     className={'chip' + (current === opt ? ' xa-chosen' : '') + ' ' + g(XA_TARGET.reading(axis))}
                     onClick={() => run({ kind: 'setHypothesis', axis, value: opt })}
                   >{VALUE_LABEL[axis][opt as string]}</button>

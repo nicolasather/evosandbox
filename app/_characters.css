@@ -102,3 +102,33 @@
 
 @media (prefers-reduced-motion:reduce){.crew-actor,.crew-bubble,.crew-ceremony{transition:none;animation:none}}
 @media print{.crew-lane,.crew-chip,.crew-panel,.crew-ask{display:none}}
+
+/* ── status from the world: a creature that touched something hot, wet, cold, shocking… (opacity only) ── */
+.crew-actor[data-status]::after{content:"";position:absolute;inset:6% 12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--st,#ff8a3d) 0%,transparent 70%);opacity:.35;animation:crew-status .5s ease-in-out infinite alternate}
+.crew-actor[data-status="burning"]{--st:#ff7a1a}
+.crew-actor[data-status="wet"]{--st:#4ab4ff}
+.crew-actor[data-status="cold"]{--st:#9fe3ff}
+.crew-actor[data-status="shocked"]{--st:#ffe94a}
+.crew-actor[data-status="stuck"]{--st:#8a6a3d}
+.crew-actor[data-status="dizzy"]{--st:#c79bff}
+.crew-actor[data-status="dusty"]{--st:#b9a889}
+.crew-actor[data-status="sooty"]{--st:#3a3a3a}
+@keyframes crew-status{from{opacity:.18}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.crew-actor[data-status]::after{animation:none}}
+
+/* ── hazards the crew leaves about (decor only; never takes the pointer) ── */
+.crew-prop{position:absolute;left:0;top:0;width:48px;height:40px;pointer-events:none;transition:opacity .5s;animation:crew-prop-in .35s ease-out}
+.crew-prop-out{opacity:0}
+.crew-prop::before,.crew-prop::after{content:"";position:absolute;left:50%;bottom:0}
+.crew-prop[data-crew-hazard="fire"]::before{width:26px;height:34px;margin-left:-13px;background:radial-gradient(ellipse at 50% 80%,#ffd24a 0%,#ff7a1a 55%,transparent 72%);border-radius:50% 50% 45% 45%/70% 70% 30% 30%;animation:crew-flame .45s ease-in-out infinite alternate;transform-origin:50% 100%}
+.crew-prop[data-crew-hazard="fire"]::after{width:36px;height:8px;margin-left:-18px;background:#4a3a2a;border-radius:4px}
+.crew-prop[data-crew-hazard="water"]::before{width:46px;height:12px;margin-left:-23px;background:radial-gradient(ellipse,#8fd3ff,#3a8fd8);border-radius:50%;opacity:.8}
+.crew-prop[data-crew-hazard="ice"]::before{width:44px;height:12px;margin-left:-22px;background:linear-gradient(135deg,#e8fbff,#9fe3ff);border-radius:6px;transform:skewX(-20deg)}
+.crew-prop[data-crew-hazard="electric"]::before{width:20px;height:34px;margin-left:-10px;background:#ffe94a;clip-path:polygon(60% 0,15% 55%,48% 55%,30% 100%,90% 40%,55% 40%);animation:crew-flame .2s steps(2) infinite}
+.crew-prop[data-crew-hazard="spikes"]::before{width:40px;height:16px;margin-left:-20px;background:#9aa0a6;clip-path:polygon(0 100%,12% 0,25% 100%,37% 0,50% 100%,62% 0,75% 100%,87% 0,100% 100%)}
+.crew-prop[data-crew-hazard="mud"]::before{width:46px;height:12px;margin-left:-23px;background:radial-gradient(ellipse,#7a5a35,#4d3920);border-radius:50%}
+.crew-prop[data-crew-hazard="wind"]::before{width:40px;height:20px;margin-left:-20px;border-top:3px solid #cfe6f2;border-bottom:3px solid #cfe6f2;border-radius:50%;animation:crew-flame .6s ease-in-out infinite alternate}
+.crew-prop[data-crew-hazard="smoke"]::before{width:30px;height:30px;margin-left:-15px;background:radial-gradient(circle,#8a8a8a,transparent 70%);animation:crew-flame .8s ease-in-out infinite alternate}
+@keyframes crew-flame{from{transform:scale(.9)}to{transform:scale(1.1)}}
+@keyframes crew-prop-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.crew-prop,.crew-prop::before{animation:none}}
