@@ -3,6 +3,16 @@
    so a bad sprite never crashes the game. */
 
 export const ISO_BASE = '/assets/civ-iso';
+export const FRAMES_BASE = '/assets/civ-frames';
+
+/** Per-sheet layout and the content box of each cell (relative to the cell inset). */
+export interface SheetMeta { cols: number; rows: number; cw: number; ch: number; inset: number; boxes: ([number, number, number, number] | null)[]; ground?: number }
+/** Common ground line of a sheet: the median bottom of its content, so every frame keeps its feet at the same height. */
+function groundOf(m: SheetMeta): number {
+  if (m.ground) return m.ground;
+  const b = m.boxes.filter((q): q is [number, number, number, number] => !!q).map(q => q[3]).sort((a, c) => a - c);
+  m.ground = Math.min(m.ch, (b.length ? b[Math.floor(b.length / 2)] : m.ch) + m.inset + 1); return m.ground;
+}
 
 /** `ax`/`ay`: for ground tiles, the centre of the top diamond inside the sprite (px), so the tile can be pinned to a map cell. */
 export interface IsoSize { w: number; h: number; ax?: number; ay?: number }
@@ -43,6 +53,38 @@ export class IsoAssets {
   /** First loaded key of a preference list. */
   first(...keys: string[]): HTMLImageElement | null { for (const k of keys) { const i = this.pick(k); if (i) return i; } return null; }
   get loaded() { return this.images.size; }
+
+  /* ---- animation frame sheets (public/assets/civ-frames, cut by tools/civ-frames/clean_sheets.py) ---- */
+  private meta: Record<string, SheetMeta> | null = null;
+  private metaLoading = false;
+  private sheets = new Map<string, HTMLImageElement | 'loading'>();
+  private cuts = new Map<string, HTMLCanvasElement>();
+  /** Frame `idx` of sheet `sheet` (e.g. 'g01'), cropped to its cell down to the sheet's common ground line. Null until the sheet has loaded. */
+  frame(sheet: string, idx: number): HTMLCanvasElement | null {
+    const key = `${sheet}:${idx}`; const hit = this.cuts.get(key); if (hit) return hit;
+    if (typeof Image === 'undefined' || typeof document === 'undefined') return null;
+    if (!this.meta) {
+      if (!this.metaLoading && typeof fetch !== 'undefined') {
+        this.metaLoading = true;
+        fetch(`${FRAMES_BASE}/cells.json`).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+          .then((m: Record<string, SheetMeta>) => { this.meta = m; this.version++; }).catch(() => { this.meta = {}; });
+      }
+      return null;
+    }
+    const m = this.meta[sheet]; if (!m) return null;
+    const sh = this.sheets.get(sheet);
+    if (sh === undefined) {
+      this.sheets.set(sheet, 'loading');
+      const img = new Image(); img.onload = () => { this.sheets.set(sheet, img); this.version++; }; img.onerror = () => { /* stays absent */ };
+      img.src = `${FRAMES_BASE}/${sheet}.png`; return null;
+    }
+    if (sh === 'loading') return null;
+    const col = idx % m.cols; const row = Math.floor(idx / m.cols); if (row >= m.rows) return null;
+    const c = document.createElement('canvas'); c.width = m.cw; c.height = groundOf(m);
+    const x = c.getContext('2d'); if (!x) return null;
+    x.drawImage(sh, col * m.cw, row * m.ch, m.cw, c.height, 0, 0, m.cw, c.height);
+    this.cuts.set(key, c); return c;
+  }
   /** How many sprites the manifest lists (known once the manifest has arrived). */
   get total() { return Object.keys(this.sizes).length; }
 }

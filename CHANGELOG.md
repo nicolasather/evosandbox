@@ -1,3 +1,8 @@
+## Animated villagers from the new AI sheets (2026-12-07)
+- Villagers now play real frame animation from sheets g01-g03 (192 frames, `public/assets/civ-frames`, cut by `tools/civ-frames/clean_sheets.py`): idle, walk (driven by distance so feet do not slide), carry wood / stone / food, chop, mine, gather, sow, cook, build, eat, hungry, tired and sleep, with a front (se) and back (ne) view mirrored for the other sides. Works in 3D, diorama and classic; the painted v4 figures stay as a fallback while the sheets load.
+- The sheets are palette-reduced (372 KB). Elders and other roles use the same villager for now.
+- Not yet: tiles, trees, buildings and props from the other 37 sheets (the sheet numbers in the zip do not match its manifest, so each needs a visual mapping).
+
 ## Particles and wind in all three views (2026-12-07)
 - New shared particle layer (`components/civworld/fx.ts`): falling leaves in autumn, petals in spring, a few green leaves in summer, campfire embers, dust (snow in winter) behind walking villagers, wood and stone chips while chopping, mining and building, glints on the river and drifting pollen. Everything is a pure function of the clock (nothing saved), off with reduced motion and capped by the quality setting.
 - 3D view draws them as tumbling instanced quads (day-night tinted, additive embers and glints); diorama and classic draw the same particles on the canvas.

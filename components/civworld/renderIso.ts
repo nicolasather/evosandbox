@@ -431,14 +431,43 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
    is blocky while another is hand-painted. Work is shown by bobbing, not by swapping to another art style. */
 const PAINTED = ['npc_ivo', 'npc_hunter', 'npc_toolmaker'] as const;
 
-export function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | null; flip: boolean; h: number; bob: number } {
-  const kind = c.task.kind;
-  const side = c.facing === 'w' || c.facing === 'n';
-  const walkBob = kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0;
-  const workBob = animate && (kind === 'gather' || kind === 'build' || kind === 'craft') ? Math.abs(Math.sin(now / 150)) * 2.5 : 0;
-  const key = c.age === 'elder' ? 'npc_elder' : roleOf(c, s) === 'hunter' ? 'npc_hunter' : roleOf(c, s) === 'toolmaker' ? 'npc_toolmaker' : PAINTED[isoHash([...c.id].reduce((n, ch) => n + ch.charCodeAt(0), 0), 7, 3) % PAINTED.length];
-  const img = a.get(key) ?? a.get('npc_ivo');
-  return { img, flip: side, h: kind === 'rest' ? 56 : 70, bob: walkBob + workBob };
+/** Clip table of the villager sheets g01–g03 (192 frames): name_dir -> [first frame, count]. Generated from manifest_frames.csv. */
+const VIL: Record<string, [number, number]> = { idle_se: [0, 4], walk_se: [4, 8], carrywood_se: [12, 8], carrystone_se: [20, 8], carryfood_se: [28, 8], chop_se: [36, 6], mine_se: [42, 6], gather_se: [48, 6], sow_se: [54, 6], harvest_se: [60, 6], cook_se: [66, 6], build_se: [72, 6], eat_se: [78, 4], talk_se: [82, 4], hungry_se: [86, 4], tired_se: [90, 4], idle_ne: [94, 4], walk_ne: [98, 8], carrywood_ne: [106, 8], carrystone_ne: [114, 8], carryfood_ne: [122, 8], chop_ne: [130, 6], mine_ne: [136, 6], gather_ne: [142, 6], sow_ne: [148, 6], harvest_ne: [154, 6], cook_ne: [160, 6], build_ne: [166, 6], eat_ne: [172, 4], talk_ne: [176, 4], hungry_ne: [180, 4], tired_ne: [184, 4], sleep_se: [188, 4] };
+const FRAME_H = 80;
+
+/** The animation clip for what a citizen is doing right now. */
+function clipOf(c: Citizen, s: CivState): string {
+  const t = c.task;
+  const carry = c.carrying && c.carrying.n > 0 ? (c.carrying.res === 'wood' ? 'carrywood' : c.carrying.res === 'stone' ? 'carrystone' : c.carrying.res === 'tools' ? 'carrywood' : 'carryfood') : null;
+  switch (t.kind) {
+    case 'rest': return 'sleep';
+    case 'eat': return 'eat';
+    case 'build': return 'build';
+    case 'craft': return 'cook';
+    case 'gather': {
+      const n = s.nodes.find(q => q.id === t.targetId);
+      if (!n) return 'sow';
+      return n.kind === 'tree' ? 'chop' : n.kind === 'rock' ? 'mine' : 'gather';
+    }
+    case 'walk': case 'deposit': case 'away': return carry ?? 'walk';
+    default: return c.hunger >= 55 ? 'hungry' : c.energy <= 30 ? 'tired' : carry ? carry : 'idle';
+  }
+}
+
+export function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, animate: boolean): { img: HTMLImageElement | HTMLCanvasElement | null; flip: boolean; h: number; bob: number } {
+  const clip = clipOf(c, s);
+  const away = c.facing === 'n' || c.facing === 'w'; const flip = c.facing === 'w' || c.facing === 's';
+  const dir = away && clip !== 'sleep' ? 'ne' : 'se';
+  const [start, n] = VIL[`${clip}_${dir}`] ?? VIL.idle_se;
+  // walking is driven by distance so feet never slide; work and idle loops by the clock
+  const walking = clip === 'walk' || clip.startsWith('carry');
+  const t = c.task.kind === 'walk' || c.task.kind === 'deposit' || c.task.kind === 'away' ? c.dist * (n / 2) : now / (clip === 'sleep' ? 520 : walking ? 110 : 150);
+  const i = animate ? Math.floor(Math.abs(t)) % n : 0;
+  const frame = a.frame(`g0${1 + Math.floor((start + i) / 64)}`, (start + i) % 64);
+  if (frame) return { img: frame, flip, h: FRAME_H, bob: 0 };
+  // sheets still loading, or missing: the painted v4 figure
+  const key = c.age === 'elder' ? 'npc_elder' : roleOf(c, s) === 'hunter' ? 'npc_hunter' : roleOf(c, s) === 'toolmaker' ? 'npc_toolmaker' : PAINTED[isoHash([...c.id].reduce((q, ch) => q + ch.charCodeAt(0), 0), 7, 3) % PAINTED.length];
+  return { img: a.get(key) ?? a.get('npc_ivo'), flip: c.facing === 'w' || c.facing === 'n', h: c.task.kind === 'rest' ? 56 : 70, bob: 0 };
 }
 
 function drawCitizenIso(ctx: CanvasRenderingContext2D, a: IsoAssets, assets: AssetStore, c: Citizen, s: CivState, alpha: number, now: number, animate: boolean) {
