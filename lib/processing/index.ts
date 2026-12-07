@@ -4,6 +4,7 @@ import altRoutesJson from '@/data/verified/alt_routes.json';
 import earlyRoutesJson from '@/data/crew/routes.early.json';
 import stateRoutesJson from '@/data/crew/routes.state.json';
 import eraRoutesJson from '@/data/crew/routes.eras.json';
+import versatileRoutesJson from '@/data/crew/routes.versatile.json';
 import type { Db } from '../types';
 import { applyProcessing, multiKey } from './overlay';
 import type { ProcessingData } from './types';
@@ -63,8 +64,13 @@ export const eraRoutes = (eraRoutesJson as unknown as { routes?: ApprovedAltRout
 const takenWithState = new Set<string>([...takenWithEarly, ...stateRoutes.map(r => multiKey(r.ingredientIds))]);
 const withEras: ProcessingData = mergeAltRoutes(withRoutes, eraRoutes, known, takenWithState);
 
+/** Ways in through the versatile by-products (Binding Mix, Handle Stock, Fastener…), again in time order (tools/crew/gen-versatile-routes.ts). */
+export const versatileRoutes = (versatileRoutesJson as unknown as { routes?: ApprovedAltRoute[] }).routes ?? [];
+const takenWithEras = new Set<string>([...takenWithState, ...eraRoutes.map(r => multiKey(r.ingredientIds))]);
+const withVersatile: ProcessingData = mergeAltRoutes(withEras, versatileRoutes, known, takenWithEras);
+
 /** By-products of material reactions, held like any worked state (see ./reactions.ts). */
-export const processingData: ProcessingData = { ...withEras, states: [...withEras.states, ...REACTION_STATES] };
+export const processingData: ProcessingData = { ...withVersatile, states: [...withVersatile.states, ...REACTION_STATES] };
 
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
 export const playDb: Db = applyProcessing(rawDb as unknown as Db, processingData);

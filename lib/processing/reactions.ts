@@ -1,4 +1,5 @@
 import rawReactions from '@/data/crew/reactions.json';
+import rawVersatile from '@/data/crew/versatile.json';
 import { materialOf } from '../craft/materials';
 import type { Discovery } from '../types';
 import { physicsOf } from './physics';
@@ -40,6 +41,24 @@ const ORDER = new Map<RClass, number>(DATA.classes.map((c, i) => [c, i]));
 const ROWS = new Map<string, Row>(DATA.rows.map(r => [`${r[0]}|${r[1]}`, r]));
 const GENERIC = new Map<RClass, Generic>(DATA.generic.map(g => [g[0], g]));
 
+/** Versatile by-products: generic, reusable intermediates (Binding Mix, Handle Stock, Fastener…) that stand in for a whole
+ *  family of ingredients across many eras. A pair of classes with no hand-written reaction makes the one that fits it best. */
+export interface Versatile { id: string; n: string; l1: string; classes: RClass[]; minEra: string; maxEra: string; fx: ReactionFx; say: string }
+export const VERSATILE: Versatile[] = (rawVersatile as unknown as { states: Versatile[] }).states;
+{
+  const hashKey = (k: string) => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  for (let i = 0; i < DATA.classes.length; i++) for (let j = i; j < DATA.classes.length; j++) {
+    const a = DATA.classes[i], b = DATA.classes[j], key = `${a}|${b}`;
+    if (ROWS.has(key)) continue;
+    const score = (v: Versatile) => (v.classes.includes(a) ? 1 : 0) + (v.classes.includes(b) ? 1 : 0);
+    const best = Math.max(0, ...VERSATILE.map(score));
+    if (!best) continue;
+    const pool = VERSATILE.filter(v => score(v) === best);
+    const v = pool[hashKey(key) % pool.length];
+    ROWS.set(key, [a, b, v.id, v.n, v.l1, v.say, v.fx]);
+  }
+}
+
 /** Prefix of every by-product id: by-products never react again, or the bag would fill with them. */
 export const REACTION_PREFIX = 'rx_';
 
@@ -47,6 +66,7 @@ export const REACTION_PREFIX = 'rx_';
 export const REACTION_STATES: StateDef[] = [
   ...DATA.rows.map(r => ({ id: r[2], n: r[3], era: 'origins' as const, cat: 'material' as const, l1: r[4], tags: ['byproduct'] })),
   ...DATA.generic.map(g => ({ id: g[1], n: g[2], era: 'origins' as const, cat: 'material' as const, l1: g[3], tags: ['byproduct'] })),
+  ...VERSATILE.map(v => ({ id: v.id, n: v.n, era: 'origins' as const, cat: 'material' as const, l1: v.l1, tags: ['byproduct', 'versatile'] })),
 ];
 
 const PLACE_ID = /_(area|feature|context|layer)$/;

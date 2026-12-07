@@ -51,6 +51,6 @@ for (const n of base.nodes) {
 }
 console.log(`đường dùng sản phẩm phụ: ${out.length} cho ${new Set(out.map(o => o.targetId)).size} item đầu game`);
 if (process.argv.includes('--write')) {
-  writeFileSync(join(process.cwd(), 'data', 'crew', 'routes.state.json'), JSON.stringify({ schemaVersion: 1, note: 'Sinh bởi tools/crew/gen-state-routes.ts — không sửa tay', routes: out }, null, 1) + '\n');
+  writeFileSync(join(process.cwd(), 'data', 'crew', 'routes.state.json'), JSON.stringify({ schemaVersion: 1, note: 'Sinh bởi tools/crew/gen-state-routes.ts — không sửa tay', routes: out }) + '\n');
   console.log('đã ghi data/crew/routes.state.json');
 }

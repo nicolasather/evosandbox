@@ -1,0 +1,320 @@
+{
+ "batch": "early-stone-2026-12",
+ "era": "origins",
+ "fixture": false,
+ "schemaVersion": 3,
+ "seeds": [
+  {
+   "aliases": [],
+   "canonicalName": "Birch Bark Tar",
+   "category": "technology",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -200000,
+    "rangeEnd": -40000,
+    "anchorYear": null,
+    "display": "from about 200,000 years ago",
+    "uncertainty": "The page gives 200,000 years ago for the earliest Neanderthal production and no site for it."
+   },
+   "claims": [
+    {
+     "claimId": "birch_bark_tar_l1",
+     "layer": "l1",
+     "text": "A sticky tar made by dry distillation of birch bark, whose characteristic molecules are betulin and lupeol.",
+     "sourceIds": [
+      "wiki_birch_tar"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "birch_bark_tar_l2",
+     "layer": "l2",
+     "text": "Neanderthals used it as a backing to attach small stone tools; later people used it to haft axe blades and fasten arrow fletching.",
+     "sourceIds": [
+      "wiki_birch_tar"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "birch_bark_tar_l3",
+     "layer": "l3",
+     "text": "It can be made by burning birch bark under an overhanging stone surface in the open air (2019 study), or by a harder underground method as at Königsaue.",
+     "sourceIds": [
+      "wiki_birch_tar"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    }
+   ],
+   "itemId": "birch_bark_tar",
+   "materialProperties": {
+    "family": "organic",
+    "properties": [
+     "sticky",
+     "flammable"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "uncommon",
+   "schemaVersion": 3,
+   "tags": [
+    "material",
+    "adhesive",
+    "stone age"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "abstract_diagram",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+    "material": "organic",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  },
+  {
+   "aliases": [],
+   "canonicalName": "Levallois Core",
+   "category": "technique",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -400000,
+    "rangeEnd": -250000,
+    "anchorYear": null,
+    "display": "about 250,000 to 400,000 years ago",
+    "uncertainty": "The page says the technique is first found in the Lower Palaeolithic without a specific date."
+   },
+   "claims": [
+    {
+     "claimId": "levallois_core_l1",
+     "layer": "l1",
+     "text": "A stone core trimmed into a domed 'tortoise' shape so one blow detaches a flake of a planned shape.",
+     "sourceIds": [
+      "wiki_levallois"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "levallois_core_l2",
+     "layer": "l2",
+     "text": "The flake has a plano-convex profile and sharpened edges and was used as a scraper or knife; the method can also make Levallois points.",
+     "sourceIds": [
+      "wiki_levallois"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "levallois_core_l3",
+     "layer": "l3",
+     "text": "It was used by Neanderthals in Europe and by modern humans in the Levant and North Africa; examples are dated to about 400,000 years ago at Kapthurin and about 315,000 at Jebel Irhoud.",
+     "sourceIds": [
+      "wiki_levallois"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    }
+   ],
+   "itemId": "levallois_core",
+   "materialProperties": {
+    "family": "stone",
+    "properties": [
+     "hard",
+     "sharp"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "uncommon",
+   "schemaVersion": 3,
+   "tags": [
+    "tool",
+    "stone age",
+    "knapping"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "stone_fragment",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+    "material": "stone",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  },
+  {
+   "aliases": [],
+   "canonicalName": "Ochre and Gum Adhesive",
+   "category": "technology",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -71000,
+    "rangeEnd": -61000,
+    "anchorYear": null,
+    "display": "no later than 71,000 years ago",
+    "uncertainty": "The page gives 61,000 years ago for the earliest heat-treated compound gluing."
+   },
+   "claims": [
+    {
+     "claimId": "ochre_gum_adhesive_l1",
+     "layer": "l1",
+     "text": "A compound glue of plant gum and red ochre, used to haft stone points into wooden handles to make spears.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "ochre_gum_adhesive_l2",
+     "layer": "l2",
+     "text": "Making it needed correct proportions of the ingredients and controlled heating, which researchers took as evidence of complex cognition.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "ochre_gum_adhesive_l3",
+     "layer": "l3",
+     "text": "At Sibudu Cave, Still Bay points carry compound adhesive residue on their bases, and Howiesons Poort blades were fixed with ochre and plant adhesive.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    }
+   ],
+   "itemId": "ochre_gum_adhesive",
+   "materialProperties": {
+    "family": "organic",
+    "properties": [
+     "sticky"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "rare",
+   "schemaVersion": 3,
+   "tags": [
+    "material",
+    "adhesive",
+    "stone age"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "abstract_diagram",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+    "material": "organic",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  },
+  {
+   "aliases": [],
+   "canonicalName": "Bone Point",
+   "category": "technology",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -61000,
+    "rangeEnd": -61000,
+    "anchorYear": null,
+    "display": "about 61,000 years ago",
+    "uncertainty": "The page calls it a possible arrowhead, so its use is not certain."
+   },
+   "claims": [
+    {
+     "claimId": "bone_arrow_point_l1",
+     "layer": "l1",
+     "text": "A pointed piece of bone worked into a tip; at Sibudu one is dated to 61,000 years ago and may be an arrowhead.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "bone_arrow_point_l2",
+     "layer": "l2",
+     "text": "If it was an arrowhead it pushes back the origin of bow and bone arrow technology.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    },
+    {
+     "claimId": "bone_arrow_point_l3",
+     "layer": "l3",
+     "text": "The earliest known bone needle from the same cave is also dated to 61,000 years ago.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+    }
+   ],
+   "itemId": "bone_arrow_point",
+   "materialProperties": {
+    "family": "bone",
+    "properties": [
+     "hard",
+     "sharp"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "rare",
+   "schemaVersion": 3,
+   "tags": [
+    "tool",
+    "stone age",
+    "hunting"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "bone_tool",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+    "material": "bone",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  }
+ ],
+ "sources": {
+  "wiki_birch_tar": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark tar",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark_tar"
+  },
+  "wiki_levallois": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Levallois technique",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Levallois_technique"
+  },
+  "wiki_sibudu": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sibudu Cave",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sibudu_Cave"
+  }
+ }
+}

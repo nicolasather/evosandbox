@@ -1,0 +1,709 @@
+{
+ "note": "Versatile by-products: generic, reusable intermediates (held states, never counted). Hand-edited.",
+ "states": [
+  {
+   "id": "rx_binder",
+   "n": "Binding Mix",
+   "l1": "A sticky mix that holds loose things together.",
+   "classes": [
+    "fibre",
+    "earth",
+    "liquid",
+    "living"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Binding Mix is the result."
+  },
+  {
+   "id": "rx_handle",
+   "n": "Handle Stock",
+   "l1": "A shaped length that gives a tool something to hold.",
+   "classes": [
+    "wood",
+    "bone",
+    "tool",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Handle Stock is the result."
+  },
+  {
+   "id": "rx_keen_edge",
+   "n": "Keen Edge",
+   "l1": "A freshly sharpened edge, ready to be fitted.",
+   "classes": [
+    "edge",
+    "tool",
+    "mineral"
+   ],
+   "minEra": "origins",
+   "maxEra": "science",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Keen Edge is the result."
+  },
+  {
+   "id": "rx_hard_point",
+   "n": "Hard Point",
+   "l1": "A hardened tip that holds up when pushed.",
+   "classes": [
+    "bone",
+    "mineral",
+    "wood",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "metallurgy",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Hard Point is the result."
+  },
+  {
+   "id": "rx_fuel",
+   "n": "Fuel",
+   "l1": "Something that burns long and steady.",
+   "classes": [
+    "flame",
+    "wood",
+    "earth",
+    "energy"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Fuel is the result."
+  },
+  {
+   "id": "rx_frame",
+   "n": "Frame Piece",
+   "l1": "A rigid piece that other parts are fitted to.",
+   "classes": [
+    "wood",
+    "place",
+    "machine",
+    "metal"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Frame Piece is the result."
+  },
+  {
+   "id": "rx_flat_sheet",
+   "n": "Flat Sheet",
+   "l1": "A flattened sheet that can be cut, wrapped or laid.",
+   "classes": [
+    "fibre",
+    "glass",
+    "metal",
+    "earth"
+   ],
+   "minEra": "settlement",
+   "maxEra": "electric",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Flat Sheet is the result."
+  },
+  {
+   "id": "rx_fine_powder",
+   "n": "Fine Powder",
+   "l1": "A fine powder that mixes into almost anything.",
+   "classes": [
+    "mineral",
+    "earth",
+    "bone",
+    "glass",
+    "metal"
+   ],
+   "minEra": "origins",
+   "maxEra": "computing",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Fine Powder is the result."
+  },
+  {
+   "id": "rx_drawn_wire",
+   "n": "Drawn Wire",
+   "l1": "A long thin strand that bends and carries.",
+   "classes": [
+    "metal",
+    "fibre",
+    "signal"
+   ],
+   "minEra": "metallurgy",
+   "maxEra": "computing",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Drawn Wire is the result."
+  },
+  {
+   "id": "rx_clear_lens",
+   "n": "Clear Lens",
+   "l1": "A clear piece that bends light.",
+   "classes": [
+    "glass",
+    "liquid"
+   ],
+   "minEra": "civilization",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Clear Lens is the result."
+  },
+  {
+   "id": "rx_fastener",
+   "n": "Fastener",
+   "l1": "A small piece that holds two others together.",
+   "classes": [
+    "metal",
+    "bone",
+    "wood",
+    "fibre"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Fastener is the result."
+  },
+  {
+   "id": "rx_gear_part",
+   "n": "Gear Part",
+   "l1": "A toothed part that passes motion on.",
+   "classes": [
+    "machine",
+    "metal",
+    "tool"
+   ],
+   "minEra": "civilization",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Gear Part is the result."
+  },
+  {
+   "id": "rx_pulse",
+   "n": "Pulse",
+   "l1": "A short burst that carries a message or a charge.",
+   "classes": [
+    "signal",
+    "energy",
+    "idea"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Pulse is the result."
+  },
+  {
+   "id": "rx_charge",
+   "n": "Stored Charge",
+   "l1": "Energy held back until it is needed.",
+   "classes": [
+    "energy",
+    "machine",
+    "flame"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Stored Charge is the result."
+  },
+  {
+   "id": "rx_marking",
+   "n": "Marking",
+   "l1": "A mark or pattern that carries meaning.",
+   "classes": [
+    "idea",
+    "signal",
+    "place"
+   ],
+   "minEra": "origins",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Marking is the result."
+  },
+  {
+   "id": "rx_cover",
+   "n": "Cover Layer",
+   "l1": "A layer that covers, wraps or keeps weather out.",
+   "classes": [
+    "fibre",
+    "living",
+    "earth"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Cover Layer is the result."
+  },
+  {
+   "id": "rx_small_vessel",
+   "n": "Small Vessel",
+   "l1": "A little holder for liquids and loose things.",
+   "classes": [
+    "liquid",
+    "earth",
+    "glass",
+    "mineral"
+   ],
+   "minEra": "settlement",
+   "maxEra": "electric",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Small Vessel is the result."
+  },
+  {
+   "id": "rx_spring_piece",
+   "n": "Spring Piece",
+   "l1": "A springy piece that gives and returns.",
+   "classes": [
+    "wood",
+    "metal",
+    "fibre",
+    "bone"
+   ],
+   "minEra": "origins",
+   "maxEra": "computing",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Spring Piece is the result."
+  },
+  {
+   "id": "rx_weight",
+   "n": "Weight",
+   "l1": "A dense lump used to hold, press or balance.",
+   "classes": [
+    "mineral",
+    "metal",
+    "earth"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Weight is the result."
+  },
+  {
+   "id": "rx_abrasive",
+   "n": "Abrasive Grit",
+   "l1": "Gritty stuff that wears things smooth.",
+   "classes": [
+    "mineral",
+    "glass",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Abrasive Grit is the result."
+  },
+  {
+   "id": "rx_sealant",
+   "n": "Sealant",
+   "l1": "A paste that closes gaps and keeps water out.",
+   "classes": [
+    "liquid",
+    "earth",
+    "fibre"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "splash",
+   "say": "{a} and {b} work together. Sealant is the result."
+  },
+  {
+   "id": "rx_mould",
+   "n": "Mould",
+   "l1": "A hollow form that gives soft things a shape.",
+   "classes": [
+    "earth",
+    "mineral",
+    "place"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Mould is the result."
+  },
+  {
+   "id": "rx_lever_bar",
+   "n": "Lever Bar",
+   "l1": "A stiff bar that turns a small push into a big one.",
+   "classes": [
+    "wood",
+    "metal",
+    "bone",
+    "tool"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Lever Bar is the result."
+  },
+  {
+   "id": "rx_insulator",
+   "n": "Insulator",
+   "l1": "A layer that stops heat or current getting through.",
+   "classes": [
+    "fibre",
+    "glass",
+    "earth"
+   ],
+   "minEra": "science",
+   "maxEra": "computing",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Insulator is the result."
+  },
+  {
+   "id": "rx_kindle_bundle",
+   "n": "Kindling Bundle",
+   "l1": "Dry bits gathered to catch a spark.",
+   "classes": [
+    "wood",
+    "fibre",
+    "living",
+    "flame"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Kindling Bundle is the result."
+  },
+  {
+   "id": "rx_cord",
+   "n": "Twisted Cord",
+   "l1": "Fibres twisted into a strong line.",
+   "classes": [
+    "fibre",
+    "living",
+    "bone"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Twisted Cord is the result."
+  },
+  {
+   "id": "rx_paste",
+   "n": "Smooth Paste",
+   "l1": "A thick paste that spreads and sets.",
+   "classes": [
+    "earth",
+    "liquid",
+    "mineral",
+    "living"
+   ],
+   "minEra": "origins",
+   "maxEra": "science",
+   "fx": "splash",
+   "say": "{a} and {b} work together. Smooth Paste is the result."
+  },
+  {
+   "id": "rx_chip",
+   "n": "Chipped Piece",
+   "l1": "A broken piece with useful edges.",
+   "classes": [
+    "mineral",
+    "bone",
+    "glass",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Chipped Piece is the result."
+  },
+  {
+   "id": "rx_shaft",
+   "n": "Straight Shaft",
+   "l1": "A straight rod, long and even.",
+   "classes": [
+    "wood",
+    "bone",
+    "metal",
+    "tool"
+   ],
+   "minEra": "origins",
+   "maxEra": "computing",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Straight Shaft is the result."
+  },
+  {
+   "id": "rx_bowl",
+   "n": "Shallow Bowl",
+   "l1": "A hollow that holds water or grain.",
+   "classes": [
+    "earth",
+    "wood",
+    "mineral",
+    "bone"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Shallow Bowl is the result."
+  },
+  {
+   "id": "rx_alloy_bit",
+   "n": "Alloy Scrap",
+   "l1": "A mixed bit of metal for remelting.",
+   "classes": [
+    "metal",
+    "mineral",
+    "flame"
+   ],
+   "minEra": "metallurgy",
+   "maxEra": "computing",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Alloy Scrap is the result."
+  },
+  {
+   "id": "rx_steam_jet",
+   "n": "Steam Burst",
+   "l1": "Hot vapour with push behind it.",
+   "classes": [
+    "liquid",
+    "flame",
+    "energy",
+    "machine"
+   ],
+   "minEra": "civilization",
+   "maxEra": "electric",
+   "fx": "steam",
+   "say": "{a} and {b} work together. Steam Burst is the result."
+  },
+  {
+   "id": "rx_circuit_bit",
+   "n": "Circuit Piece",
+   "l1": "A small working part of a circuit.",
+   "classes": [
+    "signal",
+    "metal",
+    "glass",
+    "machine"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Circuit Piece is the result."
+  },
+  {
+   "id": "rx_lab_sample",
+   "n": "Lab Sample",
+   "l1": "A labelled sample ready to study.",
+   "classes": [
+    "living",
+    "liquid",
+    "mineral",
+    "earth"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Lab Sample is the result."
+  },
+  {
+   "id": "rx_diagram",
+   "n": "Rough Diagram",
+   "l1": "A quick sketch that explains a link.",
+   "classes": [
+    "idea",
+    "place",
+    "signal",
+    "tool"
+   ],
+   "minEra": "civilization",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Rough Diagram is the result."
+  },
+  {
+   "id": "rx_note",
+   "n": "Working Note",
+   "l1": "A written clue to follow up.",
+   "classes": [
+    "idea",
+    "fibre",
+    "signal"
+   ],
+   "minEra": "settlement",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Working Note is the result."
+  },
+  {
+   "id": "rx_prototype",
+   "n": "Rough Prototype",
+   "l1": "A first try that mostly works.",
+   "classes": [
+    "machine",
+    "tool",
+    "idea",
+    "metal"
+   ],
+   "minEra": "industry",
+   "maxEra": "simulation",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Rough Prototype is the result."
+  },
+  {
+   "id": "rx_data_blob",
+   "n": "Data Bundle",
+   "l1": "Readings gathered into one set.",
+   "classes": [
+    "signal",
+    "idea",
+    "energy"
+   ],
+   "minEra": "computing",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Data Bundle is the result."
+  },
+  {
+   "id": "rx_coating",
+   "n": "Protective Coating",
+   "l1": "A thin layer that guards the surface.",
+   "classes": [
+    "liquid",
+    "earth",
+    "glass",
+    "metal"
+   ],
+   "minEra": "settlement",
+   "maxEra": "computing",
+   "fx": "splash",
+   "say": "{a} and {b} work together. Protective Coating is the result."
+  },
+  {
+   "id": "rx_filter",
+   "n": "Simple Filter",
+   "l1": "Separates the fine from the coarse.",
+   "classes": [
+    "fibre",
+    "glass",
+    "earth",
+    "liquid"
+   ],
+   "minEra": "settlement",
+   "maxEra": "simulation",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Simple Filter is the result."
+  },
+  {
+   "id": "rx_catalyst",
+   "n": "Catalyst Dose",
+   "l1": "A pinch that speeds up a change.",
+   "classes": [
+    "mineral",
+    "liquid",
+    "energy",
+    "metal"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Catalyst Dose is the result."
+  },
+  {
+   "id": "rx_trail",
+   "n": "Marked Trail",
+   "l1": "A route others can follow.",
+   "classes": [
+    "place",
+    "idea",
+    "living",
+    "tool"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Marked Trail is the result."
+  },
+  {
+   "id": "rx_shelter_part",
+   "n": "Shelter Panel",
+   "l1": "A section for walls or roofs.",
+   "classes": [
+    "wood",
+    "fibre",
+    "earth",
+    "place"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Shelter Panel is the result."
+  },
+  {
+   "id": "rx_bait",
+   "n": "Lure",
+   "l1": "Something that draws living things in.",
+   "classes": [
+    "living",
+    "bone",
+    "fibre",
+    "liquid"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Lure is the result."
+  },
+  {
+   "id": "rx_template",
+   "n": "Template",
+   "l1": "A pattern to copy again.",
+   "classes": [
+    "idea",
+    "tool",
+    "wood",
+    "edge"
+   ],
+   "minEra": "settlement",
+   "maxEra": "computing",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Template is the result."
+  },
+  {
+   "id": "rx_battery_cell",
+   "n": "Storage Cell",
+   "l1": "Stores energy for later.",
+   "classes": [
+    "energy",
+    "metal",
+    "liquid",
+    "glass"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Storage Cell is the result."
+  },
+  {
+   "id": "rx_lens_mount",
+   "n": "Optical Mount",
+   "l1": "Holds clear parts steady.",
+   "classes": [
+    "glass",
+    "metal",
+    "machine",
+    "tool"
+   ],
+   "minEra": "civilization",
+   "maxEra": "simulation",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Optical Mount is the result."
+  },
+  {
+   "id": "rx_compound",
+   "n": "Blended Compound",
+   "l1": "Two materials fused into one.",
+   "classes": [
+    "mineral",
+    "metal",
+    "liquid",
+    "earth",
+    "glass"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Blended Compound is the result."
+  }
+ ]
+}
