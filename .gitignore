@@ -55,3 +55,4 @@ tests/e2e/playwright-report/
 playwright-report/
 reports/
 swarm-server/dist/
+tools/civ-iso/_contact.png

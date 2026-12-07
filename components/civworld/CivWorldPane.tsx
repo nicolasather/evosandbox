@@ -175,7 +175,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       }
       if (diorama) {
         const key = isoGroundKey(rt.sim.map, rt.state, assets.version + isoAssets.version);
-        if (!isoGround.current || isoGround.current.key !== key) isoGround.current = buildIsoGround(rt.sim.map, seasonIndex(rt.state), key);
+        if (!isoGround.current || isoGround.current.key !== key) isoGround.current = buildIsoGround(rt.sim.map, seasonIndex(rt.state), key, isoAssets);
       }
       if (follow.current) {
         const c = rt.state.citizens.find(q => q.id === follow.current);

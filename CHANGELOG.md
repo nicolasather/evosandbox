@@ -1,3 +1,8 @@
+## Civilisation sprites v4 (2026-12-07)
+- Art: the 12 Civilisation sheets in `public/assets/visual-reference/civilisation/` are replaced by the v4 set (4096 px wide). `tools/civ-iso/build.py` was rewritten for the new layouts (cells and boxes are declared per sprite) and now cuts 177 sprites into `public/assets/civ-iso` (about 5 MB after 256-colour quantising); `--contact` writes a review sheet.
+- Diorama view: real 3D-looking ground tiles (grass x5, dirt, sand, water, cobble, cliff edges on the map border, shore foam), flowers, reeds, snow piles, leaf piles and puddles, winter/autumn/fruit trees, house in 3 stages, pier, painted smoke, two-frame walk/chop/crouch/sow/harvest/cook/sleep animation, new portraits and NPCs, 8 cobble and 2 bridge and 2 channel variants.
+- No change to simulation, saves or data. The default 3D (WebGL) view is untouched; the new art shows in Settings > Map style > Diorama.
+
 ## Visual redesign v3 round 3: real 3D, new buildings, roles, gloss (2026-12-06)
 - Civilisation: real 3D map view (default) with shadows, day/night, seasons, procedural animation and picking; automatic fallback to the diorama. Settings: map style 3D, warm colour grade, subtle gloss.
 - Game: orchard, irrigation channel, footbridge, watermill and gatehouse (unlocked by discoveries); villager roles (hunter, toolmaker, builder, gatherer, elder); children shown and growing. Saves stay compatible.

@@ -45,8 +45,24 @@ function diamond(ctx: CanvasRenderingContext2D, cx: number, cy: number, grow = 0
 
 export interface IsoGround { canvas: HTMLCanvasElement; ox: number; oy: number; key: string }
 
-/** The whole map as a floating diorama slab: painted tiles on top, earth cut-away on the two front faces. */
-export function buildIsoGround(m: WorldMap, season: number, key: string): IsoGround {
+/** Draw a ground-tile sprite so the centre of its top diamond lands on (cx, cy); `k` scales it (65 px diamond / sprite diamond width). */
+function tileSprite(ctx: CanvasRenderingContext2D, a: IsoAssets | null, key: string, cx: number, cy: number): boolean {
+  const img = a?.get(key); const sz = a?.sizes[key];
+  if (!a || !img || !sz || sz.ax === undefined || sz.ay === undefined) return false;
+  const k = 66.6 / sz.w;
+  ctx.drawImage(img, cx - sz.ax * k, cy - sz.ay * k, sz.w * k, sz.h * k);
+  return true;
+}
+
+/** Small ground sprite (flowers, reeds, snow...) with its bottom-centre at (cx, by), `size` px wide. */
+function groundSprite(ctx: CanvasRenderingContext2D, a: IsoAssets, key: string, cx: number, by: number, size: number) {
+  const img = a.get(key); if (!img) return;
+  const k = size / img.width; ctx.drawImage(img, cx - size / 2, by - img.height * k, size, img.height * k);
+}
+
+/** The whole map as a floating diorama slab: painted tiles on top, earth cut-away on the two front faces.
+    With the v4 tile sprites loaded the tiles are real 3D-looking blocks; without them the painterly fallback below is used. */
+export function buildIsoGround(m: WorldMap, season: number, key: string, a: IsoAssets | null = null): IsoGround {
   const W = m.w * TILE; const H = m.h * TILE;
   const ox = H + PAD; const oy = PAD;
   const c = document.createElement('canvas');
@@ -54,12 +70,16 @@ export function buildIsoGround(m: WorldMap, season: number, key: string): IsoGro
   c.height = Math.ceil((W + H) / 2) + SLAB + PAD * 2;
   const ctx = c.getContext('2d');
   if (!ctx) return { canvas: c, ox, oy, key };
+  ctx.imageSmoothingQuality = 'high';
   const base = (t: Terrain) => (t === 'grass' ? (season === 0 ? AUTUMN : season === 1 ? WINTER : GROUND.grass) : GROUND[t]);
-  // front faces first (so the top diamonds overlap the seam)
+  const cliff = !!(a?.get('tile_cliff_edge_L') && a?.get('tile_cliff_edge_R'));
+  const cliffOn = (t: Terrain) => cliff && t === 'grass';
+  // front faces first (so the top diamonds overlap the seam); grass edges use the cliff sprites instead
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const onRight = x === m.w - 1; const onLeft = y === m.h - 1;
     if (!onRight && !onLeft) continue;
     const t = m.terrain[y * m.w + x];
+    if (cliffOn(t)) continue;
     const p = center(x, y); const cx = p.x + ox; const cy = p.y + oy;
     const earth = t === 'water' ? '#244a60' : '#5b4128';
     const g = ctx.createLinearGradient(0, cy, 0, cy + SLAB + 16);
@@ -78,10 +98,33 @@ export function buildIsoGround(m: WorldMap, season: number, key: string): IsoGro
       if (onRight) { ctx.beginPath(); ctx.moveTo(cx, cy + 16 + d); ctx.lineTo(cx + 32, cy + d); ctx.stroke(); }
     }
   }
+  const SEASON_TINT = season === 0 ? 'rgba(168,128,40,0.36)' : season === 1 ? 'rgba(232,240,240,0.6)' : '';
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const t = m.terrain[y * m.w + x];
     const p = center(x, y); const cx = p.x + ox; const cy = p.y + oy;
     const h = hash(x, y);
+    const onEdge = x === m.w - 1 || y === m.h - 1;
+    let spriteKey: string | null = null;
+    if (t === 'grass') spriteKey = onEdge && cliffOn(t) ? (y === m.h - 1 ? 'tile_cliff_edge_L' : 'tile_cliff_edge_R') : `tile_grass_${h % 5}`;
+    else if (t === 'dirt') spriteKey = 'tile_dirt';
+    else if (t === 'path') spriteKey = 'tile_cobble';
+    else if (t === 'sand') spriteKey = h % 3 === 0 ? 'tile_sand_1' : 'tile_sand';
+    else if (t === 'water') {
+      const upLand = !isWater(tileAt(m, x, y - 1)); const leftLand = !isWater(tileAt(m, x - 1, y));
+      spriteKey = upLand && leftLand ? 'foam_corner' : leftLand ? 'foam_straight' : upLand ? 'foam_straight' : 'tile_water';
+    }
+    let drawn = false;
+    if (spriteKey) {
+      if (t === 'water' && spriteKey === 'foam_straight' && !isWater(tileAt(m, x, y - 1)) && isWater(tileAt(m, x - 1, y))) { // shore on the other side: mirror
+        ctx.save(); ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0);
+        drawn = tileSprite(ctx, a, spriteKey, cx, cy); ctx.restore();
+      } else drawn = tileSprite(ctx, a, spriteKey, cx, cy);
+      if (!drawn && t === 'water') drawn = tileSprite(ctx, a, 'tile_water', cx, cy);
+    }
+    if (drawn) {
+      if (t === 'grass' && SEASON_TINT) { ctx.save(); diamond(ctx, cx, cy, 0.4); ctx.clip(); ctx.fillStyle = SEASON_TINT; ctx.fillRect(cx - 34, cy - 18, 68, 36); ctx.restore(); }
+      continue;
+    }
     ctx.fillStyle = shade(base(t), 0.94 + (h % 100) / 800);
     diamond(ctx, cx, cy);
     ctx.fill();
@@ -106,6 +149,18 @@ export function buildIsoGround(m: WorldMap, season: number, key: string): IsoGro
       if (!isWater(up) || !isWater(left)) { ctx.strokeStyle = 'rgba(235,245,240,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); if (!isWater(up)) { ctx.moveTo(cx - 32, cy); ctx.lineTo(cx, cy - 16); } if (!isWater(left)) { ctx.moveTo(cx, cy - 16); ctx.lineTo(cx + 32, cy); } ctx.stroke(); }
     }
     ctx.restore();
+  }
+  // seasonal and wetland ground details: flowers, reeds, snow, fallen leaves, puddles (static, seeded per tile)
+  if (a) for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const t = m.terrain[y * m.w + x]; const h = hash(x, y, 77);
+    const p = center(x, y); const cx = p.x + ox + ((h >> 8) % 17) - 8; const by = p.y + oy + 9 + ((h >> 12) % 5);
+    const nearWater = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => isWater(tileAt(m, x + dx, y + dy)));
+    if (t === 'grass') {
+      if (season === 1) { if (h % 11 === 2) groundSprite(ctx, a, 'snow_pile', cx, by, 40); }
+      else if (season === 0) { if (h % 9 === 2) groundSprite(ctx, a, 'leaf_pile', cx, by, 46); else if (h % 23 === 5) groundSprite(ctx, a, 'puddle', cx, by, 52); }
+      else if (h % 8 === 3) groundSprite(ctx, a, `flowers_${(h >> 4) % 4}`, cx, by, 34);
+      if (nearWater && h % 4 === 1) groundSprite(ctx, a, `reeds_${(h >> 3) % 2}`, cx, by - 2, 28);
+    } else if (t === 'sand' && (nearWater || h % 3 === 0) && h % 2 === 0) groundSprite(ctx, a, `reeds_${(h >> 3) % 2}`, cx, by - 2, 28);
   }
   // dark rim under the top edge: lifts the diorama off the background
   ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1.5;
@@ -182,33 +237,64 @@ function puffs(ctx: CanvasRenderingContext2D, x: number, y: number, now: number,
   ctx.restore();
 }
 
+/** Painted smoke sprites (smoke_0..5) rising and fading from (x, y); falls back to the soft procedural puffs when they are missing. */
+function smoke(ctx: CanvasRenderingContext2D, a: IsoAssets, x: number, y: number, now: number, n: number, rise: number, w0: number, a0: number, drift: number, fallbackColor = '#cfcac0') {
+  if (!a.get('smoke_0')) { puffs(ctx, x, y, now, n, rise, w0 * 0.45, a0, drift, fallbackColor); return; }
+  ctx.save();
+  for (let i = 0; i < n; i++) {
+    const t = ((now / 3200 + i / n) % 1);
+    const img = a.get(`smoke_${(i * 5 + Math.floor(now / 3200 + i / n)) % 6}`); if (!img) continue;
+    const w = w0 * (0.45 + t * 0.9); const hh = w * img.height / img.width;
+    ctx.globalAlpha = a0 * 2.4 * Math.sin(Math.PI * Math.min(1, t * 1.1));
+    ctx.drawImage(img, x + Math.sin(now / 1100 + i * 2.1) * 4 * drift + t * 12 * drift - w / 2, y - t * rise - hh / 2, w, hh);
+  }
+  ctx.restore();
+}
+
 /* ---------- what each thing looks like ---------- */
 
 const STAGED: Record<string, string> = { shelter: 'bld_shelter', storage: 'bld_storage', workshop: 'bld_workshop', granary: 'bld_granary', market: 'bld_market', well: 'bld_well', assembly: 'bld_assembly', forge: 'bld_forge' };
+
+/** Second frame of a two-frame pose (`key_1`) on odd beats when the sprite exists, else the plain pose. */
+const beat = (a: IsoAssets, key: string, on: boolean) => (on && a.get(`${key}_1`) ? `${key}_1` : key);
+
+let pierCache: { key: string; x: number; y: number } | null = null;
+/** The river-bank water tile closest to the fire whose west neighbour is land, so a pier can reach out from the shore. */
+function findPier(m: WorldMap, fire: { x: number; y: number }): { x: number; y: number } | null {
+  const key = `${m.seed}:${m.w}x${m.h}`;
+  if (pierCache?.key === key) return pierCache.x < 0 ? null : pierCache;
+  let best: { x: number; y: number } | null = null; let bd = Infinity;
+  for (let y = 1; y < m.h - 1; y++) for (let x = 1; x < m.w - 1; x++) {
+    if (m.terrain[y * m.w + x] !== 'water' || isWater(tileAt(m, x - 1, y)) || !isWater(tileAt(m, x + 1, y)) || !isWater(tileAt(m, x, y + 1))) continue;
+    const d = (x - fire.x) ** 2 + (y - fire.y) ** 2;
+    if (d < bd) { bd = d; best = { x, y }; }
+  }
+  pierCache = best ? { key, ...best } : { key, x: -1, y: -1 };
+  return best;
+}
 
 function buildingSprite(a: IsoAssets, b: BuildingState, s: CivState): HTMLImageElement | null {
   const site = b.state === 'site';
   const stage = site ? (b.progress < 0.34 ? 0 : 1) : 2; // 0-33 % foundation, 34-99 % frame, 100 % finished
   const staged = STAGED[b.kind];
   if (staged) {
-    if (b.kind === 'forge') return a.first(site ? 'bld_forge_0' : 'bld_forge_2', 'bld_forge_2');
     return a.first(`${staged}_${stage}`, `${staged}_2`, `${staged}_1`, `${staged}_0`);
   }
   switch (b.kind) {
-    case 'house': return a.first(site ? 'bld_shelter_1' : 'bld_shelter_2', 'bld_workshop_2');
-    case 'pottery_kiln': return a.first(site ? 'bld_pottery_kiln_0' : 'bld_pottery_kiln_2');
+    case 'house': return a.first(`bld_house_${stage}`, site ? 'bld_shelter_1' : 'bld_shelter_2', 'bld_workshop_2');
+    case 'pottery_kiln': return a.first(`bld_pottery_kiln_${stage}`, 'bld_pottery_kiln_2');
     case 'records_hall': return a.first(site ? 'bld_assembly_1' : 'bld_records_hall_2');
     case 'drying_rack': case 'loom': return a.first('prop_rack');
     case 'animal_pen': return a.first('prop_fence');
-    case 'road': return a.first('prop_cobble');
+    case 'road': return a.first(`prop_cobble_${hash(b.x, b.y) % 8}`, 'prop_cobble_0');
     case 'orchard': return a.first('orchard');
-    case 'channel': return a.first('prop_channel');
-    case 'bridge': return a.first('prop_bridge');
+    case 'channel': return a.first(hash(b.x, b.y) % 2 ? 'prop_channel_1' : 'prop_channel', 'prop_channel');
+    case 'bridge': return a.first(b.h > b.w ? 'prop_bridge' : 'prop_bridge_1', 'prop_bridge');
     case 'watermill': return a.first('watermill');
     case 'gatehouse': return a.first('gatehouse');
     case 'farm': {
       const ratio = (b.amount ?? 0) / Math.max(1, b.max ?? 1);
-      return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0 ? 'farm_grow' : 'farm_plowed', 'farm_plowed');
+      return a.first(site ? 'farm_bare' : ratio > 0.66 ? 'farm_ripe' : ratio > 0.33 ? 'farm_grow_1' : ratio > 0 ? 'farm_grow' : hash(b.x, b.y) % 2 ? 'farm_furrow' : 'farm_plowed', 'farm_grow', 'farm_plowed');
     }
     default: void s; return null;
   }
@@ -300,9 +386,13 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
   } else if (n.kind === 'tree') {
     if (n.amount <= 0) { box = spr(ctx, a.get('res_stump'), cp.x, by, 46, true); }
     else {
-      const key = hv % 2 ? `tree_con_${hv % 4}` : `tree_br_${hv % 4}`;
+      const conifer = hv % 2 === 1;
+      const fruit = !conifer && hv % 7 === 0 && curSeason !== 1 && a.get('tree_fruit_0') ? `tree_fruit_${(hv >> 3) % 2}` : null;
+      const key = conifer ? `tree_con_${hv % 4}` : fruit ?? `tree_br_${hv % 4}`;
+      // winter / autumn have their own painted trees; the tint is only the fallback when those sprites are missing
+      const own = curSeason === 1 ? (conifer ? a.get('tree_con_winter') : a.get('tree_br_winter')) : curSeason === 0 && !conifer ? a.get('tree_br_autumn') : null;
       shadow(ctx, cp.x + 4, by - 1, 22, 8, 0.26);
-      box = spr(ctx, seasonal(a.get(key), key.startsWith('tree_br')), cp.x, by + 2, 104 + (hv % 5) * 4, false);
+      box = spr(ctx, own ?? seasonal(a.get(key), key.startsWith('tree_br') || key.startsWith('tree_fruit')), cp.x, by + 2, 104 + (hv % 5) * 4, false);
       if (!box) { ctx.fillStyle = '#5a3b26'; ctx.fillRect(cp.x - 3, by - 24, 6, 24); ctx.fillStyle = '#3f7a35'; ctx.beginPath(); ctx.ellipse(cp.x, by - 42, 20, 26, 0, 0, Math.PI * 2); ctx.fill(); box = { x0: cp.x - 20, y0: by - 70, x1: cp.x + 20, y1: by }; }
     }
   } else {
@@ -326,7 +416,7 @@ function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, anima
   const tgt = c.task.targetId ? s.nodes.find(q => q.id === c.task.targetId) : undefined;
   const side = c.facing === 'w' || c.facing === 'n';
   if (c.age === 'elder' && kind !== 'rest') return { img: a.get('npc_elder'), flip: c.facing === 'w' || c.facing === 'n', h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
-  if (kind === 'rest') return { img: a.get('v_sleep'), flip: false, h: 40, bob: 0 };
+  if (kind === 'rest') return { img: a.get(beat(a, 'v_sleep', animate && Math.floor(now / 900) % 2 === 1)), flip: false, h: 40, bob: 0 };
   if ((kind === 'walk' && !c.carrying) || kind === 'idle') {
     const role = roleOf(c, s); const img = role === 'hunter' ? a.get('npc_hunter') : role === 'toolmaker' ? a.get('npc_toolmaker') : null;
     if (img) return { img, flip: side, h: 70, bob: kind === 'walk' && animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2 : 0 };
@@ -337,19 +427,21 @@ function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number, anima
   }
   if (kind === 'walk') {
     const step = Math.floor(c.dist * 2) % 2 === 0;
-    return { img: a.first(step ? `v_walk_${d}` : `v_idle_${d}`, `v_idle_${d}`), flip: false, h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0 };
+    const two = !!a.get(`v_walk_${d}_1`); // v4 sheets have both stride frames; older sets alternate stride and stand
+    return { img: a.first(two ? (step ? `v_walk_${d}` : `v_walk_${d}_1`) : step ? `v_walk_${d}` : `v_idle_${d}`, `v_idle_${d}`), flip: false, h: 60, bob: animate ? Math.abs(Math.sin(c.dist * Math.PI)) * 2.5 : 0 };
   }
   if (kind === 'gather') {
     const swing = animate ? Math.floor(now / 260) % 2 : 0;
-    if (tgt?.kind === 'tree') return { img: a.first(`v_chop_${d}`), flip: false, h: 58 + swing * 2, bob: swing };
-    if (tgt?.kind === 'bush' || tgt?.kind === 'game') return { img: a.first(`v_crouch_${d}`), flip: false, h: 52, bob: 0 };
-    if (tgt?.kind === 'rock') return { img: a.first(`v_chop_${d}`), flip: false, h: 58, bob: swing };
+    const on = swing === 1;
+    if (tgt?.kind === 'tree') return { img: a.first(beat(a, `v_chop_${d}`, on)), flip: false, h: 58 + swing * 2, bob: swing };
+    if (tgt?.kind === 'bush' || tgt?.kind === 'game') return { img: a.first(beat(a, `v_crouch_${d}`, on)), flip: false, h: 52, bob: 0 };
+    if (tgt?.kind === 'rock') return { img: a.first(beat(a, `v_chop_${d}`, on)), flip: false, h: 58, bob: swing };
     const farm = c.task.targetId ? s.buildings.find(q => q.id === c.task.targetId && q.kind === 'farm') : undefined;
-    if (farm) return { img: a.first(farm.progress < 1 ? 'v_sow' : 'v_harvest', `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
-    return { img: a.first('v_harvest', `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
+    if (farm) return { img: a.first(beat(a, farm.progress < 1 ? 'v_sow' : 'v_harvest', on), `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
+    return { img: a.first(beat(a, 'v_harvest', on), `v_crouch_${d}`), flip: false, h: 56, bob: 0 };
   }
-  if (kind === 'build' || kind === 'craft') { const sw = animate ? Math.floor(now / 240) % 2 : 0; return { img: a.first(kind === 'craft' ? 'v_cook' : `v_chop_${d}`, `v_idle_${d}`), flip: false, h: 58, bob: sw }; }
-  if (kind === 'eat') return { img: a.first('v_cook', `v_crouch_${d}`), flip: false, h: 50, bob: 0 };
+  if (kind === 'build' || kind === 'craft') { const sw = animate ? Math.floor(now / 240) % 2 : 0; return { img: a.first(kind === 'craft' ? beat(a, 'v_cook', sw === 1) : beat(a, `v_chop_${d}`, sw === 1), `v_idle_${d}`), flip: false, h: 58, bob: sw }; }
+  if (kind === 'eat') return { img: a.first(beat(a, 'v_cook', animate && Math.floor(now / 500) % 2 === 1), `v_crouch_${d}`), flip: false, h: 50, bob: 0 };
   if (kind === 'idle') {
     if (c.hunger >= 70 && a.get('v_hungry')) return { img: a.get('v_hungry'), flip: false, h: 56, bob: 0 };
     if (c.energy <= 25 && a.get('v_tired')) return { img: a.get('v_tired'), flip: false, h: 56, bob: 0 };
@@ -529,15 +621,19 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
     const fire = s.buildings[0];
     list.push({ d: depthOf(fire.x + 2.5, fire.y + 2.5), draw: () => { const p = center(fire.x + 2, fire.y + 2); shadow(ctx, p.x, p.y + 6, 22, 8); spr(ctx, a.get('npc_trader'), p.x, p.y + 8, 76, false); } });
   }
+  { // a wooden pier at the river bank once traders come by water
+    const pier = hasCapability(s, 'trade') ? findPier(map, s.buildings[0]) : null;
+    if (pier && inView(pier.x, pier.y) && s.revealed[pier.y * map.w + pier.x] === '1' && a.get('prop_pier')) list.push({ d: depthOf(pier.x + 0.5, pier.y + 0.5) - 0.1, draw: () => { const p = center(pier.x, pier.y); spr(ctx, a.get('prop_pier'), p.x, p.y + 21, 72, true); } });
+  }
   // soft painted smoke and dust: translucent puffs that rise and fade (no pixel-art sheets, so nothing clashes with the 3D look)
   if (mid && f.animate) {
     const fire = s.buildings[0];
-    { const p = center(fire.x, fire.y); list.push({ d: depthOf(fire.x + 1, fire.y + 1), draw: () => puffs(ctx, p.x + 4, p.y - 18, f.now, 5, 70, 9, 0.22, 1) }); }
+    { const p = center(fire.x, fire.y); list.push({ d: depthOf(fire.x + 1, fire.y + 1), draw: () => smoke(ctx, a, p.x + 4, p.y - 18, f.now, 4, 80, 34, 0.22, 1) }); }
     for (const b of s.buildings) {
       if (!inView(b.x, b.y, b.w, b.h)) continue;
       const p = project((b.x + b.w / 2) * TILE, (b.y + b.h / 2) * TILE);
       if (b.state === 'site' && b.workers > 0) list.push({ d: depthOf(b.x + b.w, b.y + b.h), draw: () => puffs(ctx, p.x, p.y + 6, f.now + b.x * 90, 4, 26, 7, 0.28, 0.45, '#d9c7a0') });
-      else if (b.state === 'done' && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln')) list.push({ d: depthOf(b.x + b.w, b.y + b.h) + 0.3, draw: () => puffs(ctx, p.x + 12, p.y - 52, f.now + b.x * 130, 4, 44, 6, 0.16, 0.8) });
+      else if (b.state === 'done' && (b.kind === 'house' || b.kind === 'shelter' || b.kind === 'forge' || b.kind === 'pottery_kiln')) list.push({ d: depthOf(b.x + b.w, b.y + b.h) + 0.3, draw: () => smoke(ctx, a, p.x + 12, p.y - 52, f.now + b.x * 130, 3, 50, 22, 0.16, 0.8) });
     }
   }
   list.sort((p, q) => p.d - q.d);
@@ -556,7 +652,7 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
       const t = tileAt(map, x, y); if (t === 'water' || t === null) continue;
       let near = false; for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) if (tileAt(map, x + dx, y + dy) === 'water') { near = true; break; }
       if (!near) continue;
-      if (s.hazard.phase === 'active') { ctx.fillStyle = 'rgba(40,110,170,0.38)'; tileDiamond(ctx, x, y); ctx.fill(); } else { ctx.strokeStyle = 'rgba(255,193,7,0.55)'; ctx.lineWidth = 1; tileDiamond(ctx, x, y); ctx.stroke(); }
+      if (s.hazard.phase === 'active') { ctx.fillStyle = 'rgba(40,110,170,0.38)'; tileDiamond(ctx, x, y); ctx.fill(); if (hash(x, y, 5) % 4 === 0) { const q = center(x, y); groundSprite(ctx, a, 'puddle', q.x, q.y + 9, 44); } } else { ctx.strokeStyle = 'rgba(255,193,7,0.55)'; ctx.lineWidth = 1; tileDiamond(ctx, x, y); ctx.stroke(); }
     }
   }
   for (const n of s.notes) { if (!inView(n.x, n.y)) continue; const p = center(n.x, n.y); ctx.fillStyle = '#E9E5DD'; ctx.fillRect(p.x - 1, p.y - 30, 2, 32); ctx.fillStyle = '#C4642C'; ctx.beginPath(); ctx.moveTo(p.x + 1, p.y - 30); ctx.lineTo(p.x + 16, p.y - 25); ctx.lineTo(p.x + 1, p.y - 20); ctx.fill(); }

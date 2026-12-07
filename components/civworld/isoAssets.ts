@@ -1,10 +1,12 @@
-/* Loader for the isometric diorama sprites (public/assets/civ-iso, cut from the v3 visual bundle by tools/civ-iso/build.py).
+/* Loader for the isometric diorama sprites (public/assets/civ-iso, cut from the v4 sprite sheets by tools/civ-iso/build.py).
    Same contract as AssetStore: a file that is missing or broken resolves to null and the renderer draws a procedural stand-in,
    so a bad sprite never crashes the game. */
 
 export const ISO_BASE = '/assets/civ-iso';
 
-interface Manifest { sprites: Record<string, { w: number; h: number }> }
+/** `ax`/`ay`: for ground tiles, the centre of the top diamond inside the sprite (px), so the tile can be pinned to a map cell. */
+export interface IsoSize { w: number; h: number; ax?: number; ay?: number }
+interface Manifest { sprites: Record<string, IsoSize> }
 
 export class IsoAssets {
   private images = new Map<string, HTMLImageElement>();
@@ -18,7 +20,7 @@ export class IsoAssets {
   ready = false;
   failed = false;
   /** Natural sizes from the manifest, available before the images finish. */
-  sizes: Record<string, { w: number; h: number }> = {};
+  sizes: Record<string, IsoSize> = {};
 
   constructor(base = ISO_BASE) {
     if (typeof Image === 'undefined' || typeof fetch === 'undefined') return;
@@ -43,7 +45,7 @@ export class IsoAssets {
   get loaded() { return this.images.size; }
 }
 
-const NO_GLOSS = /^(fire|res|bust)_/;
+const NO_GLOSS = /^(fire|res|bust|smoke|foam|tile|puddle|snow)_?/;
 /** A canvas copy of the sprite with a gentle light from the upper left; typed as an image because it is only ever drawn. */
 function glossCopy(key: string, img: HTMLImageElement): HTMLImageElement | null {
   if (NO_GLOSS.test(key) || typeof document === 'undefined') return null;
