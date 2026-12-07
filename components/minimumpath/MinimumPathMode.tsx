@@ -164,7 +164,7 @@ export function MinimumPathMode({ onExit }: { onExit: () => void }) {
           {run.path.length >= content.limits.maxPath && <p>{T('moveLimit')}</p>}
           <div className={styles.actions}>
             <button type="button" disabled={busy || run.path.length <= 1} onClick={() => { emitCrew('minimum-path', 'minpath-path-backtrack'); setHint(''); void commit({ ...save, run: { ...run, path: run.path.slice(0, -1), assisted: true } }); }}>{T('back')}</button>
-            <button type="button" disabled={busy} onClick={requestHint}>{T('hint')}</button>
+            <button type="button" data-crew-press="ui" disabled={busy} onClick={requestHint}>{T('hint')}</button>
           </div><p aria-live="polite">{hint}</p>
         </>}
         {done && <div className={styles.result} role="status">

@@ -21,6 +21,7 @@ import { benchElement } from '@/lib/craft/bus';
 import { forTarget, hazardStatus, pick, STATUS_FX } from '@/lib/characters/world/catalogue';
 import { applyEffect, pressSafe } from '@/lib/characters/world/effects';
 import { scanTargets, type Target } from '@/lib/characters/world/scan';
+import { clearHazardProps, spawnHazardProp } from '@/lib/characters/world/props';
 
 /* ============================================================================
    THE CREW STAGE — mounted ONCE, from AppRoot, so it survives every mode swap.
@@ -151,6 +152,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const lastCraft = useRef(0);
   const restAt = useRef<Partial<Record<CharacterId, { s: number; t: number }>>>({});
   const recentWorld = useRef(new Set<string>());
+  const laneRef = useRef<HTMLDivElement>(null);
 
   const reduced = osReduced || save.settings.reducedMotion;
   const size = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 64 : 84);
@@ -773,6 +775,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const free = d.active().filter(c => actors.current[c] && !slots.current[c] && !held.current[c]);
         if (free.length) void play([free[Math.floor(Math.random() * free.length)]], CRAFT_HOPS[Math.floor(Math.random() * CRAFT_HOPS.length)], 'ambient', undefined, undefined, true, true);
       }
+      // now and then something hazardous is left lying about for them to find (never in Civilization, never with reduced motion)
+      const stw = crewStore.get().settings;
+      if (laneRef.current && stw.worldPlay && !reducedRef.current && modeRef.current !== 'civilization' && !document.querySelector('#ws-tab-civ[aria-selected="true"]') && d.safe() && d.active().length && Math.random() < 0.05) {
+        const gg = getGeo();
+        spawnHazardProp(laneRef.current, gg.W * (0.2 + Math.random() * 0.6), gg.H * (0.55 + Math.random() * 0.3));
+      } else if (laneRef.current && (!stw.worldPlay || modeRef.current === 'civilization')) clearHazardProps(laneRef.current);
       // keep each speech bubble on the screen side of its creature, whichever edge it is on
       const g = getGeo();
       for (const c of CHARACTER_IDS) {
@@ -846,7 +854,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   return (
     <>
-      <div className="crew-lane" data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
+      <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" ref={el => { actors.current[c.id] = el; }}>
             <div className="crew-rot">

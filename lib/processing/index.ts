@@ -3,6 +3,7 @@ import processingJson from '@/data/processing.json';
 import altRoutesJson from '@/data/verified/alt_routes.json';
 import earlyRoutesJson from '@/data/crew/routes.early.json';
 import stateRoutesJson from '@/data/crew/routes.state.json';
+import eraRoutesJson from '@/data/crew/routes.eras.json';
 import type { Db } from '../types';
 import { applyProcessing, multiKey } from './overlay';
 import type { ProcessingData } from './types';
@@ -57,8 +58,13 @@ export const stateRoutes = (stateRoutesJson as unknown as { routes?: ApprovedAlt
 const takenWithEarly = new Set<string>([...takenWithAlt, ...earlyRoutes.map(r => multiKey(r.ingredientIds))]);
 const withRoutes: ProcessingData = mergeAltRoutes(withEarly, stateRoutes, known, takenWithEarly);
 
+/** The rest of the game, era by era in time order (tools/crew/gen-era-routes.ts): relatives that are never from a later era, and by-products. */
+export const eraRoutes = (eraRoutesJson as unknown as { routes?: ApprovedAltRoute[] }).routes ?? [];
+const takenWithState = new Set<string>([...takenWithEarly, ...stateRoutes.map(r => multiKey(r.ingredientIds))]);
+const withEras: ProcessingData = mergeAltRoutes(withRoutes, eraRoutes, known, takenWithState);
+
 /** By-products of material reactions, held like any worked state (see ./reactions.ts). */
-export const processingData: ProcessingData = { ...withRoutes, states: [...withRoutes.states, ...REACTION_STATES] };
+export const processingData: ProcessingData = { ...withEras, states: [...withEras.states, ...REACTION_STATES] };
 
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
 export const playDb: Db = applyProcessing(rawDb as unknown as Db, processingData);

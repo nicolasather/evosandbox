@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
 import { Engine } from '../../engine';
-import { playDb, earlyRoutes, stateRoutes } from '../../processing';
+import { playDb, earlyRoutes, stateRoutes, eraRoutes } from '../../processing';
 import { applyProcessing, multiKey } from '../../processing/overlay';
 import type { ProcessingData } from '../../processing/types';
 import type { Db, Discovery } from '../../types';
@@ -30,8 +30,8 @@ const realHash = () => Object.fromEntries(REAL_FILES.map(f => [f, sha(path.join(
 const run = (args: string[], env: Record<string, string> = {}) =>
   spawnSync(PY, ['tools/verified_content.py', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, ...env } });
 
-const later = new Set([...earlyRoutes, ...stateRoutes].map(r => multiKey(r.ingredientIds)));
-const laterTarget = new Map([...earlyRoutes, ...stateRoutes].map(r => [multiKey(r.ingredientIds), r.targetId] as const));
+const later = new Set([...earlyRoutes, ...stateRoutes, ...eraRoutes].map(r => multiKey(r.ingredientIds)));
+const laterTarget = new Map([...earlyRoutes, ...stateRoutes, ...eraRoutes].map(r => [multiKey(r.ingredientIds), r.targetId] as const));
 
 describe('pilot fixture → sandbox → engine → 3D → motion → modes → rollback', () => {
   const before = realHash();

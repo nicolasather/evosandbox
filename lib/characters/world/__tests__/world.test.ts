@@ -4,6 +4,7 @@ import { registerBench } from '../../../craft/bus';
 import { buildCatalogue, catalogue, forTarget, hazardStatus, pick, HAZARDS, CLASSES } from '../catalogue';
 import { applyEffect } from '../effects';
 import { pressable, scanTargets } from '../scan';
+import { clearHazardProps, spawnHazardProp } from '../props';
 
 describe('crew world catalogue', () => {
   const all = catalogue();
@@ -69,5 +70,16 @@ describe('crew world scan and effects', () => {
     expect(applyEffect(b, 'press', 1).applied).toBe(true); expect(clicks).toBe(1);
     un();
     expect(applyEffect(t.find(x => x.kind === 'item:fibre')!, 'knock', 1).applied).toBe(false);
+  });
+  it('a hazard prop is found by the scan, only one lives at a time, and it can be cleared', () => {
+    mk('<div class="crew-lane"></div>');
+    const lane = document.querySelector<HTMLElement>('.crew-lane')!;
+    const el = spawnHazardProp(lane, 300, 500, 'fire');
+    expect(el).not.toBeNull();
+    expect(spawnHazardProp(lane, 100, 100, 'ice')).toBeNull();
+    el!.getBoundingClientRect = () => rect(280, 460);
+    expect(scanTargets().map(t => t.kind)).toContain('hazard:fire');
+    clearHazardProps(lane);
+    expect(lane.querySelector('.crew-prop')).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 import rawDb from '@/data/db.json';
-import { baseProcessingData, earlyRoutes, playDb, stateRoutes } from '@/lib/processing';
+import { baseProcessingData, earlyRoutes, eraRoutes, playDb, stateRoutes } from '@/lib/processing';
 import { applyProcessing, multiKey } from '@/lib/processing/overlay';
 import type { Db } from '@/lib/types';
 
@@ -10,8 +10,9 @@ describe('generated early routes', () => {
   it('there are plenty, and every one of them reached the game', () => {
     expect(earlyRoutes.length).toBeGreaterThan(800);
     expect(stateRoutes.length).toBeGreaterThan(1000);
+    expect(eraRoutes.length).toBeGreaterThan(4000);
     const played = new Map(playDb.nodes.map(n => [n.id, new Set(n.rec.map(r => multiKey(r)))]));
-    for (const r of [...earlyRoutes, ...stateRoutes]) expect(played.get(r.targetId)!.has(multiKey(r.ingredientIds))).toBe(true);
+    for (const r of [...earlyRoutes, ...stateRoutes, ...eraRoutes]) expect(played.get(r.targetId)!.has(multiKey(r.ingredientIds))).toBe(true);
   });
 
   it('keeps the old logic: no item becomes shallower, and every base recipe is still there', () => {
@@ -33,6 +34,18 @@ describe('generated early routes', () => {
 
   it('no route names its own target, and every ingredient exists', () => {
     const ids = new Set([...playDb.nodes.map(n => n.id), ...(playDb.states ?? []).map(s => s.id)]);
-    for (const r of [...earlyRoutes, ...stateRoutes]) { expect(r.ingredientIds).not.toContain(r.targetId); for (const i of r.ingredientIds) expect(ids.has(i)).toBe(true); }
+    for (const r of [...earlyRoutes, ...stateRoutes, ...eraRoutes]) { expect(r.ingredientIds).not.toContain(r.targetId); for (const i of r.ingredientIds) expect(ids.has(i)).toBe(true); }
+  });
+
+  it('era routes come in time order and never use an ingredient from a later era', () => {
+    const ORDER = ['origins', 'fire', 'settlement', 'agriculture', 'civilization', 'trade', 'metallurgy', 'science', 'industry', 'electric', 'computing', 'network', 'games', 'simulation'];
+    const byId = new Map(playDb.nodes.map(n => [n.id, n]));
+    let last = 0;
+    for (const r of eraRoutes as unknown as { era: string; targetId: string; ingredientIds: string[] }[]) {
+      const e = ORDER.indexOf(r.era); expect(e).toBeGreaterThanOrEqual(last); last = e;
+      // the ingredient kept from the original recipe is the original author's call; the one swapped in is ours
+      const kept = new Set((base.nodes.find(n => n.id === r.targetId)?.rec ?? []).flat());
+      for (const i of r.ingredientIds) { const n = byId.get(i); if (n && !kept.has(i)) expect(ORDER.indexOf(n.era)).toBeLessThanOrEqual(e); }
+    }
   });
 });
