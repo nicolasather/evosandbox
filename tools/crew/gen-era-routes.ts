@@ -93,6 +93,6 @@ for (const t of targets) {
 const perEra = ERAS.map(e => `${e}:${out.filter(o => o.era === e).length}`).join(' ');
 console.log(`đường mới theo thời gian: ${out.length} cho ${new Set(out.map(o => o.targetId)).size} item — ${perEra}`);
 if (process.argv.includes('--write')) {
-  writeFileSync(join(process.cwd(), 'data', 'crew', 'routes.eras.json'), JSON.stringify({ schemaVersion: 1, note: 'Sinh bởi tools/crew/gen-era-routes.ts — theo thứ tự thời gian, không sửa tay', order: ERAS, routes: out }, null, 1) + '\n');
+  writeFileSync(join(process.cwd(), 'data', 'crew', 'routes.eras.json'), JSON.stringify({ schemaVersion: 1, note: 'Sinh bởi tools/crew/gen-era-routes.ts — theo thứ tự thời gian, không sửa tay', order: ERAS, routes: out }) + '\n');
   console.log('đã ghi data/crew/routes.eras.json');
 }
