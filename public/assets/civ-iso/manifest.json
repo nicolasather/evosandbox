@@ -699,8 +699,8 @@
    "h": 142
   },
   "npc_trader": {
-   "w": 173,
-   "h": 161
+   "w": 153,
+   "h": 130
   },
   "bust_trader": {
    "w": 144,
@@ -757,6 +757,30 @@
   "critter_deer": {
    "w": 70,
    "h": 74
+  },
+  "prop_lantern": {
+   "w": 90,
+   "h": 220
+  },
+  "prop_lantern_lit": {
+   "w": 89,
+   "h": 225
+  },
+  "critter_deer_walk": {
+   "w": 79,
+   "h": 81
+  },
+  "critter_deer_run": {
+   "w": 99,
+   "h": 84
+  },
+  "critter_deer_alert": {
+   "w": 74,
+   "h": 93
+  },
+  "critter_perch": {
+   "w": 65,
+   "h": 65
   }
  },
  "anims": {
@@ -1060,6 +1084,55 @@
    "w": 70,
    "h": 74,
    "fps": 3
+  },
+  "npc_trader": {
+   "n": 6,
+   "night": false,
+   "w": 153,
+   "h": 130,
+   "fps": 4
+  },
+  "prop_lantern": {
+   "n": 4,
+   "night": false,
+   "w": 90,
+   "h": 220,
+   "fps": 1.5
+  },
+  "prop_lantern_lit": {
+   "n": 7,
+   "night": false,
+   "w": 89,
+   "h": 225,
+   "fps": 7
+  },
+  "critter_deer_walk": {
+   "n": 8,
+   "night": false,
+   "w": 79,
+   "h": 81,
+   "fps": 9
+  },
+  "critter_deer_run": {
+   "n": 8,
+   "night": false,
+   "w": 99,
+   "h": 84,
+   "fps": 14
+  },
+  "critter_deer_alert": {
+   "n": 4,
+   "night": false,
+   "w": 74,
+   "h": 93,
+   "fps": 2.5
+  },
+  "critter_perch": {
+   "n": 6,
+   "night": false,
+   "w": 65,
+   "h": 65,
+   "fps": 2.5
   }
  }
 }

@@ -330,3 +330,4 @@ institutions that hold them and are linked, not reproduced.
 - `clean_sheets.py <folder of generated_sheet_NN.png>` removes the flat background of each AI sheet cell and writes `gNN.png` + `cells.json`.
 - `public/assets/civ-frames/g01-g03` (villager animation frames, played by `citizenSprite`) are copied from that output.
 - `build_iso.py <cleaned folder>` rewrites the static sprites in `public/assets/civ-iso` (ground, trees, buildings, props) from the same sheets; the cell-to-key table is at the top of the script. The v4 art stays in git history.
+- `build_gemini.py <folder with the 5 green-screen sheets>` adds the merchant, lantern post, deer and perched-bird strips (chroma key #00FF00, grids 6x6, 4x4, 8x8). The hunter and smith clips for the Realistic villager art are the `REAL_ROLE` table in `renderIso.ts` (sheets g18 and g11 in `public/assets/civ-frames`).

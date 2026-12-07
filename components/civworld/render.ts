@@ -10,7 +10,7 @@ import { CHILD_GROWTH_TICKS, phaseOf } from '@/lib/civ/extras';
 import { childGrowth } from '@/lib/civ/roles';
 import type { IsoAssets } from './isoAssets';
 import { drawFx, fxFrame, nightOf } from './fx';
-import { critterList } from './critters';
+import { critterList, lanternSpots } from './critters';
 import { paintWaterTiles } from './flatArt';
 import { buildArtGround, drawBuildingArt, drawCitizenArt, drawNodeArt } from './renderArt';
 import { findPier, puffs, smoke as paintSmoke } from './renderIso';
@@ -481,10 +481,11 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
   if (mid && !art) buildingFx(list, ctx, assets, s, f.now, (s.tick % DAY_TICKS) / DAY_TICKS >= 1 - NIGHT_FRACTION);
   if (mid && !art && f.animate && f.quality !== 'low') workDust(list, ctx, assets, s, f.now);
   if (hi && f.animate) ambientAnimals(list, ctx, assets, map, s, f.now);
+  if (art && art.animated) for (const l of lanternSpots(s, map.w)) if (l.x >= x0 && l.x <= x1 && l.y >= y0 && l.y <= y1) list.push({ y: l.y, draw: () => { const li = art.get(l.lit ? 'prop_lantern_lit' : 'prop_lantern'); if (!li) return; const h = 40; const w = li.width * h / li.height; ctx.drawImage(li, l.x * TILE - w / 2, l.y * TILE - h, w, h); } });
   // a visiting trader waits by the fire (and a caravan stands beside the market)
   if (art && s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && art.get('npc_trader')) {
     const fire = s.buildings[0]; const ti = art.get('npc_trader')!;
-    list.push({ y: fire.y + 2, draw: () => { const h = 38; const w = ti.width * h / ti.height; ctx.drawImage(ti, (fire.x + 2.5) * TILE - w / 2, (fire.y + 3) * TILE - 2 - h, w, h); } });
+    list.push({ y: fire.y + 2, draw: () => { const h = 44; const w = ti.width * h / ti.height; ctx.drawImage(ti, (fire.x + 2.5) * TILE - w / 2, (fire.y + 3) * TILE - 2 - h, w, h); } });
   } else if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan') && assets.get('char_trader_directional')) {
     const fire = s.buildings[0];
     list.push({ y: fire.y + 2, draw: () => { const tr = assets.get('char_trader_directional')!; ctx.drawImage(tr, 2 * 32, 0, 32, 48, (fire.x + 2) * TILE, (fire.y + 2) * TILE - 46, 32, 48); } });

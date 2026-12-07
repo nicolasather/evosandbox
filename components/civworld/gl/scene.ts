@@ -11,7 +11,7 @@ import { TILE, hitTest, isWater, tileAt, type Hit, type MapLike, type Terrain, t
 import type { FrameState } from '../render';
 import type { IsoAssets } from '../isoAssets';
 import { FxLayer } from './particles';
-import { critterList } from '../critters';
+import { critterList, lanternSpots } from '../critters';
 import { fxFrame } from '../fx';
 import { childImage, buildingSprite, buildingWidthPx, citizenSprite, FLAT_KINDS, findPier, isoHash, resourceSpriteKey, resourceWidthPx, treeHeightPx, treeSprite } from '../renderIso';
 import { Acc } from './acc';
@@ -98,6 +98,8 @@ export class Diorama3D {
   private kids: { p: Person | null; bb: Billboard | null; born: number }[] = [];
   private pier: { key: string; g: THREE.Group } | null = null;
   private traderArt = false;
+  private traderBB: Billboard | null = null;
+  private lanternPool: Billboard[] = [];
   private notesG = new THREE.Group();
   private notesKey = '';
   private smokeTex = radialTexture('rgba(235,232,225,0.9)', 'rgba(235,232,225,0)');
@@ -610,11 +612,12 @@ export class Diorama3D {
     if (show && !this.trader) {
       const g = new THREE.Group();
       const ti = A?.get('npc_trader');
-      if (A && ti) { const u = unitsOf(ti, 76, true); const bb = new Billboard(this.kit, true, true); bb.set(ti, u.w, u.h); const sh = towardCamera(8) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh); this.traderArt = true; }
+      if (A && ti) { const u = unitsOf(ti, 84, true); const bb = new Billboard(this.kit, true, true); bb.set(ti, u.w, u.h); const sh = towardCamera(8) * TOWARD; bb.mesh.position.set(sh, 0, sh); g.add(bb.mesh); this.traderArt = true; this.traderBB = bb; }
       else { const p = makePerson('trader', false); p.group.position.x = -0.5; p.tools.staff.visible = true; const mule = makeMule(); mule.position.x = 0.5; mule.rotation.y = -0.6; g.add(p.group, mule); this.traderArt = false; }
       this.world.add(g); this.trader = g;
     }
-    if (!show && this.trader) { this.world.remove(this.trader); this.trader = null; }
+    if (!show && this.trader) { this.world.remove(this.trader); this.trader = null; this.traderBB = null; }
+    if (this.trader && this.traderArt && this.traderBB && A) { const ti = A.get('npc_trader'); if (ti) { const u = unitsOf(ti, 84, true); this.traderBB.set(ti, u.w, u.h); } } // the trader talks: the strip advances with the clock
     if (this.trader && fire) { const o = this.traderArt ? 2.5 : 3; this.trader.position.set(fire.x + o, 0, fire.y + o); }
   }
 
@@ -702,6 +705,14 @@ export class Diorama3D {
       const u = unitsOf(img, c.size * 66); bb.set(img, u.w, u.h, c.flip); bb.mesh.position.set(c.x, c.z, c.y);
     });
     for (let i = list.length; i < this.critterPool.length; i++) this.critterPool[i].mesh.visible = false;
+    const lan = A && A.animated ? lanternSpots(s, map.w) : [];
+    lan.forEach((l, i) => {
+      let bb = this.lanternPool[i];
+      if (!bb) { bb = new Billboard(this.kit, true, true); this.lanternPool[i] = bb; this.world.add(bb.mesh); }
+      const img = A?.get(l.lit ? 'prop_lantern_lit' : 'prop_lantern'); if (!img) { bb.mesh.visible = false; return; }
+      const u = unitsOf(img, 58, true); bb.set(img, u.w, u.h); bb.mesh.position.set(l.x, 0, l.y);
+    });
+    for (let i = lan.length; i < this.lanternPool.length; i++) this.lanternPool[i].mesh.visible = false;
   }
 
   private weatherFx(s: CivState, f: FrameState, night: number, season: SeasonName) {

@@ -1,3 +1,12 @@
+## Merchant, lantern posts, deer on the move, perched birds, hunter and smith (2026-12-07)
+- Gemini green-screen sheets (merchant + donkey, lantern post, deer, bird on a twig) cut by `tools/civ-frames/build_gemini.py`. The old slice script used the wrong grids: the real ones are 6x6 (merchant), 4x4 (lantern), 8x8 (deer/bird). Sheet corners carry a Gemini watermark, so those frames are left out.
+- Visiting trader now talks and offers wares beside his donkey (6-frame strip, all three views).
+- Lantern posts at the front corner of finished market, well, assembly and gatehouse: calm by day, flickering lit lamp at dusk (all three views).
+- Ambient deer cross the grass now and then: walk, stop and look up, then run (grass only, never in fog of war, not in winter). A bird on a twig hops and looks around on a few grass tiles. New test `components/civworld/__tests__/critters.test.ts`.
+- Realistic villager art only: the hunter (g18: idle, walk, carrying game, drawing the bow) and the smith/toolmaker (g11: idle, walk, forging at the anvil) have their own clips.
+- Gemini's layout JSON listed 8 columns for sheets that really have 10 (g10, g11) so its frame numbers were not used as given; clips were chosen by looking at each frame.
+- Left out: fisher (g10, the game has no fishing), women sets (g13/g22/g24: their sheets duplicate each other and have no SE walk clip), Gemini sheets 06 and 08 (grid is uneven and the frames have captions burned in), torches (g25).
+
 ## Realistic villagers option and deer sprites (2026-12-07)
 - Settings > "Villager art": Blocky (default, voxel villagers that match the concept picture) or Realistic (semi-realistic adult villagers from sheets g17/g21/g23 with the same clips, the elder from g14 and children from g16). Not mixed on purpose: one style at a time.
 - Hunting game is now the animated grazing deer from the new sheet in all three views (3D keeps the deer still, in its first frame).

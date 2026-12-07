@@ -8,7 +8,7 @@ import type { AssetStore } from './assets';
 import type { IsoAssets } from './isoAssets';
 import { seasonIndex } from './decor';
 import { CHILD_GROWTH_TICKS } from '@/lib/civ/extras';
-import { critterList } from './critters';
+import { critterList, lanternSpots } from './critters';
 import { drawFx, fxFrame, nightOf } from './fx';
 import { childGrowth, roleOf } from '@/lib/civ/roles';
 
@@ -459,6 +459,11 @@ function clipOf(c: Citizen, s: CivState): string {
 
 /** Realistic set: the elder (g14) and the child (g16) only have idle and walk clips; every adult villager uses g17, g21, g23 (same clip table as g01-g03). */
 const REAL_ELDER: Record<string, [number, number]> = { idle_se: [0, 4], walk_se: [4, 4], idle_ne: [32, 4], walk_ne: [32, 4], sit: [24, 4] };
+/** Realistic set only: the hunter (g18) and the smith (g11) have their own sheets. role -> clip -> [sheet, first frame, count]; what is not listed uses the common villager clips. */
+const REAL_ROLE: Record<string, Record<string, [string, number, number]>> = {
+  hunter: { idle_se: ['g18', 0, 4], idle_ne: ['g18', 34, 4], walk_se: ['g18', 4, 8], walk_ne: ['g18', 40, 6], carryfood_se: ['g18', 19, 7], carryfood_ne: ['g18', 19, 7], gather_se: ['g18', 12, 6], gather_ne: ['g18', 12, 6] },
+  toolmaker: { idle_se: ['g11', 0, 4], idle_ne: ['g11', 40, 4], walk_se: ['g11', 4, 6], walk_ne: ['g11', 44, 6], cook_se: ['g11', 30, 8], cook_ne: ['g11', 30, 8] },
+};
 export function childImage(a: IsoAssets, now: number, i: number, moving: boolean): HTMLImageElement | HTMLCanvasElement | null {
   if (a.chars === 'real') { const f = moving ? 4 + (Math.floor(now / 110) + i) % 8 : Math.floor(now / 260 + i) % 4; const fr = a.frame('g16', f); if (fr) return fr; }
   return a.get('npc_child');
@@ -473,6 +478,13 @@ export function citizenSprite(a: IsoAssets, c: Citizen, s: CivState, now: number
     const resting = clip === 'sleep' || clip === 'eat'; const name = resting ? 'sit' : moving || clip.startsWith('carry') ? `walk_${dir}` : `idle_${dir}`;
     const [st, n] = REAL_ELDER[name] ?? REAL_ELDER.idle_se; const i = animate ? Math.floor(moving ? c.dist * 2 : now / 260) % n : 0;
     const fr = a.frame('g14', st + i); if (fr) return { img: fr, flip, h: 78, bob: 0 };
+  }
+  if (real && c.age !== 'elder') {
+    const rc = REAL_ROLE[roleOf(c, s)]?.[`${clip}_${dir}`];
+    if (rc) {
+      const i = animate ? Math.floor(Math.abs(moving ? c.dist * (rc[2] / 2) : now / (clip === 'walk' ? 110 : 150))) % rc[2] : 0;
+      const fr = a.frame(rc[0], rc[1] + i); if (fr) return { img: fr, flip, h: FRAME_H, bob: 0 };
+    }
   }
   const [start, n] = VIL[`${clip}_${dir}`] ?? VIL.idle_se;
   // walking is driven by distance so feet never slide; work and idle loops by the clock
@@ -668,8 +680,9 @@ export function drawFrameIso(ctx: CanvasRenderingContext2D, map: WorldMap, s: Ci
   }
   if (s.visitor && (s.visitor.kind === 'trader' || s.visitor.kind === 'caravan')) {
     const fire = s.buildings[0];
-    list.push({ d: depthOf(fire.x + 2.5, fire.y + 2.5), draw: () => { const p = center(fire.x + 2, fire.y + 2); shadow(ctx, p.x, p.y + 6, 22, 8); spr(ctx, a.get('npc_trader'), p.x, p.y + 8, 76, false); } });
+    list.push({ d: depthOf(fire.x + 2.5, fire.y + 2.5), draw: () => { const p = center(fire.x + 2, fire.y + 2); shadow(ctx, p.x, p.y + 6, 22, 8); spr(ctx, a.get('npc_trader'), p.x, p.y + 8, 84, false); } });
   }
+  if (a.animated) for (const l of lanternSpots(s, map.w)) if (inView(l.x, l.y)) list.push({ d: depthOf(l.x + 0.5, l.y + 0.5), draw: () => { const p = center(l.x - 0.5, l.y - 0.5); shadow(ctx, p.x, p.y + 6, 7, 3, 0.25); spr(ctx, a.get(l.lit ? 'prop_lantern_lit' : 'prop_lantern'), p.x, p.y + 8, 58, false); } });
   { // a wooden pier at the river bank once traders come by water
     const pier = hasCapability(s, 'trade') ? findPier(map, s.buildings[0]) : null;
     if (pier && inView(pier.x, pier.y) && s.revealed[pier.y * map.w + pier.x] === '1' && a.get('prop_pier')) list.push({ d: depthOf(pier.x + 0.5, pier.y + 0.5) - 0.1, draw: () => { const p = center(pier.x, pier.y); spr(ctx, a.get('prop_pier'), p.x, p.y + 21, 72, true); } });
