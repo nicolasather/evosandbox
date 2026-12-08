@@ -704,6 +704,633 @@
    "maxEra": "simulation",
    "fx": "smoke",
    "say": "{a} and {b} work together. Blended Compound is the result."
+  },
+  {
+   "id": "rx_scraper_blank",
+   "n": "Scraper Blank",
+   "l1": "A flake shaped to be worked into a scraper.",
+   "classes": [
+    "mineral",
+    "bone",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "metallurgy",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Scraper Blank is the result."
+  },
+  {
+   "id": "rx_hide_strip",
+   "n": "Hide Strip",
+   "l1": "A strip cut from a hide for lashing.",
+   "classes": [
+    "living",
+    "fibre",
+    "bone",
+    "edge"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Hide Strip is the result."
+  },
+  {
+   "id": "rx_pitch",
+   "n": "Sticky Pitch",
+   "l1": "Resin and ash melted into a sealing glue.",
+   "classes": [
+    "flame",
+    "wood",
+    "liquid",
+    "earth"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Sticky Pitch is the result."
+  },
+  {
+   "id": "rx_ember_pack",
+   "n": "Ember Pack",
+   "l1": "Coals wrapped to carry fire along.",
+   "classes": [
+    "flame",
+    "fibre",
+    "earth",
+    "wood"
+   ],
+   "minEra": "origins",
+   "maxEra": "settlement",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Ember Pack is the result."
+  },
+  {
+   "id": "rx_pole",
+   "n": "Trimmed Pole",
+   "l1": "A long pole with its branches cut off.",
+   "classes": [
+    "wood",
+    "edge",
+    "tool"
+   ],
+   "minEra": "origins",
+   "maxEra": "computing",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Trimmed Pole is the result."
+  },
+  {
+   "id": "rx_net_mesh",
+   "n": "Knotted Mesh",
+   "l1": "Cord knotted into an open net.",
+   "classes": [
+    "fibre",
+    "bone",
+    "living"
+   ],
+   "minEra": "origins",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Knotted Mesh is the result."
+  },
+  {
+   "id": "rx_clay_slab",
+   "n": "Clay Slab",
+   "l1": "A flat piece of worked clay.",
+   "classes": [
+    "earth",
+    "liquid",
+    "tool"
+   ],
+   "minEra": "fire",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Clay Slab is the result."
+  },
+  {
+   "id": "rx_fired_shard",
+   "n": "Fired Shard",
+   "l1": "A hard piece of baked clay.",
+   "classes": [
+    "earth",
+    "flame",
+    "mineral"
+   ],
+   "minEra": "fire",
+   "maxEra": "science",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Fired Shard is the result."
+  },
+  {
+   "id": "rx_charcoal_bed",
+   "n": "Charcoal Bed",
+   "l1": "A steady bed of hot coals.",
+   "classes": [
+    "flame",
+    "wood",
+    "earth"
+   ],
+   "minEra": "fire",
+   "maxEra": "industry",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Charcoal Bed is the result."
+  },
+  {
+   "id": "rx_seed_stock",
+   "n": "Seed Stock",
+   "l1": "Grain kept aside for sowing.",
+   "classes": [
+    "living",
+    "earth",
+    "fibre"
+   ],
+   "minEra": "agriculture",
+   "maxEra": "computing",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Seed Stock is the result."
+  },
+  {
+   "id": "rx_furrow_line",
+   "n": "Furrow",
+   "l1": "A groove ready to take seed.",
+   "classes": [
+    "earth",
+    "tool",
+    "living"
+   ],
+   "minEra": "agriculture",
+   "maxEra": "industry",
+   "fx": "dust",
+   "say": "{a} and {b} work together. Furrow is the result."
+  },
+  {
+   "id": "rx_woven_mat",
+   "n": "Woven Mat",
+   "l1": "Strips woven into a flat mat.",
+   "classes": [
+    "fibre",
+    "living",
+    "wood"
+   ],
+   "minEra": "agriculture",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Woven Mat is the result."
+  },
+  {
+   "id": "rx_plank",
+   "n": "Rough Plank",
+   "l1": "A board split from a trunk.",
+   "classes": [
+    "wood",
+    "edge",
+    "tool"
+   ],
+   "minEra": "settlement",
+   "maxEra": "computing",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Rough Plank is the result."
+  },
+  {
+   "id": "rx_brick_batch",
+   "n": "Brick Batch",
+   "l1": "Moulded blocks drying in rows.",
+   "classes": [
+    "earth",
+    "liquid",
+    "place",
+    "mineral"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Brick Batch is the result."
+  },
+  {
+   "id": "rx_rope_coil",
+   "n": "Rope Coil",
+   "l1": "Twisted cord coiled for hauling.",
+   "classes": [
+    "fibre",
+    "wood",
+    "tool"
+   ],
+   "minEra": "settlement",
+   "maxEra": "industry",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Rope Coil is the result."
+  },
+  {
+   "id": "rx_tally",
+   "n": "Tally Marks",
+   "l1": "Notches that count things.",
+   "classes": [
+    "idea",
+    "tool",
+    "wood",
+    "bone"
+   ],
+   "minEra": "settlement",
+   "maxEra": "simulation",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Tally Marks is the result."
+  },
+  {
+   "id": "rx_smelt_charge",
+   "n": "Smelter Charge",
+   "l1": "Ore and fuel loaded for smelting.",
+   "classes": [
+    "mineral",
+    "flame",
+    "metal",
+    "earth"
+   ],
+   "minEra": "metallurgy",
+   "maxEra": "industry",
+   "fx": "smoke",
+   "say": "{a} and {b} work together. Smelter Charge is the result."
+  },
+  {
+   "id": "rx_ingot",
+   "n": "Ingot",
+   "l1": "Melted metal poured into a block.",
+   "classes": [
+    "metal",
+    "flame",
+    "mineral"
+   ],
+   "minEra": "metallurgy",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Ingot is the result."
+  },
+  {
+   "id": "rx_cast_mould",
+   "n": "Casting Mould",
+   "l1": "A hollow form to pour metal into.",
+   "classes": [
+    "earth",
+    "metal",
+    "place",
+    "tool"
+   ],
+   "minEra": "metallurgy",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Casting Mould is the result."
+  },
+  {
+   "id": "rx_wheel_blank",
+   "n": "Wheel Blank",
+   "l1": "A round disc ready for an axle.",
+   "classes": [
+    "wood",
+    "metal",
+    "machine",
+    "place"
+   ],
+   "minEra": "civilization",
+   "maxEra": "industry",
+   "fx": "thud",
+   "say": "{a} and {b} work together. Wheel Blank is the result."
+  },
+  {
+   "id": "rx_axle_pair",
+   "n": "Axle and Hub",
+   "l1": "A turning shaft in a hub.",
+   "classes": [
+    "machine",
+    "wood",
+    "metal",
+    "tool"
+   ],
+   "minEra": "civilization",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Axle and Hub is the result."
+  },
+  {
+   "id": "rx_dye_bath",
+   "n": "Dye Bath",
+   "l1": "A vat of colour for cloth.",
+   "classes": [
+    "liquid",
+    "living",
+    "fibre",
+    "mineral"
+   ],
+   "minEra": "civilization",
+   "maxEra": "industry",
+   "fx": "splash",
+   "say": "{a} and {b} work together. Dye Bath is the result."
+  },
+  {
+   "id": "rx_ink",
+   "n": "Ink",
+   "l1": "A dark liquid that marks a surface.",
+   "classes": [
+    "liquid",
+    "earth",
+    "idea",
+    "living"
+   ],
+   "minEra": "civilization",
+   "maxEra": "simulation",
+   "fx": "splash",
+   "say": "{a} and {b} work together. Ink is the result."
+  },
+  {
+   "id": "rx_writing_sheet",
+   "n": "Writing Sheet",
+   "l1": "A flat sheet ready for marks.",
+   "classes": [
+    "fibre",
+    "idea",
+    "place",
+    "living"
+   ],
+   "minEra": "civilization",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Writing Sheet is the result."
+  },
+  {
+   "id": "rx_ledger",
+   "n": "Ledger Page",
+   "l1": "Records of what was given and owed.",
+   "classes": [
+    "idea",
+    "fibre",
+    "place",
+    "signal"
+   ],
+   "minEra": "trade",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Ledger Page is the result."
+  },
+  {
+   "id": "rx_coin_blank",
+   "n": "Coin Blank",
+   "l1": "A small metal disc waiting to be struck.",
+   "classes": [
+    "metal",
+    "tool",
+    "mineral"
+   ],
+   "minEra": "trade",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Coin Blank is the result."
+  },
+  {
+   "id": "rx_balance",
+   "n": "Balance Beam",
+   "l1": "A beam that compares two weights.",
+   "classes": [
+    "metal",
+    "wood",
+    "machine",
+    "idea"
+   ],
+   "minEra": "trade",
+   "maxEra": "science",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Balance Beam is the result."
+  },
+  {
+   "id": "rx_chart",
+   "n": "Route Chart",
+   "l1": "A map of paths and waypoints.",
+   "classes": [
+    "place",
+    "idea",
+    "fibre",
+    "signal"
+   ],
+   "minEra": "trade",
+   "maxEra": "simulation",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Route Chart is the result."
+  },
+  {
+   "id": "rx_ground_lens",
+   "n": "Ground Lens",
+   "l1": "Glass ground to bend light.",
+   "classes": [
+    "glass",
+    "mineral",
+    "tool",
+    "machine"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Ground Lens is the result."
+  },
+  {
+   "id": "rx_distillate",
+   "n": "Distillate",
+   "l1": "A liquid separated by heat.",
+   "classes": [
+    "liquid",
+    "flame",
+    "glass",
+    "machine"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "steam",
+   "say": "{a} and {b} work together. Distillate is the result."
+  },
+  {
+   "id": "rx_reading",
+   "n": "Instrument Reading",
+   "l1": "A measured value written down.",
+   "classes": [
+    "signal",
+    "idea",
+    "machine",
+    "glass"
+   ],
+   "minEra": "science",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Instrument Reading is the result."
+  },
+  {
+   "id": "rx_piston_part",
+   "n": "Piston Part",
+   "l1": "A sliding part in a cylinder.",
+   "classes": [
+    "machine",
+    "metal",
+    "energy"
+   ],
+   "minEra": "industry",
+   "maxEra": "computing",
+   "fx": "clink",
+   "say": "{a} and {b} work together. Piston Part is the result."
+  },
+  {
+   "id": "rx_boiler_charge",
+   "n": "Boiler Charge",
+   "l1": "Water and fuel loaded to make steam.",
+   "classes": [
+    "liquid",
+    "flame",
+    "metal",
+    "machine"
+   ],
+   "minEra": "industry",
+   "maxEra": "electric",
+   "fx": "steam",
+   "say": "{a} and {b} work together. Boiler Charge is the result."
+  },
+  {
+   "id": "rx_belt_drive",
+   "n": "Belt Drive",
+   "l1": "A belt carrying motion between wheels.",
+   "classes": [
+    "machine",
+    "fibre",
+    "metal",
+    "energy"
+   ],
+   "minEra": "industry",
+   "maxEra": "computing",
+   "fx": "rustle",
+   "say": "{a} and {b} work together. Belt Drive is the result."
+  },
+  {
+   "id": "rx_coil",
+   "n": "Wire Coil",
+   "l1": "Wire wound into a coil.",
+   "classes": [
+    "metal",
+    "signal",
+    "energy"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Wire Coil is the result."
+  },
+  {
+   "id": "rx_current",
+   "n": "Current Path",
+   "l1": "A route for electricity to flow.",
+   "classes": [
+    "energy",
+    "signal",
+    "metal",
+    "machine"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Current Path is the result."
+  },
+  {
+   "id": "rx_switch_part",
+   "n": "Switch Part",
+   "l1": "A part that makes or breaks a path.",
+   "classes": [
+    "machine",
+    "signal",
+    "metal",
+    "tool"
+   ],
+   "minEra": "electric",
+   "maxEra": "simulation",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Switch Part is the result."
+  },
+  {
+   "id": "rx_chip_wafer",
+   "n": "Chip Wafer",
+   "l1": "A thin slice prepared for circuits.",
+   "classes": [
+    "glass",
+    "signal",
+    "mineral",
+    "machine"
+   ],
+   "minEra": "computing",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Chip Wafer is the result."
+  },
+  {
+   "id": "rx_code_snippet",
+   "n": "Code Snippet",
+   "l1": "A few lines that do one job.",
+   "classes": [
+    "idea",
+    "signal",
+    "tool"
+   ],
+   "minEra": "computing",
+   "maxEra": "simulation",
+   "fx": "snap",
+   "say": "{a} and {b} work together. Code Snippet is the result."
+  },
+  {
+   "id": "rx_packet",
+   "n": "Data Packet",
+   "l1": "A small unit of data sent on.",
+   "classes": [
+    "signal",
+    "energy",
+    "idea"
+   ],
+   "minEra": "network",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Data Packet is the result."
+  },
+  {
+   "id": "rx_link",
+   "n": "Network Link",
+   "l1": "A route joining two machines.",
+   "classes": [
+    "signal",
+    "place",
+    "machine"
+   ],
+   "minEra": "network",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Network Link is the result."
+  },
+  {
+   "id": "rx_model",
+   "n": "Working Model",
+   "l1": "A simplified version used to test an idea.",
+   "classes": [
+    "idea",
+    "machine",
+    "signal",
+    "tool"
+   ],
+   "minEra": "games",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Working Model is the result."
+  },
+  {
+   "id": "rx_render",
+   "n": "Render Pass",
+   "l1": "One pass of a scene being drawn.",
+   "classes": [
+    "idea",
+    "signal",
+    "glass",
+    "energy"
+   ],
+   "minEra": "games",
+   "maxEra": "simulation",
+   "fx": "spark",
+   "say": "{a} and {b} work together. Render Pass is the result."
   }
  ]
 }
