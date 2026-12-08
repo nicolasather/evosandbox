@@ -1,0 +1,250 @@
+{
+ "batch": "early-materials-2026-12",
+ "era": "origins",
+ "fixture": false,
+ "schemaVersion": 3,
+ "sources": {
+  "wiki_ochre": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ochre",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ochre"
+  },
+  "wiki_resin": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Resin",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Resin"
+  },
+  "wiki_birch_bark": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark"
+  }
+ },
+ "seeds": [
+  {
+   "aliases": [],
+   "canonicalName": "Red Ochre",
+   "category": "material",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -300000,
+    "rangeEnd": -75000,
+    "anchorYear": null,
+    "display": "processed and used from about 300,000 years ago",
+    "uncertainty": "The page dates ochre processing and use in Africa to about 300,000 years ago; engraved pieces at Blombos Cave are about 75,000 years old."
+   },
+   "claims": [
+    {
+     "claimId": "red_ochre_l1",
+     "layer": "l1",
+     "text": "A natural earth pigment made mostly of iron oxide with some clay and sand, ranging from yellow to deep orange or brown; red ochre gets its tint from hematite.",
+     "sourceIds": [
+      "wiki_ochre"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "red_ochre_l2",
+     "layer": "l2",
+     "text": "Early people used it for body paint, burials and art; processed ochre in Africa dates to about 300,000 years ago.",
+     "sourceIds": [
+      "wiki_ochre"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "red_ochre_l3",
+     "layer": "l3",
+     "text": "Engraved ochre pieces from Blombos Cave in South Africa are about 75,000 years old, and at Le Moustier ground goethite ochre was mixed with cooked bitumen to make handle putty.",
+     "sourceIds": [
+      "wiki_ochre"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    }
+   ],
+   "itemId": "red_ochre",
+   "materialProperties": {
+    "family": "stone",
+    "properties": [
+     "soft",
+     "coloured"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "uncommon",
+   "schemaVersion": 3,
+   "tags": [
+    "material",
+    "pigment",
+    "stone age"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "polished_stone",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "material": "stone",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  },
+  {
+   "aliases": [],
+   "canonicalName": "Birch Bark",
+   "category": "material",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -200000,
+    "rangeEnd": -40000,
+    "anchorYear": null,
+    "display": "in use by about 200,000 years ago",
+    "uncertainty": "The bark page gives no date; the range is bounded by the Neanderthal birch tar on the birch tar page, which could only be made from bark."
+   },
+   "claims": [
+    {
+     "claimId": "birch_bark_l1",
+     "layer": "l1",
+     "text": "The outer bark of several Eurasian and North American birch trees: a dense white outer layer over a porous inner layer, strong, water-resistant and easy to cut, bend and sew.",
+     "sourceIds": [
+      "wiki_birch_bark"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "birch_bark_l2",
+     "layer": "l2",
+     "text": "It makes excellent tinder, and people have used it for writing and building since prehistoric times.",
+     "sourceIds": [
+      "wiki_birch_bark"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "birch_bark_l3",
+     "layer": "l3",
+     "text": "It peels best in spring or early summer; from dead wood it is taken by cutting a lengthwise slit and prying the bark away.",
+     "sourceIds": [
+      "wiki_birch_bark"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    }
+   ],
+   "itemId": "birch_bark",
+   "materialProperties": {
+    "family": "wood",
+    "properties": [
+     "flammable",
+     "waterproof"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "common",
+   "schemaVersion": 3,
+   "tags": [
+    "material",
+    "bark",
+    "stone age"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "plant",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "material": "wood",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  },
+  {
+   "aliases": [],
+   "canonicalName": "Plant Resin",
+   "category": "material",
+   "chronology": {
+    "era": "origins",
+    "rangeStart": -71000,
+    "rangeEnd": -61000,
+    "anchorYear": null,
+    "display": "used as glue no later than 71,000 years ago",
+    "uncertainty": "The resin page says only that the oldest use was as an adhesive in the late Middle Stone Age of Southern Africa and gives no date; the range comes from the Sibudu Cave page."
+   },
+   "claims": [
+    {
+     "claimId": "plant_resin_l1",
+     "layer": "l1",
+     "text": "A thick liquid or solid, mostly terpenes, that plants secrete after injury; it does not dissolve in water and can set into a polymer.",
+     "sourceIds": [
+      "wiki_resin"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "plant_resin_l2",
+     "layer": "l2",
+     "text": "Its oldest known use was as an adhesive to attach stone tools to handles in the late Middle Stone Age of Southern Africa.",
+     "sourceIds": [
+      "wiki_resin"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    },
+    {
+     "claimId": "plant_resin_l3",
+     "layer": "l3",
+     "text": "At Sibudu Cave about 71,000 years ago it was mixed with red ochre into a compound glue for spear points.",
+     "sourceIds": [
+      "wiki_sibudu"
+     ],
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+    }
+   ],
+   "itemId": "plant_resin",
+   "materialProperties": {
+    "family": "organic",
+    "properties": [
+     "sticky",
+     "flammable"
+    ]
+   },
+   "modeEligibility": [
+    "main-evolution",
+    "survival",
+    "reverse-evolution",
+    "minimum-path"
+   ],
+   "rarity": "uncommon",
+   "schemaVersion": 3,
+   "tags": [
+    "material",
+    "adhesive",
+    "stone age"
+   ],
+   "truthStatus": "pending_evidence",
+   "visualBrief": {
+    "archetype": "plant",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "material": "organic",
+    "stylized": true
+   },
+   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+  }
+ ]
+}
