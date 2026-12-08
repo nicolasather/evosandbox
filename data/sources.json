@@ -2507,6 +2507,33 @@
    "title": "Sibudu Cave",
    "type": "encyclopedia",
    "url": "https://en.wikipedia.org/wiki/Sibudu_Cave"
+  },
+  "wiki_ochre": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ochre",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ochre"
+  },
+  "wiki_resin": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Resin",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Resin"
+  },
+  "wiki_birch_bark": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark"
   }
  }
 }

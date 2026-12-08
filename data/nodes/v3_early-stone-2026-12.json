@@ -78,5 +78,45 @@
     ],
     "vis": "awl",
     "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "abstract_diagram",
+    "cat": "technology",
+    "caution": "The page gives 61,000 years ago for the earliest heat-treated compound gluing.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives 61,000 years ago for the earliest heat-treated compound gluing."
+    },
+    "date": "no later than 71,000 years ago",
+    "ds": -66000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "ochre_gum_adhesive",
+    "l1": "A compound glue of plant gum and red ochre, used to haft stone points into wooden handles to make spears.",
+    "l2": "Making it needed correct proportions of the ingredients and controlled heating, which researchers took as evidence of complex cognition.",
+    "l3": "At Sibudu Cave, Still Bay points carry compound adhesive residue on their bases, and Howiesons Poort blades were fixed with ochre and plant adhesive.",
+    "n": "Ochre and Gum Adhesive",
+    "no": 3125,
+    "physicalProperties": {
+      "family": "organic"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "plant_resin",
+        "red_ochre"
+      ]
+    ],
+    "src": [
+      "wiki_sibudu"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "material",
+      "adhesive",
+      "stone age"
+    ],
+    "vis": "abstract_diagram",
+    "visualArchetype": "abstract_diagram"
   }
 ]

@@ -53,7 +53,9 @@
      "sourceIds": [
       "wiki_ochre"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "red_ochre_l2",
@@ -62,7 +64,9 @@
      "sourceIds": [
       "wiki_ochre"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "red_ochre_l3",
@@ -71,7 +75,9 @@
      "sourceIds": [
       "wiki_ochre"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "red_ochre",
@@ -95,14 +101,19 @@
     "pigment",
     "stone age"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "polished_stone",
-    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
     "material": "stone",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   },
   {
    "aliases": [],
@@ -124,7 +135,9 @@
      "sourceIds": [
       "wiki_birch_bark"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "birch_bark_l2",
@@ -133,7 +146,9 @@
      "sourceIds": [
       "wiki_birch_bark"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "birch_bark_l3",
@@ -142,7 +157,9 @@
      "sourceIds": [
       "wiki_birch_bark"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "birch_bark",
@@ -166,14 +183,19 @@
     "bark",
     "stone age"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "plant",
-    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
     "material": "wood",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   },
   {
    "aliases": [],
@@ -182,10 +204,10 @@
    "chronology": {
     "era": "origins",
     "rangeStart": -71000,
-    "rangeEnd": -61000,
+    "rangeEnd": -71000,
     "anchorYear": null,
     "display": "used as glue no later than 71,000 years ago",
-    "uncertainty": "The resin page says only that the oldest use was as an adhesive in the late Middle Stone Age of Southern Africa and gives no date; the range comes from the Sibudu Cave page."
+    "uncertainty": "The resin page gives no date; the Sibudu Cave page shows resin in a compound glue about 71,000 years ago, so the date is a latest bound, not the first use."
    },
    "claims": [
     {
@@ -195,7 +217,9 @@
      "sourceIds": [
       "wiki_resin"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "plant_resin_l2",
@@ -204,7 +228,9 @@
      "sourceIds": [
       "wiki_resin"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "plant_resin_l3",
@@ -213,7 +239,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; no editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "plant_resin",
@@ -237,14 +265,19 @@
     "adhesive",
     "stone age"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "plant",
-    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; not yet reviewed.",
+    "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
     "material": "organic",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   }
  ]
 }

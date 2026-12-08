@@ -1,11 +1,13 @@
 {
   "anchorHashes": {
     "bone_arrow_point": "a59df056b29e3ef65a8b17ab068997cfb5b27ae2d639a5a851e135033cd76469",
-    "levallois_core": "0f5b4113174cff554673f756f30c896bf48eef6ea1a5a13eb19b616fede0ec28"
+    "levallois_core": "0f5b4113174cff554673f756f30c896bf48eef6ea1a5a13eb19b616fede0ec28",
+    "ochre_gum_adhesive": "36bfef2fe8e1f869f9295f4d7bbcddb3812d9b4a92a37e7635709c70944de463"
   },
   "anchorsPublished": [
     "bone_arrow_point",
-    "levallois_core"
+    "levallois_core",
+    "ochre_gum_adhesive"
   ],
   "batch": "early-stone-2026-12",
   "blocked": {
@@ -17,25 +19,17 @@
         "MISSING_REQUIRED_COMPONENT"
       ],
       "seedHash": "d7c6dd2ff232729d837e4e1e80582ee8d8aa38d0274ddf1070f6d8c7b0ab7184"
-    },
-    "ochre_gum_adhesive": {
-      "missingPrerequisites": [
-        "an ochre (iron oxide) catalogue item and a plant gum or resin item"
-      ],
-      "reasonCodes": [
-        "MISSING_REQUIRED_COMPONENT"
-      ],
-      "seedHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13"
     }
   },
   "catalogueNumbers": {
     "bone_arrow_point": 3122,
-    "levallois_core": 3121
+    "levallois_core": 3121,
+    "ochre_gum_adhesive": 3125
   },
   "compilerVersion": "anchor-compiler-1",
   "counts": {
-    "nodesAfter": 2961,
-    "published": 2
+    "nodesAfter": 2964,
+    "published": 3
   },
   "fixture": false,
   "notPublished": {
@@ -43,12 +37,16 @@
       "anchor_blocked",
       "MISSING_REQUIRED_COMPONENT"
     ],
-    "ochre_gum_adhesive": [
-      "anchor_blocked",
-      "MISSING_REQUIRED_COMPONENT"
+    "bone_arrow_point": [
+      "frozen_anchor_failed_revalidation",
+      "seed_missing_or_facts_not_ready"
+    ],
+    "levallois_core": [
+      "frozen_anchor_failed_revalidation",
+      "seed_missing_or_facts_not_ready"
     ]
   },
-  "releaseHash": "ea253120c2e6594a698e2c51cb07b46f7e7f707180aba5d54e3ddfff044f87d3",
+  "releaseHash": "6cd2b68201d61c4a571d97e6ea3a630fbab9e679d6493f5c756e62a75f6b8309",
   "rulesVersion": "craft-rules-1",
   "schemaVersion": 1
 }

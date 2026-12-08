@@ -1,0 +1,83 @@
+{
+  "anchors": {
+    "plant_resin": {
+      "acceptedBy": "le_anh_tuan",
+      "action": "cut",
+      "anchorHash": "c1cf8e28173861b3a27b3d1f18fa681ae9e80c08ecc05fa8a78648b9566508ad",
+      "author": "claude_build",
+      "chronologyExplanation": "A stone flake and wood exist from the start of Origins, before this item.",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "handaxe",
+        "wood"
+      ],
+      "inputRoles": [
+        "edge",
+        "workpiece"
+      ],
+      "legacyKey": "handaxe wood",
+      "mechanism": "A sharp flake nicks the trunk of a resin-bearing tree so the sticky resin seeps out and can be gathered.",
+      "recipeKey": "recipe-v2:2:7:handaxe4:wood",
+      "requiredConditions": [],
+      "review": [
+        "ARCHETYPE_NOT_AUTOMATICALLY_JUDGEABLE"
+      ],
+      "reviewStatus": "editor_accepted",
+      "revision": 2,
+      "revisionReason": "Chronology widened to a single latest-bound year (71,000 BP) so the resin precedes the compound adhesive",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "62954cdfe664fb988e1324dfb4aff9cdac20acb7340d5fb7a6d6bf8e5f68a54c",
+      "sourceSupportIds": [],
+      "supersedes": "b6171ec4933ce067e983f22e95d9617294be9cdefa22acf9c0c75e43c6f0e12c",
+      "targetId": "plant_resin",
+      "warnings": [
+        "ingredient_evidence_pending:handaxe"
+      ]
+    },
+    "red_ochre": {
+      "action": "grind",
+      "anchorHash": "f7edec2c977c14680ceeb108fe809546525d3060839a89e4eba03f0c33f12400",
+      "author": "claude_build",
+      "chronologyExplanation": "Both are stone and stone tools from Origins, before this item.",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "flake_tool",
+        "stone"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "legacyKey": "flake_tool stone",
+      "mechanism": "A lump of iron-rich stone is ground against a hard stone until it wears down into a coloured powder.",
+      "recipeKey": "recipe-v2:2:10:flake_tool5:stone",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "43516aa595457a55d2f528256a42bd0a31b312f68a1694dbfc03c449c472e72a",
+      "sourceSupportIds": [],
+      "targetId": "red_ochre",
+      "warnings": [
+        "ingredient_evidence_pending:flake_tool"
+      ]
+    }
+  },
+  "batch": "early-materials-2026-12",
+  "blocked": {
+    "birch_bark": {
+      "missingPrerequisites": [
+        "an edged tool paired with wood that is not already used by another recipe"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7345b343c332280ff35a8fbb1a0a8ba34a9ec55d3ba78e002eb47b4455d1d8c6"
+    }
+  },
+  "compilerVersion": "anchor-compiler-1",
+  "rulesVersion": "craft-rules-1",
+  "schemaVersion": 1
+}

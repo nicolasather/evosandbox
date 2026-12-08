@@ -57,6 +57,38 @@
       "warnings": [
         "ingredient_evidence_pending:oldowan_handaxe"
       ]
+    },
+    "ochre_gum_adhesive": {
+      "acceptedBy": "le_anh_tuan",
+      "action": "press",
+      "anchorHash": "36bfef2fe8e1f869f9295f4d7bbcddb3812d9b4a92a37e7635709c70944de463",
+      "author": "claude_build",
+      "chronologyExplanation": "Red ochre was in use by about 300,000 years ago and resin as glue by 71,000 years ago, so both exist when the compound adhesive appears.",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "plant_resin",
+        "red_ochre"
+      ],
+      "inputRoles": [
+        "fuel",
+        "workpiece"
+      ],
+      "legacyKey": "plant_resin red_ochre",
+      "mechanism": "Powdered red ochre is pressed into warmed plant resin until the two make a sticky paste that sets hard around a stone point.",
+      "recipeKey": "recipe-v2:2:11:plant_resin9:red_ochre",
+      "requiredConditions": [
+        "gentle heat from a fire"
+      ],
+      "review": [
+        "ARCHETYPE_NOT_AUTOMATICALLY_JUDGEABLE"
+      ],
+      "reviewStatus": "editor_accepted",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13",
+      "sourceSupportIds": [],
+      "targetId": "ochre_gum_adhesive",
+      "warnings": []
     }
   },
   "batch": "early-stone-2026-12",
@@ -69,15 +101,6 @@
         "MISSING_REQUIRED_COMPONENT"
       ],
       "seedHash": "d7c6dd2ff232729d837e4e1e80582ee8d8aa38d0274ddf1070f6d8c7b0ab7184"
-    },
-    "ochre_gum_adhesive": {
-      "missingPrerequisites": [
-        "an ochre (iron oxide) catalogue item and a plant gum or resin item"
-      ],
-      "reasonCodes": [
-        "MISSING_REQUIRED_COMPONENT"
-      ],
-      "seedHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13"
     }
   },
   "compilerVersion": "anchor-compiler-1",

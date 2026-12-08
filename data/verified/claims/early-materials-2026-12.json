@@ -1,0 +1,213 @@
+{
+  "batch": "early-materials-2026-12",
+  "fixture": false,
+  "items": {
+    "plant_resin": {
+      "anchor": {
+        "acceptedBy": "le_anh_tuan",
+        "action": "cut",
+        "anchorHash": "c1cf8e28173861b3a27b3d1f18fa681ae9e80c08ecc05fa8a78648b9566508ad",
+        "author": "claude_build",
+        "chronologyExplanation": "A stone flake and wood exist from the start of Origins, before this item.",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "handaxe",
+          "wood"
+        ],
+        "inputRoles": [
+          "edge",
+          "workpiece"
+        ],
+        "legacyKey": "handaxe wood",
+        "mechanism": "A sharp flake nicks the trunk of a resin-bearing tree so the sticky resin seeps out and can be gathered.",
+        "recipeKey": "recipe-v2:2:7:handaxe4:wood",
+        "requiredConditions": [],
+        "review": [
+          "ARCHETYPE_NOT_AUTOMATICALLY_JUDGEABLE"
+        ],
+        "reviewStatus": "editor_accepted",
+        "revision": 2,
+        "revisionReason": "Chronology widened to a single latest-bound year (71,000 BP) so the resin precedes the compound adhesive",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "62954cdfe664fb988e1324dfb4aff9cdac20acb7340d5fb7a6d6bf8e5f68a54c",
+        "sourceSupportIds": [],
+        "supersedes": "b6171ec4933ce067e983f22e95d9617294be9cdefa22acf9c0c75e43c6f0e12c",
+        "targetId": "plant_resin",
+        "warnings": [
+          "ingredient_evidence_pending:handaxe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "used as glue no later than 71,000 years ago",
+        "era": "origins",
+        "rangeEnd": -71000,
+        "rangeStart": -71000,
+        "uncertainty": "The resin page gives no date; the Sibudu Cave page shows resin in a compound glue about 71,000 years ago, so the date is a latest bound, not the first use."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "plant_resin_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_resin"
+          ],
+          "text": "A thick liquid or solid, mostly terpenes, that plants secrete after injury; it does not dissolve in water and can set into a polymer."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "plant_resin_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_resin"
+          ],
+          "text": "Its oldest known use was as an adhesive to attach stone tools to handles in the late Middle Stone Age of Southern Africa."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "plant_resin_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "At Sibudu Cave about 71,000 years ago it was mixed with red ochre into a compound glue for spear points."
+        }
+      ],
+      "contentHash": "62954cdfe664fb988e1324dfb4aff9cdac20acb7340d5fb7a6d6bf8e5f68a54c",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "organic",
+        "properties": [
+          "sticky",
+          "flammable"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "plant",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "organic",
+        "stylized": true
+      }
+    },
+    "red_ochre": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "f7edec2c977c14680ceeb108fe809546525d3060839a89e4eba03f0c33f12400",
+        "author": "claude_build",
+        "chronologyExplanation": "Both are stone and stone tools from Origins, before this item.",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "flake_tool",
+          "stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "flake_tool stone",
+        "mechanism": "A lump of iron-rich stone is ground against a hard stone until it wears down into a coloured powder.",
+        "recipeKey": "recipe-v2:2:10:flake_tool5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "43516aa595457a55d2f528256a42bd0a31b312f68a1694dbfc03c449c472e72a",
+        "sourceSupportIds": [],
+        "targetId": "red_ochre",
+        "warnings": [
+          "ingredient_evidence_pending:flake_tool"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "processed and used from about 300,000 years ago",
+        "era": "origins",
+        "rangeEnd": -75000,
+        "rangeStart": -300000,
+        "uncertainty": "The page dates ochre processing and use in Africa to about 300,000 years ago; engraved pieces at Blombos Cave are about 75,000 years old."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "red_ochre_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ochre"
+          ],
+          "text": "A natural earth pigment made mostly of iron oxide with some clay and sand, ranging from yellow to deep orange or brown; red ochre gets its tint from hematite."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "red_ochre_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ochre"
+          ],
+          "text": "Early people used it for body paint, burials and art; processed ochre in Africa dates to about 300,000 years ago."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "red_ochre_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ochre"
+          ],
+          "text": "Engraved ochre pieces from Blombos Cave in South Africa are about 75,000 years old, and at Le Moustier ground goethite ochre was mixed with cooked bitumen to make handle putty."
+        }
+      ],
+      "contentHash": "43516aa595457a55d2f528256a42bd0a31b312f68a1694dbfc03c449c472e72a",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "soft",
+          "coloured"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    }
+  },
+  "schemaVersion": 1
+}

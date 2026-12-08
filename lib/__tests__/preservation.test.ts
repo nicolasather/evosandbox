@@ -8,7 +8,7 @@ import { MODES } from '@/lib/modes/registry';
 describe('preservation baseline', () => {
   it('keeps every discovery, era, category and source', () => {
     // exp28 (g13) items are sourced additions on top of this baseline; the 2758 below must never change
-    const orig = (db.nodes as { id: string; hidden?: boolean; src: string[] }[]).filter(n => !n.id.startsWith('exp28_') && !['levallois_core', 'bone_arrow_point'].includes(n.id));
+    const orig = (db.nodes as { id: string; hidden?: boolean; src: string[] }[]).filter(n => !n.id.startsWith('exp28_') && !['levallois_core', 'bone_arrow_point', 'red_ochre', 'plant_resin', 'ochre_gum_adhesive'].includes(n.id));
     expect(orig.length).toBe(2758); // 918 base + 999 exp26 (g11) + 841 anc27 individual-recipe items (g12)
     expect(db.eras.length).toBe(14);
     expect(db.categories.length).toBe(13);
@@ -18,7 +18,7 @@ describe('preservation baseline', () => {
   });
 
   it('keeps every recipe', () => {
-    const recipes = (db.nodes as { id: string; rec?: unknown[] }[]).filter(x => !x.id.startsWith('exp28_') && !['levallois_core', 'bone_arrow_point'].includes(x.id)).reduce((n, x) => n + (Array.isArray(x.rec) ? x.rec.length : 0), 0);
+    const recipes = (db.nodes as { id: string; rec?: unknown[] }[]).filter(x => !x.id.startsWith('exp28_') && !['levallois_core', 'bone_arrow_point', 'red_ochre', 'plant_resin', 'ochre_gum_adhesive'].includes(x.id)).reduce((n, x) => n + (Array.isArray(x.rec) ? x.rec.length : 0), 0);
     expect(recipes).toBe(BASELINE_RECIPES);
   });
 

@@ -1,0 +1,83 @@
+[
+  {
+    "artifactType": "ground-stone",
+    "cat": "material",
+    "caution": "The page dates ochre processing and use in Africa to about 300,000 years ago; engraved pieces at Blombos Cave are about 75,000 years old.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates ochre processing and use in Africa to about 300,000 years ago; engraved pieces at Blombos Cave are about 75,000 years old."
+    },
+    "date": "processed and used from about 300,000 years ago",
+    "ds": -187500,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "red_ochre",
+    "l1": "A natural earth pigment made mostly of iron oxide with some clay and sand, ranging from yellow to deep orange or brown; red ochre gets its tint from hematite.",
+    "l2": "Early people used it for body paint, burials and art; processed ochre in Africa dates to about 300,000 years ago.",
+    "l3": "Engraved ochre pieces from Blombos Cave in South Africa are about 75,000 years old, and at Le Moustier ground goethite ochre was mixed with cooked bitumen to make handle putty.",
+    "n": "Red Ochre",
+    "no": 3123,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "flake_tool",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_ochre"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "material",
+      "pigment",
+      "stone age"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  },
+  {
+    "artifactType": "plant",
+    "cat": "material",
+    "caution": "The resin page gives no date; the Sibudu Cave page shows resin in a compound glue about 71,000 years ago, so the date is a latest bound, not the first use.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The resin page gives no date; the Sibudu Cave page shows resin in a compound glue about 71,000 years ago, so the date is a latest bound, not the first use."
+    },
+    "date": "used as glue no later than 71,000 years ago",
+    "ds": -71000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "plant_resin",
+    "l1": "A thick liquid or solid, mostly terpenes, that plants secrete after injury; it does not dissolve in water and can set into a polymer.",
+    "l2": "Its oldest known use was as an adhesive to attach stone tools to handles in the late Middle Stone Age of Southern Africa.",
+    "l3": "At Sibudu Cave about 71,000 years ago it was mixed with red ochre into a compound glue for spear points.",
+    "n": "Plant Resin",
+    "no": 3124,
+    "physicalProperties": {
+      "family": "organic"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "handaxe",
+        "wood"
+      ]
+    ],
+    "src": [
+      "wiki_resin",
+      "wiki_sibudu"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "material",
+      "adhesive",
+      "stone age"
+    ],
+    "vis": "plant",
+    "visualArchetype": "plant"
+  }
+]

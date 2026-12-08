@@ -1,0 +1,41 @@
+{
+  "anchorHashes": {
+    "plant_resin": "c1cf8e28173861b3a27b3d1f18fa681ae9e80c08ecc05fa8a78648b9566508ad",
+    "red_ochre": "f7edec2c977c14680ceeb108fe809546525d3060839a89e4eba03f0c33f12400"
+  },
+  "anchorsPublished": [
+    "plant_resin",
+    "red_ochre"
+  ],
+  "batch": "early-materials-2026-12",
+  "blocked": {
+    "birch_bark": {
+      "missingPrerequisites": [
+        "an edged tool paired with wood that is not already used by another recipe"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7345b343c332280ff35a8fbb1a0a8ba34a9ec55d3ba78e002eb47b4455d1d8c6"
+    }
+  },
+  "catalogueNumbers": {
+    "plant_resin": 3124,
+    "red_ochre": 3123
+  },
+  "compilerVersion": "anchor-compiler-1",
+  "counts": {
+    "nodesAfter": 2963,
+    "published": 2
+  },
+  "fixture": false,
+  "notPublished": {
+    "birch_bark": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ]
+  },
+  "releaseHash": "16a28089badde2cb6ec1a5f609f8963043f7ce8abad1531ef88cdc0135800957",
+  "rulesVersion": "craft-rules-1",
+  "schemaVersion": 1
+}
