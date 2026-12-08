@@ -24,7 +24,9 @@
      "sourceIds": [
       "wiki_birch_tar"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "birch_bark_tar_l2",
@@ -33,7 +35,9 @@
      "sourceIds": [
       "wiki_birch_tar"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "birch_bark_tar_l3",
@@ -42,7 +46,9 @@
      "sourceIds": [
       "wiki_birch_tar"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "birch_bark_tar",
@@ -66,14 +72,19 @@
     "adhesive",
     "stone age"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "abstract_diagram",
     "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
     "material": "organic",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   },
   {
    "aliases": [],
@@ -95,7 +106,9 @@
      "sourceIds": [
       "wiki_levallois"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "levallois_core_l2",
@@ -104,7 +117,9 @@
      "sourceIds": [
       "wiki_levallois"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "levallois_core_l3",
@@ -113,7 +128,9 @@
      "sourceIds": [
       "wiki_levallois"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "levallois_core",
@@ -137,14 +154,19 @@
     "stone age",
     "knapping"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "stone_fragment",
     "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
     "material": "stone",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   },
   {
    "aliases": [],
@@ -166,7 +188,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "ochre_gum_adhesive_l2",
@@ -175,7 +199,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "ochre_gum_adhesive_l3",
@@ -184,7 +210,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "ochre_gum_adhesive",
@@ -207,14 +235,19 @@
     "adhesive",
     "stone age"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "abstract_diagram",
     "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
     "material": "organic",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   },
   {
    "aliases": [],
@@ -236,7 +269,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "bone_arrow_point_l2",
@@ -245,7 +280,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     },
     {
      "claimId": "bone_arrow_point_l3",
@@ -254,7 +291,9 @@
      "sourceIds": [
       "wiki_sibudu"
      ],
-     "checkNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet."
+     "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+     "reviewedBy": "le_anh_tuan",
+     "reviewDate": "2026-12-08"
     }
    ],
    "itemId": "bone_arrow_point",
@@ -278,14 +317,19 @@
     "stone age",
     "hunting"
    ],
-   "truthStatus": "pending_evidence",
+   "truthStatus": "reviewed_with_uncertainty",
    "visualBrief": {
     "archetype": "bone_tool",
     "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
     "material": "bone",
     "stylized": true
    },
-   "evidenceLabel": "Draft from an encyclopedia page: awaiting editor review"
+   "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+   "editorApproval": {
+    "approved": true,
+    "editorId": "le_anh_tuan",
+    "reviewVersion": 1
+   }
   }
  ],
  "sources": {

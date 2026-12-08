@@ -1,0 +1,86 @@
+{
+  "anchors": {
+    "bone_arrow_point": {
+      "action": "grind",
+      "anchorHash": "a59df056b29e3ef65a8b17ab068997cfb5b27ae2d639a5a851e135033cd76469",
+      "author": "claude_build",
+      "chronologyExplanation": "Bone and a rough stone surface both exist in Origins, before this item.",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "bone",
+        "quarry"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "legacyKey": "bone quarry",
+      "mechanism": "A piece of bone is rubbed along a hard rough stone surface until the end wears down to a narrow point.",
+      "recipeKey": "recipe-v2:2:4:bone6:quarry",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "8ef806329459e3b585a3c83a129631df74a6cb1beec9530b5b32154257da227e",
+      "sourceSupportIds": [],
+      "targetId": "bone_arrow_point",
+      "warnings": [
+        "ingredient_evidence_pending:quarry"
+      ]
+    },
+    "levallois_core": {
+      "action": "hammer",
+      "anchorHash": "0f5b4113174cff554673f756f30c896bf48eef6ea1a5a13eb19b616fede0ec28",
+      "author": "claude_build",
+      "chronologyExplanation": "A hammerstone and an early handaxe both exist in Origins, before this item.",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "oldowan_handaxe",
+        "stone"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "legacyKey": "oldowan_handaxe stone",
+      "mechanism": "A hammerstone strikes a large worked stone around its edges, trimming it into a domed core from which one planned flake can later be struck.",
+      "recipeKey": "recipe-v2:2:15:oldowan_handaxe5:stone",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "1573eb172f68482de3f33fe0204d6f1eccaf7f58a19ade4a5a2e9219c49649e2",
+      "sourceSupportIds": [],
+      "targetId": "levallois_core",
+      "warnings": [
+        "ingredient_evidence_pending:oldowan_handaxe"
+      ]
+    }
+  },
+  "batch": "early-stone-2026-12",
+  "blocked": {
+    "birch_bark_tar": {
+      "missingPrerequisites": [
+        "a birch bark catalogue item and a way to heat it without air (dry distillation)"
+      ],
+      "reasonCodes": [
+        "MISSING_REQUIRED_COMPONENT"
+      ],
+      "seedHash": "d7c6dd2ff232729d837e4e1e80582ee8d8aa38d0274ddf1070f6d8c7b0ab7184"
+    },
+    "ochre_gum_adhesive": {
+      "missingPrerequisites": [
+        "an ochre (iron oxide) catalogue item and a plant gum or resin item"
+      ],
+      "reasonCodes": [
+        "MISSING_REQUIRED_COMPONENT"
+      ],
+      "seedHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13"
+    }
+  },
+  "compilerVersion": "anchor-compiler-1",
+  "rulesVersion": "craft-rules-1",
+  "schemaVersion": 1
+}

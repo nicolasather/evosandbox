@@ -1,0 +1,82 @@
+[
+  {
+    "artifactType": "cutting-tool",
+    "cat": "technique",
+    "caution": "The page says the technique is first found in the Lower Palaeolithic without a specific date.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says the technique is first found in the Lower Palaeolithic without a specific date."
+    },
+    "date": "about 250,000 to 400,000 years ago",
+    "ds": -325000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "levallois_core",
+    "l1": "A stone core trimmed into a domed 'tortoise' shape so one blow detaches a flake of a planned shape.",
+    "l2": "The flake has a plano-convex profile and sharpened edges and was used as a scraper or knife; the method can also make Levallois points.",
+    "l3": "It was used by Neanderthals in Europe and by modern humans in the Levant and North Africa; examples are dated to about 400,000 years ago at Kapthurin and about 315,000 at Jebel Irhoud.",
+    "n": "Levallois Core",
+    "no": 3121,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "oldowan_handaxe",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_levallois"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "tool",
+      "stone age",
+      "knapping"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "technology",
+    "caution": "The page calls it a possible arrowhead, so its use is not certain.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page calls it a possible arrowhead, so its use is not certain."
+    },
+    "date": "about 61,000 years ago",
+    "ds": -61000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "bone_arrow_point",
+    "l1": "A pointed piece of bone worked into a tip; at Sibudu one is dated to 61,000 years ago and may be an arrowhead.",
+    "l2": "If it was an arrowhead it pushes back the origin of bow and bone arrow technology.",
+    "l3": "The earliest known bone needle from the same cave is also dated to 61,000 years ago.",
+    "n": "Bone Point",
+    "no": 3122,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "bone",
+        "quarry"
+      ]
+    ],
+    "src": [
+      "wiki_sibudu"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "tool",
+      "stone age",
+      "hunting"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  }
+]

@@ -2480,6 +2480,33 @@
    "type": "reference",
    "scope": "topic",
    "checked": "2026-10-16"
+  },
+  "wiki_birch_tar": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark tar",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark_tar"
+  },
+  "wiki_levallois": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Levallois technique",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Levallois_technique"
+  },
+  "wiki_sibudu": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sibudu Cave",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sibudu_Cave"
   }
  }
 }

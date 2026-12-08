@@ -1,0 +1,62 @@
+{
+ "decisions": [
+  {
+   "status": "anchor_blocked",
+   "targetId": "birch_bark_tar",
+   "reasonCodes": [
+    "MISSING_REQUIRED_COMPONENT"
+   ],
+   "missingPrerequisites": [
+    "a birch bark catalogue item and a way to heat it without air (dry distillation)"
+   ]
+  },
+  {
+   "status": "proposed",
+   "targetId": "levallois_core",
+   "ingredientIds": [
+    "oldowan_handaxe",
+    "stone"
+   ],
+   "action": "hammer",
+   "inputRoles": [
+    "workpiece",
+    "striker"
+   ],
+   "mechanism": "A hammerstone strikes a large worked stone around its edges, trimming it into a domed core from which one planned flake can later be struck.",
+   "requiredConditions": [],
+   "chronologyExplanation": "A hammerstone and an early handaxe both exist in Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  },
+  {
+   "status": "anchor_blocked",
+   "targetId": "ochre_gum_adhesive",
+   "reasonCodes": [
+    "MISSING_REQUIRED_COMPONENT"
+   ],
+   "missingPrerequisites": [
+    "an ochre (iron oxide) catalogue item and a plant gum or resin item"
+   ]
+  },
+  {
+   "status": "proposed",
+   "targetId": "bone_arrow_point",
+   "ingredientIds": [
+    "bone",
+    "quarry"
+   ],
+   "action": "grind",
+   "inputRoles": [
+    "workpiece",
+    "abrasive"
+   ],
+   "mechanism": "A piece of bone is rubbed along a hard rough stone surface until the end wears down to a narrow point.",
+   "requiredConditions": [],
+   "chronologyExplanation": "Bone and a rough stone surface both exist in Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  }
+ ]
+}
