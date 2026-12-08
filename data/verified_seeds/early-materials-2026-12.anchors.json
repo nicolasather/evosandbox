@@ -1,0 +1,52 @@
+{
+ "decisions": [
+  {
+   "status": "proposed",
+   "targetId": "red_ochre",
+   "ingredientIds": [
+    "flake_tool",
+    "stone"
+   ],
+   "action": "grind",
+   "inputRoles": [
+    "workpiece",
+    "abrasive"
+   ],
+   "mechanism": "A lump of iron-rich stone is ground against a hard stone until it wears down into a coloured powder.",
+   "requiredConditions": [],
+   "chronologyExplanation": "Both are stone and stone tools from Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  },
+  {
+   "status": "anchor_blocked",
+   "targetId": "birch_bark",
+   "reasonCodes": [
+    "PROCESS_UNAVAILABLE"
+   ],
+   "missingPrerequisites": [
+    "an edged tool paired with wood that is not already used by another recipe"
+   ]
+  },
+  {
+   "status": "proposed",
+   "targetId": "plant_resin",
+   "ingredientIds": [
+    "handaxe",
+    "wood"
+   ],
+   "action": "cut",
+   "inputRoles": [
+    "edge",
+    "workpiece"
+   ],
+   "mechanism": "A sharp flake nicks the trunk of a resin-bearing tree so the sticky resin seeps out and can be gathered.",
+   "requiredConditions": [],
+   "chronologyExplanation": "A stone flake and wood exist from the start of Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  }
+ ]
+}

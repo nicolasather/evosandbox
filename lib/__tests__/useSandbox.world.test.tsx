@@ -21,6 +21,7 @@ describe('useSandbox with the globe', () => {
     while (!h.result.current.engine.isEraOpen('fire') && guard++ < 200) {
       const { engine } = h.result.current;
       for (const n of engine.db.nodes) {
+        if (engine.isEraOpen('fire')) break; // stop at the moment the era opens, so later discoveries do not push the "try again" toast out
         if (engine.has(n.id) || n.era !== 'origins' || !engine.isRecipeUnlocked(n.id)) continue;
         const r = n.rec.find(rec => rec.every(i => engine.holds(i)));
         if (r) act(() => { h.result.current.fireMany(r, false); });

@@ -2480,6 +2480,1014 @@
    "type": "reference",
    "scope": "topic",
    "checked": "2026-10-16"
+  },
+  "wiki_birch_tar": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark tar",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark_tar"
+  },
+  "wiki_levallois": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Levallois technique",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Levallois_technique"
+  },
+  "wiki_sibudu": {
+   "checked": "2026-12-07",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sibudu Cave",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sibudu_Cave"
+  },
+  "wiki_ochre": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ochre",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ochre"
+  },
+  "wiki_resin": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Resin",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Resin"
+  },
+  "wiki_birch_bark": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Birch bark",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Birch_bark"
+  },
+  "wiki_digging_stick": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Digging stick",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Digging_stick"
+  },
+  "wiki_bow_and_arrow": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bow and arrow",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bow_and_arrow"
+  },
+  "wiki_pemmican": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Pemmican",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Pemmican"
+  },
+  "wiki_mortar_and_pestle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Mortar and pestle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Mortar_and_pestle"
+  },
+  "wiki_quern-stone": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Quern-stone",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Quern-stone"
+  },
+  "wiki_travois": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Travois",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Travois"
+  },
+  "wiki_fishing_net": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Fishing net",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Fishing_net"
+  },
+  "wiki_basket": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Basket",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Basket"
+  },
+  "wiki_spindle_whorl": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Spindle whorl",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Spindle_whorl"
+  },
+  "wiki_flax": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Flax",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Flax"
+  },
+  "wiki_linen": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Linen",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Linen"
+  },
+  "wiki_felt": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Felt",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Felt"
+  },
+  "wiki_bitumen": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bitumen",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bitumen"
+  },
+  "wiki_mudbrick": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Mudbrick",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Mudbrick"
+  },
+  "wiki_wattle_and_daub": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Wattle and daub",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Wattle_and_daub"
+  },
+  "wiki_beer": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Beer",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Beer"
+  },
+  "wiki_wine": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Wine",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Wine"
+  },
+  "wiki_cheese": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cheese",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cheese"
+  },
+  "wiki_yogurt": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Yogurt",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Yogurt"
+  },
+  "wiki_bread": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bread",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bread"
+  },
+  "wiki_flatbread": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Flatbread",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Flatbread"
+  },
+  "wiki_salt": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Salt",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Salt"
+  },
+  "wiki_granary": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Granary",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Granary"
+  },
+  "wiki_rice": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Rice",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Rice"
+  },
+  "wiki_barley": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Barley",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Barley"
+  },
+  "wiki_lentil": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Lentil",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Lentil"
+  },
+  "wiki_date_palm": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Date palm",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Date_palm"
+  },
+  "wiki_chickpea": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Chickpea",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Chickpea"
+  },
+  "wiki_millet": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Millet",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Millet"
+  },
+  "wiki_cotton": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cotton",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cotton"
+  },
+  "wiki_silk": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Silk",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Silk"
+  },
+  "wiki_wool": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Wool",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Wool"
+  },
+  "wiki_pottery_wheel": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Pottery wheel",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Pottery_wheel"
+  },
+  "wiki_ard": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ard (plough)",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ard_(plough)"
+  },
+  "wiki_dolmen": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Dolmen",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Dolmen"
+  },
+  "wiki_stone_circle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Stone circle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Stone_circle"
+  },
+  "wiki_ishango_bone": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ishango bone",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+  },
+  "wiki_venus_figurine": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Venus figurine",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Venus_figurine"
+  },
+  "wiki_tin": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Tin",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Tin"
+  },
+  "wiki_lost-wax_casting": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Lost-wax casting",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Lost-wax_casting"
+  },
+  "wiki_bellows": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bellows",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bellows"
+  },
+  "wiki_crucible": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Crucible",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Crucible"
+  },
+  "wiki_bloomery": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bloomery",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bloomery"
+  },
+  "wiki_tongs": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Tongs",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Tongs"
+  },
+  "wiki_sword": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sword",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sword"
+  },
+  "wiki_helmet": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Helmet",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Helmet"
+  },
+  "wiki_papyrus": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Papyrus",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Papyrus"
+  },
+  "wiki_cylinder_seal": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cylinder seal",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cylinder_seal"
+  },
+  "wiki_sundial": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sundial",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sundial"
+  },
+  "wiki_chariot": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Chariot",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Chariot"
+  },
+  "wiki_sail": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sail",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sail"
+  },
+  "wiki_soap": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Soap",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Soap"
+  },
+  "wiki_perfume": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Perfume",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Perfume"
+  },
+  "wiki_kohl": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Kohl (cosmetics)",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Kohl_(cosmetics)"
+  },
+  "wiki_malachite": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Malachite",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Malachite"
+  },
+  "wiki_lapis_lazuli": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Lapis lazuli",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Lapis_lazuli"
+  },
+  "wiki_comb": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Comb",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Comb"
+  },
+  "wiki_mirror": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Mirror",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Mirror"
+  },
+  "wiki_divje_babe_flute": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Divje Babe flute",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Divje_Babe_flute"
+  },
+  "wiki_lyre": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Lyre",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Lyre"
+  },
+  "wiki_weighing_scale": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Weighing scale",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Weighing_scale"
+  },
+  "wiki_cuneiform": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cuneiform",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cuneiform"
+  },
+  "wiki_egyptian_hieroglyphs": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Egyptian hieroglyphs",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs"
+  },
+  "wiki_canal": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Canal",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Canal"
+  },
+  "wiki_well": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Well",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Well"
+  },
+  "wiki_aqueduct": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Aqueduct (water supply)",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Aqueduct_(water_supply)"
+  },
+  "wiki_bridge": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bridge",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bridge"
+  },
+  "wiki_hemp": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Hemp",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Hemp"
+  },
+  "wiki_garlic": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Garlic",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Garlic"
+  },
+  "wiki_onion": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Onion",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Onion"
+  },
+  "wiki_ficus_carica": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ficus carica",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ficus_carica"
+  },
+  "wiki_olive_oil": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Olive oil",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Olive_oil"
+  },
+  "wiki_sled": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sled",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sled"
+  },
+  "wiki_drum": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Drum",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Drum"
+  },
+  "wiki_loom": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Loom",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Loom"
+  },
+  "wiki_cistern": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cistern",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cistern"
+  },
+  "wiki_necklace": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Necklace",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Necklace"
+  },
+  "wiki_cairn": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Cairn",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Cairn"
+  },
+  "wiki_leather": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Leather",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Leather"
+  },
+  "wiki_mead": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Mead",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Mead"
+  },
+  "wiki_tally_stick": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Tally stick",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Tally_stick"
+  },
+  "wiki_sewing_needle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sewing needle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sewing_needle"
+  },
+  "wiki_grape": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Grape",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Grape"
+  },
+  "wiki_road": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Road",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Road"
+  },
+  "wiki_saddle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Saddle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Saddle"
+  },
+  "wiki_bridle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Bridle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Bridle"
+  },
+  "wiki_water_clock": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Water clock",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Water_clock"
+  },
+  "wiki_abacus": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Abacus",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Abacus"
+  },
+  "wiki_shaduf": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Shaduf",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Shaduf"
+  },
+  "wiki_plaster": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Plaster",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Plaster"
+  },
+  "wiki_ink": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Ink",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Ink"
+  },
+  "wiki_tent": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Tent",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Tent"
+  },
+  "wiki_oar": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Oar",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Oar"
+  },
+  "wiki_oil_lamp": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Oil lamp",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Oil_lamp"
+  },
+  "wiki_candle": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Candle",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Candle"
+  },
+  "wiki_sandal": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Sandal",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Sandal"
+  },
+  "wiki_trousers": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Trousers",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Trousers"
+  },
+  "wiki_boomerang": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Boomerang",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Boomerang"
+  },
+  "wiki_harp": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Harp",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Harp"
+  },
+  "wiki_tattoo": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Tattoo",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Tattoo"
+  },
+  "wiki_spoon": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Spoon",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Spoon"
+  },
+  "wiki_incense": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Incense",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Incense"
+  },
+  "wiki_honey": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Honey",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Honey"
+  },
+  "wiki_mortar": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Mortar (masonry)",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Mortar_(masonry)"
+  },
+  "wiki_dye": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Dye",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Dye"
+  },
+  "wiki_indigo_dye": {
+   "checked": "2026-12-08",
+   "org": "Wikipedia",
+   "scope": "topic",
+   "t": "B",
+   "title": "Indigo dye",
+   "type": "encyclopedia",
+   "url": "https://en.wikipedia.org/wiki/Indigo_dye"
   }
  }
 }

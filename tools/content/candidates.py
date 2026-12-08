@@ -7,13 +7,13 @@ normal result (`no_approved_result`); the pool is never widened to fill it.
 from __future__ import annotations
 
 from .catalogue import ERA_INDEX, STATUS_PLACEHOLDER, Catalogue, Profile
-from .causal import ACTION_NEEDS, ARCHETYPE_RULES, FAMILY_FLOW, ROLE_PRED, Target
+from .causal import ACTION_NEEDS, ALT_RULES, ARCHETYPE_RULES, FAMILY_FLOW, ROLE_PRED, Target
 
 MIN_POOL, MAX_POOL = 10, 50
 
 
 def relevant_roles(target: Target) -> tuple[str, ...]:
-    rule = ARCHETYPE_RULES.get(target.archetype or "")
+    rule = ALT_RULES.get((target.archetype, target.family)) or ARCHETYPE_RULES.get(target.archetype or "")
     base = list(rule[0]) if rule else []
     if rule:
         for act in rule[1]:
@@ -26,7 +26,7 @@ def shortlist(cat: Catalogue, target: Target, extra: dict[str, Profile] | None =
     if target.earliest_year is None:
         return []
     roles = relevant_roles(target)
-    rule = ARCHETYPE_RULES.get(target.archetype or "")
+    rule = ALT_RULES.get((target.archetype, target.family)) or ARCHETYPE_RULES.get(target.archetype or "")
     must = tuple(r for r in (rule[0] if rule else ()) if r != "workpiece")
     flow = FAMILY_FLOW.get(target.family) or set()
     depth = cat.depths()

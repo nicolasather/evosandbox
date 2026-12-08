@@ -1,0 +1,309 @@
+{
+  "batch": "early-stone-2026-12",
+  "fixture": false,
+  "items": {
+    "bone_arrow_point": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "a59df056b29e3ef65a8b17ab068997cfb5b27ae2d639a5a851e135033cd76469",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone and a rough stone surface both exist in Origins, before this item.",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "quarry"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone quarry",
+        "mechanism": "A piece of bone is rubbed along a hard rough stone surface until the end wears down to a narrow point.",
+        "recipeKey": "recipe-v2:2:4:bone6:quarry",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "8ef806329459e3b585a3c83a129631df74a6cb1beec9530b5b32154257da227e",
+        "sourceSupportIds": [],
+        "targetId": "bone_arrow_point",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "about 61,000 years ago",
+        "era": "origins",
+        "rangeEnd": -61000,
+        "rangeStart": -61000,
+        "uncertainty": "The page calls it a possible arrowhead, so its use is not certain."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "bone_arrow_point_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "A pointed piece of bone worked into a tip; at Sibudu one is dated to 61,000 years ago and may be an arrowhead."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "bone_arrow_point_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "If it was an arrowhead it pushes back the origin of bow and bone arrow technology."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "bone_arrow_point_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "The earliest known bone needle from the same cave is also dated to 61,000 years ago."
+        }
+      ],
+      "contentHash": "8ef806329459e3b585a3c83a129631df74a6cb1beec9530b5b32154257da227e",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "hard",
+          "sharp"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "levallois_core": {
+      "anchor": {
+        "action": "hammer",
+        "anchorHash": "0f5b4113174cff554673f756f30c896bf48eef6ea1a5a13eb19b616fede0ec28",
+        "author": "claude_build",
+        "chronologyExplanation": "A hammerstone and an early handaxe both exist in Origins, before this item.",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "oldowan_handaxe",
+          "stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "striker"
+        ],
+        "legacyKey": "oldowan_handaxe stone",
+        "mechanism": "A hammerstone strikes a large worked stone around its edges, trimming it into a domed core from which one planned flake can later be struck.",
+        "recipeKey": "recipe-v2:2:15:oldowan_handaxe5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "1573eb172f68482de3f33fe0204d6f1eccaf7f58a19ade4a5a2e9219c49649e2",
+        "sourceSupportIds": [],
+        "targetId": "levallois_core",
+        "warnings": [
+          "ingredient_evidence_pending:oldowan_handaxe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "about 250,000 to 400,000 years ago",
+        "era": "origins",
+        "rangeEnd": -250000,
+        "rangeStart": -400000,
+        "uncertainty": "The page says the technique is first found in the Lower Palaeolithic without a specific date."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "levallois_core_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_levallois"
+          ],
+          "text": "A stone core trimmed into a domed 'tortoise' shape so one blow detaches a flake of a planned shape."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "levallois_core_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_levallois"
+          ],
+          "text": "The flake has a plano-convex profile and sharpened edges and was used as a scraper or knife; the method can also make Levallois points."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "levallois_core_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_levallois"
+          ],
+          "text": "It was used by Neanderthals in Europe and by modern humans in the Levant and North Africa; examples are dated to about 400,000 years ago at Kapthurin and about 315,000 at Jebel Irhoud."
+        }
+      ],
+      "contentHash": "1573eb172f68482de3f33fe0204d6f1eccaf7f58a19ade4a5a2e9219c49649e2",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "hard",
+          "sharp"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "ochre_gum_adhesive": {
+      "anchor": {
+        "acceptedBy": "le_anh_tuan",
+        "action": "press",
+        "anchorHash": "36bfef2fe8e1f869f9295f4d7bbcddb3812d9b4a92a37e7635709c70944de463",
+        "author": "claude_build",
+        "chronologyExplanation": "Red ochre was in use by about 300,000 years ago and resin as glue by 71,000 years ago, so both exist when the compound adhesive appears.",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "plant_resin",
+          "red_ochre"
+        ],
+        "inputRoles": [
+          "fuel",
+          "workpiece"
+        ],
+        "legacyKey": "plant_resin red_ochre",
+        "mechanism": "Powdered red ochre is pressed into warmed plant resin until the two make a sticky paste that sets hard around a stone point.",
+        "recipeKey": "recipe-v2:2:11:plant_resin9:red_ochre",
+        "requiredConditions": [
+          "gentle heat from a fire"
+        ],
+        "review": [
+          "ARCHETYPE_NOT_AUTOMATICALLY_JUDGEABLE"
+        ],
+        "reviewStatus": "editor_accepted",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13",
+        "sourceSupportIds": [],
+        "targetId": "ochre_gum_adhesive",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "no later than 71,000 years ago",
+        "era": "origins",
+        "rangeEnd": -61000,
+        "rangeStart": -71000,
+        "uncertainty": "The page gives 61,000 years ago for the earliest heat-treated compound gluing."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "ochre_gum_adhesive_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "A compound glue of plant gum and red ochre, used to haft stone points into wooden handles to make spears."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "ochre_gum_adhesive_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "Making it needed correct proportions of the ingredients and controlled heating, which researchers took as evidence of complex cognition."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-07; approved by the project owner on 2026-12-08.",
+          "claimId": "ochre_gum_adhesive_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sibudu"
+          ],
+          "text": "At Sibudu Cave, Still Bay points carry compound adhesive residue on their bases, and Howiesons Poort blades were fixed with ochre and plant adhesive."
+        }
+      ],
+      "contentHash": "451d3b70248139ab1a43cf7b451d67af47bd47d8124df5dac71088e01f6fdc13",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "organic",
+        "properties": [
+          "sticky"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "abstract_diagram",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 07/12/2026; no human editor has reviewed it yet.",
+        "material": "organic",
+        "stylized": true
+      }
+    }
+  },
+  "schemaVersion": 1
+}

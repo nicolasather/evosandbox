@@ -1,3 +1,4 @@
+import { VERIFIED_IDS } from '@/lib/content/verifiedIds';
 import db from '@/data/db.json';
 import { TECHNIQUES } from '@/lib/processing/techniques';
 import { MODES } from '@/lib/modes/registry';
@@ -8,17 +9,17 @@ import { MODES } from '@/lib/modes/registry';
 describe('preservation baseline', () => {
   it('keeps every discovery, era, category and source', () => {
     // exp28 (g13) items are sourced additions on top of this baseline; the 2758 below must never change
-    const orig = (db.nodes as { id: string; hidden?: boolean; src: string[] }[]).filter(n => !n.id.startsWith('exp28_'));
+    const orig = (db.nodes as { id: string; hidden?: boolean; src: string[] }[]).filter(n => !n.id.startsWith('exp28_') && !VERIFIED_IDS.includes(n.id));
     expect(orig.length).toBe(2758); // 918 base + 999 exp26 (g11) + 841 anc27 individual-recipe items (g12)
     expect(db.eras.length).toBe(14);
     expect(db.categories.length).toBe(13);
-    expect(Object.keys(db.sources).filter(k => !k.startsWith('x28_')).length).toBe(71);
+    expect(Object.keys(db.sources).filter(k => !k.startsWith('x28_') && !k.startsWith('wiki_')).length).toBe(71);
     expect({ total: orig.length, core: orig.filter(n => !n.hidden).length, hidden: orig.filter(n => n.hidden).length,
       sourceRequired: orig.filter(n => n.src.includes('source_required')).length }).toEqual({ total: 2758, core: 2742, hidden: 16, sourceRequired: 2604 });
   });
 
   it('keeps every recipe', () => {
-    const recipes = (db.nodes as { id: string; rec?: unknown[] }[]).filter(x => !x.id.startsWith('exp28_')).reduce((n, x) => n + (Array.isArray(x.rec) ? x.rec.length : 0), 0);
+    const recipes = (db.nodes as { id: string; rec?: unknown[] }[]).filter(x => !x.id.startsWith('exp28_') && !VERIFIED_IDS.includes(x.id)).reduce((n, x) => n + (Array.isArray(x.rec) ? x.rec.length : 0), 0);
     expect(recipes).toBe(BASELINE_RECIPES);
   });
 

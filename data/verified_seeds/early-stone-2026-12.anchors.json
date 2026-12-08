@@ -1,0 +1,73 @@
+{
+ "decisions": [
+  {
+   "status": "anchor_blocked",
+   "targetId": "birch_bark_tar",
+   "reasonCodes": [
+    "MISSING_REQUIRED_COMPONENT"
+   ],
+   "missingPrerequisites": [
+    "a birch bark catalogue item and a way to heat it without air (dry distillation)"
+   ]
+  },
+  {
+   "status": "proposed",
+   "targetId": "levallois_core",
+   "ingredientIds": [
+    "oldowan_handaxe",
+    "stone"
+   ],
+   "action": "hammer",
+   "inputRoles": [
+    "workpiece",
+    "striker"
+   ],
+   "mechanism": "A hammerstone strikes a large worked stone around its edges, trimming it into a domed core from which one planned flake can later be struck.",
+   "requiredConditions": [],
+   "chronologyExplanation": "A hammerstone and an early handaxe both exist in Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  },
+  {
+   "status": "proposed",
+   "targetId": "ochre_gum_adhesive",
+   "ingredientIds": [
+    "plant_resin",
+    "red_ochre"
+   ],
+   "action": "press",
+   "inputRoles": [
+    "fuel",
+    "workpiece"
+   ],
+   "mechanism": "Powdered red ochre is pressed into warmed plant resin until the two make a sticky paste that sets hard around a stone point.",
+   "requiredConditions": [
+    "gentle heat from a fire"
+   ],
+   "chronologyExplanation": "Red ochre was in use by about 300,000 years ago and resin as glue by 71,000 years ago, so both exist when the compound adhesive appears.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  },
+  {
+   "status": "proposed",
+   "targetId": "bone_arrow_point",
+   "ingredientIds": [
+    "bone",
+    "quarry"
+   ],
+   "action": "grind",
+   "inputRoles": [
+    "workpiece",
+    "abrasive"
+   ],
+   "mechanism": "A piece of bone is rubbed along a hard rough stone surface until the end wears down to a narrow point.",
+   "requiredConditions": [],
+   "chronologyExplanation": "Bone and a rough stone surface both exist in Origins, before this item.",
+   "evidenceClass": "plausible_reconstruction",
+   "sourceSupportIds": [],
+   "missingPrerequisites": []
+  }
+ ]
+}

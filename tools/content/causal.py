@@ -102,8 +102,20 @@ ARCHETYPE_RULES = {
     "bone_tool": (("workpiece", "abrasive"), ("grind", "carve", "scrape", "cut"), "bone"),
     "bead": (("workpiece", "abrasive"), ("grind", "polish", "carve"), "stone"),
 }
+# family-specific rules: food / drink / crop / textile items are not "ceramic vessels" or "fibre wheels"
+# but share an archetype for rendering. (archetype, target family) -> (roles, actions, implied family)
+ALT_RULES = {
+    ("plant", "organic"): (("living_stock", "tool"), ("dig", "cut", "shape", "heat", "mix", "press", "tie"), "organic"),
+    ("plant", "fibre"): (("living_stock", "fibre_stock"), ("cut", "pull", "twist", "tie", "shape"), "fibre"),
+    ("plant", "liquid"): (("living_stock", "liquid_medium"), ("mix", "press", "heat", "pour"), "liquid"),
+    ("vessel", "liquid"): (("living_stock", "liquid_medium"), ("mix", "heat", "press", "pour"), "liquid"),
+    ("woven_fibre", "organic"): (("fibre_stock", "binding"), ("twist", "tie", "pull", "shape"), "organic"),
+    ("woven_fibre", "wood"): (("fibre_stock", "haft"), ("tie", "shape", "assemble"), "wood"),
+    ("hafted_tool", "wood"): (("haft", "edge"), ("tie", "cut", "carve", "assemble"), "wood"),
+    ("hafted_tool", "liquid"): (("tool", "liquid_medium"), ("pour", "assemble", "mix"), "liquid"),
+}
 # archetypes the rules cannot judge: always reviewed by a human, never auto-frozen
-REVIEW_ONLY_ARCHETYPES = ("wheel", "circuit", "plant", "abstract_diagram")
+REVIEW_ONLY_ARCHETYPES = ("wheel", "circuit", "abstract_diagram")
 
 # which families a result of a given family may come out of, per allowed action
 FAMILY_FLOW = {
@@ -293,7 +305,7 @@ def assess(
         a.add("WEAK_SEMANTIC_ASSOCIATION")
 
     # ---- archetype components + material flow --------------------------------------
-    rule = ARCHETYPE_RULES.get(target.archetype or "")
+    rule = ALT_RULES.get((target.archetype, target.family)) or ARCHETYPE_RULES.get(target.archetype or "")
     if target.archetype in REVIEW_ONLY_ARCHETYPES:
         a.add("ARCHETYPE_NOT_AUTOMATICALLY_JUDGEABLE", review=True)
     elif rule:

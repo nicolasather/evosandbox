@@ -1,0 +1,1370 @@
+{
+  "decisions": [
+    {
+      "targetId": "digging_stick",
+      "status": "proposed",
+      "ingredientIds": [
+        "sharp_stone",
+        "plant"
+      ],
+      "action": "cut",
+      "inputRoles": [
+        "edge",
+        "workpiece"
+      ],
+      "mechanism": "Sharp Stone and Plant are worked together by cut to produce Digging Stick.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Sharp Stone, Plant exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bow_and_arrow",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "pemmican",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "mortar_and_pestle",
+      "status": "proposed",
+      "ingredientIds": [
+        "hammerstone",
+        "stone"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Hammerstone and Stone are worked together by grind to produce Mortar and Pestle.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Hammerstone and Stone exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "quern_stone",
+      "status": "proposed",
+      "ingredientIds": [
+        "stone",
+        "quarry"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Stone and Quarry are worked together by grind to produce Quern-stone.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Stone, Quarry exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "travois",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "targetId": "fishing_net",
+      "status": "proposed",
+      "ingredientIds": [
+        "fiber",
+        "binding"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Fibre and Binding are worked together by twist to produce Fishing Net.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Fibre, Binding exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "basket",
+      "status": "proposed",
+      "ingredientIds": [
+        "cordage",
+        "binding"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Cordage and Binding are worked together by twist to produce Basket.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Cordage, Binding exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "spindle_whorl",
+      "status": "proposed",
+      "ingredientIds": [
+        "quern_stone",
+        "stone"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Quern-stone and Stone are worked together by grind to produce Spindle Whorl.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quern-stone and Stone exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "flax_fibre",
+      "status": "proposed",
+      "ingredientIds": [
+        "fiber",
+        "bundle"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Fibre and Bundle are worked together by twist to produce Flax Fibre.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Fibre, Bundle exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "linen",
+      "status": "proposed",
+      "ingredientIds": [
+        "fiber",
+        "thread_and_needle"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Fibre and Thread & Needle are worked together by twist to produce Linen.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Fibre, Thread & Needle exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "felt",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bitumen",
+      "reasonCodes": [
+        "NO_APPROVED_RESULT"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "mudbrick",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "wattle_and_daub",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "beer",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "wine",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "cheese",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "yogurt",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bread",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "flatbread",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "salt",
+      "status": "proposed",
+      "ingredientIds": [
+        "stone",
+        "sledge"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "mechanism": "Stone and Maul are worked together by smash to produce Salt.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Stone, Maul exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "granary",
+      "status": "proposed",
+      "ingredientIds": [
+        "wood",
+        "scythe"
+      ],
+      "action": "cut",
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "mechanism": "Wood and Sickle are worked together by cut to produce Granary.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Wood, Sickle exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "rice",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "barley",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "lentil",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "date_palm",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "chickpea",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "millet",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "cotton",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "silk",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "wool",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "pottery_wheel",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "ard_plough",
+      "status": "proposed",
+      "ingredientIds": [
+        "digging_stick",
+        "stone_flake"
+      ],
+      "action": "cut",
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "mechanism": "Digging Stick and Stone Flake are worked together by cut to produce Ard Plough.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Digging Stick and Stone Flake exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "dolmen",
+      "status": "proposed",
+      "ingredientIds": [
+        "quarry",
+        "quarry"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "mechanism": "Quarry are worked together by smash to produce Dolmen.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quarry exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "stone_circle",
+      "status": "proposed",
+      "ingredientIds": [
+        "quarry",
+        "wood"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "striker",
+        "workpiece"
+      ],
+      "mechanism": "Quarry and Wood are worked together by smash to produce Stone Circle.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quarry, Wood exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "ishango_bone",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "handaxe"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Handaxe are worked together by grind to produce Ishango Bone.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Handaxe exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "venus_figurine",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "stone_spear"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Stone-Tipped Spear are worked together by grind to produce Venus Figurine.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Stone-Tipped Spear exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "tin_metal",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "lost_wax_casting",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bellows",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "crucible",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bloomery",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "tongs",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "sword",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "helmet",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "papyrus",
+      "status": "proposed",
+      "ingredientIds": [
+        "mat",
+        "mat"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Mat are worked together by twist to produce Papyrus.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Mat exist before this item (settlement).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "cylinder_seal",
+      "status": "proposed",
+      "ingredientIds": [
+        "sharp_stone",
+        "microblade"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Sharp Stone and Microblade are worked together by grind to produce Cylinder Seal.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Sharp Stone, Microblade exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "sundial",
+      "status": "proposed",
+      "ingredientIds": [
+        "stone_tool",
+        "sledge"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Stone Tool and Maul are worked together by grind to produce Sundial.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Stone Tool, Maul exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "chariot",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "sail",
+      "status": "proposed",
+      "ingredientIds": [
+        "mat",
+        "cordage"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Mat and Cordage are worked together by twist to produce Sail.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Mat, Cordage exist before this item (origins, settlement).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "soap",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "perfume",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "kohl",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a logical route that does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "targetId": "malachite",
+      "status": "proposed",
+      "ingredientIds": [
+        "quarry",
+        "stone_tool"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "mechanism": "Quarry and Stone Tool are worked together by smash to produce Malachite.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quarry, Stone Tool exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "lapis_lazuli",
+      "status": "proposed",
+      "ingredientIds": [
+        "quarry",
+        "stone_flake"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Quarry and Stone Flake are worked together by grind to produce Lapis Lazuli.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quarry, Stone Flake exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "comb",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "sledge"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Maul are worked together by grind to produce Comb.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Maul exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "obsidian_mirror",
+      "status": "proposed",
+      "ingredientIds": [
+        "stone_flake",
+        "sledge"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Stone Flake and Maul are worked together by grind to produce Obsidian Mirror.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Stone Flake, Maul exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "divje_babe_flute",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "red_ochre"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Red Ochre are worked together by grind to produce Divje Babe Flute.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Red Ochre exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "lyre",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "balance_scale",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "cuneiform",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "egyptian_hieroglyphs",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "canal",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "well",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "aqueduct",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bridge",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "hemp",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "garlic",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "onion",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "fig",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "olive_oil",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "sled",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "drum",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "loom",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "cistern",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "necklace",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "cairn",
+      "status": "proposed",
+      "ingredientIds": [
+        "quarry",
+        "sharp_stone"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "mechanism": "Quarry and Sharp Stone are worked together by smash to produce Cairn.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quarry, Sharp Stone exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "leather",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "mead",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "tally_stick",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "levallois_core"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Levallois Core are worked together by grind to produce Tally Stick.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Levallois Core exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "sewing_needle",
+      "status": "proposed",
+      "ingredientIds": [
+        "sharp_stone",
+        "bone_arrow_point"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "abrasive",
+        "workpiece"
+      ],
+      "mechanism": "Sharp Stone and Bone Point are worked together by grind to produce Sewing Needle.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Sharp Stone, Bone Point exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "grape",
+      "status": "proposed",
+      "ingredientIds": [
+        "hoe",
+        "plant"
+      ],
+      "action": "dig",
+      "inputRoles": [
+        "tool",
+        "living_stock"
+      ],
+      "mechanism": "Hoe and Plant are worked together by dig to produce Grape.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Hoe and Plant exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "road",
+      "status": "proposed",
+      "ingredientIds": [
+        "wood",
+        "sledge"
+      ],
+      "action": "smash",
+      "inputRoles": [
+        "workpiece",
+        "striker"
+      ],
+      "mechanism": "Wood and Maul are worked together by smash to produce Road.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Wood, Maul exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "saddle",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "bridle",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "water_clock",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "abacus",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "shadoof",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "plaster",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a logical route that does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "ink",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "tent",
+      "status": "proposed",
+      "ingredientIds": [
+        "rope",
+        "rope"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Rope are worked together by twist to produce Tent.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Rope exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "targetId": "oar",
+      "status": "proposed",
+      "ingredientIds": [
+        "stone_tool",
+        "dugout_canoe"
+      ],
+      "action": "cut",
+      "inputRoles": [
+        "edge",
+        "workpiece"
+      ],
+      "mechanism": "Stone Tool and Dugout Canoe are worked together by cut to produce Oar.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Stone Tool, Dugout Canoe exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "oil_lamp",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "candle",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "sandal",
+      "status": "proposed",
+      "ingredientIds": [
+        "cordage",
+        "thatch"
+      ],
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Cordage and Thatch are worked together by twist to produce Sandal.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Cordage and Thatch exist before this item (origins, settlement).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "trousers",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "boomerang",
+      "status": "proposed",
+      "ingredientIds": [
+        "digging_stick",
+        "handaxe"
+      ],
+      "action": "cut",
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "mechanism": "Digging Stick and Handaxe are worked together by cut to produce Boomerang.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Digging Stick and Handaxe exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "harp",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "tattoo",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "targetId": "spoon",
+      "status": "proposed",
+      "ingredientIds": [
+        "bone",
+        "pestle"
+      ],
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Bone and Pestle are worked together by grind to produce Spoon.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Bone, Pestle exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "incense",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "honey",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "masonry_mortar",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "dye",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    },
+    {
+      "status": "anchor_blocked",
+      "targetId": "indigo_dye",
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ]
+    }
+  ]
+}

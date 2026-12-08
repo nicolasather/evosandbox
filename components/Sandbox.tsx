@@ -432,6 +432,8 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
               onUse={id => s.place(id)}
               onRequestHint={() => { s.requestHint(); }}
               onDropHint={() => { engine.dropHint(); s.setHintError(null); }}
+              stuckHint={variant === 'civilization' ? undefined : inputActive && reveal >= 6 && guideOn === false && gate === null
+                && !(panelOpen || s.ending || confirmOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen)}
             />
             <InventoryRail
               engine={engine}

@@ -1018,6 +1018,12 @@ export class Engine {
     return out;
   }
 
+  /** Right pieces, wrong place: the trade-routes gate would refuse this new entry. */
+  regionLocked(id: string): boolean {
+    const n = this.byId[id];
+    return !!n && !this.found.has(id) && !!this.regionGate(n);
+  }
+
   /** Fewest missing pieces between the player and `id` along any single route (0 = ready). */
   distance(id: string): number {
     const n = this.byId[id];

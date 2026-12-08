@@ -1,3 +1,4 @@
+import { VERIFIED_IDS } from '@/lib/content/verifiedIds';
 import { readFileSync } from 'fs';
 import path from 'path';
 import type { Dataset } from '../types';
@@ -31,7 +32,7 @@ describe('visual-lab dataset', () => {
   });
 
   it('none of the 100 is already in the production catalogue (by name or id)', () => {
-    const existing = new Set(db.nodes.flatMap(n => [norm(n.n), norm(n.id)]));
+    const existing = new Set(db.nodes.filter(n => !VERIFIED_IDS.includes(n.id)).flatMap(n => [norm(n.n), norm(n.id)])); // the 100 predate the verified batches
     const clashes = ds.resources.filter(r => {
       const n = norm(r.name);
       return existing.has(n) || existing.has(n + 's') || existing.has(n.replace(/s$/, '')) || existing.has(norm(r.id.replace(/^vl_/, '')));
@@ -41,6 +42,6 @@ describe('visual-lab dataset', () => {
 
   it('is recorded against the catalogue it was checked with', () => {
     // the 100 were checked against the 2758-node catalogue; exp28 additions are covered by the name-clash test above
-    expect(ds.catalogueNodeCount).toBe(db.nodes.filter(n => !n.id.startsWith('exp28_')).length);
+    expect(ds.catalogueNodeCount).toBe(db.nodes.filter(n => !n.id.startsWith('exp28_') && !VERIFIED_IDS.includes(n.id)).length);
   });
 });
