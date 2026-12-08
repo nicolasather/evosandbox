@@ -1064,14 +1064,23 @@
       "missingPrerequisites": []
     },
     {
-      "status": "anchor_blocked",
       "targetId": "grape",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "hoe",
+        "plant"
       ],
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ]
+      "action": "dig",
+      "inputRoles": [
+        "tool",
+        "living_stock"
+      ],
+      "mechanism": "Hoe and Plant are worked together by dig to produce Grape.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Hoe and Plant exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "targetId": "road",
@@ -1221,14 +1230,23 @@
       ]
     },
     {
-      "status": "anchor_blocked",
       "targetId": "sandal",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "cordage",
+        "thatch"
       ],
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ]
+      "action": "twist",
+      "inputRoles": [
+        "binding",
+        "fibre_stock"
+      ],
+      "mechanism": "Cordage and Thatch are worked together by twist to produce Sandal.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Cordage and Thatch exist before this item (origins, settlement).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "status": "anchor_blocked",

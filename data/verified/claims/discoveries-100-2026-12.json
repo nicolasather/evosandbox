@@ -1199,6 +1199,107 @@
         "stylized": true
       }
     },
+    "grape": {
+      "anchor": {
+        "action": "dig",
+        "anchorHash": "9d6efaade9bb552733d1181d883d583b5b5970856c34effa72820843f765c512",
+        "author": "claude_build",
+        "chronologyExplanation": "Hoe and Plant exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "hoe",
+          "plant"
+        ],
+        "inputRoles": [
+          "tool",
+          "living_stock"
+        ],
+        "legacyKey": "hoe plant",
+        "mechanism": "Hoe and Plant are worked together by dig to produce Grape.",
+        "recipeKey": "recipe-v2:2:3:hoe5:plant",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "319e75737bbc363d0a1d727620df0874ff81464f4e356f8cb24f77be1b4a84d4",
+        "sourceSupportIds": [],
+        "targetId": "grape",
+        "warnings": [
+          "ingredient_evidence_pending:hoe",
+          "ingredient_evidence_pending:plant"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "cultivation 6,000 to 8,000 years ago",
+        "era": "agriculture",
+        "rangeEnd": -4000,
+        "rangeStart": -6000,
+        "uncertainty": "The page's dating is uncertain: Areni-1 winery around 4000 BC, Cypriot wine jars 3500 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "grape_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_grape"
+          ],
+          "text": "Berries from deciduous woody vines of the genus Vitis, usually eaten fresh or dried and widely used for wine."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "grape_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_grape"
+          ],
+          "text": "Cultivation began in the Middle East 6,000 to 8,000 years ago, with the earliest evidence of wine-making's central role in Georgia about 8,000 years ago."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "grape_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_grape"
+          ],
+          "text": "The Armenian Areni-1 winery is dated to around 4000 BC, and Cypriot wine jars to 3500 BC."
+        }
+      ],
+      "contentHash": "319e75737bbc363d0a1d727620df0874ff81464f4e356f8cb24f77be1b4a84d4",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "organic",
+        "properties": [
+          "vine",
+          "sweet"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "plant",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "organic",
+        "stylized": true
+      }
+    },
     "ishango_bone": {
       "anchor": {
         "action": "grind",
@@ -2398,6 +2499,107 @@
         "archetype": "stone_fragment",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "stone",
+        "stylized": true
+      }
+    },
+    "sandal": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "3000a41198017004ced2b481fc9058aed454b47de80c619b83fe97c941a93dfb",
+        "author": "claude_build",
+        "chronologyExplanation": "Cordage and Thatch exist before this item (origins, settlement).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "cordage",
+          "thatch"
+        ],
+        "inputRoles": [
+          "binding",
+          "fibre_stock"
+        ],
+        "legacyKey": "cordage thatch",
+        "mechanism": "Cordage and Thatch are worked together by twist to produce Sandal.",
+        "recipeKey": "recipe-v2:2:7:cordage6:thatch",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "01aea26f4a6667aaac1f4891b1fb204490961fb305521b52da1e7de37c8c7590",
+        "sourceSupportIds": [],
+        "targetId": "sandal",
+        "warnings": [
+          "ingredient_evidence_pending:cordage",
+          "ingredient_evidence_pending:thatch"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "sagebrush sandals about 10,500 to 9,300 years old",
+        "era": "agriculture",
+        "rangeEnd": -7300,
+        "rangeStart": -8500,
+        "uncertainty": "The page gives only a radiocarbon range with no error margins and calls them the oldest known 'to date'."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sandal_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sandal"
+          ],
+          "text": "Open footwear made of a sole held to the foot by straps over the instep and around the ankle."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sandal_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sandal"
+          ],
+          "text": "The oldest known footwear is a pair of sagebrush sandals found in 1938 at Fort Rock Cave in Oregon, dated by radiocarbon to roughly 10,500 to 9,300 years old."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sandal_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sandal"
+          ],
+          "text": "The Jelly sandal was invented in 1946 by Jean Dauphant as a response to a post-war leather shortage."
+        }
+      ],
+      "contentHash": "01aea26f4a6667aaac1f4891b1fb204490961fb305521b52da1e7de37c8c7590",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "worn",
+          "strapped"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
         "stylized": true
       }
     },

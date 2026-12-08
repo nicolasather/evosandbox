@@ -1286,5 +1286,85 @@
     ],
     "vis": "cobble",
     "visualArchetype": "polished_stone"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page gives only a radiocarbon range with no error margins and calls them the oldest known 'to date'.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives only a radiocarbon range with no error margins and calls them the oldest known 'to date'."
+    },
+    "date": "sagebrush sandals about 10,500 to 9,300 years old",
+    "ds": -7900,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "sandal",
+    "l1": "Open footwear made of a sole held to the foot by straps over the instep and around the ankle.",
+    "l2": "The oldest known footwear is a pair of sagebrush sandals found in 1938 at Fort Rock Cave in Oregon, dated by radiocarbon to roughly 10,500 to 9,300 years old.",
+    "l3": "The Jelly sandal was invented in 1946 by Jean Dauphant as a response to a post-war leather shortage.",
+    "n": "Sandal",
+    "no": 3158,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "cordage",
+        "thatch"
+      ]
+    ],
+    "src": [
+      "wiki_sandal"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "footwear",
+      "fibre"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "plant",
+    "cat": "biology",
+    "caution": "The page's dating is uncertain: Areni-1 winery around 4000 BC, Cypriot wine jars 3500 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page's dating is uncertain: Areni-1 winery around 4000 BC, Cypriot wine jars 3500 BC."
+    },
+    "date": "cultivation 6,000 to 8,000 years ago",
+    "ds": -5000,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "grape",
+    "l1": "Berries from deciduous woody vines of the genus Vitis, usually eaten fresh or dried and widely used for wine.",
+    "l2": "Cultivation began in the Middle East 6,000 to 8,000 years ago, with the earliest evidence of wine-making's central role in Georgia about 8,000 years ago.",
+    "l3": "The Armenian Areni-1 winery is dated to around 4000 BC, and Cypriot wine jars to 3500 BC.",
+    "n": "Grape",
+    "no": 3159,
+    "physicalProperties": {
+      "family": "organic"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "hoe",
+        "plant"
+      ]
+    ],
+    "src": [
+      "wiki_grape"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "plant",
+      "fruit"
+    ],
+    "vis": "plant",
+    "visualArchetype": "plant"
   }
 ]
