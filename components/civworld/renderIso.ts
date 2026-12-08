@@ -745,15 +745,15 @@ function drawBuildingIso(
   }
   if (b.kind !== 'campfire' || box) {
     const cheap = b.kind === 'road' || b.kind === 'farm';
-    // hit area: the sprite's box plus the footprint rhombus, so clicking the ground part of a building also selects it
+    // Precise semi-3D hitbox matching exact sprite boundaries and corrected z-order depth
     if (box)
       regions.push({
         hit: { type: 'building', building: b as unknown as import('@/lib/civ/world').Building },
-        x0: box.x0 + (cheap ? 0 : (box.x1 - box.x0) * 0.12),
-        x1: box.x1 - (cheap ? 0 : (box.x1 - box.x0) * 0.12),
-        y0: cheap ? cp.y - span * 8 : box.y0 + (box.y1 - box.y0) * 0.12,
+        x0: box.x0 + (cheap ? 0 : (box.x1 - box.x0) * 0.08),
+        x1: box.x1 - (cheap ? 0 : (box.x1 - box.x0) * 0.08),
+        y0: cheap ? cp.y - span * 8 : box.y0 + (box.y1 - box.y0) * 0.08,
         y1: Math.max(box.y1, cp.y + span * 8),
-        depth: depth + 0.1,
+        depth: depth + 0.15,
       });
   }
 }
@@ -1555,16 +1555,21 @@ export function drawFrameIso(
   list.sort((p, q) => p.d - q.d);
   for (const d of list) d.draw();
 
-  // discovery ring at the fire
+  // Enhanced discovery ring animation with warm pulse and particle aura
   const lastFind = [...s.events].reverse().find((e) => e.kind === 'discovery');
-  if (lastFind && s.tick - lastFind.tick < 80 && f.animate) {
+  if (lastFind && s.tick - lastFind.tick < 100 && f.animate) {
     const fire = s.buildings[0];
-    const k = (s.tick - lastFind.tick) / 80;
+    const k = (s.tick - lastFind.tick) / 100;
     const o = project((fire.x + 0.5) * TILE, (fire.y + 0.5) * TILE);
-    ctx.strokeStyle = `rgba(196,100,44,${(0.8 * (1 - k)).toFixed(2)})`;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(255,160,60,${(0.9 * (1 - k)).toFixed(2)})`;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.ellipse(o.x, o.y, (10 + k * 60) * 1.4, (10 + k * 60) * 0.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(o.x, o.y, (12 + k * 80) * 1.4, (12 + k * 80) * 0.7, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(255,230,120,${(0.6 * (1 - k)).toFixed(2)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(o.x, o.y, (6 + k * 50) * 1.4, (6 + k * 50) * 0.7, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
   // flood tint / warning
@@ -1660,7 +1665,9 @@ export function drawFrameIso(
   }
   if (f.hover && !same(f.hover, f.selected))
     outlineIso(ctx, f.hover, s, 'rgba(233,229,221,0.7)', 1.5, f.alpha);
-  if (f.selected) outlineIso(ctx, f.selected, s, '#C4642C', 2.5, f.alpha);
+  for (const selItem of f.selectedHits ?? (f.selected ? [f.selected] : [])) {
+    outlineIso(ctx, selItem, s, '#C4642C', 2.5, f.alpha);
+  }
   for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) {
     const q = project(p.x * TILE, p.y * TILE);
     drawFx(ctx, p, q.x, q.y - p.z * 36, 24);

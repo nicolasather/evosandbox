@@ -115,15 +115,16 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     return () => { live2 = false; };
   }, [ui.style]);
   useEffect(() => () => { glInst.current?.dispose(); glInst.current = null; }, []);
-  const [selected, setSelected] = useState<Hit | null>(null);
+  const [selectedHits, setSelectedHits] = useState<Hit[]>([]);
+  const [boxSelect, setBoxSelect] = useState<{ startX: number; startY: number; currentX: number; currentY: number } | null>(null);
   const [drawer, setDrawer] = useState<DrawerId | null>(null);
   const [buildKind, setBuildKind] = useState<string | null>(null);
   const [ghostMsg, setGhostMsg] = useState<string>('');
   const rotated = useRef(false);
   const kbCursor = useRef<{ x: number; y: number } | null>(null); // the keyboard placement outline, in tiles
   const [zoomLabel, setZoomLabel] = useState(ISO_START_ZOOM);
-  const live = useRef({ selected: null as Hit | null, visible, drawer: null as DrawerId | null });
-  useEffect(() => { live.current = { selected, visible, drawer }; }, [selected, visible, drawer]);
+  const live = useRef({ selectedHits: [] as Hit[], visible, drawer: null as DrawerId | null });
+  useEffect(() => { live.current = { selectedHits, visible, drawer }; }, [selectedHits, visible, drawer]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -191,7 +192,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       const t0 = process.env.NODE_ENV !== 'production' ? performance.now() : 0;
       const fs = {
         cam: cam.current, view: view.current, dpr: dpr.current, now, alpha, animate: animationOn(reduced.current, uiRef.current), quality: uiRef.current.quality,
-        hover: hover.current, selected: lv.selected, ghost: ghost.current, overlays: lv.drawer === 'build' || uiRef.current.overlays, art: uiRef.current.art ? isoAssets : null,
+        hover: hover.current, selected: lv.selectedHits[lv.selectedHits.length - 1] ?? null, selectedHits: lv.selectedHits, ghost: ghost.current, overlays: lv.drawer === 'build' || uiRef.current.overlays, art: uiRef.current.art ? isoAssets : null,
       };
       if (eff === '3d') {
         // real 3D: the WebGL canvas draws the world, this 2D canvas on top only carries the emote bubbles
@@ -258,11 +259,15 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     if (e.button === 2) { setBuildKind(null); ghost.current = null; setTool('none'); return; }
     e.currentTarget.setPointerCapture(e.pointerId);
     follow.current = null;
+    const { sx, sy } = posOf(e);
     if (e.pointerType === 'touch') {
       touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (touches.current.size === 2) { pinch.current = { dist: pinchDist(), zoom: cam.current.zoom }; drag.current = null; return; }
+      if (touches.current.size === 2) { pinch.current = { dist: pinchDist(), zoom: cam.current.zoom }; drag.current = null; setBoxSelect(null); return; }
     }
     drag.current = { x: e.clientX, y: e.clientY, cx: cam.current.cx, cy: cam.current.cy, moved: false };
+    if (!buildKind && tool === 'none') {
+      setBoxSelect({ startX: sx, startY: sy, currentX: sx, currentY: sy });
+    }
   };
   const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerType === 'touch' && touches.current.has(e.pointerId)) {
@@ -275,15 +280,22 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
         return;
       }
     }
+    const { sx, sy } = posOf(e);
+    if (boxSelect) {
+      setBoxSelect(b => b ? { ...b, currentX: sx, currentY: sy } : null);
+    }
     const d = drag.current;
     if (d) {
       const dx = e.clientX - d.x;
       const dy = e.clientY - d.y;
       if (!d.moved && Math.hypot(dx, dy) > 4) d.moved = true;
-      if (d.moved) { const wd = panDelta(dx / cam.current.zoom, dy / cam.current.zoom); cam.current = clampC({ ...cam.current, cx: d.cx - wd.x, cy: d.cy - wd.y }, view.current, mapSize); }
+      if (d.moved) {
+        setBoxSelect(null);
+        const wd = panDelta(dx / cam.current.zoom, dy / cam.current.zoom);
+        cam.current = clampC({ ...cam.current, cx: d.cx - wd.x, cy: d.cy - wd.y }, view.current, mapSize);
+      }
       return;
     }
-    const { sx, sy } = posOf(e);
     hover.current = buildKind ? null : hitAt(sx, sy);
     ghostAt(sx, sy);
   };
@@ -291,14 +303,62 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     if (e.pointerType === 'touch') {
       const wasPinch = touches.current.size >= 2;
       touches.current.delete(e.pointerId);
-      if (wasPinch) { pinch.current = null; drag.current = null; saveCam(cam.current); return; }
+      if (wasPinch) { pinch.current = null; drag.current = null; setBoxSelect(null); saveCam(cam.current); return; }
     }
     const d = drag.current;
     drag.current = null;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     saveCam(cam.current);
-    if (!d || d.moved) return;
+
     const { sx, sy } = posOf(e);
+    const bs = boxSelect;
+    setBoxSelect(null);
+
+    if (bs && Math.hypot(sx - bs.startX, sy - bs.startY) > 6) {
+      const minX = Math.min(bs.startX, sx);
+      const maxX = Math.max(bs.startX, sx);
+      const minY = Math.min(bs.startY, sy);
+      const maxY = Math.max(bs.startY, sy);
+
+      const collected: Hit[] = [];
+      for (const c of rt.state.citizens) {
+        const wx = c.x * TILE + TILE / 2;
+        const wy = (c.y + 0.5) * TILE;
+        const scr = effRef.current !== 'classic'
+          ? isoWorldToScreen(cam.current, view.current, wx, wy, ISO_T)
+          : { x: view.w / 2 + (wx - cam.current.cx) * cam.current.zoom, y: view.h / 2 + (wy - cam.current.cy) * cam.current.zoom };
+        if (scr.x >= minX && scr.x <= maxX && scr.y >= minY && scr.y <= maxY) {
+          collected.push({ type: 'citizen', id: c.id });
+        }
+      }
+      for (const b of rt.state.buildings) {
+        const wx = (b.x + b.w / 2) * TILE;
+        const wy = (b.y + b.h / 2) * TILE;
+        const scr = effRef.current !== 'classic'
+          ? isoWorldToScreen(cam.current, view.current, wx, wy, ISO_T)
+          : { x: view.w / 2 + (wx - cam.current.cx) * cam.current.zoom, y: view.h / 2 + (wy - cam.current.cy) * cam.current.zoom };
+        if (scr.x >= minX && scr.x <= maxX && scr.y >= minY && scr.y <= maxY) {
+          collected.push({ type: 'building', building: b });
+        }
+      }
+
+      if (e.shiftKey) {
+        setSelectedHits(prev => {
+          const next = [...prev];
+          for (const item of collected) {
+            const idx = next.findIndex(p => (p.type === 'citizen' && item.type === 'citizen' && p.id === item.id) || (p.type === 'building' && item.type === 'building' && p.building.id === item.building.id));
+            if (idx >= 0) next.splice(idx, 1);
+            else next.push(item);
+          }
+          return next;
+        });
+      } else {
+        setSelectedHits(collected);
+      }
+      return;
+    }
+
+    if (d && d.moved) return;
     if (buildKind) {
       ghostAt(sx, sy);
       const g = ghost.current;
@@ -310,11 +370,10 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       return;
     }
     if (tool !== 'none') {
-      // a click on a villager, building or already explored ground selects it and disarms the tool, so Cancel is never needed first
       const under = hitAt(sx, sy); const w0 = toWorld(cam.current, view.current, sx, sy);
       const tx0 = Math.floor(w0.x / TILE); const ty0 = Math.floor(w0.y / TILE);
       const seen = tx0 >= 0 && ty0 >= 0 && tx0 < map.w && ty0 < map.h && rt.state.revealed[ty0 * map.w + tx0] === '1';
-      if (under?.type === 'citizen' || (tool === 'explore' && seen)) { setTool('none'); setTarget(null); if (under?.type === 'citizen') rt.tutorial('select'); setSelected(under); return; }
+      if (under?.type === 'citizen' || (tool === 'explore' && seen)) { setTool('none'); setTarget(null); if (under?.type === 'citizen') rt.tutorial('select'); setSelectedHits(under ? [under] : []); return; }
     }
     if (tool === 'explore') { const w = toWorld(cam.current, view.current, sx, sy); setTarget({ tx: Math.floor(w.x / TILE), ty: Math.floor(w.y / TILE) }); return; }
     if (tool === 'note') {
@@ -324,7 +383,27 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     }
     const picked = hitAt(sx, sy);
     if (picked?.type === 'citizen') rt.tutorial('select');
-    setSelected(picked);
+    if (picked) {
+      if (e.shiftKey) {
+        setSelectedHits(prev => {
+          const idx = prev.findIndex(p => (p.type === 'citizen' && picked.type === 'citizen' && p.id === picked.id) || (p.type === 'building' && picked.type === 'building' && p.building.id === picked.building.id));
+          if (idx >= 0) { const next = [...prev]; next.splice(idx, 1); return next; }
+          return [...prev, picked];
+        });
+      } else {
+        setSelectedHits([picked]);
+      }
+    } else {
+      if (!e.shiftKey) setSelectedHits([]);
+    }
+  };
+
+  const onDoubleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const { sx, sy } = posOf(e);
+    const picked = hitAt(sx, sy);
+    if (picked?.type === 'citizen') {
+      setSelectedHits(rt.state.citizens.map(c => ({ type: 'citizen', id: c.id })));
+    }
   };
   const onWheel = (e: WheelEvent<HTMLCanvasElement>) => {
     const { sx, sy } = posOf(e);

@@ -303,6 +303,7 @@ export interface FrameState {
   animate: boolean;
   hover: Hit | null;
   selected: Hit | null;
+  selectedHits?: Hit[];
   ghost: Ghost | null;
   /** Planning aid: show the comfortable gathering reach around the camp. */
   overlays: boolean;
@@ -547,7 +548,9 @@ export function drawFrame(ctx: CanvasRenderingContext2D, map: WorldMap, s: CivSt
     ctx.strokeRect(f.ghost.x * TILE + 1, f.ghost.y * TILE + 1, gw - 2, gh - 2);
   }
   if (f.hover && !sameTarget(f.hover, f.selected)) outline(ctx, f.hover, s, 'rgba(255,255,255,0.55)', 1, f.alpha);
-  if (f.selected) outline(ctx, f.selected, s, '#ffd166', 2, f.alpha);
+  for (const selItem of f.selectedHits ?? (f.selected ? [f.selected] : [])) {
+    outline(ctx, selItem, s, '#ffd166', 2, f.alpha);
+  }
   if (art) for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality)) drawFx(ctx, p, p.x * TILE, p.y * TILE - p.z * TILE * 0.55, TILE * 0.62);
   if (art && art.animated) for (const c of critterList(map, s, f.now, f.animate, f.quality)) {
     const img = art.get(c.key); if (!img) continue; const w = c.size * TILE * 1.1; const h = (img.height / img.width) * w; const cx = c.x * TILE; const cy = c.y * TILE - c.z * TILE * 0.55;
