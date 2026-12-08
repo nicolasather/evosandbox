@@ -40,14 +40,23 @@
       ]
     },
     {
-      "status": "anchor_blocked",
       "targetId": "mortar_and_pestle",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "hammerstone",
+        "stone"
       ],
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ]
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Hammerstone and Stone are worked together by grind to produce Mortar and Pestle.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Hammerstone and Stone exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "targetId": "quern_stone",
@@ -117,14 +126,23 @@
       "missingPrerequisites": []
     },
     {
-      "status": "anchor_blocked",
       "targetId": "spindle_whorl",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "quern_stone",
+        "stone"
       ],
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ]
+      "action": "grind",
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "mechanism": "Quern-stone and Stone are worked together by grind to produce Spindle Whorl.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Quern-stone and Stone exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "targetId": "flax_fibre",
@@ -403,14 +421,23 @@
       ]
     },
     {
-      "status": "anchor_blocked",
       "targetId": "ard_plough",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "digging_stick",
+        "stone_flake"
       ],
-      "missingPrerequisites": [
-        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
-      ]
+      "action": "cut",
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "mechanism": "Digging Stick and Stone Flake are worked together by cut to produce Ard Plough.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Digging Stick and Stone Flake exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "targetId": "dolmen",
@@ -681,7 +708,7 @@
         "PROCESS_UNAVAILABLE"
       ],
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ]
     },
     {
@@ -1122,7 +1149,7 @@
         "PROCESS_UNAVAILABLE"
       ],
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ]
     },
     {
@@ -1214,14 +1241,23 @@
       ]
     },
     {
-      "status": "anchor_blocked",
       "targetId": "boomerang",
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
+      "status": "proposed",
+      "ingredientIds": [
+        "digging_stick",
+        "handaxe"
       ],
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ]
+      "action": "cut",
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "mechanism": "Digging Stick and Handaxe are worked together by cut to produce Boomerang.",
+      "requiredConditions": [],
+      "chronologyExplanation": "Digging Stick and Handaxe exist before this item (origins).",
+      "evidenceClass": "plausible_reconstruction",
+      "sourceSupportIds": [],
+      "missingPrerequisites": []
     },
     {
       "status": "anchor_blocked",

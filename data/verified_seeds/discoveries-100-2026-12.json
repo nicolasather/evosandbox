@@ -1279,7 +1279,7 @@
       ],
       "truthStatus": "reviewed_with_uncertainty",
       "visualBrief": {
-        "archetype": "vessel",
+        "archetype": "polished_stone",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "stone",
         "stylized": true
@@ -1691,7 +1691,7 @@
       ],
       "truthStatus": "reviewed_with_uncertainty",
       "visualBrief": {
-        "archetype": "bead",
+        "archetype": "polished_stone",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "stone",
         "stylized": true
@@ -3742,7 +3742,7 @@
       ],
       "truthStatus": "reviewed_with_uncertainty",
       "visualBrief": {
-        "archetype": "hafted_tool",
+        "archetype": "wood_rod",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "wood",
         "stylized": true
@@ -5363,7 +5363,7 @@
       ],
       "itemId": "kohl",
       "materialProperties": {
-        "family": "composite",
+        "family": "stone",
         "properties": [
           "dark",
           "powdered"
@@ -5384,9 +5384,9 @@
       ],
       "truthStatus": "reviewed_with_uncertainty",
       "visualBrief": {
-        "archetype": "plant",
+        "archetype": "polished_stone",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
-        "material": "composite",
+        "material": "stone",
         "stylized": true
       },
       "evidenceLabel": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
@@ -8338,7 +8338,7 @@
       ],
       "truthStatus": "reviewed_with_uncertainty",
       "visualBrief": {
-        "archetype": "brick",
+        "archetype": "polished_stone",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "stone",
         "stylized": true

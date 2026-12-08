@@ -365,6 +365,47 @@
     "visualArchetype": "polished_stone"
   },
   {
+    "artifactType": "ground-stone",
+    "cat": "technology",
+    "caution": "The page gives about 35,000 BC; late Natufian rock mortars at Raqefet Cave are about 10,000 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives about 35,000 BC; late Natufian rock mortars at Raqefet Cave are about 10,000 BC."
+    },
+    "date": "from about 35,000 years ago",
+    "ds": -22500,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "mortar_and_pestle",
+    "l1": "A pair of simple hand tools, a bowl and a club-shaped pounder, used to crush or grind substances into paste or powder.",
+    "l2": "People used them to crush spices, grind grains and pigments and prepare medicines; the deep bowl keeps material from spilling.",
+    "l3": "Late Natufians used natural rock mortars at Raqefet Cave in Israel around 10,000 BC to grind cereals for brewing beer.",
+    "n": "Mortar and Pestle",
+    "no": 3135,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "hammerstone",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_mortar_and_pestle"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "tool",
+      "grinding",
+      "stone age"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  },
+  {
     "artifactType": "textile",
     "cat": "technology",
     "caution": "The page gives 27,000 BC as the earliest date; the willow Antrea net from Finland is dated to 8300 BC.",
@@ -381,7 +422,7 @@
     "l2": "Fishers set it open by casting or trawling, then close it on retrieval so that catches larger than its gaps are trapped.",
     "l3": "The willow Antrea net, found in Finland in 1913, dates to 8300 BC.",
     "n": "Fishing Net",
-    "no": 3135,
+    "no": 3136,
     "physicalProperties": {
       "family": "fibre"
     },
@@ -422,7 +463,7 @@
     "l2": "The earliest example the page lists is a reindeer-antler spoon from the Magdalenian culture, dated roughly 17,000 to 12,000 BCE.",
     "l3": "A 2024 study identified 241 small spoon-shaped objects at 116 sites in Scandinavia, Germany and Poland, dating to the Roman era.",
     "n": "Spoon",
-    "no": 3136,
+    "no": 3137,
     "physicalProperties": {
       "family": "bone"
     },
@@ -446,6 +487,86 @@
     "visualArchetype": "bone_tool"
   },
   {
+    "artifactType": "ground-stone",
+    "cat": "technology",
+    "caution": "The page calls the Natufian finds from Nahal Ein Gev II the oldest known, about 12,000 years old.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page calls the Natufian finds from Nahal Ein Gev II the oldest known, about 12,000 years old."
+    },
+    "date": "from about 12,000 years ago",
+    "ds": -12000,
+    "era": "settlement",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "spindle_whorl",
+    "l1": "A weighted disk or sphere fixed to a spindle that keeps it turning steadily while yarn is spun.",
+    "l2": "The spinner rotates the weighted spindle, which pulls out fibres and twists them into yarn.",
+    "l3": "Natufian artefacts from Nahal Ein Gev II in Israel are thought to be the oldest known spindle whorls, about 12,000 years old.",
+    "n": "Spindle Whorl",
+    "no": 3138,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "quern_stone",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_spindle_whorl"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "textile",
+      "spinning"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  },
+  {
+    "artifactType": "shaft",
+    "cat": "technology",
+    "caution": "The page says the Polish find of about 40,000 years is an estimate and cites a 2025 BBC report that the oldest boomerang may be older than thought and not Australian.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says the Polish find of about 40,000 years is an estimate and cites a 2025 BBC report that the oldest boomerang may be older than thought and not Australian."
+    },
+    "date": "oldest Aboriginal example about 10,000 BC",
+    "ds": -10000,
+    "era": "settlement",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "boomerang",
+    "l1": "A thrown tool with airfoil-shaped arms that spins around an axis so it can curve back to the thrower.",
+    "l2": "The oldest surviving Aboriginal Australian example, found in a South Australian peat bog, is dated to about 10,000 BC.",
+    "l3": "Boomerang depictions in Kimberley rock art may be up to 50,000 years old, and a find from Obłazowa Cave in Poland is about 40,000 years old.",
+    "n": "Boomerang",
+    "no": 3139,
+    "physicalProperties": {
+      "family": "wood"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "digging_stick",
+        "handaxe"
+      ]
+    ],
+    "src": [
+      "wiki_boomerang"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "hunting",
+      "wood"
+    ],
+    "vis": "branch",
+    "visualArchetype": "wood_rod"
+  },
+  {
     "artifactType": "shaft",
     "cat": "technology",
     "caution": "The page dates the oldest known granaries, in Pre-Pottery Neolithic A Jordan Valley settlements, to 9500 BC.",
@@ -462,7 +583,7 @@
     "l2": "It keeps grain safe from rodents, pests, floods and bad weather and helps dry it so mould does not grow.",
     "l3": "The oldest known granaries were found in Pre-Pottery Neolithic A settlements in the Jordan Valley.",
     "n": "Granary",
-    "no": 3137,
+    "no": 3140,
     "physicalProperties": {
       "family": "wood"
     },
@@ -502,7 +623,7 @@
     "l2": "Archaeologists have not agreed on its purpose, though many theories tie stone circles to ceremonies or rituals.",
     "l3": "Britain's two oldest stone circles, Stenness on Orkney and Callanish on the Isle of Lewis, were built to line up with solar and lunar positions.",
     "n": "Stone Circle",
-    "no": 3138,
+    "no": 3141,
     "physicalProperties": {
       "family": "stone"
     },
@@ -542,7 +663,7 @@
     "l2": "It was mined in Afghanistan as early as the 7th millennium BC and prized in ancient civilisations for its intense colour.",
     "l3": "Lapis artefacts dated to 7570 BC were found at Bhirrana, the oldest site of the Indus Valley Civilisation.",
     "n": "Lapis Lazuli",
-    "no": 3139,
+    "no": 3142,
     "physicalProperties": {
       "family": "stone"
     },
@@ -582,7 +703,7 @@
     "l2": "It is used mainly for harvesting, storage and transport; specialised versions serve as sieves for cooking and processing seeds or grain.",
     "l3": "Twined baskets date back to 7000 BCE in Oasisamerica.",
     "n": "Basket",
-    "no": 3140,
+    "no": 3143,
     "physicalProperties": {
       "family": "fibre"
     },
@@ -622,7 +743,7 @@
     "l2": "Tipis, used by Plains Indians, are the oldest known tent type, with estimated dates of roughly 10,000 to 4,000 BC.",
     "l3": "The Sibley tent, a conical design, was patented in 1856 and used by the US military before and during the American Civil War.",
     "n": "Tent",
-    "no": 3141,
+    "no": 3144,
     "physicalProperties": {
       "family": "organic"
     },
@@ -662,7 +783,7 @@
     "l2": "It seasons food, preserves meat and fish by salting, brining and pickling, and is a raw material for chemicals.",
     "l3": "At Poiana Slatinei in Romania, Neolithic people boiled salty spring water to extract salt as far back as 6050 BC.",
     "n": "Salt",
-    "no": 3142,
+    "no": 3145,
     "physicalProperties": {
       "family": "stone"
     },
@@ -702,7 +823,7 @@
     "l2": "The first mirrors were probably still pools of water or shiny stones, and the earliest manufactured ones were polished stone.",
     "l3": "Obsidian mirrors found at Çatalhöyük in Anatolia are dated to around 6000 BCE.",
     "n": "Obsidian Mirror",
-    "no": 3143,
+    "no": 3146,
     "physicalProperties": {
       "family": "stone"
     },
@@ -742,7 +863,7 @@
     "l2": "The earliest evidence cited is wooden oars from a Hemudu culture site at Yuyao, Zhejiang, China, dated 5000 to 4500 BC.",
     "l3": "A 4000 BC oar was unearthed in Ishikawa Prefecture, Japan, in 1999.",
     "n": "Oar",
-    "no": 3144,
+    "no": 3147,
     "physicalProperties": {
       "family": "wood"
     },
@@ -782,7 +903,7 @@
     "l2": "Sailing boats appear from the sixth millennium BCE, shown on incised ceramics of the Cucuteni-Trypillian culture.",
     "l3": "Sails from ancient Egypt are depicted around 3200 BCE, with reed boats sailing upstream against the Nile's current.",
     "n": "Sail",
-    "no": 3145,
+    "no": 3148,
     "physicalProperties": {
       "family": "fibre"
     },
@@ -806,6 +927,46 @@
     "visualArchetype": "woven_fibre"
   },
   {
+    "artifactType": "shaft",
+    "cat": "technology",
+    "caution": "The page says the 6th millennium BC; the earliest wooden ard it names, at Lavagone in Italy, is about 2300 to 2000 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says the 6th millennium BC; the earliest wooden ard it names, at Lavagone in Italy, is about 2300 to 2000 BC."
+    },
+    "date": "from the 6th millennium BC",
+    "ds": -4150,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "ard_plough",
+    "l1": "A simple, light plough with no mouldboard, built symmetrically, that scratches a shallow furrow without turning the soil over.",
+    "l2": "Oxen or donkeys pulled it to break up narrow strips of soil; it suits light soils and thin mountain fields.",
+    "l3": "The earliest known wooden ard, at Lavagone in Italy, dates from around 2300 to 2000 BC.",
+    "n": "Ard Plough",
+    "no": 3149,
+    "physicalProperties": {
+      "family": "wood"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "digging_stick",
+        "stone_flake"
+      ]
+    ],
+    "src": [
+      "wiki_ard"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "farming",
+      "tool"
+    ],
+    "vis": "branch",
+    "visualArchetype": "wood_rod"
+  },
+  {
     "artifactType": "piercing-tool",
     "cat": "technology",
     "caution": "The page says combs have been used since prehistoric times and gives about 6000 years ago.",
@@ -822,7 +983,7 @@
     "l2": "Combs have been in use since prehistoric times, with refined examples found in ancient settlements.",
     "l3": "Whalebone weaving combs from the middle and late Iron Age were found in digs in Orkney and Somerset.",
     "n": "Comb",
-    "no": 3146,
+    "no": 3150,
     "physicalProperties": {
       "family": "bone"
     },
@@ -862,7 +1023,7 @@
     "l2": "Miners extracted it for copper, and it served as a green pigment in paints from ancient times until around 1800.",
     "l3": "At the Great Orme Mines in Britain it was mined extensively about 3,800 years ago, with mining ending around 600 BC.",
     "n": "Malachite",
-    "no": 3147,
+    "no": 3151,
     "physicalProperties": {
       "family": "stone"
     },
@@ -902,7 +1063,7 @@
     "l2": "Dolmens are usually burial structures, often associated with tombs or burial chambers.",
     "l3": "Trethevy Quoit in Cornwall, UK, is one of the best preserved and is dated to around 3500 to 2500 BCE.",
     "n": "Dolmen",
-    "no": 3148,
+    "no": 3152,
     "physicalProperties": {
       "family": "stone"
     },
@@ -942,7 +1103,7 @@
     "l2": "Ancient cylinder seals worked as administrative tools and signatures, marked property and goods, and also served as jewellery or amulets.",
     "l3": "Cylinder seals were likely invented around 3500 BC at Uruk in southern Mesopotamia, with Susa in Iran slightly later.",
     "n": "Cylinder Seal",
-    "no": 3149,
+    "no": 3153,
     "physicalProperties": {
       "family": "stone"
     },
@@ -982,7 +1143,7 @@
     "l2": "The oldest known paved road was built in Egypt sometime between 2600 and 2200 BC.",
     "l3": "The Sweet Track in England, dated by tree rings to 3807 or 3806 BC, was long considered the oldest engineered road until a roughly 6,000-year-old trackway was found in Plumstead, London, in 2009.",
     "n": "Road",
-    "no": 3150,
+    "no": 3154,
     "physicalProperties": {
       "family": "stone"
     },
@@ -1022,7 +1183,7 @@
     "l2": "It was first used in Egypt, at least as far back as the First Dynasty.",
     "l3": "The Diary of Merer, excavated at Wadi al-Jarf, dates from about 2560 to 2550 BCE and describes building the Great Pyramid of Giza.",
     "n": "Papyrus",
-    "no": 3151,
+    "no": 3155,
     "physicalProperties": {
       "family": "fibre"
     },
@@ -1062,7 +1223,7 @@
     "l2": "Cairn-building in Eurasia goes back to prehistory, with some large stone mounds dating to the Bronze Age or earlier.",
     "l3": "In February 2020 cairns in Cwmcelyn, Blaenau Gwent, Wales, were reported to be about 4,500 years old.",
     "n": "Cairn",
-    "no": 3152,
+    "no": 3156,
     "physicalProperties": {
       "family": "stone"
     },
@@ -1103,7 +1264,7 @@
     "l2": "The earliest archaeological sundials are shadow clocks from ancient Egyptian and Babylonian astronomy.",
     "l3": "The Samrat Yantra in Jaipur, India, was built between 1727 and 1733 and stands 27 metres tall.",
     "n": "Sundial",
-    "no": 3153,
+    "no": 3157,
     "physicalProperties": {
       "family": "stone"
     },

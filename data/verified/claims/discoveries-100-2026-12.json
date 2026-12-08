@@ -2,6 +2,104 @@
   "batch": "discoveries-100-2026-12",
   "fixture": false,
   "items": {
+    "ard_plough": {
+      "anchor": {
+        "action": "cut",
+        "anchorHash": "afe7964c1796fb14d5bf9ee95310d2687dfa93b9c8ec06078a60bc8ff54bdd5d",
+        "author": "claude_build",
+        "chronologyExplanation": "Digging Stick and Stone Flake exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "digging_stick",
+          "stone_flake"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "edge"
+        ],
+        "legacyKey": "digging_stick stone_flake",
+        "mechanism": "Digging Stick and Stone Flake are worked together by cut to produce Ard Plough.",
+        "recipeKey": "recipe-v2:2:13:digging_stick11:stone_flake",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "699e590a6f7f92c5409d9eb1b17f5810eed7809946804830e94f2479be328597",
+        "sourceSupportIds": [],
+        "targetId": "ard_plough",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from the 6th millennium BC",
+        "era": "agriculture",
+        "rangeEnd": -2300,
+        "rangeStart": -6000,
+        "uncertainty": "The page says the 6th millennium BC; the earliest wooden ard it names, at Lavagone in Italy, is about 2300 to 2000 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ard_plough_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ard"
+          ],
+          "text": "A simple, light plough with no mouldboard, built symmetrically, that scratches a shallow furrow without turning the soil over."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ard_plough_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ard"
+          ],
+          "text": "Oxen or donkeys pulled it to break up narrow strips of soil; it suits light soils and thin mountain fields."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ard_plough_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ard"
+          ],
+          "text": "The earliest known wooden ard, at Lavagone in Italy, dates from around 2300 to 2000 BC."
+        }
+      ],
+      "contentHash": "699e590a6f7f92c5409d9eb1b17f5810eed7809946804830e94f2479be328597",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "wood",
+        "properties": [
+          "pulled",
+          "pointed"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "wood_rod",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "wood",
+        "stylized": true
+      }
+    },
     "basket": {
       "anchor": {
         "action": "twist",
@@ -99,6 +197,106 @@
         "archetype": "woven_fibre",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "fibre",
+        "stylized": true
+      }
+    },
+    "boomerang": {
+      "anchor": {
+        "action": "cut",
+        "anchorHash": "6b4bee246cf1da3a6243641faaf9da3728efda1c4b7e83196f6b4aa1c97b1e1d",
+        "author": "claude_build",
+        "chronologyExplanation": "Digging Stick and Handaxe exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "digging_stick",
+          "handaxe"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "edge"
+        ],
+        "legacyKey": "digging_stick handaxe",
+        "mechanism": "Digging Stick and Handaxe are worked together by cut to produce Boomerang.",
+        "recipeKey": "recipe-v2:2:13:digging_stick7:handaxe",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed",
+        "sourceSupportIds": [],
+        "targetId": "boomerang",
+        "warnings": [
+          "ingredient_evidence_pending:handaxe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "oldest Aboriginal example about 10,000 BC",
+        "era": "settlement",
+        "rangeEnd": -10000,
+        "rangeStart": -10000,
+        "uncertainty": "The page says the Polish find of about 40,000 years is an estimate and cites a 2025 BBC report that the oldest boomerang may be older than thought and not Australian."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "boomerang_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_boomerang"
+          ],
+          "text": "A thrown tool with airfoil-shaped arms that spins around an axis so it can curve back to the thrower."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "boomerang_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_boomerang"
+          ],
+          "text": "The oldest surviving Aboriginal Australian example, found in a South Australian peat bog, is dated to about 10,000 BC."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "boomerang_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_boomerang"
+          ],
+          "text": "Boomerang depictions in Kimberley rock art may be up to 50,000 years old, and a find from Obłazowa Cave in Poland is about 40,000 years old."
+        }
+      ],
+      "contentHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "wood",
+        "properties": [
+          "curved",
+          "thrown"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "wood_rod",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "wood",
         "stylized": true
       }
     },
@@ -1402,6 +1600,106 @@
         "stylized": true
       }
     },
+    "mortar_and_pestle": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "88d190f076f08b1a69d85900ce4fa9a59f6f996460dbb971cc72bdefb96a524b",
+        "author": "claude_build",
+        "chronologyExplanation": "Hammerstone and Stone exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "hammerstone",
+          "stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "hammerstone stone",
+        "mechanism": "Hammerstone and Stone are worked together by grind to produce Mortar and Pestle.",
+        "recipeKey": "recipe-v2:2:11:hammerstone5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "12f4c8b50e7991da27e484fee222346353fb49e6428564047da85d26d27f990e",
+        "sourceSupportIds": [],
+        "targetId": "mortar_and_pestle",
+        "warnings": [
+          "ingredient_evidence_pending:hammerstone"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 35,000 years ago",
+        "era": "origins",
+        "rangeEnd": -10000,
+        "rangeStart": -35000,
+        "uncertainty": "The page gives about 35,000 BC; late Natufian rock mortars at Raqefet Cave are about 10,000 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "mortar_and_pestle_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mortar_and_pestle"
+          ],
+          "text": "A pair of simple hand tools, a bowl and a club-shaped pounder, used to crush or grind substances into paste or powder."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "mortar_and_pestle_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mortar_and_pestle"
+          ],
+          "text": "People used them to crush spices, grind grains and pigments and prepare medicines; the deep bowl keeps material from spilling."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "mortar_and_pestle_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mortar_and_pestle"
+          ],
+          "text": "Late Natufians used natural rock mortars at Raqefet Cave in Israel around 10,000 BC to grind cereals for brewing beer."
+        }
+      ],
+      "contentHash": "12f4c8b50e7991da27e484fee222346353fb49e6428564047da85d26d27f990e",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "hard",
+          "hollow"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
     "oar": {
       "anchor": {
         "action": "cut",
@@ -2198,6 +2496,104 @@
         "archetype": "bone_tool",
         "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
         "material": "bone",
+        "stylized": true
+      }
+    },
+    "spindle_whorl": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "b6f811d270d822dbfa7d558c8e694b16bc8f9f821abd57e7c1830c8a71494811",
+        "author": "claude_build",
+        "chronologyExplanation": "Quern-stone and Stone exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quern_stone",
+          "stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "quern_stone stone",
+        "mechanism": "Quern-stone and Stone are worked together by grind to produce Spindle Whorl.",
+        "recipeKey": "recipe-v2:2:11:quern_stone5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "0eab1bf9682c477191b26ecc1c4546c5359237e68e873a615391cd51f41b731b",
+        "sourceSupportIds": [],
+        "targetId": "spindle_whorl",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 12,000 years ago",
+        "era": "settlement",
+        "rangeEnd": -12000,
+        "rangeStart": -12000,
+        "uncertainty": "The page calls the Natufian finds from Nahal Ein Gev II the oldest known, about 12,000 years old."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spindle_whorl_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spindle_whorl"
+          ],
+          "text": "A weighted disk or sphere fixed to a spindle that keeps it turning steadily while yarn is spun."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spindle_whorl_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spindle_whorl"
+          ],
+          "text": "The spinner rotates the weighted spindle, which pulls out fibres and twists them into yarn."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spindle_whorl_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spindle_whorl"
+          ],
+          "text": "Natufian artefacts from Nahal Ein Gev II in Israel are thought to be the oldest known spindle whorls, about 12,000 years old."
+        }
+      ],
+      "contentHash": "0eab1bf9682c477191b26ecc1c4546c5359237e68e873a615391cd51f41b731b",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "round",
+          "weighted"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
         "stylized": true
       }
     },

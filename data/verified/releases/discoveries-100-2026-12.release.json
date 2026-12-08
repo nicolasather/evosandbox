@@ -1,6 +1,8 @@
 {
   "anchorHashes": {
+    "ard_plough": "afe7964c1796fb14d5bf9ee95310d2687dfa93b9c8ec06078a60bc8ff54bdd5d",
     "basket": "a7505e89f2659a77b5055672431e9000aa8d4c5bf0dde2a784b7b966837f3255",
+    "boomerang": "6b4bee246cf1da3a6243641faaf9da3728efda1c4b7e83196f6b4aa1c97b1e1d",
     "cairn": "01ca0bc3fd3f7cc4eb27d046f08b3ae2f8d8348991d98ee2caf50bd28ec3dadf",
     "comb": "275e9ade7d0d2942766e3bf06177d544ddab4fbdb3e2d45696bba7de9f2e5cec",
     "cylinder_seal": "190e0e05f2f30fa06a5ecbae52eb05b2ee2ea825d7100fc0d24be9bec33e192e",
@@ -14,6 +16,7 @@
     "lapis_lazuli": "38e5c4078f16a0cb66055a6453d2220b95a499ebfb68112edc1aea739d1401da",
     "linen": "39c596ff7b316c3e1f8d5d56ea003eb1c679d8752da03ac98357d1ab5428cb5b",
     "malachite": "33e094b4a37115205c650460aedb76796959ee89ba16d5908d4371c6614ceed3",
+    "mortar_and_pestle": "88d190f076f08b1a69d85900ce4fa9a59f6f996460dbb971cc72bdefb96a524b",
     "oar": "5790faa0a96bc3edb558a1c09226908a623dda92baeb8841b90a7730b1c65ff2",
     "obsidian_mirror": "d84ebddaa08c9a846d1575b0eae6c5ae929a3a4bed39d1d8a088e0104f82047b",
     "papyrus": "6068fc88f1e9b7ecdfbcfd8f0da57ee8d4f3a4cd34382a5bcdd8a9595a840fac",
@@ -22,6 +25,7 @@
     "sail": "c003cc787052b899aeee213e622d1b24c5f86eedd90c256f6697a4fa1001321c",
     "salt": "6397d242fbc7e331a55d825aa2167b4ca2ff94d87b160aa4d9401808bbee7928",
     "sewing_needle": "a035891624b4a79a2f41fa85a3081719406aacfb233dafe1a319957035c744d5",
+    "spindle_whorl": "b6f811d270d822dbfa7d558c8e694b16bc8f9f821abd57e7c1830c8a71494811",
     "spoon": "61569dcab08660a4efa5609f23f483282dbb63fc3e2b93ff8034731483587158",
     "stone_circle": "cbf1ee8fbbe89e62e52937278cf7dbc5c3c1ee01c6bb3832ad3d1d1d9e67b8b1",
     "sundial": "f1f676d3b80a8375a738fac1d4a8cc3170bb47cf50f1a6f55a49a80048527c90",
@@ -30,7 +34,9 @@
     "venus_figurine": "2eba2d3011c1c1843a85e9abd57b8b1c853d4834b6a935cf45cb303678201a77"
   },
   "anchorsPublished": [
+    "ard_plough",
     "basket",
+    "boomerang",
     "cairn",
     "comb",
     "cylinder_seal",
@@ -44,6 +50,7 @@
     "lapis_lazuli",
     "linen",
     "malachite",
+    "mortar_and_pestle",
     "oar",
     "obsidian_mirror",
     "papyrus",
@@ -52,6 +59,7 @@
     "sail",
     "salt",
     "sewing_needle",
+    "spindle_whorl",
     "spoon",
     "stone_circle",
     "sundial",
@@ -78,15 +86,6 @@
         "PROCESS_UNAVAILABLE"
       ],
       "seedHash": "8077c150d786e45761cff2e0f7e0a91df708679d3da1b7a93902aa3d12e05acd"
-    },
-    "ard_plough": {
-      "missingPrerequisites": [
-        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "305a9eec9ce78d0ddb7b1481d53f2b166c397983bc6dc3df60d2f2263a0cfb96"
     },
     "balance_scale": {
       "missingPrerequisites": [
@@ -141,15 +140,6 @@
         "PROCESS_UNAVAILABLE"
       ],
       "seedHash": "9321fd7f14e1ad7f38278e8e1e824353f6cb389097b56fa7df7ef50d7d8ad060"
-    },
-    "boomerang": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed"
     },
     "bow_and_arrow": {
       "missingPrerequisites": [
@@ -414,12 +404,12 @@
     },
     "kohl": {
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ],
       "reasonCodes": [
         "PROCESS_UNAVAILABLE"
       ],
-      "seedHash": "a8e958608ecb827af5598489835cb654d11767e13356a3f8888aa6fc2a9eff95"
+      "seedHash": "e0ddfc4a4c671d6612f8231c086eab49ce15c16b1ada231612b54377d46e0ace"
     },
     "leather": {
       "missingPrerequisites": [
@@ -493,15 +483,6 @@
       ],
       "seedHash": "b8fedbeb0aa078b03ba890689ecd312930f55a155d3a2b046d92912d900baaa3"
     },
-    "mortar_and_pestle": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "0bdcf695da34e6d64ae07281e96965ad76a7b36c8dd14a64f8eb86e53b0e3a45"
-    },
     "mudbrick": {
       "missingPrerequisites": [
         "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
@@ -567,12 +548,12 @@
     },
     "plaster": {
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ],
       "reasonCodes": [
         "PROCESS_UNAVAILABLE"
       ],
-      "seedHash": "a2f807de7682a9f1cc5022350eaf58928f3b2e292b597a6a079640a3acc8ce7d"
+      "seedHash": "040de36e8f575a90e1eb666266962eba8c216b8d12f0cfab3e8f7f1349b4d198"
     },
     "pottery_wheel": {
       "missingPrerequisites": [
@@ -645,15 +626,6 @@
         "PROCESS_UNAVAILABLE"
       ],
       "seedHash": "99c858dd92b5486ae43eaf299688d31678ec4477f22ef73d5593201c7dafc69c"
-    },
-    "spindle_whorl": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "b84d962021f66695241659ebde68d0b2746475b4d9375e8c0cbd5447a047868b"
     },
     "sword": {
       "missingPrerequisites": [
@@ -765,39 +737,43 @@
     }
   },
   "catalogueNumbers": {
-    "basket": 3140,
-    "cairn": 3152,
-    "comb": 3146,
-    "cylinder_seal": 3149,
+    "ard_plough": 3149,
+    "basket": 3143,
+    "boomerang": 3139,
+    "cairn": 3156,
+    "comb": 3150,
+    "cylinder_seal": 3153,
     "digging_stick": 3126,
     "divje_babe_flute": 3128,
-    "dolmen": 3148,
-    "fishing_net": 3135,
+    "dolmen": 3152,
+    "fishing_net": 3136,
     "flax_fibre": 3133,
-    "granary": 3137,
+    "granary": 3140,
     "ishango_bone": 3129,
-    "lapis_lazuli": 3139,
+    "lapis_lazuli": 3142,
     "linen": 3132,
-    "malachite": 3147,
-    "oar": 3144,
-    "obsidian_mirror": 3143,
-    "papyrus": 3151,
+    "malachite": 3151,
+    "mortar_and_pestle": 3135,
+    "oar": 3147,
+    "obsidian_mirror": 3146,
+    "papyrus": 3155,
     "quern_stone": 3134,
-    "road": 3150,
-    "sail": 3145,
-    "salt": 3142,
+    "road": 3154,
+    "sail": 3148,
+    "salt": 3145,
     "sewing_needle": 3127,
-    "spoon": 3136,
-    "stone_circle": 3138,
-    "sundial": 3153,
+    "spindle_whorl": 3138,
+    "spoon": 3137,
+    "stone_circle": 3141,
+    "sundial": 3157,
     "tally_stick": 3130,
-    "tent": 3141,
+    "tent": 3144,
     "venus_figurine": 3131
   },
   "compilerVersion": "anchor-compiler-1",
   "counts": {
-    "nodesAfter": 2992,
-    "published": 28
+    "nodesAfter": 2996,
+    "published": 32
   },
   "fixture": false,
   "notPublished": {
@@ -806,10 +782,6 @@
       "PROCESS_UNAVAILABLE"
     ],
     "aqueduct": [
-      "anchor_blocked",
-      "PROCESS_UNAVAILABLE"
-    ],
-    "ard_plough": [
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
     ],
@@ -834,10 +806,6 @@
       "NO_APPROVED_RESULT"
     ],
     "bloomery": [
-      "anchor_blocked",
-      "PROCESS_UNAVAILABLE"
-    ],
-    "boomerang": [
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
     ],
@@ -993,10 +961,6 @@
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
     ],
-    "mortar_and_pestle": [
-      "anchor_blocked",
-      "PROCESS_UNAVAILABLE"
-    ],
     "mudbrick": [
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
@@ -1061,10 +1025,6 @@
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
     ],
-    "spindle_whorl": [
-      "anchor_blocked",
-      "PROCESS_UNAVAILABLE"
-    ],
     "sword": [
       "anchor_blocked",
       "PROCESS_UNAVAILABLE"
@@ -1114,7 +1074,7 @@
       "PROCESS_UNAVAILABLE"
     ]
   },
-  "releaseHash": "8ce730a94d4d65e32da2bf1f14a65ae6d7d48b8ead8b8d1608071d4a5d334727",
+  "releaseHash": "477991ac74ec4c0e6791f8bca7fd6046aa20752c4057f25c2f6c00f1065d04af",
   "rulesVersion": "craft-rules-1",
   "schemaVersion": 1
 }

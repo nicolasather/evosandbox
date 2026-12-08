@@ -1,5 +1,32 @@
 {
   "anchors": {
+    "ard_plough": {
+      "action": "cut",
+      "anchorHash": "afe7964c1796fb14d5bf9ee95310d2687dfa93b9c8ec06078a60bc8ff54bdd5d",
+      "author": "claude_build",
+      "chronologyExplanation": "Digging Stick and Stone Flake exist before this item (origins).",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "digging_stick",
+        "stone_flake"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "legacyKey": "digging_stick stone_flake",
+      "mechanism": "Digging Stick and Stone Flake are worked together by cut to produce Ard Plough.",
+      "recipeKey": "recipe-v2:2:13:digging_stick11:stone_flake",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "699e590a6f7f92c5409d9eb1b17f5810eed7809946804830e94f2479be328597",
+      "sourceSupportIds": [],
+      "targetId": "ard_plough",
+      "warnings": []
+    },
     "basket": {
       "action": "twist",
       "anchorHash": "a7505e89f2659a77b5055672431e9000aa8d4c5bf0dde2a784b7b966837f3255",
@@ -27,6 +54,35 @@
       "targetId": "basket",
       "warnings": [
         "ingredient_evidence_pending:cordage"
+      ]
+    },
+    "boomerang": {
+      "action": "cut",
+      "anchorHash": "6b4bee246cf1da3a6243641faaf9da3728efda1c4b7e83196f6b4aa1c97b1e1d",
+      "author": "claude_build",
+      "chronologyExplanation": "Digging Stick and Handaxe exist before this item (origins).",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "digging_stick",
+        "handaxe"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "edge"
+      ],
+      "legacyKey": "digging_stick handaxe",
+      "mechanism": "Digging Stick and Handaxe are worked together by cut to produce Boomerang.",
+      "recipeKey": "recipe-v2:2:13:digging_stick7:handaxe",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed",
+      "sourceSupportIds": [],
+      "targetId": "boomerang",
+      "warnings": [
+        "ingredient_evidence_pending:handaxe"
       ]
     },
     "cairn": {
@@ -406,6 +462,35 @@
         "ingredient_evidence_pending:quarry"
       ]
     },
+    "mortar_and_pestle": {
+      "action": "grind",
+      "anchorHash": "88d190f076f08b1a69d85900ce4fa9a59f6f996460dbb971cc72bdefb96a524b",
+      "author": "claude_build",
+      "chronologyExplanation": "Hammerstone and Stone exist before this item (origins).",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "hammerstone",
+        "stone"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "legacyKey": "hammerstone stone",
+      "mechanism": "Hammerstone and Stone are worked together by grind to produce Mortar and Pestle.",
+      "recipeKey": "recipe-v2:2:11:hammerstone5:stone",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "12f4c8b50e7991da27e484fee222346353fb49e6428564047da85d26d27f990e",
+      "sourceSupportIds": [],
+      "targetId": "mortar_and_pestle",
+      "warnings": [
+        "ingredient_evidence_pending:hammerstone"
+      ]
+    },
     "oar": {
       "action": "cut",
       "anchorHash": "5790faa0a96bc3edb558a1c09226908a623dda92baeb8841b90a7730b1c65ff2",
@@ -637,6 +722,33 @@
       "targetId": "sewing_needle",
       "warnings": []
     },
+    "spindle_whorl": {
+      "action": "grind",
+      "anchorHash": "b6f811d270d822dbfa7d558c8e694b16bc8f9f821abd57e7c1830c8a71494811",
+      "author": "claude_build",
+      "chronologyExplanation": "Quern-stone and Stone exist before this item (origins).",
+      "compilerVersion": "anchor-compiler-1",
+      "evidenceClass": "plausible_reconstruction",
+      "ingredientIds": [
+        "quern_stone",
+        "stone"
+      ],
+      "inputRoles": [
+        "workpiece",
+        "abrasive"
+      ],
+      "legacyKey": "quern_stone stone",
+      "mechanism": "Quern-stone and Stone are worked together by grind to produce Spindle Whorl.",
+      "recipeKey": "recipe-v2:2:11:quern_stone5:stone",
+      "requiredConditions": [],
+      "review": [],
+      "reviewStatus": "auto_valid",
+      "rulesVersion": "craft-rules-1",
+      "seedHash": "0eab1bf9682c477191b26ecc1c4546c5359237e68e873a615391cd51f41b731b",
+      "sourceSupportIds": [],
+      "targetId": "spindle_whorl",
+      "warnings": []
+    },
     "spoon": {
       "action": "grind",
       "anchorHash": "61569dcab08660a4efa5609f23f483282dbb63fc3e2b93ff8034731483587158",
@@ -830,15 +942,6 @@
       ],
       "seedHash": "8077c150d786e45761cff2e0f7e0a91df708679d3da1b7a93902aa3d12e05acd"
     },
-    "ard_plough": {
-      "missingPrerequisites": [
-        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "305a9eec9ce78d0ddb7b1481d53f2b166c397983bc6dc3df60d2f2263a0cfb96"
-    },
     "balance_scale": {
       "missingPrerequisites": [
         "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
@@ -892,15 +995,6 @@
         "PROCESS_UNAVAILABLE"
       ],
       "seedHash": "9321fd7f14e1ad7f38278e8e1e824353f6cb389097b56fa7df7ef50d7d8ad060"
-    },
-    "boomerang": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed"
     },
     "bow_and_arrow": {
       "missingPrerequisites": [
@@ -1165,12 +1259,12 @@
     },
     "kohl": {
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ],
       "reasonCodes": [
         "PROCESS_UNAVAILABLE"
       ],
-      "seedHash": "a8e958608ecb827af5598489835cb654d11767e13356a3f8888aa6fc2a9eff95"
+      "seedHash": "e0ddfc4a4c671d6612f8231c086eab49ce15c16b1ada231612b54377d46e0ace"
     },
     "leather": {
       "missingPrerequisites": [
@@ -1244,15 +1338,6 @@
       ],
       "seedHash": "b8fedbeb0aa078b03ba890689ecd312930f55a155d3a2b046d92912d900baaa3"
     },
-    "mortar_and_pestle": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "0bdcf695da34e6d64ae07281e96965ad76a7b36c8dd14a64f8eb86e53b0e3a45"
-    },
     "mudbrick": {
       "missingPrerequisites": [
         "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
@@ -1318,12 +1403,12 @@
     },
     "plaster": {
       "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+        "a logical route that does not sit inside another recipe is not available yet"
       ],
       "reasonCodes": [
         "PROCESS_UNAVAILABLE"
       ],
-      "seedHash": "a2f807de7682a9f1cc5022350eaf58928f3b2e292b597a6a079640a3acc8ce7d"
+      "seedHash": "040de36e8f575a90e1eb666266962eba8c216b8d12f0cfab3e8f7f1349b4d198"
     },
     "pottery_wheel": {
       "missingPrerequisites": [
@@ -1396,15 +1481,6 @@
         "PROCESS_UNAVAILABLE"
       ],
       "seedHash": "99c858dd92b5486ae43eaf299688d31678ec4477f22ef73d5593201c7dafc69c"
-    },
-    "spindle_whorl": {
-      "missingPrerequisites": [
-        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
-      ],
-      "reasonCodes": [
-        "PROCESS_UNAVAILABLE"
-      ],
-      "seedHash": "b84d962021f66695241659ebde68d0b2746475b4d9375e8c0cbd5447a047868b"
     },
     "sword": {
       "missingPrerequisites": [
