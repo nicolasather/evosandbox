@@ -884,14 +884,15 @@ function drawNodeIso(ctx: CanvasRenderingContext2D, a: IsoAssets, n: NodeState, 
     }
   } else {
     const key = `res_${n.kind}_${state}`;
-    shadow(ctx, cp.x, by - 1, 22, 8, 0.24);
-    box = spr(ctx, a.get(key), cp.x, by + 2, n.kind === 'rock' ? 62 : 58, true);
+    // Enhanced semi-3D shadow and volume lighting for resource nodes
+    shadow(ctx, cp.x, by - 1, 24, 9, 0.32);
+    box = spr(ctx, a.get(key), cp.x, by + 2, n.kind === 'rock' ? 66 : 62, true);
     if (!box) {
-      ctx.fillStyle = n.kind === 'bush' ? '#2f6b34' : '#8b8b86';
+      ctx.fillStyle = n.kind === 'bush' ? '#327439' : '#94948f';
       ctx.beginPath();
-      ctx.ellipse(cp.x, by - 10, 18, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(cp.x, by - 12, 19, 12, 0, 0, Math.PI * 2);
       ctx.fill();
-      box = { x0: cp.x - 18, y0: by - 22, x1: cp.x + 18, y1: by };
+      box = { x0: cp.x - 19, y0: by - 24, x1: cp.x + 19, y1: by };
     }
     void NODE_H;
   }
