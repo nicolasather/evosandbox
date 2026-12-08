@@ -1,0 +1,7 @@
+/* One line of text in the bench foot: no box, no button. The slot keeps its height so nothing jumps. */
+.slot{display:flex;align-items:center;justify-content:center;min-height:28px;padding:0 12px 6px;pointer-events:none}
+.line{margin:0;text-align:center;font-size:14px;line-height:1.4;color:var(--bone-2);animation:comeAndGo 5s ease both}
+.line b{color:var(--bone);font-weight:600}
+@keyframes comeAndGo{0%{opacity:0;transform:translateY(4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media (max-width:760px){.slot{min-height:44px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.line{animation:none}}

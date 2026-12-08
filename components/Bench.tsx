@@ -6,6 +6,7 @@ import { Plate3D } from './Plate3D';
 import { ScenePicker } from './SceneBackdrop';
 import { DiscoveryCeremony } from './fx/DiscoveryCeremony';
 import { Workbench } from './Workbench';
+import { StuckHint } from './sandbox/StuckHint';
 import { SceneFx, type SceneFxHandle } from './fx/SceneFx';
 import { useEffect, useRef } from 'react';
 import { ambienceForEra, setAmbience } from '@/lib/craft/audio';
@@ -165,7 +166,7 @@ function HintButton({ hint, onRequest }: { hint: HintView; onRequest: () => void
 }
 
 export function Bench({
-  engine, active, result, hint, hintError, onCombine, onBegin, onOpen, onUse, onProcess, onRequestHint, onDropHint,
+  engine, active, result, hint, hintError, onCombine, onBegin, onOpen, onUse, onProcess, onRequestHint, onDropHint, stuckHint,
 }: {
   engine: Engine;
   /** The workspace view is showing (the bench sleeps otherwise). */
@@ -180,6 +181,8 @@ export function Bench({
   onUse: (id: string) => void;
   onRequestHint: () => void;
   onDropHint: () => void;
+  /** Suggest a merge after a quiet spell with nothing new. false: wait quietly; undefined: no hint line at all. */
+  stuckHint?: boolean;
 }) {
   const sceneFx = useRef<SceneFxHandle>(null);
   // the bed of sound that belongs to how far the player has come; only while the workspace is showing
@@ -220,6 +223,7 @@ export function Bench({
       </div>
 
       <div id="bench-foot" data-wb-avoid>
+      {stuckHint !== undefined && <StuckHint engine={engine} active={active && stuckHint} />}
       <div id="bench-bar">
         <p className={cn('guide', hint.targetId && engine.coached === 2 && 'is-hint', `lvl-${hint.level}`)} aria-live="polite">
           <span className="guide-t">{hintError ?? line}</span>
