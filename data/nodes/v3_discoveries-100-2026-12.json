@@ -1,0 +1,1129 @@
+[
+  {
+    "artifactType": "shaft",
+    "cat": "technology",
+    "caution": "The page gives about 430,000 years ago as the earliest date and 170,000 years for the boxwood sticks found in Italy.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives about 430,000 years ago as the earliest date and 170,000 years for the boxwood sticks found in Italy."
+    },
+    "date": "from about 430,000 years ago",
+    "ds": -300000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "digging_stick",
+    "l1": "A wooden stick, shaped or sharpened and sometimes hardened in fire, used to dig up underground food or loosen soil.",
+    "l2": "Subsistence cultures used it to dig out roots and tubers, till soil and dig up burrowing animals; it served as a prehistoric plough or hoe.",
+    "l3": "Digging sticks more than 170,000 years old, made of boxwood by Neanderthals, have been found in Italy.",
+    "n": "Digging Stick",
+    "no": 3126,
+    "physicalProperties": {
+      "family": "wood"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "plant",
+        "sharp_stone"
+      ]
+    ],
+    "src": [
+      "wiki_digging_stick"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "tool",
+      "digging",
+      "stone age"
+    ],
+    "vis": "branch",
+    "visualArchetype": "wood_rod"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "technology",
+    "caution": "The page only says the Sibudu bone point 'might be' a needle; the Blombos bone awls are 73,000 to 70,000 years old. All figures are archaeological estimates.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page only says the Sibudu bone point 'might be' a needle; the Blombos bone awls are 73,000 to 70,000 years old. All figures are archaeological estimates."
+    },
+    "date": "possibly about 61,000 years ago",
+    "ds": -61000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "sewing_needle",
+    "l1": "A slender tool with a pointed tip at one end and an eye at the other for holding thread.",
+    "l2": "The earliest evidence the page cites is bone awls from Blombos Cave in southern Africa, about 73,000 to 70,000 years ago, plus a possible bone needle point from Sibudu Cave of about 61,000 years ago.",
+    "l3": "England began making needles in 1639 at Redditch.",
+    "n": "Sewing Needle",
+    "no": 3127,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "bone_arrow_point",
+        "sharp_stone"
+      ]
+    ],
+    "src": [
+      "wiki_sewing_needle"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "sewing",
+      "bone"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "culture",
+    "caution": "The page notes that many researchers think carnivore chewing, not human work, made the holes; the dating is 50,000 to 60,000 years BP.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page notes that many researchers think carnivore chewing, not human work, made the holes; the dating is 50,000 to 60,000 years BP."
+    },
+    "date": "about 50,000 to 60,000 years BP",
+    "ds": -55000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "divje_babe_flute",
+    "l1": "A cave-bear thigh bone with spaced holes, found in 1995 in Slovenia, that some argue is a Neanderthal musical instrument.",
+    "l2": "Some propose that Neanderthals made it as an instrument, but many researchers argue that carnivore chewing produced the holes.",
+    "l3": "It was unearthed in 1995 at the Divje Babe I cave near Cerkno, Slovenia, and is displayed at the National Museum of Slovenia in Ljubljana.",
+    "n": "Divje Babe Flute",
+    "no": 3128,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "bone",
+        "red_ochre"
+      ]
+    ],
+    "src": [
+      "wiki_divje_babe_flute"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "music",
+      "bone",
+      "disputed"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "knowledge",
+    "caution": "The page says as old as 44,000 years; scholars disagree whether it is a tally stick, arithmetic tool or lunar calendar.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says as old as 44,000 years; scholars disagree whether it is a tally stick, arithmetic tool or lunar calendar."
+    },
+    "date": "as old as 44,000 years",
+    "ds": -44000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "ishango_bone",
+    "l1": "A curved bone tool from Ishango, in the present-day Democratic Republic of the Congo, that may have served as a mathematical device.",
+    "l2": "Scholars debate whether it was a tally stick, a counting tool for simple arithmetic or a lunar calendar, and the evidence is not conclusive.",
+    "l3": "Jean de Heinzelin de Braucourt found it in 1950 near the Semliki River; its 168 etchings sit in three columns along its length.",
+    "n": "Ishango Bone",
+    "no": 3129,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "bone",
+        "handaxe"
+      ]
+    ],
+    "src": [
+      "wiki_ishango_bone"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "counting",
+      "bone",
+      "stone age"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "media",
+    "caution": "The page only conjectures that the Lebombo and Ishango bones are tallies; dating and interpretation remain uncertain.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page only conjectures that the Lebombo and Ishango bones are tallies; dating and interpretation remain uncertain."
+    },
+    "date": "Lebombo bone about 44,200 to 43,000 years ago",
+    "ds": -41600,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "tally_stick",
+    "l1": "An ancient memory aid, usually an elongated piece of bone, wood, ivory or stone marked with notches to record counts, quantities or messages.",
+    "l2": "The oldest candidates are the Lebombo bone, dated to roughly 44,200 to 43,000 years ago, and the Ishango bone, dated to about 18,000 to 20,000 BC.",
+    "l3": "Henry I introduced the split-tally system in medieval England around 1100.",
+    "n": "Tally Stick",
+    "no": 3130,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "bone",
+        "levallois_core"
+      ]
+    ],
+    "src": [
+      "wiki_tally_stick"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "counting",
+      "notation"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "culture",
+    "caution": "The page dates the Venus of Hohle Fels to at least 35,000 years ago; the purpose of such figurines is unknown.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates the Venus of Hohle Fels to at least 35,000 years ago; the purpose of such figurines is unknown."
+    },
+    "date": "from at least 35,000 years ago",
+    "ds": -35000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "venus_figurine",
+    "l1": "An Upper Palaeolithic statue of a woman, usually carved in the round, with most examples found in Europe and others as far east as Siberia.",
+    "l2": "Its original purpose is unknown; archaeologists speculate it may have symbolised security, success, fertility or a mother goddess.",
+    "l3": "The Venus of Hohle Fels, a 6 cm mammoth-tusk figurine found by Tübingen archaeologists in September 2008, dates to at least 35,000 years ago.",
+    "n": "Venus Figurine",
+    "no": 3131,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "bone",
+        "stone_spear"
+      ]
+    ],
+    "src": [
+      "wiki_venus_figurine"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "art",
+      "carving",
+      "stone age"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page says dated to 36,000 years ago; it does not name a site.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says dated to 36,000 years ago; it does not name a site."
+    },
+    "date": "made since about 36,000 years ago",
+    "ds": -33000,
+    "era": "settlement",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "linen",
+    "l1": "Cloth woven or knitted from the stem fibres of the flax plant, made since ancient times.",
+    "l2": "It is used mainly for clothing and household items such as bed sheets, towels and tablecloths.",
+    "l3": "The German city of Bielefeld printed banknotes on linen in 1923.",
+    "n": "Linen",
+    "no": 3132,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "fiber",
+        "thread_and_needle"
+      ]
+    ],
+    "src": [
+      "wiki_linen"
+    ],
+    "stone_age_tier": "olduvai",
+    "tags": [
+      "discovery",
+      "textile",
+      "weaving"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "material",
+    "caution": "The page dates wild flax fibres from Dzudzuana Cave, Georgia, to about 30,000 years ago.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates wild flax fibres from Dzudzuana Cave, Georgia, to about 30,000 years ago."
+    },
+    "date": "wild fibres from about 30,000 years ago",
+    "ds": -30000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "flax_fibre",
+    "l1": "Fibre from the stem of the flax plant, Linum usitatissimum, grown for food and cloth in temperate regions.",
+    "l2": "Its fibres are spun into linen, and its seeds give linseed oil.",
+    "l3": "Wild flax fibres found in Dzudzuana Cave in present-day Georgia date to the Upper Paleolithic, about 30,000 years ago.",
+    "n": "Flax Fibre",
+    "no": 3133,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "bundle",
+        "fiber"
+      ]
+    ],
+    "src": [
+      "wiki_flax"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "fibre",
+      "plant"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "ground-stone",
+    "cat": "technology",
+    "caution": "The page dates a prehistoric quern from Longwangchan, Shaanxi, to 23,000 BCE; it gives no earlier date.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates a prehistoric quern from Longwangchan, Shaanxi, to 23,000 BCE; it gives no earlier date."
+    },
+    "date": "from about 23,000 BCE",
+    "ds": -23000,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "quern_stone",
+    "l1": "A hand-operated stone tool, used in pairs, that crushes or grinds grain and other materials into powder or flour.",
+    "l2": "One stone stays still while a second is moved over it by hand, reducing grain, seeds, nuts and ore to fine material.",
+    "l3": "A prehistoric quern dated to 23,000 BCE was found at the Longwangchan site in Hukou, Shaanxi, in 2007.",
+    "n": "Quern-stone",
+    "no": 3134,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "quarry",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_quern-stone"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "tool",
+      "grinding",
+      "stone age"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page gives 27,000 BC as the earliest date; the willow Antrea net from Finland is dated to 8300 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives 27,000 BC as the earliest date; the willow Antrea net from Finland is dated to 8300 BC."
+    },
+    "date": "from about 27,000 BC",
+    "ds": -17650,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "fishing_net",
+    "l1": "A mesh of knotted thread used to catch fish and other aquatic animals, which closes around them when hauled in.",
+    "l2": "Fishers set it open by casting or trawling, then close it on retrieval so that catches larger than its gaps are trapped.",
+    "l3": "The willow Antrea net, found in Finland in 1913, dates to 8300 BC.",
+    "n": "Fishing Net",
+    "no": 3135,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "binding",
+        "fiber"
+      ]
+    ],
+    "src": [
+      "wiki_fishing_net"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "tool",
+      "fishing",
+      "stone age"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "technology",
+    "caution": "The page gives this date only in an image caption without further sourcing.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives this date only in an image caption without further sourcing."
+    },
+    "date": "Magdalenian antler spoon about 17,000 to 12,000 BCE",
+    "ds": -14500,
+    "era": "fire",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "spoon",
+    "l1": "A utensil with a shallow, oval or round bowl on a handle, used mainly for eating and also for measuring, stirring and serving.",
+    "l2": "The earliest example the page lists is a reindeer-antler spoon from the Magdalenian culture, dated roughly 17,000 to 12,000 BCE.",
+    "l3": "A 2024 study identified 241 small spoon-shaped objects at 116 sites in Scandinavia, Germany and Poland, dating to the Roman era.",
+    "n": "Spoon",
+    "no": 3136,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "bone",
+        "pestle"
+      ]
+    ],
+    "src": [
+      "wiki_spoon"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "utensil",
+      "bone"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "shaft",
+    "cat": "technology",
+    "caution": "The page dates the oldest known granaries, in Pre-Pottery Neolithic A Jordan Valley settlements, to 9500 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates the oldest known granaries, in Pre-Pottery Neolithic A Jordan Valley settlements, to 9500 BC."
+    },
+    "date": "from about 9500 BC",
+    "ds": -9500,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "granary",
+    "l1": "A raised, above-ground building used after harvest to store grain or seeds.",
+    "l2": "It keeps grain safe from rodents, pests, floods and bad weather and helps dry it so mould does not grow.",
+    "l3": "The oldest known granaries were found in Pre-Pottery Neolithic A settlements in the Jordan Valley.",
+    "n": "Granary",
+    "no": 3137,
+    "physicalProperties": {
+      "family": "wood"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "scythe",
+        "wood"
+      ]
+    ],
+    "src": [
+      "wiki_granary"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "building",
+      "storage"
+    ],
+    "vis": "branch",
+    "visualArchetype": "wood_rod"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "culture",
+    "caution": "The page gives about 8000 BC; its purpose is debated and the page names Stenness and Callanish as Britain's two oldest.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives about 8000 BC; its purpose is debated and the page names Stenness and Callanish as Britain's two oldest."
+    },
+    "date": "from about 8000 BC",
+    "ds": -8000,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "stone_circle",
+    "l1": "An open ring of large prehistoric standing stones, big enough for people to gather inside.",
+    "l2": "Archaeologists have not agreed on its purpose, though many theories tie stone circles to ceremonies or rituals.",
+    "l3": "Britain's two oldest stone circles, Stenness on Orkney and Callanish on the Isle of Lewis, were built to line up with solar and lunar positions.",
+    "n": "Stone Circle",
+    "no": 3138,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "quarry",
+        "wood"
+      ]
+    ],
+    "src": [
+      "wiki_stone_circle"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "monument",
+      "ritual"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "ornament",
+    "cat": "material",
+    "caution": "The page says mined in Afghanistan as early as the 7th millennium BC and dates artefacts from Bhirrana to 7570 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says mined in Afghanistan as early as the 7th millennium BC and dates artefacts from Bhirrana to 7570 BC."
+    },
+    "date": "artefacts from 7570 BC",
+    "ds": -7570,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "lapis_lazuli",
+    "l1": "A deep-blue metamorphic rock, valued as a semi-precious gem, made mostly of lazurite with pyrite, diopside and calcite.",
+    "l2": "It was mined in Afghanistan as early as the 7th millennium BC and prized in ancient civilisations for its intense colour.",
+    "l3": "Lapis artefacts dated to 7570 BC were found at Bhirrana, the oldest site of the Indus Valley Civilisation.",
+    "n": "Lapis Lazuli",
+    "no": 3139,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "quarry",
+        "stone_flake"
+      ]
+    ],
+    "src": [
+      "wiki_lapis_lazuli"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "mineral",
+      "gem"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "bead"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page gives circa 8000 BCE; twined baskets from Oasisamerica are dated to 7000 BCE.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives circa 8000 BCE; twined baskets from Oasisamerica are dated to 7000 BCE."
+    },
+    "date": "from about 8000 BCE",
+    "ds": -7500,
+    "era": "origins",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "basket",
+    "l1": "A hand-woven container, usually made from stiff plant fibres, with or without a lid.",
+    "l2": "It is used mainly for harvesting, storage and transport; specialised versions serve as sieves for cooking and processing seeds or grain.",
+    "l3": "Twined baskets date back to 7000 BCE in Oasisamerica.",
+    "n": "Basket",
+    "no": 3140,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "binding",
+        "cordage"
+      ]
+    ],
+    "src": [
+      "wiki_basket"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "container",
+      "weaving"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page says the tipi dates are only estimates.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says the tipi dates are only estimates."
+    },
+    "date": "tipis estimated 10,000 to 4,000 BC",
+    "ds": -7000,
+    "era": "settlement",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "tent",
+    "l1": "A shelter made of fabric draped over or attached to a frame of poles or rope, usually anchored to the ground with stakes.",
+    "l2": "Tipis, used by Plains Indians, are the oldest known tent type, with estimated dates of roughly 10,000 to 4,000 BC.",
+    "l3": "The Sibley tent, a conical design, was patented in 1856 and used by the US military before and during the American Civil War.",
+    "n": "Tent",
+    "no": 3141,
+    "physicalProperties": {
+      "family": "organic"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "rope",
+        "rope"
+      ]
+    ],
+    "src": [
+      "wiki_tent"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "shelter",
+      "hide"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "material",
+    "caution": "The page dates salt extraction by boiling spring water at Poiana Slatinei, Romania, to 6050 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page dates salt extraction by boiling spring water at Poiana Slatinei, Romania, to 6050 BC."
+    },
+    "date": "extracted by boiling from about 6050 BC",
+    "ds": -6050,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "salt",
+    "l1": "A mineral made mostly of sodium chloride, called table salt when refined and halite or rock salt in natural crystal form.",
+    "l2": "It seasons food, preserves meat and fish by salting, brining and pickling, and is a raw material for chemicals.",
+    "l3": "At Poiana Slatinei in Romania, Neolithic people boiled salty spring water to extract salt as far back as 6050 BC.",
+    "n": "Salt",
+    "no": 3142,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "sledge",
+        "stone"
+      ]
+    ],
+    "src": [
+      "wiki_salt"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "mineral",
+      "preservation"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "ground-stone",
+    "cat": "technology",
+    "caution": "The page says the earliest manufactured mirrors were polished stone and dates obsidian mirrors from Çatalhöyük to around 6000 BCE.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says the earliest manufactured mirrors were polished stone and dates obsidian mirrors from Çatalhöyük to around 6000 BCE."
+    },
+    "date": "around 6000 BCE",
+    "ds": -6000,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "obsidian_mirror",
+    "l1": "A mirror made of polished stone, reflecting light so that what is in front of it forms an image.",
+    "l2": "The first mirrors were probably still pools of water or shiny stones, and the earliest manufactured ones were polished stone.",
+    "l3": "Obsidian mirrors found at Çatalhöyük in Anatolia are dated to around 6000 BCE.",
+    "n": "Obsidian Mirror",
+    "no": 3143,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "sledge",
+        "stone_flake"
+      ]
+    ],
+    "src": [
+      "wiki_mirror"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "optics",
+      "stone"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  },
+  {
+    "artifactType": "shaft",
+    "cat": "technology",
+    "caution": "The page's dates are approximate, with no confidence bounds given.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page's dates are approximate, with no confidence bounds given."
+    },
+    "date": "5000 to 4500 BC",
+    "ds": -4750,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "oar",
+    "l1": "A water-propulsion implement with a flat blade at one end, gripped by the rower at the other, pivoting on an oarlock or thole pin attached to the vessel.",
+    "l2": "The earliest evidence cited is wooden oars from a Hemudu culture site at Yuyao, Zhejiang, China, dated 5000 to 4500 BC.",
+    "l3": "A 4000 BC oar was unearthed in Ishikawa Prefecture, Japan, in 1999.",
+    "n": "Oar",
+    "no": 3144,
+    "physicalProperties": {
+      "family": "wood"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "dugout_canoe",
+        "stone_tool"
+      ]
+    ],
+    "src": [
+      "wiki_oar"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "boat",
+      "wood"
+    ],
+    "vis": "branch",
+    "visualArchetype": "wood_rod"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "technology",
+    "caution": "The page gives c. 6000 to 4300 BCE for pictured sailing boats and Egyptian sails around 3200 BCE.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives c. 6000 to 4300 BCE for pictured sailing boats and Egyptian sails around 3200 BCE."
+    },
+    "date": "from about 6000 BCE",
+    "ds": -4600,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "sail",
+    "l1": "A fabric or membrane structure that catches wind to propel sailing craft such as ships, sailboats and ice boats.",
+    "l2": "Sailing boats appear from the sixth millennium BCE, shown on incised ceramics of the Cucuteni-Trypillian culture.",
+    "l3": "Sails from ancient Egypt are depicted around 3200 BCE, with reed boats sailing upstream against the Nile's current.",
+    "n": "Sail",
+    "no": 3145,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "cordage",
+        "mat"
+      ]
+    ],
+    "src": [
+      "wiki_sail"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "transport",
+      "sailing"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "piercing-tool",
+    "cat": "technology",
+    "caution": "The page says combs have been used since prehistoric times and gives about 6000 years ago.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says combs have been used since prehistoric times and gives about 6000 years ago."
+    },
+    "date": "from about 6000 years ago",
+    "ds": -4000,
+    "era": "settlement",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "comb",
+    "l1": "A tool with a shaft and a row of teeth, pulled through hair to clean, untangle or style it.",
+    "l2": "Combs have been in use since prehistoric times, with refined examples found in ancient settlements.",
+    "l3": "Whalebone weaving combs from the middle and late Iron Age were found in digs in Orkney and Somerset.",
+    "n": "Comb",
+    "no": 3146,
+    "physicalProperties": {
+      "family": "bone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "bone",
+        "sledge"
+      ]
+    ],
+    "src": [
+      "wiki_comb"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "tool",
+      "grooming"
+    ],
+    "vis": "awl",
+    "visualArchetype": "bone_tool"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "material",
+    "caution": "The page says as early as 4000 BC; mining at the Great Orme in Britain was about 3,800 years ago.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says as early as 4000 BC; mining at the Great Orme in Britain was about 3,800 years ago."
+    },
+    "date": "used as early as 4000 BC",
+    "ds": -4000,
+    "era": "metallurgy",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "malachite",
+    "l1": "A green copper carbonate hydroxide mineral that forms banded, rounded or fibrous masses.",
+    "l2": "Miners extracted it for copper, and it served as a green pigment in paints from ancient times until around 1800.",
+    "l3": "At the Great Orme Mines in Britain it was mined extensively about 3,800 years ago, with mining ending around 600 BC.",
+    "n": "Malachite",
+    "no": 3147,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "quarry",
+        "stone_tool"
+      ]
+    ],
+    "src": [
+      "wiki_malachite"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "mineral",
+      "copper"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "culture",
+    "caution": "The page says roughly 7,000 years old; Trethevy Quoit in Cornwall is dated to about 3500 to 2500 BCE.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says roughly 7,000 years old; Trethevy Quoit in Cornwall is dated to about 3500 to 2500 BCE."
+    },
+    "date": "from about 7,000 years ago",
+    "ds": -3750,
+    "era": "agriculture",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "dolmen",
+    "l1": "A prehistoric single-chamber tomb built from upright stones topped by a large flat slab, sometimes once covered with earth.",
+    "l2": "Dolmens are usually burial structures, often associated with tombs or burial chambers.",
+    "l3": "Trethevy Quoit in Cornwall, UK, is one of the best preserved and is dated to around 3500 to 2500 BCE.",
+    "n": "Dolmen",
+    "no": 3148,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "quarry",
+        "quarry"
+      ]
+    ],
+    "src": [
+      "wiki_dolmen"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "monument",
+      "burial"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "ornament",
+    "cat": "economy",
+    "caution": "The page says likely invented around 3500 BC at Uruk, with Susa slightly later.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says likely invented around 3500 BC at Uruk, with Susa slightly later."
+    },
+    "date": "around 3500 BC",
+    "ds": -3500,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "cylinder_seal",
+    "l1": "A small engraved cylinder rolled over soft material, usually wet clay, to leave a repeating impression.",
+    "l2": "Ancient cylinder seals worked as administrative tools and signatures, marked property and goods, and also served as jewellery or amulets.",
+    "l3": "Cylinder seals were likely invented around 3500 BC at Uruk in southern Mesopotamia, with Susa in Iran slightly later.",
+    "n": "Cylinder Seal",
+    "no": 3149,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "rare",
+    "rec": [
+      [
+        "microblade",
+        "sharp_stone"
+      ]
+    ],
+    "src": [
+      "wiki_cylinder_seal"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "administration",
+      "stone"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "bead"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "technology",
+    "caution": "The page gives the paved-road range 2600 to 2200 BC as an estimate; the Sweet Track is dated by tree rings to 3807 or 3806 BC.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives the paved-road range 2600 to 2200 BC as an estimate; the Sweet Track is dated by tree rings to 3807 or 3806 BC."
+    },
+    "date": "Sweet Track 3807 BC; paved road 2600 to 2200 BC",
+    "ds": -3004,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "road",
+    "l1": "A thoroughfare mainly used for traffic, often paved, differing from a street, which mainly provides local access.",
+    "l2": "The oldest known paved road was built in Egypt sometime between 2600 and 2200 BC.",
+    "l3": "The Sweet Track in England, dated by tree rings to 3807 or 3806 BC, was long considered the oldest engineered road until a roughly 6,000-year-old trackway was found in Plumstead, London, in 2009.",
+    "n": "Road",
+    "no": 3150,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "sledge",
+        "wood"
+      ]
+    ],
+    "src": [
+      "wiki_road"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "transport",
+      "infrastructure"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "textile",
+    "cat": "media",
+    "caution": "The page says first used in Egypt at least as far back as the First Dynasty; the Diary of Merer dates to about 2560 to 2550 BCE.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page says first used in Egypt at least as far back as the First Dynasty; the Diary of Merer dates to about 2560 to 2550 BCE."
+    },
+    "date": "from the 3rd millennium BCE",
+    "ds": -2780,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "papyrus",
+    "l1": "A writing surface of ancient times, made from the pith of the papyrus sedge, a wetland plant.",
+    "l2": "It was first used in Egypt, at least as far back as the First Dynasty.",
+    "l3": "The Diary of Merer, excavated at Wadi al-Jarf, dates from about 2560 to 2550 BCE and describes building the Great Pyramid of Giza.",
+    "n": "Papyrus",
+    "no": 3151,
+    "physicalProperties": {
+      "family": "fibre"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "mat",
+        "mat"
+      ]
+    ],
+    "src": [
+      "wiki_papyrus"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "writing",
+      "plant"
+    ],
+    "vis": "twisted-cord",
+    "visualArchetype": "woven_fibre"
+  },
+  {
+    "artifactType": "cutting-tool",
+    "cat": "culture",
+    "caution": "The page gives no specific earliest date; the Cwmcelyn figure comes from a news report it cites, not a formal dating study.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives no specific earliest date; the Cwmcelyn figure comes from a news report it cites, not a formal dating study."
+    },
+    "date": "cairns in Wales reported about 4,500 years old",
+    "ds": -2500,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "cairn",
+    "l1": "A human-made pile of stones, usually built as a marker or a burial mound.",
+    "l2": "Cairn-building in Eurasia goes back to prehistory, with some large stone mounds dating to the Bronze Age or earlier.",
+    "l3": "In February 2020 cairns in Cwmcelyn, Blaenau Gwent, Wales, were reported to be about 4,500 years old.",
+    "n": "Cairn",
+    "no": 3152,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "common",
+    "rec": [
+      [
+        "quarry",
+        "sharp_stone"
+      ]
+    ],
+    "src": [
+      "wiki_cairn"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "stone",
+      "marker",
+      "burial"
+    ],
+    "vis": "flake",
+    "visualArchetype": "stone_fragment"
+  },
+  {
+    "artifactType": "ground-stone",
+    "cat": "science",
+    "caution": "The page gives 1500 BC for the earliest archaeological sundials, shadow clocks of Egypt and Babylon.",
+    "confidence": {
+      "level": "uncertain",
+      "note": "The page gives 1500 BC for the earliest archaeological sundials, shadow clocks of Egypt and Babylon."
+    },
+    "date": "around 1500 BC",
+    "ds": -1500,
+    "era": "civilization",
+    "ev": "Drafted from an encyclopedia page; approved by the project owner on 2026-12-08",
+    "id": "sundial",
+    "l1": "A device that shows the time of day by where the Sun's shadow or patch of light falls on a marked surface.",
+    "l2": "The earliest archaeological sundials are shadow clocks from ancient Egyptian and Babylonian astronomy.",
+    "l3": "The Samrat Yantra in Jaipur, India, was built between 1727 and 1733 and stands 27 metres tall.",
+    "n": "Sundial",
+    "no": 3153,
+    "physicalProperties": {
+      "family": "stone"
+    },
+    "rar": "uncommon",
+    "rec": [
+      [
+        "sledge",
+        "stone_tool"
+      ]
+    ],
+    "src": [
+      "wiki_sundial"
+    ],
+    "stone_age_tier": "middle",
+    "tags": [
+      "discovery",
+      "time",
+      "astronomy"
+    ],
+    "vis": "cobble",
+    "visualArchetype": "polished_stone"
+  }
+]

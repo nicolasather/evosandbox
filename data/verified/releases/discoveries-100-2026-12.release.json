@@ -1,0 +1,1120 @@
+{
+  "anchorHashes": {
+    "basket": "a7505e89f2659a77b5055672431e9000aa8d4c5bf0dde2a784b7b966837f3255",
+    "cairn": "01ca0bc3fd3f7cc4eb27d046f08b3ae2f8d8348991d98ee2caf50bd28ec3dadf",
+    "comb": "275e9ade7d0d2942766e3bf06177d544ddab4fbdb3e2d45696bba7de9f2e5cec",
+    "cylinder_seal": "190e0e05f2f30fa06a5ecbae52eb05b2ee2ea825d7100fc0d24be9bec33e192e",
+    "digging_stick": "3ec5ecbac7d08fdde99fce42bc11a8f1f0b8906036115cc14dda4d4266e432d5",
+    "divje_babe_flute": "2f6e10f49362f53a0cfce9774e17b100d6901b2801615bbe758316fc2254255f",
+    "dolmen": "880785a6d45f3e2f21de6d2039b66b08ebf87e72eb490776112b188bc707f0e6",
+    "fishing_net": "ab9a7dea0d89aa619d51920bcddccb15e16d2659615e26e79bd1c02f3fdcd01d",
+    "flax_fibre": "8253afd85a946c0c1c70fd67a4d8b50073e0c0b8dc18d0ecdd76f4a2fda26ab4",
+    "granary": "680064033fdc1f70c1d504155600bbcfb524ed42dd21f297c106b0e0b62bdc3e",
+    "ishango_bone": "a6c2755f41559d74b136a1ea7d6b38ff4dcae74ec518da157852225880df190b",
+    "lapis_lazuli": "38e5c4078f16a0cb66055a6453d2220b95a499ebfb68112edc1aea739d1401da",
+    "linen": "39c596ff7b316c3e1f8d5d56ea003eb1c679d8752da03ac98357d1ab5428cb5b",
+    "malachite": "33e094b4a37115205c650460aedb76796959ee89ba16d5908d4371c6614ceed3",
+    "oar": "5790faa0a96bc3edb558a1c09226908a623dda92baeb8841b90a7730b1c65ff2",
+    "obsidian_mirror": "d84ebddaa08c9a846d1575b0eae6c5ae929a3a4bed39d1d8a088e0104f82047b",
+    "papyrus": "6068fc88f1e9b7ecdfbcfd8f0da57ee8d4f3a4cd34382a5bcdd8a9595a840fac",
+    "quern_stone": "dfe20ce23926a34981bb8454f69bf3a3785abc13780c6965cde9efa9270de092",
+    "road": "aca190420da3ff6c375994e2b3855bd5d066ac1c39fd261f4d2f6b9de86084d4",
+    "sail": "c003cc787052b899aeee213e622d1b24c5f86eedd90c256f6697a4fa1001321c",
+    "salt": "6397d242fbc7e331a55d825aa2167b4ca2ff94d87b160aa4d9401808bbee7928",
+    "sewing_needle": "a035891624b4a79a2f41fa85a3081719406aacfb233dafe1a319957035c744d5",
+    "spoon": "61569dcab08660a4efa5609f23f483282dbb63fc3e2b93ff8034731483587158",
+    "stone_circle": "cbf1ee8fbbe89e62e52937278cf7dbc5c3c1ee01c6bb3832ad3d1d1d9e67b8b1",
+    "sundial": "f1f676d3b80a8375a738fac1d4a8cc3170bb47cf50f1a6f55a49a80048527c90",
+    "tally_stick": "c023597444dbba2a2a9f8032e8fd96fcfe5eaf5b455595932aac3a46b7de1bcf",
+    "tent": "33e316de9dd4edae1cac06692421e958b947ba8dee1ccb21497094af19be1b41",
+    "venus_figurine": "2eba2d3011c1c1843a85e9abd57b8b1c853d4834b6a935cf45cb303678201a77"
+  },
+  "anchorsPublished": [
+    "basket",
+    "cairn",
+    "comb",
+    "cylinder_seal",
+    "digging_stick",
+    "divje_babe_flute",
+    "dolmen",
+    "fishing_net",
+    "flax_fibre",
+    "granary",
+    "ishango_bone",
+    "lapis_lazuli",
+    "linen",
+    "malachite",
+    "oar",
+    "obsidian_mirror",
+    "papyrus",
+    "quern_stone",
+    "road",
+    "sail",
+    "salt",
+    "sewing_needle",
+    "spoon",
+    "stone_circle",
+    "sundial",
+    "tally_stick",
+    "tent",
+    "venus_figurine"
+  ],
+  "batch": "discoveries-100-2026-12",
+  "blocked": {
+    "abacus": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "faa8bcb063757e28e4f08851befc0ad7308520fe511f8471f36639091abbbd37"
+    },
+    "aqueduct": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "8077c150d786e45761cff2e0f7e0a91df708679d3da1b7a93902aa3d12e05acd"
+    },
+    "ard_plough": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "305a9eec9ce78d0ddb7b1481d53f2b166c397983bc6dc3df60d2f2263a0cfb96"
+    },
+    "balance_scale": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "31bb59e9f1addd79f3a486b5601cd497f2abc59b42166b4b5a4a78899667e7a6"
+    },
+    "barley": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "129605d9f7aea94289478ed819aa61741fbbaa4b1e1e7753ec380f2af3c08a86"
+    },
+    "beer": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "d66c6178a3a9c0a93ede8a2351283f746e852b7d0dc258b89aef875db063d070"
+    },
+    "bellows": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "346b1cef402c67c80949f66e077d6e32510f45dc3fa5d5889dcb2036cdaa4d2b"
+    },
+    "bitumen": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "NO_APPROVED_RESULT"
+      ],
+      "seedHash": "5e56c75ec06b4e8fe0c392b05b4b1aa5775f6ee34d7b91f3bc1f57e6e1ffcf36"
+    },
+    "bloomery": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "9321fd7f14e1ad7f38278e8e1e824353f6cb389097b56fa7df7ef50d7d8ad060"
+    },
+    "boomerang": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "fb5f2428f537fa56d7ffaa6f51ca6efc24c01d73b2a60106becf005d0df808ed"
+    },
+    "bow_and_arrow": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "8aab9a02dbf088e8ce0632412ea922bc42f7736b2867a6897c115692e5b5eeae"
+    },
+    "bread": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "aa594f335ea44e62ed4da8daeb642a18187830f4ffff82d794e162373f5acd9a"
+    },
+    "bridge": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "b9c44b770c44e11d8b0d0df10771d1e2d62041f5572f7b22041b24329ea62f1e"
+    },
+    "bridle": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "f7c70c4cd6383b8560fa19d4ed2a81d3b8ac019fb173b74cfec6f415bfa719c0"
+    },
+    "canal": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "fa96da02aa791475b25dfdb72963ecfec1cfe93a00dc0941ce534e10889ce1b9"
+    },
+    "candle": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "97ca489b76989efd716a9b6c080c4e48bba1d8d21f681bbf1c9233bc3bfae6b0"
+    },
+    "chariot": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "636ab41a5f62ad25d4a58e3b779a0bf36452a306a29f739309a956d167cd15b8"
+    },
+    "cheese": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "e47fc7e4829809939369fd0e14e997c50bc31d7fcd2ab0a246b354e2f94314bc"
+    },
+    "chickpea": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "2efbe97453085bdd8822e037bb937bc7ed5038e12fd706f4facac4a57e89c081"
+    },
+    "cistern": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "169d62fbaf218a8bbf4317f8be51c0667b6c3faaec499b54f8b18c3d5b42f2ac"
+    },
+    "cotton": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "d8a4e5ba1a867e8feabddb6f137bb64c01d3c1004cfe14fedd345e289a111cbc"
+    },
+    "crucible": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1ca5fe3d237f358ff125ac7cfb7a79ca3260a0bfd349f2bf584e8c142e3f2b21"
+    },
+    "cuneiform": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "6607f03b0bfd42eb90cc0b1525f0334014aa4ea4a9424c387b5d2ab49a95df8c"
+    },
+    "date_palm": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7d121b473787576d71dd4703bb3bf6adc7211fa08846e5f3a3ff56cd0ca2eb68"
+    },
+    "drum": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "02cb176c6fa0ab45052a7d73590432a8cca5967587783686e8d74869976ac29a"
+    },
+    "dye": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "115ff9bc9171be47c86e92d4d429b9a645efa5e1ac0c5115de9682d46f686c95"
+    },
+    "egyptian_hieroglyphs": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "34cd9f48e41cfef9edcdcc542f4b33fcaebb46b0b5ba61eec9017ea941c15187"
+    },
+    "felt": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "16d4bce40f7cf255b216874df8cdee39b3e2beb995a208c6a73419a7febdbf5d"
+    },
+    "fig": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "e928d840f302e9b973b2c2cd6c7d938092c6cf1df17dbdebfa6446db8a5e0740"
+    },
+    "flatbread": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "cc04583a9abb518324e187939a62d5f451c70cd945ea36c62a386d6ed262e5c4"
+    },
+    "garlic": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "8c6ea1b27c51c161c7b5cead70f175e5610c5c164fc86fe38a7c57fca3d7c29c"
+    },
+    "grape": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "319e75737bbc363d0a1d727620df0874ff81464f4e356f8cb24f77be1b4a84d4"
+    },
+    "harp": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1633d95a726c75c001d8dbf2d8d56c209993f5750f07f3ba68172ee69e40ce63"
+    },
+    "helmet": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7bea536eee0b6a0d5063f12e75a32bf12c1504dca4268e4f9b8c9fa2c968e663"
+    },
+    "hemp": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "e787b0681332c1dccb500e73b6f81e420bdca043aaf01703ba6dade673bb2f7d"
+    },
+    "honey": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "6fef4358885357470e090012dd7e504e28fe8385df8d10ba0d28342911dcf7e8"
+    },
+    "incense": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1bbfa4ac3ec7726ac848c0cdd3c8905a969333fc992a4da2cea45a076e1b26b4"
+    },
+    "indigo_dye": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "a94603ecab4b2dc469d9f2935b66206556d0e02db7ffad968c789ccc1c470a6f"
+    },
+    "ink": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "9b9cb978fb772c7225240e677240330b049623879f9382e548e8b179ab28f45b"
+    },
+    "kohl": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "a8e958608ecb827af5598489835cb654d11767e13356a3f8888aa6fc2a9eff95"
+    },
+    "leather": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "345a0d49a4b26aaa351f9122a0e477d1501ae38c8f123a90403efc92f3860484"
+    },
+    "lentil": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "4a17192bcbfdce87f2612278b4bb1210216c07fcf8b069bbe8137663fd11038c"
+    },
+    "loom": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "5d4dffc86ef14dc71cf3c91c9ede8ad43e708cc83637e09564d059ed21650904"
+    },
+    "lost_wax_casting": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "34a70278fe0cfee89057bc896f5dfcf168d95836d0cfa299e569f5eac871c08d"
+    },
+    "lyre": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1ac50f85a014eb52d28c1195563747f13dabdf907a7341608b3e0fa853eb9460"
+    },
+    "masonry_mortar": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "6f0cc02a3b5b365b96eefb46bd06e5aa32d1c766f00339eb7d69bc87d93393e2"
+    },
+    "mead": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "b0911929fa2895511bf9c99a7c31e0ead44d0e54050c21dc5ec7eb8ac6fda08b"
+    },
+    "millet": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "b8fedbeb0aa078b03ba890689ecd312930f55a155d3a2b046d92912d900baaa3"
+    },
+    "mortar_and_pestle": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "0bdcf695da34e6d64ae07281e96965ad76a7b36c8dd14a64f8eb86e53b0e3a45"
+    },
+    "mudbrick": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "81a50cb861c899ede98d59c301fd1a399102449526055d2190bd5ba4b3cb373b"
+    },
+    "necklace": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "854ecd3894fe386c7da18c87255e8d761efe1af07fc2aac8d2d2702352ed9282"
+    },
+    "oil_lamp": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "8bd4f177fe383cecbe24344abab95122dfa9833738f2b87c368b2c54a0de332f"
+    },
+    "olive_oil": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7431c5fb9f538428c5f61fbc0566ed545080a59148ff864aee6da67369be3c53"
+    },
+    "onion": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "990f6d8fd83790a9f41016584672b6fd5e09deb1c0c1e29f770a2385b2734ad9"
+    },
+    "pemmican": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "799312cf157525b077f3f16b51dca203d30a97048b9a21a7481c5408e97f11d6"
+    },
+    "perfume": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "0f3e68fbe99b1fb73b8c6037542fccc6fe979e44fd5fab6a407480575182e205"
+    },
+    "plaster": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "a2f807de7682a9f1cc5022350eaf58928f3b2e292b597a6a079640a3acc8ce7d"
+    },
+    "pottery_wheel": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1f7a16465ef514916cb00ba12931692f6d6981e485ea66e3a79845af935ab44a"
+    },
+    "rice": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "039df0e12d4d4d09972ec23e805ace0ba2941847843b6bb3472062de95904040"
+    },
+    "saddle": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "ddc18e419d4d80652c970f02bdc193242eaf259ab22c21720582f3344b6e97a8"
+    },
+    "sandal": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "01aea26f4a6667aaac1f4891b1fb204490961fb305521b52da1e7de37c8c7590"
+    },
+    "shadoof": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7a77c5a210ca8fc910e5359bb63028e3a6b6a3dd381259c7d86d375b5b5919a4"
+    },
+    "silk": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "42b53aa0cce4b0bb576b6801f4fb03ec65dba6fd405d6ebf47207de24ecf9d89"
+    },
+    "sled": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "21ed53712936cb5ce75030a1a873da52cd3e18fa492bcf44831a7d8c00c3754a"
+    },
+    "soap": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "99c858dd92b5486ae43eaf299688d31678ec4477f22ef73d5593201c7dafc69c"
+    },
+    "spindle_whorl": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "b84d962021f66695241659ebde68d0b2746475b4d9375e8c0cbd5447a047868b"
+    },
+    "sword": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "16e17ec17050a68c7e167f19c910e71f1f212ac1fb1ae564a7f10065891fb8ff"
+    },
+    "tattoo": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "72736a2df5c94eb2a4f99c6940e1725d49db308c73613140819e987d6145294b"
+    },
+    "tin_metal": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "2dde58a8c84c2e94c39f64ed23e067e1d77f216cf54e66fd4fdeaffcf5fc1682"
+    },
+    "tongs": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "88f7308ea264ab0e74a8a40a01177bb850de98097353372829ea0945d63e9ad2"
+    },
+    "travois": {
+      "missingPrerequisites": [
+        "a route with only two ingredients that fits this item and does not sit inside another recipe is not available yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "966006428348708fbc4bf975c38245ec84fbca2a6bef277c2a8164d5eadc62b2"
+    },
+    "trousers": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "dcf33b4d8da057736ccf1d46601a6d8af87085ed09b221235dc5a59fe1e620d3"
+    },
+    "water_clock": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "5eb8a803c1ef250f0d08c6e6527ef637c05f7333abbde1f3e96c7f7c31f67f4e"
+    },
+    "wattle_and_daub": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "ded045dd58187257a459c842e25cbb704fc986e38acd5d6ddfff7ed9d8777a5d"
+    },
+    "well": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "7bccc7a4c9b95b816444e7d7fa5fa05e6c772da39bc30dd52270a25a38d932a9"
+    },
+    "wine": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "daa34cf1dc5b7010582b23dc23ba906008707a05121d79c3d3c5c56af591c678"
+    },
+    "wool": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "1e1bf273a6062cf1975485e9f6d2b31dcac049bd652e3f7541120f9b5575bffc"
+    },
+    "yogurt": {
+      "missingPrerequisites": [
+        "an earlier approved ingredient that makes this item logical (for example its raw material) is not in the game yet"
+      ],
+      "reasonCodes": [
+        "PROCESS_UNAVAILABLE"
+      ],
+      "seedHash": "12ead1f8067cca176814773bf380e9e05065ea329d8b8592bcc8c8aed911b6e3"
+    }
+  },
+  "catalogueNumbers": {
+    "basket": 3140,
+    "cairn": 3152,
+    "comb": 3146,
+    "cylinder_seal": 3149,
+    "digging_stick": 3126,
+    "divje_babe_flute": 3128,
+    "dolmen": 3148,
+    "fishing_net": 3135,
+    "flax_fibre": 3133,
+    "granary": 3137,
+    "ishango_bone": 3129,
+    "lapis_lazuli": 3139,
+    "linen": 3132,
+    "malachite": 3147,
+    "oar": 3144,
+    "obsidian_mirror": 3143,
+    "papyrus": 3151,
+    "quern_stone": 3134,
+    "road": 3150,
+    "sail": 3145,
+    "salt": 3142,
+    "sewing_needle": 3127,
+    "spoon": 3136,
+    "stone_circle": 3138,
+    "sundial": 3153,
+    "tally_stick": 3130,
+    "tent": 3141,
+    "venus_figurine": 3131
+  },
+  "compilerVersion": "anchor-compiler-1",
+  "counts": {
+    "nodesAfter": 2992,
+    "published": 28
+  },
+  "fixture": false,
+  "notPublished": {
+    "abacus": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "aqueduct": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "ard_plough": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "balance_scale": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "barley": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "beer": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bellows": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bitumen": [
+      "anchor_blocked",
+      "NO_APPROVED_RESULT"
+    ],
+    "bloomery": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "boomerang": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bow_and_arrow": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bread": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bridge": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "bridle": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "canal": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "candle": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "chariot": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "cheese": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "chickpea": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "cistern": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "cotton": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "crucible": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "cuneiform": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "date_palm": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "drum": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "dye": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "egyptian_hieroglyphs": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "felt": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "fig": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "flatbread": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "garlic": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "grape": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "harp": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "helmet": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "hemp": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "honey": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "incense": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "indigo_dye": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "ink": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "kohl": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "leather": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "lentil": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "loom": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "lost_wax_casting": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "lyre": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "masonry_mortar": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "mead": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "millet": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "mortar_and_pestle": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "mudbrick": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "necklace": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "oil_lamp": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "olive_oil": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "onion": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "pemmican": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "perfume": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "plaster": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "pottery_wheel": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "rice": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "saddle": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "sandal": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "shadoof": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "silk": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "sled": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "soap": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "spindle_whorl": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "sword": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "tattoo": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "tin_metal": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "tongs": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "travois": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "trousers": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "water_clock": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "wattle_and_daub": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "well": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "wine": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "wool": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ],
+    "yogurt": [
+      "anchor_blocked",
+      "PROCESS_UNAVAILABLE"
+    ]
+  },
+  "releaseHash": "8ce730a94d4d65e32da2bf1f14a65ae6d7d48b8ead8b8d1608071d4a5d334727",
+  "rulesVersion": "craft-rules-1",
+  "schemaVersion": 1
+}

@@ -1,3 +1,4 @@
+import { VERIFIED_IDS } from '@/lib/content/verifiedIds';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { playDb } from '../../processing';
@@ -78,7 +79,7 @@ describe('alternative proposals — trust boundary', () => {
     const r = validateAltResponse(mk({ ...good, ingredientIds: ids }), 'axe', ctx);
     expect(r.results.length).toBe(1);
     expect(JSON.stringify(playDb.nodes.map(n => [n.id, n.rec]))).toBe(before);
-    expect(playDb.nodes.filter(n => !n.id.startsWith('exp28_') && !['levallois_core', 'bone_arrow_point', 'red_ochre', 'plant_resin', 'ochre_gum_adhesive'].includes(n.id)).length).toBe(1917 + 841); // 918 base + 999 exp26 (g11) + 841 anc27 (g12)
+    expect(playDb.nodes.filter(n => !n.id.startsWith('exp28_') && !VERIFIED_IDS.includes(n.id)).length).toBe(1917 + 841); // 918 base + 999 exp26 (g11) + 841 anc27 (g12)
   });
 });
 

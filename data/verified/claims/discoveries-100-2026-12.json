@@ -1,0 +1,2804 @@
+{
+  "batch": "discoveries-100-2026-12",
+  "fixture": false,
+  "items": {
+    "basket": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "a7505e89f2659a77b5055672431e9000aa8d4c5bf0dde2a784b7b966837f3255",
+        "author": "claude_build",
+        "chronologyExplanation": "Cordage, Binding exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "binding",
+          "cordage"
+        ],
+        "inputRoles": [
+          "fibre_stock",
+          "binding"
+        ],
+        "legacyKey": "binding cordage",
+        "mechanism": "Cordage and Binding are worked together by twist to produce Basket.",
+        "recipeKey": "recipe-v2:2:7:binding7:cordage",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "0cde44443106091bee3ca3c6fa390fd7bb0a637a33bb9065351e49a57fee2b70",
+        "sourceSupportIds": [],
+        "targetId": "basket",
+        "warnings": [
+          "ingredient_evidence_pending:cordage"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 8000 BCE",
+        "era": "origins",
+        "rangeEnd": -7000,
+        "rangeStart": -8000,
+        "uncertainty": "The page gives circa 8000 BCE; twined baskets from Oasisamerica are dated to 7000 BCE."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "basket_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_basket"
+          ],
+          "text": "A hand-woven container, usually made from stiff plant fibres, with or without a lid."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "basket_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_basket"
+          ],
+          "text": "It is used mainly for harvesting, storage and transport; specialised versions serve as sieves for cooking and processing seeds or grain."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "basket_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_basket"
+          ],
+          "text": "Twined baskets date back to 7000 BCE in Oasisamerica."
+        }
+      ],
+      "contentHash": "0cde44443106091bee3ca3c6fa390fd7bb0a637a33bb9065351e49a57fee2b70",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "woven",
+          "hollow"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "cairn": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "01ca0bc3fd3f7cc4eb27d046f08b3ae2f8d8348991d98ee2caf50bd28ec3dadf",
+        "author": "claude_build",
+        "chronologyExplanation": "Quarry, Sharp Stone exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "sharp_stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "striker"
+        ],
+        "legacyKey": "quarry sharp_stone",
+        "mechanism": "Quarry and Sharp Stone are worked together by smash to produce Cairn.",
+        "recipeKey": "recipe-v2:2:6:quarry11:sharp_stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "e738047b57ff20ab574f6e8f0664983b5b149c74c6ad920fc8fb012f386fa973",
+        "sourceSupportIds": [],
+        "targetId": "cairn",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "cairns in Wales reported about 4,500 years old",
+        "era": "civilization",
+        "rangeEnd": -2500,
+        "rangeStart": -2500,
+        "uncertainty": "The page gives no specific earliest date; the Cwmcelyn figure comes from a news report it cites, not a formal dating study."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cairn_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cairn"
+          ],
+          "text": "A human-made pile of stones, usually built as a marker or a burial mound."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cairn_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cairn"
+          ],
+          "text": "Cairn-building in Eurasia goes back to prehistory, with some large stone mounds dating to the Bronze Age or earlier."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cairn_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cairn"
+          ],
+          "text": "In February 2020 cairns in Cwmcelyn, Blaenau Gwent, Wales, were reported to be about 4,500 years old."
+        }
+      ],
+      "contentHash": "e738047b57ff20ab574f6e8f0664983b5b149c74c6ad920fc8fb012f386fa973",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "piled",
+          "marker"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "comb": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "275e9ade7d0d2942766e3bf06177d544ddab4fbdb3e2d45696bba7de9f2e5cec",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Maul exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "sledge"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone sledge",
+        "mechanism": "Bone and Maul are worked together by grind to produce Comb.",
+        "recipeKey": "recipe-v2:2:4:bone6:sledge",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "dae086083c84a1ade5b8d2251079e2c8dd6338df0cdde6906394880103adcbb9",
+        "sourceSupportIds": [],
+        "targetId": "comb",
+        "warnings": [
+          "ingredient_evidence_pending:sledge"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 6000 years ago",
+        "era": "settlement",
+        "rangeEnd": -4000,
+        "rangeStart": -4000,
+        "uncertainty": "The page says combs have been used since prehistoric times and gives about 6000 years ago."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "comb_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_comb"
+          ],
+          "text": "A tool with a shaft and a row of teeth, pulled through hair to clean, untangle or style it."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "comb_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_comb"
+          ],
+          "text": "Combs have been in use since prehistoric times, with refined examples found in ancient settlements."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "comb_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_comb"
+          ],
+          "text": "Whalebone weaving combs from the middle and late Iron Age were found in digs in Orkney and Somerset."
+        }
+      ],
+      "contentHash": "dae086083c84a1ade5b8d2251079e2c8dd6338df0cdde6906394880103adcbb9",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "toothed",
+          "small"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "cylinder_seal": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "190e0e05f2f30fa06a5ecbae52eb05b2ee2ea825d7100fc0d24be9bec33e192e",
+        "author": "claude_build",
+        "chronologyExplanation": "Sharp Stone, Microblade exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "microblade",
+          "sharp_stone"
+        ],
+        "inputRoles": [
+          "abrasive",
+          "workpiece"
+        ],
+        "legacyKey": "microblade sharp_stone",
+        "mechanism": "Sharp Stone and Microblade are worked together by grind to produce Cylinder Seal.",
+        "recipeKey": "recipe-v2:2:10:microblade11:sharp_stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "004fd165c65250bda88acaa8ee3bb52fa9d39b6513e426799fa91603ee4f55f4",
+        "sourceSupportIds": [],
+        "targetId": "cylinder_seal",
+        "warnings": [
+          "ingredient_evidence_pending:microblade"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "around 3500 BC",
+        "era": "civilization",
+        "rangeEnd": -3500,
+        "rangeStart": -3500,
+        "uncertainty": "The page says likely invented around 3500 BC at Uruk, with Susa slightly later."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cylinder_seal_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cylinder_seal"
+          ],
+          "text": "A small engraved cylinder rolled over soft material, usually wet clay, to leave a repeating impression."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cylinder_seal_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cylinder_seal"
+          ],
+          "text": "Ancient cylinder seals worked as administrative tools and signatures, marked property and goods, and also served as jewellery or amulets."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "cylinder_seal_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_cylinder_seal"
+          ],
+          "text": "Cylinder seals were likely invented around 3500 BC at Uruk in southern Mesopotamia, with Susa in Iran slightly later."
+        }
+      ],
+      "contentHash": "004fd165c65250bda88acaa8ee3bb52fa9d39b6513e426799fa91603ee4f55f4",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "engraved",
+          "small"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bead",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "digging_stick": {
+      "anchor": {
+        "action": "cut",
+        "anchorHash": "3ec5ecbac7d08fdde99fce42bc11a8f1f0b8906036115cc14dda4d4266e432d5",
+        "author": "claude_build",
+        "chronologyExplanation": "Sharp Stone, Plant exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "plant",
+          "sharp_stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "edge"
+        ],
+        "legacyKey": "plant sharp_stone",
+        "mechanism": "Sharp Stone and Plant are worked together by cut to produce Digging Stick.",
+        "recipeKey": "recipe-v2:2:5:plant11:sharp_stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "09b40dd28063b90f497c9e571f27eb80cdb459ac33c1913c1ffd681a690f3d2d",
+        "sourceSupportIds": [],
+        "targetId": "digging_stick",
+        "warnings": [
+          "ingredient_evidence_pending:plant"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 430,000 years ago",
+        "era": "origins",
+        "rangeEnd": -170000,
+        "rangeStart": -430000,
+        "uncertainty": "The page gives about 430,000 years ago as the earliest date and 170,000 years for the boxwood sticks found in Italy."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "digging_stick_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_digging_stick"
+          ],
+          "text": "A wooden stick, shaped or sharpened and sometimes hardened in fire, used to dig up underground food or loosen soil."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "digging_stick_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_digging_stick"
+          ],
+          "text": "Subsistence cultures used it to dig out roots and tubers, till soil and dig up burrowing animals; it served as a prehistoric plough or hoe."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "digging_stick_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_digging_stick"
+          ],
+          "text": "Digging sticks more than 170,000 years old, made of boxwood by Neanderthals, have been found in Italy."
+        }
+      ],
+      "contentHash": "09b40dd28063b90f497c9e571f27eb80cdb459ac33c1913c1ffd681a690f3d2d",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "wood",
+        "properties": [
+          "hard",
+          "pointed"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "wood_rod",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "wood",
+        "stylized": true
+      }
+    },
+    "divje_babe_flute": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "2f6e10f49362f53a0cfce9774e17b100d6901b2801615bbe758316fc2254255f",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Red Ochre exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "red_ochre"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone red_ochre",
+        "mechanism": "Bone and Red Ochre are worked together by grind to produce Divje Babe Flute.",
+        "recipeKey": "recipe-v2:2:4:bone9:red_ochre",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "ccc2bd32592cc94ee2b7680b546a4e18e84ce97ce58c96ce15e51a7fe0c29af8",
+        "sourceSupportIds": [],
+        "targetId": "divje_babe_flute",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "about 50,000 to 60,000 years BP",
+        "era": "origins",
+        "rangeEnd": -50000,
+        "rangeStart": -60000,
+        "uncertainty": "The page notes that many researchers think carnivore chewing, not human work, made the holes; the dating is 50,000 to 60,000 years BP."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "divje_babe_flute_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_divje_babe_flute"
+          ],
+          "text": "A cave-bear thigh bone with spaced holes, found in 1995 in Slovenia, that some argue is a Neanderthal musical instrument."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "divje_babe_flute_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_divje_babe_flute"
+          ],
+          "text": "Some propose that Neanderthals made it as an instrument, but many researchers argue that carnivore chewing produced the holes."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "divje_babe_flute_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_divje_babe_flute"
+          ],
+          "text": "It was unearthed in 1995 at the Divje Babe I cave near Cerkno, Slovenia, and is displayed at the National Museum of Slovenia in Ljubljana."
+        }
+      ],
+      "contentHash": "ccc2bd32592cc94ee2b7680b546a4e18e84ce97ce58c96ce15e51a7fe0c29af8",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "hollow",
+          "holed"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "dolmen": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "880785a6d45f3e2f21de6d2039b66b08ebf87e72eb490776112b188bc707f0e6",
+        "author": "claude_build",
+        "chronologyExplanation": "Quarry exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "quarry"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "striker"
+        ],
+        "legacyKey": "quarry quarry",
+        "mechanism": "Quarry are worked together by smash to produce Dolmen.",
+        "recipeKey": "recipe-v2:2:6:quarry6:quarry",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "5b381e3814d872f0bab91387e8eecc640560da86323520bd84949bc31d3448e5",
+        "sourceSupportIds": [],
+        "targetId": "dolmen",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 7,000 years ago",
+        "era": "agriculture",
+        "rangeEnd": -2500,
+        "rangeStart": -5000,
+        "uncertainty": "The page says roughly 7,000 years old; Trethevy Quoit in Cornwall is dated to about 3500 to 2500 BCE."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "dolmen_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_dolmen"
+          ],
+          "text": "A prehistoric single-chamber tomb built from upright stones topped by a large flat slab, sometimes once covered with earth."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "dolmen_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_dolmen"
+          ],
+          "text": "Dolmens are usually burial structures, often associated with tombs or burial chambers."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "dolmen_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_dolmen"
+          ],
+          "text": "Trethevy Quoit in Cornwall, UK, is one of the best preserved and is dated to around 3500 to 2500 BCE."
+        }
+      ],
+      "contentHash": "5b381e3814d872f0bab91387e8eecc640560da86323520bd84949bc31d3448e5",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "massive",
+          "upright"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "fishing_net": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "ab9a7dea0d89aa619d51920bcddccb15e16d2659615e26e79bd1c02f3fdcd01d",
+        "author": "claude_build",
+        "chronologyExplanation": "Fibre, Binding exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "binding",
+          "fiber"
+        ],
+        "inputRoles": [
+          "fibre_stock",
+          "binding"
+        ],
+        "legacyKey": "binding fiber",
+        "mechanism": "Fibre and Binding are worked together by twist to produce Fishing Net.",
+        "recipeKey": "recipe-v2:2:7:binding5:fiber",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "e86446d75b46a69f7672acc8dba9d7cb6ef279e12d5b93cc0a1367c368bbf736",
+        "sourceSupportIds": [],
+        "targetId": "fishing_net",
+        "warnings": [
+          "ingredient_evidence_pending:fiber"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 27,000 BC",
+        "era": "origins",
+        "rangeEnd": -8300,
+        "rangeStart": -27000,
+        "uncertainty": "The page gives 27,000 BC as the earliest date; the willow Antrea net from Finland is dated to 8300 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "fishing_net_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_fishing_net"
+          ],
+          "text": "A mesh of knotted thread used to catch fish and other aquatic animals, which closes around them when hauled in."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "fishing_net_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_fishing_net"
+          ],
+          "text": "Fishers set it open by casting or trawling, then close it on retrieval so that catches larger than its gaps are trapped."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "fishing_net_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_fishing_net"
+          ],
+          "text": "The willow Antrea net, found in Finland in 1913, dates to 8300 BC."
+        }
+      ],
+      "contentHash": "e86446d75b46a69f7672acc8dba9d7cb6ef279e12d5b93cc0a1367c368bbf736",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "mesh",
+          "knotted"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "flax_fibre": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "8253afd85a946c0c1c70fd67a4d8b50073e0c0b8dc18d0ecdd76f4a2fda26ab4",
+        "author": "claude_build",
+        "chronologyExplanation": "Fibre, Bundle exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bundle",
+          "fiber"
+        ],
+        "inputRoles": [
+          "fibre_stock",
+          "binding"
+        ],
+        "legacyKey": "bundle fiber",
+        "mechanism": "Fibre and Bundle are worked together by twist to produce Flax Fibre.",
+        "recipeKey": "recipe-v2:2:6:bundle5:fiber",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "96a6810f641a34d3d01da6bcb177a85e6e0fabc1073e632b0aeb0280c3fdbeac",
+        "sourceSupportIds": [],
+        "targetId": "flax_fibre",
+        "warnings": [
+          "ingredient_evidence_pending:bundle",
+          "ingredient_evidence_pending:fiber"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "wild fibres from about 30,000 years ago",
+        "era": "origins",
+        "rangeEnd": -30000,
+        "rangeStart": -30000,
+        "uncertainty": "The page dates wild flax fibres from Dzudzuana Cave, Georgia, to about 30,000 years ago."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "flax_fibre_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_flax"
+          ],
+          "text": "Fibre from the stem of the flax plant, Linum usitatissimum, grown for food and cloth in temperate regions."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "flax_fibre_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_flax"
+          ],
+          "text": "Its fibres are spun into linen, and its seeds give linseed oil."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "flax_fibre_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_flax"
+          ],
+          "text": "Wild flax fibres found in Dzudzuana Cave in present-day Georgia date to the Upper Paleolithic, about 30,000 years ago."
+        }
+      ],
+      "contentHash": "96a6810f641a34d3d01da6bcb177a85e6e0fabc1073e632b0aeb0280c3fdbeac",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "fibrous",
+          "strong"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "granary": {
+      "anchor": {
+        "action": "cut",
+        "anchorHash": "680064033fdc1f70c1d504155600bbcfb524ed42dd21f297c106b0e0b62bdc3e",
+        "author": "claude_build",
+        "chronologyExplanation": "Wood, Sickle exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "scythe",
+          "wood"
+        ],
+        "inputRoles": [
+          "edge",
+          "workpiece"
+        ],
+        "legacyKey": "scythe wood",
+        "mechanism": "Wood and Sickle are worked together by cut to produce Granary.",
+        "recipeKey": "recipe-v2:2:6:scythe4:wood",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "ee95f859190098bb4433555180def4818fb7c4e9cd5828c804093d9b323e7312",
+        "sourceSupportIds": [],
+        "targetId": "granary",
+        "warnings": [
+          "ingredient_evidence_pending:scythe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 9500 BC",
+        "era": "agriculture",
+        "rangeEnd": -9500,
+        "rangeStart": -9500,
+        "uncertainty": "The page dates the oldest known granaries, in Pre-Pottery Neolithic A Jordan Valley settlements, to 9500 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "granary_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_granary"
+          ],
+          "text": "A raised, above-ground building used after harvest to store grain or seeds."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "granary_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_granary"
+          ],
+          "text": "It keeps grain safe from rodents, pests, floods and bad weather and helps dry it so mould does not grow."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "granary_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_granary"
+          ],
+          "text": "The oldest known granaries were found in Pre-Pottery Neolithic A settlements in the Jordan Valley."
+        }
+      ],
+      "contentHash": "ee95f859190098bb4433555180def4818fb7c4e9cd5828c804093d9b323e7312",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "wood",
+        "properties": [
+          "raised",
+          "storage"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "wood_rod",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "wood",
+        "stylized": true
+      }
+    },
+    "ishango_bone": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "a6c2755f41559d74b136a1ea7d6b38ff4dcae74ec518da157852225880df190b",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Handaxe exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "handaxe"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone handaxe",
+        "mechanism": "Bone and Handaxe are worked together by grind to produce Ishango Bone.",
+        "recipeKey": "recipe-v2:2:4:bone7:handaxe",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "0a1d1da229f58a18888ba3470c775b84f6e91b1b566b90af7d23617c969db92c",
+        "sourceSupportIds": [],
+        "targetId": "ishango_bone",
+        "warnings": [
+          "ingredient_evidence_pending:handaxe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "as old as 44,000 years",
+        "era": "origins",
+        "rangeEnd": -44000,
+        "rangeStart": -44000,
+        "uncertainty": "The page says as old as 44,000 years; scholars disagree whether it is a tally stick, arithmetic tool or lunar calendar."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ishango_bone_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ishango_bone"
+          ],
+          "text": "A curved bone tool from Ishango, in the present-day Democratic Republic of the Congo, that may have served as a mathematical device."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ishango_bone_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ishango_bone"
+          ],
+          "text": "Scholars debate whether it was a tally stick, a counting tool for simple arithmetic or a lunar calendar, and the evidence is not conclusive."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "ishango_bone_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_ishango_bone"
+          ],
+          "text": "Jean de Heinzelin de Braucourt found it in 1950 near the Semliki River; its 168 etchings sit in three columns along its length."
+        }
+      ],
+      "contentHash": "0a1d1da229f58a18888ba3470c775b84f6e91b1b566b90af7d23617c969db92c",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "engraved",
+          "hard"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "lapis_lazuli": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "38e5c4078f16a0cb66055a6453d2220b95a499ebfb68112edc1aea739d1401da",
+        "author": "claude_build",
+        "chronologyExplanation": "Quarry, Stone Flake exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "stone_flake"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "quarry stone_flake",
+        "mechanism": "Quarry and Stone Flake are worked together by grind to produce Lapis Lazuli.",
+        "recipeKey": "recipe-v2:2:6:quarry11:stone_flake",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "44dfebcf94bde83084d00c9373ff6627a6e8149320ce203433bae7af0d707ec7",
+        "sourceSupportIds": [],
+        "targetId": "lapis_lazuli",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "artefacts from 7570 BC",
+        "era": "agriculture",
+        "rangeEnd": -7570,
+        "rangeStart": -7570,
+        "uncertainty": "The page says mined in Afghanistan as early as the 7th millennium BC and dates artefacts from Bhirrana to 7570 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "lapis_lazuli_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_lapis_lazuli"
+          ],
+          "text": "A deep-blue metamorphic rock, valued as a semi-precious gem, made mostly of lazurite with pyrite, diopside and calcite."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "lapis_lazuli_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_lapis_lazuli"
+          ],
+          "text": "It was mined in Afghanistan as early as the 7th millennium BC and prized in ancient civilisations for its intense colour."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "lapis_lazuli_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_lapis_lazuli"
+          ],
+          "text": "Lapis artefacts dated to 7570 BC were found at Bhirrana, the oldest site of the Indus Valley Civilisation."
+        }
+      ],
+      "contentHash": "44dfebcf94bde83084d00c9373ff6627a6e8149320ce203433bae7af0d707ec7",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "blue",
+          "hard"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bead",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "linen": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "39c596ff7b316c3e1f8d5d56ea003eb1c679d8752da03ac98357d1ab5428cb5b",
+        "author": "claude_build",
+        "chronologyExplanation": "Fibre, Thread & Needle exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "fiber",
+          "thread_and_needle"
+        ],
+        "inputRoles": [
+          "binding",
+          "fibre_stock"
+        ],
+        "legacyKey": "fiber thread_and_needle",
+        "mechanism": "Fibre and Thread & Needle are worked together by twist to produce Linen.",
+        "recipeKey": "recipe-v2:2:5:fiber17:thread_and_needle",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "5fbad8b15df41f8fedaded8d99200d1450cf5dc21120e64a7022cb8dd8d9f094",
+        "sourceSupportIds": [],
+        "targetId": "linen",
+        "warnings": [
+          "ingredient_evidence_pending:fiber",
+          "ingredient_evidence_pending:thread_and_needle"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "made since about 36,000 years ago",
+        "era": "settlement",
+        "rangeEnd": -30000,
+        "rangeStart": -36000,
+        "uncertainty": "The page says dated to 36,000 years ago; it does not name a site."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "linen_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_linen"
+          ],
+          "text": "Cloth woven or knitted from the stem fibres of the flax plant, made since ancient times."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "linen_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_linen"
+          ],
+          "text": "It is used mainly for clothing and household items such as bed sheets, towels and tablecloths."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "linen_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_linen"
+          ],
+          "text": "The German city of Bielefeld printed banknotes on linen in 1923."
+        }
+      ],
+      "contentHash": "5fbad8b15df41f8fedaded8d99200d1450cf5dc21120e64a7022cb8dd8d9f094",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "woven",
+          "strong"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "malachite": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "33e094b4a37115205c650460aedb76796959ee89ba16d5908d4371c6614ceed3",
+        "author": "claude_build",
+        "chronologyExplanation": "Quarry, Stone Tool exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "stone_tool"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "striker"
+        ],
+        "legacyKey": "quarry stone_tool",
+        "mechanism": "Quarry and Stone Tool are worked together by smash to produce Malachite.",
+        "recipeKey": "recipe-v2:2:6:quarry10:stone_tool",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "fd8feca571b8340e8f0a74f37cc47d480081c28cd49fc06ac1878040c77faaf1",
+        "sourceSupportIds": [],
+        "targetId": "malachite",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "used as early as 4000 BC",
+        "era": "metallurgy",
+        "rangeEnd": -4000,
+        "rangeStart": -4000,
+        "uncertainty": "The page says as early as 4000 BC; mining at the Great Orme in Britain was about 3,800 years ago."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "malachite_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_malachite"
+          ],
+          "text": "A green copper carbonate hydroxide mineral that forms banded, rounded or fibrous masses."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "malachite_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_malachite"
+          ],
+          "text": "Miners extracted it for copper, and it served as a green pigment in paints from ancient times until around 1800."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "malachite_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_malachite"
+          ],
+          "text": "At the Great Orme Mines in Britain it was mined extensively about 3,800 years ago, with mining ending around 600 BC."
+        }
+      ],
+      "contentHash": "fd8feca571b8340e8f0a74f37cc47d480081c28cd49fc06ac1878040c77faaf1",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "green",
+          "soft"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "oar": {
+      "anchor": {
+        "action": "cut",
+        "anchorHash": "5790faa0a96bc3edb558a1c09226908a623dda92baeb8841b90a7730b1c65ff2",
+        "author": "claude_build",
+        "chronologyExplanation": "Stone Tool, Dugout Canoe exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "dugout_canoe",
+          "stone_tool"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "edge"
+        ],
+        "legacyKey": "dugout_canoe stone_tool",
+        "mechanism": "Stone Tool and Dugout Canoe are worked together by cut to produce Oar.",
+        "recipeKey": "recipe-v2:2:12:dugout_canoe10:stone_tool",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "a76a49a0c933bd988b3bab95439288d1998853be6e7dced9e73b81fcddd24238",
+        "sourceSupportIds": [],
+        "targetId": "oar",
+        "warnings": [
+          "ingredient_evidence_pending:dugout_canoe"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "5000 to 4500 BC",
+        "era": "agriculture",
+        "rangeEnd": -4500,
+        "rangeStart": -5000,
+        "uncertainty": "The page's dates are approximate, with no confidence bounds given."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "oar_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_oar"
+          ],
+          "text": "A water-propulsion implement with a flat blade at one end, gripped by the rower at the other, pivoting on an oarlock or thole pin attached to the vessel."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "oar_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_oar"
+          ],
+          "text": "The earliest evidence cited is wooden oars from a Hemudu culture site at Yuyao, Zhejiang, China, dated 5000 to 4500 BC."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "oar_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_oar"
+          ],
+          "text": "A 4000 BC oar was unearthed in Ishikawa Prefecture, Japan, in 1999."
+        }
+      ],
+      "contentHash": "a76a49a0c933bd988b3bab95439288d1998853be6e7dced9e73b81fcddd24238",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "wood",
+        "properties": [
+          "bladed",
+          "paddling"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "wood_rod",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "wood",
+        "stylized": true
+      }
+    },
+    "obsidian_mirror": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "d84ebddaa08c9a846d1575b0eae6c5ae929a3a4bed39d1d8a088e0104f82047b",
+        "author": "claude_build",
+        "chronologyExplanation": "Stone Flake, Maul exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "sledge",
+          "stone_flake"
+        ],
+        "inputRoles": [
+          "abrasive",
+          "workpiece"
+        ],
+        "legacyKey": "sledge stone_flake",
+        "mechanism": "Stone Flake and Maul are worked together by grind to produce Obsidian Mirror.",
+        "recipeKey": "recipe-v2:2:6:sledge11:stone_flake",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "a33317967070ff227790d62371942aeaa706d6fef36a717286122664907a33e8",
+        "sourceSupportIds": [],
+        "targetId": "obsidian_mirror",
+        "warnings": [
+          "ingredient_evidence_pending:sledge"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "around 6000 BCE",
+        "era": "agriculture",
+        "rangeEnd": -6000,
+        "rangeStart": -6000,
+        "uncertainty": "The page says the earliest manufactured mirrors were polished stone and dates obsidian mirrors from Çatalhöyük to around 6000 BCE."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "obsidian_mirror_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mirror"
+          ],
+          "text": "A mirror made of polished stone, reflecting light so that what is in front of it forms an image."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "obsidian_mirror_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mirror"
+          ],
+          "text": "The first mirrors were probably still pools of water or shiny stones, and the earliest manufactured ones were polished stone."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "obsidian_mirror_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_mirror"
+          ],
+          "text": "Obsidian mirrors found at Çatalhöyük in Anatolia are dated to around 6000 BCE."
+        }
+      ],
+      "contentHash": "a33317967070ff227790d62371942aeaa706d6fef36a717286122664907a33e8",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "reflective",
+          "polished"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "papyrus": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "6068fc88f1e9b7ecdfbcfd8f0da57ee8d4f3a4cd34382a5bcdd8a9595a840fac",
+        "author": "claude_build",
+        "chronologyExplanation": "Mat exist before this item (settlement).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "mat",
+          "mat"
+        ],
+        "inputRoles": [
+          "binding",
+          "fibre_stock"
+        ],
+        "legacyKey": "mat mat",
+        "mechanism": "Mat are worked together by twist to produce Papyrus.",
+        "recipeKey": "recipe-v2:2:3:mat3:mat",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "42b7e5c8ea533726e3dc485a4e981ef4e74ea20352f012a9ea3a69ecd2136b89",
+        "sourceSupportIds": [],
+        "targetId": "papyrus",
+        "warnings": [
+          "ingredient_evidence_pending:mat"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from the 3rd millennium BCE",
+        "era": "civilization",
+        "rangeEnd": -2560,
+        "rangeStart": -3000,
+        "uncertainty": "The page says first used in Egypt at least as far back as the First Dynasty; the Diary of Merer dates to about 2560 to 2550 BCE."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "papyrus_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_papyrus"
+          ],
+          "text": "A writing surface of ancient times, made from the pith of the papyrus sedge, a wetland plant."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "papyrus_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_papyrus"
+          ],
+          "text": "It was first used in Egypt, at least as far back as the First Dynasty."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "papyrus_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_papyrus"
+          ],
+          "text": "The Diary of Merer, excavated at Wadi al-Jarf, dates from about 2560 to 2550 BCE and describes building the Great Pyramid of Giza."
+        }
+      ],
+      "contentHash": "42b7e5c8ea533726e3dc485a4e981ef4e74ea20352f012a9ea3a69ecd2136b89",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "flat",
+          "pressed"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "quern_stone": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "dfe20ce23926a34981bb8454f69bf3a3785abc13780c6965cde9efa9270de092",
+        "author": "claude_build",
+        "chronologyExplanation": "Stone, Quarry exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "stone"
+        ],
+        "inputRoles": [
+          "abrasive",
+          "workpiece"
+        ],
+        "legacyKey": "quarry stone",
+        "mechanism": "Stone and Quarry are worked together by grind to produce Quern-stone.",
+        "recipeKey": "recipe-v2:2:6:quarry5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "b1c0a605ab7b7738abf9ed901c8ea8bb28ca6f786a5f467192b1a1d7f54450a9",
+        "sourceSupportIds": [],
+        "targetId": "quern_stone",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 23,000 BCE",
+        "era": "origins",
+        "rangeEnd": -23000,
+        "rangeStart": -23000,
+        "uncertainty": "The page dates a prehistoric quern from Longwangchan, Shaanxi, to 23,000 BCE; it gives no earlier date."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "quern_stone_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_quern-stone"
+          ],
+          "text": "A hand-operated stone tool, used in pairs, that crushes or grinds grain and other materials into powder or flour."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "quern_stone_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_quern-stone"
+          ],
+          "text": "One stone stays still while a second is moved over it by hand, reducing grain, seeds, nuts and ore to fine material."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "quern_stone_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_quern-stone"
+          ],
+          "text": "A prehistoric quern dated to 23,000 BCE was found at the Longwangchan site in Hukou, Shaanxi, in 2007."
+        }
+      ],
+      "contentHash": "b1c0a605ab7b7738abf9ed901c8ea8bb28ca6f786a5f467192b1a1d7f54450a9",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "hard",
+          "flat"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "road": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "aca190420da3ff6c375994e2b3855bd5d066ac1c39fd261f4d2f6b9de86084d4",
+        "author": "claude_build",
+        "chronologyExplanation": "Wood, Maul exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "sledge",
+          "wood"
+        ],
+        "inputRoles": [
+          "striker",
+          "workpiece"
+        ],
+        "legacyKey": "sledge wood",
+        "mechanism": "Wood and Maul are worked together by smash to produce Road.",
+        "recipeKey": "recipe-v2:2:6:sledge4:wood",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "9c5b789efa9a8f8849b731831e9fc958d4fb624c5c58cf67211492f5cae938a9",
+        "sourceSupportIds": [],
+        "targetId": "road",
+        "warnings": [
+          "ingredient_evidence_pending:sledge"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "Sweet Track 3807 BC; paved road 2600 to 2200 BC",
+        "era": "civilization",
+        "rangeEnd": -2200,
+        "rangeStart": -3807,
+        "uncertainty": "The page gives the paved-road range 2600 to 2200 BC as an estimate; the Sweet Track is dated by tree rings to 3807 or 3806 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "road_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_road"
+          ],
+          "text": "A thoroughfare mainly used for traffic, often paved, differing from a street, which mainly provides local access."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "road_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_road"
+          ],
+          "text": "The oldest known paved road was built in Egypt sometime between 2600 and 2200 BC."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "road_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_road"
+          ],
+          "text": "The Sweet Track in England, dated by tree rings to 3807 or 3806 BC, was long considered the oldest engineered road until a roughly 6,000-year-old trackway was found in Plumstead, London, in 2009."
+        }
+      ],
+      "contentHash": "9c5b789efa9a8f8849b731831e9fc958d4fb624c5c58cf67211492f5cae938a9",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "paved",
+          "travelled"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "sail": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "c003cc787052b899aeee213e622d1b24c5f86eedd90c256f6697a4fa1001321c",
+        "author": "claude_build",
+        "chronologyExplanation": "Mat, Cordage exist before this item (origins, settlement).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "cordage",
+          "mat"
+        ],
+        "inputRoles": [
+          "fibre_stock",
+          "binding"
+        ],
+        "legacyKey": "cordage mat",
+        "mechanism": "Mat and Cordage are worked together by twist to produce Sail.",
+        "recipeKey": "recipe-v2:2:7:cordage3:mat",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "f945089adfd146789a3a77b7488c9804615df186c67c5aa47c70e00b51cddbee",
+        "sourceSupportIds": [],
+        "targetId": "sail",
+        "warnings": [
+          "ingredient_evidence_pending:cordage",
+          "ingredient_evidence_pending:mat"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 6000 BCE",
+        "era": "civilization",
+        "rangeEnd": -3200,
+        "rangeStart": -6000,
+        "uncertainty": "The page gives c. 6000 to 4300 BCE for pictured sailing boats and Egyptian sails around 3200 BCE."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sail_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sail"
+          ],
+          "text": "A fabric or membrane structure that catches wind to propel sailing craft such as ships, sailboats and ice boats."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sail_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sail"
+          ],
+          "text": "Sailing boats appear from the sixth millennium BCE, shown on incised ceramics of the Cucuteni-Trypillian culture."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sail_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sail"
+          ],
+          "text": "Sails from ancient Egypt are depicted around 3200 BCE, with reed boats sailing upstream against the Nile's current."
+        }
+      ],
+      "contentHash": "f945089adfd146789a3a77b7488c9804615df186c67c5aa47c70e00b51cddbee",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "fibre",
+        "properties": [
+          "woven",
+          "wind"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "fibre",
+        "stylized": true
+      }
+    },
+    "salt": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "6397d242fbc7e331a55d825aa2167b4ca2ff94d87b160aa4d9401808bbee7928",
+        "author": "claude_build",
+        "chronologyExplanation": "Stone, Maul exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "sledge",
+          "stone"
+        ],
+        "inputRoles": [
+          "striker",
+          "workpiece"
+        ],
+        "legacyKey": "sledge stone",
+        "mechanism": "Stone and Maul are worked together by smash to produce Salt.",
+        "recipeKey": "recipe-v2:2:6:sledge5:stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "0e9528ca8bd2389cea5ab584f4e77b2d8d2cde86b47ae66f00b7400d71c54505",
+        "sourceSupportIds": [],
+        "targetId": "salt",
+        "warnings": [
+          "ingredient_evidence_pending:sledge"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "extracted by boiling from about 6050 BC",
+        "era": "agriculture",
+        "rangeEnd": -6050,
+        "rangeStart": -6050,
+        "uncertainty": "The page dates salt extraction by boiling spring water at Poiana Slatinei, Romania, to 6050 BC."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "salt_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_salt"
+          ],
+          "text": "A mineral made mostly of sodium chloride, called table salt when refined and halite or rock salt in natural crystal form."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "salt_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_salt"
+          ],
+          "text": "It seasons food, preserves meat and fish by salting, brining and pickling, and is a raw material for chemicals."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "salt_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_salt"
+          ],
+          "text": "At Poiana Slatinei in Romania, Neolithic people boiled salty spring water to extract salt as far back as 6050 BC."
+        }
+      ],
+      "contentHash": "0e9528ca8bd2389cea5ab584f4e77b2d8d2cde86b47ae66f00b7400d71c54505",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "crystalline",
+          "preserving"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "sewing_needle": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "a035891624b4a79a2f41fa85a3081719406aacfb233dafe1a319957035c744d5",
+        "author": "claude_build",
+        "chronologyExplanation": "Sharp Stone, Bone Point exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone_arrow_point",
+          "sharp_stone"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone_arrow_point sharp_stone",
+        "mechanism": "Sharp Stone and Bone Point are worked together by grind to produce Sewing Needle.",
+        "recipeKey": "recipe-v2:2:16:bone_arrow_point11:sharp_stone",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "e074a7cbcb6aa9897ec3788c9cb97893c20e10f195e0cc2b8c9700f09ee175e3",
+        "sourceSupportIds": [],
+        "targetId": "sewing_needle",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "possibly about 61,000 years ago",
+        "era": "origins",
+        "rangeEnd": -61000,
+        "rangeStart": -61000,
+        "uncertainty": "The page only says the Sibudu bone point 'might be' a needle; the Blombos bone awls are 73,000 to 70,000 years old. All figures are archaeological estimates."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sewing_needle_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sewing_needle"
+          ],
+          "text": "A slender tool with a pointed tip at one end and an eye at the other for holding thread."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sewing_needle_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sewing_needle"
+          ],
+          "text": "The earliest evidence the page cites is bone awls from Blombos Cave in southern Africa, about 73,000 to 70,000 years ago, plus a possible bone needle point from Sibudu Cave of about 61,000 years ago."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sewing_needle_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sewing_needle"
+          ],
+          "text": "England began making needles in 1639 at Redditch."
+        }
+      ],
+      "contentHash": "e074a7cbcb6aa9897ec3788c9cb97893c20e10f195e0cc2b8c9700f09ee175e3",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "pointed",
+          "eyed"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "spoon": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "61569dcab08660a4efa5609f23f483282dbb63fc3e2b93ff8034731483587158",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Pestle exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "pestle"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone pestle",
+        "mechanism": "Bone and Pestle are worked together by grind to produce Spoon.",
+        "recipeKey": "recipe-v2:2:4:bone6:pestle",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "36106d8bd429e627dcecd494938fff8fb82fa52cbf36e6cdaa6776f597eb1a3f",
+        "sourceSupportIds": [],
+        "targetId": "spoon",
+        "warnings": [
+          "ingredient_evidence_pending:pestle"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "Magdalenian antler spoon about 17,000 to 12,000 BCE",
+        "era": "fire",
+        "rangeEnd": -12000,
+        "rangeStart": -17000,
+        "uncertainty": "The page gives this date only in an image caption without further sourcing."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spoon_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spoon"
+          ],
+          "text": "A utensil with a shallow, oval or round bowl on a handle, used mainly for eating and also for measuring, stirring and serving."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spoon_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spoon"
+          ],
+          "text": "The earliest example the page lists is a reindeer-antler spoon from the Magdalenian culture, dated roughly 17,000 to 12,000 BCE."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "spoon_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_spoon"
+          ],
+          "text": "A 2024 study identified 241 small spoon-shaped objects at 116 sites in Scandinavia, Germany and Poland, dating to the Roman era."
+        }
+      ],
+      "contentHash": "36106d8bd429e627dcecd494938fff8fb82fa52cbf36e6cdaa6776f597eb1a3f",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "shallow",
+          "handled"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "stone_circle": {
+      "anchor": {
+        "action": "smash",
+        "anchorHash": "cbf1ee8fbbe89e62e52937278cf7dbc5c3c1ee01c6bb3832ad3d1d1d9e67b8b1",
+        "author": "claude_build",
+        "chronologyExplanation": "Quarry, Wood exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "quarry",
+          "wood"
+        ],
+        "inputRoles": [
+          "striker",
+          "workpiece"
+        ],
+        "legacyKey": "quarry wood",
+        "mechanism": "Quarry and Wood are worked together by smash to produce Stone Circle.",
+        "recipeKey": "recipe-v2:2:6:quarry4:wood",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "58b4cbfeba426390e25e23de8a075e0d5dc431d1db662f850d72b566b46cca3f",
+        "sourceSupportIds": [],
+        "targetId": "stone_circle",
+        "warnings": [
+          "ingredient_evidence_pending:quarry"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from about 8000 BC",
+        "era": "agriculture",
+        "rangeEnd": -8000,
+        "rangeStart": -8000,
+        "uncertainty": "The page gives about 8000 BC; its purpose is debated and the page names Stenness and Callanish as Britain's two oldest."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "stone_circle_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_stone_circle"
+          ],
+          "text": "An open ring of large prehistoric standing stones, big enough for people to gather inside."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "stone_circle_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_stone_circle"
+          ],
+          "text": "Archaeologists have not agreed on its purpose, though many theories tie stone circles to ceremonies or rituals."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "stone_circle_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_stone_circle"
+          ],
+          "text": "Britain's two oldest stone circles, Stenness on Orkney and Callanish on the Isle of Lewis, were built to line up with solar and lunar positions."
+        }
+      ],
+      "contentHash": "58b4cbfeba426390e25e23de8a075e0d5dc431d1db662f850d72b566b46cca3f",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "massive",
+          "upright"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "stone_fragment",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "sundial": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "f1f676d3b80a8375a738fac1d4a8cc3170bb47cf50f1a6f55a49a80048527c90",
+        "author": "claude_build",
+        "chronologyExplanation": "Stone Tool, Maul exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "sledge",
+          "stone_tool"
+        ],
+        "inputRoles": [
+          "abrasive",
+          "workpiece"
+        ],
+        "legacyKey": "sledge stone_tool",
+        "mechanism": "Stone Tool and Maul are worked together by grind to produce Sundial.",
+        "recipeKey": "recipe-v2:2:6:sledge10:stone_tool",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "1a5c7e15d9f890838ebd9596bdfa88e733861cf9de0c0cee01b40103edc1034f",
+        "sourceSupportIds": [],
+        "targetId": "sundial",
+        "warnings": [
+          "ingredient_evidence_pending:sledge"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "around 1500 BC",
+        "era": "civilization",
+        "rangeEnd": -1500,
+        "rangeStart": -1500,
+        "uncertainty": "The page gives 1500 BC for the earliest archaeological sundials, shadow clocks of Egypt and Babylon."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sundial_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sundial"
+          ],
+          "text": "A device that shows the time of day by where the Sun's shadow or patch of light falls on a marked surface."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sundial_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sundial"
+          ],
+          "text": "The earliest archaeological sundials are shadow clocks from ancient Egyptian and Babylonian astronomy."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "sundial_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_sundial"
+          ],
+          "text": "The Samrat Yantra in Jaipur, India, was built between 1727 and 1733 and stands 27 metres tall."
+        }
+      ],
+      "contentHash": "1a5c7e15d9f890838ebd9596bdfa88e733861cf9de0c0cee01b40103edc1034f",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "stone",
+        "properties": [
+          "marked",
+          "shadow"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "polished_stone",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "stone",
+        "stylized": true
+      }
+    },
+    "tally_stick": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "c023597444dbba2a2a9f8032e8fd96fcfe5eaf5b455595932aac3a46b7de1bcf",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Levallois Core exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "levallois_core"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone levallois_core",
+        "mechanism": "Bone and Levallois Core are worked together by grind to produce Tally Stick.",
+        "recipeKey": "recipe-v2:2:4:bone14:levallois_core",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "844c59dce1edafe12c4c70060019d5f71c3eb0e7335db11705ac58d7c430b570",
+        "sourceSupportIds": [],
+        "targetId": "tally_stick",
+        "warnings": []
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "Lebombo bone about 44,200 to 43,000 years ago",
+        "era": "origins",
+        "rangeEnd": -41000,
+        "rangeStart": -42200,
+        "uncertainty": "The page only conjectures that the Lebombo and Ishango bones are tallies; dating and interpretation remain uncertain."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tally_stick_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tally_stick"
+          ],
+          "text": "An ancient memory aid, usually an elongated piece of bone, wood, ivory or stone marked with notches to record counts, quantities or messages."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tally_stick_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tally_stick"
+          ],
+          "text": "The oldest candidates are the Lebombo bone, dated to roughly 44,200 to 43,000 years ago, and the Ishango bone, dated to about 18,000 to 20,000 BC."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tally_stick_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tally_stick"
+          ],
+          "text": "Henry I introduced the split-tally system in medieval England around 1100."
+        }
+      ],
+      "contentHash": "844c59dce1edafe12c4c70060019d5f71c3eb0e7335db11705ac58d7c430b570",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "notched",
+          "counting"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    },
+    "tent": {
+      "anchor": {
+        "action": "twist",
+        "anchorHash": "33e316de9dd4edae1cac06692421e958b947ba8dee1ccb21497094af19be1b41",
+        "author": "claude_build",
+        "chronologyExplanation": "Rope exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "rope",
+          "rope"
+        ],
+        "inputRoles": [
+          "binding",
+          "fibre_stock"
+        ],
+        "legacyKey": "rope rope",
+        "mechanism": "Rope are worked together by twist to produce Tent.",
+        "recipeKey": "recipe-v2:2:4:rope4:rope",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "eb1da6d1464b80421994f9c141b23d2d65102957b0d28164617b4369f020c502",
+        "sourceSupportIds": [],
+        "targetId": "tent",
+        "warnings": [
+          "ingredient_evidence_pending:rope"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "tipis estimated 10,000 to 4,000 BC",
+        "era": "settlement",
+        "rangeEnd": -4000,
+        "rangeStart": -10000,
+        "uncertainty": "The page says the tipi dates are only estimates."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tent_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tent"
+          ],
+          "text": "A shelter made of fabric draped over or attached to a frame of poles or rope, usually anchored to the ground with stakes."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tent_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tent"
+          ],
+          "text": "Tipis, used by Plains Indians, are the oldest known tent type, with estimated dates of roughly 10,000 to 4,000 BC."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "tent_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_tent"
+          ],
+          "text": "The Sibley tent, a conical design, was patented in 1856 and used by the US military before and during the American Civil War."
+        }
+      ],
+      "contentHash": "eb1da6d1464b80421994f9c141b23d2d65102957b0d28164617b4369f020c502",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "organic",
+        "properties": [
+          "shelter",
+          "portable"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "woven_fibre",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "organic",
+        "stylized": true
+      }
+    },
+    "venus_figurine": {
+      "anchor": {
+        "action": "grind",
+        "anchorHash": "2eba2d3011c1c1843a85e9abd57b8b1c853d4834b6a935cf45cb303678201a77",
+        "author": "claude_build",
+        "chronologyExplanation": "Bone, Stone-Tipped Spear exist before this item (origins).",
+        "compilerVersion": "anchor-compiler-1",
+        "evidenceClass": "plausible_reconstruction",
+        "ingredientIds": [
+          "bone",
+          "stone_spear"
+        ],
+        "inputRoles": [
+          "workpiece",
+          "abrasive"
+        ],
+        "legacyKey": "bone stone_spear",
+        "mechanism": "Bone and Stone-Tipped Spear are worked together by grind to produce Venus Figurine.",
+        "recipeKey": "recipe-v2:2:4:bone11:stone_spear",
+        "requiredConditions": [],
+        "review": [],
+        "reviewStatus": "auto_valid",
+        "rulesVersion": "craft-rules-1",
+        "seedHash": "8a59f844554ebd5a43c948ad43c75e75bfdc270f53a9a2d842740928c70cef07",
+        "sourceSupportIds": [],
+        "targetId": "venus_figurine",
+        "warnings": [
+          "ingredient_evidence_pending:stone_spear"
+        ]
+      },
+      "chronology": {
+        "anchorYear": null,
+        "display": "from at least 35,000 years ago",
+        "era": "origins",
+        "rangeEnd": -35000,
+        "rangeStart": -35000,
+        "uncertainty": "The page dates the Venus of Hohle Fels to at least 35,000 years ago; the purpose of such figurines is unknown."
+      },
+      "claims": [
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "venus_figurine_l1",
+          "layer": "l1",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_venus_figurine"
+          ],
+          "text": "An Upper Palaeolithic statue of a woman, usually carved in the round, with most examples found in Europe and others as far east as Siberia."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "venus_figurine_l2",
+          "layer": "l2",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_venus_figurine"
+          ],
+          "text": "Its original purpose is unknown; archaeologists speculate it may have symbolised security, success, fertility or a mother goddess."
+        },
+        {
+          "checkNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner on 2026-12-08.",
+          "claimId": "venus_figurine_l3",
+          "layer": "l3",
+          "reviewDate": "2026-12-08",
+          "reviewedBy": "le_anh_tuan",
+          "sourceIds": [
+            "wiki_venus_figurine"
+          ],
+          "text": "The Venus of Hohle Fels, a 6 cm mammoth-tusk figurine found by Tübingen archaeologists in September 2008, dates to at least 35,000 years ago."
+        }
+      ],
+      "contentHash": "8a59f844554ebd5a43c948ad43c75e75bfdc270f53a9a2d842740928c70cef07",
+      "editor": {
+        "approved": true,
+        "editorId": "le_anh_tuan",
+        "reviewVersion": 1
+      },
+      "materialProperties": {
+        "family": "bone",
+        "properties": [
+          "carved",
+          "small"
+        ]
+      },
+      "modeEligibility": [
+        "main-evolution",
+        "survival",
+        "reverse-evolution",
+        "minimum-path"
+      ],
+      "truthStatus": "reviewed_with_uncertainty",
+      "visualBrief": {
+        "archetype": "bone_tool",
+        "factualShapeNote": "Drafted from the cited encyclopedia page fetched 2026-12-08; approved by the project owner.",
+        "material": "bone",
+        "stylized": true
+      }
+    }
+  },
+  "schemaVersion": 1
+}
