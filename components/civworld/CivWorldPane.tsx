@@ -18,7 +18,7 @@ import { buildTerrainLayer, drawFrame, type Ghost } from './render';
 import { IsoAssets } from './isoAssets';
 import { artStamp } from './renderArt';
 import { buildIsoGround, drawFrameIso, isoGroundKey, isoPick, type IsoGround } from './renderIso';
-import { GL_T, ISO_START_ZOOM, ISO_T, isoClampCamera, isoScreenToWorld, isoZoomAt, screenDeltaToWorld } from '@/lib/civ/iso';
+import { GL_T, ISO_START_ZOOM, ISO_T, isoClampCamera, isoScreenToWorld, isoZoomAt, isoWorldToScreen, screenDeltaToWorld } from '@/lib/civ/iso';
 import type { Diorama3D } from './gl/scene';
 import { seasonIndex } from './decor';
 import { useCivVersion } from './useCiv';
@@ -468,13 +468,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     else if (e.key === 'Home') goHome();
     else if ((e.key === 'r' || e.key === 'R') && buildKind) { rotated.current = !rotated.current; setGhostMsg(m => m + ' (rotated)'); }
     else if (e.key === ' ') rt.togglePause();
-    else if (e.key === 'Escape') { if (buildKind) cancelBuild(); else if (tool !== 'none' || target) { setTool('none'); setTarget(null); } else if (drawer) setDrawer(null); else setSelected(null); }
+    else if (e.key === 'Escape') { if (buildKind) cancelBuild(); else if (tool !== 'none' || target) { setTool('none'); setTarget(null); } else if (drawer) setDrawer(null); else setSelectedHits([]); }
     else return;
     saveCam(cam.current); // keyboard pan and zoom are remembered like pointer ones
     e.preventDefault();
   };
 
-  const pickBuild = (kind: string) => { rotated.current = false; setDrawer(null); setBuildKind(kind); setSelected(null); setGhostMsg('Move over the map to place it. Esc cancels.'); };
+  const pickBuild = (kind: string) => { rotated.current = false; setDrawer(null); setBuildKind(kind); setSelectedHits([]); setGhostMsg('Move over the map to place it. Esc cancels.'); };
   const openDrawer = (d: DrawerId | null) => { if (d === 'jobs') rt.tutorial('jobs'); setDrawer(d); };
   const drawerBody = drawer === 'build' ? <BuildDrawer rt={rt} onPick={pickBuild} active={buildKind} />
     : drawer === 'jobs' ? <JobsDrawer rt={rt} />
@@ -490,7 +490,24 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       <canvas ref={canvasRef} className="cw-canvas" tabIndex={0} role="application" data-build={buildKind ? '1' : '0'}
         aria-label="Settlement map. Arrow keys pan, or move the placement outline while building; Enter places it. Plus and minus zoom, Home recentres, Space pauses."
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
+        onDoubleClick={onDoubleClick}
         onPointerLeave={() => { hover.current = null; }} onWheel={onWheel} onContextMenu={e => e.preventDefault()} />
+      {boxSelect && Math.hypot(boxSelect.currentX - boxSelect.startX, boxSelect.currentY - boxSelect.startY) > 5 && (
+        <div
+          className="cw-selection-box"
+          style={{
+            position: 'absolute',
+            left: Math.min(boxSelect.startX, boxSelect.currentX),
+            top: Math.min(boxSelect.startY, boxSelect.currentY),
+            width: Math.abs(boxSelect.currentX - boxSelect.startX),
+            height: Math.abs(boxSelect.currentY - boxSelect.startY),
+            border: '1px dashed #ffd166',
+            backgroundColor: 'rgba(255, 209, 102, 0.15)',
+            pointerEvents: 'none',
+            zIndex: 20,
+          }}
+        />
+      )}
       <Hud rt={rt} onFocus={focusOn} />
       <div className="cw-tools" role="group" aria-label="Map view">
         <button type="button" onClick={() => zoomBy(1)} aria-label="Zoom in">+</button>
@@ -502,7 +519,18 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
           <strong>Placing {BUILDINGS[buildKind].name}</strong> {ghostMsg} <button type="button" onClick={cancelBuild}>Cancel</button>
         </div>
       )}
-      {selected && !buildKind && <Inspector rt={rt} sel={selected} onClose={() => setSelected(null)} onFollow={id => { follow.current = id; }} />}
+      {selectedHits.length === 1 && !buildKind && <Inspector rt={rt} sel={selectedHits[0]} onClose={() => setSelectedHits([])} onFollow={id => { follow.current = id; }} />}
+      {selectedHits.length > 1 && !buildKind && (
+        <div className="cw-info" role="region" aria-label="Group Selection">
+          <strong>{selectedHits.length} items selected</strong>
+          <span>Villagers: {selectedHits.filter(h => h.type === 'citizen').length}</span>
+          <span>Buildings: {selectedHits.filter(h => h.type === 'building').length}</span>
+          <span>Resources: {selectedHits.filter(h => h.type === 'node').length}</span>
+          <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
+            <button type="button" onClick={() => setSelectedHits([])}>Clear</button>
+          </div>
+        </div>
+      )}
       <HintCard rt={rt} mode={ui.hints} />
       <TutorialTip rt={rt} />
       {tool === 'note' && <div className="cw-buildbar" role="status"><label>Note text <input aria-label="Note text" maxLength={60} value={noteText} onChange={e => setNoteText(e.target.value)} /></label> Click the map to place it. <button type="button" onClick={() => setTool('none')}>Cancel</button></div>}
