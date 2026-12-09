@@ -1675,7 +1675,10 @@ export function drawFrameIso(
     if (k <= 0) continue;
     const c = project((ping.x + 0.5) * TILE, (ping.y + 0.5) * TILE);
     const r = 10 + (1 - k) * 18;
-    ctx.strokeStyle = ping.kind === 'rally' ? `rgba(102,187,106,${(0.85 * k).toFixed(3)})` : `rgba(255,209,102,${(0.9 * k).toFixed(3)})`;
+    ctx.strokeStyle =
+      ping.kind === 'rally'
+        ? `rgba(102,187,106,${(0.85 * k).toFixed(3)})`
+        : `rgba(255,209,102,${(0.9 * k).toFixed(3)})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(c.x, c.y, r, 0, Math.PI * 2);

@@ -524,7 +524,9 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
    *  rally point; storage/campfire means "hand in what you carry". */
   const issueContextOrder = (sx: number, sy: number) => {
     const s = rt.state;
-    const citizenIds = selectedHits.filter((h) => h.type === 'citizen').map((h) => (h.type === 'citizen' ? h.id : ''));
+    const citizenIds = selectedHits
+      .filter((h) => h.type === 'citizen')
+      .map((h) => (h.type === 'citizen' ? h.id : ''));
     const producer = selectedHits.find((h) => h.type === 'building');
     const hit = hitAt(sx, sy);
     const w = toWorld(cam.current, view.current, sx, sy);
@@ -581,9 +583,18 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
             label: person.carrying ? 'Take goods to the store' : 'Go to the store',
           });
         } else if (b.kind === 'workshop' || b.kind === 'forge') {
-          result = rt.issueOrder(id, { kind: 'craft', targetId: b.id, label: `Make tools at the ${b.kind}` });
+          result = rt.issueOrder(id, {
+            kind: 'craft',
+            targetId: b.id,
+            label: `Make tools at the ${b.kind}`,
+          });
         } else if (b.kind === 'farm' || b.kind === 'orchard' || b.kind === 'animal_pen') {
-          result = rt.issueOrder(id, { kind: 'gather', targetId: b.id, nodeKind: 'bush', label: 'Gather food' });
+          result = rt.issueOrder(id, {
+            kind: 'gather',
+            targetId: b.id,
+            nodeKind: 'bush',
+            label: 'Gather food',
+          });
         } else {
           result = rt.issueOrder(id, {
             kind: 'approach',
@@ -599,7 +610,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
           Math.round((other?.x ?? tx) + formationOffset(i).dx),
           Math.round((other?.y ?? ty) + formationOffset(i).dy),
         );
-        result = rt.issueOrder(id, { kind: 'approach', targetId: hit.id, tx: d.x, ty: d.y, label: 'Move to person' });
+        result = rt.issueOrder(id, {
+          kind: 'approach',
+          targetId: hit.id,
+          tx: d.x,
+          ty: d.y,
+          label: 'Move to person',
+        });
       } else {
         // open ground (or off-map guard): move with a light formation spread
         const d = clampTile(tx + formationOffset(i).dx, ty + formationOffset(i).dy);
@@ -1158,9 +1175,11 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
             <button
               type="button"
               onClick={() => {
-                selectedHits.filter((h) => h.type === 'citizen').forEach((h) => {
-                  if (h.type === 'citizen') rt.clearOrder(h.id);
-                });
+                selectedHits
+                  .filter((h) => h.type === 'citizen')
+                  .forEach((h) => {
+                    if (h.type === 'citizen') rt.clearOrder(h.id);
+                  });
                 flashOrder('Back to automatic work');
               }}
             >

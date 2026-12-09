@@ -15,7 +15,8 @@ export type JobCategory = 'food' | 'wood' | 'stone' | 'build' | 'craft';
 export const JOB_CATEGORIES: readonly JobCategory[] = ['food', 'wood', 'stone', 'build', 'craft'];
 export type Priorities = Record<JobCategory, number>;
 
-export type TaskKind = 'idle' | 'walk' | 'gather' | 'deposit' | 'eat' | 'rest' | 'build' | 'craft' | 'away';
+export type TaskKind =
+  'idle' | 'walk' | 'gather' | 'deposit' | 'eat' | 'rest' | 'build' | 'craft' | 'away';
 
 /** A persistent right-click order. Autonomous work stays the default; this only
  *  records what the player last asked this citizen to do, so a gather loop can
@@ -97,7 +98,15 @@ export interface Citizen {
   manualOrder?: ManualOrder | null;
 }
 
-export interface NodeState { id: string; kind: NodeKind; x: number; y: number; amount: number; max: number; workers: number }
+export interface NodeState {
+  id: string;
+  kind: NodeKind;
+  x: number;
+  y: number;
+  amount: number;
+  max: number;
+  workers: number;
+}
 
 export type BuildState = 'site' | 'done';
 export interface BuildingState {
@@ -126,8 +135,24 @@ export interface BuildingState {
 }
 
 export type EventKind =
-  | 'founded' | 'discovery' | 'capability' | 'building_started' | 'building_done' | 'first_craft' | 'first_harvest'
-  | 'shortage' | 'recovery' | 'arrival' | 'milestone' | 'hint' | 'trade' | 'season' | 'explore' | 'hazard' | 'birth' | 'spoilage';
+  | 'founded'
+  | 'discovery'
+  | 'capability'
+  | 'building_started'
+  | 'building_done'
+  | 'first_craft'
+  | 'first_harvest'
+  | 'shortage'
+  | 'recovery'
+  | 'arrival'
+  | 'milestone'
+  | 'hint'
+  | 'trade'
+  | 'season'
+  | 'explore'
+  | 'hazard'
+  | 'birth'
+  | 'spoilage';
 
 export interface CivEvent {
   id: number;
@@ -138,10 +163,25 @@ export interface CivEvent {
   text: string;
 }
 
-export interface Capability { id: string; fromDiscovery: string; tick: number }
+export interface Capability {
+  id: string;
+  fromDiscovery: string;
+  tick: number;
+}
 
-export interface HintState { lastShown: number; shownCount: number; resolved: boolean }
-export interface ActiveHint { id: string; role: 'gatherer' | 'builder' | 'elder' | 'toolmaker'; level: 'observation' | 'suggestion' | 'guidance'; speaker: string; text: string; tick: number }
+export interface HintState {
+  lastShown: number;
+  shownCount: number;
+  resolved: boolean;
+}
+export interface ActiveHint {
+  id: string;
+  role: 'gatherer' | 'builder' | 'elder' | 'toolmaker';
+  level: 'observation' | 'suggestion' | 'guidance';
+  speaker: string;
+  text: string;
+  tick: number;
+}
 
 export interface Visitor {
   id: string;
@@ -164,13 +204,34 @@ export interface Expedition {
   foodTaken: number;
 }
 
-export interface PointOfInterest { id: string; kind: 'clay_deposit' | 'stone_ridge' | 'fertile_meadow' | 'abandoned_camp'; x: number; y: number; found: boolean }
+export interface PointOfInterest {
+  id: string;
+  kind: 'clay_deposit' | 'stone_ridge' | 'fertile_meadow' | 'abandoned_camp';
+  x: number;
+  y: number;
+  found: boolean;
+}
 
 /** A flood is warned about well before it starts, only blocks work on low ground, and destroys nothing. */
-export interface Hazard { kind: 'flood'; warnTick: number; startTick: number; endTick: number; phase: 'scheduled' | 'warned' | 'active' }
+export interface Hazard {
+  kind: 'flood';
+  warnTick: number;
+  startTick: number;
+  endTick: number;
+  phase: 'scheduled' | 'warned' | 'active';
+}
 
-export interface Pin { id: string; text: string; done: boolean }
-export interface MapNote { id: string; x: number; y: number; text: string }
+export interface Pin {
+  id: string;
+  text: string;
+  done: boolean;
+}
+export interface MapNote {
+  id: string;
+  x: number;
+  y: number;
+  text: string;
+}
 
 export interface Policies {
   resourceUse: 'conserve' | 'balanced' | 'free';
@@ -180,13 +241,33 @@ export interface Policies {
   knowledgeFocus: 'open' | 'tools' | 'food' | 'shelter';
 }
 
-export interface Migrant { id: string; name: string; arrivedTick: number; leavesTick: number; /** 1 to 3 people arrive together */ size: number }
+export interface Migrant {
+  id: string;
+  name: string;
+  arrivedTick: number;
+  leavesTick: number;
+  /** 1 to 3 people arrive together */ size: number;
+}
 
-export type ModuleId = 'trade' | 'governance' | 'family' | 'climate' | 'hunting' | 'visitors' | 'water';
+export type ModuleId =
+  'trade' | 'governance' | 'family' | 'climate' | 'hunting' | 'visitors' | 'water';
 
-export interface FamilyMember { id: string; name: string; parents: string[]; born: number; stage: 'child' | 'adult' | 'elder' }
+export interface FamilyMember {
+  id: string;
+  name: string;
+  parents: string[];
+  born: number;
+  stage: 'child' | 'adult' | 'elder';
+}
 
-export interface TradeRoute { id: string; partner: string; give: { res: ResourceId; n: number }; want: { res: ResourceId; n: number }; everyDays: number; nextTick: number }
+export interface TradeRoute {
+  id: string;
+  partner: string;
+  give: { res: ResourceId; n: number };
+  want: { res: ResourceId; n: number };
+  everyDays: number;
+  nextTick: number;
+}
 
 export interface Settings {
   pauseWhileCrafting: boolean;
@@ -251,4 +332,6 @@ export interface CivState {
 }
 
 /** The runtime view the renderer wants: a WorldMap whose nodes/buildings mirror the state. */
-export interface RuntimeWorld { map: WorldMap }
+export interface RuntimeWorld {
+  map: WorldMap;
+}

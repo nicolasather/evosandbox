@@ -1139,7 +1139,10 @@ export function drawFrame(
     const cx = ping.x * TILE + TILE / 2;
     const cy = ping.y * TILE + TILE / 2;
     const r = 8 + (1 - k) * 16;
-    ctx.strokeStyle = ping.kind === 'rally' ? `rgba(102,187,106,${(0.85 * k).toFixed(3)})` : `rgba(255,209,102,${(0.9 * k).toFixed(3)})`;
+    ctx.strokeStyle =
+      ping.kind === 'rally'
+        ? `rgba(102,187,106,${(0.85 * k).toFixed(3)})`
+        : `rgba(255,209,102,${(0.9 * k).toFixed(3)})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
