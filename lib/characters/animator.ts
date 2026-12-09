@@ -1,5 +1,6 @@
 /* The playback adapter: turns a ClipDef into native Web Animations on the rig's joints (transform + opacity only), retargeted to
    the character. No setInterval, no per-frame React work; every animation is tracked so cancel() kills them all. */
+import { faceFor, gestureFor } from './looks';
 import { CHARACTERS } from './registry';
 import { JOINTS, type CharacterId, type ClipDef, type Joint, type Keyframe as CKeyframe, type Pose, type Xf } from './types';
 
@@ -19,6 +20,31 @@ export interface PlayOpts {
   speed?: number;
   /** play the pose only; the caller moves the creature (so it glides continuously and an interrupted walk never snaps back) */
   noTravel?: boolean;
+  /** each joint's transform at the moment the previous clip was interrupted: the new clip crossfades from it */
+  from?: Partial<Record<Joint, string>>;
+}
+
+/** how long one clip takes to melt into the next */
+export const BLEND_MS = 150;
+
+/** What every joint looks like right now (call before cancelling the running clip). */
+export function snapshotPose(root: HTMLElement | null): Partial<Record<Joint, string>> {
+  const out: Partial<Record<Joint, string>> = {};
+  if (!root || typeof window === 'undefined') return out;
+  for (const j of JOINTS) {
+    const el = jointEl(root, j); if (!el) continue;
+    const t = window.getComputedStyle(el).transform;
+    if (t && t !== 'none') out[j] = t;
+  }
+  return out;
+}
+
+/** Start the timeline from the pose being left, reaching the clip's own first pose BLEND_MS later. */
+export function blendFrames(frames: Keyframe2[], from: string | undefined, total: number): Keyframe2[] {
+  if (!from || frames.length < 2) return frames;
+  const at = Math.min(BLEND_MS / total, frames[1].offset * 0.8);
+  if (!(at > 0)) return frames;
+  return [{ ...frames[0], transform: from }, { ...frames[0], offset: at }, ...frames.slice(1)];
 }
 
 export interface Playing {
@@ -78,7 +104,14 @@ export function playClip(root: HTMLElement | null, clip: ClipDef, o: PlayOpts): 
   // line-drawn effect marks (tears, stars, zzz…) are shown only while the clip plays
   const fxOn = !!clip.fx?.length && role === 0;
   if (fxOn) root.setAttribute('data-fx', clip.fx!.join(' '));
-  const fxOff = () => { if (fxOn) root.removeAttribute('data-fx'); };
+  const face = faceFor(clip), gesture = gestureFor(clip);
+  if (face) root.setAttribute('data-face', face);
+  if (gesture && role === 0) root.setAttribute('data-gesture', gesture);
+  const fxOff = () => {
+    if (fxOn) root.removeAttribute('data-fx');
+    if (face && root.getAttribute('data-face') === face) root.removeAttribute('data-face');
+    if (gesture && root.getAttribute('data-gesture') === gesture) root.removeAttribute('data-gesture');
+  };
   let travelPx = 0;
 
   const run = (joint: Joint, fr: Keyframe2[], dur: number, iterations: number) => {
@@ -106,7 +139,8 @@ export function playClip(root: HTMLElement | null, clip: ClipDef, o: PlayOpts): 
     const ease = clip.easing === 'ease-in-out' ? rt.easing : clip.easing;
     for (const j of JOINTS) {
       if (!frames.some(f => f.pose[j]) && !(j === 'root' && travelPx)) continue;
-      run(j, buildJointFrames(j, frames, o.char, o.unit, amp, travelPx, ease), total, clip.loop ? Infinity : 1);
+      const built = buildJointFrames(j, frames, o.char, o.unit, amp, travelPx, ease);
+      run(j, clip.loop ? built : blendFrames(built, o.from?.[j], total), total, clip.loop ? Infinity : 1);
     }
   }
 

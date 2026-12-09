@@ -14,6 +14,7 @@ import { requestReplay } from '@/lib/world/bus';
 import { LOCK_MESSAGE } from '@/lib/world/progress';
 import type { Engine } from '@/lib/engine';
 import { retentionBus } from '@/lib/retention/bus';
+import { diveStore } from '@/lib/characters/dive';
 import { hubUi } from '@/lib/retention/ui';
 import type { Discovery, Source } from '@/lib/types';
 
@@ -83,7 +84,7 @@ const RARITY_LABEL: Record<string, string> = {
 
 function Pill({ node, engine, onOpen }: { node?: Discovery; engine: Engine; onOpen: (id: string) => void }) {
   if (!node) return null;
-  const known = engine.has(node.id);
+  const known = engine.holds(node.id);
   return (
     <button className={cn('pill', !known && 'locked')} onClick={() => onOpen(node.id)}>
       <Glyph node={node} locked={!known} />
@@ -119,7 +120,8 @@ function Closed({
     ? `Opens with the ${tier.name} stage.`
     : d === 0 ? 'Within reach — you already hold what it takes.'
     : d === 1 ? 'Close — one piece is still missing.'
-    : `Further off — ${d} pieces are still missing.`;
+    : Number.isFinite(d) ? `Further off — ${d} pieces are still missing.`
+    : 'Further off — keep working and combining what you hold.';
   return (
     <div className="exh-body">
       <section className="sec">
@@ -132,6 +134,7 @@ function Closed({
         </div>
         {msg && <p className="mono" style={{ color: 'var(--ochre)', marginTop: 10 }}>{msg}</p>}
       </section>
+      {!node.state && (
       <section className="sec">
         <h3>Position</h3>
         <div className="evline">
@@ -143,6 +146,7 @@ function Closed({
           <span>{node.depth} {node.depth === 1 ? 'step' : 'steps'} from a bare stone</span>
         </div>
       </section>
+      )}
     </div>
   );
 }
@@ -176,12 +180,19 @@ export function ExhibitPanel({
   useEffect(() => {
     if (!open || !nodeId) return;
     const n = engine.get(nodeId); if (!n) return;
-    const owned = engine.has(nodeId);
+    const owned = engine.holds(nodeId);
     retentionBus.emit({ t: 'inspect', id: nodeId, owned, era: n.era });
     if (!owned) return;
     const t = window.setTimeout(() => retentionBus.emit({ t: 'study', id: nodeId }), 6000);
     return () => window.clearTimeout(t);
   }, [open, nodeId, engine]);
+
+  /* the crew may dive into the 3D drawing of an item you hold while it is on show (components/characters/DiveLayer) */
+  const diveName = open && node && engine.holds(node.id) ? node.n : null;
+  useEffect(() => {
+    diveStore.setInspect(diveName && nodeId ? { id: nodeId, name: diveName } : null);
+    return () => diveStore.setInspect(null);
+  }, [diveName, nodeId]);
 
   if (!node) {
     return (
@@ -196,15 +207,17 @@ export function ExhibitPanel({
     );
   }
 
-  const known = engine.has(node.id);
+  const known = engine.holds(node.id);
+  /* a worked material has no catalogue number, routes, sources or depth: those sections are for discoveries */
+  const worked = !!node.state;
   const eraName = engine.db.eras.find(e => e.id === node.era)?.name ?? node.era;
   const recipes = engine.availableRecipes(node.id);
   const foundRoutes = recipes.filter(r => r.found);
   const openRoutes = recipes.length - foundRoutes.length;
   const paths = routePaths(engine, node);
   const uses = engine.usesOf(node.id);
-  const usesFound = uses.filter(u => engine.has(u)).slice(0, 16);
-  const usesOpen = uses.filter(u => !engine.has(u)).length;
+  const usesFound = uses.filter(u => engine.holds(u)).slice(0, 16);
+  const usesOpen = uses.filter(u => !engine.holds(u)).length;
 
   // subject-level sources first, general references after — and say so when
   // there is nothing but general references
@@ -230,7 +243,7 @@ export function ExhibitPanel({
 
       <div className="exh-head">
         <div className="exh-plate mono">
-          <span>NO. {String(node.no).padStart(3, '0')}</span>
+          <span>{worked ? 'WORKED MATERIAL' : `NO. ${String(node.no).padStart(3, '0')}`}</span>
           <span>{eraName}</span>
         </div>
         <ExhibitArt node={node} known={known} />
@@ -242,7 +255,7 @@ export function ExhibitPanel({
         <div className="exh-meta mono">
           {known ? (
             <>
-              <span>{node.date}</span><span className="sep">·</span>
+              {node.date && <><span>{node.date}</span><span className="sep">·</span></>}
               <span>{node.cat}</span><span className="sep">·</span>
               <span className="rarity-tag"><i className={`dot r-${node.rar}`} />{RARITY_LABEL[node.rar]}</span>
             </>
@@ -307,6 +320,7 @@ export function ExhibitPanel({
           })()}
         </section>
 
+        {(!worked || node.l2 !== node.l1 || node.caution) && (
         <section className="sec">
           <h3>Why it matters</h3>
           <p>{node.l2}</p>
@@ -318,6 +332,9 @@ export function ExhibitPanel({
           )}
         </section>
 
+        )}
+
+        {!worked && <>
         <section className="sec">
           <h3>How we know</h3>
           <p>{node.l3}</p>
@@ -378,8 +395,8 @@ export function ExhibitPanel({
                       {p.chain.map((c, i) => (
                         <li key={c.id} style={{ ['--i' as string]: i }}>
                           <button onClick={() => onOpen(c.id)}>
-                            <Glyph node={c} locked={!engine.has(c.id)} />
-                            <span>{engine.has(c.id) ? c.n : 'Undiscovered'}</span>
+                            <Glyph node={c} locked={!engine.holds(c.id)} />
+                            <span>{engine.holds(c.id) ? c.n : 'Undiscovered'}</span>
                           </button>
                         </li>
                       ))}
@@ -403,6 +420,8 @@ export function ExhibitPanel({
           </p>
         </section>
 
+        </>}
+
         {uses.length > 0 && (
           <section className="sec">
             <h3>What it led to</h3>
@@ -419,6 +438,7 @@ export function ExhibitPanel({
 
         <section className="sec">
           <h3>Position</h3>
+          {worked ? <p>Something you made by working materials with your own hands.</p> : <>
           <div className="evline">
             <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>DEPTH</span>
             <span>{node.depth} {node.depth === 1 ? 'step' : 'steps'} from a bare stone</span>
@@ -427,6 +447,7 @@ export function ExhibitPanel({
             <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>CHAIN</span>
             <span>at least {node.need} distinct discoveries stand behind it</span>
           </div>
+          </>}
           {engine.foundAt(node.id) && (
             <div className="evline">
               <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>FOUND</span>

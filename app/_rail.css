@@ -7,19 +7,22 @@
 
 .wb-rail{position:absolute;z-index:520;right:8px;bottom:calc(var(--wb-pb,0px) + 10px);
   display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;
-  max-height:calc(100% - 150px)}
+  /* the rail sits --wb-pb above the floor, so that height comes off too, or its top slides under the title bar */
+  max-height:calc(100% - var(--wb-pb,0px) - 64px)}
 .wb-rail > *{pointer-events:auto}
 .wb-rail-tab{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:9.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--bone-3);background:color-mix(in srgb,var(--ink-0) 55%,transparent);
   border:1px solid var(--line);backdrop-filter:blur(3px);cursor:pointer}
 .wb-rail-tab:hover{color:var(--bone);border-color:var(--ochre)}
 .wb-rail-tab i{font-style:normal;font-size:12px;line-height:1}
-.wb-rail-body{display:flex;flex-direction:column;gap:6px;padding:6px;overflow-y:auto;overscroll-behavior:contain;
+.wb-rail-body{min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px;overflow-y:auto;overscroll-behavior:contain;
   background:color-mix(in srgb,var(--ink-0) 46%,transparent);border:1px solid var(--line);backdrop-filter:blur(3px);
   scrollbar-width:thin;min-height:0}
 .wb-rail-group{display:flex;flex-direction:column;gap:2px}
 .wb-rail-h{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-3);padding:0 2px}
 .wb-rail-row{display:grid;grid-template-columns:repeat(2,46px);gap:2px}
+/* a note, not a tool: it takes the whole row instead of wrapping one word per line in a 46px cell */
+.wb-rail-soon{grid-column:1/-1;font-size:8px;letter-spacing:.06em;white-space:nowrap;color:var(--bone-3);padding:2px}
 
 .wb-rail .wb-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   width:46px;min-width:0;height:46px;padding:3px 0 2px;color:var(--bone-3);background:transparent;border:1px solid transparent;

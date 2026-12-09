@@ -67,6 +67,8 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Ca
 
   if (scene.mode === 'era') { drawEra(ctx, vp, cam, f, scene, st); return; }
 
+  const placed: LabelBox[] = [];
+
   // the place the camera came from
   if (scene.prev && f.prev > 0.02) {
     const p = project(scene.prev.lat, scene.prev.lon, cam, vp);
@@ -77,7 +79,7 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Ca
       ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = rgba(st.cool, 0.9 * a);
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
-      if (a > 0.3) label(ctx, scene.prev.name, p.x + 9, p.y + 3, rgba(st.cool, 0.8 * a), st.font);
+      if (a > 0.3) label(ctx, placed, vp.w, scene.prev.name, p.x + 9, p.y + 3, rgba(st.cool, 0.8 * a), st.font);
     }
   }
 
@@ -116,7 +118,7 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Ca
       ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = rgba(st.amber, 0.35 * a);
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2); ctx.fill();
-      if (a > 0.4) label(ctx, e.label, p.x + 8, p.y + 3, rgba(st.ink, 0.62 * a), st.font);
+      if (a > 0.4) label(ctx, placed, vp.w, e.label, p.x + 8, p.y + 3, rgba(st.ink, 0.62 * a), st.font);
     }
   }
 
@@ -125,9 +127,25 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Ca
   else if (scene.to && scene.to.precision === 'unlocated') drawUnlocated(ctx, vp, cam, f, st);
 }
 
-function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, font: string) {
+export interface LabelBox { x: number; y: number; w: number; h: number }
+
+/** The first line near (x, y) where a name of width `w` covers no earlier one. Pure; remembers what it handed out. */
+export function placeLabel(placed: LabelBox[], x: number, y: number, w: number, vpW: number, h = 13): { x: number; y: number } {
+  const left = Math.max(8, Math.min(x, vpW - w - 8));
+  const hits = (yy: number) => placed.some(b => left < b.x + b.w && left + w > b.x && yy - h < b.y && yy > b.y - b.h);
+  let best = y;
+  for (let i = 0; i < 12; i++) {
+    const yy = y + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * h;
+    if (!hits(yy)) { best = yy; break; }
+  }
+  placed.push({ x: left, y: best, w, h });
+  return { x: left, y: best };
+}
+
+function label(ctx: CanvasRenderingContext2D, placed: LabelBox[], vpW: number, text: string, x: number, y: number, color: string, font: string) {
   ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'alphabetic';
-  ctx.fillText(text, x, y);
+  const at = placeLabel(placed, x, y, ctx.measureText?.(text)?.width ?? text.length * 6.5, vpW);
+  ctx.fillText(text, at.x, at.y);
 }
 
 function drawTarget(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, f: Frame, to: NonNullable<OverlayScene['to']>, st: OverlayStyle) {

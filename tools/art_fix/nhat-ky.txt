@@ -1,0 +1,2 @@
+[2026-12-09] INFO art_fix v1: 182 hinh trang thai + 1202 hinh node da sinh; gate tuong dong 0/3180 cap >=0.90; jest 31 pass; 3D headless 1202/1202 ok.
+[2026-12-09] INFO Chua chay tren giao dien that (Chrome) - dev server nam tren may cloud.

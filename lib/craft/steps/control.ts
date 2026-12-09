@@ -231,8 +231,12 @@ class Keep extends Step {
       const kb = c.keys.has(' ') && !c.ptr.down;
       const tx = c.ptr.down ? c.ptr.x : kb ? this.zx : this.px, ty = c.ptr.down ? c.ptr.y : kb ? this.zy : this.py;
       const w0 = 20 / (0.7 + 0.32 * a.mass);
-      this.vx += (w0 * w0 * (tx - this.px) - 2 * w0 * this.vx) * dt; this.vy += (w0 * w0 * (ty - this.py) - 2 * w0 * this.vy) * dt;
-      this.px += this.vx * dt; this.py += this.vy * dt;
+      // small fixed steps, so a light piece stays put on a slow screen (see World.step)
+      const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+      for (let i = 0; i < n; i++) {
+        this.vx += (w0 * w0 * (tx - this.px) - 2 * w0 * this.vx) * h; this.vy += (w0 * w0 * (ty - this.py) - 2 * w0 * this.vy) * h;
+        this.px += this.vx * h; this.py += this.vy * h;
+      }
       this.px = clamp(this.px, c.x0 + a.r, c.x0 + c.w - a.r); this.py = clamp(this.py, c.y0 + a.r, c.y0 + c.h - a.r);
       a.x = this.px; a.y = this.py; a.z = lerp(a.z, on ? 8 : 0, Math.min(1, dt * 10));
       this.inside = dist(this.px, this.py, this.zx, this.zy) < this.zr;

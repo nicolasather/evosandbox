@@ -21,6 +21,7 @@
   padding:18px 22px 14px;text-align:left;pointer-events:none;will-change:transform,opacity;
   background:linear-gradient(180deg,rgba(15,17,23,.66),rgba(7,8,12,.86));
   border:1px solid rgba(233,229,221,.13);border-top:1px solid rgba(226,163,94,.7);
+  max-height:calc(100% - 104px);overflow:hidden;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:none}
 .wg-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:rgb(226,163,94);letter-spacing:.2em}

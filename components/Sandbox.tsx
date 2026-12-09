@@ -32,6 +32,7 @@ import { UnlockNotice } from './UnlockNotice';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
 import { useDevOverrides } from '@/lib/dev/overrides';
 import { unlockMemory } from '@/lib/unlocks/store';
+import { diveStore } from '@/lib/characters/dive';
 import type { FeatureId } from '@/lib/unlocks/registry';
 import { CinematicGate } from './cinematic/CinematicGate';
 import { useIntroVisit } from './cinematic/IntroVisit';
@@ -243,6 +244,7 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
     setConfirmOpen(false);
     narrator.reset(Date.now());
     unlockMemory.reset(); // everything is locked again, so everything is new again
+    diveStore.free(); // the item it was stuck in is locked again, so let it out
     reset();
     tutor.reset(Date.now());
     setPanelOpen(false);
