@@ -7,6 +7,7 @@ import type { ClipDef } from './types';
 import './clips2';
 import './clips3';
 import './clips4';
+import './clips5';
 
 const wave = (n: number, base: string) => rep(n * 2, 0.25, 0.8, i => `${base} armR.r${i % 2 ? -150 : -118}`);
 

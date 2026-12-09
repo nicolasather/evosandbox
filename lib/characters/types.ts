@@ -120,6 +120,8 @@ export interface CrewSettings {
   /** They may press the marked, harmless buttons (answers and panel toggles; never reset/delete). */
   pressButtons: boolean;
   ambientSkits: boolean;
+  /** now and then one flies into the 3D space of the item being inspected */
+  dives: boolean;
   dialogue: boolean;
   /** Never forces motion on: only ever *reduces* it further than the OS preference. */
   reducedMotion: boolean;

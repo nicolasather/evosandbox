@@ -387,10 +387,13 @@ export class World {
       if (b.held) {
         // spring toward the pointer; heavier bodies are softer, so they lag
         const w0 = 24 / (0.7 + 0.32 * b.mass);
-        const ax = w0 * w0 * (b.tx - b.x) - 2 * w0 * b.vx;
-        const ay = w0 * w0 * (b.ty - b.y) - 2 * w0 * b.vy;
-        b.vx += ax * dt; b.vy += ay * dt;
-        b.x += b.vx * dt; b.y += b.vy * dt;
+        // in small fixed steps: a light piece has a stiff spring, which blows up if a slow frame is taken in one go
+        const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+        for (let i = 0; i < n; i++) {
+          b.vx += (w0 * w0 * (b.tx - b.x) - 2 * w0 * b.vx) * h;
+          b.vy += (w0 * w0 * (b.ty - b.y) - 2 * w0 * b.vy) * h;
+          b.x += b.vx * h; b.y += b.vy * h;
+        }
         b.z += (LIFT - b.z) * Math.min(1, dt * 16);
         b.vz = 0;
         // lean into the motion, then settle to the angle the player chose

@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { useHasMounted } from '@/lib/useHasMounted';
 import type { WorldDirector, Sample } from '@/lib/world/director';
 import type { WorldPayload, MajorPayload, EraPayload } from '@/lib/world/moments';
 import { GlobeGL } from '@/lib/world/gl';
@@ -62,6 +64,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
   useSyncExternalStore(director.subscribe, director.getVersion, () => 0);
   const current = director.current;
   const payload = current?.payload ?? null;
+  const mounted = useHasMounted();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const glCanvas = useRef<HTMLCanvasElement>(null);
@@ -243,7 +246,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
     const un = director.subscribe(kick);
     kick();
     return () => { un(); if (raf) cancelAnimationFrame(raf); };
-  }, [director, draw, ensureGlobe]);
+  }, [director, draw, ensureGlobe, mounted]);
 
   // keep the canvases the size of the screen
   useEffect(() => {
@@ -254,7 +257,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
     ro.observe(root);
     fit();
     return () => ro.disconnect();
-  }, [fit]);
+  }, [fit, mounted]);
 
   // free the GPU when the page goes
   useEffect(() => () => { gl.current?.dispose(); gl.current = null; }, []);
@@ -294,6 +297,8 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
   return (
     <>
       <div className="sr" role="status" aria-live="polite">{announcement(payload)}</div>
+      {/* on <body>: the merge pane is transformed, which would trap this "fixed" layer under the title bar */}
+      {mounted && createPortal(
       <div ref={rootRef} className="wg" data-on="false" data-kind={payload?.kind ?? 'none'} onClick={onClick} aria-hidden={payload ? undefined : true}>
         <div ref={scrimRef} className="wg-scrim" style={{ opacity: 0 }} />
         <canvas ref={glCanvas} className="wg-canvas" aria-hidden="true" />
@@ -308,7 +313,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
         <div ref={hintRef} className="wg-hint mono" style={{ opacity: 0 }} aria-hidden="true">
           Click or press Space to skip · Esc skips all
         </div>
-      </div>
+      </div>, document.body)}
     </>
   );
 }

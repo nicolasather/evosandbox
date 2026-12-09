@@ -248,8 +248,8 @@ describe('GlobeSequence', () => {
   const run = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
 
   it('is silent and hidden until a moment plays', () => {
-    const { container } = setup();
-    expect(container.querySelector('.wg')).toHaveAttribute('aria-hidden', 'true');
+    setup();
+    expect(document.querySelector('.wg')).toHaveAttribute('aria-hidden', 'true');
     expect(screen.queryByRole('heading')).toBeNull();
   });
 
@@ -271,11 +271,11 @@ describe('GlobeSequence', () => {
   });
 
   it('cannot be skipped in the first moments, then can: click, Space, Enter', () => {
-    const { d, m, onSkip, container } = setup();
+    const { d, m, onSkip } = setup();
     act(() => { d.enqueue(m, performance.now()); });
     run(600);
     expect(d.playing).toBe(true);
-    fireEvent.click(container.querySelector('.wg')!);
+    fireEvent.click(document.querySelector('.wg')!);
     fireEvent.keyDown(window, { key: ' ' });
     expect(d.sample(performance.now())!.skipping).toBe(false);
     expect(onSkip).not.toHaveBeenCalled();
@@ -289,10 +289,10 @@ describe('GlobeSequence', () => {
   });
 
   it('skips with a click on the layer, and with its Skip button', () => {
-    const { d, m, onSkip, container } = setup();
+    const { d, m, onSkip } = setup();
     act(() => { d.enqueue(m, performance.now()); });
     run(3800);
-    fireEvent.click(container.querySelector('.wg')!);
+    fireEvent.click(document.querySelector('.wg')!);
     expect(onSkip).toHaveBeenCalledTimes(1);
     run(900);
     act(() => { d.enqueue(m, performance.now()); });

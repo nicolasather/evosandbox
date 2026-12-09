@@ -2,6 +2,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useHasMounted } from '@/lib/useHasMounted';
 import { CharacterRig } from './CharacterRig';
+import { DiveLayer } from './DiveLayer';
+import { chooseAct, runAct, curve, type ActId, type ActPort, type Material, type Thing, type Pt } from '@/lib/characters/acts';
+import { snapshotPose } from '@/lib/characters/animator';
+import { startSprings } from '@/lib/characters/physics';
+import { TRAITS_OF } from '@/lib/characters/world/catalogue';
+import type { RClass } from '@/lib/processing/reactions';
 import { CharacterDisclosure, CharacterSettings } from './CharacterSettings';
 import { CharacterPrankTag, CharacterSpeechBubble } from './CharacterSpeechBubble';
 import { CharacterUnlockCeremony } from './CharacterUnlockCeremony';
@@ -153,6 +159,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const restAt = useRef<Partial<Record<CharacterId, { s: number; t: number }>>>({});
   const recentWorld = useRef(new Set<string>());
   const laneRef = useRef<HTMLDivElement>(null);
+  const awayRef = useRef<CharacterId | null>(null);
+  const [away, setAway] = useState<CharacterId | null>(null);
+  const actLast = useRef(new Map<ActId, number>());
 
   const reduced = osReduced || save.settings.reducedMotion;
   const size = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 64 : 84);
@@ -319,18 +328,21 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (clip && (clip.holdEnd || POP.test(clip.id))) clip = getClip('emotion-curious'); // nobody pops out and back in; they walk
     // on the border a flip, spin or fall would swing the body off the screen (under the floor, off a wall): they do a calm pose there
     if (clip && WALL_UNSAFE.test(clip.id) && cast.some(c => !place.current[c].free)) clip = getClip('emotion-delighted') ?? clip;
-    if (!clip || !readyRef.current) return Promise.resolve('skipped');
+    if (!clip || !readyRef.current || cast.includes(awayRef.current as CharacterId)) return Promise.resolve('skipped');
     const cl = clip;
+    // someone in the middle of one of the new actions is only interrupted by something important
+    if (!keepGlide && PRIORITY_RANK[prio] <= PRIORITY_RANK.normal && cast.some(c => actors.current[c]?.dataset.act)) return Promise.resolve('skipped');
     for (const c of cast) {
       const cur = slots.current[c];
       if (cur && (PRIORITY_RANK[cur.prio] > PRIORITY_RANK[prio] || (cur.solid && PRIORITY_RANK[cur.prio] === PRIORITY_RANK[prio]))) return Promise.resolve('skipped');
     }
     let lead: Promise<'done' | 'cancelled'> = Promise.resolve('done');
     cast.forEach((c, role) => {
+      const el = rootOf(c);
+      const from = reducedRef.current ? undefined : snapshotPose(el); // read before cancelling, so the new pose melts out of it
       slots.current[c]?.play.cancel(); stopIdle(c);
       held.current[c]?.release(); delete held.current[c];
       if (!keepGlide) stopGlide(c); // whatever it was doing, it stops where it stands
-      const el = rootOf(c);
       const toCursor: 1 | -1 = dirToward(c, ptr.current);
       const d: 1 | -1 = travelDir ?? (hint === 'toward-cursor' ? toCursor : hint === 'away-cursor' ? (toCursor === 1 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1));
       // a travelling clip never moves faster than a run (about 420 px a second), however short the clip is
@@ -339,7 +351,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         face(c, cl.travel * d >= 0 ? 1 : -1);
         glide(c, place.current[c].s + cl.travel * size() * amp() * d, total);
       }
-      const p = playClip(el, cl, { char: c, unit: size(), amp: amp(), role, dir: d, reduced: reducedRef.current, noTravel: true });
+      const p = playClip(el, cl, { char: c, unit: size(), amp: amp(), role, dir: d, reduced: reducedRef.current, noTravel: true, from });
       const slot: Slot = { play: p, prio, solid: !cl.interruptible };
       slots.current[c] = slot;
       if (!quiet) dir().markPlaying(c, total);
@@ -486,6 +498,87 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return place.current[c].free ? returnToLoop(c) : 'done';
   }, [dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
 
+  /** One of the new actions (lib/characters/acts): the stage gives it a small port onto the screen. */
+  const performAct = useCallback(async (c: CharacterId, forced?: ActId): Promise<'done' | 'cancelled' | 'skipped'> => {
+    const lane = laneRef.current, actor = actors.current[c];
+    if (!lane || !actor || actor.dataset.act || reducedRef.current || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
+    const st = crewStore.get().settings;
+    const g = getGeo();
+    const material = (kind: string): Material => {
+      const t = TRAITS_OF[kind.slice(5) as RClass] ?? [];
+      return t.includes('wet') ? 'wet' : t.includes('hot') ? 'hot' : t.includes('fragile') ? 'fragile' : t.includes('soft') ? 'soft' : t.includes('hard') ? 'hard' : 'other';
+    };
+    const targets = st.worldPlay ? scanTargets().filter(t => t.kind.startsWith('item:')) : [];
+    const things: Thing[] = targets.map(t => ({ x: t.x, y: t.rect.top + t.rect.height / 2, w: t.rect.width, h: t.rect.height, material: material(t.kind), id: t.itemId }));
+    const others = dir().active().filter(o => actors.current[o] && o !== awayRef.current);
+    const id = forced ?? chooseAct(c, things, others.length, actLast.current, Date.now())?.id;
+    if (!id) return 'skipped';
+    actLast.current.set(id, Date.now());
+    actor.dataset.act = id;
+    stopGlide(c);
+    const my = epoch.current;
+    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c;
+    const shade: { el: HTMLElement | null } = { el: null };
+    const here = (): Pt => { const s = place.current[c]; const p = s.free ?? pointAt(g, s.s); return { x: p.x, y: p.y, rot: 0 }; };
+    const sNear = place.current[c].s;
+    const wait = (ms: number) => new Promise<boolean>(res => { later(() => res(alive()), ms); });
+    const port: ActPort = {
+      c, W: g.W, H: g.H, S: g.S, things, rnd: Math.random, here, wait,
+      move: async (points, ms, ease) => {
+        if (!alive()) return false;
+        const m = runKeys(c, curve(points, ease), ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
+        return !!m && await m.done === 'done' && alive();
+      },
+      play: async clip => alive() && await play([c], clip, 'ambient', undefined, undefined, true, true) === 'done',
+      face: d => face(c, d),
+      say: text => { if (st.dialogue && alive()) dir().speech.offer({ speakerId: c, lineId: `act.${id}`, text, priority: 'normal', expiresAt: Date.now() + 2500, voiceCueId: `vc.${c}.act.${id}` }); },
+      status: (status, ms = 3000) => {
+        if (!status) { delete actor.dataset.status; return; }
+        actor.dataset.status = status;
+        later(() => { if (actor.dataset.status === status) delete actor.dataset.status; }, ms);
+      },
+      shove: (t, d, effect) => { const hit = targets.find(x => x.itemId === t.id); if (hit) applyEffect(hit, effect, d); },
+      shadow: (p, ms = 700) => {
+        if (!p) { shade.el?.remove(); shade.el = null; return; }
+        const at = (q: Pt) => `translate3d(${(q.x - 31).toFixed(0)}px, ${(q.y - 9).toFixed(0)}px, 0)`;
+        let el = shade.el;
+        if (!el) { el = shade.el = document.createElement('div'); el.className = 'crew-shadow'; el.style.transform = at(here()); lane.appendChild(el); void el.offsetWidth; }
+        el.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.2,1)`;
+        el.style.transform = at(p);
+      },
+      zoom: async (scale, ms) => {
+        // on an inner box: scaling the actor itself would also multiply its position on screen
+        const box = actor.querySelector<HTMLElement>('.crew-flip'); if (!box) return;
+        const from = box.style.scale || '1';
+        box.style.scale = String(scale);
+        await box.animate?.([{ scale: from }, { scale: String(scale) }], { duration: ms, easing: 'cubic-bezier(.34,1.3,.64,1)' }).finished.catch(() => {});
+      },
+      lookAt: kind => {
+        if (kind === 'scenery') return { x: g.W * (0.3 + Math.random() * 0.4), y: g.H * (0.35 + Math.random() * 0.2) };
+        const boxes = contentBoxes().filter(r => r.width > 40 && r.top > g.S && r.bottom < g.H - 20);
+        const r = boxes[Math.floor(Math.random() * boxes.length)];
+        return r ? { x: r.left - g.S * 0.4, y: r.bottom + 6 } : null;
+      },
+      everyone: async clip => { await Promise.all(others.map(o => play([o], clip, 'normal', undefined, undefined, true, true))); },
+    };
+    try { await runAct(id, port); }
+    finally { shade.el?.remove(); actor.querySelector<HTMLElement>('.crew-flip')?.style.removeProperty('scale'); delete actor.dataset.act; }
+    if (!alive()) return 'cancelled';
+    return place.current[c].free ? returnToLoop(c) : 'done';
+  }, [dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
+
+  // for testing by hand and by script, never in a production build
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    (window as unknown as { __crewAct?: unknown }).__crewAct = (c: CharacterId, id: ActId) => performAct(c, id);
+  }, [performAct]);
+
+  // antennae, tails, tentacles and squash: one frame loop for every creature in the lane
+  useEffect(() => {
+    if (reduced) return;
+    return startSprings(() => (document.hidden ? [] : Array.from(laneRef.current?.querySelectorAll('.crew-actor:not([data-away]) .crew-rig') ?? [])));
+  }, [reduced, mounted]);
+
   /** Go to s1 along the border in one continuous glide, running the given walk poses in place on top. */
   const travelTo = useCallback(async (c: CharacterId, s1: number, clips: string[], prio: Priority, quiet: boolean, speed: number): Promise<'done' | 'cancelled' | 'skipped'> => {
     const my = epoch.current;
@@ -526,7 +619,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       for (let trip = 0; trip < 60 && free(); trip++) {
         // out in the room (an interrupted visit) they come back first; now and then a visit starts
         if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return; }
-        else if (Math.random() < 0.45) {
+        else if (Math.random() < 0.22) {
+          const a = await performAct(c);
+          if (a === 'cancelled') return;
+          if (a === 'done') continue;
+        } else if (Math.random() < 0.55) {
           // with something on screen to play with, most visits go to it; otherwise the old visit to the quiet middle
           const w = await worldVisit(c);
           if (w === 'cancelled') return;
@@ -556,7 +653,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         } else await new Promise<void>(res2 => window.setTimeout(res2, 250 + Math.random() * 700));
       }
     } finally { if (my === epoch.current) roaming.current[c] = false; }
-  }, [dir, excursion, getGeo, play, restSpot, returnToLoop, travelTo, worldVisit]);
+  }, [dir, excursion, getGeo, performAct, play, restSpot, returnToLoop, travelTo, worldVisit]);
 
   /** Someone gave one of them something (an inventory item or a bench piece dropped on them): they catch it, react, and the others come over. */
   const receive = useCallback((c: CharacterId) => {
@@ -635,9 +732,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   useEffect(() => {
     const d = dir();
     d.setSettings(save.settings); d.disclosureSeen = save.disclosureSeen;
-    d.setRoster(CHARACTER_IDS.filter(c => save.unlocked[c] !== undefined && (appeared[c] || c === 'kip')));
+    d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && (appeared[c] || c === 'kip')));
     if (!save.settings.enabled) cancelAll();
-  }, [save, appeared, dir, cancelAll]);
+  }, [save, appeared, away, dir, cancelAll]);
 
   // the one button action: press a marked, harmless control. Re-scans and re-validates at press time; never in Civilization.
   useEffect(() => {
@@ -769,10 +866,10 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       if (!readyRef.current) return;
       for (const p of d.tick()) perform(p);
       // between performances they are never standing about: off patrolling the border
-      for (const c of d.active()) if (!roaming.current[c] && !slots.current[c] && !held.current[c]) void wander(c);
+      for (const c of d.active()) if (!roaming.current[c] && !slots.current[c] && !held.current[c] && !actors.current[c]?.dataset.act) void wander(c);
       // while the bench is busy, a creature now and then hops or floats where it stands
       if (modeRef.current === 'main-evolution' && Date.now() - lastCraft.current < 30_000 && !merging.current && Math.random() < 0.2) {
-        const free = d.active().filter(c => actors.current[c] && !slots.current[c] && !held.current[c]);
+        const free = d.active().filter(c => actors.current[c] && !actors.current[c]!.dataset.act && !slots.current[c] && !held.current[c]);
         if (free.length) void play([free[Math.floor(Math.random() * free.length)]], CRAFT_HOPS[Math.floor(Math.random() * CRAFT_HOPS.length)], 'ambient', undefined, undefined, true, true);
       }
       // now and then something hazardous is left lying about for them to find (never in Civilization, never with reduced motion)
@@ -828,6 +925,15 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   // unmount: kill every timeline, timer and subscription
   useEffect(() => () => { cancelAll(); }, [cancelAll]);
 
+  /** a creature has left the lane (diving) or is back */
+  const onAway = useCallback((c: CharacterId | null) => {
+    const prev = awayRef.current;
+    if (prev === c) return;
+    awayRef.current = c; setAway(c);
+    if (c) { stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
+    if (prev) { roaming.current[prev] = false; later(() => { setS(prev, homeS(prev)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
+  }, [dir, homeS, later, play, setS, startIdle, stopGlide, stopIdle]);
+
   /* ── the creature's own controls ──────────────────────────────── */
 
   const poke = (c: CharacterId, id: string) => emitCrew(modeRef.current, id, { characterId: c }, 'ui');
@@ -856,7 +962,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     <>
       <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
         {visible.map(c => (
-          <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" ref={el => { actors.current[c.id] = el; }}>
+          <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
             <div className="crew-rot">
               <div className="crew-flip" data-facing="right"><CharacterRig id={c.id} size={size()} /></div>
               <button type="button" className="crew-hit" aria-label={`${c.name}, ${c.role}. Activate for a reaction.`}
@@ -875,6 +981,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
           </div>
         ))}
       </div>
+      <DiveLayer roster={visible.map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
       <div className="crew-sr" aria-live="polite" role="status">{line && save.settings.dialogue ? `${CHARACTERS[line.speakerId].name}: ${line.text}` : ''}</div>
       <button ref={settingsBtn} type="button" className="crew-chip" aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>

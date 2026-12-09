@@ -25,6 +25,7 @@
 .crew-rig [data-joint="armR"]{transform-origin:0% 0%}
 .crew-rig [data-joint="tail"]{transform-origin:50% 100%}
 .crew-rig[data-char="orra"] [data-joint="tail"]{transform-origin:50% 50%}
+.crew-rig[data-char="kip"] [data-joint="tail"]{transform-origin:0% 100%}
 .crew-rig [data-joint="prop"]{opacity:0}
 .crew-rig [data-joint="fx"]{transform-origin:50% 50%}
 .crew-rig .fx{opacity:0;transition:opacity .12s}
@@ -104,17 +105,19 @@
 @media print{.crew-lane,.crew-chip,.crew-panel,.crew-ask{display:none}}
 
 /* ── status from the world: a creature that touched something hot, wet, cold, shocking… (opacity only) ── */
-.crew-actor[data-status]::after{content:"";position:absolute;inset:6% 12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--st,#ff8a3d) 0%,transparent 70%);opacity:.35;animation:crew-status .5s ease-in-out infinite alternate}
-.crew-actor[data-status="burning"]{--st:#ff7a1a}
-.crew-actor[data-status="wet"]{--st:#4ab4ff}
-.crew-actor[data-status="cold"]{--st:#9fe3ff}
-.crew-actor[data-status="shocked"]{--st:#ffe94a}
-.crew-actor[data-status="stuck"]{--st:#8a6a3d}
-.crew-actor[data-status="dizzy"]{--st:#c79bff}
-.crew-actor[data-status="dusty"]{--st:#b9a889}
-.crew-actor[data-status="sooty"]{--st:#3a3a3a}
-@keyframes crew-status{from{opacity:.18}to{opacity:.55}}
-@media (prefers-reduced-motion:reduce){.crew-actor[data-status]::after{animation:none}}
+/* hazard states: the painted overlay for the state the creature is in */
+.crew-rig .sx,.crew-rig .gx,.crew-rig .xp{opacity:0;transition:opacity .14s ease-out}
+.crew-actor[data-status="burning"] .sx-burning,.crew-actor[data-status="wet"] .sx-wet,.crew-actor[data-status="cold"] .sx-cold,.crew-actor[data-status="shocked"] .sx-shocked,
+.crew-actor[data-status="stuck"] .sx-stuck,.crew-actor[data-status="dizzy"] .sx-dizzy,.crew-actor[data-status="dusty"] .sx-dusty,.crew-actor[data-status="sooty"] .sx-sooty{opacity:.92;animation:crew-status .5s ease-in-out infinite alternate}
+@keyframes crew-status{from{opacity:.6}to{opacity:.95}}
+.crew-rig .optic{transition:opacity .12s}
+.crew-rig[data-face="happy"] .xp-happy,.crew-rig[data-face="angry"] .xp-angry,.crew-rig[data-face="shocked"] .xp-shocked,.crew-rig[data-face="dizzy"] .xp-dizzy,
+.crew-rig[data-face="sleepy"] .xp-sleepy,.crew-rig[data-face="blush"] .xp-blush,.crew-rig[data-face="hearts"] .xp-hearts,.crew-rig[data-face="cry"] .xp-cry{opacity:1}
+.crew-rig[data-face] .optic{opacity:0}
+.crew-rig[data-gesture="point"] .gx-point,.crew-rig[data-gesture="thumbs"] .gx-thumbs,.crew-rig[data-gesture="magnify"] .gx-magnify,.crew-rig[data-gesture="clipboard"] .gx-clipboard,
+.crew-rig[data-gesture="tools"] .gx-tools,.crew-rig[data-gesture="scan"] .gx-scan,.crew-rig[data-gesture="grab"] .gx-grab,.crew-rig[data-gesture="highfive"] .gx-highfive{opacity:1}
+.crew-rig [data-spring]{will-change:transform}
+@media (prefers-reduced-motion:reduce){.crew-actor[data-status] .sx{animation:none !important}}
 
 /* ── hazards the crew leaves about (decor only; never takes the pointer) ── */
 .crew-prop{position:absolute;left:0;top:0;width:48px;height:40px;pointer-events:none;transition:opacity .5s;animation:crew-prop-in .35s ease-out}
@@ -132,3 +135,24 @@
 @keyframes crew-flame{from{transform:scale(.9)}to{transform:scale(1.1)}}
 @keyframes crew-prop-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){.crew-prop,.crew-prop::before{animation:none}}
+
+/* ── the dimension dive ─────────────────────────────────────────── */
+.exh-art{position:relative;isolation:isolate;overflow:hidden}
+.exh-art>:not(.dive-space,.dive-flyer,.dive-line){position:relative;z-index:1}
+.dive-space{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(77,227,208,.16),rgba(10,12,20,.55) 70%);animation:dive-fade .5s ease-out}
+.dive-space i{position:absolute;left:50%;top:50%;width:34px;height:1px;background:linear-gradient(90deg,transparent,#bff7ee);transform-origin:0 0;opacity:0;animation:dive-warp 2.3s linear infinite}
+@keyframes dive-warp{0%{transform:rotate(var(--a)) translateX(8px) scaleX(.2);opacity:0}30%{opacity:.8}100%{transform:rotate(var(--a)) translateX(210px) scaleX(1.5);opacity:0}}
+@keyframes dive-fade{from{opacity:0}}
+.dive-flyer{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;will-change:transform}
+.dive-line{position:absolute;left:8px;bottom:6px;right:8px;z-index:4;margin:0;font:11px/1.3 var(--font-mono,monospace);color:#e8fffb;text-align:center;text-shadow:0 1px 3px #000}
+.dive-travel{position:fixed;left:0;top:0;width:84px;height:84px;z-index:60;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 10px rgba(77,227,208,.7))}
+.dive-sos{position:fixed;right:-26px;top:46%;z-index:60;display:flex;align-items:center;gap:6px;border:0;padding:0;background:none;cursor:pointer;animation:dive-peek .45s cubic-bezier(.34,1.56,.64,1)}
+.dive-sos-peek{display:block;transform:rotate(-24deg);animation:dive-shake .16s linear infinite alternate}
+.dive-sos-bubble{display:block;max-width:210px;padding:9px 11px;background:#fff6e8;color:#7d1020;border:2px solid #d9333f;font:700 13px/1.35 var(--font-mono,monospace);text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:dive-yell 1.1s ease-in-out infinite}
+@keyframes dive-peek{from{transform:translateX(130%)}}
+@keyframes dive-shake{from{translate:-2px 1px}to{translate:2px -1px}}
+@keyframes dive-yell{0%,100%{scale:1}12%{scale:1.1}24%{scale:.98}36%{scale:1.06}}
+.crew-actor[data-away]{visibility:hidden;pointer-events:none}
+.crew-actor[data-away] .crew-hit{pointer-events:none}
+.crew-shadow{position:absolute;left:0;top:0;width:62px;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.55),transparent 70%);pointer-events:none;will-change:transform}
+@media (prefers-reduced-motion:reduce){.dive-sos,.dive-sos-peek,.dive-sos-bubble{animation:none}}

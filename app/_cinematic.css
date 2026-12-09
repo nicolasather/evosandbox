@@ -765,7 +765,10 @@ html.mode-enter body>:not(script):not(.cg):not(#toasts){animation:modeIn 1.1s cu
    ========================================================================== */
 .sv-body,.cv-body,.ar-body,.dph-body,.er-body,.xa-body,.rev-body{position:relative;border:1px solid var(--line-2);border-radius:0;background:transparent;box-shadow:none}
 .sv-ending-box,.cv-ending-box,.ar-ending-box,.dph-ending-box,.er-ending-box,.xa-ending-box,.rev-ending-box{position:relative;border:1px solid var(--line-3);border-radius:0;box-shadow:none;animation:none}
-.wb-rail,.wg-card,.strip-art,.tech-reveal{position:relative;box-shadow:none;border-radius:0}
+.strip-art{position:relative;box-shadow:none;border-radius:0}
+/* no position here: these three are placed absolutely by their own sheets (_rail.css, _world.css) and
+   this later file would win, dropping them into the page flow */
+.wb-rail,.tech-reveal,.wg-card{box-shadow:none;border-radius:0}
 .tech-reveal{animation:none}
 .intro-stone{filter:none;animation:none}
 
