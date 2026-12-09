@@ -6,7 +6,7 @@ import {
 import { nearestOf, pathTo, reachFrom, ringAround, type Grid, type Reach } from './path';
 import {
   JOB_CATEGORIES, RESOURCES, type BuildingState, type CivEvent, type CivState, type Citizen, type EventKind, type JobCategory,
-  type ManualOrder, type NodeState, type OrderPing, type ResourceId, type Stock, type Task,
+  type ManualOrder, type NodeState, type OrderPing, type ResourceId, type Stock, type Task, type TaskKind,
 } from './types';
 import { fireLit, coldFactor, irrigated, isYieldBuilding, isRestDay, lawBuildMult, lawCostMult, lawGatherMult, moduleOn, thirsty } from './modules';
 import { childPressure, floodActive, focusBonus, reachFor, stockLimit } from './extras';
@@ -383,7 +383,7 @@ function nearestDropGoal(sim: CivSim, g: Grid, reach: Reach, specificId?: string
   return best;
 }
 
-function manualOption(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>, workers: Map<string, number>): Option | null {
+function manualOption(sim: CivSim, g: Grid, c: Citizen): Option | null {
   const s = sim.s;
   const o = c.manualOrder;
   if (!o) return null;
@@ -401,7 +401,7 @@ function manualOption(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, n
     if (typeof o.tx !== 'number' || typeof o.ty !== 'number') { c.manualOrder = null; return null; }
     const near = nearestOf(g, reach, [[o.tx, o.ty]]);
     if (!near) { c.manualOrder = null; return null; }
-    return { score: 200, goal: near, purpose: 'move' as TaskKind, targetId: o.targetId, left: 0, reason: o.label };
+    return { score: 200, goal: near, purpose: 'walk' as TaskKind, targetId: o.targetId, left: 0, reason: o.label };
   }
 
   if (o.kind === 'deposit') {
@@ -546,10 +546,10 @@ function decide(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>
   // critical hunger (runTask interrupts for that first). Gather orders fall
   // through to autonomous work only when the remembered source is gone.
   if (c.manualOrder && c.hunger < CITIZEN.urgentHunger) {
-    const mo = manualOption(sim, g, c, occupancy, workers);
+    const mo = manualOption(sim, g, c);
     if (mo) {
       c.idleReason = '';
-      const urgentMo = mo.purpose === 'move' && c.hunger >= CITIZEN.urgentHunger;
+      const urgentMo = mo.purpose === 'walk' && c.hunger >= CITIZEN.urgentHunger;
       c.commitUntil = s.tick + (urgentMo ? 0 : CITIZEN.commitTicks);
       if (mo.targetId && mo.purpose !== 'deposit') workers.set(mo.targetId, (workers.get(mo.targetId) ?? 0) + 1);
       setWalk(c, reach, g, mo.goal, mo.purpose as Task['kind'], mo.targetId, mo.reason, mo.left);
@@ -646,7 +646,7 @@ function startWork(c: Citizen) {
   // Keep the order recorded (so the HUD can show "waiting here") but park the
   // citizen idle with a long commit so autonomous jobs do not instantly steal
   // them; a new right-click, hunger or the player clearing selection resumes.
-  if (purpose === ('move' as TaskKind)) {
+  if (purpose === ('walk' as TaskKind)) {
     c.task = { kind: 'idle', reason: t.reason || 'Waiting here' };
     c.path = [];
     c.commitUntil = Math.max(c.commitUntil, 0);

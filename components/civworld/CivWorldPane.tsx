@@ -272,6 +272,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     if (orderMsgTimer.current) clearTimeout(orderMsgTimer.current);
     orderMsgTimer.current = setTimeout(() => setOrderMsg(''), 2600);
   }, []);
+  // Clear the pending order-message timer on unmount so it never sets state on a dead component.
+  useEffect(
+    () => () => {
+      if (orderMsgTimer.current) clearTimeout(orderMsgTimer.current);
+    },
+    [],
+  );
   const rotated = useRef(false);
   const kbCursor = useRef<{ x: number; y: number } | null>(null); // the keyboard placement outline, in tiles
   const [zoomLabel, setZoomLabel] = useState(ISO_START_ZOOM);
@@ -1125,6 +1132,11 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
           </button>
         </div>
       )}
+      {orderMsg && !buildKind && (
+        <div className="cw-buildbar" role="status" aria-live="polite">
+          {orderMsg}
+        </div>
+      )}
       {selectedHits.length === 1 && !buildKind && (
         <Inspector
           rt={rt}
@@ -1141,7 +1153,19 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
           <span>Villagers: {selectedHits.filter((h) => h.type === 'citizen').length}</span>
           <span>Buildings: {selectedHits.filter((h) => h.type === 'building').length}</span>
           <span>Resources: {selectedHits.filter((h) => h.type === 'node').length}</span>
+          <span className="cw-note">Right-click the map to order this group.</span>
           <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
+            <button
+              type="button"
+              onClick={() => {
+                selectedHits.filter((h) => h.type === 'citizen').forEach((h) => {
+                  if (h.type === 'citizen') rt.clearOrder(h.id);
+                });
+                flashOrder('Back to automatic work');
+              }}
+            >
+              Resume work
+            </button>
             <button type="button" onClick={() => setSelectedHits([])}>
               Clear
             </button>

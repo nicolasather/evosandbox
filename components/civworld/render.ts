@@ -1131,6 +1131,36 @@ export function drawFrame(
   for (const selItem of f.selectedHits ?? (f.selected ? [f.selected] : [])) {
     outline(ctx, selItem, s, '#ffd166', 2, f.alpha);
   }
+  // Right-click order pings + rally points (visual only; never drives the sim).
+  for (const ping of s.orderPings ?? []) {
+    const age = s.tick - ping.startedTick;
+    const k = Math.max(0, 1 - age / 90);
+    if (k <= 0) continue;
+    const cx = ping.x * TILE + TILE / 2;
+    const cy = ping.y * TILE + TILE / 2;
+    const r = 8 + (1 - k) * 16;
+    ctx.strokeStyle = ping.kind === 'rally' ? `rgba(102,187,106,${(0.85 * k).toFixed(3)})` : `rgba(255,209,102,${(0.9 * k).toFixed(3)})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 5, cy);
+    ctx.lineTo(cx + 5, cy);
+    ctx.moveTo(cx, cy - 5);
+    ctx.lineTo(cx, cy + 5);
+    ctx.stroke();
+  }
+  for (const b of s.buildings) {
+    if (!b.rallyPoint) continue;
+    const cx = b.rallyPoint.x * TILE + TILE / 2;
+    const cy = b.rallyPoint.y * TILE + TILE / 2;
+    ctx.strokeStyle = 'rgba(102,187,106,0.9)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx - 9, cy - 9, 18, 18);
+    ctx.fillStyle = 'rgba(102,187,106,0.9)';
+    ctx.fillRect(cx - 2, cy - 2, 4, 4);
+  }
   if (art)
     for (const p of fxFrame(map, s, f.now, f.animate, { x0, x1, y0, y1 }, f.quality))
       drawFx(ctx, p, p.x * TILE, p.y * TILE - p.z * TILE * 0.55, TILE * 0.62);
