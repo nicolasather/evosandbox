@@ -1009,13 +1009,43 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
         mapSize,
       );
     };
-    if (e.key === 'ArrowLeft') move(-step, 0);
-    else if (e.key === 'ArrowRight') move(step, 0);
-    else if (e.key === 'ArrowUp') move(0, -step);
-    else if (e.key === 'ArrowDown') move(0, step);
-    else if (e.key === '+' || e.key === '=') zoomBy(1);
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') move(-step, 0);
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') move(step, 0);
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') move(0, -step);
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+      if ((e.key === 's' || e.key === 'S') && !e.ctrlKey && !e.metaKey) {
+        selectedHits
+          .filter((h) => h.type === 'citizen')
+          .forEach((h) => {
+            if (h.type === 'citizen') rt.clearOrder(h.id);
+          });
+        flashOrder('Stopped');
+      } else {
+        move(0, step);
+      }
+    } else if (e.key === 'g' || e.key === 'G') {
+      selectedHits
+        .filter((h) => h.type === 'citizen')
+        .forEach((h) => {
+          if (h.type === 'citizen') {
+            const person = rt.state.citizens.find((c) => c.id === h.id);
+            if (person?.carrying)
+              rt.issueOrder(h.id, { kind: 'deposit', label: 'Taking goods to store' });
+          }
+        });
+      flashOrder('Heading to store');
+    } else if (e.key === '.') {
+      const idle = rt.state.citizens.find((c) => c.task.kind === 'idle');
+      if (idle) {
+        setSelectedHits([{ type: 'citizen', id: idle.id }]);
+        focusOn(idle.x * TILE, idle.y * TILE);
+        flashOrder(`Selected ${idle.name} (idle)`);
+      } else {
+        flashOrder('No idle units');
+      }
+    } else if (e.key === '+' || e.key === '=') zoomBy(1);
     else if (e.key === '-') zoomBy(-1);
-    else if (e.key === 'Home') goHome();
+    else if (e.key === 'Home' || e.key === 'h' || e.key === 'H') goHome();
     else if ((e.key === 'r' || e.key === 'R') && buildKind) {
       rotated.current = !rotated.current;
       setGhostMsg((m) => m + ' (rotated)');

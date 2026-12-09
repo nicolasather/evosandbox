@@ -745,14 +745,14 @@ function drawBuildingIso(
   }
   if (b.kind !== 'campfire' || box) {
     const cheap = b.kind === 'road' || b.kind === 'farm';
-    // Precise semi-3D hitbox matching exact sprite boundaries and corrected z-order depth
+    // Perfect pixel-to-hitbox alignment: include full sprite width (roof overhang) and vertical extent
     if (box)
       regions.push({
         hit: { type: 'building', building: b as unknown as import('@/lib/civ/world').Building },
-        x0: box.x0 + (cheap ? 0 : (box.x1 - box.x0) * 0.08),
-        x1: box.x1 - (cheap ? 0 : (box.x1 - box.x0) * 0.08),
-        y0: cheap ? cp.y - span * 8 : box.y0 + (box.y1 - box.y0) * 0.08,
-        y1: Math.max(box.y1, cp.y + span * 8),
+        x0: box.x0 - (cheap ? 0 : 4),
+        x1: box.x1 + (cheap ? 0 : 4),
+        y0: cheap ? cp.y - span * 8 : box.y0 - 6, // extend upward to cover high roofs and awnings
+        y1: Math.max(box.y1, cp.y + span * 8) + 4,
         depth: depth + 0.15,
       });
   }
