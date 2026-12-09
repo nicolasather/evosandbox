@@ -41,7 +41,9 @@ export function migrateState(raw: unknown): { ok: true; state: CivState; migrate
   }
   if (!isObj(merged.hints)) merged.hints = {};
   if (!merged.unlockedBuildings.includes('shelter')) merged.unlockedBuildings.push('shelter');
-  for (const c of merged.citizens) { if (typeof c.dist !== 'number') c.dist = 0; if (!c.facing) c.facing = 's'; if (!c.skill) c.skill = { gather: 1, build: 1, craft: 1 }; }
+  for (const c of merged.citizens) { if (typeof c.dist !== 'number') c.dist = 0; if (!c.facing) c.facing = 's'; if (!c.skill) c.skill = { gather: 1, build: 1, craft: 1 }; if (c.manualOrder === undefined) c.manualOrder = null; }
+  if (!Array.isArray(merged.orderPings)) merged.orderPings = [];
+  for (const b of merged.buildings) { if (b.rallyPoint === undefined) b.rallyPoint = null; }
   // a citizen mid-walk saved a path through tiles that may have changed: drop it and let them re-decide
   for (const c of merged.citizens) { c.path = []; if (c.task && c.task.kind === 'walk') c.task = { kind: 'idle', reason: 'Resuming' }; }
   const migrated = fileV !== SAVE_VERSION || st !== raw.state;

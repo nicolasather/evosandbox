@@ -13,7 +13,7 @@ import {
 import { BUILDINGS } from '@/lib/civ/data/buildings';
 import { TICKS_PER_SECOND } from '@/lib/civ/data/config';
 import type { CivRuntime } from '@/lib/civ/runtime';
-import { validatePlacement } from '@/lib/civ/sim';
+import { formationOffset, validatePlacement } from '@/lib/civ/sim';
 import {
   clampCamera,
   clampZoom,
@@ -265,6 +265,13 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const [drawer, setDrawer] = useState<DrawerId | null>(null);
   const [buildKind, setBuildKind] = useState<string | null>(null);
   const [ghostMsg, setGhostMsg] = useState<string>('');
+  const [orderMsg, setOrderMsg] = useState<string>('');
+  const orderMsgTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flashOrder = useCallback((msg: string) => {
+    setOrderMsg(msg);
+    if (orderMsgTimer.current) clearTimeout(orderMsgTimer.current);
+    orderMsgTimer.current = setTimeout(() => setOrderMsg(''), 2600);
+  }, []);
   const rotated = useRef(false);
   const kbCursor = useRef<{ x: number; y: number } | null>(null); // the keyboard placement outline, in tiles
   const [zoomLabel, setZoomLabel] = useState(ISO_START_ZOOM);
@@ -505,6 +512,105 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     setGhostMsg((prev) => (prev === msg ? prev : msg));
   };
 
+  /** Right-click with a selection: resolve the clicked hit into an order.
+   *  Citizens win first; a lone producer building turns empty ground into its
+   *  rally point; storage/campfire means "hand in what you carry". */
+  const issueContextOrder = (sx: number, sy: number) => {
+    const s = rt.state;
+    const citizenIds = selectedHits.filter((h) => h.type === 'citizen').map((h) => (h.type === 'citizen' ? h.id : ''));
+    const producer = selectedHits.find((h) => h.type === 'building');
+    const hit = hitAt(sx, sy);
+    const w = toWorld(cam.current, view.current, sx, sy);
+    const tx = Math.floor(w.x / TILE);
+    const ty = Math.floor(w.y / TILE);
+
+    // Rally point: a producer building is the (only) selection and the click is
+    // on open ground/nothing. Campfire is a drop point, never a producer.
+    if (!citizenIds.length && producer?.type === 'building' && (!hit || hit.type === 'tile')) {
+      const r = rt.setRally(producer.building.id, tx, ty);
+      flashOrder(r.ok ? 'Rally point set' : (r.reason ?? 'Could not set a rally point'));
+      return;
+    }
+    if (!citizenIds.length) return;
+
+    const ordered: string[] = [];
+    const clampTile = (x: number, y: number) => ({
+      x: Math.max(0, Math.min(map.w - 1, x)),
+      y: Math.max(0, Math.min(map.h - 1, y)),
+    });
+
+    citizenIds.forEach((id, i) => {
+      const person = s.citizens.find((c) => c.id === id);
+      if (!person) return;
+      let result = { ok: false, reason: 'No order' } as ReturnType<typeof rt.issueOrder>;
+      if (hit?.type === 'node') {
+        const n = s.nodes.find((q) => q.id === hit.node.id);
+        if (n && n.amount > 0) {
+          result = rt.issueOrder(id, {
+            kind: 'gather',
+            targetId: n.id,
+            nodeKind: n.kind,
+            label:
+              n.kind === 'tree'
+                ? 'Chop wood'
+                : n.kind === 'rock'
+                  ? 'Mine stone'
+                  : n.kind === 'game'
+                    ? 'Hunt game'
+                    : 'Gather food',
+          });
+        } else {
+          result = { ok: false, reason: 'That source has run out' };
+        }
+      } else if (hit?.type === 'building') {
+        const b = s.buildings.find((q) => q.id === hit.building.id);
+        if (!b) result = { ok: false, reason: 'That building is gone' };
+        else if (b.state === 'site') {
+          result = rt.issueOrder(id, { kind: 'build', targetId: b.id, label: `Build ${b.kind}` });
+        } else if (b.kind === 'campfire' || b.kind === 'storage' || b.kind === 'granary') {
+          result = rt.issueOrder(id, {
+            kind: 'deposit',
+            targetId: b.kind === 'campfire' ? undefined : b.id,
+            label: person.carrying ? 'Take goods to the store' : 'Go to the store',
+          });
+        } else if (b.kind === 'workshop' || b.kind === 'forge') {
+          result = rt.issueOrder(id, { kind: 'craft', targetId: b.id, label: `Make tools at the ${b.kind}` });
+        } else if (b.kind === 'farm' || b.kind === 'orchard' || b.kind === 'animal_pen') {
+          result = rt.issueOrder(id, { kind: 'gather', targetId: b.id, nodeKind: 'bush', label: 'Gather food' });
+        } else {
+          result = rt.issueOrder(id, {
+            kind: 'approach',
+            targetId: b.id,
+            tx: b.x + Math.floor(b.w / 2),
+            ty: b.y + Math.floor(b.h / 2),
+            label: `Go to ${b.kind}`,
+          });
+        }
+      } else if (hit?.type === 'citizen') {
+        const other = s.citizens.find((c) => c.id === hit.id);
+        const d = clampTile(
+          Math.round((other?.x ?? tx) + formationOffset(i).dx),
+          Math.round((other?.y ?? ty) + formationOffset(i).dy),
+        );
+        result = rt.issueOrder(id, { kind: 'approach', targetId: hit.id, tx: d.x, ty: d.y, label: 'Move to person' });
+      } else {
+        // open ground (or off-map guard): move with a light formation spread
+        const d = clampTile(tx + formationOffset(i).dx, ty + formationOffset(i).dy);
+        result = rt.issueOrder(id, { kind: 'move', tx: d.x, ty: d.y, label: 'Move here' });
+      }
+      if (result.ok) ordered.push(id);
+      else if (i === 0) flashOrder(result.reason ?? 'Could not carry out that order');
+    });
+    if (ordered.length) {
+      const names = ordered
+        .map((id) => s.citizens.find((c) => c.id === id)?.name)
+        .filter(Boolean)
+        .slice(0, 3)
+        .join(', ');
+      flashOrder(ordered.length === 1 ? `${names} on it` : `${ordered.length} people on it`);
+    }
+  };
+
   // touch: one finger pans, two fingers pinch to zoom
   const touches = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; zoom: number } | null>(null);
@@ -514,9 +620,17 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   };
   const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.button === 2) {
-      setBuildKind(null);
-      ghost.current = null;
-      setTool('none');
+      // Right-click cancels placement/tools first (existing behaviour); otherwise
+      // it issues a context-sensitive order to the current selection.
+      if (buildKind || tool !== 'none') {
+        setBuildKind(null);
+        ghost.current = null;
+        setTool('none');
+        setTarget(null);
+        return;
+      }
+      const { sx, sy } = posOf(e);
+      issueContextOrder(sx, sy);
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);

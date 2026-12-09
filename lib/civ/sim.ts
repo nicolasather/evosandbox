@@ -6,7 +6,7 @@ import {
 import { nearestOf, pathTo, reachFrom, ringAround, type Grid, type Reach } from './path';
 import {
   JOB_CATEGORIES, RESOURCES, type BuildingState, type CivEvent, type CivState, type Citizen, type EventKind, type JobCategory,
-  type NodeState, type ResourceId, type Stock, type Task,
+  type ManualOrder, type NodeState, type OrderPing, type ResourceId, type Stock, type Task,
 } from './types';
 import { fireLit, coldFactor, irrigated, isYieldBuilding, isRestDay, lawBuildMult, lawCostMult, lawGatherMult, moduleOn, thirsty } from './modules';
 import { childPressure, floodActive, focusBonus, reachFor, stockLimit } from './extras';
@@ -100,6 +100,7 @@ export function createSim(seed = 1, kind: MapKind = 'classic'): CivSim {
     tutorial: { step: 0, done: false }, alerts: [],
     milestones: [], settings: { pauseWhileCrafting: false, workIntensity: 'normal', foodReserveDays: 3, seasons: 'on', modules: { trade: true, governance: true, family: true, climate: true, hunting: true, visitors: true, water: true } },
     counters: { gathered: emptyStock(), consumed: emptyStock(), crafted: 0, deaths: 0, spoiled: 0 },
+    orderPings: [],
   };
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2;
@@ -233,8 +234,250 @@ export function assignOverride(s: CivState, citizenId: string, category: JobCate
   const c = s.citizens.find(x => x.id === citizenId);
   if (!c) return;
   c.override = category ? { category, until: s.tick + DAY_TICKS } : null;
+  c.manualOrder = null;
   c.commitUntil = 0;
 }
+
+/* ---------- manual (right-click) orders ---------- */
+
+export const ORDER_PING_TICKS = 90;
+const ORDER_PING_MAX = 24;
+
+export interface OrderIssueResult {
+  ok: boolean;
+  reason?: string;
+  /** Tile the ping/marker points at (destination or target). */
+  ping?: { x: number; y: number };
+  kind?: ManualOrder['kind'];
+}
+
+/** Record a short-lived destination marker. Visual only; pruned by tick in stepSim. */
+export function pushOrderPing(s: CivState, x: number, y: number, kind: OrderPing['kind']) {
+  if (!s.orderPings) s.orderPings = [];
+  s.orderPings.push({ id: `ping-${s.nextId++}`, x, y, startedTick: s.tick, kind });
+  if (s.orderPings.length > ORDER_PING_MAX) s.orderPings.splice(0, s.orderPings.length - ORDER_PING_MAX);
+}
+
+export function pruneOrderPings(s: CivState) {
+  if (!s.orderPings?.length) return;
+  s.orderPings = s.orderPings.filter(p => s.tick - p.startedTick <= ORDER_PING_TICKS);
+}
+
+/** Set (or clear) the rally point of a producer building. Citizens who take an
+ *  autonomous job at that building first walk to the rally tile; citizens with
+ *  an explicit right-click order ignore it. */
+export function setRallyPoint(sim: CivSim, buildingId: string, x: number, y: number): OrderIssueResult {
+  const { s, map } = sim;
+  const b = s.buildings.find(q => q.id === buildingId);
+  if (!b) return { ok: false, reason: 'That building no longer exists' };
+  if (b.state !== 'done') return { ok: false, reason: 'Finish building it before setting a rally point' };
+  if (b.kind === 'campfire') return { ok: false, reason: 'The campfire is a drop point, not a workplace' };
+  const tx = Math.max(0, Math.min(map.w - 1, Math.round(x)));
+  const ty = Math.max(0, Math.min(map.h - 1, Math.round(y)));
+  if (!isLand(map, tx, ty)) return { ok: false, reason: 'A rally point must be on land' };
+  b.rallyPoint = { x: tx, y: ty };
+  pushOrderPing(s, tx, ty, 'rally');
+  return { ok: true, ping: { x: tx, y: ty }, kind: 'move' };
+}
+
+export function clearManualOrder(s: CivState, citizenId: string) {
+  const c = s.citizens.find(x => x.id === citizenId);
+  if (!c) return;
+  c.manualOrder = null;
+  c.commitUntil = 0;
+  if (c.task.kind === 'idle') c.task = { kind: 'idle', reason: 'Order cleared' };
+}
+
+/** Issue a right-click order to one citizen. Returns a player-facing reason
+ *  when the order cannot be carried out (no path, target gone, paused...). */
+export function issueManualOrder(sim: CivSim, citizenId: string, order: ManualOrder): OrderIssueResult {
+  const { s } = sim;
+  const c = s.citizens.find(x => x.id === citizenId);
+  if (!c) return { ok: false, reason: 'That person is no longer here' };
+  if (c.task.kind === 'away') return { ok: false, reason: `${c.name} is away on an expedition` };
+
+  // adjacency / availability guards give immediate feedback instead of a stuck citizen
+  if (order.kind === 'gather') {
+    const n = order.targetId ? s.nodes.find(q => q.id === order.targetId) : undefined;
+    const farm = !n && order.targetId ? s.buildings.find(q => q.id === order.targetId && isYieldBuilding(q.kind) && q.state === 'done') : undefined;
+    if (!n && !farm) return { ok: false, reason: 'That source is gone' };
+    if (n && (n.amount ?? 0) <= 0) return { ok: false, reason: 'That source has run out' };
+    if (farm && (farm.amount ?? 0) <= 0) return { ok: false, reason: 'Nothing is ready to harvest there yet' };
+    if (farm?.paused) return { ok: false, reason: 'That workplace is switched off' };
+  }
+  if (order.kind === 'build') {
+    const b = order.targetId ? s.buildings.find(q => q.id === order.targetId) : undefined;
+    if (!b || b.state !== 'site') return { ok: false, reason: 'That building site is finished or gone' };
+  }
+  if (order.kind === 'craft') {
+    const b = order.targetId ? s.buildings.find(q => q.id === order.targetId) : undefined;
+    if (!b || b.state !== 'done') return { ok: false, reason: 'That workplace is not ready yet' };
+    if (b.paused) return { ok: false, reason: 'That workplace is switched off' };
+    if (s.stock.wood < 2 || s.stock.stone < 1) return { ok: false, reason: 'Making a tool needs 2 wood and 1 stone' };
+  }
+  if (order.kind === 'deposit' && !c.carrying) {
+    // still record the intent: the citizen goes to the store and then resumes;
+    // but tell the player plainly when there is nothing to hand in
+    order = { ...order, label: order.label || 'Go to the store' };
+  }
+
+  c.manualOrder = { ...order };
+  c.commitUntil = 0;
+  c.override = null;
+  // interrupt current work so the citizen re-decides immediately on the next tick;
+  // `decide` honours manualOrder first (except urgent hunger, which interrupts).
+  c.task = { kind: 'idle', reason: order.label || 'Moving' };
+  c.path = [];
+
+  const pingTile = orderTile(sim, order);
+  if (pingTile) pushOrderPing(s, pingTile.x, pingTile.y, order.kind);
+  return { ok: true, ping: pingTile ?? undefined, kind: order.kind };
+}
+
+function orderTile(sim: CivSim, order: ManualOrder): { x: number; y: number } | null {
+  const { s } = sim;
+  if (typeof order.tx === 'number' && typeof order.ty === 'number') return { x: order.tx, y: order.ty };
+  if (!order.targetId) return null;
+  const n = s.nodes.find(q => q.id === order.targetId);
+  if (n) return { x: n.x, y: n.y };
+  const b = s.buildings.find(q => q.id === order.targetId);
+  if (b) return { x: b.x + Math.floor(b.w / 2), y: b.y + Math.floor(b.h / 2) };
+  const cit = s.citizens.find(q => q.id === order.targetId);
+  if (cit) return { x: Math.round(cit.x), y: Math.round(cit.y) };
+  return null;
+}
+
+/** Formation offsets around a destination so a group does not stack on one tile.
+ *  Simple deterministic spiral: centre, then expanding rings. */
+export function formationOffset(index: number): { dx: number; dy: number } {
+  if (index <= 0) return { dx: 0, dy: 0 };
+  let remaining = index;
+  let ring = 1;
+  while (remaining > ring * 8) { remaining -= ring * 8; ring++; }
+  const slot = remaining - 1;
+  const side = Math.floor(slot / (ring * 2));
+  const edge = slot % (ring * 2);
+  const off = (i: number, j: number) => ({ dx: i, dy: j });
+  switch (side) {
+    case 0: return off(-ring + edge, -ring);
+    case 1: return off(ring, -ring + edge);
+    case 2: return off(ring - edge, ring);
+    default: return off(-ring, ring - edge);
+  }
+}
+
+function nearestOpenGoal(g: Grid, reach: Reach, goals: readonly [number, number][], avoid?: ReadonlySet<number>): { x: number; y: number; d: number } | null {
+  if (!avoid?.size) return nearestOf(g, reach, goals);
+  const fresh = goals.filter(([x, y]) => !avoid.has(y * g.w + x));
+  return nearestOf(g, reach, fresh.length ? fresh : goals);
+}
+
+function nearestDropGoal(sim: CivSim, g: Grid, reach: Reach, specificId?: string) {
+  const { s } = sim;
+  const drops = specificId ? dropPoints(s).filter(d => d.id === specificId) : dropPoints(s);
+  let best: { x: number; y: number; d: number; id: string } | null = null;
+  for (const d of drops) {
+    const n = nearestOf(g, reach, access(g, d));
+    if (n && (!best || n.d < best.d)) best = { ...n, id: d.id };
+  }
+  return best;
+}
+
+function manualOption(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>, workers: Map<string, number>): Option | null {
+  const s = sim.s;
+  const o = c.manualOrder;
+  if (!o) return null;
+  const reach = reachFrom(g, Math.round(c.x), Math.round(c.y));
+  const occ = new Set(s.citizens.filter(q => q !== c && (q.task.kind === 'gather' || q.task.kind === 'build' || q.task.kind === 'craft')).map(q => Math.round(q.y) * sim.map.w + Math.round(q.x)));
+  const pickNear = (goals: readonly [number, number][]) => nearestOpenGoal(g, reach, goals, occ);
+
+  // carrying something for a gather loop: deposit first, then resume (handled after deposit)
+  if (c.carrying && (o.kind === 'gather' || o.kind === 'approach')) {
+    const d = nearestDropGoal(sim, g, reach);
+    if (d) return { score: 200, goal: d, purpose: 'deposit', targetId: d.id, left: 2, reason: `Carrying ${c.carrying.res} to the store` };
+  }
+
+  if (o.kind === 'move' || o.kind === 'approach') {
+    if (typeof o.tx !== 'number' || typeof o.ty !== 'number') { c.manualOrder = null; return null; }
+    const near = nearestOf(g, reach, [[o.tx, o.ty]]);
+    if (!near) { c.manualOrder = null; return null; }
+    return { score: 200, goal: near, purpose: 'move' as TaskKind, targetId: o.targetId, left: 0, reason: o.label };
+  }
+
+  if (o.kind === 'deposit') {
+    const d = nearestDropGoal(sim, g, reach, o.targetId);
+    if (!d) { c.manualOrder = null; return null; }
+    return { score: 200, goal: d, purpose: 'deposit', targetId: d.id, left: 2, reason: o.label || 'Taking goods to the store' };
+  }
+
+  if (o.kind === 'gather') {
+    // exact source first, then nearest node of the remembered kind, then any
+    // yield building of that kind of food — never an infinite retry on a dead tile
+    const nodes = o.targetId ? s.nodes.filter(n => n.id === o.targetId && n.amount > 0) : [];
+    let pool: NodeState[] = nodes;
+    if (!pool.length && o.nodeKind) pool = s.nodes.filter(n => n.kind === o.nodeKind && n.amount > 0 && isRevealed(s, sim.map.w, n.x, n.y));
+    pool = [...pool].sort((a, b) => (Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)));
+    for (const n of pool.slice(0, 6)) {
+      const near = pickNear(ringAround(g, n.x, n.y, 1, 1));
+      if (near) return { score: 200, goal: near, purpose: 'gather', targetId: n.id, left: CITIZEN.gatherTicks, reason: o.label };
+    }
+    if (o.nodeKind === 'bush' || o.nodeKind === 'game') {
+      const farms = [...doneBuildings(s, 'farm'), ...doneBuildings(s, 'orchard'), ...doneBuildings(s, 'animal_pen')].filter(b => !b.paused && (b.amount ?? 0) > 0);
+      for (const b of farms) {
+        const near = pickNear(access(g, b));
+        if (near) return { score: 195, goal: near, purpose: 'gather', targetId: b.id, left: CITIZEN.gatherTicks, reason: o.label };
+      }
+    }
+    // also honour a direct yield-building target from an older order
+    if (o.targetId) {
+      const b = s.buildings.find(q => q.id === o.targetId && isYieldBuilding(q.kind) && q.state === 'done' && !q.paused && (q.amount ?? 0) > 0);
+      if (b) {
+        const near = pickNear(access(g, b));
+        if (near) return { score: 195, goal: near, purpose: 'gather', targetId: b.id, left: CITIZEN.gatherTicks, reason: o.label };
+      }
+    }
+    c.manualOrder = null;
+    return null;
+  }
+
+  if (o.kind === 'build') {
+    const b = o.targetId ? s.buildings.find(q => q.id === o.targetId && q.state === 'site') : undefined;
+    if (!b) { c.manualOrder = null; return null; }
+    const near = pickNear(access(g, b));
+    if (!near) return null;
+    return { score: 200, goal: near, purpose: 'build', targetId: b.id, left: CITIZEN.buildStepTicks, reason: o.label };
+  }
+
+  if (o.kind === 'craft') {
+    const b = o.targetId ? s.buildings.find(q => q.id === o.targetId && q.state === 'done') : undefined;
+    if (!b || b.paused) { c.manualOrder = null; return null; }
+    if (s.stock.wood < 2 || s.stock.stone < 1) return null; // wait nearby; decide() falls through to autonomous work
+    const near = pickNear(access(g, b));
+    if (!near) return null;
+    return { score: 200, goal: near, purpose: 'craft', targetId: b.id, left: CITIZEN.craftTicks, reason: o.label };
+  }
+  return null;
+}
+
+/** Rally routing for autonomous building jobs: when a citizen takes a producer
+ *  job, first walk via its rally tile if one is set (and reachable). Explicit
+ *  manual orders and needs always win; this only shapes the walk, never blocks. */
+function rallyVia(sim: CivSim, g: Grid, reach: Reach, c: Citizen, best: Option): Option {
+  if (c.manualOrder || !best.targetId) return best;
+  const b = sim.s.buildings.find(q => q.id === best.targetId);
+  if (!b?.rallyPoint) return best;
+  const rp = b.rallyPoint;
+  const atRally = Math.round(c.x) === rp.x && Math.round(c.y) === rp.y;
+  if (atRally) return best;
+  const near = nearestOf(g, reach, [[rp.x, rp.y]]);
+  if (!near || near.d <= 0) return best;
+  // only detour when the rally is genuinely on the way (not a huge backtrack)
+  const toGoal = Math.hypot(best.goal.x - c.x, best.goal.y - c.y);
+  const viaGoal = near.d + Math.hypot(best.goal.x - rp.x, best.goal.y - rp.y);
+  if (viaGoal > toGoal + 10) return best;
+  return { ...best, goal: near, reason: `Via the rally point for the ${b.kind}` };
+}
+
 
 /* ---------- citizens ---------- */
 
@@ -299,6 +542,24 @@ function decide(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>
       reason: c.energy <= CITIZEN.tiredAt ? 'Resting because they are worn out' : 'Resting because it is night' });
   }
 
+  // A manual right-click order wins over autonomous jobs, but never over
+  // critical hunger (runTask interrupts for that first). Gather orders fall
+  // through to autonomous work only when the remembered source is gone.
+  if (c.manualOrder && c.hunger < CITIZEN.urgentHunger) {
+    const mo = manualOption(sim, g, c, occupancy, workers);
+    if (mo) {
+      c.idleReason = '';
+      const urgentMo = mo.purpose === 'move' && c.hunger >= CITIZEN.urgentHunger;
+      c.commitUntil = s.tick + (urgentMo ? 0 : CITIZEN.commitTicks);
+      if (mo.targetId && mo.purpose !== 'deposit') workers.set(mo.targetId, (workers.get(mo.targetId) ?? 0) + 1);
+      setWalk(c, reach, g, mo.goal, mo.purpose as Task['kind'], mo.targetId, mo.reason, mo.left);
+      if (c.path.length === 0) startWork(c);
+      return;
+    }
+    // manualOrder was cleared inside manualOption (target gone / no path) or
+    // temporarily unavailable (craft lacks materials): fall through.
+  }
+
   // 2. jobs
   const consider = (cat: JobCategory, prio: number) => {
     if (prio <= 0 || isRestDay(s)) return; // a day of rest by law: nobody takes a job
@@ -350,12 +611,13 @@ function decide(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>
   for (const o of opts) if (o.targetId && o.targetId === c.task.targetId) o.score += 5;
 
   opts.sort((a, b) => b.score - a.score);
-  const best = opts[0];
+  let best = opts[0];
   if (!best) {
     c.task = { kind: 'idle', reason: 'Waiting' };
     c.idleReason = idleReason(sim, c);
     return;
   }
+  best = rallyVia(sim, g, reach, c, best);
   c.idleReason = '';
   const urgent = best.purpose === 'eat' && c.hunger >= CITIZEN.urgentHunger;
   c.commitUntil = s.tick + (urgent ? 0 : CITIZEN.commitTicks);
@@ -380,6 +642,16 @@ function idleReason(sim: CivSim, c: Citizen): string {
 function startWork(c: Citizen) {
   const t = c.task;
   const purpose = t.purpose ?? 'idle';
+  // Manual move/approach has no work phase: arriving completes that leg.
+  // Keep the order recorded (so the HUD can show "waiting here") but park the
+  // citizen idle with a long commit so autonomous jobs do not instantly steal
+  // them; a new right-click, hunger or the player clearing selection resumes.
+  if (purpose === ('move' as TaskKind)) {
+    c.task = { kind: 'idle', reason: t.reason || 'Waiting here' };
+    c.path = [];
+    c.commitUntil = Math.max(c.commitUntil, 0);
+    return;
+  }
   c.task = { ...t, kind: purpose, left: t.left };
   c.path = [];
 }
@@ -417,6 +689,7 @@ export function stepSim(sim: CivSim): void {
     if (c.override && c.override.until <= s.tick) c.override = null;
     runTask(sim, g, c, intensity, workers, occupancy);
   }
+  pruneOrderPings(s);
 
   // world regrowth
   for (const n of s.nodes) {
@@ -509,7 +782,13 @@ function runTask(sim: CivSim, g: Grid, c: Citizen, intensity: number, workers: M
       }
       c.carrying = null;
     }
+    // Gather loop: keep the manual gather order so decide() sends the citizen
+    // straight back to the remembered source (or the nearest of its kind).
+    // A plain deposit order is one-shot and clears here.
+    if (c.manualOrder?.kind === 'deposit') c.manualOrder = null;
     interrupt(c, 'Unloaded at the store');
+    // resume immediately when a gather loop is active
+    if (c.manualOrder?.kind === 'gather') decideSoon(sim, g, c, occupancy, workers);
     return;
   }
 
@@ -570,6 +849,12 @@ function runTask(sim: CivSim, g: Grid, c: Citizen, intensity: number, workers: M
 function finishGather(c: Citizen, why: string) {
   c.task = { kind: 'idle', reason: why };
   c.commitUntil = 0;
+}
+
+/** Re-decide now (used right after a deposit in a manual gather loop). */
+function decideSoon(sim: CivSim, g: Grid, c: Citizen, occupancy: Map<string, number>, workers: Map<string, number>) {
+  c.commitUntil = 0;
+  decide(sim, g, c, occupancy, workers);
 }
 
 function completeBuilding(sim: CivSim, b: BuildingState, by: Citizen) {

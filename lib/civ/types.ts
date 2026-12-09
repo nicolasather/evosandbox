@@ -17,6 +17,34 @@ export type Priorities = Record<JobCategory, number>;
 
 export type TaskKind = 'idle' | 'walk' | 'gather' | 'deposit' | 'eat' | 'rest' | 'build' | 'craft' | 'away';
 
+/** A persistent right-click order. Autonomous work stays the default; this only
+ *  records what the player last asked this citizen to do, so a gather loop can
+ *  resume after deposit/eat/rest and survives a save/load. */
+export type ManualOrderKind = 'move' | 'gather' | 'build' | 'craft' | 'deposit' | 'approach';
+
+export interface ManualOrder {
+  kind: ManualOrderKind;
+  /** Resource node or building the order points at. */
+  targetId?: string;
+  /** Resource kind remembered for gather fallback ("nearest node of this kind"). */
+  nodeKind?: NodeKind;
+  /** Tile destination for move/approach orders. */
+  tx?: number;
+  ty?: number;
+  /** Short, player-facing label ("Gather wood", "Build shelter"). */
+  label: string;
+}
+
+/** A short-lived destination marker shown after a right-click order. Purely
+ *  visual feedback (simulated time); it never drives the simulation. */
+export interface OrderPing {
+  id: string;
+  x: number;
+  y: number;
+  startedTick: number;
+  kind: ManualOrderKind | 'rally';
+}
+
 export interface Task {
   kind: TaskKind;
   /** What the walk is for / which node or building the work targets. */
@@ -63,6 +91,10 @@ export interface Citizen {
   idleReason: string;
   /** Tool in hand (affects gather speed). */
   usingTool: boolean;
+  /** Last right-click order from the player, if any. Cleared when the order
+   *  finishes or becomes impossible (source gone, no path); autonomous work
+   *  resumes untouched otherwise. */
+  manualOrder?: ManualOrder | null;
 }
 
 export interface NodeState { id: string; kind: NodeKind; x: number; y: number; amount: number; max: number; workers: number }
@@ -87,6 +119,10 @@ export interface BuildingState {
   amount?: number;
   max?: number;
   note?: string;
+  /** Rally point tile for producer buildings (workshop/forge/farm/...). New
+   *  autonomous workers for this building gather here first; citizens with an
+   *  explicit right-click order always win over the rally point. */
+  rallyPoint?: { x: number; y: number } | null;
 }
 
 export type EventKind =
@@ -208,6 +244,8 @@ export interface CivState {
   alerts: string[];
   milestones: string[];
   settings: Settings;
+  /** Recent right-click destination markers (visual only, pruned by tick). */
+  orderPings?: OrderPing[];
   /** Cumulative counters used by milestones and tests. */
   counters: { gathered: Stock; consumed: Stock; crafted: number; deaths: number; spoiled: number };
 }

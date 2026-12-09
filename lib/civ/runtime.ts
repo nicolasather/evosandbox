@@ -4,8 +4,8 @@ import { askMoreHint, dismissHint, stepWorld } from './hints';
 import { CIV_BACKUP_KEY, CIV_CORRUPT_KEY, CIV_SAVE_KEY, exportText, parseImport, parseSave, serializeSim } from './save';
 import { acceptVisitor, adoptLaw, cancelRoute, establishRoute, repealLaw, type LawId, type ModuleId } from './modules';
 import { addNote, addPin, previewExpedition, removeNote, removePin, sendExpedition, setPolicy, skipTutorial, togglePin, tutorialEvent } from './extras';
-import { acceptMigrant, declineMigrant, toggleBuildingPause, acceptTrade, assignOverride, cancelBuilding, createSim, declineTrade, placeBuilding, setPriority, type CivSim } from './sim';
-import type { CivState, JobCategory, Policies, Settings } from './types';
+import { acceptMigrant, declineMigrant, toggleBuildingPause, acceptTrade, assignOverride, cancelBuilding, clearManualOrder, createSim, declineTrade, issueManualOrder, placeBuilding, setPriority, setRallyPoint, type CivSim } from './sim';
+import type { CivState, JobCategory, ManualOrder, Policies, Settings } from './types';
 
 /* ============================================================================
    CIV RUNTIME — the clock and the single owner of the live settlement. It lives
@@ -153,6 +153,11 @@ export class CivRuntime {
   setSetting<K extends keyof Settings>(k: K, v: Settings[K]) { this.state.settings[k] = v; this.save(); this.bump(); }
   setPriority(cat: JobCategory, level: number) { setPriority(this.state, cat, level); this.bump(); }
   override(citizenId: string, cat: JobCategory | null) { assignOverride(this.state, citizenId, cat); this.bump(); }
+  /** Right-click order for one citizen (move/gather/build/craft/deposit/approach). */
+  issueOrder(citizenId: string, order: ManualOrder) { const r = issueManualOrder(this.sim, citizenId, order); this.bump(); return r; }
+  clearOrder(citizenId: string) { clearManualOrder(this.state, citizenId); this.bump(); }
+  /** Rally point for a producer building (right-click on empty ground while it is selected). */
+  setRally(buildingId: string, x: number, y: number) { const r = setRallyPoint(this.sim, buildingId, x, y); if (r.ok) this.save(); this.bump(); return r; }
   place(kind: string, x: number, y: number, rot = false) { const r = placeBuilding(this.sim, kind, x, y, rot); if (r.ok) this.save(); this.bump(); return r; }
   cancel(id: string) { const r = cancelBuilding(this.sim, id); this.bump(); return r; }
   preview(tx: number, ty: number, party: string[]) { return previewExpedition(this.sim, tx, ty, party); }
