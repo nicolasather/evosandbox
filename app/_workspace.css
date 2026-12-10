@@ -103,22 +103,9 @@
 .cw-trade{position:absolute;left:10px;top:130px;width:min(260px,calc(100% - 20px));display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#2c3a2a;border:1px solid var(--cw-gold);border-radius:8px}
 .cw-toast{position:absolute;left:50%;transform:translateX(-50%);top:92px;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:#26402e;border:1px solid var(--cw-gold);border-radius:8px;z-index:3}
 .cw-toast button{align-self:flex-start}
-.cw-portrait{background:url(/civilization/characters/role-portraits-final-64.png) no-repeat;background-size:auto 64px;width:64px!important;height:64px!important;flex:0 0 64px!important;image-rendering:pixelated;background-color:transparent!important}
-.cw-portrait[data-role="gatherer"]{background-position:0 0}
-.cw-portrait[data-role="builder"]{background-position:-128px 0}
-.cw-portrait[data-role="toolmaker"]{background-position:-192px 0}
-.cw-portrait[data-role="elder"]{background-position:-256px 0}
-.cw-villager{width:64px;height:96px;background:url(/civilization/characters/villager-variety-32x48.png) no-repeat;background-size:384px 96px;image-rendering:pixelated;flex:0 0 64px}
-.cw-villager[data-v="1"]{background-position:-64px 0}
-.cw-villager[data-v="2"]{background-position:-128px 0}
-.cw-villager[data-v="3"]{background-position:-192px 0}
-.cw-villager[data-v="4"]{background-position:-256px 0}
-.cw-villager[data-v="5"]{background-position:-320px 0}
-.cw-ico{display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background-size:16px 16px;image-rendering:pixelated}
-.cw-ico[data-i="food"]{background-image:url(/civilization/ui/icon_food.png)}
-.cw-ico[data-i="wood"]{background-image:url(/civilization/ui/icon_wood.png)}
-.cw-ico[data-i="stone"]{background-image:url(/civilization/ui/icon_stone.png)}
-.cw-ico[data-i="tools"]{background-image:url(/civilization/ui/icon_tools.png)}
+/* Phase 1 graphics purge: sprite-sheet backgrounds removed; flat blocks remain. */
+.cw-villager{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#5a4a2c;color:#ffd166;font:700 16px/1 var(--font-mono,monospace)}
+.cw-ico{display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;border-radius:3px;background:#5a4a2c}
 
 
 .ws-dock-inner{position:relative;overflow:hidden}
@@ -134,7 +121,7 @@
 .cw-tip>small{grid-column:2;color:#A6A199;font:600 10px/1.2 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
 .cw-tip>span{grid-column:2}
 .cw-tip>button{grid-column:2;background:#191B1D;color:#E9E5DD;border:1px solid #34312D;border-radius:4px}
-.cw-tip-ivo{grid-row:1/4;grid-column:1;width:56px;height:auto;object-fit:contain;align-self:end;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.cw-tip-ivo{grid-row:1/4;grid-column:1;width:56px;height:64px;display:grid;place-items:center;font-size:34px;color:#C4642C;align-self:end}
 .cw-hint-compact{position:absolute;left:10px;bottom:56px;max-width:calc(100% - 20px)}
 .cw-root input[type="text"],.cw-root input:not([type]){font:13px var(--font-sans,system-ui);color:#f3f7ef;background:#0c120e;border:1px solid var(--cw-line);border-radius:6px;padding:6px 8px}
 

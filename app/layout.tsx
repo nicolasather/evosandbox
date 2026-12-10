@@ -1,8 +1,8 @@
 import Script from 'next/script';
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Bungee, Fredoka, Instrument_Serif, JetBrains_Mono, Silkscreen } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteUrl } from '@/lib/site';
 import { THEME_BOOT } from '@/lib/theme';
 import { clientDevToolsEnabled } from '@/lib/dev/env';
@@ -10,30 +10,64 @@ import { DEV_STORAGE_BOOT } from '@/lib/dev/storageBoot';
 import { GlobalFX } from '@/components/fx/GlobalFX';
 import './globals.css';
 
-/* next/font downloads these at build time and serves them from this site, so a
-   visitor's browser never contacts Google. The CSS variables feed the design
-   system's --fs-* stacks in globals.css. */
-const archivo = Archivo({
-  subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-archivo', display: 'swap',
+/* Self-hosted fonts (public/fonts, latin woff2 from Google Fonts, OFL).
+   Using next/font/local keeps `next build` hermetic: production builds
+   never depend on reaching Google at build time (Turbopack's font
+   replacer fails offline). Variable names are unchanged so the design
+   system's --fs-* stacks in globals.css keep working. */
+const archivo = localFont({
+  src: [
+    { path: '../public/fonts/archivo-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/archivo-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/archivo-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-archivo',
+  display: 'swap',
 });
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument-serif', display: 'swap',
+const instrumentSerif = localFont({
+  src: [
+    { path: '../public/fonts/instrument-serif-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/instrument-serif-400-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-instrument-serif',
+  display: 'swap',
 });
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'swap',
+const jetbrainsMono = localFont({
+  src: [
+    { path: '../public/fonts/jetbrains-mono-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/jetbrains-mono-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
 });
 
 /* the 2.5D display face — titles, plates and the big numbers (see app/_cinematic.css) */
-const bungee = Bungee({
-  subsets: ['latin'], weight: '400', variable: '--font-bungee', display: 'swap',
+const bungee = localFont({
+  src: [{ path: '../public/fonts/bungee-400-normal.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-bungee',
+  display: 'swap',
 });
 
 /* the two art-direction themes' own faces (app/_theme-pixel.css, app/_theme-cartoon.css) — only those themes use them */
-const silkscreen = Silkscreen({
-  subsets: ['latin'], weight: ['400', '700'], variable: '--font-silkscreen', display: 'swap', preload: false,
+const silkscreen = localFont({
+  src: [
+    { path: '../public/fonts/silkscreen-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/silkscreen-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-silkscreen',
+  display: 'swap',
+  preload: false,
 });
-const fredoka = Fredoka({
-  subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-fredoka', display: 'swap', preload: false,
+const fredoka = localFont({
+  src: [
+    { path: '../public/fonts/fredoka-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/fredoka-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/fredoka-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/fredoka-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-fredoka',
+  display: 'swap',
+  preload: false,
 });
 
 const SITE = siteUrl();
@@ -54,8 +88,12 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: 'Evolution Sandbox',
   keywords: [
-    'human evolution', 'history of technology', 'discovery graph',
-    'explorable explanation', 'interactive museum', 'science communication',
+    'human evolution',
+    'history of technology',
+    'discovery graph',
+    'explorable explanation',
+    'interactive museum',
+    'science communication',
   ],
   authors: [{ name: 'Evolution Sandbox' }],
   alternates: { canonical: '/' },
@@ -70,7 +108,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Evolution Sandbox',
-    description: 'Combine four raw materials into 1,917 discoveries, from a knapped stone to a virtual world.',
+    description:
+      'Combine four raw materials into 1,917 discoveries, from a knapped stone to a virtual world.',
   },
   robots: DEV_BUILD ? { index: false, follow: false } : { index: true, follow: true },
 };
@@ -99,8 +138,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // data-theme is set by THEME_BOOT before React hydrates, so the server's
     // markup cannot know it — suppressHydrationWarning covers that one attribute
-    <html lang="en" data-theme="dark" suppressHydrationWarning
-      className={`${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${bungee.variable} ${silkscreen.variable} ${fredoka.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${bungee.variable} ${silkscreen.variable} ${fredoka.variable}`}
+    >
       <head>
         {/* Developer Beta only: re-point localStorage at the beta's own keys before any app code runs */}
         {DEV_BUILD && <script dangerouslySetInnerHTML={{ __html: DEV_STORAGE_BOOT }} />}
@@ -111,7 +154,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(WEBSITE_JSON_LD).replace(/</g, '\\u003c'),
+          }}
         />
         {GA_ID && (
           <>
