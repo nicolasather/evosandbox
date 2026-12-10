@@ -14,16 +14,15 @@ import { BUILDINGS } from '@/lib/civ/data/buildings';
 import { TICKS_PER_SECOND } from '@/lib/civ/data/config';
 import type { CivRuntime } from '@/lib/civ/runtime';
 import { formationOffset, validatePlacement } from '@/lib/civ/sim';
+import { clampZoom, type Camera, type Size } from '@/lib/civ/camera';
 import {
-  clampCamera,
-  clampZoom,
-  screenToWorld,
-  zoomAt,
-  type Camera,
-  type Size,
-} from '@/lib/civ/camera';
+  ISO_START_ZOOM,
+  isoClampCamera,
+  isoScreenToWorld,
+  isoZoomAt,
+  screenDeltaToWorld,
+} from '@/lib/civ/iso';
 import { TILE, hitTest, type Hit, type MapLike } from '@/lib/civ/world';
-import { AssetStore } from './assets';
 import db from '@/data/db.json';
 import { CivAudio, soundForEvent } from '@/lib/civ/audio';
 import {
@@ -33,7 +32,6 @@ import {
   qualityFlags,
   serializeUiPrefs,
   type UiPrefs,
-  type ViewStyle,
 } from '@/lib/civ/uiPrefs';
 import {
   SaveSection,
@@ -69,28 +67,12 @@ import {
   type DrawerId,
   type Tool,
 } from './panels';
-import { buildTerrainLayer, drawFrame, type Ghost } from './render';
-import { IsoAssets } from './isoAssets';
-import { artStamp } from './renderArt';
-import { buildIsoGround, drawFrameIso, isoGroundKey, isoPick, type IsoGround } from './renderIso';
-import {
-  GL_T,
-  ISO_START_ZOOM,
-  ISO_T,
-  isoClampCamera,
-  isoScreenToWorld,
-  isoZoomAt,
-  isoWorldToScreen,
-  screenDeltaToWorld,
-} from '@/lib/civ/iso';
-import type { Diorama3D } from './gl/scene';
-import { seasonIndex } from './decor';
+import { buildTerrainLayer, drawFrame, seasonIndex, type Ghost } from './render';
 import { useCivVersion } from './useCiv';
 
 /* The settlement viewport: canvas rendering, pan/zoom, hover, selection and build placement.
    React owns the panels; the canvas draws straight from the runtime's simulation state. */
 
-const START_ZOOM = 2;
 const CAM_KEY = 'evo.civworld.cam';
 
 function loadCam(): Camera {
@@ -134,56 +116,26 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     }
   });
   const uiRef = useRef(ui);
-  // the view actually drawn: '3d' falls back to 'diorama' when WebGL is missing or its context is lost (the saved preference is untouched)
-  const effRef = useRef<ViewStyle>(ui.style);
-  const [effStyle, setEffStyle] = useState<ViewStyle>(ui.style);
-  const tilt = () => (effRef.current === '3d' ? GL_T : ISO_T);
-  const isIso = () => effRef.current !== 'classic';
-  const clampC = useCallback(
-    (c: Camera, v: Size, m: Size) =>
-      isIso() ? isoClampCamera(c, v, m, 80, tilt()) : clampCamera(c, v, m),
-    [],
-  );
+  // Phase 2: the pane draws the isometric terrain view for every saved
+  // style. Camera math is the tested iso projection (lib/civ/iso.ts), the
+  // exact inverse of what render.ts draws, so picking cannot drift.
+  const clampC = useCallback((c: Camera, v: Size, m: Size) => isoClampCamera(c, v, m), []);
   const toWorld = useCallback(
-    (c: Camera, v: Size, sx: number, sy: number) =>
-      isIso() ? isoScreenToWorld(c, v, sx, sy, tilt()) : screenToWorld(c, v, sx, sy),
+    (c: Camera, v: Size, sx: number, sy: number) => isoScreenToWorld(c, v, sx, sy),
     [],
   );
   const zoomTo = useCallback(
     (c: Camera, v: Size, m: Size, z: number, sx: number, sy: number) =>
-      isIso() ? isoZoomAt(c, v, m, z, sx, sy, tilt()) : zoomAt(c, v, m, z, sx, sy),
+      isoZoomAt(c, v, m, z, sx, sy),
     [],
   );
-  const panDelta = useCallback(
-    (dx: number, dy: number) => (isIso() ? screenDeltaToWorld(dx, dy, tilt()) : { x: dx, y: dy }),
-    [],
-  );
-  const startZoom = useCallback(() => (isIso() ? ISO_START_ZOOM : START_ZOOM), []);
-  const glRef = useRef<HTMLCanvasElement>(null);
-  const glInst = useRef<Diorama3D | null>(null);
-  const glMod = useRef<typeof import('./gl/scene') | null>(null);
-  const glFail = useRef(false);
-  const glSize = useRef({ w: 0, h: 0, d: 0, q: '' });
-  const [glKey, setGlKey] = useState(0); // a fresh canvas after a lost context, because a lost one cannot be reused
+  const panDelta = useCallback((dx: number, dy: number) => screenDeltaToWorld(dx, dy), []);
+  const startZoom = useCallback(() => ISO_START_ZOOM, []);
   const audio = useMemo(() => new CivAudio(ui.audio), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const isoAssets = useMemo(() => {
-    const a = new IsoAssets();
-    a.setGloss(ui.gloss);
-    a.setChars(ui.chars);
-    return a;
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const setUi = useCallback(
     (p: UiPrefs) => {
-      if (p.style === '3d' && uiRef.current.style !== '3d' && glFail.current) {
-        glFail.current = false;
-        glInst.current = null;
-        glSize.current = { w: 0, h: 0, d: 0, q: '' };
-        setGlKey((k) => k + 1);
-      } // choosing 3D again retries WebGL on a new canvas
       setUiState(p);
       uiRef.current = p;
-      isoAssets.setGloss(p.gloss);
-      isoAssets.setChars(p.chars);
       audio.setPrefs(p.audio);
       try {
         window.localStorage.setItem(UI_PREFS_KEY, serializeUiPrefs(p));
@@ -191,7 +143,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
         /* not remembered */
       }
     },
-    [audio, isoAssets],
+    [audio],
   );
   const [tool, setTool] = useState<Tool>('none');
   const [target, setTarget] = useState<{ tx: number; ty: number } | null>(null);
@@ -213,11 +165,18 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   const mapSize: Size = useMemo(() => ({ w: map.w * TILE, h: map.h * TILE }), [map]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const assets = useMemo(() => new AssetStore(), []);
+  // no image assets remain; the placeholder renderer accepts this no-op store
+  const assets = useMemo(
+    () => ({
+      version: 0,
+      get: () => null,
+      spec: () => undefined,
+      subscribe: () => () => undefined,
+    }),
+    [],
+  );
   const ground = useRef<HTMLCanvasElement | null>(null);
-  const groundVersion = useRef('');
-  const isoGround = useRef<IsoGround | null>(null);
-  const lastStyle = useRef<ViewStyle>(ui.style);
+  const groundKey = useRef('');
   const view = useRef<Size>({ w: 800, h: 600 });
   const dpr = useRef(1);
   // the last camera position is remembered per device, so coming back from another tab or mode lands where you were
@@ -233,28 +192,6 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     if (process.env.NODE_ENV !== 'production')
       (window as unknown as { __civcam?: unknown }).__civcam = { cam, view };
   }, []);
-  // three.js is loaded only when the 3D view is wanted, so the other views never pay for it
-  useEffect(() => {
-    if (ui.style !== '3d' || glMod.current || glFail.current) return;
-    let live2 = true;
-    import('./gl/scene')
-      .then((m) => {
-        if (live2) glMod.current = m;
-      })
-      .catch(() => {
-        glFail.current = true;
-      });
-    return () => {
-      live2 = false;
-    };
-  }, [ui.style]);
-  useEffect(
-    () => () => {
-      glInst.current?.dispose();
-      glInst.current = null;
-    },
-    [],
-  );
   const [selectedHits, setSelectedHits] = useState<Hit[]>([]);
   const [boxSelect, setBoxSelect] = useState<{
     startX: number;
@@ -329,36 +266,10 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       if (!lv.visible || document.hidden) return;
       if (now - lastDraw < 1000 / qualityFlags(uiRef.current.quality).maxFps - 1) return; // low quality caps the frame rate
       lastDraw = now;
-      const want = uiRef.current.style;
-      const eff: ViewStyle = want === '3d' && glFail.current ? 'diorama' : want;
-      if (effRef.current !== eff) {
-        effRef.current = eff;
-        setEffStyle(eff);
-      }
-      if (lastStyle.current !== eff) {
-        lastStyle.current = eff;
-        cam.current = clampC({ ...cam.current, zoom: startZoom() }, view.current, mapSize);
-        setZoomLabel(cam.current.zoom);
-      }
-      const diorama = eff === 'diorama';
-      if (eff === 'classic') {
-        const art = uiRef.current.art ? isoAssets : null; // painted v4 ground when wanted and loaded, else the old pixel tiles
-        const gv = `${assets.version}|${artStamp(art)}|${art ? seasonIndex(rt.state) : 0}|${isoAssets.gloss}`;
-        if (!ground.current || groundVersion.current !== gv) {
-          ground.current = buildTerrainLayer(
-            rt.sim.map,
-            assets,
-            -1,
-            art && art.get('tile_grass_0') ? art : null,
-            seasonIndex(rt.state),
-          );
-          groundVersion.current = gv;
-        }
-      }
-      if (diorama) {
-        const key = isoGroundKey(rt.sim.map, rt.state, assets.version + isoAssets.version);
-        if (!isoGround.current || isoGround.current.key !== key)
-          isoGround.current = buildIsoGround(rt.sim.map, seasonIndex(rt.state), key, isoAssets);
+      const gk = `${rt.sim.map.seed}:${seasonIndex(rt.state)}`;
+      if (!ground.current || groundKey.current !== gk) {
+        ground.current = buildTerrainLayer(rt.sim.map);
+        groundKey.current = gk;
       }
       if (follow.current) {
         const c = rt.state.citizens.find((q) => q.id === follow.current);
@@ -391,84 +302,8 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
         selectedHits: lv.selectedHits,
         ghost: ghost.current,
         overlays: lv.drawer === 'build' || uiRef.current.overlays,
-        art: uiRef.current.art ? isoAssets : null,
       };
-      if (eff === '3d') {
-        // real 3D: the WebGL canvas draws the world, this 2D canvas on top only carries the emote bubbles
-        const mod = glMod.current;
-        if (!mod) return; // three.js is still loading
-        try {
-          if (!glInst.current && glRef.current) glInst.current = new mod.Diorama3D(glRef.current);
-          const g = glInst.current;
-          if (!g || g.lost) {
-            glFail.current = true;
-            glInst.current?.dispose();
-            glInst.current = null;
-            return;
-          }
-          const sz = glSize.current;
-          const v = view.current;
-          const q = uiRef.current.quality;
-          if (sz.w !== v.w || sz.h !== v.h || sz.d !== dpr.current || sz.q !== q) {
-            g.resize(v.w, v.h, dpr.current, q);
-            glSize.current = { w: v.w, h: v.h, d: dpr.current, q };
-          }
-          g.setGloss(uiRef.current.gloss);
-          g.setArt(isoAssets, uiRef.current.art);
-          g.render(rt.sim.map, rt.state, fs);
-          ctx.setTransform(dpr.current, 0, 0, dpr.current, 0, 0);
-          ctx.clearRect(0, 0, v.w, v.h);
-          for (const c of rt.state.citizens) {
-            const ix = c.px + (c.x - c.px) * alpha + 0.5;
-            const iy = c.py + (c.y - c.py) * alpha + 0.5;
-            if (c.task.kind === 'rest') {
-              const zz = assets.get('fx_sleep_z');
-              if (zz) {
-                const p = g.screenOf(ix, iy, 0.9, v);
-                ctx.drawImage(
-                  zz,
-                  (fs.animate ? Math.floor(now / 330) % 4 : 0) * 32,
-                  0,
-                  32,
-                  32,
-                  p.x - 8,
-                  p.y - 30,
-                  32,
-                  32,
-                );
-              }
-              continue;
-            }
-            const em =
-              c.hunger >= 55
-                ? 'ui_emote_hungry'
-                : c.energy <= 30
-                  ? 'ui_emote_tired'
-                  : c.task.kind === 'craft'
-                    ? 'ui_emote_idea'
-                    : c.task.kind === 'idle' && c.idleReason
-                      ? 'ui_emote_alert'
-                      : null;
-            const img = em ? assets.get(em) : null;
-            if (img) {
-              const p = g.screenOf(ix, iy, 1.55, v);
-              ctx.drawImage(img, p.x - 8, p.y - 20, 22, 22);
-            }
-          }
-          if (process.env.NODE_ENV !== 'production')
-            (window as unknown as { __civgl?: unknown }).__civgl = {
-              stats: g.stats,
-              screenOf: (x: number, y: number, h: number) => g.screenOf(x, y, h, v),
-            };
-        } catch {
-          glFail.current = true;
-          glInst.current?.dispose();
-          glInst.current = null;
-          return;
-        }
-      } else if (diorama)
-        drawFrameIso(ctx, rt.sim.map, rt.state, assets, isoAssets, isoGround.current, fs);
-      else drawFrame(ctx, rt.sim.map, rt.state, assets, ground.current, fs);
+      drawFrame(ctx, rt.sim.map, rt.state, assets, ground.current, fs);
       if (process.env.NODE_ENV !== 'production') {
         // development and test builds record the pure draw cost, which does not depend on the browser's frame throttling
         const w = window as unknown as { __civperf?: { n: number; total: number } };
@@ -479,7 +314,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [rt, assets, isoAssets, mapSize, clampC, startZoom]);
+  }, [rt, assets, mapSize, clampC]);
 
   const posOf = (e: { clientX: number; clientY: number }) => {
     const r = canvasRef.current!.getBoundingClientRect();
@@ -493,11 +328,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       nodes: rt.state.nodes,
       buildings: rt.state.buildings,
     };
-    if (effRef.current === '3d' && glInst.current)
-      return glInst.current.pick(cam.current, view.current, sx, sy);
-    if (effRef.current !== 'classic')
-      return isoPick(cam.current, view.current, sx, sy, m, rt.state.citizens);
-    const w = screenToWorld(cam.current, view.current, sx, sy);
+    const w = isoScreenToWorld(cam.current, view.current, sx, sy);
     return hitTest(m, w.x, w.y, rt.state.citizens);
   };
   const ghostAt = (sx: number, sy: number) => {
@@ -753,13 +584,10 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       for (const c of rt.state.citizens) {
         const wx = c.x * TILE + TILE / 2;
         const wy = (c.y + 0.5) * TILE;
-        const scr =
-          effRef.current !== 'classic'
-            ? isoWorldToScreen(cam.current, view.current, wx, wy, ISO_T)
-            : {
-                x: view.current.w / 2 + (wx - cam.current.cx) * cam.current.zoom,
-                y: view.current.h / 2 + (wy - cam.current.cy) * cam.current.zoom,
-              };
+        const scr = {
+          x: view.current.w / 2 + (wx - cam.current.cx) * cam.current.zoom,
+          y: view.current.h / 2 + (wy - cam.current.cy) * cam.current.zoom,
+        };
         if (scr.x >= minX && scr.x <= maxX && scr.y >= minY && scr.y <= maxY) {
           collected.push({ type: 'citizen', id: c.id });
         }
@@ -767,13 +595,10 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       for (const b of rt.state.buildings) {
         const wx = (b.x + b.w / 2) * TILE;
         const wy = (b.y + b.h / 2) * TILE;
-        const scr =
-          effRef.current !== 'classic'
-            ? isoWorldToScreen(cam.current, view.current, wx, wy, ISO_T)
-            : {
-                x: view.current.w / 2 + (wx - cam.current.cx) * cam.current.zoom,
-                y: view.current.h / 2 + (wy - cam.current.cy) * cam.current.zoom,
-              };
+        const scr = {
+          x: view.current.w / 2 + (wx - cam.current.cx) * cam.current.zoom,
+          y: view.current.h / 2 + (wy - cam.current.cy) * cam.current.zoom,
+        };
         if (scr.x >= minX && scr.x <= maxX && scr.y >= minY && scr.y <= maxY) {
           collected.push({ type: 'building', building: b });
         }
@@ -1108,7 +933,7 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
   return (
     <div
       className="cw-root"
-      data-style={effStyle}
+      data-style="diorama"
       data-grade={ui.warm ? '1' : '0'}
       data-visible={visible ? '1' : '0'}
       data-compact={ui.compact ? '1' : '0'}
@@ -1116,13 +941,6 @@ function CivWorld({ visible, rt }: { visible: boolean; rt: CivRuntime }) {
       ref={hostRef}
       onKeyDown={onKey}
     >
-      <canvas
-        key={glKey}
-        ref={glRef}
-        className="cw-gl"
-        aria-hidden="true"
-        data-on={effStyle === '3d' ? '1' : '0'}
-      />
       <canvas
         ref={canvasRef}
         className="cw-canvas"
