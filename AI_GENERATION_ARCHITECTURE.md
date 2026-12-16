@@ -2,7 +2,7 @@
 
 ## 1. Hiện trạng đã kiểm chứng [Sự thật]
 - Dữ liệu tĩnh: `data/db.json` có 2.998 nút, mỗi nút có `id, n, era, cat, ds, rar, vis, l1-l3, rec, tags, depth, uses...`. Tất cả 2.998 nút có `rec` và `vis`.
-- Artwork: `data/art.json` có 2.998 khóa, mỗi khóa là chuỗi SVG nội tuyến. Đây là nguồn artwork chính, không phải 187 tệp trong `public/`.
+- Artwork: `data/art.json` có 2.998 khóa. Mỗi khóa chứa chuỗi SVG nội tuyến (đã đọc mẫu). [Chưa kiểm tra] từng chuỗi có hợp lệ về cú pháp hay không; việc này thuộc M3.
 - Tệp SVG rời: 431 tệp `.svg` trong repo (187 trong `public/`). Ảnh tham chiếu: 60 PNG trong `public/assets/visual-reference`.
 - Họ hình: `data/visual-families.json` có đúng 40 họ, kèm palette và luật hình.
 - Bản nháp chưa lên game: `data/expansion/art_exp26.json` (999 mục), `art_anc27.json` (841 mục). Chưa được duyệt, không dùng làm dữ liệu gốc.
@@ -35,7 +35,7 @@
 - Lệnh chạy: `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/ai-gen`. Không có script `test:db` trong package.json, mặc dù tài liệu cũ nhắc tới.
 - Chưa làm: chạy trên Postgres server thật, chạy trên Supabase thật (chưa có project).
 
-## 6. Lớp truy xuất hợp nhất (dự kiến M2)
+## 6. Lớp truy xuất hợp nhất (đã triển khai ở M2, xem mục 7)
 - `getRecipe(a, b, action)`: tra bảng tĩnh → bảng `ai_gen.recipes` (qua cache) → báo "chưa có".
 - Cache trong bộ nhớ có TTL; Supabase lỗi thì trả về "chưa có" và game vẫn chạy với 2.998 item gốc (D10).
 - Chống trùng: `INSERT ... ON CONFLICT` vào `ai_gen.jobs`; người thắng tạo job, người khác chờ kết quả.
