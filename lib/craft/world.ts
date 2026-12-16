@@ -103,7 +103,7 @@ export class World {
     return false;
   }
   private canFloat(b: Body): boolean {
-    return !b.temp && !b.held && !b.locked && !b.outside && b.age >= 1;
+    return !b.temp && !b.held && !b.carried && !b.locked && !b.outside && b.age >= 1;
   }
   /** Smoothly-varying drift for one piece: lift, sideways sway, a slow tilt and a faint breath.
    *  Each piece has its own phase and speed (from its uid) so a pile never moves in lock-step. */
@@ -195,7 +195,7 @@ export class World {
     const b = this.make(res.id, res.n, material, res, x, y, o);
     // a crowded bench drops its oldest idle piece rather than growing
     if (this.bodies.filter(q => !q.temp).length > MAX_BODIES) {
-      const idle = this.bodies.find(q => !q.temp && !q.held && !q.locked && !q.outside && q !== b);
+      const idle = this.bodies.find(q => !q.temp && !q.held && !q.carried && !q.locked && !q.outside && q !== b);
       if (idle) { if (this.hooks.onEvict) this.hooks.onEvict(idle); else this.remove(idle, true); }
     }
     return b;
@@ -288,6 +288,7 @@ export class World {
   /* ── holding ──────────────────────────────────────────────────────── */
 
   grab(b: Body, px: number, py: number) {
+    this.uncarry(b); // the player takes it out of the creature's claws
     b.held = true;
     b.gx = b.x - px; b.gy = b.y - py;
     b.tx = b.x; b.ty = b.y;
@@ -315,6 +316,59 @@ export class World {
     b.rest = 0;
   }
 
+  /* ── carried by the crew ──────────────────────────────────────────── */
+
+  /** A creature picks a loose piece up. False if it is not free to be taken. */
+  lift(b: Body): boolean {
+    if (!this.bodies.includes(b) || b.temp || b.held || b.carried || b.locked || b.outside) return false;
+    b.carried = true;
+    b.tx = b.x; b.ty = b.y; b.vx = b.vy = 0; b.vz = 0; b.kickT = 0;
+    b.el.setAttribute('data-carried', '');
+    return true;
+  }
+
+  carryTo(b: Body, x: number, y: number) {
+    if (!b.carried) return;
+    const p = b.r * 0.85, a = this.area;
+    b.tx = Math.max(a.x + p, Math.min(a.x + a.w - p, x));
+    b.ty = Math.max(a.y + p, Math.min(a.y + a.h - p, y));
+  }
+
+  /** Set it on the bench where it is, or in the nearest clear spot: putting a piece down never combines anything. */
+  setDown(b: Body) {
+    if (!b.carried) return;
+    const spot = this.clearSpot(b);
+    this.uncarry(b);
+    b.x = spot.x; b.y = spot.y; b.z = 0; b.vz = 0; b.vx = b.vy = 0; b.q = 0.14;
+    this.paint(b);
+  }
+
+  /** Let go in the air with a speed (a toss): from here on it is an ordinary loose piece. */
+  throwCarried(b: Body, vx: number, vy: number) {
+    if (!b.carried) return;
+    this.uncarry(b);
+    b.vx = vx; b.vy = vy; b.rest = 0;
+  }
+
+  private uncarry(b: Body) {
+    b.carried = false;
+    b.el.removeAttribute('data-carried');
+  }
+
+  private clearSpot(b: Body): { x: number; y: number } {
+    const p = b.r * 0.85, a = this.area;
+    const free = (x: number, y: number) => x >= a.x + p && x <= a.x + a.w - p && y >= a.y + p && y <= a.y + a.h - p
+      && this.bodies.every(o => o === b || o.temp || o.outside || o.carried || Math.hypot(o.x - x, o.y - y) > (o.r + b.r) * 0.86 + 6);
+    if (free(b.x, b.y)) return { x: b.x, y: b.y };
+    for (let d = 8; d < Math.max(a.w, a.h); d += 8) {
+      for (let k = 0; k < 16; k++) {
+        const x = b.x + Math.cos((k / 16) * Math.PI * 2) * d, y = b.y + Math.sin((k / 16) * Math.PI * 2) * d;
+        if (free(x, y)) return { x, y };
+      }
+    }
+    return { x: b.x, y: b.y };
+  }
+
   rotate(b: Body, by: number) { b.targetAngle += by; b.av += by * 4; }
 
   /* ── stepping ─────────────────────────────────────────────────────── */
@@ -322,7 +376,7 @@ export class World {
   /** True while anything needs the next frame. */
   get busy(): boolean {
     for (const b of this.bodies) {
-      if (b.held || b.z > 0.1 || b.age < 1 || b.q * b.q > 1e-4 || Math.abs(b.qv) > 0.01
+      if (b.held || b.carried || b.z > 0.1 || b.age < 1 || b.q * b.q > 1e-4 || Math.abs(b.qv) > 0.01
         || Math.abs(b.vx) + Math.abs(b.vy) > 4 || Math.abs(b.av) > 0.03 || b.locked || b.outside
         || Math.abs(b.ox) + Math.abs(b.oy) > 0.05 || Math.abs(b.targetAngle - b.angle) > 0.01) return true;
       // the environment is still working on it (warming, cooling, soaking, drying)
@@ -337,16 +391,16 @@ export class World {
     return (this.nearFire(b) && b.warm < 0.996) || (b.env.chars && b.warm > 0.99 && b.scorch < 1) || (this.nearWater(b) && b.env.soaks && b.wet < 0.996);
   }
   private nearFire(b: Body): boolean {
-    for (const o of this.bodies) if (o !== b && o.material === 'fire' && !o.temp && !o.outside && Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * 1.55) return true;
+    for (const o of this.bodies) if (o !== b && o.material === 'fire' && !o.temp && !o.outside && !o.carried && Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * 1.55) return true;
     return b.zone === 'hearth' && b.material !== 'fire' && b.material !== 'idea' && b.material !== 'signal' && b.material !== 'energy';
   }
   private nearWater(b: Body): boolean {
-    for (const o of this.bodies) if (o !== b && o.material === 'liquid' && !o.temp && !o.outside && Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * 1.35) return true;
+    for (const o of this.bodies) if (o !== b && o.material === 'liquid' && !o.temp && !o.outside && !o.carried && Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * 1.35) return true;
     return b.zone === 'basin';
   }
 
   step(dt: number) {
-    dt = Math.min(dt, 1 / 30);
+    dt = Math.max(0, Math.min(dt, 1 / 30)); // a frame stamp can be earlier than the moment the loop was woken
     const bodies = this.bodies;
 
     for (const b of bodies) {
@@ -366,6 +420,17 @@ export class World {
           b.outside = false;
           this.hooks.onKnockOut?.(b, b.vx, b.vy);
         }
+        continue;
+      }
+
+      if (b.carried) {
+        // in the claws: follows closely, no zones, walls or drag
+        const f = 1 - Math.exp(-30 * dt);
+        b.x += (b.tx - b.x) * f; b.y += (b.ty - b.y) * f;
+        b.z += (LIFT * 2 - b.z) * Math.min(1, dt * 16);
+        b.vx = b.vy = 0; b.vz = 0;
+        b.q *= Math.exp(-14 * dt); b.sx = 1 + b.q * 0.7; b.sy = 1 - b.q;
+        b.angle += (b.targetAngle - b.angle) * Math.min(1, dt * 8);
         continue;
       }
 
@@ -445,7 +510,7 @@ export class World {
     let any = false;
     for (const o of this.bodies) if (!o.temp && (o.material === 'fire' || o.material === 'liquid')) { any = true; break; }
     for (const b of this.bodies) {
-      if (b.temp || b.outside) continue;
+      if (b.temp || b.outside || b.carried) continue;
       if (!any && b.zone === null && b.warm === 0 && b.wet === 0) continue;
       const isSource = b.material === 'fire' || b.material === 'liquid';
       const warmTo = !isSource && !b.held && this.nearFire(b) ? 1 : 0;
@@ -499,7 +564,7 @@ export class World {
   /** A body just came down: if it landed on another, that is a drop. */
   private landed(b: Body, speed: number) {
     for (const o of this.bodies) {
-      if (o === b || !o.solid || o.locked && !o.temp) continue;
+      if (o === b || !o.solid || o.carried || o.locked && !o.temp) continue;
       const d = Math.hypot(o.x - b.x, o.y - b.y);
       if (d < (o.r + b.r) * 0.86) {
         const rm = (b.mass * o.mass) / (b.mass + o.mass);
@@ -512,10 +577,10 @@ export class World {
     const bs = this.bodies;
     for (let i = 0; i < bs.length; i++) {
       const a = bs[i];
-      if (!a.solid || a.temp || a.outside) continue;
+      if (!a.solid || a.temp || a.outside || a.carried) continue;
       for (let j = i + 1; j < bs.length; j++) {
         const b = bs[j];
-        if (!b.solid || b.temp || b.outside) continue;
+        if (!b.solid || b.temp || b.outside || b.carried) continue;
         if (a.locked && b.locked) continue;
         const dx = b.x - a.x, dy = b.y - a.y;
         const min = (a.r + b.r) * 0.86;
@@ -561,10 +626,10 @@ export class World {
     const bs = this.bodies;
     for (let i = 0; i < bs.length; i++) {
       const a = bs[i];
-      if (!a.solid || a.temp || a.outside) continue;
+      if (!a.solid || a.temp || a.outside || a.carried) continue;
       for (let j = i + 1; j < bs.length; j++) {
         const b = bs[j];
-        if (!b.solid || b.temp || b.outside) continue;
+        if (!b.solid || b.temp || b.outside || b.carried) continue;
         const d = Math.hypot(b.x - a.x, b.y - a.y);
         if (d < (a.r + b.r) * 0.86 + 4) {
           const k = a.uid < b.uid ? `${a.uid}|${b.uid}` : `${b.uid}|${a.uid}`;

@@ -104,6 +104,8 @@ export interface Body {
   gx: number; gy: number;
   /** Non-rotating name tag under the body. */
   lbl: HTMLElement | null;
+  /** In a crew creature's claws: it goes where the creature goes and meets nothing on the way. */
+  carried?: boolean;
   /** Display name. */
   name: string;
   /** Extra offset that decays: shakes and jitter. */

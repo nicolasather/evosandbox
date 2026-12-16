@@ -420,7 +420,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     function frame(now: number) {
       raf = 0;
       if (!latest.current.active) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); // never negative: see World.step
       last = now;
       step(dt);
       render(now);
@@ -1425,7 +1425,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       dirty = true;
       if (!d.moved && performance.now() - d.t0 < 380) { tap(d.body); tactile.tap(d.body); }
       // a piece let go over one of the crew is a gift to them (the crew stage listens; nothing else does)
-      if (d.moved && e.type === 'pointerup') window.dispatchEvent(new CustomEvent('evo:piece-drop', { detail: { x: e.clientX, y: e.clientY } }));
+      if (d.moved && e.type === 'pointerup') window.dispatchEvent(new CustomEvent('evo:piece-drop', { detail: { x: e.clientX, y: e.clientY, el: d.body.el } }));
       wake();
     };
 
@@ -1585,17 +1585,20 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         return !hit?.closest('[data-wb-avoid]:not([data-wb-avoid="off"]), .wb-sel');
       },
       element: () => host,
-      canAct: () => !session && !resolving && !mode && !drag && !pull && !act && !trial && !demo && hits.size === 0 && world.touching().length === 0,
+      canAct: () => !session && !resolving && !mode && !drag && !pull && !act && !trial && !demo && hits.size === 0 && world.touching().length === 0 && !world.bodies.some(b => b.carried),
       mergePair: (a, b) => {
         const eng = latest.current.engine;
         if (session || resolving || mode || drag || pull || act || trial || hits.size > 0) return false;
         if (a === b || !eng.holds(a) || !eng.holds(b)) return false;
         lastTap = null;
+        // a creature may have carried the first piece out already: it only needs its partner
+        const here = world.bodies.find(x => x.itemId === a && !x.temp && !x.held && !x.carried && !x.locked && !x.outside);
+        if (here) { lastTap = { body: here, at: performance.now() }; return spawn(b, { tap: true }); }
         if (!spawn(a, { tap: true })) return false;
         return spawn(b, { tap: true });
       },
       returnHome: () => {
-        const free = world.bodies.filter(b => !b.temp && !b.held && drag?.body !== b && sel !== b && act?.b !== b && trial?.body !== b && !(session && (session.a === b || session.b === b)));
+        const free = world.bodies.filter(b => !b.temp && !b.held && !b.carried && drag?.body !== b && sel !== b && act?.b !== b && trial?.body !== b && !(session && (session.a === b || session.b === b)));
         if (session || resolving || free.length === 0) return null;
         const b = free[Math.floor(Math.random() * free.length)];
         const id = b.itemId;
@@ -1603,12 +1606,57 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         return id;
       },
       nudge: (itemId, vx, vy, spin) => {
-        const b = world.bodies.find(x => x.itemId === itemId && !x.temp && !x.held && !x.locked && drag?.body !== x && sel !== x && act?.b !== x && trial?.body !== x && !(session && (session.a === x || session.b === x)));
+        const b = world.bodies.find(x => x.itemId === itemId && !x.temp && !x.held && !x.carried && !x.locked && drag?.body !== x && sel !== x && act?.b !== x && trial?.body !== x && !(session && (session.a === x || session.b === x)));
         if (!b || session || resolving || mode) return false;
         const k = 1 / Math.max(0.6, b.mass);
         b.vx += (vx / zoom) * k; b.vy += (vy / zoom) * k; b.av += spin * k;
         dirty = true; wake();
         return true;
+      },
+      fetch: (itemId, cx, cy) => {
+        if (session || resolving || mode || drag || pull || act || trial || hits.size > 0) return null;
+        if (!latest.current.engine.holds(itemId) || world.w < 50) return null;
+        const p = local(cx, cy);
+        const b = world.spawn(itemId, Math.max(30, Math.min(world.w - 30, p.x)), Math.max(30, Math.min(world.h - 30, p.y)), { z: 0, pop: false });
+        if (!b) return null;
+        if (!world.lift(b)) return null;
+        dirty = true; wake();
+        const mine = () => !!b.carried && world.bodies.includes(b);
+        return {
+          r: b.r * zoom,
+          el: b.el,
+          at: () => toViewport(b.x, b.y - b.z),
+          move: (mx, my) => { if (!mine()) return false; const q = local(mx, my); world.carryTo(b, q.x, q.y + b.z); wake(); return true; },
+          drop: () => { if (mine()) { world.setDown(b); dirty = true; wake(); } },
+          toss: () => { if (mine()) { world.setDown(b); dirty = true; wake(); } },
+        };
+      },
+      carry: el => {
+        const b = world.bodies.find(x => x.el === el);
+        if (!b || session || resolving || mode || drag?.body === b || act?.b === b || trial?.body === b) return null;
+        if (!world.lift(b)) return null;
+        if (sel === b) sel = null;
+        if (lastTap?.body === b) lastTap = null;
+        dirty = true; wake();
+        const mine = () => !!b.carried && world.bodies.includes(b);
+        return {
+          r: b.r * zoom,
+          at: () => toViewport(b.x, b.y - b.z),
+          move: (cx, cy) => {
+            if (!mine()) return false;
+            const p = local(cx, cy);
+            world.carryTo(b, p.x, p.y + b.z);
+            wake();
+            return true;
+          },
+          drop: () => { if (mine()) { world.setDown(b); dirty = true; wake(); } },
+          toss: (vx, vy, spin) => {
+            if (!mine()) return;
+            const k = 1 / Math.max(0.6, b.mass);
+            world.throwCarried(b, (vx / zoom) * k, (vy / zoom) * k);
+            b.av += spin * k; dirty = true; wake();
+          },
+        };
       },
       returnItems: ids => {
         let n = 0;

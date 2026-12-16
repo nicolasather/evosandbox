@@ -224,6 +224,8 @@ export async function runAct(id: ActId, p: ActPort): Promise<void> {
       return;
     }
     case 'lens-closeup': {
+      // with pieces about they peer from where they are: up close to the camera they would be drawn over them
+      if (p.things.length) { await p.play('screen-lens-peer'); return; }
       const a = p.here(), mid: Pt = { x: p.W * 0.5, y: p.H * 0.72 };
       void p.play('move-flight-glide');
       if (!await p.move([a, { x: (a.x + mid.x) / 2, y: p.H * 0.5 }, mid], 1100)) return;

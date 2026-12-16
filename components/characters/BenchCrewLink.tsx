@@ -50,7 +50,7 @@ export function BenchCrewLink({ engine, version, active, mode, busy, view, advan
             const key = [a, b].sort().join('+');
             if (a === b || tried.has(key)) continue;
             tried.add(key); planned = [a, b];
-            return { ok: true, data: { planned: true } };
+            return { ok: true, data: { planned: true, itemId: a } };
           }
           return { ok: false, reason: 'no-pair' };
         }

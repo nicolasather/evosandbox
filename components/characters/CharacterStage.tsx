@@ -25,7 +25,8 @@ import { crewStore } from '@/lib/characters/store';
 import { CHARACTER_IDS, PRIORITY_RANK, type CharacterId, type CharacterMode, type Priority } from '@/lib/characters/types';
 import { benchElement } from '@/lib/craft/bus';
 import { forTarget, hazardStatus, pick, STATUS_FX } from '@/lib/characters/world/catalogue';
-import { applyEffect, pressSafe } from '@/lib/characters/world/effects';
+import { applyEffect, pressSafe, SHOVE } from '@/lib/characters/world/effects';
+import { CrewBodies, HOLD_CLIP, holdPose } from '@/lib/characters/solid';
 import { scanTargets, type Target } from '@/lib/characters/world/scan';
 import { clearHazardProps, spawnHazardProp } from '@/lib/characters/world/props';
 
@@ -162,6 +163,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const awayRef = useRef<CharacterId | null>(null);
   const [away, setAway] = useState<CharacterId | null>(null);
   const actLast = useRef(new Map<ActId, number>());
+  /* keeps them solid against the pieces on the bench, and carries what they pick up */
+  const [bodies] = useState(() => new CrewBodies());
 
   const reduced = osReduced || save.settings.reducedMotion;
   const size = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 64 : 84);
@@ -319,8 +322,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     for (const t of timers.current) window.clearTimeout(t);
     timers.current.clear();
     for (const c of CHARACTER_IDS) { stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; held.current[c]?.release(); delete held.current[c]; stopIdle(c); dir().clearPlaying(c); }
+    for (const c of CHARACTER_IDS) { const el = actors.current[c]; if (el) bodies.drop(el); }
     dir().speech.clear();
-  }, [dir, stopGlide, stopIdle]);
+  }, [bodies, dir, stopGlide, stopIdle]);
 
   /** Play one clip for one or more creatures on one shared timeline. Resolves when the lead's clip ends (or is cancelled). */
   const play = useCallback((cast: CharacterId[], clipId: string, prio: Priority, travelDir?: 1 | -1, hint?: 'toward-cursor' | 'away-cursor', quiet = false, keepGlide = false): Promise<'done' | 'cancelled' | 'skipped'> => {
@@ -467,9 +471,21 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       d.speech.offer({ speakerId: c, lineId: `world.${it.verb}`, text, priority: prio, expiresAt: Date.now() + 2500, voiceCueId: `vc.${c}.world.${it.verb}` });
     };
     let applied = false;
+    // a piece they are not just hitting, they pick up and hold while they play with it
+    if (el && !hz && t.itemId && (it.mood !== 'annoy' || it.clips.some(x => HOLD_CLIP.test(x)))) bodies.pickUp(el, t.el, holdPose(it.clips));
+    const holding = () => !!el && bodies.carrying(el);
+    /* a short stroll with it, out and back */
+    const stroll = async (dx: number) => {
+      const at = place.current[c].free; if (!at) return;
+      const x = Math.min(g.W - g.h - 8, Math.max(g.h + 8, at.x + dx));
+      face(c, x >= at.x ? 1 : -1);
+      await runKeys(c, freePath({ x: at.x, y: at.y, rot: 0 }, { x, y: at.y, rot: 0 }), 800, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }))?.done;
+    };
+    try {
     for (let i = 0; i < it.clips.length; i++) {
       if (my !== epoch.current || !place.current[c].free) return 'cancelled';
-      if (i === it.clips.length - 1) {
+      if (it.clips[i] === 'object-carry-walk' && holding()) void stroll(-facing * g.S * 1.6);
+      if (i === it.clips.length - 1 && !holding()) {
         if (t.kind.startsWith('button:')) { const run = await actionRegistry.run(modeRef.current, 'ui.pressSafeButton', { key: t.key }); applied = run.ok; }
         else if (!hz) applied = applyEffect(t, it.effect, facing).applied;
         else applied = true;
@@ -477,6 +493,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       }
       if (await play([c], it.clips[i], 'ambient', undefined, undefined, true, true) !== 'done') return 'cancelled';
     }
+    if (el && holding()) {
+      const sh = SHOVE[it.effect];
+      say(it.say);
+      if (sh && (it.effect === 'toss' || it.effect === 'knock')) bodies.toss(el, sh.vx * facing, sh.vy, sh.spin * facing);
+      else { await bodies.putBack(el); applyEffect(t, it.effect, facing); }
+      applied = true;
+    }
+    } finally { if (el) bodies.drop(el); }
     if (hz) {
       const { status, flee } = hazardStatus(t.hazard!, it.verb);
       if (status && el) {
@@ -496,7 +520,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     await new Promise<void>(res => window.setTimeout(res, 500));
     if (el) delete el.dataset.world;
     return place.current[c].free ? returnToLoop(c) : 'done';
-  }, [dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
+  }, [bodies, dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
 
   /** One of the new actions (lib/characters/acts): the stage gives it a small port onto the screen. */
   const performAct = useCallback(async (c: CharacterId, forced?: ActId): Promise<'done' | 'cancelled' | 'skipped'> => {
@@ -579,6 +603,18 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return startSprings(() => (document.hidden ? [] : Array.from(laneRef.current?.querySelectorAll('.crew-actor:not([data-away]) .crew-rig') ?? [])));
   }, [reduced, mounted]);
 
+  // one frame loop keeps every creature out of the pieces (and moves what they are holding)
+  useEffect(() => {
+    let raf = 0, last = performance.now();
+    const frame = (now: number) => {
+      bodies.frame(CHARACTER_IDS.map(c => actors.current[c]).filter((e): e is HTMLElement => !!e), Math.max(0, now - last));
+      last = now;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); bodies.stop(); };
+  }, [bodies]);
+
   /** Go to s1 along the border in one continuous glide, running the given walk poses in place on top. */
   const travelTo = useCallback(async (c: CharacterId, s1: number, clips: string[], prio: Priority, quiet: boolean, speed: number): Promise<'done' | 'cancelled' | 'skipped'> => {
     const my = epoch.current;
@@ -656,12 +692,17 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   }, [dir, excursion, getGeo, performAct, play, restSpot, returnToLoop, travelTo, worldVisit]);
 
   /** Someone gave one of them something (an inventory item or a bench piece dropped on them): they catch it, react, and the others come over. */
-  const receive = useCallback((c: CharacterId) => {
+  const receive = useCallback((c: CharacterId, piece?: Element) => {
     const d = dir();
     if (!readyRef.current || !d.active().includes(c)) return;
     const g = GIFT[c];
     d.speech.offer({ speakerId: c, lineId: g.id, text: g.text, priority: 'major', expiresAt: Date.now() + 3000, voiceCueId: `vc.${c}.${g.id}` }, true);
-    void (async () => { for (const id of g.clips) { if (await play([c], id, 'major') !== 'done') break; } })();
+    const actor = actors.current[c];
+    const took = !!piece && !!actor && bodies.pickUp(actor, piece, 'front');
+    void (async () => {
+      for (const id of g.clips) { if (await play([c], id, 'major') !== 'done') break; }
+      if (took && actor) await bodies.putBack(actor);
+    })();
     const geo = getGeo();
     for (const o of d.active().filter(x => x !== c)) {
       void (async () => {
@@ -670,11 +711,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         void play([o], 'emotion-curious', 'normal');
       })();
     }
-  }, [dir, getGeo, play, travelTo]);
-  const giveAt = useCallback((x: number, y: number) => {
+  }, [bodies, dir, getGeo, play, travelTo]);
+  const giveAt = useCallback((x: number, y: number, piece?: Element) => {
     for (const c of CHARACTER_IDS) {
       const r = actors.current[c]?.getBoundingClientRect(); if (!r || !r.width) continue;
-      if (x >= r.left - 18 && x <= r.right + 18 && y >= r.top - 18 && y <= r.bottom + 18) { receive(c); return; }
+      if (x >= r.left - 18 && x <= r.right + 18 && y >= r.top - 18 && y <= r.bottom + 18) { receive(c, piece); return; }
     }
   }, [receive]);
 
@@ -690,9 +731,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     await play([c], 'emotion-curious', 'normal');
     if (inv) await walkTo(c, inv.left + inv.width / 2 - size() / 2);
     if (await play([c], 'object-squat-pickup', 'normal') !== 'done') return;
-    if (bench) {
-      if (await walkTo(c, bench.left + bench.width / 2 - size() / 2, ['object-carry-walk']) !== 'done') return;
-    }
+    const me = actors.current[c], itemId = (plan.data as { itemId?: string } | undefined)?.itemId;
+    // the piece really comes out of the inventory into its claws and is carried to the bench
+    if (me && itemId && inv) bodies.fetch(me, itemId, inv.left + inv.width / 2, inv.top + inv.height / 2, 'front');
+    try {
+      if (bench) {
+        if (await walkTo(c, bench.left + bench.width / 2 - size() / 2, ['object-carry-walk']) !== 'done') return;
+      }
+    } finally { if (me) bodies.drop(me); }
     const hold = play([c], 'mode-puzzle-hold-breath', 'normal');
     const run = await actionRegistry.run(p.mode, 'bench.tryRandomMerge', { phase: 'run' });
     void hold;
@@ -701,7 +747,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     else await play([c], 'object-place-carefully', 'normal');
     await walkTo(c, homeS(c));
     } finally { merging.current = false; }
-  }, [homeS, play, walkTo]);
+  }, [bodies, homeS, play, walkTo]);
 
   const perform = useCallback((p: Performance) => {
     const d = dir();
@@ -830,7 +876,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       // an inventory item let go over one of them is a gift
       if (dragItem.current && Date.now() - dragItem.current < 30_000) { dragItem.current = 0; giveAt(e.clientX, e.clientY); }
     };
-    const piece = (e: Event) => { const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail; giveAt(x, y); };
+    // the event names the piece that was let go, so it can be taken into their claws
+    const piece = (e: Event) => { const { x, y, el } = (e as CustomEvent<{ x: number; y: number; el?: Element }>).detail; giveAt(x, y, el); };
     window.addEventListener('evo:piece-drop', piece);
     const key = () => d.noteInput();
     let lastScroll = 0;
@@ -930,9 +977,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const prev = awayRef.current;
     if (prev === c) return;
     awayRef.current = c; setAway(c);
-    if (c) { stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
+    if (c) { const el = actors.current[c]; if (el) bodies.drop(el); stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
     if (prev) { roaming.current[prev] = false; later(() => { setS(prev, homeS(prev)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
-  }, [dir, homeS, later, play, setS, startIdle, stopGlide, stopIdle]);
+  }, [bodies, dir, homeS, later, play, setS, startIdle, stopGlide, stopIdle]);
 
   /* ── the creature's own controls ──────────────────────────────── */
 
