@@ -19,3 +19,23 @@
 ## 3. Rủi ro và điểm cần duyệt
 - Game đọc dữ liệu tĩnh khi build; item mới phải được hợp nhất vào luồng hiện có. Cách hợp nhất cần anh duyệt (xem Quyết định mới).
 - Tài liệu cũ (README, plans/) nhắc các thư mục không tồn tại trong repo; cần ghi chú khi triển khai.
+
+## 4. Phát hiện mới: lớp `creative` đã có sẵn nhưng thiếu migration [Sự thật]
+- `lib/server/creative/db/migrate.ts` đọc `db/migrations/NNN_*.sql` và tạo schema Postgres `creative`. Tệp `db/migrations/` KHÔNG có trong repo, nên lớp này không chạy được từ repo này.
+- `lib/server/creative/` là hệ thống đề xuất "tuyến thay thế" (alternative route) qua mô hình AI, có ngân sách, kill switch và duyệt bằng người. Các cờ `CREATIVE_*` đều tắt.
+- Hệ quả: M1 KHÔNG ghi đè hay trùng với `creative`. Schema mới là `ai_gen`, migration nằm trong `supabase/migrations/`.
+- Rủi ro: nếu sau này hai hệ thống cùng dùng bảng item/recipe thì phải thống nhất. Cần anh quyết định (xem D9).
+
+## 5. M1 đã triển khai (16/12/2026)
+- Tệp: `supabase/migrations/20261216000001_ai_items.sql`.
+- Bảng: `ai_gen.items` (item AI, có ràng buộc id, họ 01–40, màu hex, SVG ≤ 200 KB, trạng thái pending/ready/rejected, description luôn NULL), `ai_gen.recipes` (cặp đã sắp xếp + action, khóa chính chống trùng), `ai_gen.jobs` (tối đa 1 job đang chạy cho mỗi recipe: chống trùng khi nhiều người chơi cùng lúc).
+- Tên item duy nhất (không phân biệt hoa thường) chỉ giữa các item `ready`.
+- RLS bật cho cả 3 bảng. `anon` chỉ đọc item `ready` và recipe trỏ tới chúng. `jobs` không có quyền cho client.
+- Test: `lib/ai-gen/__tests__/schema.db.test.ts`, 12 test, chạy trên PGlite (Postgres thật trong WASM).
+- Lệnh chạy: `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/ai-gen`. Không có script `test:db` trong package.json, mặc dù tài liệu cũ nhắc tới.
+- Chưa làm: chạy trên Postgres server thật, chạy trên Supabase thật (chưa có project).
+
+## 6. Lớp truy xuất hợp nhất (dự kiến M2)
+- `getRecipe(a, b, action)`: tra bảng tĩnh → bảng `ai_gen.recipes` (qua cache) → báo "chưa có".
+- Cache trong bộ nhớ có TTL; Supabase lỗi thì trả về "chưa có" và game vẫn chạy với 2.998 item gốc (D10).
+- Chống trùng: `INSERT ... ON CONFLICT` vào `ai_gen.jobs`; người thắng tạo job, người khác chờ kết quả.

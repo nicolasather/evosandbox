@@ -14,3 +14,10 @@ Ngày: 16/12/2026. Người quyết định: Anh Tuấn (qua thread Evosandbox).
 
 ## Cần anh duyệt sau này
 - Chọn nơi lưu item mới khi game đang đọc file tĩnh `data/db.json` (xem AI_GENERATION_ARCHITECTURE.md, mục 3).
+
+## Quyết định ngày 16/12/2026 (vòng 2)
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| D8 | Lưu runtime: đọc item AI từ Supabase lúc chạy (không xuất ra file tĩnh). 2.998 item gốc giữ nguyên trong `data/`. Thứ tự tra cứu: tĩnh → Supabase → AI. | Đã chốt |
+| D9 | Migration mới đặt ở `supabase/migrations/`, dùng schema riêng `ai_gen`. Không dùng schema `creative` hay thư mục `db/migrations/` (xem ARCHITECTURE mục 4). | Đề xuất của Claude, chờ anh xác nhận |
+| D10 | Game phải chạy bình thường khi Supabase lỗi: chỉ dùng 2.998 item gốc. | Đã chốt |
