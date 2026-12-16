@@ -1,10 +1,11 @@
-import { canonicalPair } from './pair';
+import { canonicalPair, multisetKey } from './pair';
 
 /* Index of the 2.998 static recipes, built once from the game's own data (data/db.json `nodes[].rec`).
    Read-only: the static data is never written by this system (decision D8). */
 
 export interface StaticNode {
   id: string;
+  n?: string;
   rec?: ReadonlyArray<readonly string[]>;
 }
 
@@ -25,4 +26,21 @@ export function buildStaticIndex(nodes: readonly StaticNode[]): StaticIndex {
     }
   }
   return index;
+}
+
+/** Every static recipe of every size, as game multiset keys (D11). */
+export function buildMultisetSet(nodes: readonly StaticNode[]): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const node of nodes) for (const r of node.rec ?? []) if (r.length >= 2 && r.length <= 5) out.add(multisetKey(r));
+  return out;
+}
+
+/** Lower-cased names and ids of all static items: an AI item may not reuse either (result already exists). */
+export function buildReservedNames(nodes: ReadonlyArray<{ id: string; n?: string }>): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const node of nodes) {
+    out.add(node.id.toLowerCase());
+    if (node.n) out.add(node.n.trim().toLowerCase());
+  }
+  return out;
 }

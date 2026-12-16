@@ -26,3 +26,7 @@ export function canonicalPair(a: string, b: string, action = ''): CanonicalPair 
   const [itemA, itemB] = a <= b ? [a, b] : [b, a];
   return { itemA, itemB, action, key: `${itemA}\u001f${itemB}\u001f${action}` };
 }
+
+/** The same key the game uses for its recipe index (lib/processing/overlay.ts `multiKey`):
+   sorted ids joined by one space. Used to check static recipes of any size (2 to 5 pieces). */
+export const multisetKey = (ids: readonly string[]): string => [...ids].sort().join(' ');

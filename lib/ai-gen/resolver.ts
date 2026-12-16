@@ -1,5 +1,7 @@
-import { canonicalPair, type CanonicalPair } from './pair';
+import { canonicalPair, multisetKey, type CanonicalPair } from './pair';
 import { validateDraft } from './validate';
+import { chooseFamily } from './family';
+import { generateItemArt } from './art/generate';
 import { isUniqueViolation, aiItemId, type GenStore } from './store';
 import type { ItemProvider } from './provider';
 import type { StaticIndex } from './staticIndex';
@@ -18,6 +20,10 @@ import type { Resolution, UnavailableReason } from './types';
 
 export interface ResolverDeps {
   staticIndex: StaticIndex;
+  /** every static recipe of every size, as game multiset keys (D11) */
+  staticMultisets?: ReadonlySet<string>;
+  /** lower-cased names and ids of static items: an AI item may not reuse them */
+  reservedNames?: ReadonlySet<string>;
   store: GenStore;
   cache: TtlCache<{ itemId: string }>;
   /** null means generation is off: unknown pairs answer not_found. */
@@ -74,10 +80,18 @@ export function createResolver(deps: ResolverDeps): Resolver {
 
     const checked = validateDraft(raw);
     if (!checked.ok) return fail('invalid_output');
+    const { name, familyId: hint, colorHex } = checked.draft;
+
+    // D11 / result identity: never add an item whose name or id already exists in the static data.
+    if (deps.reservedNames?.has(name.trim().toLowerCase())) return fail('name_taken');
+
+    const familyId = chooseFamily(name, aiItemId(pair), hint);
+    const art = generateItemArt({ familyId, colorHex, seed: pair.key });
+    if (!art.ok) return fail('invalid_output');
 
     let committed;
     try {
-      committed = await deps.store.commitGenerated(jobId, pair, aiItemId(pair), checked.draft);
+      committed = await deps.store.commitGenerated(jobId, pair, aiItemId(pair), { name, familyId: art.familyId, colorHex: art.colorHex, svg2d: art.svg });
     } catch (err) {
       if (isUniqueViolation(err, 'ai_items_ready_name_key')) return fail('name_taken');
       deps.onError?.('commitGenerated', err);
@@ -91,9 +105,13 @@ export function createResolver(deps: ResolverDeps): Resolver {
   }
 
   async function resolveOnce(pair: CanonicalPair): Promise<Resolution> {
-    // 1. static
+    // 1. static (pair index, then every recipe size through the game's multiset key)
     const staticHit = deps.staticIndex.get(pair.key);
     if (staticHit) return { kind: 'found', itemId: staticHit, source: 'static' };
+    if (deps.staticMultisets?.has(multisetKey([pair.itemA, pair.itemB]))) {
+      // a static recipe of another size covers this exact multiset: never generate over it
+      return { kind: 'not_found' };
+    }
 
     // 2. cache
     const cached = deps.cache.get(pair.key);

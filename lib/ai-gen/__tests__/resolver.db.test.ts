@@ -8,10 +8,9 @@ import { closeAllDbs, freshDb, sqlPortFor } from '../testing/pglite';
 import type { ItemProvider } from '../provider';
 import type { Resolution } from '../types';
 
-const GOOD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>';
-
+/** Provider output is metadata only (M3): the server draws the art. */
 function draft(name: string, family = '03') {
-  return { name, familyId: family, colorHex: '#AABBCC', svg2d: GOOD_SVG };
+  return { name, familyId: family, colorHex: '#AABBCC' };
 }
 
 class CountingProvider implements ItemProvider {
@@ -29,11 +28,15 @@ function build(opts: {
   failing?: { on: boolean };
   timeoutMs?: number;
   errors?: unknown[];
+  reserved?: Set<string>;
+  multisets?: Set<string>;
 }) {
   const failing = opts.failing ?? { on: false };
   const store = createGenStore(sqlPortFor(opts.db, failing));
   return createResolver({
     staticIndex: STATIC,
+    reservedNames: opts.reserved,
+    staticMultisets: opts.multisets,
     store,
     cache: createTtlCache({ ttlMs: 60_000, maxEntries: 100 }),
     provider: opts.provider,
@@ -68,8 +71,11 @@ describe('resolver with ai_gen on PGlite', () => {
     const second = build({ db, provider });
     expect(await second.resolve('wood', 'bone')).toEqual({ kind: 'found', itemId: id, source: 'ai' });
     expect(provider.calls).toBe(1);
-    const stored = await db.query<{ name: string; status: string; description: string | null }>('SELECT name, status, description FROM ai_gen.items');
-    expect(stored.rows).toEqual([{ name: 'Test Item 1', status: 'ready', description: null }]);
+    const stored = await db.query<{ name: string; status: string; description: string | null; svg_2d: string; family_id: string }>(
+      'SELECT name, status, description, svg_2d, family_id FROM ai_gen.items');
+    expect(stored.rows.map(r => ({ name: r.name, status: r.status, description: r.description }))).toEqual([{ name: 'Test Item 1', status: 'ready', description: null }]);
+    expect(stored.rows[0].svg_2d.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-family="')).toBe(true);
+    expect(stored.rows[0].family_id).toMatch(/^(0[1-9]|[1-3][0-9]|40)$/);
   });
 
   test('generation off: unknown pair is not_found and nothing is written', async () => {
@@ -148,7 +154,7 @@ describe('resolver with ai_gen on PGlite', () => {
 
   test('invalid provider output is refused and nothing is stored', async () => {
     const db = await freshDb();
-    const provider = new CountingProvider(() => ({ name: 'Evil', familyId: '01', colorHex: '#000000', svg2d: '<svg><script>alert(1)</script></svg>' }));
+    const provider = new CountingProvider(() => ({ name: 'Evil', familyId: '01', colorHex: '#000000', svg2d: '<svg><script>alert(1)</script></svg>' }));  // extra field: refused (strict)
     const r = await build({ db, provider }).resolve('reed', 'clay');
     expect(r).toEqual({ kind: 'unavailable', reason: 'invalid_output' });
     const n = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM ai_gen.items');
@@ -193,6 +199,23 @@ describe('resolver with ai_gen on PGlite', () => {
     expect(a.kind).toBe('generated');
     expect(b.kind).toBe('generated');
     expect((a as { itemId: string }).itemId).not.toBe((b as { itemId: string }).itemId);
+  });
+
+  test('name reserved by a static item is refused (result already exists)', async () => {
+    const db = await freshDb();
+    const provider = new CountingProvider(() => draft('Flint'));
+    const r = await build({ db, provider, reserved: new Set(['flint']) }).resolve('reed', 'bone');
+    expect(r).toEqual({ kind: 'unavailable', reason: 'name_taken' });
+    const n = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM ai_gen.items');
+    expect(n.rows[0].n).toBe(0);
+  });
+
+  test('a static recipe of another size blocks generation for that multiset', async () => {
+    const db = await freshDb();
+    const provider = new CountingProvider();
+    const res = build({ db, provider, multisets: new Set(['bone reed']) });
+    expect(await res.resolve('reed', 'bone')).toEqual({ kind: 'not_found' });
+    expect(provider.calls).toBe(0);
   });
 
   test('bad input throws PairError before any database call', async () => {

@@ -2,7 +2,7 @@ import 'server-only';
 import { createResolver, type Resolver } from './resolver';
 import { createGenStore, type GenStore, type SqlPort } from './store';
 import { createTtlCache } from './cache';
-import { buildStaticIndex, type StaticNode } from './staticIndex';
+import { buildMultisetSet, buildReservedNames, buildStaticIndex, type StaticNode } from './staticIndex';
 import { MockProvider, type ItemProvider } from './provider';
 import staticNodesFile from '@/data/db.json';
 
@@ -43,8 +43,11 @@ export async function getResolver(): Promise<Resolver> {
   const provider: ItemProvider | null = enabled ? new MockProvider() : null;
   const url = process.env.AI_GEN_DATABASE_URL;
   const sql = url ? await pgSql(url) : null;
+  const nodes = (staticNodesFile as { nodes: StaticNode[] }).nodes;
   const resolver = createResolver({
-    staticIndex: buildStaticIndex((staticNodesFile as { nodes: StaticNode[] }).nodes),
+    staticIndex: buildStaticIndex(nodes),
+    staticMultisets: buildMultisetSet(nodes),
+    reservedNames: buildReservedNames(nodes as { id: string; n?: string }[]),
     store: storeFrom(sql),
     cache: createTtlCache({ ttlMs: 10 * 60_000, maxEntries: 5000 }),
     provider,
