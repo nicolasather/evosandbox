@@ -5,8 +5,10 @@ import { join } from 'node:path';
 
 const SQL = readFileSync(join(process.cwd(), 'supabase/migrations/20261216000001_ai_items.sql'), 'utf8');
 
+const opened: PGlite[] = [];
 async function fresh() {
   const db = new PGlite();
+  opened.push(db);
   // The migration grants to anon when that role exists; Supabase has it, PGlite does not.
   await db.exec("CREATE ROLE anon NOLOGIN");
   await db.exec(SQL);
@@ -21,6 +23,7 @@ async function expectFail(p: Promise<unknown>) {
 }
 
 describe('ai_gen schema (M1)', () => {
+  afterAll(() => Promise.all(opened.map(d => d.close())).then(() => undefined));
   test('migration applies and is idempotent', async () => {
     const db = await fresh();
     await expect(db.exec(SQL)).resolves.toBeDefined();

@@ -21,3 +21,9 @@ Ngày: 16/12/2026. Người quyết định: Anh Tuấn (qua thread Evosandbox).
 | D8 | Lưu runtime: đọc item AI từ Supabase lúc chạy (không xuất ra file tĩnh). 2.998 item gốc giữ nguyên trong `data/`. Thứ tự tra cứu: tĩnh → Supabase → AI. | Đã chốt |
 | D9 | Migration mới đặt ở `supabase/migrations/`, dùng schema riêng `ai_gen`. Không dùng schema `creative` hay thư mục `db/migrations/` (xem ARCHITECTURE mục 4). | Đề xuất của Claude, chờ anh xác nhận |
 | D10 | Game phải chạy bình thường khi Supabase lỗi: chỉ dùng 2.998 item gốc. | Đã chốt |
+
+## Quyết định ngày 16/12/2026 (vòng 3)
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| D9 | Anh xác nhận: schema `ai_gen` riêng trong cùng database Supabase. Không sửa hay phá hệ thống `creative`. Tích hợp sau này phải đề xuất riêng. | Đã chốt |
+| D11 | Cần quyết: 203 node có công thức 3–5 nguyên liệu. Hiện M2 chỉ dùng cặp 2 nguyên liệu. Đề xuất: giữ nguyên, nhưng trước khi bật AI cần kiểm tra cặp nào vừa là phần của công thức nhiều nguyên liệu. | Chờ anh quyết định |

@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS ai_gen.recipes (
   result_item_id text NOT NULL REFERENCES ai_gen.items (id) ON DELETE RESTRICT,
   created_at     timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (item_a, item_b, action),
-  CONSTRAINT ai_recipes_sorted CHECK (item_a <= item_b)
+  CONSTRAINT ai_recipes_sorted CHECK (item_a COLLATE "C" <= item_b COLLATE "C")
 );
 CREATE INDEX IF NOT EXISTS ai_recipes_result_idx ON ai_gen.recipes (result_item_id);
 
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS ai_gen.jobs (
   locked_until   timestamptz,
   created_at     timestamptz NOT NULL DEFAULT now(),
   updated_at     timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT ai_jobs_sorted CHECK (item_a <= item_b)
+  CONSTRAINT ai_jobs_sorted CHECK (item_a COLLATE "C" <= item_b COLLATE "C")
 );
 CREATE UNIQUE INDEX IF NOT EXISTS ai_jobs_one_active_per_recipe
   ON ai_gen.jobs (item_a, item_b, action) WHERE status IN ('queued', 'running');

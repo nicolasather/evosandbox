@@ -9,22 +9,39 @@ Cập nhật: 16/12/2026 (phiên đầu).
 | M2–M7 | Chưa bắt đầu | |
 
 ## Đã làm
-- Tạo: AI_GENERATION_PLAN.md, AI_GENERATION_ARCHITECTURE.md, AI_GENERATION_DECISIONS.md, AI_GENERATION_STATUS.md.
-- M1: `supabase/migrations/20261216000001_ai_items.sql` (schema `ai_gen`: items, recipes, jobs, RLS).
-- Test: `lib/ai-gen/__tests__/schema.db.test.ts` (12 test, PASS trên PGlite, lệnh trong ARCHITECTURE mục 5).
-- Cài dependencies bằng `npm ci` (thành công, exit 0).
+- Tài liệu: PLAN, ARCHITECTURE, DECISIONS, STATUS (cập nhật 16/12/2026, vòng 3).
+- M1: `supabase/migrations/20261216000001_ai_items.sql` (schema `ai_gen`: items, recipes, jobs, RLS; ràng buộc sắp xếp dùng COLLATE "C").
+- M2 (code trong `lib/ai-gen/`):
+  - `pair.ts` khóa cặp chuẩn hóa (A,B,action), sắp xếp theo thứ tự code unit.
+  - `staticIndex.ts` chỉ mục 2-slot từ data/db.json, chỉ đọc.
+  - `cache.ts` cache TTL chỉ lưu kết quả thành công.
+  - `validate.ts` kiểm tra đầu ra provider (họ 01–40, màu hex, SVG cấm script/on*/href ngoài).
+  - `provider.ts` MockProvider xác định, không cần khóa API.
+  - `store.ts` truy cập Postgres: claim job có lease, commit item + recipe trong transaction, xử lý race.
+  - `resolver.ts` thứ tự: tĩnh → cache → Supabase → (tắt: not_found) → claim → provider → commit. Lỗi store/provider trả `unavailable`, không bao giờ tạo item.
+  - `server.ts` + `app/api/ai-gen/combine/route.ts`: POST {a,b,action}. Mặc định tắt (AI_GEN_ENABLED).
+- Test:
+  - `lib/ai-gen/__tests__/unit.test.ts`: 23 test (pair, index trên data thật, cache, validate, mock).
+  - `lib/ai-gen/__tests__/schema.db.test.ts`: 12 test.
+  - `lib/ai-gen/__tests__/resolver.db.test.ts`: 16 test, PGlite (cache, fallback, trùng trong 1 và 2 tiến trình, Supabase lỗi, provider lỗi/timeout/output sai, name trùng, lease hết hạn, job đang chạy, action).
 
-## Đã kiểm tra (chỉ đọc)
-- Số nút, số SVG nội tuyến, số họ, số tệp SVG (xem ARCHITECTURE mục 1).
+## Kết quả kiểm tra (16/12/2026)
+- `npx tsc --noEmit`: 0 lỗi.
+- `npx eslint .`: exit 0.
+- `npx jest` (cấu hình mặc định): 237 suite, 2.068 test, tất cả PASS.
+- `jest.db.config.js` (cần `NODE_OPTIONS=--experimental-vm-modules`): suite ai-gen PASS (28 test). Suite `lib/server/creative/*.db.test.ts` FAIL: 113 test, do thiếu thư mục `db/migrations/` (ENOENT). Lỗi có sẵn trong repo, không do thay đổi này.
+- Chưa chạy: `next build`, gọi HTTP thật tới route, Postgres server thật, Supabase thật.
 
 ## Chưa kiểm tra
-- Gemini: không có khóa, chưa gọi.
-- Build và test toàn bộ: chưa chạy trong phiên này.
+- Route `/api/ai-gen/combine` chưa có test HTTP.
+- Chưa chạy trên Postgres server thật.
 
-## Chưa kiểm tra trong vòng này
-- `npm run typecheck`, `npm run lint`, toàn bộ `jest`: chưa chạy.
-- Migration chưa chạy trên Postgres server thật.
+## Rủi ro còn lại
+- Cặp tĩnh chỉ lấy 2-slot. 203 node có công thức 3–5 nguyên liệu (401 dòng không phải cặp). Nếu game dùng công thức nhiều nguyên liệu để trả về item thì AI có thể tạo item trùng với công thức đó. Cần anh quyết định (xem DECISIONS D11).
+- MockProvider tạo tên và SVG placeholder. M3 sẽ thay SVG.
+- Chưa có giới hạn tần suất cho route; mỗi cặp mới có thể gọi provider một lần (khi provider lỗi, lần sau thử lại).
+- Lần thất bại của provider không có backoff.
 
 ## Bước tiếp theo
-1. Anh xác nhận D9 (vị trí migration, schema `ai_gen`).
-2. M2: lớp truy xuất hợp nhất + Mock provider + API tạo tổ hợp, có test đồng thời và test khi Supabase lỗi.
+1. Anh xác nhận D11 (công thức nhiều nguyên liệu).
+2. M3: sinh SVG procedural theo 40 họ, thay placeholder.

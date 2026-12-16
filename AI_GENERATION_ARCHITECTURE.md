@@ -39,3 +39,14 @@
 - `getRecipe(a, b, action)`: tra bảng tĩnh → bảng `ai_gen.recipes` (qua cache) → báo "chưa có".
 - Cache trong bộ nhớ có TTL; Supabase lỗi thì trả về "chưa có" và game vẫn chạy với 2.998 item gốc (D10).
 - Chống trùng: `INSERT ... ON CONFLICT` vào `ai_gen.jobs`; người thắng tạo job, người khác chờ kết quả.
+
+## 7. Thực thi M2 (16/12/2026)
+- Thứ tự tra cứu trong `lib/ai-gen/resolver.ts`: tĩnh → cache → `ai_gen.recipes` → (generation tắt: not_found) → claim job → kiểm tra lại recipe → provider (có timeout) → validate → commit trong transaction → finish job.
+- Phân biệt rõ kết quả: `found` (static/ai), `generated`, `pending` (job khác đang chạy), `not_found` (không có recipe và tắt AI), `unavailable` (store_error, provider_error, timeout, invalid_output, name_taken). Lỗi store không bao giờ được coi là not_found.
+- Chống trùng 3 lớp: (a) cùng tiến trình dùng chung promise theo khóa cặp; (b) index một phần `ai_gen.jobs` (chỉ một job queued/running cho mỗi cặp); (c) `ON CONFLICT` trên recipe trong transaction, nếu thua thì giữ recipe đã có và rollback item mới.
+- Lease: job có `locked_until`. Job hết hạn được đánh dấu `lease_expired` trước khi claim lại.
+- Khóa cặp: `item_a <= item_b` theo thứ tự code unit, khớp COLLATE "C" của Postgres.
+- Item id AI = `ai-` + 16 ký tự đầu của SHA-256 khóa cặp. Cùng cặp luôn ra cùng id.
+- Server wiring: `lib/ai-gen/server.ts` (server-only), đọc env `AI_GEN_ENABLED`, `AI_GEN_PROVIDER` (chỉ 'mock'), `AI_GEN_DATABASE_URL`, `AI_GEN_PROVIDER_TIMEOUT_MS`. Không đọc service-role key. Không có `AI_GEN_DATABASE_URL` thì chỉ dùng dữ liệu tĩnh.
+- Route: `app/api/ai-gen/combine/route.ts`, POST, body tối đa 1 KB. Trả 200 (found/generated), 202 (pending), 503 (unavailable), 400 (invalid).
+- Frontend chưa tích hợp (M5).
