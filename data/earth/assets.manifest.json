@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "_note": "Earth assets. ONLY images or videos supplied by the owner (put the files in public/earth/) or already in this project. Never generated. Add one entry per file; see docs/EARTH_FRAMEWORK.md. Empty on purpose: no assets have been supplied yet.",
+  "assets": []
+}

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ITEM_CLASSES, DEFAULT_AI_ITEM_CLASS, type ItemClass } from '@/lib/classification';
 
 /* Provider output is untrusted text. This is the only place its metadata becomes data.
    The provider returns METADATA ONLY (name, colour, a family hint). The artwork is made by the server
@@ -9,12 +10,15 @@ export interface ProviderDraft {
   familyId: string;  // hint only: the server re-derives the family from the name (see chooseFamily)
   /** real-world colour, or null when the item has no identifiable real-world colour (M4) */
   colorHex: string | null;
+  /** real_world | future | speculative | non_civilization. Missing from the provider => speculative. */
+  itemClass: ItemClass;
 }
 
 const draftSchema = z.object({
   name: z.string().trim().min(1).max(80).regex(/^[\p{L}\p{N} '\-]+$/u, 'name has unsupported characters'),
   familyId: z.string().regex(/^(0[1-9]|[1-3][0-9]|40)$/, 'familyId must be 01..40'),
   colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colorHex must be #RRGGBB').nullable(),
+  itemClass: z.enum(ITEM_CLASSES).optional(),
 }).strict();
 
 export type ValidationResult =
@@ -26,5 +30,5 @@ export function validateDraft(raw: unknown): ValidationResult {
   if (!parsed.success) {
     return { ok: false, code: 'invalid_output', message: parsed.error.issues[0]?.message ?? 'invalid' };
   }
-  return { ok: true, draft: parsed.data };
+  return { ok: true, draft: { ...parsed.data, itemClass: parsed.data.itemClass ?? DEFAULT_AI_ITEM_CLASS } };
 }

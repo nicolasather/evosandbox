@@ -29,6 +29,7 @@ import { EraShift } from './fx/EraShift';
 import { QuestionCard } from './QuestionCard';
 import { NarratorView } from './Narrator';
 import { UnlockNotice } from './UnlockNotice';
+import { NewsTicker } from './news/NewsTicker';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
 import { useDevOverrides } from '@/lib/dev/overrides';
 import { unlockMemory } from '@/lib/unlocks/store';
@@ -599,6 +600,9 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
       {/* The crew's link to this bench: real progress, readiness, what makes the player busy, and the narrow bench actions. */}
       <BenchCrewLink engine={engine} version={version} active={s.entered && reveal >= 6} mode={variant === 'civilization' ? 'civilization' : 'main-evolution'}
         busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen || gate !== null} view={view} advanced={unlocks.has('companion')} />
+
+      {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
+      <NewsTicker engine={engine} version={version} active={s.entered && reveal >= 6} />
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} onReplay={replayJourney} />
 

@@ -59,3 +59,9 @@
 - Trình duyệt: `lib/ai-gen/client/runtime.ts` gom yêu cầu trùng, thử lại `pending` có hạn, ghi mirror `evo.aigen.v1` để khôi phục trước khi load save.
 - Route: `POST /api/ai-gen/combine` (đính kèm `item`), `GET /api/ai-gen/catalog`.
 - Giới hạn: chưa test trên Supabase thật; chưa test HTTP; UI chỉ có trạng thái `ai` trong hook, chưa có giao diện loading riêng.
+
+## 9. Sprint chuẩn bị Gemini (17/12/2026)
+- Phân loại item: `lib/classification/` (xem docs/CIVILIZATION_PROGRESSION.md). Cột mới `ai_gen.items.item_class` (migration `20261217000001_ai_item_class.sql`, chỉ thêm cột). Luồng: provider → `validateDraft` (strict) → resolver → store → `toAiItemPayload` → mirror trình duyệt.
+- Provider: `ItemProvider.generate(pair, ctx)` nhận thêm `ctx.describe(id)` (tên và lớp của nguyên liệu). `lib/ai-gen/gemini.ts` (chưa từng gọi Google), `providerFactory.ts` chọn provider theo env, `rateLimit.ts` giới hạn theo khách. Hướng dẫn bật: docs/GEMINI_ACTIVATION.md.
+- Tiến trình, Index, News, Earth: `lib/civprog/`, `lib/news/`, `lib/earth/`, trang `/earth` (đọc save, không ghi vào save game). Xem docs/CIVILIZATION_PROGRESSION.md và docs/EARTH_FRAMEWORK.md.
+- Phát hiện khi audit M3–M5: (1) SVG validator bỏ lọt `<path/onclick=…>` và `<path d="x"onmouseover=…>` (không có khoảng trắng trước `on…`); đã vá ở `validateSvg.ts` và `lib/families/art.ts`. Rủi ro thực tế thấp vì SVG do server vẽ. (2) Route chưa có giới hạn tần suất, mỗi cặp mới là một lần gọi tính tiền: đã thêm. (3) Route chưa có test HTTP: đã thêm 13 test.

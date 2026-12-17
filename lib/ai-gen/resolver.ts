@@ -36,6 +36,8 @@ export interface ResolverDeps {
   cache: TtlCache<{ itemId: string }>;
   /** null means generation is off: unknown pairs answer not_found. */
   provider: ItemProvider | null;
+  /** names of the ingredients for providers that need them (Gemini). Returns undefined when unknown. */
+  describeItem?: (id: string) => { name: string; itemClass?: string } | undefined;
   providerTimeoutMs: number;
   leaseSeconds: number;
   onError?: (where: string, err: unknown) => void;
@@ -58,6 +60,8 @@ export function createResolver(deps: ResolverDeps): Resolver {
   const inflight = new Map<string, Promise<Resolution>>();
   /** READY AI items already seen by this process (items are never deleted or renamed once ready). */
   const knownAi = new Set<string>();
+  const aiNames = new Map<string, { name: string; itemClass?: string }>();
+  const describe = (id: string) => deps.describeItem?.(id) ?? aiNames.get(id);
 
   async function guardStore<T>(where: string, fn: () => Promise<T>): Promise<T> {
     try {
@@ -86,14 +90,14 @@ export function createResolver(deps: ResolverDeps): Resolver {
 
     let raw: unknown;
     try {
-      raw = await withTimeout(deps.provider!.generate(pair), deps.providerTimeoutMs);
+      raw = await withTimeout(deps.provider!.generate(pair, { describe }), deps.providerTimeoutMs);
     } catch (err) {
       return fail(err instanceof TimeoutError ? 'timeout' : 'provider_error');
     }
 
     const checked = validateDraft(raw);
     if (!checked.ok) return fail('invalid_output');
-    const { name, familyId: hint, colorHex } = checked.draft;
+    const { name, familyId: hint, colorHex, itemClass } = checked.draft;
 
     // D11 / result identity: never add an item whose name or id already exists in the static data.
     if (deps.reservedNames?.has(name.trim().toLowerCase())) return fail('name_taken');
@@ -110,7 +114,7 @@ export function createResolver(deps: ResolverDeps): Resolver {
 
     let committed;
     try {
-      committed = await deps.store.commitGenerated(jobId, pair, itemId, { name, familyId: art.familyId, colorHex: art.colorHex, svg2d: art.svg, model25d: model.model });
+      committed = await deps.store.commitGenerated(jobId, pair, itemId, { name, familyId: art.familyId, colorHex: art.colorHex, svg2d: art.svg, model25d: model.model, itemClass, provider: deps.provider!.name === 'gemini' ? 'gemini' : 'mock' });
     } catch (err) {
       if (isUniqueViolation(err, 'ai_items_ready_name_key')) return fail('name_taken');
       deps.onError?.('commitGenerated', err);
@@ -140,6 +144,7 @@ export function createResolver(deps: ResolverDeps): Resolver {
         const row = await guardStore('findReadyItem(ingredient)', () => deps.store.findReadyItem(id));
         if (!row) throw new PairError('unknown item');
         knownAi.add(id);
+        aiNames.set(id, { name: row.name, itemClass: row.itemClass });
       }
     }
 
@@ -167,7 +172,7 @@ export function createResolver(deps: ResolverDeps): Resolver {
       if (!id.startsWith('ai-')) return null;
       const row = await deps.store.findReadyItem(id);
       const item = row ? toAiItemPayload(row) : null;
-      if (item) knownAi.add(item.id);
+      if (item) { knownAi.add(item.id); aiNames.set(item.id, { name: item.name, itemClass: item.itemClass }); }
       else if (row) deps.onError?.('getItem', new Error(`stored item ${id} failed validation`));
       return item;
     },

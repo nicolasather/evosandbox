@@ -1,5 +1,6 @@
 /* Shared types for the item-generation resolver (M2) and the runtime integration (M5). */
 import type { Model25D } from './model25d';
+import type { ItemClass } from '@/lib/classification';
 
 export type RecipeSource = 'static' | 'ai';
 
@@ -25,6 +26,9 @@ export interface GeneratedItemDraft {
   colorHex: string;   // '#RRGGBB' body colour: the real-world colour, or the family palette colour when there is none
   svg2d: string;
   model25d: Model25D;
+  itemClass: ItemClass;
+  /** which provider made it (stored for audit; never shown to players) */
+  provider: 'mock' | 'gemini';
 }
 
 /** The public shape of a READY AI item (API responses, the browser's mirror). Description is never present (D3). */
@@ -35,6 +39,8 @@ export interface AiItemPayload {
   colorHex: string;
   svg2d: string;
   model25d: Model25D;
+  /** Item classification. Older stored items without one read as speculative. */
+  itemClass: ItemClass;
 }
 
 /** A stored AI recipe as the browser needs it: two ingredients (sorted) and the result. */
@@ -54,5 +60,6 @@ export interface ItemRow {
   colorHex: string;
   svg2d: string | null;
   model25d: unknown;
+  itemClass?: string;
   status: 'pending' | 'ready' | 'rejected';
 }

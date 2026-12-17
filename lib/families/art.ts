@@ -10,7 +10,7 @@ const SHAPES = new Set(['path', 'circle', 'ellipse', 'line', 'polyline', 'polygo
 /** null when the markup is a usable drawing, otherwise a short reason (English, for the audit report). */
 export function validateArtMarkup(markup: string | undefined | null): string | null {
   if (!markup || !markup.trim()) return 'empty';
-  if (/<\s*(script|style|foreignobject|image|use|a)\b/i.test(markup) || /\son[a-z]+\s*=/i.test(markup) || /javascript:/i.test(markup) || /href\s*=/i.test(markup)) return 'forbidden element or attribute';
+  if (/<\s*(script|style|foreignobject|image|use|a)\b/i.test(markup) || /[\s\"'/]on[a-z]+\s*=/i.test(markup) || /javascript:/i.test(markup) || /href\s*=/i.test(markup)) return 'forbidden element or attribute';
   const stack: string[] = [];
   let shapes = 0;
   const re = /<\s*(\/)?\s*([a-zA-Z][a-zA-Z0-9]*)([^>]*?)(\/)?>/g;

@@ -1,7 +1,17 @@
 # AI generation: trạng thái
 
-Cập nhật: 17/12/2026, sau M4–M5 (thread "M4-M5: 2.5D Rendering & Runtime AI Integration"). Nền: `d8b4e2b` (M3, nhánh `claude/project-thread-e4l5dt`). Nhánh làm việc M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main. M6, M7 chưa làm.
+Cập nhật: 17/12/2026 (sprint chuẩn bị Gemini, nhánh `claude/project-thread-4fdp5d`; xem mục "Sprint" bên dưới). Trước đó: sau M4–M5 (thread "M4-M5: 2.5D Rendering & Runtime AI Integration"). Nền: `d8b4e2b` (M3, nhánh `claude/project-thread-e4l5dt`). Nhánh làm việc M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main. M6, M7 chưa làm.
 Điểm vào cho chat mới: `CLAUDE.md`.
+
+## Sprint chuẩn bị Gemini (17/12/2026) [Sự thật, đã chạy lệnh]
+Nhánh `claude/project-thread-4fdp5d`, từ main 4144746. Chưa merge. Chi tiết: docs/CIVILIZATION_PROGRESSION.md, docs/EARTH_FRAMEWORK.md, docs/GEMINI_ACTIVATION.md; quyết định D12–D17.
+- Xong: phân loại item 4 lớp (cột `item_class`), tiến trình Model C (anh Tuấn đã xác nhận, viết lại vòng 2: hợp lệ theo chuỗi, era tuần tự, trọng số công nghệ then chốt) + Civilization Index, một News/Event engine + ticker trong game (màn Merging), khung chuyển động Earth, khung Earth + trang `/earth`, Gemini provider TẮT + factory + giới hạn tần suất, test HTTP cho 2 route, vá SVG validator.
+- Kiểm tra cuối: `npx jest` 249 suite / 2.287 test đạt; DB test ai-gen (PGlite) 49 test đạt; `npx tsc --noEmit` 0 lỗi; `npx eslint .` 0 lỗi, 0 cảnh báo; `npx next build` exit 0 (có `/earth`). Chơi thử `/earth` trên bản build bằng Chromium: không lỗi trang (chỉ 404 script Vercel analytics, bình thường khi chạy local).
+- Chưa kiểm tra: Gemini thật (chưa có khóa, mạng giả trong test); migration trên Supabase thật; ticker chưa có ở thế giới Civilization và các chế độ khác; trang `/earth` với asset thật (manifest rỗng, chỉ test bằng RTL); điện thoại.
+- Còn thiếu từ anh: ảnh/video Earth; duyệt số liệu Model C và D12–D17 (xem AI_GENERATION_DECISIONS.md); khóa Gemini + chọn model + Supabase mới; xác nhận D12–D17.
+- Kiểm tra vòng 2: `npx jest` 253 suite / 2.326 test đạt; DB test ai-gen 49 đạt; tsc, eslint sạch; `next build` đạt. Chơi thử trình duyệt: ticker ở màn Merging, Earth xoay/zoom/bay với manifest tạm (đã khôi phục rỗng).
+- LƯU Ý đính chính 17/12 (hình học theo đường nét): hợp đồng Gemini hiện tại của sprint này (`lib/ai-gen/gemini.ts`) trả metadata `name, familyId, colorHex, itemClass` và server vẽ SVG theo family (M3). Nó có `colorHex` (trái với "không màu") và chưa trả hình học. Chưa sửa; chờ anh duyệt schema ở thread "Revise AI item visuals to line-based geometry". Gemini vẫn TẮT.
+- Giới hạn đã biết: giới hạn tần suất và ngân sách giờ là theo từng instance serverless, không toàn cục; trần thật là hạn mức chi tiêu đặt ở Google. Item AI chưa mang lớp trong engine (chỉ trong payload và trang Earth).
 
 ## Mốc
 | Mốc | Trạng thái | Commit | Ghi chú |

@@ -5,7 +5,7 @@ import { validateArtMarkup } from '@/lib/families/art';
 
 export const MAX_ART_CHARS = 20_000;
 export const SVG_ROOT_RE = /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 100 100" data-family="(0[1-9]|[1-3][0-9]|40)">/;
-const FORBIDDEN = /<\s*(script|foreignobject|image|use|a|style)\b|\son[a-z]+\s*=|javascript:|href\s*=|url\(/i;
+const FORBIDDEN = /<\s*(script|foreignobject|image|use|a|style)\b|[\s\"'/]on[a-z]+\s*=|javascript:|href\s*=|url\(/i;
 
 /** Returns a reason, or null when the document is safe. */
 export function validateSvgDocument(svg: string): string | null {

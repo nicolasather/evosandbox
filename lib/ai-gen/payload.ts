@@ -1,5 +1,6 @@
 import { validateSvgDocument } from './art/validateSvg';
 import { parseModel25d } from './model25d';
+import { DEFAULT_AI_ITEM_CLASS, isItemClass } from '@/lib/classification';
 import type { AiItemPayload, AiRecipePayload } from './types';
 
 /* One strict check for an AI item, used on BOTH sides: by the server before it answers, and by the browser before
@@ -23,7 +24,9 @@ export function toAiItemPayload(raw: unknown): AiItemPayload | null {
   if (!o.svg2d.includes(`data-family="${o.familyId}"`)) return null;
   const model = parseModel25d(o.model25d, o.id);
   if (!model) return null;
-  return { id: o.id, name: o.name, familyId: o.familyId, colorHex: o.colorHex.toUpperCase(), svg2d: o.svg2d, model25d: model };
+  if (o.itemClass !== undefined && o.itemClass !== null && !isItemClass(o.itemClass)) return null;
+  const itemClass = isItemClass(o.itemClass) ? o.itemClass : DEFAULT_AI_ITEM_CLASS;
+  return { id: o.id, name: o.name, familyId: o.familyId, colorHex: o.colorHex.toUpperCase(), svg2d: o.svg2d, model25d: model, itemClass };
 }
 
 export function toAiRecipePayload(raw: unknown): AiRecipePayload | null {

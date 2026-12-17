@@ -6,6 +6,7 @@ import { buildStaticIndex } from '../staticIndex';
 import { canonicalPair } from '../pair';
 import { closeAllDbs, freshDb, sqlPortFor } from '../testing/pglite';
 import type { ItemProvider } from '../provider';
+import { GeminiProvider } from '../gemini';
 import type { Resolution } from '../types';
 
 /** Provider output is metadata only (M3): the server draws the art. */
@@ -226,5 +227,75 @@ describe('resolver with ai_gen on PGlite', () => {
   test('canonical pair key matches what the database stores', async () => {
     const pair = canonicalPair('wood', 'bone', 'grind');
     expect([pair.itemA, pair.itemB, pair.action]).toEqual(['bone', 'wood', 'grind']);
+  });
+});
+
+describe('item classification through the resolver (pre-Gemini sprint)', () => {
+  afterAll(closeAllDbs);
+
+  test.each(['real_world', 'future', 'speculative', 'non_civilization'] as const)('class %s is stored and read back', async cls => {
+    const db = await freshDb();
+    const provider = new CountingProvider(() => ({ ...draft(`Classed ${cls.replace("_", " ")}`), itemClass: cls }));
+    const resolver = build({ db, provider });
+    const r = await resolver.resolve('wood', 'bone');
+    expect(r.kind).toBe('generated');
+    const item = await resolver.getItem((r as { itemId: string }).itemId);
+    expect(item?.itemClass).toBe(cls);
+  });
+
+  test('a provider that omits the class gets speculative; an invalid class is rejected, nothing stored', async () => {
+    const db = await freshDb();
+    const none = build({ db, provider: new CountingProvider(() => draft('No Class Item')) });
+    const a = await none.resolve('wood', 'bone');
+    expect((await none.getItem((a as { itemId: string }).itemId))?.itemClass).toBe('speculative');
+
+    const bad = build({ db, provider: new CountingProvider(() => ({ ...draft('Bad Class Item'), itemClass: 'magic' })) });
+    expect(await bad.resolve('reed', 'wood')).toEqual({ kind: 'unavailable', reason: 'invalid_output' });
+  });
+
+  test('stored provider name is recorded', async () => {
+    const db = await freshDb();
+    await build({ db, provider: new CountingProvider(() => draft('Audit Item')) }).resolve('wood', 'bone');
+    const r = await db.query<{ provider: string }>('SELECT provider FROM ai_gen.items');
+    expect(r.rows[0].provider).toBe('mock');
+  });
+});
+
+describe('Gemini provider through the resolver (faked network)', () => {
+  afterAll(closeAllDbs);
+  const gem = (text: string, seen?: string[]) => new GeminiProvider({
+    apiKey: 'k', model: 'm1',
+    fetchImpl: (async (_u: string, init: RequestInit) => { seen?.push(String(init.body)); return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) } as Response; }) as unknown as typeof fetch,
+  });
+
+  test('a good answer becomes a stored item with its class; the prompt carried the ingredient names', async () => {
+    const db = await freshDb();
+    const seen: string[] = [];
+    const store = createGenStore(sqlPortFor(db));
+    const resolver = createResolver({
+      staticIndex: STATIC, store, cache: createTtlCache({ ttlMs: 60_000, maxEntries: 10 }),
+      provider: gem('{"name":"Cord Net","familyId":"16","colorHex":"#A89060","itemClass":"real_world"}', seen),
+      describeItem: id => ({ reed: { name: 'Reed' }, wood: { name: 'Wood' } } as Record<string, { name: string }>)[id],
+      providerTimeoutMs: 2000, leaseSeconds: 60,
+    });
+    const r = await resolver.resolve('reed', 'wood');
+    expect(r.kind).toBe('generated');
+    expect(seen[0]).toContain('Reed');
+    const item = await resolver.getItem((r as { itemId: string }).itemId);
+    expect(item?.itemClass).toBe('real_world');
+    const row = await db.query<{ provider: string }>('SELECT provider FROM ai_gen.items');
+    expect(row.rows[0].provider).toBe('gemini');
+  });
+
+  test('a bad answer stores nothing and the game state is untouched', async () => {
+    const db = await freshDb();
+    const store = createGenStore(sqlPortFor(db));
+    const resolver = createResolver({
+      staticIndex: STATIC, store, cache: createTtlCache({ ttlMs: 60_000, maxEntries: 10 }),
+      provider: gem('{"name":"<b>","familyId":"16","colorHex":null}'), providerTimeoutMs: 2000, leaseSeconds: 60,
+    });
+    expect(await resolver.resolve('reed', 'wood')).toEqual({ kind: 'unavailable', reason: 'invalid_output' });
+    expect((await db.query('SELECT 1 FROM ai_gen.items')).rows).toHaveLength(0);
+    expect((await db.query('SELECT 1 FROM ai_gen.recipes')).rows).toHaveLength(0);
   });
 });
