@@ -39,7 +39,7 @@ describe('import validation', () => {
     window.localStorage.clear();
     window.localStorage.setItem('evo.survival.v1', 'S');
     window.localStorage.setItem('evo.sandbox.v1', 'M');
-    expect(keysOfMode('survival')).toEqual(['evo.survival.v1']);
+    expect(keysOfMode('main-evolution')).toEqual(['evo.sandbox.v1']);
   });
 });
 

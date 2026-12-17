@@ -15,7 +15,6 @@ import { materialOf } from '../../craft/materials';
 import { ADAPTERS, resolvePacket } from '../../modeAdapters';
 import { adapterGate } from '../../modeAdapters/runtime';
 import { pickChallenge } from '../../minpath/daily';
-import { generateRun } from '../../reverseevolution/generate';
 import { createRng } from '../../seed';
 
 /* END-TO-END, in isolation. The pilot fixture batch goes through the real CLI into a TEMPORARY sandbox copy, the
@@ -164,13 +163,7 @@ describe('pilot fixture → sandbox → engine → 3D → motion → modes → r
       for (const n of db.nodes.filter(x => x.id.startsWith('fx_'))) {
         for (const m of ['civilization', 'decipher', 'alien-archaeology'] as const) expect(adapterGate(m, n, db)).toBe(false);
         expect(adapterGate('minimum-path', n, db)).toBe(true);
-        expect(adapterGate('reverse-evolution', n, db)).toBe(true);
       }
-    });
-    it('a reverse-evolution packet for a new item is accepted and the real run generator produces a run', () => {
-      const r = resolvePacket('reverse-evolution', { schemaVersion: 1, modeId: 'reverse-evolution', targetId: 'fx_hafted_bone_awl' }, 's', db);
-      expect(r.source).toBe('generated');
-      expect(() => generateRun(db, 'seed', 'fx_hafted_bone_awl')).not.toThrow();
     });
     it('a minimum-path packet between a new item and an old one is solvable; an unconnected one is refused', () => {
       const ok = resolvePacket('minimum-path', { schemaVersion: 1, modeId: 'minimum-path', start: 'stone', target: 'fx_hafted_bone_awl' }, 's', db);

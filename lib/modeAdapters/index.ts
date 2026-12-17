@@ -2,7 +2,6 @@ import type { Db, Discovery } from '../types';
 import type { ModeId } from '../modes/types';
 import { buildGraph } from '../minpath/graph';
 import { shortestPath } from '../minpath/pathfind';
-import { generateRun, isTerminal } from '../reverseevolution/generate';
 import { createRng } from '../seed';
 import type { ModeAdapter, PacketCheck, Resolved } from './types';
 
@@ -64,32 +63,6 @@ const minimumPath: ModeAdapter<MinPathPacket> = {
   },
 };
 
-/* ── Reverse Evolution: {targetId} — solvable iff the run can be generated ─────────────── */
-interface ReversePacket { schemaVersion: 1; modeId: 'reverse-evolution'; targetId: string }
-const reverseEvolution: ModeAdapter<ReversePacket> = {
-  modeId: 'reverse-evolution', policy: 'opt_in',
-  eligibility: graphEligible,
-  validatePacket(raw, db) {
-    const errors = checkShape(raw, 'reverse-evolution', ['targetId']);
-    const o = raw as Record<string, unknown>;
-    const n = typeof o?.targetId === 'string' ? byId(db).get(o.targetId) : undefined;
-    if (!n) errors.push('targetId is not a catalogue item');
-    else if (isPlaceholder(n)) errors.push('targetId is a placeholder');
-    else if (isTerminal(n)) errors.push('targetId has no recipe to decompose');
-    return errors.length ? { ok: false, errors } : { ok: true, packet: o as unknown as ReversePacket };
-  },
-  simulatePacket(p, db) {
-    try { generateRun(db, 'adapter-check', p.targetId); return { solvable: true, detail: 'run generated' }; }
-    catch (e) { return { solvable: false, detail: (e as Error).message }; }
-  },
-  fallbackPacket(seed, db) {
-    const ids = db.nodes.filter(n => graphEligible(n).eligible).map(n => n.id).sort();
-    if (!ids.length) return null;
-    const rng = createRng(`reverse-fallback|${seed}`);
-    return { schemaVersion: 1, modeId: 'reverse-evolution', targetId: ids[Math.floor(rng.next() * ids.length)] };
-  },
-};
-
 /* ── Main Evolution: a list of catalogue ids the player may be pointed at ───────────────── */
 interface CataloguePacket { schemaVersion: 1; modeId: ModeId; itemIds: string[] }
 function cataloguePacketAdapter(modeId: ModeId, accepts: (n: Discovery, db: D) => boolean, why: string, maxEra?: string): ModeAdapter<CataloguePacket> {
@@ -135,7 +108,7 @@ const excluded = (modeId: ModeId, reason: string): ModeAdapter<never> => ({
 
 export const ADAPTERS: Record<ModeId, ModeAdapter<unknown>> = {
   'main-evolution': cataloguePacketAdapter('main-evolution', n => !!n.rec?.length || !!n.primitive, 'a catalogue item with a canonical route'),
-  'reverse-evolution': reverseEvolution as ModeAdapter<unknown>,
+  'reverse-evolution': excluded('reverse-evolution', 'Archived: the mode moved to https://github.com/nicolasather/other9modes.'),
   'minimum-path': minimumPath as ModeAdapter<unknown>,
   survival: cataloguePacketAdapter('survival', n => !!n.rec?.length, 'an item that can turn up as a camp find', 'metallurgy'),
   archaeology: cataloguePacketAdapter('archaeology', n => !!n.rec?.length, 'an item that can be dug up as a site find', 'metallurgy'),

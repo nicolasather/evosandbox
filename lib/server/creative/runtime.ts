@@ -55,25 +55,6 @@ export async function assetWorkerDeps(env: Record<string, string | undefined> = 
 }
 export const assetProviderVersion = (env: Record<string, string | undefined> = process.env) => env.ASSET_PROVIDER === 'meshy' ? 'meshy-text-to-3d-v2:preview:latest:poly8k' : 'mock-1';
 
-import { AnthropicModeProvider, FakeModeProvider } from './modes/provider';
-import type { ModeDeps } from './modes/gateway';
-import { releaseHash as shippedReleaseHash } from '@/lib/content/releaseManifest';
-
-/** Mode-packet dependencies. Provider exists ONLY with MODE_AI_ENABLED + key + a valid model id (or MODE_PROVIDER=fake for staging dry-runs). */
-export async function modeDeps(env: Record<string, string | undefined> = process.env): Promise<ModeDeps | null> {
-  const base = await creativeDeps(env);
-  if (!base) return null;
-  let provider = null;
-  if (base.cfg.modeAiEnabled) {
-    if (env.MODE_PROVIDER === 'fake') provider = new FakeModeProvider();
-    else if (env.ANTHROPIC_API_KEY && env.CREATIVE_MODEL_ID && /^[a-z0-9][a-z0-9._-]{3,80}$/i.test(env.CREATIVE_MODEL_ID)) {
-      const pin = Number(env.CREATIVE_PRICE_IN_PER_MTOK), pout = Number(env.CREATIVE_PRICE_OUT_PER_MTOK);
-      provider = new AnthropicModeProvider({ apiKey: env.ANTHROPIC_API_KEY, modelId: env.CREATIVE_MODEL_ID, priceIn: env.CREATIVE_PRICE_IN_PER_MTOK && Number.isFinite(pin) ? pin : undefined, priceOut: env.CREATIVE_PRICE_OUT_PER_MTOK && Number.isFinite(pout) ? pout : undefined });
-    }
-  }
-  return { db: base.db, cat: base.cat, cfg: base.cfg, provider, releaseHash: shippedReleaseHash, now: base.now, autoServeFlavor: env.MODE_AUTO_SERVE_FLAVOR === 'true' };
-}
-
 import { AnthropicAltProvider } from './providers/altAnthropic';
 import type { OnboardDeps } from './onboard';
 

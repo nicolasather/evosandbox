@@ -5,11 +5,9 @@ import { actionRegistry } from '@/lib/characters/actions';
 import { playClip } from '@/lib/characters/animator';
 import { characterBus } from '@/lib/characters/bus';
 import { getClip } from '@/lib/characters/clips';
-import { survivalFacts } from '@/lib/characters/facts';
 import { crewProgress } from '@/lib/characters/progress';
 import { crewStore } from '@/lib/characters/store';
 import { retentionBus } from '@/lib/retention/bus';
-import type { CampState } from '@/lib/survival/types';
 import * as bench from '@/lib/craft/bus';
 
 jest.mock('@/lib/craft/bus', () => ({
@@ -146,19 +144,6 @@ describe('bench actions (the only real things the crew can do)', () => {
   });
 });
 
-describe('mode facts', () => {
-  const camp = (over: Partial<CampState>): CampState => ({
-    day: 1, period: 'morning', ending: 'ongoing', resources: { food: 9, water: 9, wood: 5 }, members: [{ injured: false }, { injured: false }],
-    ...over,
-  } as unknown as CampState);
-  it('derives events only from the real before/after of the simulation', () => {
-    const a = camp({});
-    expect(survivalFacts(a, a)).toEqual([]);
-    const b = camp({ day: 2, period: 'day', resources: { food: 1, water: 2, wood: 5 } as never, members: [{ injured: true }, { injured: false }] as never });
-    expect(survivalFacts(a, b)).toEqual(expect.arrayContaining(['survival-advance-day', 'survival-weather-shift', 'survival-food-low', 'survival-water-low', 'survival-member-injured']));
-    expect(survivalFacts(b, camp({ day: 3, ending: 'success' }))).toEqual(expect.arrayContaining(['survival-member-recovers', 'survival-run-complete']));
-  });
-});
 
 describe('the stage', () => {
   beforeEach(() => {

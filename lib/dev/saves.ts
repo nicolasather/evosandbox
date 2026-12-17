@@ -125,7 +125,6 @@ export function restoreBackup(): SaveResult {
 /** Extra keys a mode keeps besides its registry `saveKey`. */
 const EXTRA_KEYS: Partial<Record<ModeId, string[]>> = {
   'main-evolution': ['evo.unlocks.v1', 'evo.learn.v1', 'evo.narrator.mode', 'evo.bench.v1'],
-  civilization: ['evo.civilization.lifelines.v2', 'evo.civilization.lifelines.campaign.v2'],
 };
 
 /** Every storage key that belongs to one mode (prefix matches catch the Lifelines backup keys too). */
@@ -133,7 +132,7 @@ export function keysOfMode(mode: ModeId, s: Storage | null = store()): string[] 
   const def = MODES.find(m => m.id === mode);
   if (!def || !s) return [];
   const exact = new Set([def.saveKey, ...(EXTRA_KEYS[mode] ?? [])]);
-  const prefixes = mode === 'civilization' ? ['evo.civilization.lifelines'] : [];
+  const prefixes: string[] = [];
   return allKeys(s).filter(k => exact.has(k) || prefixes.some(p => k.startsWith(p)));
 }
 

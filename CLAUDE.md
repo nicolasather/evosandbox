@@ -11,6 +11,16 @@
 
 Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức cũ. Đọc `node_modules/next/dist/docs/` trước khi viết code Next.
 
+## Kiến trúc hai repo (17/12/2026) — đọc trước khi làm code
+- Evolution Sandbox là **game Merging-only**. Trang chủ `/` → `/sandbox` → `components/AppRoot.tsx` → `Sandbox` (Merging). Không có màn chọn chế độ, không có Mode Hub.
+- Repo chính (đang chạy): https://github.com/nicolasather/evosandbox. Giữ: Merging, 2.998 nút (`data/db.json`), recipe, 2D/2.5D, visual families, ai-gen, Supabase, save/progress, Museum, World, Trade, Retention, Crew (Characters), Minpath challenge (`lib/minpath`), `lib/civprog`, `lib/news`, `lib/earth`.
+- Repo lưu trữ: https://github.com/nicolasather/other9modes. Chứa mã nguồn các chế độ đã gỡ: Civilization (và Lifelines), Survival, Archaeologist, Decipher, Historical Escape Room, Alien Archaeology, Reverse Evolution, Minimum Path (chế độ, khác `lib/minpath`), Tech Sudoku, Mega Challenge (weekly), Mode Hub cũ, WorkspaceShell, hệ thống mode-packets của `creative` (`lib/server/creative/modes`, route `mode-packets`).
+- Cấu trúc other9modes: giữ đúng đường dẫn gốc (`components/`, `lib/`, `app/_*.css`, `data/`, `public/`, `docs/`). `README.md` mô tả; `MANIFEST.sha256` (lô 1, 291 file), `MANIFEST.batch2.sha256` (19 file), `MANIFEST.batch3.sha256` (1 file), `MANIFEST.chore.sha256` + thư mục `chore-branch-0776439/` (70 file của nhánh chore cũ, chỉ để tham khảo). Nguồn: commit `9ba3200` của evosandbox (nhánh backup `backup/main-pre-merge-only-20261217`).
+- Kho lưu trữ KHÔNG chứa file dùng chung (engine, profile, save, museum, ...). Muốn chạy lại một chế độ: checkout commit `9ba3200` của evosandbox, hoặc chép thư mục chế độ vào đó.
+- Cách truy cập/bảo trì: `git clone https://github.com/nicolasather/other9modes`; kiểm tra toàn vẹn bằng `sha256sum -c MANIFEST.sha256` (và các MANIFEST khác). Không đưa mã chế độ ngược lại main nếu chưa hỏi anh Tuấn.
+- Phụ thuộc dùng chung còn ở main: `lib/modes/types.ts` (`ModeId` vẫn liệt kê đủ id để save/packet không đổi cách viết), `lib/modes/registry.ts` (chỉ còn `main-evolution`), `lib/modeAdapters` (Minpath dùng; adapter các chế độ khác trả `none`), `lib/unlocks` (đã bỏ khóa `hub`, `puzzles`, `mode:*`), `lib/museum/archive` (rỗng, sảnh Records của Museum không còn nội dung), `lib/characters` (Crew vẫn có id chế độ trong catalogue; chưa dọn).
+- Việc còn dở [Chưa làm]: gỡ sảnh Records rỗng khỏi Museum; dọn id chế độ trong Crew; `lib/dev/bridge` còn trường `civChapterId` không dùng; README/tài liệu cũ vẫn nhắc các chế độ.
+
 ## Trạng thái (16/12/2026)
 - Nhánh nền: `claude/project-thread-e4l5dt` (M3 tại d8b4e2b). Nhánh M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main.
 - M0 tài liệu: xong. M1 schema `ai_gen` (commit 2cc03a7): xong, test trên PGlite. M2 resolver + Mock provider (commit a86ad27): xong, test trên PGlite.
@@ -34,9 +44,9 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 ## Không được tự ý thay đổi
 - Dữ liệu gốc: `data/db.json` (2.998 nút), `data/art.json`, `data/nodes/`, `data/expansion/`. Không xóa, không đổi id, không đổi recipe.
 - Description của item cũ: không xóa, không sửa. Item mới: description luôn NULL (D3).
-- Gameplay, UI, các chế độ chơi (Civilization, Crew, Survival, Museum...) và các test hiện có. Không đổi hành vi.
-- Hệ thống `creative` (`lib/server/creative/`, `app/api/creative/`). Tích hợp phải đề xuất riêng (D9).
-- Không merge vào main. Không xóa hệ thống đang chạy. Quyết định kiến trúc lớn: hỏi anh trước (D7).
+- Gameplay Merging, UI Merging và các test hiện có. Không đổi hành vi. Các chế độ khác đã chuyển sang other9modes (anh Tuấn duyệt 17/12/2026).
+- Hệ thống `creative` (`lib/server/creative/`, `app/api/creative/`): phần mode-packets đã chuyển sang other9modes (anh Tuấn duyệt); phần còn lại (item, asset, onboard) giữ, tích hợp thêm phải đề xuất riêng (D9).
+- Không merge vào main khi chưa được anh Tuấn cho phép. Không xóa hệ thống đang chạy. Quyết định kiến trúc lớn: hỏi anh trước (D7).
 - Service-role key và mọi khóa API: chỉ ở server, không đưa vào frontend, không ghi vào repo.
 
 ## Quy tắc làm việc (từ anh Tuấn)

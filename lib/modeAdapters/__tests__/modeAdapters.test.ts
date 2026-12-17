@@ -4,8 +4,8 @@ import { ADAPTERS, resolvePacket } from '..';
 import type { ModeId } from '../../modes/types';
 
 const db = playDb;
-const OPT_IN: ModeId[] = ['main-evolution', 'reverse-evolution', 'minimum-path', 'survival', 'archaeology', 'escape-room'];
-const EXCLUDED: ModeId[] = ['civilization', 'decipher', 'alien-archaeology'];
+const OPT_IN: ModeId[] = ['main-evolution', 'minimum-path', 'survival', 'archaeology', 'escape-room'];
+const EXCLUDED: ModeId[] = ['civilization', 'decipher', 'alien-archaeology', 'reverse-evolution'];
 
 describe('mode compatibility table', () => {
   it('every registered mode is either opt-in or explicitly excluded with a reason', () => {
@@ -17,7 +17,7 @@ describe('mode compatibility table', () => {
     }
     expect(OPT_IN.every(m => ADAPTERS[m].policy === 'opt_in')).toBe(true);
     expect(EXCLUDED.every(m => ADAPTERS[m].policy === 'excluded')).toBe(true);
-    expect(MODES.length).toBe(OPT_IN.length + EXCLUDED.length);
+    expect(Object.keys(ADAPTERS).length).toBe(OPT_IN.length + EXCLUDED.length);
   });
 
   it('placeholders never become eligible anywhere', () => {
@@ -77,9 +77,8 @@ describe('solvability proofs', () => {
     expect(resolvePacket('minimum-path', same, 'proof', db).source).toBe('fallback');
   });
 
-  it('Reverse Evolution: a primitive target is refused, a real one generates a run', () => {
-    expect(resolvePacket('reverse-evolution', { schemaVersion: 1, modeId: 'reverse-evolution', targetId: 'stone' }, 's', db).source).toBe('fallback');
-    expect(resolvePacket('reverse-evolution', { schemaVersion: 1, modeId: 'reverse-evolution', targetId: 'axe' }, 's', db).source).toBe('generated');
+  it('Reverse Evolution is archived: its packets resolve to none', () => {
+    expect(resolvePacket('reverse-evolution', { schemaVersion: 1, modeId: 'reverse-evolution', targetId: 'axe' }, 's', db).source).toBe('none');
   });
 
   it('a validator that throws still falls back', () => {

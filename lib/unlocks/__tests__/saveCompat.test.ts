@@ -30,7 +30,6 @@ describe('progression is derived from the engine, so old saves keep their place'
     const earned = unlockedFor(p);
     expect(earned.has('archive')).toBe(true);
     expect(earned.has('collection')).toBe(true);
-    expect(earned.has('hub')).toBe(true);
     // era-gated features still need the era, not just the count
     expect(earned.has('timeline')).toBe(p.eraIndex >= ERA_IDS.indexOf('settlement'));
   });

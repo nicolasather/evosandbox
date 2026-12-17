@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import type { Engine } from '@/lib/engine';
-import { ERA_IDS, FEATURES, featureOfMode, unlockedFor, type Feature, type FeatureId } from '@/lib/unlocks/registry';
+import { ERA_IDS, FEATURES, unlockedFor, type Feature } from '@/lib/unlocks/registry';
 import { progressOf, type Unlocks } from '@/lib/unlocks/useUnlocks';
-import { MODES } from '@/lib/modes/registry';
 import { cn } from '@/lib/utils';
 
 /* ============================================================================
@@ -22,7 +21,6 @@ import { cn } from '@/lib/utils';
 
 type Door = 'done' | 'next' | 'locked';
 
-const isMode = (id: FeatureId) => id.startsWith('mode:') || id === 'minpath';
 
 export function MilestonesPanel({
   open, engine, unlocks, onClose,
@@ -91,14 +89,6 @@ export function MilestonesPanel({
   const doorOf = (f: Feature): Door => (earned.has(f.id) ? 'done' : f.id === nextId ? 'next' : 'locked');
   const viaBeta = (f: Feature) => !earned.has(f.id) && unlocks.has(f.id);
 
-  const modeRows = MODES.filter(m => m.status === 'available').map(m => {
-    const fid = featureOfMode(m.id);
-    const feature = fid ? FEATURES.find(f => f.id === fid) ?? null : null;
-    const index = feature ? FEATURES.indexOf(feature) : -1;
-    return { id: m.id, title: m.title, subtitle: m.subtitle, feature, index };
-  }).sort((a, b) => a.index - b.index);
-  const modesOpen = modeRows.filter(m => !m.feature || earned.has(m.feature.id)).length;
-
   const featuresOfEra = (era: string) => FEATURES.filter(f => f.rule.era === era && !f.rule.made);
 
   const pct = Math.round((stats.core / Math.max(1, stats.coreTotal)) * 100);
@@ -126,30 +116,8 @@ export function MilestonesPanel({
           <dl className="ms-stats">
             <div><dt className="mono">Eras reached</dt><dd className="num">{stats.eras} / {stats.eraTotal}</dd></div>
             <div><dt className="mono">Major inventions</dt><dd className="num">{world.requiredFound} / {world.requiredTotal}</dd></div>
-            <div><dt className="mono">Modes open</dt><dd className="num">{modesOpen} / {modeRows.length}</dd></div>
             <div><dt className="mono">Hidden found</dt><dd className="num">{stats.hidden} / {stats.hiddenTotal}</dd></div>
           </dl>
-        </section>
-
-        <section aria-label="Modes">
-          <h3 className="ms-h mono">Modes · {modesOpen} of {modeRows.length} open</h3>
-          <ul className="ms-modes">
-            {modeRows.map(m => {
-              const f = m.feature;
-              const state: Door = !f || earned.has(f.id) ? 'done' : f.id === nextId ? 'next' : 'locked';
-              const need = f ? missing(f) : null;
-              return (
-                <li key={m.id} className={cn('ms-mode', `is-${state}`)}>
-                  <span className="ms-mark" aria-hidden="true">{state === 'done' ? '✓' : state === 'next' ? '›' : '·'}</span>
-                  <span className="ms-mode-name">{m.title}</span>
-                  <span className="ms-mode-sub mono">
-                    {state === 'done' ? m.subtitle : need?.text}
-                    {f && viaBeta(f) && ' · open (beta)'}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
         </section>
 
         <section aria-label="Path of unlocks">
@@ -168,7 +136,7 @@ export function MilestonesPanel({
                   <span className="ms-dot" aria-hidden="true" />
                   <span className="ms-label">
                     {f.label}
-                    <em className="mono">{isMode(f.id) ? 'mode' : 'tool'}</em>
+                    <em className="mono">tool</em>
                     {state === 'next' && <em className="mono ms-nextflag">next</em>}
                     {viaBeta(f) && <em className="mono">open (beta)</em>}
                   </span>

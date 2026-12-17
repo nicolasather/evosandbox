@@ -168,12 +168,4 @@ describe('the owner scenario: add ONE new item (name, description, source, one c
     expect(r).toMatchObject({ asset: 'not_verified', routes: 'not_verified' });
     expect(p.calls).toBe(0);
   });
-  it('a verified new item enters the item pools of the item-based modes automatically (no mode code edited)', async () => {
-    const { poolFor } = await import('../modes/contracts');
-    const c2 = withNew(['owner_declared:museum-catalogue']);
-    const seen = { survival: 0, archaeology: 0 };
-    for (let s = 1; s <= 60; s++) for (const m of ['survival', 'archaeology'] as const) if (poolFor(c2, m, s).includes('zz_hand_adze')) seen[m]++;
-    console.log('new item appeared in mode pools (of 60 seeds):', JSON.stringify(seen));
-    expect(seen.survival + seen.archaeology).toBeGreaterThan(0);
-  });
 });

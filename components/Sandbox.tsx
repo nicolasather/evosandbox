@@ -13,7 +13,6 @@ import { Glyph } from './Glyph';
 import { ConfirmDialog } from './ConfirmDialog';
 import { JournalPanel } from './JournalPanel';
 import { MilestonesPanel } from './MilestonesPanel';
-import { ModeHub } from './ModeHub';
 import { MuseumSignal, useMuseumSync } from './museum/MuseumSignal';
 import { MinimumPathChallenge } from './minpath/MinimumPathChallenge';
 import { TradePanel } from './trade/TradePanel';
@@ -51,14 +50,13 @@ import { BenchCrewLink } from './characters/BenchCrewLink';
 import { emitHere } from '@/lib/characters/bus';
 import { hubUi } from '@/lib/retention/ui';
 import { ERA_TINT, useSandbox } from '@/lib/useSandbox';
-import { clearGuideDone, guideDone, type GuideVariant } from '@/lib/sandbox/guideStore';
+import { clearGuideDone, guideDone } from '@/lib/sandbox/guideStore';
 import { SandboxGuide } from './sandbox/SandboxGuide';
 import { SandboxHelp } from './sandbox/SandboxHelp';
 import { EmoteTray } from './sandbox/EmoteTray';
 import { SandboxIcon, type SandboxIconId } from './sandbox/SandboxIcons';
 import { cn } from '@/lib/utils';
 import type { ViewId } from '@/lib/types';
-import type { ModeId } from '@/lib/modes/types';
 
 const GraphView = dynamic(() => import('./GraphView').then(mod => mod.GraphView), { ssr: false });
 const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.TimelineView), { ssr: false });
@@ -68,13 +66,13 @@ const MuseumGallery = dynamic(() => import('./MuseumGallery').then(mod => mod.Mu
 
 /** The unlock that opens each view (the Workspace is always open). */
 const VIEW_FEATURE: Partial<Record<ViewId, FeatureId>> = {
-  graph: 'graph', arch: 'archive', time: 'timeline', hub: 'hub', museum: 'museum', minpath: 'minpath',
+  graph: 'graph', arch: 'archive', time: 'timeline', museum: 'museum', minpath: 'minpath',
 };
 
-export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onDiscoveries, inputActive = true }: { onLaunchMode?: (mode: ModeId) => void; variant?: GuideVariant; openHubSignal?: number; onDiscoveries?: (found: ReadonlySet<string>) => void; inputActive?: boolean } = {}) {
+export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) {
   const [panelOpen, setPanelOpen] = useState(false);
-  /* Material reactions (by-products for pairs with no recipe) are for the main bench; Civilization keeps its bench exactly as it was. */
-  const s = useSandbox({ reactions: variant !== 'civilization' });
+  /* Material reactions (by-products for pairs with no recipe) are for the main bench. */
+  const s = useSandbox({ reactions: true });
   const { engine, version, view, setView, open, clearSlots, setEnding, reset } = s;
   // the Humanity Museum follows the canonical timeline even while the player is elsewhere
   useMuseumSync(engine, version, s.entered);
@@ -88,8 +86,8 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
   const [guideOn, setGuideOn] = useState<boolean | null>(null);
   // the saved flag lives in localStorage, so it can only be read on the client, after mount
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setGuideOn(!guideDone(variant)); }, [variant]);
-  const replayGuide = useCallback(() => { clearGuideDone(variant); setGuideOn(true); }, [variant]);
+  useEffect(() => { setGuideOn(!guideDone()); }, []);
+  const replayGuide = useCallback(() => { clearGuideDone(); setGuideOn(true); }, []);
   const [journalOpen, setJournalOpen] = useState(false);
   const [milestonesOpen, setMilestonesOpen] = useState(false);
   const [worldOpen, setWorldOpen] = useState(false);
@@ -187,17 +185,6 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
     setPanelOpen(false);
     panelReturn.current = null;
   }, [setView, view, playGate, unlocks]);
-
-  /* The workspace shell observes (never changes) the discovered set, so the settlement can react to inventions. */
-  useEffect(() => { onDiscoveries?.(engine.found); }, [onDiscoveries, engine, version]);
-
-  /* The workspace shell's Modes tab asks for the Mode Hub; showView still honours the unlock gate. */
-  const hubSeen = useRef(openHubSignal);
-  useEffect(() => {
-    if (openHubSignal === hubSeen.current) return;
-    hubSeen.current = openHubSignal;
-    showView('hub');
-  }, [openHubSignal, showView]);
 
   /** Inspect. The exhibit is closed until the player asks for it — pressing
    *  Inspect, the "i" on an inventory item, the I key, the context menu or a
@@ -412,7 +399,6 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
           unlocks={unlocks}
           onJournal={() => { setJournalOpen(true); playGate('journal'); }}
           onWorld={openWorld}
-          onHub={() => showView('hub')}
           onTrade={() => { setTradeOpen(true); playGate('trade'); }}
           onLab={() => { setLabOpen(true); playGate('lab'); }}
           onMuseum={() => showView('museum')}
@@ -435,7 +421,7 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
               onUse={id => s.place(id)}
               onRequestHint={() => { s.requestHint(); }}
               onDropHint={() => { engine.dropHint(); s.setHintError(null); }}
-              stuckHint={variant === 'civilization' ? undefined : inputActive && reveal >= 6 && guideOn === false && gate === null
+              stuckHint={inputActive && reveal >= 6 && guideOn === false && gate === null
                 && !(panelOpen || s.ending || confirmOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen)}
             />
             <InventoryRail
@@ -463,7 +449,6 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
-          <ModeHub engine={engine} active={view === 'hub'} unlocks={unlocks} onLaunch={() => showView('work')} onLaunchMode={onLaunchMode} />
           {(view === 'museum' || museumMounted) && (
             <MuseumGallery engine={engine} version={version} active={view === 'museum'} onOpen={openExhibit} blocked={gate !== null} />
           )}
@@ -522,7 +507,6 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
 
       {guideOn && s.entered && reveal >= 6 && view === 'work' && !s.ending && !confirmOpen && !helpOpen && (
         <SandboxGuide
-          variant={variant}
           onFinish={() => setGuideOn(false)}
           combineKey={s.result?.key ?? 0}
           lastResult={s.result}
@@ -598,7 +582,7 @@ export function Sandbox({ onLaunchMode, variant = 'main', openHubSignal = 0, onD
         busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || gate !== null}
       />
       {/* The crew's link to this bench: real progress, readiness, what makes the player busy, and the narrow bench actions. */}
-      <BenchCrewLink engine={engine} version={version} active={s.entered && reveal >= 6} mode={variant === 'civilization' ? 'civilization' : 'main-evolution'}
+      <BenchCrewLink engine={engine} version={version} active={s.entered && reveal >= 6} mode="main-evolution"
         busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen || gate !== null} view={view} advanced={unlocks.has('companion')} />
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}

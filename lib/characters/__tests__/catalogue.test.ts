@@ -2,7 +2,7 @@ import { CLIPS, CLIP_IDS, getClip } from '../clips';
 import { LINE_BY_TONE, DIALOGUE, MAX_WORDS, getLine, wordCount } from '../dialogue';
 import { EVENTS, EVENT_IDS, EVENTS_OF_MODE } from '../events';
 import { INTERACTIONS, responseFor } from '../interactions';
-import { ACTION_ALLOWLIST, CHARACTER_IDS, CHARACTER_MODES, JOINTS } from '../types';
+import { ACTION_ALLOWLIST, CHARACTER_IDS, JOINTS } from '../types';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -71,22 +71,14 @@ describe('interaction catalogue', () => {
   });
 });
 
-describe('nine-mode coverage', () => {
+describe('Merging-only coverage (the other modes moved to other9modes)', () => {
   const root = join(__dirname, '..', '..', '..');
   const read = (f: string) => readFileSync(join(root, f), 'utf8');
   const FILES: Record<string, string[]> = {
     'main-evolution': ['components/Workbench.tsx', 'components/InventoryRail.tsx', 'components/QuestionCard.tsx', 'lib/useSandbox.ts', 'components/ArchiveView.tsx', 'components/Sandbox.tsx', 'lib/characters/bridge.ts', 'components/characters/BenchCrewLink.tsx'],
-    survival: ['components/survival/SurvivalMode.tsx', 'lib/characters/facts.ts'],
-    civilization: ['components/civilization/CivilizationMode.tsx', 'components/civilization/lifelines/Play.tsx', 'components/civilization/lifelines/ChapterSelect.tsx'],
-    archaeology: ['components/archaeology/ArchaeologyMode.tsx'],
-    'escape-room': ['components/escaperoom/EscapeRoomMode.tsx'],
-    decipher: ['components/decipher/DecipherMode.tsx'],
-    'alien-archaeology': ['components/alienarchaeology/AlienArchaeologyMode.tsx'],
-    'reverse-evolution': ['components/reverseevolution/ReverseEvolutionMode.tsx'],
-    'minimum-path': ['components/minimumpath/MinimumPathMode.tsx'],
   };
-  it('lists all nine modes', () => { expect(Object.keys(FILES).sort()).toEqual([...CHARACTER_MODES].sort()); });
-  for (const mode of CHARACTER_MODES) {
+  it('lists the Merging mode only', () => { expect(Object.keys(FILES)).toEqual(['main-evolution']); });
+  for (const mode of ['main-evolution'] as const) {
     it(`${mode} has producers for at least 10 catalogued events`, () => {
       const text = FILES[mode].map(read).join('\n');
       const own = EVENTS_OF_MODE(mode);

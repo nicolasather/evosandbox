@@ -163,37 +163,6 @@ export async function tickHandler(req: Request, w: WorkerDeps | null, env: Recor
   return jsonResponse(await assetTick(w));
 }
 
-/* ── Mode packets (tickets 093–097): owner-only generate / list / review / export. There is NO public generation route. ── */
-import { generateModePacket, reviewModePacket, exportModePackets, type ModeDeps } from './modes/gateway';
-
-export async function modePacketsGenerateHandler(req: Request, d: AdminDeps & { mode: ModeDeps }): Promise<Response> {
-  const g = gate(req, d.env); if (g) return g;
-  const b = await readJson(req);
-  if (!b) return bad('bad_fields');
-  const r = await generateModePacket(d.mode, { modeId: b.modeId, seed: b.seed });
-  return jsonResponse(r, r.ok ? 200 : r.code === 'unsupported_mode' || r.code === 'bad_seed' ? 400 : r.code === 'unavailable' ? 503 : 422);
-}
-export async function modePacketsListHandler(req: Request, d: AdminDeps): Promise<Response> {
-  const g = gate(req, d.env); if (g) return g;
-  const u = new URL(req.url);
-  const status = u.searchParams.get('status') ?? 'certified';
-  if (!['certified', 'approved', 'published', 'rejected'].includes(status)) return bad('bad_status');
-  const r = await d.db.query(`SELECT id::int, mode_id, seed::int, status, packet_hash, reviewed_by, created_at, packet->'flavor' AS flavor, packet->'approvedItemIds' AS items, packet->>'disclosure' AS disclosure
-    FROM creative.mode_packet WHERE status=$1 ORDER BY id DESC LIMIT 50`, [status]);
-  return jsonResponse({ packets: r.rows });
-}
-export async function modePacketsReviewHandler(req: Request, d: AdminDeps): Promise<Response> {
-  const g = gate(req, d.env); if (g) return g;
-  const b = await readJson(req);
-  if (!b || !Number.isInteger(b.packetId) || (b.action !== 'approve' && b.action !== 'publish' && b.action !== 'reject')) return bad('bad_fields');
-  const r = await reviewModePacket(d.db, { packetId: b.packetId as number, action: b.action, reviewer: REVIEWER, reason: typeof b.reason === 'string' ? b.reason.slice(0, 120) : undefined });
-  return jsonResponse(r, r.ok ? 200 : r.code === 'not_found' ? 404 : 409);
-}
-export async function modePacketsExportHandler(req: Request, d: AdminDeps): Promise<Response> {
-  const g = gate(req, d.env); if (g) return g;
-  return jsonResponse(await exportModePackets(d.db));
-}
-
 /* ── Item onboarding: list what is new, run a bounded sweep (owner clicks one button) ── */
 import { listNewItems, onboardScan, type OnboardDeps } from './onboard';
 

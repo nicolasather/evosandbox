@@ -27,7 +27,6 @@ describe('TopBar', () => {
         onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={() => {}}
-        onHub={() => {}}
         onTrade={() => {}}
         onLab={() => {}}
         onMuseum={() => {}}
@@ -51,7 +50,6 @@ describe('TopBar', () => {
         onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={onWorld}
-        onHub={() => {}}
         onTrade={() => {}}
         onLab={() => {}}
         onMuseum={() => {}}
@@ -73,7 +71,6 @@ describe('TopBar', () => {
         onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={() => {}}
-        onHub={() => {}}
         onTrade={() => {}}
         onLab={() => {}}
         onMuseum={() => {}}

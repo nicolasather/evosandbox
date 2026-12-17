@@ -27,11 +27,8 @@ describe('preservation baseline', () => {
     expect(TECHNIQUES.length).toBe(BASELINE_TECHNIQUES);
   });
 
-  it('keeps every game mode', () => {
-    expect(MODES.map(m => m.id)).toEqual([
-      'main-evolution', 'survival', 'civilization', 'archaeology', 'escape-room',
-      'decipher', 'alien-archaeology', 'reverse-evolution', 'minimum-path',
-    ]);
+  it('is a Merging-only game: the registry holds the Main Evolution mode (the others live in other9modes)', () => {
+    expect(MODES.map(m => m.id)).toEqual(['main-evolution']);
     expect(MODES.every(m => m.status === 'available')).toBe(true);
   });
 });

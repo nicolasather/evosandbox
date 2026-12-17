@@ -1,7 +1,6 @@
 import { playDb } from '@/lib/processing';
 import { createRng } from '@/lib/seed';
 import { pickChallenge } from '@/lib/minpath/daily';
-import { TARGETS, reverseTargets } from '@/lib/reverseevolution/catalog';
 import { adapterGate, generatedPackets } from '../runtime';
 import type { Discovery } from '@/lib/types';
 
@@ -10,7 +9,7 @@ const mk = (id: string, extra: Partial<Discovery> = {}): Discovery => ({ ...ston
 
 describe('adapterGate: the original catalogue is never filtered', () => {
   it('every original item passes every mode', () => {
-    for (const mode of ['minimum-path', 'reverse-evolution', 'survival', 'archaeology', 'main-evolution', 'civilization', 'decipher'] as const) {
+    for (const mode of ['minimum-path', 'survival', 'archaeology', 'main-evolution', 'civilization', 'decipher'] as const) {
       expect(playDb.nodes.filter(n => !n.visualArchetype).every(n => adapterGate(mode, n, playDb))).toBe(true);
     }
   });
@@ -55,20 +54,10 @@ describe('Minimum Path really consumes the gate', () => {
   });
 });
 
-describe('generatedPackets / reverseTargets', () => {
+describe('generatedPackets', () => {
   const file = (packets: Record<string, unknown[]>) => ({ schemaVersion: 1, packets });
-  it('ships empty: no packets, reverse list is exactly the curated TARGETS', () => {
+  it('ships empty: no packets', () => {
     expect(generatedPackets('minimum-path', playDb)).toEqual([]);
-    expect(reverseTargets(playDb)).toEqual(TARGETS);
-  });
-  it('keeps valid+solvable, drops malformed / unknown / excluded-mode / unsolvable packets', () => {
-    const ok = { schemaVersion: 1, modeId: 'reverse-evolution', targetId: 'smartphone' };
-    const f = file({
-      'reverse-evolution': [ok, { ...ok, targetId: 'nope' }, { ...ok, extra: 1 }, 'junk', null, { ...ok, targetId: 'stone' }],
-      civilization: [{ schemaVersion: 1, modeId: 'civilization' }],
-    });
-    expect(generatedPackets('reverse-evolution', playDb, f)).toEqual([ok]);
-    expect(generatedPackets('civilization', playDb, f)).toEqual([]);
   });
   it('bounds the number of packets read and tolerates a broken file', () => {
     expect(generatedPackets('minimum-path', playDb, { schemaVersion: 2 } as never)).toEqual([]);

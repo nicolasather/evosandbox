@@ -16,6 +16,8 @@ sibling project `evolution-sandbox/`, which is the **canonical** home of the
 data, the Python tools and the design-system stylesheet — see
 [Keeping the two builds in step](#keeping-the-two-builds-in-step).
 
+> **17/12/2026: Merging-only.** The site opens straight into Merging. The other game modes live in https://github.com/nicolasather/other9modes (see `CLAUDE.md`). Docs below that mention Survival, Civilization, the Mode Hub, etc. describe the archived modes.
+
 ---
 
 ## Stack

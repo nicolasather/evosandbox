@@ -17,7 +17,7 @@ const engine = {
 const noop = () => {};
 const bar = (unlocks?: any) => (
   <TopBar engine={engine} view="work" onView={noop} onOpen={noop} onReset={noop} onShortcuts={noop}
-    onJournal={noop} onWorld={noop} onHub={noop} onTrade={noop} onLab={noop} onMuseum={noop}
+    onJournal={noop} onWorld={noop} onTrade={noop} onLab={noop} onMuseum={noop}
     unlocks={unlocks} />
 );
 const locked = (open: string[], fresh: string[] = []) => ({
@@ -31,31 +31,31 @@ describe('top bar and unlocks', () => {
     expect(screen.queryByRole('tab', { name: 'Graph' })).toBeNull();
     expect(screen.queryByRole('tab', { name: 'Archive' })).toBeNull();
     expect(screen.queryByRole('tab', { name: 'Timeline' })).toBeNull();
-    for (const id of ['hub-open', 'museum-open', 'trade-open', 'lab-open', 'journal-open', 'slot-search', 'slot-routes', 'slot-hidden']) {
+    for (const id of ['museum-open', 'trade-open', 'lab-open', 'journal-open', 'slot-search', 'slot-routes', 'slot-hidden']) {
       expect(container.querySelector('#' + id)).toBeNull();
     }
   });
 
   it('shows exactly what has opened, and glows what is new', () => {
-    const { container } = render(bar(locked(['graph', 'hub'], ['hub'])));
+    const { container } = render(bar(locked(['graph', 'museum'], ['museum'])));
     expect(screen.getByRole('tab', { name: 'Graph' })).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Archive' })).toBeNull();
-    const hub = container.querySelector('#hub-open');
-    expect(hub).not.toBeNull();
-    expect(hub).toHaveClass('unlock-fresh');
-    expect(container.querySelector('#museum-open')).toBeNull();
+    const museum = container.querySelector('#museum-open');
+    expect(museum).not.toBeNull();
+    expect(museum).toHaveClass('unlock-fresh');
+    expect(container.querySelector('#trade-open')).toBeNull();
   });
 
   it('pressing a new corner button ends its glow', () => {
-    const u = locked(['hub'], ['hub']);
+    const u = locked(['museum'], ['museum']);
     const { container } = render(bar(u));
-    (container.querySelector('#hub-open') as HTMLElement).click();
-    expect(u.opened).toHaveBeenCalledWith('hub');
+    (container.querySelector('#museum-open') as HTMLElement).click();
+    expect(u.opened).toHaveBeenCalledWith('museum');
   });
 
   it('left to its defaults everything is open (no unlock system involved)', () => {
     const { container } = render(bar());
-    expect(container.querySelector('#hub-open')).not.toBeNull();
+    expect(container.querySelector('#museum-open')).not.toBeNull();
     expect(screen.getByRole('tab', { name: 'Graph' })).toBeInTheDocument();
   });
 });

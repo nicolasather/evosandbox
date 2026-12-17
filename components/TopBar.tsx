@@ -44,7 +44,7 @@ function SoundButton() {
   );
 }
 
-type Tone = 'minpath' | 'museum' | 'hub' | 'trade' | 'lab' | 'journal' | 'milestones' | 'collection';
+type Tone = 'minpath' | 'museum' | 'trade' | 'lab' | 'journal' | 'milestones' | 'collection';
 
 /** The face of a corner tile: one square, hairline, single-colour line drawing.
  *  Strokes use currentColor (see the .tile block in app/_cinematic.css) and every
@@ -66,14 +66,6 @@ function TileArt({ tone }: { tone: Tone }) {
           <path {...P} d="M5 18 24 6l19 12z" />
           <path {...P} d="M11 22v14M19 22v14M29 22v14M37 22v14" />
           <path {...P} d="M5 41h38" />
-        </>
-      )}
-      {tone === 'hub' && (
-        <>
-          <rect {...P} x="6" y="6" width="15" height="15" />
-          <rect {...P} x="27" y="6" width="15" height="15" />
-          <rect {...P} x="6" y="27" width="15" height="15" />
-          <rect className="fill" x="30" y="30" width="9" height="9" />
         </>
       )}
       {tone === 'trade' && (
@@ -142,7 +134,7 @@ function Tile({
 }
 
 export function TopBar({
-  engine, view, onView, onOpen, onReset, onShortcuts, onJournal, onWorld, onHub, onTrade, onLab, onMuseum,
+  engine, view, onView, onOpen, onReset, onShortcuts, onJournal, onWorld, onTrade, onLab, onMuseum,
   onMilestones, onCollection, unlocks = NO_LOCKS,
 }: {
   engine: Engine;
@@ -153,7 +145,6 @@ export function TopBar({
   onShortcuts: () => void;
   onJournal: () => void;
   onWorld: () => void;
-  onHub: () => void;
   onTrade: () => void;
   onLab: () => void;
   onMuseum: () => void;
@@ -309,8 +300,6 @@ export function TopBar({
         <div className="dock">
           {has('museum') && <Tile id="museum-open" tone="museum" cap="Museum" label="Museum" alert={museumNew && view !== 'museum'} fresh={fresh('museum')}
             pressed={view === 'museum'} className="max-[900px]:hidden" onClick={go('museum', onMuseum)} />}
-          {has('hub') && <Tile id="hub-open" tone="hub" cap="Modes" label="Mode Hub" fresh={fresh('hub')}
-            pressed={view === 'hub'} onClick={go('hub', onHub)} />}
           {has('trade') && <Tile id="trade-open" tone="trade" cap="Trade" label="Trade" fresh={fresh('trade')}
             className="max-[900px]:hidden" onClick={go('trade', onTrade)} />}
           {has('lab') && <Tile id="lab-open" tone="lab" cap="Laboratory" label="Laboratory" fresh={fresh('lab')}

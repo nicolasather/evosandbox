@@ -74,3 +74,8 @@ Xem `CLAUDE.md`, mục "Lệnh kiểm tra".
 0. Anh duyệt (hoặc sửa) schema `evo.linegeom/1`, D19–D21. Sau đó mới làm M3′/M4′.
 1. M6 (Gemini) và M7 (triển khai): chờ anh xác nhận billing. Không làm trước.
 2. Anh xem bản M4–M5 và quyết định merge (không tự merge).
+
+## Tách Merging-only (17/12/2026) [Sự thật, đã chạy lệnh trên nhánh `claude/project-thread-kvcuhu`]
+- Backup: `backup/main-pre-merge-only-20261217` = `9ba3200`. Lưu trữ: other9modes (3 lô + chore), mỗi lô có MANIFEST sha256; đã kiểm lại từ bản clone mới: 291 + 19 + 1 + 70 file khớp.
+- Kiểm tra: `npx tsc --noEmit` sạch, `npx eslint .` sạch, `npx jest`: 170 suite / 1.621 test đạt, `npx next build` thành công. `data/db.json` không đổi so với backup (2.998 nút, diff 0 dòng). Đã mở `/` bằng Chromium: vào `/sandbox`, màn mở đầu Merging chạy, không có lỗi trang, không có chữ Civilization/Survival/Mode Hub/Tech Sudoku/Mega Challenge trong HTML.
+- [Chưa kiểm tra] Chơi tiếp sau màn mở đầu (ghép item thật, 2.5D) bằng trình duyệt; `jest.db` (PGlite); dữ liệu save cũ có hồ sơ chế độ.

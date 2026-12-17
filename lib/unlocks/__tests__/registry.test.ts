@@ -1,4 +1,4 @@
-import { ERA_IDS, FEATURES, featureOfMode, requirementText, ruleHolds, unlockedFor } from '../registry';
+import { ERA_IDS, FEATURES, requirementText, ruleHolds, unlockedFor } from '../registry';
 import { parseUnlockMemory } from '../store';
 
 describe('unlock rules', () => {
@@ -17,8 +17,6 @@ describe('unlock rules', () => {
     expect(at(12).has('journal')).toBe(true);
     expect(at(19).has('collection')).toBe(false);
     expect(at(20).has('collection')).toBe(true);
-    expect(at(20).has('hub')).toBe(true);
-    expect(at(20).has('mode:survival')).toBe(true);
     expect(at(20).has('timeline')).toBe(false); // needs an era
   });
 
@@ -37,14 +35,9 @@ describe('unlock rules', () => {
     expect(era('settlement').has('timeline')).toBe(true);
     expect(era('fire').has('timeline')).toBe(false);
     expect(era('agriculture').has('museum')).toBe(true);
-    expect(era('civilization').has('mode:civilization')).toBe(true);
-    expect(era('civilization').has('mode:archaeology')).toBe(true);
     expect(era('trade').has('trade')).toBe(true);
     expect(era('science').has('lab')).toBe(true);
-    expect(era('industry').has('mode:reverse-evolution')).toBe(true);
     expect(era('electric').has('minpath')).toBe(true);
-    expect(era('computing').has('mode:alien-archaeology')).toBe(true);
-    expect(era('origins').has('mode:alien-archaeology')).toBe(false);
   });
 
   it('is chronological: the feature list never asks for an earlier era than the one before it', () => {
@@ -72,12 +65,6 @@ describe('unlock rules', () => {
   it('an empty rule always holds, an unknown era never does', () => {
     expect(ruleHolds({}, { made: 0, eraIndex: 0 })).toBe(true);
     expect(ruleHolds({ era: 'nope' }, { made: 99, eraIndex: 99 })).toBe(false);
-  });
-
-  it('maps a mode to its feature', () => {
-    expect(featureOfMode('main-evolution')).toBeNull();
-    expect(featureOfMode('minimum-path')).toBe('minpath');
-    expect(featureOfMode('survival')).toBe('mode:survival');
   });
 
   it('says what is still needed', () => {

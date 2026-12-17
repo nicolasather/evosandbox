@@ -1,13 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { devBridge } from '@/lib/dev/bridge';
 import { buildInfo } from '@/lib/dev/env';
 import { SPEEDS, cleanSeed, devOverrides, useDevOverrides, type DevOverrides } from '@/lib/dev/overrides';
 import { exportSave, importSave, keysOfMode, resetAll, resetMode, restoreBackup } from '@/lib/dev/saves';
 import { SCENARIOS, fastForward, runScenario, type Scenario } from '@/lib/dev/scenarios';
 import { betaStorageActive } from '@/lib/dev/storageBoot';
-import { lifelinesStore } from '@/lib/civilization/lifelines/store';
 import { MODES } from '@/lib/modes/registry';
 import type { ModeId } from '@/lib/modes/types';
 import { TECHNIQUES } from '@/lib/processing/techniques';
@@ -27,9 +26,9 @@ import styles from './DevConsole.module.css';
    Vietnamese on purpose: this panel is for the people testing, not for players.
    ========================================================================== */
 
-type Tab = 'state' | 'switch' | 'mode' | 'scenario' | 'content' | 'save' | 'log';
+type Tab = 'state' | 'switch' | 'scenario' | 'content' | 'save' | 'log';
 const TABS: [Tab, string][] = [
-  ['state', 'Trạng thái'], ['switch', 'Công tắc'], ['mode', 'Mode'], ['scenario', 'Kịch bản'],
+  ['state', 'Trạng thái'], ['switch', 'Công tắc'], ['scenario', 'Kịch bản'],
   ['content', 'Nội dung'], ['save', 'Save'], ['log', 'Lỗi'],
 ];
 
@@ -151,7 +150,6 @@ export default function DevConsole({ mode }: { mode: ModeId }) {
   const engine = devBridge.getEngine();
   void tick;
   const stats = engine ? engine.stats() : null;
-  const civSnap = lifelinesStore().getSnapshot();
   const nsActive = betaStorageActive();
 
   const banner = phase === 'ok'
@@ -186,8 +184,6 @@ export default function DevConsole({ mode }: { mode: ModeId }) {
               <dt>Mode hiện tại</dt><dd>{mode}</dd>
               <dt>Main Evolution</dt>
               <dd>{stats ? `${stats.core}/${stats.coreTotal} phát hiện · thời đại ${engine!.currentEra().id} · ${engine!.states.size} trạng thái · ${engine!.known.length} kỹ thuật` : 'chưa mở (vào mode này để xem)'}</dd>
-              <dt>Civilization</dt>
-              <dd>{civSnap.phase !== 'ready' ? 'chưa tải' : `${Object.keys(civSnap.manifest.completions).length}/24 chương hoàn thành · ${civSnap.run ? `đang chơi: ${civSnap.run.chapterId} (mùa ${civSnap.run.turn})` : 'không có run'}`}</dd>
               <dt>Lưu trữ beta</dt><dd>{nsActive ? <span className={styles.ok}>vùng riêng &quot;evo-beta:&quot; ✓</span> : <span className={styles.warn}>KHÔNG hoạt động</span>}</dd>
               <dt>Công tắc</dt><dd>{(Object.entries(ov) as [string, unknown][]).map(([k, v]) => `${k}=${String(v)}`).join(' · ')}</dd>
               <dt>Lỗi</dt><dd>{log.length === 0 ? 'chưa có' : `${log.length} (xem tab Lỗi)`}</dd>
@@ -221,7 +217,6 @@ export default function DevConsole({ mode }: { mode: ModeId }) {
           </>
         )}
 
-        {tab === 'mode' && <ModeTab mode={mode} active={active} say={say} />}
 
         {tab === 'scenario' && (
           <>
@@ -235,7 +230,6 @@ export default function DevConsole({ mode }: { mode: ModeId }) {
               </div>
             ))}
             <p className={styles.dim}>Mỗi kịch bản bắt đầu từ game mới (xóa save Main Evolution của beta). Cần bật “bỏ qua tiến trình” — kịch bản tự bật tạm thời khi chạy.</p>
-            <CivSeed active={active} say={say} />
           </>
         )}
 
@@ -307,72 +301,6 @@ function SeedRow({ current, disabled, onApply }: { current: string; disabled: bo
       {bad && <span className={styles.warn}>chỉ chữ, số, - và _ (tối đa 40)</span>}
       <span className={styles.dim}>Áp cho lần bắt đầu run MỚI của Survival, Archaeologist, Decipher, Alien, Reverse.</span>
     </div>
-  );
-}
-
-function ModeTab({ mode, active, say }: { mode: ModeId; active: boolean; say: (m: string) => void }) {
-  const [chapters, setChapters] = useState<{ id: string; label: string }[]>([]);
-  const [chapter, setChapter] = useState('');
-  const loaded = useRef(false);
-  useEffect(() => {
-    if (loaded.current || !active) return;
-    loaded.current = true;
-    const store = lifelinesStore();
-    void store.init().then(() => {
-      const idx = store.getSnapshot().index;
-      if (!idx) return;
-      const list = idx.chaptersByOrder.map(c => ({ id: c.id, label: `${c.order}. ${c.title} (${idx.eras.get(c.era)?.name ?? c.era})` }));
-      setChapters(list);
-      setChapter(list[0]?.id ?? '');
-    });
-  }, [active]);
-
-  return (
-    <>
-      <p className={styles.h}>Vào thẳng một mode (lấy từ registry thật)</p>
-      {MODES.map(m => (
-        <div className={styles.row} key={m.id}>
-          <button type="button" className={styles.btn} disabled={!active || m.status !== 'available'} onClick={() => { devBridge.launch({ mode: m.id }); say(`Vào ${m.title}.`); }}>
-            {mode === m.id ? '● ' : ''}{m.title}
-          </button>
-          {m.status !== 'available' && <span className={styles.dim}>chưa có giao diện</span>}
-        </div>
-      ))}
-      <p className={styles.h}>Civilization — vào thẳng chương ({chapters.length} chương)</p>
-      <div className={styles.row}>
-        <select value={chapter} disabled={!active || chapters.length === 0} onChange={e => setChapter(e.target.value)} aria-label="Chương Civilization">
-          {chapters.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-        </select>
-        <button type="button" className={styles.btn} disabled={!active || !chapter} onClick={() => {
-          devBridge.launch({ mode: 'civilization', civChapterId: chapter });
-          say('Bắt đầu chương mới (run đang chơi, nếu có, được sao lưu).');
-        }}>Vào chương</button>
-      </div>
-      <p className={styles.dim}>Không đánh dấu chương trước là đã hoàn thành. Hoàn thành chương này bằng chơi thật mới ghi nhận.</p>
-    </>
-  );
-}
-
-function CivSeed({ active, say }: { active: boolean; say: (m: string) => void }) {
-  const [n, setN] = useState(12);
-  return (
-    <>
-      <p className={styles.h}>Civilization (bản ghi hoàn thành)</p>
-      <div className={styles.row}>
-        <label htmlFor="dv-civn">Đánh dấu hoàn thành</label>
-        <input id="dv-civn" type="number" min={0} max={24} value={n} onChange={e => setN(Math.max(0, Math.min(24, Number(e.target.value) || 0)))} style={{ width: 54 }} />
-        <span>chương đầu</span>
-        <button type="button" className={styles.btn} disabled={!active} onClick={async () => {
-          const store = lifelinesStore();
-          await store.reopen();
-          const idx = store.getSnapshot().index;
-          if (!idx) { say('Chưa tải được nội dung Civilization.'); return; }
-          const added = store.devSeedCompletions(idx.chaptersByOrder.slice(0, n).map(c => c.id));
-          say(`Đã ghi ${added} hoàn thành mới (gắn nhãn dev-scenario).`);
-        }}>Ghi</button>
-      </div>
-      <p className={styles.dim}>Bản ghi này khác bản ghi chơi thật: runId = “dev-scenario”.</p>
-    </>
   );
 }
 

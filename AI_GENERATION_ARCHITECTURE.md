@@ -167,3 +167,7 @@ Markup biên dịch (phần trong `<svg viewBox="0 0 100 100">`):
 - Provider: `ItemProvider.generate(pair, ctx)` nhận thêm `ctx.describe(id)` (tên và lớp của nguyên liệu). `lib/ai-gen/gemini.ts` (chưa từng gọi Google), `providerFactory.ts` chọn provider theo env, `rateLimit.ts` giới hạn theo khách. Hướng dẫn bật: docs/GEMINI_ACTIVATION.md.
 - Tiến trình, Index, News, Earth: `lib/civprog/`, `lib/news/`, `lib/earth/`, trang `/earth` (đọc save, không ghi vào save game). Xem docs/CIVILIZATION_PROGRESSION.md và docs/EARTH_FRAMEWORK.md.
 - Phát hiện khi audit M3–M5: (1) SVG validator bỏ lọt `<path/onclick=…>` và `<path d="x"onmouseover=…>` (không có khoảng trắng trước `on…`); đã vá ở `validateSvg.ts` và `lib/families/art.ts`. Rủi ro thực tế thấp vì SVG do server vẽ. (2) Route chưa có giới hạn tần suất, mỗi cặp mới là một lần gọi tính tiền: đã thêm. (3) Route chưa có test HTTP: đã thêm 13 test.
+
+## 10. Tách repo Merging-only (17/12/2026) [Sự thật]
+- Main chỉ còn Merging; 8 chế độ + Tech Sudoku + Mega Challenge chuyển sang https://github.com/nicolasather/other9modes (xem `CLAUDE.md`, mục "Kiến trúc hai repo"). Hạ tầng ai-gen, Supabase, 2D/2.5D, visual families, `lib/civprog`, `lib/news`, `lib/earth` ở lại main và không phụ thuộc mã chế độ.
+- Điểm gắn đã cắt: `useSandbox` không còn `load()` store các chế độ; `lib/museum/archive` rỗng; `ModeHub` bị bỏ (TopBar không còn nút Modes; `ViewId` bỏ `hub`); `lib/unlocks/registry` bỏ `hub`, `puzzles`, `mode:*`; `creative` bỏ mode-packets; `modeAdapters` đánh dấu `reverse-evolution` là excluded.

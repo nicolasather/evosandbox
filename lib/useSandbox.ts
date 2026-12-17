@@ -7,14 +7,7 @@ import { devOverrides, engineDevHooks } from './dev/overrides';
 import { Engine } from './engine';
 import { isTradeRoutesEnabled } from './modes/flags';
 import { playDb } from './processing';
-import { alienArchaeologyStore } from './alienarchaeology/store';
-import { archaeologyStore } from './archaeology/store';
-import { civilizationStore } from './civilization/store';
-import { decipherStore } from './decipher/store';
-import { escapeRoomStore } from './escaperoom/store';
 import { profile } from './profile/store';
-import { reverseEvolutionStore } from './reverseevolution/store';
-import { survivalStore } from './survival/store';
 import { regionGateFor } from './trade/gate';
 import { tradeStore } from './trade/store';
 import type { ActionId, CombineResult, Db, Discovery, ProcessResult, RegionLockInfo, ViewId } from './types';
@@ -81,21 +74,6 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
   // Trade-routes state (home region, established routes) is also independent
   // — see liveRegionGate above, which reads it fresh on every combine.
   useEffect(() => { tradeStore.load(); }, []);
-  // Survival's own save — loaded here too so the Mode Hub's Survival card
-  // shows real resume state even before the player ever opens that mode.
-  useEffect(() => { survivalStore.load(); }, []);
-  // Same for Civilization's.
-  useEffect(() => { civilizationStore.load(); }, []);
-  // Same for Archaeology's.
-  useEffect(() => { archaeologyStore.load(); }, []);
-  // Same for Decipher's.
-  useEffect(() => { decipherStore.load(); }, []);
-  // Same for the Escape Room's.
-  useEffect(() => { escapeRoomStore.load(); }, []);
-  // Same for Alien Archaeology's.
-  useEffect(() => { alienArchaeologyStore.load(); }, []);
-  // Same for Reverse Evolution's.
-  useEffect(() => { reverseEvolutionStore.load(); }, []);
 
   const [view, setView] = useState<ViewId>('work');
   const [slotA, setSlotA] = useState<string | null>(null);
