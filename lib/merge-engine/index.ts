@@ -1,0 +1,11 @@
+export * from './types';
+export { buildProfile, profileFromStatic, profileFromAi } from './profile';
+export { buildPairKey, inputKey, normalizeName, conceptKey } from './keys';
+export { LENSES, planLenses } from './lens';
+export { deterministicGates, verifierGates, hopsBetween } from './gates';
+export { scoreVerdict, DEFAULT_THRESHOLDS } from './score';
+export { createCatalogIndex } from './match';
+export type { CatalogIndex, CatalogEntry } from './match';
+export type { MergeReasoningProvider } from './provider';
+export { MockMergeProvider } from './mock';
+export { runMerge, type MergeDeps } from './engine';

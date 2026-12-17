@@ -79,3 +79,9 @@ Xem `CLAUDE.md`, mục "Lệnh kiểm tra".
 - Backup: `backup/main-pre-merge-only-20261217` = `9ba3200`. Lưu trữ: other9modes (3 lô + chore), mỗi lô có MANIFEST sha256; đã kiểm lại từ bản clone mới: 291 + 19 + 1 + 70 file khớp.
 - Kiểm tra: `npx tsc --noEmit` sạch, `npx eslint .` sạch, `npx jest`: 170 suite / 1.621 test đạt, `npx next build` thành công. `data/db.json` không đổi so với backup (2.998 nút, diff 0 dòng). Đã mở `/` bằng Chromium: vào `/sandbox`, màn mở đầu Merging chạy, không có lỗi trang, không có chữ Civilization/Survival/Mode Hub/Tech Sudoku/Mega Challenge trong HTML.
 - [Chưa kiểm tra] Chơi tiếp sau màn mở đầu (ghép item thật, 2.5D) bằng trình duyệt; `jest.db` (PGlite); dữ liệu save cũ có hồ sơ chế độ.
+
+
+## Universal Merge Engine (17/12/2026)
+- Đặc tả: `EVOSANDBOX_UNIVERSAL_MERGE_ENGINE_SPEC_V2.md`. Cài đặt: `lib/merge-engine/` (xem README ở đó). Nhánh `claude/project-thread-05ugrh`, chưa vào main.
+- TẮT mặc định (`AI_GEN_MERGE_ENGINE`). Chỉ chạy với provider mock; với Gemini engine từ chối khởi động. Chưa có reasoning provider thật, chưa có benchmark §19.
+- Migration thêm: `20261217000002_ai_merge_decisions.sql`.

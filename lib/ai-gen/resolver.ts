@@ -10,6 +10,8 @@ import type { ItemProvider } from './provider';
 import type { StaticIndex } from './staticIndex';
 import type { TtlCache } from './cache';
 import type { AiItemPayload, Resolution, UnavailableReason } from './types';
+import { profileFromAi } from '@/lib/merge-engine/profile';
+import { MERGE_ENGINE_VERSION, GLOBAL_SCOPE, type MergeOutcome, type SemanticProfile } from '@/lib/merge-engine/types';
 
 /* Order of lookups (decision D8 and the hybrid rules):
    0. both ingredients must exist: a static id (the game's playDb, incl. worked states) or a READY AI item;
@@ -38,9 +40,20 @@ export interface ResolverDeps {
   provider: ItemProvider | null;
   /** names of the ingredients for providers that need them (Gemini). Returns undefined when unknown. */
   describeItem?: (id: string) => { name: string; itemClass?: string } | undefined;
+  /** Universal Merge Engine (spec V2). Absent = the old behaviour: the item provider both picks the name and makes the item. */
+  merge?: MergeHook;
   providerTimeoutMs: number;
   leaseSeconds: number;
   onError?: (where: string, err: unknown) => void;
+}
+
+export interface MergeHook {
+  /** Decides WHICH CONCEPT a + b make. Never writes anything. */
+  run(a: SemanticProfile, b: SemanticProfile): Promise<MergeOutcome>;
+  /** Profile of a static item, or undefined when the id is not static. */
+  staticProfile(id: string): SemanticProfile | undefined;
+  /** How long a `no_valid_merge` is remembered (spec 16.4). Default one day. */
+  negativeTtlSeconds?: number;
 }
 
 export interface Resolver {
@@ -62,6 +75,20 @@ export function createResolver(deps: ResolverDeps): Resolver {
   const knownAi = new Set<string>();
   const aiNames = new Map<string, { name: string; itemClass?: string }>();
   const describe = (id: string) => deps.describeItem?.(id) ?? aiNames.get(id);
+
+  const NEG_TTL = () => deps.merge?.negativeTtlSeconds ?? 86_400;
+
+  /** Both ingredient profiles, or null when one is unknown (the caller then falls back to the old path: nothing is guessed). */
+  function profilesFor(pair: CanonicalPair): [SemanticProfile, SemanticProfile] | null {
+    const one = (id: string): SemanticProfile | undefined => {
+      const st = deps.merge!.staticProfile(id);
+      if (st) return st;
+      const ai = aiNames.get(id);
+      return ai ? profileFromAi({ id, name: ai.name, itemClass: ai.itemClass }) : undefined;
+    };
+    const a = one(pair.itemA), b = one(pair.itemB);
+    return a && b ? [a, b] : null;
+  }
 
   async function guardStore<T>(where: string, fn: () => Promise<T>): Promise<T> {
     try {
@@ -88,12 +115,69 @@ export function createResolver(deps: ResolverDeps): Resolver {
       return { kind: 'unavailable', reason };
     };
 
+    // Merge engine (spec V2): decide the CONCEPT first. Item generation below only runs for a concept the engine accepted.
+    let concept: { name: string; identity: string } | undefined;
+    let decided: Extract<MergeOutcome, { status: 'new_concept' }> | null = null;
+    let profiles: [SemanticProfile, SemanticProfile] | null = null;
+    if (deps.merge) try {
+      profiles = profilesFor(pair);
+      if (!profiles) return fail('invalid_output');
+      const [pa, pb] = profiles;
+      let outcome: MergeOutcome;
+      try {
+        outcome = await deps.merge.run(pa, pb);
+      } catch (err) {
+        deps.onError?.('merge', err);
+        return fail('provider_error');
+      }
+      const record = (o: 'existing_item' | 'new_concept' | 'no_valid_merge', resultItemId: string | null) => deps.store.saveDecision(pair, {
+        scopeId: GLOBAL_SCOPE, engineVersion: MERGE_ENGINE_VERSION, revisionA: pa.revision, revisionB: pb.revision, outcome: o, resultItemId,
+        selected: 'selected' in outcome ? outcome.selected : null, trace: outcome.trace, negativeTtlSeconds: NEG_TTL(),
+      }).catch(err => deps.onError?.('saveDecision', err));
+
+      if (outcome.status === 'unavailable') return fail(outcome.reason);   // provider fault: never turned into "no valid merge"
+      if (outcome.status === 'no_valid_merge') {
+        await record('no_valid_merge', null);
+        await deps.store.finishJob(jobId, 'succeeded', 'no_valid_merge', null).catch(err => deps.onError?.('finishJob(no_merge)', err));
+        return { kind: 'not_found' };
+      }
+      if (outcome.status === 'existing_item') {
+        if (outcome.origin === 'static') {
+          // The concept IS a static item. The browser only unlocks static items through static recipes, so nothing is stored here.
+          await record('existing_item', outcome.itemId);
+          await deps.store.finishJob(jobId, 'succeeded', 'static_match', null).catch(err => deps.onError?.('finishJob(static_match)', err));
+          return { kind: 'not_found' };
+        }
+        const linked = await guardStore('linkRecipe', () => deps.store.linkRecipe(jobId, pair, outcome.itemId));
+        await record('existing_item', linked.resultItemId);
+        await deps.store.finishJob(jobId, 'succeeded', null, linked.resultItemId).catch(err => deps.onError?.('finishJob(link)', err));
+        deps.cache.set(pair.key, { itemId: linked.resultItemId });
+        return { kind: 'found', itemId: linked.resultItemId, source: 'ai' };
+      }
+      // new concept: if an AI item with this exact name already exists, reuse it instead of colliding on the name (spec 13)
+      const same = await guardStore('findReadyItemByName', () => deps.store.findReadyItemByName(outcome.handoff.conceptName));
+      if (same) {
+        const linked = await guardStore('linkRecipe', () => deps.store.linkRecipe(jobId, pair, same.id));
+        await record('existing_item', linked.resultItemId);
+        await deps.store.finishJob(jobId, 'succeeded', null, linked.resultItemId).catch(err => deps.onError?.('finishJob(link)', err));
+        deps.cache.set(pair.key, { itemId: linked.resultItemId });
+        return { kind: 'found', itemId: linked.resultItemId, source: 'ai' };
+      }
+      decided = outcome;
+      concept = { name: outcome.handoff.conceptName, identity: outcome.handoff.conceptIdentity };
+    } catch (err) {
+      if (err instanceof Unavailable) return fail('store_error');   // the job must not stay "running" until its lease runs out
+      throw err;
+    }
+
     let raw: unknown;
     try {
-      raw = await withTimeout(deps.provider!.generate(pair, { describe }), deps.providerTimeoutMs);
+      raw = await withTimeout(deps.provider!.generate(pair, { describe, concept }), deps.providerTimeoutMs);
     } catch (err) {
       return fail(err instanceof TimeoutError ? 'timeout' : 'provider_error');
     }
+    // The engine already chose the concept; the item provider may only add family, colour and class (spec 2.3). Its name is overridden.
+    if (concept && raw && typeof raw === 'object' && !Array.isArray(raw)) raw = { ...(raw as Record<string, unknown>), name: concept.name };
 
     const checked = validateDraft(raw);
     if (!checked.ok) return fail('invalid_output');
@@ -122,6 +206,12 @@ export function createResolver(deps: ResolverDeps): Resolver {
     }
 
     await deps.store.finishJob(jobId, 'succeeded', null, committed.resultItemId).catch(err => deps.onError?.('finishJob(ok)', err));
+    if (decided && profiles) {
+      await deps.store.saveDecision(pair, {
+        scopeId: GLOBAL_SCOPE, engineVersion: MERGE_ENGINE_VERSION, revisionA: profiles[0].revision, revisionB: profiles[1].revision,
+        outcome: 'new_concept', resultItemId: committed.resultItemId, selected: decided.selected, trace: decided.trace, negativeTtlSeconds: NEG_TTL(),
+      }).catch(err => deps.onError?.('saveDecision', err));
+    }
     deps.cache.set(pair.key, { itemId: committed.resultItemId });
     if (!committed.created) return { kind: 'found', itemId: committed.resultItemId, source: 'ai' };
     return { kind: 'generated', itemId: committed.resultItemId };
@@ -161,6 +251,14 @@ export function createResolver(deps: ResolverDeps): Resolver {
 
     // 4. generation off
     if (!deps.provider) return { kind: 'not_found' };
+
+    // 4b. merge engine: this pair was already judged "no valid merge" by this engine version and the entry has not expired
+    if (deps.merge) {
+      const ps = profilesFor(pair);
+      if (ps && await guardStore('hasNegativeDecision', () => deps.store.hasNegativeDecision(pair, GLOBAL_SCOPE, MERGE_ENGINE_VERSION, ps[0].revision, ps[1].revision))) {
+        return { kind: 'not_found' };
+      }
+    }
 
     // 5-6. generate
     return generate(pair);

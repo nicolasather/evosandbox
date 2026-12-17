@@ -6,11 +6,15 @@ import { buildMultisetSet, buildReservedNames, buildStaticIndex, type StaticNode
 import { chooseProvider } from './providerFactory';
 import { playDb } from '@/lib/processing';
 import { staticClassTable } from '@/lib/classification/static';
+import { chooseMergeProvider, createMergeHook } from '@/lib/merge-engine/factory';
+import { createCatalogIndex } from '@/lib/merge-engine/match';
+import { profileFromStatic, type StaticProfileNode } from '@/lib/merge-engine/profile';
 
 /* Server wiring. Reads env on each cold start; nothing here is imported by the browser.
    AI_GEN_ENABLED        'true' turns generation on. Default off: unknown pairs answer not_found.
    AI_GEN_PROVIDER       'mock' (default) or 'gemini'. Gemini also needs AI_GEN_GEMINI_ENABLED=true, AI_GEN_GEMINI_API_KEY and
                          AI_GEN_GEMINI_MODEL (see providerFactory.ts); otherwise it refuses to start and the route answers 503.
+   AI_GEN_MERGE_ENGINE   'true' puts the Universal Merge Engine in front of item generation (see lib/merge-engine/factory.ts). Default off.
    AI_GEN_DATABASE_URL   Postgres URL for the ai_gen schema (server only). Absent => static data only.
    The service-role key is never read here: the connection string is the only credential. */
 
@@ -22,6 +26,7 @@ function storeFrom(sql: SqlPort | null): GenStore {
   return {
     findRecipe: down, findReadyItem: down, claimJob: down,
     finishJob: down, commitGenerated: down, listCatalog: down,
+    findReadyItemByName: down, linkRecipe: down, hasNegativeDecision: down, saveDecision: down,
   } as unknown as GenStore;
 }
 
@@ -40,7 +45,9 @@ async function pgSql(url: string): Promise<SqlPort> {
 export async function getResolver(): Promise<Resolver> {
   if (cached) return cached.resolver;
   // Throws ConfigError (message in Vietnamese with the fix) when Gemini is chosen but not fully configured: the route answers 503.
-  const { provider } = chooseProvider(process.env);
+  const choice = chooseProvider(process.env);
+  const { provider } = choice;
+  const mergeProvider = chooseMergeProvider(process.env, choice);   // ConfigError when asked for with Gemini: the route answers 503
   const url = process.env.AI_GEN_DATABASE_URL;
   const sql = url ? await pgSql(url) : null;
   // D11 (M5 fix): the static side is the game AS PLAYED (lib/processing playDb = data/db.json + processing overlay +
@@ -60,6 +67,12 @@ export async function getResolver(): Promise<Resolver> {
     cache: createTtlCache({ ttlMs: 10 * 60_000, maxEntries: 5000 }),
     provider,
     describeItem: id => { const n = byIdAll.get(id); return n ? { name: n.n ?? id, itemClass: staticClassTable().get(id) } : undefined; },
+    merge: mergeProvider ? createMergeHook(
+      mergeProvider,
+      createCatalogIndex(everything.map(n => ({ id: n.id, name: n.n ?? n.id, origin: 'static' as const }))),
+      id => { const n = byIdAll.get(id); return n ? profileFromStatic(n as unknown as StaticProfileNode, staticClassTable().get(id)) : undefined; },
+      process.env,
+    ) : undefined,
     providerTimeoutMs: Number(process.env.AI_GEN_PROVIDER_TIMEOUT_MS ?? 12_000),
     leaseSeconds: 90,
     onError: (where, err) => console.error('[ai-gen]', where, (err as Error)?.message ?? 'error'),
