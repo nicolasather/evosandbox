@@ -1,0 +1,8 @@
+{
+ "batch": 1,
+ "next_index": 50,
+ "total": 3255,
+ "drawn_in_batch": 50,
+ "checked_in_game": 0,
+ "note": "Batch 1 drawn by hand; not yet verified in game. Era/category from procedural mapping is wrong for many items (e.g. chopsticks in settlement); fix before merge."
+}
