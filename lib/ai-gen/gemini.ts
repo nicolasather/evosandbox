@@ -55,6 +55,7 @@ export function buildPrompt(pair: CanonicalPair, ctx?: ProviderContext): string 
     `"familyId": the best matching visual family, one of: ${FAMILY_LINES}. Use the two-digit id as a string.`,
     '"colorHex": the typical real-world colour of the result as #RRGGBB, or null if it has no identifiable colour.',
     `"itemClass": one of ${ITEM_CLASSES.join(', ')}. real_world = it exists or existed in history. future = plausible technology that does not exist yet. speculative = fiction or unproven. non_civilization = a natural thing nobody made.`,
+    ctx?.concept ? `The concept is already decided: it is "${ctx.concept.name}". Use exactly that as "name". Choose only the family, colour and class for it.` : '',
     'Prefer a real-world answer when one is reasonable. No description, no extra keys.',
   ].filter(Boolean).join('\n');
 }

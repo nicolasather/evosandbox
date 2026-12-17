@@ -8,6 +8,8 @@ import type { CanonicalPair } from './pair';
 /** What a provider may ask about the two ingredients (names and classes only; never anything about the player). */
 export interface ProviderContext {
   describe(id: string): { name: string; itemClass?: string } | undefined;
+  /** Set when the merge engine already chose the concept: the item provider must name THIS concept (it may only add family/colour/class). */
+  concept?: { name: string; identity: string };
 }
 
 export interface ItemProvider {
