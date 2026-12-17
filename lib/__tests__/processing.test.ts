@@ -167,22 +167,6 @@ describe('playing the overlay', () => {
     expect(r.status === 'fail' && ['wrong_state', 'needs_processing']).toContain(r.status === 'fail' ? r.info.kind : '');
   });
 
-  it('raises hint detail one rung at a time up to five', () => {
-    const e = fresh();
-    e.process('stone', 'smash');
-    const first = e.requestHint();
-    expect('error' in first).toBe(false);
-    const levels = new Set<number>();
-    for (let i = 0; i < 40; i++) {
-      const v = e.hintView();
-      levels.add(v.level);
-      if (!v.targetId) break;
-      e.combineMany(['bone', 'bone']); // repeated misses (a fail path)
-      e.requestHint();
-    }
-    expect(Math.max(...levels)).toBeGreaterThanOrEqual(3);
-  });
-
   it('round-trips a saved game with states and process routes', () => {
     const store: Record<string, string> = {};
     const win = { localStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; }, removeItem: (k: string) => { delete store[k]; } } };

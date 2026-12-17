@@ -30,6 +30,7 @@ import type { ActionId, CombineResult, ProcessResult } from '@/lib/types';
 import { nearLine } from '@/lib/near';
 import { kindOf } from '@/lib/craft/kinds';
 import { envOf, physicsOf } from '@/lib/processing/physics';
+import { isDrop, isPlayerAttempt } from '@/lib/sandbox/attemptOrigin';
 import { ActionRail } from './ActionRail';
 import { TechniqueReveal } from './TechniqueReveal';
 import { emitHere } from '@/lib/characters/bus';
@@ -76,7 +77,8 @@ interface Props {
   /** The workspace view is showing. The loop sleeps otherwise. */
   active: boolean;
   /** Ask the game what these pieces make. Returns the engine's answer. */
-  onCombine: (ids: string[]) => CombineResult;
+  /** `player: false` — the pieces met on their own (drift, shove, momentum): a miss is not a failed attempt. */
+  onCombine: (ids: string[], opts?: { player?: boolean }) => CombineResult;
   /** Ask the game what working one resource makes. */
   onProcess: (id: string, action: ActionId) => ProcessResult;
   /** A new attempt begins: the previous outcome gives way. */
@@ -169,7 +171,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     let session: CraftSession | null = null;
     let sessionKey = '';
     let sessionTime = 0;
-    let resolving: { bs: Body[]; ids: string[]; t: number; dur: number; tier: Tier; a0: number; d0: number; dust: number } | null = null;
+    let resolving: { bs: Body[]; ids: string[]; player: boolean; t: number; dur: number; tier: Tier; a0: number; d0: number; dust: number } | null = null;
+    /** Who started the meeting being answered: a drag by the player (true) or the bodies themselves (false). */
+    let evalPlayer = true;
+    /** When the player last let go of each piece they dropped in place. A piece that is thrown never gets a stamp:
+     *  what it hits afterwards is momentum, not an attempt. */
+    const dropped = new WeakMap<Body, number>();
     let pull: { a: Body; b: Body; t: number } | null = null;
     let cool = 0;
     let sel: Body | null = null;
@@ -557,6 +564,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     function evaluate(c: Cluster, sig: string) {
       const eng = latest.current.engine;
       const ids = c.map(b => b.itemId);
+      evalPlayer = isPlayerAttempt(c, drag?.body, dropped, performance.now());
       clusterDone.add(sig);
       for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) world.latch(world.pairKeyOf(c[i], c[j]));
       if (drag && c.includes(drag.body)) { world.release(drag.body, 0, 0); drag = null; }
@@ -596,7 +604,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     function answerNow(c: Cluster) {
       const eng = latest.current.engine;
       latest.current.onBegin();
-      const res = latest.current.onCombine(c.map(b => b.itemId));
+      const res = latest.current.onCombine(c.map(b => b.itemId), { player: evalPlayer });
       if (res.status === 'error') { for (const b of c) world.remove(b, true); return; }
       if (res.status === 'new' || res.status === 'known') { finishWith(c, res); return; }
       if (res.status === 'react') { reactWith(c, res); return; }
@@ -637,7 +645,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       const mx = bs.reduce((s, b) => s + b.x, 0) / bs.length, my = bs.reduce((s, b) => s + b.y, 0) / bs.length;
       const d0 = bs.reduce((s, b) => s + Math.hypot(b.x - mx, b.y - my), 0) / bs.length * 2;
       resolving = {
-        bs, ids: bs.map(b => b.itemId), t: 0, dur, tier, a0: Math.atan2(bs[0].y - my, bs[0].x - mx), d0: Math.max(d0, bs[0].r * 1.8), dust: 0,
+        bs, ids: bs.map(b => b.itemId), player: evalPlayer, t: 0, dur, tier, a0: Math.atan2(bs[0].y - my, bs[0].x - mx), d0: Math.max(d0, bs[0].r * 1.8), dust: 0,
       };
       // the rest of the bench dims while the pieces work on each other
       if (tier !== 'quick') { host.dataset.resolve = tier; for (const b of bs) b.el.dataset.res = ''; }
@@ -680,7 +688,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         resolving = null;
         clearResolveMark(bs);
         for (const b of bs) b.glow = 0;
-        const res = latest.current.onCombine(r.ids);
+        const res = latest.current.onCombine(r.ids, { player: r.player });
         if (res.status === 'error') { for (const b of bs) world.remove(b, true); return; }
         if (res.status === 'new' || res.status === 'known') { finishWith(bs, res, r.tier); return; }
         if (res.status === 'react') { reactWith(bs, res); return; }
@@ -1420,6 +1428,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       drag = null;
       // a flick that ended a while ago is not a throw
       const fresh = performance.now() - d.lt < 90;
+      if (isDrop(d.vx, d.vy, fresh)) dropped.set(d.body, performance.now());
       world.release(d.body, fresh ? d.vx : 0, fresh ? d.vy : 0);
       tactile.release(d.body, fresh ? d.vx : 0, fresh ? d.vy : 0);
       dirty = true;

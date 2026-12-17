@@ -1,7 +1,10 @@
-/* One line of text in the bench foot: no box, no button. The slot keeps its height so nothing jumps. */
-.slot{display:flex;align-items:center;justify-content:center;min-height:28px;padding:0 12px 6px;pointer-events:none}
-.line{margin:0;text-align:center;font-size:14px;line-height:1.4;color:var(--bone-2);animation:comeAndGo 5s ease both}
-.line b{color:var(--bone);font-weight:600}
-@keyframes comeAndGo{0%{opacity:0;transform:translateY(4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
-@media (max-width:760px){.slot{min-height:44px;font-size:13px}}
+/* The quiet-spell hint: one line of text, centred at 50% of the viewport width and a third of the way down.
+   It never takes the pointer, so merging underneath it is never blocked. */
+.slot{position:fixed;left:50%;top:33.333vh;top:33.333dvh;transform:translate(-50%,-50%);z-index:55;
+  width:max-content;max-width:min(92vw,520px);pointer-events:none}
+.line{margin:0;text-align:center;font-size:15px;line-height:1.45;color:var(--bone);
+  background:var(--ink-2);border:1px solid var(--line-2);border-left:2px solid var(--ochre);
+  padding:10px 18px;animation:hintComeAndGo 8s ease both}
+@keyframes hintComeAndGo{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media (max-width:760px){.slot{max-width:90vw}.line{font-size:14px;padding:9px 14px}}
 @media (prefers-reduced-motion:reduce){.line{animation:none}}

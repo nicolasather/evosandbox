@@ -330,27 +330,16 @@ export interface TierProgress {
  *  them never touches bench/slot state. */
 export type ViewId = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'minpath';
 
-/** What the hint line shows. Five levels, and the last is the only one that names a piece (never both):
- *  1 vague · 2 material (what the pieces are like) · 3 the kind of work · 4 a ghost hand, or how many pieces · 5 direct. */
-export type HintLevel = 0 | 1 | 2 | 3 | 4 | 5;
+/** What the hint line shows. One hint: a direction (kind of find, kind of work), never a piece or a recipe. */
 export interface HintView {
   targetId: string | null;
-  level: HintLevel;
   text: string;
-  /** Inventory item to mark (level 3 only). */
-  highlightId: string | null;
-  /** The next level is available now. */
-  canEscalate: boolean;
-  /** Tries left before the next level opens. */
-  triesNeeded: number;
   /** The player picked this target from the archive. */
   custom: boolean;
   /** Enough misses in a row that the bench should offer a nudge. */
   stuck: boolean;
-  /** Action the hint leans on at level 3+ (for the hand animation on the bench). */
+  /** Action the hint leans on (for the hand animation on the bench). */
   action: ActionId | null;
-  /** Level 4+: a faint hand shows this gesture on this piece, if it is on the bench. */
-  ghost: { action: ActionId; from: string } | null;
   /** A word on HOW the player is playing (never what to make), when they have been stuck and no hint is open. */
   coach: string | null;
 }

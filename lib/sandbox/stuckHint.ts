@@ -9,7 +9,7 @@
 import type { Engine } from '../engine';
 
 /** Nothing new for this long counts as stuck. */
-export const STUCK_HINT_MS = 15_000;
+export const STUCK_HINT_MS = 30_000;
 /** How many recent suggestions are not repeated while others exist. */
 const REMEMBER = 5;
 

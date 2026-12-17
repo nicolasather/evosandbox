@@ -325,7 +325,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     return () => window.clearTimeout(t);
   }, [showRemember]);
   const hint = engine.hintView();
-  const highlightId = engine.coached === 0 ? 'stone' : hint.highlightId;
+  const highlightId = engine.coached === 0 ? 'stone' : null;
 
   return (
     <MotionConfig reducedMotion="user">

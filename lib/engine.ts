@@ -12,32 +12,29 @@
      and the validator keep the data that way);
    - a failed pair never reveals a recipe, but it does say which of the two
      items still has something to give (the "nudge");
-   - hints are progressive and escalate only while the player stays stuck,
-     and the strongest hint names ONE ingredient, never both;
+   - there is ONE hint: a direction (what kind of find, what kind of work),
+     never a piece and never a recipe;
    - undiscovered names, routes and uses are never shown before they are found.
    ========================================================================== */
 import { ACTIONS, capabilityNote, refusal } from './processing/actions';
 import { assess as assessSet, probe as probeSet, type AssessCtx, type Pull, type RecipeRow } from './processing/assess';
 import { multiKey } from './processing/overlay';
 import { makeReactor, type Reactor } from './processing/reactions';
-import { actionLine, behaviourLine, coachLine, level2Form, likeLine } from './processing/coach';
+import { actionLine, coachLine } from './processing/coach';
 import { insightFor } from './processing/insights';
-import { physicsOf } from './processing/physics';
-import { rolePhrase, sayRoles, tagsOf } from './processing/tags';
+import { tagsOf } from './processing/tags';
 import { TECHNIQUES, TECH_BY_ID, ruleHolds, type Family } from './processing/techniques';
 import type { Capability, Processing, TransformDef } from './processing/types';
 import { buildWorldModel, type WorldModel } from './world/registry';
 import type { EraGate, EraProgress, Major, WorldEvent, WorldSave, WorldSummary } from './world/types';
 import type {
-  ActionId, CombineResult, Db, Discovery, Era, EraId, FailInfo, HintLevel, HintView, Potential, ProcessResult,
+  ActionId, CombineResult, Db, Discovery, Era, EraId, FailInfo, HintView, Potential, ProcessResult,
   ProcessRoute, RegionLockInfo, Stats, StoneAgeTier, TierGate, TierProgress,
 } from './types';
 
 const SAVE_KEY = 'evo.sandbox.v1';
 const TIERS: StoneAgeTier[] = ['olduvai', 'middle', 'late'];
-/** Tries (combinations that did not solve the hint) before the next hint level opens. */
-export const HINT_TRIES = 2;
-/** Consecutive misses before the bench offers a nudge on its own. */
+/** Consecutive player-made misses before the bench offers a nudge on its own. */
 export const STUCK_AFTER = 4;
 
 /** One thing that was done: assemble `a`, `b` (+ `x`) into `r`, or work `a` with action `p`. */
@@ -46,7 +43,7 @@ export interface Step { a: string; b: string; r: string; x?: string[]; p?: Actio
 /** Every ingredient of a step, in the order they were put down. */
 export const stepItems = (s: Step): string[] => (s.p ? [s.a] : [s.a, s.b, ...(s.x ?? [])]);
 
-interface HintState { target: string | null; level: HintLevel; tries: number; custom: boolean }
+interface HintState { target: string | null; custom: boolean }
 
 /** A technique the player has just learned — the interface announces it once. */
 export interface Reveal {
@@ -92,8 +89,6 @@ export const pairKey = (a: string, b: string) => (a < b ? `${a} ${b}` : `${b} ${
 const routeKey = (r: string, a: string, b: string) => `${r}|${pairKey(a, b)}`;
 const setKey = (r: string, ids: readonly string[]) => `${r}|${multiKey(ids)}`;
 const viaKey = (r: string, v: ProcessRoute) => `${r}|@${v.from}:${v.action}`;
-/** Longest hint ladder: conceptual, directional, kind of work, how many, what kind of pieces. */
-export const MAX_HINT: HintLevel = 5;
 
 /** One way in, as the exhibit and the graph show it. */
 export interface RecipeView {
@@ -105,7 +100,7 @@ export interface RecipeView {
   /** Set for a way of working one thing. */
   action: ActionId | null;
 }
-const NO_HINT: HintState = { target: null, level: 0, tries: 0, custom: false };
+const NO_HINT: HintState = { target: null, custom: false };
 
 /** M5: what Engine.addRuntimeItem needs. The 2D art is registered separately (lib/glyphs registerRuntimeArt). */
 export interface RuntimeItemInput {
@@ -701,20 +696,20 @@ export class Engine {
   assess(ids: string[]): FailInfo {
     if (!this.ctx.proc) this.ctx.proc = this.proc;
     const info = assessSet(this.ctx, ids);
-    // the count of missing pieces is a level-4 fact
-    if (info.kind === 'incomplete') {
-      const n = info.missing;
-      if (this.hint.level >= 4) info.message = `You are on the right road. It needs ${n === 1 ? 'one more piece' : `${n} more pieces`}.`;
-      else info.missing = 0;
-    }
+    // how many pieces are missing is a recipe fact: never shown
+    if (info.kind === 'incomplete') info.missing = 0;
     return info;
   }
 
   /* ── the core action ────────────────────────────────────────────────── */
   combine(aId: string, bId: string): CombineResult { return this.combineMany([aId, bId]); }
 
-  /** Put 2–5 pieces together. Order never matters; repeats are allowed. */
-  combineMany(ids: string[]): CombineResult {
+  /** Put 2–5 pieces together. Order never matters; repeats are allowed.
+   *  `player: false` marks a meeting nobody asked for (pieces drifting, shoved apart, carried by momentum):
+   *  it is answered like any other, but a miss is NOT a failed attempt and never counts toward STUCK_AFTER.
+   *  Default true: every other caller is the player's own act. A discovery always resets the counter. */
+  combineMany(ids: string[], opts: { player?: boolean } = {}): CombineResult {
+    const player = opts.player !== false;
     if (ids.length < 2 || ids.length > 5) return { status: 'error' };
     const items = ids.map(i => this.byId[i]);
     if (items.some(x => !x) || ids.some(i => !this.holds(i))) return { status: 'error' };
@@ -729,8 +724,7 @@ export class Engine {
       if (rx && product) {
         const fresh = this.addState(product.id);
         if (fresh) this.steps.push({ a: ids[0], b: ids[1], r: product.id });
-        this.streak++;      // a by-product is not progress: hints still count it as being stuck
-        this.hintTry();
+        if (player) this.streak++;      // a by-product is not progress: it still counts as being stuck (player attempts only)
         const info = this.assess(ids);
         this.save(); this.emit();
         return {
@@ -742,8 +736,7 @@ export class Engine {
     if (!rid) {
       const repeat = this.failedPairs.has(pk);
       if (!repeat) { this.failedPairs.add(pk); this.failed++; }
-      this.streak++;
-      this.hintTry();
+      if (player) this.streak++;
       const info = this.assess(ids);
       this.save(); this.emit();
       return {
@@ -786,14 +779,14 @@ export class Engine {
 
     this.lockedPairs.delete(pk);
     const [a, b, ...x] = ids;
-    const made = this.commit(rid, ids, setKey(rid, ids), x.length ? { a, b, r: rid, x } : { a, b, r: rid });
+    const made = this.commit(rid, ids, setKey(rid, ids), x.length ? { a, b, r: rid, x } : { a, b, r: rid }, undefined, player);
     this.save();
     this.emit();
     return made;
   }
 
   /** Record that `rid` was made — new, or by a way already known — and settle hints, tiers and world offers. */
-  private commit(rid: string, itemIds: string[], rk: string, step: Step, via?: ProcessRoute):
+  private commit(rid: string, itemIds: string[], rk: string, step: Step, via?: ProcessRoute, player = true):
     Extract<CombineResult, { status: 'new' | 'known' }> {
     const node = this.byId[rid];
     const opensBefore = this.getUnlockedTiers();
@@ -810,20 +803,18 @@ export class Engine {
       this.streak = 0;
     } else if (newRoute) {
       this.streak = 0;
-    } else {
+    } else if (player) {
       this.streak++;
     }
     this.steps.push(step);
 
-    // a solved hint clears itself; any other result is one more try
+    // a solved hint clears itself
     let solvedHint = false;
     if (this.hint.target && isNew && this.hint.target === rid) {
-      solvedHint = this.hint.level > 0;
+      solvedHint = true;
       this.hint = { ...NO_HINT };
     } else if (this.hint.target && this.found.has(this.hint.target)) {
       this.hint = { ...NO_HINT };
-    } else {
-      this.hintTry();
     }
     if (isNew) { this.discoveredCount++; if (solvedHint) this.hintedCount++; }
 
@@ -897,7 +888,6 @@ export class Engine {
     const nothing = (reason: 'material' | 'tool' | 'spent' | 'locked', message: string, note: string | null = null,
       kind?: 'impossible' | 'close' | 'wrong_action'): ProcessResult => {
       this.streak++;
-      if (reason !== 'spent') this.hintTry();
       this.save(); this.emit();
       const k = reason === 'material' ? (kind ?? 'impossible') : reason;
       const insight = reason === 'spent' || reason === 'locked' ? undefined : this.notice(id, action, 'nothing');
@@ -973,8 +963,6 @@ export class Engine {
     }
     unlocked = [...unlocked, ...this.runUnlocks(), ...discoveries.flatMap(d => d.unlocked)];
     unlocked = unlocked.filter((u, i, arr) => arr.findIndex(z => z.id === u.id) === i);
-    // work that made a state is one more try at any hint, unless it was the hint's own answer
-    if (!discoveries.length && this.hint.target && !this.holds(this.hint.target)) this.hintTry();
     const insight = this.notice(id, action, 'done');
     this.save(); this.emit();
     return {
@@ -1058,15 +1046,6 @@ export class Engine {
   }
 
   /* ── hints ──────────────────────────────────────────────────────────── */
-  private hintTry() {
-    if (!this.hint.target) return;
-    this.hint.tries++;
-    // stuck for long enough: the next rung opens by itself
-    if (this.hint.level > 0 && this.hint.level < MAX_HINT && this.hint.tries >= HINT_TRIES * 2) {
-      this.hint = { ...this.hint, level: (this.hint.level + 1) as HintLevel, tries: 0 };
-    }
-  }
-
   private pickTarget(): string | null {
     const ready = this.withinReach(false);
     if (!ready.length) return null;
@@ -1103,72 +1082,27 @@ export class Engine {
     return t;
   }
 
-  private hintText(target: Discovery, level: number):
-    { text: string; highlight: string | null; action: ActionId | null; ghost: { action: ActionId; from: string } | null } {
+  /** The one hint: what kind of find it is and what kind of work it takes. Never a piece, never a recipe. */
+  private hintText(target: Discovery): { text: string; action: ActionId | null } {
     const era = this.db.eras.find(e => e.id === target.era)?.name ?? '';
-    const none = { highlight: null, action: null, ghost: null };
-    if (level <= 1) {
-      const ing = this.hintIngredient(target);
-      const from = ing ? this.db.eras.find(e => e.id === ing.era)?.name : era;
-      const cat = target.cat === 'technique' ? 'a way of doing something'
-        : target.cat === 'material' ? 'a material'
-        : ['culture', 'society', 'knowledge', 'economy'].includes(target.cat) ? 'an idea'
-        : 'a thing you could hold';
-      return { text: `Something new is hiding among your ${from} finds. Think of ${cat}.`, ...none };
-    }
-    if (level === 2) {
-      // three shapes of the same rung, stable per target: what a piece is like, a riddle, or how a piece behaves
-      const ing = this.hintIngredient(target);
-      const form = level2Form(target.id);
-      if (ing && form !== 1) {
-        const ph = physicsOf(this.proc, ing);
-        const text = (form === 2 ? behaviourLine(ph) : null) ?? likeLine(ph, !!ing.state);
-        return { text, ...none };
-      }
-      return { text: `Picture this: “${this.riddle(target)}”`, ...none };
-    }
-
-    const route = this.readyRoute(target);
-    if (level === 3) {
-      if (route && 'via' in route) {
-        const tried = [...(this.tried.get(route.via.from) ?? [])].filter(a => a !== route.via.action).map(a => ACTIONS[a].label);
-        return { text: actionLine(ACTIONS[route.via.action].label, tried), highlight: null, action: route.via.action, ghost: null };
-      }
-      const stateIn = route && 'set' in route ? route.set.find(i => this.states.has(i)) : undefined;
-      if (stateIn) {
-        const act = this.proc?.byOut.get(stateIn)?.[0]?.action ?? null;
-        return { text: 'It is put together — but one of the pieces has been worked first.', highlight: null, action: act, ghost: null };
-      }
-      return { text: 'It is put together from pieces. No working needed.', ...none };
-    }
-    if (level === 4) {
-      if (route && 'via' in route) {
-        // a faint hand shows the gesture on the piece, if it is on the bench
-        return {
-          text: 'Watch the hand. This is how it is done — on one piece.',
-          highlight: route.via.from, action: route.via.action, ghost: { action: route.via.action, from: route.via.from },
-        };
-      }
-      const n = route && 'set' in route ? route.set.length : 2;
-      const dup = route && 'set' in route && new Set(route.set).size < route.set.length ? ', one of them twice' : '';
-      return { text: `It takes ${['', '', 'two', 'three', 'four', 'five'][n] ?? n} pieces${dup}.`, ...none };
-    }
-    // 5 — direct: one piece named (never both), and the action; the rest by role
     const ing = this.hintIngredient(target);
+    const from = ing ? this.db.eras.find(e => e.id === ing.era)?.name : era;
+    const cat = target.cat === 'technique' ? 'a way of doing something'
+      : target.cat === 'material' ? 'a material'
+      : ['culture', 'society', 'knowledge', 'economy'].includes(target.cat) ? 'an idea'
+      : 'a thing you could hold';
+    const lead = `Something new is hiding among your ${from} finds. Think of ${cat}.`;
+    const route = this.readyRoute(target);
     if (route && 'via' in route) {
-      const from = this.byId[route.via.from];
-      return {
-        text: `Try ${ACTIONS[route.via.action].label} on ${from.n}.`, highlight: ing?.id ?? null, action: route.via.action,
-        ghost: { action: route.via.action, from: route.via.from },
-      };
+      const tried = [...(this.tried.get(route.via.from) ?? [])].filter(a => a !== route.via.action).map(a => ACTIONS[a].label);
+      return { text: `${lead} ${actionLine(ACTIONS[route.via.action].label, tried)}`, action: route.via.action };
     }
-    if (route && 'set' in route && ing) {
-      const rest = [...route.set];
-      rest.splice(rest.indexOf(ing.id), 1);
-      const phrases = rest.map(i => rolePhrase(this.proc, this.byId[i]));
-      return { text: `Start with ${ing.n}. It wants ${sayRoles(phrases)} beside it.`, highlight: ing.id, action: null, ghost: null };
+    const stateIn = route && 'set' in route ? route.set.find(i => this.states.has(i)) : undefined;
+    if (stateIn) {
+      const act = this.proc?.byOut.get(stateIn)?.[0]?.action ?? null;
+      return { text: `${lead} It is put together, but one of the pieces has been worked first.`, action: act };
     }
-    return { text: 'Keep experimenting.', ...none };
+    return { text: `${lead} It is put together from pieces. No working needed.`, action: null };
   }
 
   /** The current hint, without changing anything. */
@@ -1177,19 +1111,19 @@ export class Engine {
     const base = { stuck: this.streak >= STUCK_AFTER };
     if (!h.target || this.found.has(h.target)) {
       const coach = coachLine({ triedAnyWork: this.triedAnyWork(), lockedLeft: this.lockedCount(), failedInARow: this.streak, stuckAfter: STUCK_AFTER });
-      return { ...base, targetId: null, level: 0, text: '', highlightId: null, canEscalate: true, triesNeeded: 0, custom: false, action: null, ghost: null, coach };
+      return { ...base, targetId: null, text: '', custom: false, action: null, coach };
     }
-    const target = this.byId[h.target];
-    const shown = h.level ? this.hintText(target, h.level) : { text: '', highlight: null, action: null, ghost: null };
-    const triesNeeded = h.level === 0 ? 0 : Math.max(0, HINT_TRIES - h.tries);
-    return {
-      ...base, targetId: h.target, level: h.level, text: shown.text, highlightId: shown.highlight,
-      canEscalate: h.level < MAX_HINT && triesNeeded === 0, triesNeeded: h.level >= MAX_HINT ? 0 : triesNeeded,
-      custom: h.custom, action: shown.action, ghost: shown.ghost, coach: null,
-    };
+    const shown = this.hintText(this.byId[h.target]);
+    return { ...base, targetId: h.target, text: shown.text, custom: h.custom, action: shown.action, coach: null };
   }
 
-  /** Ask for a hint: opens level 1, or the next level once the player has tried a little more. */
+  /** The hint the player would get now, for the quiet-spell nudge. Reads only: opens nothing, saves nothing. */
+  peekHint(): { text: string; action: ActionId | null } | null {
+    const id = this.hint.target && !this.found.has(this.hint.target) ? this.hint.target : this.pickTarget();
+    return id ? this.hintText(this.byId[id]) : null;
+  }
+
+  /** Ask for the hint: for the nearest thing within reach, or for one the player picked from the archive. */
   requestHint(targetId?: string): HintView | { error: string } {
     if (targetId) {
       const t = this.byId[targetId];
@@ -1202,13 +1136,11 @@ export class Engine {
       }
       const d = this.distance(targetId);
       if (d > 0) return { error: d === 1 ? 'Not within reach yet — one piece is still missing.' : `Not within reach yet — ${d} pieces are still missing.` };
-      if (this.hint.target !== targetId) this.hint = { target: targetId, level: 1, tries: 0, custom: true };
+      if (this.hint.target !== targetId) this.hint = { target: targetId, custom: true };
     } else if (!this.hint.target || this.found.has(this.hint.target)) {
       const t = this.pickTarget();
       if (!t) return { error: 'Nothing is within reach right now — every held way in has been used up. Try the Archive.' };
-      this.hint = { target: t, level: 1, tries: 0, custom: false };
-    } else if (this.hint.level < MAX_HINT && this.hint.tries >= HINT_TRIES) {
-      this.hint = { ...this.hint, level: (this.hint.level + 1) as HintLevel, tries: 0 };
+      this.hint = { target: t, custom: false };
     }
     this.save(); this.emit();
     return this.hintView();
