@@ -24,3 +24,23 @@ def render(item_id: str, layers: list[tuple[int, list[str]]], ground: bool = Tru
         out.append(f'<g data-z="{z}">' + ''.join(elems) + '</g>')
     out.append('<g data-z="0">' + ''.join(particles(item_id)) + '</g>')
     return ''.join(out)
+
+
+def _attr(o, w):
+    return (f' opacity="{o}"' if o is not None else '') + (f' stroke-width="{w}"' if w is not None else '')
+
+
+def P(d, o=None, w=None):
+    return f'<path d="{d}"{_attr(o, w)}/>'
+
+
+def C(cx, cy, r, o=None, w=None):
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}"{_attr(o, w)}/>'
+
+
+def E(cx, cy, rx, ry, o=None, w=None):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{_attr(o, w)}/>'
+
+
+def R(x, y, w_, h, rx=0, o=None, sw=None):
+    return f'<rect x="{x}" y="{y}" width="{w_}" height="{h}" rx="{rx}"{_attr(o, sw)}/>'
