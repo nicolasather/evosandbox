@@ -1,0 +1,1 @@
+2026-12-17 | expansion3255 | Tạo data/expansion/items_3255.json (3.255 mục), art_3255.json (procedural), build_report.json. Recipe [Giả định], date chưa nguồn, art dưới chuẩn. Chưa nối playDb. Kiểm: id/recipe/tên trùng đều OK; chưa chạy jest/tsc (chỉ thêm dữ liệu chưa import).
