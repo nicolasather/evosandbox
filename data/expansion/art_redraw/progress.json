@@ -1,9 +1,9 @@
 {
- "batch": 4,
- "next_index": 200,
+ "batch": 15,
+ "next_index": 750,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Batches 1-2 drawn by hand; not yet verified in game. Era/category from procedural mapping is wrong for many items; fix before merge.",
- "drawn_total": 200
+ "note": "Batches 1-15 (items 0-749) drawn by hand to the layered standard. Not yet verified in game. Era/category from procedural mapping is wrong for many items; fix before merge. Batch 15 items are epidemic, financial crisis, famine and disaster concepts.",
+ "drawn_total": 750
 }
