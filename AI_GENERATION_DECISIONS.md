@@ -33,3 +33,14 @@ Anh Tuấn duyệt yêu cầu M4–M5 trong thread. Phần làm theo yêu cầu,
 - M4: 40 họ ánh xạ sang 16 archetype có sẵn (`lib/ai-gen/model25d.ts`). Dùng `planFor`, `parseSpec`, `buildMesh` của `lib/visual3d`. Renderer chỉ thêm `tint` (màu thực tế; không có thì dùng màu vật liệu mặc định).
 - M5: `Engine.addRuntimeItem` thêm item vào `byId` và chỉ mục công thức lúc chạy. Không đổi `db.nodes`, không đổi công thức tĩnh.
 - Các điều này là thay đổi trong engine và renderer. Được làm theo yêu cầu "M5 tích hợp vào game" của anh. Nếu anh không đồng ý, cần báo lại để rút.
+
+## Quyết định cấp triển khai, sprint chuẩn bị Gemini (17/12/2026)
+Anh Tuấn giao quyền quyết định cấp triển khai, không đổi tầm nhìn sản phẩm. Các điểm dưới đây là **giả định của em, chờ anh xác nhận hoặc đổi**; mỗi điểm sửa được mà không đụng phần còn lại.
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| D12 | 4 lớp item: `real_world`, `future`, `speculative`, `non_civilization`. Item tĩnh phân loại theo luật từ dữ liệu có sẵn (+ file ghi đè của anh). Item AI: provider trả lớp, thiếu thì `speculative`, sai thì bị từ chối. Chỉ `real_world` làm đổi thời đại lịch sử. | Giả định, chờ anh |
+| D13 | **"Model C" không có định nghĩa trong repo, tài liệu hay chat.** Em làm theo MASTER_DESIGN §9: tiến trình theo năng lực, tiền đề công nghệ lấy từ công thức, thời đại mở khi mỏ neo của thời đại trước đạt 60% hoặc đã có item thời đại đó. Không nối vào engine: luật mở thời đại hiện tại của game giữ nguyên. | Giả định, cần anh nói model C là gì |
+| D14 | Civilization Index 0–100 = breadth 40% + depth 20% + era 20% + balance 20%. Item future/speculative/AI hiện ở "frontier", không cộng điểm. | Giả định, chỉnh được ở `INDEX_WEIGHTS` |
+| D15 | News/Event: sinh từ mẫu câu trong `data/news/templates.json`, không gọi model, không ảnh hưởng gameplay. Chỉ hiển thị ở trang `/earth`; chưa gắn ticker vào game vì phải sửa `useSandbox`. | Chờ anh quyết gắn vào game hay không |
+| D16 | Earth: chỉ ảnh/video anh cung cấp hoặc asset sẵn có, ghi trong `data/earth/assets.manifest.json`; manifest từ chối "generated". Hiện rỗng. | Cần anh cung cấp asset |
+| D17 | Gemini: đã viết, TẮT. Cần 3 công tắc + khóa + tên model (không có mặc định). Giới hạn 20 yêu cầu/phút/khách và 200 lượt gọi/giờ/instance. | Chờ billing và khóa |

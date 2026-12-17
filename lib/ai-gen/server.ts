@@ -3,12 +3,14 @@ import { createResolver, type Resolver } from './resolver';
 import { createGenStore, type GenStore, type SqlPort } from './store';
 import { createTtlCache } from './cache';
 import { buildMultisetSet, buildReservedNames, buildStaticIndex, type StaticNode } from './staticIndex';
-import { MockProvider, type ItemProvider } from './provider';
+import { chooseProvider } from './providerFactory';
 import { playDb } from '@/lib/processing';
+import { staticClassTable } from '@/lib/classification/static';
 
 /* Server wiring. Reads env on each cold start; nothing here is imported by the browser.
    AI_GEN_ENABLED        'true' turns generation on. Default off: unknown pairs answer not_found.
-   AI_GEN_PROVIDER       'mock' (default). 'gemini' is reserved for M6 and refuses to start until implemented.
+   AI_GEN_PROVIDER       'mock' (default) or 'gemini'. Gemini also needs AI_GEN_GEMINI_ENABLED=true, AI_GEN_GEMINI_API_KEY and
+                         AI_GEN_GEMINI_MODEL (see providerFactory.ts); otherwise it refuses to start and the route answers 503.
    AI_GEN_DATABASE_URL   Postgres URL for the ai_gen schema (server only). Absent => static data only.
    The service-role key is never read here: the connection string is the only credential. */
 
@@ -37,10 +39,8 @@ async function pgSql(url: string): Promise<SqlPort> {
 
 export async function getResolver(): Promise<Resolver> {
   if (cached) return cached.resolver;
-  const enabled = process.env.AI_GEN_ENABLED === 'true';
-  const providerName = process.env.AI_GEN_PROVIDER ?? 'mock';
-  if (providerName !== 'mock') throw new Error(`AI_GEN_PROVIDER=${providerName} is not implemented yet`);
-  const provider: ItemProvider | null = enabled ? new MockProvider() : null;
+  // Throws ConfigError (message in Vietnamese with the fix) when Gemini is chosen but not fully configured: the route answers 503.
+  const { provider } = chooseProvider(process.env);
   const url = process.env.AI_GEN_DATABASE_URL;
   const sql = url ? await pgSql(url) : null;
   // D11 (M5 fix): the static side is the game AS PLAYED (lib/processing playDb = data/db.json + processing overlay +
@@ -49,6 +49,7 @@ export async function getResolver(): Promise<Resolver> {
   const nodes = playDb.nodes as unknown as StaticNode[];
   const everything = [...playDb.nodes, ...(playDb.states ?? [])];
   const staticIds = new Set(everything.map(n => n.id));
+  const byIdAll = new Map(everything.map(n => [n.id, n]));
   const store = storeFrom(sql);
   const resolver = createResolver({
     staticIndex: buildStaticIndex(nodes),
@@ -58,6 +59,7 @@ export async function getResolver(): Promise<Resolver> {
     store,
     cache: createTtlCache({ ttlMs: 10 * 60_000, maxEntries: 5000 }),
     provider,
+    describeItem: id => { const n = byIdAll.get(id); return n ? { name: n.n ?? id, itemClass: staticClassTable().get(id) } : undefined; },
     providerTimeoutMs: Number(process.env.AI_GEN_PROVIDER_TIMEOUT_MS ?? 12_000),
     leaseSeconds: 90,
     onError: (where, err) => console.error('[ai-gen]', where, (err as Error)?.message ?? 'error'),

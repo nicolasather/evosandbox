@@ -166,6 +166,11 @@ export function createAiRuntime(deps: AiRuntimeDeps = {}) {
       return done;
     },
 
+    /** The checked AI items this browser has received (for read-only views such as the Earth page). */
+    mirroredItems(): AiItemPayload[] {
+      return readMirror().items.map(toAiItemPayload).filter((x): x is AiItemPayload => x !== null);
+    },
+
     get inFlight() { return inflight.size; },
   };
 }

@@ -1,0 +1,21 @@
+{
+  "_note": "Owner-editable wording for the World News engine. {item} {era} {score} {n} {region} are filled in by lib/news. Plain facts only: no invented dates, people or statistics.",
+  "era_open": ["The way into {era} is open.", "People begin to work in the manner of {era}."],
+  "era_complete": ["{era} is complete: every key invention of the age is in hand.", "The age of {era} has given all it has to give."],
+  "discovery_real_world": ["{item} is made.", "A new thing in the world: {item}."],
+  "discovery_future": ["Plans for {item} reach the drawing board.", "{item}: a technology still ahead of us."],
+  "discovery_speculative": ["{item} is imagined; nobody knows if it can be built.", "A speculative idea takes shape: {item}."],
+  "discovery_non_civilization": ["{item} is noticed in the wild."],
+  "index_milestone": ["The Civilization Index passes {score}.", "Civilization Index: {score}."],
+  "frontier_first": ["The first technology beyond the historical record is found: {item}."],
+  "ai_item": ["A new invention enters the record: {item}."],
+  "world": [
+    { "id": "drought", "text": "A dry year puts storehouses to the test.", "minEra": 1 },
+    { "id": "flood", "text": "Rivers rise and settlements remember where the high ground is.", "minEra": 1 },
+    { "id": "trade_caravan", "text": "A long caravan arrives with goods from far away.", "minEra": 3 },
+    { "id": "market_fair", "text": "A great fair draws makers from many regions.", "minEra": 5 },
+    { "id": "storm_season", "text": "A hard storm season tests roofs, ships and plans.", "minEra": 2 },
+    { "id": "grid_flicker", "text": "Lights flicker across the cities as demand outruns supply.", "minEra": 9 },
+    { "id": "network_outage", "text": "A network fault shows how much now depends on it.", "minEra": 11 }
+  ]
+}

@@ -17,6 +17,11 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Xong: M3 (SVG procedural), M4 (2.5D), M5 (runtime). Chưa làm: M6 (Gemini), M7 (deploy). Chưa có Supabase project thật. Chưa có khóa Gemini.
 - D11 đã chốt (17/12/2026): kiểm trùng theo `playDb`, không chỉ `data/db.json`.
 
+## Sprint chuẩn bị Gemini (17/12/2026)
+- Nhánh `claude/project-thread-4fdp5d` (từ main 4144746), chưa merge. Thêm: `lib/classification/` (4 lớp item), `lib/civprog/` (tiến trình + Civilization Index), `lib/news/` (News/Event), `lib/earth/` + trang `/earth`, Gemini provider TẮT (`lib/ai-gen/gemini.ts`, `providerFactory.ts`, `rateLimit.ts`).
+- Đọc: `docs/CIVILIZATION_PROGRESSION.md`, `docs/EARTH_FRAMEWORK.md`, `docs/GEMINI_ACTIVATION.md`, D12–D17 trong `AI_GENERATION_DECISIONS.md`.
+- "Model C" chưa được định nghĩa: đang là giả định (D13). Earth chưa có asset (manifest rỗng). Không bao giờ sinh ảnh/video cho Earth.
+
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)
 - `npx tsc --noEmit`

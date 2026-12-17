@@ -1,9 +1,12 @@
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SqlPort } from '../store';
 
-export const MIGRATION_SQL = readFileSync(join(process.cwd(), 'supabase/migrations/20261216000001_ai_items.sql'), 'utf8');
+/** Every ai_gen migration, in file-name order (the same order Supabase applies them). */
+export const MIGRATION_SQL = readdirSync(join(process.cwd(), 'supabase/migrations'))
+  .filter(f => /^2026121\d+_ai_.*\.sql$/.test(f)).sort()
+  .map(f => readFileSync(join(process.cwd(), 'supabase/migrations', f), 'utf8')).join('\n');
 
 const open: PGlite[] = [];
 

@@ -11,7 +11,7 @@ Mục tiêu: người chơi ghép hai item; nếu tổ hợp chưa có thì hệ
 | M3 | Sinh họ hình + SVG 2D procedural theo 40 họ | Không |
 | M4 | Sinh 2.5D (theo renderer 3D/diorama hiện có) | Không |
 | M5 | Tích hợp frontend: tổ hợp mới, loading, lỗi, chống gửi trùng | Không |
-| M6 | Gemini adapter thật (sau khi có billing) | Có |
+| M6 | Gemini adapter thật (sau khi có billing) | Có. Đã viết và test với mạng giả, TẮT (17/12/2026); chưa gọi Google lần nào. Bật: docs/GEMINI_ACTIVATION.md |
 | M7 | Kiểm thử đầy đủ, tài liệu triển khai, chuẩn bị Vercel | Không |
 
 Trạng thái mỗi mốc: xem AI_GENERATION_STATUS.md. Điểm vào cho chat mới: CLAUDE.md.
