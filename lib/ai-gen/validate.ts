@@ -7,13 +7,14 @@ import { z } from 'zod';
 export interface ProviderDraft {
   name: string;
   familyId: string;  // hint only: the server re-derives the family from the name (see chooseFamily)
-  colorHex: string;
+  /** real-world colour, or null when the item has no identifiable real-world colour (M4) */
+  colorHex: string | null;
 }
 
 const draftSchema = z.object({
   name: z.string().trim().min(1).max(80).regex(/^[\p{L}\p{N} '\-]+$/u, 'name has unsupported characters'),
   familyId: z.string().regex(/^(0[1-9]|[1-3][0-9]|40)$/, 'familyId must be 01..40'),
-  colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colorHex must be #RRGGBB'),
+  colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colorHex must be #RRGGBB').nullable(),
 }).strict();
 
 export type ValidationResult =

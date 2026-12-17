@@ -26,4 +26,10 @@ Ngày: 16/12/2026. Người quyết định: Anh Tuấn (qua thread Evosandbox).
 | # | Quyết định | Trạng thái |
 |---|---|---|
 | D9 | Migration ở `supabase/migrations/`, schema riêng `ai_gen` trong cùng database Supabase. Không sửa hay phá hệ thống `creative` (thiếu `db/migrations/`, xem ARCHITECTURE mục 4). Tích hợp sau này phải đề xuất riêng. | Đã chốt (anh xác nhận 16/12/2026, vòng 3) |
-| D11 | Cần quyết: 203 node có 401 công thức 3 nguyên liệu (đã đếm: 5.575 công thức 2 nguyên liệu, 401 công thức 3, không có công thức 4–5 trong dữ liệu hiện tại). M2 chỉ dùng cặp 2 nguyên liệu, nên có thể tạo item AI trùng với công thức nhiều nguyên liệu. Đề xuất [Đề xuất]: giữ M2 như hiện tại, và trước khi bật AI, kiểm tra xem game có dùng công thức nhiều nguyên liệu để tạo item không. | Chờ anh quyết định |
+| D11 | Công thức 2–5 nguyên liệu. Anh xác nhận 17/12/2026 (thread M4-M5): game có dùng công thức nhiều nguyên liệu. Cách xử lý: máy chủ AI kiểm tra trùng theo `playDb` (game thật, gồm cả công thức 4–5 nguyên liệu từ overlay), không chỉ `data/db.json`. Công thức tĩnh luôn thắng: không tạo item AI cho bộ nguyên liệu đã có công thức. Không đổi cơ chế công thức của game. | Đã chốt (anh xác nhận 17/12/2026) |
+
+## Quyết định ngày 17/12/2026 (thread M4-M5)
+Anh Tuấn duyệt yêu cầu M4–M5 trong thread. Phần làm theo yêu cầu, không tự thêm quyết định kiến trúc mới:
+- M4: 40 họ ánh xạ sang 16 archetype có sẵn (`lib/ai-gen/model25d.ts`). Dùng `planFor`, `parseSpec`, `buildMesh` của `lib/visual3d`. Renderer chỉ thêm `tint` (màu thực tế; không có thì dùng màu vật liệu mặc định).
+- M5: `Engine.addRuntimeItem` thêm item vào `byId` và chỉ mục công thức lúc chạy. Không đổi `db.nodes`, không đổi công thức tĩnh.
+- Các điều này là thay đổi trong engine và renderer. Được làm theo yêu cầu "M5 tích hợp vào game" của anh. Nếu anh không đồng ý, cần báo lại để rút.

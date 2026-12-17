@@ -50,3 +50,12 @@
 - Server wiring: `lib/ai-gen/server.ts` (server-only), đọc env `AI_GEN_ENABLED`, `AI_GEN_PROVIDER` (chỉ 'mock'), `AI_GEN_DATABASE_URL`, `AI_GEN_PROVIDER_TIMEOUT_MS`. Không đọc service-role key. Không có `AI_GEN_DATABASE_URL` thì chỉ dùng dữ liệu tĩnh.
 - Route: `app/api/ai-gen/combine/route.ts`, POST, body tối đa 1 KB. Trả 200 (found/generated), 202 (pending), 503 (unavailable), 400 (invalid).
 - Frontend chưa tích hợp (M5).
+
+## 8. M3–M5 đã triển khai (17/12/2026)
+- M3: `lib/ai-gen/art/` vẽ 40 họ (kernels), server chọn họ bằng `lib/families/classify`. Provider chỉ trả metadata (`validate.ts`, strict).
+- M4: `lib/ai-gen/model25d.ts` ánh xạ 40 họ → 16 archetype (`lib/visual3d`). Mô hình lưu ở `ai_gen.items.model_2_5d` (jsonb), kiểm tra lại bằng `parseModel25d` khi đọc. Renderer nhận `tint` (màu thực tế; không có thì dùng màu vật liệu).
+- M5: `Engine.addRuntimeItem` (lib/engine.ts) thêm item và công thức vào `byId`, `pairIndex`, `rows`, `usesIndex`. Không vào `db.nodes`. Trùng và công thức tĩnh bị từ chối. `lib/glyphs.ts registerRuntimeArt` đăng ký hình vẽ.
+- Thứ tự tra cứu (server): nguyên liệu phải tồn tại → static (playDb, mọi kích thước) → cache → Supabase → provider (mock) → commit. Lỗi store là `unavailable`, không bao giờ là `not_found`.
+- Trình duyệt: `lib/ai-gen/client/runtime.ts` gom yêu cầu trùng, thử lại `pending` có hạn, ghi mirror `evo.aigen.v1` để khôi phục trước khi load save.
+- Route: `POST /api/ai-gen/combine` (đính kèm `item`), `GET /api/ai-gen/catalog`.
+- Giới hạn: chưa test trên Supabase thật; chưa test HTTP; UI chỉ có trạng thái `ai` trong hook, chưa có giao diện loading riêng.

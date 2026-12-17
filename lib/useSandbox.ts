@@ -21,8 +21,20 @@ import type { ActionId, CombineResult, Db, Discovery, ProcessResult, RegionLockI
 import { afterWorld } from './world/bus';
 import { retentionBus } from './retention/bus';
 import { emitHere } from './characters/bus';
+import { aiGenEnabled, createAiRuntime, type AiOutcome } from './ai-gen/client/runtime';
 
 export const db: Db = playDb;
+
+/** M5: one browser-side AI runtime for the page (shared request dedupe and local mirror). Inert unless
+ *  NEXT_PUBLIC_AI_GEN_ENABLED is 'true', except restore(), which only re-registers items this browser already had. */
+const aiRuntime = createAiRuntime();
+
+/** What the bench may show about an AI request. `idle` whenever nothing is asked. */
+export type AiStatus =
+  | { state: 'idle' }
+  | { state: 'pending'; ids: string[] }
+  | { state: 'done'; ids: string[]; outcome: AiOutcome['kind'] }
+  | { state: 'failed'; ids: string[]; outcome: 'pending' | 'not_found' | 'unavailable'; reason?: string };
 
 /** Reads live trade-routes state on every call (never a stale snapshot), so
  *  turning the 'trade-routes' flag on/off or establishing a route takes
@@ -61,7 +73,8 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
 
   // Saved progress lives in localStorage, which the server cannot see. Loading
   // it after mount lets hydration match; the engine then announces the change.
-  useEffect(() => { engine.load(); }, [engine]);
+  // M5: AI items this browser already received are registered first, so the save can keep them.
+  useEffect(() => { aiRuntime.restore(engine); engine.load(); }, [engine]);
   // The shared cross-mode profile is independent of the Main Evolution save
   // above — loading it (or not finding one) never affects this engine.
   useEffect(() => { profile.load(); }, []);
@@ -96,6 +109,7 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
   const [ending, setEnding] = useState<Discovery | null>(null);
   const [entered, setEntered] = useState(false);
   const [hintError, setHintError] = useState<string | null>(null);
+  const [ai, setAi] = useState<AiStatus>({ state: 'idle' });
   const seq = useRef(0);
   const timers = useRef<number[]>([]);
   useEffect(() => () => { timers.current.forEach(t => window.clearTimeout(t)); }, []);
@@ -157,8 +171,36 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
       later(() => { clearSlots(); setBusy(false); }, SETTLE_MS);
     }
     if (res.status === 'new' || res.status === 'known') announce(res);
+    // M5: no recipe and no reaction for a pair — ask the AI backend (off by default; static results never get here).
+    if (res.status === 'fail' && ids.length === 2 && aiGenEnabled()) void askAi(ids);
     return res;
-  }, [engine, clearSlots, later, announce]);
+  }, [engine, clearSlots, later, announce]); // eslint-disable-line react-hooks/exhaustive-deps -- askAi is stable below
+
+  /** M5: one AI request for a pair the engine could not make. The answer arrives later; the game never waits on it.
+   *  On success the item is registered (Engine.addRuntimeItem) and the same pair is combined again, so it is made
+   *  through the normal path: same save, toasts and card as any discovery. Any failure leaves the game untouched. */
+  async function askAi(ids: string[]) {
+    const [a, b] = ids;
+    setAi({ state: 'pending', ids });
+    const out = await aiRuntime.resolvePair(a, b);
+    if ((out.kind === 'generated' || out.kind === 'found') && aiRuntime.register(engine, out.item, a, b)) {
+      const again = engine.combineMany(ids);
+      if (again.status === 'new' || again.status === 'known') {
+        setResult({ ...again, key: ++seq.current });
+        announce(again);
+      }
+      setAi({ state: 'done', ids, outcome: out.kind });
+      return;
+    }
+    if (out.kind === 'generated' || out.kind === 'found') { setAi({ state: 'failed', ids, outcome: 'unavailable', reason: 'invalid_output' }); return; }
+    setAi({ state: 'failed', ids, outcome: out.kind, ...(out.kind === 'unavailable' ? { reason: out.reason } : {}) });
+  }
+
+  /** Ask again after `pending` or `unavailable` (only if the pair is still held). */
+  const retryAi = useCallback(() => {
+    if (ai.state !== 'failed' || ai.outcome === 'not_found' || !aiGenEnabled()) return;
+    if (ai.ids.every(i => engine.has(i) || engine.get(i)?.state)) void askAi(ai.ids);
+  }, [ai, engine]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fire = useCallback((a: string, b: string, viaSlots = true): CombineResult => fireMany([a, b], viaSlots), [fireMany]);
 
@@ -247,6 +289,7 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
     focus, open, place, drop, dropOnBench, clearSlot, clearSlots, fire, fireMany, combineOnBench, processOnBench, reset,
     result, dismissResult, busy, toasts, ending, setEnding, entered, enter,
     requestHint, hintError, setHintError,
+    ai, retryAi,
   };
 }
 

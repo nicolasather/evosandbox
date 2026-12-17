@@ -598,8 +598,20 @@ const FALLBACK: Record<string, (id: string) => Spec> = {
   economy: () => [['arcs', { n: 1, r0: 24, a0: -2.8, a1: -.4 }], ['arcs', { n: 1, r0: 24, a0: .35, a1: 2.75 }]]
 };
 
+/** M5: drawings of AI items, registered at runtime by lib/ai-gen/client (already checked with validateSvgDocument).
+ *  Static art always wins: an id in data/art.json or EXTRA_ART is never overridden. Empty until an AI item arrives. */
+const RUNTIME_ART = new Map<string, string>();
+
+export function registerRuntimeArt(id: string, inner: string): boolean {
+  if (ART[id] || EXTRA_ART[id] || !inner) return false;
+  if (RUNTIME_ART.get(id) === inner) return true;
+  RUNTIME_ART.set(id, inner);
+  for (const k of [...cache.keys()]) if (k === id || k.startsWith(id + '|')) cache.delete(k);
+  return true;
+}
+
 function build(node: GlyphNode): string {
-  const drawn = EXTRA_ART[node.id] ?? ART[node.id];
+  const drawn = EXTRA_ART[node.id] ?? ART[node.id] ?? RUNTIME_ART.get(node.id);
   if (drawn) return drawn;
   const spec = S[node.vis] || (FALLBACK[node.cat] || FALLBACK.material)(node.id);
   return spec.map(([fn, args]) => (P[fn] ? P[fn](args || {}) : '')).join('');

@@ -7,15 +7,15 @@
 2. `AI_GENERATION_DECISIONS.md`: D1–D11, ai đã chốt, cái nào còn chờ.
 3. `AI_GENERATION_ARCHITECTURE.md`: kiến trúc, thứ tự tra cứu, chống trùng, các phát hiện.
 4. `AI_GENERATION_PLAN.md`: các mốc M0–M7.
-5. Khi làm code: `lib/ai-gen/` (M2), `supabase/migrations/20261216000001_ai_items.sql` (M1), `lib/families/` và `data/visual-families.json` (M3).
+5. Khi làm code: `lib/ai-gen/` (M2–M5), `supabase/migrations/20261216000001_ai_items.sql` (M1), `lib/families/` và `data/visual-families.json` (M3).
 
 Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức cũ. Đọc `node_modules/next/dist/docs/` trước khi viết code Next.
 
 ## Trạng thái (16/12/2026)
-- Nhánh làm việc: `claude/project-thread-e4l5dt`. Chưa merge vào main. Không push vào nhánh khác.
+- Nhánh nền: `claude/project-thread-e4l5dt` (M3 tại d8b4e2b). Nhánh M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main.
 - M0 tài liệu: xong. M1 schema `ai_gen` (commit 2cc03a7): xong, test trên PGlite. M2 resolver + Mock provider (commit a86ad27): xong, test trên PGlite.
-- Chưa làm: M3 (SVG procedural), M4 (2.5D), M5 (frontend), M6 (Gemini), M7 (deploy). Chưa có Supabase project thật. Chưa có khóa Gemini.
-- Đang chờ anh: D11 (401 công thức 3 nguyên liệu ở 203 node; M2 chỉ dùng cặp 2 nguyên liệu).
+- Xong: M3 (SVG procedural), M4 (2.5D), M5 (runtime). Chưa làm: M6 (Gemini), M7 (deploy). Chưa có Supabase project thật. Chưa có khóa Gemini.
+- D11 đã chốt (17/12/2026): kiểm trùng theo `playDb`, không chỉ `data/db.json`.
 
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)

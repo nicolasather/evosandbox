@@ -103,6 +103,10 @@ export interface Discovery {
   /** Set only on items published by the verified-content pipeline: which procedural-3D archetype
    *  (lib/visual3d) draws the stylised reconstruction in the exhibit. Absent on the original items. */
   visualArchetype?: string;
+  /** AI items only (lib/ai-gen, M4): real-world colour used as the tint of the reconstruction. Absent: material colours. */
+  visualTint?: string;
+  /** AI items only (lib/ai-gen, M5): the entry was created at runtime by Engine.addRuntimeItem. Never set on static data. */
+  aiGenerated?: true;
   /** Coarse, comparable-across-materials physical properties (0–1 scales
    *  or short labels) — the same vocabulary lib/processing/physics.ts
    *  already derives for crafting, exposed here for modes that reason

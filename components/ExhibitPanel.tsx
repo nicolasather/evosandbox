@@ -249,7 +249,7 @@ export function ExhibitPanel({
         <ExhibitArt node={node} known={known} />
         {known && node.visualArchetype && (
           <Reconstruction3D itemId={node.id} archetype={node.visualArchetype}
-            family={String(node.physicalProperties?.family ?? 'stone')} name={node.n} />
+            family={String(node.physicalProperties?.family ?? 'stone')} name={node.n} tint={node.visualTint} />
         )}
         <h2 className="exh-name">{known ? node.n : 'Undiscovered'}</h2>
         <div className="exh-meta mono">

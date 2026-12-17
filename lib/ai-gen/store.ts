@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { CanonicalPair } from './pair';
-import type { GeneratedItemDraft, ItemRow } from './types';
+import type { AiRecipePayload, GeneratedItemDraft, ItemRow } from './types';
 
 /* Postgres access for the ai_gen schema. Written against a minimal port so the same code runs on
    node-postgres in production and on PGlite in tests. Server-only: the service-role key never reaches the browser. */
@@ -25,7 +25,16 @@ export interface GenStore {
   claimJob(pair: CanonicalPair, leaseSeconds: number): Promise<string | null>;
   finishJob(jobId: string, status: 'succeeded' | 'failed', errorCode: string | null, resultItemId: string | null): Promise<void>;
   commitGenerated(jobId: string, pair: CanonicalPair, itemId: string, draft: GeneratedItemDraft): Promise<CommitResult>;
+  /** READY items and the recipes that make them (no action), newest first, at most `limit` items. For reload/restore. */
+  listCatalog(limit: number, ids?: readonly string[]): Promise<{ items: ItemRow[]; recipes: AiRecipePayload[] }>;
 }
+
+type ItemDbRow = { id: string; name: string; family_id: string; color_hex: string; svg_2d: string | null; model_2_5d: unknown; status: ItemRow['status'] };
+const toItem = (row: ItemDbRow): ItemRow => ({
+  id: row.id, name: row.name, familyId: row.family_id, colorHex: row.color_hex, svg2d: row.svg_2d,
+  model25d: typeof row.model_2_5d === 'string' ? safeJson(row.model_2_5d) : row.model_2_5d, status: row.status,
+});
+const safeJson = (s: string): unknown => { try { return JSON.parse(s); } catch { return null; } };
 
 /** Stable id for an AI item, derived from its pair. Same pair, same id: no duplicate items from one recipe. */
 export function aiItemId(pair: CanonicalPair): string {
@@ -42,10 +51,27 @@ export function createGenStore(sql: SqlPort): GenStore {
     },
 
     async findReadyItem(id) {
-      const r = await sql.query<{ id: string; name: string; family_id: string; color_hex: string; svg_2d: string | null; status: ItemRow['status'] }>(
-        "SELECT id, name, family_id, color_hex, svg_2d, status FROM ai_gen.items WHERE id = $1 AND status = 'ready'", [id]);
+      const r = await sql.query<ItemDbRow>(
+        "SELECT id, name, family_id, color_hex, svg_2d, model_2_5d, status FROM ai_gen.items WHERE id = $1 AND status = 'ready'", [id]);
       const row = r.rows[0];
-      return row ? { id: row.id, name: row.name, familyId: row.family_id, colorHex: row.color_hex, svg2d: row.svg_2d, status: row.status } : null;
+      return row ? toItem(row) : null;
+    },
+
+    async listCatalog(limit, ids) {
+      const n = Math.max(1, Math.min(5000, Math.floor(limit)));
+      const items = ids
+        ? await sql.query<ItemDbRow>(
+          "SELECT id, name, family_id, color_hex, svg_2d, model_2_5d, status FROM ai_gen.items WHERE status = 'ready' AND id = ANY($1::text[]) ORDER BY created_at DESC LIMIT $2",
+          [[...ids], n])
+        : await sql.query<ItemDbRow>(
+          "SELECT id, name, family_id, color_hex, svg_2d, model_2_5d, status FROM ai_gen.items WHERE status = 'ready' ORDER BY created_at DESC LIMIT $1", [n]);
+      const found = items.rows.map(r => r.id);
+      const recipes = found.length
+        ? await sql.query<{ item_a: string; item_b: string; result_item_id: string }>(
+          "SELECT item_a, item_b, result_item_id FROM ai_gen.recipes WHERE action = '' AND result_item_id = ANY($1::text[]) ORDER BY created_at",
+          [found])
+        : { rows: [] };
+      return { items: items.rows.map(toItem), recipes: recipes.rows.map(r => ({ a: r.item_a, b: r.item_b, result: r.result_item_id })) };
     },
 
     async claimJob(pair, leaseSeconds) {
@@ -73,10 +99,10 @@ export function createGenStore(sql: SqlPort): GenStore {
     async commitGenerated(jobId, pair, itemId, draft) {
       return sql.transaction(async tx => {
         await tx.query(
-          `INSERT INTO ai_gen.items (id, name, family_id, color_hex, svg_2d, status, provider)
-           VALUES ($1, $2, $3, $4, $5, 'ready', 'mock')
+          `INSERT INTO ai_gen.items (id, name, family_id, color_hex, svg_2d, model_2_5d, status, provider)
+           VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'ready', 'mock')
            ON CONFLICT (id) DO NOTHING`,
-          [itemId, draft.name, draft.familyId, draft.colorHex, draft.svg2d]);
+          [itemId, draft.name, draft.familyId, draft.colorHex, draft.svg2d, JSON.stringify(draft.model25d)]);
         const rec = await tx.query<{ result_item_id: string }>(
           `INSERT INTO ai_gen.recipes (item_a, item_b, action, result_item_id)
            VALUES ($1, $2, $3, $4)

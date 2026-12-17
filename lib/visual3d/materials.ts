@@ -42,3 +42,13 @@ export function themedLook(id: MaterialDescriptor['id'], theme?: string | null):
   const colors = theme && ART_THEMES.includes(theme) ? ART_THEME_COLORS[id] : undefined;
   return colors ? { ...base, colors } : base;
 }
+
+/** M4 (AI items): the item's real-world colour as a tint. Base = the colour, shadow and rim are derived from it, so
+ *  the three-tone part contrast of every archetype is kept. Roughness, metalness and the mesh are untouched.
+ *  No tint (null/undefined/malformed) returns the look unchanged: the material's default colours. */
+export function tintedLook(look: MaterialDescriptor, tint: string | null | undefined): MaterialDescriptor {
+  if (!tint || !/^#[0-9A-Fa-f]{6}$/.test(tint)) return look;
+  const rgb = [1, 3, 5].map(i => parseInt(tint.slice(i, i + 2), 16));
+  const to = (t: number, k: number) => '#' + rgb.map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, '0')).join('');
+  return { ...look, colors: [tint.toLowerCase(), to(0, 0.28), to(255, 0.3)] };
+}

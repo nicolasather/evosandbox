@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { planFor, meshFor } from '@/lib/visual3d/plan';
 import { silhouette } from '@/lib/visual3d/silhouette';
-import { themedLook } from '@/lib/visual3d/materials';
+import { themedLook, tintedLook } from '@/lib/visual3d/materials';
 import { THEME_EVENT } from '@/lib/theme';
 import { MeshCache } from '@/lib/visual3d/cache';
 import { webglAvailable, mountMesh, type RenderHandle } from '@/lib/visual3d/renderer';
@@ -17,8 +17,10 @@ import { loadApprovedMesh } from '@/lib/visuals/approvedMesh';
 
 const cache = new MeshCache<Mesh>(64);
 
-export function Reconstruction3D({ itemId, archetype, family, name }: {
+export function Reconstruction3D({ itemId, archetype, family, name, tint }: {
   itemId: string; archetype: string; family: string; name: string;
+  /** Optional real-world colour (AI items, M4). Absent: the material's own colours, exactly as before. */
+  tint?: string | null;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [gl, setGl] = useState(false);
@@ -58,18 +60,18 @@ export function Reconstruction3D({ itemId, archetype, family, name }: {
     let handle: RenderHandle | null = null;
     let dead = false;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    mountMesh(canvas, shown, themedLook(spec.material, theme), { reducedMotion: reduced })
+    mountMesh(canvas, shown, tintedLook(themedLook(spec.material, theme), tint), { reducedMotion: reduced })
       .then(h => { if (dead) h?.dispose(); else { handle = h; setGl(!!h); } })
       .catch(() => setGl(false));
     return () => { dead = true; handle?.dispose(); setGl(false); };
-  }, [shown, spec.material, quality.render, theme]);
+  }, [shown, spec.material, quality.render, theme, tint]);
 
   return (
     <figure className="recon3d" style={{ margin: '0 0 14px', textAlign: 'center' }}>
       <div role="img" aria-label={`${name}: stylised reconstruction, not a measured shape`}
         style={{ width: 120, height: 120, margin: '0 auto', position: 'relative' }}>
         <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: gl ? 'block' : 'none' }} />
-        {!gl && <div style={{ width: '100%', height: '100%', color: 'var(--ochre, #c4642c)' }}
+        {!gl && <div style={{ width: '100%', height: '100%', color: tint ?? 'var(--ochre, #c4642c)' }}
           dangerouslySetInnerHTML={{ __html: flat }} />}
       </div>
       <figcaption className="mono" style={{ fontSize: 11, opacity: 0.7, marginTop: 4 }}>

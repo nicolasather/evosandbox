@@ -107,6 +107,23 @@ export interface RecipeView {
 }
 const NO_HINT: HintState = { target: null, level: 0, tries: 0, custom: false };
 
+/** M5: what Engine.addRuntimeItem needs. The 2D art is registered separately (lib/glyphs registerRuntimeArt). */
+export interface RuntimeItemInput {
+  id: string;
+  name: string;
+  /** visual3d archetype + lookFor() family of the 2.5D model (lib/ai-gen/model25d) */
+  archetype: string;
+  family: string;
+  /** real-world colour or null */
+  tint: string | null;
+  /** two-ingredient recipes that make it */
+  recipes: ReadonlyArray<readonly string[]>;
+}
+export type RuntimeAddResult =
+  | { ok: true; node: Discovery; added: boolean; recipesAdded: number; recipesKnown: number }
+  | { ok: false; reason: 'bad_id' | 'bad_name' | 'id_taken' | 'name_taken' | 'no_recipe' };
+const RUNTIME_ID_RE = /^ai-[a-z0-9-]{3,80}$/;
+
 /** Developer Beta hooks (lib/dev/overrides.ts). Never passed in production; when absent every
  *  `dev*` path below is inert and the Engine behaves exactly as it always has. The chronology
  *  override only changes what is REACHABLE — it is never written into a save. */
@@ -1198,6 +1215,80 @@ export class Engine {
   }
 
   dropHint() { this.hint = { ...NO_HINT }; this.save(); this.emit(); }
+
+  /* ── runtime (AI-generated) items, M5 ─────────────────────────────────
+     Additive only. A runtime item joins byId and the recipe indexes (pairIndex, rows, usesIndex) so that it can be
+     made, held, saved, restored and used as an ingredient (AI + static, AI + AI) exactly like any discovery. It is
+     NOT added to db.nodes: the catalogue, its counts, hints, the world model and every static recipe stay as they
+     were. A static recipe always wins: a runtime recipe whose multiset the game already owns is skipped. Idempotent:
+     registering the same item or recipe twice changes nothing. Never saves; the next combine/save records it. */
+  private runtimeNames: Map<string, string> | null = null;
+
+  addRuntimeItem(input: RuntimeItemInput): RuntimeAddResult {
+    if (typeof input?.id !== 'string' || !RUNTIME_ID_RE.test(input.id)) return { ok: false, reason: 'bad_id' };
+    const name = typeof input.name === 'string' ? input.name.trim() : '';
+    if (!name || name.length > 80) return { ok: false, reason: 'bad_name' };
+    const existing = this.byId[input.id];
+    if (existing && !existing.aiGenerated) return { ok: false, reason: 'id_taken' };
+    if (!this.runtimeNames) {
+      this.runtimeNames = new Map();
+      for (const n of [...this.db.nodes, ...(this.db.states ?? [])]) {
+        this.runtimeNames.set(n.id.toLowerCase(), n.id);
+        if (n.n) this.runtimeNames.set(n.n.trim().toLowerCase(), n.id);
+      }
+    }
+    const owner = this.runtimeNames.get(name.toLowerCase());
+    if (owner && owner !== input.id) return { ok: false, reason: 'name_taken' };
+
+    // recipes: both ingredients must already exist, never the item itself, and the static game must not own the multiset
+    const fresh: string[][] = [];
+    let mine = 0;
+    for (const r of input.recipes ?? []) {
+      if (!Array.isArray(r) || r.length !== 2) continue;
+      const ids = r.map(String);
+      if (ids.some(i => i === input.id || !this.byId[i])) continue;
+      const k = multiKey(ids);
+      const holder = this.pairIndex.get(k);
+      if (holder === input.id) { mine++; continue; }
+      if (holder) continue;                       // the game (or an earlier runtime item) already owns this multiset
+      if (fresh.some(f => multiKey(f) === k)) continue;
+      fresh.push(ids);
+    }
+    if (!existing && fresh.length === 0) return { ok: false, reason: 'no_recipe' };
+
+    let node = existing;
+    if (!node) {
+      const ings = fresh[0].map(i => this.byId[i]);
+      const solid = ings.filter(n => !n.state);
+      const ref = (solid.length ? solid : ings).reduce((a, b) => ((this.eraIndex[b.era] ?? 0) > (this.eraIndex[a.era] ?? 0) ? b : a));
+      node = {
+        id: input.id, no: 0, n: name, era: ref.era, cat: ref.cat, date: '', ds: Math.max(...ings.map(n => n.ds ?? 0)),
+        rar: 'common', l1: '', l2: '', l3: '', ev: '', src: [], rec: [], tags: ['ai-generated'], vis: 'ai',
+        depth: null, need: 0, uses: [], aiGenerated: true,
+        visualArchetype: input.archetype, physicalProperties: { family: input.family },
+        ...(input.tint && /^#[0-9A-Fa-f]{6}$/.test(input.tint) ? { visualTint: input.tint } : {}),
+      };
+      this.byId[input.id] = node;
+      this.runtimeNames.set(name.toLowerCase(), input.id);
+      this.runtimeNames.set(input.id, input.id);
+    }
+    for (const ids of fresh) {
+      const k = multiKey(ids);
+      this.pairIndex.set(k, input.id);
+      this.rows.push({ result: input.id, ing: ids.slice().sort(), key: k });
+      node.rec.push(ids);
+      for (const ing of ids) {
+        if (!this.usesIndex.has(ing)) this.usesIndex.set(ing, new Set());
+        this.usesIndex.get(ing)!.add(input.id);
+      }
+      this.failedPairs.delete(k);                 // "you tried this before" would now be wrong
+    }
+    if (fresh.length || !existing) { this.probeMemo.clear(); this.emit(); }
+    return { ok: true, node, added: !existing, recipesAdded: fresh.length, recipesKnown: mine };
+  }
+
+  /** Runtime items currently registered (held or not). */
+  runtimeItems(): Discovery[] { return Object.values(this.byId).filter(n => n.aiGenerated); }
 
   /* ── queries ────────────────────────────────────────────────────────── */
   has(id: string) { return this.found.has(id); }

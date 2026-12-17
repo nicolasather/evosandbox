@@ -26,7 +26,8 @@ export class MockProvider implements ItemProvider {
     return {
       name: `${adj} ${noun} ${tag}`,
       familyId: String((h[4] % 40) + 1).padStart(2, '0'),
-      colorHex: COLORS[h[5] % COLORS.length],
+      // about one item in eight has no identifiable real-world colour: the family palette / material colour is used (M4)
+      colorHex: h[6] % 8 === 0 ? null : COLORS[h[5] % COLORS.length],
     };
   }
 }
