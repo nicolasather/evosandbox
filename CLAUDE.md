@@ -20,7 +20,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 ## Sprint chuẩn bị Gemini (17/12/2026)
 - Nhánh `claude/project-thread-4fdp5d` (từ main 4144746), chưa merge. Thêm: `lib/classification/` (4 lớp item), `lib/civprog/` (tiến trình + Civilization Index), `lib/news/` (News/Event), `lib/earth/` + trang `/earth`, Gemini provider TẮT (`lib/ai-gen/gemini.ts`, `providerFactory.ts`, `rateLimit.ts`).
 - Đọc: `docs/CIVILIZATION_PROGRESSION.md`, `docs/EARTH_FRAMEWORK.md`, `docs/GEMINI_ACTIVATION.md`, D12–D17 trong `AI_GENERATION_DECISIONS.md`.
-- "Model C" chưa được định nghĩa: đang là giả định (D13). Earth chưa có asset (manifest rỗng). Không bao giờ sinh ảnh/video cho Earth.
+- Model C là quyết định ĐÃ XÁC NHẬN của anh Tuấn (17/12/2026), 5 điểm trong `docs/CIVILIZATION_PROGRESSION.md` §2. Không thay bằng mô hình khác. Ticker tin tức đã gắn vào màn Merging (`components/news/NewsTicker.tsx`); một engine duy nhất `lib/news/sync.ts`. D12–D17: đối chiếu trong `AI_GENERATION_DECISIONS.md`, các số/phạm vi còn chờ duyệt. Earth: khung xoay/zoom/bay đã có (`lib/earth/view.ts`), manifest rỗng (đợi asset). Không bao giờ sinh ảnh/video cho Earth.
 
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)

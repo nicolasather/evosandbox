@@ -8,8 +8,9 @@ import type { NewsGeo } from './types';
 const names = new Map<string, string>();
 for (const n of [...playDb.nodes, ...(playDb.states ?? [])]) names.set(n.id, n.n);
 const geo = new Map<string, NewsGeo>();
-for (const m of (majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string }[] }).majors) geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region });
+const facts = new Map<string, string>();
+for (const m of (majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
 
 export function staticNewsDeps(seed: string): NewsDeps {
-  return { data: staticProgressionData(), nameOf: id => names.get(id), geoOf: id => geo.get(id), seed };
+  return { data: staticProgressionData(), nameOf: id => names.get(id), geoOf: id => geo.get(id), majorOf: id => (facts.has(id) ? { detail: facts.get(id) } : undefined), seed };
 }

@@ -1,4 +1,4 @@
-import { civilizationIndex, progressionState, type ProgressionData } from '@/lib/civprog';
+import { civilizationIndex, progressionState, validUnlocked, type ProgressionData } from '@/lib/civprog';
 import { diffNews, worldEvent, TEMPLATES } from './engine';
 import { addEvents, type NewsFeed } from './feed';
 import type { ItemInfo, NewsContext, NewsGeo, NewsSnapshot } from './types';
@@ -10,6 +10,8 @@ export interface NewsDeps {
   /** display name by item id (static names; AI items come through `extra`) */
   nameOf: (id: string) => string | undefined;
   geoOf?: (id: string) => NewsGeo | undefined;
+  /** plain fact for a key technology (data/majors.json); presence marks the item as a milestone */
+  majorOf?: (id: string) => { detail?: string } | undefined;
   /** runtime AI items the player holds, by id */
   extra?: ReadonlyMap<string, ItemInfo>;
   seed: string;
@@ -17,7 +19,7 @@ export interface NewsDeps {
 
 export function snapshotOf(data: ProgressionData, unlocked: ReadonlySet<string>): NewsSnapshot {
   const st = progressionState(data, unlocked);
-  const idx = civilizationIndex(data, unlocked, st.currentEra.index);
+  const idx = civilizationIndex(data, unlocked);
   return {
     unlocked: new Set(unlocked),
     openEras: new Set(st.eras.filter(e => e.open).map(e => e.id)),
@@ -37,6 +39,7 @@ function contextOf(d: NewsDeps): NewsContext {
     },
     era: id => { const e = d.data.eras.find(x => x.id === id); return e ? { id: e.id, name: e.name, index: e.index } : undefined; },
     geoOf: d.geoOf,
+    majorOf: id => (d.data.nodes.get(id)?.weight ?? 1) > 1 ? (d.majorOf?.(id) ?? {}) : undefined,
   };
 }
 
@@ -50,8 +53,7 @@ export function advanceNews(feed: NewsFeed, prev: NewsSnapshot, unlocked: Readon
   const before = Math.floor(prev.unlocked.size / worldEveryNDiscoveries);
   const after = Math.floor(next.unlocked.size / worldEveryNDiscoveries);
   if (after > before) {
-    const st = progressionState(deps.data, unlocked);
-    const w = worldEvent(deps.seed, feed.worldCount, st.currentEra.index, feed.nextSeq + events.length, TEMPLATES);
+    const w = worldEvent(deps.seed, feed.worldCount, validUnlocked(deps.data, unlocked), feed.nextSeq + events.length, TEMPLATES);
     if (w) events = [...events, w];
   }
   return { feed: addEvents(feed, events), snapshot: next };

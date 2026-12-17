@@ -7,10 +7,10 @@ import type { EraInfo, ItemInfo, NewsContext, NewsEvent, NewsGeo, NewsSnapshot }
    News is storytelling only. It never changes recipes, resources or any gameplay number. */
 
 export interface Templates {
-  era_open: string[]; era_complete: string[];
+  era_open: string[]; era_complete: string[]; milestone: string[];
   discovery_real_world: string[]; discovery_future: string[]; discovery_speculative: string[]; discovery_non_civilization: string[];
   index_milestone: string[]; frontier_first: string[]; ai_item: string[];
-  world: { id: string; text: string; minEra: number }[];
+  world: { id: string; text: string; requires: string[] }[];
 }
 export const TEMPLATES: Templates = templatesFile as unknown as Templates;
 
@@ -62,8 +62,16 @@ export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContex
     }
     if (said >= MAX_DISCOVERIES_PER_DIFF) continue;
     said++;
-    const list = it.ai ? tpl.ai_item : tpl[`discovery_${it.itemClass}` as const];
     const geo: NewsGeo | undefined = ctx.geoOf?.(it.id);
+    const major = it.ai ? undefined : ctx.majorOf?.(it.id);
+    if (major) {
+      push({
+        id: `milestone:${it.id}`, kind: 'milestone', itemId: it.id, itemClass: it.itemClass, eraId: it.eraId, geo,
+        headline: fill(pick(tpl.milestone, `${seed}:m:${it.id}`), { item: it.name }), ...(major.detail ? { detail: major.detail } : {}),
+      });
+      continue;
+    }
+    const list = it.ai ? tpl.ai_item : tpl[`discovery_${it.itemClass}` as const];
     push({
       id: `discovery:${it.id}`, kind: it.ai ? 'ai_item' : 'discovery', itemId: it.id, itemClass: it.itemClass, eraId: it.eraId, geo,
       headline: fill(pick(list, `${seed}:d:${it.id}`), { item: it.name }),
@@ -83,10 +91,11 @@ export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContex
   return out;
 }
 
-/** A background world event (weather, markets, outages): deterministic from the seed and the number of events so far, and only
- *  from events the current era allows. Returns null when nothing fits. Narrative only. */
-export function worldEvent(seed: string, n: number, eraIndex: number, seq: number, tpl: Templates = TEMPLATES): NewsEvent | null {
-  const ok = tpl.world.filter(w => w.minEra <= eraIndex);
+/** A background world event (weather, markets, outages). Model C: it depends on technologies REALLY unlocked (`requires`, all of them,
+ *  with their whole chain), never on the Civilization Index or on how many items the player holds. Deterministic from the seed and the
+ *  number of world events so far. Returns null when nothing fits. Narrative only: no gameplay effect. */
+export function worldEvent(seed: string, n: number, valid: ReadonlySet<string>, seq: number, tpl: Templates = TEMPLATES): NewsEvent | null {
+  const ok = tpl.world.filter(w => w.requires.length > 0 && w.requires.every(id => valid.has(id)));
   if (!ok.length) return null;
   const w = pick(ok, `${seed}:w:${n}`);
   return { id: `world:${w.id}:${n}`, kind: 'world', seq, headline: w.text, source: 'template' };

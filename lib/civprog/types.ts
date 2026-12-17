@@ -1,6 +1,11 @@
 import type { ItemClass } from '@/lib/classification';
 
-/* Civilization progression, "model C" (ASSUMED definition, see docs/CIVILIZATION_PROGRESSION.md).
+/* Civilization progression, MODEL C (confirmed by the owner 17/12/2026, see docs/CIVILIZATION_PROGRESSION.md):
+     1. discovering items feeds the Civilization Index;
+     2. a major advance needs its prerequisite technologies and a plausible chain;
+     3. quantity alone cannot raise the civilization: arbitrary items never replace the key technologies;
+     4. key technologies weigh far more than ordinary items;
+     5. future events depend on technologies really unlocked, not on the Index.
    Nothing here touches the engine or the saves: it only READS what the player has unlocked. */
 
 export interface TechNode {
@@ -10,6 +15,8 @@ export interface TechNode {
   /** 0 = a raw starting resource. Used for the depth part of the Civilization Index. */
   depth: number;
   itemClass: ItemClass;
+  /** 1 for an ordinary item; more for a key technology (the world majors). See MAJOR_WEIGHT in graph.ts. */
+  weight: number;
   /** Alternative recipes. A recipe is satisfied when ALL its ingredients are unlocked; the item needs ANY one recipe. */
   recipes: readonly (readonly string[])[];
 }
@@ -21,6 +28,8 @@ export interface ProgressionData {
   eras: readonly EraDef[];
   /** Era id -> ids of the items that anchor that era (the existing "required majors"). */
   anchors: ReadonlyMap<string, readonly string[]>;
+  /** Key technologies (all majors, required or not) by era. */
+  keyTechs: ReadonlyMap<string, readonly string[]>;
 }
 
 export type TechStatus =
@@ -44,11 +53,11 @@ export interface EraState {
   id: string;
   index: number;
   name: string;
-  /** anchors unlocked / anchors in the era (1 when the era has no anchors) */
+  /** weighted share of the era's key technologies that are VALID (held with their whole chain); 1 when the era has none */
   coverage: number;
   anchorsDone: number;
   anchorsTotal: number;
-  /** Model C: reachable. true when the previous era's coverage reached the threshold, or the player already holds something of this era. */
+  /** Model C: reachable only through the chain: the previous era is open AND its key technologies reached the threshold. */
   open: boolean;
   /** items of this era unlocked */
   unlocked: number;

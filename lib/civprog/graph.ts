@@ -5,14 +5,23 @@ import type { EraDef, ProgressionData, TechNode, TechStatus, TechView } from './
 /* Technology prerequisites, taken from the recipes the game already has (playDb). A recipe lists ingredients that must all be
    unlocked first; several recipes are alternatives (the game allows different paths to the same item). No prerequisite is invented. */
 
+/** Weight of a key technology (a world major) against 1 for an ordinary item. Tuning knobs [Giả định]. */
+export const MAJOR_WEIGHT = { requiredA: 10, optionalA: 6, tierB: 4 } as const;
+
+export function majorWeight(m: { tier?: string; required: boolean }): number {
+  if (m.tier === 'B') return MAJOR_WEIGHT.tierB;
+  return m.required ? MAJOR_WEIGHT.requiredA : MAJOR_WEIGHT.optionalA;
+}
+
 export function buildProgressionData(
   db: Pick<Db, 'nodes' | 'eras'> & { states?: readonly Discovery[] },
   classOf: (id: string) => ItemClass | undefined,
-  majors: ReadonlyArray<{ id: string; required: boolean }>,
+  majors: ReadonlyArray<{ id: string; required: boolean; tier?: string }>,
 ): ProgressionData {
   const nodes = new Map<string, TechNode>();
   for (const n of db.nodes) {
     nodes.set(n.id, {
+      weight: 1,
       id: n.id, era: n.era, cat: n.cat, depth: typeof n.depth === 'number' ? n.depth : 0,
       itemClass: classOf(n.id) ?? 'real_world',
       recipes: (n.rec ?? []).filter(r => r.length >= 2 && r.length <= 5),
@@ -20,11 +29,15 @@ export function buildProgressionData(
   }
   const eras: EraDef[] = db.eras.map((e, index) => ({ id: e.id, index, name: e.name }));
   const anchors = new Map<string, string[]>(eras.map(e => [e.id, []]));
+  const keyTechs = new Map<string, string[]>(eras.map(e => [e.id, []]));
   for (const m of majors) {
     const n = nodes.get(m.id);
-    if (n && m.required) anchors.get(n.era)?.push(m.id);
+    if (!n) continue;
+    n.weight = majorWeight(m);
+    keyTechs.get(n.era)?.push(m.id);
+    if (m.required) anchors.get(n.era)?.push(m.id);
   }
-  return { nodes, eras, anchors };
+  return { nodes, eras, anchors, keyTechs };
 }
 
 /** Status of one item given the set of unlocked ids. Ingredients that are not nodes (worked states) count as available:
@@ -75,4 +88,22 @@ export function prerequisiteChain(data: ProgressionData, id: string, unlocked: R
   };
   walk(id);
   return order;
+}
+
+
+/** The items that are VALID: held, and made through a chain whose every ingredient is itself valid (or is not a tech node, such as a
+ *  worked state). An item that is held without its chain (an old or hand-edited save) counts for nothing. Model C rule 2 and 3. */
+export function validUnlocked(data: ProgressionData, unlocked: ReadonlySet<string>): Set<string> {
+  const held = [...unlocked].filter(id => data.nodes.has(id));
+  const valid = new Set<string>();
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const id of held) {
+      if (valid.has(id)) continue;
+      const rs = data.nodes.get(id)!.recipes;
+      if (rs.length === 0 || rs.some(r => r.every(i => !data.nodes.has(i) || valid.has(i)))) { valid.add(id); changed = true; }
+    }
+  }
+  return valid;
 }

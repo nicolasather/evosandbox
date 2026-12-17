@@ -9,7 +9,7 @@ let cached: ProgressionData | null = null;
 export function staticProgressionData(): ProgressionData {
   if (!cached) {
     const classes = staticClassTable();
-    cached = buildProgressionData(playDb, id => classes.get(id), (majorsFile as { majors: { id: string; required: boolean }[] }).majors);
+    cached = buildProgressionData(playDb, id => classes.get(id), (majorsFile as { majors: { id: string; required: boolean; tier?: string }[] }).majors);
   }
   return cached;
 }

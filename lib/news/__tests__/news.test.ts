@@ -18,6 +18,12 @@ const snap = (p: Partial<{ unlocked: string[]; open: string[]; complete: string[
 });
 
 describe('diffNews', () => {
+  it('a key technology is a milestone with its plain fact; an ordinary item is a discovery', () => {
+    const c: NewsContext = { ...ctx, majorOf: id => (id === 'axe' ? { detail: 'A fact.' } : undefined) };
+    const ev = diffNews(snap(), snap({ unlocked: ['axe', 'warp'] }), c, 's', 0);
+    expect(ev.find(e => e.itemId === 'axe')).toMatchObject({ id: 'milestone:axe', kind: 'milestone', detail: 'A fact.' });
+    expect(ev.find(e => e.itemId === 'warp')?.kind).not.toBe('milestone');
+  });
   it('reports a discovery once, with geo, and nothing when nothing changed', () => {
     const a = snap();
     const b = snap({ unlocked: ['axe'] });
@@ -66,17 +72,29 @@ describe('diffNews', () => {
   });
 });
 
-describe('worldEvent', () => {
-  it('only uses events the era allows and is deterministic', () => {
-    for (let n = 0; n < 30; n++) {
-      const e = worldEvent('s', n, 0, n);
-      expect(e).toBeNull(); // nothing in era 0
-    }
-    const e = worldEvent('s', 3, 11, 9)!;
-    expect(e.kind).toBe('world');
-    expect(worldEvent('s', 3, 11, 9)).toEqual(e);
-    const allowed = TEMPLATES.world.filter(w => w.minEra <= 2).map(w => w.text);
-    for (let n = 0; n < 40; n++) expect(allowed).toContain(worldEvent('s', n, 2, n)!.headline);
+describe('worldEvent (Model C: follows unlocked technologies, never the Index)', () => {
+  const all = new Set(TEMPLATES.world.flatMap(w => w.requires));
+  it('nothing fits when no required technology is unlocked', () => {
+    for (let n = 0; n < 30; n++) expect(worldEvent('s', n, new Set(['stone', 'wood']), n)).toBeNull();
+  });
+  it('every event needs at least one technology and only unlocked ones are used', () => {
+    for (const w of TEMPLATES.world) expect(w.requires.length).toBeGreaterThan(0);
+    const have = new Set(['agriculture']);
+    const texts = new Set(TEMPLATES.world.filter(w => w.requires.every(r => have.has(r))).map(w => w.text));
+    expect(texts.size).toBeGreaterThan(0);
+    for (let n = 0; n < 40; n++) expect(texts).toContain(worldEvent('s', n, have, n)!.headline);
+  });
+  it('an event with two requirements needs both', () => {
+    const grid = TEMPLATES.world.find(w => w.id === 'grid_flicker')!;
+    expect(grid.requires.length).toBe(2);
+    for (let n = 0; n < 40; n++) expect(worldEvent('s', n, new Set([grid.requires[0]]), n)).toBeNull();
+    const both = new Set(grid.requires);
+    expect(worldEvent('s', 3, both, 9)!.headline).toBe(grid.text);
+  });
+  it('is deterministic, and the required ids exist in the game data', () => {
+    expect(worldEvent('s', 3, all, 9)).toEqual(worldEvent('s', 3, all, 9));
+    const data = staticNewsDeps('s').data;
+    for (const id of all) expect(data.nodes.has(id)).toBe(true);
   });
 });
 
@@ -115,14 +133,37 @@ describe('tracker on the real game data', () => {
     const held2 = new Set([...held, 'sharp_stone']);
     const r1 = advanceNews(r0.feed, r0.snapshot, held2, deps);
     const e = r1.feed.events.find(x => x.id === 'discovery:sharp_stone');
-    expect(e).toBeDefined();
-    expect(e!.geo?.region).toMatch(/Lomekwi/);
+    expect(e).toBeUndefined(); // sharp_stone is a key technology: it is reported as a milestone
+    const m = r1.feed.events.find(x => x.id === 'milestone:sharp_stone');
+    expect(m).toMatchObject({ kind: 'milestone' });
+    expect(m!.detail).toMatch(/3\.3 million/);
+    expect(m!.geo?.region).toMatch(/Lomekwi/);
     expect(advanceNews(r1.feed, r1.snapshot, held2, deps).feed).toBe(r1.feed);
   });
-  it('no world event in the first era', () => {
+  it('no world event while no required technology is unlocked', () => {
     const deps = staticNewsDeps('seed');
-    const early = new Set(['stone', 'wood', 'bone', 'fibre', 'sharp_stone', 'stone_flake', 'handaxe', 'x1']);
+    const early = new Set(['stone', 'wood', 'bone', 'fiber', 'sharp_stone', 'stone_flake', 'handaxe', 'x1']);
     const r = advanceNews(emptyFeed(), baseline(deps.data, new Set()), early, deps, 8);
+    expect(r.feed.events.some(e => e.kind === 'world')).toBe(false);
+  });
+});
+
+import { prerequisiteChain } from '@/lib/civprog';
+describe('world events on the real data follow unlocked technologies', () => {
+  it('agriculture with its whole chain brings an agriculture-related event; the bare resources never do', () => {
+    const deps = staticNewsDeps('seed');
+    const chain = [...prerequisiteChain(deps.data, 'agriculture'), 'agriculture', 'stone', 'wood', 'bone', 'fiber'];
+    expect(chain.length).toBeGreaterThanOrEqual(8);
+    const r = advanceNews(emptyFeed(), baseline(deps.data, new Set()), new Set(chain), deps, 8);
+    const w = r.feed.events.find(e => e.kind === 'world');
+    expect(w).toBeDefined();
+    expect(TEMPLATES.world.filter(x => x.requires.every(q => new Set(chain).has(q))).map(x => x.text)).toContain(w!.headline);
+  });
+  it('the same count of items WITHOUT the technology gives no event (quantity is not enough)', () => {
+    const deps = staticNewsDeps('seed');
+    const ord = [...deps.data.nodes.values()].filter(n => n.weight === 1 && n.era === 'origins' && n.recipes.length === 0).map(n => n.id);
+    const many = new Set([...ord, 'stone', 'wood', 'bone', 'fiber']);
+    const r = advanceNews(emptyFeed(), baseline(deps.data, new Set()), many, deps, 1);
     expect(r.feed.events.some(e => e.kind === 'world')).toBe(false);
   });
 });

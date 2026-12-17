@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { EarthPage } from '../EarthPage';
 import { EarthStage } from '../EarthStage';
 import { NEWS_KEY } from '@/lib/news/feed';
-import { NEWS_SEEN_KEY } from '@/lib/news/useCivilization';
+import { NEWS_SEEN_KEY } from '@/lib/news/sync';
 import type { EarthAsset } from '@/lib/earth/manifest';
 
 jest.mock('next/link', () => ({ __esModule: true, default: ({ href, children, ...r }: { href: string; children: React.ReactNode }) => <a href={href} {...r}>{children}</a> }));
@@ -46,7 +46,7 @@ describe('EarthStage', () => {
   const img: EarthAsset = { id: 'a', kind: 'image', src: '/earth/a.webp', title: 'Blue planet', alt: 'Earth', provenance: 'owner_supplied', credit: 'Owner', projection: 'equirectangular' };
   it('shows the supplied image with caption and places news pins only on an equirectangular map', () => {
     const { container, rerender } = render(<EarthStage asset={img} pins={[{ lat: 0, lon: 0, region: 'Null Island' }]} />);
-    expect(screen.getByAltText('Earth')).toHaveAttribute('src', '/earth/a.webp');
+    expect(screen.getByRole('img', { name: 'Earth' })).toHaveStyle({ backgroundImage: 'url(/earth/a.webp)' });
     expect(screen.getByText(/Blue planet · Owner/)).toBeInTheDocument();
     expect(container.querySelector('[title="Null Island"]')).not.toBeNull();
     rerender(<EarthStage asset={{ ...img, projection: undefined }} pins={[{ lat: 0, lon: 0, region: 'Null Island' }]} />);

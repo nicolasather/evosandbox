@@ -6,7 +6,7 @@ import type { NewsEvent, NewsKind } from './types';
 export const NEWS_KEY = 'evo.news.v1';
 export const NEWS_CAP = 200;
 
-const KINDS: readonly NewsKind[] = ['era_open', 'era_complete', 'discovery', 'index_milestone', 'frontier_first', 'ai_item', 'world'];
+const KINDS: readonly NewsKind[] = ['era_open', 'era_complete', 'milestone', 'discovery', 'index_milestone', 'frontier_first', 'ai_item', 'world'];
 const CLASSES = ['real_world', 'future', 'speculative', 'non_civilization'];
 
 export interface NewsFeed { events: NewsEvent[]; nextSeq: number; worldCount: number }
@@ -29,6 +29,7 @@ function parseEvent(raw: unknown): NewsEvent | null {
   if (!KINDS.includes(o.kind as NewsKind) || !Number.isInteger(o.seq) || (o.seq as number) < 0) return null;
   if (o.source !== 'template' && o.source !== 'ai') return null;
   const e: NewsEvent = { id: o.id, kind: o.kind as NewsKind, seq: o.seq as number, headline: o.headline, source: o.source };
+  if (typeof o.detail === 'string' && o.detail.length <= 400) e.detail = o.detail;
   if (typeof o.itemId === 'string') e.itemId = o.itemId;
   if (typeof o.eraId === 'string') e.eraId = o.eraId;
   if (typeof o.itemClass === 'string' && CLASSES.includes(o.itemClass)) e.itemClass = o.itemClass as NewsEvent['itemClass'];
