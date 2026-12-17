@@ -139,8 +139,8 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
 
   /** Ask the engine. `viaSlots` is the classic path (slots clear after a beat);
    *  the workbench passes false and handles its own bodies. Returns the answer. */
-  const fireMany = useCallback((ids: string[], viaSlots = true): CombineResult => {
-    const res = engine.combineMany(ids);
+  const fireMany = useCallback((ids: string[], viaSlots = true, opts?: { player?: boolean }): CombineResult => {
+    const res = engine.combineMany(ids, opts);
     if (res.status === 'error') { if (viaSlots) clearSlots(); return res; }
     setResult({ ...res, key: ++seq.current });
     setHintError(null);
@@ -204,7 +204,7 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
   }, [engine, announce, pushToast]);
 
   /** The workbench's way in: same engine, same toasts, no slots. */
-  const combineOnBench = useCallback((ids: string[]) => fireMany(ids, false), [fireMany]);
+  const combineOnBench = useCallback((ids: string[], opts?: { player?: boolean }) => fireMany(ids, false, opts), [fireMany]);
 
   /** Tap-to-combine: first tap fills A, second fills B and combines at once. */
   const place = useCallback((id: string) => {

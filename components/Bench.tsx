@@ -147,19 +147,10 @@ function OutcomeCard({
 }
 
 function HintButton({ hint, onRequest }: { hint: HintView; onRequest: () => void }) {
-  if (hint.targetId && hint.level >= 5) {
-    return <button className="chip" disabled>No more hints</button>;
-  }
-  if (hint.targetId && !hint.canEscalate) {
-    return (
-      <button className="chip" disabled title="Hints get stronger only while you are still stuck">
-        Try {hint.triesNeeded} more
-      </button>
-    );
-  }
-  const label = hint.targetId ? 'Another hint' : hint.stuck ? 'Stuck? Get a nudge' : 'Hint';
+  if (hint.targetId) return <button className="chip" disabled title="Your hint is on the line to the left">Hint shown</button>;
+  const label = hint.stuck ? 'Stuck? Get a nudge' : 'Hint';
   return (
-    <button className={cn('chip hint-btn', hint.stuck && !hint.targetId && 'warm')} onClick={onRequest}>
+    <button className={cn('chip hint-btn', hint.stuck && 'warm')} onClick={onRequest}>
       {label}
     </button>
   );
@@ -174,7 +165,7 @@ export function Bench({
   result: Outcome;
   hint: HintView;
   hintError: string | null;
-  onCombine: (ids: string[]) => CombineResult;
+  onCombine: (ids: string[], opts?: { player?: boolean }) => CombineResult;
   onProcess: (id: string, action: ActionId) => ProcessResult;
   onBegin: () => void;
   onOpen: (id: string) => void;
@@ -211,7 +202,7 @@ export function Bench({
     <div id="bench">
       <div id="bench-stage">
         <SceneFx ref={sceneFx} active={active} />
-        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={hint.action} hintGhost={hint.ghost}
+        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={hint.action}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />
 
@@ -225,7 +216,7 @@ export function Bench({
       <div id="bench-foot" data-wb-avoid>
       {stuckHint !== undefined && <StuckHint engine={engine} active={active && stuckHint} />}
       <div id="bench-bar">
-        <p className={cn('guide', hint.targetId && engine.coached === 2 && 'is-hint', `lvl-${hint.level}`)} aria-live="polite">
+        <p className={cn('guide', hint.targetId && engine.coached === 2 && 'is-hint')} aria-live="polite">
           <span className="guide-t">{hintError ?? line}</span>
           {hint.targetId && engine.coached === 2 && !hintError && (
             <button className="guide-x" onClick={onDropHint} aria-label="Dismiss hint">

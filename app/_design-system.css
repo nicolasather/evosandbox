@@ -379,7 +379,6 @@ input{font:inherit;color:inherit}
 .guide{margin:0;color:var(--bone-3);font-size:13px;line-height:1.45;display:flex;gap:8px;align-items:flex-start;min-width:0}
 .guide b{color:var(--bone);font-weight:500}
 .guide.is-hint{color:var(--bone);border-left:2px solid var(--ochre);padding-left:10px}
-.guide.lvl-3{font-weight:500}
 .guide-x{flex:none;width:20px;height:20px;display:grid;place-items:center;color:var(--bone-4);margin-top:-1px}
 .guide-x:hover{color:var(--ochre)}
 .bar-right{display:flex;align-items:center;gap:12px;flex:none}

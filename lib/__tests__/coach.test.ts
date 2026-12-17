@@ -3,75 +3,60 @@ import processingJson from '@/data/processing.json';
 import { Engine, STUCK_AFTER } from '@/lib/engine';
 import { applyProcessing } from '@/lib/processing/overlay';
 import { INSIGHTS, insightFor } from '@/lib/processing/insights';
-import { level2Form } from '@/lib/processing/coach';
 import type { ProcessingData } from '@/lib/processing/types';
-import type { Db, HintView } from '@/lib/types';
+import type { Db } from '@/lib/types';
 
 const db = applyProcessing(rawDb as unknown as Db, processingJson as unknown as ProcessingData);
 const fresh = () => new Engine(db);
-type Priv = { hint: { tries: number; level: number; target: string | null } };
-
-/** Climb the ladder on purpose: each rung opens once the player has kept trying. */
-function ladder(e: Engine, target?: string): HintView[] {
-  const views: HintView[] = [];
-  const first = e.requestHint(target);
-  if ('error' in first) throw new Error(first.error);
-  views.push(first);
-  for (let i = 0; i < 4; i++) {
-    (e as unknown as Priv).hint.tries = 99;
-    const v = e.requestHint();
+describe('the one hint', () => {
+  it('points the way for a piece of work: kind of find, kind of work, no piece, no recipe', () => {
+    const e = fresh();
+    const v = e.requestHint('sharp_stone');
     if ('error' in v) throw new Error(v.error);
-    views.push(v);
-  }
-  return views;
-}
-
-describe('the five-rung hint ladder', () => {
-  it('goes vague → material → action → ghost → direct, for a piece of work', () => {
-    const e = fresh();
-    const v = ladder(e, 'sharp_stone');
-    expect(v.map(x => x.level)).toEqual([1, 2, 3, 4, 5]);
-    expect(v[0].text).toMatch(/hiding among your/i);
-    expect(v[1].text.length).toBeGreaterThan(10);
-    expect(v[2].text).toMatch(/Smash/);
-    expect(v[2].ghost).toBeNull();
-    expect(v[3].ghost).toEqual({ action: 'smash', from: 'stone' });
-    expect(v[4].text).toBe('Try Smash on Stone.');
-    expect(v[4].highlightId).toBe('stone');
+    expect(v.text).toMatch(/hiding among your/i);
+    expect(v.text).toMatch(/Smash/);
+    expect(v.action).toBe('smash');
+    expect(v.text).not.toMatch(/Try Smash on|Stone\./);
+    expect(v).not.toHaveProperty('level');
+    expect(v).not.toHaveProperty('ghost');
+    expect(v).not.toHaveProperty('highlightId');
   });
 
-  it('never names the target, on any rung', () => {
+  it('never names the target', () => {
     const e = fresh();
-    const v = ladder(e, 'sharp_stone');
-    for (const x of v) expect(x.text).not.toMatch(/sharp stone/i);
+    const v = e.requestHint('sharp_stone');
+    if ('error' in v) throw new Error(v.error);
+    expect(v.text).not.toMatch(/sharp stone/i);
   });
 
-  it('names one piece and describes the others by role when the answer is an assembly', () => {
+  it('says an assembly is put together, and never names an ingredient', () => {
     const e = fresh();
     e.process('stone', 'smash');
     e.process('wood', 'smash');
-    const v = ladder(e, 'hafted_tool');
-    const last = v[4];
-    expect(last.level).toBe(5);
-    if (last.text.startsWith('Start with')) {
-      // exactly one of the ingredients is named
-      const names = ['Stone', 'Stick', 'Fibre Strands'].filter(n => last.text.includes(n));
-      expect(names.length).toBeLessThanOrEqual(1);
-    }
+    const v = e.requestHint('hafted_tool');
+    if ('error' in v) throw new Error(v.error);
+    expect(v.text).toMatch(/put together/i);
+    for (const n of ['Stone', 'Stick', 'Fibre Strands']) expect(v.text).not.toContain(n);
   });
 
-  it('gives the second rung a different shape for different targets, stably', () => {
-    const forms = new Set(['sharp_stone', 'fire', 'cordage', 'needle', 'pottery', 'spear', 'lumber', 'bow', 'net', 'thatch'].map(level2Form));
-    expect(forms.size).toBeGreaterThan(1);
-    expect(level2Form('fire')).toBe(level2Form('fire'));
-  });
-
-  it('leans on what has been tried: right piece, wrong hand', () => {
+  it('does not change when asked again or after more misses', () => {
     const e = fresh();
-    e.process('stone', 'brush');       // tried Brush on stone
-    const v = ladder(e, 'sharp_stone');
-    expect(v[2].text).toMatch(/tried Brush/i);
-    expect(v[2].text).toMatch(/Smash/);
+    const first = e.requestHint();
+    if ('error' in first) throw new Error(first.error);
+    for (let i = 0; i < 6; i++) e.combineMany(['bone', 'bone']);
+    const again = e.requestHint();
+    if ('error' in again) throw new Error(again.error);
+    expect(again.text).toBe(first.text);
+    expect(again.targetId).toBe(first.targetId);
+  });
+
+  it('peekHint reads only: it opens nothing and changes no state', () => {
+    const e = fresh();
+    const v0 = e.getVersion();
+    const peek = e.peekHint();
+    expect(peek?.text).toMatch(/hiding among your/i);
+    expect(e.hintView().targetId).toBeNull();
+    expect(e.getVersion()).toBe(v0);
   });
 });
 

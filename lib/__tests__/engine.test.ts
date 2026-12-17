@@ -1,5 +1,5 @@
 import rawDb from '@/data/db.json';
-import { Engine, HINT_TRIES } from '@/lib/engine';
+import { Engine } from '@/lib/engine';
 import { multiKey } from '@/lib/processing/overlay';
 import type { Db } from '@/lib/types';
 
@@ -86,31 +86,18 @@ describe('combining', () => {
 });
 
 describe('hints', () => {
-  it('escalate only after more tries, and never name both ingredients', () => {
+  it('are one direction-only hint that never escalates and never names an ingredient', () => {
     const e = fresh();
     e.combine('stone', 'stone');
     const h1 = e.requestHint();
     expect('error' in h1).toBe(false);
     if ('error' in h1) return;
-    expect(h1.level).toBe(1);
-    // asking again at once does not escalate
-    const again = e.requestHint();
-    expect('error' in again ? 0 : again.level).toBe(1);
-    // try a few pairs that do not solve it
-    let tries = 0;
-    for (const [a, b] of [['bone', 'bone'], ['wood', 'fiber'], ['fiber', 'fiber'], ['wood', 'wood']] as const) {
-      if (tries >= HINT_TRIES) break;
-      const r = e.combine(a, b);
-      if (!(r.status === 'new' && r.node.id === h1.targetId)) tries++;
-      if (!e.hintView().targetId) break;
-    }
-    const view = e.hintView();
-    if (!view.targetId) return; // solved along the way
+    for (const [a, b] of [['bone', 'bone'], ['wood', 'fiber'], ['fiber', 'fiber'], ['wood', 'wood']] as const) e.combine(a, b);
     const h2 = e.requestHint();
     if ('error' in h2) throw new Error(h2.error);
-    expect(h2.level).toBe(2);
-    const target = e.get(h2.targetId!)!;
-    expect(h2.text).not.toContain(target.n);
+    if (!e.hintView().targetId) return; // solved along the way
+    expect(h2.text).toBe(h1.text);
+    expect(h2.text).not.toContain(e.get(h2.targetId!)!.n);
   });
 
   it('refuses to aim at something out of reach', () => {
