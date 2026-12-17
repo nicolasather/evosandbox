@@ -1,9 +1,9 @@
 {
- "batch": 24,
- "next_index": 1200,
+ "batch": 25,
+ "next_index": 1250,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
  "note": "Batches 1-16 (items 0-799) drawn by hand to the layered standard. Not yet verified in game. Era/category from procedural mapping is wrong for many items; fix before merge. Batches 12-16 include Hypothetical or speculative items; flag them in data before merge.",
- "drawn_total": 1200
+ "drawn_total": 1250
 }
