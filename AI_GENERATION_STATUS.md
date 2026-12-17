@@ -3,6 +3,11 @@
 Cập nhật: 17/12/2026 (sprint chuẩn bị Gemini, nhánh `claude/project-thread-4fdp5d`; xem mục "Sprint" bên dưới). Trước đó: sau M4–M5 (thread "M4-M5: 2.5D Rendering & Runtime AI Integration"). Nền: `d8b4e2b` (M3, nhánh `claude/project-thread-e4l5dt`). Nhánh làm việc M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main. M6, M7 chưa làm.
 Điểm vào cho chat mới: `CLAUDE.md`.
 
+## Hiệu chỉnh 17/12/2026: hình học dạng đường (nhánh `claude/project-thread-ipr700`, chỉ tài liệu) [Sự thật]
+- Anh Tuấn yêu cầu: Gemini sinh hình học dạng đường không màu, không ảnh raster; renderer hiện có dựng hình và 2.5D. Chi tiết: ARCHITECTURE mục 8, quyết định D18–D21 (D19–D21 là ĐỀ XUẤT, chờ duyệt).
+- M3/M4 trên main (4144746) lệch yêu cầu mới: M3 vẽ SVG có màu (fill hex, viền #271F2C), M4 dùng mesh archetype + tint. Hai phần này cần làm lại (M3′, M4′) SAU khi anh duyệt schema. Chưa viết mã nào cho hiệu chỉnh này.
+- Đã kiểm tra: ví dụ `evo.linegeom/1` biên dịch ra markup qua `validateArtMarkup` và ngữ pháp `art.test.ts` (1 test tạm, không commit). [Chưa kiểm tra] Plate3D trong trình duyệt với markup đó; Gemini vẽ theo schema.
+- Chưa chạy lại bộ test đầy đủ trong thread này (chỉ sửa tài liệu).
 ## Sprint chuẩn bị Gemini (17/12/2026) [Sự thật, đã chạy lệnh]
 Nhánh `claude/project-thread-4fdp5d`, từ main 4144746. Chưa merge. Chi tiết: docs/CIVILIZATION_PROGRESSION.md, docs/EARTH_FRAMEWORK.md, docs/GEMINI_ACTIVATION.md; quyết định D12–D17.
 - Xong: phân loại item 4 lớp (cột `item_class`), tiến trình Model C (anh Tuấn đã xác nhận, viết lại vòng 2: hợp lệ theo chuỗi, era tuần tự, trọng số công nghệ then chốt) + Civilization Index, một News/Event engine + ticker trong game (màn Merging), khung chuyển động Earth, khung Earth + trang `/earth`, Gemini provider TẮT + factory + giới hạn tần suất, test HTTP cho 2 route, vá SVG validator.
@@ -19,10 +24,10 @@ Nhánh `claude/project-thread-4fdp5d`, từ main 4144746. Chưa merge. Chi tiế
 | M0 Audit + tài liệu | Xong | 38c5ac9 | Tài liệu |
 | M1 Schema `ai_gen` | Xong, test PGlite | 2cc03a7 | Chưa chạy trên Postgres server hay Supabase thật |
 | M2 Resolver + Mock provider | Xong, test PGlite | a86ad27 | Route HTTP chưa có test. Chưa chạy trên Postgres server |
-| M3 SVG procedural 40 họ | Xong, test đạt | d8b4e2b | 40 kernel vẽ, server vẽ, provider chỉ trả metadata |
-| M4 2.5D | Xong, test đạt | (xem commit M4–M5) | 40 họ → 16 archetype của `lib/visual3d`, `parseSpec`+`buildMesh`, tint màu thực tế |
+| M3 SVG procedural 40 họ | Xong theo bản cũ; **cần làm lại (M3′) theo D18, chờ duyệt** | d8b4e2b | 40 kernel vẽ SVG có màu, server vẽ, provider chỉ trả metadata |
+| M4 2.5D | Xong theo bản cũ; **cần làm lại (M4′) theo D18/D20, chờ duyệt** | 4144746 | 40 họ → 16 archetype của `lib/visual3d`, `parseSpec`+`buildMesh`, tint màu thực tế |
 | M5 Runtime | Xong, test đạt | (xem commit M4–M5) | `Engine.addRuntimeItem`, catalog API, mirror localStorage, chưa có UI riêng ngoài bench |
-| M6 Gemini | Chưa bắt đầu | | Chờ billing |
+| M6 Gemini | Chưa bắt đầu | | Chờ billing. Gemini trả JSON hình học (D19, chờ duyệt), không trả ảnh/SVG |
 | M7 Deploy | Chưa bắt đầu | | |
 
 ## M4–M5 (17/12/2026) [Sự thật]
@@ -66,5 +71,6 @@ Nhánh `claude/project-thread-4fdp5d`, từ main 4144746. Chưa merge. Chi tiế
 Xem `CLAUDE.md`, mục "Lệnh kiểm tra".
 
 ## Bước tiếp theo
+0. Anh duyệt (hoặc sửa) schema `evo.linegeom/1`, D19–D21. Sau đó mới làm M3′/M4′.
 1. M6 (Gemini) và M7 (triển khai): chờ anh xác nhận billing. Không làm trước.
 2. Anh xem bản M4–M5 và quyết định merge (không tự merge).
