@@ -15,6 +15,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Nhánh nền: `claude/project-thread-e4l5dt` (M3 tại d8b4e2b). Nhánh M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main.
 - M0 tài liệu: xong. M1 schema `ai_gen` (commit 2cc03a7): xong, test trên PGlite. M2 resolver + Mock provider (commit a86ad27): xong, test trên PGlite.
 - Xong: M3 (SVG procedural), M4 (2.5D), M5 (runtime). Chưa làm: M6 (Gemini), M7 (deploy). Chưa có Supabase project thật. Chưa có khóa Gemini.
+- Hiệu chỉnh 17/12/2026: hình AI = hình học dạng đường không màu (D18), Gemini trả JSON `evo.linegeom/1` (D19 đề xuất, chờ duyệt). M3/M4 hiện tại sẽ phải làm lại. Xem ARCHITECTURE mục 8. Nhánh: `claude/project-thread-ipr700`.
 - D11 đã chốt (17/12/2026): kiểm trùng theo `playDb`, không chỉ `data/db.json`.
 
 ## Lệnh kiểm tra
