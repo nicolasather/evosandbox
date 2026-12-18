@@ -1,9 +1,9 @@
 {
- "batch": 11,
- "next_index": 550,
+ "batch": 12,
+ "next_index": 600,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-10 (0-549) at approved standard, each item measured (>=10 straight segments, >=6 opacities, >=6 layers). Lot 9 (450-499) was re-drawn after a re-measure showed 45/50 items below the standard (v19). Lots 11-41 (550-2099) still at old standard. Items 2100-3254 not yet drawn.",
- "drawn_total": 550
+ "note": "Lots 0-11 (0-599) at approved standard, each item measured (>=10 straight segments, >=6 opacities, >=6 layers). Lots 12-41 (600-2099) still at old standard. Items 2100-3254 not yet drawn.",
+ "drawn_total": 600
 }
