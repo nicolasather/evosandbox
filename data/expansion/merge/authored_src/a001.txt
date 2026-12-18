@@ -1,0 +1,35 @@
+0|Wooden Dowel+Cutting|Split Timber+Scraping
+1|Balance Wheel Watch+Belt Mounted Pouch|Spring Driven Watch+Drawstring Pouch
+2|Armillary Ring Sphere+Euclidean Compass And Straightedge|Celestial Horizon Sight+Greek Celestial Sphere
+3|Number System+Wooden Dowel|Wooden Dowel+Pebble Piece
+4|Roman Screw Press+Printing|Bi Sheng's Clay Movable Type+Roman Screw Press
+5|Draisine (Dandy Horse)+Wooden Gear Pair|Draisine (Dandy Horse)+Rope
+6|Sholes and Glidden Typewriter+Paper|Lockstitch Sewing Machine+Inked Reed Pen
+7|Lens+Brace and Bit|Magnification+Lens
+8|Electric Motor+Wooden Lute Body|Electricity+Plucked Kithara Instrument
+9|Camera Obscura+Transparent Nitrate Roll Film|Daguerreotype Plate+Lens
+10|Electricity+Insulated Copper Winding|Electric Motor+Copper Wire Coil
+11|Steam+Haber–Bosch Ammonia Reactor|Electricity+Steam Turbine
+12|Satellite+Radar|Satellite+Semiconductor
+13|Silicon+Crosscut Saw|Semiconductor+Glass
+14|Wind Power+Parsons Steam Turbine|Wind Power+Electric Motor
+15|Electric Motor+Hydraulic Steering Gear|Electronics+Power Loom
+16|Linear accelerator+Vacuum Tube|Electric Motor+Vacuum Tube
+17|Cloth+Thatch|Linen+Flax Fibre
+18|Pillow+Rope|Pillow+Cloth
+19|Paper+Pulp|Paper+Cloth
+20|Drainage Ditch+Wooden Bowl|Stone Bowl+Drainage Ditch
+21|Bone Point+Fiber Carry Loop|Comb+Wood
+22|Salt+Chalk Compound|Chalk Preparation+Salt
+23|Harington's Water Closet+Water Power|Household Flush Drain+Leather Water Bucket
+24|Wooden Dowel+Leather Pouch|Wooden Dowel+Vulcanised Rubber
+25|Lime+Salt|Ash+Lime
+26|Sewing Needle+Hunt's Safety Pin|Steel+Wooden Dowel
+27|Sundback Zipper+Cloth|Steel+Cloth
+28|Nylon 66+Plastic|Plastic+Cloth
+29|Vulcanised Rubber+Cutting|Vulcanised Rubber+Cordage
+30|Steel+Hammering|Steel+Wooden Dowel
+31|Steel+Spring Driven Watch|Steel+Paper
+32|Rawhide Shield Cover+Wooden Dowel|Cloth+Wooden Dowel
+33|Glass+Plastic|Lens+Plastic
+34|Glass+Vacuum Insulated Glass Vessel|Steel+Vacuum Insulated Glass Vessel

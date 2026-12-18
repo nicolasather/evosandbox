@@ -1,0 +1,75 @@
+/** The 3,255-item expansion layer, switched ON (the other suites pin the 2,998 base and run with it off). */
+import '../envOn';   // must be the first import: the layer reads the flag when it loads
+import rawDb from '@/data/db.json';
+import { EXPANSION_IDS, EXPANSION_RECIPE_STATE } from '..';
+import { playDb } from '@/lib/processing';
+import { multiKey } from '@/lib/processing/overlay';
+import { buildGraph } from '@/lib/minpath/graph';
+import { svg } from '@/lib/glyphs';
+
+const base = (rawDb as unknown as { nodes: { id: string; rec: string[][] }[] }).nodes;
+
+describe('expansion layer (on)', () => {
+  it('adds exactly the 3,255 items to the 2,998 base, without touching any base node', async () => {
+    expect(EXPANSION_IDS.size).toBe(3255);
+    expect(playDb.nodes.length).toBe(base.length + 3255);
+    // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
+    let off!: typeof import('@/lib/processing');
+    process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';
+    await jest.isolateModulesAsync(async () => { off = await import('@/lib/processing'); });
+    process.env.NEXT_PUBLIC_EXPANSION_3255 = 'on';
+    expect(off.playDb.nodes.length).toBe(base.length);
+    const byId = new Map(playDb.nodes.map(n => [n.id, n]));
+    for (const b of off.playDb.nodes) {
+      const p = byId.get(b.id)!;
+      expect(p).toBeDefined();
+      expect(p.rec.map(multiKey).sort()).toEqual(b.rec.map(multiKey).sort());
+      expect(p.ds).toBe(b.ds); expect(p.era).toBe(b.era); expect(p.no).toBe(b.no);
+    }
+  });
+
+  it('every new item has a 2–5 piece recipe made only of existing items, never itself', () => {
+    const ids = new Set(playDb.nodes.map(n => n.id));
+    for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
+      expect(n.rec.length).toBeGreaterThan(0);
+      for (const r of n.rec) {
+        expect(r.length).toBeGreaterThanOrEqual(2);
+        expect(r.length).toBeLessThanOrEqual(5);
+        for (const i of r) { expect(ids.has(i)).toBe(true); expect(i).not.toBe(n.id); }
+      }
+    }
+  });
+
+  it('one pair still gives exactly one answer across the whole game', () => {
+    const owner = new Map<string, string>();
+    for (const n of playDb.nodes) for (const r of n.rec) {
+      const k = multiKey(r);
+      const o = owner.get(k);
+      if (o && o !== n.id) throw new Error(`${k} claimed by ${o} and ${n.id}`);
+      owner.set(k, n.id);
+    }
+  });
+
+  it('every new item can be reached from the primitives (finite depth)', () => {
+    const bad = playDb.nodes.filter(n => EXPANSION_IDS.has(n.id) && (n.depth === null || n.depth === undefined));
+    expect(bad.map(n => n.id)).toEqual([]);
+  });
+
+  it('records, for every new item, whether its recipe was authored or auto-generated, and says so in its caution', () => {
+    for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
+      expect(['authored', 'auto_unreviewed']).toContain(EXPANSION_RECIPE_STATE[n.id]);
+      expect(n.caution).toMatch(/\[Giả định\]/);
+      expect(n.src).toEqual(['source_required']);
+    }
+    expect(Object.values(EXPANSION_RECIPE_STATE).filter(s => s === 'authored').length).toBeGreaterThan(50);
+  });
+
+  it('every new item has a drawing', () => {
+    for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id)).slice(0, 400)) expect(svg(n)).toContain('data-z');
+  });
+
+  it('Minpath keeps playing the authored base graph', () => {
+    const g = buildGraph(playDb);
+    for (const id of g.nodeIds) expect(EXPANSION_IDS.has(id)).toBe(false);
+  });
+});

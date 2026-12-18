@@ -1,0 +1,1613 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 7,
+ "range": "items[1900..2299]",
+ "items": {
+  "venus_de_milo": {
+   "y": -150,
+   "b": "h"
+  },
+  "terracotta_army": {
+   "y": -210,
+   "b": "h"
+  },
+  "david_by_michelangelo": {
+   "y": 1504,
+   "b": "h"
+  },
+  "the_kiss_by_klimt": {
+   "y": 1908,
+   "b": "h"
+  },
+  "the_scream": {
+   "y": 1893,
+   "b": "h"
+  },
+  "campbell_s_soup_cans": {
+   "y": 1962,
+   "b": "h"
+  },
+  "fountain_by_duchamp": {
+   "y": 1917,
+   "b": "h"
+  },
+  "bauhaus": {
+   "y": 1919,
+   "b": "h"
+  },
+  "art_nouveau": {
+   "y": 1890,
+   "b": "h"
+  },
+  "impressionism": {
+   "y": 1872,
+   "b": "h"
+  },
+  "cubism": {
+   "y": 1907,
+   "b": "h"
+  },
+  "surrealism": {
+   "y": 1924,
+   "b": "h"
+  },
+  "abstract_expressionism": {
+   "y": 1943,
+   "b": "h"
+  },
+  "pop_art": {
+   "y": 1956,
+   "b": "h"
+  },
+  "minimalism": {
+   "y": 1960,
+   "b": "h"
+  },
+  "dadaism": {
+   "y": 1916,
+   "b": "h"
+  },
+  "renaissance_perspective": {
+   "y": 1415,
+   "b": "h"
+  },
+  "fugue": {
+   "y": 1400,
+   "b": "h"
+  },
+  "sonata_form": {
+   "y": 1750,
+   "b": "h"
+  },
+  "symphony": {
+   "y": 1740,
+   "b": "h"
+  },
+  "concerto": {
+   "y": 1600,
+   "b": "h"
+  },
+  "opera": {
+   "y": 1597,
+   "b": "h"
+  },
+  "ballet": {
+   "y": 1581,
+   "b": "h"
+  },
+  "jazz": {
+   "y": 1900,
+   "b": "h"
+  },
+  "blues": {
+   "y": 1900,
+   "b": "h"
+  },
+  "ragtime": {
+   "y": 1895,
+   "b": "h"
+  },
+  "rock_and_roll": {
+   "y": 1951,
+   "b": "h"
+  },
+  "hip_hop": {
+   "y": 1973,
+   "b": "h"
+  },
+  "electronic_dance_music": {
+   "y": 1977,
+   "b": "h"
+  },
+  "gamelan": {
+   "y": 800,
+   "b": "h"
+  },
+  "qawwali": {
+   "y": 1300,
+   "b": "h"
+  },
+  "flamenco": {
+   "y": 1774,
+   "b": "h"
+  },
+  "fado": {
+   "y": 1820,
+   "b": "h"
+  },
+  "reggae": {
+   "y": 1968,
+   "b": "h"
+  },
+  "samba": {
+   "y": 1917,
+   "b": "h"
+  },
+  "tango": {
+   "y": 1880,
+   "b": "h"
+  },
+  "k_pop": {
+   "y": 1992,
+   "b": "h"
+  },
+  "afrobeats": {
+   "y": 2009,
+   "b": "h"
+  },
+  "film_score": {
+   "y": 1908,
+   "b": "h"
+  },
+  "synthesizer": {
+   "y": 1964,
+   "b": "h"
+  },
+  "theremin": {
+   "y": 1920,
+   "b": "h"
+  },
+  "piano": {
+   "y": 1700,
+   "b": "h"
+  },
+  "harpsichord": {
+   "y": 1397,
+   "b": "h"
+  },
+  "pipe_organ": {
+   "y": -250,
+   "b": "h"
+  },
+  "violin": {
+   "y": 1550,
+   "b": "h"
+  },
+  "cello": {
+   "y": 1538,
+   "b": "h"
+  },
+  "saxophone": {
+   "y": 1846,
+   "b": "h"
+  },
+  "drum_kit": {
+   "y": 1900,
+   "b": "h"
+  },
+  "gramophone_record": {
+   "y": 1887,
+   "b": "h"
+  },
+  "cassette_tape": {
+   "y": 1963,
+   "b": "h"
+  },
+  "digital_audio_workstation": {
+   "y": 1989,
+   "b": "h"
+  },
+  "midi": {
+   "y": 1983,
+   "b": "h"
+  },
+  "sampling": {
+   "y": 1979,
+   "b": "h"
+  },
+  "auto_tune": {
+   "y": 1997,
+   "b": "h"
+  },
+  "stop_motion_animation": {
+   "y": 1898,
+   "b": "h"
+  },
+  "puppetry": {
+   "y": -2000,
+   "b": "h"
+  },
+  "shadow_theatre": {
+   "y": -200,
+   "b": "h"
+  },
+  "kabuki": {
+   "y": 1603,
+   "b": "h"
+  },
+  "noh_theatre": {
+   "y": 1350,
+   "b": "h"
+  },
+  "wayang_kulit": {
+   "y": 900,
+   "b": "h"
+  },
+  "peking_opera": {
+   "y": 1790,
+   "b": "h"
+  },
+  "broadway_musical": {
+   "y": 1866,
+   "b": "h"
+  },
+  "stand_up_comedy": {
+   "y": 1900,
+   "b": "h"
+  },
+  "circus_arts": {
+   "y": 1768,
+   "b": "h"
+  },
+  "street_art": {
+   "y": 1960,
+   "b": "h"
+  },
+  "graffiti": {
+   "y": 1967,
+   "b": "h"
+  },
+  "the_cabinet_of_dr_caligari": {
+   "y": 1920,
+   "b": "h"
+  },
+  "metropolis_film": {
+   "y": 1927,
+   "b": "h"
+  },
+  "modern_times_film": {
+   "y": 1936,
+   "b": "h"
+  },
+  "citizen_kane": {
+   "y": 1941,
+   "b": "h"
+  },
+  "casablanca": {
+   "y": 1942,
+   "b": "h"
+  },
+  "seven_samurai": {
+   "y": 1954,
+   "b": "h"
+  },
+  "psycho": {
+   "y": 1960,
+   "b": "h"
+  },
+  "2001_a_space_odyssey": {
+   "y": 1968,
+   "b": "h"
+  },
+  "the_godfather": {
+   "y": 1972,
+   "b": "h"
+  },
+  "star_wars": {
+   "y": 1977,
+   "b": "h"
+  },
+  "alien_film": {
+   "y": 1979,
+   "b": "h"
+  },
+  "blade_runner": {
+   "y": 1982,
+   "b": "h"
+  },
+  "e_t_the_extra_terrestrial": {
+   "y": 1982,
+   "b": "h"
+  },
+  "jurassic_park": {
+   "y": 1993,
+   "b": "h"
+  },
+  "toy_story": {
+   "y": 1995,
+   "b": "h"
+  },
+  "the_matrix": {
+   "y": 1999,
+   "b": "h"
+  },
+  "spirited_away": {
+   "y": 2001,
+   "b": "h"
+  },
+  "the_lord_of_the_rings_film_trilogy": {
+   "y": 2001,
+   "b": "h"
+  },
+  "avatar_film": {
+   "y": 2009,
+   "b": "h"
+  },
+  "inception": {
+   "y": 2010,
+   "b": "h"
+  },
+  "interstellar": {
+   "y": 2014,
+   "b": "h"
+  },
+  "parasite_film": {
+   "y": 2019,
+   "b": "h"
+  },
+  "everything_everywhere_all_at_once": {
+   "y": 2022,
+   "b": "h"
+  },
+  "oppenheimer_film": {
+   "y": 2023,
+   "b": "h"
+  },
+  "barbie_film": {
+   "y": 2023,
+   "b": "h"
+  },
+  "the_wizard_of_oz": {
+   "y": 1939,
+   "b": "h"
+  },
+  "snow_white_and_the_seven_dwarfs": {
+   "y": 1937,
+   "b": "h"
+  },
+  "fantasia": {
+   "y": 1940,
+   "b": "h"
+  },
+  "akira_anime_film": {
+   "y": 1988,
+   "b": "h"
+  },
+  "ghost_in_the_shell": {
+   "y": 1995,
+   "b": "h"
+  },
+  "neon_genesis_evangelion": {
+   "y": 1995,
+   "b": "h"
+  },
+  "spongebob_squarepants": {
+   "y": 1999,
+   "b": "h"
+  },
+  "the_simpsons": {
+   "y": 1989,
+   "b": "h"
+  },
+  "doctor_who": {
+   "y": 1963,
+   "b": "h"
+  },
+  "star_trek": {
+   "y": 1966,
+   "b": "h"
+  },
+  "the_twilight_zone": {
+   "y": 1959,
+   "b": "h"
+  },
+  "sesame_street": {
+   "y": 1969,
+   "b": "h"
+  },
+  "planet_earth_documentary": {
+   "y": 2006,
+   "b": "h"
+  },
+  "blue_planet_documentary": {
+   "y": 2001,
+   "b": "h"
+  },
+  "the_beatles_on_television": {
+   "y": 1964,
+   "b": "h"
+  },
+  "mtv": {
+   "y": 1981,
+   "b": "h"
+  },
+  "music_video": {
+   "y": 1975,
+   "b": "h"
+  },
+  "sitcom": {
+   "y": 1947,
+   "b": "h"
+  },
+  "soap_opera": {
+   "y": 1930,
+   "b": "h"
+  },
+  "reality_television": {
+   "y": 1973,
+   "b": "h"
+  },
+  "news_broadcast": {
+   "y": 1928,
+   "b": "h"
+  },
+  "teletext": {
+   "y": 1974,
+   "b": "h"
+  },
+  "streaming_service": {
+   "y": 2007,
+   "b": "h"
+  },
+  "video_on_demand": {
+   "y": 1994,
+   "b": "h"
+  },
+  "podcast": {
+   "y": 2004,
+   "b": "h"
+  },
+  "web_series": {
+   "y": 2006,
+   "b": "h"
+  },
+  "youtube_culture": {
+   "y": 2005,
+   "b": "h"
+  },
+  "livestream": {
+   "y": 2007,
+   "b": "h"
+  },
+  "internet_meme": {
+   "y": 1996,
+   "b": "h"
+  },
+  "viral_challenge": {
+   "y": 2014,
+   "b": "h"
+  },
+  "fan_fiction": {
+   "y": 1967,
+   "b": "h"
+  },
+  "cosplay": {
+   "y": 1939,
+   "b": "h"
+  },
+  "motion_picture_camera": {
+   "y": 1891,
+   "b": "h"
+  },
+  "kinetoscope": {
+   "y": 1891,
+   "b": "h"
+  },
+  "projector": {
+   "y": 1895,
+   "b": "h"
+  },
+  "technicolor": {
+   "y": 1916,
+   "b": "h"
+  },
+  "cinemascope": {
+   "y": 1953,
+   "b": "h"
+  },
+  "imax": {
+   "y": 1970,
+   "b": "h"
+  },
+  "digital_cinema": {
+   "y": 1999,
+   "b": "h"
+  },
+  "computer_generated_imagery": {
+   "y": 1973,
+   "b": "h"
+  },
+  "ray_tracing": {
+   "y": 1979,
+   "b": "h"
+  },
+  "virtual_production": {
+   "y": 2019,
+   "b": "h"
+  },
+  "green_screen": {
+   "y": 1940,
+   "b": "h"
+  },
+  "rototoscoping": {
+   "y": 1915,
+   "b": "h"
+  },
+  "cel_animation": {
+   "y": 1915,
+   "b": "h"
+  },
+  "anime_production": {
+   "y": 1917,
+   "b": "h"
+  },
+  "motion_graphics": {
+   "y": 1960,
+   "b": "h"
+  },
+  "visual_effects_compositing": {
+   "y": 1903,
+   "b": "h"
+  },
+  "volumetric_capture": {
+   "y": 2010,
+   "b": "h"
+  },
+  "led_volume_stage": {
+   "y": 2018,
+   "b": "h"
+  },
+  "3d_animation_pipeline": {
+   "y": 1995,
+   "b": "h"
+  },
+  "film_editing": {
+   "y": 1903,
+   "b": "h"
+  },
+  "nonlinear_editing_system": {
+   "y": 1989,
+   "b": "h"
+  },
+  "television_remote_control": {
+   "y": 1950,
+   "b": "h"
+  },
+  "cathode_ray_television": {
+   "y": 1934,
+   "b": "h"
+  },
+  "lcd_television": {
+   "y": 1988,
+   "b": "h"
+  },
+  "oled_display": {
+   "y": 1987,
+   "b": "h"
+  },
+  "e_ink_reader": {
+   "y": 1997,
+   "b": "h"
+  },
+  "smartphone_camera": {
+   "y": 2000,
+   "b": "h"
+  },
+  "instant_camera": {
+   "y": 1948,
+   "b": "h"
+  },
+  "polaroid_photography": {
+   "y": 1948,
+   "b": "h"
+  },
+  "35mm_film_photography": {
+   "y": 1892,
+   "b": "h"
+  },
+  "photojournalism": {
+   "y": 1904,
+   "b": "h"
+  },
+  "go_board_game": {
+   "y": -500,
+   "b": "h"
+  },
+  "shogi": {
+   "y": 1000,
+   "b": "h"
+  },
+  "xiangqi": {
+   "y": 1000,
+   "b": "h"
+  },
+  "backgammon": {
+   "y": -3000,
+   "b": "h"
+  },
+  "mahjong": {
+   "y": 1870,
+   "b": "h"
+  },
+  "poker": {
+   "y": 1829,
+   "b": "h"
+  },
+  "bridge_card_game": {
+   "y": 1925,
+   "b": "h"
+  },
+  "tarot_cards": {
+   "y": 1440,
+   "b": "h"
+  },
+  "mancala": {
+   "y": 600,
+   "b": "h"
+  },
+  "senet": {
+   "y": -3100,
+   "b": "h"
+  },
+  "royal_game_of_ur": {
+   "y": -2600,
+   "b": "h"
+  },
+  "snakes_and_ladders": {
+   "y": 1500,
+   "b": "h"
+  },
+  "monopoly": {
+   "y": 1935,
+   "b": "h"
+  },
+  "scrabble": {
+   "y": 1948,
+   "b": "h"
+  },
+  "dungeons_dragons": {
+   "y": 1974,
+   "b": "h"
+  },
+  "role_playing_game": {
+   "y": 1974,
+   "b": "h"
+  },
+  "trading_card_game": {
+   "y": 1993,
+   "b": "h"
+  },
+  "magic_the_gathering": {
+   "y": 1993,
+   "b": "h"
+  },
+  "pokemon_trading_card_game": {
+   "y": 1996,
+   "b": "h"
+  },
+  "yu_gi_oh": {
+   "y": 1999,
+   "b": "h"
+  },
+  "warhammer_40_000": {
+   "y": 1987,
+   "b": "h"
+  },
+  "sudoku": {
+   "y": 1979,
+   "b": "h"
+  },
+  "crossword_puzzle": {
+   "y": 1913,
+   "b": "h"
+  },
+  "wordle": {
+   "y": 2021,
+   "b": "h"
+  },
+  "space_invaders": {
+   "y": 1978,
+   "b": "h"
+  },
+  "the_legend_of_zelda": {
+   "y": 1986,
+   "b": "h"
+  },
+  "sonic_the_hedgehog": {
+   "y": 1991,
+   "b": "h"
+  },
+  "street_fighter_ii": {
+   "y": 1991,
+   "b": "h"
+  },
+  "mortal_kombat": {
+   "y": 1992,
+   "b": "h"
+  },
+  "doom_video_game": {
+   "y": 1993,
+   "b": "h"
+  },
+  "half_life": {
+   "y": 1998,
+   "b": "h"
+  },
+  "counter_strike": {
+   "y": 1999,
+   "b": "h"
+  },
+  "world_of_warcraft": {
+   "y": 2004,
+   "b": "h"
+  },
+  "league_of_legends": {
+   "y": 2009,
+   "b": "h"
+  },
+  "dota_2": {
+   "y": 2013,
+   "b": "h"
+  },
+  "fortnite": {
+   "y": 2017,
+   "b": "h"
+  },
+  "roblox": {
+   "y": 2006,
+   "b": "h"
+  },
+  "the_sims": {
+   "y": 2000,
+   "b": "h"
+  },
+  "red_dead_redemption": {
+   "y": 2010,
+   "b": "h"
+  },
+  "elden_ring": {
+   "y": 2022,
+   "b": "h"
+  },
+  "portal_video_game": {
+   "y": 2007,
+   "b": "h"
+  },
+  "celeste_video_game": {
+   "y": 2018,
+   "b": "h"
+  },
+  "stardew_valley": {
+   "y": 2016,
+   "b": "h"
+  },
+  "pokemon_video_game": {
+   "y": 1996,
+   "b": "h"
+  },
+  "final_fantasy_series": {
+   "y": 1987,
+   "b": "h"
+  },
+  "animal_crossing": {
+   "y": 2001,
+   "b": "h"
+  },
+  "among_us": {
+   "y": 2018,
+   "b": "h"
+  },
+  "rocket_league": {
+   "y": 2015,
+   "b": "h"
+  },
+  "fifa_video_game_series": {
+   "y": 1993,
+   "b": "h"
+  },
+  "chess_engine": {
+   "y": 1951,
+   "b": "h"
+  },
+  "deep_blue": {
+   "y": 1997,
+   "b": "h"
+  },
+  "alphago": {
+   "y": 2016,
+   "b": "h"
+  },
+  "speedrunning": {
+   "y": 1993,
+   "b": "h"
+  },
+  "esports": {
+   "y": 1972,
+   "b": "h"
+  },
+  "arcade_cabinet": {
+   "y": 1971,
+   "b": "h"
+  },
+  "pinball_machine": {
+   "y": 1931,
+   "b": "h"
+  },
+  "game_controller": {
+   "y": 1972,
+   "b": "h"
+  },
+  "joystick": {
+   "y": 1944,
+   "b": "h"
+  },
+  "game_boy": {
+   "y": 1989,
+   "b": "h"
+  },
+  "nintendo_entertainment_system": {
+   "y": 1983,
+   "b": "h"
+  },
+  "xbox": {
+   "y": 2001,
+   "b": "h"
+  },
+  "virtual_boy": {
+   "y": 1995,
+   "b": "h"
+  },
+  "wii_remote": {
+   "y": 2006,
+   "b": "h"
+  },
+  "vr_headset": {
+   "y": 1968,
+   "b": "h"
+  },
+  "board_game_cafe": {
+   "y": 1999,
+   "b": "h"
+  },
+  "olympic_games": {
+   "y": 1896,
+   "b": "h"
+  },
+  "ancient_olympic_games": {
+   "y": -776,
+   "b": "h"
+  },
+  "paralympic_games": {
+   "y": 1960,
+   "b": "h"
+  },
+  "fifa_world_cup": {
+   "y": 1930,
+   "b": "h"
+  },
+  "tour_de_france": {
+   "y": 1903,
+   "b": "h"
+  },
+  "wimbledon_championships": {
+   "y": 1877,
+   "b": "h"
+  },
+  "cricket_test_match": {
+   "y": 1877,
+   "b": "h"
+  },
+  "formula_one": {
+   "y": 1950,
+   "b": "h"
+  },
+  "marathon_race": {
+   "y": 1896,
+   "b": "h"
+  },
+  "decathlon": {
+   "y": 1912,
+   "b": "h"
+  },
+  "gymnastics": {
+   "y": -700,
+   "b": "h"
+  },
+  "figure_skating": {
+   "y": 1892,
+   "b": "h"
+  },
+  "skateboarding": {
+   "y": 1950,
+   "b": "h"
+  },
+  "surfing": {
+   "y": 1000,
+   "b": "h"
+  },
+  "parkour": {
+   "y": 1988,
+   "b": "h"
+  },
+  "mountaineering": {
+   "y": 1786,
+   "b": "h"
+  },
+  "rock_climbing": {
+   "y": 1880,
+   "b": "h"
+  },
+  "bouldering": {
+   "y": 1950,
+   "b": "h"
+  },
+  "sailing_regatta": {
+   "y": 1661,
+   "b": "h"
+  },
+  "rowing": {
+   "y": 1715,
+   "b": "h"
+  },
+  "fencing": {
+   "y": 1400,
+   "b": "h"
+  },
+  "judo": {
+   "y": 1882,
+   "b": "h"
+  },
+  "taekwondo": {
+   "y": 1955,
+   "b": "h"
+  },
+  "karate": {
+   "y": 1900,
+   "b": "h"
+  },
+  "wrestling": {
+   "y": -3000,
+   "b": "h"
+  },
+  "boxing": {
+   "y": -688,
+   "b": "h"
+  },
+  "muay_thai": {
+   "y": 1500,
+   "b": "h"
+  },
+  "sumo": {
+   "y": 700,
+   "b": "h"
+  },
+  "basketball": {
+   "y": 1891,
+   "b": "h"
+  },
+  "volleyball": {
+   "y": 1895,
+   "b": "h"
+  },
+  "badminton": {
+   "y": 1873,
+   "b": "h"
+  },
+  "table_tennis": {
+   "y": 1880,
+   "b": "h"
+  },
+  "baseball": {
+   "y": 1839,
+   "b": "h"
+  },
+  "rugby": {
+   "y": 1823,
+   "b": "h"
+  },
+  "american_football": {
+   "y": 1869,
+   "b": "h"
+  },
+  "ice_hockey": {
+   "y": 1875,
+   "b": "h"
+  },
+  "curling": {
+   "y": 1541,
+   "b": "h"
+  },
+  "billiards": {
+   "y": 1340,
+   "b": "h"
+  },
+  "snooker": {
+   "y": 1875,
+   "b": "h"
+  },
+  "darts": {
+   "y": 1896,
+   "b": "h"
+  },
+  "archery": {
+   "y": -10000,
+   "b": "h"
+  },
+  "sport_climbing": {
+   "y": 1985,
+   "b": "h"
+  },
+  "agricultural_revolution": {
+   "y": -10000,
+   "b": "h"
+  },
+  "domestication_of_wheat": {
+   "y": -9500,
+   "b": "h"
+  },
+  "domestication_of_rice": {
+   "y": -7000,
+   "b": "h"
+  },
+  "domestication_of_maize": {
+   "y": -7000,
+   "b": "h"
+  },
+  "potato_domestication": {
+   "y": -8000,
+   "b": "h"
+  },
+  "selective_breeding": {
+   "y": -10000,
+   "b": "h"
+  },
+  "hybrid_corn": {
+   "y": 1908,
+   "b": "h"
+  },
+  "green_revolution": {
+   "y": 1960,
+   "b": "h"
+  },
+  "norman_borlaug_wheat": {
+   "y": 1953,
+   "b": "h"
+  },
+  "hydroponics": {
+   "y": 1929,
+   "b": "h"
+  },
+  "aeroponics": {
+   "y": 1983,
+   "b": "h"
+  },
+  "aquaponics": {
+   "y": 1970,
+   "b": "h"
+  },
+  "vertical_farming": {
+   "y": 1999,
+   "b": "h"
+  },
+  "precision_agriculture": {
+   "y": 1990,
+   "b": "h"
+  },
+  "agricultural_drone": {
+   "y": 2010,
+   "b": "h"
+  },
+  "combine_harvester": {
+   "y": 1835,
+   "b": "h"
+  },
+  "tractor": {
+   "y": 1892,
+   "b": "h"
+  },
+  "mechanical_reaper": {
+   "y": 1831,
+   "b": "h"
+  },
+  "irrigation_canal": {
+   "y": -6000,
+   "b": "h"
+  },
+  "drip_irrigation": {
+   "y": 1959,
+   "b": "h"
+  },
+  "center_pivot_irrigation": {
+   "y": 1949,
+   "b": "h"
+  },
+  "terrace_agriculture": {
+   "y": -2000,
+   "b": "h"
+  },
+  "greenhouse": {
+   "y": 1450,
+   "b": "h"
+  },
+  "cold_storage": {
+   "y": 1870,
+   "b": "h"
+  },
+  "refrigeration": {
+   "y": 1748,
+   "b": "h"
+  },
+  "pasteurization": {
+   "y": 1864,
+   "b": "h"
+  },
+  "canning": {
+   "y": 1810,
+   "b": "h"
+  },
+  "freeze_drying": {
+   "y": 1906,
+   "b": "h"
+  },
+  "dehydration": {
+   "y": -10000,
+   "b": "h"
+  },
+  "fermentation": {
+   "y": -7000,
+   "b": "h"
+  },
+  "sourdough_starter": {
+   "y": -1500,
+   "b": "h"
+  },
+  "cheese_aging": {
+   "y": -5500,
+   "b": "h"
+  },
+  "yogurt_culture": {
+   "y": -5000,
+   "b": "h"
+  },
+  "tempeh_fermentation": {
+   "y": 1700,
+   "b": "h"
+  },
+  "soy_sauce_fermentation": {
+   "y": -200,
+   "b": "h"
+  },
+  "kimchi_fermentation": {
+   "y": 1000,
+   "b": "h"
+  },
+  "kombucha": {
+   "y": -220,
+   "b": "h"
+  },
+  "vinegar_fermentation": {
+   "y": -3000,
+   "b": "h"
+  },
+  "chocolate_processing": {
+   "y": 1828,
+   "b": "h"
+  },
+  "coffee_roasting": {
+   "y": 1400,
+   "b": "h"
+  },
+  "tea_oxidation": {
+   "y": 1400,
+   "b": "h"
+  },
+  "sugar_refining": {
+   "y": 500,
+   "b": "h"
+  },
+  "salt_production": {
+   "y": -6000,
+   "b": "h"
+  },
+  "spice_trade": {
+   "y": -2000,
+   "b": "h"
+  },
+  "silk_road_spice_routes": {
+   "y": -130,
+   "b": "h"
+  },
+  "cocoa_domestication": {
+   "y": -1900,
+   "b": "h"
+  },
+  "vanilla_cultivation": {
+   "y": 1500,
+   "b": "h"
+  },
+  "citrus_grafting": {
+   "y": 1000,
+   "b": "h"
+  },
+  "apple_grafting": {
+   "y": -300,
+   "b": "h"
+  },
+  "aquaculture": {
+   "y": -2000,
+   "b": "h"
+  },
+  "fish_farming": {
+   "y": -2000,
+   "b": "h"
+  },
+  "oyster_farming": {
+   "y": -100,
+   "b": "h"
+  },
+  "seaweed_farming": {
+   "y": 1670,
+   "b": "h"
+  },
+  "cell_cultured_meat": {
+   "y": 2013,
+   "b": "h"
+  },
+  "precision_fermentation_food": {
+   "y": 2014,
+   "b": "h"
+  },
+  "mycoprotein": {
+   "y": 1985,
+   "b": "h"
+  },
+  "plant_based_meat": {
+   "y": 2016,
+   "b": "h"
+  },
+  "fortified_flour": {
+   "y": 1941,
+   "b": "h"
+  },
+  "iodized_salt": {
+   "y": 1924,
+   "b": "h"
+  },
+  "fortification_of_milk": {
+   "y": 1933,
+   "b": "h"
+  },
+  "food_irradiation": {
+   "y": 1953,
+   "b": "h"
+  },
+  "modified_atmosphere_packaging": {
+   "y": 1950,
+   "b": "h"
+  },
+  "vacuum_packing": {
+   "y": 1940,
+   "b": "h"
+  },
+  "food_safety_inspection": {
+   "y": 1906,
+   "b": "h"
+  },
+  "haccp_system": {
+   "y": 1960,
+   "b": "h"
+  },
+  "nutrition_science": {
+   "y": 1770,
+   "b": "h"
+  },
+  "calorie_concept": {
+   "y": 1824,
+   "b": "h"
+  },
+  "vitamin_discovery": {
+   "y": 1912,
+   "b": "h"
+  },
+  "scurvy_prevention": {
+   "y": 1747,
+   "b": "h"
+  },
+  "sailor_s_lime_ration": {
+   "y": 1795,
+   "b": "h"
+  },
+  "food_pyramid": {
+   "y": 1992,
+   "b": "h"
+  },
+  "dietary_reference_intake": {
+   "y": 1997,
+   "b": "h"
+  },
+  "molecular_gastronomy": {
+   "y": 1988,
+   "b": "h"
+  },
+  "sous_vide_cooking": {
+   "y": 1974,
+   "b": "h"
+  },
+  "induction_cooktop": {
+   "y": 1971,
+   "b": "h"
+  },
+  "air_fryer": {
+   "y": 2010,
+   "b": "h"
+  },
+  "espresso_machine": {
+   "y": 1884,
+   "b": "h"
+  },
+  "instant_coffee": {
+   "y": 1901,
+   "b": "h"
+  },
+  "tea_bag": {
+   "y": 1908,
+   "b": "h"
+  },
+  "frozen_food": {
+   "y": 1924,
+   "b": "h"
+  },
+  "breakfast_cereal": {
+   "y": 1863,
+   "b": "h"
+  },
+  "sliced_bread": {
+   "y": 1928,
+   "b": "h"
+  },
+  "margarine": {
+   "y": 1869,
+   "b": "h"
+  },
+  "tofu": {
+   "y": 200,
+   "b": "h"
+  },
+  "seitan": {
+   "y": 500,
+   "b": "h"
+  },
+  "pasta": {
+   "y": 1154,
+   "b": "h"
+  },
+  "baguette": {
+   "y": 1920,
+   "b": "h"
+  },
+  "soft_drink": {
+   "y": 1767,
+   "b": "h"
+  },
+  "energy_drink": {
+   "y": 1962,
+   "b": "h"
+  },
+  "sports_drink": {
+   "y": 1965,
+   "b": "h"
+  },
+  "plant_milk": {
+   "y": 1200,
+   "b": "h"
+  },
+  "meat_analogue": {
+   "y": 1960,
+   "b": "h"
+  },
+  "gobekli_tepe_architecture": {
+   "y": -9500,
+   "b": "h"
+  },
+  "ziggurat": {
+   "y": -2100,
+   "b": "h"
+  },
+  "step_pyramid": {
+   "y": -2670,
+   "b": "h"
+  },
+  "egyptian_pyramid": {
+   "y": -2560,
+   "b": "h"
+  },
+  "greek_temple": {
+   "y": -700,
+   "b": "h"
+  },
+  "roman_dome": {
+   "y": 100,
+   "b": "h"
+  },
+  "pantheon_dome": {
+   "y": 126,
+   "b": "h"
+  },
+  "hagia_sophia_dome": {
+   "y": 537,
+   "b": "h"
+  },
+  "gothic_flying_buttress": {
+   "y": 1180,
+   "b": "h"
+  },
+  "romanesque_arch": {
+   "y": 1000,
+   "b": "h"
+  },
+  "islamic_muqarnas": {
+   "y": 1000,
+   "b": "h"
+  },
+  "chinese_pagoda": {
+   "y": 500,
+   "b": "h"
+  },
+  "japanese_pagoda": {
+   "y": 587,
+   "b": "h"
+  },
+  "stupa": {
+   "y": -250,
+   "b": "h"
+  },
+  "machu_picchu_urban_plan": {
+   "y": 1450,
+   "b": "h"
+  },
+  "angkor_wat": {
+   "y": 1113,
+   "b": "h"
+  },
+  "forbidden_city": {
+   "y": 1420,
+   "b": "h"
+  },
+  "taj_mahal": {
+   "y": 1632,
+   "b": "h"
+  },
+  "versailles_gardens": {
+   "y": 1661,
+   "b": "h"
+  },
+  "baroque_urban_plan": {
+   "y": 1585,
+   "b": "h"
+  },
+  "haussmann_renovation_of_paris": {
+   "y": 1853,
+   "b": "h"
+  },
+  "garden_city_movement": {
+   "y": 1898,
+   "b": "h"
+  },
+  "modernist_architecture": {
+   "y": 1923,
+   "b": "h"
+  },
+  "bauhaus_building": {
+   "y": 1926,
+   "b": "h"
+  },
+  "international_style": {
+   "y": 1932,
+   "b": "h"
+  },
+  "brutalist_architecture": {
+   "y": 1950,
+   "b": "h"
+  },
+  "postmodern_architecture": {
+   "y": 1966,
+   "b": "h"
+  },
+  "parametric_architecture": {
+   "y": 2008,
+   "b": "h"
+  },
+  "metabolism_movement": {
+   "y": 1960,
+   "b": "h"
+  },
+  "high_tech_architecture": {
+   "y": 1977,
+   "b": "h"
+  },
+  "passive_house": {
+   "y": 1988,
+   "b": "h"
+  },
+  "net_zero_building": {
+   "y": 2006,
+   "b": "h"
+  },
+  "earthship": {
+   "y": 1970,
+   "b": "h"
+  },
+  "green_roof": {
+   "y": 1960,
+   "b": "h"
+  },
+  "living_building": {
+   "y": 2006,
+   "b": "h"
+  },
+  "steel_frame_construction": {
+   "y": 1885,
+   "b": "h"
+  },
+  "elevator_skyscraper": {
+   "y": 1889,
+   "b": "h"
+  },
+  "cable_stayed_bridge": {
+   "y": 1955,
+   "b": "h"
+  },
+  "cantilever_bridge": {
+   "y": 1867,
+   "b": "h"
+  },
+  "truss_bridge": {
+   "y": 1840,
+   "b": "h"
+  },
+  "pontoon_bridge": {
+   "y": -480,
+   "b": "h"
+  },
+  "aqueduct_bridge": {
+   "y": -312,
+   "b": "h"
+  },
+  "subway_system": {
+   "y": 1863,
+   "b": "h"
+  },
+  "london_underground": {
+   "y": 1863,
+   "b": "h"
+  },
+  "new_york_city_subway": {
+   "y": 1904,
+   "b": "h"
+  },
+  "paris_metro": {
+   "y": 1900,
+   "b": "h"
+  },
+  "tokyo_metro": {
+   "y": 1927,
+   "b": "h"
+  }
+ }
+}

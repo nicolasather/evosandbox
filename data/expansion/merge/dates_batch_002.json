@@ -1,0 +1,1053 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 2,
+ "range": "items[160..419]",
+ "items": {
+  "particle_detector": {
+   "y": 1911,
+   "b": "h"
+  },
+  "dna_double_helix": {
+   "y": 1953,
+   "b": "h"
+  },
+  "neural_network": {
+   "y": 1943,
+   "b": "h"
+  },
+  "heated_blanket": {
+   "y": 1912,
+   "b": "h"
+  },
+  "electric_heating_pad": {
+   "y": 1912,
+   "b": "h"
+  },
+  "hot_water_bottle": {
+   "y": 1903,
+   "b": "h"
+  },
+  "hammock": {
+   "y": -1000,
+   "b": "h"
+  },
+  "bean_bag_chair": {
+   "y": 1969,
+   "b": "h"
+  },
+  "folding_chair": {
+   "y": -1500,
+   "b": "h"
+  },
+  "rocking_chair": {
+   "y": 1725,
+   "b": "h"
+  },
+  "recliner": {
+   "y": 1928,
+   "b": "h"
+  },
+  "sleeping_bag": {
+   "y": 1876,
+   "b": "h"
+  },
+  "mosquito_net": {
+   "y": -450,
+   "b": "h"
+  },
+  "earplugs": {
+   "y": -750,
+   "b": "h"
+  },
+  "eye_mask": {
+   "y": 1900,
+   "b": "h"
+  },
+  "shower_curtain": {
+   "y": 1900,
+   "b": "h"
+  },
+  "bath_sponge": {
+   "y": -500,
+   "b": "h"
+  },
+  "loofah": {
+   "y": 1500,
+   "b": "h"
+  },
+  "bidet_attachment": {
+   "y": 1965,
+   "b": "h"
+  },
+  "wet_wipes": {
+   "y": 1957,
+   "b": "h"
+  },
+  "can_opener": {
+   "y": 1855,
+   "b": "h"
+  },
+  "corkscrew": {
+   "y": 1795,
+   "b": "h"
+  },
+  "bottle_opener": {
+   "y": 1892,
+   "b": "h"
+  },
+  "garlic_press": {
+   "y": 1900,
+   "b": "h"
+  },
+  "potato_masher": {
+   "y": 1800,
+   "b": "h"
+  },
+  "mandoline_slicer": {
+   "y": 1800,
+   "b": "h"
+  },
+  "cheese_grater": {
+   "y": 1540,
+   "b": "h"
+  },
+  "egg_timer": {
+   "y": 1926,
+   "b": "h"
+  },
+  "measuring_cup": {
+   "y": 1896,
+   "b": "h"
+  },
+  "kitchen_scale": {
+   "y": 1770,
+   "b": "h"
+  },
+  "pepper_mill": {
+   "y": 1874,
+   "b": "h"
+  },
+  "salt_shaker": {
+   "y": 1850,
+   "b": "h"
+  },
+  "tea_infuser": {
+   "y": 1896,
+   "b": "h"
+  },
+  "french_press": {
+   "y": 1929,
+   "b": "h"
+  },
+  "moka_pot": {
+   "y": 1933,
+   "b": "h"
+  },
+  "blender": {
+   "y": 1922,
+   "b": "h"
+  },
+  "food_processor": {
+   "y": 1971,
+   "b": "h"
+  },
+  "sourdough_bread": {
+   "y": -1500,
+   "b": "h"
+  },
+  "pretzel": {
+   "y": 610,
+   "b": "h"
+  },
+  "waffle": {
+   "y": 1200,
+   "b": "h"
+  },
+  "pancake": {
+   "y": -600,
+   "b": "h"
+  },
+  "dumpling": {
+   "y": 200,
+   "b": "h"
+  },
+  "sushi": {
+   "y": 1820,
+   "b": "h"
+  },
+  "ramen": {
+   "y": 1910,
+   "b": "h"
+  },
+  "kimchi": {
+   "y": 1000,
+   "b": "h"
+  },
+  "sauerkraut": {
+   "y": 1500,
+   "b": "h"
+  },
+  "chocolate_bar": {
+   "y": 1847,
+   "b": "h"
+  },
+  "marshmallow": {
+   "y": 1850,
+   "b": "h"
+  },
+  "cotton_candy": {
+   "y": 1897,
+   "b": "h"
+  },
+  "popcorn": {
+   "y": -3600,
+   "b": "h"
+  },
+  "ketchup": {
+   "y": 1812,
+   "b": "h"
+  },
+  "mayonnaise": {
+   "y": 1756,
+   "b": "h"
+  },
+  "worcestershire_sauce": {
+   "y": 1837,
+   "b": "h"
+  },
+  "marmalade": {
+   "y": 1500,
+   "b": "h"
+  },
+  "sticky_notes": {
+   "y": 1977,
+   "b": "h"
+  },
+  "whiteboard": {
+   "y": 1960,
+   "b": "h"
+  },
+  "whiteboard_marker": {
+   "y": 1975,
+   "b": "h"
+  },
+  "highlighter": {
+   "y": 1963,
+   "b": "h"
+  },
+  "correction_fluid": {
+   "y": 1951,
+   "b": "h"
+  },
+  "correction_tape": {
+   "y": 1989,
+   "b": "h"
+  },
+  "hole_puncher": {
+   "y": 1886,
+   "b": "h"
+  },
+  "paper_shredder": {
+   "y": 1909,
+   "b": "h"
+  },
+  "binder_clip": {
+   "y": 1910,
+   "b": "h"
+  },
+  "ring_binder": {
+   "y": 1886,
+   "b": "h"
+  },
+  "clipboard": {
+   "y": 1900,
+   "b": "h"
+  },
+  "pencil_sharpener": {
+   "y": 1828,
+   "b": "h"
+  },
+  "mechanical_pencil": {
+   "y": 1822,
+   "b": "h"
+  },
+  "fountain_pen": {
+   "y": 1827,
+   "b": "h"
+  },
+  "ballpoint_pen": {
+   "y": 1938,
+   "b": "h"
+  },
+  "graph_paper": {
+   "y": 1794,
+   "b": "h"
+  },
+  "protractor": {
+   "y": 1589,
+   "b": "h"
+  },
+  "necktie": {
+   "y": 1650,
+   "b": "h"
+  },
+  "bow_tie": {
+   "y": 1800,
+   "b": "h"
+  },
+  "wristwatch": {
+   "y": 1868,
+   "b": "h"
+  },
+  "wristband": {
+   "y": 1900,
+   "b": "h"
+  },
+  "belt_buckle": {
+   "y": -700,
+   "b": "h"
+  },
+  "shoelace": {
+   "y": -3300,
+   "b": "h"
+  },
+  "button": {
+   "y": -2000,
+   "b": "h"
+  },
+  "snap_fastener": {
+   "y": 1885,
+   "b": "h"
+  },
+  "safety_helmet": {
+   "y": 1919,
+   "b": "h"
+  },
+  "baseball_cap": {
+   "y": 1860,
+   "b": "h"
+  },
+  "beanie": {
+   "y": 1920,
+   "b": "h"
+  },
+  "raincoat": {
+   "y": 1823,
+   "b": "h"
+  },
+  "trench_coat": {
+   "y": 1914,
+   "b": "h"
+  },
+  "zippered_boot": {
+   "y": 1923,
+   "b": "h"
+  },
+  "high_heel": {
+   "y": 1500,
+   "b": "h"
+  },
+  "sneaker": {
+   "y": 1917,
+   "b": "h"
+  },
+  "backpack": {
+   "y": 1938,
+   "b": "h"
+  },
+  "yo_yo": {
+   "y": -500,
+   "b": "h"
+  },
+  "spinning_top": {
+   "y": -3500,
+   "b": "h"
+  },
+  "marbles": {
+   "y": -3000,
+   "b": "h"
+  },
+  "jump_rope": {
+   "y": 1600,
+   "b": "h"
+  },
+  "kite": {
+   "y": -500,
+   "b": "h"
+  },
+  "jigsaw_puzzle": {
+   "y": 1760,
+   "b": "h"
+  },
+  "playing_cards": {
+   "y": 900,
+   "b": "h"
+  },
+  "dominoes": {
+   "y": 1120,
+   "b": "h"
+  },
+  "mahjong_set": {
+   "y": 1870,
+   "b": "h"
+  },
+  "go_board": {
+   "y": -500,
+   "b": "h"
+  },
+  "checkers": {
+   "y": 1100,
+   "b": "h"
+  },
+  "backgammon_board": {
+   "y": -3000,
+   "b": "h"
+  },
+  "lego_brick": {
+   "y": 1958,
+   "b": "h"
+  },
+  "etch_a_sketch": {
+   "y": 1960,
+   "b": "h"
+  },
+  "slinky": {
+   "y": 1943,
+   "b": "h"
+  },
+  "rubik_s_snake": {
+   "y": 1981,
+   "b": "h"
+  },
+  "tamagotchi": {
+   "y": 1996,
+   "b": "h"
+  },
+  "cuneiform_tablet": {
+   "y": -3400,
+   "b": "h"
+  },
+  "papyrus_scroll": {
+   "y": -3000,
+   "b": "h"
+  },
+  "quill_pen": {
+   "y": 600,
+   "b": "h"
+  },
+  "wax_tablet": {
+   "y": -700,
+   "b": "h"
+  },
+  "abacus_bead": {
+   "y": -2400,
+   "b": "h"
+  },
+  "water_clock": {
+   "y": -1500,
+   "b": "h"
+  },
+  "clepsydra": {
+   "y": -1500,
+   "b": "h"
+  },
+  "counting_rod": {
+   "y": -400,
+   "b": "h"
+  },
+  "roman_concrete_block": {
+   "y": -200,
+   "b": "h"
+  },
+  "plumb_bob": {
+   "y": -2500,
+   "b": "h"
+  },
+  "carpenter_s_square": {
+   "y": -2000,
+   "b": "h"
+  },
+  "potter_s_wheel": {
+   "y": -3500,
+   "b": "h"
+  },
+  "loom": {
+   "y": -5000,
+   "b": "h"
+  },
+  "flying_buttress": {
+   "y": 1180,
+   "b": "h"
+  },
+  "gothic_rose_window": {
+   "y": 1200,
+   "b": "h"
+  },
+  "keystone_arch": {
+   "y": -600,
+   "b": "h"
+  },
+  "roman_aqueduct": {
+   "y": -312,
+   "b": "h"
+  },
+  "roman_road_milestone": {
+   "y": -250,
+   "b": "h"
+  },
+  "drawbridge": {
+   "y": 1000,
+   "b": "h"
+  },
+  "moat_bridge": {
+   "y": 1000,
+   "b": "h"
+  },
+  "lighthouse": {
+   "y": -280,
+   "b": "h"
+  },
+  "windmill": {
+   "y": 700,
+   "b": "h"
+  },
+  "watermill": {
+   "y": -250,
+   "b": "h"
+  },
+  "canal_lock": {
+   "y": 984,
+   "b": "h"
+  },
+  "geodesic_dome": {
+   "y": 1954,
+   "b": "h"
+  },
+  "prefabricated_house": {
+   "y": 1908,
+   "b": "h"
+  },
+  "modular_housing_unit": {
+   "y": 1960,
+   "b": "h"
+  },
+  "sewer_manhole": {
+   "y": 1850,
+   "b": "h"
+  },
+  "storm_drain": {
+   "y": -2500,
+   "b": "h"
+  },
+  "sextant": {
+   "y": 1731,
+   "b": "h"
+  },
+  "ship_s_anchor": {
+   "y": -2000,
+   "b": "h"
+  },
+  "rudder": {
+   "y": 100,
+   "b": "h"
+  },
+  "caravel": {
+   "y": 1440,
+   "b": "h"
+  },
+  "clipper_ship": {
+   "y": 1845,
+   "b": "h"
+  },
+  "steam_locomotive": {
+   "y": 1804,
+   "b": "h"
+  },
+  "monorail_train": {
+   "y": 1901,
+   "b": "h"
+  },
+  "cable_car": {
+   "y": 1873,
+   "b": "h"
+  },
+  "trolleybus": {
+   "y": 1882,
+   "b": "h"
+  },
+  "snowmobile": {
+   "y": 1935,
+   "b": "h"
+  },
+  "jet_ski": {
+   "y": 1973,
+   "b": "h"
+  },
+  "hovercraft": {
+   "y": 1955,
+   "b": "h"
+  },
+  "glider": {
+   "y": 1853,
+   "b": "h"
+  },
+  "hang_glider": {
+   "y": 1948,
+   "b": "h"
+  },
+  "rotary_telephone": {
+   "y": 1919,
+   "b": "h"
+  },
+  "payphone": {
+   "y": 1889,
+   "b": "h"
+  },
+  "fax_machine": {
+   "y": 1843,
+   "b": "h"
+  },
+  "pager": {
+   "y": 1949,
+   "b": "h"
+  },
+  "walkie_talkie": {
+   "y": 1940,
+   "b": "h"
+  },
+  "cb_radio": {
+   "y": 1945,
+   "b": "h"
+  },
+  "boombox": {
+   "y": 1976,
+   "b": "h"
+  },
+  "portable_cassette_player": {
+   "y": 1979,
+   "b": "h"
+  },
+  "discman": {
+   "y": 1984,
+   "b": "h"
+  },
+  "mp3_player": {
+   "y": 1998,
+   "b": "h"
+  },
+  "e_reader": {
+   "y": 2004,
+   "b": "h"
+  },
+  "webcam": {
+   "y": 1991,
+   "b": "h"
+  },
+  "digital_camera": {
+   "y": 1975,
+   "b": "h"
+  },
+  "polaroid_camera": {
+   "y": 1948,
+   "b": "h"
+  },
+  "camcorder": {
+   "y": 1983,
+   "b": "h"
+  },
+  "crt_television": {
+   "y": 1934,
+   "b": "h"
+  },
+  "plasma_display": {
+   "y": 1964,
+   "b": "h"
+  },
+  "resistor": {
+   "y": 1827,
+   "b": "h"
+  },
+  "capacitor": {
+   "y": 1745,
+   "b": "h"
+  },
+  "diode": {
+   "y": 1904,
+   "b": "h"
+  },
+  "relay": {
+   "y": 1835,
+   "b": "h"
+  },
+  "magnetic_core_memory": {
+   "y": 1951,
+   "b": "h"
+  },
+  "ram_module": {
+   "y": 1983,
+   "b": "h"
+  },
+  "optical_mouse": {
+   "y": 1980,
+   "b": "h"
+  },
+  "trackball": {
+   "y": 1946,
+   "b": "h"
+  },
+  "mechanical_keyboard": {
+   "y": 1981,
+   "b": "h"
+  },
+  "graphics_card": {
+   "y": 1981,
+   "b": "h"
+  },
+  "cpu_cooler": {
+   "y": 1990,
+   "b": "h"
+  },
+  "motherboard": {
+   "y": 1981,
+   "b": "h"
+  },
+  "barometer": {
+   "y": 1643,
+   "b": "h"
+  },
+  "thermometer": {
+   "y": 1593,
+   "b": "h"
+  },
+  "hygrometer": {
+   "y": 1481,
+   "b": "h"
+  },
+  "anemometer": {
+   "y": 1450,
+   "b": "h"
+  },
+  "seismograph": {
+   "y": 132,
+   "b": "h"
+  },
+  "spectroscope": {
+   "y": 1859,
+   "b": "h"
+  },
+  "calorimeter": {
+   "y": 1780,
+   "b": "h"
+  },
+  "oscilloscope": {
+   "y": 1897,
+   "b": "h"
+  },
+  "geiger_counter": {
+   "y": 1908,
+   "b": "h"
+  },
+  "cloud_chamber": {
+   "y": 1911,
+   "b": "h"
+  },
+  "bubble_chamber": {
+   "y": 1952,
+   "b": "h"
+  },
+  "mass_spectrometer": {
+   "y": 1912,
+   "b": "h"
+  },
+  "chromatography_column": {
+   "y": 1903,
+   "b": "h"
+  },
+  "retort_stand": {
+   "y": 1850,
+   "b": "h"
+  },
+  "laboratory_pipette": {
+   "y": 1850,
+   "b": "h"
+  },
+  "volumetric_flask": {
+   "y": 1850,
+   "b": "h"
+  },
+  "portland_cement": {
+   "y": 1824,
+   "b": "h"
+  },
+  "vulcanized_rubber": {
+   "y": 1839,
+   "b": "h"
+  },
+  "bakelite": {
+   "y": 1907,
+   "b": "h"
+  },
+  "nylon": {
+   "y": 1935,
+   "b": "h"
+  },
+  "teflon": {
+   "y": 1938,
+   "b": "h"
+  },
+  "kevlar": {
+   "y": 1965,
+   "b": "h"
+  },
+  "fiberglass": {
+   "y": 1938,
+   "b": "h"
+  },
+  "carbon_fiber": {
+   "y": 1958,
+   "b": "h"
+  },
+  "stainless_steel": {
+   "y": 1913,
+   "b": "h"
+  },
+  "reinforced_concrete": {
+   "y": 1867,
+   "b": "h"
+  },
+  "lithium_ion_battery": {
+   "y": 1991,
+   "b": "h"
+  },
+  "alkaline_battery": {
+   "y": 1959,
+   "b": "h"
+  },
+  "lead_acid_battery": {
+   "y": 1859,
+   "b": "h"
+  },
+  "fuel_cell": {
+   "y": 1839,
+   "b": "h"
+  },
+  "electroplating": {
+   "y": 1805,
+   "b": "h"
+  },
+  "haber_process": {
+   "y": 1909,
+   "b": "h"
+  },
+  "bessemer_process": {
+   "y": 1856,
+   "b": "h"
+  },
+  "smallpox_vaccine": {
+   "y": 1796,
+   "b": "h"
+  },
+  "penicillin": {
+   "y": 1928,
+   "b": "h"
+  },
+  "insulin": {
+   "y": 1921,
+   "b": "h"
+  },
+  "blood_transfusion": {
+   "y": 1818,
+   "b": "h"
+  },
+  "blood_pressure_cuff": {
+   "y": 1896,
+   "b": "h"
+  },
+  "defibrillator": {
+   "y": 1947,
+   "b": "h"
+  },
+  "incubator": {
+   "y": 1880,
+   "b": "h"
+  },
+  "dialysis_machine": {
+   "y": 1943,
+   "b": "h"
+  },
+  "ventilator": {
+   "y": 1928,
+   "b": "h"
+  },
+  "surgical_scalpel": {
+   "y": -1500,
+   "b": "h"
+  },
+  "surgical_mask": {
+   "y": 1897,
+   "b": "h"
+  },
+  "microsurgical_forceps": {
+   "y": 1960,
+   "b": "h"
+  },
+  "dental_drill": {
+   "y": 1864,
+   "b": "h"
+  },
+  "hearing_aid": {
+   "y": 1898,
+   "b": "h"
+  },
+  "cochlear_implant": {
+   "y": 1978,
+   "b": "h"
+  },
+  "dna_sequencing": {
+   "y": 1977,
+   "b": "h"
+  },
+  "pythagorean_theorem": {
+   "y": -530,
+   "b": "h"
+  },
+  "euclid_s_algorithm": {
+   "y": -300,
+   "b": "h"
+  },
+  "prime_number": {
+   "y": -300,
+   "b": "h"
+  },
+  "fundamental_theorem_of_arithmetic": {
+   "y": -300,
+   "b": "h"
+  },
+  "infinitude_of_primes": {
+   "y": -300,
+   "b": "h"
+  },
+  "golden_ratio": {
+   "y": -300,
+   "b": "h"
+  },
+  "fibonacci_sequence": {
+   "y": 1202,
+   "b": "h"
+  },
+  "pascal_s_triangle": {
+   "y": 1654,
+   "b": "h"
+  },
+  "binomial_theorem": {
+   "y": 1665,
+   "b": "h"
+  },
+  "pigeonhole_principle": {
+   "y": 1834,
+   "b": "h"
+  },
+  "chinese_remainder_theorem": {
+   "y": 300,
+   "b": "h"
+  },
+  "fermat_s_last_theorem": {
+   "y": 1637,
+   "b": "h"
+  },
+  "euler_s_identity": {
+   "y": 1748,
+   "b": "h"
+  },
+  "euler_s_formula": {
+   "y": 1748,
+   "b": "h"
+  },
+  "four_color_theorem": {
+   "y": 1976,
+   "b": "h"
+  },
+  "bayes_theorem": {
+   "y": 1763,
+   "b": "h"
+  },
+  "central_limit_theorem": {
+   "y": 1810,
+   "b": "h"
+  },
+  "mobius_strip": {
+   "y": 1858,
+   "b": "h"
+  },
+  "klein_bottle": {
+   "y": 1882,
+   "b": "h"
+  },
+  "tesseract": {
+   "y": 1888,
+   "b": "h"
+  },
+  "hypercube": {
+   "y": 1888,
+   "b": "h"
+  },
+  "mandelbrot_set": {
+   "y": 1980,
+   "b": "h"
+  },
+  "julia_set": {
+   "y": 1918,
+   "b": "h"
+  },
+  "sierpinski_triangle": {
+   "y": 1915,
+   "b": "h"
+  },
+  "koch_snowflake": {
+   "y": 1904,
+   "b": "h"
+  },
+  "penrose_tiling": {
+   "y": 1974,
+   "b": "h"
+  },
+  "voronoi_diagram": {
+   "y": 1908,
+   "b": "h"
+  },
+  "delaunay_triangulation": {
+   "y": 1934,
+   "b": "h"
+  },
+  "fibonacci_spiral": {
+   "y": 1202,
+   "b": "h"
+  },
+  "lorenz_attractor": {
+   "y": 1963,
+   "b": "h"
+  },
+  "trefoil_knot": {
+   "y": 1867,
+   "b": "h"
+  },
+  "borromean_rings": {
+   "y": 1400,
+   "b": "h"
+  },
+  "torus": {
+   "y": 1600,
+   "b": "h"
+  },
+  "projective_plane": {
+   "y": 1639,
+   "b": "h"
+  }
+ }
+}

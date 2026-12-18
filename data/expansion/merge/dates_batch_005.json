@@ -1,0 +1,1533 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 5,
+ "range": "items[1120..1499]",
+ "items": {
+  "shannon_entropy": {
+   "y": 1948,
+   "b": "h"
+  },
+  "bayesian_inference": {
+   "y": 1763,
+   "b": "h"
+  },
+  "monte_carlo_method": {
+   "y": 1946,
+   "b": "h"
+  },
+  "finite_element_method": {
+   "y": 1956,
+   "b": "h"
+  },
+  "cellular_automaton": {
+   "y": 1948,
+   "b": "h"
+  },
+  "conway_s_game_of_life": {
+   "y": 1970,
+   "b": "h"
+  },
+  "percolation_theory": {
+   "y": 1957,
+   "b": "h"
+  },
+  "optimal_control_theory": {
+   "y": 1957,
+   "b": "h"
+  },
+  "operations_research": {
+   "y": 1937,
+   "b": "h"
+  },
+  "cryptography": {
+   "y": -1900,
+   "b": "h"
+  },
+  "public_key_cryptography": {
+   "y": 1976,
+   "b": "h"
+  },
+  "rsa_algorithm": {
+   "y": 1977,
+   "b": "h"
+  },
+  "elliptic_curve_cryptography": {
+   "y": 1985,
+   "b": "h"
+  },
+  "error_correcting_code": {
+   "y": 1948,
+   "b": "h"
+  },
+  "hamming_code": {
+   "y": 1950,
+   "b": "h"
+  },
+  "reed_solomon_code": {
+   "y": 1960,
+   "b": "h"
+  },
+  "fuzzy_logic": {
+   "y": 1965,
+   "b": "h"
+  },
+  "category_theory": {
+   "y": 1945,
+   "b": "h"
+  },
+  "numerical_analysis": {
+   "y": 1947,
+   "b": "h"
+  },
+  "computational_fluid_dynamics": {
+   "y": 1960,
+   "b": "h"
+  },
+  "finite_difference_method": {
+   "y": 1910,
+   "b": "h"
+  },
+  "wave_particle_duality": {
+   "y": 1924,
+   "b": "h"
+  },
+  "doppler_effect": {
+   "y": 1842,
+   "b": "h"
+  },
+  "photoelectric_effect": {
+   "y": 1887,
+   "b": "h"
+  },
+  "compton_scattering": {
+   "y": 1923,
+   "b": "h"
+  },
+  "casimir_effect": {
+   "y": 1948,
+   "b": "h"
+  },
+  "cherenkov_radiation": {
+   "y": 1934,
+   "b": "h"
+  },
+  "meissner_effect": {
+   "y": 1933,
+   "b": "h"
+  },
+  "josephson_effect": {
+   "y": 1962,
+   "b": "h"
+  },
+  "hall_effect": {
+   "y": 1879,
+   "b": "h"
+  },
+  "quantum_hall_effect": {
+   "y": 1980,
+   "b": "h"
+  },
+  "superfluidity": {
+   "y": 1937,
+   "b": "h"
+  },
+  "bose_einstein_condensate": {
+   "y": 1995,
+   "b": "h"
+  },
+  "fermi_gas": {
+   "y": 1926,
+   "b": "h"
+  },
+  "plasma_physics": {
+   "y": 1928,
+   "b": "h"
+  },
+  "magnetohydrodynamics": {
+   "y": 1942,
+   "b": "h"
+  },
+  "acoustic_levitation": {
+   "y": 1933,
+   "b": "h"
+  },
+  "sonoluminescence": {
+   "y": 1934,
+   "b": "h"
+  },
+  "continental_drift": {
+   "y": 1912,
+   "b": "h"
+  },
+  "seafloor_spreading": {
+   "y": 1960,
+   "b": "h"
+  },
+  "wilson_cycle": {
+   "y": 1966,
+   "b": "h"
+  },
+  "rock_cycle": {
+   "y": 1788,
+   "b": "h"
+  },
+  "water_cycle": {
+   "y": -350,
+   "b": "h"
+  },
+  "milankovitch_cycles": {
+   "y": 1920,
+   "b": "h"
+  },
+  "enhanced_greenhouse_effect": {
+   "y": 1896,
+   "b": "h"
+  },
+  "climate_sensitivity": {
+   "y": 1979,
+   "b": "h"
+  },
+  "ice_age": {
+   "y": 1837,
+   "b": "h"
+  },
+  "younger_dryas": {
+   "y": 1901,
+   "b": "h"
+  },
+  "snowball_earth": {
+   "y": 1992,
+   "b": "h"
+  },
+  "great_oxidation_event": {
+   "y": 1994,
+   "b": "h"
+  },
+  "cambrian_explosion": {
+   "y": 1835,
+   "b": "h"
+  },
+  "permian_triassic_extinction": {
+   "y": 1982,
+   "b": "h"
+  },
+  "cretaceous_paleogene_extinction": {
+   "y": 1980,
+   "b": "h"
+  },
+  "anthropocene_concept": {
+   "y": 2000,
+   "b": "h"
+  },
+  "holocene": {
+   "y": 1841,
+   "b": "h"
+  },
+  "paleocene_eocene_thermal_maximum": {
+   "y": 1991,
+   "b": "h"
+  },
+  "north_atlantic_oscillation": {
+   "y": 1924,
+   "b": "h"
+  },
+  "indian_ocean_dipole": {
+   "y": 1999,
+   "b": "h"
+  },
+  "atmospheric_river": {
+   "y": 1994,
+   "b": "h"
+  },
+  "polar_vortex": {
+   "y": 1853,
+   "b": "h"
+  },
+  "monsoon": {
+   "y": 1686,
+   "b": "h"
+  },
+  "hadley_cell": {
+   "y": 1735,
+   "b": "h"
+  },
+  "coriolis_effect": {
+   "y": 1835,
+   "b": "h"
+  },
+  "ocean_conveyor_belt": {
+   "y": 1987,
+   "b": "h"
+  },
+  "upwelling": {
+   "y": 1905,
+   "b": "h"
+  },
+  "tidal_bore": {
+   "y": -325,
+   "b": "h"
+  },
+  "storm_surge": {
+   "y": 1900,
+   "b": "h"
+  },
+  "seiche": {
+   "y": 1804,
+   "b": "h"
+  },
+  "ocean_gyre": {
+   "y": 1770,
+   "b": "h"
+  },
+  "subduction_zone": {
+   "y": 1965,
+   "b": "h"
+  },
+  "mid_ocean_ridge": {
+   "y": 1872,
+   "b": "h"
+  },
+  "hotspot_volcano": {
+   "y": 1963,
+   "b": "h"
+  },
+  "caldera": {
+   "y": 1815,
+   "b": "h"
+  },
+  "karst_landscape": {
+   "y": 1893,
+   "b": "h"
+  },
+  "ice_shelf": {
+   "y": 1841,
+   "b": "h"
+  },
+  "tree_ring_climate_record": {
+   "y": 1913,
+   "b": "h"
+  },
+  "sediment_core": {
+   "y": 1947,
+   "b": "h"
+  },
+  "paleomagnetism": {
+   "y": 1906,
+   "b": "h"
+  },
+  "geomagnetic_reversal": {
+   "y": 1906,
+   "b": "h"
+  },
+  "aurora": {
+   "y": -567,
+   "b": "h"
+  },
+  "ozone_hole": {
+   "y": 1985,
+   "b": "h"
+  },
+  "acid_rain": {
+   "y": 1852,
+   "b": "h"
+  },
+  "desertification": {
+   "y": 1949,
+   "b": "h"
+  },
+  "soil_salinization": {
+   "y": 1900,
+   "b": "h"
+  },
+  "groundwater_depletion": {
+   "y": 1950,
+   "b": "h"
+  },
+  "aquifer": {
+   "y": 1856,
+   "b": "h"
+  },
+  "watershed": {
+   "y": 1900,
+   "b": "h"
+  },
+  "river_delta": {
+   "y": -450,
+   "b": "h"
+  },
+  "estuary": {
+   "y": 1600,
+   "b": "h"
+  },
+  "seamount": {
+   "y": 1946,
+   "b": "h"
+  },
+  "abyssal_plain": {
+   "y": 1873,
+   "b": "h"
+  },
+  "ocean_trench": {
+   "y": 1875,
+   "b": "h"
+  },
+  "methane_hydrate": {
+   "y": 1934,
+   "b": "h"
+  },
+  "permafrost": {
+   "y": 1943,
+   "b": "h"
+  },
+  "permafrost_carbon_feedback": {
+   "y": 1990,
+   "b": "h"
+  },
+  "sea_level_rise": {
+   "y": 1980,
+   "b": "h"
+  },
+  "coastal_erosion": {
+   "y": 1900,
+   "b": "h"
+  },
+  "managed_retreat": {
+   "y": 1990,
+   "b": "h"
+  },
+  "geoengineering": {
+   "y": 1965,
+   "b": "h"
+  },
+  "stratospheric_aerosol_injection": {
+   "y": 1974,
+   "b": "h"
+  },
+  "marine_cloud_brightening": {
+   "y": 1990,
+   "b": "h"
+  },
+  "carbon_budget": {
+   "y": 2009,
+   "b": "h"
+  },
+  "planetary_boundaries": {
+   "y": 2009,
+   "b": "h"
+  },
+  "earth_system_model": {
+   "y": 1990,
+   "b": "h"
+  },
+  "weather_radar": {
+   "y": 1941,
+   "b": "h"
+  },
+  "doppler_weather_radar": {
+   "y": 1958,
+   "b": "h"
+  },
+  "weather_satellite": {
+   "y": 1960,
+   "b": "h"
+  },
+  "numerical_weather_prediction": {
+   "y": 1950,
+   "b": "h"
+  },
+  "hurricane_eye": {
+   "y": 1850,
+   "b": "h"
+  },
+  "tornado_vortex": {
+   "y": 1879,
+   "b": "h"
+  },
+  "supercell_thunderstorm": {
+   "y": 1962,
+   "b": "h"
+  },
+  "lightning": {
+   "y": 1752,
+   "b": "h"
+  },
+  "ball_lightning": {
+   "y": 1638,
+   "b": "h"
+  },
+  "volcanic_lightning": {
+   "y": 79,
+   "b": "h"
+  },
+  "big_bang_theory": {
+   "y": 1931,
+   "b": "h"
+  },
+  "hubble_lemaitre_law": {
+   "y": 1929,
+   "b": "h"
+  },
+  "observable_universe": {
+   "y": 1929,
+   "b": "h"
+  },
+  "cosmic_inflation": {
+   "y": 1980,
+   "b": "h"
+  },
+  "cosmic_web": {
+   "y": 1986,
+   "b": "h"
+  },
+  "galaxy_formation": {
+   "y": 1962,
+   "b": "h"
+  },
+  "milky_way": {
+   "y": 1610,
+   "b": "h"
+  },
+  "andromeda_galaxy": {
+   "y": 964,
+   "b": "h"
+  },
+  "local_group": {
+   "y": 1936,
+   "b": "h"
+  },
+  "virgo_supercluster": {
+   "y": 1953,
+   "b": "h"
+  },
+  "supermassive_black_hole": {
+   "y": 1971,
+   "b": "h"
+  },
+  "stellar_black_hole": {
+   "y": 1971,
+   "b": "h"
+  },
+  "event_horizon": {
+   "y": 1958,
+   "b": "h"
+  },
+  "accretion_disk": {
+   "y": 1969,
+   "b": "h"
+  },
+  "hawking_radiation": {
+   "y": 1974,
+   "b": "h"
+  },
+  "magnetar": {
+   "y": 1992,
+   "b": "h"
+  },
+  "red_supergiant": {
+   "y": 1913,
+   "b": "h"
+  },
+  "blue_supergiant": {
+   "y": 1913,
+   "b": "h"
+  },
+  "wolf_rayet_star": {
+   "y": 1867,
+   "b": "h"
+  },
+  "hot_jupiter": {
+   "y": 1995,
+   "b": "h"
+  },
+  "super_earth": {
+   "y": 2005,
+   "b": "h"
+  },
+  "ocean_world": {
+   "y": 1979,
+   "b": "h"
+  },
+  "protoplanetary_disk": {
+   "y": 1755,
+   "b": "h"
+  },
+  "oort_cloud": {
+   "y": 1950,
+   "b": "h"
+  },
+  "kuiper_belt": {
+   "y": 1992,
+   "b": "h"
+  },
+  "scattered_disc": {
+   "y": 1997,
+   "b": "h"
+  },
+  "asteroid_belt": {
+   "y": 1801,
+   "b": "h"
+  },
+  "trojan_asteroid": {
+   "y": 1906,
+   "b": "h"
+  },
+  "near_earth_object": {
+   "y": 1898,
+   "b": "h"
+  },
+  "comet_nucleus": {
+   "y": 1950,
+   "b": "h"
+  },
+  "interstellar_object": {
+   "y": 2017,
+   "b": "h"
+  },
+  "oumuamua": {
+   "y": 2017,
+   "b": "h"
+  },
+  "bennu_asteroid": {
+   "y": 1999,
+   "b": "h"
+  },
+  "chicxulub_impactor": {
+   "y": 1991,
+   "b": "h"
+  },
+  "meteor_shower": {
+   "y": 1833,
+   "b": "h"
+  },
+  "perseid_meteor_shower": {
+   "y": 36,
+   "b": "h"
+  },
+  "solar_flare": {
+   "y": 1859,
+   "b": "h"
+  },
+  "coronal_mass_ejection": {
+   "y": 1971,
+   "b": "h"
+  },
+  "solar_wind": {
+   "y": 1959,
+   "b": "h"
+  },
+  "heliosphere": {
+   "y": 1961,
+   "b": "h"
+  },
+  "solar_cycle": {
+   "y": 1843,
+   "b": "h"
+  },
+  "sunspot": {
+   "y": -364,
+   "b": "h"
+  },
+  "solar_sail": {
+   "y": 1924,
+   "b": "h"
+  },
+  "ion_thruster": {
+   "y": 1959,
+   "b": "h"
+  },
+  "hall_effect_thruster": {
+   "y": 1960,
+   "b": "h"
+  },
+  "nuclear_thermal_rocket": {
+   "y": 1955,
+   "b": "h"
+  },
+  "nuclear_electric_propulsion": {
+   "y": 1960,
+   "b": "h"
+  },
+  "chemical_rocket": {
+   "y": 1232,
+   "b": "h"
+  },
+  "reusable_launch_vehicle": {
+   "y": 1981,
+   "b": "h"
+  },
+  "space_capsule": {
+   "y": 1961,
+   "b": "h"
+  },
+  "space_shuttle": {
+   "y": 1981,
+   "b": "h"
+  },
+  "space_station": {
+   "y": 1971,
+   "b": "h"
+  },
+  "international_space_station": {
+   "y": 1998,
+   "b": "h"
+  },
+  "lunar_gateway": {
+   "y": 2028,
+   "b": "p"
+  },
+  "apollo_program": {
+   "y": 1969,
+   "b": "h"
+  },
+  "artemis_program": {
+   "y": 2022,
+   "b": "h"
+  },
+  "voyager_probes": {
+   "y": 1977,
+   "b": "h"
+  },
+  "pioneer_probes": {
+   "y": 1972,
+   "b": "h"
+  },
+  "new_horizons_probe": {
+   "y": 2006,
+   "b": "h"
+  },
+  "cassini_huygens_mission": {
+   "y": 1997,
+   "b": "h"
+  },
+  "juno_mission": {
+   "y": 2011,
+   "b": "h"
+  },
+  "europa_clipper": {
+   "y": 2024,
+   "b": "h"
+  },
+  "dragon_spacecraft": {
+   "y": 2010,
+   "b": "h"
+  },
+  "starship": {
+   "y": 2023,
+   "b": "h"
+  },
+  "mars_rover": {
+   "y": 1997,
+   "b": "h"
+  },
+  "curiosity_rover": {
+   "y": 2012,
+   "b": "h"
+  },
+  "perseverance_rover": {
+   "y": 2021,
+   "b": "h"
+  },
+  "ingenuity_helicopter": {
+   "y": 2021,
+   "b": "h"
+  },
+  "viking_lander": {
+   "y": 1976,
+   "b": "h"
+  },
+  "venera_lander": {
+   "y": 1970,
+   "b": "h"
+  },
+  "huygens_probe": {
+   "y": 2005,
+   "b": "h"
+  },
+  "hayabusa_sample_return": {
+   "y": 2005,
+   "b": "h"
+  },
+  "osiris_rex": {
+   "y": 2016,
+   "b": "h"
+  },
+  "james_webb_space_telescope": {
+   "y": 2021,
+   "b": "h"
+  },
+  "hubble_space_telescope": {
+   "y": 1990,
+   "b": "h"
+  },
+  "chandra_x_ray_observatory": {
+   "y": 1999,
+   "b": "h"
+  },
+  "event_horizon_telescope": {
+   "y": 2019,
+   "b": "h"
+  },
+  "very_large_telescope": {
+   "y": 1998,
+   "b": "h"
+  },
+  "square_kilometre_array": {
+   "y": 2027,
+   "b": "p"
+  },
+  "lagrange_point": {
+   "y": 1772,
+   "b": "h"
+  },
+  "lunar_regolith": {
+   "y": 1969,
+   "b": "h"
+  },
+  "mars_terraforming_concept": {
+   "y": 1971,
+   "b": "h"
+  },
+  "bernal_sphere": {
+   "y": 1929,
+   "b": "h"
+  },
+  "stanford_torus": {
+   "y": 1975,
+   "b": "h"
+  },
+  "bishop_ring": {
+   "y": 1997,
+   "b": "h"
+  },
+  "dyson_swarm": {
+   "y": 1960,
+   "b": "h"
+  },
+  "interstellar_ark": {
+   "y": 1918,
+   "b": "h"
+  },
+  "laser_sail": {
+   "y": 1984,
+   "b": "h"
+  },
+  "breakthrough_starshot": {
+   "y": 2016,
+   "b": "h"
+  },
+  "rotating_habitat": {
+   "y": 1929,
+   "b": "h"
+  },
+  "lunar_lava_tube_base": {
+   "y": 2009,
+   "b": "h"
+  },
+  "mars_orbital_habitat": {
+   "y": 2030,
+   "b": "p"
+  },
+  "asteroid_mining": {
+   "y": 1977,
+   "b": "h"
+  },
+  "in_situ_resource_utilization": {
+   "y": 1961,
+   "b": "h"
+  },
+  "space_debris_removal": {
+   "y": 2018,
+   "b": "h"
+  },
+  "kessler_syndrome": {
+   "y": 1978,
+   "b": "h"
+  },
+  "planetary_defense": {
+   "y": 1992,
+   "b": "h"
+  },
+  "dart_mission": {
+   "y": 2022,
+   "b": "h"
+  },
+  "gravity_assist": {
+   "y": 1959,
+   "b": "h"
+  },
+  "oberth_effect": {
+   "y": 1923,
+   "b": "h"
+  },
+  "panspermia": {
+   "y": -450,
+   "b": "h"
+  },
+  "fermi_paradox": {
+   "y": 1950,
+   "b": "h"
+  },
+  "drake_equation": {
+   "y": 1961,
+   "b": "h"
+  },
+  "great_filter_hypothesis": {
+   "y": 1996,
+   "b": "h"
+  },
+  "kardashev_scale": {
+   "y": 1964,
+   "b": "h"
+  },
+  "technosignature": {
+   "y": 1959,
+   "b": "h"
+  },
+  "difference_engine": {
+   "y": 1822,
+   "b": "h"
+  },
+  "eniac": {
+   "y": 1945,
+   "b": "h"
+  },
+  "univac_i": {
+   "y": 1951,
+   "b": "h"
+  },
+  "transistor_computer": {
+   "y": 1953,
+   "b": "h"
+  },
+  "intel_4004": {
+   "y": 1971,
+   "b": "h"
+  },
+  "graphical_user_interface": {
+   "y": 1973,
+   "b": "h"
+  },
+  "computer_mouse": {
+   "y": 1964,
+   "b": "h"
+  },
+  "qwerty_keyboard": {
+   "y": 1873,
+   "b": "h"
+  },
+  "unix": {
+   "y": 1969,
+   "b": "h"
+  },
+  "linux_kernel": {
+   "y": 1991,
+   "b": "h"
+  },
+  "windows_operating_system": {
+   "y": 1985,
+   "b": "h"
+  },
+  "macintosh_computer": {
+   "y": 1984,
+   "b": "h"
+  },
+  "http": {
+   "y": 1991,
+   "b": "h"
+  },
+  "html": {
+   "y": 1991,
+   "b": "h"
+  },
+  "url": {
+   "y": 1994,
+   "b": "h"
+  },
+  "dns": {
+   "y": 1983,
+   "b": "h"
+  },
+  "tcp_ip": {
+   "y": 1974,
+   "b": "h"
+  },
+  "ethernet": {
+   "y": 1973,
+   "b": "h"
+  },
+  "wi_fi": {
+   "y": 1997,
+   "b": "h"
+  },
+  "bluetooth": {
+   "y": 1999,
+   "b": "h"
+  },
+  "usb": {
+   "y": 1996,
+   "b": "h"
+  },
+  "edge_computing": {
+   "y": 1998,
+   "b": "h"
+  },
+  "distributed_computing": {
+   "y": 1965,
+   "b": "h"
+  },
+  "grid_computing": {
+   "y": 1995,
+   "b": "h"
+  },
+  "mainframe_computer": {
+   "y": 1951,
+   "b": "h"
+  },
+  "supercomputer": {
+   "y": 1964,
+   "b": "h"
+  },
+  "qubit": {
+   "y": 1995,
+   "b": "h"
+  },
+  "quantum_error_correction": {
+   "y": 1995,
+   "b": "h"
+  },
+  "perceptron": {
+   "y": 1958,
+   "b": "h"
+  },
+  "backpropagation": {
+   "y": 1986,
+   "b": "h"
+  },
+  "convolutional_neural_network": {
+   "y": 1989,
+   "b": "h"
+  },
+  "transformer_architecture": {
+   "y": 2017,
+   "b": "h"
+  },
+  "attention_mechanism": {
+   "y": 2014,
+   "b": "h"
+  },
+  "large_language_model": {
+   "y": 2018,
+   "b": "h"
+  },
+  "diffusion_model": {
+   "y": 2015,
+   "b": "h"
+  },
+  "generative_adversarial_network": {
+   "y": 2014,
+   "b": "h"
+  },
+  "reinforcement_learning": {
+   "y": 1989,
+   "b": "h"
+  },
+  "expert_system": {
+   "y": 1965,
+   "b": "h"
+  },
+  "decision_tree_algorithm": {
+   "y": 1963,
+   "b": "h"
+  },
+  "random_forest": {
+   "y": 2001,
+   "b": "h"
+  },
+  "support_vector_machine": {
+   "y": 1995,
+   "b": "h"
+  },
+  "k_means_clustering": {
+   "y": 1957,
+   "b": "h"
+  },
+  "gradient_descent": {
+   "y": 1847,
+   "b": "h"
+  },
+  "artificial_general_intelligence_concept": {
+   "y": 1965,
+   "b": "h"
+  },
+  "ai_alignment": {
+   "y": 1960,
+   "b": "h"
+  },
+  "explainable_ai": {
+   "y": 2016,
+   "b": "h"
+  },
+  "federated_learning": {
+   "y": 2016,
+   "b": "h"
+  },
+  "homomorphic_encryption": {
+   "y": 2009,
+   "b": "h"
+  },
+  "blockchain": {
+   "y": 2008,
+   "b": "h"
+  },
+  "smart_contract": {
+   "y": 1994,
+   "b": "h"
+  },
+  "cryptocurrency": {
+   "y": 2009,
+   "b": "h"
+  },
+  "bitcoin": {
+   "y": 2009,
+   "b": "h"
+  },
+  "ethereum": {
+   "y": 2015,
+   "b": "h"
+  },
+  "zero_knowledge_proof": {
+   "y": 1985,
+   "b": "h"
+  },
+  "digital_signature": {
+   "y": 1976,
+   "b": "h"
+  },
+  "public_key_infrastructure": {
+   "y": 1988,
+   "b": "h"
+  },
+  "search_engine": {
+   "y": 1990,
+   "b": "h"
+  },
+  "social_network": {
+   "y": 1997,
+   "b": "h"
+  },
+  "wikipedia": {
+   "y": 2001,
+   "b": "h"
+  },
+  "open_source_software": {
+   "y": 1998,
+   "b": "h"
+  },
+  "version_control": {
+   "y": 1972,
+   "b": "h"
+  },
+  "git": {
+   "y": 2005,
+   "b": "h"
+  },
+  "containerization": {
+   "y": 2000,
+   "b": "h"
+  },
+  "docker": {
+   "y": 2013,
+   "b": "h"
+  },
+  "kubernetes": {
+   "y": 2014,
+   "b": "h"
+  },
+  "api": {
+   "y": 1968,
+   "b": "h"
+  },
+  "database": {
+   "y": 1960,
+   "b": "h"
+  },
+  "relational_database": {
+   "y": 1970,
+   "b": "h"
+  },
+  "sql": {
+   "y": 1974,
+   "b": "h"
+  },
+  "nosql_database": {
+   "y": 2009,
+   "b": "h"
+  },
+  "data_warehouse": {
+   "y": 1988,
+   "b": "h"
+  },
+  "data_lake": {
+   "y": 2010,
+   "b": "h"
+  },
+  "computer_vision": {
+   "y": 1966,
+   "b": "h"
+  },
+  "optical_character_recognition": {
+   "y": 1914,
+   "b": "h"
+  },
+  "speech_recognition": {
+   "y": 1952,
+   "b": "h"
+  },
+  "text_to_speech": {
+   "y": 1968,
+   "b": "h"
+  },
+  "machine_translation": {
+   "y": 1954,
+   "b": "h"
+  },
+  "recommendation_system": {
+   "y": 1994,
+   "b": "h"
+  },
+  "autonomous_agent": {
+   "y": 1995,
+   "b": "h"
+  },
+  "robotics_operating_system": {
+   "y": 2007,
+   "b": "h"
+  },
+  "internet_of_things": {
+   "y": 1999,
+   "b": "h"
+  },
+  "digital_twin": {
+   "y": 2002,
+   "b": "h"
+  },
+  "augmented_reality": {
+   "y": 1968,
+   "b": "h"
+  },
+  "virtual_reality": {
+   "y": 1962,
+   "b": "h"
+  },
+  "mixed_reality": {
+   "y": 1994,
+   "b": "h"
+  },
+  "haptic_interface": {
+   "y": 1970,
+   "b": "h"
+  },
+  "brain_computer_interface": {
+   "y": 1973,
+   "b": "h"
+  },
+  "neuromorphic_chip": {
+   "y": 1990,
+   "b": "h"
+  },
+  "dna_data_storage": {
+   "y": 2012,
+   "b": "h"
+  },
+  "memristor": {
+   "y": 2008,
+   "b": "h"
+  },
+  "optical_computing": {
+   "y": 1985,
+   "b": "h"
+  },
+  "cloud_gaming": {
+   "y": 2010,
+   "b": "h"
+  },
+  "metaverse_concept": {
+   "y": 1992,
+   "b": "h"
+  },
+  "satellite_internet": {
+   "y": 2019,
+   "b": "h"
+  },
+  "mesh_network": {
+   "y": 1997,
+   "b": "h"
+  },
+  "content_delivery_network": {
+   "y": 1998,
+   "b": "h"
+  },
+  "cybersecurity": {
+   "y": 1972,
+   "b": "h"
+  },
+  "computer_virus": {
+   "y": 1971,
+   "b": "h"
+  },
+  "ransomware": {
+   "y": 1989,
+   "b": "h"
+  },
+  "firewall": {
+   "y": 1988,
+   "b": "h"
+  },
+  "intrusion_detection_system": {
+   "y": 1980,
+   "b": "h"
+  },
+  "password_manager": {
+   "y": 1997,
+   "b": "h"
+  },
+  "captcha": {
+   "y": 2000,
+   "b": "h"
+  },
+  "open_data": {
+   "y": 2009,
+   "b": "h"
+  },
+  "algorithmic_bias": {
+   "y": 1996,
+   "b": "h"
+  },
+  "watt_steam_engine": {
+   "y": 1769,
+   "b": "h"
+  },
+  "diesel_engine": {
+   "y": 1893,
+   "b": "h"
+  },
+  "jet_engine": {
+   "y": 1939,
+   "b": "h"
+  },
+  "turbofan_engine": {
+   "y": 1943,
+   "b": "h"
+  },
+  "rocket_engine": {
+   "y": 1926,
+   "b": "h"
+  },
+  "wankel_engine": {
+   "y": 1957,
+   "b": "h"
+  },
+  "induction_motor": {
+   "y": 1887,
+   "b": "h"
+  },
+  "brushless_dc_motor": {
+   "y": 1962,
+   "b": "h"
+  },
+  "generator": {
+   "y": 1831,
+   "b": "h"
+  },
+  "dynamo": {
+   "y": 1832,
+   "b": "h"
+  },
+  "transformer": {
+   "y": 1885,
+   "b": "h"
+  },
+  "alternating_current_grid": {
+   "y": 1886,
+   "b": "h"
+  },
+  "direct_current_transmission": {
+   "y": 1882,
+   "b": "h"
+  },
+  "three_phase_power": {
+   "y": 1891,
+   "b": "h"
+  },
+  "tidal_power_station": {
+   "y": 1966,
+   "b": "h"
+  },
+  "offshore_wind_farm": {
+   "y": 1991,
+   "b": "h"
+  },
+  "floating_wind_turbine": {
+   "y": 2009,
+   "b": "h"
+  },
+  "solar_photovoltaic_cell": {
+   "y": 1954,
+   "b": "h"
+  },
+  "concentrated_solar_power": {
+   "y": 1913,
+   "b": "h"
+  },
+  "perovskite_solar_cell": {
+   "y": 2009,
+   "b": "h"
+  },
+  "solar_thermal_collector": {
+   "y": 1767,
+   "b": "h"
+  },
+  "geothermal_power_plant": {
+   "y": 1904,
+   "b": "h"
+  },
+  "nuclear_fission_reactor": {
+   "y": 1942,
+   "b": "h"
+  },
+  "pressurized_water_reactor": {
+   "y": 1957,
+   "b": "h"
+  },
+  "boiling_water_reactor": {
+   "y": 1957,
+   "b": "h"
+  },
+  "candu_reactor": {
+   "y": 1962,
+   "b": "h"
+  },
+  "fast_breeder_reactor": {
+   "y": 1951,
+   "b": "h"
+  },
+  "molten_salt_reactor": {
+   "y": 1954,
+   "b": "h"
+  },
+  "small_modular_reactor": {
+   "y": 2012,
+   "b": "h"
+  },
+  "nuclear_fusion_reactor": {
+   "y": 2060,
+   "b": "p"
+  },
+  "tokamak": {
+   "y": 1958,
+   "b": "h"
+  },
+  "stellarator": {
+   "y": 1951,
+   "b": "h"
+  },
+  "inertial_confinement_fusion": {
+   "y": 1972,
+   "b": "h"
+  },
+  "iter": {
+   "y": 2006,
+   "b": "h"
+  },
+  "magnetic_confinement": {
+   "y": 1951,
+   "b": "h"
+  },
+  "laser_ignition_fusion": {
+   "y": 2022,
+   "b": "h"
+  },
+  "thorium_fuel_cycle": {
+   "y": 1960,
+   "b": "h"
+  },
+  "radioisotope_thermoelectric_generator": {
+   "y": 1961,
+   "b": "h"
+  },
+  "battery_electric_vehicle": {
+   "y": 1881,
+   "b": "h"
+  },
+  "hybrid_vehicle": {
+   "y": 1997,
+   "b": "h"
+  },
+  "hydrogen_fuel_cell_vehicle": {
+   "y": 1966,
+   "b": "h"
+  },
+  "regenerative_braking": {
+   "y": 1967,
+   "b": "h"
+  },
+  "maglev_train": {
+   "y": 1979,
+   "b": "h"
+  },
+  "hyperloop_concept": {
+   "y": 2013,
+   "b": "h"
+  },
+  "monorail": {
+   "y": 1901,
+   "b": "h"
+  },
+  "conveyor_belt": {
+   "y": 1901,
+   "b": "h"
+  },
+  "assembly_line": {
+   "y": 1913,
+   "b": "h"
+  },
+  "industrial_robot_arm": {
+   "y": 1961,
+   "b": "h"
+  },
+  "lathe": {
+   "y": -1300,
+   "b": "h"
+  },
+  "milling_machine": {
+   "y": 1818,
+   "b": "h"
+  },
+  "stereolithography": {
+   "y": 1984,
+   "b": "h"
+  },
+  "selective_laser_sintering": {
+   "y": 1986,
+   "b": "h"
+  },
+  "additive_manufacturing": {
+   "y": 1984,
+   "b": "h"
+  },
+  "computer_aided_design": {
+   "y": 1963,
+   "b": "h"
+  },
+  "finite_element_analysis": {
+   "y": 1956,
+   "b": "h"
+  }
+ }
+}

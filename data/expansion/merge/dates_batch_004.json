@@ -1,0 +1,1453 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 4,
+ "range": "items[760..1119]",
+ "items": {
+  "lisbon_earthquake_of_1755": {
+   "y": 1755,
+   "b": "h"
+  },
+  "mount_tambora_eruption": {
+   "y": 1815,
+   "b": "h"
+  },
+  "krakatoa_eruption": {
+   "y": 1883,
+   "b": "h"
+  },
+  "mount_st_helens_eruption": {
+   "y": 1980,
+   "b": "h"
+  },
+  "yellowstone_supereruption_hypothesis": {
+   "y": 1970,
+   "b": "h"
+  },
+  "hindenburg_disaster": {
+   "y": 1937,
+   "b": "h"
+  },
+  "titanic_sinking": {
+   "y": 1912,
+   "b": "h"
+  },
+  "challenger_disaster": {
+   "y": 1986,
+   "b": "h"
+  },
+  "columbia_shuttle_disaster": {
+   "y": 2003,
+   "b": "h"
+  },
+  "rana_plaza_collapse": {
+   "y": 2013,
+   "b": "h"
+  },
+  "sampoong_department_store_collapse": {
+   "y": 1995,
+   "b": "h"
+  },
+  "great_molasses_flood": {
+   "y": 1919,
+   "b": "h"
+  },
+  "johnstown_flood": {
+   "y": 1889,
+   "b": "h"
+  },
+  "galveston_hurricane_of_1900": {
+   "y": 1900,
+   "b": "h"
+  },
+  "hurricane_katrina": {
+   "y": 2005,
+   "b": "h"
+  },
+  "cyclone_nargis": {
+   "y": 2008,
+   "b": "h"
+  },
+  "typhoon_haiyan": {
+   "y": 2013,
+   "b": "h"
+  },
+  "european_heatwave_of_2003": {
+   "y": 2003,
+   "b": "h"
+  },
+  "2021_pacific_northwest_heat_dome": {
+   "y": 2021,
+   "b": "h"
+  },
+  "great_smog_of_1952": {
+   "y": 1952,
+   "b": "h"
+  },
+  "london_beer_flood": {
+   "y": 1814,
+   "b": "h"
+  },
+  "great_fire_of_london": {
+   "y": 1666,
+   "b": "h"
+  },
+  "chicago_fire_of_1871": {
+   "y": 1871,
+   "b": "h"
+  },
+  "triangle_shirtwaist_factory_fire": {
+   "y": 1911,
+   "b": "h"
+  },
+  "grenfell_tower_fire": {
+   "y": 2017,
+   "b": "h"
+  },
+  "station_nightclub_fire": {
+   "y": 2003,
+   "b": "h"
+  },
+  "centralia_mine_fire": {
+   "y": 1962,
+   "b": "h"
+  },
+  "sichuan_earthquake": {
+   "y": 2008,
+   "b": "h"
+  },
+  "tangshan_earthquake": {
+   "y": 1976,
+   "b": "h"
+  },
+  "bhola_cyclone": {
+   "y": 1970,
+   "b": "h"
+  },
+  "banqiao_dam_failure": {
+   "y": 1975,
+   "b": "h"
+  },
+  "aral_sea_ecological_disaster": {
+   "y": 1960,
+   "b": "h"
+  },
+  "love_canal_environmental_crisis": {
+   "y": 1978,
+   "b": "h"
+  },
+  "great_barrier_reef_bleaching_event": {
+   "y": 1998,
+   "b": "h"
+  },
+  "amazon_rainforest_fires": {
+   "y": 2019,
+   "b": "h"
+  },
+  "exxon_valdez_ecological_impact": {
+   "y": 1989,
+   "b": "h"
+  },
+  "germ_theory_of_disease": {
+   "y": 1861,
+   "b": "h"
+  },
+  "miasma_theory": {
+   "y": -400,
+   "b": "h"
+  },
+  "cell_theory": {
+   "y": 1839,
+   "b": "h"
+  },
+  "humoral_theory": {
+   "y": -400,
+   "b": "h"
+  },
+  "anesthesia": {
+   "y": 1846,
+   "b": "h"
+  },
+  "antiseptic_surgery": {
+   "y": 1867,
+   "b": "h"
+  },
+  "aseptic_technique": {
+   "y": 1886,
+   "b": "h"
+  },
+  "germ_free_surgery": {
+   "y": 1890,
+   "b": "h"
+  },
+  "blood_typing": {
+   "y": 1901,
+   "b": "h"
+  },
+  "rh_factor": {
+   "y": 1940,
+   "b": "h"
+  },
+  "organ_transplantation": {
+   "y": 1954,
+   "b": "h"
+  },
+  "kidney_dialysis": {
+   "y": 1943,
+   "b": "h"
+  },
+  "heart_lung_machine": {
+   "y": 1953,
+   "b": "h"
+  },
+  "cardiac_pacemaker": {
+   "y": 1958,
+   "b": "h"
+  },
+  "insulin_therapy": {
+   "y": 1922,
+   "b": "h"
+  },
+  "streptomycin": {
+   "y": 1943,
+   "b": "h"
+  },
+  "sulfonamide_drugs": {
+   "y": 1935,
+   "b": "h"
+  },
+  "antibiotic_resistance": {
+   "y": 1945,
+   "b": "h"
+  },
+  "antiviral_therapy": {
+   "y": 1963,
+   "b": "h"
+  },
+  "antiretroviral_therapy": {
+   "y": 1996,
+   "b": "h"
+  },
+  "chemotherapy": {
+   "y": 1942,
+   "b": "h"
+  },
+  "radiotherapy": {
+   "y": 1896,
+   "b": "h"
+  },
+  "immunotherapy": {
+   "y": 1891,
+   "b": "h"
+  },
+  "car_t_cell_therapy": {
+   "y": 2017,
+   "b": "h"
+  },
+  "monoclonal_antibody": {
+   "y": 1975,
+   "b": "h"
+  },
+  "mrna_vaccine": {
+   "y": 2020,
+   "b": "h"
+  },
+  "attenuated_vaccine": {
+   "y": 1881,
+   "b": "h"
+  },
+  "inactivated_vaccine": {
+   "y": 1896,
+   "b": "h"
+  },
+  "toxoid_vaccine": {
+   "y": 1923,
+   "b": "h"
+  },
+  "viral_vector_vaccine": {
+   "y": 2000,
+   "b": "h"
+  },
+  "smallpox_vaccination": {
+   "y": 1796,
+   "b": "h"
+  },
+  "bcg_vaccine": {
+   "y": 1921,
+   "b": "h"
+  },
+  "polio_vaccine": {
+   "y": 1955,
+   "b": "h"
+  },
+  "rabies_vaccine": {
+   "y": 1885,
+   "b": "h"
+  },
+  "tetanus_vaccine": {
+   "y": 1924,
+   "b": "h"
+  },
+  "hpv_vaccine": {
+   "y": 2006,
+   "b": "h"
+  },
+  "malaria_vaccine": {
+   "y": 2021,
+   "b": "h"
+  },
+  "crispr_gene_therapy": {
+   "y": 2020,
+   "b": "h"
+  },
+  "gene_editing_therapy": {
+   "y": 2019,
+   "b": "h"
+  },
+  "stem_cell_therapy": {
+   "y": 1968,
+   "b": "h"
+  },
+  "regenerative_medicine": {
+   "y": 1992,
+   "b": "h"
+  },
+  "tissue_engineering": {
+   "y": 1985,
+   "b": "h"
+  },
+  "organoid": {
+   "y": 2009,
+   "b": "h"
+  },
+  "bioprinting": {
+   "y": 2003,
+   "b": "h"
+  },
+  "prosthetic_limb": {
+   "y": 1508,
+   "b": "h"
+  },
+  "bionic_eye": {
+   "y": 2013,
+   "b": "h"
+  },
+  "insulin_pump": {
+   "y": 1963,
+   "b": "h"
+  },
+  "continuous_glucose_monitor": {
+   "y": 1999,
+   "b": "h"
+  },
+  "pulse_oximeter": {
+   "y": 1974,
+   "b": "h"
+  },
+  "electrocardiogram": {
+   "y": 1903,
+   "b": "h"
+  },
+  "electroencephalogram": {
+   "y": 1924,
+   "b": "h"
+  },
+  "ct_scanner": {
+   "y": 1971,
+   "b": "h"
+  },
+  "pet_scanner": {
+   "y": 1973,
+   "b": "h"
+  },
+  "ultrasound_imaging": {
+   "y": 1956,
+   "b": "h"
+  },
+  "x_ray_radiography": {
+   "y": 1895,
+   "b": "h"
+  },
+  "endoscope": {
+   "y": 1806,
+   "b": "h"
+  },
+  "laparoscope": {
+   "y": 1901,
+   "b": "h"
+  },
+  "robotic_surgery_system": {
+   "y": 1985,
+   "b": "h"
+  },
+  "iron_lung": {
+   "y": 1928,
+   "b": "h"
+  },
+  "incubator_for_newborns": {
+   "y": 1880,
+   "b": "h"
+  },
+  "blood_bank": {
+   "y": 1937,
+   "b": "h"
+  },
+  "biobank": {
+   "y": 1994,
+   "b": "h"
+  },
+  "clinical_trial": {
+   "y": 1747,
+   "b": "h"
+  },
+  "double_blind_trial": {
+   "y": 1948,
+   "b": "h"
+  },
+  "placebo_effect": {
+   "y": 1955,
+   "b": "h"
+  },
+  "evidence_based_medicine": {
+   "y": 1992,
+   "b": "h"
+  },
+  "epidemiological_transition": {
+   "y": 1971,
+   "b": "h"
+  },
+  "reproductive_health": {
+   "y": 1994,
+   "b": "h"
+  },
+  "microbiome": {
+   "y": 2001,
+   "b": "h"
+  },
+  "human_genome_project": {
+   "y": 1990,
+   "b": "h"
+  },
+  "personalized_medicine": {
+   "y": 1998,
+   "b": "h"
+  },
+  "pharmacogenomics": {
+   "y": 1997,
+   "b": "h"
+  },
+  "neuroprosthetics": {
+   "y": 1978,
+   "b": "h"
+  },
+  "artificial_pancreas": {
+   "y": 2016,
+   "b": "h"
+  },
+  "vaccine_adjuvant": {
+   "y": 1926,
+   "b": "h"
+  },
+  "prion": {
+   "y": 1982,
+   "b": "h"
+  },
+  "oncology": {
+   "y": 1900,
+   "b": "h"
+  },
+  "virology": {
+   "y": 1892,
+   "b": "h"
+  },
+  "immunology": {
+   "y": 1890,
+   "b": "h"
+  },
+  "pathology": {
+   "y": 1761,
+   "b": "h"
+  },
+  "histology": {
+   "y": 1819,
+   "b": "h"
+  },
+  "anatomical_atlas": {
+   "y": 1543,
+   "b": "h"
+  },
+  "gray_s_anatomy": {
+   "y": 1858,
+   "b": "h"
+  },
+  "natural_selection": {
+   "y": 1859,
+   "b": "h"
+  },
+  "genetic_drift": {
+   "y": 1931,
+   "b": "h"
+  },
+  "gene_flow": {
+   "y": 1930,
+   "b": "h"
+  },
+  "mutation": {
+   "y": 1901,
+   "b": "h"
+  },
+  "speciation": {
+   "y": 1859,
+   "b": "h"
+  },
+  "adaptive_radiation": {
+   "y": 1902,
+   "b": "h"
+  },
+  "convergent_evolution": {
+   "y": 1895,
+   "b": "h"
+  },
+  "coevolution": {
+   "y": 1964,
+   "b": "h"
+  },
+  "sexual_selection": {
+   "y": 1871,
+   "b": "h"
+  },
+  "kin_selection": {
+   "y": 1964,
+   "b": "h"
+  },
+  "inclusive_fitness": {
+   "y": 1964,
+   "b": "h"
+  },
+  "punctuated_equilibrium": {
+   "y": 1972,
+   "b": "h"
+  },
+  "phylogenetic_tree": {
+   "y": 1837,
+   "b": "h"
+  },
+  "cladistics": {
+   "y": 1950,
+   "b": "h"
+  },
+  "linnaean_taxonomy": {
+   "y": 1735,
+   "b": "h"
+  },
+  "binomial_nomenclature": {
+   "y": 1753,
+   "b": "h"
+  },
+  "mendelian_inheritance": {
+   "y": 1866,
+   "b": "h"
+  },
+  "chromosome_theory_of_inheritance": {
+   "y": 1902,
+   "b": "h"
+  },
+  "rna_world_hypothesis": {
+   "y": 1986,
+   "b": "h"
+  },
+  "central_dogma_of_molecular_biology": {
+   "y": 1958,
+   "b": "h"
+  },
+  "epigenetics": {
+   "y": 1942,
+   "b": "h"
+  },
+  "transposon": {
+   "y": 1948,
+   "b": "h"
+  },
+  "plasmid": {
+   "y": 1952,
+   "b": "h"
+  },
+  "bacteriophage": {
+   "y": 1915,
+   "b": "h"
+  },
+  "crispr_cas9": {
+   "y": 2012,
+   "b": "h"
+  },
+  "restriction_enzyme": {
+   "y": 1970,
+   "b": "h"
+  },
+  "polymerase_chain_reaction": {
+   "y": 1983,
+   "b": "h"
+  },
+  "gel_electrophoresis": {
+   "y": 1955,
+   "b": "h"
+  },
+  "sanger_sequencing": {
+   "y": 1977,
+   "b": "h"
+  },
+  "next_generation_sequencing": {
+   "y": 2005,
+   "b": "h"
+  },
+  "metagenomics": {
+   "y": 1998,
+   "b": "h"
+  },
+  "synthetic_biology": {
+   "y": 2000,
+   "b": "h"
+  },
+  "directed_evolution": {
+   "y": 1993,
+   "b": "h"
+  },
+  "gene_drive": {
+   "y": 2014,
+   "b": "h"
+  },
+  "gfp": {
+   "y": 1962,
+   "b": "h"
+  },
+  "bioluminescence": {
+   "y": -350,
+   "b": "h"
+  },
+  "photosynthesis": {
+   "y": 1779,
+   "b": "h"
+  },
+  "calvin_cycle": {
+   "y": 1950,
+   "b": "h"
+  },
+  "cellular_respiration": {
+   "y": 1780,
+   "b": "h"
+  },
+  "krebs_cycle": {
+   "y": 1937,
+   "b": "h"
+  },
+  "electron_transport_chain": {
+   "y": 1961,
+   "b": "h"
+  },
+  "mitochondrion": {
+   "y": 1890,
+   "b": "h"
+  },
+  "chloroplast": {
+   "y": 1883,
+   "b": "h"
+  },
+  "ribosome": {
+   "y": 1955,
+   "b": "h"
+  },
+  "golgi_apparatus": {
+   "y": 1898,
+   "b": "h"
+  },
+  "endoplasmic_reticulum": {
+   "y": 1945,
+   "b": "h"
+  },
+  "lysosome": {
+   "y": 1955,
+   "b": "h"
+  },
+  "cytoskeleton": {
+   "y": 1903,
+   "b": "h"
+  },
+  "cell_membrane": {
+   "y": 1925,
+   "b": "h"
+  },
+  "stem_cell": {
+   "y": 1961,
+   "b": "h"
+  },
+  "apoptosis": {
+   "y": 1972,
+   "b": "h"
+  },
+  "mitosis": {
+   "y": 1882,
+   "b": "h"
+  },
+  "meiosis": {
+   "y": 1876,
+   "b": "h"
+  },
+  "embryogenesis": {
+   "y": -350,
+   "b": "h"
+  },
+  "morphogenesis": {
+   "y": 1952,
+   "b": "h"
+  },
+  "circadian_rhythm": {
+   "y": 1729,
+   "b": "h"
+  },
+  "neural_network_in_brain": {
+   "y": 1888,
+   "b": "h"
+  },
+  "synapse": {
+   "y": 1897,
+   "b": "h"
+  },
+  "action_potential": {
+   "y": 1952,
+   "b": "h"
+  },
+  "neurotransmitter": {
+   "y": 1921,
+   "b": "h"
+  },
+  "mycorrhiza": {
+   "y": 1885,
+   "b": "h"
+  },
+  "nitrogen_fixation": {
+   "y": 1888,
+   "b": "h"
+  },
+  "carbon_cycle": {
+   "y": 1958,
+   "b": "h"
+  },
+  "nitrogen_cycle": {
+   "y": 1890,
+   "b": "h"
+  },
+  "food_web": {
+   "y": 1927,
+   "b": "h"
+  },
+  "trophic_cascade": {
+   "y": 1980,
+   "b": "h"
+  },
+  "keystone_species": {
+   "y": 1966,
+   "b": "h"
+  },
+  "ecological_succession": {
+   "y": 1899,
+   "b": "h"
+  },
+  "island_biogeography": {
+   "y": 1967,
+   "b": "h"
+  },
+  "metapopulation": {
+   "y": 1969,
+   "b": "h"
+  },
+  "biodiversity_hotspot": {
+   "y": 1988,
+   "b": "h"
+  },
+  "coral_bleaching": {
+   "y": 1980,
+   "b": "h"
+  },
+  "mangrove_ecosystem": {
+   "y": 1960,
+   "b": "h"
+  },
+  "peatland": {
+   "y": 1900,
+   "b": "h"
+  },
+  "permafrost_thaw": {
+   "y": 1990,
+   "b": "h"
+  },
+  "invasive_species": {
+   "y": 1958,
+   "b": "h"
+  },
+  "ecological_restoration": {
+   "y": 1935,
+   "b": "h"
+  },
+  "rewilding": {
+   "y": 1998,
+   "b": "h"
+  },
+  "seed_bank": {
+   "y": 1984,
+   "b": "h"
+  },
+  "gene_bank": {
+   "y": 1921,
+   "b": "h"
+  },
+  "wildlife_corridor": {
+   "y": 1971,
+   "b": "h"
+  },
+  "pollinator_decline": {
+   "y": 1996,
+   "b": "h"
+  },
+  "colony_collapse_disorder": {
+   "y": 2006,
+   "b": "h"
+  },
+  "algal_bloom": {
+   "y": 1880,
+   "b": "h"
+  },
+  "eutrophication": {
+   "y": 1907,
+   "b": "h"
+  },
+  "ocean_acidification": {
+   "y": 2003,
+   "b": "h"
+  },
+  "biomagnification": {
+   "y": 1962,
+   "b": "h"
+  },
+  "bioaccumulation": {
+   "y": 1962,
+   "b": "h"
+  },
+  "microplastic_pollution": {
+   "y": 2004,
+   "b": "h"
+  },
+  "mycelium": {
+   "y": 1873,
+   "b": "h"
+  },
+  "lichen": {
+   "y": -300,
+   "b": "h"
+  },
+  "extremophile": {
+   "y": 1974,
+   "b": "h"
+  },
+  "tardigrade": {
+   "y": 1773,
+   "b": "h"
+  },
+  "deep_sea_vent_ecosystem": {
+   "y": 1977,
+   "b": "h"
+  },
+  "hydrothermal_vent_worm": {
+   "y": 1977,
+   "b": "h"
+  },
+  "synthetic_organism": {
+   "y": 2010,
+   "b": "h"
+  },
+  "periodic_table": {
+   "y": 1869,
+   "b": "h"
+  },
+  "atomic_theory": {
+   "y": 1808,
+   "b": "h"
+  },
+  "dalton_s_atomic_model": {
+   "y": 1808,
+   "b": "h"
+  },
+  "thomson_plum_pudding_model": {
+   "y": 1904,
+   "b": "h"
+  },
+  "rutherford_atomic_model": {
+   "y": 1911,
+   "b": "h"
+  },
+  "bohr_atomic_model": {
+   "y": 1913,
+   "b": "h"
+  },
+  "quantum_atomic_model": {
+   "y": 1926,
+   "b": "h"
+  },
+  "covalent_bond": {
+   "y": 1916,
+   "b": "h"
+  },
+  "ionic_bond": {
+   "y": 1916,
+   "b": "h"
+  },
+  "metallic_bond": {
+   "y": 1900,
+   "b": "h"
+  },
+  "hydrogen_bond": {
+   "y": 1920,
+   "b": "h"
+  },
+  "van_der_waals_force": {
+   "y": 1873,
+   "b": "h"
+  },
+  "electronegativity": {
+   "y": 1932,
+   "b": "h"
+  },
+  "chemical_equilibrium": {
+   "y": 1864,
+   "b": "h"
+  },
+  "le_chatelier_s_principle": {
+   "y": 1884,
+   "b": "h"
+  },
+  "reaction_kinetics": {
+   "y": 1850,
+   "b": "h"
+  },
+  "activation_energy": {
+   "y": 1889,
+   "b": "h"
+  },
+  "catalysis": {
+   "y": 1835,
+   "b": "h"
+  },
+  "haber_bosch_process": {
+   "y": 1913,
+   "b": "h"
+  },
+  "contact_process": {
+   "y": 1831,
+   "b": "h"
+  },
+  "solvay_process": {
+   "y": 1861,
+   "b": "h"
+  },
+  "ostwald_process": {
+   "y": 1902,
+   "b": "h"
+  },
+  "electrolysis": {
+   "y": 1800,
+   "b": "h"
+  },
+  "galvanization": {
+   "y": 1742,
+   "b": "h"
+  },
+  "polymerization": {
+   "y": 1920,
+   "b": "h"
+  },
+  "vulcanization": {
+   "y": 1839,
+   "b": "h"
+  },
+  "polyethylene": {
+   "y": 1933,
+   "b": "h"
+  },
+  "polypropylene": {
+   "y": 1954,
+   "b": "h"
+  },
+  "polycarbonate": {
+   "y": 1953,
+   "b": "h"
+  },
+  "epoxy_resin": {
+   "y": 1936,
+   "b": "h"
+  },
+  "aerogel": {
+   "y": 1931,
+   "b": "h"
+  },
+  "graphene": {
+   "y": 2004,
+   "b": "h"
+  },
+  "carbon_nanotube": {
+   "y": 1991,
+   "b": "h"
+  },
+  "fullerene": {
+   "y": 1985,
+   "b": "h"
+  },
+  "quantum_dot": {
+   "y": 1981,
+   "b": "h"
+  },
+  "perovskite_crystal": {
+   "y": 1839,
+   "b": "h"
+  },
+  "metal_organic_framework": {
+   "y": 1995,
+   "b": "h"
+  },
+  "zeolite": {
+   "y": 1756,
+   "b": "h"
+  },
+  "silica_gel": {
+   "y": 1918,
+   "b": "h"
+  },
+  "shape_memory_alloy": {
+   "y": 1962,
+   "b": "h"
+  },
+  "superalloy": {
+   "y": 1940,
+   "b": "h"
+  },
+  "self_healing_concrete": {
+   "y": 2006,
+   "b": "h"
+  },
+  "transparent_aluminum_concept": {
+   "y": 1986,
+   "b": "h"
+  },
+  "bioplastic": {
+   "y": 1926,
+   "b": "h"
+  },
+  "conductive_polymer": {
+   "y": 1977,
+   "b": "h"
+  },
+  "hydrogel": {
+   "y": 1960,
+   "b": "h"
+  },
+  "phase_change_material": {
+   "y": 1940,
+   "b": "h"
+  },
+  "photonic_crystal": {
+   "y": 1987,
+   "b": "h"
+  },
+  "metamaterial": {
+   "y": 1999,
+   "b": "h"
+  },
+  "superconductor": {
+   "y": 1911,
+   "b": "h"
+  },
+  "high_entropy_alloy": {
+   "y": 2004,
+   "b": "h"
+  },
+  "lithium_ion_battery_chemistry": {
+   "y": 1991,
+   "b": "h"
+  },
+  "solid_state_electrolyte": {
+   "y": 1960,
+   "b": "h"
+  },
+  "sodium_ion_battery": {
+   "y": 1980,
+   "b": "h"
+  },
+  "flow_battery": {
+   "y": 1974,
+   "b": "h"
+  },
+  "hydrogen_storage_alloy": {
+   "y": 1970,
+   "b": "h"
+  },
+  "carbon_capture_solvent": {
+   "y": 1930,
+   "b": "h"
+  },
+  "direct_air_capture_sorbent": {
+   "y": 1999,
+   "b": "h"
+  },
+  "green_ammonia": {
+   "y": 2013,
+   "b": "h"
+  },
+  "synthetic_fuel": {
+   "y": 1925,
+   "b": "h"
+  },
+  "photocatalysis": {
+   "y": 1972,
+   "b": "h"
+  },
+  "artificial_photosynthesis": {
+   "y": 1912,
+   "b": "h"
+  },
+  "electrochemical_synthesis": {
+   "y": 1834,
+   "b": "h"
+  },
+  "microfluidic_chip": {
+   "y": 1990,
+   "b": "h"
+  },
+  "lab_on_a_chip": {
+   "y": 1990,
+   "b": "h"
+  },
+  "chemical_vapor_deposition": {
+   "y": 1960,
+   "b": "h"
+  },
+  "atomic_layer_deposition": {
+   "y": 1974,
+   "b": "h"
+  },
+  "3d_printing_resin": {
+   "y": 1984,
+   "b": "h"
+  },
+  "nanoparticle": {
+   "y": 1857,
+   "b": "h"
+  },
+  "colloid": {
+   "y": 1861,
+   "b": "h"
+  },
+  "emulsion": {
+   "y": 1900,
+   "b": "h"
+  },
+  "surfactant": {
+   "y": 1900,
+   "b": "h"
+  },
+  "liquid_crystal": {
+   "y": 1888,
+   "b": "h"
+  },
+  "glass_transition": {
+   "y": 1920,
+   "b": "h"
+  },
+  "crystallography": {
+   "y": 1912,
+   "b": "h"
+  },
+  "x_ray_diffraction": {
+   "y": 1912,
+   "b": "h"
+  },
+  "mass_spectrometry": {
+   "y": 1912,
+   "b": "h"
+  },
+  "nuclear_magnetic_resonance_spectroscopy": {
+   "y": 1946,
+   "b": "h"
+  },
+  "chromatography": {
+   "y": 1903,
+   "b": "h"
+  },
+  "titration": {
+   "y": 1729,
+   "b": "h"
+  },
+  "ph_indicator": {
+   "y": 1664,
+   "b": "h"
+  },
+  "buffer_solution": {
+   "y": 1900,
+   "b": "h"
+  },
+  "supercritical_fluid": {
+   "y": 1822,
+   "b": "h"
+  },
+  "classical_mechanics": {
+   "y": 1687,
+   "b": "h"
+  },
+  "universal_gravitation": {
+   "y": 1687,
+   "b": "h"
+  },
+  "kepler_s_laws": {
+   "y": 1609,
+   "b": "h"
+  },
+  "lagrangian_mechanics": {
+   "y": 1788,
+   "b": "h"
+  },
+  "hamiltonian_mechanics": {
+   "y": 1833,
+   "b": "h"
+  },
+  "noether_s_theorem": {
+   "y": 1918,
+   "b": "h"
+  },
+  "spacetime_curvature": {
+   "y": 1915,
+   "b": "h"
+  },
+  "lorentz_transformation": {
+   "y": 1904,
+   "b": "h"
+  },
+  "mass_energy_equivalence": {
+   "y": 1905,
+   "b": "h"
+  },
+  "quantum_mechanics": {
+   "y": 1925,
+   "b": "h"
+  },
+  "schrodinger_equation": {
+   "y": 1926,
+   "b": "h"
+  },
+  "heisenberg_uncertainty_principle": {
+   "y": 1927,
+   "b": "h"
+  },
+  "pauli_exclusion_principle": {
+   "y": 1925,
+   "b": "h"
+  },
+  "born_rule": {
+   "y": 1926,
+   "b": "h"
+  },
+  "quantum_entanglement": {
+   "y": 1935,
+   "b": "h"
+  },
+  "quantum_tunneling": {
+   "y": 1927,
+   "b": "h"
+  },
+  "quantum_superposition": {
+   "y": 1926,
+   "b": "h"
+  },
+  "quantum_decoherence": {
+   "y": 1970,
+   "b": "h"
+  },
+  "quantum_field_theory": {
+   "y": 1927,
+   "b": "h"
+  },
+  "standard_model_of_particle_physics": {
+   "y": 1973,
+   "b": "h"
+  },
+  "higgs_mechanism": {
+   "y": 1964,
+   "b": "h"
+  },
+  "electroweak_theory": {
+   "y": 1967,
+   "b": "h"
+  },
+  "quantum_chromodynamics": {
+   "y": 1973,
+   "b": "h"
+  },
+  "string_theory": {
+   "y": 1968,
+   "b": "h"
+  },
+  "loop_quantum_gravity": {
+   "y": 1986,
+   "b": "h"
+  },
+  "inflationary_cosmology": {
+   "y": 1980,
+   "b": "h"
+  },
+  "dark_matter_hypothesis": {
+   "y": 1933,
+   "b": "h"
+  },
+  "dark_energy_hypothesis": {
+   "y": 1998,
+   "b": "h"
+  },
+  "mond_theory": {
+   "y": 1983,
+   "b": "h"
+  },
+  "thermodynamics": {
+   "y": 1824,
+   "b": "h"
+  },
+  "zeroth_law_of_thermodynamics": {
+   "y": 1931,
+   "b": "h"
+  },
+  "first_law_of_thermodynamics": {
+   "y": 1850,
+   "b": "h"
+  },
+  "second_law_of_thermodynamics": {
+   "y": 1850,
+   "b": "h"
+  },
+  "third_law_of_thermodynamics": {
+   "y": 1906,
+   "b": "h"
+  },
+  "entropy": {
+   "y": 1865,
+   "b": "h"
+  },
+  "statistical_mechanics": {
+   "y": 1872,
+   "b": "h"
+  },
+  "brownian_motion": {
+   "y": 1827,
+   "b": "h"
+  },
+  "kinetic_theory_of_gases": {
+   "y": 1738,
+   "b": "h"
+  },
+  "fluid_dynamics": {
+   "y": 1738,
+   "b": "h"
+  },
+  "navier_stokes_equations": {
+   "y": 1845,
+   "b": "h"
+  },
+  "chaos_theory": {
+   "y": 1963,
+   "b": "h"
+  },
+  "butterfly_effect": {
+   "y": 1972,
+   "b": "h"
+  },
+  "fractal_geometry": {
+   "y": 1975,
+   "b": "h"
+  },
+  "topology": {
+   "y": 1895,
+   "b": "h"
+  },
+  "knot_theory": {
+   "y": 1867,
+   "b": "h"
+  },
+  "set_theory": {
+   "y": 1874,
+   "b": "h"
+  },
+  "godel_incompleteness_theorems": {
+   "y": 1931,
+   "b": "h"
+  },
+  "turing_machine": {
+   "y": 1936,
+   "b": "h"
+  },
+  "church_turing_thesis": {
+   "y": 1936,
+   "b": "h"
+  },
+  "p_versus_np_problem": {
+   "y": 1971,
+   "b": "h"
+  },
+  "prime_number_theorem": {
+   "y": 1896,
+   "b": "h"
+  },
+  "euler_identity": {
+   "y": 1748,
+   "b": "h"
+  },
+  "fourier_transform": {
+   "y": 1822,
+   "b": "h"
+  },
+  "laplace_transform": {
+   "y": 1782,
+   "b": "h"
+  },
+  "calculus": {
+   "y": 1684,
+   "b": "h"
+  },
+  "differential_equations": {
+   "y": 1693,
+   "b": "h"
+  },
+  "complex_analysis": {
+   "y": 1825,
+   "b": "h"
+  },
+  "linear_algebra": {
+   "y": 1844,
+   "b": "h"
+  },
+  "tensor_calculus": {
+   "y": 1900,
+   "b": "h"
+  },
+  "graph_theory": {
+   "y": 1736,
+   "b": "h"
+  },
+  "game_theory": {
+   "y": 1944,
+   "b": "h"
+  },
+  "information_theory": {
+   "y": 1948,
+   "b": "h"
+  }
+ }
+}

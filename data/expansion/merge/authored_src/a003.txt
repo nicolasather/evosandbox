@@ -1,0 +1,23 @@
+77|Electromagnet+Electrical Transformer|Electricity+Helmholtz Ophthalmoscope
+78|Electron+Microscope|Vacuum Tube+Microscope
+79|Grand Piano+Sonata form|Grand Piano+Music
+80|Game Design+Chinese Counting Rods|Euclidean Compass And Straightedge+Game Design
+81|Compact Disc+Gramophone|Electric Motor+Wax Cylinder
+82|Hammer Blank+Ancient Harp Frame|Wooden Lute Body+Plucked Kithara Instrument
+83|Game Design+Smartphone|Game Console+Game Design
+84|Game Console+Electric Motor|Game Design+Transistor
+85|Ancient Court Witness Stand+Theatre?|Public Ritual Procession Mask+Ancient Drum Frame
+86|Doric Column Order+Corinthian Column Capital|Ionic Column Order+Stone Vaulted Tomb
+87|Greek Celestial Sphere+Armillary Ring Sphere|Ancient Celestial Globe+Glass Sphere Blank
+88|Jacquard Punched Card Chain+Wooden Gear Pair|Marine Chronometer+Jacquard Punched Card Chain
+89|Tempera Paint+Ochre Wall Painting|Indigo Dyed Yarn+Yellow Dyed Thread
+90|Egg Tempera Medium+Layered Tempera Panel|Gilded Tempera Panel+Tempera Paint
+91|Resist Dyed Cloth+Carbon Drawing Ink|Woodblock printing+Indigo Dyed Yarn
+92|Mathematics+Geometry|Rotary Hand Mill+Geometry
+93|Game Design+Satellite Positioning|Game Console+Mathematics
+94|Game Console+Game Design|Pac-Man+Game Console
+95|Game Console+Game Design|Smartphone+Game Design
+96|Game Console+Integrated Circuit|Game Design+Integrated Circuit
+97|Game Console+Compact Disc|Game Console+Integrated Circuit
+98|Game Console+Electric Light|Nintendo Entertainment System+Smartphone
+99|Compact Disc?+Electronics|Electronics+Transparent Nitrate Roll Film

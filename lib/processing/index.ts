@@ -9,6 +9,7 @@ import type { Db } from '../types';
 import { applyProcessing, multiKey } from './overlay';
 import type { ProcessingData } from './types';
 import { REACTION_STATES } from './reactions';
+import { withExpansion } from '../expansion';
 
 /** An editor-approved extra route to an EXISTING item (never a new item). Written only by the
  *  reviewed publish step (tools/verified_content.py); see docs/VERIFIED_CONTENT_PIPELINE.md. */
@@ -27,13 +28,15 @@ export function mergeAltRoutes(data: ProcessingData, routes: readonly ApprovedAl
 }
 
 const rawProcessing = processingJson as unknown as ProcessingData;
-const known = new Set<string>([...(rawDb as unknown as Db).nodes.map(n => n.id), ...((rawDb as unknown as Db).states ?? []).map(s => s.id), ...REACTION_STATES.map(s => s.id)]);
+/** data/db.json plus the 3,255 expansion items (lib/expansion). The base file itself is never edited. */
+const baseDb: Db = withExpansion(rawDb as unknown as Db);
+const known = new Set<string>([...baseDb.nodes.map(n => n.id), ...(baseDb.states ?? []).map(s => s.id), ...REACTION_STATES.map(s => s.id)]);
 
 /** every recipe the game already owns (authored + processing), by multiset key */
 const takenKeys = (() => {
   const t = new Set<string>();
   const retired = new Set(rawProcessing.recipes.retire.map(e => `${e.id}|${multiKey(e.rec)}`));
-  for (const n of (rawDb as unknown as Db).nodes) for (const r of n.rec) if (!retired.has(`${n.id}|${multiKey(r)}`)) t.add(multiKey(r));
+  for (const n of baseDb.nodes) for (const r of n.rec) if (!retired.has(`${n.id}|${multiKey(r)}`)) t.add(multiKey(r));
   for (const e of rawProcessing.recipes.add) t.add(multiKey(e.rec));
   return t;
 })();
@@ -73,4 +76,4 @@ const withVersatile: ProcessingData = mergeAltRoutes(withEras, versatileRoutes, 
 export const processingData: ProcessingData = { ...withVersatile, states: [...withVersatile.states, ...REACTION_STATES] };
 
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
-export const playDb: Db = applyProcessing(rawDb as unknown as Db, processingData);
+export const playDb: Db = applyProcessing(baseDb, processingData);

@@ -1,0 +1,653 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức, CHƯA được anh Tuấn duyệt. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên; có thể là bản hiện đại hoá của thứ cổ hơn)",
+  "p": "prediction (tương lai, không ai bắt bẻ)",
+  "t": "timeless (không cần niên đại)"
+ },
+ "batch": 1,
+ "range": "items[0..159] of items_3255.json",
+ "items": {
+  "chopsticks": {
+   "y": -1200,
+   "b": "h"
+  },
+  "pocket_watch": {
+   "y": 1510,
+   "b": "h"
+  },
+  "astrolabe": {
+   "y": -150,
+   "b": "h"
+  },
+  "abacus": {
+   "y": -2400,
+   "b": "h"
+  },
+  "printing_press": {
+   "y": 1440,
+   "b": "h"
+  },
+  "bicycle": {
+   "y": 1817,
+   "b": "h"
+  },
+  "typewriter": {
+   "y": 1868,
+   "b": "h"
+  },
+  "microscope": {
+   "y": 1590,
+   "b": "h"
+  },
+  "electric_guitar": {
+   "y": 1931,
+   "b": "h"
+  },
+  "film_camera": {
+   "y": 1888,
+   "b": "h"
+  },
+  "electrical_transformer": {
+   "y": 1885,
+   "b": "h"
+  },
+  "nuclear_reactor": {
+   "y": 1942,
+   "b": "h"
+  },
+  "artificial_satellite": {
+   "y": 1957,
+   "b": "h"
+  },
+  "semiconductor_wafer": {
+   "y": 1958,
+   "b": "h"
+  },
+  "wind_turbine": {
+   "y": 1888,
+   "b": "h"
+  },
+  "industrial_robot": {
+   "y": 1961,
+   "b": "h"
+  },
+  "particle_accelerator": {
+   "y": 1932,
+   "b": "h"
+  },
+  "pillow": {
+   "y": -7000,
+   "b": "h"
+  },
+  "bolster_pillow": {
+   "y": -1000,
+   "b": "h"
+  },
+  "toilet_paper": {
+   "y": 1857,
+   "b": "h"
+  },
+  "public_toilet": {
+   "y": -2500,
+   "b": "h"
+  },
+  "toothbrush": {
+   "y": 1498,
+   "b": "h"
+  },
+  "toothpaste": {
+   "y": -3000,
+   "b": "h"
+  },
+  "toilet_flush": {
+   "y": 1596,
+   "b": "h"
+  },
+  "toilet_plunger": {
+   "y": 1874,
+   "b": "h"
+  },
+  "soap_bar": {
+   "y": -2800,
+   "b": "h"
+  },
+  "safety_pin": {
+   "y": 1849,
+   "b": "h"
+  },
+  "zipper": {
+   "y": 1893,
+   "b": "h"
+  },
+  "velcro": {
+   "y": 1941,
+   "b": "h"
+  },
+  "rubber_band": {
+   "y": 1845,
+   "b": "h"
+  },
+  "paper_clip": {
+   "y": 1867,
+   "b": "h"
+  },
+  "stapler": {
+   "y": 1877,
+   "b": "h"
+  },
+  "umbrella": {
+   "y": -1200,
+   "b": "h"
+  },
+  "sunglasses": {
+   "y": 1929,
+   "b": "h"
+  },
+  "thermos_flask": {
+   "y": 1892,
+   "b": "h"
+  },
+  "alarm_clock": {
+   "y": -250,
+   "b": "h"
+  },
+  "electric_kettle": {
+   "y": 1891,
+   "b": "h"
+  },
+  "instant_noodles": {
+   "y": 1958,
+   "b": "h"
+  },
+  "bubble_tea": {
+   "y": 1988,
+   "b": "h"
+  },
+  "croissant": {
+   "y": 1839,
+   "b": "h"
+  },
+  "pizza": {
+   "y": 1889,
+   "b": "h"
+  },
+  "hamburger": {
+   "y": 1900,
+   "b": "h"
+  },
+  "ice_cream_cone": {
+   "y": 1904,
+   "b": "h"
+  },
+  "microwave_oven": {
+   "y": 1946,
+   "b": "h"
+  },
+  "pressure_cooker": {
+   "y": 1679,
+   "b": "h"
+  },
+  "refrigerator": {
+   "y": 1834,
+   "b": "h"
+  },
+  "rice_cooker": {
+   "y": 1955,
+   "b": "h"
+  },
+  "vending_machine": {
+   "y": 1883,
+   "b": "h"
+  },
+  "coffee_machine": {
+   "y": 1884,
+   "b": "h"
+  },
+  "soy_sauce": {
+   "y": -200,
+   "b": "h"
+  },
+  "potato_chips": {
+   "y": 1853,
+   "b": "h"
+  },
+  "canned_food": {
+   "y": 1810,
+   "b": "h"
+  },
+  "skateboard": {
+   "y": 1950,
+   "b": "h"
+  },
+  "roller_skates": {
+   "y": 1760,
+   "b": "h"
+  },
+  "segway": {
+   "y": 2001,
+   "b": "h"
+  },
+  "hot_air_balloon": {
+   "y": 1783,
+   "b": "h"
+  },
+  "helicopter": {
+   "y": 1936,
+   "b": "h"
+  },
+  "submarine": {
+   "y": 1620,
+   "b": "h"
+  },
+  "cargo_container": {
+   "y": 1956,
+   "b": "h"
+  },
+  "traffic_light": {
+   "y": 1868,
+   "b": "h"
+  },
+  "escalator": {
+   "y": 1897,
+   "b": "h"
+  },
+  "elevator": {
+   "y": 1852,
+   "b": "h"
+  },
+  "suspension_bridge": {
+   "y": 1826,
+   "b": "h"
+  },
+  "tunnel_boring_machine": {
+   "y": 1954,
+   "b": "h"
+  },
+  "airport_runway": {
+   "y": 1910,
+   "b": "h"
+  },
+  "shipping_port_crane": {
+   "y": 1846,
+   "b": "h"
+  },
+  "high_speed_rail": {
+   "y": 1964,
+   "b": "h"
+  },
+  "stethoscope": {
+   "y": 1816,
+   "b": "h"
+  },
+  "x_ray_machine": {
+   "y": 1895,
+   "b": "h"
+  },
+  "pacemaker": {
+   "y": 1958,
+   "b": "h"
+  },
+  "artificial_heart": {
+   "y": 1982,
+   "b": "h"
+  },
+  "prosthetic_hand": {
+   "y": 1508,
+   "b": "h"
+  },
+  "wheelchair": {
+   "y": 1595,
+   "b": "h"
+  },
+  "syringe": {
+   "y": 1853,
+   "b": "h"
+  },
+  "dna_model": {
+   "y": 1953,
+   "b": "h"
+  },
+  "petri_dish": {
+   "y": 1887,
+   "b": "h"
+  },
+  "centrifuge": {
+   "y": 1864,
+   "b": "h"
+  },
+  "mri_scanner": {
+   "y": 1977,
+   "b": "h"
+  },
+  "electron_microscope": {
+   "y": 1931,
+   "b": "h"
+  },
+  "moonlight_sonata": {
+   "y": 1801,
+   "b": "h"
+  },
+  "chess": {
+   "y": 600,
+   "b": "h"
+  },
+  "vinyl_record": {
+   "y": 1948,
+   "b": "h"
+  },
+  "grand_piano": {
+   "y": 1700,
+   "b": "h"
+  },
+  "minecraft": {
+   "y": 2009,
+   "b": "h"
+  },
+  "video_game_controller": {
+   "y": 1972,
+   "b": "h"
+  },
+  "theatre_masks": {
+   "y": -500,
+   "b": "h"
+  },
+  "classical_architecture": {
+   "y": -500,
+   "b": "h"
+  },
+  "celestial_globe": {
+   "y": -250,
+   "b": "h"
+  },
+  "analytical_engine": {
+   "y": 1837,
+   "b": "h"
+  },
+  "the_starry_night": {
+   "y": 1889,
+   "b": "h"
+  },
+  "mona_lisa": {
+   "y": 1503,
+   "b": "h"
+  },
+  "the_great_wave_off_kanagawa": {
+   "y": 1831,
+   "b": "h"
+  },
+  "rubik_s_cube": {
+   "y": 1974,
+   "b": "h"
+  },
+  "tetris": {
+   "y": 1984,
+   "b": "h"
+  },
+  "super_mario_bros": {
+   "y": 1985,
+   "b": "h"
+  },
+  "pokemon": {
+   "y": 1996,
+   "b": "h"
+  },
+  "pac_man": {
+   "y": 1980,
+   "b": "h"
+  },
+  "playstation": {
+   "y": 1994,
+   "b": "h"
+  },
+  "nintendo_switch": {
+   "y": 2017,
+   "b": "h"
+  },
+  "vhs_cassette": {
+   "y": 1976,
+   "b": "h"
+  },
+  "compact_disc": {
+   "y": 1982,
+   "b": "h"
+  },
+  "hydroelectric_dam": {
+   "y": 1882,
+   "b": "h"
+  },
+  "underground_metro_system": {
+   "y": 1863,
+   "b": "h"
+  },
+  "skyscraper": {
+   "y": 1885,
+   "b": "h"
+  },
+  "desalination_plant": {
+   "y": 1954,
+   "b": "h"
+  },
+  "vertical_farm": {
+   "y": 2010,
+   "b": "h"
+  },
+  "space_telescope": {
+   "y": 1990,
+   "b": "h"
+  },
+  "underwater_research_station": {
+   "y": 1962,
+   "b": "h"
+  },
+  "floating_city": {
+   "y": 2050,
+   "b": "p"
+  },
+  "orbital_ring": {
+   "y": 2150,
+   "b": "p"
+  },
+  "interstellar_colony": {
+   "y": 2300,
+   "b": "p"
+  },
+  "steam_turbine": {
+   "y": 1884,
+   "b": "h"
+  },
+  "hydroelectric_turbine": {
+   "y": 1849,
+   "b": "h"
+  },
+  "solar_panel": {
+   "y": 1954,
+   "b": "h"
+  },
+  "oil_rig": {
+   "y": 1947,
+   "b": "h"
+  },
+  "blast_furnace": {
+   "y": -100,
+   "b": "h"
+  },
+  "industrial_conveyor_belt": {
+   "y": 1901,
+   "b": "h"
+  },
+  "radio_transmitter": {
+   "y": 1895,
+   "b": "h"
+  },
+  "fiber_optic_cable": {
+   "y": 1970,
+   "b": "h"
+  },
+  "3d_printer": {
+   "y": 1984,
+   "b": "h"
+  },
+  "cnc_machine": {
+   "y": 1952,
+   "b": "h"
+  },
+  "data_center_server_rack": {
+   "y": 1990,
+   "b": "h"
+  },
+  "nuclear_fusion_tokamak": {
+   "y": 1958,
+   "b": "h"
+  },
+  "fusion_reactor": {
+   "y": 2060,
+   "b": "p"
+  },
+  "quantum_computer": {
+   "y": 2019,
+   "b": "h"
+  },
+  "space_elevator": {
+   "y": 2100,
+   "b": "p"
+  },
+  "dyson_sphere": {
+   "y": 2300,
+   "b": "p"
+  },
+  "generation_ship": {
+   "y": 2250,
+   "b": "p"
+  },
+  "o_neill_cylinder": {
+   "y": 2100,
+   "b": "p"
+  },
+  "android": {
+   "y": 2040,
+   "b": "p"
+  },
+  "space_based_solar_power_station": {
+   "y": 2045,
+   "b": "p"
+  },
+  "molecular_assembler": {
+   "y": 2070,
+   "b": "p"
+  },
+  "terraforming_system": {
+   "y": 2200,
+   "b": "p"
+  },
+  "fusion_drive": {
+   "y": 2150,
+   "b": "p"
+  },
+  "von_neumann_probe": {
+   "y": 2200,
+   "b": "p"
+  },
+  "matrioshka_brain": {
+   "y": 2500,
+   "b": "p"
+  },
+  "antimatter_containment": {
+   "y": 2010,
+   "b": "h"
+  },
+  "wave_energy_converter": {
+   "y": 1974,
+   "b": "h"
+  },
+  "ringworld": {
+   "y": 2800,
+   "b": "p"
+  },
+  "self_cleaning_clothes": {
+   "y": 2030,
+   "b": "p"
+  },
+  "instant_food_printer": {
+   "y": 2035,
+   "b": "p"
+  },
+  "universal_translator_earbud": {
+   "y": 2028,
+   "b": "p"
+  },
+  "smart_contact_lens": {
+   "y": 2030,
+   "b": "p"
+  },
+  "automatic_room_organizer": {
+   "y": 2040,
+   "b": "p"
+  },
+  "self_charging_smartphone": {
+   "y": 2032,
+   "b": "p"
+  },
+  "personal_weather_controller": {
+   "y": 2120,
+   "b": "p"
+  },
+  "holographic_keyboard": {
+   "y": 2035,
+   "b": "p"
+  },
+  "programmable_furniture": {
+   "y": 2040,
+   "b": "p"
+  },
+  "instant_portable_shelter": {
+   "y": 2030,
+   "b": "p"
+  },
+  "full_dive_vr": {
+   "y": 2060,
+   "b": "p"
+  },
+  "neural_gaming_interface": {
+   "y": 2050,
+   "b": "p"
+  },
+  "holographic_cinema": {
+   "y": 2045,
+   "b": "p"
+  },
+  "ai_generated_living_game_world": {
+   "y": 2035,
+   "b": "p"
+  },
+  "interactive_dream_recorder": {
+   "y": 2060,
+   "b": "p"
+  },
+  "digital_immortality": {
+   "y": 2100,
+   "b": "p"
+  },
+  "programmable_music_instrument": {
+   "y": 1964,
+   "b": "h"
+  },
+  "interstellar_wormhole_gate": {
+   "y": 2800,
+   "b": "p"
+  },
+  "artificial_star": {
+   "y": 2200,
+   "b": "p"
+  },
+  "galactic_civilization_network": {
+   "y": 3000,
+   "b": "p"
+  },
+  "antikythera_mechanism": {
+   "y": -150,
+   "b": "h"
+  }
+ }
+}

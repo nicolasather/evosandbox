@@ -1,0 +1,753 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 9,
+ "range": "items[2660..2844]",
+ "items": {
+  "lunar_industrial_complex": {
+   "y": 2120,
+   "b": "p"
+  },
+  "mars_industrial_settlement": {
+   "y": 2100,
+   "b": "p"
+  },
+  "venus_cloud_city": {
+   "y": 2250,
+   "b": "p"
+  },
+  "mercury_polar_habitat": {
+   "y": 2300,
+   "b": "p"
+  },
+  "ceres_mining_settlement": {
+   "y": 2250,
+   "b": "p"
+  },
+  "callisto_ocean_habitat": {
+   "y": 2300,
+   "b": "p"
+  },
+  "europa_research_station": {
+   "y": 2200,
+   "b": "p"
+  },
+  "titan_floating_habitat": {
+   "y": 2300,
+   "b": "p"
+  },
+  "enceladus_plume_laboratory": {
+   "y": 2200,
+   "b": "p"
+  },
+  "asteroid_hollow_habitat": {
+   "y": 2200,
+   "b": "p"
+  },
+  "comet_resource_station": {
+   "y": 2250,
+   "b": "p"
+  },
+  "solar_power_satellite": {
+   "y": 2060,
+   "b": "p"
+  },
+  "space_based_solar_power": {
+   "y": 2055,
+   "b": "p"
+  },
+  "microwave_power_beaming": {
+   "y": 2050,
+   "b": "p"
+  },
+  "laser_power_beaming": {
+   "y": 2045,
+   "b": "p"
+  },
+  "orbital_shipyard": {
+   "y": 2100,
+   "b": "p"
+  },
+  "space_based_data_center": {
+   "y": 2050,
+   "b": "p"
+  },
+  "interplanetary_internet": {
+   "y": 2060,
+   "b": "p"
+  },
+  "solar_system_wide_transport_network": {
+   "y": 2250,
+   "b": "p"
+  },
+  "interplanetary_cycler": {
+   "y": 2090,
+   "b": "p"
+  },
+  "electromagnetic_launch_track": {
+   "y": 2100,
+   "b": "p"
+  },
+  "orbital_launch_loop": {
+   "y": 2200,
+   "b": "p"
+  },
+  "space_fountain": {
+   "y": 2300,
+   "b": "p"
+  },
+  "rotating_tether_launcher": {
+   "y": 2150,
+   "b": "p"
+  },
+  "momentum_exchange_tether": {
+   "y": 2120,
+   "b": "p"
+  },
+  "lunar_railgun_concept": {
+   "y": 2150,
+   "b": "p"
+  },
+  "asteroid_deflection_tug": {
+   "y": 2060,
+   "b": "p"
+  },
+  "comet_capture_system": {
+   "y": 2250,
+   "b": "p"
+  },
+  "planetary_sunshade": {
+   "y": 2200,
+   "b": "p"
+  },
+  "venus_atmospheric_processor": {
+   "y": 2300,
+   "b": "p"
+  },
+  "mars_greenhouse_network": {
+   "y": 2120,
+   "b": "p"
+  },
+  "mars_regolith_sintering_plant": {
+   "y": 2110,
+   "b": "p"
+  },
+  "lunar_oxygen_factory": {
+   "y": 2080,
+   "b": "p"
+  },
+  "lunar_water_ice_refinery": {
+   "y": 2085,
+   "b": "p"
+  },
+  "helium_3_mining_outpost": {
+   "y": 2150,
+   "b": "p"
+  },
+  "asteroid_metal_refinery": {
+   "y": 2130,
+   "b": "p"
+  },
+  "phobos_space_elevator": {
+   "y": 2200,
+   "b": "p"
+  },
+  "deimos_logistics_hub": {
+   "y": 2200,
+   "b": "p"
+  },
+  "jovian_radiation_shielded_habitat": {
+   "y": 2350,
+   "b": "p"
+  },
+  "saturn_ring_research_station": {
+   "y": 2300,
+   "b": "p"
+  },
+  "kuiper_belt_outpost": {
+   "y": 2350,
+   "b": "p"
+  },
+  "oort_cloud_observatory": {
+   "y": 2500,
+   "b": "p"
+  },
+  "interstellar_communication_array": {
+   "y": 2300,
+   "b": "p"
+  },
+  "laser_communication_relay": {
+   "y": 2060,
+   "b": "p"
+  },
+  "neutrino_communication_concept": {
+   "y": 2200,
+   "b": "p"
+  },
+  "antimatter_production_facility": {
+   "y": 2150,
+   "b": "p"
+  },
+  "antimatter_storage_ring": {
+   "y": 2200,
+   "b": "p"
+  },
+  "fusion_torch_spacecraft": {
+   "y": 2250,
+   "b": "p"
+  },
+  "project_orion_spacecraft": {
+   "y": 1958,
+   "b": "h"
+  },
+  "daedalus_starship": {
+   "y": 1978,
+   "b": "h"
+  },
+  "icarus_starship": {
+   "y": 2009,
+   "b": "h"
+  },
+  "world_ship": {
+   "y": 2300,
+   "b": "p"
+  },
+  "generation_ark": {
+   "y": 2300,
+   "b": "p"
+  },
+  "seed_ship": {
+   "y": 2400,
+   "b": "p"
+  },
+  "embryo_space_colony": {
+   "y": 2400,
+   "b": "p"
+  },
+  "self_replicating_factory": {
+   "y": 2200,
+   "b": "p"
+  },
+  "von_neumann_machine": {
+   "y": 1948,
+   "b": "h"
+  },
+  "stellar_lifting": {
+   "y": 2800,
+   "b": "p"
+  },
+  "star_lifting_industry": {
+   "y": 2900,
+   "b": "p"
+  },
+  "black_hole_power_plant": {
+   "y": 3000,
+   "b": "p"
+  },
+  "black_hole_starship": {
+   "y": 3200,
+   "b": "p"
+  },
+  "penrose_process_power_station": {
+   "y": 3000,
+   "b": "p"
+  },
+  "dyson_bubble": {
+   "y": 2800,
+   "b": "p"
+  },
+  "dyson_cloud": {
+   "y": 2700,
+   "b": "p"
+  },
+  "dyson_swarm_collector": {
+   "y": 2500,
+   "b": "p"
+  },
+  "matrioshka_shell": {
+   "y": 2800,
+   "b": "p"
+  },
+  "jupiter_brain": {
+   "y": 2800,
+   "b": "p"
+  },
+  "discworld_megastructure_concept": {
+   "y": 3500,
+   "b": "p"
+  },
+  "shellworld": {
+   "y": 3500,
+   "b": "p"
+  },
+  "artificial_planet": {
+   "y": 3000,
+   "b": "p"
+  },
+  "planetary_ring_habitat": {
+   "y": 3000,
+   "b": "p"
+  },
+  "interstellar_laser_highway": {
+   "y": 3000,
+   "b": "p"
+  },
+  "kardashev_type_ii_civilization": {
+   "y": 2800,
+   "b": "p"
+  },
+  "kardashev_type_iii_civilization": {
+   "y": 4000,
+   "b": "p"
+  },
+  "post_scarcity_replicator": {
+   "y": 2300,
+   "b": "p"
+  },
+  "universal_constructor": {
+   "y": 2300,
+   "b": "p"
+  },
+  "self_sustaining_ecumenopolis": {
+   "y": 2500,
+   "b": "p"
+  },
+  "planet_sized_computer": {
+   "y": 3000,
+   "b": "p"
+  },
+  "matrioshka_brain_computer": {
+   "y": 3000,
+   "b": "p"
+  },
+  "self_cleaning_clothing": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_repairing_shoe": {
+   "y": 2040,
+   "b": "p"
+  },
+  "adaptive_eyeglasses": {
+   "y": 2030,
+   "b": "p"
+  },
+  "autofocusing_contact_lens": {
+   "y": 2035,
+   "b": "p"
+  },
+  "personal_air_purifier_collar": {
+   "y": 2030,
+   "b": "p"
+  },
+  "pocket_water_recycler": {
+   "y": 2040,
+   "b": "p"
+  },
+  "instant_food_synthesizer": {
+   "y": 2045,
+   "b": "p"
+  },
+  "countertop_fermentation_printer": {
+   "y": 2035,
+   "b": "p"
+  },
+  "programmable_matter_furniture": {
+   "y": 2070,
+   "b": "p"
+  },
+  "shape_shifting_suitcase": {
+   "y": 2050,
+   "b": "p"
+  },
+  "autonomous_ironing_cabinet": {
+   "y": 2030,
+   "b": "p"
+  },
+  "robotic_wardrobe_organizer": {
+   "y": 2035,
+   "b": "p"
+  },
+  "on_demand_shoe_printer": {
+   "y": 2030,
+   "b": "p"
+  },
+  "personal_climate_bubble": {
+   "y": 2050,
+   "b": "p"
+  },
+  "portable_soundproof_field": {
+   "y": 2045,
+   "b": "p"
+  },
+  "adaptive_noise_canceling_room": {
+   "y": 2030,
+   "b": "p"
+  },
+  "window_that_stores_sunlight": {
+   "y": 2035,
+   "b": "p"
+  },
+  "transparent_solar_curtain": {
+   "y": 2030,
+   "b": "p"
+  },
+  "home_microgrid_battery_wall": {
+   "y": 2028,
+   "b": "p"
+  },
+  "household_carbon_scrubber": {
+   "y": 2035,
+   "b": "p"
+  },
+  "atmospheric_water_backpack": {
+   "y": 2032,
+   "b": "p"
+  },
+  "self_cleaning_public_toilet": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_composting_station": {
+   "y": 2035,
+   "b": "p"
+  },
+  "smart_public_drinking_fountain": {
+   "y": 2028,
+   "b": "p"
+  },
+  "automated_street_cleaning_swarm": {
+   "y": 2040,
+   "b": "p"
+  },
+  "pothole_repair_robot": {
+   "y": 2032,
+   "b": "p"
+  },
+  "modular_emergency_shelter": {
+   "y": 2030,
+   "b": "p"
+  },
+  "deployable_flood_barrier": {
+   "y": 2028,
+   "b": "p"
+  },
+  "personal_emergency_beacon_mesh": {
+   "y": 2030,
+   "b": "p"
+  },
+  "wearable_translation_lens": {
+   "y": 2035,
+   "b": "p"
+  },
+  "real_time_sign_language_glasses": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_tactile_translator": {
+   "y": 2050,
+   "b": "p"
+  },
+  "holographic_notebook": {
+   "y": 2045,
+   "b": "p"
+  },
+  "volumetric_telepresence_booth": {
+   "y": 2035,
+   "b": "p"
+  },
+  "portable_3d_telepresence_projector": {
+   "y": 2040,
+   "b": "p"
+  },
+  "gesture_only_computer": {
+   "y": 2035,
+   "b": "p"
+  },
+  "thought_controlled_cursor": {
+   "y": 2030,
+   "b": "p"
+  },
+  "non_invasive_neural_remote": {
+   "y": 2045,
+   "b": "p"
+  },
+  "personal_ai_archivist": {
+   "y": 2030,
+   "b": "p"
+  },
+  "context_aware_memory_assistant": {
+   "y": 2032,
+   "b": "p"
+  },
+  "universal_offline_translator": {
+   "y": 2030,
+   "b": "p"
+  },
+  "privacy_preserving_personal_cloud": {
+   "y": 2030,
+   "b": "p"
+  },
+  "personal_data_vault": {
+   "y": 2028,
+   "b": "p"
+  },
+  "digital_legacy_capsule": {
+   "y": 2035,
+   "b": "p"
+  },
+  "adaptive_learning_desk": {
+   "y": 2030,
+   "b": "p"
+  },
+  "instant_skill_simulator": {
+   "y": 2040,
+   "b": "p"
+  },
+  "portable_mixed_reality_classroom": {
+   "y": 2035,
+   "b": "p"
+  },
+  "haptic_language_tutor": {
+   "y": 2028,
+   "b": "p"
+  },
+  "personal_science_lab": {
+   "y": 2030,
+   "b": "p"
+  },
+  "pocket_dna_analyzer": {
+   "y": 2028,
+   "b": "p"
+  },
+  "home_microbiome_monitor": {
+   "y": 2028,
+   "b": "p"
+  },
+  "portable_pathogen_detector": {
+   "y": 2035,
+   "b": "p"
+  },
+  "smart_wound_dressing": {
+   "y": 2045,
+   "b": "p"
+  },
+  "self_fitting_prosthetic": {
+   "y": 2050,
+   "b": "p"
+  },
+  "regenerative_dental_patch": {
+   "y": 2030,
+   "b": "p"
+  },
+  "at_home_organoid_kit": {
+   "y": 2035,
+   "b": "p"
+  },
+  "non_invasive_glucose_patch": {
+   "y": 2030,
+   "b": "p"
+  },
+  "closed_loop_sleep_environment": {
+   "y": 2035,
+   "b": "p"
+  },
+  "circadian_lighting_ceiling": {
+   "y": 2030,
+   "b": "p"
+  },
+  "adaptive_mattress_climate_grid": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_cleaning_kitchen_surface": {
+   "y": 2030,
+   "b": "p"
+  },
+  "food_freshness_scanner": {
+   "y": 2032,
+   "b": "p"
+  },
+  "allergen_detector_fork": {
+   "y": 2030,
+   "b": "p"
+  },
+  "reusable_edible_packaging": {
+   "y": 2040,
+   "b": "p"
+  },
+  "personal_food_fermenter": {
+   "y": 2030,
+   "b": "p"
+  },
+  "home_grown_protein_reactor": {
+   "y": 2035,
+   "b": "p"
+  },
+  "portable_desalination_bottle": {
+   "y": 2040,
+   "b": "p"
+  },
+  "smart_leak_stopping_pipe": {
+   "y": 2050,
+   "b": "p"
+  },
+  "self_healing_road_surface": {
+   "y": 2060,
+   "b": "p"
+  },
+  "modular_floating_neighborhood": {
+   "y": 2040,
+   "b": "p"
+  },
+  "quiet_delivery_tunnel": {
+   "y": 2035,
+   "b": "p"
+  },
+  "automated_recycling_wall": {
+   "y": 2040,
+   "b": "p"
+  },
+  "household_material_sorter": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_repair_kiosk": {
+   "y": 2028,
+   "b": "p"
+  },
+  "self_charging_bicycle": {
+   "y": 2030,
+   "b": "p"
+  },
+  "kinetic_pavement_tile": {
+   "y": 2030,
+   "b": "p"
+  },
+  "personal_solar_canopy": {
+   "y": 2100,
+   "b": "p"
+  },
+  "foldable_micro_wind_turbine": {
+   "y": 2040,
+   "b": "p"
+  },
+  "portable_fusion_battery_concept": {
+   "y": 2032,
+   "b": "p"
+  },
+  "ambient_wireless_power_room": {
+   "y": 2050,
+   "b": "p"
+  },
+  "long_life_solid_state_battery": {
+   "y": 2030,
+   "b": "p"
+  },
+  "room_scale_battery_fabric": {
+   "y": 2035,
+   "b": "p"
+  },
+  "autonomous_parcel_drone_dock": {
+   "y": 2060,
+   "b": "p"
+  },
+  "sidewalk_delivery_capsule": {
+   "y": 2035,
+   "b": "p"
+  },
+  "underground_neighborhood_freight": {
+   "y": 2035,
+   "b": "p"
+  },
+  "smart_pedestrian_canopy": {
+   "y": 2030,
+   "b": "p"
+  },
+  "climate_adaptive_public_bench": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_modular_connector": {
+   "y": 2040,
+   "b": "p"
+  },
+  "instant_privacy_glass": {
+   "y": 2030,
+   "b": "p"
+  },
+  "programmable_light_wall": {
+   "y": 2030,
+   "b": "p"
+  },
+  "acoustic_privacy_curtain": {
+   "y": 2035,
+   "b": "p"
+  },
+  "adaptive_indoor_garden": {
+   "y": 2030,
+   "b": "p"
+  },
+  "automated_pollinator_greenhouse": {
+   "y": 2040,
+   "b": "p"
+  },
+  "personal_vertical_farm_cabinet": {
+   "y": 2032,
+   "b": "p"
+  },
+  "robotic_companion_pet": {
+   "y": 2035,
+   "b": "p"
+  },
+  "low_cost_household_robot": {
+   "y": 2032,
+   "b": "p"
+  },
+  "elder_care_assistive_exosuit": {
+   "y": 2028,
+   "b": "p"
+  },
+  "mobility_support_smart_garment": {
+   "y": 2030,
+   "b": "p"
+  },
+  "personal_rescue_drone": {
+   "y": 2030,
+   "b": "p"
+  },
+  "wearable_fall_prevention_airbag": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_deploying_bicycle_helmet": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_charging_surface": {
+   "y": 2032,
+   "b": "p"
+  },
+  "self_sanitizing_public_handrail": {
+   "y": 2030,
+   "b": "p"
+  },
+  "automatic_shoe_cleaning_entryway": {
+   "y": 2032,
+   "b": "p"
+  },
+  "reusable_sterile_medical_patch": {
+   "y": 2035,
+   "b": "p"
+  },
+  "instant_household_leak_sealant": {
+   "y": 2030,
+   "b": "p"
+  }
+ }
+}

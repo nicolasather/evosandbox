@@ -1,0 +1,1613 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 6,
+ "range": "items[1500..1899]",
+ "items": {
+  "wind_tunnel": {
+   "y": 1871,
+   "b": "h"
+  },
+  "supersonic_aircraft": {
+   "y": 1947,
+   "b": "h"
+  },
+  "concorde": {
+   "y": 1969,
+   "b": "h"
+  },
+  "boeing_747": {
+   "y": 1969,
+   "b": "h"
+  },
+  "airship": {
+   "y": 1852,
+   "b": "h"
+  },
+  "quadcopter_drone": {
+   "y": 2010,
+   "b": "h"
+  },
+  "autonomous_vehicle": {
+   "y": 1986,
+   "b": "h"
+  },
+  "self_driving_car": {
+   "y": 2009,
+   "b": "h"
+  },
+  "lidar": {
+   "y": 1961,
+   "b": "h"
+  },
+  "sonar": {
+   "y": 1915,
+   "b": "h"
+  },
+  "submarine_cable": {
+   "y": 1850,
+   "b": "h"
+  },
+  "semiconductor_fabrication": {
+   "y": 1959,
+   "b": "h"
+  },
+  "photolithography": {
+   "y": 1958,
+   "b": "h"
+  },
+  "euv_lithography": {
+   "y": 2019,
+   "b": "h"
+  },
+  "clean_room": {
+   "y": 1960,
+   "b": "h"
+  },
+  "wafer_fabrication": {
+   "y": 1960,
+   "b": "h"
+  },
+  "mems": {
+   "y": 1982,
+   "b": "h"
+  },
+  "nanofabrication": {
+   "y": 1981,
+   "b": "h"
+  },
+  "reverse_osmosis": {
+   "y": 1959,
+   "b": "h"
+  },
+  "water_treatment_plant": {
+   "y": 1829,
+   "b": "h"
+  },
+  "wastewater_treatment": {
+   "y": 1890,
+   "b": "h"
+  },
+  "anaerobic_digester": {
+   "y": 1859,
+   "b": "h"
+  },
+  "district_heating": {
+   "y": 1334,
+   "b": "h"
+  },
+  "heat_pump": {
+   "y": 1852,
+   "b": "h"
+  },
+  "carbon_capture_plant": {
+   "y": 1972,
+   "b": "h"
+  },
+  "direct_air_capture_plant": {
+   "y": 2017,
+   "b": "h"
+  },
+  "green_steel": {
+   "y": 2016,
+   "b": "h"
+  },
+  "electric_arc_furnace": {
+   "y": 1900,
+   "b": "h"
+  },
+  "cement_kiln": {
+   "y": 1885,
+   "b": "h"
+  },
+  "industrial_ammonia_plant": {
+   "y": 1913,
+   "b": "h"
+  },
+  "synthetic_biology_factory": {
+   "y": 2010,
+   "b": "h"
+  },
+  "automated_warehouse": {
+   "y": 1960,
+   "b": "h"
+  },
+  "container_port": {
+   "y": 1956,
+   "b": "h"
+  },
+  "dry_dock": {
+   "y": 1495,
+   "b": "h"
+  },
+  "floating_nuclear_power_plant": {
+   "y": 2019,
+   "b": "h"
+  },
+  "space_manufacturing": {
+   "y": 2040,
+   "b": "p"
+  },
+  "orbital_foundry": {
+   "y": 2120,
+   "b": "p"
+  },
+  "moon_based_observatory": {
+   "y": 2060,
+   "b": "p"
+  },
+  "oldowan_stone_tools": {
+   "y": -2600000,
+   "b": "h"
+  },
+  "acheulean_hand_axe": {
+   "y": -1760000,
+   "b": "h"
+  },
+  "mousterian_tool": {
+   "y": -160000,
+   "b": "h"
+  },
+  "clovis_point": {
+   "y": -11000,
+   "b": "h"
+  },
+  "bow_and_arrow": {
+   "y": -60000,
+   "b": "h"
+  },
+  "composite_bow": {
+   "y": -2000,
+   "b": "h"
+  },
+  "boats_of_reed": {
+   "y": -4000,
+   "b": "h"
+  },
+  "outrigger_canoe": {
+   "y": -1500,
+   "b": "h"
+  },
+  "trireme": {
+   "y": -700,
+   "b": "h"
+  },
+  "viking_longship": {
+   "y": 800,
+   "b": "h"
+  },
+  "junk_ship": {
+   "y": 200,
+   "b": "h"
+  },
+  "armillary_sphere": {
+   "y": -250,
+   "b": "h"
+  },
+  "counting_rods": {
+   "y": -400,
+   "b": "h"
+  },
+  "quipu": {
+   "y": -2500,
+   "b": "h"
+  },
+  "rosetta_stone": {
+   "y": -196,
+   "b": "h"
+  },
+  "phaistos_disc": {
+   "y": -1700,
+   "b": "h"
+  },
+  "indus_script": {
+   "y": -2600,
+   "b": "h"
+  },
+  "linear_b_tablet": {
+   "y": -1450,
+   "b": "h"
+  },
+  "codex": {
+   "y": 100,
+   "b": "h"
+  },
+  "bamboo_slips": {
+   "y": -1200,
+   "b": "h"
+  },
+  "clay_tablet": {
+   "y": -3400,
+   "b": "h"
+  },
+  "oracle_bone_script": {
+   "y": -1250,
+   "b": "h"
+  },
+  "hieroglyphic_inscription": {
+   "y": -3200,
+   "b": "h"
+  },
+  "candle_clock": {
+   "y": 520,
+   "b": "h"
+  },
+  "incense_clock": {
+   "y": 800,
+   "b": "h"
+  },
+  "mechanical_clock": {
+   "y": 1283,
+   "b": "h"
+  },
+  "tower_clock": {
+   "y": 1300,
+   "b": "h"
+  },
+  "mayan_calendar": {
+   "y": -600,
+   "b": "h"
+  },
+  "mesoamerican_ballgame": {
+   "y": -1650,
+   "b": "h"
+  },
+  "roman_concrete": {
+   "y": -200,
+   "b": "h"
+  },
+  "greek_fire": {
+   "y": 672,
+   "b": "h"
+  },
+  "damascus_steel": {
+   "y": 300,
+   "b": "h"
+  },
+  "wootz_steel": {
+   "y": -300,
+   "b": "h"
+  },
+  "lost_wax_casting": {
+   "y": -3700,
+   "b": "h"
+  },
+  "blast_furnace_ancient_china": {
+   "y": -500,
+   "b": "h"
+  },
+  "aqueduct": {
+   "y": -690,
+   "b": "h"
+  },
+  "roman_road": {
+   "y": -312,
+   "b": "h"
+  },
+  "arch_bridge": {
+   "y": -600,
+   "b": "h"
+  },
+  "corbel_vault": {
+   "y": -3200,
+   "b": "h"
+  },
+  "gothic_cathedral": {
+   "y": 1140,
+   "b": "h"
+  },
+  "pyramid_construction_ramp": {
+   "y": -2600,
+   "b": "h"
+  },
+  "noria_water_wheel": {
+   "y": -300,
+   "b": "h"
+  },
+  "qanat_irrigation": {
+   "y": -1000,
+   "b": "h"
+  },
+  "terrace_farming": {
+   "y": -2000,
+   "b": "h"
+  },
+  "chinampa_agriculture": {
+   "y": 1200,
+   "b": "h"
+  },
+  "three_field_system": {
+   "y": 800,
+   "b": "h"
+  },
+  "crop_rotation": {
+   "y": 700,
+   "b": "h"
+  },
+  "silk_production": {
+   "y": -2700,
+   "b": "h"
+  },
+  "paper_making": {
+   "y": 105,
+   "b": "h"
+  },
+  "woodblock_printing": {
+   "y": 700,
+   "b": "h"
+  },
+  "movable_type": {
+   "y": 1040,
+   "b": "h"
+  },
+  "porcelain": {
+   "y": 620,
+   "b": "h"
+  },
+  "compass_navigation": {
+   "y": 1117,
+   "b": "h"
+  },
+  "quadrant": {
+   "y": 1500,
+   "b": "h"
+  },
+  "ptolemaic_model": {
+   "y": 150,
+   "b": "h"
+  },
+  "copernican_heliocentric_model": {
+   "y": 1543,
+   "b": "h"
+  },
+  "antikythera_eclipse_prediction": {
+   "y": -150,
+   "b": "h"
+  },
+  "megalithic_observatory": {
+   "y": -3000,
+   "b": "h"
+  },
+  "stonehenge": {
+   "y": -3000,
+   "b": "h"
+  },
+  "gobekli_tepe": {
+   "y": -9500,
+   "b": "h"
+  },
+  "catalhoyuk": {
+   "y": -7100,
+   "b": "h"
+  },
+  "mohenjo_daro": {
+   "y": -2600,
+   "b": "h"
+  },
+  "petra_water_system": {
+   "y": -300,
+   "b": "h"
+  },
+  "machu_picchu_terraces": {
+   "y": 1450,
+   "b": "h"
+  },
+  "nazca_lines": {
+   "y": -200,
+   "b": "h"
+  },
+  "great_zimbabwe": {
+   "y": 1100,
+   "b": "h"
+  },
+  "angkor_hydraulic_system": {
+   "y": 900,
+   "b": "h"
+  },
+  "grand_canal_of_china": {
+   "y": 600,
+   "b": "h"
+  },
+  "barter_economy": {
+   "y": -10000,
+   "b": "h"
+  },
+  "coinage": {
+   "y": -600,
+   "b": "h"
+  },
+  "lydian_electrum_coin": {
+   "y": -650,
+   "b": "h"
+  },
+  "paper_money": {
+   "y": 1000,
+   "b": "h"
+  },
+  "banknote": {
+   "y": 1661,
+   "b": "h"
+  },
+  "central_bank": {
+   "y": 1668,
+   "b": "h"
+  },
+  "fractional_reserve_banking": {
+   "y": 1650,
+   "b": "h"
+  },
+  "joint_stock_company": {
+   "y": 1602,
+   "b": "h"
+  },
+  "stock_exchange": {
+   "y": 1602,
+   "b": "h"
+  },
+  "bond_market": {
+   "y": 1171,
+   "b": "h"
+  },
+  "government_bond": {
+   "y": 1252,
+   "b": "h"
+  },
+  "insurance_contract": {
+   "y": 1347,
+   "b": "h"
+  },
+  "actuarial_table": {
+   "y": 1693,
+   "b": "h"
+  },
+  "limited_liability_corporation": {
+   "y": 1855,
+   "b": "h"
+  },
+  "industrial_capitalism": {
+   "y": 1776,
+   "b": "h"
+  },
+  "mercantilism": {
+   "y": 1620,
+   "b": "h"
+  },
+  "physiocracy": {
+   "y": 1758,
+   "b": "h"
+  },
+  "laissez_faire_economics": {
+   "y": 1751,
+   "b": "h"
+  },
+  "keynesian_economics": {
+   "y": 1936,
+   "b": "h"
+  },
+  "monetarism": {
+   "y": 1963,
+   "b": "h"
+  },
+  "austrian_school_of_economics": {
+   "y": 1871,
+   "b": "h"
+  },
+  "marxian_economics": {
+   "y": 1867,
+   "b": "h"
+  },
+  "game_theory_in_economics": {
+   "y": 1944,
+   "b": "h"
+  },
+  "behavioral_economics": {
+   "y": 1979,
+   "b": "h"
+  },
+  "development_economics": {
+   "y": 1943,
+   "b": "h"
+  },
+  "circular_economy": {
+   "y": 1989,
+   "b": "h"
+  },
+  "sharing_economy": {
+   "y": 2008,
+   "b": "h"
+  },
+  "platform_economy": {
+   "y": 2007,
+   "b": "h"
+  },
+  "gig_economy": {
+   "y": 2009,
+   "b": "h"
+  },
+  "universal_basic_income": {
+   "y": 1795,
+   "b": "h"
+  },
+  "progressive_taxation": {
+   "y": 1799,
+   "b": "h"
+  },
+  "value_added_tax": {
+   "y": 1954,
+   "b": "h"
+  },
+  "carbon_tax": {
+   "y": 1990,
+   "b": "h"
+  },
+  "cap_and_trade_system": {
+   "y": 1990,
+   "b": "h"
+  },
+  "microfinance": {
+   "y": 1976,
+   "b": "h"
+  },
+  "credit_union": {
+   "y": 1852,
+   "b": "h"
+  },
+  "mortgage": {
+   "y": 1200,
+   "b": "h"
+  },
+  "credit_score": {
+   "y": 1989,
+   "b": "h"
+  },
+  "credit_default_swap": {
+   "y": 1994,
+   "b": "h"
+  },
+  "mortgage_backed_security": {
+   "y": 1970,
+   "b": "h"
+  },
+  "quantitative_easing": {
+   "y": 2001,
+   "b": "h"
+  },
+  "inflation_targeting": {
+   "y": 1990,
+   "b": "h"
+  },
+  "gold_standard": {
+   "y": 1816,
+   "b": "h"
+  },
+  "bretton_woods_system": {
+   "y": 1944,
+   "b": "h"
+  },
+  "petrodollar_system": {
+   "y": 1974,
+   "b": "h"
+  },
+  "european_single_market": {
+   "y": 1993,
+   "b": "h"
+  },
+  "euro_currency": {
+   "y": 1999,
+   "b": "h"
+  },
+  "special_economic_zone": {
+   "y": 1959,
+   "b": "h"
+  },
+  "silicon_valley_startup_ecosystem": {
+   "y": 1971,
+   "b": "h"
+  },
+  "venture_capital": {
+   "y": 1946,
+   "b": "h"
+  },
+  "initial_public_offering": {
+   "y": 1602,
+   "b": "h"
+  },
+  "stock_index": {
+   "y": 1884,
+   "b": "h"
+  },
+  "dow_jones_industrial_average": {
+   "y": 1896,
+   "b": "h"
+  },
+  "s_p_500": {
+   "y": 1957,
+   "b": "h"
+  },
+  "nikkei_225": {
+   "y": 1950,
+   "b": "h"
+  },
+  "ftse_100": {
+   "y": 1984,
+   "b": "h"
+  },
+  "purchasing_power_parity": {
+   "y": 1918,
+   "b": "h"
+  },
+  "gross_domestic_product": {
+   "y": 1934,
+   "b": "h"
+  },
+  "human_development_index": {
+   "y": 1990,
+   "b": "h"
+  },
+  "gini_coefficient": {
+   "y": 1912,
+   "b": "h"
+  },
+  "lorenz_curve": {
+   "y": 1905,
+   "b": "h"
+  },
+  "phillips_curve": {
+   "y": 1958,
+   "b": "h"
+  },
+  "laffer_curve": {
+   "y": 1974,
+   "b": "h"
+  },
+  "supply_and_demand": {
+   "y": 1890,
+   "b": "h"
+  },
+  "comparative_advantage": {
+   "y": 1817,
+   "b": "h"
+  },
+  "prisoner_s_dilemma": {
+   "y": 1950,
+   "b": "h"
+  },
+  "tragedy_of_the_commons": {
+   "y": 1968,
+   "b": "h"
+  },
+  "public_goods": {
+   "y": 1954,
+   "b": "h"
+  },
+  "externality": {
+   "y": 1920,
+   "b": "h"
+  },
+  "market_failure": {
+   "y": 1958,
+   "b": "h"
+  },
+  "creative_destruction": {
+   "y": 1942,
+   "b": "h"
+  },
+  "economies_of_scale": {
+   "y": 1776,
+   "b": "h"
+  },
+  "network_effect": {
+   "y": 1908,
+   "b": "h"
+  },
+  "labor_union": {
+   "y": 1824,
+   "b": "h"
+  },
+  "eight_hour_workday": {
+   "y": 1817,
+   "b": "h"
+  },
+  "minimum_wage": {
+   "y": 1894,
+   "b": "h"
+  },
+  "social_safety_net": {
+   "y": 1601,
+   "b": "h"
+  },
+  "welfare_state": {
+   "y": 1883,
+   "b": "h"
+  },
+  "social_security": {
+   "y": 1935,
+   "b": "h"
+  },
+  "pension_system": {
+   "y": 1889,
+   "b": "h"
+  },
+  "cooperative_movement": {
+   "y": 1844,
+   "b": "h"
+  },
+  "microcredit": {
+   "y": 1976,
+   "b": "h"
+  },
+  "remittance": {
+   "y": 1900,
+   "b": "h"
+  },
+  "digital_payment": {
+   "y": 1994,
+   "b": "h"
+  },
+  "mobile_money": {
+   "y": 2007,
+   "b": "h"
+  },
+  "contactless_payment": {
+   "y": 2005,
+   "b": "h"
+  },
+  "central_bank_digital_currency": {
+   "y": 2020,
+   "b": "h"
+  },
+  "stablecoin": {
+   "y": 2014,
+   "b": "h"
+  },
+  "algorithmic_trading": {
+   "y": 1970,
+   "b": "h"
+  },
+  "high_frequency_trading": {
+   "y": 1999,
+   "b": "h"
+  },
+  "commodity_futures": {
+   "y": 1848,
+   "b": "h"
+  },
+  "tulip_speculation": {
+   "y": 1637,
+   "b": "h"
+  },
+  "bank_run": {
+   "y": 1825,
+   "b": "h"
+  },
+  "debt_spiral": {
+   "y": 1933,
+   "b": "h"
+  },
+  "sovereign_default": {
+   "y": 1340,
+   "b": "h"
+  },
+  "austerity_policy": {
+   "y": 1931,
+   "b": "h"
+  },
+  "marshall_plan": {
+   "y": 1948,
+   "b": "h"
+  },
+  "new_deal": {
+   "y": 1933,
+   "b": "h"
+  },
+  "democracy": {
+   "y": -508,
+   "b": "h"
+  },
+  "athenian_democracy": {
+   "y": -508,
+   "b": "h"
+  },
+  "roman_republic": {
+   "y": -509,
+   "b": "h"
+  },
+  "senate": {
+   "y": -509,
+   "b": "h"
+  },
+  "magna_carta": {
+   "y": 1215,
+   "b": "h"
+  },
+  "english_bill_of_rights": {
+   "y": 1689,
+   "b": "h"
+  },
+  "united_states_constitution": {
+   "y": 1787,
+   "b": "h"
+  },
+  "declaration_of_independence": {
+   "y": 1776,
+   "b": "h"
+  },
+  "declaration_of_the_rights_of_man": {
+   "y": 1789,
+   "b": "h"
+  },
+  "universal_declaration_of_human_rights": {
+   "y": 1948,
+   "b": "h"
+  },
+  "geneva_conventions": {
+   "y": 1864,
+   "b": "h"
+  },
+  "international_court_of_justice": {
+   "y": 1945,
+   "b": "h"
+  },
+  "united_nations": {
+   "y": 1945,
+   "b": "h"
+  },
+  "league_of_nations": {
+   "y": 1920,
+   "b": "h"
+  },
+  "european_union": {
+   "y": 1993,
+   "b": "h"
+  },
+  "african_union": {
+   "y": 2002,
+   "b": "h"
+  },
+  "asean": {
+   "y": 1967,
+   "b": "h"
+  },
+  "world_trade_organization": {
+   "y": 1995,
+   "b": "h"
+  },
+  "world_health_organization": {
+   "y": 1948,
+   "b": "h"
+  },
+  "international_monetary_fund": {
+   "y": 1944,
+   "b": "h"
+  },
+  "world_bank": {
+   "y": 1944,
+   "b": "h"
+  },
+  "nato": {
+   "y": 1949,
+   "b": "h"
+  },
+  "red_cross": {
+   "y": 1863,
+   "b": "h"
+  },
+  "international_space_treaty": {
+   "y": 1967,
+   "b": "h"
+  },
+  "non_proliferation_treaty": {
+   "y": 1968,
+   "b": "h"
+  },
+  "paris_agreement": {
+   "y": 2015,
+   "b": "h"
+  },
+  "montreal_protocol": {
+   "y": 1987,
+   "b": "h"
+  },
+  "kyoto_protocol": {
+   "y": 1997,
+   "b": "h"
+  },
+  "convention_on_biological_diversity": {
+   "y": 1992,
+   "b": "h"
+  },
+  "civil_service": {
+   "y": -200,
+   "b": "h"
+  },
+  "public_library": {
+   "y": 1444,
+   "b": "h"
+  },
+  "public_school_system": {
+   "y": 1763,
+   "b": "h"
+  },
+  "universal_suffrage": {
+   "y": 1893,
+   "b": "h"
+  },
+  "secret_ballot": {
+   "y": 1856,
+   "b": "h"
+  },
+  "representative_government": {
+   "y": 1265,
+   "b": "h"
+  },
+  "separation_of_powers": {
+   "y": 1748,
+   "b": "h"
+  },
+  "checks_and_balances": {
+   "y": 1787,
+   "b": "h"
+  },
+  "federalism": {
+   "y": 1787,
+   "b": "h"
+  },
+  "constitutional_monarchy": {
+   "y": 1689,
+   "b": "h"
+  },
+  "republicanism": {
+   "y": -509,
+   "b": "h"
+  },
+  "parliamentary_system": {
+   "y": 1721,
+   "b": "h"
+  },
+  "presidential_system": {
+   "y": 1787,
+   "b": "h"
+  },
+  "ombudsman": {
+   "y": 1809,
+   "b": "h"
+  },
+  "jury_trial": {
+   "y": 1166,
+   "b": "h"
+  },
+  "habeas_corpus": {
+   "y": 1679,
+   "b": "h"
+  },
+  "due_process": {
+   "y": 1215,
+   "b": "h"
+  },
+  "common_law": {
+   "y": 1154,
+   "b": "h"
+  },
+  "civil_law_code": {
+   "y": 529,
+   "b": "h"
+  },
+  "napoleonic_code": {
+   "y": 1804,
+   "b": "h"
+  },
+  "copyright": {
+   "y": 1710,
+   "b": "h"
+  },
+  "patent_system": {
+   "y": 1474,
+   "b": "h"
+  },
+  "trademark": {
+   "y": 1266,
+   "b": "h"
+  },
+  "public_domain": {
+   "y": 1710,
+   "b": "h"
+  },
+  "freedom_of_the_press": {
+   "y": 1644,
+   "b": "h"
+  },
+  "freedom_of_information_law": {
+   "y": 1766,
+   "b": "h"
+  },
+  "census": {
+   "y": -3000,
+   "b": "h"
+  },
+  "postal_service": {
+   "y": -500,
+   "b": "h"
+  },
+  "public_pension": {
+   "y": 1889,
+   "b": "h"
+  },
+  "national_park_system": {
+   "y": 1872,
+   "b": "h"
+  },
+  "public_health_department": {
+   "y": 1848,
+   "b": "h"
+  },
+  "fire_brigade": {
+   "y": 6,
+   "b": "h"
+  },
+  "police_force": {
+   "y": 1829,
+   "b": "h"
+  },
+  "emergency_services": {
+   "y": 1937,
+   "b": "h"
+  },
+  "civil_defense": {
+   "y": 1935,
+   "b": "h"
+  },
+  "disaster_relief_agency": {
+   "y": 1979,
+   "b": "h"
+  },
+  "ombudsman_institution": {
+   "y": 1809,
+   "b": "h"
+  },
+  "truth_and_reconciliation_commission": {
+   "y": 1995,
+   "b": "h"
+  },
+  "peacekeeping_mission": {
+   "y": 1948,
+   "b": "h"
+  },
+  "diplomatic_passport": {
+   "y": 1920,
+   "b": "h"
+  },
+  "treaty": {
+   "y": -1259,
+   "b": "h"
+  },
+  "armistice": {
+   "y": 1918,
+   "b": "h"
+  },
+  "ceasefire_agreement": {
+   "y": 1949,
+   "b": "h"
+  },
+  "international_arbitration": {
+   "y": 1794,
+   "b": "h"
+  },
+  "bronze_age_warfare": {
+   "y": -2000,
+   "b": "h"
+  },
+  "chariot_warfare": {
+   "y": -2000,
+   "b": "h"
+  },
+  "phalanx_formation": {
+   "y": -700,
+   "b": "h"
+  },
+  "roman_legion": {
+   "y": -400,
+   "b": "h"
+  },
+  "castle_siege": {
+   "y": 1000,
+   "b": "h"
+  },
+  "trebuchet": {
+   "y": 500,
+   "b": "h"
+  },
+  "longbow_warfare": {
+   "y": 1300,
+   "b": "h"
+  },
+  "pike_square": {
+   "y": 1300,
+   "b": "h"
+  },
+  "gunpowder_artillery": {
+   "y": 1326,
+   "b": "h"
+  },
+  "fortification_star_fort": {
+   "y": 1520,
+   "b": "h"
+  },
+  "trench_warfare": {
+   "y": 1914,
+   "b": "h"
+  },
+  "total_war": {
+   "y": 1914,
+   "b": "h"
+  },
+  "blitzkrieg_doctrine": {
+   "y": 1939,
+   "b": "h"
+  },
+  "aircraft_carrier": {
+   "y": 1918,
+   "b": "h"
+  },
+  "dreadnought_battleship": {
+   "y": 1906,
+   "b": "h"
+  },
+  "submarine_warfare": {
+   "y": 1915,
+   "b": "h"
+  },
+  "radar_in_wartime": {
+   "y": 1940,
+   "b": "h"
+  },
+  "codebreaking_at_bletchley_park": {
+   "y": 1939,
+   "b": "h"
+  },
+  "enigma_machine": {
+   "y": 1918,
+   "b": "h"
+  },
+  "manhattan_project": {
+   "y": 1942,
+   "b": "h"
+  },
+  "atomic_age": {
+   "y": 1945,
+   "b": "h"
+  },
+  "nuclear_deterrence": {
+   "y": 1949,
+   "b": "h"
+  },
+  "mutually_assured_destruction": {
+   "y": 1962,
+   "b": "h"
+  },
+  "cold_war": {
+   "y": 1947,
+   "b": "h"
+  },
+  "space_race": {
+   "y": 1957,
+   "b": "h"
+  },
+  "arms_race": {
+   "y": 1949,
+   "b": "h"
+  },
+  "nuclear_test_ban": {
+   "y": 1963,
+   "b": "h"
+  },
+  "land_mine_ban_treaty": {
+   "y": 1997,
+   "b": "h"
+  },
+  "peacekeeping": {
+   "y": 1948,
+   "b": "h"
+  },
+  "humanitarian_corridor": {
+   "y": 1991,
+   "b": "h"
+  },
+  "demilitarized_zone": {
+   "y": 1953,
+   "b": "h"
+  },
+  "marshall_plan_reconstruction": {
+   "y": 1948,
+   "b": "h"
+  },
+  "berlin_airlift": {
+   "y": 1948,
+   "b": "h"
+  },
+  "berlin_wall": {
+   "y": 1961,
+   "b": "h"
+  },
+  "fall_of_the_berlin_wall": {
+   "y": 1989,
+   "b": "h"
+  },
+  "nonviolent_resistance": {
+   "y": 1906,
+   "b": "h"
+  },
+  "civil_disobedience": {
+   "y": 1849,
+   "b": "h"
+  },
+  "gandhian_satyagraha": {
+   "y": 1906,
+   "b": "h"
+  },
+  "anti_apartheid_movement": {
+   "y": 1948,
+   "b": "h"
+  },
+  "abolitionism": {
+   "y": 1688,
+   "b": "h"
+  },
+  "women_s_suffrage_movement": {
+   "y": 1848,
+   "b": "h"
+  },
+  "civil_rights_movement": {
+   "y": 1954,
+   "b": "h"
+  },
+  "velvet_revolution": {
+   "y": 1989,
+   "b": "h"
+  },
+  "solidarity_movement": {
+   "y": 1980,
+   "b": "h"
+  },
+  "arab_spring": {
+   "y": 2010,
+   "b": "h"
+  },
+  "decolonization": {
+   "y": 1945,
+   "b": "h"
+  },
+  "partition_of_india": {
+   "y": 1947,
+   "b": "h"
+  },
+  "unification_of_germany": {
+   "y": 1871,
+   "b": "h"
+  },
+  "unification_of_italy": {
+   "y": 1861,
+   "b": "h"
+  },
+  "meiji_restoration": {
+   "y": 1868,
+   "b": "h"
+  },
+  "industrial_revolution": {
+   "y": 1760,
+   "b": "h"
+  },
+  "scientific_revolution": {
+   "y": 1543,
+   "b": "h"
+  },
+  "enlightenment": {
+   "y": 1715,
+   "b": "h"
+  },
+  "renaissance": {
+   "y": 1400,
+   "b": "h"
+  },
+  "reformation": {
+   "y": 1517,
+   "b": "h"
+  },
+  "french_revolution": {
+   "y": 1789,
+   "b": "h"
+  },
+  "haitian_revolution": {
+   "y": 1791,
+   "b": "h"
+  },
+  "american_revolution": {
+   "y": 1775,
+   "b": "h"
+  },
+  "russian_revolution": {
+   "y": 1917,
+   "b": "h"
+  },
+  "chinese_revolution": {
+   "y": 1911,
+   "b": "h"
+  },
+  "cuban_revolution": {
+   "y": 1959,
+   "b": "h"
+  },
+  "iranian_revolution": {
+   "y": 1979,
+   "b": "h"
+  },
+  "glorious_revolution": {
+   "y": 1688,
+   "b": "h"
+  },
+  "october_revolution": {
+   "y": 1917,
+   "b": "h"
+  },
+  "may_fourth_movement": {
+   "y": 1919,
+   "b": "h"
+  },
+  "fall_of_constantinople": {
+   "y": 1453,
+   "b": "h"
+  },
+  "voyages_of_zheng_he": {
+   "y": 1405,
+   "b": "h"
+  },
+  "age_of_discovery": {
+   "y": 1415,
+   "b": "h"
+  },
+  "silk_road": {
+   "y": -130,
+   "b": "h"
+  },
+  "trans_saharan_trade": {
+   "y": 300,
+   "b": "h"
+  },
+  "indian_ocean_trade_network": {
+   "y": -2000,
+   "b": "h"
+  },
+  "hanseatic_league": {
+   "y": 1241,
+   "b": "h"
+  },
+  "epic_of_gilgamesh": {
+   "y": -2100,
+   "b": "h"
+  },
+  "iliad": {
+   "y": -750,
+   "b": "h"
+  },
+  "odyssey": {
+   "y": -700,
+   "b": "h"
+  },
+  "aeneid": {
+   "y": -19,
+   "b": "h"
+  },
+  "mahabharata": {
+   "y": -400,
+   "b": "h"
+  },
+  "ramayana": {
+   "y": -500,
+   "b": "h"
+  },
+  "one_thousand_and_one_nights": {
+   "y": 850,
+   "b": "h"
+  },
+  "divine_comedy": {
+   "y": 1320,
+   "b": "h"
+  },
+  "canterbury_tales": {
+   "y": 1400,
+   "b": "h"
+  },
+  "don_quixote": {
+   "y": 1605,
+   "b": "h"
+  },
+  "hamlet": {
+   "y": 1603,
+   "b": "h"
+  },
+  "macbeth": {
+   "y": 1606,
+   "b": "h"
+  },
+  "pride_and_prejudice": {
+   "y": 1813,
+   "b": "h"
+  },
+  "frankenstein_novel": {
+   "y": 1818,
+   "b": "h"
+  },
+  "les_miserables": {
+   "y": 1862,
+   "b": "h"
+  },
+  "war_and_peace": {
+   "y": 1869,
+   "b": "h"
+  },
+  "the_great_gatsby": {
+   "y": 1925,
+   "b": "h"
+  },
+  "nineteen_eighty_four": {
+   "y": 1949,
+   "b": "h"
+  },
+  "brave_new_world": {
+   "y": 1932,
+   "b": "h"
+  },
+  "one_hundred_years_of_solitude": {
+   "y": 1967,
+   "b": "h"
+  },
+  "things_fall_apart": {
+   "y": 1958,
+   "b": "h"
+  },
+  "the_tale_of_genji": {
+   "y": 1010,
+   "b": "h"
+  },
+  "journey_to_the_west": {
+   "y": 1592,
+   "b": "h"
+  },
+  "dream_of_the_red_chamber": {
+   "y": 1791,
+   "b": "h"
+  },
+  "the_art_of_war": {
+   "y": -500,
+   "b": "h"
+  },
+  "the_republic_by_plato": {
+   "y": -375,
+   "b": "h"
+  },
+  "principia_mathematica_by_newton": {
+   "y": 1687,
+   "b": "h"
+  },
+  "on_the_origin_of_species": {
+   "y": 1859,
+   "b": "h"
+  },
+  "silent_spring": {
+   "y": 1962,
+   "b": "h"
+  },
+  "the_structure_of_scientific_revolutions": {
+   "y": 1962,
+   "b": "h"
+  },
+  "the_wealth_of_nations": {
+   "y": 1776,
+   "b": "h"
+  },
+  "capital_by_marx": {
+   "y": 1867,
+   "b": "h"
+  },
+  "the_communist_manifesto": {
+   "y": 1848,
+   "b": "h"
+  },
+  "the_interpretation_of_dreams": {
+   "y": 1899,
+   "b": "h"
+  },
+  "the_selfish_gene": {
+   "y": 1976,
+   "b": "h"
+  },
+  "godel_escher_bach": {
+   "y": 1979,
+   "b": "h"
+  },
+  "the_little_prince": {
+   "y": 1943,
+   "b": "h"
+  },
+  "alice_s_adventures_in_wonderland": {
+   "y": 1865,
+   "b": "h"
+  },
+  "the_hobbit": {
+   "y": 1937,
+   "b": "h"
+  },
+  "the_lord_of_the_rings": {
+   "y": 1954,
+   "b": "h"
+  },
+  "dune_novel": {
+   "y": 1965,
+   "b": "h"
+  },
+  "foundation_novel": {
+   "y": 1951,
+   "b": "h"
+  },
+  "neuromancer": {
+   "y": 1984,
+   "b": "h"
+  },
+  "snow_crash": {
+   "y": 1992,
+   "b": "h"
+  },
+  "the_three_body_problem": {
+   "y": 2008,
+   "b": "h"
+  },
+  "the_last_supper": {
+   "y": 1498,
+   "b": "h"
+  },
+  "guernica": {
+   "y": 1937,
+   "b": "h"
+  },
+  "the_persistence_of_memory": {
+   "y": 1931,
+   "b": "h"
+  },
+  "girl_with_a_pearl_earring": {
+   "y": 1665,
+   "b": "h"
+  },
+  "the_birth_of_venus": {
+   "y": 1485,
+   "b": "h"
+  },
+  "the_thinker_sculpture": {
+   "y": 1904,
+   "b": "h"
+  }
+ }
+}
