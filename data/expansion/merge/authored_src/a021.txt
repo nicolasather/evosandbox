@@ -1,0 +1,35 @@
+2485|Penny-farthing+Gear
+2486|Natural rubber+Wheel
+2488|Automobile+Assembly line
+2496|Satellite+Clock
+2497|Gyroscope+Computer
+2500|Lens+Coastal Lighthouse Tower
+2504|Pallet+Electric Motor
+2507|Diesel engine+Railway
+2532|Railway+Rope
+2541|Hyperloop concept+Maglev train
+2546|Industrial Robot+Automated warehouse
+2554|Radio+Barcode
+2555|RFID tag+Smartphone
+2557|Traffic signal+Computer
+2560|Railway signal+Road
+2563|Road+Automobile
+2578|Bitumen+Stone
+2589|Glass+Pigment Compound
+2606|Wheel+Pottery
+2611|Electric arc furnace+Steel
+2640|Aerogel+Cloth
+2641|Solar Panel+Glass
+2674|Laser+Solar Panel
+2701|Oort cloud+Telescope
+2707|Fusion Reactor+Rocket engine
+2724|Dyson swarm+Solar Panel
+2732|Dyson sphere+Kardashev scale
+2741|Eyeglasses+Artificial intelligence
+2742|Contact lens+Microprocessor
+2543|Maglev train+Freight train
+2545|Shipping container+Industrial Robot
+2552|Refrigerator+Freight train
+2553|RFID tag+Internet
+2569|Battery electric vehicle+Alternating current grid
+2499|Quadrant+Telescope
