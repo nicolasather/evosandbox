@@ -1,9 +1,9 @@
 {
- "batch": 28,
- "next_index": 1400,
+ "batch": 30,
+ "next_index": 1500,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-27 (0-1399) redrawn per-item (lot 27 in v50). Lots 0-27 checked by eye at contact-sheet size only (not full resolution). Lots 28-41 (1400-2099) still at old standard. Items 2100-3254 not yet drawn.",
- "drawn_total": 1400
+ "note": "Lots 0-29 (0-1499) redrawn per-item (lot 29 in v52). Lots 0-29 checked by eye at contact-sheet size only (not full resolution). Lots 30-41 (1500-2099) still at old standard. Items 2100-3254 not yet drawn.",
+ "drawn_total": 1500
 }
