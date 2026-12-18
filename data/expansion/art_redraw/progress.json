@@ -1,9 +1,9 @@
 {
- "batch": 32,
- "next_index": 1600,
+ "batch": 33,
+ "next_index": 1650,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-31 (0-1599) redrawn per-item (lot 31 in v54). Checked by eye at contact-sheet size only. Lots 32-41 (1600-2099) still at old standard. Items 2100-3254 not yet drawn. Ring-based items to re-check: tokamak, iter, inertial_confinement_fusion, nuclear_fission_reactor, armillary_sphere, ptolemaic_model, copernican_heliocentric_model.",
- "drawn_total": 1600
+ "note": "Lots 0-32 (0-1649) redrawn per-item (lot 32 in v55). Checked by eye at contact-sheet size only. Lots 33-41 (1650-2099) still at old standard. Items 2100-3254 not yet drawn. Ring-based items to re-check: tokamak, iter, inertial_confinement_fusion, nuclear_fission_reactor, armillary_sphere, ptolemaic_model, copernican_heliocentric_model, coinage, microfinance.",
+ "drawn_total": 1650
 }
