@@ -1,0 +1,18 @@
+603|Laser power beaming+Sail
+615|Helicopter+Neural Network
+619|Minecraft+Neural Network
+648|Bubonic plague+Silk road opening
+650|Bubonic plague+Roman Grain Supply Fleet
+651|Smallpox+Roman Marching Camp
+654|Bubonic plague+Paddle Steamer
+659|SARS-CoV-2+Airport Runway
+707|Maps+Statistics
+702|Black Death+Ancient Infirmary Room
+703|Quarantine station+Sealed Cargo Hold
+704|Epidemiological curve+Record Keeping
+713|Ancient Infirmary Room+Tent
+715|Refrigerator+Smallpox vaccine
+718|Wall Street Crash of 1929+Dust Bowl
+719|Panic of 1873+Locomotive
+759|Tsunami+Plate tectonics
+758|Plate tectonics+Seismograph
