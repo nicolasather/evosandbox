@@ -1,9 +1,9 @@
 {
- "batch": 59,
- "next_index": 2950,
+ "batch": 60,
+ "next_index": 3000,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
  "note": "Lots 0-41 (0-2099) redrawn per-item (lot 37 in v60, second pass removed house/pediment/triangle/ring khuôn). Checked by eye at contact-sheet size only. Lots 0-41 all at per-item v60+ standard (lot 41 = batch_042, v64). Lot 42 (2100-2149) = batch_043 (v65). Lot 52 (2600-2649) = batch_053 (v75). Lot 53 (2650-2699) = batch_054 (v76). Lot 54 (2700-2749) = batch_055 (v77). Items 2750-3254 not yet drawn. Lot 42 (2100-2149) = batch_043 (v65). Lot 52 (2600-2649) = batch_053 (v75). Lot 53 (2650-2699) = batch_054 (v76). Lot 54 (2700-2749) = batch_055 (v77). Items 2750-3254 not yet drawn. Weak in lot 36 to re-check: american_revolution, age_of_discovery. Ring-based items still to re-check (earlier lots): tokamak, iter, inertial_confinement_fusion, nuclear_fission_reactor, armillary_sphere, ptolemaic_model, copernican_heliocentric_model, coinage, microfinance, stablecoin, human_development_index, externality, network_effect, universal_suffrage.",
- "drawn_total": 2950
+ "drawn_total": 3000
 }
