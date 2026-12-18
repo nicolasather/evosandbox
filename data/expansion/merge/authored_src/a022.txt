@@ -1,0 +1,33 @@
+2851|Laser+Interferometer
+2856|Synchrotron+Superconductor
+2858|Vacuum tube+Photoelectric effect
+2861|Quantum mechanics+Microscope
+2860|Scanning tunneling microscope+Needle
+2894|Synchrotron+Photon
+2895|Synchrotron light source+Laser
+2902|Spectroscope+Photomultiplier tube
+2916|Magnetometer+Transformer
+2919|Weather balloon+Radio
+2921|Sonar+Hydrophone
+2927|ROV underwater robot+Artificial intelligence
+2931|Radar+Interferometer
+2932|Spectroscope+Digital camera
+2938|Cantor set+Geometry
+2950|Knight's tour+Graph theory
+2953|Hamiltonian path+Road
+2957|Boolean algebra+Computer
+2963|Number System+Mayan calendar
+2964|Number System+Clay Nodule
+2971|Archimedes+Geometry
+2986|Graph theory+Road
+2988|Shortest path algorithm+Computer
+2989|Search engine+Graph theory
+2990|Statistics+Differential equations
+2991|Fourier transform+Computer
+2993|Fourier transform+Compression algorithm
+2994|Information theory+Computer
+2996|Information theory+Statistics
+2995|Compression algorithm+Huffman coding
+3002|Information theory+Binary number system
+3061|Silicon Diode Junction+Vacuum tube
+3049|Rocket engine+Radio
