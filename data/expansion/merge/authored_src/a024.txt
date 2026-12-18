@@ -1,0 +1,29 @@
+385|DNA Model+Computer
+526|Agriculture+Statistics
+3093|Astrolabe+Clock
+874|Vaccine+Germ theory of disease
+877|Medicine+Printing press
+1346|Engelbart's Computer Mouse+Plastic
+1449|Gunpowder+Seamless Copper Tube
+1491|Factory+Linked Iron Chain
+1497|Computer+Plastic
+1527|Electricity+Copper Reduction Furnace
+1531|Merchant Grain Warehouse+Computer
+1565|Calendar+Number System
+1591|Astrolabe+Geometry
+1649|Money+Treaty
+1651|Trade+Treaty
+1773|Written Contract Tablet+Government
+1666|Statistics+Money
+1704|Government+Civic Meeting Courtyard
+1734|Library Catalogue Tablet+Government
+1760|Paper+Road
+1795|Cryptography+Electromagnetic Signal Relay
+2045|Crookes Tube (X-ray Source)+Radio
+2576|Lime+Stone
+2845|Lens+Rolled Copper Tube
+2847|Telescope+Bronze Mirror Disc
+2854|Cyclotron+Particle Accelerator
+2918|Hot Air Balloon+Aneroid Barometer
+3015|Trade+Road
+3030|Telescope+Photography
