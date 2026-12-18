@@ -1,9 +1,9 @@
 {
- "batch": 26,
- "next_index": 1300,
+ "batch": 27,
+ "next_index": 1350,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-25 (0-1299) redrawn per-item; 11 weak items of lot 25 rewritten (v48). Lots 0-25 checked by eye at contact-sheet size only (not full resolution). Lots 26-41 (1300-2099) still at old standard. Items 2100-3254 not yet drawn.",
- "drawn_total": 1300
+ "note": "Lots 0-26 (0-1349) redrawn per-item (lot 26 in v49). Lots 0-26 checked by eye at contact-sheet size only (not full resolution). Lots 27-41 (1350-2099) still at old standard. Items 2100-3254 not yet drawn.",
+ "drawn_total": 1350
 }
