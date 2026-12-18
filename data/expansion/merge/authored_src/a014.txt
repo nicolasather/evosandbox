@@ -1,0 +1,54 @@
+975|Atomic theory+Spectroscope
+977|Atomic theory+Chemistry
+978|Electron+Atomic theory
+979|Rutherford gold foil experiment+Thomson plum pudding model
+980|Rutherford atomic model+Spectroscope
+981|Bohr atomic model+Quantum mechanics
+982|Electron+Periodic table
+983|Electron+Electrolysis
+988|Reaction kinetics+Chemistry
+989|Chemical equilibrium+Thermodynamics
+993|Haber–Bosch Ammonia Reactor+Catalysis
+997|Voltaic Pile+Chemistry
+1001|Polymerization+Plastic
+1007|Fullerene+Electron Microscope
+1024|Cryostat+Electricity
+1038|Integrated Circuit+Calibrated Glass Pipette
+1039|Microfluidic chip+Spectrophotometer
+1049|X-ray crystallography diffractometer+Mathematics
+1050|X-Ray Machine+Quartz Piece
+1053|Chromatography column+Chemistry
+1058|Newton's laws of motion+Calculus
+1061|Classical mechanics+Differential equations
+1062|Lagrangian mechanics+Calculus
+1064|General relativity+Geometry
+1065|Maxwell's equations+Linear algebra
+1066|Special relativity+Thermodynamics first law
+1067|Bohr atomic model+Linear algebra
+1068|Quantum mechanics+Differential equations
+1069|Quantum mechanics+Fourier transform
+1076|Quantum mechanics+Special relativity
+1087|Carnot cycle+Calorimeter
+1092|Thermodynamics second law+Mathematics
+1093|Entropy+Statistics
+1094|Microscope+Kinetic theory of gases
+1095|Newton's laws of motion+Barometer
+1096|Bernoulli principle+Mathematics
+1097|Fluid dynamics+Differential equations
+1098|Lorenz attractor+Mathematics
+1100|Sierpiński triangle+Koch snowflake
+1101|Geometry+Möbius strip
+1102|Trefoil knot+Geometry
+1105|Analytical Engine+Entscheidungsproblem
+1106|Turing machine+Halting problem
+1110|Calculus+Differential equations
+1111|Differential equations+Mathematics
+1113|Calculus+Newton's laws of motion
+1114|Calculus+Euler's formula
+1117|Seven bridges of Konigsberg+Mathematics
+1118|Chess+Statistics
+1119|Boolean algebra+Statistics
+1120|Information theory+Entropy
+1121|Bayes' theorem+Statistics
+1125|Cellular automaton+Game Design
+1129|Writing+Number System
