@@ -1,0 +1,1373 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 3,
+ "range": "items[420..759]",
+ "items": {
+  "riemann_hypothesis": {
+   "y": 1859,
+   "b": "h"
+  },
+  "goldbach_conjecture": {
+   "y": 1742,
+   "b": "h"
+  },
+  "twin_prime_conjecture": {
+   "y": 1849,
+   "b": "h"
+  },
+  "collatz_conjecture": {
+   "y": 1937,
+   "b": "h"
+  },
+  "p_versus_np": {
+   "y": 1971,
+   "b": "h"
+  },
+  "navier_stokes_existence_problem": {
+   "y": 2000,
+   "b": "h"
+  },
+  "birch_and_swinnerton_dyer_conjecture": {
+   "y": 1965,
+   "b": "h"
+  },
+  "hodge_conjecture": {
+   "y": 1950,
+   "b": "h"
+  },
+  "yang_mills_existence_and_mass_gap": {
+   "y": 1954,
+   "b": "h"
+  },
+  "abc_conjecture": {
+   "y": 1985,
+   "b": "h"
+  },
+  "kepler_conjecture": {
+   "y": 1611,
+   "b": "h"
+  },
+  "syracuse_problem": {
+   "y": 1937,
+   "b": "h"
+  },
+  "happy_number_problem": {
+   "y": 1945,
+   "b": "h"
+  },
+  "traveling_salesperson_problem": {
+   "y": 1930,
+   "b": "h"
+  },
+  "halting_problem": {
+   "y": 1936,
+   "b": "h"
+  },
+  "entscheidungsproblem": {
+   "y": 1928,
+   "b": "h"
+  },
+  "continuum_problem": {
+   "y": 1878,
+   "b": "h"
+  },
+  "newton_s_laws_of_motion": {
+   "y": 1687,
+   "b": "h"
+  },
+  "law_of_universal_gravitation": {
+   "y": 1687,
+   "b": "h"
+  },
+  "maxwell_s_equations": {
+   "y": 1865,
+   "b": "h"
+  },
+  "special_relativity": {
+   "y": 1905,
+   "b": "h"
+  },
+  "general_relativity": {
+   "y": 1915,
+   "b": "h"
+  },
+  "equivalence_principle": {
+   "y": 1907,
+   "b": "h"
+  },
+  "thermodynamics_first_law": {
+   "y": 1850,
+   "b": "h"
+  },
+  "thermodynamics_second_law": {
+   "y": 1850,
+   "b": "h"
+  },
+  "thermodynamics_third_law": {
+   "y": 1906,
+   "b": "h"
+  },
+  "carnot_cycle": {
+   "y": 1824,
+   "b": "h"
+  },
+  "bernoulli_principle": {
+   "y": 1738,
+   "b": "h"
+  },
+  "archimedes_principle": {
+   "y": -250,
+   "b": "h"
+  },
+  "pascal_s_law": {
+   "y": 1653,
+   "b": "h"
+  },
+  "hooke_s_law": {
+   "y": 1676,
+   "b": "h"
+  },
+  "ohm_s_law": {
+   "y": 1827,
+   "b": "h"
+  },
+  "faraday_s_law": {
+   "y": 1831,
+   "b": "h"
+  },
+  "lenz_s_law": {
+   "y": 1834,
+   "b": "h"
+  },
+  "electron": {
+   "y": 1897,
+   "b": "h"
+  },
+  "proton": {
+   "y": 1919,
+   "b": "h"
+  },
+  "neutron": {
+   "y": 1932,
+   "b": "h"
+  },
+  "photon": {
+   "y": 1905,
+   "b": "h"
+  },
+  "neutrino": {
+   "y": 1956,
+   "b": "h"
+  },
+  "muon": {
+   "y": 1936,
+   "b": "h"
+  },
+  "tau_lepton": {
+   "y": 1975,
+   "b": "h"
+  },
+  "up_quark": {
+   "y": 1968,
+   "b": "h"
+  },
+  "down_quark": {
+   "y": 1968,
+   "b": "h"
+  },
+  "strange_quark": {
+   "y": 1968,
+   "b": "h"
+  },
+  "charm_quark": {
+   "y": 1974,
+   "b": "h"
+  },
+  "top_quark": {
+   "y": 1995,
+   "b": "h"
+  },
+  "bottom_quark": {
+   "y": 1977,
+   "b": "h"
+  },
+  "gluon": {
+   "y": 1979,
+   "b": "h"
+  },
+  "w_boson": {
+   "y": 1983,
+   "b": "h"
+  },
+  "z_boson": {
+   "y": 1983,
+   "b": "h"
+  },
+  "higgs_boson": {
+   "y": 2012,
+   "b": "h"
+  },
+  "black_hole": {
+   "y": 1971,
+   "b": "h"
+  },
+  "neutron_star": {
+   "y": 1967,
+   "b": "h"
+  },
+  "pulsar": {
+   "y": 1967,
+   "b": "h"
+  },
+  "quasar": {
+   "y": 1963,
+   "b": "h"
+  },
+  "supernova": {
+   "y": 185,
+   "b": "h"
+  },
+  "nebula": {
+   "y": 964,
+   "b": "h"
+  },
+  "exoplanet": {
+   "y": 1992,
+   "b": "h"
+  },
+  "rogue_planet": {
+   "y": 2011,
+   "b": "h"
+  },
+  "white_dwarf": {
+   "y": 1910,
+   "b": "h"
+  },
+  "red_giant": {
+   "y": 1913,
+   "b": "h"
+  },
+  "red_dwarf": {
+   "y": 1916,
+   "b": "h"
+  },
+  "brown_dwarf": {
+   "y": 1995,
+   "b": "h"
+  },
+  "binary_star": {
+   "y": 1650,
+   "b": "h"
+  },
+  "globular_cluster": {
+   "y": 1665,
+   "b": "h"
+  },
+  "open_cluster": {
+   "y": 1610,
+   "b": "h"
+  },
+  "galaxy_cluster": {
+   "y": 1933,
+   "b": "h"
+  },
+  "cosmic_microwave_background": {
+   "y": 1965,
+   "b": "h"
+  },
+  "plate_tectonics": {
+   "y": 1962,
+   "b": "h"
+  },
+  "earth_s_magnetic_field": {
+   "y": 1600,
+   "b": "h"
+  },
+  "jet_stream": {
+   "y": 1926,
+   "b": "h"
+  },
+  "el_nino": {
+   "y": 1892,
+   "b": "h"
+  },
+  "la_nina": {
+   "y": 1985,
+   "b": "h"
+  },
+  "thermohaline_circulation": {
+   "y": 1751,
+   "b": "h"
+  },
+  "ozone_layer": {
+   "y": 1913,
+   "b": "h"
+  },
+  "greenhouse_effect": {
+   "y": 1824,
+   "b": "h"
+  },
+  "aurora_borealis": {
+   "y": 1619,
+   "b": "h"
+  },
+  "aurora_australis": {
+   "y": 1773,
+   "b": "h"
+  },
+  "tsunami": {
+   "y": -426,
+   "b": "h"
+  },
+  "supervolcano": {
+   "y": 2000,
+   "b": "h"
+  },
+  "glacier": {
+   "y": 1840,
+   "b": "h"
+  },
+  "ice_core": {
+   "y": 1966,
+   "b": "h"
+  },
+  "coral_reef": {
+   "y": 1842,
+   "b": "h"
+  },
+  "hydrothermal_vent": {
+   "y": 1977,
+   "b": "h"
+  },
+  "isaac_newton": {
+   "y": 1687,
+   "b": "h"
+  },
+  "charles_darwin": {
+   "y": 1859,
+   "b": "h"
+  },
+  "albert_einstein": {
+   "y": 1905,
+   "b": "h"
+  },
+  "marie_curie": {
+   "y": 1898,
+   "b": "h"
+  },
+  "galileo_galilei": {
+   "y": 1610,
+   "b": "h"
+  },
+  "nikola_tesla": {
+   "y": 1888,
+   "b": "h"
+  },
+  "michael_faraday": {
+   "y": 1831,
+   "b": "h"
+  },
+  "james_clerk_maxwell": {
+   "y": 1865,
+   "b": "h"
+  },
+  "ada_lovelace": {
+   "y": 1843,
+   "b": "h"
+  },
+  "alan_turing": {
+   "y": 1936,
+   "b": "h"
+  },
+  "johannes_kepler": {
+   "y": 1609,
+   "b": "h"
+  },
+  "nicolaus_copernicus": {
+   "y": 1543,
+   "b": "h"
+  },
+  "archimedes": {
+   "y": -250,
+   "b": "h"
+  },
+  "euclid": {
+   "y": -300,
+   "b": "h"
+  },
+  "aristotle": {
+   "y": -350,
+   "b": "h"
+  },
+  "ibn_al_haytham": {
+   "y": 1021,
+   "b": "h"
+  },
+  "leonardo_da_vinci": {
+   "y": 1503,
+   "b": "h"
+  },
+  "benjamin_franklin": {
+   "y": 1752,
+   "b": "h"
+  },
+  "james_watt": {
+   "y": 1769,
+   "b": "h"
+  },
+  "alexander_graham_bell": {
+   "y": 1876,
+   "b": "h"
+  },
+  "thomas_edison": {
+   "y": 1879,
+   "b": "h"
+  },
+  "louis_pasteur": {
+   "y": 1865,
+   "b": "h"
+  },
+  "gregor_mendel": {
+   "y": 1866,
+   "b": "h"
+  },
+  "rosalind_franklin": {
+   "y": 1952,
+   "b": "h"
+  },
+  "dorothy_hodgkin": {
+   "y": 1964,
+   "b": "h"
+  },
+  "lise_meitner": {
+   "y": 1939,
+   "b": "h"
+  },
+  "chien_shiung_wu": {
+   "y": 1957,
+   "b": "h"
+  },
+  "niels_bohr": {
+   "y": 1913,
+   "b": "h"
+  },
+  "max_planck": {
+   "y": 1900,
+   "b": "h"
+  },
+  "erwin_schrodinger": {
+   "y": 1926,
+   "b": "h"
+  },
+  "werner_heisenberg": {
+   "y": 1927,
+   "b": "h"
+  },
+  "edwin_hubble": {
+   "y": 1929,
+   "b": "h"
+  },
+  "self_folding_laundry_system": {
+   "y": 2032,
+   "b": "p"
+  },
+  "autonomous_dish_unloading_robot": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_repairing_furniture": {
+   "y": 2045,
+   "b": "p"
+  },
+  "instant_stain_eraser": {
+   "y": 2035,
+   "b": "p"
+  },
+  "universal_household_robot": {
+   "y": 2045,
+   "b": "p"
+  },
+  "self_refilling_water_bottle": {
+   "y": 2040,
+   "b": "p"
+  },
+  "adaptive_privacy_window": {
+   "y": 2030,
+   "b": "p"
+  },
+  "personal_air_quality_bubble": {
+   "y": 2050,
+   "b": "p"
+  },
+  "automatic_wardrobe_curator": {
+   "y": 2032,
+   "b": "p"
+  },
+  "smart_reusable_packaging": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_sorting_recycling_bin": {
+   "y": 2030,
+   "b": "p"
+  },
+  "portable_clean_air_canopy": {
+   "y": 2040,
+   "b": "p"
+  },
+  "instant_shoe_fitting_device": {
+   "y": 2035,
+   "b": "p"
+  },
+  "self_adjusting_mattress": {
+   "y": 2030,
+   "b": "p"
+  },
+  "universal_remote_assistant": {
+   "y": 2030,
+   "b": "p"
+  },
+  "robotic_grocery_unpacker": {
+   "y": 2040,
+   "b": "p"
+  },
+  "personal_ai_twin": {
+   "y": 2035,
+   "b": "p"
+  },
+  "ambient_intelligence_room": {
+   "y": 2035,
+   "b": "p"
+  },
+  "brain_to_brain_communication_link": {
+   "y": 2060,
+   "b": "p"
+  },
+  "direct_neural_text_interface": {
+   "y": 2045,
+   "b": "p"
+  },
+  "self_programming_computer": {
+   "y": 2050,
+   "b": "p"
+  },
+  "photonic_computer": {
+   "y": 2040,
+   "b": "p"
+  },
+  "optical_neural_processor": {
+   "y": 2035,
+   "b": "p"
+  },
+  "reconfigurable_matter_interface": {
+   "y": 2080,
+   "b": "p"
+  },
+  "volumetric_display": {
+   "y": 2035,
+   "b": "p"
+  },
+  "room_scale_holographic_workspace": {
+   "y": 2045,
+   "b": "p"
+  },
+  "ai_memory_archive": {
+   "y": 2040,
+   "b": "p"
+  },
+  "personal_knowledge_graph_engine": {
+   "y": 2030,
+   "b": "p"
+  },
+  "autonomous_research_lab": {
+   "y": 2040,
+   "b": "p"
+  },
+  "universal_simulation_engine": {
+   "y": 2070,
+   "b": "p"
+  },
+  "emotion_responsive_interface": {
+   "y": 2035,
+   "b": "p"
+  },
+  "gesture_only_operating_system": {
+   "y": 2035,
+   "b": "p"
+  },
+  "whole_organ_bioprinter": {
+   "y": 2050,
+   "b": "p"
+  },
+  "regenerative_limb_chamber": {
+   "y": 2080,
+   "b": "p"
+  },
+  "personalized_vaccine_printer": {
+   "y": 2045,
+   "b": "p"
+  },
+  "cellular_repair_capsule": {
+   "y": 2070,
+   "b": "p"
+  },
+  "artificial_placenta": {
+   "y": 2050,
+   "b": "p"
+  },
+  "universal_blood_substitute": {
+   "y": 2045,
+   "b": "p"
+  },
+  "nanorobotic_diagnostic_swarm": {
+   "y": 2070,
+   "b": "p"
+  },
+  "programmable_immune_cell": {
+   "y": 2040,
+   "b": "p"
+  },
+  "synthetic_organ_factory": {
+   "y": 2060,
+   "b": "p"
+  },
+  "senescence_reversal_therapy": {
+   "y": 2060,
+   "b": "p"
+  },
+  "neural_tissue_regenerator": {
+   "y": 2065,
+   "b": "p"
+  },
+  "on_demand_bone_printer": {
+   "y": 2040,
+   "b": "p"
+  },
+  "smart_wound_patch": {
+   "y": 2030,
+   "b": "p"
+  },
+  "artificial_pancreas_implant": {
+   "y": 2030,
+   "b": "p"
+  },
+  "portable_gene_sequencer": {
+   "y": 2025,
+   "b": "p"
+  },
+  "organ_preservation_pod": {
+   "y": 2045,
+   "b": "p"
+  },
+  "antimatter_power_plant": {
+   "y": 2300,
+   "b": "p"
+  },
+  "stellar_engine": {
+   "y": 2800,
+   "b": "p"
+  },
+  "shkadov_thruster": {
+   "y": 2900,
+   "b": "p"
+  },
+  "nicoll_dyson_beam": {
+   "y": 3000,
+   "b": "p"
+  },
+  "birch_planet": {
+   "y": 3500,
+   "b": "p"
+  },
+  "alderson_disk": {
+   "y": 4000,
+   "b": "p"
+  },
+  "topopolis": {
+   "y": 3000,
+   "b": "p"
+  },
+  "orbital_solar_collector_swarm": {
+   "y": 2200,
+   "b": "p"
+  },
+  "lunar_mass_driver": {
+   "y": 2150,
+   "b": "p"
+  },
+  "space_based_foundry": {
+   "y": 2150,
+   "b": "p"
+  },
+  "asteroid_processing_station": {
+   "y": 2120,
+   "b": "p"
+  },
+  "comet_water_refinery": {
+   "y": 2200,
+   "b": "p"
+  },
+  "self_growing_space_habitat": {
+   "y": 2250,
+   "b": "p"
+  },
+  "magnetic_launch_loop": {
+   "y": 2250,
+   "b": "p"
+  },
+  "launch_assist_skyhook": {
+   "y": 2200,
+   "b": "p"
+  },
+  "planetary_shield_network": {
+   "y": 2800,
+   "b": "p"
+  },
+  "reusable_single_stage_to_orbit_craft": {
+   "y": 2045,
+   "b": "p"
+  },
+  "nuclear_thermal_spacecraft": {
+   "y": 2050,
+   "b": "p"
+  },
+  "nuclear_pulse_spacecraft": {
+   "y": 2100,
+   "b": "p"
+  },
+  "laser_sail_probe": {
+   "y": 2060,
+   "b": "p"
+  },
+  "bussard_ramjet": {
+   "y": 2400,
+   "b": "p"
+  },
+  "antimatter_starship": {
+   "y": 2500,
+   "b": "p"
+  },
+  "sleeper_ship": {
+   "y": 2300,
+   "b": "p"
+  },
+  "rotating_habitat_ship": {
+   "y": 2250,
+   "b": "p"
+  },
+  "autonomous_asteroid_tug": {
+   "y": 2080,
+   "b": "p"
+  },
+  "lunar_commuter_shuttle": {
+   "y": 2060,
+   "b": "p"
+  },
+  "mars_cycler": {
+   "y": 2080,
+   "b": "p"
+  },
+  "interplanetary_railway": {
+   "y": 2400,
+   "b": "p"
+  },
+  "suborbital_passenger_capsule": {
+   "y": 2035,
+   "b": "p"
+  },
+  "hypersonic_passenger_craft": {
+   "y": 2050,
+   "b": "p"
+  },
+  "undersea_maglev_tunnel": {
+   "y": 2100,
+   "b": "p"
+  },
+  "autonomous_flying_taxi": {
+   "y": 2030,
+   "b": "p"
+  },
+  "persistent_shared_dreamworld": {
+   "y": 2080,
+   "b": "p"
+  },
+  "fully_embodied_virtual_theme_park": {
+   "y": 2060,
+   "b": "p"
+  },
+  "ai_directed_live_cinema": {
+   "y": 2040,
+   "b": "p"
+  },
+  "infinite_procedural_open_world": {
+   "y": 2040,
+   "b": "p"
+  },
+  "holographic_tabletop_rpg": {
+   "y": 2045,
+   "b": "p"
+  },
+  "real_time_worldbuilding_game": {
+   "y": 2040,
+   "b": "p"
+  },
+  "neural_rhythm_game": {
+   "y": 2060,
+   "b": "p"
+  },
+  "mixed_reality_city_quest": {
+   "y": 2030,
+   "b": "p"
+  },
+  "adaptive_storybook": {
+   "y": 2030,
+   "b": "p"
+  },
+  "audience_controlled_film": {
+   "y": 2035,
+   "b": "p"
+  },
+  "persistent_virtual_civilization": {
+   "y": 2080,
+   "b": "p"
+  },
+  "emotion_driven_soundtrack_engine": {
+   "y": 2035,
+   "b": "p"
+  },
+  "volumetric_concert_hall": {
+   "y": 2050,
+   "b": "p"
+  },
+  "immersive_memory_theatre": {
+   "y": 2070,
+   "b": "p"
+  },
+  "multi_sensory_simulation_pod": {
+   "y": 2060,
+   "b": "p"
+  },
+  "ai_improvisational_opera": {
+   "y": 2040,
+   "b": "p"
+  },
+  "ocean_plastic_harvester_network": {
+   "y": 2030,
+   "b": "p"
+  },
+  "atmospheric_carbon_mineralizer": {
+   "y": 2040,
+   "b": "p"
+  },
+  "artificial_glacier_stabilizer": {
+   "y": 2060,
+   "b": "p"
+  },
+  "desert_greening_megasystem": {
+   "y": 2080,
+   "b": "p"
+  },
+  "coral_reef_builder_swarm": {
+   "y": 2050,
+   "b": "p"
+  },
+  "autonomous_forest_restoration_fleet": {
+   "y": 2040,
+   "b": "p"
+  },
+  "synthetic_pollinator_network": {
+   "y": 2040,
+   "b": "p"
+  },
+  "planetary_climate_regulator": {
+   "y": 2150,
+   "b": "p"
+  },
+  "floating_desalination_city": {
+   "y": 2090,
+   "b": "p"
+  },
+  "global_biodiversity_archive": {
+   "y": 2030,
+   "b": "p"
+  },
+  "self_repairing_ecosystem": {
+   "y": 2120,
+   "b": "p"
+  },
+  "methane_capture_airship": {
+   "y": 2050,
+   "b": "p"
+  },
+  "orbital_climate_shade": {
+   "y": 2120,
+   "b": "p"
+  },
+  "arctic_sea_ice_restoration_system": {
+   "y": 2060,
+   "b": "p"
+  },
+  "ocean_alkalinity_platform": {
+   "y": 2040,
+   "b": "p"
+  },
+  "artificial_soil_factory": {
+   "y": 2040,
+   "b": "p"
+  },
+  "black_death": {
+   "y": 1347,
+   "b": "h"
+  },
+  "bubonic_plague": {
+   "y": 541,
+   "b": "h"
+  },
+  "justinianic_plague": {
+   "y": 541,
+   "b": "h"
+  },
+  "antonine_plague": {
+   "y": 165,
+   "b": "h"
+  },
+  "plague_of_cyprian": {
+   "y": 249,
+   "b": "h"
+  },
+  "great_plague_of_london": {
+   "y": 1665,
+   "b": "h"
+  },
+  "third_plague_pandemic": {
+   "y": 1855,
+   "b": "h"
+  },
+  "spanish_flu": {
+   "y": 1918,
+   "b": "h"
+  },
+  "asian_flu": {
+   "y": 1957,
+   "b": "h"
+  },
+  "hong_kong_flu": {
+   "y": 1968,
+   "b": "h"
+  },
+  "swine_flu_pandemic": {
+   "y": 2009,
+   "b": "h"
+  },
+  "covid_19_pandemic": {
+   "y": 2019,
+   "b": "h"
+  },
+  "sars_outbreak": {
+   "y": 2002,
+   "b": "h"
+  },
+  "mers_outbreak": {
+   "y": 2012,
+   "b": "h"
+  },
+  "ebola_epidemic": {
+   "y": 1976,
+   "b": "h"
+  },
+  "west_african_ebola_epidemic": {
+   "y": 2014,
+   "b": "h"
+  },
+  "zika_epidemic": {
+   "y": 2015,
+   "b": "h"
+  },
+  "yellow_fever_epidemic": {
+   "y": 1793,
+   "b": "h"
+  },
+  "cholera_pandemics": {
+   "y": 1817,
+   "b": "h"
+  },
+  "seventh_cholera_pandemic": {
+   "y": 1961,
+   "b": "h"
+  },
+  "1918_influenza_pandemic": {
+   "y": 1918,
+   "b": "h"
+  },
+  "hiv_aids_pandemic": {
+   "y": 1981,
+   "b": "h"
+  },
+  "smallpox": {
+   "y": -1100,
+   "b": "h"
+  },
+  "variola_major": {
+   "y": -1100,
+   "b": "h"
+  },
+  "polio_epidemic": {
+   "y": 1916,
+   "b": "h"
+  },
+  "measles_outbreak": {
+   "y": 1912,
+   "b": "h"
+  },
+  "dengue_epidemic": {
+   "y": 1780,
+   "b": "h"
+  },
+  "malaria_burden": {
+   "y": 1900,
+   "b": "h"
+  },
+  "tuberculosis_epidemic": {
+   "y": 1800,
+   "b": "h"
+  },
+  "typhus_epidemic": {
+   "y": 1489,
+   "b": "h"
+  },
+  "great_smog_respiratory_crisis": {
+   "y": 1952,
+   "b": "h"
+  },
+  "mpox_outbreak": {
+   "y": 1970,
+   "b": "h"
+  },
+  "h1n1_influenza": {
+   "y": 1918,
+   "b": "h"
+  },
+  "h5n1_avian_influenza": {
+   "y": 1997,
+   "b": "h"
+  },
+  "h7n9_influenza": {
+   "y": 2013,
+   "b": "h"
+  },
+  "nipah_virus_outbreak": {
+   "y": 1998,
+   "b": "h"
+  },
+  "marburg_virus_disease": {
+   "y": 1967,
+   "b": "h"
+  },
+  "lassa_fever": {
+   "y": 1969,
+   "b": "h"
+  },
+  "chikungunya_epidemic": {
+   "y": 1952,
+   "b": "h"
+  },
+  "rift_valley_fever": {
+   "y": 1931,
+   "b": "h"
+  },
+  "hantavirus_outbreak": {
+   "y": 1993,
+   "b": "h"
+  },
+  "legionnaires_disease_outbreak": {
+   "y": 1976,
+   "b": "h"
+  },
+  "sars_cov_2": {
+   "y": 2019,
+   "b": "h"
+  },
+  "influenza_a": {
+   "y": 1933,
+   "b": "h"
+  },
+  "influenza_b": {
+   "y": 1940,
+   "b": "h"
+  },
+  "respiratory_syncytial_virus": {
+   "y": 1956,
+   "b": "h"
+  },
+  "norovirus_outbreak": {
+   "y": 1968,
+   "b": "h"
+  },
+  "rotavirus": {
+   "y": 1973,
+   "b": "h"
+  },
+  "pertussis_epidemic": {
+   "y": 1578,
+   "b": "h"
+  },
+  "diphtheria_epidemic": {
+   "y": 1735,
+   "b": "h"
+  },
+  "scarlet_fever_epidemic": {
+   "y": 1675,
+   "b": "h"
+  },
+  "sleeping_sickness": {
+   "y": 1901,
+   "b": "h"
+  },
+  "leprosy": {
+   "y": -600,
+   "b": "h"
+  },
+  "plague_doctor": {
+   "y": 1619,
+   "b": "h"
+  },
+  "quarantine_station": {
+   "y": 1377,
+   "b": "h"
+  },
+  "lazaretto": {
+   "y": 1423,
+   "b": "h"
+  },
+  "contact_tracing": {
+   "y": 1937,
+   "b": "h"
+  },
+  "vaccination_campaign": {
+   "y": 1967,
+   "b": "h"
+  },
+  "herd_immunity": {
+   "y": 1923,
+   "b": "h"
+  },
+  "epidemiological_curve": {
+   "y": 1854,
+   "b": "h"
+  },
+  "patient_zero_concept": {
+   "y": 1984,
+   "b": "h"
+  },
+  "pathogen_surveillance": {
+   "y": 1963,
+   "b": "h"
+  },
+  "wastewater_epidemiology": {
+   "y": 2001,
+   "b": "h"
+  },
+  "one_health_surveillance": {
+   "y": 2004,
+   "b": "h"
+  },
+  "pandemic_preparedness": {
+   "y": 2005,
+   "b": "h"
+  },
+  "field_hospital": {
+   "y": 1792,
+   "b": "h"
+  },
+  "mobile_testing_laboratory": {
+   "y": 2003,
+   "b": "h"
+  },
+  "vaccine_cold_chain": {
+   "y": 1960,
+   "b": "h"
+  },
+  "public_health_emergency": {
+   "y": 2005,
+   "b": "h"
+  },
+  "international_health_regulations": {
+   "y": 1969,
+   "b": "h"
+  },
+  "great_depression": {
+   "y": 1929,
+   "b": "h"
+  },
+  "long_depression": {
+   "y": 1873,
+   "b": "h"
+  },
+  "panic_of_1873": {
+   "y": 1873,
+   "b": "h"
+  },
+  "panic_of_1893": {
+   "y": 1893,
+   "b": "h"
+  },
+  "panic_of_1907": {
+   "y": 1907,
+   "b": "h"
+  },
+  "wall_street_crash_of_1929": {
+   "y": 1929,
+   "b": "h"
+  },
+  "global_financial_crisis_of_2008": {
+   "y": 2008,
+   "b": "h"
+  },
+  "asian_financial_crisis": {
+   "y": 1997,
+   "b": "h"
+  },
+  "latin_american_debt_crisis": {
+   "y": 1982,
+   "b": "h"
+  },
+  "dot_com_crash": {
+   "y": 2000,
+   "b": "h"
+  },
+  "oil_crisis_of_1973": {
+   "y": 1973,
+   "b": "h"
+  },
+  "oil_crisis_of_1979": {
+   "y": 1979,
+   "b": "h"
+  },
+  "european_sovereign_debt_crisis": {
+   "y": 2010,
+   "b": "h"
+  },
+  "tulip_mania": {
+   "y": 1637,
+   "b": "h"
+  },
+  "south_sea_bubble": {
+   "y": 1720,
+   "b": "h"
+  },
+  "mississippi_bubble": {
+   "y": 1720,
+   "b": "h"
+  },
+  "hyperinflation_in_weimar_germany": {
+   "y": 1923,
+   "b": "h"
+  },
+  "german_hyperinflation_of_1923": {
+   "y": 1923,
+   "b": "h"
+  },
+  "zimbabwe_hyperinflation": {
+   "y": 2008,
+   "b": "h"
+  },
+  "venezuelan_economic_crisis": {
+   "y": 2013,
+   "b": "h"
+  },
+  "great_recession": {
+   "y": 2008,
+   "b": "h"
+  },
+  "covid_19_recession": {
+   "y": 2020,
+   "b": "h"
+  },
+  "dust_bowl": {
+   "y": 1930,
+   "b": "h"
+  },
+  "irish_great_famine": {
+   "y": 1845,
+   "b": "h"
+  },
+  "bengal_famine_of_1943": {
+   "y": 1943,
+   "b": "h"
+  },
+  "great_chinese_famine": {
+   "y": 1959,
+   "b": "h"
+  },
+  "ethiopian_famine_of_1983_1985": {
+   "y": 1984,
+   "b": "h"
+  },
+  "holodomor": {
+   "y": 1932,
+   "b": "h"
+  },
+  "sahel_drought": {
+   "y": 1968,
+   "b": "h"
+  },
+  "chernobyl_disaster": {
+   "y": 1986,
+   "b": "h"
+  },
+  "fukushima_daiichi_nuclear_disaster": {
+   "y": 2011,
+   "b": "h"
+  },
+  "bhopal_disaster": {
+   "y": 1984,
+   "b": "h"
+  },
+  "deepwater_horizon_oil_spill": {
+   "y": 2010,
+   "b": "h"
+  },
+  "exxon_valdez_oil_spill": {
+   "y": 1989,
+   "b": "h"
+  },
+  "minamata_disease_disaster": {
+   "y": 1956,
+   "b": "h"
+  },
+  "seveso_disaster": {
+   "y": 1976,
+   "b": "h"
+  },
+  "three_mile_island_accident": {
+   "y": 1979,
+   "b": "h"
+  },
+  "tunguska_event": {
+   "y": 1908,
+   "b": "h"
+  },
+  "chelyabinsk_meteor_event": {
+   "y": 2013,
+   "b": "h"
+  },
+  "1906_san_francisco_earthquake": {
+   "y": 1906,
+   "b": "h"
+  },
+  "2011_tohoku_earthquake": {
+   "y": 2011,
+   "b": "h"
+  },
+  "2004_indian_ocean_tsunami": {
+   "y": 2004,
+   "b": "h"
+  }
+ }
+}
