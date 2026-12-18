@@ -1,0 +1,1653 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 10,
+ "range": "items[2845..3254]",
+ "items": {
+  "galileo_telescope": {
+   "y": 1609,
+   "b": "h"
+  },
+  "refracting_telescope": {
+   "y": 1608,
+   "b": "h"
+  },
+  "reflecting_telescope": {
+   "y": 1668,
+   "b": "h"
+  },
+  "radio_telescope": {
+   "y": 1937,
+   "b": "h"
+  },
+  "optical_interferometer": {
+   "y": 1920,
+   "b": "h"
+  },
+  "michelson_interferometer": {
+   "y": 1881,
+   "b": "h"
+  },
+  "laser_interferometer": {
+   "y": 1962,
+   "b": "h"
+  },
+  "ligo_detector": {
+   "y": 2002,
+   "b": "h"
+  },
+  "cyclotron": {
+   "y": 1931,
+   "b": "h"
+  },
+  "synchrotron": {
+   "y": 1945,
+   "b": "h"
+  },
+  "linear_accelerator": {
+   "y": 1928,
+   "b": "h"
+  },
+  "large_hadron_collider": {
+   "y": 2008,
+   "b": "h"
+  },
+  "scintillation_detector": {
+   "y": 1903,
+   "b": "h"
+  },
+  "photomultiplier_tube": {
+   "y": 1934,
+   "b": "h"
+  },
+  "semiconductor_detector": {
+   "y": 1949,
+   "b": "h"
+  },
+  "atomic_force_microscope": {
+   "y": 1986,
+   "b": "h"
+  },
+  "scanning_tunneling_microscope": {
+   "y": 1981,
+   "b": "h"
+  },
+  "transmission_electron_microscope": {
+   "y": 1931,
+   "b": "h"
+  },
+  "scanning_electron_microscope": {
+   "y": 1937,
+   "b": "h"
+  },
+  "optical_microscope": {
+   "y": 1590,
+   "b": "h"
+  },
+  "confocal_microscope": {
+   "y": 1957,
+   "b": "h"
+  },
+  "fluorescence_microscope": {
+   "y": 1911,
+   "b": "h"
+  },
+  "cryo_electron_microscope": {
+   "y": 1984,
+   "b": "h"
+  },
+  "super_resolution_microscope": {
+   "y": 1994,
+   "b": "h"
+  },
+  "interferometer": {
+   "y": 1881,
+   "b": "h"
+  },
+  "laser": {
+   "y": 1960,
+   "b": "h"
+  },
+  "maser": {
+   "y": 1953,
+   "b": "h"
+  },
+  "atomic_clock": {
+   "y": 1949,
+   "b": "h"
+  },
+  "cesium_clock": {
+   "y": 1955,
+   "b": "h"
+  },
+  "optical_lattice_clock": {
+   "y": 2003,
+   "b": "h"
+  },
+  "pendulum_clock_experiment": {
+   "y": 1656,
+   "b": "h"
+  },
+  "foucault_pendulum": {
+   "y": 1851,
+   "b": "h"
+  },
+  "cavendish_experiment": {
+   "y": 1798,
+   "b": "h"
+  },
+  "michelson_morley_experiment": {
+   "y": 1887,
+   "b": "h"
+  },
+  "millikan_oil_drop_experiment": {
+   "y": 1909,
+   "b": "h"
+  },
+  "rutherford_gold_foil_experiment": {
+   "y": 1909,
+   "b": "h"
+  },
+  "franck_hertz_experiment": {
+   "y": 1914,
+   "b": "h"
+  },
+  "stern_gerlach_experiment": {
+   "y": 1922,
+   "b": "h"
+  },
+  "double_slit_experiment": {
+   "y": 1801,
+   "b": "h"
+  },
+  "davisson_germer_experiment": {
+   "y": 1927,
+   "b": "h"
+  },
+  "lhc_atlas_detector": {
+   "y": 2008,
+   "b": "h"
+  },
+  "lhc_cms_detector": {
+   "y": 2008,
+   "b": "h"
+  },
+  "neutrino_observatory": {
+   "y": 1987,
+   "b": "h"
+  },
+  "icecube_detector": {
+   "y": 2010,
+   "b": "h"
+  },
+  "super_kamiokande": {
+   "y": 1996,
+   "b": "h"
+  },
+  "gravitational_wave_detector": {
+   "y": 1966,
+   "b": "h"
+  },
+  "dark_matter_detector": {
+   "y": 1987,
+   "b": "h"
+  },
+  "neutron_scattering_instrument": {
+   "y": 1946,
+   "b": "h"
+  },
+  "x_ray_crystallography_diffractometer": {
+   "y": 1912,
+   "b": "h"
+  },
+  "synchrotron_light_source": {
+   "y": 1968,
+   "b": "h"
+  },
+  "free_electron_laser": {
+   "y": 1977,
+   "b": "h"
+  },
+  "cryostat": {
+   "y": 1892,
+   "b": "h"
+  },
+  "vacuum_chamber": {
+   "y": 1650,
+   "b": "h"
+  },
+  "glovebox_laboratory": {
+   "y": 1942,
+   "b": "h"
+  },
+  "cleanroom_laboratory": {
+   "y": 1962,
+   "b": "h"
+  },
+  "ultracentrifuge": {
+   "y": 1926,
+   "b": "h"
+  },
+  "autoclave": {
+   "y": 1879,
+   "b": "h"
+  },
+  "spectrophotometer": {
+   "y": 1940,
+   "b": "h"
+  },
+  "fluorimeter": {
+   "y": 1950,
+   "b": "h"
+  },
+  "ph_meter": {
+   "y": 1934,
+   "b": "h"
+  },
+  "conductivity_meter": {
+   "y": 1869,
+   "b": "h"
+  },
+  "differential_scanning_calorimeter": {
+   "y": 1962,
+   "b": "h"
+  },
+  "thermogravimetric_analyzer": {
+   "y": 1915,
+   "b": "h"
+  },
+  "rheometer": {
+   "y": 1929,
+   "b": "h"
+  },
+  "tensile_testing_machine": {
+   "y": 1850,
+   "b": "h"
+  },
+  "hardness_tester": {
+   "y": 1900,
+   "b": "h"
+  },
+  "universal_testing_machine": {
+   "y": 1880,
+   "b": "h"
+  },
+  "wind_tunnel_balance": {
+   "y": 1909,
+   "b": "h"
+  },
+  "seismometer": {
+   "y": 132,
+   "b": "h"
+  },
+  "gravimeter": {
+   "y": 1930,
+   "b": "h"
+  },
+  "magnetometer": {
+   "y": 1832,
+   "b": "h"
+  },
+  "fluxgate_magnetometer": {
+   "y": 1936,
+   "b": "h"
+  },
+  "cloud_seeding_generator": {
+   "y": 1946,
+   "b": "h"
+  },
+  "weather_balloon": {
+   "y": 1892,
+   "b": "h"
+  },
+  "radiosonde": {
+   "y": 1929,
+   "b": "h"
+  },
+  "lidar_instrument": {
+   "y": 1961,
+   "b": "h"
+  },
+  "sonar_array": {
+   "y": 1916,
+   "b": "h"
+  },
+  "hydrophone": {
+   "y": 1915,
+   "b": "h"
+  },
+  "ocean_glider": {
+   "y": 1991,
+   "b": "h"
+  },
+  "argo_float": {
+   "y": 2000,
+   "b": "h"
+  },
+  "deep_sea_submersible": {
+   "y": 1930,
+   "b": "h"
+  },
+  "rov_underwater_robot": {
+   "y": 1953,
+   "b": "h"
+  },
+  "auv_underwater_vehicle": {
+   "y": 1957,
+   "b": "h"
+  },
+  "ice_penetrating_radar": {
+   "y": 1963,
+   "b": "h"
+  },
+  "ground_penetrating_radar": {
+   "y": 1929,
+   "b": "h"
+  },
+  "satellite_altimeter": {
+   "y": 1973,
+   "b": "h"
+  },
+  "interferometric_radar": {
+   "y": 1974,
+   "b": "h"
+  },
+  "hyperspectral_camera": {
+   "y": 1983,
+   "b": "h"
+  },
+  "spectral_imaging_system": {
+   "y": 1980,
+   "b": "h"
+  },
+  "penrose_triangle": {
+   "y": 1934,
+   "b": "h"
+  },
+  "impossible_cube": {
+   "y": 1961,
+   "b": "h"
+  },
+  "necker_cube": {
+   "y": 1832,
+   "b": "h"
+  },
+  "strange_attractor": {
+   "y": 1963,
+   "b": "h"
+  },
+  "sierpinski_carpet": {
+   "y": 1916,
+   "b": "h"
+  },
+  "dragon_curve": {
+   "y": 1966,
+   "b": "h"
+  },
+  "hilbert_curve": {
+   "y": 1891,
+   "b": "h"
+  },
+  "peano_curve": {
+   "y": 1890,
+   "b": "h"
+  },
+  "cantor_set": {
+   "y": 1883,
+   "b": "h"
+  },
+  "mandelbrot_fractal": {
+   "y": 1980,
+   "b": "h"
+  },
+  "apollonian_gasket": {
+   "y": -200,
+   "b": "h"
+  },
+  "pascal_triangle": {
+   "y": 1654,
+   "b": "h"
+  },
+  "magic_square": {
+   "y": -650,
+   "b": "h"
+  },
+  "latin_square": {
+   "y": 1782,
+   "b": "h"
+  },
+  "sudoku_grid": {
+   "y": 1979,
+   "b": "h"
+  },
+  "knight_s_tour": {
+   "y": 840,
+   "b": "h"
+  },
+  "hamiltonian_path": {
+   "y": 1857,
+   "b": "h"
+  },
+  "eulerian_circuit": {
+   "y": 1736,
+   "b": "h"
+  },
+  "seven_bridges_of_konigsberg": {
+   "y": 1736,
+   "b": "h"
+  },
+  "traveling_salesman_problem": {
+   "y": 1930,
+   "b": "h"
+  },
+  "knapsack_problem": {
+   "y": 1897,
+   "b": "h"
+  },
+  "busy_beaver_function": {
+   "y": 1962,
+   "b": "h"
+  },
+  "p_vs_np": {
+   "y": 1971,
+   "b": "h"
+  },
+  "sat_problem": {
+   "y": 1971,
+   "b": "h"
+  },
+  "boolean_algebra": {
+   "y": 1847,
+   "b": "h"
+  },
+  "truth_table": {
+   "y": 1921,
+   "b": "h"
+  },
+  "binary_number_system": {
+   "y": 1703,
+   "b": "h"
+  },
+  "hexadecimal_system": {
+   "y": 1956,
+   "b": "h"
+  },
+  "roman_numerals": {
+   "y": -500,
+   "b": "h"
+  },
+  "mayan_numerals": {
+   "y": -300,
+   "b": "h"
+  },
+  "babylonian_base_60_system": {
+   "y": -2000,
+   "b": "h"
+  },
+  "logarithm": {
+   "y": 1614,
+   "b": "h"
+  },
+  "abacus_algorithm": {
+   "y": -2400,
+   "b": "h"
+  },
+  "euclidean_algorithm": {
+   "y": -300,
+   "b": "h"
+  },
+  "sieve_of_eratosthenes": {
+   "y": -240,
+   "b": "h"
+  },
+  "pythagorean_triples": {
+   "y": -1800,
+   "b": "h"
+  },
+  "fermat_spiral": {
+   "y": 1636,
+   "b": "h"
+  },
+  "archimedean_spiral": {
+   "y": -225,
+   "b": "h"
+  },
+  "logarithmic_spiral": {
+   "y": 1638,
+   "b": "h"
+  },
+  "conic_sections": {
+   "y": -200,
+   "b": "h"
+  },
+  "ellipse": {
+   "y": -300,
+   "b": "h"
+  },
+  "parabola": {
+   "y": -300,
+   "b": "h"
+  },
+  "hyperbola": {
+   "y": -300,
+   "b": "h"
+  },
+  "catenary_curve": {
+   "y": 1691,
+   "b": "h"
+  },
+  "cycloid": {
+   "y": 1599,
+   "b": "h"
+  },
+  "involute_curve": {
+   "y": 1673,
+   "b": "h"
+  },
+  "bezier_curve": {
+   "y": 1962,
+   "b": "h"
+  },
+  "b_spline": {
+   "y": 1946,
+   "b": "h"
+  },
+  "voronoi_tessellation": {
+   "y": 1908,
+   "b": "h"
+  },
+  "graph_coloring": {
+   "y": 1852,
+   "b": "h"
+  },
+  "network_flow": {
+   "y": 1956,
+   "b": "h"
+  },
+  "minimum_spanning_tree": {
+   "y": 1926,
+   "b": "h"
+  },
+  "shortest_path_algorithm": {
+   "y": 1956,
+   "b": "h"
+  },
+  "a_search": {
+   "y": 1968,
+   "b": "h"
+  },
+  "dijkstra_s_algorithm": {
+   "y": 1956,
+   "b": "h"
+  },
+  "pagerank": {
+   "y": 1998,
+   "b": "h"
+  },
+  "kalman_filter": {
+   "y": 1960,
+   "b": "h"
+  },
+  "fast_fourier_transform": {
+   "y": 1965,
+   "b": "h"
+  },
+  "wavelet_transform": {
+   "y": 1984,
+   "b": "h"
+  },
+  "discrete_cosine_transform": {
+   "y": 1974,
+   "b": "h"
+  },
+  "compression_algorithm": {
+   "y": 1948,
+   "b": "h"
+  },
+  "lempel_ziv_compression": {
+   "y": 1977,
+   "b": "h"
+  },
+  "huffman_coding": {
+   "y": 1952,
+   "b": "h"
+  },
+  "rsa_encryption": {
+   "y": 1977,
+   "b": "h"
+  },
+  "diffie_hellman_key_exchange": {
+   "y": 1976,
+   "b": "h"
+  },
+  "elliptic_curve": {
+   "y": 1985,
+   "b": "h"
+  },
+  "modular_arithmetic": {
+   "y": 1801,
+   "b": "h"
+  },
+  "finite_field": {
+   "y": 1830,
+   "b": "h"
+  },
+  "hamming_distance": {
+   "y": 1950,
+   "b": "h"
+  },
+  "reed_muller_code": {
+   "y": 1954,
+   "b": "h"
+  },
+  "langton_s_ant": {
+   "y": 1986,
+   "b": "h"
+  },
+  "rule_30_cellular_automaton": {
+   "y": 1983,
+   "b": "h"
+  },
+  "rule_110_cellular_automaton": {
+   "y": 1983,
+   "b": "h"
+  },
+  "game_of_life_glider": {
+   "y": 1970,
+   "b": "h"
+  },
+  "game_of_life_spaceship": {
+   "y": 1970,
+   "b": "h"
+  },
+  "discovery_of_fire": {
+   "y": -800000,
+   "b": "h"
+  },
+  "control_of_fire": {
+   "y": -400000,
+   "b": "h"
+  },
+  "out_of_africa_migration": {
+   "y": -70000,
+   "b": "h"
+  },
+  "peopling_of_the_americas": {
+   "y": -16000,
+   "b": "h"
+  },
+  "polynesian_navigation": {
+   "y": -1000,
+   "b": "h"
+  },
+  "settlement_of_australia": {
+   "y": -50000,
+   "b": "h"
+  },
+  "silk_road_opening": {
+   "y": -130,
+   "b": "h"
+  },
+  "circumnavigation_of_earth": {
+   "y": 1522,
+   "b": "h"
+  },
+  "columbus_exchange": {
+   "y": 1492,
+   "b": "h"
+  },
+  "magellan_elcano_circumnavigation": {
+   "y": 1522,
+   "b": "h"
+  },
+  "cook_s_pacific_voyages": {
+   "y": 1768,
+   "b": "h"
+  },
+  "discovery_of_antarctica": {
+   "y": 1820,
+   "b": "h"
+  },
+  "mapping_of_the_ocean_floor": {
+   "y": 1872,
+   "b": "h"
+  },
+  "discovery_of_penicillin": {
+   "y": 1928,
+   "b": "h"
+  },
+  "discovery_of_x_rays": {
+   "y": 1895,
+   "b": "h"
+  },
+  "discovery_of_radioactivity": {
+   "y": 1896,
+   "b": "h"
+  },
+  "discovery_of_electron": {
+   "y": 1897,
+   "b": "h"
+  },
+  "discovery_of_nucleus": {
+   "y": 1911,
+   "b": "h"
+  },
+  "discovery_of_neutron": {
+   "y": 1932,
+   "b": "h"
+  },
+  "discovery_of_positron": {
+   "y": 1932,
+   "b": "h"
+  },
+  "discovery_of_cosmic_rays": {
+   "y": 1912,
+   "b": "h"
+  },
+  "discovery_of_pluto": {
+   "y": 1930,
+   "b": "h"
+  },
+  "discovery_of_pulsars": {
+   "y": 1967,
+   "b": "h"
+  },
+  "discovery_of_quasars": {
+   "y": 1963,
+   "b": "h"
+  },
+  "discovery_of_cosmic_microwave_background": {
+   "y": 1964,
+   "b": "h"
+  },
+  "discovery_of_exoplanets": {
+   "y": 1992,
+   "b": "h"
+  },
+  "first_powered_flight": {
+   "y": 1903,
+   "b": "h"
+  },
+  "first_human_in_space": {
+   "y": 1961,
+   "b": "h"
+  },
+  "first_moon_landing": {
+   "y": 1969,
+   "b": "h"
+  },
+  "first_spacewalk": {
+   "y": 1965,
+   "b": "h"
+  },
+  "first_reusable_spacecraft": {
+   "y": 1981,
+   "b": "h"
+  },
+  "first_image_of_a_black_hole": {
+   "y": 2019,
+   "b": "h"
+  },
+  "first_detection_of_gravitational_waves": {
+   "y": 2015,
+   "b": "h"
+  },
+  "first_image_of_an_exoplanet": {
+   "y": 2004,
+   "b": "h"
+  },
+  "first_complete_human_genome": {
+   "y": 2003,
+   "b": "h"
+  },
+  "first_crispr_edited_crop": {
+   "y": 2016,
+   "b": "h"
+  },
+  "first_synthetic_bacterial_cell": {
+   "y": 2010,
+   "b": "h"
+  },
+  "first_cloned_mammal": {
+   "y": 1996,
+   "b": "h"
+  },
+  "first_mrna_vaccine": {
+   "y": 2020,
+   "b": "h"
+  },
+  "first_controlled_nuclear_chain_reaction": {
+   "y": 1942,
+   "b": "h"
+  },
+  "first_artificial_satellite": {
+   "y": 1957,
+   "b": "h"
+  },
+  "first_interplanetary_probe": {
+   "y": 1962,
+   "b": "h"
+  },
+  "first_mars_landing": {
+   "y": 1971,
+   "b": "h"
+  },
+  "first_comet_landing": {
+   "y": 2014,
+   "b": "h"
+  },
+  "first_asteroid_sample_return": {
+   "y": 2010,
+   "b": "h"
+  },
+  "first_landing_on_titan": {
+   "y": 2005,
+   "b": "h"
+  },
+  "first_landing_on_venus": {
+   "y": 1970,
+   "b": "h"
+  },
+  "first_landing_on_a_comet": {
+   "y": 2014,
+   "b": "h"
+  },
+  "first_detection_of_neutrino_oscillation": {
+   "y": 1998,
+   "b": "h"
+  },
+  "first_observation_of_higgs_boson": {
+   "y": 2012,
+   "b": "h"
+  },
+  "first_observation_of_bose_einstein_condensate": {
+   "y": 1995,
+   "b": "h"
+  },
+  "first_laser": {
+   "y": 1960,
+   "b": "h"
+  },
+  "first_transistor": {
+   "y": 1947,
+   "b": "h"
+  },
+  "first_integrated_circuit": {
+   "y": 1958,
+   "b": "h"
+  },
+  "first_microprocessor": {
+   "y": 1971,
+   "b": "h"
+  },
+  "first_web_browser": {
+   "y": 1990,
+   "b": "h"
+  },
+  "first_website": {
+   "y": 1991,
+   "b": "h"
+  },
+  "first_email": {
+   "y": 1971,
+   "b": "h"
+  },
+  "first_mobile_phone_call": {
+   "y": 1973,
+   "b": "h"
+  },
+  "first_commercial_smartphone": {
+   "y": 1994,
+   "b": "h"
+  },
+  "first_quantum_supremacy_claim": {
+   "y": 2019,
+   "b": "h"
+  },
+  "first_ai_chatbot": {
+   "y": 1966,
+   "b": "h"
+  },
+  "first_neural_network_perceptron": {
+   "y": 1958,
+   "b": "h"
+  },
+  "hippocrates": {
+   "y": -400,
+   "b": "h"
+  },
+  "imhotep": {
+   "y": -2650,
+   "b": "h"
+  },
+  "theophrastus": {
+   "y": -300,
+   "b": "h"
+  },
+  "eratosthenes": {
+   "y": -240,
+   "b": "h"
+  },
+  "hipparchus": {
+   "y": -130,
+   "b": "h"
+  },
+  "ptolemy": {
+   "y": 150,
+   "b": "h"
+  },
+  "al_biruni": {
+   "y": 1030,
+   "b": "h"
+  },
+  "ibn_sina": {
+   "y": 1025,
+   "b": "h"
+  },
+  "ibn_al_nafis": {
+   "y": 1242,
+   "b": "h"
+  },
+  "al_khwarizmi": {
+   "y": 820,
+   "b": "h"
+  },
+  "omar_khayyam": {
+   "y": 1070,
+   "b": "h"
+  },
+  "al_jazari": {
+   "y": 1206,
+   "b": "h"
+  },
+  "shen_kuo": {
+   "y": 1088,
+   "b": "h"
+  },
+  "zhang_heng": {
+   "y": 132,
+   "b": "h"
+  },
+  "aryabhata": {
+   "y": 499,
+   "b": "h"
+  },
+  "brahmagupta": {
+   "y": 628,
+   "b": "h"
+  },
+  "bhaskara_ii": {
+   "y": 1150,
+   "b": "h"
+  },
+  "liu_hui": {
+   "y": 263,
+   "b": "h"
+  },
+  "zu_chongzhi": {
+   "y": 480,
+   "b": "h"
+  },
+  "fibonacci": {
+   "y": 1202,
+   "b": "h"
+  },
+  "andreas_vesalius": {
+   "y": 1543,
+   "b": "h"
+  },
+  "tycho_brahe": {
+   "y": 1572,
+   "b": "h"
+  },
+  "william_harvey": {
+   "y": 1628,
+   "b": "h"
+  },
+  "robert_boyle": {
+   "y": 1662,
+   "b": "h"
+  },
+  "antonie_van_leeuwenhoek": {
+   "y": 1676,
+   "b": "h"
+  },
+  "robert_hooke": {
+   "y": 1665,
+   "b": "h"
+  },
+  "edmond_halley": {
+   "y": 1705,
+   "b": "h"
+  },
+  "gottfried_wilhelm_leibniz": {
+   "y": 1684,
+   "b": "h"
+  },
+  "leonhard_euler": {
+   "y": 1736,
+   "b": "h"
+  },
+  "carl_friedrich_gauss": {
+   "y": 1801,
+   "b": "h"
+  },
+  "mary_anning": {
+   "y": 1811,
+   "b": "h"
+  },
+  "robert_koch": {
+   "y": 1882,
+   "b": "h"
+  },
+  "dmitri_mendeleev": {
+   "y": 1869,
+   "b": "h"
+  },
+  "emmy_noether": {
+   "y": 1918,
+   "b": "h"
+  },
+  "henrietta_leavitt": {
+   "y": 1912,
+   "b": "h"
+  },
+  "paul_dirac": {
+   "y": 1928,
+   "b": "h"
+  },
+  "satyendra_nath_bose": {
+   "y": 1924,
+   "b": "h"
+  },
+  "c_v_raman": {
+   "y": 1928,
+   "b": "h"
+  },
+  "katherine_johnson": {
+   "y": 1961,
+   "b": "h"
+  },
+  "dorothy_vaughan": {
+   "y": 1949,
+   "b": "h"
+  },
+  "mary_jackson": {
+   "y": 1958,
+   "b": "h"
+  },
+  "grace_hopper": {
+   "y": 1952,
+   "b": "h"
+  },
+  "claude_shannon": {
+   "y": 1948,
+   "b": "h"
+  },
+  "john_von_neumann": {
+   "y": 1945,
+   "b": "h"
+  },
+  "kurt_godel": {
+   "y": 1931,
+   "b": "h"
+  },
+  "barbara_mcclintock": {
+   "y": 1950,
+   "b": "h"
+  },
+  "rachel_carson": {
+   "y": 1962,
+   "b": "h"
+  },
+  "jane_goodall": {
+   "y": 1960,
+   "b": "h"
+  },
+  "vera_rubin": {
+   "y": 1970,
+   "b": "h"
+  },
+  "jocelyn_bell_burnell": {
+   "y": 1967,
+   "b": "h"
+  },
+  "subrahmanyan_chandrasekhar": {
+   "y": 1930,
+   "b": "h"
+  },
+  "stephen_hawking": {
+   "y": 1974,
+   "b": "h"
+  },
+  "richard_feynman": {
+   "y": 1948,
+   "b": "h"
+  },
+  "abdus_salam": {
+   "y": 1968,
+   "b": "h"
+  },
+  "tu_youyou": {
+   "y": 1972,
+   "b": "h"
+  },
+  "jennifer_doudna": {
+   "y": 2012,
+   "b": "h"
+  },
+  "emmanuelle_charpentier": {
+   "y": 2012,
+   "b": "h"
+  },
+  "katalin_kariko": {
+   "y": 2005,
+   "b": "h"
+  },
+  "drew_weissman": {
+   "y": 2005,
+   "b": "h"
+  },
+  "tim_berners_lee": {
+   "y": 1989,
+   "b": "h"
+  },
+  "geoffrey_hinton": {
+   "y": 1986,
+   "b": "h"
+  },
+  "yoshua_bengio": {
+   "y": 2003,
+   "b": "h"
+  },
+  "fei_fei_li": {
+   "y": 2009,
+   "b": "h"
+  },
+  "katherine_freese": {
+   "y": 1985,
+   "b": "h"
+  },
+  "sara_seager": {
+   "y": 2010,
+   "b": "h"
+  },
+  "mae_jemison": {
+   "y": 1992,
+   "b": "h"
+  },
+  "neil_degrasse_tyson": {
+   "y": 1996,
+   "b": "h"
+  },
+  "carl_sagan": {
+   "y": 1980,
+   "b": "h"
+  },
+  "jacques_cousteau": {
+   "y": 1943,
+   "b": "h"
+  },
+  "sylvia_earle": {
+   "y": 1979,
+   "b": "h"
+  },
+  "e_o_wilson": {
+   "y": 1975,
+   "b": "h"
+  },
+  "lynn_margulis": {
+   "y": 1967,
+   "b": "h"
+  },
+  "james_lovelock": {
+   "y": 1972,
+   "b": "h"
+  },
+  "vint_cerf": {
+   "y": 1974,
+   "b": "h"
+  },
+  "radia_perlman": {
+   "y": 1985,
+   "b": "h"
+  },
+  "margaret_hamilton": {
+   "y": 1969,
+   "b": "h"
+  },
+  "frances_arnold": {
+   "y": 1993,
+   "b": "h"
+  },
+  "may_britt_moser": {
+   "y": 2005,
+   "b": "h"
+  },
+  "edvard_moser": {
+   "y": 2005,
+   "b": "h"
+  },
+  "demis_hassabis": {
+   "y": 2016,
+   "b": "h"
+  },
+  "andrew_ng": {
+   "y": 2011,
+   "b": "h"
+  },
+  "yann_lecun": {
+   "y": 1989,
+   "b": "h"
+  },
+  "judea_pearl": {
+   "y": 1988,
+   "b": "h"
+  },
+  "leslie_lamport": {
+   "y": 1978,
+   "b": "h"
+  },
+  "barbara_liskov": {
+   "y": 1987,
+   "b": "h"
+  },
+  "atlantis": {
+   "y": -360,
+   "b": "h"
+  },
+  "el_dorado": {
+   "y": 1535,
+   "b": "h"
+  },
+  "shangri_la": {
+   "y": 1933,
+   "b": "h"
+  },
+  "camelot": {
+   "y": 1170,
+   "b": "h"
+  },
+  "avalon": {
+   "y": 1136,
+   "b": "h"
+  },
+  "utopia": {
+   "y": 1516,
+   "b": "h"
+  },
+  "arcadia": {
+   "y": -700,
+   "b": "t"
+  },
+  "eden": {
+   "y": -600,
+   "b": "t"
+  },
+  "tower_of_babel": {
+   "y": -600,
+   "b": "t"
+  },
+  "labyrinth_of_crete": {
+   "y": -700,
+   "b": "t"
+  },
+  "pandora_s_box": {
+   "y": -700,
+   "b": "t"
+  },
+  "icarus_wings": {
+   "y": -8,
+   "b": "t"
+  },
+  "excalibur": {
+   "y": 1136,
+   "b": "h"
+  },
+  "holy_grail": {
+   "y": 1190,
+   "b": "h"
+  },
+  "philosopher_s_stone": {
+   "y": 300,
+   "b": "t"
+  },
+  "fountain_of_youth": {
+   "y": -450,
+   "b": "t"
+  },
+  "golden_fleece": {
+   "y": -700,
+   "b": "t"
+  },
+  "midas_touch": {
+   "y": -700,
+   "b": "t"
+  },
+  "phoenix": {
+   "y": -450,
+   "b": "t"
+  },
+  "dragon": {
+   "y": -3000,
+   "b": "t"
+  },
+  "unicorn": {
+   "y": -400,
+   "b": "t"
+  },
+  "kraken": {
+   "y": 1752,
+   "b": "h"
+  },
+  "leviathan": {
+   "y": -600,
+   "b": "t"
+  },
+  "golem": {
+   "y": 1580,
+   "b": "h"
+  },
+  "automaton_of_talos": {
+   "y": -700,
+   "b": "t"
+  },
+  "homunculus": {
+   "y": 1530,
+   "b": "h"
+  },
+  "genie_lamp": {
+   "y": 1706,
+   "b": "h"
+  },
+  "magic_mirror": {
+   "y": 1812,
+   "b": "h"
+  },
+  "invisible_cloak": {
+   "y": -380,
+   "b": "t"
+  },
+  "time_machine": {
+   "y": 1895,
+   "b": "h"
+  },
+  "teleportation_device": {
+   "y": 1877,
+   "b": "h"
+  },
+  "universal_translator": {
+   "y": 1945,
+   "b": "h"
+  },
+  "holodeck": {
+   "y": 1974,
+   "b": "h"
+  },
+  "replicator_from_science_fiction": {
+   "y": 1966,
+   "b": "h"
+  },
+  "warp_drive": {
+   "y": 1966,
+   "b": "h"
+  },
+  "hyperspace": {
+   "y": 1930,
+   "b": "t"
+  },
+  "wormhole": {
+   "y": 1935,
+   "b": "h"
+  },
+  "stargate": {
+   "y": 1994,
+   "b": "h"
+  },
+  "parallel_universe": {
+   "y": 1957,
+   "b": "h"
+  },
+  "multiverse": {
+   "y": 1895,
+   "b": "h"
+  },
+  "simulation_hypothesis": {
+   "y": 2003,
+   "b": "h"
+  },
+  "time_loop": {
+   "y": 1950,
+   "b": "t"
+  },
+  "bootstrap_paradox": {
+   "y": 1941,
+   "b": "h"
+  },
+  "grandfather_paradox": {
+   "y": 1943,
+   "b": "h"
+  },
+  "ship_of_theseus": {
+   "y": 75,
+   "b": "h"
+  },
+  "infinite_library": {
+   "y": 1939,
+   "b": "h"
+  },
+  "library_of_babel": {
+   "y": 1941,
+   "b": "h"
+  },
+  "panopticon": {
+   "y": 1791,
+   "b": "h"
+  },
+  "big_brother": {
+   "y": 1949,
+   "b": "h"
+  },
+  "monolith_from_2001": {
+   "y": 1968,
+   "b": "h"
+  },
+  "one_ring": {
+   "y": 1954,
+   "b": "h"
+  },
+  "tardis": {
+   "y": 1963,
+   "b": "h"
+  },
+  "sonic_screwdriver": {
+   "y": 1968,
+   "b": "h"
+  },
+  "lightsaber": {
+   "y": 1977,
+   "b": "h"
+  },
+  "batcomputer": {
+   "y": 1964,
+   "b": "h"
+  },
+  "iron_man_armor": {
+   "y": 1963,
+   "b": "h"
+  },
+  "batsuit": {
+   "y": 1939,
+   "b": "h"
+  },
+  "web_shooter": {
+   "y": 1962,
+   "b": "h"
+  },
+  "poke_ball": {
+   "y": 1996,
+   "b": "h"
+  },
+  "master_sword": {
+   "y": 1986,
+   "b": "h"
+  },
+  "triforce": {
+   "y": 1986,
+   "b": "h"
+  },
+  "infinity_gauntlet": {
+   "y": 1991,
+   "b": "h"
+  },
+  "portal_gun": {
+   "y": 2007,
+   "b": "h"
+  },
+  "companion_cube": {
+   "y": 2007,
+   "b": "h"
+  },
+  "omnitrix": {
+   "y": 2005,
+   "b": "h"
+  },
+  "pip_boy": {
+   "y": 1997,
+   "b": "h"
+  },
+  "power_armor": {
+   "y": 1959,
+   "b": "h"
+  },
+  "dune_stillsuit": {
+   "y": 1965,
+   "b": "h"
+  },
+  "spice_melange": {
+   "y": 1965,
+   "b": "h"
+  },
+  "vibranium": {
+   "y": 1966,
+   "b": "h"
+  },
+  "unobtainium": {
+   "y": 1950,
+   "b": "t"
+  },
+  "adamantium": {
+   "y": 1969,
+   "b": "h"
+  },
+  "kryptonite": {
+   "y": 1949,
+   "b": "h"
+  },
+  "beskar": {
+   "y": 2019,
+   "b": "h"
+  },
+  "dilithium_crystal": {
+   "y": 1967,
+   "b": "h"
+  },
+  "cosmic_cube": {
+   "y": 1966,
+   "b": "h"
+  },
+  "infinity_stones": {
+   "y": 1991,
+   "b": "h"
+  },
+  "scp_foundation_concept": {
+   "y": 2007,
+   "b": "h"
+  },
+  "backrooms_concept": {
+   "y": 2019,
+   "b": "h"
+  },
+  "liminal_space": {
+   "y": 1909,
+   "b": "t"
+  },
+  "dream_logic": {
+   "y": 1900,
+   "b": "t"
+  },
+  "collective_unconscious": {
+   "y": 1916,
+   "b": "h"
+  },
+  "archetype": {
+   "y": 1919,
+   "b": "h"
+  },
+  "hero_s_journey": {
+   "y": 1949,
+   "b": "h"
+  },
+  "monomyth": {
+   "y": 1949,
+   "b": "h"
+  },
+  "world_tree": {
+   "y": -1000,
+   "b": "t"
+  },
+  "axis_mundi": {
+   "y": -3000,
+   "b": "t"
+  },
+  "yggdrasil": {
+   "y": 1220,
+   "b": "h"
+  },
+  "mandala": {
+   "y": -500,
+   "b": "t"
+  },
+  "yin_yang": {
+   "y": -700,
+   "b": "t"
+  },
+  "ouroboros": {
+   "y": -1300,
+   "b": "t"
+  },
+  "labyrinth_symbol": {
+   "y": -1200,
+   "b": "t"
+  },
+  "caduceus": {
+   "y": -2100,
+   "b": "t"
+  },
+  "ankh": {
+   "y": -3000,
+   "b": "t"
+  },
+  "eye_of_horus": {
+   "y": -3000,
+   "b": "t"
+  },
+  "triskelion": {
+   "y": -3200,
+   "b": "t"
+  },
+  "mobius_infinity_symbol": {
+   "y": 1858,
+   "b": "h"
+  },
+  "alchemical_transmutation": {
+   "y": 300,
+   "b": "t"
+  }
+ }
+}
