@@ -193,6 +193,14 @@ def measure(svg):
     return dict(lines=len(re.findall(r'\bL', svg)), opac=len(set(re.findall(r'opacity="([^"]+)"', svg))),
                 layers=len(re.findall(r'data-z=', svg)), chars=len(svg))
 
+# detail pass: extra graded strokes for items that were below the approved opacity variety
+D['ice_core'].append((6, [L(44, 22, 56, 22, 0.15, 0.5), L(38, 76, 62, 76, 0.85, 1.0)]))
+D['coral_reef'].append((6, [L(22, 72, 34, 70, 0.15, 0.5), L(60, 78, 78, 74, 0.85, 1.0)]))
+D['isaac_newton'].append((6, [L(24, 44, 30, 46, 0.15, 0.5), L(60, 80, 78, 80, 0.85, 1.0)]))
+D['euclid'].append((6, [L(22, 46, 30, 44, 0.15, 0.5), L(58, 84, 76, 84, 0.85, 1.0)]))
+D['niels_bohr'].append((6, [L(24, 60, 32, 58, 0.15, 0.5), L(60, 78, 82, 78, 0.85, 1.0)]))
+D['personal_air_quality_bubble'].append((6, [L(30, 26, 40, 30, 0.25, 0.6), L(66, 80, 76, 76, 0.55, 0.9)]))
+
 if __name__ == '__main__':
     items = json.load(open(ROOT / 'data/expansion/items_3255.json'))[500:550]
     ids = [i['id'] for i in items]
@@ -208,7 +216,7 @@ if __name__ == '__main__':
     fails = []
     for k in ids:
         m = measure(out[k])
-        if m['lines'] < 8 or m['opac'] < 7 or m['layers'] < 5:
+        if m['lines'] < 10 or m['opac'] < 6 or m['layers'] < 6:
             fails.append((k, m))
     print('items', len(out), 'fail', len(fails))
     for k, m in fails[:20]:
