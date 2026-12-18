@@ -1,0 +1,56 @@
+1130|Cryptography+Prime number
+1131|Public-key cryptography+Modular arithmetic
+1132|Public-key cryptography+Elliptic curve
+1133|Information theory+Hamming distance
+1134|Error-correcting code+Boolean algebra
+1135|Error-correcting code+Finite field
+1141|Photoelectric effect+Double slit experiment
+1147|Superconductor+Magnetometer
+1148|Superconductor+Quantum mechanics
+1149|Electricity+Magnetometer
+1150|Hall effect+Quantum mechanics
+1152|Laser+Cryostat
+1154|Electricity+Vacuum chamber
+1155|Plasma physics+Fluid dynamics
+1159|Mapping of the ocean floor+Paleomagnetism
+1160|Seafloor spreading+Plate tectonics
+1189|Plate tectonics+Ocean trench
+1191|Plate tectonics+Seamount
+1198|Paleomagnetism+Earth's magnetic field
+1200|Ozone layer+Satellite
+1224|Radar+Radiosonde
+1225|Weather radar+Doppler effect
+1226|Satellite+Radiosonde
+1227|Navier-Stokes equations+Radiosonde
+1234|Hubble-Lemaître law+General relativity
+1235|Telescope+Doppler effect
+1237|Big Bang theory+Quantum field theory
+1246|General relativity+Spacetime curvature
+1248|Black hole+Quantum field theory
+1258|Discovery of Pluto+Telescope
+1259|Kuiper belt+Discovery of Pluto
+1260|Telescope+Kepler's laws
+1270|Telescope+Sunspot
+1272|Solar flare+Satellite
+1274|Sunspot+Statistics
+1276|Sail+Satellite
+1277|Particle Accelerator+Satellite
+1278|Ion thruster+Hall effect
+1279|Nuclear Reactor+Chemical rocket
+1280|Nuclear Reactor+Ion thruster
+1281|Gunpowder+Song Fire Arrow
+1282|Chemical rocket+First reusable spacecraft
+1283|Chemical rocket+Satellite
+1284|Reusable launch vehicle+Space capsule
+1285|Space capsule+Rotating habitat
+1286|Space station+Space shuttle
+1290|First interplanetary probe+Radio Transmitter
+1298|First Mars landing+Industrial Robot
+1301|Mars rover+Helicopter
+1307|Hubble Space Telescope+Cryostat
+1309|Space Telescope+X-Ray Machine
+1310|Radio telescope+Optical interferometer
+1311|Reflecting telescope+Optical interferometer
+1313|Law of universal gravitation+Calculus
+1321|Laser+Solar sail
+1322|Laser sail+Laser power beaming
