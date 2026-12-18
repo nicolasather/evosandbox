@@ -1,4 +1,5 @@
 import type { Db } from '../types';
+import { EXPANSION_IDS } from '../expansion';
 
 /* ============================================================================
    MINIMUM PATH — GRAPH. An undirected "prerequisite" graph: a discovery is
@@ -22,9 +23,10 @@ export function buildGraph(db: Pick<Db, 'nodes'>): MinPathGraph {
     neighbors.get(b)!.add(a);
   };
   for (const n of db.nodes) {
+    if (EXPANSION_IDS.has(n.id)) continue;   // the catalogue expansion has its own provisional recipes; Minpath plays the authored base graph
     for (const rec of n.rec ?? []) {
       for (const ing of rec) {
-        if (ing !== n.id) add(n.id, ing);
+        if (ing !== n.id && !EXPANSION_IDS.has(ing)) add(n.id, ing);
       }
     }
   }

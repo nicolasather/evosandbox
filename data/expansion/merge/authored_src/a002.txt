@@ -1,0 +1,41 @@
+36|Electric Light+Boiling Stones|Electricity+Insulated Cooking Pot
+37|Instant Grain Mix+Boiling Stones|Dehydrated Vegetable Flakes+Instant Grain Mix
+38|Filtered Malt Beverage+Honey Preparation|Fruit Must+Honey Preparation
+39|Natural Sourdough Starter+Pressed Cheese Wheel
+40|Flatbread Baking Stone+Pressed Cheese Wheel|Tandoor Clay Oven+Natural Sourdough Starter
+41|Meat Processing+Natural Sourdough Starter|Emmer Grain Bread+Dried Meat Strips
+42|Rolled Fruit Leather+Clay Baking Mould|Cooling Pebble+Flatbread Baking Stone
+43|Electricity+Radar|Radar+Heat Resistant Glass Beaker
+44|Steam+Bronze Cauldron|Steam+Pressure Rated Glass Bottle
+45|Cullen Refrigerating Machine+Electric Motor|Cullen Refrigerating Machine+Cellar Storage Room
+46|Electricity+Insulated Cooking Pot|Thermal Retention Cooker+Electric Light
+47|Coin Striking Die+Electricity|Electricity+Bronze Balance Weight
+48|Steam+Filtered Malt Beverage|Electricity+Coffee roasting
+49|Fermented Fish Sauce Vat+Salted Vegetable Ferment|Soured Grain Mash+Salt
+50|Salt+Fermenting Grain Wort|Salt+Roasting Spit
+51|Tin Can (Durand's Preserving Can)+Salt Cured Fish|Tin Can (Durand's Preserving Can)+Smoke Dried Meat
+52|Wooden Cart Bed+Wooden Hub Bearing|Solid Disk Wooden Wheel+Split Wooden Plank
+53|Solid Disk Wooden Wheel+Leather Sole Blank|Wooden Hub Bearing+Sandal
+54|Electric Motor+Gyrocompass|Electric Motor+Pneumatic Tyre
+55|Montgolfier Hot-Air Balloon+Fire|Cloth+Smudge Fire
+56|Electric Motor+Spoked Chariot Wheel|Wooden Gear Pair+Spoked Chariot Wheel
+57|Wooden Keel Timber+Pitch-Sealed Hull Seam|Planked Boat Hull+Sealed Cargo Hold
+58|Iron Bar Blank+Industrial Conveyor Belt|Steel+Ship Bilge Drainage
+59|Electric Light+Wheatstone Rheostat|Electricity+Chappe Optical Telegraph
+60|Industrial Conveyor Belt+Electric Motor|Steam+Industrial Conveyor Belt
+61|Water Lifting Noria+Counterweight Door Mechanism|Steam+Windlass Well Lift
+62|Iron Chain Link+Rope|Catenary Rope Crossing+Iron Chain Link
+63|Electric Motor+Rotary Stone Drill Head|Steam+Mine Ventilation Shaft
+64|Road+Stone Paved Road Shoulder|Paved Bazaar Street+Road
+65|Capstan Hauling Device+Steam|Compound Pulley Block+Iron Chain Link
+66|Electric Motor+Narrow Gauge Trackway|Locomotive+Electricity
+67|Ear Examination Probe+Bronze Surgical Probe|Linen Medical Bandage+Wooden Dowel
+68|Electricity+Vacuum Tube|Daguerreotype Plate+Vacuum Tube
+69|Electricity+Transistor|Transistor+Insulated Copper Winding
+70|Electric Motor+Bronze Pump Check Valve|Ctesibian Piston Pump+Electricity
+71|Bronze Surgical Probe+Leather Lace|Iron Hook Blank+Leather Lace
+72|Solid Disk Wooden Wheel+Wooden Cart Bed|Wooden Cart Bed+Wheel Retaining Pin
+73|Trocar and Cannula+Glass Tube Blank|Hollow Glass Sphere+Bronze Catheter Tube
+74|Euclidean Compass And Straightedge+Chemistry
+75|Glass Bottle Blank+Flattened Glass Pane|Hollow Glass Sphere+Flattened Glass Pane
+76|Electric Motor+Heat Resistant Glass Beaker|Hand Crank Quern+Calibrated Glass Pipette
