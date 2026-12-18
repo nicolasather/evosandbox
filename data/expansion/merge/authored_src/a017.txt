@@ -1,0 +1,37 @@
+1446|Internal Combustion Engine+Thermodynamics
+1451|Electric Motor+Alternating Current Generator
+1452|Electric Motor+Silicon Logic Gate
+1453|Steam Engine+Copper Wire Coil
+1454|Magnetized Compass Needle+Copper Wire Coil
+1455|Copper Wire Coil+Alternating Current Generator
+1456|Alternating Current Generator+Transformer
+1458|Alternating Current Generator+Induction motor
+1459|Water Turbine Runner+Tidal bore
+1462|Silicon+Photoelectric effect
+1472|Nuclear fission reactor+Salt
+1473|Nuclear fission reactor+Submarine
+1475|Plasma physics+Superconductor
+1477|Laser+Plasma physics
+1483|Automobile+Electric Motor
+1484|Internal Combustion Engine+Electric Motor
+1485|Fuel cell+Automobile
+1487|Railway+Superconductor
+1493|Wheel+Bow Drill
+1494|Lathe+Gear
+1495|Laser+Plastic
+1499|Computer+Differential equations
+1504|Hot Air Balloon+Internal Combustion Engine
+1505|Brushless DC motor+Microprocessor
+1508|Laser+Radar
+1510|Telegraph+Gutta-Percha Submarine Cable
+1512|Photography+Silicon
+1513|Photolithography+Laser
+1523|Refrigerator+Thermodynamics
+1529|Haber-Bosch process+Factory
+1535|Space station+Additive manufacturing
+1536|Space manufacturing+Blast Furnace
+1546|Oar+Boat
+1547|Boat+Sail
+1551|Rope+Number System
+1552|Egyptian Hieroglyphic Inscription+Greek Alphabet Ostracon
+1558|Clay Nodule+Writing
