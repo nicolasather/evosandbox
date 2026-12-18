@@ -1,0 +1,5 @@
+2423|Drill+Electric Motor
+2561|Road+Traffic signal
+2562|Road+Chalk
+2564|Highway system+Government
+2256|Step pyramid+Stone
