@@ -1,0 +1,1453 @@
+{
+ "schema": "evo.dates/1",
+ "status": "[Ước tính] gán bởi Claude từ hiểu biết lịch sử chung, CHƯA có nguồn chính thức. Không thay ds trong items_3255.json.",
+ "basis": {
+  "h": "historical estimate (năm xấp xỉ, âm = trước Công nguyên)",
+  "p": "prediction (tương lai)",
+  "t": "timeless"
+ },
+ "batch": 8,
+ "range": "items[2300..2659]",
+ "items": {
+  "high_line_park": {
+   "y": 2009,
+   "b": "h"
+  },
+  "urban_greenway": {
+   "y": 1980,
+   "b": "h"
+  },
+  "bicycle_lane_network": {
+   "y": 1970,
+   "b": "h"
+  },
+  "bus_rapid_transit": {
+   "y": 1974,
+   "b": "h"
+  },
+  "light_rail_transit": {
+   "y": 1978,
+   "b": "h"
+  },
+  "tram_network": {
+   "y": 1832,
+   "b": "h"
+  },
+  "pedestrian_plaza": {
+   "y": 1960,
+   "b": "h"
+  },
+  "smart_city": {
+   "y": 2008,
+   "b": "h"
+  },
+  "15_minute_city": {
+   "y": 2016,
+   "b": "h"
+  },
+  "transit_oriented_development": {
+   "y": 1993,
+   "b": "h"
+  },
+  "public_housing": {
+   "y": 1890,
+   "b": "h"
+  },
+  "garden_suburb": {
+   "y": 1907,
+   "b": "h"
+  },
+  "megacity": {
+   "y": 1950,
+   "b": "h"
+  },
+  "arcology": {
+   "y": 1969,
+   "b": "h"
+  },
+  "underground_city": {
+   "y": 1962,
+   "b": "h"
+  },
+  "seastead": {
+   "y": 2008,
+   "b": "h"
+  },
+  "desalination_city": {
+   "y": 2060,
+   "b": "p"
+  },
+  "sponge_city": {
+   "y": 2013,
+   "b": "h"
+  },
+  "flood_barrier": {
+   "y": 1953,
+   "b": "h"
+  },
+  "thames_barrier": {
+   "y": 1982,
+   "b": "h"
+  },
+  "delta_works": {
+   "y": 1958,
+   "b": "h"
+  },
+  "panama_canal": {
+   "y": 1914,
+   "b": "h"
+  },
+  "suez_canal": {
+   "y": 1869,
+   "b": "h"
+  },
+  "kiel_canal": {
+   "y": 1895,
+   "b": "h"
+  },
+  "grand_canal": {
+   "y": 600,
+   "b": "h"
+  },
+  "channel_tunnel": {
+   "y": 1994,
+   "b": "h"
+  },
+  "gotthard_base_tunnel": {
+   "y": 2016,
+   "b": "h"
+  },
+  "three_gorges_dam": {
+   "y": 2003,
+   "b": "h"
+  },
+  "hoover_dam": {
+   "y": 1936,
+   "b": "h"
+  },
+  "itaipu_dam": {
+   "y": 1984,
+   "b": "h"
+  },
+  "aswan_high_dam": {
+   "y": 1970,
+   "b": "h"
+  },
+  "danyang_kunshan_grand_bridge": {
+   "y": 2011,
+   "b": "h"
+  },
+  "millau_viaduct": {
+   "y": 2004,
+   "b": "h"
+  },
+  "golden_gate_bridge": {
+   "y": 1937,
+   "b": "h"
+  },
+  "brooklyn_bridge": {
+   "y": 1883,
+   "b": "h"
+  },
+  "akashi_kaikyo_bridge": {
+   "y": 1998,
+   "b": "h"
+  },
+  "burj_khalifa": {
+   "y": 2010,
+   "b": "h"
+  },
+  "shanghai_tower": {
+   "y": 2015,
+   "b": "h"
+  },
+  "petronas_towers": {
+   "y": 1998,
+   "b": "h"
+  },
+  "empire_state_building": {
+   "y": 1931,
+   "b": "h"
+  },
+  "one_world_trade_center": {
+   "y": 2014,
+   "b": "h"
+  },
+  "marina_bay_sands": {
+   "y": 2010,
+   "b": "h"
+  },
+  "palm_jumeirah": {
+   "y": 2006,
+   "b": "h"
+  },
+  "international_space_station_architecture": {
+   "y": 1998,
+   "b": "h"
+  },
+  "staple_remover": {
+   "y": 1940,
+   "b": "h"
+  },
+  "hole_punch": {
+   "y": 1886,
+   "b": "h"
+  },
+  "adhesive_tape": {
+   "y": 1930,
+   "b": "h"
+  },
+  "duct_tape": {
+   "y": 1942,
+   "b": "h"
+  },
+  "sewing_machine": {
+   "y": 1830,
+   "b": "h"
+  },
+  "knitting_machine": {
+   "y": 1589,
+   "b": "h"
+  },
+  "spinning_wheel": {
+   "y": 1000,
+   "b": "h"
+  },
+  "jacquard_loom": {
+   "y": 1804,
+   "b": "h"
+  },
+  "thimble": {
+   "y": 1,
+   "b": "h"
+  },
+  "measuring_tape": {
+   "y": 1829,
+   "b": "h"
+  },
+  "ruler": {
+   "y": -2600,
+   "b": "h"
+  },
+  "compass_drafting_tool": {
+   "y": -500,
+   "b": "h"
+  },
+  "pencil": {
+   "y": 1564,
+   "b": "h"
+  },
+  "felt_tip_marker": {
+   "y": 1962,
+   "b": "h"
+  },
+  "highlighter_pen": {
+   "y": 1963,
+   "b": "h"
+  },
+  "eraser": {
+   "y": 1770,
+   "b": "h"
+  },
+  "crayon": {
+   "y": 1903,
+   "b": "h"
+  },
+  "chalk": {
+   "y": -1000,
+   "b": "h"
+  },
+  "notebook": {
+   "y": 1500,
+   "b": "h"
+  },
+  "spiral_notebook": {
+   "y": 1924,
+   "b": "h"
+  },
+  "binder": {
+   "y": 1886,
+   "b": "h"
+  },
+  "index_card": {
+   "y": 1760,
+   "b": "h"
+  },
+  "envelope": {
+   "y": -3500,
+   "b": "h"
+  },
+  "postage_stamp": {
+   "y": 1840,
+   "b": "h"
+  },
+  "photocopier": {
+   "y": 1938,
+   "b": "h"
+  },
+  "printer": {
+   "y": 1953,
+   "b": "h"
+  },
+  "scanner": {
+   "y": 1957,
+   "b": "h"
+  },
+  "barcode": {
+   "y": 1952,
+   "b": "h"
+  },
+  "qr_code": {
+   "y": 1994,
+   "b": "h"
+  },
+  "shopping_cart": {
+   "y": 1937,
+   "b": "h"
+  },
+  "reusable_shopping_bag": {
+   "y": 1990,
+   "b": "h"
+  },
+  "eyeglasses": {
+   "y": 1286,
+   "b": "h"
+  },
+  "contact_lens": {
+   "y": 1887,
+   "b": "h"
+  },
+  "digital_clock": {
+   "y": 1956,
+   "b": "h"
+  },
+  "flashlight": {
+   "y": 1899,
+   "b": "h"
+  },
+  "led_bulb": {
+   "y": 1962,
+   "b": "h"
+  },
+  "incandescent_bulb": {
+   "y": 1879,
+   "b": "h"
+  },
+  "fluorescent_lamp": {
+   "y": 1938,
+   "b": "h"
+  },
+  "desk_lamp": {
+   "y": 1932,
+   "b": "h"
+  },
+  "street_lamp": {
+   "y": 1807,
+   "b": "h"
+  },
+  "battery_flashlight": {
+   "y": 1899,
+   "b": "h"
+  },
+  "doorbell": {
+   "y": 1831,
+   "b": "h"
+  },
+  "smoke_detector": {
+   "y": 1939,
+   "b": "h"
+  },
+  "carbon_monoxide_detector": {
+   "y": 1969,
+   "b": "h"
+  },
+  "fire_extinguisher": {
+   "y": 1723,
+   "b": "h"
+  },
+  "padlock": {
+   "y": -2000,
+   "b": "h"
+  },
+  "combination_lock": {
+   "y": 1206,
+   "b": "h"
+  },
+  "deadbolt": {
+   "y": 1848,
+   "b": "h"
+  },
+  "keycard": {
+   "y": 1969,
+   "b": "h"
+  },
+  "smart_lock": {
+   "y": 2012,
+   "b": "h"
+  },
+  "door_hinge": {
+   "y": -1500,
+   "b": "h"
+  },
+  "doorknob": {
+   "y": 1878,
+   "b": "h"
+  },
+  "window_latch": {
+   "y": 1800,
+   "b": "h"
+  },
+  "curtain_rod": {
+   "y": 1500,
+   "b": "h"
+  },
+  "blinds": {
+   "y": 1760,
+   "b": "h"
+  },
+  "ceiling_fan": {
+   "y": 1882,
+   "b": "h"
+  },
+  "electric_fan": {
+   "y": 1882,
+   "b": "h"
+  },
+  "air_conditioner": {
+   "y": 1902,
+   "b": "h"
+  },
+  "dehumidifier": {
+   "y": 1930,
+   "b": "h"
+  },
+  "humidifier": {
+   "y": 1900,
+   "b": "h"
+  },
+  "vacuum_cleaner": {
+   "y": 1901,
+   "b": "h"
+  },
+  "robot_vacuum": {
+   "y": 1996,
+   "b": "h"
+  },
+  "washing_machine": {
+   "y": 1908,
+   "b": "h"
+  },
+  "tumble_dryer": {
+   "y": 1938,
+   "b": "h"
+  },
+  "dishwasher": {
+   "y": 1886,
+   "b": "h"
+  },
+  "freezer": {
+   "y": 1929,
+   "b": "h"
+  },
+  "water_heater": {
+   "y": 1868,
+   "b": "h"
+  },
+  "toaster": {
+   "y": 1893,
+   "b": "h"
+  },
+  "coffee_grinder": {
+   "y": 1500,
+   "b": "h"
+  },
+  "slow_cooker": {
+   "y": 1950,
+   "b": "h"
+  },
+  "sewing_kit": {
+   "y": -1000,
+   "b": "h"
+  },
+  "toolbox": {
+   "y": 1800,
+   "b": "h"
+  },
+  "screwdriver": {
+   "y": 1550,
+   "b": "h"
+  },
+  "adjustable_wrench": {
+   "y": 1842,
+   "b": "h"
+  },
+  "pliers": {
+   "y": -3000,
+   "b": "h"
+  },
+  "hammer": {
+   "y": -2600000,
+   "b": "h"
+  },
+  "handsaw": {
+   "y": -3000,
+   "b": "h"
+  },
+  "spirit_level": {
+   "y": 1661,
+   "b": "h"
+  },
+  "drill": {
+   "y": -7000,
+   "b": "h"
+  },
+  "cordless_drill": {
+   "y": 1961,
+   "b": "h"
+  },
+  "tape_measure": {
+   "y": 1829,
+   "b": "h"
+  },
+  "wheelbarrow": {
+   "y": -200,
+   "b": "h"
+  },
+  "garden_hose": {
+   "y": 1800,
+   "b": "h"
+  },
+  "sprinkler": {
+   "y": 1871,
+   "b": "h"
+  },
+  "lawn_mower": {
+   "y": 1830,
+   "b": "h"
+  },
+  "snow_shovel": {
+   "y": 1900,
+   "b": "h"
+  },
+  "broom": {
+   "y": -3000,
+   "b": "h"
+  },
+  "mop": {
+   "y": 1837,
+   "b": "h"
+  },
+  "dustpan": {
+   "y": 1897,
+   "b": "h"
+  },
+  "sponge": {
+   "y": -500,
+   "b": "h"
+  },
+  "electric_toothbrush": {
+   "y": 1954,
+   "b": "h"
+  },
+  "dental_floss": {
+   "y": 1815,
+   "b": "h"
+  },
+  "safety_razor": {
+   "y": 1847,
+   "b": "h"
+  },
+  "disposable_razor": {
+   "y": 1901,
+   "b": "h"
+  },
+  "hair_dryer": {
+   "y": 1890,
+   "b": "h"
+  },
+  "hair_clipper": {
+   "y": 1921,
+   "b": "h"
+  },
+  "hairbrush": {
+   "y": 1777,
+   "b": "h"
+  },
+  "liquid_soap_dispenser": {
+   "y": 1865,
+   "b": "h"
+  },
+  "shampoo_bottle": {
+   "y": 1930,
+   "b": "h"
+  },
+  "toilet_brush": {
+   "y": 1920,
+   "b": "h"
+  },
+  "plunger": {
+   "y": 1874,
+   "b": "h"
+  },
+  "sanitary_pad": {
+   "y": 1888,
+   "b": "h"
+  },
+  "tampon": {
+   "y": 1929,
+   "b": "h"
+  },
+  "menstrual_cup": {
+   "y": 1932,
+   "b": "h"
+  },
+  "diaper": {
+   "y": 1946,
+   "b": "h"
+  },
+  "wet_wipe": {
+   "y": 1957,
+   "b": "h"
+  },
+  "tissue_box": {
+   "y": 1924,
+   "b": "h"
+  },
+  "paper_towel_dispenser": {
+   "y": 1907,
+   "b": "h"
+  },
+  "toilet_roll_holder": {
+   "y": 1891,
+   "b": "h"
+  },
+  "bidet": {
+   "y": 1710,
+   "b": "h"
+  },
+  "water_closet": {
+   "y": 1596,
+   "b": "h"
+  },
+  "flush_toilet": {
+   "y": 1596,
+   "b": "h"
+  },
+  "composting_toilet": {
+   "y": 1939,
+   "b": "h"
+  },
+  "public_urinal": {
+   "y": -100,
+   "b": "h"
+  },
+  "public_restroom": {
+   "y": -100,
+   "b": "h"
+  },
+  "hand_dryer": {
+   "y": 1920,
+   "b": "h"
+  },
+  "handwashing_station": {
+   "y": 1847,
+   "b": "h"
+  },
+  "water_fountain": {
+   "y": 1859,
+   "b": "h"
+  },
+  "drinking_straw": {
+   "y": -3000,
+   "b": "h"
+  },
+  "reusable_bottle": {
+   "y": 1900,
+   "b": "h"
+  },
+  "lunchbox": {
+   "y": 1860,
+   "b": "h"
+  },
+  "vacuum_flask": {
+   "y": 1892,
+   "b": "h"
+  },
+  "travel_mug": {
+   "y": 1980,
+   "b": "h"
+  },
+  "pillowcase": {
+   "y": 1600,
+   "b": "h"
+  },
+  "duvet": {
+   "y": 1700,
+   "b": "h"
+  },
+  "mattress_spring": {
+   "y": 1865,
+   "b": "h"
+  },
+  "memory_foam_mattress": {
+   "y": 1966,
+   "b": "h"
+  },
+  "bed_frame": {
+   "y": -3000,
+   "b": "h"
+  },
+  "office_chair": {
+   "y": 1840,
+   "b": "h"
+  },
+  "ergonomic_keyboard": {
+   "y": 1994,
+   "b": "h"
+  },
+  "standing_desk": {
+   "y": 1990,
+   "b": "h"
+  },
+  "bookshelf": {
+   "y": 100,
+   "b": "h"
+  },
+  "filing_cabinet": {
+   "y": 1898,
+   "b": "h"
+  },
+  "drawer_slide": {
+   "y": 1900,
+   "b": "h"
+  },
+  "flat_pack_furniture": {
+   "y": 1956,
+   "b": "h"
+  },
+  "modular_shelving": {
+   "y": 1950,
+   "b": "h"
+  },
+  "keel": {
+   "y": -3000,
+   "b": "h"
+  },
+  "horse_collar": {
+   "y": 500,
+   "b": "h"
+  },
+  "stirrup": {
+   "y": 300,
+   "b": "h"
+  },
+  "horseshoe": {
+   "y": 900,
+   "b": "h"
+  },
+  "penny_farthing": {
+   "y": 1871,
+   "b": "h"
+  },
+  "safety_bicycle": {
+   "y": 1885,
+   "b": "h"
+  },
+  "pneumatic_tire": {
+   "y": 1888,
+   "b": "h"
+  },
+  "ford_model_t": {
+   "y": 1908,
+   "b": "h"
+  },
+  "assembly_line_automobile": {
+   "y": 1913,
+   "b": "h"
+  },
+  "electric_starter": {
+   "y": 1911,
+   "b": "h"
+  },
+  "automatic_transmission": {
+   "y": 1939,
+   "b": "h"
+  },
+  "seat_belt": {
+   "y": 1959,
+   "b": "h"
+  },
+  "airbag": {
+   "y": 1971,
+   "b": "h"
+  },
+  "catalytic_converter": {
+   "y": 1973,
+   "b": "h"
+  },
+  "anti_lock_braking_system": {
+   "y": 1978,
+   "b": "h"
+  },
+  "cruise_control": {
+   "y": 1948,
+   "b": "h"
+  },
+  "gps_navigation": {
+   "y": 1978,
+   "b": "h"
+  },
+  "inertial_navigation_system": {
+   "y": 1942,
+   "b": "h"
+  },
+  "magnetic_compass": {
+   "y": 1117,
+   "b": "h"
+  },
+  "sextant_navigation": {
+   "y": 1731,
+   "b": "h"
+  },
+  "fresnel_lens": {
+   "y": 1822,
+   "b": "h"
+  },
+  "buoy": {
+   "y": 1500,
+   "b": "h"
+  },
+  "shipping_container": {
+   "y": 1956,
+   "b": "h"
+  },
+  "pallet": {
+   "y": 1920,
+   "b": "h"
+  },
+  "forklift": {
+   "y": 1923,
+   "b": "h"
+  },
+  "freight_train": {
+   "y": 1825,
+   "b": "h"
+  },
+  "railway_signal": {
+   "y": 1832,
+   "b": "h"
+  },
+  "diesel_locomotive": {
+   "y": 1912,
+   "b": "h"
+  },
+  "electric_locomotive": {
+   "y": 1879,
+   "b": "h"
+  },
+  "bullet_train": {
+   "y": 1964,
+   "b": "h"
+  },
+  "shinkansen": {
+   "y": 1964,
+   "b": "h"
+  },
+  "tgv": {
+   "y": 1981,
+   "b": "h"
+  },
+  "eurostar": {
+   "y": 1994,
+   "b": "h"
+  },
+  "air_traffic_control": {
+   "y": 1920,
+   "b": "h"
+  },
+  "black_box_flight_recorder": {
+   "y": 1953,
+   "b": "h"
+  },
+  "autopilot": {
+   "y": 1912,
+   "b": "h"
+  },
+  "gyroscope": {
+   "y": 1852,
+   "b": "h"
+  },
+  "altimeter": {
+   "y": 1928,
+   "b": "h"
+  },
+  "jet_airliner": {
+   "y": 1952,
+   "b": "h"
+  },
+  "supersonic_transport": {
+   "y": 1969,
+   "b": "h"
+  },
+  "parachute": {
+   "y": 1783,
+   "b": "h"
+  },
+  "montgolfier_balloon": {
+   "y": 1783,
+   "b": "h"
+  },
+  "paramotor": {
+   "y": 1980,
+   "b": "h"
+  },
+  "seaplane": {
+   "y": 1910,
+   "b": "h"
+  },
+  "flying_boat": {
+   "y": 1913,
+   "b": "h"
+  },
+  "tiltrotor_aircraft": {
+   "y": 1955,
+   "b": "h"
+  },
+  "autogyro": {
+   "y": 1923,
+   "b": "h"
+  },
+  "air_traffic_radar": {
+   "y": 1946,
+   "b": "h"
+  },
+  "runway_instrument_landing_system": {
+   "y": 1929,
+   "b": "h"
+  },
+  "airport_terminal": {
+   "y": 1928,
+   "b": "h"
+  },
+  "baggage_carousel": {
+   "y": 1960,
+   "b": "h"
+  },
+  "aerial_tramway": {
+   "y": 1896,
+   "b": "h"
+  },
+  "funicular_railway": {
+   "y": 1862,
+   "b": "h"
+  },
+  "rickshaw": {
+   "y": 1869,
+   "b": "h"
+  },
+  "auto_rickshaw": {
+   "y": 1948,
+   "b": "h"
+  },
+  "tuk_tuk": {
+   "y": 1960,
+   "b": "h"
+  },
+  "electric_scooter": {
+   "y": 1915,
+   "b": "h"
+  },
+  "shared_bicycle": {
+   "y": 1965,
+   "b": "h"
+  },
+  "ride_hailing_platform": {
+   "y": 2009,
+   "b": "h"
+  },
+  "autonomous_delivery_robot": {
+   "y": 2015,
+   "b": "h"
+  },
+  "last_mile_delivery_drone": {
+   "y": 2013,
+   "b": "h"
+  },
+  "hyperloop_pod": {
+   "y": 2015,
+   "b": "h"
+  },
+  "vacuum_train_concept": {
+   "y": 1799,
+   "b": "h"
+  },
+  "maglev_freight": {
+   "y": 2040,
+   "b": "p"
+  },
+  "underground_freight_pipeline": {
+   "y": 2040,
+   "b": "p"
+  },
+  "automated_container_terminal": {
+   "y": 1993,
+   "b": "h"
+  },
+  "warehouse_robot": {
+   "y": 2003,
+   "b": "h"
+  },
+  "parcel_locker": {
+   "y": 2001,
+   "b": "h"
+  },
+  "pneumatic_tube": {
+   "y": 1853,
+   "b": "h"
+  },
+  "postal_code": {
+   "y": 1963,
+   "b": "h"
+  },
+  "address_system": {
+   "y": 1770,
+   "b": "h"
+  },
+  "express_mail": {
+   "y": 1840,
+   "b": "h"
+  },
+  "cold_chain_logistics": {
+   "y": 1930,
+   "b": "h"
+  },
+  "supply_chain_tracking": {
+   "y": 1982,
+   "b": "h"
+  },
+  "rfid_tag": {
+   "y": 1973,
+   "b": "h"
+  },
+  "nfc_payment_tag": {
+   "y": 2004,
+   "b": "h"
+  },
+  "electronic_toll_collection": {
+   "y": 1987,
+   "b": "h"
+  },
+  "smart_traffic_light": {
+   "y": 1980,
+   "b": "h"
+  },
+  "roundabout": {
+   "y": 1907,
+   "b": "h"
+  },
+  "cloverleaf_interchange": {
+   "y": 1916,
+   "b": "h"
+  },
+  "traffic_signal": {
+   "y": 1868,
+   "b": "h"
+  },
+  "pedestrian_crossing": {
+   "y": 1951,
+   "b": "h"
+  },
+  "road_marking": {
+   "y": 1911,
+   "b": "h"
+  },
+  "highway_system": {
+   "y": 1921,
+   "b": "h"
+  },
+  "interstate_highway": {
+   "y": 1956,
+   "b": "h"
+  },
+  "motorway": {
+   "y": 1932,
+   "b": "h"
+  },
+  "bicycle_highway": {
+   "y": 1900,
+   "b": "h"
+  },
+  "underground_parking": {
+   "y": 1930,
+   "b": "h"
+  },
+  "car_sharing_system": {
+   "y": 1948,
+   "b": "h"
+  },
+  "vehicle_to_grid": {
+   "y": 1997,
+   "b": "h"
+  },
+  "vehicle_to_everything_communication": {
+   "y": 2010,
+   "b": "h"
+  },
+  "adobe_brick": {
+   "y": -7000,
+   "b": "h"
+  },
+  "mudbrick": {
+   "y": -7000,
+   "b": "h"
+  },
+  "rammed_earth": {
+   "y": -5000,
+   "b": "h"
+  },
+  "wattle_and_daub": {
+   "y": -6000,
+   "b": "h"
+  },
+  "lime_mortar": {
+   "y": -6000,
+   "b": "h"
+  },
+  "concrete": {
+   "y": -200,
+   "b": "h"
+  },
+  "prestressed_concrete": {
+   "y": 1928,
+   "b": "h"
+  },
+  "asphalt": {
+   "y": 1852,
+   "b": "h"
+  },
+  "bitumen": {
+   "y": -6000,
+   "b": "h"
+  },
+  "tar_paper": {
+   "y": 1850,
+   "b": "h"
+  },
+  "roofing_slate": {
+   "y": -100,
+   "b": "h"
+  },
+  "terracotta": {
+   "y": -3000,
+   "b": "h"
+  },
+  "ceramic_glaze": {
+   "y": -1500,
+   "b": "h"
+  },
+  "stoneware": {
+   "y": -1400,
+   "b": "h"
+  },
+  "earthenware": {
+   "y": -14000,
+   "b": "h"
+  },
+  "tempered_glass": {
+   "y": 1874,
+   "b": "h"
+  },
+  "laminated_glass": {
+   "y": 1903,
+   "b": "h"
+  },
+  "bullet_resistant_glass": {
+   "y": 1930,
+   "b": "h"
+  },
+  "stained_glass": {
+   "y": 700,
+   "b": "h"
+  },
+  "float_glass": {
+   "y": 1959,
+   "b": "h"
+  },
+  "optical_glass": {
+   "y": 1790,
+   "b": "h"
+  },
+  "fiberglass_insulation": {
+   "y": 1938,
+   "b": "h"
+  },
+  "mineral_wool": {
+   "y": 1840,
+   "b": "h"
+  },
+  "cork_insulation": {
+   "y": 1900,
+   "b": "h"
+  },
+  "cellulose_insulation": {
+   "y": 1930,
+   "b": "h"
+  },
+  "cross_laminated_timber": {
+   "y": 1994,
+   "b": "h"
+  },
+  "plywood": {
+   "y": -1500,
+   "b": "h"
+  },
+  "particle_board": {
+   "y": 1940,
+   "b": "h"
+  },
+  "medium_density_fiberboard": {
+   "y": 1965,
+   "b": "h"
+  },
+  "engineered_bamboo": {
+   "y": 1990,
+   "b": "h"
+  },
+  "bamboo_composite": {
+   "y": 1990,
+   "b": "h"
+  },
+  "papercrete": {
+   "y": 1990,
+   "b": "h"
+  },
+  "hempcrete": {
+   "y": 1986,
+   "b": "h"
+  },
+  "rattan_weaving": {
+   "y": -1000,
+   "b": "h"
+  },
+  "basket_weaving": {
+   "y": -10000,
+   "b": "h"
+  },
+  "pottery_wheel": {
+   "y": -3500,
+   "b": "h"
+  },
+  "anvil": {
+   "y": -1500,
+   "b": "h"
+  },
+  "blacksmith_forge": {
+   "y": -2000,
+   "b": "h"
+  },
+  "open_hearth_furnace": {
+   "y": 1865,
+   "b": "h"
+  },
+  "basic_oxygen_steelmaking": {
+   "y": 1952,
+   "b": "h"
+  },
+  "electric_arc_furnace_steelmaking": {
+   "y": 1900,
+   "b": "h"
+  },
+  "coke_oven": {
+   "y": 1709,
+   "b": "h"
+  },
+  "charcoal_production": {
+   "y": -4000,
+   "b": "h"
+  },
+  "bloomery_furnace": {
+   "y": -1200,
+   "b": "h"
+  },
+  "crucible_steel": {
+   "y": -300,
+   "b": "h"
+  },
+  "damascus_pattern_welding": {
+   "y": 100,
+   "b": "h"
+  },
+  "lost_wax_bronze_casting": {
+   "y": -3700,
+   "b": "h"
+  },
+  "sand_casting": {
+   "y": -500,
+   "b": "h"
+  },
+  "die_casting": {
+   "y": 1838,
+   "b": "h"
+  },
+  "injection_molding": {
+   "y": 1872,
+   "b": "h"
+  },
+  "blow_molding": {
+   "y": 1938,
+   "b": "h"
+  },
+  "rotational_molding": {
+   "y": 1940,
+   "b": "h"
+  },
+  "extrusion": {
+   "y": 1797,
+   "b": "h"
+  },
+  "pultrusion": {
+   "y": 1951,
+   "b": "h"
+  },
+  "laminated_composite": {
+   "y": 1935,
+   "b": "h"
+  },
+  "carbon_carbon_composite": {
+   "y": 1958,
+   "b": "h"
+  },
+  "aramid_fiber": {
+   "y": 1965,
+   "b": "h"
+  },
+  "ultra_high_molecular_weight_polyethylene": {
+   "y": 1957,
+   "b": "h"
+  },
+  "silicone_rubber": {
+   "y": 1943,
+   "b": "h"
+  },
+  "natural_rubber": {
+   "y": -1600,
+   "b": "h"
+  },
+  "gutta_percha": {
+   "y": 1843,
+   "b": "h"
+  },
+  "celluloid": {
+   "y": 1870,
+   "b": "h"
+  },
+  "synthetic_leather": {
+   "y": 1920,
+   "b": "h"
+  },
+  "plant_based_leather": {
+   "y": 2010,
+   "b": "h"
+  },
+  "smart_textile": {
+   "y": 1996,
+   "b": "h"
+  },
+  "phase_change_textile": {
+   "y": 1988,
+   "b": "h"
+  },
+  "waterproof_breathable_membrane": {
+   "y": 1969,
+   "b": "h"
+  },
+  "gore_tex_membrane": {
+   "y": 1969,
+   "b": "h"
+  },
+  "reflective_insulation": {
+   "y": 1950,
+   "b": "h"
+  },
+  "aerogel_blanket": {
+   "y": 1999,
+   "b": "h"
+  },
+  "photovoltaic_glass": {
+   "y": 2000,
+   "b": "h"
+  },
+  "electrochromic_glass": {
+   "y": 1969,
+   "b": "h"
+  },
+  "self_cleaning_coating": {
+   "y": 1995,
+   "b": "h"
+  },
+  "anti_corrosion_coating": {
+   "y": 1900,
+   "b": "h"
+  },
+  "thermal_barrier_coating": {
+   "y": 1960,
+   "b": "h"
+  },
+  "superhydrophobic_surface": {
+   "y": 1997,
+   "b": "h"
+  },
+  "oleophobic_coating": {
+   "y": 1960,
+   "b": "h"
+  },
+  "graphite_electrode": {
+   "y": 1890,
+   "b": "h"
+  },
+  "carbon_black": {
+   "y": -3000,
+   "b": "h"
+  },
+  "activated_carbon": {
+   "y": -1500,
+   "b": "h"
+  },
+  "zeolite_catalyst": {
+   "y": 1962,
+   "b": "h"
+  },
+  "ceramic_matrix_composite": {
+   "y": 1980,
+   "b": "h"
+  },
+  "metal_matrix_composite": {
+   "y": 1960,
+   "b": "h"
+  },
+  "shape_memory_polymer": {
+   "y": 1984,
+   "b": "h"
+  },
+  "lunar_elevator": {
+   "y": 2150,
+   "b": "p"
+  },
+  "mars_elevator": {
+   "y": 2200,
+   "b": "p"
+  },
+  "orbital_tether": {
+   "y": 1975,
+   "b": "h"
+  },
+  "rotating_space_station": {
+   "y": 1903,
+   "b": "h"
+  },
+  "artificial_gravity_habitat": {
+   "y": 2100,
+   "b": "p"
+  }
+ }
+}
