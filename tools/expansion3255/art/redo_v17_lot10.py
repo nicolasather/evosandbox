@@ -176,6 +176,8 @@ if __name__ == '__main__':
     out = {}
     for k in ids:
         layers = D[k]
+        if layers and isinstance(layers[0], str):  # people entries: flat element list from head()/bust helpers
+            layers = [(0, layers)]
         out[k] = render(k, [(z, flat(e)) for z, e in layers])
     (ROOT / 'data/expansion/art_redraw/batch_011.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
     print('lot10 written', len(out))
