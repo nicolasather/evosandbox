@@ -1,0 +1,27 @@
+1827|Steam Engine+Factory
+1876|Charles Darwin+Natural selection
+1875|Isaac Newton+Calculus
+1916|Geometry+Tempera Paint
+1926|Blues+Electric Guitar
+1939|Electricity+Music
+1943|Hydraulis Water Organ+Flute
+1950|Computer+Music
+1951|Synthesizer+Computer
+1954|Animation+Motion picture camera
+1980|Computer-generated imagery+Animation
+2024|Motion picture camera+Electricity
+2030|Computer+Animation
+2035|Animation+Plastic
+2043|Film editing+Computer
+2044|Cathode-ray television+Radio
+2046|Cathode-ray television+Liquid crystal
+2049|Smartphone+Digital camera
+2051|Photography+Instant camera
+2052|Film Camera+Photography
+2053|Photography+Printing
+1811|Berlin Wall+Cold War
+1801|Cold War+Rocket engine
+1845|Silk production+Trade
+1846|Saharan Salt Trade Camp+Nubian Gold Trade Exchange
+1847|Monsoon Trade Passage+Boat
+1844|Compass navigation+Astrolabe
