@@ -17,8 +17,10 @@ items = J('data/expansion/items_3255.json'); items = items if isinstance(items, 
 dates = {}
 for f in sorted(glob.glob(os.path.join(root, 'data/expansion/merge/dates_batch_*.json'))): dates.update(json.load(open(f, encoding='utf-8'))['items'])
 auth = {}
+auth_new = {}
 for f in sorted(glob.glob(os.path.join(root, 'data/expansion/merge/authored_*.json'))):
-    for tid, rs_ in json.load(open(f, encoding='utf-8'))['items'].items(): auth.setdefault(tid, []).extend(r['ing'] for r in rs_)
+    _n = int(os.path.basename(f)[9:12])
+    for tid, rs_ in json.load(open(f, encoding='utf-8'))['items'].items(): (auth if _n <= 15 else auth_new).setdefault(tid, []).extend(r['ing'] for r in rs_)
 lex = J('data/expansion/merge/recipes_auto.json')['items']
 # tự kiểm có nghĩa (Claude, 18/12/2026): bỏ công thức không đạt chuẩn
 rej = J('data/expansion/merge/audit_reject.json')['reject'] if os.path.exists(os.path.join(root, 'data/expansion/merge/audit_reject.json')) else {}
@@ -27,6 +29,8 @@ for k, i in enumerate(items):
     if r is not None and i['id'] in auth:
         auth[i['id']] = [] if r == 'a' else [x for n, x in enumerate(auth[i['id']], 1) if n not in r]
         if not auth[i['id']]: del auth[i['id']]
+# lô >= 16 đã tự kiểm trước khi nộp: không áp audit_reject (khóa theo vị trí chỉ dành cho lô 1-15)
+for tid, v in auth_new.items(): auth.setdefault(tid, []).extend(v)
 db = J('data/db.json')
 ERAS = [e['id'] for e in db['eras']]; eidx = {e: k for k, e in enumerate(ERAS)}
 mk = lambda ids: ' '.join(sorted(ids))
