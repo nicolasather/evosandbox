@@ -1,9 +1,9 @@
 {
- "batch": 2,
- "next_index": 100,
+ "batch": 3,
+ "next_index": 150,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lot 0 (0-49) and lot 1 (50-99) redrawn to approved sample standard v7/v8. Lots 2-41 (100-2099) still at old standard and must be redrawn. Items 2100-3254 not yet drawn.",
- "drawn_total": 100
+ "note": "Lots 0-2 (0-149) redrawn to approved sample standard. Lots 3-41 (150-2099) still at old standard and must be redrawn. Items 2100-3254 not yet drawn.",
+ "drawn_total": 150
 }
