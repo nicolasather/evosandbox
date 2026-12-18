@@ -1,9 +1,9 @@
 {
- "batch": 36,
- "next_index": 1800,
+ "batch": 37,
+ "next_index": 1850,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-35 (0-1799) redrawn per-item (lot 34 fixed in v57 second pass; lot 35 in v58). Checked by eye at contact-sheet size only. Lots 36-41 (1800-2099) still at old standard. Items 2100-3254 not yet drawn. Ring-based items still to re-check (earlier lots): tokamak, iter, inertial_confinement_fusion, nuclear_fission_reactor, armillary_sphere, ptolemaic_model, copernican_heliocentric_model, coinage, microfinance, stablecoin, human_development_index, externality, network_effect, universal_suffrage.",
- "drawn_total": 1800
+ "note": "Lots 0-36 (0-1849) redrawn per-item (lot 36 in v59). Checked by eye at contact-sheet size only. Lots 37-41 (1850-2099) still at old standard. Items 2100-3254 not yet drawn. Weak in lot 36 to re-check: american_revolution, age_of_discovery. Ring-based items still to re-check (earlier lots): tokamak, iter, inertial_confinement_fusion, nuclear_fission_reactor, armillary_sphere, ptolemaic_model, copernican_heliocentric_model, coinage, microfinance, stablecoin, human_development_index, externality, network_effect, universal_suffrage.",
+ "drawn_total": 1850
 }
