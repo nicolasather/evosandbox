@@ -1,9 +1,9 @@
 {
- "batch": 15,
- "next_index": 750,
+ "batch": 16,
+ "next_index": 800,
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-14 (0-749) at approved standard, each item measured (>=10 straight segments, >=6 opacities, >=6 layers), no two items share geometry. Lots 15-41 (750-2099) still at old standard. Items 2100-3254 not yet drawn.",
- "drawn_total": 750
+ "note": "Lots 0-15 (0-799) at approved standard, each item measured (>=10 straight segments, >=6 opacities, >=6 layers), no two items share geometry. Lots 16-41 (800-2099) still at old standard. Items 2100-3254 not yet drawn.",
+ "drawn_total": 800
 }
