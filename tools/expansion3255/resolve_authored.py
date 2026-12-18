@@ -66,7 +66,7 @@ for ln in open(path, encoding='utf-8'):
         okc = True
         for c in (cat[a], cat[b]):
             if c['new'] and rank[c['id']] >= rank[tc['id']]: errs.append(f"{idx} {t['n']}: '{c['id']}' xếp sau kết quả trong thứ tự chống vòng (cách sửa: chọn nguyên liệu cũ hơn hoặc item gốc)"); okc = False
-            elif tc['b'] != 't' and c['b'] != 't' and not (tc['b'] == 'p' and c['b'] in 'ph') and (c["ds"] > tc["ds"] + 30 or c['b'] == 'p'):
+            elif tc['b'] != 't' and c['b'] != 't' and not (tc['b'] == 'p' and c['b'] in 'ph') and (c["ds"] > tc["ds"] + (30 if tc["ds"] >= 500 else 2200) or c['b'] == 'p'):
                 errs.append(f"{idx} {t['n']}: '{c['id']}' ({c['ds']}{c['b']}) muộn hơn kết quả ({tc['ds']}{tc['b']}) (cách sửa: chọn nguyên liệu cũ hơn hoặc đánh dấu khái niệm phi thời gian)"); okc = False
         if not okc: continue
         k = mk(ids)

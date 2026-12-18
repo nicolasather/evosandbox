@@ -1,0 +1,49 @@
+202|Salt Cured Fish+Rice Cooker|Fermented Fish Sauce Vat+Emmer Grain Bread
+204|Salted Vegetable Ferment+Fermented Cabbage|Sealed Vegetable Ferment+Pickled Vegetable Jar
+205|Fermented Cabbage+Salt|Weighted Fermentation Crock+Fermented Cabbage
+207|Honey Preparation+Egg Tempera Medium|Honey Wound Dressing+Eggs Preparation
+208|Honey Preparation+Hand Crank Quern|Rotary Hand Quern+Honey Preparation
+209|Selected Cereal Seed+Fire|Toasted Grain+Campfire
+210|Fruit Must+Vinegar Mother|Filtered Vinegar+Salted Vegetable Ferment
+211|Eggs Preparation+Filtered Vinegar|Medicinal Oil Infusion+Eggs Preparation
+212|Filtered Vinegar+Fermented Fish Sauce Vat|Stored Vinegar Bottle+Salt Cured Fish
+213|Honey Preparation+Fruit Must|Clarified Fruit Ferment+Honey Preparation
+214|Paper+Plant Resin|Paper+Ochre and Gum Adhesive
+215|Paper+Glass|Glass Window Pane+Plastic
+216|Plastic+Carbon Ink Paste|Carbon Drawing Ink+Plastic
+217|Plastic+Plant Yellow Dye|Plastic+Concentrated Yellow Bath
+218|Paper+Chalk Compound|Plastic+Chalk Blend
+219|Plastic+Paper|Plastic+Chalk Preparation
+220|Steel+Paper|Iron Chisel Blank+Paper
+221|Electric Motor+Paper|Electric Motor+Saw-Edged Blade
+222|Steel+Strap Hinge|Steel+Iron Hinge Strap
+223|Paper+Iron Chain Link|Paper+Steel
+224|Wood+Paper|Wooden Dowel+Paper
+225|Steel+Wood Piece|Iron Carpenter Chisel+Wood
+226|Charcoal+Wooden Dowel|Charcoal Black Pigment+Wood
+227|Inked Reed Pen+Steel|Iron Tannin Ink+Steel
+228|Inked Reed Pen+Plastic|Carbon Ink Paste+Steel
+229|Paper+Euclidean Compass And Straightedge|Paper+Measurement
+230|Geometry+Measurement|Euclidean Compass And Straightedge+Bone Point
+231|Cloth+Linen Thread|Tailored Linen Tunic+Rope
+232|Cloth+Button|Tailored Wool Coat+Button
+233|Spring Driven Watch+Leather Lace|Balance Wheel Watch+Cut Leather Strip
+235|Bronze Socketed Tool+Leather Lace|Bronze Mirror Disc+Leather Lace
+236|Leather Lace+Cordage|Leather Lace+Rawhide Binding
+237|Bone Point+Cordage|Wooden Dowel+Pottery
+238|Steel+Button|Steel+Cloth
+239|Steel+Leather Pouch|Plastic+Leather Lace
+240|Cloth+Leather Sole Blank|Cut Leather Strip+Cloth
+241|Wool Rib Knit+Knitted Wool Tube|Knitted Wool Sock+Wool Cloth
+242|Oiled Hide+Cloth|Vulcanised Rubber+Cloth
+243|Tailored Wool Coat+Oiled Hide|Raincoat+Belt Mounted Pouch
+244|Sundback Zipper+Sewn Leather Shoe|Sewn Leather Shoe+Vulcanised Rubber
+245|Sewn Leather Shoe+Wooden Dowel|Leather Sole Blank+Wood
+246|Sewn Leather Shoe+Vulcanised Rubber|Plastic+Leather Sole Blank
+247|Nylon 66+Belt Mounted Pouch|Cloth+Sundback Zipper
+248|Wooden Dowel+Cordage|Bone Point+Rope
+249|Wood+Hammerstone|Carved Watercraft Hull+Stone Core
+250|Pebble Piece+Clay Nodule|Glass Bead Blank+Pebble Shard
+251|Rope+Wooden Dowel|Braided Plant Cord+Wooden Dowel
+252|Paper+Wooden Dowel|Cloth+Cordage
+253|Paper+Cutting|Wood+Cutting
