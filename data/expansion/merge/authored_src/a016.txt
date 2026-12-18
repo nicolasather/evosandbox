@@ -1,0 +1,60 @@
+1340|Gear+Mathematics
+1341|Vacuum tube+Difference Engine
+1343|Transistor+ENIAC
+1344|Integrated circuit+Transistor computer
+1349|Unix+Internet
+1351|Graphical user interface+Computer mouse
+1358|Ethernet+Radio
+1359|Radio+Microprocessor
+1362|Computer network+Computer
+1363|Distributed computing+Alternating current grid
+1364|UNIVAC I+Transistor
+1365|Mainframe computer+Integrated circuit
+1366|Quantum mechanics+Information theory
+1367|Qubit+Error-correcting code
+1369|Perceptron+Calculus
+1370|Backpropagation+Computer vision
+1371|Attention mechanism+Neural network
+1373|Transformer architecture+Internet|Transformer architecture+Language
+1375|Neural network+Game theory
+1377|Artificial intelligence+Database
+1388|Cryptography+Distributed computing|Public-key cryptography+Database
+1390|Blockchain+Money
+1391|Cryptocurrency+Digital signature
+1392|Blockchain+Smart contract
+1395|Public-key cryptography+Internet
+1396|Internet+Database
+1399|Software+Internet
+1401|Version control+Linux kernel
+1404|Docker+Distributed computing
+1423|Stereoscope+Computer
+1424|Augmented reality+Virtual reality
+1430|Laser+Computer
+1431|Video game+Cloud computing
+1432|Virtual reality+Internet
+1433|Satellite+Internet
+1434|Computer network+Wi-Fi
+1438|Computer virus+Cryptography
+1443|Database+Open-source software
+1345|Computer mouse+Cathode-ray television
+1348|Transistor computer+Programming
+1350|Graphical user interface+Macintosh computer
+1352|TCP/IP+Internet
+1356|Computer Network+Network Packet Buffer
+1357|Computer Network+Shielded Data Cable
+1368|Neural network in brain+Computer
+1383|Artificial intelligence+Neural network in brain
+1386|Distributed computing+Artificial intelligence
+1387|Cryptography+Linear algebra
+1394|Public-key cryptography+Written Contract Tablet
+1398|Internet+Public library
+1406|Computer+Public library
+1408|Database+Programming
+1414|Carbon Microphone Capsule+Computer
+1415|Moving Coil Speaker+Computer
+1417|Search engine+Artificial intelligence
+1419|Industrial Robot+Linux kernel
+1426|Electroencephalogram+Computer
+1427|Neural network in brain+Integrated circuit
+1442|Alan Turing+Internet
+1412|Computer+Film Camera
