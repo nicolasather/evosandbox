@@ -7,7 +7,7 @@ import type { Db, Discovery } from '../types';
    database WITHOUT touching data/db.json. Built by tools/expansion3255/build_layer.py.
 
    [Giả định] Everything here is provisional: dates are Claude's estimates (no official source),
-   recipes are either Claude-authored (recipe_state 'authored') or auto-generated ('auto_unreviewed'),
+   recipes are either Claude-authored (recipe_state 'authored') or missing ('no_recipe'),
    drawings are procedural. Each node says so in its `caution`. When Gemini reasons about merges
    (lib/merge-engine), its decisions go through the same resolver and win over nothing here: a
    static recipe always resolves first.
@@ -20,7 +20,7 @@ import type { Db, Discovery } from '../types';
 export const EXPANSION_ENABLED: boolean = process.env.NEXT_PUBLIC_EXPANSION_3255 === 'on'
   || (process.env.NEXT_PUBLIC_EXPANSION_3255 !== 'off' && process.env.NODE_ENV !== 'test');
 
-const layer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'auto_unreviewed'> };
+const layer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'no_recipe'> };
 
 /** Art for the expansion items, same grammar as data/art.json (merged by build_layer.py). */
 export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED ? (artJson as Record<string, string>) : {};
@@ -28,7 +28,7 @@ export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED ? (artJso
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);
 
-export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'auto_unreviewed'>> = layer.recipe_state;
+export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'no_recipe'>> = layer.recipe_state;
 
 /** The base db plus the expansion nodes. An id that already exists in the base is never replaced. */
 export function withExpansion(base: Db): Db {

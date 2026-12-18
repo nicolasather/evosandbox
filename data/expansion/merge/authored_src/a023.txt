@@ -1,0 +1,22 @@
+12|Rocket engine+Crystal Radio Receiver
+15|Electric Motor+Computer
+16|Electromagnet Core+Crookes Tube (X-ray Source)
+74|Gregor Mendel+Crookes Tube (X-ray Source)
+75|Culture Test Tube+Glass
+100|Laser+Magnetic Storage Platter
+115|Iron Bloomery Furnace+Bellows Waterwheel Drive
+118|Polished Optical Glass+Laser
+237|Bone+Cloth
+332|Engelbart's Computer Mouse+Wheel
+341|Zhang Heng Seismoscope+Clock
+399|Calculus+Number System
+403|Geometry+Cut Leather Strip
+435|Boolean algebra+Mathematics
+446|Steam Engine+Mathematics
+447|Calculus+Pressure Water Main
+1113|Calculus+Mathematics
+1117|Mathematics+Road
+2958|Mathematics+Language
+3000|Number System+Clock
+1133|Information theory+Telegraph
+1060|Johannes Kepler+Tycho Brahe

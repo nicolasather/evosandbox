@@ -31,6 +31,7 @@ describe('expansion layer (on)', () => {
   it('every new item has a 2–5 piece recipe made only of existing items, never itself', () => {
     const ids = new Set(playDb.nodes.map(n => n.id));
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
+      if (EXPANSION_RECIPE_STATE[n.id] === 'no_recipe') { expect(n.rec).toEqual([]); continue; }
       expect(n.rec.length).toBeGreaterThan(0);
       for (const r of n.rec) {
         expect(r.length).toBeGreaterThanOrEqual(2);
@@ -50,14 +51,24 @@ describe('expansion layer (on)', () => {
     }
   });
 
-  it('every new item can be reached from the primitives (finite depth)', () => {
-    const bad = playDb.nodes.filter(n => EXPANSION_IDS.has(n.id) && (n.depth === null || n.depth === undefined));
-    expect(bad.map(n => n.id)).toEqual([]);
+  it('every new item with a recipe is reachable, unless it depends on an item that has no recipe yet', () => {
+    const ok = new Set(playDb.nodes.filter(n => !EXPANSION_IDS.has(n.id)).map(n => n.id));
+    const ex = playDb.nodes.filter(n => EXPANSION_IDS.has(n.id));
+    for (let ch = true; ch;) {
+      ch = false;
+      for (const n of ex) if (!ok.has(n.id) && n.rec.some(r => r.every(x => ok.has(x)))) { ok.add(n.id); ch = true; }
+    }
+    const waiting = new Set(ex.filter(n => !n.rec.length).map(n => n.id));
+    for (let ch = true; ch;) {
+      ch = false;
+      for (const n of ex) if (!waiting.has(n.id) && !ok.has(n.id) && n.rec.every(r => r.some(x => waiting.has(x)))) { waiting.add(n.id); ch = true; }
+    }
+    expect(ex.filter(n => !ok.has(n.id) && !waiting.has(n.id)).map(n => n.id)).toEqual([]);
   });
 
   it('records, for every new item, whether its recipe was authored or auto-generated, and says so in its caution', () => {
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
-      expect(['authored', 'auto_unreviewed']).toContain(EXPANSION_RECIPE_STATE[n.id]);
+      expect(['authored', 'no_recipe']).toContain(EXPANSION_RECIPE_STATE[n.id]);
       expect(n.caution).toMatch(/\[Giả định\]/);
       expect(n.src).toEqual(['source_required']);
     }
