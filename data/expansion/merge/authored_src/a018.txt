@@ -1,0 +1,51 @@
+1563|Water clock+Gear
+1567|Lime+Mortar
+1573|Irrigation+Stone Arch Span
+1574|Road+Mortar
+1575|Keyed Stone Arch+Log Footbridge
+1577|Groin Vault+Glass
+1587|Paper+Carbon Ink Paste
+1589|Pottery+Glass
+1590|Compass+Boat
+1592|Astronomy+Geometry
+1594|Eclipse Omen Observation Record+Gear
+1596|Stone+Solar Calendar Circle
+1609|Paper+Money
+1610|Paper money+Printing press
+1611|Banknote+Government
+1613|Merchant Partnership Contract+Trade
+1614|Joint-stock company+Central Market Square
+1616|Government+Clay Debt Obligation
+1618|Statistics+Insurance contract
+1619|Joint-stock company+Law
+1620|Factory+Joint-stock company
+1621|Trade+Government
+1628|Game theory+Money
+1652|European single market+Central bank
+1656|Joint-stock company+Stock exchange
+1657|Stock exchange+Statistics
+1658|Stock index+Factory
+1665|Statistics+Lorenz curve
+1671|Game theory+Police force
+1679|Factory+Democracy
+1689|Money+Computer
+1692|Central bank+Digital payment
+1693|Cryptocurrency+Central bank
+1694|Stock exchange+Computer
+1695|Algorithmic trading+Fiber Optic Cable
+1716|League of Nations+Treaty
+1718|European single market+Treaty
+1723|Bretton Woods system+Central bank
+1728|Treaty+Nuclear Reactor
+1731|Treaty+Cap-and-trade system
+1737|Democracy+Paper
+1738|Democracy+Government
+1753|Printing press+Law
+1757|Printing press+Democracy
+1764|Fire+Government
+1785|Gunpowder+Bronze
+1786|Gunpowder artillery+Brick
+1791|Ironclad Warship+Parsons Steam Turbine
+1792|Submarine+Ironclad Warship
+1794|Enigma machine+Alan Turing
+1796|Nuclear Reactor+Government
