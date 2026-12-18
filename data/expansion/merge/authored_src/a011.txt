@@ -1,0 +1,37 @@
+504|Newton's laws of motion+Reflecting telescope
+506|Special relativity+General relativity
+507|Discovery of radioactivity+Chemistry
+508|Galileo telescope+Inclined Plane Ramp
+509|Electric Motor+Radio Transmitter
+510|Faraday's law+Pixii Dynamo
+511|Maxwell's equations+Faraday's law
+512|Analytical Engine+Mathematics
+513|Halting problem+Entscheidungsproblem
+514|Tycho Brahe+Mathematics
+515|Greek Celestial Sphere+Orrery
+516|Archimedes' principle+Archimedean Screw Pump
+517|Geometry+Euclidean Compass And Straightedge
+519|Camera Obscura+Lens
+520|Mona Lisa+Camera Obscura
+522|Steam+Newcomen Atmospheric Engine
+524|Carbon-Filament Light Bulb+Electric Light
+525|Pasteurisation Vat+Microscope
+526|Mendelian inheritance+Statistics
+527|DNA Double Helix+X-ray crystallography diffractometer
+535|Telescope+Galaxy cluster
+557|Fiber Optic Cable+Integrated Circuit
+558|Photonic computer+Neural Network
+568|3D Printer+Stem cell
+580|Honey Wound Dressing+Integrated Circuit
+581|Insulin+Pacemaker
+582|DNA sequencing+Smartphone
+584|Antimatter Containment+Fusion Reactor
+473|Radio telescope+Neutron star
+472|Neutron+Supernova
+475|Ancient Star Catalogue+Eclipse Omen Observation Record
+477|Spectroscope+Space Telescope
+483|Telescope+Astrolabe
+488|Maps+Seismograph
+509|Electric Motor+Electrical Transformer
+517|Geometry+Euclid's algorithm
+558|Neural Network+Fiber Optic Cable
