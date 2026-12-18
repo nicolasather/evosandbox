@@ -1,0 +1,50 @@
+371|Medicinal Herb Garden+Microscope|Healing Infusion Bowl+Petri Dish
+372|Chemistry+Medicinal Oil Infusion|Microscope+Pharmacist Drying Rack
+373|Syringe+Linen Medical Bandage|Syringe+Medical Cupping Vessel
+374|Barometer+Linen Medical Bandage|Stethoscope+Pneumatic Tyre
+375|Electricity+Stethoscope|Electric Motor+Pacemaker
+376|Electric Light+Glass Cup Blank|Heat Resistant Glass Beaker+Thermometer
+378|Electric Motor+Bronze Pump Check Valve|Hand Wound Water Hoist+Surgery Instrument Case
+379|Bronze Surgical Probe+Obsidian Knife|Metal Cautery Iron+Obsidian Bladelet
+380|Linen Medical Bandage+Cloth|Folded Linen Dressing+Cord Net Mesh
+381|Bronze Surgical Probe+Microscope|Iron Medical Forceps+Lens
+382|Rotary Lathe+Dental Extraction Forceps|Ancient Dental Drill+Steam
+383|Stethoscope+Electricity|Electronics+Ear Examination Probe
+384|Hearing aid+Integrated Circuit|Electronics+Ear Examination Probe
+385|Microscope+Integrated Circuit|DNA Model+Smartphone
+386|Geometry+Euclidean Compass And Straightedge|Pythagorean Triples Tablet+Geometry
+387|Ancient Square Root Algorithm+Mathematics|Mathematics+Number System
+388|Number System+Mathematics|Sexagesimal Calculation Tablet+Number System
+389|Mathematics+Prime number|Euclid's algorithm+Number System
+390|Prime number+Fundamental theorem of arithmetic|Euclid's algorithm+Prime number
+391|Geometry+Measurement|Egyptian Fraction Table+Geometry
+392|Indian Place Value Numerals+Golden ratio|Number System+Golden ratio
+393|Number System+Chinese Counting Rods|Fibonacci sequence+Mathematics
+394|Pascal's triangle+Mathematics|Number System+Pascal's triangle
+395|Statistics+Binomial theorem|Mathematics+Binomial theorem
+397|Chinese Counting Rods+Mathematics|Ancient Counting Board+Number System
+398|Pythagorean theorem+Mathematics|Number System+Prime number
+399|Euler's formula+Pascal's triangle|Mathematics+Geometry
+400|Euler's identity+Mathematics|Geometry+Mathematics
+401|Mathematics+Geometry|Mathematics+Statistics
+402|Statistics+Mathematics|Data+Statistics
+403|Statistics+Binomial theorem|Statistics+Bayes' theorem
+404|Geometry+Rope|Geometry+Cloth
+405|Glass+Geometry|Geometry+Bronze Mirror Disc
+406|Geometry+Number System|Geometry+Tesseract
+407|Hypercube+Mathematics|Mathematics+Geometry
+408|Julia set+Mathematics|Mandelbrot set+Euler's formula
+409|Geometry+Pascal's triangle|Mathematics+Julia set
+411|Geometry+Fibonacci sequence|Geometry+Koch snowflake
+412|Maps+Geometry|Maps+Mathematics
+413|Geometry+Voronoi diagram|Maps+Voronoi diagram
+414|Fibonacci sequence+Geometry|Golden ratio+Archimedean Screw Pump
+415|Mathematics+Orrery|Mathematics+Statistics
+416|Rope+Geometry|Cordage+Mathematics
+417|Rope+Knotted Net Cord|Cordage+Knotted Fishing Mesh
+418|Geometry+Rope|Geometry+Cord Net Mesh
+419|Möbius strip+Geometry|Klein bottle+Mathematics
+420|Number System+Prime number|Euler's formula+Mathematics
+421|Prime number+Mathematics|Number System+Euler's formula
+422|Prime number+Statistics|Euclid's algorithm+Number System
+423|Mathematics+Number System|Euclid's algorithm+Statistics

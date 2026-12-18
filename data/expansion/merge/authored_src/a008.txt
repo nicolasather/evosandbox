@@ -1,0 +1,46 @@
+316|Compact Disc+Integrated Circuit|Compact Disc+Electric Motor
+317|Integrated Circuit+Data|Smartphone+Compression algorithm
+318|Integrated Circuit+Paper|Smartphone+Paper
+319|Digital camera+Integrated Circuit|Smartphone+Lens
+320|Transistor+Daguerreotype Plate|Integrated Circuit+Lens
+321|Transparent Nitrate Roll Film+Camera Obscura|Magnesium Flash Powder+Transparent Nitrate Roll Film
+322|Electric Motor+Transparent Nitrate Roll Film|Digital camera+Electric Motor
+323|Braun Cathode-Ray Tube+Radio Transmitter|Braun Cathode-Ray Tube+Electronics
+324|Electric Light+Glass Window Pane|Electronics+Glass Tube Blank
+325|Electricity+Copper|Copper+Carbon-Filament Light Bulb
+326|Voltaic Pile+Glass|Voltaic Pile+Aluminium Electrolytic Capacitor
+327|Semiconductor+Electricity|Vacuum Tube+Semiconductor
+328|Electric Motor+Electricity|Pixii Dynamo+Iron
+330|Integrated Circuit+Transistor|Semiconductor+Silicon
+331|Electronics+Plastic|Integrated Circuit+Trackball
+332|Electronics+Plastic|Vacuum Tube+Wooden Dowel
+333|Integrated Circuit+Sholes and Glidden Typewriter|Electronics+Sholes and Glidden Typewriter
+334|Integrated Circuit+Smartphone|Motherboard+Integrated Circuit
+335|Electric Motor+Steel|Electric Motor+Copper Sheet Blank
+336|Integrated Circuit+Printed Circuit Copper Trace|Silicon+Copper Sheet Blank
+338|Glass Tube Blank+Measurement|Glass Sphere Blank+Copper Wire Coil
+339|Glass Tube Blank+Measurement|Hygrometer+Glass Sphere Blank
+340|Wind Power+Wooden Dowel|Sail+Measurement
+341|Bronze Chime Set+Measurement|Zhang Heng+Bronze Bell Casting
+342|Lens+Glass Tube Blank|Electricity+Lens
+343|Glass Tube Blank+Measurement|Heat Resistant Glass Beaker+Measurement
+344|Vacuum Tube+Braun Cathode-Ray Tube|Electronics+Measurement
+345|Vacuum Tube+Measurement|Electricity+Glass Tube Blank
+347|Vacuum Insulated Glass Vessel+Cloud chamber|Particle Detector+Steam
+349|Glass Tube Blank+Graduated Glass Tube|Heat Resistant Glass Beaker+Measurement
+350|Iron Bar Blank+Heat Resistant Glass Beaker|Wooden Dowel+Iron Bar Blank
+352|Glass Bottle Blank+Measurement|Glass Sphere Blank+Measurement
+353|Lime+Clay Nodule|Portland Cement Kiln+Lime
+354|Vulcanised Rubber+Steam|Coal+Vulcanised Rubber
+355|Plastic+Coal|Plastic+Tar Chunk
+356|Nylon 66+Cloth|Plastic+Plant Thread
+358|Nylon 66+Plastic|Nylon 66+Carbon Composite Mast
+359|Glass+Plastic|Glass+Plant Thread
+360|Carbon Composite Mast+Plastic|Charcoal+Plastic
+362|Portland Cement Kiln+Steel|Brick+Steel
+363|Electricity+Plastic|Electric Motor+Silicon
+364|Voltaic Pile+Steel|Voltaic Pile+Plastic
+366|Voltaic Pile+Steam|Electricity+Salt
+367|Electricity+Copper|Electricity+Bronze
+368|Haber–Bosch Ammonia Reactor+Steel|Steam+Haber–Bosch Ammonia Reactor
+369|Bessemer Converter+Iron|Steel+Blast Furnace

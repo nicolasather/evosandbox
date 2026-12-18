@@ -1,0 +1,51 @@
+254|Paper+Ochre Paint Paste|Woven Hanging+Carbon Ink Paste
+255|Bone Point+Ochre Paint Paste|Wooden Dowel+Carbon Ink Paste
+256|Glass Bead Blank+Wooden Bowl|Stone Plate+Ochre Paint Paste
+257|Stone Plate+Pebble Piece|Wooden Bowl+Pebble Shard
+259|Mat+Pebble Piece|Reed Floor Mat+Stone Tray
+261|Plastic+Glass Window Pane|Pantograph+Plastic
+262|Steel+Spring Driven Watch|Watch Mainspring+Steel
+263|Plastic+Wooden Gear Pair|Plastic+Rope
+264|Integrated Circuit+Plastic|Smartphone+Plastic
+265|Clay Debt Obligation+Clay Accounting Token|Sumerian Cuneiform Tablet+Mesopotamian Reed Stylus
+266|Reed Bundle+Mat|Papyrus Reed Raft+Flat Plaited Cord
+269|Wooden Dowel+Pebble Shard|Clay Nodule+Wooden Dowel
+270|Pitch Sealed Water Bag+Water Lifting Noria|Clay Milking Pot+Bronze Tools
+271|Porous Water Storage Jar+Pottery|Water Lift Bucket+Pottery
+272|Wooden Dowel+Tally Marks|Bone Point+Tally Marks
+273|Lime+Sand|Lime Plaster Wall+Stone Chunk
+275|Wooden Dowel+Measurement|Wood Piece+Bronze Tools
+276|Solid Disk Wooden Wheel+Clay Nodule|Pottery+Wooden Hub Bearing
+277|Weaving Shuttle+Woven Storage Tray|Plant Thread+Warp Weighted Loom
+279|Lead Came Window+Vaulted Adobe Ceiling|Glass Window Pane+Stone Lined Storehouse
+280|Masonry Keystone Arch+Stone Chunk|Corbelled Archway+Stone Chunk
+281|Masonry Multiarch Viaduct+Lime Plaster Wall|Aqueduct Arch Bridge+Water Power
+282|Stone Paved Road Shoulder+Road|Roadside Milestone+Stone Chunk
+283|Timber Bridge Diagonal Brace+Iron Chain Link|Rope+Wooden Cart Bed
+284|Timber Pile Bridge+Iron Chain Link|Rope+Moated City Fortification
+285|Ancient Lighthouse Beacon+Stone Defensive Tower|Coastal Lighthouse Tower+Fire
+286|Wooden Gear Pair+Wind Power|Post Windmill+Sail
+287|Waterwheel Shaft Bearing+Wooden Gear Pair|Water Powered Grain Mill+Vertical Waterwheel Mill
+288|Sliding Sluice Board+Gated Diversion Weir|Screw Operated Sluice+Canal Freight Barge
+289|Steel+Euclidean Compass And Straightedge|Plastic+Geometry
+290|Mass Production+Wooden Cart Bed|Steel+Mass Production
+291|Mass Production+Plastic|Steel+Plastic
+292|Iron Gate Hinge+Sewage Outfall Channel|Iron Bar Blank+Sewage Outfall Channel
+293|Earthen Floor Drain+Stormwater Catch Basin|Street Rainwater Channel+Stone Sewer Culvert
+295|Stone Anchor+Rope|Seagoing Anchor Stone+Iron Hook Blank
+296|Sternpost Rudder+Wooden Hub Bearing|Sail Steering Oar+Rope
+297|Lateen Sail Panel+Planked Boat Hull|Mariner's Astrolabe+Square Rig Sail
+298|Multi Mast Square Rig+Iron Ship Fastener|Reefable Linen Sail+Steel
+300|Electric Motor+Iron Wheel Rim|Locomotive+Narrow Gauge Trackway
+301|Chain Water Lift+Steam|Iron Chain Link+Electric Motor
+302|Electric Motor+Cart|Electricity+Horse Drawn Messenger Cart
+303|Steel+Motor Driven Rotisserie|Pneumatic Tyre+Steel
+304|Water Power+Steel|Electric Motor+Paddle Steamer
+305|Screw Propeller+Steel|Steel+Motor Driven Rotisserie
+306|Cayley Glider+Steel|Cayley Glider+Cloth
+308|Electricity+Chappe Optical Telegraph|Wheatstone Rheostat+Wooden Gear Pair
+309|Electricity+Iron Door Lock|Coin Striking Die+Chappe Optical Telegraph
+310|Chappe Optical Telegraph+Electricity|Lockstitch Sewing Machine+Electricity
+311|Electronics+Radio Transmitter|Vacuum Tube+Chappe Optical Telegraph
+312|Radio Transmitter+Electric Light|Radio Transmitter+Vacuum Tube
+313|Radio Transmitter+Triode Audion Tube|Electronics+Plastic
