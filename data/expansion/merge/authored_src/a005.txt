@@ -1,0 +1,58 @@
+138|Dyson Sphere+O'Neill Cylinder|Orbital Ring+Dyson Sphere
+139|Cloth+Electricity|Nylon 66+Plastic
+140|3D Printer+Food Processing|3D Printer+Instant Grain Mix
+141|Radio Transmitter+Smartphone|Electronics+Language
+142|Lens+Smartphone|Lens+Integrated Circuit
+143|Industrial Robot+Smartphone|Industrial Robot+Electric Motor
+144|Smartphone+Solar Panel|Smartphone+Electric Light
+145|Satellite+Wind Power|Satellite+Statistics
+146|Smartphone+Electric Light|Integrated Circuit+Electric Light
+147|3D Printer+Wooden Cart Bed|Industrial Robot+Wood
+148|Tent+Plastic|Tent+3D Printer
+149|Smartphone+Motion Capture|Game Console+Motion Capture
+150|Motion Capture+Neural Network|Game Console+Neural Network
+151|Smartphone+Compact Disc|Motion Capture+Electric Light
+152|Neural Network+Game Design|Quantum Computer+Game Design
+153|Neural Network+Motion Capture|Data+Smartphone
+154|Neural Network+Data|Quantum Computer+Data
+155|Electronics+Pitch Pipe|Electric Guitar+Integrated Circuit
+157|Fusion Reactor+Dyson Sphere|Orbital Ring+Fusion Reactor
+159|Bronze Balance Weight+Wooden Gear Pair|Bronze Mirror Disc+Wooden Gear Pair
+160|Vacuum Tube+Glass Tube Blank|Electricity+Scintillation detector
+161|Chemistry+Statistics|Microscope+Chemistry
+162|Mathematics+Statistics|Electricity+Mathematics
+163|Cloth+Electricity|Wool Cloth+Electric Light
+164|Insulated Copper Winding+Cloth|Cloth+Copper Wire Coil
+165|Leather Water Bag+Boiling Stones|Pitch Sealed Water Bag+Fire
+166|Rope+Cloth|Net+Cloth
+167|Cloth+Plastic|Leather Pouch+Plastic
+168|Wooden Dowel+Rope|Peg+Wood
+170|Folding chair+Cloth|Rocking chair+Steel
+171|Cloth+Wool Cloth|Felt Sheet+Wool Cloth
+172|Net+Cloth|Fine Plain Linen+Net
+174|Cloth+Rope|Cloth+Plant Thread
+175|Cloth+Plastic|Cloth+Vulcanised Rubber
+176|Mat+Water Power|Rolled Reed Screen+Reed Water Funnel
+177|Plant+Fiber Cutting Flint|Basket+Plant
+178|Plastic+Household Flush Drain|Toilet Flush+Plastic
+179|Paper+Plastic|Cloth+Plastic
+180|Steel+Tin Can (Durand's Preserving Can)|Iron Hinge Strap+Tin Can (Durand's Preserving Can)
+181|Iron Horseshoe Blank+Wooden Dowel|Steel+Wood
+182|Wooden Dowel+Iron Hinge Strap|Steel+Glass Bottle Blank
+184|Wooden Dowel+Iron Bar Blank|Wooden Bowl+Bronze Tools
+185|Steel+Wooden Bowl|Iron Chisel Blank+Wooden Dowel
+186|Iron Bar Blank+Wooden Bowl|Bronze Tools+Wooden Bowl
+187|Hourglass+Egg Tempera Medium|Clock+Wooden Bowl
+188|Clay Milking Pot+Measurement|Wooden Bowl+Measurement
+189|Balance Wheel Watch+Bronze Balance Scale|Standard Stone Weight+Weighing Balance Beam
+190|Mortar and Pestle+Salt|Hand Crank Quern+Salt
+191|Salt+Glass Bottle Blank|Salt+Clay Baking Mould
+193|Glass Tube Blank+Coffee roasting|Wooden Bowl+Coffee roasting
+194|Coffee roasting+Steam|Coffee roasting+Bronze Cauldron
+195|Electric Motor+Glass Bottle Blank|Electric Motor+Plastic
+196|Electric Motor+Industrial Conveyor Belt|Electric Motor+Cutting
+197|Natural Sourdough Starter+Emmer Grain Bread|Sourdough Bread Culture+Flatbread Baking Stone
+198|Emmer Grain Bread+Salt|Underground Earth Oven+Salt
+199|Clay Griddle+Grain Grinding Set|Flat Baking Griddle+Fermenting Grain Wort
+200|Griddle Bread Pan+Honey Preparation|Flat Baking Griddle+Selected Cereal Seed
+201|Hot Stone Baking Pit+Emmer Grain Bread|Meat Processing+Covered Dough Bowl

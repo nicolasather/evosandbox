@@ -1,0 +1,36 @@
+100|Integrated Circuit+Pilkington Float Glass Line|Transistor+Plastic
+101|Water Power+Electricity|Hydroelectric Turbine+Electric Motor
+102|Locomotive+Underground Mine Gallery|Electric locomotive+Underground Mine Gallery
+103|Steel+Elevator|Steel+Bessemer Converter
+104|Water Power+Porous Water Storage Jar|Pressure Rated Glass Bottle+Salt
+105|Terraced Hillside Field+Electric Light|Mixed Intercropping Plot+Electric Light
+106|Telescope+Satellite|Lens+Satellite
+107|Diving Bell+Electric Light|Submarine+Electricity
+108|Underwater Research Station+Skyscraper|Hydroelectric Dam+Skyscraper
+109|Space Elevator+Artificial Satellite|Satellite+Skyscraper
+110|Generation Ship+Terraforming System|Space Elevator+Terraforming System
+111|Steam+Parsons Steam Turbine|Steam+Water Frame
+112|Water Power+Hydroelectric Turbine|Francis Turbine+Electric Motor
+113|Semiconductor+Electric Light|Silicon+Electricity
+114|Oil+Steel|Steel+Hydraulic Steering Gear
+115|Iron Bloomery Furnace+Charcoal|Iron Smithing Forge+Coal
+116|Electric Motor+Rubber Band|Vulcanised Rubber+Electric Motor
+118|Glass+Electricity|Glass Tube Blank+Electricity
+119|Plastic+Electric Motor|Plastic+Integrated Circuit
+120|Electric Motor+Rotary Lathe|Integrated Circuit+Rotary Lathe
+121|Integrated Circuit+Electricity|Smartphone+Electricity
+123|Nuclear Fusion Tokamak+Electricity|Nuclear Reactor+Nuclear Fusion Tokamak
+117|Electronics+Vacuum Tube|Electricity+Radar
+122|Particle Accelerator+Vacuum Chamber|Linear accelerator+Electric Motor
+124|Integrated Circuit+Statistics|Electronics+Mathematics
+125|Skyscraper+Satellite|Steel+Satellite
+126|Space Elevator+Satellite|Solar Panel+Orbital Ring
+127|Orbital Ring+Terraforming System|Generation Ship+Interstellar Colony
+128|Orbital Ring+Skyscraper|Space Elevator+Solar Panel
+129|Industrial Robot+Artificial Heart|Industrial Robot+Smartphone
+130|Solar Panel+Satellite|Solar Panel+Radio Transmitter
+131|Fusion Reactor+3D Printer|3D Printer+Integrated Circuit
+132|Orbital Ring+Fusion Reactor|Space Elevator+Fusion Reactor
+133|Fusion Reactor+Radar|Fusion Reactor+Satellite
+134|Fusion Drive+Android|Android+Satellite
+136|Fusion Reactor+Vacuum Chamber|Particle Accelerator+Fusion Reactor
