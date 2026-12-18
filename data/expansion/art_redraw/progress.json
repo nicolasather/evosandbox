@@ -4,6 +4,6 @@
  "total": 3255,
  "drawn_in_batch": 50,
  "checked_in_game": 0,
- "note": "Lots 0-10 (0-549) redrawn to approved sample standard (lot 10 measured: median 11.5 straight segments, 6 opacities, 7 layers, every item >=10 lines, >=6 opacities, >=6 layers). Lots 11-41 (550-2099) still at old standard. Items 2100-3254 not yet drawn. Lot 9 not yet re-measured.",
+ "note": "Lots 0-10 (0-549) at approved standard, each item measured (>=10 straight segments, >=6 opacities, >=6 layers). Lot 9 (450-499) was re-drawn after a re-measure showed 45/50 items below the standard (v19). Lots 11-41 (550-2099) still at old standard. Items 2100-3254 not yet drawn.",
  "drawn_total": 550
 }
