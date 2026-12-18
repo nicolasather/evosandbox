@@ -60,6 +60,10 @@ def era_by_year(y):
 chosen = {}; state = {}; lost = 0
 # 1) công thức Claude soạn trước (đã kiểm khóa riêng khi nhận), rồi 2) recipe tự sinh/ứng viên từ vựng
 for first in (True, False):
+    if not first and os.environ.get('KEEP_AUTO') != '1':
+        for i in items:
+            if i['id'] not in chosen: chosen[i['id']] = []; state[i['id']] = 'no_recipe'
+        break
     for i in items:
         if first and i['id'] not in auth: continue
         if not first and chosen.get(i['id']): continue
@@ -71,7 +75,7 @@ for first in (True, False):
             taken.add(k); got.append(list(r))
             if not first and len(got) >= 1: break           # tự sinh: chỉ cần 1 cách để item chơi được
         chosen[i['id']] = got
-        state[i['id']] = 'authored' if first and got else 'auto_unreviewed'
+        state[i['id']] = 'authored' if got else 'no_recipe'
 
 # era: theo năm, không thấp hơn era nguyên liệu của cách chế ít đòi hỏi nhất
 era = {i['id']: era_by_year(dates[i['id']]['y']) for i in items}
@@ -91,7 +95,7 @@ for i in items:
     d = dates[i['id']]; y = d['y']; basis = {'h': 'ước tính lịch sử', 'p': 'dự đoán tương lai', 't': 'khái niệm phi thời gian'}[d['b']]
     caution = (f"[Giả định] Niên đại {y} là {basis} của Claude, CHƯA có nguồn chính thức. "
                + ('Công thức do Claude soạn theo hiểu biết, chưa qua Gemini/thẩm định.' if state[i['id']] == 'authored'
-                  else 'Công thức tự sinh, chưa thẩm định; sẽ được thay khi có thẩm định.')
+                  else 'Chưa có công thức có nghĩa; công thức sẽ do Gemini/thẩm định bổ sung.')
                + ' Hình vẽ procedural, chưa đạt chuẩn.')
     nodes.append(dict(id=i['id'], no=i['no'], n=i['n'], era=era[i['id']], cat=i['cat'], date='Date not yet sourced', ds=y, rar='common',
                       l1='Catalogue entry; description not yet sourced.', l2='Catalogue entry; description not yet sourced.', l3='No source verified yet.',
