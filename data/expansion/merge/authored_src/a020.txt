@@ -1,0 +1,32 @@
+2178|Sickle+Cart
+2177|Internal Combustion Engine+Wheel
+2187|Cooking+Glass
+2258|Concrete+Barrel Vault
+2259|Roman dome+Roman concrete
+2260|Roman dome+Brick
+2261|Gothic cathedral+Keyed Stone Arch
+2290|Suspension bridge+Cable Stayed Footbridge
+2292|Timber Truss Footbridge+Iron
+2293|Boat+Log Footbridge
+2296|Subway system+Steam Engine
+2305|Railway+Electric Motor
+2307|City+Internet of Things
+2328|Concrete+Water Turbine Runner
+2329|Hoover Dam+Francis Turbine
+2327|Hoover Dam+Adjustable Kaplan Turbine
+2333|Suspension bridge+Steel
+2336|Skyscraper+Reinforced concrete
+2339|Skyscraper+Steel
+2348|Needle+Gear
+2349|Needle+Loom
+2367|Postal service+Paper
+2376|Eyeglasses+Plastic
+2377|Clock+Silicon Logic Gate
+2379|Diode+Incandescent bulb
+2405|Vacuum cleaner+Microprocessor
+2103|Chess+Computer
+2104|Chess engine+Supercomputer
+2105|Go board game+Neural network
+2110|Video game+Joystick
+2117|Virtual reality+Lens
+2168|Selective breeding+Haber-Bosch process
