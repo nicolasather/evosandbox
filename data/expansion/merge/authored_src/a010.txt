@@ -1,0 +1,16 @@
+438|Newton's laws of motion+Orrery
+439|Faraday's law+Ohm's law
+440|Maxwell's equations+Michelson–Morley experiment
+441|Special relativity+Equivalence principle
+442|Newton's laws of motion+Law of universal gravitation
+443|Calorimeter+Steam
+444|Carnot cycle+Thermodynamics first law
+445|Thermodynamics second law+Cryostat
+446|Steam+Mechanical Power
+448|Archimedean Lever Proof+Water Level Measuring Trough
+449|Barometer+Ctesibian Piston Pump
+450|Watch Mainspring+Measurement
+451|Voltaic Pile+Wheatstone Rheostat
+452|Voltaic Pile+Insulated Copper Winding
+453|Faraday's law+Electric Motor
+454|Braun Cathode-Ray Tube+Electricity

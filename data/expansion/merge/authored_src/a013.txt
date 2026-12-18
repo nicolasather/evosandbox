@@ -1,0 +1,75 @@
+798|Microscope+Histology
+796|Microscope+Pasteurisation Vat
+800|Ether Anaesthesia Inhaler+Surgery Instrument Case
+801|Lister's Carbolic Spray+Surgical scalpel
+802|Antiseptic surgery+Autoclave
+803|Aseptic technique+Surgical mask
+804|Blood transfusion+Microscope
+805|Blood typing+Immunology
+806|Blood typing+Aseptic technique
+808|Ventilator+Ctesibian Piston Pump
+810|Insulin+Syringe
+811|Penicillin+Tuberculosis epidemic
+813|Penicillin+Mutation
+814|Virology+Chemotherapy
+815|Antiviral therapy+HIV/AIDS pandemic
+816|Oncology+Chemistry
+817|X-ray radiography+Oncology
+818|Immunology+Oncology
+819|Immunotherapy+Gene editing therapy
+821|Central dogma of molecular biology+Smallpox vaccination
+822|Smallpox vaccination+Germ theory of disease
+823|Germ theory of disease+Pasteurisation Vat
+824|Inactivated vaccine+Diphtheria epidemic
+826|Smallpox+Smallpox vaccine
+827|Attenuated vaccine+Tuberculosis epidemic
+828|Inactivated vaccine+Polio epidemic
+829|Attenuated vaccine+Louis Pasteur
+833|CRISPR-Cas9+Stem cell therapy
+834|CRISPR-Cas9+Human genome project
+835|Stem cell+Organ transplantation
+836|Stem cell therapy+Tissue engineering
+837|Histology+Stem cell
+838|Stem cell+Tissue engineering
+839|3D Printer+Tissue engineering
+842|Insulin therapy+Electric Motor
+843|Insulin pump+Integrated Circuit
+844|Spectrophotometer+Integrated Circuit
+845|Stethoscope+Oscilloscope
+846|Electrocardiogram+Synapse
+847|X-Ray Machine+Integrated Circuit
+848|CT scanner+Cyclotron
+849|Sonar array+Stethoscope
+850|X-Ray Machine+Transparent Nitrate Roll Film
+851|Lens+Bronze Catheter Tube
+852|Endoscope+Electric Light
+853|Laparoscope+Industrial Robot
+854|Ventilator+Electric Motor
+856|Blood transfusion+Refrigerator
+858|Statistics+Record Keeping
+859|Clinical trial+Placebo effect
+864|Metagenomics+Human genome project
+865|Sanger sequencing+Data
+874|Smallpox vaccination+Germ theory of disease
+875|Anatomical atlas+Microscope
+876|Microscope+Pathology
+877|Printing+Andreas Vesalius
+878|Anatomical atlas+Printing Press
+879|Charles Darwin+Linnaean taxonomy
+895|Gregor Mendel+Statistics
+896|Mendelian inheritance+Mitosis
+898|DNA Model+Ribosome
+902|Virology+Microscope
+903|Bacteriophage+Restriction enzyme
+907|DNA Model+Gel electrophoresis
+908|Sanger sequencing+Integrated Circuit
+918|Cellular respiration+Mitochondrion
+919|Krebs cycle+Electron
+920|Cell theory+Microscope
+921|Cell theory+Photosynthesis
+922|Electron Microscope+Cell membrane
+936|Neural network in brain+Microscope
+937|Oscilloscope+Synapse
+938|Synapse+Chemistry
+940|Legume Rotation Field+Chemistry
+942|Nitrogen fixation+Manured Agricultural Field

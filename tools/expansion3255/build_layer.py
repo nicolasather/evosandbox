@@ -20,6 +20,13 @@ auth = {}
 for f in sorted(glob.glob(os.path.join(root, 'data/expansion/merge/authored_*.json'))):
     for tid, rs_ in json.load(open(f, encoding='utf-8'))['items'].items(): auth.setdefault(tid, []).extend(r['ing'] for r in rs_)
 lex = J('data/expansion/merge/recipes_auto.json')['items']
+# tự kiểm có nghĩa (Claude, 18/12/2026): bỏ công thức không đạt chuẩn
+rej = J('data/expansion/merge/audit_reject.json')['reject'] if os.path.exists(os.path.join(root, 'data/expansion/merge/audit_reject.json')) else {}
+for k, i in enumerate(items):
+    r = rej.get(str(k))
+    if r is not None and i['id'] in auth:
+        auth[i['id']] = [] if r == 'a' else [x for n, x in enumerate(auth[i['id']], 1) if n not in r]
+        if not auth[i['id']]: del auth[i['id']]
 db = J('data/db.json')
 ERAS = [e['id'] for e in db['eras']]; eidx = {e: k for k, e in enumerate(ERAS)}
 mk = lambda ids: ' '.join(sorted(ids))
