@@ -2,6 +2,7 @@
 Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nanomedicine robot,902,Nanotechnology,Antibody,đời thật,Robot nano và kháng thể,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Nanomedicine robot,902,Robot,Nanoparticle,đời thật,Robot thuốc nano: robot và hạt nano,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Universal vaccine,903,Vaccine,Virus,đời thật,Vắc-xin phổ quát: vắc-xin và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Universal vaccine,903,Vaccine,Bacteria,đời thật,Vắc-xin phổ quát: vắc-xin và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Personal medical AI,904,Artificial intelligence,Medicine,đời thật,AI y tế cá nhân và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -24,11 +25,13 @@ Smart city grid,911,Sensor,Power line,đời thật,Lưới đô thị cảm bi�
 Vertical city,912,Skyscraper,Garden,đời thật,Thành phố thẳng đứng và vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vertical city,912,Skyscraper,Garden,đời thật,Thành phố thẳng đứng: nhà chọc trời và vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thép và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thép và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Wind turbine,đời thật,Nhà máy âm carbon và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Carbon,đời thật,Nhà máy âm carbon: nhà máy và carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Green hydrogen plant,915,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ và ống nano carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ: ống nano carbon và mô-đun,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum internet,917,Quantum computer,Antenna,đời thật,Internet lượng tử: máy tính lượng tử và ăng-ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum internet,917,Quantum computer,Antenna,đời thật,Internet lượng tử: máy tính lượng tử và ăng-ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum sensor,918,Qubit,Laser,đời thật,Cảm biến lượng tử và qubit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum sensor,918,Quantum computer,Sensor,đời thật,Cảm biến lượng tử và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

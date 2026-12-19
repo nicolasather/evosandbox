@@ -7,6 +7,7 @@ Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tê
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nuclear bomb,755,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Military drone,756,Drone,Army,đời thật,Drone quân sự: drone và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Military drone,756,Drone,Camera,đời thật,Drone quân sự: drone và máy ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Radar station,757,Radar,Tower,đời thật,Trạm radar và tháp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Radar station,757,Radar,Bunker,đời thật,Trạm radar và boongke,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bunker,758,Concrete,Steel Plate,đời thật,Boongke bê tông và tấm thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -39,6 +40,7 @@ Satellite navigation receiver,772,Satellite,Screen,đời thật,Máy thu địn
 Spy satellite,773,Satellite,Camera,đời thật,Vệ tinh do thám và camera,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Spy satellite,773,Satellite,Lens,đời thật,Vệ tinh do thám và thấu kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Spy satellite,773,Satellite,Antenna,đời thật,Vệ tinh do thám và ăng ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space rocket stage,774,Rocket,Tank,đời thật,Tầng tên lửa: tên lửa và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space rocket stage,774,Rocket,Tank,đời thật,Tầng tên lửa: tên lửa và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Lunar lander,775,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Space probe,776,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)

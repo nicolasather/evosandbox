@@ -5,10 +5,14 @@ Frida Kahlo,803,,,đời thật,,[đợi bổ sung] chưa có công thức hợp
 Charlie Chaplin,804,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Walt Disney,805,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Alfred Hitchcock,806,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Pelé,807,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Pelé,807,Football,Boots,đời thật,Pelé: bóng đá và giày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pelé,807,Football,Stadium,đời thật,Pelé: bóng đá và sân vận động,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marco Polo,808,Silk Road,Ship,đời thật,Polo con đường tơ lụa và tàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Marco Polo,808,Silk road,Camel,đời thật,Marco Polo: con đường tơ lụa và lạc đà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Christopher Columbus,809,Ship,Sextant,đời thật,Columbus tàu và sextant,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Christopher Columbus,809,Caravel,Compass,đời thật,Christopher Columbus: tàu buồm và la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vasco da Gama,810,Ship,Astrolabe,đời thật,Da Gama tàu và thiên văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vasco da Gama,810,Caravel,Astrolabe,đời thật,Vasco da Gama: tàu buồm và thiên văn kế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ferdinand Magellan,811,Ship,Compass rose,đời thật,Magellan tàu và hoa la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ferdinand Magellan,811,Ship,Compass,đời thật,Ferdinand Magellan: tàu và la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Cook,812,Ship,Quadrant,đời thật,Cook tàu và phần tư vòng tròn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -23,6 +27,7 @@ Wernher von Braun,816,Engineer,Missile,đời thật,Wernher von Braun: kỹ sư
 Elon Musk,817,Engineer,Car,đời thật,Elon Musk: kỹ sư và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elon Musk,817,Engineer,Car,đời thật,Elon Musk: kỹ sư và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Napoleon Bonaparte,818,Army,Crown,đời thật,Napoleon quân đội và vương miện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Napoleon Bonaparte,818,Army,Crown,đời thật,Napoleon Bonaparte: quân đội và vương miện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Julius Caesar,819,Army,Shield,đời thật,Caesar quân đội và khiên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Julius Caesar,819,Army,Republic,đời thật,Julius Caesar: quân đội và cộng hòa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Genghis Khan,820,Horse,Arrow,đời thật,Thành Cát Tư Hãn ngựa và tên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -78,6 +83,7 @@ Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm: tàu hỏa và đư�
 Stadium,847,Concrete,Field,đời thật,Sân vận động: bê tông và sân cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Stadium,847,Concrete,Field,đời thật,Sân vận động: bê tông và sân cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Museum building,848,Stone,Museum,đời thật,Bảo tàng đá và trưng bày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Museum building,848,Stone,Gallery,đời thật,Bảo tàng: đá và phòng trưng bày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 School,849,Brick,Book,đời thật,Trường học gạch và sách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 School,849,Brick,Chalk,đời thật,Trường học gạch và phấn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 University,850,School,Laboratory,đời thật,Đại học và phòng thí nghiệm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

@@ -62,6 +62,7 @@ Remote control,679,Circuit,Switch,đời thật,Điều khiển từ xa: mạch 
 Thermostat,680,Sensor,Switch,đời thật,Bộ điều nhiệt: cảm biến và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Thermostat,680,Sensor,Metal,đời thật,Bộ điều nhiệt: cảm biến và kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric generator,681,Magnet,Copper,đời thật,Máy phát điện nam châm và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric generator,681,Dynamo,Magnet,đời thật,Máy phát điện: máy phát và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar water heater,682,Solar panel,Pipe,đời thật,Máy nước nóng mặt trời và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar water heater,682,Solar panel,Water,đời thật,Bình nóng lạnh mặt trời: pin mặt trời và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hair straightener,683,Metal,Heater,đời thật,Máy duỗi tóc kim loại và bộ sưởi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

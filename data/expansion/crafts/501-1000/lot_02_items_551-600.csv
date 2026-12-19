@@ -32,7 +32,9 @@ Fishing hook,568,Steel Plate,Bone,đời thật,Lưỡi câu thép và xương,[
 Sleeping mat,569,Foam,Plastic,đời thật,Nệm ngủ dã ngoại xốp và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sleeping mat,569,Wool,Rubber,đời thật,Nệm ngủ len và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Compass rose,570,Compass,Paper,đời thật,Hoa la bàn trên giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Paella,571,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Compass rose,570,Paper,Needle,đời thật,Hoa gió la bàn: giấy và kim,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Paella,571,Rice,Mussel,đời thật,Paella: cơm và trai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Paella,571,Rice,Squid,đời thật,Paella: cơm và mực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Risotto,572,Rice,Parmesan,đời thật,Cơm kiểu Ý với phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Risotto,572,Rice,Cheese,đời thật,Risotto: cơm và phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gnocchi,573,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
@@ -65,7 +67,7 @@ Fondue,586,Cheese,Wine,đời thật,Phô mai nấu rượu vang,[Giả định]
 Fondue,586,Cheese,Garlic,đời thật,Phô mai tỏi nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fondue,586,Cheese,Butter,đời thật,Phô mai bơ nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bratwurst,587,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Schnitzel,588,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Schnitzel,588,Turkey,Breadcrumbs,đời thật,Schnitzel: gà tây và bánh mì vụn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Goulash,589,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Borscht,590,Beet,Cabbage,đời thật,Súp củ dền bắp cải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Borscht,590,Beet,Broth,đời thật,Súp củ dền nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -83,6 +85,6 @@ Couscous,596,Wheat,Vegetable,đời thật,Couscous: lúa mì và rau,[Giả đ�
 Tagine,597,Clay,Stew,đời thật,Món hầm trong nồi đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Trứng sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Shakshuka: trứng và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Biryani,599,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Biryani,599,Rice,Goat,đời thật,Biryani: cơm và dê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dal,600,Lentil,Water,đời thật,Canh đậu lăng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dal,600,Lentil,Water,đời thật,Dal: đậu lăng và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

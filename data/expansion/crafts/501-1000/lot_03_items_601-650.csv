@@ -11,6 +11,7 @@ Tom yum,605,Shrimp,Lemongrass,đời thật,Canh chua tôm sả,[Giả định] 
 Tom yum,605,Shrimp,Broth,đời thật,Tom yum: tôm và nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pad thai,606,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Green curry,607,Coconut milk,Basil,đời thật,Cà ri xanh: nước cốt dừa và húng quế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Green curry,607,Coconut milk,Lemongrass,đời thật,Cà ri xanh: nước cốt dừa và sả,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Satay,608,Meat,Peanut,đời thật,Thịt xiên sốt đậu phộng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Satay,608,Meat,Peanut,đời thật,Satay: thịt và đậu phộng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nasi goreng,609,Rice,Shrimp paste,đời thật,Cơm chiên mắm tôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -39,7 +40,8 @@ Onigiri,622,Rice,Plum,đời thật,Cơm nắm mận muối,[Giả định] tự
 Yakitori,623,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Teriyaki,624,Soy sauce,Sugar,đời thật,Teriyaki: nước tương và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Teriyaki,624,Soy sauce,Honey,đời thật,Teriyaki: nước tương và mật ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Bibimbap,625,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Bibimbap,625,Rice,Spinach,đời thật,Bibimbap: cơm và rau bina,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bibimbap,625,Rice,Bean sprout,đời thật,Bibimbap: cơm và giá đỗ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bulgogi,626,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Tteokbokki,627,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Ceviche,628,Fish,Lime,đời thật,Cá ngâm chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -49,7 +51,7 @@ Arepa,629,Corn,Egg,đời thật,Bánh bắp trứng,[Giả định] tự kiểm
 Arepa,629,Corn,Butter,đời thật,Bánh bắp bơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Guacamole,630,Avocado,Lime,đời thật,Sốt bơ chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Guacamole,630,Avocado,Lime,đời thật,Guacamole: bơ và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Pozole,631,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Pozole,631,Corn,Lime,đời thật,Pozole: ngô và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Feijoada,632,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Jollof rice,633,Rice,Tomato,đời thật,Cơm sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Jollof rice,633,Rice,Tomato,đời thật,Jollof rice: cơm và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
