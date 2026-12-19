@@ -69,7 +69,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1904,
@@ -92,7 +92,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1905,
@@ -115,7 +115,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1906,
@@ -161,7 +161,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1908,
@@ -598,7 +598,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1927,
@@ -690,7 +690,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1931,
@@ -782,7 +782,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1935,
@@ -828,7 +828,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1901_1950/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1937,
