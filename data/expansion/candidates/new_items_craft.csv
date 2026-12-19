@@ -2174,6 +2174,122 @@ Gamepad,đời thật,Button + Video Game,Tay cầm chơi game,Item mới,[Giả
 VR goggles,đời thật,Virtual Reality + Screen,Kính thực tế ảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Drone camera,đời thật,Drone + Sky,Camera bay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Smart home,đời thật,House + Sensor,Nhà thông minh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Knitting,đời thật,Thread + Hand,Đan len,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crochet,đời thật,Thread + Hook,Móc len,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gardening,đời thật,Garden + Plant,Làm vườn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bird watching,đời thật,Bird + Forest,Ngắm chim,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Camping,đời thật,Tent + Forest,Cắm trại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hiking,đời thật,Mountain + Forest,Đi bộ đường dài,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Baking,đời thật,Oven + Bread,Làm bánh nướng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Reading,đời thật,Book + Light,Đọc sách,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stamp collecting,đời thật,Stamp + Post office,Sưu tầm tem,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kite flying,đời thật,Kite + Field,Thả diều,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dancing,đời thật,Music + Rhythm,Khiêu vũ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Singing,đời thật,Song + Mouth,Ca hát,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Karaoke,đời thật,Speaker + Screen,Karaoke,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Woodworking,đời thật,Saw + Carpenter,Làm đồ gỗ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Metalworking,đời thật,Iron + Furnace,Gia công kim loại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Brewing,đời thật,Beer + Wheat,Ủ bia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beekeeping,đời thật,Bee + Apiary,Nuôi ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stargazing,đời thật,Telescope + Night,Ngắm sao,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Yarn,đời thật,Wool + Sheep,Cuộn len,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Knitting needle,đời thật,Needle + Wool,Kim đan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spool,đời thật,Thread + Cotton,Ống chỉ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sketchbook,đời thật,Paper + Charcoal,Sổ phác thảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Watercolor,đời thật,Water + Art,Màu nước,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Clay sculpture,đời thật,Clay + Art,Tượng đất sét,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Marker,đời thật,Pen + Plastic,Bút lông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Banh chung,đời thật,Rice + Tet,Bánh chưng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Banh tet,đời thật,Rice + Banana,Bánh tét,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pho bo,đời thật,Soup + Star anise,Phở bò,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Com tam,đời thật,Rice + Grill,Cơm tấm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Banh cuon,đời thật,Rice + Mushroom,Bánh cuốn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Canh chua,đời thật,Soup + Tomato,Canh chua,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ca kho,đời thật,Fish + Sugar,Cá kho,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Thit kho,đời thật,Egg + Fish sauce,Thịt kho,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nuoc mam,đời thật,Fish + Phú Quốc,Nước mắm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ca phe sua da,đời thật,Coffee + Ice,Cà phê sữa đá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sushi roll,đời thật,Rice + Fish,Sushi cuộn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sashimi,đời thật,Fish + Japan,Sashimi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Takoyaki,đời thật,Octopus + Japan,Takoyaki,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Okonomiyaki,đời thật,Cabbage + Japan,Okonomiyaki,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Teriyaki chicken,đời thật,Soy Sauce + Japan,Gà teriyaki,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Natto,đời thật,Soybean + Japan,Natto,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bulgogi beef,đời thật,Soy Sauce + Korea,Bulgogi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Samgyeopsal,đời thật,Grill + Korea,Samgyeopsal,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kimbap,đời thật,Rice + Korea,Kimbap,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Som tam,đời thật,Salad + Thailand,Gỏi đu đủ Thái,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Massaman curry,đời thật,Curry + Thailand,Cà ri massaman,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toy car,đời thật,Car + Wheel,Xe đồ chơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toy train,đời thật,Train + Wheel,Tàu hỏa đồ chơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Building blocks,đời thật,Wood + Cube,Khối xếp hình,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Action figure,đời thật,Hero + Hand,Mô hình nhân vật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stuffed animal,đời thật,Cloth + Bear,Thú nhồi bông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toy soldier,đời thật,Soldier + Wood,Lính đồ chơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toy boat,đời thật,Boat + Water,Thuyền đồ chơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Water gun,đời thật,Water + Summer,Súng nước,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Slingshot,đời thật,Rubber + Stone,Súng cao su,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Marbles game,đời thật,Glass + Hand,Bi ve,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paper plane,đời thật,Paper + Origami,Máy bay giấy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Galen,đời thật,Medicine + Surgery,Galen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Avicenna,đời thật,Medicine + Philosophy,Avicenna,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paracelsus,đời thật,Chemistry + Poison,Paracelsus,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vesalius,đời thật,Anatomical Atlas + Doctor,Andreas Vesalius,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Elizabeth Blackwell,đời thật,Doctor + School,Elizabeth Blackwell,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ignaz Semmelweis,đời thật,Doctor + Soap,Ignaz Semmelweis,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paul Ehrlich,đời thật,Medicine + Antibody,Paul Ehrlich,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Frederick Banting,đời thật,Doctor + Diabetes,Frederick Banting,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Karl Landsteiner,đời thật,Blood + Austria,Karl Landsteiner,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Christiaan Barnard,đời thật,Surgery + Doctor,Christiaan Barnard,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wilhelm Röntgen,đời thật,X-Ray Machine + Physics,Wilhelm Röntgen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Henri Becquerel,đời thật,Radioactivity + Uranium,Henri Becquerel,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Max Born,đời thật,Quantum Mechanics + Mathematics,Max Born,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wolfgang Pauli,đời thật,Austria + Electron,Wolfgang Pauli,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Murray Gell-Mann,đời thật,Physics + Particle Accelerator,Murray Gell-Mann,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peter Higgs,đời thật,Physics + Scotland,Peter Higgs,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Maryam Mirzakhani,đời thật,Mathematics + Geometry,Maryam Mirzakhani,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Donald Knuth,đời thật,Algorithm + Programming,Donald Knuth,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dennis Ritchie,đời thật,Programming + Language,Dennis Ritchie,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Georgia O'Keeffe,đời thật,Flower + Desert,Georgia O'Keeffe,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paul Cézanne,đời thật,Apple + France,Paul Cézanne,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Francisco Goya,đời thật,Spain + War,Francisco Goya,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Diego Velázquez,đời thật,Spain + King,Diego Velázquez,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+El Greco,đời thật,Church + Spain,El Greco,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Caravaggio,đời thật,Light + Italy,Caravaggio,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Titian,đời thật,Venice + Art,Titian,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Botticelli,đời thật,Florence + Art,Botticelli,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Giotto,đời thật,Fresco + Church,Giotto,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hokusai,đời thật,Wave + Japan,Hokusai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Napoleon III,đời thật,Napoleon Bonaparte + France,Napoleon III,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Otto von Bismarck,đời thật,Germany + Empire,Otto von Bismarck,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Catherine de Medici,đời thật,Queen + France,Catherine de Medici,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Suleiman the Magnificent,đời thật,Ottoman + Empire,Suleiman Đại đế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Qin Shi Huang,đời thật,China + King,Tần Thủy Hoàng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kublai Khan,đời thật,Mongol + China,Hốt Tất Liệt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ramses II,đời thật,Egypt + Temple,Ramses II,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tutankhamun,đời thật,Egypt + Gold,Tutankhamun,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nebuchadnezzar,đời thật,Mesopotamia + Garden,Nebuchadnezzar,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Xerxes,đời thật,King + Greece,Xerxes,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pericles,đời thật,Athens + Greece,Pericles,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hannibal,đời thật,Army + Rome,Hannibal,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spartacus,đời thật,Soldier + Revolution,Spartacus,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Marcus Aurelius,đời thật,Rome + Book,Marcus Aurelius,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Constantine,đời thật,Rome + Empire,Constantine,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Justinian,đời thật,Empire + Book,Justinian,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lê Lợi,đời thật,Vietnam + Army,Lê Lợi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ngô Quyền,đời thật,River + Army,Ngô Quyền,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hai Bà Trưng,đời thật,Vietnam + Revolution,Hai Bà Trưng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bà Triệu,đời thật,Vietnam + Mountain,Bà Triệu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lý Thái Tổ,đời thật,Vietnam + Dynasty,Lý Thái Tổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trần Nhân Tông,đời thật,Vietnam + Temple,Trần Nhân Tông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nguyễn Trãi,đời thật,Vietnam + Book,Nguyễn Trãi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lê Thánh Tông,đời thật,Vietnam + Poem,Lê Thánh Tông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gia Long,đời thật,Huế + Dynasty,Gia Long,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Phan Bội Châu,đời thật,Vietnam + Japan,Phan Bội Châu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Võ Nguyên Giáp,đời thật,Army + Teacher,Võ Nguyên Giáp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nguyễn Du,đời thật,Vietnam + Story,Nguyễn Du,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Xuân Diệu,đời thật,Vietnam + Love,Xuân Diệu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trịnh Công Sơn,đời thật,Vietnam + Music,Trịnh Công Sơn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
