@@ -16,6 +16,7 @@ Radar station,757,Radar,Bunker,đời thật,Trạm radar và boongke,[Giả đ�
 Bunker,758,Concrete,Steel Plate,đời thật,Boongke bê tông và tấm thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bunker,758,Concrete,Wood,đời thật,Boongke bê tông và gỗ chống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fortress,759,Stone,Army,đời thật,Pháo đài: đá và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fortress,759,Stone,Gunpowder,đời thật,Pháo đài: đá và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Castle,760,Castle,Wood,đời thật,Lâu đài đá và gỗ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Castle,760,Stone,King,đời thật,Lâu đài: đá và vua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shield,761,Iron,Silver,đời thật,Khiên: sắt và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -29,6 +30,7 @@ Dagger,764,Copper,Bone,đời thật,Dao găm: đồng và xương,[Giả địn
 Mace,765,Iron,Tree,đời thật,Chùy: sắt và cây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mace,765,Stone,Tree,đời thật,Chùy: đá và cây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Whip,766,Leather,Rope,đời thật,Roi da và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Whip,766,Leather,Grass,đời thật,Roi da: da và cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fireworks,767,Gunpowder,Paper,đời thật,Pháo hoa thuốc súng và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fireworks,767,Gunpowder,Light,đời thật,Pháo hoa: thuốc súng và ánh sáng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flare,768,Magnesium,Paper,đời thật,Pháo sáng magiê và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -55,6 +57,7 @@ Communications satellite,777,Rocket,Antenna,đời thật,Vệ tinh viễn thôn
 Machine gun,778,Rifle,Belt,đời thật,Súng máy và băng đạn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Machine gun,778,Rifle,Engine,đời thật,Súng máy: súng trường và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ernest Rutherford,779,Scientist,Laser,đời thật,Ernest Rutherford: nhà khoa học và tia,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ernest Rutherford,779,Electron,Gold,đời thật,Ernest Rutherford: electron và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Guglielmo Marconi,780,Radio,Telegraph,đời thật,Marconi radio và điện báo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Guglielmo Marconi,780,Scientist,Radio,đời thật,Guglielmo Marconi: nhà khoa học và radio,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Samuel Morse,781,Telegraph,Code,đời thật,Morse điện báo và mã,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -77,9 +80,10 @@ Joseph Lister,789,Doctor,Bacteria,đời thật,Joseph Lister: bác sĩ và vi k
 Joseph Lister,789,Doctor,Syringe,đời thật,Joseph Lister: bác sĩ và ống tiêm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Florence Nightingale,790,Nurse,Medicine,đời thật,Florence Nightingale: y tá và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Florence Nightingale,790,Nurse,Bandage,đời thật,Florence Nightingale: y tá và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-James Watson,791,Scientist,Gene,đời thật,James Watson: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+James Watson,791,Gene,Tissue,đời thật,James Watson: gen và mô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+James Watson,791,Gene,Organ,đời thật,James Watson: gen và cơ quan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Francis Crick,792,Scientist,Gene,đời thật,Francis Crick: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Francis Crick,792,Scientist,Protein,đời thật,Francis Crick: nhà khoa học và protein,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Francis Crick,792,Scientist,Virus,đời thật,Francis Crick: nhà khoa học và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Dog,Bell,đời thật,Pavlov chó và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Scientist,Brain,đời thật,Ivan Pavlov: nhà khoa học và não,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pythagoras,794,Scientist,Ruler,đời thật,Pythagoras: nhà khoa học và thước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

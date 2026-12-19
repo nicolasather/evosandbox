@@ -9,6 +9,7 @@ Goat,704,Hay,Milk,đời thật,Dê cho sữa,[Giả định] tự kiểm nghĩa
 Goat,704,Hay,Wool,đời thật,Dê cho lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sheep,705,Wool,Grass,đời thật,Cừu gặm cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sheep,705,Milk,Wool,đời thật,Cừu cho sữa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Horse,706,Grass,Lake,đời thật,Ngựa: cỏ và hồ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Horse,706,Hay,Water,đời thật,Ngựa: cỏ khô và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Donkey,707,Horse,Wool,đời thật,Lừa: ngựa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Donkey,707,Mule,Hay,đời thật,Lừa: la và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -52,6 +53,7 @@ Wolf,725,Fur,Forest,đời thật,Sói: lông và rừng,[Giả định] tự ki
 Bear,726,Honey,Fish,đời thật,Gấu ăn mật và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bear,726,Wool,Forest,đời thật,Gấu: lông và rừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Deer,727,Forest,Hay,đời thật,Hươu: rừng và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Deer,727,Forest,Wind,đời thật,Hươu: rừng và gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Eagle,728,Bird,Cliff,đời thật,Đại bàng làm tổ vách đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Eagle,728,Feather,Mountain,đời thật,Đại bàng: lông và núi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Frog,729,Water,Insect,đời thật,Ếch sống nước ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -76,6 +78,7 @@ Chimpanzee,737,Forest,Insect,đời thật,Tinh tinh rừng ăn côn trùng,[Gi�
 Bat,738,Cave,Fruit,đời thật,Dơi hang ăn quả,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bat,738,Cave,Insect,đời thật,Dơi hang ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Arrow,739,Wood,Feather,đời thật,Mũi tên gỗ và lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Arrow,739,Iron,Feather,đời thật,Mũi tên: sắt và lông vũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Crossbow,740,Wood,Gold,đời thật,Nỏ: gỗ và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Crossbow,740,Wood,Silver,đời thật,Nỏ: gỗ và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Catapult,741,Wood,Sling,đời thật,Máy bắn đá: gỗ và dây ném,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

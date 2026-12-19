@@ -67,7 +67,8 @@ Guacamole,630,Avocado,Lime,đời thật,Sốt bơ chanh,[Giả định] tự ki
 Guacamole,630,Avocado,Onion,đời thật,Guacamole: bơ và hành,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pozole,631,Corn,Pork,đời thật,Súp ngô thịt heo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pozole,631,Corn,Chicken,đời thật,Súp ngô gà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Feijoada,632,Meat,Pea,đời thật,Feijoada: thịt và đậu Hà Lan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Feijoada,632,Sausage,Garlic,đời thật,Feijoada: xúc xích và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Feijoada,632,Sausage,Rice,đời thật,Feijoada: xúc xích và gạo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Jollof rice,633,Rice,Tomato,đời thật,Cơm sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Jollof rice,633,Rice,Onion,đời thật,Jollof: gạo và hành,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fufu,634,Yam,Water,đời thật,Bánh khoai nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -96,6 +97,7 @@ Flan,644,Egg,Coconut milk,đời thật,Bánh flan trứng nước cốt dừa,[
 Panna cotta,645,Cream,Gelatin,đời thật,Panna cotta kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Panna cotta,645,Milk,Gelatin,đời thật,Panna cotta sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fruit salad,646,Fruit,Yogurt,đời thật,Salad trái cây sữa chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fruit salad,646,Fruit,Lime,đời thật,Salad trái cây: trái cây và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Smoothie,647,Fruit,Milk,đời thật,Sinh tố trái cây sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Smoothie,647,Yogurt,Ice,đời thật,Sinh tố sữa chua đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Grilled cheese,648,Bread,Mustard,đời thật,Bánh mì phô mai mù tạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

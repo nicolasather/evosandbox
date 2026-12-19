@@ -1,5 +1,6 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
 Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Artificial womb,901,Glass,Stem cell,đời thật,Tử cung nhân tạo: thủy tinh và tế bào gốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nanomedicine robot,902,Nanotechnology,Antibody,đời thật,Robot nano và kháng thể,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nanomedicine robot,902,Robot,Nanoparticle,đời thật,Robot thuốc nano: robot và hạt nano,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Universal vaccine,903,Vaccine,Virus,đời thật,Vắc-xin phổ quát: vắc-xin và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -51,6 +52,7 @@ Robot nurse,924,Robot,Bandage,đời thật,Robot y tá và băng,[Giả định
 Robot teacher,925,Robot,Book,đời thật,Robot giáo viên và sách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Robot teacher,925,Robot,School,đời thật,Robot giáo viên: robot và trường học,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Humanoid robot,926,Robot,Exoskeleton,đời thật,Robot hình người và khung ngoài,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Humanoid robot,926,Robot,Organ,đời thật,Robot hình người: robot và cơ quan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Swarm robot,927,Robot,Drone,đời thật,Robot bầy đàn và drone,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Swarm robot,927,Robot,Sensor,đời thật,Robot bầy đàn và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vertical aquaponics farm,928,Fish,Vegetable,đời thật,Nông trại thủy canh thẳng đứng và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -62,6 +64,7 @@ Planetary defense system,930,Radar,Missile,đời thật,Hệ thống phòng th�
 Interstellar probe,931,Space probe,Ion engine,đời thật,Tàu thăm dò liên sao và động cơ ion,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Interstellar probe,931,Space probe,Antimatter engine,đời thật,Tàu thăm dò liên sao và phản vật chất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cryosleep pod,932,Ice,Medicine,đời thật,Khoang ngủ đông: băng và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cryosleep pod,932,Ice,Bed,đời thật,Khoang ngủ đông: băng và giường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Force field generator,933,Magnet,Energy,đời thật,Máy tạo trường lực và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Force field generator,933,Generator,Electricity,đời thật,Máy tạo trường lực: máy phát và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plasma shield,934,Electricity,Armor,đời thật,Khiên plasma: điện và giáp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

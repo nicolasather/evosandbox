@@ -5,10 +5,12 @@ Soap dish,552,Glass,Soap,đời thật,Đĩa thủy tinh đựng xà phòng,[Gi�
 Soap dish,552,Stone,Soap,đời thật,Đĩa đá đựng xà phòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shower,553,Metal,Water,đời thật,Vòi sen kim loại phun nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shower,553,Faucet,Water,đời thật,Vòi sen nối vòi nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sink,554,Copper,Water,đời thật,Bồn rửa: đồng và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sink,554,Stone,Pipe,đời thật,Bồn rửa: đá và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Faucet,555,Brass,Water,đời thật,Vòi đồng thau dẫn nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Faucet,555,Brass,Pipe,đời thật,Vòi đồng nối ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mirror,556,Glass,Silver,đời thật,Gương thủy tinh tráng bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mirror,556,Glass,Gold,đời thật,Gương: thủy tinh và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Glass,Oil,đời thật,Chai thủy tinh đựng tinh dầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Flower,Glass,đời thật,Nước hoa: hoa và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Lipstick,558,Wax,Oil,đời thật,Son sáp và dầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -18,9 +20,11 @@ Sunscreen,559,Oil,Sun,đời thật,Kem chống nắng: dầu và mặt trời,[
 Band-aid,560,Cloth,Soap,đời thật,Băng cá nhân: vải và xà phòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Band-aid,560,Silver,Cloth,đời thật,Băng cá nhân: bạc và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Teddy bear,561,Fur,Thread,đời thật,Gấu bông lông thú và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Teddy bear,561,Cloth,Feather,đời thật,Gấu bông: vải và lông vũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Balloon,562,Rubber,Air,đời thật,Bóng cao su bơm khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Balloon,562,Rubber,Helium,đời thật,Bóng cao su bơm khí heli,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Football,563,Leather,Air,đời thật,Quả bóng đá da bơm khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Football,563,Leather,Wind,đời thật,Bóng đá: da và gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Basketball ball,564,Rubber,Steel,đời thật,Bóng rổ cao su và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Basketball ball,564,Rubber,Plastic,đời thật,Bóng rổ: cao su và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tennis racket,565,Steel,Thread,đời thật,Vợt tennis: thép và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -96,6 +100,7 @@ Couscous,596,Wheat,Vegetable,đời thật,Couscous: lúa mì và rau,[Giả đ�
 Tagine,597,Clay,Stew,đời thật,Món hầm trong nồi đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tagine,597,Meat,Olive,đời thật,Tagine: thịt và ô liu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Trứng sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Shakshuka,598,Egg,Garlic,đời thật,Shakshuka: trứng và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Biryani,599,Rice,Lamb,đời thật,Cơm thịt cừu gia vị,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Biryani,599,Rice,Goat,đời thật,Biryani: cơm và dê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dal,600,Lentil,Water,đời thật,Canh đậu lăng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

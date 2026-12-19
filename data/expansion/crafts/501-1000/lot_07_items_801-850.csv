@@ -34,12 +34,15 @@ Wernher von Braun,816,Engineer,Missile,đời thật,Wernher von Braun: kỹ sư
 Elon Musk,817,Engineer,Car,đời thật,Elon Musk: kỹ sư và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elon Musk,817,Engineer,Electricity,đời thật,Elon Musk: kỹ sư và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Napoleon Bonaparte,818,Army,Crown,đời thật,Napoleon quân đội và vương miện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Napoleon Bonaparte,818,Army,Freedom,đời thật,Napoleon: quân đội và tự do,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Julius Caesar,819,Army,Shield,đời thật,Caesar quân đội và khiên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Julius Caesar,819,Army,Republic,đời thật,Julius Caesar: quân đội và cộng hòa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Genghis Khan,820,Horse,Arrow,đời thật,Thành Cát Tư Hãn ngựa và tên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Genghis Khan,820,Horse,Empire,đời thật,Thành Cát Tư Hãn ngựa và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 George Washington,821,Army,Lawyer,đời thật,George Washington: quân đội và luật sư,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+George Washington,821,Army,Law,đời thật,George Washington: quân đội và luật,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Abraham Lincoln,822,Lawyer,Republic,đời thật,Abraham Lincoln: luật sư và cộng hòa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Abraham Lincoln,822,Freedom,Paper,đời thật,Abraham Lincoln: tự do và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mahatma Gandhi,823,Cotton,Spinning wheel,đời thật,Gandhi vải và guồng quay tơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mahatma Gandhi,823,Lawyer,Monk,đời thật,Mahatma Gandhi: luật sư và tu sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Winston Churchill,824,Lawyer,Glass,đời thật,Winston Churchill: luật sư và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -71,7 +74,9 @@ Gypsum,836,Lime,Sulfur,đời thật,Thạch cao và vôi lưu huỳnh,[Giả đ
 Gypsum,836,Limestone,Sulfur,đời thật,Thạch cao và đá vôi lưu huỳnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Lime,Clay,đời thật,Xi măng bột và vôi đất sét,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Clay,Gypsum,đời thật,Xi măng bột đất sét và thạch cao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Fiberboard,838,Wood,Paper,đời thật,Ván ép sợi: gỗ và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fiberboard,838,Wood,Paper,đời thật,Ván sợi: gỗ và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fiberboard,838,Wood,Sand,đời thật,Ván sợi: gỗ và cát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Steel beam,839,Iron,Wall,đời thật,Dầm thép: sắt và tường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Steel beam,839,Steel,Brick,đời thật,Dầm thép: thép và gạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Steel,Rope,đời thật,Thép cốt và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Iron,Concrete,đời thật,Thép cốt sắt và bê tông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -83,8 +88,10 @@ Harbor,843,Ship,Water,đời thật,Bến cảng và nước,[Giả định] t�
 Harbor,843,Ocean,Dock,đời thật,Bến cảng: đại dương và cầu cảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Airport,844,Aircraft,Runway,đời thật,Sân bay máy bay và đường băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Airport,844,Aircraft,Road,đời thật,Sân bay: máy bay và đường băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Railway station,845,Train,Wall,đời thật,Ga đường sắt: tàu hỏa và tường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Railway station,845,Train,Stone,đời thật,Ga đường sắt: tàu hỏa và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm và đường hầm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Subway,846,Electricity,Tunnel,đời thật,Tàu điện ngầm: điện và đường hầm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Stadium,847,Field,Light,đời thật,Sân vận động: sân và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Stadium,847,Concrete,Field,đời thật,Sân vận động: bê tông và sân cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Museum building,848,Stone,Museum,đời thật,Bảo tàng đá và trưng bày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
