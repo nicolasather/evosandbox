@@ -1,24 +1,28 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
-Rembrandt,801,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Claude Monet,802,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Frida Kahlo,803,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Rembrandt,801,Painter,Canvas,đời thật,Rembrandt họa sĩ và toan vẽ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rembrandt,801,Painter,Oil paint,đời thật,Rembrandt: họa sĩ và sơn dầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Claude Monet,802,Painter,Garden,đời thật,Monet họa sĩ và khu vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Claude Monet,802,Painter,Lake,đời thật,Claude Monet: họa sĩ và hồ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Frida Kahlo,803,Painter,Mexico,đời thật,Kahlo họa sĩ và Mexico,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Frida Kahlo,803,Painter,Flower,đời thật,Frida Kahlo: họa sĩ và hoa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Charlie Chaplin,804,Film,Actor,đời thật,Charlie Chaplin: phim và diễn viên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Charlie Chaplin,804,Film,Actor,đời thật,Charlie Chaplin: phim và diễn viên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Walt Disney,805,Animation,Film,đời thật,Disney hoạt hình và điện ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Walt Disney,805,Film,Writer,đời thật,Walt Disney: phim và nhà văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Walt Disney,805,Film,Painter,đời thật,Walt Disney: phim và họa sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Alfred Hitchcock,806,Film,Camera,đời thật,Hitchcock điện ảnh và máy quay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Alfred Hitchcock,806,Film,Camera,đời thật,Alfred Hitchcock: phim và máy ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Alfred Hitchcock,806,Film,Writer,đời thật,Alfred Hitchcock: phim và nhà văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pelé,807,Football,Boots,đời thật,Pelé: bóng đá và giày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pelé,807,Football,Stadium,đời thật,Pelé: bóng đá và sân vận động,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marco Polo,808,Silk Road,Ship,đời thật,Polo con đường tơ lụa và tàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marco Polo,808,Silk road,Camel,đời thật,Marco Polo: con đường tơ lụa và lạc đà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Christopher Columbus,809,Ship,Map,đời thật,Columbus tàu và bản đồ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Christopher Columbus,809,Ship,Sextant,đời thật,Columbus tàu và sextant,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Christopher Columbus,809,Caravel,Compass,đời thật,Christopher Columbus: tàu buồm và la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vasco da Gama,810,Ship,Astrolabe,đời thật,Da Gama tàu và thiên văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vasco da Gama,810,Caravel,Astrolabe,đời thật,Vasco da Gama: tàu buồm và thiên văn kế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ferdinand Magellan,811,Ship,Compass rose,đời thật,Magellan tàu và hoa la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ferdinand Magellan,811,Ship,Compass,đời thật,Ferdinand Magellan: tàu và la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Cook,812,Ship,Quadrant,đời thật,Cook tàu và phần tư vòng tròn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+James Cook,812,Sailor,Map,đời thật,James Cook: thủy thủ và bản đồ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Dog,đời thật,Amundsen xe trượt và chó kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Ice,đời thật,Amundsen xe trượt và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Yuri Gagarin,814,Spacecraft,Pilot,đời thật,Gagarin tàu vũ trụ và phi công,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

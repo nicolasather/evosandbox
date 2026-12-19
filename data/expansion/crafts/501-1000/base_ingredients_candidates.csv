@@ -8,6 +8,7 @@ Machine,Gear,Engine,Máy móc: bánh răng và động cơ,"[Giả định] ứn
 Noodle,Flour,Egg,Mì: bột và trứng,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Potato,Soil,Water,Khoai tây: đất và nước,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Film,Plastic,Light,Phim: nhựa và ánh sáng,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
+Painter,Canvas,Light,Họa sĩ: vải vẽ và ánh sáng,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Spacecraft,Rocket,Satellite,Tàu vũ trụ: tên lửa và vệ tinh,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Aircraft,Airplane,Engine,Máy bay: máy bay và động cơ,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Turbine,Wind,Metal,Tua-bin: gió và kim loại,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
@@ -15,3 +16,4 @@ Fuel,Oil,Fire,Nhiên liệu: dầu và lửa,"[Giả định] ứng viên trên 
 Wax,Honey,Fat,Sáp: mật ong và mỡ,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Grain,Wheat,Seed,Ngũ cốc: lúa mì và hạt,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
 Acid,Sulfur,Water,Axit: lưu huỳnh và nước,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
+Map,Paper,Ink,Bản đồ: giấy và mực,"[Giả định] ứng viên trên nhánh, không vào playDb; có thể gỡ"
