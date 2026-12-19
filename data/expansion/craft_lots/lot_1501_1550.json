@@ -22,9 +22,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1502,
@@ -46,9 +44,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1503,
@@ -70,9 +66,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1504,
@@ -94,9 +88,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1505,
@@ -118,9 +110,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1506,
@@ -142,9 +132,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1507,
@@ -166,9 +154,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1508,
@@ -190,9 +176,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1509,
@@ -214,9 +198,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1510,
@@ -238,9 +220,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1511,
@@ -262,9 +242,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1512,
@@ -286,9 +264,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1513,
@@ -310,9 +286,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1514,
@@ -334,9 +308,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1515,
@@ -358,9 +330,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1516,
@@ -382,9 +352,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1517,
@@ -406,9 +374,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1518,
@@ -430,9 +396,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1519,
@@ -454,9 +418,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1520,
@@ -478,9 +440,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1521,
@@ -502,9 +462,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1522,
@@ -526,9 +484,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1523,
@@ -550,9 +506,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1524,
@@ -574,9 +528,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1525,
@@ -598,9 +550,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1526,
@@ -622,9 +572,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1527,
@@ -646,9 +594,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1528,
@@ -670,9 +616,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1529,
@@ -694,9 +638,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1530,
@@ -718,9 +660,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1531,
@@ -736,15 +676,13 @@
     },
     {
      "ingredients": [
-      "Wood",
-      "Dragon"
+      "Fibre",
+      "Music"
      ],
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1532,
@@ -766,9 +704,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1533,
@@ -790,9 +726,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1534,
@@ -814,9 +748,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1535,
@@ -838,9 +770,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1536,
@@ -862,9 +792,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1537,
@@ -886,9 +814,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1538,
@@ -910,9 +836,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1539,
@@ -934,9 +858,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1540,
@@ -958,9 +880,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1541,
@@ -982,9 +902,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1542,
@@ -1006,9 +924,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1543,
@@ -1030,9 +946,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1544,
@@ -1054,9 +968,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1545,
@@ -1072,15 +984,13 @@
     },
     {
      "ingredients": [
-      "Ruler",
-      "Plant"
+      "Road",
+      "Ruler"
      ],
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1546,
@@ -1102,9 +1012,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1547,
@@ -1126,9 +1034,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1548,
@@ -1150,9 +1056,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1549,
@@ -1174,9 +1078,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   },
   {
    "no": 1550,
@@ -1198,9 +1100,7 @@
      "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
     }
    ],
-   "2d_prompt_in_file": true,
-   "25d_prompt_in_file": true,
-   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+   "art": "data/expansion/craft_lots/art_1501_1550/"
   }
  ]
 }
