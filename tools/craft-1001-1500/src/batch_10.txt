@@ -1,0 +1,50 @@
+1451|Ice+Sea|Ice+Ocean|Băng nổi trên biển|Khối băng trôi giữa đại dương
+1452|Desert+Water|Desert+Pond|Nước giữa sa mạc|Ao nhỏ giữa cát
+1453|Mountain+Time|Cliff+Land|Núi bị bào mòn thành mặt bằng cao|Mặt đất cao có vách dốc
+1454|Grass+Land|Grass+Wind|Đồng cỏ rộng|Cỏ rạp theo gió
+1455|Snow+Soil|Moss+Snow|Đất phủ tuyết|Rêu mọc dưới tuyết
+1456|Rain+Jungle|Tropics+Forest|Rừng nhiệt đới nhiều mưa|Rừng vùng nhiệt đới
+1457|Grass+Desert|Horse+Grass|Đồng cỏ khô cằn|Ngựa gặm cỏ vùng khô
+1458|Coral+Sea|Coral+Fish|San hô dưới biển nông|Cá quanh san hô
+1459|Reef+Sea|Reef+Island|Mặt nước lặng sau rạn san hô|Rạn bao quanh đảo
+1460|Water+Volcano|Steam+Land|Nước phun lên nhờ núi lửa|Hơi nước nén dưới đất
+1461|Geyser+Water|Cave+Heat|Nước nóng từ mạch ngầm|Nước nóng chảy trong hang
+1462|Song+Microphone|Musician+Song|Người hát trước micro|Nhạc sĩ cất tiếng hát
+1463|Hematite+Water|Water+Iron|Chất lỏng đỏ chứa sắt|Dịch đỏ mang sắt trong người
+1464|Hide+Sun|Fat+Hide|Lớp da phơi nắng|Da có lớp mỡ bên dưới
+1465|Shoe+Road|Sandal+Land|Bàn chân đi giày trên đường|Bàn chân đi sandal trên đất
+1466|Blood+Love|Blood+Well pump|Máu và tình cảm|Bơm máu như máy bơm giếng
+1467|Memory+Fat|Memory+Blood|Cơ quan lưu giữ ký ức|Ký ức cần máu nuôi dưỡng
+1468|Lens+Water|Light+Skin|Thấu kính chứa nước|Da nhạy sáng
+1469|Language+Tooth|Food+Tooth|Nơi phát ra lời và có răng|Nơi nhai thức ăn
+1470|Meat+Blood|Meat+Energy|Thịt có máu nuôi|Thịt sinh ra sức
+1471|Air+Blood|Air+Sack|Hít khí vào máu|Túi chứa không khí
+1472|Food+Sack|Hydrochloric acid+Food|Túi chứa thức ăn|Axit tiêu hóa thức ăn
+1473|Blood+Fat|Blood+Sugar|Cơ quan lọc máu, chứa mỡ|Dự trữ đường từ máu
+1474|Electricity+Muscle|Wire+Brain|Điện truyền tới cơ|Dây dẫn từ não
+1475|Cell Biology+Water|Compound Microscope+Plant|Đơn vị sống chứa nước|Cảnh vi mô của tế bào thực vật
+1476|Egg+Milk|Soybean+Water|Chất đạm từ trứng sữa|Chất đạm từ đậu nành
+1477|Pancreatic Extract+Chemistry|Blood+Chemistry|Chất điều hòa từ tuyến|Chất điều hòa trong máu
+1478|Citrus Fruit+Chemistry|Fruit+Medicine|Chất dinh dưỡng trong cam chanh|Chất bổ trong quả
+1479|Virus Particle+Cell|Coronavirus+Cell|Hạt virus ký sinh trong tế bào|Virus corona xâm nhập tế bào
+1480|Bacterium+Soil|Bacterium+Water|Vi khuẩn sống trong đất|Vi khuẩn sống trong nước
+1481|Song+Sun|Love+Music|Bài hát dưới nắng|Tình yêu và âm nhạc
+1482|Rain+Heart|Winter+Song|Mưa trút xuống trái tim|Bài hát mùa đông
+1483|Fire+Heart|Storm+Blood|Lửa bốc lên trong lòng|Giông bão sôi máu
+1484|Dawn+Heart|Seed+Dream|Bình minh trong tim|Hạt giống của giấc mơ
+1485|Heart+Lion|Knight+Fear|Trái tim sư tử|Hiệp sĩ đối mặt nỗi sợ
+1486|Owl+Book|Teacher+Memory|Cú đọc sách|Thầy gìn giữ ký ức
+1487|Law+Judge|Judge+Sword|Luật do thẩm phán giữ|Thẩm phán cầm gươm công lý
+1488|Bird+Sky|Courage+Law|Chim bay tự do|Dũng khí bảo vệ quyền tự do
+1489|Flower+Art|Rainbow+Eye|Hoa và nghệ thuật|Mắt ngắm cầu vồng
+1490|Light+Law|Judge+Memory|Ánh sáng soi sách|Thẩm phán nhớ đúng sự việc
+1491|Dream+Story|Brain+Art|Giấc mơ thành truyện|Trí óc sáng tạo nghệ thuật
+1492|Knight+Courage|King+Truth|Hiệp sĩ dũng cảm giữ danh dự|Vua trọng sự thật
+1493|Crown+Hope|Stairs+Dream|Mong muốn đội vương miện|Giấc mơ leo từng bậc
+1494|Stone+Scientific Method|Fossil+Mountain|Khảo sát đá bằng phương pháp khoa học|Hóa thạch trong núi
+1495|Maps+Land|Cartography+Sea|Bản đồ mặt đất|Vẽ bản đồ biển
+1496|Writing+Time|Book+Time|Ghi chép qua thời gian|Sách lưu quá khứ
+1497|Money+Mathematics|Adam Smith+Money|Tính tiền bằng toán học|Nhà kinh tế học về tiền
+1498|Brain+Dream|Sigmund Freud+Brain|Não bộ và giấc mơ|Freud nghiên cứu trí óc
+1499|Plato+Wisdom|Pythagoras+Truth|Triết gia tìm trí tuệ|Nhà toán học tìm chân lý
+1500|Shovel+History|Pottery+Shovel|Đào lên dấu tích quá khứ|Đào ra đồ gốm cổ
