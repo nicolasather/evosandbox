@@ -15,8 +15,8 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2007,Peeler,đời thật,Iron,Steel,Lưỡi sắt được rèn mỏng bằng búa,[Giả định] đạt tự kiểm nghĩa
 2008,Tongs,đời thật,Steel,Wood,Hai nhánh thép nối bằng cán gỗ,[Giả định] đạt tự kiểm nghĩa
 2008,Tongs,đời thật,Copper,Rope,Hai nhánh đồng nối bằng dây,[Giả định] đạt tự kiểm nghĩa
-2009,Shampoo,đời thật,Water,Grass,Nước pha thảo dược để gội đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2009,Shampoo,đời thật,Water,Medicine,Nước pha dược liệu làm sạch da đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2009,Shampoo,đời thật,Grass,Salt,Nước pha thảo dược để gội đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2009,Shampoo,đời thật,Water,Salt,Nước pha dược liệu làm sạch da đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2010,Razor,đời thật,Steel,Bronze,Lưỡi thép được rèn mỏng và mài sắc,[Giả định] đạt tự kiểm nghĩa
 2010,Razor,đời thật,Bronze,Glass,Lưỡi kim loại gắn mảnh thủy tinh sắc,[Giả định] đạt tự kiểm nghĩa
 2011,Lotion,đời thật,Medicine,Grass,Dược liệu thảo mộc pha thành kem dưỡng,[Giả định] đạt tự kiểm nghĩa
@@ -27,8 +27,8 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2013,Face mask,đời thật,Cloth,Water,Miếng vải thấm thảo mộc đắp mặt,[Giả định] đạt tự kiểm nghĩa
 2014,Tissue,đời thật,Paper,Water,Giấy mỏng làm từ bột giấy ướt,[Giả định] đạt tự kiểm nghĩa
 2014,Tissue,đời thật,Paper,Cloth,Giấy mềm kết hợp sợi vải để lau,[Giả định] đạt tự kiểm nghĩa
-2015,Piano key,đời thật,Bone,Iron,Phím gỗ gắn lớp xương ngà,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2015,Piano key,đời thật,Bone,Copper,Phím gỗ có lõi kim loại lò xo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2015,Piano key,đời thật,Bronze,Bone,Phím gỗ gắn lớp xương ngà,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2015,Piano key,đời thật,Bronze,Bone,Phím gỗ có lõi kim loại lò xo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2016,Guitar string,đời thật,Steel,Rope,Dây thép xoắn như dây thừng mảnh,[Giả định] đạt tự kiểm nghĩa
 2016,Guitar string,đời thật,Bronze,Cloth,Dây đồng bọc vải dùng căng đàn,[Giả định] đạt tự kiểm nghĩa
 2017,Reed,đời thật,Grass,Bone,Cây sậy mọc quanh nước,[Giả định] đạt tự kiểm nghĩa
@@ -36,27 +36,27 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2018,Sheet music,đời thật,Paper,Music,Giấy ghi nốt nhạc,[Giả định] đạt tự kiểm nghĩa
 2018,Sheet music,đời thật,Paper,Language,Giấy ghi ký hiệu và lời nhạc,[Giả định] đạt tự kiểm nghĩa
 2019,Concert,đời thật,Music,Stage,Âm nhạc được trình diễn trên sân khấu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2019,Concert,đời thật,Music,City,Buổi nhạc tổ chức giữa thành phố,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2019,Concert,đời thật,Music,Trade,Buổi nhạc tổ chức giữa thành phố,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2020,Stage,đời thật,Wood,Brick,Bục gỗ đặt trên nền gạch,[Giả định] đạt tự kiểm nghĩa
 2020,Stage,đời thật,Wood,Cloth,Bục gỗ có màn vải,[Giả định] đạt tự kiểm nghĩa
-2021,Recording studio,đời thật,Vinyl,Brick,Phòng thu có tường gạch và đĩa ghi âm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2021,Recording studio,đời thật,Music,Brick,Phòng thu có tường gạch và đĩa ghi âm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2021,Recording studio,đời thật,Music,Glass,Phòng thu dùng vách kính cách âm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2022,Vinyl,đời thật,Plastic,Music,Đĩa nhựa ghi âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2022,Vinyl,đời thật,Plastic,Copper,Đĩa nhựa được ép bằng khuôn đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2023,Test tube,đời thật,Glass,Lime,Thủy tinh được nung thành ống nhỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2022,Vinyl,đời thật,Plastic,Bronze,Đĩa nhựa được ép bằng khuôn đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2023,Test tube,đời thật,Glass,Silver,Thủy tinh được nung thành ống nhỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2023,Test tube,đời thật,Glass,Coal,Ống thủy tinh được thổi bằng than,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2024,Beaker,đời thật,Glass,Charcoal,Cốc thủy tinh được tạo hình bằng than củi,[Giả định] đạt tự kiểm nghĩa
 2024,Beaker,đời thật,Glass,Kiln,Cốc thủy tinh nung trong lò,[Giả định] đạt tự kiểm nghĩa
 2025,Flask,đời thật,Glass,Copper,Bình thủy tinh có nút đồng,[Giả định] đạt tự kiểm nghĩa
 2025,Flask,đời thật,Glass,Salt,Bình thủy tinh ủ trong lò,[Giả định] đạt tự kiểm nghĩa
 2026,Lab coat,đời thật,Cloth,Medicine,Áo vải dùng khi làm việc với dược chất,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2026,Lab coat,đời thật,Cloth,Lens,Áo vải dùng trong phòng thí nghiệm có kính hiển vi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2026,Lab coat,đời thật,Cloth,Glass,Áo vải dùng trong phòng thí nghiệm có kính hiển vi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2027,Goggles,đời thật,Glass,Iron,Kính bảo hộ có khung sắt,[Giả định] đạt tự kiểm nghĩa
 2027,Goggles,đời thật,Glass,Wood,Kính bảo hộ có gọng gỗ,[Giả định] đạt tự kiểm nghĩa
 2028,Specimen,đời thật,Bone,Lens,Mẫu xương đặt dưới kính hiển vi,[Giả định] đạt tự kiểm nghĩa
 2028,Specimen,đời thật,Bone,Glass,Mẫu vật được lưu trong lọ thủy tinh,[Giả định] đạt tự kiểm nghĩa
 2029,Scalpel,đời thật,Steel,Glass,Dao mổ có lưỡi thép và cạnh thủy tinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2029,Scalpel,đời thật,Iron,Brick,Dao mổ lưỡi sắt mài như thủy tinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2029,Scalpel,đời thật,Steel,Lens,Dao mổ lưỡi sắt mài như thủy tinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
 2030,Forceps,đời thật,Tongs,Medicine,Kẹp y tế dùng với dược chất,[Giả định] đạt tự kiểm nghĩa
 2030,Forceps,đời thật,Tongs,Steel,Kẹp y tế bằng thép,[Giả định] đạt tự kiểm nghĩa
 2031,Korea,đời thật,Language,Law,Quốc gia có ngôn ngữ và pháp luật chung,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
