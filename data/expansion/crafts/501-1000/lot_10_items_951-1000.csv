@@ -44,7 +44,8 @@ Cannery,971,Tin can,Fish,đời thật,Xưởng đóng hộp và lon và cá,[Gi
 Cannery,971,Tin can,Vegetable,đời thật,Xưởng đóng hộp và lon và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Textile mill,972,Cotton,Factory,đời thật,Xưởng dệt và bông và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Textile mill,972,Yarn,Loom,đời thật,Xưởng dệt và sợi và khung dệt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tannery,973,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Tannery,973,Hide,Iron,đời thật,Xưởng thuộc da: da sống và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tannery,973,Hide,Lead,đời thật,Xưởng thuộc da: da sống và chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brickworks,975,Brick,Factory,đời thật,Xưởng gạch và gạch và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -52,7 +53,7 @@ Brickworks,975,Clay,Furnace,đời thật,Xưởng gạch và đất sét và l�
 Brickworks,975,Sand,Kiln,đời thật,Xưởng gạch và cát và lò nung,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Steel mill,977,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Steel mill,977,Iron,Oxygen,đời thật,Nhà máy thép: sắt và oxy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oil refinery,978,Oil,Furnace,đời thật,Nhà máy lọc dầu: dầu và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oil refinery,978,Oil,Tank,đời thật,Nhà máy lọc dầu: dầu và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Chemical plant,979,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
@@ -94,4 +95,5 @@ Solar car,998,Automobile,Solar panel,đời thật,Xe năng lượng mặt trờ
 Solar car,998,Car,Solar panel,đời thật,Xe năng lượng mặt trời và xe hơi và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bulk carrier,999,Ship,Coal,đời thật,Tàu chở hàng rời: tàu và than,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bulk carrier,999,Ship,Coal,đời thật,Tàu chở hàng rời: tàu và than,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tugboat,1000,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Tugboat,1000,Ship,Iron,đời thật,Tàu kéo: tàu và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tugboat,1000,Ship,Copper,đời thật,Tàu kéo: tàu và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

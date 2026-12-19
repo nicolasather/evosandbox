@@ -27,6 +27,7 @@ Cat,712,Fur,Milk,đời thật,Mèo: lông và sữa,[Giả định] tự kiểm
 Honeybee,713,Flower,Honey,đời thật,Ong mật hút hoa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Honeybee,713,Bee,Honeycomb,đời thật,Ong mật: ong và tổ ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Silkworm,714,Caterpillar,Silk,đời thật,Tằm: sâu bướm và tơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Silkworm,714,Insect,Fruit,đời thật,Tằm: côn trùng và trái cây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carp,715,Water,Bread,đời thật,Cá chép ăn bánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carp,715,Water,Algae,đời thật,Cá chép ăn tảo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tuna,716,Ocean,Shrimp,đời thật,Cá ngừ ăn tôm đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -78,8 +79,10 @@ Bat,738,Cave,Fruit,đời thật,Dơi hang ăn quả,[Giả định] tự kiểm
 Bat,738,Cave,Insect,đời thật,Dơi hang ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Arrow,739,Wood,Feather,đời thật,Mũi tên gỗ và lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Arrow,739,Wood,Feather,đời thật,Mũi tên: gỗ và lông vũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Crossbow,740,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Crossbow,740,Wood,Gold,đời thật,Nỏ: gỗ và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crossbow,740,Wood,Silver,đời thật,Nỏ: gỗ và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Catapult,741,Wood,Sling,đời thật,Máy bắn đá: gỗ và dây ném,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Catapult,741,Wood,Lead,đời thật,Máy bắn đá: gỗ và chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Musket,742,Metal,Gunpowder,đời thật,Súng hỏa mai và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Musket,742,Musket,Iron,đời thật,Súng hỏa mai: sắt và súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rifle,743,Gunpowder,Barrel,đời thật,Súng trường thuốc súng và nòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

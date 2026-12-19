@@ -9,6 +9,7 @@ Pagoda,853,Wood,Bell,đời thật,Chùa tháp gỗ và chuông,[Giả định] 
 Pyramid,854,Stone,Empire,đời thật,Kim tự tháp: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pyramid,854,Stone,Empire,đời thật,Kim tự tháp: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Great Wall,855,Stone,Rammed earth,đời thật,Vạn Lý Trường Thành đá và đất nện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Great Wall,855,Stone,Gold,đời thật,Vạn Lý Trường Thành: đá và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Colosseum,856,Brick,Army,đời thật,Đấu trường: gạch và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hospital ward,857,Hospital bed,Curtain,đời thật,Phòng bệnh giường và rèm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hospital ward,857,Hospital bed,Nurse,đời thật,Khu bệnh: giường bệnh và y tá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -55,7 +56,8 @@ Fire truck,876,Truck,Hose,đời thật,Xe cứu hỏa và vòi,[Giả định] 
 Fire truck,876,Truck,Ladder,đời thật,Xe cứu hỏa và thang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bus,877,Truck,Cloth,đời thật,Xe buýt: xe tải và khoang chở khách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bus,877,Car,Steel,đời thật,Xe buýt: ô tô và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Truck,878,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Truck,878,Car,Iron,đời thật,Xe tải: ô tô và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Truck,878,Car,Copper,đời thật,Xe tải: ô tô và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Excavator,880,Engine,Bucket,đời thật,Máy xúc động cơ và gàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
