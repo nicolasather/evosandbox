@@ -9,3 +9,4 @@
 
 Nguyên liệu không có trong sheet (Wood, Fire, Glass, Plastic, Stone, Rice, Chicken...) cần đối chiếu playDb. Mọi công thức là [Giả định].
 Các file: `lot_0N_items_*.csv` (công thức), `lot_0N_svg.ts` (markup nét không màu, 100×100, data-z), `lot_0N_preview_*.png`.
+| 4 (651–700) | 50 | 122 | 2D đã xem bằng mắt; còn yếu: Chili con carne, Clam chowder, Caesar salad (dễ nhầm món tô); chưa render 2.5D; chưa chạy validateArtMarkup |
