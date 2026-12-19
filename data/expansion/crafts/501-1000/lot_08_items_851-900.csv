@@ -1,132 +1,91 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
-Church,851,Stone,Glass,đời thật,Nhà thờ đá và kính màu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Church,851,Brick,Bell,đời thật,Nhà thờ gạch và chuông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Church,851,Stone,Bell,đời thật,Nhà thờ đá và chuông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Temple,852,Stone,Column,đời thật,Đền đá và cột,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Temple,852,Wood,Column,đời thật,Đền gỗ và cột,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Temple,852,Stone,Statue,đời thật,Đền đá và tượng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pagoda,853,Wood,Tile,đời thật,Chùa tháp gỗ và ngói,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pagoda,853,Brick,Tile,đời thật,Chùa tháp gạch và ngói,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pagoda,853,Wood,Bell,đời thật,Chùa tháp gỗ và chuông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pyramid,854,Stone,Block,đời thật,Kim tự tháp đá và khối đá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pyramid,854,Limestone,Block,đời thật,Kim tự tháp đá vôi và khối,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Great Wall,855,Brick,Stone,đời thật,Vạn Lý Trường Thành gạch và đá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Great Wall,855,Stone,Rammed earth,đời thật,Vạn Lý Trường Thành đá và đất nện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Great Wall,855,Brick,Watchtower,đời thật,Vạn Lý Trường Thành gạch và tháp canh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Colosseum,856,Stone,Arch,đời thật,Đấu trường đá và vòm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Colosseum,856,Concrete,Arch,đời thật,Đấu trường bê tông và vòm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Colosseum,856,Stone,Seat,đời thật,Đấu trường đá và ghế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hospital ward,857,Hospital bed,Curtain,đời thật,Phòng bệnh giường và rèm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hospital ward,857,Hospital bed,Monitor,đời thật,Phòng bệnh giường và máy theo dõi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pharmacy,858,Medicine,Cabinet,đời thật,Hiệu thuốc thuốc và tủ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pharmacy,858,Medicine,Counter,đời thật,Hiệu thuốc thuốc và quầy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Pharmacy,858,Medicine,Scale,đời thật,Hiệu thuốc thuốc và cân,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bakery,859,Pastry,Oven,đời thật,Tiệm bánh bột nhào và lò,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bakery,859,Cookie,Oven,đời thật,Tiệm bánh bánh quy và lò,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hotel,860,Bed,Room,đời thật,Khách sạn giường và phòng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hotel,860,Bed,Lobby,đời thật,Khách sạn giường và sảnh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hotel,860,Room,Key,đời thật,Khách sạn phòng và chìa khóa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Supermarket,861,Shelf,Cart,đời thật,Siêu thị kệ và xe đẩy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Supermarket,861,Shelf,Cash register,đời thật,Siêu thị kệ và máy tính tiền,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Supermarket,861,Cart,Cash register,đời thật,Siêu thị xe đẩy và máy tính tiền,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Marketplace,862,Stall,Goods,đời thật,Chợ quầy và hàng hóa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Marketplace,862,Stall,Coin,đời thật,Chợ quầy và tiền xu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Marketplace,862,Stall,Scale,đời thật,Chợ quầy và cân,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Warehouse,863,Steel Plate,Shelf,đời thật,Nhà kho thép và kệ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Warehouse,863,Concrete,Shelf,đời thật,Nhà kho bê tông và kệ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Warehouse,863,Steel Plate,Forklift,đời thật,Nhà kho thép và xe nâng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Well pump,864,Metal,Water,đời thật,Bơm giếng kim loại và nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Well pump,864,Metal,Pipe,đời thật,Bơm giếng kim loại và ống,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Well pump,864,Piston,Water,đời thật,Bơm giếng piston và nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Water tower,865,Steel,Water tank,đời thật,Tháp nước thép và bồn nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Water tower,865,Concrete,Water tank,đời thật,Tháp nước bê tông và bồn nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Water tower,865,Steel,Pump,đời thật,Tháp nước thép và máy bơm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sewage plant,866,Water,Filter,đời thật,Nhà máy xử lý nước thải và bộ lọc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sewage plant,866,Water,Bacteria,đời thật,Nhà máy xử lý nước thải và vi khuẩn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sewage plant,866,Water,Pump,đời thật,Nhà máy xử lý nước thải và máy bơm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Recycling plant,867,Plastic,Shredder,đời thật,Nhà máy tái chế nhựa và máy nghiền,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Recycling plant,867,Metal,Furnace,đời thật,Nhà máy tái chế kim loại và lò nung,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Recycling plant,867,Paper,Shredder,đời thật,Nhà máy tái chế giấy và máy nghiền,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Power bank,868,Battery,Plastic,đời thật,Pin dự phòng và nhựa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Power bank,868,Battery,Circuit board,đời thật,Pin dự phòng và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Power bank,868,Battery,Metal,đời thật,Pin dự phòng và vỏ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Solar charger,869,Solar panel,Battery,đời thật,Sạc năng lượng mặt trời và pin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Solar charger,869,Solar panel,Circuit board,đời thật,Sạc năng lượng mặt trời và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bandage,870,Cotton,Gauze,đời thật,Băng vải và gạc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bandage,870,Gauze,Glue,đời thật,Băng gạc và keo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crutches,871,Wood,Rubber,đời thật,Nạng gỗ và cao su,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crutches,871,Metal,Rubber,đời thật,Nạng kim loại và cao su,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crutches,871,Aluminium,Rubber,đời thật,Nạng nhôm và cao su,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Blood pressure monitor,872,Cuff,Gauge,đời thật,Máy đo huyết áp và đồng hồ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Blood pressure monitor,872,Cuff,Circuit board,đời thật,Máy đo huyết áp và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Blood pressure monitor,872,Gauge,Circuit board,đời thật,Máy đo huyết áp đồng hồ và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Insulin pen,873,Insulin,Plastic,đời thật,Bút tiêm insulin và nhựa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Insulin pen,873,Insulin,Needle,đời thật,Bút tiêm insulin và kim tiêm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Insulin pen,873,Insulin,Metal,đời thật,Bút tiêm insulin và vỏ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hospital bed,874,Metal,Mattress,đời thật,Giường bệnh kim loại và nệm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hospital bed,874,Metal,Motor,đời thật,Giường bệnh kim loại và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hospital bed,874,Steel,Mattress,đời thật,Giường bệnh thép và nệm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ambulance,875,Vehicle,Stretcher,đời thật,Xe cứu thương và cáng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ambulance,875,Vehicle,Medical kit,đời thật,Xe cứu thương và hộp y tế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ambulance,875,Truck,Stretcher,đời thật,Xe tải cứu thương và cáng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fire truck,876,Truck,Water tank,đời thật,Xe cứu hỏa và bồn nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fire truck,876,Truck,Hose,đời thật,Xe cứu hỏa và vòi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fire truck,876,Truck,Ladder,đời thật,Xe cứu hỏa và thang,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bus,877,Vehicle,Seat,đời thật,Xe buýt và ghế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bus,877,Vehicle,Passenger,đời thật,Xe buýt và hành khách,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bus,877,Truck,Seat,đời thật,Xe tải và ghế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Truck,878,Vehicle,Cargo,đời thật,Xe tải và hàng hóa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Truck,878,Engine,Cargo,đời thật,Xe tải động cơ và hàng hóa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Truck,878,Engine,Trailer,đời thật,Xe tải động cơ và rơ-moóc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Motorcycle,879,Engine,Wheel,đời thật,Xe máy động cơ và bánh xe,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Motorcycle,879,Engine,Frame,đời thật,Xe máy động cơ và khung,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Motorcycle,879,Engine,Handlebar,đời thật,Xe máy động cơ và ghi-đông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Excavator,880,Engine,Hydraulic,đời thật,Máy xúc động cơ và thủy lực,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Excavator,880,Engine,Bucket,đời thật,Máy xúc động cơ và gàu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Excavator,880,Steel,Hydraulic,đời thật,Máy xúc thép và thủy lực,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bulldozer,881,Engine,Blade,đời thật,Xe ủi động cơ và lưỡi ủi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bulldozer,881,Engine,Track,đời thật,Xe ủi động cơ và xích,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bulldozer,881,Steel,Blade,đời thật,Xe ủi thép và lưỡi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crane,882,Steel,Cable,đời thật,Cần cẩu thép và cáp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crane,882,Steel,Motor,đời thật,Cần cẩu thép và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crane,882,Steel,Hook,đời thật,Cần cẩu thép và móc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Helicopter pad,883,Concrete,Paint,đời thật,Sân đáp trực thăng bê tông và sơn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Helicopter pad,883,Concrete,Light,đời thật,Sân đáp trực thăng bê tông và đèn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cruise ship,884,Steel Plate,Cabin,đời thật,Tàu du lịch thép và khoang,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cruise ship,884,Steel Plate,Engine,đời thật,Tàu du lịch thép và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cruise ship,884,Ship,Cabin,đời thật,Tàu du lịch và khoang,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sailboat,885,Fiberglass,Sail,đời thật,Thuyền buồm sợi thủy tinh và buồm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sailboat,885,Wood,Rope,đời thật,Thuyền buồm gỗ và dây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sailboat,885,Wood,Canvas,đời thật,Thuyền buồm gỗ và vải bạt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fusion power plant,886,Fusion reactor,Turbine,đời thật,Nhà máy nhiệt hạch lò phản ứng và tua-bin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fusion power plant,886,Fusion reactor,Cooling,đời thật,Nhà máy nhiệt hạch lò phản ứng và làm mát,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fusion rocket,887,Rocket,Plasma,đời thật,Tên lửa nhiệt hạch và plasma,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fusion rocket,887,Rocket,Helium,đời thật,Tên lửa nhiệt hạch và heli,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Antimatter engine,888,Antimatter,Magnet,đời thật,Động cơ phản vật chất và nam châm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Antimatter engine,888,Antimatter,Reactor,đời thật,Động cơ phản vật chất và lò phản ứng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ion engine,889,Ion,Engine,đời thật,Động cơ ion và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ion engine,889,Ion,Magnet,đời thật,Động cơ ion và nam châm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ion engine,889,Xenon,Engine,đời thật,Động cơ ion xenon và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space habitat module,890,Spacecraft,Greenhouse,đời thật,Mô-đun sinh cảnh và nhà kính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space habitat module,890,Spacecraft,Air filter,đời thật,Mô-đun sinh cảnh và bộ lọc khí,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space greenhouse,891,Glass,Soil,đời thật,Nhà kính vũ trụ kính và đất,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space greenhouse,891,Glass,Seed,đời thật,Nhà kính vũ trụ kính và hạt giống,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lunar base,892,Lunar lander,Habitat,đời thật,Căn cứ Mặt Trăng và tàu đổ bộ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lunar base,892,Concrete,Lunar lander,đời thật,Căn cứ Mặt Trăng bê tông và tàu đổ bộ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Mars colony,893,Habitat,Greenhouse,đời thật,Thuộc địa sao Hỏa và nhà kính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Mars colony,893,Habitat,Water,đời thật,Thuộc địa sao Hỏa và nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Terraformed Mars,894,Mars colony,Atmosphere,đời thật,Sao Hỏa cải tạo và khí quyển,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Terraformed Mars,894,Mars colony,Greenhouse,đời thật,Sao Hỏa cải tạo và nhà kính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space suit smart,895,Space suit,Circuit board,đời thật,Đồ vũ trụ thông minh và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Space suit smart,895,Space suit,Sensor,đời thật,Đồ vũ trụ thông minh và cảm biến,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Exoskeleton,896,Frame,Motor,đời thật,Khung ngoài xương và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Exoskeleton,896,Metal,Spring,đời thật,Khung ngoài xương kim loại và lò xo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Exoskeleton,896,Steel,Battery,đời thật,Khung ngoài xương thép và pin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cyborg limb,897,Prosthetic,Motor,đời thật,Chi giả cyborg và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cyborg limb,897,Prosthetic,Sensor,đời thật,Chi giả cyborg và cảm biến,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Neural implant,898,Electrode,Circuit board,đời thật,Cấy thần kinh điện cực và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Neural implant,898,Electrode,Battery,đời thật,Cấy thần kinh điện cực và pin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bioprinter,899,Printer,Stem cell,đời thật,Máy in sinh học và tế bào gốc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bioprinter,899,Printer,Hydrogel,đời thật,Máy in sinh học và hydrogel,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lab-grown organ,900,Stem cell,Scaffold,đời thật,Cơ quan nuôi cấy và khung đỡ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lab-grown organ,900,Stem cell,Hydrogel,đời thật,Cơ quan nuôi cấy và hydrogel,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Church,851,Brick,Bell,đời thật,Nhà thờ gạch và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Church,851,Stone,Bell,đời thật,Nhà thờ đá và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Temple,852,Stone,Monk,đời thật,Đền: đá và tu sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Temple,852,Stone,Priest,đời thật,Đền: đá và linh mục,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pagoda,853,Wood,Tile,đời thật,Chùa tháp gỗ và ngói,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pagoda,853,Brick,Tile,đời thật,Chùa tháp gạch và ngói,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pagoda,853,Wood,Bell,đời thật,Chùa tháp gỗ và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Great Wall,855,Stone,Rammed earth,đời thật,Vạn Lý Trường Thành đá và đất nện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Colosseum,856,Stone,Empire,đời thật,Đấu trường La Mã: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Colosseum,856,Stone,Empire,đời thật,Đấu trường La Mã: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hospital ward,857,Hospital bed,Curtain,đời thật,Phòng bệnh giường và rèm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hospital ward,857,Hospital bed,Nurse,đời thật,Khu bệnh: giường bệnh và y tá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pharmacy,858,Medicine,Shelf,đời thật,Hiệu thuốc: thuốc và kệ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pharmacy,858,Medicine,Glass,đời thật,Hiệu thuốc: thuốc và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hotel,860,Bed,Stone,đời thật,Khách sạn: giường và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hotel,860,Bed,Glass,đời thật,Khách sạn: giường và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Supermarket,861,Shelf,Cart,đời thật,Siêu thị kệ và xe đẩy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Supermarket,861,Shelf,Cash register,đời thật,Siêu thị kệ và máy tính tiền,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Supermarket,861,Cart,Cash register,đời thật,Siêu thị xe đẩy và máy tính tiền,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Marketplace,862,Table,Vegetable,đời thật,Chợ: bàn và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Marketplace,862,Table,Fish,đời thật,Chợ: bàn và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Warehouse,863,Steel Plate,Shelf,đời thật,Nhà kho thép và kệ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Warehouse,863,Concrete,Shelf,đời thật,Nhà kho bê tông và kệ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Warehouse,863,Steel Plate,Forklift,đời thật,Nhà kho thép và xe nâng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Well pump,864,Metal,Pipe,đời thật,Bơm giếng kim loại và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Well pump,864,Pump,Stone,đời thật,Máy bơm giếng: máy bơm và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Water tower,865,Steel,Pump,đời thật,Tháp nước thép và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Water tower,865,Tank,Steel,đời thật,Tháp nước: bồn chứa và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sewage plant,866,Water,Bacteria,đời thật,Nhà máy xử lý nước thải và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sewage plant,866,Water,Pump,đời thật,Nhà máy xử lý nước thải và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Recycling plant,867,Metal,Furnace,đời thật,Nhà máy tái chế kim loại và lò nung,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Recycling plant,867,Factory,Plastic,đời thật,Nhà máy tái chế: nhà máy và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solar charger,869,Solar panel,Circuit,đời thật,Sạc năng lượng mặt trời: pin mặt trời và mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bandage,870,Cloth,Medicine,đời thật,Băng gạc: vải và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bandage,870,Cotton,Medicine,đời thật,Băng gạc: bông và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crutches,871,Wood,Rubber,đời thật,Nạng gỗ và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crutches,871,Aluminium,Rubber,đời thật,Nạng nhôm và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Blood pressure monitor,872,Sensor,Blood,đời thật,Máy đo huyết áp: cảm biến và máu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Blood pressure monitor,872,Sensor,Blood,đời thật,Máy đo huyết áp: cảm biến và máu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Insulin pen,873,Insulin,Plastic,đời thật,Bút tiêm insulin và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Insulin pen,873,Insulin,Needle,đời thật,Bút tiêm insulin và kim tiêm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Insulin pen,873,Insulin,Metal,đời thật,Bút tiêm insulin và vỏ kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hospital bed,874,Metal,Mattress,đời thật,Giường bệnh kim loại và nệm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hospital bed,874,Metal,Motor,đời thật,Giường bệnh kim loại và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hospital bed,874,Steel,Mattress,đời thật,Giường bệnh thép và nệm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ambulance,875,Truck,Stretcher,đời thật,Xe tải cứu thương và cáng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ambulance,875,Truck,Medicine,đời thật,Xe cứu thương: xe tải và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fire truck,876,Truck,Hose,đời thật,Xe cứu hỏa và vòi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fire truck,876,Truck,Ladder,đời thật,Xe cứu hỏa và thang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bus,877,Truck,Cloth,đời thật,Xe buýt: xe tải và khoang chở khách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bus,877,Car,Steel,đời thật,Xe buýt: ô tô và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Excavator,880,Engine,Bucket,đời thật,Máy xúc động cơ và gàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Excavator,880,Engine,Bucket,đời thật,Máy xúc: động cơ và gầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bulldozer,881,Tractor,Steel,đời thật,Xe ủi đất: máy kéo và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bulldozer,881,Tractor,Steel,đời thật,Xe ủi đất: máy kéo và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crane,882,Steel,Motor,đời thật,Cần cẩu thép và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crane,882,Steel,Hook,đời thật,Cần cẩu thép và móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Helicopter pad,883,Concrete,Light,đời thật,Sân đáp trực thăng bê tông và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Helicopter pad,883,Concrete,Road,đời thật,Sân đỗ trực thăng: bê tông và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cruise ship,884,Ship,Hotel,đời thật,Tàu du lịch: tàu và khách sạn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cruise ship,884,Ship,Stadium,đời thật,Tàu du lịch: tàu và giải trí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sailboat,885,Fiberglass,Sail,đời thật,Thuyền buồm sợi thủy tinh và buồm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sailboat,885,Wood,Canvas,đời thật,Thuyền buồm gỗ và vải bạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fusion rocket,887,Rocket,Helium,đời thật,Tên lửa nhiệt hạch và heli,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Antimatter engine,888,Antimatter,Magnet,đời thật,Động cơ phản vật chất và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Antimatter engine,888,Engine,Laser,đời thật,Động cơ phản vật chất: động cơ và laser,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ion engine,889,Engine,Electricity,đời thật,Động cơ ion: động cơ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space habitat module,890,Habitat,Glass,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space habitat module,890,Habitat,Steel,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space greenhouse,891,Glass,Soil,đời thật,Nhà kính vũ trụ kính và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space greenhouse,891,Glass,Seed,đời thật,Nhà kính vũ trụ kính và hạt giống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lunar base,892,Lunar lander,Habitat,đời thật,Căn cứ Mặt Trăng và tàu đổ bộ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lunar base,892,Concrete,Lunar lander,đời thật,Căn cứ Mặt Trăng bê tông và tàu đổ bộ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mars colony,893,Habitat,Greenhouse,đời thật,Thuộc địa sao Hỏa và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mars colony,893,Habitat,Water,đời thật,Thuộc địa sao Hỏa và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Terraformed Mars,894,Mars colony,Greenhouse,đời thật,Sao Hỏa cải tạo và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Terraformed Mars,894,Mars,Ocean,đời thật,Sao Hỏa cải tạo: sao Hỏa và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space suit smart,895,Space suit,Sensor,đời thật,Đồ vũ trụ thông minh và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space suit smart,895,Space suit,Computer,đời thật,Đồ du hành thông minh: đồ vũ trụ và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Exoskeleton,896,Robot,Steel,đời thật,Khung ngoài: robot và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Exoskeleton,896,Robot,Leather,đời thật,Khung ngoài: robot và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cyborg limb,897,Robot,Muscle,đời thật,Chi cơ khí: robot và cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cyborg limb,897,Robot,Bone,đời thật,Chi cơ khí: robot và xương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Neural implant,898,Brain,Chip,đời thật,Cấy ghép thần kinh: não và chip,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Neural implant,898,Brain,Electricity,đời thật,Cấy ghép thần kinh: não và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bioprinter,899,Printer,Stem cell,đời thật,Máy in sinh học và tế bào gốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bioprinter,899,Printer,Hydrogel,đời thật,Máy in sinh học và hydrogel,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lab-grown organ,900,Stem cell,Scaffold,đời thật,Cơ quan nuôi cấy và khung đỡ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lab-grown organ,900,Stem cell,Hydrogel,đời thật,Cơ quan nuôi cấy và hydrogel,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

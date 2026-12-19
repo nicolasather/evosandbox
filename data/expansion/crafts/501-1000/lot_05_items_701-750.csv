@@ -1,110 +1,87 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
-Charging station,701,Battery,Electric plug,đời thật,Trạm sạc pin và phích cắm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Charging station,701,Battery,Printed circuit board,đời thật,Trạm sạc pin và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Charging station,701,Electric plug,Wire,đời thật,Trạm sạc phích cắm và dây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cow,702,Cattle,Hay,đời thật,Bò sữa ăn cỏ khô,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cow,702,Milk,Hide,đời thật,Bò cho sữa và da,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Buffalo,703,Cattle,Mud,đời thật,Trâu nước và bùn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Buffalo,703,Cattle,Rice paddy,đời thật,Trâu cày ruộng lúa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Goat,704,Hay,Milk,đời thật,Dê cho sữa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Goat,704,Hay,Wool,đời thật,Dê cho lông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sheep,705,Wool,Grass,đời thật,Cừu gặm cỏ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sheep,705,Wool,Pasture,đời thật,Cừu len trên đồng cỏ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Sheep,705,Milk,Wool,đời thật,Cừu cho sữa và len,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Horse,706,Hay,Oats,đời thật,Ngựa ăn yến mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Horse,706,Hay,Saddle,đời thật,Ngựa thồ yên,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Donkey,707,Hay,Burden,đời thật,Lừa thồ hàng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Donkey,707,Horse,Burro,đời thật,Lừa con lai,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Duck,708,Feather,Water,đời thật,Vịt có lông ở nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Duck,708,Egg,Pond,đời thật,Vịt đẻ trứng ở ao,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Duck,708,Feather,Pond,đời thật,Vịt lông ở ao,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Turkey,709,Egg,Grain,đời thật,Gà tây đẻ trứng ăn hạt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Turkey,709,Egg,Hay,đời thật,Gà tây ăn cỏ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Rabbit,710,Hay,Carrot,đời thật,Thỏ ăn cỏ và cà rốt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Rabbit,710,Hay,Lettuce,đời thật,Thỏ ăn cỏ và rau,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Dog,711,Wolf,Domestication,đời thật,Chó từ sói đã thuần hóa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Dog,711,Wolf,Bone,đời thật,Chó sói và xương,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cat,712,Milk,Fish,đời thật,Mèo uống sữa và ăn cá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Cat,712,Mouse,Fish,đời thật,Mèo bắt chuột,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Honeybee,713,Flower,Honey,đời thật,Ong mật hút hoa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Honeybee,713,Flower,Wax,đời thật,Ong mật làm sáp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Silkworm,714,Mulberry leaf,Silk,đời thật,Tằm ăn lá dâu và kéo tơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Silkworm,714,Mulberry leaf,Cocoon,đời thật,Tằm ăn lá dâu làm kén,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Carp,715,Water,Bread,đời thật,Cá chép ăn bánh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Carp,715,Water,Algae,đời thật,Cá chép ăn tảo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Carp,715,Water,Weed,đời thật,Cá chép ăn rong,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Tuna,716,Ocean,Shrimp,đời thật,Cá ngừ ăn tôm đại dương,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Tuna,716,Ocean,Cucumber,đời thật,Cá ngừ đại dương dưa leo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Shrimp,717,Water,Plankton,đời thật,Tôm sống ăn sinh vật phù du,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Shrimp,717,Sea,Plankton,đời thật,Tôm biển ăn sinh vật phù du,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Shrimp,717,Sea,Algae,đời thật,Tôm biển ăn tảo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Oyster,718,Water,Pearl,đời thật,Hàu sinh ngọc trai,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Oyster,718,Sea,Pearl,đời thật,Hàu biển sinh ngọc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crab,719,Water,Shell,đời thật,Cua sống trong nước và vỏ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crab,719,Sea,Mud,đời thật,Cua biển bùn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Horse cart,720,Horse,Iron,đời thật,Xe ngựa khung sắt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Horse cart,720,Horse,Metal,đời thật,Xe ngựa kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Falconry bird,721,Falcon,Glove,đời thật,Chim săn ưng và găng tay,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Falconry bird,721,Falcon,Hood,đời thật,Chim săn ưng và mũ che,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Carrier pigeon,722,Pigeon,Message,đời thật,Bồ câu đưa thư,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Carrier pigeon,722,Pigeon,Paper,đời thật,Bồ câu mang giấy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Oxen team,723,Ox,Yoke,đời thật,Đàn bò kéo ách,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Oxen team,723,Ox,Wagon,đời thật,Đàn bò kéo xe ngựa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Camel caravan,724,Camel,Cargo,đời thật,Đoàn lạc đà chở hàng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Camel caravan,724,Camel,Trade,đời thật,Đoàn lạc đà buôn bán,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Wolf,725,Dog,Wild,đời thật,Sói hoang dã,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Wolf,725,Dog,Forest,đời thật,Sói rừng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bear,726,Honey,Fish,đời thật,Gấu ăn mật và cá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bear,726,Honey,Berry,đời thật,Gấu ăn mật và quả mọng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Deer,727,Grass,Antler,đời thật,Hươu ăn cỏ có gạc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Deer,727,Hay,Antler,đời thật,Hươu ăn cỏ và gạc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Eagle,728,Bird,Hunt,đời thật,Đại bàng săn mồi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Eagle,728,Bird,Cliff,đời thật,Đại bàng làm tổ vách đá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Frog,729,Water,Insect,đời thật,Ếch sống nước ăn côn trùng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Frog,729,Water,Fly,đời thật,Ếch bắt ruồi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ant colony,730,Ant,Leaf,đời thật,Đàn kiến và lá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Ant colony,730,Ant,Sugar,đời thật,Đàn kiến và đường,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Earthworm,731,Soil,Leaf litter,đời thật,Giun đất trong đất và lá mục,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Earthworm,731,Soil,Compost,đời thật,Giun đất trong phân hữu cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Penguin,732,Fish,Ice,đời thật,Chim cánh cụt ăn cá trên băng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Penguin,732,Fish,Snow,đời thật,Chim cánh cụt và tuyết,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Polar bear,733,Bear,Ice,đời thật,Gấu Bắc Cực và băng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Polar bear,733,Bear,Seal,đời thật,Gấu Bắc Cực ăn hải cẩu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lion,734,Meat,Pride,đời thật,Sư tử ăn thịt và đàn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Lion,734,Lion,Savanna,đời thật,Sư tử đồng cỏ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Tiger,735,Forest,Meat,đời thật,Hổ rừng ăn thịt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Tiger,735,Tiger,Bamboo,đời thật,Hổ bên rừng tre,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Gorilla,736,Forest,Leaf,đời thật,Khỉ đột rừng ăn lá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Gorilla,736,Mountain,Leaf,đời thật,Khỉ đột núi ăn lá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Gorilla,736,Forest,Termite,đời thật,Khỉ đột rừng ăn mối,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Chimpanzee,737,Forest,Banana,đời thật,Tinh tinh rừng ăn chuối,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Chimpanzee,737,Forest,Nut,đời thật,Tinh tinh rừng ăn hạt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Chimpanzee,737,Forest,Insect,đời thật,Tinh tinh rừng ăn côn trùng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bat,738,Cave,Fruit,đời thật,Dơi hang ăn quả,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bat,738,Cave,Insect,đời thật,Dơi hang ăn côn trùng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Arrow,739,Wood,Feather,đời thật,Mũi tên gỗ và lông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Arrow,739,Wood,Stone,đời thật,Mũi tên gỗ và đá nhọn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crossbow,740,Wood,Bowstring,đời thật,Nỏ gỗ và dây cung,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Crossbow,740,Metal,Bowstring,đời thật,Nỏ kim loại và dây cung,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Catapult,741,Wood,Rope,đời thật,Máy bắn đá gỗ và dây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Catapult,741,Wood,Spring,đời thật,Máy bắn đá gỗ và lò xo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Musket,742,Metal,Wood,đời thật,Súng hỏa mai kim loại và gỗ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Musket,742,Metal,Gunpowder,đời thật,Súng hỏa mai và thuốc súng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Rifle,743,Gunpowder,Barrel,đời thật,Súng trường thuốc súng và nòng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Rifle,743,Barrel,Stock,đời thật,Súng trường nòng và báng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Rifle,743,Steel,Stock,đời thật,Súng trường thép và báng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bullet,744,Copper,Gunpowder,đời thật,Đạn đồng và thuốc súng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Bullet,744,Lead,Shell casing,đời thật,Đạn chì và vỏ đạn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hand grenade,745,Metal,Explosive,đời thật,Lựu đạn kim loại và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Hand grenade,745,Steel,Fuse,đời thật,Lựu đạn thép và ngòi nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Landmine,746,Plastic,Explosive,đời thật,Mìn nhựa và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Landmine,746,Steel,Explosive,đời thật,Mìn thép và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Landmine,746,Plastic,Gunpowder,đời thật,Mìn nhựa và thuốc súng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Torpedo,747,Metal,Engine,đời thật,Ngư lôi kim loại và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Torpedo,747,Steel,Engine,đời thật,Ngư lôi thép và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Battleship,748,Steel Plate,Cannon,đời thật,Thiết giáp hạm thép và pháo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Battleship,748,Steel Plate,Engine,đời thật,Thiết giáp hạm thép và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Destroyer ship,749,Steel Plate,Torpedo,đời thật,Khu trục hạm thép và ngư lôi,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Destroyer ship,749,Steel Plate,Radar,đời thật,Khu trục hạm thép và radar,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fighter jet,750,Aluminium,Engine,đời thật,Máy bay chiến đấu nhôm và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
-Fighter jet,750,Aluminium,Radar,đời thật,Máy bay chiến đấu nhôm và radar,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Charging station,701,Electric plug,Wire,đời thật,Trạm sạc phích cắm và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Charging station,701,Electricity,Car,đời thật,Trạm sạc: điện và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cow,702,Milk,Hide,đời thật,Bò cho sữa và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cow,702,Grass,Water,đời thật,Bò: cỏ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Buffalo,703,Cow,Swamp,đời thật,Trâu: bò và đầm lầy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Goat,704,Hay,Milk,đời thật,Dê cho sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Goat,704,Hay,Wool,đời thật,Dê cho lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sheep,705,Wool,Grass,đời thật,Cừu gặm cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sheep,705,Milk,Wool,đời thật,Cừu cho sữa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Horse,706,Hay,Water,đời thật,Ngựa: cỏ khô và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Donkey,707,Horse,Wool,đời thật,Lừa: ngựa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Donkey,707,Mule,Hay,đời thật,Lừa: la và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Duck,708,Feather,Water,đời thật,Vịt có lông ở nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Duck,708,Egg,Pond,đời thật,Vịt đẻ trứng ở ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Duck,708,Feather,Pond,đời thật,Vịt lông ở ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Turkey,709,Egg,Hay,đời thật,Gà tây ăn cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rabbit,710,Hay,Carrot,đời thật,Thỏ ăn cỏ và cà rốt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rabbit,710,Hay,Lettuce,đời thật,Thỏ ăn cỏ và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Dog,711,Wolf,Domestication,đời thật,Chó từ sói đã thuần hóa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Dog,711,Wolf,Bone,đời thật,Chó sói và xương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cat,712,Milk,Fish,đời thật,Mèo uống sữa và ăn cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cat,712,Fur,Milk,đời thật,Mèo: lông và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Honeybee,713,Flower,Honey,đời thật,Ong mật hút hoa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carp,715,Water,Bread,đời thật,Cá chép ăn bánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carp,715,Water,Algae,đời thật,Cá chép ăn tảo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tuna,716,Ocean,Shrimp,đời thật,Cá ngừ ăn tôm đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tuna,716,Ocean,Cucumber,đời thật,Cá ngừ đại dương dưa leo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Shrimp,717,Sea,Algae,đời thật,Tôm biển ăn tảo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Shrimp,717,Ocean,Shell,đời thật,Tôm: biển và vỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oyster,718,Water,Pearl,đời thật,Hàu sinh ngọc trai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oyster,718,Sea,Pearl,đời thật,Hàu biển sinh ngọc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crab,719,Water,Shell,đời thật,Cua sống trong nước và vỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Horse cart,720,Horse,Iron,đời thật,Xe ngựa khung sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Horse cart,720,Horse,Metal,đời thật,Xe ngựa kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Falconry bird,721,Falcon,Leather,đời thật,Chim săn: chim ưng và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Falconry bird,721,Bird,Leather,đời thật,Chim săn: chim và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carrier pigeon,722,Pigeon,Paper,đời thật,Bồ câu mang giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carrier pigeon,722,Bird,Paper,đời thật,Bồ câu đưa thư: chim và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oxen team,723,Ox,Yoke,đời thật,Đàn bò kéo ách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oxen team,723,Ox,Wagon,đời thật,Đàn bò kéo xe ngựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Camel caravan,724,Camel,Trade,đời thật,Đoàn lạc đà buôn bán,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Camel caravan,724,Camel,Cart,đời thật,Đoàn lạc đà: lạc đà và xe kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wolf,725,Dog,Forest,đời thật,Sói rừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wolf,725,Fur,Forest,đời thật,Sói: lông và rừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bear,726,Honey,Fish,đời thật,Gấu ăn mật và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bear,726,Wool,Forest,đời thật,Gấu: lông và rừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Deer,727,Forest,Hay,đời thật,Hươu: rừng và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Deer,727,Forest,Hay,đời thật,Hươu: rừng và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Eagle,728,Bird,Cliff,đời thật,Đại bàng làm tổ vách đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Eagle,728,Feather,Mountain,đời thật,Đại bàng: lông và núi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Frog,729,Water,Insect,đời thật,Ếch sống nước ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Frog,729,Water,Insect,đời thật,Ếch: nước và côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ant colony,730,Ant,Leaf,đời thật,Đàn kiến và lá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ant colony,730,Ant,Sugar,đời thật,Đàn kiến và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Earthworm,731,Soil,Leaf litter,đời thật,Giun đất trong đất và lá mục,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Earthworm,731,Soil,Compost,đời thật,Giun đất trong phân hữu cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Penguin,732,Fish,Ice,đời thật,Chim cánh cụt ăn cá trên băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Penguin,732,Fish,Snow,đời thật,Chim cánh cụt và tuyết,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Polar bear,733,Bear,Ice,đời thật,Gấu Bắc Cực và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Polar bear,733,Bear,Seal,đời thật,Gấu Bắc Cực ăn hải cẩu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lion,734,Lion,Savanna,đời thật,Sư tử đồng cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lion,734,Fur,Grass,đời thật,Sư tử: lông và cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tiger,735,Forest,Meat,đời thật,Hổ rừng ăn thịt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tiger,735,Tiger,Bamboo,đời thật,Hổ bên rừng tre,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gorilla,736,Forest,Leaf,đời thật,Khỉ đột rừng ăn lá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gorilla,736,Mountain,Leaf,đời thật,Khỉ đột núi ăn lá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gorilla,736,Forest,Termite,đời thật,Khỉ đột rừng ăn mối,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Chimpanzee,737,Forest,Banana,đời thật,Tinh tinh rừng ăn chuối,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Chimpanzee,737,Forest,Insect,đời thật,Tinh tinh rừng ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bat,738,Cave,Fruit,đời thật,Dơi hang ăn quả,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bat,738,Cave,Insect,đời thật,Dơi hang ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Arrow,739,Wood,Feather,đời thật,Mũi tên gỗ và lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Arrow,739,Wood,Feather,đời thật,Mũi tên: gỗ và lông vũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Musket,742,Metal,Gunpowder,đời thật,Súng hỏa mai và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rifle,743,Gunpowder,Barrel,đời thật,Súng trường thuốc súng và nòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bullet,744,Copper,Gunpowder,đời thật,Đạn đồng và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hand grenade,745,Steel,Fuse,đời thật,Lựu đạn thép và ngòi nổ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Landmine,746,Plastic,Gunpowder,đời thật,Mìn nhựa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Torpedo,747,Metal,Engine,đời thật,Ngư lôi kim loại và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Torpedo,747,Steel,Engine,đời thật,Ngư lôi thép và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Battleship,748,Steel Plate,Engine,đời thật,Thiết giáp hạm thép và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Battleship,748,Ship,Steel,đời thật,Tàu chiến: tàu và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Destroyer ship,749,Steel Plate,Torpedo,đời thật,Khu trục hạm thép và ngư lôi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Destroyer ship,749,Steel Plate,Radar,đời thật,Khu trục hạm thép và radar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fighter jet,750,Aluminium,Engine,đời thật,Máy bay chiến đấu nhôm và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fighter jet,750,Aluminium,Radar,đời thật,Máy bay chiến đấu nhôm và radar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
