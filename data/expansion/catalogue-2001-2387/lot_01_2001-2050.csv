@@ -9,14 +9,14 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2004,Continent,đời thật,Stone,Trade,Vùng đất rộng có nhiều miền nối với nhau bằng thương mại,[Giả định] đạt tự kiểm nghĩa
 2005,Atoll,đời thật,Bone,Water,Đảo san hô vòng: xương san hô hóa đá tạo vòng đảo,[Giả định] đạt tự kiểm nghĩa
 2005,Atoll,đời thật,Strait,Bone,Vòng đảo san hô bao quanh đầm nước sau eo,[Giả định] đạt tự kiểm nghĩa
-2006,Strainer,đời thật,Clay Bowl,Cloth,Bát có lớp vải để lọc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2006,Strainer,đời thật,Rope,Clay Bowl,Bát đục lỗ bằng dây thừng đan,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2006,Strainer,đời thật,Sieve,Wire,Lưới dây để lọc,[Giả định] đạt tự kiểm nghĩa
+2006,Strainer,đời thật,Wire,Bowl,Bát đáy lưới dây,[Giả định] đạt tự kiểm nghĩa
 2007,Peeler,đời thật,Iron,Wood,Lưỡi sắt gắn cán gỗ để bào vỏ,[Giả định] đạt tự kiểm nghĩa
 2007,Peeler,đời thật,Iron,Steel,Lưỡi sắt được rèn mỏng bằng búa,[Giả định] đạt tự kiểm nghĩa
 2008,Tongs,đời thật,Steel,Wood,Hai nhánh thép nối bằng cán gỗ,[Giả định] đạt tự kiểm nghĩa
 2008,Tongs,đời thật,Copper,Rope,Hai nhánh đồng nối bằng dây,[Giả định] đạt tự kiểm nghĩa
-2009,Shampoo,đời thật,Grass,Salt,Nước pha thảo dược để gội đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2009,Shampoo,đời thật,Water,Salt,Nước pha dược liệu làm sạch da đầu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2009,Shampoo,đời thật,Soap,Water,Xà phòng hòa nước gội đầu,[Giả định] đạt tự kiểm nghĩa
+2009,Shampoo,đời thật,Soap,Perfume,Xà phòng thêm hương,[Giả định] đạt tự kiểm nghĩa
 2010,Razor,đời thật,Steel,Bronze,Lưỡi thép được rèn mỏng và mài sắc,[Giả định] đạt tự kiểm nghĩa
 2010,Razor,đời thật,Bronze,Glass,Lưỡi kim loại gắn mảnh thủy tinh sắc,[Giả định] đạt tự kiểm nghĩa
 2011,Lotion,đời thật,Medicine,Grass,Dược liệu thảo mộc pha thành kem dưỡng,[Giả định] đạt tự kiểm nghĩa
@@ -27,75 +27,75 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2013,Face mask,đời thật,Cloth,Water,Miếng vải thấm thảo mộc đắp mặt,[Giả định] đạt tự kiểm nghĩa
 2014,Tissue,đời thật,Paper,Water,Giấy mỏng làm từ bột giấy ướt,[Giả định] đạt tự kiểm nghĩa
 2014,Tissue,đời thật,Paper,Cloth,Giấy mềm kết hợp sợi vải để lau,[Giả định] đạt tự kiểm nghĩa
-2015,Piano key,đời thật,Bronze,Bone,Phím gỗ gắn lớp xương ngà,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2015,Piano key,đời thật,Bronze,Bone,Phím gỗ có lõi kim loại lò xo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2015,Piano key,đời thật,Organ,Bone,Phím đàn bằng ngà xương,[Giả định] đạt tự kiểm nghĩa
+2015,Piano key,đời thật,Organ,Wood,Phím đàn bằng gỗ,[Giả định] đạt tự kiểm nghĩa
 2016,Guitar string,đời thật,Steel,Rope,Dây thép xoắn như dây thừng mảnh,[Giả định] đạt tự kiểm nghĩa
 2016,Guitar string,đời thật,Bronze,Cloth,Dây đồng bọc vải dùng căng đàn,[Giả định] đạt tự kiểm nghĩa
 2017,Reed,đời thật,Grass,Bone,Cây sậy mọc quanh nước,[Giả định] đạt tự kiểm nghĩa
 2017,Reed,đời thật,Grass,Rope,Thân cỏ cứng làm lưỡi gà,[Giả định] đạt tự kiểm nghĩa
 2018,Sheet music,đời thật,Paper,Music,Giấy ghi nốt nhạc,[Giả định] đạt tự kiểm nghĩa
 2018,Sheet music,đời thật,Paper,Language,Giấy ghi ký hiệu và lời nhạc,[Giả định] đạt tự kiểm nghĩa
-2019,Concert,đời thật,Music,Stage,Âm nhạc được trình diễn trên sân khấu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2019,Concert,đời thật,Music,Trade,Buổi nhạc tổ chức giữa thành phố,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2019,Concert,đời thật,Singer,Stage,Ca sĩ biểu diễn trên sân khấu,[Giả định] đạt tự kiểm nghĩa
+2019,Concert,đời thật,Music,Stadium,Âm nhạc trong sân vận động,[Giả định] đạt tự kiểm nghĩa
 2020,Stage,đời thật,Wood,Brick,Bục gỗ đặt trên nền gạch,[Giả định] đạt tự kiểm nghĩa
 2020,Stage,đời thật,Wood,Cloth,Bục gỗ có màn vải,[Giả định] đạt tự kiểm nghĩa
-2021,Recording studio,đời thật,Music,Brick,Phòng thu có tường gạch và đĩa ghi âm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2021,Recording studio,đời thật,Music,Glass,Phòng thu dùng vách kính cách âm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2022,Vinyl,đời thật,Plastic,Music,Đĩa nhựa ghi âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2022,Vinyl,đời thật,Plastic,Bronze,Đĩa nhựa được ép bằng khuôn đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2023,Test tube,đời thật,Glass,Silver,Thủy tinh được nung thành ống nhỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2023,Test tube,đời thật,Glass,Coal,Ống thủy tinh được thổi bằng than,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2021,Recording studio,đời thật,Microphone,Music,Micro thu âm nhạc,[Giả định] đạt tự kiểm nghĩa
+2021,Recording studio,đời thật,Microphone,Loudspeaker,Micro và loa kiểm âm,[Giả định] đạt tự kiểm nghĩa
+2022,Vinyl,đời thật,Plastic,Music,Nhựa khắc rãnh nhạc,[Giả định] đạt tự kiểm nghĩa
+2022,Vinyl,đời thật,Plastic,Edison Tinfoil Phonograph,Đĩa nhựa cho máy hát,[Giả định] đạt tự kiểm nghĩa
+2023,Test tube,đời thật,Glass,Experiment,Ống thủy tinh dùng trong thí nghiệm,[Giả định] đạt tự kiểm nghĩa
+2023,Test tube,đời thật,Glass,Laboratory,Ống thủy tinh trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
 2024,Beaker,đời thật,Glass,Charcoal,Cốc thủy tinh được tạo hình bằng than củi,[Giả định] đạt tự kiểm nghĩa
 2024,Beaker,đời thật,Glass,Kiln,Cốc thủy tinh nung trong lò,[Giả định] đạt tự kiểm nghĩa
 2025,Flask,đời thật,Glass,Copper,Bình thủy tinh có nút đồng,[Giả định] đạt tự kiểm nghĩa
 2025,Flask,đời thật,Glass,Salt,Bình thủy tinh ủ trong lò,[Giả định] đạt tự kiểm nghĩa
-2026,Lab coat,đời thật,Cloth,Medicine,Áo vải dùng khi làm việc với dược chất,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2026,Lab coat,đời thật,Cloth,Glass,Áo vải dùng trong phòng thí nghiệm có kính hiển vi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2026,Lab coat,đời thật,Cloth,Laboratory,Áo vải mặc trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
+2026,Lab coat,đời thật,Coat,Scientist,Áo khoác của nhà khoa học,[Giả định] đạt tự kiểm nghĩa
 2027,Goggles,đời thật,Glass,Iron,Kính bảo hộ có khung sắt,[Giả định] đạt tự kiểm nghĩa
 2027,Goggles,đời thật,Glass,Wood,Kính bảo hộ có gọng gỗ,[Giả định] đạt tự kiểm nghĩa
 2028,Specimen,đời thật,Bone,Lens,Mẫu xương đặt dưới kính hiển vi,[Giả định] đạt tự kiểm nghĩa
 2028,Specimen,đời thật,Bone,Glass,Mẫu vật được lưu trong lọ thủy tinh,[Giả định] đạt tự kiểm nghĩa
-2029,Scalpel,đời thật,Steel,Glass,Dao mổ có lưỡi thép và cạnh thủy tinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2029,Scalpel,đời thật,Steel,Lens,Dao mổ lưỡi sắt mài như thủy tinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2029,Scalpel,đời thật,Steel,Surgery,Dao thép dùng trong phẫu thuật,[Giả định] đạt tự kiểm nghĩa
+2029,Scalpel,đời thật,Knife,Surgery,Dao mổ,[Giả định] đạt tự kiểm nghĩa
 2030,Forceps,đời thật,Tongs,Medicine,Kẹp y tế dùng với dược chất,[Giả định] đạt tự kiểm nghĩa
 2030,Forceps,đời thật,Tongs,Steel,Kẹp y tế bằng thép,[Giả định] đạt tự kiểm nghĩa
-2031,Korea,đời thật,Language,Law,Quốc gia có ngôn ngữ và pháp luật chung,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2031,Korea,đời thật,City,Language,Quốc gia từ các thành thị cùng ngôn ngữ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2032,Thailand,đời thật,City,Money,Quốc gia có thành thị và tiền tệ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2032,Thailand,đời thật,Language,Village,Quốc gia từ các làng nói cùng ngôn ngữ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2033,Indonesia,đời thật,Law,Money,Quốc gia có pháp luật và làng mạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2033,Indonesia,đời thật,Trade,Language,Quốc gia gắn bởi thương mại và ngôn ngữ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2034,Netherlands,đời thật,Village,Money,Quốc gia thương mại có tiền tệ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2034,Netherlands,đời thật,Water,Trade,Quốc gia từ làng buôn bán,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2035,Portugal,đời thật,Trade,Compass,Quốc gia thương mại đi biển nhờ la bàn,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2035,Portugal,đời thật,Language,Compass,Quốc gia có ngôn ngữ đi biển nhờ la bàn,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2036,Sweden,đời thật,Iron,Village,Quốc gia có luyện sắt và làng mạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2036,Sweden,đời thật,Iron,Trade,Quốc gia có ngành sắt và thương mại,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2037,Norway,đời thật,Boat,Stone,Quốc gia đi thuyền giữa vùng đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2037,Norway,đời thật,Iron,Boat,Quốc gia có tàu thuyền bằng sắt,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2038,Denmark,đời thật,Copper,Law,Quốc gia có đồng và pháp luật,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2038,Denmark,đời thật,Boat,Copper,Quốc gia có thuyền bằng đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2039,Finland,đời thật,Boat,Grass,Quốc gia có thuyền và đồng cỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2039,Finland,đời thật,Grass,Language,Quốc gia từ đồng cỏ và ngôn ngữ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2040,Ireland,đời thật,Language,Music,Quốc gia nổi tiếng về ngôn ngữ và âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2040,Ireland,đời thật,Music,Village,Quốc gia từ làng có âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2041,Israel,đời thật,Law,Stone,Quốc gia có pháp luật và đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2041,Israel,đời thật,Stone,City,Quốc gia từ thành thị trên đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2042,Iran,đời thật,Iron,City,Quốc gia có luyện kim và thành thị,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2042,Iran,đời thật,Iron,Coal,Quốc gia có khai thác sắt từ đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2043,Iraq,đời thật,Water,City,Quốc gia từ thành thị bên sông nước,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2043,Iraq,đời thật,Grass,City,Quốc gia từ thành thị vùng đồng cỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2044,Saudi Arabia,đời thật,Coal,City,Quốc gia có than và thành thị,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2044,Saudi Arabia,đời thật,Coal,Trade,Quốc gia có than và thương mại,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2045,South Africa,đời thật,Copper,Iron,Quốc gia có đồng và sắt,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2045,South Africa,đời thật,Copper,City,Quốc gia có đồng và buôn bán,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2046,Ethiopia,đời thật,Grass,Village,Quốc gia có đồng cỏ và làng mạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2046,Ethiopia,đời thật,Grass,Music,Quốc gia từ đồng cỏ và âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2047,Argentina,đời thật,Grass,Trade,Quốc gia có đồng cỏ và buôn bán,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2047,Argentina,đời thật,Boat,Trade,Quốc gia buôn bán bằng đường thủy,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2048,Peru,đời thật,Stone,Language,Quốc gia có đá và ngôn ngữ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2048,Peru,đời thật,Stone,Grape,Quốc gia có đá và cây nho,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2049,Colombia,đời thật,Grape,Music,Quốc gia có nho và âm nhạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2049,Colombia,đời thật,Grape,Village,Quốc gia từ làng trồng nho,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2050,Cuba,đời thật,Boat,Sail,Quốc gia đảo đi biển bằng thuyền buồm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2050,Cuba,đời thật,Sail,Village,Quốc gia từ làng ven biển có thuyền buồm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2031,Korea,đời thật,Bibimbap,Peninsula,Món cơm trộn của bán đảo,[Giả định] đạt tự kiểm nghĩa
+2031,Korea,đời thật,Tteokbokki,Peninsula,Món bánh gạo của bán đảo,[Giả định] đạt tự kiểm nghĩa
+2032,Thailand,đời thật,Pad thai,Temple,Món pad thai và đền chùa,[Giả định] đạt tự kiểm nghĩa
+2032,Thailand,đời thật,Tom yum,Kingdom,Món tom yum của vương quốc,[Giả định] đạt tự kiểm nghĩa
+2033,Indonesia,đời thật,Archipelago,Nasi goreng,Quần đảo và món cơm rang,[Giả định] đạt tự kiểm nghĩa
+2033,Indonesia,đời thật,Archipelago,Volcano,Quần đảo núi lửa,[Giả định] đạt tự kiểm nghĩa
+2034,Netherlands,đời thật,Tulip Bulb,Dam,Hoa tulip và đê,[Giả định] đạt tự kiểm nghĩa
+2034,Netherlands,đời thật,Canal,Post Windmill,Kênh đào và cối xay gió,[Giả định] đạt tự kiểm nghĩa
+2035,Portugal,đời thật,Vasco da Gama,Atlantic Ocean,Nhà thám hiểm vượt Đại Tây Dương,[Giả định] đạt tự kiểm nghĩa
+2035,Portugal,đời thật,Cork Stopper,Wine,Nút bần và rượu vang,[Giả định] đạt tự kiểm nghĩa
+2036,Sweden,đời thật,Forest,Lake,Rừng và hồ,[Giả định] đạt tự kiểm nghĩa
+2036,Sweden,đời thật,Mining,Iron,Khai thác sắt,[Giả định] đạt tự kiểm nghĩa
+2037,Norway,đời thật,Viking,Boat,Người Viking và thuyền,[Giả định] đạt tự kiểm nghĩa
+2037,Norway,đời thật,Oil well,Sea,Giếng dầu ngoài biển,[Giả định] đạt tự kiểm nghĩa
+2038,Denmark,đời thật,Viking,Island,Người Viking trên đảo,[Giả định] đạt tự kiểm nghĩa
+2038,Denmark,đời thật,Butter cookie,Kingdom,Bánh quy bơ của vương quốc,[Giả định] đạt tự kiểm nghĩa
+2039,Finland,đời thật,Sweat Lodge,Snow,Phòng xông hơi giữa tuyết,[Giả định] đạt tự kiểm nghĩa
+2039,Finland,đời thật,Lake,Winter,Hồ mùa đông,[Giả định] đạt tự kiểm nghĩa
+2040,Ireland,đời thật,Clover,Island,Cỏ ba lá trên đảo,[Giả định] đạt tự kiểm nghĩa
+2040,Ireland,đời thật,Whisky,Island,Rượu whisky của đảo,[Giả định] đạt tự kiểm nghĩa
+2041,Israel,đời thật,Temple,Olive,Đền và cây ô liu,[Giả định] đạt tự kiểm nghĩa
+2041,Israel,đời thật,Desert,Temple,Sa mạc và đền thờ,[Giả định] đạt tự kiểm nghĩa
+2042,Iran,đời thật,Caspian Sea,Plateau,Cao nguyên cạnh biển Caspian,[Giả định] đạt tự kiểm nghĩa
+2042,Iran,đời thật,Carpet,Empire,Thảm của đế chế Ba Tư,[Giả định] đạt tự kiểm nghĩa
+2043,Iraq,đời thật,Mesopotamia,Oil well,Vùng Lưỡng Hà và dầu mỏ,[Giả định] đạt tự kiểm nghĩa
+2043,Iraq,đời thật,Mesopotamia,Cuneiform,Vùng Lưỡng Hà và chữ hình nêm,[Giả định] đạt tự kiểm nghĩa
+2044,Saudi Arabia,đời thật,Oil well,Desert,Dầu mỏ giữa sa mạc,[Giả định] đạt tự kiểm nghĩa
+2044,Saudi Arabia,đời thật,Camel,Desert,Lạc đà trên sa mạc,[Giả định] đạt tự kiểm nghĩa
+2045,South Africa,đời thật,Gold,Africa,Vàng của châu Phi,[Giả định] đạt tự kiểm nghĩa
+2045,South Africa,đời thật,Diamond,Africa,Kim cương của châu Phi,[Giả định] đạt tự kiểm nghĩa
+2046,Ethiopia,đời thật,Coffee Bean,Plateau,Cà phê vùng cao nguyên,[Giả định] đạt tự kiểm nghĩa
+2046,Ethiopia,đời thật,Coffee plant,Africa,Cây cà phê quê hương châu Phi,[Giả định] đạt tự kiểm nghĩa
+2047,Argentina,đời thật,Cow,Prairie,Bò trên đồng cỏ,[Giả định] đạt tự kiểm nghĩa
+2047,Argentina,đời thật,Steak,Wine,Bít tết và rượu vang,[Giả định] đạt tự kiểm nghĩa
+2048,Peru,đời thật,Machu Picchu,Andes,Thành cổ trên dãy Andes,[Giả định] đạt tự kiểm nghĩa
+2048,Peru,đời thật,Inca,Potato tuber,Người Inca và khoai tây,[Giả định] đạt tự kiểm nghĩa
+2049,Colombia,đời thật,Coffee plant,Andes,Cà phê vùng Andes,[Giả định] đạt tự kiểm nghĩa
+2049,Colombia,đời thật,Emerald,Coffee,Ngọc lục bảo và cà phê,[Giả định] đạt tự kiểm nghĩa
+2050,Cuba,đời thật,Tobacco plant,Island,Thuốc lá trên đảo,[Giả định] đạt tự kiểm nghĩa
+2050,Cuba,đời thật,Sugarcane,Caribbean,Mía vùng Caribe,[Giả định] đạt tự kiểm nghĩa

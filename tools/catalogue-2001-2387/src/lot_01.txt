@@ -1,0 +1,100 @@
+2001|Strait|Continent|Boat|Thuyền đi qua khoảng nước giữa hai lục địa
+2001|Strait|Water|Boat|Nước rộng hẹp giữa hai bờ; thuyền là cách vượt eo
+2002|Peninsula|Continent|Water|Lục địa bị nước bao ba mặt thành dải đất nhô ra
+2002|Peninsula|Continent|Stone|Dải đất đá nhô ra từ lục địa
+2003|Archipelago|Atoll|Boat|Nhiều đảo rải rác; thuyền nối các đảo
+2003|Archipelago|Atoll|Strait|Chuỗi đảo nằm dọc các eo biển
+2004|Continent|Stone|Water|Khối đất đá lớn bao quanh bởi đại dương
+2004|Continent|Stone|Trade|Vùng đất rộng có nhiều miền nối với nhau bằng thương mại
+2005|Atoll|Bone|Water|Đảo san hô vòng: xương san hô hóa đá tạo vòng đảo
+2005|Atoll|Strait|Bone|Vòng đảo san hô bao quanh đầm nước sau eo
+2006|Strainer|Sieve|Wire|Lưới dây để lọc
+2006|Strainer|Wire|Bowl|Bát đáy lưới dây
+2007|Peeler|Iron|Wood|Lưỡi sắt gắn cán gỗ để bào vỏ
+2007|Peeler|Iron|Steel|Lưỡi sắt được rèn mỏng bằng búa
+2008|Tongs|Steel|Wood|Hai nhánh thép nối bằng cán gỗ
+2008|Tongs|Copper|Rope|Hai nhánh đồng nối bằng dây
+2009|Shampoo|Soap|Water|Xà phòng hòa nước gội đầu
+2009|Shampoo|Soap|Perfume|Xà phòng thêm hương
+2010|Razor|Steel|Bronze|Lưỡi thép được rèn mỏng và mài sắc
+2010|Razor|Bronze|Glass|Lưỡi kim loại gắn mảnh thủy tinh sắc
+2011|Lotion|Medicine|Grass|Dược liệu thảo mộc pha thành kem dưỡng
+2011|Lotion|Medicine|Copper|Dung dịch dược liệu nhẹ dùng dưỡng da
+2012|Nail polish|Plastic|Medicine|Lớp phủ polymer có màu bám lên móng
+2012|Nail polish|Glass|Medicine|Chất lỏng sơn phủ móng từ dược liệu và bột thủy tinh
+2013|Face mask|Cloth|Lotion|Miếng vải thấm kem dưỡng đắp lên mặt
+2013|Face mask|Cloth|Water|Miếng vải thấm thảo mộc đắp mặt
+2014|Tissue|Paper|Water|Giấy mỏng làm từ bột giấy ướt
+2014|Tissue|Paper|Cloth|Giấy mềm kết hợp sợi vải để lau
+2015|Piano key|Organ|Bone|Phím đàn bằng ngà xương
+2015|Piano key|Organ|Wood|Phím đàn bằng gỗ
+2016|Guitar string|Steel|Rope|Dây thép xoắn như dây thừng mảnh
+2016|Guitar string|Bronze|Cloth|Dây đồng bọc vải dùng căng đàn
+2017|Reed|Grass|Bone|Cây sậy mọc quanh nước
+2017|Reed|Grass|Rope|Thân cỏ cứng làm lưỡi gà
+2018|Sheet music|Paper|Music|Giấy ghi nốt nhạc
+2018|Sheet music|Paper|Language|Giấy ghi ký hiệu và lời nhạc
+2019|Concert|Singer|Stage|Ca sĩ biểu diễn trên sân khấu
+2019|Concert|Music|Stadium|Âm nhạc trong sân vận động
+2020|Stage|Wood|Brick|Bục gỗ đặt trên nền gạch
+2020|Stage|Wood|Cloth|Bục gỗ có màn vải
+2021|Recording studio|Microphone|Music|Micro thu âm nhạc
+2021|Recording studio|Microphone|Loudspeaker|Micro và loa kiểm âm
+2022|Vinyl|Plastic|Music|Nhựa khắc rãnh nhạc
+2022|Vinyl|Plastic|Edison Tinfoil Phonograph|Đĩa nhựa cho máy hát
+2023|Test tube|Glass|Experiment|Ống thủy tinh dùng trong thí nghiệm
+2023|Test tube|Glass|Laboratory|Ống thủy tinh trong phòng thí nghiệm
+2024|Beaker|Glass|Charcoal|Cốc thủy tinh được tạo hình bằng than củi
+2024|Beaker|Glass|Kiln|Cốc thủy tinh nung trong lò
+2025|Flask|Glass|Copper|Bình thủy tinh có nút đồng
+2025|Flask|Glass|Salt|Bình thủy tinh ủ trong lò
+2026|Lab coat|Cloth|Laboratory|Áo vải mặc trong phòng thí nghiệm
+2026|Lab coat|Coat|Scientist|Áo khoác của nhà khoa học
+2027|Goggles|Glass|Iron|Kính bảo hộ có khung sắt
+2027|Goggles|Glass|Wood|Kính bảo hộ có gọng gỗ
+2028|Specimen|Bone|Lens|Mẫu xương đặt dưới kính hiển vi
+2028|Specimen|Bone|Glass|Mẫu vật được lưu trong lọ thủy tinh
+2029|Scalpel|Steel|Surgery|Dao thép dùng trong phẫu thuật
+2029|Scalpel|Knife|Surgery|Dao mổ
+2030|Forceps|Tongs|Medicine|Kẹp y tế dùng với dược chất
+2030|Forceps|Tongs|Steel|Kẹp y tế bằng thép
+2031|Korea|Bibimbap|Peninsula|Món cơm trộn của bán đảo
+2031|Korea|Tteokbokki|Peninsula|Món bánh gạo của bán đảo
+2032|Thailand|Pad thai|Temple|Món pad thai và đền chùa
+2032|Thailand|Tom yum|Kingdom|Món tom yum của vương quốc
+2033|Indonesia|Archipelago|Nasi goreng|Quần đảo và món cơm rang
+2033|Indonesia|Archipelago|Volcano|Quần đảo núi lửa
+2034|Netherlands|Tulip Bulb|Dam|Hoa tulip và đê
+2034|Netherlands|Canal|Post Windmill|Kênh đào và cối xay gió
+2035|Portugal|Vasco da Gama|Atlantic Ocean|Nhà thám hiểm vượt Đại Tây Dương
+2035|Portugal|Cork Stopper|Wine|Nút bần và rượu vang
+2036|Sweden|Forest|Lake|Rừng và hồ
+2036|Sweden|Mining|Iron|Khai thác sắt
+2037|Norway|Viking|Boat|Người Viking và thuyền
+2037|Norway|Oil well|Sea|Giếng dầu ngoài biển
+2038|Denmark|Viking|Island|Người Viking trên đảo
+2038|Denmark|Butter cookie|Kingdom|Bánh quy bơ của vương quốc
+2039|Finland|Sweat Lodge|Snow|Phòng xông hơi giữa tuyết
+2039|Finland|Lake|Winter|Hồ mùa đông
+2040|Ireland|Clover|Island|Cỏ ba lá trên đảo
+2040|Ireland|Whisky|Island|Rượu whisky của đảo
+2041|Israel|Temple|Olive|Đền và cây ô liu
+2041|Israel|Desert|Temple|Sa mạc và đền thờ
+2042|Iran|Caspian Sea|Plateau|Cao nguyên cạnh biển Caspian
+2042|Iran|Carpet|Empire|Thảm của đế chế Ba Tư
+2043|Iraq|Mesopotamia|Oil well|Vùng Lưỡng Hà và dầu mỏ
+2043|Iraq|Mesopotamia|Cuneiform|Vùng Lưỡng Hà và chữ hình nêm
+2044|Saudi Arabia|Oil well|Desert|Dầu mỏ giữa sa mạc
+2044|Saudi Arabia|Camel|Desert|Lạc đà trên sa mạc
+2045|South Africa|Gold|Africa|Vàng của châu Phi
+2045|South Africa|Diamond|Africa|Kim cương của châu Phi
+2046|Ethiopia|Coffee Bean|Plateau|Cà phê vùng cao nguyên
+2046|Ethiopia|Coffee plant|Africa|Cây cà phê quê hương châu Phi
+2047|Argentina|Cow|Prairie|Bò trên đồng cỏ
+2047|Argentina|Steak|Wine|Bít tết và rượu vang
+2048|Peru|Machu Picchu|Andes|Thành cổ trên dãy Andes
+2048|Peru|Inca|Potato tuber|Người Inca và khoai tây
+2049|Colombia|Coffee plant|Andes|Cà phê vùng Andes
+2049|Colombia|Emerald|Coffee|Ngọc lục bảo và cà phê
+2050|Cuba|Tobacco plant|Island|Thuốc lá trên đảo
+2050|Cuba|Sugarcane|Caribbean|Mía vùng Caribe
