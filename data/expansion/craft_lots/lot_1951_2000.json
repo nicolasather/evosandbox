@@ -1,0 +1,1156 @@
+{
+ "lot": "1951-2000",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1951,
+   "item": "Madrid",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Spain"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Castle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1952,
+   "item": "Vienna",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Piano"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Coffee"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1953,
+   "item": "Istanbul",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Sea"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Strait"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1954,
+   "item": "Venice",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Boat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Canal"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1955,
+   "item": "Florence",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Bank"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Renaissance"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1956,
+   "item": "Chicago",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Wind"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Steel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1957,
+   "item": "Rio de Janeiro",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Samba"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Ocean"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1958,
+   "item": "Sydney",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Sail"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Opera"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1959,
+   "item": "Dubai",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Desert"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Gold"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1960,
+   "item": "Hong Kong",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Neon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Skyscraper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1961,
+   "item": "Saigon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Rice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "River"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1962,
+   "item": "Huế",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Palace"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Temple"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1963,
+   "item": "Đà Nẵng",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hội An",
+      "Bridge"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Huế",
+      "Bridge"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1964,
+   "item": "Hội An",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Lantern"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Tailor"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1965,
+   "item": "Sapa",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Mountain"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Hill"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1966,
+   "item": "Đà Lạt",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Flower"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Pine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1967,
+   "item": "Nha Trang",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Island"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Coral"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1968,
+   "item": "Phú Quốc",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Island",
+      "Fish"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Island",
+      "Sun"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1969,
+   "item": "Cần Thơ",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Delta"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "City",
+      "Fruit"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1970,
+   "item": "Hải Phòng",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hạ Long",
+      "Ship"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Đà Nẵng",
+      "Ship"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1971,
+   "item": "Hạ Long",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bay",
+      "Island"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Bay",
+      "Limestone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1972,
+   "item": "Thames",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "London"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1973,
+   "item": "Volga",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "Russia"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Ice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1974,
+   "item": "Yangtze",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "China"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1975,
+   "item": "Yellow River",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "Silk"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Sand"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1976,
+   "item": "Ganges",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "India"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Lotus"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1977,
+   "item": "Mississippi",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "Jazz"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Cotton"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1978,
+   "item": "Mekong",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "Fruit"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Saigon",
+      "River"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1979,
+   "item": "Himalaya",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mountain",
+      "Tibet"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Mountain",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1980,
+   "item": "Alps",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mountain",
+      "Cow"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Mountain",
+      "Cheese"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1981,
+   "item": "Andes",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mountain",
+      "Inca"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Mountain",
+      "Puma"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1982,
+   "item": "Fuji",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mountain",
+      "Japan"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Volcano",
+      "Japan"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1983,
+   "item": "Kilimanjaro",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mountain",
+      "Africa"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Mountain",
+      "Lion"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1984,
+   "item": "Etna",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Volcano",
+      "Wine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Volcano",
+      "Ice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1985,
+   "item": "Vesuvius",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Volcano",
+      "Sun"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Etna",
+      "Volcano"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1986,
+   "item": "Sahara",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Desert",
+      "Oasis"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Desert",
+      "Tent"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1987,
+   "item": "Gobi",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Desert",
+      "Horse"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Desert",
+      "Wolf"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1988,
+   "item": "Amazon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "River",
+      "Rainforest"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "River",
+      "Ocean"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1989,
+   "item": "Siberia",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Tundra",
+      "Snow"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Tundra",
+      "Wind"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1990,
+   "item": "Pacific Ocean",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ocean",
+      "Tsunami"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Ocean",
+      "Earthquake"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1991,
+   "item": "Atlantic Ocean",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ocean",
+      "Cod"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Ocean",
+      "Herring"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1992,
+   "item": "Indian Ocean",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ocean",
+      "Mango"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Ocean",
+      "Teak"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1993,
+   "item": "Arctic Ocean",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ocean",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Ocean",
+      "Polar Bear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1994,
+   "item": "Mediterranean Sea",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Olive"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1995,
+   "item": "Red Sea",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Coral Reef"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Mosaic"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1996,
+   "item": "Caspian Sea",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Oil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Caviar"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1997,
+   "item": "South China Sea",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "China"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Typhoon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1998,
+   "item": "Baltic Sea",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Herring"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Cod"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 1999,
+   "item": "Caribbean",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Rum"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Sugar"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  },
+  {
+   "no": 2000,
+   "item": "Strait",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sea",
+      "Bridge"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    },
+    {
+     "ingredients": [
+      "Sea",
+      "Lighthouse"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–10"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1951_2000/",
+   "weak_art": false
+  }
+ ]
+}
