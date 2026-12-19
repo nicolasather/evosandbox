@@ -16,20 +16,20 @@ def C(cx, cy, r):
     return ("C", cx, cy, r)
 
 SHAPES = {
-    2001: ("Strait", [  # eo biển: hai khối đất, nước ở giữa
-        P("M4 16H40L46 46L38 84H4Z M96 16H60L54 46L62 84H96Z"),
-        P("M48 30q2 -3 4 0t4 0M46 52q2 -3 4 0t4 0M48 72q2 -3 4 0t4 0"),
+    2001: ("Strait", [  # eo biển: hai bờ đất song song, nước chảy giữa
+        P("M4 10H36Q44 30 36 50Q44 70 36 90H4Z"), P("M96 10H64Q56 30 64 50Q56 70 64 90H96Z"),
+        P("M46 30q2 -3 4 0t4 0M46 50q2 -3 4 0t4 0M46 70q2 -3 4 0t4 0"),
     ]),
-    2002: ("Peninsula", [  # bán đảo: đất nhô ra nước
-        P("M6 14H58L70 34L60 52L88 74L58 90H30L22 70L8 58Z"),
-        P("M10 80q6 -4 12 0t12 0"),
+    2002: ("Peninsula", [  # bán đảo: đất liền thuôn ra biển, nước ở ba phía
+        P("M8 14H50Q56 22 52 34Q60 42 78 46Q88 52 80 62Q68 70 56 74Q48 84 40 86H22Q18 70 10 60Z"),
+        P("M10 84q6 -4 12 0t12 0"),
     ]),
     2003: ("Archipelago", [  # quần đảo: nhiều đảo nhỏ
         C(18, 26, 7), C(44, 16, 5), C(70, 30, 9), C(30, 60, 6), C(58, 62, 8), C(82, 70, 5), C(18, 84, 4),
     ]),
-    2004: ("Continent", [  # châu lục: khối đất lớn, đường bờ không đều
-        P("M12 22L40 8L70 14L90 36L84 62L92 80L62 92L40 84L18 90L6 66L14 44Z"),
-        P("M30 40L46 36L58 50L44 62L32 56Z"),
+    2004: ("Continent", [  # lục địa: khối đất lớn, bờ đều hơn
+        P("M16 18Q40 6 62 14Q82 22 88 40Q92 60 80 74Q70 90 48 90Q30 92 18 78Q6 62 10 42Q10 28 16 18Z"),
+        P("M34 40Q44 34 54 42Q60 54 48 62Q36 62 32 52Z"),
     ]),
     2005: ("Atoll", [  # đảo san hô vòng: vòng đảo và đầm nước giữa
         C(50, 50, 40), C(50, 50, 26), P("M24 58q8 6 14 0"),
@@ -41,8 +41,8 @@ SHAPES = {
     2007: ("Peeler", [  # dao bào vỏ: cán ngang và lưỡi hình chữ U mở ra
         P("M18 70L60 70L60 82Q60 90 52 90L18 90Z"), P("M60 70L84 40Q90 32 84 24Q76 20 70 26L46 56"), P("M46 56L40 66"),
     ]),
-    2008: ("Tongs", [  # cái kẹp: hai nhánh nối ở đầu trên, mở ở đầu dưới
-        P("M40 14Q50 6 60 14"), P("M40 14L56 86M60 14L44 86"), C(50, 42, 4),
+    2008: ("Tongs", [  # cái kẹp: hai nhánh kim loại mảnh nối ở đầu trên
+        P("M36 88L50 18M64 88L50 18"), P("M42 16Q50 8 58 16"), C(50, 52, 4),
     ]),
     2009: ("Shampoo", [  # dầu gội: chai có nắp và nhãn
         P("M34 36H66V92H34Z"), P("M40 24H60V36H40Z"), P("M42 56H58M42 66H58"),
