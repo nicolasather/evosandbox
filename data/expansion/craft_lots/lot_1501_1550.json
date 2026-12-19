@@ -1,0 +1,1206 @@
+{
+ "lot": "1501-1550",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1501,
+   "item": "Ecology",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1502,
+   "item": "Meteorology",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Physics",
+      "Lightning"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Astronomy",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1503,
+   "item": "Oceanography",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Boat",
+      "Biology"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Boat",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1504,
+   "item": "Robotics",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Axle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1505,
+   "item": "Pants",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clothing",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Clothing",
+      "Needle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1506,
+   "item": "Apron",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Clothing",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1507,
+   "item": "Glasses",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Glass",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Glass",
+      "Steel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1508,
+   "item": "Bracelet",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Copper",
+      "Rope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Bronze",
+      "Fibre"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1509,
+   "item": "Mask",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Paper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Pottery"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1510,
+   "item": "Armor",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Steel",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Bronze",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1511,
+   "item": "Kimono",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clothing",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Clothing",
+      "Fibre"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1512,
+   "item": "Sari",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Fibre"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Cloth",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1513,
+   "item": "Ao dai",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clothing",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Clothing",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1514,
+   "item": "Christmas",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Glass",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1515,
+   "item": "Birthday",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clock",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1516,
+   "item": "Wedding",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clothing",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Copper",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1517,
+   "item": "Funeral",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Law",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Ash",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1518,
+   "item": "Lantern festival",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fire",
+      "Paper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1519,
+   "item": "Tet",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Trade",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1520,
+   "item": "Olympics",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bow",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Bow",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1521,
+   "item": "Picnic",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Road"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Smoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1522,
+   "item": "Party",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1523,
+   "item": "Dwarf",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Iron",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1524,
+   "item": "Goblin",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Dragon",
+      "Ash"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Stone",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1525,
+   "item": "Witch",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Chemistry",
+      "Ash"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1526,
+   "item": "Angel",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Aurora",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Aurora",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1527,
+   "item": "Demon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Smoke",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Fire",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1528,
+   "item": "Ghost",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Smoke",
+      "Ash"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Glass",
+      "Smoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1529,
+   "item": "Alien",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Astronomy",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Chemistry",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1530,
+   "item": "Fairy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Glass",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1531,
+   "item": "Elf",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1532,
+   "item": "Wizard",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Chemistry",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1533,
+   "item": "Hydra",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Dragon",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1534,
+   "item": "Pegasus",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Unicorn",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Unicorn",
+      "Sail"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1535,
+   "item": "Rice ball",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Salt",
+      "Fibre"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1536,
+   "item": "Tart",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Kiln",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Pottery"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1537,
+   "item": "Cream",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Steam",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Steam",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1538,
+   "item": "Sauce",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Salt",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Salt",
+      "Pottery"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1539,
+   "item": "Drum",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Bone",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1540,
+   "item": "Organ",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Steel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1541,
+   "item": "Lute",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Bone",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1542,
+   "item": "Gong",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bronze",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Copper",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1543,
+   "item": "Choir",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1544,
+   "item": "Lullaby",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1545,
+   "item": "Golf",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hammer",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Ruler",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1546,
+   "item": "Marathon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Road",
+      "Biology"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Road",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1547,
+   "item": "Cycling",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wheel",
+      "Road"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Wheel",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1548,
+   "item": "Skiing",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Glacier",
+      "Wood"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Glacier",
+      "Bone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1549,
+   "item": "Climbing",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Rope",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Rope",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  },
+  {
+   "no": 1550,
+   "item": "Sailing",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sail",
+      "Boat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    },
+    {
+     "ingredients": [
+      "Sail",
+      "Compass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô"
+    }
+   ],
+   "2d_prompt_in_file": true,
+   "25d_prompt_in_file": true,
+   "visual_check": "[chưa kiểm] SVG line-geometry chưa vẽ"
+  }
+ ]
+}
