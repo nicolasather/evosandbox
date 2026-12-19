@@ -4,9 +4,9 @@
 |---|---|---|---|
 | 1 (501–550) | 50 | 109 | 2D xem bằng mắt; 2.5D đã render (Plate3D); validateArtMarkup đạt (19/12/2026) |
 | 2 (551–600) | 50 | 106 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Vài hình 2D yếu: Bratwurst, Tagine, Kebab, Pierogi, Croque monsieur, Shower, Faucet |
-| 3 (601–650) | 50 | 107 | 13 hình món dạng tô đã vẽ lại; 2.5D đã render; validateArtMarkup đạt. Còn yếu: Pad thai, Tempura, Wonton, Bulgogi, Arepa, Guacamole, Éclair, Fufu |
-| 4 (651–700) | 50 | 105 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Yếu: Chili con carne, Clam chowder, Caesar salad (dễ nhầm món tô) |
-| 5 (701–750) | 50 | 102 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Đã vẽ lại 8 thú bốn chân (thân nhỏ, đầu riêng). Đã xem: Cow, Donkey, Wolf, Cat, Dog, Deer phân biệt được. Còn yếu: Goat, Tiger (sọc chưa rõ), Gorilla, Oxen team; Bullet, Silkworm |
+| 3 (601–650) | 50 | 107 | 13 hình món dạng tô đã vẽ lại; 2.5D đã render; validateArtMarkup đạt. Đã vẽ lại Pad thai (sợi mì và đũa), Tempura (tôm trên đĩa), Wonton (sủi cảo trong tô). Còn yếu: Bulgogi, Arepa, Guacamole, Éclair, Fufu |
+| 4 (651–700) | 50 | 105 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Đã vẽ lại Chili con carne (đậu và ớt trong tô, có hơi bốc); Clam chowder còn yếu (vỏ nghêu chưa rõ); Caesar salad chưa sửa |
+| 5 (701–750) | 50 | 102 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Đã vẽ lại 8 thú bốn chân (thân nhỏ, đầu riêng). Đã xem: Cow, Donkey, Wolf, Cat, Dog, Deer phân biệt được. Đã vẽ lại Goat (sừng, râu) và Tiger (sọc). Còn yếu: Gorilla, Oxen team; Bullet, Silkworm |
 | 6 (751–800) | 50 | 101 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Yếu: 20 hình người dùng chung dáng, chỉ khác đạo cụ |
 | 7 (801–850) | 50 | 101 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Đã vẽ lại Napoleon (mũ hai cạnh, áo quân phục), Caesar (vòng nguyệt quế dạng tia, áo toga; còn giống hào quang hơn vòng lá), Genghis (mũ tròn, râu, bím tóc). Đã vẽ lại Washington (mũ tam giác) và Lincoln (mũ cao); đã xem 2.5D, đạt tương đối. Còn yếu: Dam/Canal/Harbor gần nhau |
 | 8 (851–900) | 50 | 105 | 2D xem bằng mắt; 2.5D đã render; validateArtMarkup đạt. Helicopter pad, Crane, Bulldozer còn đơn giản. Đã vẽ lại Bioprinter và Lab-grown organ (thuộc lô 8, không phải lô 9). Đã bỏ một công thức không phù hợp |
