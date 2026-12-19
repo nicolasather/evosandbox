@@ -1,6 +1,6 @@
 # Civilization progression, Index, News and item classes
 
-Pre-Gemini sprint, 17/12/2026. Everything here is **read-only on the game**: no recipe, save, engine rule or screen of the existing game was changed. Code: `lib/classification/`, `lib/civprog/`, `lib/news/`. Tests: `npx jest lib/classification lib/civprog lib/news components/earth`.
+Pre-Gemini sprint, 17/12/2026 (Gemini đã gỡ khỏi code ngày 19/12/2026). Everything here is **read-only on the game**: no recipe, save, engine rule or screen of the existing game was changed. Code: `lib/classification/`, `lib/civprog/`, `lib/news/`. Tests: `npx jest lib/classification lib/civprog lib/news components/earth`.
 
 ## 1. Item classes
 | Class | Meaning | Who gets it |

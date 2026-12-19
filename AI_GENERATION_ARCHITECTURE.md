@@ -13,7 +13,7 @@
 ## 2. Đề xuất (chưa triển khai)
 - Lưu item mới trong Supabase (bảng `ai_items`, `ai_recipes`, `ai_generation_jobs`), không ghi đè `data/db.json`.
 - Khi tổ hợp đã có trong `db.json` hoặc trong bảng AI: trả về ngay.
-- Khi chưa có: tạo job có khóa theo cặp tổ hợp đã sắp xếp; provider (Mock hoặc Gemini) trả JSON có schema; server validate; sinh SVG/2.5D theo họ; lưu; trả item.
+- Khi chưa có: tạo job có khóa theo cặp tổ hợp đã sắp xếp; provider (hiện chỉ Mock) trả JSON có schema; server validate; sinh SVG/2.5D theo họ; lưu; trả item.
 - Frontend chỉ gọi một API server; khóa API nằm phía server.
 
 ## 3. Rủi ro và điểm cần duyệt
@@ -62,6 +62,6 @@
 
 ## 9. Sprint chuẩn bị Gemini (17/12/2026)
 - Phân loại item: `lib/classification/` (xem docs/CIVILIZATION_PROGRESSION.md). Cột mới `ai_gen.items.item_class` (migration `20261217000001_ai_item_class.sql`, chỉ thêm cột). Luồng: provider → `validateDraft` (strict) → resolver → store → `toAiItemPayload` → mirror trình duyệt.
-- Provider: `ItemProvider.generate(pair, ctx)` nhận thêm `ctx.describe(id)` (tên và lớp của nguyên liệu). `lib/ai-gen/gemini.ts` (chưa từng gọi Google), `providerFactory.ts` chọn provider theo env, `rateLimit.ts` giới hạn theo khách. Hướng dẫn bật: docs/GEMINI_ACTIVATION.md.
+- Provider: chỉ `MockProvider`. `providerFactory.ts` chọn provider theo env (tắt hoặc mock; giá trị khác báo lỗi tiếng Việt kèm cách sửa), `rateLimit.ts` giới hạn theo khách cho route. Gemini đã gỡ khỏi code ngày 19/12/2026 theo quyết định của anh Tuấn (Gemini chỉ góp phần khi game đã có người dùng).
 - Tiến trình, Index, News, Earth: `lib/civprog/`, `lib/news/`, `lib/earth/`, trang `/earth` (đọc save, không ghi vào save game). Xem docs/CIVILIZATION_PROGRESSION.md và docs/EARTH_FRAMEWORK.md.
-- Phát hiện khi audit M3–M5: (1) SVG validator bỏ lọt `<path/onclick=…>` và `<path d="x"onmouseover=…>` (không có khoảng trắng trước `on…`); đã vá ở `validateSvg.ts` và `lib/families/art.ts`. Rủi ro thực tế thấp vì SVG do server vẽ. (2) Route chưa có giới hạn tần suất, mỗi cặp mới là một lần gọi tính tiền: đã thêm. (3) Route chưa có test HTTP: đã thêm 13 test.
+- Phát hiện khi audit M3–M5: (1) SVG validator bỏ lọt `<path/onclick=…>` và `<path d="x"onmouseover=…>` (không có khoảng trắng trước `on…`); đã vá ở `validateSvg.ts` và `lib/families/art.ts`. Rủi ro thực tế thấp vì SVG do server vẽ. (2) Route chưa có giới hạn tần suất, mỗi cặp mới là một lần gọi provider: đã thêm. (3) Route chưa có test HTTP: đã thêm 13 test.

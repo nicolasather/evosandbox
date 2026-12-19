@@ -2,17 +2,12 @@ import { createHash } from 'node:crypto';
 import type { CanonicalPair } from './pair';
 
 /* A provider turns a combination into METADATA (name, colour, family hint). It never returns SVG.
-   MockProvider is deterministic and needs no API key. A Gemini provider can replace it later
-   without changing the resolver (decision D2). */
-
-/** What a provider may ask about the two ingredients (names and classes only; never anything about the player). */
-export interface ProviderContext {
-  describe(id: string): { name: string; itemClass?: string } | undefined;
-}
+   MockProvider is deterministic and needs no API key. Another provider could replace it later without changing the
+   resolver (decision D2); none is planned before the game has players (19/12/2026). */
 
 export interface ItemProvider {
   readonly name: string;
-  generate(pair: CanonicalPair, ctx?: ProviderContext): Promise<unknown>;
+  generate(pair: CanonicalPair): Promise<unknown>;
 }
 
 const ADJ = ['Ashen', 'Coarse', 'Dun', 'Pale', 'Red', 'Smooth', 'Hollow', 'Woven', 'Gritty', 'Bright', 'Dry', 'Wet'];
