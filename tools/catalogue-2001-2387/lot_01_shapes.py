@@ -1,0 +1,133 @@
+"""Hình 2D (nét, không màu) cho lô 1 (item 2001–2050), hệ 100×100.
+
+Mỗi item: danh sách lớp [(z, opacity, [primitive...])]. Primitive:
+  ("P", "d-string")  đường SVG thô
+  ("C", cx, cy, r)   vòng tròn
+Lớp z=0 là khung mờ, z=1 hình chính, z=2 chi tiết, z=3 điểm nhấn.
+Quy ước: currentColor, không màu, không chữ, không nền. [Đề xuất] — chờ Anh Tuấn duyệt schema hình.
+"""
+
+F = ("P", "M4 4h92v92h-92z")  # khung
+
+def P(d):
+    return ("P", d)
+
+def C(cx, cy, r):
+    return ("C", cx, cy, r)
+
+SHAPES = {
+    2001: ("Strait", [  # eo biển: hai khối đất, nước ở giữa
+        P("M4 16H40L46 46L38 84H4Z M96 16H60L54 46L62 84H96Z"),
+        P("M48 30q2 -3 4 0t4 0M46 52q2 -3 4 0t4 0M48 72q2 -3 4 0t4 0"),
+    ]),
+    2002: ("Peninsula", [  # bán đảo: đất nhô ra nước
+        P("M6 14H58L70 34L60 52L88 74L58 90H30L22 70L8 58Z"),
+        P("M10 80q6 -4 12 0t12 0"),
+    ]),
+    2003: ("Archipelago", [  # quần đảo: nhiều đảo nhỏ
+        C(18, 26, 7), C(44, 16, 5), C(70, 30, 9), C(30, 60, 6), C(58, 62, 8), C(82, 70, 5), C(18, 84, 4),
+    ]),
+    2004: ("Continent", [  # châu lục: khối đất lớn, đường bờ không đều
+        P("M12 22L40 8L70 14L90 36L84 62L92 80L62 92L40 84L18 90L6 66L14 44Z"),
+        P("M30 40L46 36L58 50L44 62L32 56Z"),
+    ]),
+    2005: ("Atoll", [  # đảo san hô vòng: vòng đảo và đầm nước giữa
+        C(50, 50, 40), C(50, 50, 26), P("M24 58q8 6 14 0"),
+    ]),
+    2006: ("Strainer", [  # cái rây: lòng bát có lỗ, cán
+        P("M14 40Q50 90 86 40"), P("M14 40H86"), P("M86 40L96 30"),
+        C(34, 50, 3), C(50, 58, 3), C(66, 50, 3), C(42, 70, 3), C(58, 70, 3),
+    ]),
+    2007: ("Peeler", [  # dao bào vỏ: cán và lưỡi cong, vỏ cuộn
+        P("M12 80L30 62L78 14L88 22L40 70L22 88Z"),
+        P("M66 26q10 -4 16 6"), P("M30 66q4 -8 14 -10"),
+    ]),
+    2008: ("Tongs", [  # cái kẹp: hai nhánh chéo có trục
+        P("M32 10L66 84M68 10L34 84"), C(50, 46, 4),
+    ]),
+    2009: ("Shampoo", [  # dầu gội: chai có nắp và nhãn
+        P("M34 36H66V92H34Z"), P("M40 24H60V36H40Z"), P("M42 56H58M42 66H58"),
+    ]),
+    2010: ("Razor", [  # dao cạo: cán và lưỡi
+        P("M14 60H74L86 46H92V64H86L74 76H14Z"), P("M30 60V76M50 60V76"),
+    ]),
+    2011: ("Lotion", [  # kem dưỡng: lọ có vòi bơm
+        P("M28 44H72V92H28Z"), P("M40 44V34H60V44"), P("M50 34V20H66"), P("M40 62H60"),
+    ]),
+    2012: ("Nail polish", [  # sơn móng: lọ nhỏ và cọ
+        P("M30 50H62V92H30Z"), P("M38 50V40H54V50"), P("M70 20L84 34"), P("M66 26L78 14"),
+    ]),
+    2013: ("Face mask", [  # mặt nạ: khuôn mặt với lỗ mắt và miệng
+        P("M50 8C78 8 86 40 84 56C82 80 68 92 50 92C32 92 18 80 16 56C14 40 22 8 50 8Z"),
+        P("M32 42q8 -6 14 0M54 42q8 -6 14 0M38 70q12 8 24 0"),
+    ]),
+    2014: ("Tissue", [  # khăn giấy: hộp và tờ giấy kéo ra
+        P("M16 60H84V92H16Z"), P("M22 60V24H78V60"), P("M50 24V10q0 -4 6 -4H66V24"), P("M32 40h36M32 50h30"),
+    ]),
+    2015: ("Piano key", [  # phím đàn: các phím liền nhau, phím đen
+        P("M6 30H94V92H6Z"), P("M26 30V92M46 30V92M66 30V92M86 30V92"),
+        P("M20 30H32V60H20ZM40 30H52V60H40ZM72 30H84V60H72Z"),
+    ]),
+    2016: ("Guitar string", [  # dây đàn guitar: thân, cần đàn, dây
+        P("M30 56q-18 -4 -14 22q4 16 22 14q8 -2 10 -10q4 -18 -18 -26Z"),
+        P("M48 60L92 8"), P("M28 52L36 46"),
+        P("M42 62L92 14M40 58L42 66"),
+    ]),
+    2017: ("Reed", [  # cây sậy: thân dài và chùm lông ở ngọn
+        P("M46 96V20"), P("M50 96V26"),
+        P("M46 20q-6 -10 -4 -16M46 20q6 -8 8 -16M46 20q2 -10 0 -18"),
+        P("M48 56q-8 -2 -10 -10M50 70q8 -2 10 -10"),
+    ]),
+    2018: ("Sheet music", [  # bản nhạc: khuông và nốt
+        P("M8 18H92V84H8Z"), P("M8 34H92M8 46H92M8 58H92M8 70H92"),
+        C(30, 64, 5), P("M35 64V40"), C(60, 52, 5), P("M65 52V28"),
+    ]),
+    2019: ("Concert", [  # buổi hòa nhạc: sân khấu, khán giả và nốt nhạc
+        P("M4 66H96V74H4Z"), C(20, 50, 5), C(40, 46, 5), C(60, 46, 5), C(80, 50, 5),
+        P("M20 58V66M40 54V66M60 54V66M80 58V66"),
+        P("M70 22V8M70 8L84 14V26"), C(78, 26, 4),
+    ]),
+    2020: ("Stage", [  # sân khấu: sàn, rèm hai bên
+        P("M10 72H90L96 88H4Z"), P("M10 72L18 20H34V72M90 72L82 20H66V72"),
+        P("M34 20q16 8 32 0"),
+    ]),
+    2021: ("Recording studio", [  # phòng thu: tường tiêu âm và micro
+        P("M6 8H94V92H6Z"), P("M14 20H40V48H14ZM60 20H86V48H60ZM14 60H40V84H14ZM60 60H86V84H60Z"),
+        C(50, 50, 6), P("M50 56V70"),
+    ]),
+    2022: ("Vinyl", [  # đĩa than: nhiều vòng đồng tâm
+        C(50, 50, 44), C(50, 50, 32), C(50, 50, 18), C(50, 50, 3),
+        P("M76 18q-4 -2 -4 2"),
+    ]),
+    2023: ("Test tube", [  # ống nghiệm: thân tròn đáy, miệng và giá
+        P("M40 12H60V76Q60 90 50 90Q40 90 40 76Z"), P("M36 12H64"),
+        P("M44 40H56"), P("M20 92H80"),
+    ]),
+    2024: ("Beaker", [  # cốc thí nghiệm: có mỏ rót và vạch chia
+        P("M22 20L26 90H74L78 20Z"), P("M16 20H84"), P("M16 20L10 12"),
+        P("M34 64H66M36 46H64M38 80H62"),
+    ]),
+    2025: ("Flask", [  # bình tam giác: đáy rộng, cổ hẹp
+        P("M40 12H60V34L88 88H12L40 34Z"), P("M34 12H66"),
+        P("M28 74H72"),
+    ]),
+    2026: ("Lab coat", [  # áo blouse: thân, cổ và tay
+        P("M34 8L50 22L66 8L92 24L84 40L74 36V92H26V36L16 40L8 24Z"),
+        P("M50 22V92"), P("M40 56H46M54 56H60"),
+    ]),
+    2027: ("Goggles", [  # kính bảo hộ: hai tròng, cầu nối và dây
+        C(32, 50, 20), C(68, 50, 20), P("M52 46Q50 42 48 46"),
+        P("M12 40L2 34M88 40L98 34M12 56Q2 66 12 74M88 56Q98 66 88 74"),
+    ]),
+    2028: ("Specimen", [  # mẫu vật: lọ và vật mẫu bên trong
+        P("M28 30H72V88Q72 94 66 94H34Q28 94 28 88Z"), P("M34 22H66V30H34Z"),
+        C(50, 62, 12), P("M42 62q8 -6 16 0"),
+    ]),
+    2029: ("Scalpel", [  # dao mổ: cán rời và lưỡi nhỏ
+        P("M14 78L50 42L58 50L22 86Z"), P("M50 42L86 14L92 20L58 50"),
+        P("M14 78L22 86"),
+    ]),
+    2030: ("Forceps", [  # kẹp phẫu thuật: hai nhánh và mấu khóa
+        P("M24 8L46 72M76 8L54 72"), C(50, 80, 6), P("M40 30L60 30"),
+    ]),
+}
