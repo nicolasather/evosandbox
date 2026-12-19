@@ -1,0 +1,7 @@
+# Lô 4 — item 151–200 (Item Catalogue, dòng dữ liệu 151–200)
+
+- `batch04.py`: 50 item × 2 cách chế (nguyên liệu viết bằng tên, tự resolve sang id) + hình DSL 100×100 nét currentColor.
+- `build04.py batch04 svg batch01,batch02,batch03`: kiểm trùng tên/cặp với game và lô 1–3, vòng lặp, tham chiếu, grammar; sinh `svg/*_2d.svg`, `svg/*_25d.svg` (data-z). `render.py`: sinh `sheet_lo4.png` (vàng = 2D, xanh = 2.5D giả lập dịch lớp theo z).
+- Kết quả: 0 lỗi, 0 item không mở được. Đã xem sheet, làm lại 4 hình yếu (Rat Flea, Filovirus, Tulip Bulb, Late Blight) và 3 công thức yếu/trùng cặp.
+- [Giả định] Chân dung tác giả dùng chung khung đầu-vai, khác nhau bằng đạo cụ; nghĩa công thức là kiến thức Claude, chưa tra nguồn. Tsetse Fly + Pig yếu.
+- [Chưa kiểm tra] 2.5D chưa chạy Plate3D thật. Không merge main.
