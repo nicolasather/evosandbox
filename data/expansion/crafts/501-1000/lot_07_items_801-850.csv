@@ -1,0 +1,108 @@
+﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
+Rembrandt,801,Painting,Oil,đời thật,Rembrandt hội họa và sơn dầu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rembrandt,801,Painting,Light,đời thật,Rembrandt hội họa và ánh sáng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rembrandt,801,Painter,Canvas,đời thật,Rembrandt họa sĩ và toan vẽ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Claude Monet,802,Painting,Water lily,đời thật,Monet hội họa và hoa súng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Claude Monet,802,Painter,Garden,đời thật,Monet họa sĩ và khu vườn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Frida Kahlo,803,Painting,Self-portrait,đời thật,Kahlo hội họa và chân dung tự họa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Frida Kahlo,803,Painter,Mexico,đời thật,Kahlo họa sĩ và Mexico,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Charlie Chaplin,804,Film,Comedy,đời thật,Chaplin điện ảnh và hài kịch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Charlie Chaplin,804,Film,Hat,đời thật,Chaplin điện ảnh và mũ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Walt Disney,805,Animation,Film,đời thật,Disney hoạt hình và điện ảnh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Walt Disney,805,Animation,Cartoon,đời thật,Disney hoạt hình và phim hoạt hình,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Alfred Hitchcock,806,Film,Suspense,đời thật,Hitchcock điện ảnh và hồi hộp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Alfred Hitchcock,806,Film,Camera,đời thật,Hitchcock điện ảnh và máy quay,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pelé,807,Football,Ball,đời thật,Pelé bóng đá và quả bóng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pelé,807,Football,Boot,đời thật,Pelé bóng đá và giày,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Marco Polo,808,Silk,Caravan,đời thật,Polo lụa và đoàn lữ hành,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Marco Polo,808,Silk Road,Ship,đời thật,Polo con đường tơ lụa và tàu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Christopher Columbus,809,Ship,Map,đời thật,Columbus tàu và bản đồ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Christopher Columbus,809,Ship,Chart,đời thật,Columbus tàu và hải đồ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Christopher Columbus,809,Ship,Sextant,đời thật,Columbus tàu và sextant,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Vasco da Gama,810,Ship,Astrolabe,đời thật,Da Gama tàu và thiên văn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Vasco da Gama,810,Ship,Navigator,đời thật,Da Gama tàu và hoa tiêu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Vasco da Gama,810,Ship,Star chart,đời thật,Da Gama tàu và bản đồ sao,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ferdinand Magellan,811,Ship,Compass rose,đời thật,Magellan tàu và hoa la bàn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ferdinand Magellan,811,Ship,Cartographer,đời thật,Magellan tàu và nhà bản đồ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+James Cook,812,Ship,Chronometer,đời thật,Cook tàu và đồng hồ hàng hải,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+James Cook,812,Ship,Quadrant,đời thật,Cook tàu và phần tư vòng tròn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Roald Amundsen,813,Sled,Dog,đời thật,Amundsen xe trượt và chó kéo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Roald Amundsen,813,Sled,Ice,đời thật,Amundsen xe trượt và băng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Yuri Gagarin,814,Spacecraft,Pilot,đời thật,Gagarin tàu vũ trụ và phi công,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Yuri Gagarin,814,Rocket,Pilot,đời thật,Gagarin tên lửa và phi công,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Sergei Korolev,815,Rocket,Engineer,đời thật,Korolev tên lửa và kỹ sư,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Sergei Korolev,815,Rocket,Design,đời thật,Korolev tên lửa và thiết kế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Wernher von Braun,816,Rocket,Blueprint,đời thật,Von Braun tên lửa và bản vẽ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Wernher von Braun,816,Rocket,Scientist,đời thật,Von Braun tên lửa và nhà khoa học,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Elon Musk,817,Rocket,Electric car,đời thật,Musk tên lửa và xe điện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Elon Musk,817,Electric car,Battery,đời thật,Musk xe điện và pin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Napoleon Bonaparte,818,Army,Cannon,đời thật,Napoleon quân đội và pháo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Napoleon Bonaparte,818,Army,Crown,đời thật,Napoleon quân đội và vương miện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Julius Caesar,819,Army,Legion,đời thật,Caesar quân đội và quân đoàn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Julius Caesar,819,Army,Shield,đời thật,Caesar quân đội và khiên,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Genghis Khan,820,Horse,Arrow,đời thật,Thành Cát Tư Hãn ngựa và tên,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Genghis Khan,820,Horse,Yurt,đời thật,Thành Cát Tư Hãn ngựa và lều yurt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Genghis Khan,820,Horse,Empire,đời thật,Thành Cát Tư Hãn ngựa và đế chế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+George Washington,821,Army,Constitution,đời thật,Washington quân đội và hiến pháp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+George Washington,821,Army,Flag,đời thật,Washington quân đội và cờ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Abraham Lincoln,822,Law,Constitution,đời thật,Lincoln luật và hiến pháp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Abraham Lincoln,822,Law,Speech,đời thật,Lincoln luật và diễn văn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Mahatma Gandhi,823,Cotton,Spinning wheel,đời thật,Gandhi vải và guồng quay tơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Mahatma Gandhi,823,Salt,Protest,đời thật,Gandhi muối và biểu tình,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Winston Churchill,824,Speech,Cigar,đời thật,Churchill diễn văn và xì gà,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Winston Churchill,824,Speech,Army,đời thật,Churchill diễn văn và quân đội,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Martin Luther King Jr.,825,Speech,Protest,đời thật,King diễn văn và biểu tình,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Martin Luther King Jr.,825,Speech,Crowd,đời thật,King diễn văn và đám đông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+John Maynard Keynes,826,Economics,Bank,đời thật,Keynes kinh tế và ngân hàng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+John Maynard Keynes,826,Economics,Stock,đời thật,Keynes kinh tế và cổ phiếu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+John Maynard Keynes,826,Economics,Policy,đời thật,Keynes kinh tế và chính sách,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Hammurabi,827,Law,Stone,đời thật,Hammurabi luật và đá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Hammurabi,827,Law,Clay tablet,đời thật,Hammurabi luật và bảng đất sét,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Joan of Arc,828,Army,Armor,đời thật,Jeanne d'Arc quân đội và áo giáp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Joan of Arc,828,Army,Banner,đời thật,Jeanne d'Arc quân đội và cờ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Queen Victoria,829,Crown,Empire,đời thật,Victoria vương miện và đế chế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Queen Victoria,829,Crown,Palace,đời thật,Victoria vương miện và cung điện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Coal seam,830,Peat,Pressure,đời thật,Vỉa than và than bùn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Coal seam,830,Coal,Rock,đời thật,Vỉa than và đá,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ruby,831,Corundum,Chromium,đời thật,Hồng ngọc và corundum,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ruby,831,Gem,Chromium,đời thật,Hồng ngọc và crom,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Emerald,832,Beryl,Chromium,đời thật,Lục bảo và beryl,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Emerald,832,Gem,Beryllium,đời thật,Lục bảo và beri,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pearl,833,Oyster,Sand,đời thật,Ngọc trai và hàu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pearl,833,Oyster,Shell,đời thật,Ngọc trai và vỏ hàu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Amber,834,Resin,Tree,đời thật,Hổ phách và nhựa cây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Amber,834,Resin,Sand,đời thật,Hổ phách và cát,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Salt flat,835,Salt,Desert,đời thật,Đồng muối và sa mạc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Salt flat,835,Salt,Plain,đời thật,Đồng muối và đồng bằng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Gypsum,836,Gypsum,Water,đời thật,Thạch cao và nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Gypsum,836,Lime,Sulfur,đời thật,Thạch cao và vôi lưu huỳnh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Gypsum,836,Limestone,Sulfur,đời thật,Thạch cao và đá vôi lưu huỳnh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Cement powder,837,Lime,Clay,đời thật,Xi măng bột và vôi đất sét,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Cement powder,837,Clay,Gypsum,đời thật,Xi măng bột đất sét và thạch cao,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fiberboard,838,Wood,Glue,đời thật,Ván sợi và gỗ keo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fiberboard,838,Wood,Resin,đời thật,Ván sợi và nhựa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Steel beam,839,Steel Plate,Rivet,đời thật,Dầm thép và đinh tán,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Steel beam,839,Steel,Rivet,đời thật,Dầm thép và đinh tán thép,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rebar,840,Steel,Rope,đời thật,Thép cốt và dây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rebar,840,Steel,Ribbed,đời thật,Thép gân và thép cốt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rebar,840,Iron,Concrete,đời thật,Thép cốt sắt và bê tông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Dam,841,Concrete,River,đời thật,Đập bê tông và sông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Dam,841,Concrete,Gate,đời thật,Đập bê tông và cổng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Canal,842,Water,Lock,đời thật,Kênh nước và cửa âu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Canal,842,Water,Shovel,đời thật,Kênh nước và xẻng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Harbor,843,Ship,Pier,đời thật,Bến cảng và cầu tàu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Harbor,843,Ship,Water,đời thật,Bến cảng và nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Airport,844,Aircraft,Runway,đời thật,Sân bay máy bay và đường băng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Airport,844,Aircraft,Terminal,đời thật,Sân bay máy bay và nhà ga,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Railway station,845,Train,Platform,đời thật,Nhà ga đường sắt và sân ga,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Railway station,845,Train,Track,đời thật,Nhà ga đường sắt và đường ray,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm và đường hầm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Subway,846,Train,Electric,đời thật,Tàu điện ngầm và điện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Stadium,847,Football,Seat,đời thật,Sân vận động bóng đá và ghế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Stadium,847,Concrete,Seat,đời thật,Sân vận động bê tông và ghế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Museum building,848,Stone,Glass,đời thật,Bảo tàng đá và kính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Museum building,848,Stone,Museum,đời thật,Bảo tàng đá và trưng bày,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+School,849,Brick,Book,đời thật,Trường học gạch và sách,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+School,849,Brick,Chalk,đời thật,Trường học gạch và phấn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+University,850,School,Research,đời thật,Đại học và nghiên cứu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+University,850,School,Laboratory,đời thật,Đại học và phòng thí nghiệm,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
