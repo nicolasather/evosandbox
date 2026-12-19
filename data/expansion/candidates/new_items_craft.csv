@@ -1047,6 +1047,269 @@ Food replicator,tương lai,3D printer + Energy,Máy tái tạo thức ăn,Item 
 Teleporter,tương lai,Quantum Mechanics + Energy,Máy dịch chuyển tức thời,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Force field,tương lai,Energy + Shield,Trường lực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Sphinx,tương lai,Lion + Stone,Nhân sư,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cheetah,đời thật,Lion + Wind,Báo gêpa chạy nhanh nhất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Camel,đời thật,Horse + Sand,Lạc đà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seal,đời thật,Dog + Ocean,Hải cẩu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lobster,đời thật,Crab + Ocean,Tôm hùm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seahorse,đời thật,Horse + Ocean,Cá ngựa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Goldfish,đời thật,Carp + Gold,Cá vàng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Salamander,đời thật,Frog + Fire,Kỳ giông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hawk,đời thật,Eagle + Hunting,Diều hâu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Owl,đời thật,Eagle + Moon,Cú,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Swan,đời thật,Duck + Water,Thiên nga,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Goose,đời thật,Duck + Migration,Ngỗng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Albatross,đời thật,Eagle + Ocean,Hải âu lớn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sabre-toothed cat,đời thật,Lion + Fossil,Hổ răng kiếm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trilobite,đời thật,Fossil + Time,Bọ ba thùy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Homo erectus,đời thật,Fire + Fossil,Người Homo erectus,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Australopithecus,đời thật,Chimpanzee + Fossil,Vượn người phương Nam,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cactus,đời thật,Plant + Sand,Xương rồng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Daisy,đời thật,Grass + Sun,Hoa cúc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Moss,đời thật,Plant + Soil,Rêu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fern,đời thật,Plant + Fossil,Dương xỉ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Truffle,đời thật,Mushroom + Dog,Nấm cục,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kelp,đời thật,Seaweed + Water,Tảo bẹ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Algae,đời thật,Plant + Sun,Tảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Corn,đời thật,Grass + Maize,Ngô,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gelato,đời thật,Ice cream + Sugar,Kem Ý,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Espresso,đời thật,Coffee Machine + Water,Cà phê espresso,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peking duck,đời thật,Duck + Pancake,Vịt quay Bắc Kinh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mapo tofu,đời thật,Chili pepper + Soy Sauce,Đậu phụ Tứ Xuyên,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Banh xeo,đời thật,Rice + Shrimp,Bánh xèo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tandoori chicken,đời thật,Yogurt + Oven,Gà tandoori,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tabbouleh,đời thật,Parsley + Lemon,Salad tabbouleh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Escargot,đời thật,Butter + Garlic,Ốc sên kiểu Pháp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Souffle,đời thật,Egg + Oven,Bánh soufflé,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Blini,đời thật,Pancake + Butter,Bánh blini,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Barbecue,đời thật,Fire + Grill,Thịt nướng BBQ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Muffin,đời thật,Flour + Oven,Bánh muffin,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peanut butter,đời thật,Peanut + Sugar,Bơ đậu phộng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Feta,đời thật,Sheep + Salt,Phô mai feta,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Whiskey,đời thật,Barley + Oak,Rượu whisky,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cocktail,đời thật,Ice + Lemon,Cocktail,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Matcha,đời thật,Tea Leaf + Whisk,Bột trà xanh matcha,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vinegar,đời thật,Wine + Cooking,Giấm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pesto,đời thật,Basil + Garlic,Sốt pesto,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Steak,đời thật,Fire + Salt,Bít tết,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Salad,đời thật,Lettuce + Bowl,Salad,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cake,đời thật,Sugar + Oven,Bánh ngọt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fluorite,đời thật,Fluorine + Calcium,Fluorit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Apatite,đời thật,Calcium + Bone,Apatit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Magnetite,đời thật,Iron + Compass,Magnetit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Halite,đời thật,Salt + Mine,Muối mỏ halit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sylvite,đời thật,Potassium + Mine,Sylvit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Anthracite,đời thật,Coal + Time,Than antraxit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Uranium,đời thật,Pitchblende + Mine,Uranium,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Thorium,đời thật,Radioactivity + Mine,Thorium,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Radium,đời thật,Pitchblende + Radioactivity,Radi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Palladium,đời thật,Platinum + Mine,Palađi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cadmium,đời thật,Zinc + Mine,Cadmi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Krypton,đời thật,Argon + Air,Krypton,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bromine,đời thật,Salt + Chemistry,Brom,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iodine,đời thật,Seaweed + Chemistry,Iot,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Phosphorus,đời thật,Bone + Match,Photpho,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Selenium,đời thật,Sulfur + Solar Panel,Selen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Arsenic,đời thật,Sulfur + Mine,Asen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hypatia of Alexandria,đời thật,Mathematics + Astronomy,Hypatia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pierre de Fermat,đời thật,Modular Arithmetic + Probability,Pierre de Fermat,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lord Kelvin,đời thật,Thermodynamics + Physics,Lord Kelvin,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+James Prescott Joule,đời thật,Heat + Energy,James Prescott Joule,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Georg Ohm,đời thật,Electricity + Physics,Georg Ohm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Alessandro Volta,đời thật,Electricity + Frog,Alessandro Volta,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+André-Marie Ampère,đời thật,Electricity + Wire,André-Marie Ampère,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+J. Robert Oppenheimer,đời thật,Manhattan Project + Quantum Mechanics,J. Robert Oppenheimer,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Jonas Salk,đời thật,Vaccine + Medicine,Jonas Salk,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Carl Linnaeus,đời thật,Biology + Plant,Carl Linnaeus,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Humphry Davy,đời thật,Electrolysis + Sodium,Humphry Davy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fritz Haber,đời thật,Nitrogen + Ammonia,Fritz Haber,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gottlieb Daimler,đời thật,Internal Combustion Engine + Motorcycle,Gottlieb Daimler,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+George Stephenson,đời thật,Railway + Rocket,George Stephenson,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Louis Daguerre,đời thật,Camera + Silver,Louis Daguerre,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bill Gates,đời thật,Windows Operating System + Computer,Bill Gates,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sky,đời thật,Air + Sun,Bầu trời,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cloud,đời thật,Air + Rain,Mây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Snow,đời thật,Ice + Wind,Tuyết,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Night,đời thật,Moon + Time,Ban đêm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Day,đời thật,Sun + Time,Ban ngày,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Metal,đời thật,Iron + Copper,Kim loại (khái niệm),Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fat,đời thật,Cow + Heat,Mỡ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Meat,đời thật,Cow + Fire,Thịt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hide,đời thật,Cow + Axe,Da thú,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fish,đời thật,Ocean + Egg,Cá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bird,đời thật,Air + Egg,Chim,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Insect,đời thật,Plant + Air,Côn trùng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lizard,đời thật,Frog + Sun,Thằn lằn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tree,đời thật,Wood + Plant,Cây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Leaf,đời thật,Plant + Wind,Lá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Flower,đời thật,Plant + Honey,Hoa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seed,đời thật,Plant + Wheat,Hạt giống,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Root,đời thật,Plant + Earth,Rễ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+River,đời thật,Water + Earth,Sông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lake,đời thật,Water + Clay,Hồ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sea,đời thật,Ocean + Sand,Biển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Island,đời thật,Ocean + Earth,Đảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mountain,đời thật,Stone + Soil,Núi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hill,đời thật,Soil + Grass,Đồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cave,đời thật,Stone + Air,Hang động,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Land,đời thật,Earth + Grass,Vùng đất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Knife,đời thật,Iron + Bone,Dao,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Saw,đời thật,Iron + Axe,Cưa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nail,đời thật,Iron + Needle,Đinh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Screw,đời thật,Iron + Gear,Ốc vít,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Plow,đời thật,Wood + Cow,Cái cày,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+House,đời thật,Wood + Clay,Ngôi nhà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wall,đời thật,Stone + Earth,Bức tường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Barn,đời thật,Wood + Fence,Kho thóc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Farm,đời thật,Wheat + Soil,Nông trại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Field,đời thật,Plant + Rain,Cánh đồng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Garden,đời thật,Fence + Plant,Khu vườn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Market,đời thật,Trade + City,Chợ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bridge,đời thật,Road + Stone,Cầu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tower,đời thật,Stone + Castle,Tháp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Jar,đời thật,Clay + Oven,Cái chum,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bottle,đời thật,Glass + Kiln,Cái chai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cup,đời thật,Glass + Bowl,Cái cốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lamp,đời thật,Candle + Fire,Cái đèn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wool,đời thật,Sheep + Needle,Len,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cotton,đời thật,Plant + Needle,Bông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Leather,đời thật,Cow + Salt,Da thuộc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Robe,đời thật,Cloth + Coat,Áo choàng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ink,đời thật,Charcoal + Ash,Mực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Story,đời thật,Language + Fire,Câu chuyện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Song,đời thật,Music + Time,Bài hát,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Magic,đời thật,Fire + Light,Phép thuật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+King,đời thật,Crown + Law,Nhà vua,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Magnet,đời thật,Compass + Stone,Nam châm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Motor,đời thật,Engine + Gear,Động cơ điện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Anchor,đời thật,Iron + Rope,Neo tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Furnace,đời thật,Kiln + Coal,Lò nung,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mill,đời thật,Wheat + Stone,Cối xay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Feather,đời thật,Hen + Air,Lông vũ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fur,đời thật,Bear + Coat,Lông thú,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Claw,đời thật,Bear + Bone,Móng vuốt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tooth,đời thật,Bone + Dog,Răng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Horn,đời thật,Cow + Bone,Sừng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nest,đời thật,Egg + Grass,Tổ chim,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shell,đời thật,Ocean + Stone,Vỏ sò,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Coral,đời thật,Ocean + Plant,San hô,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gem,đời thật,Diamond + Pearl,Đá quý,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Poison,đời thật,Frog + Medicine,Chất độc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Oil,đời thật,Plant + Heat,Dầu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Star,đời thật,Sky + Night,Ngôi sao,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Forest,đời thật,Tree + Deer,Rừng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fruit,đời thật,Tree + Seed,Trái cây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Valley,đời thật,Mountain + River,Thung lũng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Leaf litter,đời thật,Leaf + Time,Thảm lá mục,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wing,đời thật,Bird + Air,Cánh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Web,đời thật,Insect + Rope,Mạng nhện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Silk,đời thật,Insect + Cloth,Tơ lụa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Thread,đời thật,Cotton + Needle,Sợi chỉ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Book,đời thật,Paper + Story,Cuốn sách,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Country,đời thật,Land + King,Quốc gia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dream,đời thật,Night + Magic,Giấc mơ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fear,đời thật,Night + Cave,Nỗi sợ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Love,đời thật,Music + Flower,Tình yêu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Queen,đời thật,Crown + King,Nữ hoàng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shoe,đời thật,Leather + Needle,Giày,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bread dough,đời thật,Flour + Salt,Bột nhào,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cheese,đời thật,Milk + Cave,Phô mai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tea,đời thật,Leaf + Fire,Trà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Soup,đời thật,Meat + Salt,Súp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vegetable,đời thật,Plant + Leaf,Rau củ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Leopard,đời thật,Lion + Forest,Báo hoa mai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Panther,đời thật,Cat + Night,Báo đen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lynx,đời thật,Cat + Forest,Linh miêu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Puma,đời thật,Cat + Mountain,Sư tử núi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fox,đời thật,Wolf + Forest,Cáo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Panda,đời thật,Bear + Forest,Gấu trúc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Koala,đời thật,Bear + Leaf,Gấu koala,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rhinoceros,đời thật,Horse + Horn,Tê giác,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Giraffe,đời thật,Deer + Leaf,Hươu cao cổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Llama,đời thật,Camel + Mountain,Lạc đà không bướu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Orangutan,đời thật,Chimpanzee + Tree,Đười ươi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lemur,đời thật,Chimpanzee + Forest,Vượn cáo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Otter,đời thật,Fish + River,Rái cá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Walrus,đời thật,Seal + Ice,Hải mã,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dolphin,đời thật,Fish + Ocean,Cá heo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shark,đời thật,Fish + Tooth,Cá mập,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Octopus,đời thật,Fish + Ink,Bạch tuộc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Starfish,đời thật,Fish + Shell,Sao biển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Eel,đời thật,Fish + Electricity,Lươn / Cá chình,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trout,đời thật,Fish + Lake,Cá hồi nước ngọt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crocodile,đời thật,Lizard + River,Cá sấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Komodo dragon,đời thật,Lizard + Island,Rồng Komodo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iguana,đời thật,Lizard + Tree,Kỳ nhông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chameleon,đời thật,Lizard + Camouflage,Tắc kè hoa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gecko,đời thật,Lizard + Wall,Tắc kè,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toad,đời thật,Frog + Poison,Cóc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Parrot,đời thật,Bird + Feather,Vẹt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Flamingo,đời thật,Bird + Lake,Hồng hạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pigeon,đời thật,Bird + City,Bồ câu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crow,đời thật,Bird + Tree,Quạ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hummingbird,đời thật,Bird + Flower,Chim ruồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Woodpecker,đời thật,Bird + Wood,Chim gõ kiến,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pelican,đời thật,Bird + Ocean,Bồ nông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bee,đời thật,Insect + Honey,Ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ant,đời thật,Insect + Soil,Kiến,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Termite,đời thật,Insect + Wood,Mối,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spider,đời thật,Insect + Silk,Nhện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Scorpion,đời thật,Crab + Claw,Bọ cạp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dragonfly,đời thật,Insect + Wing,Chuồn chuồn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Firefly,đời thật,Insect + Light,Đom đóm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beetle,đời thật,Insect + Shell,Bọ cánh cứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Grasshopper,đời thật,Insect + Grass,Châu chấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cockroach,đời thật,Insect + Night,Gián,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Snail,đời thật,Shell + Garden,Ốc sên,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dodo,đời thật,Bird + Island,Chim dodo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Velociraptor,đời thật,Bird + Claw,Khủng long Velociraptor,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pterodactyl,đời thật,Bird + Wing,Thằn lằn bay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ammonite,đời thật,Fossil + Shell,Cúc đá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Neanderthal,đời thật,Cave + Stone Tool,Người Neanderthal,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bamboo,đời thật,Grass + Forest,Tre,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Maple,đời thật,Tree + Leaf,Cây phong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rose,đời thật,Flower + Love,Hoa hồng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Venus flytrap,đời thật,Insect + Leaf,Cây bắt ruồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cinnamon,đời thật,Tree + Trade,Quế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nutmeg,đời thật,Tree + Island,Nhục đậu khấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Clove,đời thật,Flower + Island,Đinh hương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ginger,đời thật,Root + Medicine,Gừng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wasabi,đời thật,Radish + Root,Mù tạt xanh Nhật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lemongrass,đời thật,Grass + Tea,Sả,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dragon fruit,đời thật,Cactus + Seed,Thanh long,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beet,đời thật,Root + Sugar,Củ cải đường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lasagna,đời thật,Cheese + Tomato,Lasagna,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cappuccino,đời thật,Espresso + Cup,Cappuccino,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hot pot,đời thật,Soup + Vegetable,Lẩu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Masala chai,đời thật,Tea + Milk,Trà masala,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Foie gras,đời thật,Goose + Fat,Gan ngỗng béo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Raclette,đời thật,Cheese + Fire,Raclette,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Caviar,đời thật,Fish + Egg,Trứng cá muối,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Quesadilla,đời thật,Cheese + Corn,Quesadilla,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tamale,đời thật,Corn + Leaf,Tamale,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Brownie,đời thật,Cake + Butter,Bánh brownie,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Coffee,đời thật,Coffee Machine + Cup,Cà phê,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Black tea,đời thật,Tea Leaf + Cup,Trà đen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sriracha,đời thật,Chili pepper + Vinegar,Tương ớt Sriracha,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Calcite,đời thật,Limestone + Cave,Canxit,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Turquoise,đời thật,Copper + Gem,Ngọc lam,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Borax,đời thật,Salt + Lake,Hàn the borax,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peat,đời thật,Moss + Time,Than bùn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cobalt,đời thật,Metal + Mine,Coban,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nickel,đời thật,Metal + Steel,Niken,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tungsten,đời thật,Metal + Heat,Vonfram,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gallium,đời thật,Metal + LED,Gali,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Germanium,đời thật,Metal + Semiconductor,Gecmani,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Neodymium,đời thật,Magnet + Metal,Neodymi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Radon,đời thật,Radium + Radioactivity,Radon,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Alfred Russel Wallace,đời thật,Natural selection + Island,Alfred Russel Wallace,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Robert Fulton,đời thật,Steam Engine + River,Robert Fulton,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Jean-Jacques Rousseau,đời thật,Democracy + Book,Jean-Jacques Rousseau,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Charlemagne,đời thật,King + Church,Charlemagne,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Elizabeth I,đời thật,Queen + Ship,Elizabeth I,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Louis XIV,đời thật,King + Sun,Louis XIV,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Johann Wolfgang von Goethe,đời thật,Book + Writing,Johann Wolfgang von Goethe,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mark Twain,đời thật,River + Writing,Mark Twain,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ernest Hemingway,đời thật,Book + Sea,Ernest Hemingway,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
