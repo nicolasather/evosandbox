@@ -1,0 +1,1656 @@
+{
+ "lot": "1751-1800",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1751,
+   "item": "Stable",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Horse",
+      "Fence"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Horse",
+      "Rope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1752,
+   "item": "Coop",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hen",
+      "Wood"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Hen",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1753,
+   "item": "Bankruptcy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Debt",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Debt",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1754,
+   "item": "Methane",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Carbon",
+      "Hydrogen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Coal",
+      "Hydrogen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1755,
+   "item": "Benzene",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Methane",
+      "Steam"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Coal",
+      "Methane"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1756,
+   "item": "Glucose",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sugar",
+      "Water"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Sugar",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1757,
+   "item": "Starch",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Potato Tuber",
+      "Water"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Flour",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1758,
+   "item": "Cellulose",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Raw Cotton Fabric",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Cotton Boll",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1759,
+   "item": "Carbon monoxide",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Carbon",
+      "Oxygen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Coal",
+      "Oxygen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1760,
+   "item": "Ozone",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Oxygen",
+      "Lightning"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Oxygen",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1761,
+   "item": "Hydrogen peroxide",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Water",
+      "Oxygen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Hydrogen",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1762,
+   "item": "Aluminum",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bauxite",
+      "Electricity"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Bauxite",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1763,
+   "item": "Salt water",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Salt",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Salt",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1764,
+   "item": "Mercury planet",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Mercury",
+      "Planet"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Planet",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1765,
+   "item": "Pluto",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Planet",
+      "Ice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Planet",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1766,
+   "item": "Galaxy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Star",
+      "Earth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Star",
+      "Moon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1767,
+   "item": "Solar system",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sun",
+      "Orbit"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Sun",
+      "Galaxy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1768,
+   "item": "Universe",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Galaxy",
+      "Time"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Galaxy",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1769,
+   "item": "Orbit",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Planet",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Planet",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1770,
+   "item": "Light year",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Light",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Light",
+      "Year"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1771,
+   "item": "Cough",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Infection",
+      "Air"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Virus Particle",
+      "Air"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1772,
+   "item": "Headache",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Virus Particle",
+      "Brain"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Bacterium",
+      "Brain"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1773,
+   "item": "Infection",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bacterium",
+      "Wound"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Bacterium",
+      "Blood"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1774,
+   "item": "Wound",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Knife",
+      "Skin"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Stone",
+      "Skin"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1775,
+   "item": "Cancer",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cell Biology",
+      "Gene"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Cell Biology",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1776,
+   "item": "Diabetes",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Glucose",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Glucose",
+      "Gene"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1777,
+   "item": "Asthma",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Smoke",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Ash",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1778,
+   "item": "Surgery",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Knife"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Scalpel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1779,
+   "item": "Stitch",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Needle",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Needle",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1780,
+   "item": "Cast",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plaster",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Plaster",
+      "Linen"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1781,
+   "item": "Therapy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Yoga"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1782,
+   "item": "Diagnosis",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Stethoscope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1783,
+   "item": "Clinic",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "City"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1784,
+   "item": "Ward",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hospital",
+      "Bed"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Hospital",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1785,
+   "item": "Stretcher",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Bamboo"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Leather"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1786,
+   "item": "Hardware",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Steel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1787,
+   "item": "Network",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Rope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Electricity"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1788,
+   "item": "Password",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1789,
+   "item": "Bug",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Ant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Biology"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1790,
+   "item": "Code",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Algorithm",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Algorithm",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1791,
+   "item": "App",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Computer",
+      "Chat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Computer",
+      "Code"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1792,
+   "item": "Website",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Network",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Network",
+      "Paper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1793,
+   "item": "Browser",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Network",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Network",
+      "Camera"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1794,
+   "item": "Chat",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Language",
+      "Network"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Language",
+      "Telephone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1795,
+   "item": "Video",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Camera",
+      "Television"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Camera",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1796,
+   "item": "Photo",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Camera",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Camera",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1797,
+   "item": "Stone Age",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone Tool",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Stone",
+      "Clay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1798,
+   "item": "Bronze Age",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bronze",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Bronze",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1799,
+   "item": "Iron Age",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Iron",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Iron",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  },
+  {
+   "no": 1800,
+   "item": "Middle Ages",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Castle",
+      "Time"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    },
+    {
+     "ingredients": [
+      "Castle",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–6"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1751_1800/",
+   "weak_art": [
+    "Bankruptcy",
+    "Carbon monoxide",
+    "Headache",
+    "Pluto",
+    "Hydrogen peroxide",
+    "Surgery",
+    "Cast",
+    "Cough",
+    "Diabetes"
+   ]
+  }
+ ]
+}
