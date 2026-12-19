@@ -1,0 +1,50 @@
+1401|Iron+Wooden Digging Stick|Plank+Steel|Lưỡi sắt gắn cán đào đất|Cán gỗ lắp lưỡi thép
+1402|Sickle+Plank|Steel+Sickle|Lưỡi hái gắn cán ván dài|Lưỡi hái thép cán dài
+1403|Plank+Rope|Leather+Water|Ván ghép dây thành xô|Xô da múc nước
+1404|Oak+Plank|Plank+Iron|Ván sồi đóng thùng|Ván ghép đai sắt
+1405|Jute+Sewing|Jute+Rope|Khâu vải đay thành bao|Đay se dây buộc miệng bao
+1406|Fat+Lye|Vegetable Oil+Potash|Mỡ nấu với kiềm|Dầu thực vật nấu với tro kiềm
+1407|Wool+Sewing|Cloth+Wool|Len khâu thành chăn|Vải và len thành chăn
+1408|Cloth+Window|Linen+Window|Vải che cửa sổ|Vải lanh che cửa sổ
+1409|Wool+Upright Two Beam Loom|Cotton+Upright Two Beam Loom|Dệt len thành thảm|Dệt bông thành thảm
+1410|Bronze+Stone Mold|Metal+Tower|Đúc đồng thành chuông|Chuông treo trên tháp
+1411|Iron Door Lock+Metal|Brass+Casting|Chìa mở khóa sắt|Đúc chìa bằng đồng thau
+1412|Metal+Fish|Iron+Fishing Line|Móc kim loại câu cá|Móc sắt buộc dây
+1413|Paired Blades+Iron|Knife+Lever|Hai lưỡi sắt ghép cắt|Hai dao lắp trục
+1414|Feather+Ink|Writing Quill+Metal|Lông chim chấm mực|Ngòi kim loại cho bút lông
+1415|Fur+Wood|Oil Paint+Fur|Lông thú buộc vào cán gỗ|Lông thú chấm sơn dầu
+1416|Telescope+Lens|Triangular Optical Prism+Telescope|Hai ống kính viễn vọng ghép đôi|Lăng kính trong ống nhòm
+1417|Lamp+Glass|Candle+Metal|Đèn có chụp kính|Nến trong khung kim loại
+1418|Feather+Wood|Paper+Bamboo|Quạt lông gắn cán|Quạt giấy nan tre
+1419|Heat+Metal|Electric stove+Fan|Kim loại tỏa nhiệt|Bếp điện cùng quạt thổi hơi nóng
+1420|Clay+Mesopotamian Reed Stylus|Plank+Beeswax|Bảng đất sét ghi bằng bút lau|Ván phủ sáp ong
+1421|Engine+Wheel|Henry Ford+Automobile|Động cơ truyền bánh xe|Sản xuất ô tô hàng loạt
+1422|Locomotive+Cart|Railway+Cart|Đầu máy kéo các toa|Toa chạy trên đường ray
+1423|Train+Road|Electric Motor+Train|Tàu chạy trong phố|Xe điện chạy trong thành phố
+1424|Rocket+Ship|Space plane+Rocket|Tàu có tên lửa đẩy|Tên lửa đưa tàu vào không gian
+1425|Sealed Kayak Hull+Oar|Boat+Hide|Thân thuyền kín chèo bằng mái|Thuyền bọc da
+1426|Wood+Snow|Ice+Plank|Ván gỗ trượt trên tuyết|Ván trượt trên băng
+1427|Wheel+Plank|Axle+Wood|Bánh xe gắn thùng ván|Trục gỗ nối bánh xe
+1428|Wagon+Horse|Wagon+Curtain|Xe ngựa kéo|Xe có rèm che
+1429|Sailboat+Money|Sailboat+Gold|Thuyền buồm sang trọng|Thuyền buồm dát vàng
+1430|Rain+Electricity|Cloud+Electricity|Mưa kèm tia điện|Mây tích điện
+1431|Cloud+Land|Cloud+Sea|Mây thấp phủ mặt đất|Mây thấp phủ mặt biển
+1432|Thunder+Wind|Cloud+Wind|Sấm kèm gió mạnh|Gió đẩy mây đen
+1433|Mountain+Fire|Mountain+Heat|Núi phun lửa|Núi nóng chảy
+1434|River+Rain|Water+Land|Mưa làm sông tràn bờ|Nước phủ đất liền
+1435|Mountain+Snow|Snow+Gravity|Tuyết trượt xuống sườn núi|Trọng lực kéo tuyết đổ
+1436|Sky+Rain|Rain+Light|Mưa và nắng tạo cầu vồng|Ánh sáng tán sắc qua hạt mưa
+1437|Sun+Moon|Moon+Earth|Mặt Trăng che Mặt Trời|Bóng của Trái Đất che Mặt Trăng
+1438|Ice+Sun|Ice+Star|Khối băng bay gần Mặt Trời|Băng bay vào quỹ đạo gần sao
+1439|Meteoroid+Air|Meteoroid+Fire|Thiên thạch vào khí quyển|Thiên thạch cháy sáng
+1440|Meteoroid+Gravity|Stone+Planet|Mảnh đá vũ trụ bị hút vào quỹ đạo|Đá trôi trong không gian
+1441|Night+Sun|Night+Day|Mặt Trời lên sau đêm|Chuyển từ đêm sang ngày
+1442|Sun+Heat|Day+Time|Mùa nắng nóng|Ngày dài
+1443|Leaf+Time|Tree+Wind|Lá đổi màu rồi rụng|Gió làm rụng lá cây
+1444|Snow+Time|Night+Ice|Tuyết phủ lâu ngày|Đêm dài giá lạnh
+1445|River+Stone|Valley+Time|Sông cắt vào đá|Thung lũng sâu dần theo thời gian
+1446|Mountain+Sea|Hill+Sea|Núi đổ thẳng xuống biển|Đồi dựng đứng bên biển
+1447|Sand+Ocean|Sand+Water|Cát bên đại dương|Cát thấm nước
+1448|Land+Sea|Land+Ocean|Đất giáp biển|Đất liền giáp đại dương
+1449|Coast+Sea|Coast+Harbor|Bờ lõm vào biển|Vịnh có bến cảng
+1450|River+Sea|River+Soil|Sông đổ ra biển|Phù sa sông bồi đắp
