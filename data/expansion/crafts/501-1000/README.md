@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 (501–550) | 50 | 111 | 2D: xem bằng mắt; 2.5D: Plate3D mô phỏng; art.test (validateArtMarkup) đạt |
 | 2 (551–600) | 50 | 117 | Như lô 1; vài hình 2D yếu: Bratwurst, Tagine, Kebab, Pierogi, Croque monsieur, Shower, Faucet |
-| 3 (601–650) | 50 | 116 | CHƯA ĐẠT chuẩn: nhiều món dạng tô (Tikka masala, Tom yum, Chow mein, Kung pao, Miso, Bibimbap, Pozole, Feijoada, Laksa, Nasi goreng...) hình giống nhau; cần vẽ lại |
+| 3 (601–650) | 50 | 116 | 13 hình món dạng tô đã vẽ lại để khác nhau; còn vài hình yếu (Pad thai, Tempura, Wonton, Bulgogi, Arepa, Guacamole, Éclair, Fufu); chưa render 2.5D |
 | 4–10 | — | — | Chưa làm |
 
 Nguyên liệu không có trong sheet (Wood, Fire, Glass, Plastic, Stone, Rice, Chicken...) cần đối chiếu playDb. Mọi công thức là [Giả định].
