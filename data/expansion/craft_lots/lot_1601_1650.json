@@ -46,7 +46,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1601_1650/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1603,
@@ -828,7 +828,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1601_1650/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1637,

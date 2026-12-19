@@ -552,7 +552,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1851_1900/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1875,
@@ -598,7 +598,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1851_1900/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1877,

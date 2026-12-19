@@ -138,7 +138,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": true
+   "weak_art": false
   },
   {
    "no": 1557,
