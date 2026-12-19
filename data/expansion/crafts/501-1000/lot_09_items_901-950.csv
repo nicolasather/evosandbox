@@ -28,7 +28,8 @@ Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thé
 Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thép và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Wind turbine,đời thật,Nhà máy âm carbon và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Carbon,đời thật,Nhà máy âm carbon: nhà máy và carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Green hydrogen plant,915,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Green hydrogen plant,915,Hydrogen,Solar panel,đời thật,Nhà máy hydro xanh: hydro và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Green hydrogen plant,915,Hydrogen,Wind turbine,đời thật,Nhà máy hydro xanh: hydro và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ và ống nano carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ: ống nano carbon và mô-đun,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum internet,917,Quantum computer,Antenna,đời thật,Internet lượng tử: máy tính lượng tử và ăng-ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -37,7 +38,8 @@ Quantum sensor,918,Qubit,Laser,đời thật,Cảm biến lượng tử và qubi
 Quantum sensor,918,Quantum computer,Sensor,đời thật,Cảm biến lượng tử và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brain upload,919,Neural implant,Computer,đời thật,Tải não và cấy thần kinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brain upload,919,Neural implant,Memory chip,đời thật,Tải não và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Virtual world platform,920,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Virtual world platform,920,Computer,Speaker,đời thật,Nền tảng thế giới ảo: máy tính và loa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Virtual world platform,920,Computer,Microphone,đời thật,Nền tảng thế giới ảo: máy tính và micro,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Metaverse city,921,Virtual world platform,City,đời thật,Thành phố vũ trụ ảo và nền tảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Metaverse city,921,Virtual reality,City,đời thật,Thành phố vũ trụ ảo và thành phố,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Robot chef,922,Robot,Cooking pot,đời thật,Robot đầu bếp và nồi nấu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

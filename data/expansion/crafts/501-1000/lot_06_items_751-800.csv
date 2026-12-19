@@ -1,6 +1,6 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
 Bomber aircraft,751,Fighter jet,Bomb,đời thật,Máy bay chiến đấu và bom,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tank,752,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Tank,752,Steel,Army,đời thật,Xe tăng: thép và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -20,7 +20,6 @@ Shield,761,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ
 Chainmail,762,Metal,Ring,đời thật,Áo giáp mắt xích kim loại và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Chainmail,762,Iron,Ring,đời thật,Áo giáp mắt xích sắt và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plate armor,763,Steel Plate,Cloth,đời thật,Giáp tấm thép và vải lót,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Plate armor,763,Steel,Army,đời thật,Giáp tấm: thép và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dagger,764,Metal,Bone,đời thật,Dao găm kim loại và xương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mace,765,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Whip,766,Leather,Rope,đời thật,Roi da và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -68,12 +67,13 @@ Edward Jenner,787,Vaccine,Smallpox,đời thật,Jenner vắc-xin và đậu mù
 Edward Jenner,787,Scientist,Vaccine,đời thật,Edward Jenner: nhà khoa học và vắc-xin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Alexander Fleming,788,Penicillin,Bacteria,đời thật,Fleming penicillin và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Alexander Fleming,788,Scientist,Medicine,đời thật,Alexander Fleming: nhà khoa học và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Joseph Lister,789,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Joseph Lister,789,Doctor,Bacteria,đời thật,Joseph Lister: bác sĩ và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Florence Nightingale,790,Nurse,Medicine,đời thật,Florence Nightingale: y tá và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Florence Nightingale,790,Nurse,Bandage,đời thật,Florence Nightingale: y tá và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Watson,791,Scientist,Gene,đời thật,James Watson: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Watson,791,Scientist,Gene,đời thật,James Watson: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Francis Crick,792,Scientist,Protein,đời thật,Francis Crick: nhà khoa học và protein,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Francis Crick,792,Scientist,Virus,đời thật,Francis Crick: nhà khoa học và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Dog,Bell,đời thật,Pavlov chó và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Scientist,Brain,đời thật,Ivan Pavlov: nhà khoa học và não,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pythagoras,794,Scientist,Ruler,đời thật,Pythagoras: nhà khoa học và thước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

@@ -6,6 +6,7 @@ Soap dish,552,Stone,Soap,đời thật,Đĩa đá đựng xà phòng,[Giả đ�
 Shower,553,Metal,Water,đời thật,Vòi sen kim loại phun nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shower,553,Faucet,Water,đời thật,Vòi sen nối vòi nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sink,554,Stone,Pipe,đời thật,Bồn rửa: đá và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sink,554,Stone,Pipe,đời thật,Bồn rửa: đá và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Faucet,555,Brass,Water,đời thật,Vòi đồng thau dẫn nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Faucet,555,Brass,Pipe,đời thật,Vòi đồng nối ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mirror,556,Glass,Silver,đời thật,Gương thủy tinh tráng bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -22,8 +23,8 @@ Balloon,562,Rubber,Helium,đời thật,Bóng cao su bơm khí heli,[Giả đị
 Football,563,Leather,Air,đời thật,Quả bóng đá da bơm khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Football,563,Leather,Air,đời thật,Bóng đá: da và không khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Basketball ball,564,Rubber,Steel,đời thật,Bóng rổ cao su và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tennis racket,565,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Skis,566,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Tennis racket,565,Steel,Thread,đời thật,Vợt tennis: thép và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Skis,566,Wood,Ice,đời thật,Ván trượt tuyết: gỗ và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fishing rod,567,Bamboo,Thread,đời thật,Cần câu tre và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fishing rod,567,Wood,Thread,đời thật,Cần câu gỗ và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fishing hook,568,Metal,Thread,đời thật,Lưỡi câu kim loại và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -62,13 +63,15 @@ Bouillabaisse,583,Fish,Broth,đời thật,Bouillabaisse: cá và nước dùng,
 Onion soup,584,Onion,Cheese,đời thật,Súp hành phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Onion soup,584,Onion,Butter,đời thật,Súp hành bơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Onion soup,584,Onion,Wine,đời thật,Súp hành rượu vang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Beef bourguignon,585,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Beef bourguignon,585,Meat,Wine,đời thật,Bò hầm rượu vang: thịt và rượu vang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Beef bourguignon,585,Meat,Broth,đời thật,Bò hầm rượu vang: thịt và nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fondue,586,Cheese,Wine,đời thật,Phô mai nấu rượu vang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fondue,586,Cheese,Garlic,đời thật,Phô mai tỏi nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fondue,586,Cheese,Butter,đời thật,Phô mai bơ nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Bratwurst,587,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Bratwurst,587,Meat,Garlic,đời thật,Bratwurst: thịt và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Schnitzel,588,Turkey,Breadcrumbs,đời thật,Schnitzel: gà tây và bánh mì vụn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Goulash,589,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Schnitzel,588,Meat,Egg,đời thật,Schnitzel: thịt và trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Goulash,589,Meat,Onion,đời thật,Goulash: thịt và hành,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Borscht,590,Beet,Cabbage,đời thật,Súp củ dền bắp cải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Borscht,590,Beet,Broth,đời thật,Súp củ dền nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pierogi,591,Flour,Cheese,đời thật,Bánh bao bột phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -86,5 +89,6 @@ Tagine,597,Clay,Stew,đời thật,Món hầm trong nồi đất,[Giả định]
 Shakshuka,598,Egg,Tomato,đời thật,Trứng sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Shakshuka: trứng và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Biryani,599,Rice,Goat,đời thật,Biryani: cơm và dê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Biryani,599,Rice,Meat,đời thật,Biryani: cơm và thịt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dal,600,Lentil,Water,đời thật,Canh đậu lăng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dal,600,Lentil,Water,đời thật,Dal: đậu lăng và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

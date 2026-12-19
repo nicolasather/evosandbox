@@ -65,7 +65,8 @@ Gypsum,836,Lime,Sulfur,đời thật,Thạch cao và vôi lưu huỳnh,[Giả đ
 Gypsum,836,Limestone,Sulfur,đời thật,Thạch cao và đá vôi lưu huỳnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Lime,Clay,đời thật,Xi măng bột và vôi đất sét,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Clay,Gypsum,đời thật,Xi măng bột đất sét và thạch cao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Fiberboard,838,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Fiberboard,838,Wood,Paper,đời thật,Ván ép sợi: gỗ và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Steel beam,839,Steel,Brick,đời thật,Dầm thép: thép và gạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Steel beam,839,Steel,Brick,đời thật,Dầm thép: thép và gạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Steel,Rope,đời thật,Thép cốt và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Iron,Concrete,đời thật,Thép cốt sắt và bê tông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

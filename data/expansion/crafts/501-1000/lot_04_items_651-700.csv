@@ -92,9 +92,9 @@ Elevator button panel,694,Metal,Light,đời thật,Bảng nút thang máy kim l
 Traffic cone,695,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Utility pole,696,Wood,Wire,đời thật,Cột điện gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Utility pole,696,Wood,Wire,đời thật,Cột điện: gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Power line,697,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Power line,697,Wire,Pipe,đời thật,Đường dây điện: dây dẫn và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wind farm,698,Wind turbine,Generator,đời thật,Trang trại gió tua-bin và máy phát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wind farm,698,Wind turbine,Power line,đời thật,Trang trại gió tua-bin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Power line,đời thật,Trang trại mặt trời tấm pin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Sand,đời thật,Trang trại điện mặt trời: pin mặt trời và cát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Gas station,700,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Gas station,700,Oil,Pump,đời thật,Trạm xăng: dầu và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
