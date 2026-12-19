@@ -5,7 +5,7 @@ Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc s�
 Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Nuclear bomb,755,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Nuclear bomb,755,Uranium,Fire,đời thật,Bom hạt nhân: uranium và lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Military drone,756,Drone,Army,đời thật,Drone quân sự: drone và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Military drone,756,Drone,Camera,đời thật,Drone quân sự: drone và máy ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Radar station,757,Radar,Tower,đời thật,Trạm radar và tháp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -20,6 +20,7 @@ Shield,761,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ
 Chainmail,762,Metal,Ring,đời thật,Áo giáp mắt xích kim loại và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Chainmail,762,Iron,Ring,đời thật,Áo giáp mắt xích sắt và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plate armor,763,Steel Plate,Cloth,đời thật,Giáp tấm thép và vải lót,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Plate armor,763,Steel,Cloth,đời thật,Giáp tấm: thép và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dagger,764,Metal,Bone,đời thật,Dao găm kim loại và xương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mace,765,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Whip,766,Leather,Rope,đời thật,Roi da và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

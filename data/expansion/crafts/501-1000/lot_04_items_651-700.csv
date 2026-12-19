@@ -11,6 +11,7 @@ Eggs Benedict,655,Egg,Muffin,đời thật,Trứng Benedict bánh muffin,[Giả 
 Wire,656,Copper,Plastic,đời thật,Dây đồng bọc nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wire,656,Copper,Rubber,đời thật,Dây đồng bọc cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Inductor,657,Copper,Silicon,đời thật,Cuộn cảm đồng và silic,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Inductor,657,Wire,Gold,đời thật,Cuộn cảm: dây dẫn và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fuse,658,Wire,Silver,đời thật,Cầu chì dây bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fuse,658,Wire,Gunpowder,đời thật,Ngòi nổ: dây và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Circuit breaker,659,Switch,Fuse,đời thật,Aptomat công tắc và cầu chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -89,12 +90,14 @@ Parking meter,693,Metal,Solar panel,đời thật,Đồng hồ đỗ xe kim lo�
 Parking meter,693,Metal,Screen,đời thật,Đồng hồ đỗ xe: kim loại và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elevator button panel,694,Metal,Switch,đời thật,Bảng nút thang máy kim loại và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elevator button panel,694,Metal,Light,đời thật,Bảng nút thang máy kim loại và đèn báo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Traffic cone,695,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Traffic cone,695,Rubber,Light,đời thật,Nón giao thông: cao su và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Utility pole,696,Wood,Wire,đời thật,Cột điện gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Utility pole,696,Wood,Wire,đời thật,Cột điện: gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Power line,697,Wire,Pipe,đời thật,Đường dây điện: dây dẫn và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Power line,697,Wire,Aluminium,đời thật,Đường dây điện: dây dẫn và nhôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wind farm,698,Wind turbine,Generator,đời thật,Trang trại gió tua-bin và máy phát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wind farm,698,Wind turbine,Power line,đời thật,Trang trại gió tua-bin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Power line,đời thật,Trang trại mặt trời tấm pin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Sand,đời thật,Trang trại điện mặt trời: pin mặt trời và cát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas station,700,Oil,Pump,đời thật,Trạm xăng: dầu và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gas station,700,Oil,Electricity,đời thật,Trạm xăng: dầu và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

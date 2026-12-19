@@ -22,13 +22,14 @@ Laksa,610,Fish,Cream,đời thật,Laksa: cá và kem,[Giả định] tự kiể
 Laksa,610,Pasta,Broth,đời thật,Laksa: mì ống và nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Banh mi,611,Bread,Vegetable,đời thật,Bánh mì: bánh mì và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Banh mi,611,Bread,Vegetable,đời thật,Bánh mì: bánh mì và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Goi cuon,612,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Goi cuon,612,Bread,Fish,đời thật,Gỏi cuốn: bánh mì và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fish sauce dip,613,Fish sauce,Lime,đời thật,Nước mắm chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fish sauce dip,613,Fish sauce,Lime,đời thật,Nước chấm: nước mắm và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dim sum,614,Flour,Shrimp,đời thật,Há cảo bột và tôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dim sum,614,Dough,Mushroom,đời thật,Dim sum: bột và nấm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Kung pao chicken,615,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Chow mein,616,Pasta,Garlic,đời thật,Mì xào: mì ống và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Chow mein,616,Pasta,Soy sauce,đời thật,Mì xào: mì ống và nước tương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wonton,617,Dough,Shrimp,đời thật,Hoành thánh vỏ bột và tôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wonton,617,Dough,Vegetable,đời thật,Hoành thánh vỏ bột và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Century egg,618,Egg,Clay,đời thật,Trứng bách thảo đất sét,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -36,6 +37,7 @@ Century egg,618,Egg,Ash,đời thật,Trứng bách thảo tro,[Giả định] t
 Tempura,619,Vegetable,Flour,đời thật,Tempura rau bột,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tempura,619,Flour,Fish,đời thật,Tempura: bột và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Udon,620,Pasta,Soup,đời thật,Udon: mì ống và súp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Udon,620,Pasta,Fish,đời thật,Udon: mì ống và cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Miso soup,621,Miso,Tofu,đời thật,Súp miso đậu hũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Miso soup,621,Miso,Seaweed,đời thật,Súp miso rong biển,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Miso soup,621,Miso,Vegetable,đời thật,Súp miso rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -46,7 +48,7 @@ Teriyaki,624,Soy sauce,Sugar,đời thật,Teriyaki: nước tương và đườ
 Teriyaki,624,Soy sauce,Honey,đời thật,Teriyaki: nước tương và mật ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bibimbap,625,Rice,Spinach,đời thật,Bibimbap: cơm và rau bina,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bibimbap,625,Rice,Bean sprout,đời thật,Bibimbap: cơm và giá đỗ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Bulgogi,626,Meat,Sugar,đời thật,Bulgogi: thịt và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bulgogi,626,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Tteokbokki,627,Rice,Garlic,đời thật,Tteokbokki: cơm và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ceviche,628,Fish,Lime,đời thật,Cá ngâm chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ceviche,628,Shrimp,Lime,đời thật,Tôm ngâm chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -57,6 +59,7 @@ Guacamole,630,Avocado,Lime,đời thật,Sốt bơ chanh,[Giả định] tự ki
 Guacamole,630,Avocado,Lime,đời thật,Guacamole: bơ và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pozole,631,Corn,Lime,đời thật,Pozole: ngô và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pozole,631,Meat,Corn,đời thật,Pozole: thịt và ngô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Feijoada,632,Meat,Pea,đời thật,Feijoada: thịt và đậu Hà Lan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Feijoada,632,Meat,Pea,đời thật,Feijoada: thịt và đậu Hà Lan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Jollof rice,633,Rice,Tomato,đời thật,Cơm sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Jollof rice,633,Rice,Tomato,đời thật,Jollof rice: cơm và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -72,10 +75,12 @@ Cornbread,639,Corn,Flour,đời thật,Bánh ngô bột,[Giả định] tự ki�
 Cornbread,639,Corn,Milk,đời thật,Bánh ngô sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cornbread,639,Corn,Sugar,đời thật,Bánh ngô đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cupcake,640,Flour,Honey,đời thật,Bánh cupcake mật ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cupcake,640,Cake,Milk,đời thật,Bánh cupcake: bánh và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Macaron,641,Almond,Sugar,đời thật,Bánh macaron hạnh nhân,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Macaron,641,Almond,Egg,đời thật,Bánh macaron trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Éclair,642,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Pudding,643,Milk,Rice,đời thật,Bánh pudding sữa gạo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pudding,643,Milk,Honey,đời thật,Bánh pudding: sữa và mật ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flan,644,Milk,Caramel,đời thật,Bánh flan sữa caramel,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flan,644,Egg,Coconut milk,đời thật,Bánh flan trứng nước cốt dừa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Panna cotta,645,Cream,Gelatin,đời thật,Panna cotta kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -87,4 +92,5 @@ Smoothie,647,Yogurt,Ice,đời thật,Sinh tố sữa chua đá,[Giả định] 
 Grilled cheese,648,Bread,Mustard,đời thật,Bánh mì phô mai mù tạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Grilled cheese,648,Cheese,Oven,đời thật,Bánh mì phô mai nướng: phô mai và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Meatball,649,Meat,Breadcrumbs,đời thật,Thịt viên: thịt và bánh mì vụn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Meatball,649,Meat,Flour,đời thật,Thịt viên: thịt và bột,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pot roast,650,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)

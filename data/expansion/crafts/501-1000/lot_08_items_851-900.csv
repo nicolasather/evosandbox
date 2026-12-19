@@ -7,12 +7,14 @@ Pagoda,853,Wood,Tile,đời thật,Chùa tháp gỗ và ngói,[Giả định] t�
 Pagoda,853,Brick,Tile,đời thật,Chùa tháp gạch và ngói,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pagoda,853,Wood,Bell,đời thật,Chùa tháp gỗ và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pyramid,854,Stone,Empire,đời thật,Kim tự tháp: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pyramid,854,Stone,Empire,đời thật,Kim tự tháp: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Great Wall,855,Stone,Rammed earth,đời thật,Vạn Lý Trường Thành đá và đất nện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Colosseum,856,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Colosseum,856,Brick,Army,đời thật,Đấu trường: gạch và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hospital ward,857,Hospital bed,Curtain,đời thật,Phòng bệnh giường và rèm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hospital ward,857,Hospital bed,Nurse,đời thật,Khu bệnh: giường bệnh và y tá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pharmacy,858,Medicine,Shelf,đời thật,Hiệu thuốc: thuốc và kệ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pharmacy,858,Medicine,Glass,đời thật,Hiệu thuốc: thuốc và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bakery,859,Bread,Factory,đời thật,Tiệm bánh: bánh mì và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bakery,859,Bread,Factory,đời thật,Tiệm bánh: bánh mì và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hotel,860,Bed,Stone,đời thật,Khách sạn: giường và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hotel,860,Bed,Glass,đời thật,Khách sạn: giường và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

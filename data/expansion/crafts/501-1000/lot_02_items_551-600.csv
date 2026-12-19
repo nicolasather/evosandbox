@@ -13,10 +13,10 @@ Mirror,556,Glass,Silver,đời thật,Gương thủy tinh tráng bạc,[Giả đ
 Mirror,556,Glass,Silver,đời thật,Gương: thủy tinh và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Glass,Oil,đời thật,Chai thủy tinh đựng tinh dầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Flower,Glass,đời thật,Nước hoa: hoa và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Lipstick,558,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Lipstick,558,Oil,Ink,đời thật,Son môi: dầu và mực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sunscreen,559,Oil,Zinc,đời thật,Kem chống nắng từ dầu và kẽm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sunscreen,559,Oil,Sun,đời thật,Kem chống nắng: dầu và mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Band-aid,560,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Band-aid,560,Cloth,Soap,đời thật,Băng cá nhân: vải và xà phòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Teddy bear,561,Fur,Thread,đời thật,Gấu bông lông thú và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Balloon,562,Rubber,Air,đời thật,Bóng cao su bơm khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Balloon,562,Rubber,Helium,đời thật,Bóng cao su bơm khí heli,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -24,6 +24,8 @@ Football,563,Leather,Air,đời thật,Quả bóng đá da bơm khí,[Giả đ�
 Football,563,Leather,Air,đời thật,Bóng đá: da và không khí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Basketball ball,564,Rubber,Steel,đời thật,Bóng rổ cao su và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tennis racket,565,Steel,Thread,đời thật,Vợt tennis: thép và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tennis racket,565,Steel,Silk,đời thật,Vợt tennis: thép và tơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Skis,566,Wood,Ice,đời thật,Ván trượt tuyết: gỗ và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Skis,566,Wood,Ice,đời thật,Ván trượt tuyết: gỗ và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fishing rod,567,Bamboo,Thread,đời thật,Cần câu tre và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fishing rod,567,Wood,Thread,đời thật,Cần câu gỗ và chỉ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -69,6 +71,7 @@ Fondue,586,Cheese,Wine,đời thật,Phô mai nấu rượu vang,[Giả định]
 Fondue,586,Cheese,Garlic,đời thật,Phô mai tỏi nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fondue,586,Cheese,Butter,đời thật,Phô mai bơ nóng chảy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bratwurst,587,Meat,Garlic,đời thật,Bratwurst: thịt và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bratwurst,587,Meat,Sugar,đời thật,Bratwurst: thịt và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Schnitzel,588,Turkey,Breadcrumbs,đời thật,Schnitzel: gà tây và bánh mì vụn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Schnitzel,588,Meat,Egg,đời thật,Schnitzel: thịt và trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Goulash,589,Meat,Onion,đời thật,Goulash: thịt và hành,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -86,6 +89,7 @@ Kebab,595,Meat,Yogurt,đời thật,Thịt sốt sữa chua,[Giả định] tự
 Couscous,596,Wheat,Meat,đời thật,Couscous: lúa mì và thịt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Couscous,596,Wheat,Vegetable,đời thật,Couscous: lúa mì và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tagine,597,Clay,Stew,đời thật,Món hầm trong nồi đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tagine,597,Meat,Ginger,đời thật,Tagine: thịt và gừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Trứng sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Shakshuka: trứng và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Biryani,599,Rice,Goat,đời thật,Biryani: cơm và dê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

@@ -8,6 +8,7 @@ Plank,953,Tree,Saw,đời thật,Ván và cây và cưa,[Giả định] tự ki�
 Plank,953,Tree,Axe,đời thật,Ván và cây và rìu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plank,953,Wood,Plane,đời thật,Ván và gỗ và bào,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Paper pulp,954,Wood,Water,đời thật,Bột giấy: gỗ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Paper pulp,954,Wood,Water,đời thật,Bột giấy: gỗ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plastic bag,955,Plastic,Cloth,đời thật,Túi nilon và nhựa và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plastic bag,955,Plastic,Scissors,đời thật,Túi nilon và nhựa và kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Aluminium foil,956,Aluminium,Hammer,đời thật,Giấy bạc nhôm và nhôm và búa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -27,6 +28,7 @@ Flour mill,963,Flour,Factory,đời thật,Xưởng bột: bột và nhà máy,[
 Rice mill,964,Rice,Mill,đời thật,Xưởng xay gạo và gạo và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rice mill,964,Rice,Mill,đời thật,Xưởng gạo: gạo và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oil press,965,Seed,Factory,đời thật,Máy ép dầu: hạt và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oil press,965,Seed,Factory,đời thật,Máy ép dầu: hạt và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sugar mill,966,Sugar cane,Mill,đời thật,Nhà máy đường và mía và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sugar mill,966,Sugar,Factory,đời thật,Nhà máy đường: đường và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brewery,967,Beer,Tank,đời thật,Nhà máy bia và bia và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -44,9 +46,11 @@ Textile mill,972,Cotton,Factory,đời thật,Xưởng dệt và bông và nhà 
 Textile mill,972,Yarn,Loom,đời thật,Xưởng dệt và sợi và khung dệt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tannery,973,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brickworks,975,Brick,Factory,đời thật,Xưởng gạch và gạch và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brickworks,975,Clay,Furnace,đời thật,Xưởng gạch và đất sét và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brickworks,975,Sand,Kiln,đời thật,Xưởng gạch và cát và lò nung,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Steel mill,977,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Oil refinery,978,Oil,Furnace,đời thật,Nhà máy lọc dầu: dầu và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -69,6 +73,7 @@ Oil well,987,Crude oil,Drill,đời thật,Giếng dầu và dầu thô và máy
 Oil well,987,Oil,Drill,đời thật,Giếng dầu và dầu và máy khoan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas well,988,Natural gas,Drill,đời thật,Giếng khí và khí tự nhiên và máy khoan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas well,988,Natural gas,Pipe,đời thật,Giếng khí: khí tự nhiên và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Geothermal plant,989,Mountain,Pipe,đời thật,Nhà máy địa nhiệt: núi và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Geothermal plant,989,Mountain,Pipe,đời thật,Nhà máy địa nhiệt: núi và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tidal power plant,990,Ocean,Dam,đời thật,Nhà máy thủy triều: đại dương và đập,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tidal power plant,990,Ocean,Dam,đời thật,Nhà máy thủy triều: đại dương và đập,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
