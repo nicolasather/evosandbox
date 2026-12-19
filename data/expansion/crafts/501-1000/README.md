@@ -1,7 +1,11 @@
-# Lô 1 · item 501–550 (Item Catalogue, dòng dữ liệu)
+# Crafts item 501–1000 (nhánh claude/project-thread-craft-501-1000)
 
-- `lot_01_items_501-550.csv`: 111 công thức cho 50 item (mỗi item 2–3 cách chế). Trạng thái: [Giả định], tự kiểm nghĩa; chưa kiểm trong game.
-- `lot_01_svg.py`: markup nét không màu, viewBox 0 0 100 100, `data-z` theo lớp, fill chỉ none/currentColor.
-- `lot_01_preview_2d.png`: ảnh xem trước 2D (đã render bằng Chromium headless).
+| Lô | Item | Công thức | Trạng thái |
+|---|---|---|---|
+| 1 (501–550) | 50 | 111 | 2D: xem bằng mắt; 2.5D: Plate3D mô phỏng; art.test (validateArtMarkup) đạt |
+| 2 (551–600) | 50 | 117 | Như lô 1; vài hình 2D yếu: Bratwurst, Tagine, Kebab, Pierogi, Croque monsieur, Shower, Faucet |
+| 3 (601–650) | 50 | 116 | CHƯA ĐẠT chuẩn: nhiều món dạng tô (Tikka masala, Tom yum, Chow mein, Kung pao, Miso, Bibimbap, Pozole, Feijoada, Laksa, Nasi goreng...) hình giống nhau; cần vẽ lại |
+| 4–10 | — | — | Chưa làm |
 
-Chưa làm: kiểm nguyên liệu Wood, Fire, Glass, Plastic... (không có trong sheet, cần đối chiếu playDb); chưa chạy `art.test.ts`; chưa nối vào game.
+Nguyên liệu không có trong sheet (Wood, Fire, Glass, Plastic, Stone, Rice, Chicken...) cần đối chiếu playDb. Mọi công thức là [Giả định].
+Các file: `lot_0N_items_*.csv` (công thức), `lot_0N_svg.ts` (markup nét không màu, 100×100, data-z), `lot_0N_preview_*.png`.
