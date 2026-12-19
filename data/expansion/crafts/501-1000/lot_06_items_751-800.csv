@@ -1,0 +1,107 @@
+﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
+Bomber aircraft,751,Aircraft,Bomb,đời thật,Máy bay ném bom và bom,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Bomber aircraft,751,Aircraft,Explosive,đời thật,Máy bay ném bom và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Bomber aircraft,751,Fighter jet,Bomb,đời thật,Máy bay chiến đấu và bom,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Tank,752,Steel Plate,Engine,đời thật,Xe tăng thép và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Tank,752,Steel Plate,Cannon,đời thật,Xe tăng thép và pháo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Tank,752,Steel Plate,Track,đời thật,Xe tăng thép và xích,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Missile,753,Rocket,Explosive,đời thật,Tên lửa và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Missile,753,Rocket,Guidance,đời thật,Tên lửa và hệ dẫn đường,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Missile,753,Metal,Fuel,đời thật,Tên lửa kim loại và nhiên liệu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ballistic missile,754,Missile,Fuel,đời thật,Tên lửa đạn đạo và nhiên liệu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ballistic missile,754,Missile,Warhead,đời thật,Tên lửa đạn đạo và đầu đạn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Nuclear bomb,755,Uranium,Explosive,đời thật,Bom hạt nhân uranium và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Nuclear bomb,755,Plutonium,Explosive,đời thật,Bom hạt nhân plutonium và chất nổ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military drone,756,Unmanned aircraft,Camera,đời thật,Máy bay không người lái và camera,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military drone,756,Unmanned aircraft,Radar,đời thật,Máy bay không người lái và radar,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Radar station,757,Radar,Tower,đời thật,Trạm radar và tháp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Radar station,757,Radar,Bunker,đời thật,Trạm radar và boongke,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Bunker,758,Concrete,Steel Plate,đời thật,Boongke bê tông và tấm thép,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Bunker,758,Concrete,Wood,đời thật,Boongke bê tông và gỗ chống,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fortress,759,Stone,Moat,đời thật,Pháo đài đá và hào nước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fortress,759,Stone,Gate,đời thật,Pháo đài đá và cổng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fortress,759,Stone,Cannon,đời thật,Pháo đài đá và đại bác,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Castle,760,Castle,Wood,đời thật,Lâu đài đá và gỗ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Castle,760,Stone,Iron,đời thật,Lâu đài đá và sắt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Shield,761,Wood,Metal,đời thật,Khiên gỗ và kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Shield,761,Wood,Leather,đời thật,Khiên gỗ và da,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Shield,761,Metal,Leather,đời thật,Khiên kim loại và da,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Chainmail,762,Metal,Ring,đời thật,Áo giáp mắt xích kim loại và vòng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Chainmail,762,Iron,Ring,đời thật,Áo giáp mắt xích sắt và vòng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Plate armor,763,Steel Plate,Leather,đời thật,Giáp tấm thép và da,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Plate armor,763,Steel Plate,Cloth,đời thật,Giáp tấm thép và vải lót,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Dagger,764,Metal,Bone,đời thật,Dao găm kim loại và xương,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Dagger,764,Steel Plate,Bone,đời thật,Dao găm thép và xương,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Mace,765,Stone,Wood,đời thật,Chùy đá và cán gỗ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Mace,765,Steel Plate,Wood,đời thật,Chùy thép và cán gỗ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Whip,766,Leather,Rope,đời thật,Roi da và dây,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Whip,766,Leather,Chain,đời thật,Roi da và xích,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fireworks,767,Gunpowder,Paper,đời thật,Pháo hoa thuốc súng và giấy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Fireworks,767,Gunpowder,Metal,đời thật,Pháo hoa thuốc súng và vỏ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Flare,768,Magnesium,Paper,đời thật,Pháo sáng magiê và giấy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Flare,768,Magnesium,Metal,đời thật,Pháo sáng magiê và vỏ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Smoke bomb,769,Phosphorus,Metal,đời thật,Bom khói lân và vỏ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Smoke bomb,769,Phosphorus,Iron,đời thật,Bom khói lân và vỏ sắt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military uniform,770,Cotton,Belt,đời thật,Quân phục vải và thắt lưng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military uniform,770,Wool,Belt,đời thật,Quân phục len và thắt lưng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military radio,771,Radio,Battery,đời thật,Radio quân sự và pin,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Military radio,771,Radio,Antenna,đời thật,Radio quân sự và ăng ten,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Satellite navigation receiver,772,Antenna,Printed circuit board,đời thật,Máy thu định vị vệ tinh và bo mạch,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Satellite navigation receiver,772,Antenna,Memory chip,đời thật,Máy thu định vị vệ tinh và chip nhớ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Spy satellite,773,Satellite,Camera,đời thật,Vệ tinh do thám và camera,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Spy satellite,773,Satellite,Lens,đời thật,Vệ tinh do thám và thấu kính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Spy satellite,773,Satellite,Antenna,đời thật,Vệ tinh do thám và ăng ten,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Space rocket stage,774,Rocket,Fuel,đời thật,Tầng tên lửa và nhiên liệu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Space rocket stage,774,Rocket,Propellant,đời thật,Tầng tên lửa và thuốc đẩy,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Lunar lander,775,Spacecraft,Landing gear,đời thật,Tàu đổ bộ Mặt Trăng và càng hạ cánh,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Lunar lander,775,Spacecraft,Engine,đời thật,Tàu đổ bộ và động cơ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Space probe,776,Spacecraft,Camera,đời thật,Tàu thăm dò và camera,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Space probe,776,Spacecraft,Sensor,đời thật,Tàu thăm dò và cảm biến,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Communications satellite,777,Satellite,Transponder,đời thật,Vệ tinh viễn thông và bộ phát đáp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Communications satellite,777,Satellite,Radio,đời thật,Vệ tinh viễn thông và radio,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Machine gun,778,Rifle,Belt,đời thật,Súng máy và băng đạn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Machine gun,778,Rifle,Crank,đời thật,Súng máy và tay quay,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ernest Rutherford,779,Atom,Radiation,đời thật,Nhà vật lý Rutherford nguyên tử và phóng xạ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ernest Rutherford,779,Atom,Gold foil,đời thật,Rutherford nguyên tử và lá vàng,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Guglielmo Marconi,780,Radio,Telegraph,đời thật,Marconi radio và điện báo,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Guglielmo Marconi,780,Radio,Electricity,đời thật,Marconi radio và điện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Samuel Morse,781,Telegraph,Code,đời thật,Morse điện báo và mã,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Samuel Morse,781,Telegraph,Key,đời thật,Morse điện báo và phím,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Karl Benz,782,Engine,Wheel,đời thật,Benz động cơ và bánh xe,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Karl Benz,782,Engine,Carriage,đời thật,Benz động cơ và xe ngựa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rudolf Diesel,783,Engine,Compression,đời thật,Diesel động cơ và nén,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Rudolf Diesel,783,Engine,Fuel,đời thật,Diesel động cơ và nhiên liệu,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Wright brothers,784,Aircraft,Glider,đời thật,Anh em Wright máy bay và tàu lượn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Wright brothers,784,Aircraft,Propeller,đời thật,Anh em Wright máy bay và cánh quạt,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Henry Ford,785,Assembly line,Automobile,đời thật,Ford dây chuyền và ô tô,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Henry Ford,785,Automobile,Steel,đời thật,Ford ô tô và thép,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Gutenberg,786,Printing press,Metal type,đời thật,Gutenberg máy in và chữ kim loại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Gutenberg,786,Printing press,Lead type,đời thật,Gutenberg máy in và chữ chì,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Edward Jenner,787,Vaccine,Cowpox,đời thật,Jenner vắc-xin và đậu bò,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Edward Jenner,787,Vaccine,Smallpox,đời thật,Jenner vắc-xin và đậu mùa,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Alexander Fleming,788,Penicillin,Bacteria,đời thật,Fleming penicillin và vi khuẩn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Alexander Fleming,788,Penicillin,Mold,đời thật,Fleming penicillin và nấm mốc,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Joseph Lister,789,Antiseptic,Surgery,đời thật,Lister chất sát trùng và phẫu thuật,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Joseph Lister,789,Antiseptic,Carbolic acid,đời thật,Lister chất sát trùng và axit carbolic,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Florence Nightingale,790,Nursing,Hospital,đời thật,Nightingale điều dưỡng và bệnh viện,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Florence Nightingale,790,Nursing,Lamp,đời thật,Nightingale điều dưỡng và đèn,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+James Watson,791,DNA,Helix,đời thật,Watson ADN và xoắn kép,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+James Watson,791,DNA,X-ray,đời thật,Watson ADN và tia X,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Francis Crick,792,DNA,Model,đời thật,Crick ADN và mô hình,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Francis Crick,792,DNA,Ray,đời thật,Crick ADN và tia,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ivan Pavlov,793,Dog,Bell,đời thật,Pavlov chó và chuông,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Ivan Pavlov,793,Dog,Reflex,đời thật,Pavlov chó và phản xạ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pythagoras,794,Triangle,Number,đời thật,Pythagoras tam giác và số,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Pythagoras,794,Triangle,Ruler,đời thật,Pythagoras tam giác và thước,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Charles Babbage,795,Gear,Calculator,đời thật,Babbage bánh răng và máy tính,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Charles Babbage,795,Gear,Punched card,đời thật,Babbage bánh răng và thẻ đục lỗ,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Steve Jobs,796,Computer,Design,đời thật,Jobs máy tính và thiết kế,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Steve Jobs,796,Computer,Smartphone,đời thật,Jobs máy tính và điện thoại,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Linus Torvalds,797,Operating system,Kernel,đời thật,Torvalds hệ điều hành và nhân,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Linus Torvalds,797,Operating system,Linux,đời thật,Torvalds hệ điều hành và Linux,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Marvin Minsky,798,Artificial intelligence,Neuron,đời thật,Minsky trí tuệ nhân tạo và nơ-ron,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Marvin Minsky,798,Artificial intelligence,Model,đời thật,Minsky trí tuệ nhân tạo và mô hình,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+John McCarthy,799,Artificial intelligence,Lisp,đời thật,McCarthy trí tuệ nhân tạo và Lisp,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+John McCarthy,799,Artificial intelligence,Algorithm,đời thật,McCarthy trí tuệ nhân tạo và thuật toán,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Elvis Presley,800,Music,Guitar,đời thật,Presley âm nhạc và guitar,[Giả định] tự kiểm nghĩa; chưa kiểm trong game
+Elvis Presley,800,Music,Radio,đời thật,Presley âm nhạc và radio,[Giả định] tự kiểm nghĩa; chưa kiểm trong game

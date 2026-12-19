@@ -11,3 +11,4 @@ Nguyên liệu không có trong sheet (Wood, Fire, Glass, Plastic, Stone, Rice, 
 Các file: `lot_0N_items_*.csv` (công thức), `lot_0N_svg.ts` (markup nét không màu, 100×100, data-z), `lot_0N_preview_*.png`.
 | 4 (651–700) | 50 | 122 | 2D đã xem bằng mắt; còn yếu: Chili con carne, Clam chowder, Caesar salad (dễ nhầm món tô); chưa render 2.5D; chưa chạy validateArtMarkup |
 | 5 (701–750) | 50 | 109 | 2D đã xem bằng mắt; yếu: nhóm thú bốn chân (Cow, Goat, Donkey, Dog, Cat, Deer, Wolf, Tiger, Gorilla, Oxen team) hình hộp giống nhau; Bullet, Silkworm; chưa render 2.5D; chưa chạy validateArtMarkup |
+| 6 (751–800) | 50 | 106 | 2D đã xem bằng mắt; 20 hình người (nhà khoa học, nghệ sĩ) dùng chung một dáng người, chỉ khác đạo cụ: yếu về độ phân biệt; chưa render 2.5D; chưa chạy validateArtMarkup |
