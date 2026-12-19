@@ -13,3 +13,4 @@ Các file: `lot_0N_items_*.csv` (công thức), `lot_0N_svg.ts` (markup nét kh�
 | 5 (701–750) | 50 | 109 | 2D đã xem bằng mắt; yếu: nhóm thú bốn chân (Cow, Goat, Donkey, Dog, Cat, Deer, Wolf, Tiger, Gorilla, Oxen team) hình hộp giống nhau; Bullet, Silkworm; chưa render 2.5D; chưa chạy validateArtMarkup |
 | 6 (751–800) | 50 | 106 | 2D đã xem bằng mắt; 20 hình người (nhà khoa học, nghệ sĩ) dùng chung một dáng người, chỉ khác đạo cụ: yếu về độ phân biệt; chưa render 2.5D; chưa chạy validateArtMarkup |
 | 7 (801–850) | 50 | 107 | 2D đã xem bằng mắt; yếu: chân dung người và lãnh tụ giống nhau (Washington, Napoleon, Caesar, Genghis, Lincoln); Dam/Canal/Harbor gần nhau; chưa render 2.5D; chưa chạy validateArtMarkup |
+| 8 (851–900) | 50 | 131 | 2D đã xem bằng mắt; Helicopter pad, Crane, Bulldozer còn đơn giản; đã bỏ một công thức có nội dung không phù hợp; chưa render 2.5D; chưa chạy validateArtMarkup |
