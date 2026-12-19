@@ -1,0 +1,100 @@
+2301|Quill|Feather|Ink|Lông chim chấm mực để viết
+2301|Quill|Feather|Pen|Lông chim làm bút
+2302|Parchment|Hide|Lime|Da ngâm vôi làm giấy da
+2302|Parchment|Leather|Scraper|Da nạo mỏng thành giấy da
+2303|Seal ring|Ring|Cylinder Seal|Nhẫn mang con dấu
+2303|Seal ring|Ring|Stamp|Nhẫn khắc dấu
+2304|Wax seal|Beeswax|Seal ring|Sáp đóng dấu bằng nhẫn
+2304|Wax seal|Contract|Beeswax|Sáp niêm hợp đồng
+2305|Inkwell|Ink|Bottle|Mực đựng trong lọ
+2305|Inkwell|Ink|Jar|Mực đựng trong hũ
+2306|Gramophone|Edison Tinfoil Phonograph|Needle|Kim đặt lên đĩa nghe nhạc
+2306|Gramophone|Music|Needle|Kim đọc rãnh nhạc
+2307|Jukebox|Gramophone|Gold coin|Bỏ xu để máy hát phát nhạc
+2307|Jukebox|Gramophone|Silver coin|Đồng xu kích hoạt máy hát
+2308|Cassette|Magnetic Recording Tape|Plastic|Băng từ trong vỏ nhựa
+2308|Cassette|Magnetic Recording Tape|Music|Băng từ thu nhạc
+2309|Walkman|Cassette|Headphones|Nghe băng bằng tai nghe
+2309|Walkman|Cassette|Battery Cell|Máy phát băng chạy pin
+2310|Rotary phone|Telephone|Wheel|Điện thoại có đĩa quay số
+2310|Rotary phone|Handset Telephone|Wheel|Ống nghe có đĩa quay
+2311|Punch card|Paper|Computer|Thẻ giấy đục lỗ đưa vào máy
+2311|Punch card|Paper|Hollerith Tabulating Machine|Thẻ cho máy thống kê Hollerith
+2312|Smart glasses|Glasses|Smartphone|Kính hiện thông tin như điện thoại
+2312|Smart glasses|Glasses|Camera|Kính có camera
+2313|Virgil|Poem|Ancient Rome|Thi sĩ La Mã
+2313|Virgil|Epic|Ancient Rome|Sử thi La Mã
+2314|Thomas Kuhn|Scientific Method|Revolution|Các cuộc cách mạng khoa học
+2314|Thomas Kuhn|Scientist|Philosophy|Triết học khoa học
+2315|Salvador Dalí|Clock|Dream|Đồng hồ chảy trong giấc mơ
+2315|Salvador Dalí|Dream|Canvas|Tranh siêu thực
+2316|Michelangelo|Chisel|Florence|Điêu khắc ở Florence
+2316|Michelangelo|Chisel|Rome|Tạc tượng ở La Mã
+2317|Andy Warhol|Tin can|Canvas|Tranh lon súp
+2317|Andy Warhol|Soup|Paintbrush|Cọ vẽ hộp súp
+2318|Marcel Duchamp|Art|Revolution|Nghệ thuật đảo lộn khái niệm
+2318|Marcel Duchamp|Art|Mirror|Nghệ thuật đặt vật thường ngày|~
+2319|Acoustic Guitar|Lute|Wire|Đàn dây cổ thành guitar mộc
+2319|Acoustic Guitar|Wood|Wire|Thùng gỗ căng dây
+2320|Dough|Flour|Water|Bột trộn nước
+2320|Dough|Flour|Egg|Bột trộn trứng
+2321|French fries|Potato tuber|Vegetable Oil|Khoai chiên trong dầu
+2321|French fries|Potato tuber|Frying pan|Khoai chiên trên chảo
+2322|Lemonade|Lemon|Water|Chanh pha nước
+2322|Lemonade|Lemon|Sugar|Chanh pha đường
+2323|Brandy|Wine|Distillery|Rượu vang chưng cất
+2323|Brandy|Grape|Distillery|Nho chưng cất
+2324|Champagne|Wine|Bubble|Rượu vang sủi bọt
+2324|Champagne|Wine|France|Rượu vang vùng Champagne nước Pháp
+2325|Rice wine|Rice|Yeast|Gạo lên men
+2325|Rice wine|Rice|Brewing|Gạo ủ thành rượu
+2326|Fish and chips|Fish|French fries|Cá chiên kèm khoai
+2326|Fish and chips|England|French fries|Món khoai chiên của Anh
+2327|Tortilla|Corn|Clay Griddle|Bột bắp nướng trên đĩa đất
+2327|Tortilla|Maize|Flour|Bột bắp ép mỏng
+2328|Taco|Tortilla|Meat|Bánh bắp kẹp thịt
+2328|Taco|Tortilla|Salsa|Bánh bắp kèm sốt salsa
+2329|Apple pie|Apple|Pie crust|Táo trong vỏ bánh
+2329|Apple pie|Apple|Pie|Bánh nướng nhân táo
+2330|Quiche|Egg|Pie crust|Trứng sữa trong vỏ bánh
+2330|Quiche|Cheese|Pie crust|Phô mai trong vỏ bánh
+2331|Flatbread|Dough|Clay Griddle|Bột nhào áp lên đĩa đất nóng
+2331|Flatbread|Dough|Flatbread Baking Stone|Bột nướng trên đá
+2332|Naan|Flatbread|Yogurt|Bánh dẹt nhào với sữa chua
+2332|Naan|Flatbread|Oven|Bánh dẹt nướng lò đất
+2333|Bagel|Dough|Ring|Bột nhào vòng tròn
+2333|Bagel|Bread|Ring|Bánh mì hình vòng
+2334|Pie crust|Flour|Butter|Bột nhào bơ
+2334|Pie crust|Dough|Lard|Bột nhào mỡ lợn
+2335|Canned fish|Fish|Tin can|Cá trong hộp thiếc
+2335|Canned fish|Tuna|Cannery|Cá ngừ đóng hộp
+2336|Rolling pin|Wood|Cylinder|Khúc gỗ trụ tròn
+2336|Rolling pin|Dough|Wood|Cán gỗ để cán bột
+2337|Mixer|Motor|Bowl|Động cơ quay trong tô
+2337|Mixer|Motor|Whisk|Động cơ quay que đánh
+2338|Ravioli|Dough|Cheese|Vỏ bột bọc phô mai
+2338|Ravioli|Dough|Meat|Vỏ bột bọc thịt
+2339|Focaccia|Flatbread|Olive oil|Bánh dẹt tẩm dầu ô liu
+2339|Focaccia|Dough|Olive oil|Bột nhào dầu ô liu
+2340|Churros|Dough|Vegetable Oil|Bột chiên trong dầu
+2340|Churros|Dough|Sugar|Bột chiên rắc đường
+2341|Strudel|Apple|Dough|Bột cuộn nhân táo
+2341|Strudel|Dough|Cinnamon|Bột cuộn quế
+2342|Baklava|Dough|Honey|Bột nhiều lớp tẩm mật ong
+2342|Baklava|Walnut|Honey|Hạt óc chó tẩm mật ong
+2343|Shawarma|Meat|Cooking Spit|Thịt quay trên que xoay
+2343|Shawarma|Meat|Flatbread|Thịt cuốn bánh dẹt
+2344|Samosa|Potato tuber|Dough|Bột bọc khoai
+2344|Samosa|Curry|Dough|Bột bọc nhân cà ri
+2345|Chapati|Flatbread|India|Bánh dẹt Ấn Độ
+2345|Chapati|Flour|Clay Griddle|Bột nướng trên đĩa đất
+2346|Moon cake|Moon|Cake|Bánh tròn như trăng
+2346|Moon cake|Lotus|Cake|Bánh nhân hạt sen
+2347|Empanada|Pie crust|Meat|Vỏ bánh bọc thịt
+2347|Empanada|Pie crust|Onion|Vỏ bánh bọc hành
+2348|Burrito|Tortilla|Rice|Bánh bắp cuộn cơm
+2348|Burrito|Tortilla|Common bean|Bánh bắp cuộn đậu
+2349|Nachos|Tortilla|Cheese sauce|Bánh bắp rưới sốt phô mai
+2349|Nachos|Corn|Cheese sauce|Bắp chiên giòn với sốt phô mai
+2350|Enchilada|Tortilla|Chili sauce|Bánh bắp phủ sốt ớt
+2350|Enchilada|Tortilla|Cheese|Bánh bắp cuộn phô mai
