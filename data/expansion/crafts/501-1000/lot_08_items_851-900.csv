@@ -60,7 +60,7 @@ Bus,877,Car,Steel,đời thật,Xe buýt: ô tô và thép,[Giả định] tự 
 Truck,878,Car,Iron,đời thật,Xe tải: ô tô và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Truck,878,Car,Copper,đời thật,Xe tải: ô tô và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Motorcycle,879,Bicycle,Fuel,đời thật,Xe máy: xe đạp và nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Excavator,880,Engine,Bucket,đời thật,Máy xúc động cơ và gàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Excavator,880,Engine,Bucket,đời thật,Máy xúc: động cơ và gầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bulldozer,881,Tractor,Steel,đời thật,Xe ủi đất: máy kéo và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -68,20 +68,21 @@ Bulldozer,881,Tractor,Steel,đời thật,Xe ủi đất: máy kéo và thép,[G
 Crane,882,Steel,Motor,đời thật,Cần cẩu thép và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Crane,882,Steel,Hook,đời thật,Cần cẩu thép và móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Helicopter pad,883,Concrete,Light,đời thật,Sân đáp trực thăng bê tông và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Helicopter pad,883,Concrete,Road,đời thật,Sân đỗ trực thăng: bê tông và đường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Helicopter pad,883,Concrete,Aircraft,đời thật,Sân đỗ trực thăng: bê tông và máy bay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cruise ship,884,Ship,Hotel,đời thật,Tàu du lịch: tàu và khách sạn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cruise ship,884,Ship,Stadium,đời thật,Tàu du lịch: tàu và giải trí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sailboat,885,Fiberglass,Sail,đời thật,Thuyền buồm sợi thủy tinh và buồm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sailboat,885,Wood,Canvas,đời thật,Thuyền buồm gỗ và vải bạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Fusion power plant,886,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Fusion power plant,886,Fusion reactor,Turbine,đời thật,Nhà máy nhiệt hạch lò phản ứng và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fusion power plant,886,Reactor,Electricity,đời thật,Nhà máy nhiệt hạch: lò phản ứng và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fusion rocket,887,Rocket,Helium,đời thật,Tên lửa nhiệt hạch và heli,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Fusion rocket,887,Rocket,Laser,đời thật,Tên lửa nhiệt hạch: tên lửa và laser,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fusion rocket,887,Rocket,Reactor,đời thật,Tên lửa nhiệt hạch: tên lửa và lò phản ứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Antimatter engine,888,Antimatter,Magnet,đời thật,Động cơ phản vật chất và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Antimatter engine,888,Engine,Laser,đời thật,Động cơ phản vật chất: động cơ và laser,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Antimatter engine,888,Antimatter,Reactor,đời thật,Động cơ phản vật chất và lò phản ứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ion engine,889,Engine,Electricity,đời thật,Động cơ ion: động cơ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ion engine,889,Engine,Electricity,đời thật,Động cơ ion: động cơ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space habitat module,890,Spacecraft,Greenhouse,đời thật,Mô-đun sinh cảnh và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space habitat module,890,Habitat,Glass,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Space habitat module,890,Habitat,Steel,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space greenhouse,891,Glass,Soil,đời thật,Nhà kính vũ trụ kính và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space greenhouse,891,Glass,Seed,đời thật,Nhà kính vũ trụ kính và hạt giống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Lunar base,892,Lunar lander,Habitat,đời thật,Căn cứ Mặt Trăng và tàu đổ bộ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

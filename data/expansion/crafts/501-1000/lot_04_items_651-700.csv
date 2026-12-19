@@ -1,11 +1,13 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
-Chili con carne,651,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Chili con carne,651,Beef,Tomato,đời thật,Thịt bò sốt cà chua ớt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Chili con carne,651,Meat,Tomato,đời thật,Chili con carne: thịt và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gumbo,652,Shrimp,Okra,đời thật,Súp gumbo tôm đậu bắp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gumbo,652,Sausage,Okra,đời thật,Súp gumbo xúc xích đậu bắp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Clam chowder,653,Clam,Potato,đời thật,Súp hến khoai tây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Clam chowder,653,Clam,Cream,đời thật,Súp hến kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Clam chowder,653,Clam,Milk,đời thật,Súp hến sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Caesar salad,654,Lettuce,Parmesan,đời thật,Salad xà lách phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Caesar salad,654,Lettuce,Garlic,đời thật,Salad Caesar: rau diếp và tỏi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Caesar salad,654,Lettuce,Chicken,đời thật,Salad xà lách gà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Eggs Benedict,655,Egg,Ham,đời thật,Trứng Benedict giăm bông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Eggs Benedict,655,Egg,Muffin,đời thật,Trứng Benedict bánh muffin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wire,656,Copper,Plastic,đời thật,Dây đồng bọc nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -63,7 +65,7 @@ Remote control,679,Circuit,Switch,đời thật,Điều khiển từ xa: mạch 
 Thermostat,680,Sensor,Switch,đời thật,Bộ điều nhiệt: cảm biến và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Thermostat,680,Sensor,Metal,đời thật,Bộ điều nhiệt: cảm biến và kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric generator,681,Magnet,Copper,đời thật,Máy phát điện nam châm và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Electric generator,681,Dynamo,Magnet,đời thật,Máy phát điện: máy phát và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric generator,681,Motor,Turbine,đời thật,Máy phát điện: động cơ và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar water heater,682,Solar panel,Pipe,đời thật,Máy nước nóng mặt trời và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar water heater,682,Solar panel,Water,đời thật,Bình nóng lạnh mặt trời: pin mặt trời và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hair straightener,683,Metal,Heater,đời thật,Máy duỗi tóc kim loại và bộ sưởi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -100,5 +102,5 @@ Wind farm,698,Wind turbine,Generator,đời thật,Trang trại gió tua-bin và
 Wind farm,698,Wind turbine,Power line,đời thật,Trang trại gió tua-bin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Power line,đời thật,Trang trại mặt trời tấm pin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar farm,699,Solar panel,Sand,đời thật,Trang trại điện mặt trời: pin mặt trời và cát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Gas station,700,Oil,Pump,đời thật,Trạm xăng: dầu và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Gas station,700,Oil,Electricity,đời thật,Trạm xăng: dầu và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gas station,700,Fuel,Pump,đời thật,Trạm xăng nhiên liệu và bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gas station,700,Fuel,Car,đời thật,Trạm xăng: nhiên liệu và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

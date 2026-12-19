@@ -7,12 +7,12 @@ Oak barrel,952,Oak,Iron,đời thật,Thùng sồi: gỗ sồi và sắt,[Giả 
 Plank,953,Tree,Saw,đời thật,Ván và cây và cưa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plank,953,Tree,Axe,đời thật,Ván và cây và rìu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plank,953,Wood,Plane,đời thật,Ván và gỗ và bào,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Paper pulp,954,Wood,Water,đời thật,Bột giấy: gỗ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Paper pulp,954,Wood,Water,đời thật,Bột giấy: gỗ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Paper pulp,954,Wood,Acid,đời thật,Bột giấy: gỗ và axit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Paper pulp,954,Wood,Acid,đời thật,Bột giấy: gỗ và axit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plastic bag,955,Plastic,Cloth,đời thật,Túi nilon và nhựa và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plastic bag,955,Plastic,Scissors,đời thật,Túi nilon và nhựa và kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Aluminium foil,956,Aluminium,Hammer,đời thật,Giấy bạc nhôm và nhôm và búa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Aluminium foil,956,Aluminium,Fire,đời thật,Giấy bạc: nhôm và lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Aluminium foil,956,Aluminium,Machine,đời thật,Giấy bạc: nhôm và máy cán,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Compost,957,Soil,Leaf,đời thật,Phân ủ và đất và lá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Compost,957,Soil,Vegetable,đời thật,Phân ủ: đất và rau củ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Manure,958,Cow,Soil,đời thật,Phân chuồng: bò và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -22,15 +22,16 @@ Irrigation pump,960,Pump,Pipe,đời thật,Máy bơm tưới và máy bơm và 
 Irrigation pump,960,Pump,Pipe,đời thật,Máy bơm tưới: máy bơm và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Greenhouse film,961,Plastic,Greenhouse,đời thật,Màng nhà kính và nhựa và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Greenhouse film,961,Plastic,Greenhouse,đời thật,Màng nhà kính: nhựa và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Grain silo,962,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Grain silo,962,Grain,Steel,đời thật,Kho chứa ngũ cốc và ngũ cốc và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Grain silo,962,Grain,Concrete,đời thật,Kho chứa ngũ cốc và ngũ cốc và bê tông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flour mill,963,Wheat,Windmill,đời thật,Xưởng xay bột và lúa mì và cối xay gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Flour mill,963,Flour,Factory,đời thật,Xưởng bột: bột và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Flour mill,963,Grain,Mill,đời thật,Xưởng bột và ngũ cốc và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rice mill,964,Rice,Mill,đời thật,Xưởng xay gạo và gạo và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Rice mill,964,Rice,Mill,đời thật,Xưởng gạo: gạo và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Oil press,965,Seed,Factory,đời thật,Máy ép dầu: hạt và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Oil press,965,Seed,Factory,đời thật,Máy ép dầu: hạt và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rice mill,964,Rice,Machine,đời thật,Xưởng xay gạo và gạo và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oil press,965,Seed,Machine,đời thật,Máy ép dầu: hạt và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oil press,965,Seed,Machine,đời thật,Máy ép dầu: hạt và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sugar mill,966,Sugar cane,Mill,đời thật,Nhà máy đường và mía và cối xay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Sugar mill,966,Sugar,Factory,đời thật,Nhà máy đường: đường và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sugar mill,966,Sugar cane,Machine,đời thật,Nhà máy đường và mía và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brewery,967,Beer,Tank,đời thật,Nhà máy bia và bia và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brewery,967,Barley,Tank,đời thật,Nhà máy bia và lúa mạch và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Distillery,968,Wine,Furnace,đời thật,Nhà chưng cất: rượu vang và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -44,8 +45,8 @@ Cannery,971,Tin can,Fish,đời thật,Xưởng đóng hộp và lon và cá,[Gi
 Cannery,971,Tin can,Vegetable,đời thật,Xưởng đóng hộp và lon và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Textile mill,972,Cotton,Factory,đời thật,Xưởng dệt và bông và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Textile mill,972,Yarn,Loom,đời thật,Xưởng dệt và sợi và khung dệt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tannery,973,Hide,Iron,đời thật,Xưởng thuộc da: da sống và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tannery,973,Hide,Lead,đời thật,Xưởng thuộc da: da sống và chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tannery,973,Leather,Acid,đời thật,Xưởng thuộc da và da và axit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tannery,973,Hide,Acid,đời thật,Xưởng thuộc da và da sống và axit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sawmill,974,Tree,Factory,đời thật,Xưởng cưa: cây và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brickworks,975,Brick,Factory,đời thật,Xưởng gạch và gạch và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -53,12 +54,13 @@ Brickworks,975,Clay,Furnace,đời thật,Xưởng gạch và đất sét và l�
 Brickworks,975,Sand,Kiln,đời thật,Xưởng gạch và cát và lò nung,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Foundry,976,Steel,Furnace,đời thật,Xưởng đúc: thép và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Steel mill,977,Iron,Oxygen,đời thật,Nhà máy thép: sắt và oxy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Oil refinery,978,Oil,Furnace,đời thật,Nhà máy lọc dầu: dầu và lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Oil refinery,978,Oil,Tank,đời thật,Nhà máy lọc dầu: dầu và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Steel mill,977,Iron,Machine,đời thật,Nhà máy thép: sắt và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Steel mill,977,Iron,Machine,đời thật,Nhà máy thép: sắt và máy móc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oil refinery,978,Crude oil,Reactor,đời thật,Nhà máy lọc dầu: dầu thô và lò phản ứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oil refinery,978,Crude oil,Reactor,đời thật,Nhà máy lọc dầu: dầu thô và lò phản ứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Chemical plant,979,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Pharmaceutical plant,980,Medicine,Factory,đời thật,Nhà máy dược và thuốc và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Pharmaceutical plant,980,Medicine,Factory,đời thật,Nhà máy dược: thuốc và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pharmaceutical plant,980,Medicine,Reactor,đời thật,Nhà máy dược và thuốc và lò phản ứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Semiconductor fab,981,Silicon,Clean room,đời thật,Nhà máy bán dẫn và silicon và phòng sạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Semiconductor fab,981,Silicon,Factory,đời thật,Nhà máy bán dẫn và silicon và nhà máy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Data center,982,Computer,Server,đời thật,Trung tâm dữ liệu và máy tính và máy chủ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -67,33 +69,35 @@ Shipyard,983,Ship,Dock,đời thật,Xưởng đóng tàu và tàu và ụ tàu,
 Shipyard,983,Steel,Dock,đời thật,Xưởng đóng tàu và thép và ụ tàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Auto factory,984,Car,Robot,đời thật,Nhà máy ô tô và xe hơi và robot,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Auto factory,984,Car,Assembly line,đời thật,Nhà máy ô tô: ô tô và dây chuyền lắp ráp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Aircraft factory,985,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Aircraft factory,985,Aircraft,Assembly line,đời thật,Nhà máy máy bay và máy bay và dây chuyền lắp ráp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Aircraft factory,985,Aluminium,Aircraft,đời thật,Nhà máy máy bay và nhôm và máy bay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mine,986,Drill,Mountain,đời thật,Mỏ khoáng sản và máy khoan và núi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mine,986,Drill,Mountain,đời thật,Mỏ: máy khoan và núi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oil well,987,Crude oil,Drill,đời thật,Giếng dầu và dầu thô và máy khoan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oil well,987,Oil,Drill,đời thật,Giếng dầu và dầu và máy khoan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas well,988,Natural gas,Drill,đời thật,Giếng khí và khí tự nhiên và máy khoan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas well,988,Natural gas,Pipe,đời thật,Giếng khí: khí tự nhiên và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Geothermal plant,989,Mountain,Pipe,đời thật,Nhà máy địa nhiệt: núi và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Geothermal plant,989,Mountain,Pipe,đời thật,Nhà máy địa nhiệt: núi và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tidal power plant,990,Ocean,Dam,đời thật,Nhà máy thủy triều: đại dương và đập,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Tidal power plant,990,Ocean,Dam,đời thật,Nhà máy thủy triều: đại dương và đập,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Geothermal plant,989,Hot spring,Turbine,đời thật,Nhà máy địa nhiệt và suối nước nóng và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Geothermal plant,989,Mountain,Turbine,đời thật,Nhà máy địa nhiệt: núi và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tidal power plant,990,Ocean,Turbine,đời thật,Nhà máy thủy triều và đại dương và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tidal power plant,990,Ocean,Turbine,đời thật,Nhà máy thủy triều: đại dương và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric bus,991,Bus,Electricity,đời thật,Xe buýt điện và xe buýt và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric bus,991,Bus,Electricity,đời thật,Xe buýt điện: xe buýt và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric truck,992,Truck,Electric motor,đời thật,Xe tải điện và xe tải và động cơ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric truck,992,Truck,Motor,đời thật,Xe tải điện: xe tải và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric bicycle,993,Bicycle,Electric motor,đời thật,Xe đạp điện và xe đạp và động cơ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric bicycle,993,Bicycle,Motor,đời thật,Xe đạp điện: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hybrid bus,994,Bus,Fuel,đời thật,Xe buýt hybrid và xe buýt và nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hybrid bus,994,Bus,Engine,đời thật,Xe buýt hybrid và xe buýt và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Hybrid bus,994,Bus,Engine,đời thật,Xe buýt hybrid: xe buýt và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hydrogen truck,995,Truck,Fuel cell,đời thật,Xe tải hydro và xe tải và pin nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hydrogen truck,995,Truck,Fuel cell,đời thật,Xe tải hydro: xe tải và pin nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric ferry,996,Ship,Motor,đời thật,Phà điện: tàu và động cơ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric ferry,996,Ship,Motor,đời thật,Phà điện: tàu và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Electric aircraft,997,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Electric aircraft,997,Aircraft,Electric motor,đời thật,Máy bay điện và máy bay và động cơ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric aircraft,997,Aircraft,Motor,đời thật,Máy bay điện: máy bay và động cơ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar car,998,Automobile,Solar panel,đời thật,Xe năng lượng mặt trời và ô tô và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar car,998,Car,Solar panel,đời thật,Xe năng lượng mặt trời và xe hơi và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Bulk carrier,999,Ship,Coal,đời thật,Tàu chở hàng rời: tàu và than,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bulk carrier,999,Ship,Grain,đời thật,Tàu chở hàng rời và tàu và ngũ cốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bulk carrier,999,Ship,Coal,đời thật,Tàu chở hàng rời: tàu và than,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tugboat,1000,Ship,Iron,đời thật,Tàu kéo: tàu và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tugboat,1000,Ship,Copper,đời thật,Tàu kéo: tàu và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

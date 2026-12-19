@@ -11,7 +11,8 @@ Telemedicine robot,905,Robot,Stethoscope,đời thật,Robot từ xa y tế và 
 Telemedicine robot,905,Robot,Doctor,đời thật,Robot từ xa y tế và bác sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flying car,906,Automobile,Drone,đời thật,Ô tô bay và máy bay không người lái,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flying car,906,Car,Engine,đời thật,Ô tô bay: ô tô và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Space plane,907,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Space plane,907,Aircraft,Rocket,đời thật,Máy bay vũ trụ và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space plane,907,Aircraft,Fuel,đời thật,Máy bay vũ trụ và nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Self-driving truck,908,Truck,Radar,đời thật,Xe tải tự lái và radar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Self-driving truck,908,Truck,Lidar,đời thật,Xe tải tự lái và lidar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Self-driving truck,908,Truck,Sensor,đời thật,Xe tải tự lái và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

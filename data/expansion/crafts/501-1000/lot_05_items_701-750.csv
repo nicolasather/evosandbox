@@ -16,8 +16,8 @@ Donkey,707,Mule,Hay,đời thật,Lừa: la và cỏ khô,[Giả định] tự k
 Duck,708,Feather,Water,đời thật,Vịt có lông ở nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Duck,708,Egg,Pond,đời thật,Vịt đẻ trứng ở ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Duck,708,Feather,Pond,đời thật,Vịt lông ở ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Turkey,709,Egg,Grain,đời thật,Gà tây đẻ trứng ăn hạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Turkey,709,Egg,Hay,đời thật,Gà tây ăn cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Turkey,709,Bird,Corn,đời thật,Gà tây: chim và ngô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rabbit,710,Hay,Carrot,đời thật,Thỏ ăn cỏ và cà rốt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rabbit,710,Hay,Lettuce,đời thật,Thỏ ăn cỏ và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dog,711,Wolf,Domestication,đời thật,Chó từ sói đã thuần hóa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -25,7 +25,7 @@ Dog,711,Wolf,Bone,đời thật,Chó sói và xương,[Giả định] tự kiể
 Cat,712,Milk,Fish,đời thật,Mèo uống sữa và ăn cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cat,712,Fur,Milk,đời thật,Mèo: lông và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Honeybee,713,Flower,Honey,đời thật,Ong mật hút hoa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Honeybee,713,Bee,Honeycomb,đời thật,Ong mật: ong và tổ ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Honeybee,713,Flower,Wax,đời thật,Ong mật làm sáp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Silkworm,714,Caterpillar,Silk,đời thật,Tằm: sâu bướm và tơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Silkworm,714,Insect,Fruit,đời thật,Tằm: côn trùng và trái cây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carp,715,Water,Bread,đời thật,Cá chép ăn bánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

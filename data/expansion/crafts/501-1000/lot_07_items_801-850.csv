@@ -2,9 +2,12 @@
 Rembrandt,801,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Claude Monet,802,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Frida Kahlo,803,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Charlie Chaplin,804,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Walt Disney,805,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
-Alfred Hitchcock,806,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Charlie Chaplin,804,Film,Actor,đời thật,Charlie Chaplin: phim và diễn viên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Charlie Chaplin,804,Film,Actor,đời thật,Charlie Chaplin: phim và diễn viên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Walt Disney,805,Animation,Film,đời thật,Disney hoạt hình và điện ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Walt Disney,805,Film,Writer,đời thật,Walt Disney: phim và nhà văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Alfred Hitchcock,806,Film,Camera,đời thật,Hitchcock điện ảnh và máy quay,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Alfred Hitchcock,806,Film,Camera,đời thật,Alfred Hitchcock: phim và máy ảnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pelé,807,Football,Boots,đời thật,Pelé: bóng đá và giày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pelé,807,Football,Stadium,đời thật,Pelé: bóng đá và sân vận động,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marco Polo,808,Silk Road,Ship,đời thật,Polo con đường tơ lụa và tàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -18,8 +21,8 @@ Ferdinand Magellan,811,Ship,Compass,đời thật,Ferdinand Magellan: tàu và l
 James Cook,812,Ship,Quadrant,đời thật,Cook tàu và phần tư vòng tròn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Dog,đời thật,Amundsen xe trượt và chó kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Ice,đời thật,Amundsen xe trượt và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Yuri Gagarin,814,Spacecraft,Pilot,đời thật,Gagarin tàu vũ trụ và phi công,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Yuri Gagarin,814,Rocket,Pilot,đời thật,Gagarin tên lửa và phi công,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Yuri Gagarin,814,Astronaut,Rocket,đời thật,Yuri Gagarin: phi hành gia và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sergei Korolev,815,Rocket,Engineer,đời thật,Korolev tên lửa và kỹ sư,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sergei Korolev,815,Engineer,Rocket,đời thật,Sergei Korolev: kỹ sư và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wernher von Braun,816,Rocket,Scientist,đời thật,Von Braun tên lửa và nhà khoa học,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -78,7 +81,8 @@ Canal,842,Water,Shovel,đời thật,Kênh nước và xẻng,[Giả định] t�
 Canal,842,River,Steel,đời thật,Kênh đào: sông và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Harbor,843,Ship,Water,đời thật,Bến cảng và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Harbor,843,Ocean,Dock,đời thật,Bến cảng: đại dương và cầu cảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Airport,844,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Airport,844,Aircraft,Runway,đời thật,Sân bay máy bay và đường băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Airport,844,Aircraft,Road,đời thật,Sân bay: máy bay và đường băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Railway station,845,Train,Stone,đời thật,Ga đường sắt: tàu hỏa và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Railway station,845,Train,Stone,đời thật,Ga đường sắt: tàu hỏa và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm và đường hầm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
