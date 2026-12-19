@@ -1,0 +1,75 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2351,Injera,đời thật,Flatbread,Africa,Bánh dẹt lên men của châu Phi,[Giả định] đạt tự kiểm nghĩa
+2351,Injera,đời thật,Dough,Yeast,Bột nhào lên men,[Giả định] đạt tự kiểm nghĩa
+2352,Scones,đời thật,Dough,Cream,Bột nhào kem nướng,[Giả định] đạt tự kiểm nghĩa
+2352,Scones,đời thật,Flour,Milk,Bột trộn sữa nướng,[Giả định] đạt tự kiểm nghĩa
+2353,Donut,đời thật,Ring,Sugar,Vòng bột phủ đường,[Giả định] đạt tự kiểm nghĩa
+2353,Donut,đời thật,Dough,Frying pan,Chiên bột nhào,[Giả định] đạt tự kiểm nghĩa
+2354,Cream puff,đời thật,Cream,Pie crust,Vỏ bánh rỗng nhồi kem,[Giả định] đạt tự kiểm nghĩa
+2354,Cream puff,đời thật,Whipped cream,Dough,Kem tươi trong vỏ bột,[Giả định] đạt tự kiểm nghĩa
+2355,Bagel and lox,đời thật,Bagel,Smoked fish,Bánh vòng kẹp cá hun khói,[Giả định] đạt tự kiểm nghĩa
+2355,Bagel and lox,đời thật,Bagel,Cream cheese,Bánh vòng phết phô mai kem,[Giả định] đạt tự kiểm nghĩa
+2356,Peacock,đời thật,Bird,Rainbow,Chim đuôi nhiều màu như cầu vồng,[Giả định] đạt tự kiểm nghĩa
+2356,Peacock,đời thật,Feather,India,Lông chim biểu tượng Ấn Độ,[Giả định] đạt tự kiểm nghĩa
+2357,Orchid,đời thật,Flower,Rainforest,Hoa mọc trong rừng mưa,[Giả định] đạt tự kiểm nghĩa
+2357,Orchid,đời thật,Flower,Tropics,Hoa vùng nhiệt đới,[Giả định] đạt tự kiểm nghĩa
+2358,Parmesan,đời thật,Cheese,Italy,Phô mai cứng của Ý,[Giả định] đạt tự kiểm nghĩa
+2358,Parmesan,đời thật,Cheese wheel,Italy,Bánh phô mai lớn của Ý,[Giả định] đạt tự kiểm nghĩa
+2359,Brie,đời thật,Cheese,France,Phô mai mềm của Pháp,[Giả định] đạt tự kiểm nghĩa
+2359,Brie,đời thật,Cheese wheel,France,Bánh phô mai tròn của Pháp,[Giả định] đạt tự kiểm nghĩa
+2360,Salami,đời thật,Sausage,Salt,Xúc xích ướp muối,[Giả định] đạt tự kiểm nghĩa
+2360,Salami,đời thật,Meat,Italy,Thịt ủ kiểu Ý,[Giả định] đạt tự kiểm nghĩa
+2361,Gottfried Leibniz,đời thật,Mathematics,Germany,Nhà toán học Đức,[Giả định] đạt tự kiểm nghĩa
+2361,Gottfried Leibniz,đời thật,Philosophy,Mathematics,Triết gia kiêm nhà toán học,[Giả định] đạt tự kiểm nghĩa
+2362,René Descartes,đời thật,Philosophy,France,Triết gia Pháp,[Giả định] đạt tự kiểm nghĩa
+2362,René Descartes,đời thật,Geometry,Philosophy,Hình học giải tích,[Giả định] đạt tự kiểm nghĩa
+2363,Blaise Pascal,đời thật,Mathematics,France,Nhà toán học Pháp,[Giả định] đạt tự kiểm nghĩa
+2363,Blaise Pascal,đời thật,Probability,Mathematics,Lý thuyết xác suất,[Giả định] đạt tự kiểm nghĩa
+2364,David Hilbert,đời thật,Mathematics,Geometry,Nền tảng hình học,[Giả định] đạt tự kiểm nghĩa
+2364,David Hilbert,đời thật,Mathematics,Lecture,Bài giảng toán học nổi tiếng,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2365,Srinivasa Ramanujan,đời thật,Mathematics,India,Nhà toán học Ấn Độ,[Giả định] đạt tự kiểm nghĩa
+2365,Srinivasa Ramanujan,đời thật,Number System,India,Công thức số của Ấn Độ,[Giả định] đạt tự kiểm nghĩa
+2366,Jean-Baptiste Lamarck,đời thật,Giraffe,Biology,Ví dụ cổ hươu dài ra,[Giả định] đạt tự kiểm nghĩa
+2366,Jean-Baptiste Lamarck,đời thật,Biology,Environmental Adaptation,Thích nghi với môi trường,[Giả định] đạt tự kiểm nghĩa
+2367,Antoine Lavoisier,đời thật,Chemistry,Oxygen,Khám phá vai trò của oxy,[Giả định] đạt tự kiểm nghĩa
+2367,Antoine Lavoisier,đời thật,Chemistry,France,Nhà hóa học Pháp,[Giả định] đạt tự kiểm nghĩa
+2368,John Dalton,đời thật,Chemistry,England,Nhà hóa học Anh,[Giả định] đạt tự kiểm nghĩa
+2368,John Dalton,đời thật,Scientist,Chemistry,Nhà khoa học hóa học,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2369,John Logie Baird,đời thật,Television,Scotland,Người Scotland chế tạo truyền hình,[Giả định] đạt tự kiểm nghĩa
+2369,John Logie Baird,đời thật,Television,Scientist,Nhà phát minh truyền hình,[Giả định] đạt tự kiểm nghĩa
+2370,Konrad Zuse,đời thật,Computer,Germany,Máy tính đầu tiên của Đức,[Giả định] đạt tự kiểm nghĩa
+2370,Konrad Zuse,đời thật,Computer,Engineer,Kỹ sư chế tạo máy tính,[Giả định] đạt tự kiểm nghĩa
+2371,Niccolò Machiavelli,đời thật,Government,Florence,Nhà tư tưởng chính trị Florence,[Giả định] đạt tự kiểm nghĩa
+2371,Niccolò Machiavelli,đời thật,King,Philosophy,Triết lý cai trị của quân vương,[Giả định] đạt tự kiểm nghĩa
+2372,Martin Luther,đời thật,Church,Germany,Cải cách nhà thờ ở Đức,[Giả định] đạt tự kiểm nghĩa
+2372,Martin Luther,đời thật,Church,Revolution,Cuộc cải cách tôn giáo,[Giả định] đạt tự kiểm nghĩa
+2373,Friedrich Nietzsche,đời thật,Philosophy,Germany,Triết gia Đức,[Giả định] đạt tự kiểm nghĩa
+2373,Friedrich Nietzsche,đời thật,Philosophy,Mountain,Tác phẩm viết trên núi cao,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2374,Carl Jung,đời thật,Psychology,Dream,Tâm lý học về giấc mơ,[Giả định] đạt tự kiểm nghĩa
+2374,Carl Jung,đời thật,Psychology,Switzerland,Nhà tâm lý học Thụy Sĩ,[Giả định] đạt tự kiểm nghĩa
+2375,Fyodor Dostoevsky,đời thật,Novel,Russia,Tiểu thuyết gia Nga,[Giả định] đạt tự kiểm nghĩa
+2375,Fyodor Dostoevsky,đời thật,Prison,Writer,Nhà văn bị tù,[Giả định] đạt tự kiểm nghĩa
+2376,Charles Dickens,đời thật,Novel,London,Tiểu thuyết gắn với London,[Giả định] đạt tự kiểm nghĩa
+2376,Charles Dickens,đời thật,Writer,Newspaper,Nhà văn đăng truyện trên báo,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2377,Antoni Gaudí,đời thật,Architect,Church,Kiến trúc sư nhà thờ Sagrada Família,[Giả định] đạt tự kiểm nghĩa
+2377,Antoni Gaudí,đời thật,Architect,Mosaic,Kiến trúc dùng gạch khảm,[Giả định] đạt tự kiểm nghĩa
+2378,Trần Hưng Đạo,đời thật,Vietnam,Mongol,Chống quân Mông Cổ,[Giả định] đạt tự kiểm nghĩa
+2378,Trần Hưng Đạo,đời thật,Battle,Mongol,Trận đánh quân Mông Nguyên,[Giả định] đạt tự kiểm nghĩa
+2379,Lý Thường Kiệt,đời thật,Vietnam,Fortress,Phòng tuyến sông Như Nguyệt,[Giả định] đạt tự kiểm nghĩa
+2379,Lý Thường Kiệt,đời thật,Dynasty,Army,Danh tướng triều Lý,[Giả định] đạt tự kiểm nghĩa
+2380,Nguyễn Huệ,đời thật,Vietnam,Cavalry,Đại quân thần tốc,[Giả định] đạt tự kiểm nghĩa
+2380,Nguyễn Huệ,đời thật,Cavalry,Battle,Trận Ngọc Hồi Đống Đa,[Giả định] đạt tự kiểm nghĩa
+2381,Baker,đời thật,Bread,Bakery,Người làm bánh mì ở tiệm bánh,[Giả định] đạt tự kiểm nghĩa
+2381,Baker,đời thật,Flour,Bakery,Nhào bột ở tiệm bánh,[Giả định] đạt tự kiểm nghĩa
+2382,Pie,đời thật,Pie crust,Fruit,Vỏ bánh nhân trái cây,[Giả định] đạt tự kiểm nghĩa
+2382,Pie,đời thật,Pie crust,Pumpkin,Vỏ bánh nhân bí,[Giả định] đạt tự kiểm nghĩa
+2383,Pecan pie,đời thật,Pie,Walnut,Bánh nướng nhân hạt,[Giả định] đạt tự kiểm nghĩa
+2383,Pecan pie,đời thật,Pie,Syrup,Bánh nướng rưới siro,[Giả định] đạt tự kiểm nghĩa
+2384,Mille-feuille,đời thật,Laminated Dough,Custard,Bột ngàn lớp với kem trứng,[Giả định] đạt tự kiểm nghĩa
+2384,Mille-feuille,đời thật,Laminated Dough,Cream,Bột ngàn lớp với kem,[Giả định] đạt tự kiểm nghĩa
+2385,Mochi,đời thật,Rice,Mortar,Giã gạo nếp,[Giả định] đạt tự kiểm nghĩa
+2385,Mochi,đời thật,Rice ball,Sugar,Cơm nếp nắm ngọt,[Giả định] đạt tự kiểm nghĩa
+2386,Beignet,đời thật,Dough,Oil,Bột chiên trong dầu,[Giả định] đạt tự kiểm nghĩa
+2386,Beignet,đời thật,Dough,Coffee,Bánh chiên ăn với cà phê,[Giả định] đạt tự kiểm nghĩa
+2387,Vanilla bean,đời thật,Orchid,Seed,Quả của cây lan vani,[Giả định] đạt tự kiểm nghĩa
+2387,Vanilla bean,đời thật,Orchid,Spice route,Hương liệu từ lan vani,[Giả định] đạt tự kiểm nghĩa
