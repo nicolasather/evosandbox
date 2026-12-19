@@ -2,8 +2,9 @@
 2D: lớp nét data-z, currentColor, không màu. 2.5D: cùng nét, lặp nhiều lớp dịch chuyển (đùn nét) — [Đề xuất], chờ duyệt schema."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lot_01_shapes import SHAPES, P, C
-from lot_01_countries import COUNTRIES, blob
+from lot_01_shapes import SHAPES
+from shapes_common import P, C
+from lot_01_countries import COUNTRIES, EMBLEMS
 
 def prim_to_svg(p):
     if p[0] == "P":
@@ -13,10 +14,7 @@ def prim_to_svg(p):
 def shapes_for(num):
     if num in SHAPES:
         return SHAPES[num][1], SHAPES[num][0]
-    d, dots = blob(num)
-    name = COUNTRIES[num]
-    prims = [P(d)] + [C(round(x, 1), round(y, 1), 2.5) for x, y in dots]
-    return prims, name
+    return EMBLEMS[num], COUNTRIES[num]
 
 def svg_2d(num, prims, name):
     frame = '<g data-z="0" opacity="0.35"><path d="M4 4h92v92h-92z"/></g>'
@@ -28,10 +26,12 @@ def svg_2d(num, prims, name):
 
 def svg_25d(num, prims, name):
     layers = []
-    for k, dz in enumerate((0, 2, 4, 6)):
-        body = "".join(prim_to_svg(p) for p in prims)
+    body = "".join(prim_to_svg(p) for p in prims)
+    for k in range(4):
+        dz = round(k * 1.5, 1)
         op = 0.35 if k == 0 else 0.8
-        layers.append('<g data-z="%d" opacity="%s" transform="translate(%d -%d)">%s</g>' % (k, op, dz, dz, body))
+        layers.append('<g data-z="%d" opacity="%s" transform="translate(%s -%s)">%s</g>' % (k, op, dz, dz, body))
+    layers = ['<g transform="translate(4 4) scale(0.92)">' + "".join(layers) + "</g>"]
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-item="%d" data-mode="2.5d">%s</svg>') % (num, "".join(layers))
 

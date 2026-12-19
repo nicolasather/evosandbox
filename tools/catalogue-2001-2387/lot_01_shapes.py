@@ -34,25 +34,24 @@ SHAPES = {
     2005: ("Atoll", [  # đảo san hô vòng: vòng đảo và đầm nước giữa
         C(50, 50, 40), C(50, 50, 26), P("M24 58q8 6 14 0"),
     ]),
-    2006: ("Strainer", [  # cái rây: lòng bát có lỗ, cán
-        P("M14 40Q50 90 86 40"), P("M14 40H86"), P("M86 40L96 30"),
-        C(34, 50, 3), C(50, 58, 3), C(66, 50, 3), C(42, 70, 3), C(58, 70, 3),
+    2006: ("Strainer", [  # rây: lòng bát có lưới lỗ và cán
+        P("M14 40Q50 94 86 40"), P("M14 40Q50 26 86 40"), P("M86 40L96 30"),
+        C(30, 48, 2.5), C(44, 52, 2.5), C(56, 52, 2.5), C(70, 48, 2.5), C(38, 64, 2.5), C(62, 64, 2.5), C(50, 74, 2.5),
     ]),
-    2007: ("Peeler", [  # dao bào vỏ: cán và lưỡi cong, vỏ cuộn
-        P("M12 80L30 62L78 14L88 22L40 70L22 88Z"),
-        P("M66 26q10 -4 16 6"), P("M30 66q4 -8 14 -10"),
+    2007: ("Peeler", [  # dao bào vỏ: cán ngang và lưỡi hình chữ U mở ra
+        P("M18 70L60 70L60 82Q60 90 52 90L18 90Z"), P("M60 70L84 40Q90 32 84 24Q76 20 70 26L46 56"), P("M46 56L40 66"),
     ]),
-    2008: ("Tongs", [  # cái kẹp: hai nhánh chéo có trục
-        P("M32 10L66 84M68 10L34 84"), C(50, 46, 4),
+    2008: ("Tongs", [  # cái kẹp: hai nhánh nối ở đầu trên, mở ở đầu dưới
+        P("M40 14Q50 6 60 14"), P("M40 14L56 86M60 14L44 86"), C(50, 42, 4),
     ]),
     2009: ("Shampoo", [  # dầu gội: chai có nắp và nhãn
         P("M34 36H66V92H34Z"), P("M40 24H60V36H40Z"), P("M42 56H58M42 66H58"),
     ]),
-    2010: ("Razor", [  # dao cạo: cán và lưỡi
-        P("M14 60H74L86 46H92V64H86L74 76H14Z"), P("M30 60V76M50 60V76"),
+    2010: ("Razor", [  # dao cạo an toàn: đầu có lưỡi và cán
+        P("M24 22H76L70 40H30Z"), P("M30 30H70"), P("M40 40H60V92H40Z"), P("M44 56H56"),
     ]),
-    2011: ("Lotion", [  # kem dưỡng: lọ có vòi bơm
-        P("M28 44H72V92H28Z"), P("M40 44V34H60V44"), P("M50 34V20H66"), P("M40 62H60"),
+    2011: ("Lotion", [  # kem dưỡng: chai có nắp bơm và vòi
+        P("M30 44H70V92H30Z"), P("M40 44V34H60V44"), P("M50 34V22H72"), P("M38 62H62"),
     ]),
     2012: ("Nail polish", [  # sơn móng: lọ nhỏ và cọ
         P("M30 50H62V92H30Z"), P("M38 50V40H54V50"), P("M70 20L84 34"), P("M66 26L78 14"),
@@ -68,15 +67,12 @@ SHAPES = {
         P("M6 30H94V92H6Z"), P("M26 30V92M46 30V92M66 30V92M86 30V92"),
         P("M20 30H32V60H20ZM40 30H52V60H40ZM72 30H84V60H72Z"),
     ]),
-    2016: ("Guitar string", [  # dây đàn guitar: thân, cần đàn, dây
-        P("M30 56q-18 -4 -14 22q4 16 22 14q8 -2 10 -10q4 -18 -18 -26Z"),
-        P("M48 60L92 8"), P("M28 52L36 46"),
-        P("M42 62L92 14M40 58L42 66"),
+    2016: ("Guitar string", [  # đàn guitar: thân hình số 8, cần và dây
+        C(38, 66, 16), C(62, 80, 12), P("M50 58L90 12"), P("M54 62L92 16"), P("M46 56L40 50"),
     ]),
-    2017: ("Reed", [  # cây sậy: thân dài và chùm lông ở ngọn
-        P("M46 96V20"), P("M50 96V26"),
-        P("M46 20q-6 -10 -4 -16M46 20q6 -8 8 -16M46 20q2 -10 0 -18"),
-        P("M48 56q-8 -2 -10 -10M50 70q8 -2 10 -10"),
+    2017: ("Reed", [  # cây sậy: thân thẳng, lá hai bên và chùm hoa ở ngọn
+        P("M50 96V26"), P("M50 26Q40 16 36 4M50 26Q60 16 64 4"),
+        P("M50 62Q36 58 30 44M50 56Q64 52 70 38"), P("M50 78Q38 76 34 66"),
     ]),
     2018: ("Sheet music", [  # bản nhạc: khuông và nốt
         P("M8 18H92V84H8Z"), P("M8 34H92M8 46H92M8 58H92M8 70H92"),
