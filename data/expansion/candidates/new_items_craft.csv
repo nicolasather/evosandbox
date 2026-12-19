@@ -1937,6 +1937,183 @@ Hero,đời thật,Sword + Story,Anh hùng,Item mới,[Giả định] kiến th�
 Villain,đời thật,Fear + Story,Nhân vật phản diện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Pump,đời thật,Water + Pipe,Máy bơm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Valve,đời thật,Pipe + Iron,Van,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paris,đời thật,France + River,Paris,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+London,đời thật,England + Bridge,London,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rome,đời thật,Italy + Colosseum,Rome,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Athens,đời thật,Greece + Philosophy,Athens,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cairo,đời thật,Egypt + Desert,Cairo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beijing,đời thật,China + Palace,Bắc Kinh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tokyo,đời thật,Japan + Tower,Tokyo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Singapore,đời thật,Island + Trade,Singapore,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Delhi,đời thật,India + Empire,Delhi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mumbai,đời thật,India + Sea,Mumbai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Moscow,đời thật,Russia + Palace,Moscow,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Berlin,đời thật,Germany + Wall,Berlin,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Madrid,đời thật,Spain + Palace,Madrid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vienna,đời thật,Austria + Music,Vienna,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Istanbul,đời thật,Ottoman + Sea,Istanbul,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Venice,đời thật,Italy + Canal,Venice,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Florence,đời thật,Italy + Palace,Florence,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chicago,đời thật,Lake + City,Chicago,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rio de Janeiro,đời thật,Brazil + City,Rio de Janeiro,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sydney,đời thật,Harbor + City,Sydney,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dubai,đời thật,Desert + Skyscraper,Dubai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hong Kong,đời thật,China + Island,Hồng Kông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Saigon,đời thật,Vietnam + City,Sài Gòn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Huế,đời thật,Vietnam + King,Huế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Đà Nẵng,đời thật,Vietnam + Beach,Đà Nẵng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hội An,đời thật,Vietnam + Town,Hội An,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sapa,đời thật,Vietnam + Rice paddy,Sa Pa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Đà Lạt,đời thật,Vietnam + Flower,Đà Lạt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nha Trang,đời thật,Vietnam + Sea,Nha Trang,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Phú Quốc,đời thật,Vietnam + Fish sauce,Phú Quốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cần Thơ,đời thật,Vietnam + Delta,Cần Thơ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hải Phòng,đời thật,Vietnam + Ship,Hải Phòng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hạ Long,đời thật,Vietnam + Island,Hạ Long,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Thames,đời thật,River + Bridge,Sông Thames,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Volga,đời thật,River + Steppe,Sông Volga,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Yangtze,đời thật,River + Rice,Trường Giang,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Yellow River,đời thật,River + Empire,Hoàng Hà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ganges,đời thật,River + Temple,Sông Hằng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mississippi,đời thật,River + Delta,Sông Mississippi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mekong,đời thật,Vietnam + Boat,Sông Mê Kông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Himalaya,đời thật,Mountain + India,Dãy Himalaya,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Alps,đời thật,Mountain + Switzerland,Dãy Alps,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Andes,đời thật,Mountain + Llama,Dãy Andes,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fuji,đời thật,Mountain + Volcano,Núi Phú Sĩ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kilimanjaro,đời thật,Mountain + Savanna,Núi Kilimanjaro,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Etna,đời thật,Volcano + Italy,Núi lửa Etna,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vesuvius,đời thật,Volcano + City,Núi lửa Vesuvius,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sahara,đời thật,Desert + Sand,Sa mạc Sahara,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gobi,đời thật,Desert + Mongol,Sa mạc Gobi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Amazon,đời thật,River + Brazil,Amazon,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Siberia,đời thật,Russia + Forest,Siberia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pacific Ocean,đời thật,Ocean + Island,Thái Bình Dương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Atlantic Ocean,đời thật,Ocean + Storm,Đại Tây Dương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Indian Ocean,đời thật,Ocean + Trade,Ấn Độ Dương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Arctic Ocean,đời thật,Ocean + North Pole,Bắc Băng Dương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mediterranean Sea,đời thật,Sea + Italy,Địa Trung Hải,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Red Sea,đời thật,Sea + Desert,Biển Đỏ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Caspian Sea,đời thật,Lake + Oil,Biển Caspi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+South China Sea,đời thật,China + Vietnam,Biển Đông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Baltic Sea,đời thật,Sea + Amber,Biển Baltic,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Caribbean,đời thật,Sea + Pirate,Biển Caribe,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Strait,đời thật,Land + Coast,Eo biển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peninsula,đời thật,Sea + Bay,Bán đảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Archipelago,đời thật,Island + Reef,Quần đảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Continent,đời thật,Land + Mountain,Châu lục,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Atoll,đời thật,Coral + Lagoon,Đảo san hô vòng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Strainer,đời thật,Wire + Kitchen,Cái rây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peeler,đời thật,Knife + Fruit,Dao bào vỏ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tongs,đời thật,Iron + Kitchen,Cái kẹp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shampoo,đời thật,Soap + Plant,Dầu gội,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Razor,đời thật,Steel + Skin,Dao cạo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lotion,đời thật,Oil + Skin,Kem dưỡng da,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nail polish,đời thật,Hand + Bottle,Sơn móng tay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Face mask,đời thật,Cloth + Clay,Mặt nạ dưỡng da,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tissue,đời thật,Paper + Cotton,Khăn giấy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Piano key,đời thật,Wood + Hand,Phím đàn piano,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Guitar string,đời thật,Wire + Music,Dây đàn guitar,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Reed,đời thật,Grass + Flute,Cây sậy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sheet music,đời thật,Note + Music,Bản nhạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Concert,đời thật,Music + Theatre,Buổi hòa nhạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stage,đời thật,Wood + Actor,Sân khấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Recording studio,đời thật,Microphone + Music,Phòng thu âm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vinyl,đời thật,Plastic + Song,Đĩa than,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Test tube,đời thật,Laboratory + Chemistry,Ống nghiệm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beaker,đời thật,Glass + Cup,Cốc thủy tinh thí nghiệm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Flask,đời thật,Glass + Laboratory,Bình tam giác,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lab coat,đời thật,Cloth + Scientist,Áo blouse,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Goggles,đời thật,Glass + Cloth,Kính bảo hộ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Specimen,đời thật,Fossil + Insect,Mẫu vật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Scalpel,đời thật,Knife + Steel,Dao mổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Forceps,đời thật,Iron + Hospital,Kẹp phẫu thuật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Korea,đời thật,Country + Peninsula,Hàn Quốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Thailand,đời thật,Country + Beach,Thái Lan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Indonesia,đời thật,Country + Volcano,Indonesia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Netherlands,đời thật,Country + Canal,Hà Lan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Portugal,đời thật,Country + Sea,Bồ Đào Nha,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sweden,đời thật,Country + Iron,Thụy Điển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Norway,đời thật,Country + Viking,Na Uy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Denmark,đời thật,Viking + Sea,Đan Mạch,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Finland,đời thật,Country + Winter,Phần Lan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ireland,đời thật,Country + Grass,Ireland,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Israel,đời thật,Desert + Temple,Israel,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iran,đời thật,Country + Desert,Iran,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iraq,đời thật,Country + Oil,Iraq,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Saudi Arabia,đời thật,Country + Camel,Ả Rập Xê Út,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+South Africa,đời thật,Country + Diamond,Nam Phi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ethiopia,đời thật,Country + Plateau,Ethiopia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Argentina,đời thật,Country + Prairie,Argentina,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peru,đời thật,Country + Llama,Peru,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Colombia,đời thật,Country + Emerald,Colombia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cuba,đời thật,Country + Sugar cane,Cuba,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Morocco,đời thật,Country + Market,Maroc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mongolia,đời thật,Country + Horse,Mông Cổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nepal,đời thật,Country + Monk,Nepal,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Philippines,đời thật,Country + Tropics,Philippines,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Malaysia,đời thật,Country + Rubber,Malaysia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Laos,đời thật,Mekong + Mountain,Lào,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cambodia,đời thật,Country + Mekong,Campuchia,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Myanmar,đời thật,Country + Jungle,Myanmar,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ukraine,đời thật,Country + Steppe,Ukraine,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iceland,đời thật,Country + Ice,Iceland,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+New Zealand,đời thật,Country + Sheep,New Zealand,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Madagascar,đời thật,Country + Lemur,Madagascar,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tibet,đời thật,Plateau + Himalaya,Tây Tạng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Antibody,đời thật,Blood + Vaccine,Kháng thể,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+DNA strand,đời thật,Cell + Gene,Sợi DNA,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chromosome,đời thật,Cell + Protein,Nhiễm sắc thể,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ecosystem,đời thật,Forest + Water,Hệ sinh thái,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Habitat,đời thật,Forest + Nest,Môi trường sống,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Predator,đời thật,Wolf + Claw,Động vật săn mồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Prey,đời thật,Deer + Hunting,Con mồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Parasite,đời thật,Flea + Worm,Ký sinh trùng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pollination,đời thật,Bee + Wind,Thụ phấn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Respiration,đời thật,Lung + Blood,Hô hấp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Digestion,đời thật,Stomach + Enzyme,Tiêu hóa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Metabolism,đời thật,Cell + Food,Trao đổi chất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hibernation,đời thật,Bear + Snow,Ngủ đông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Instinct,đời thật,Brain + Hunting,Bản năng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Temperature,đời thật,Heat + Thermometer,Nhiệt độ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pressure,đời thật,Air + Water,Áp suất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Velocity,đời thật,Speed + Wind,Vận tốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Acceleration,đời thật,Time + Speed,Gia tốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Force,đời thật,Muscle + Gravity,Lực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Power,đời thật,Energy + Engine,Công suất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Friction,đời thật,Wheel + Stone,Ma sát,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wave,đời thật,Water + Sea,Sóng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Capacitance,đời thật,Metal + Glass,Điện dung,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Circle,đời thật,Rope + Wheel,Hình tròn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cube,đời thật,Dice + Stone,Khối lập phương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Curve,đời thật,Bow + Rope,Đường cong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spiral,đời thật,Snail + Shell,Đường xoắn ốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fraction,đời thật,Number System + Bread,Phân số,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Percentage,đời thật,Money + Number System,Phần trăm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Equation,đời thật,Number System + Book,Phương trình,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kayaking,đời thật,Kayak + Sea,Chèo kayak,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Boxing glove,đời thật,Leather + Cotton,Găng tay đấm bốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Football pitch,đời thật,Grass + Stadium,Sân bóng đá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tennis court,đời thật,Tennis + Field,Sân tennis,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Swimming pool,đời thật,Water + Tile,Bể bơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ski resort,đời thật,Skiing + Snow,Khu trượt tuyết,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Golf course,đời thật,Golf + Hill,Sân gôn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Racetrack,đời thật,Race + Horse,Đường đua,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gymnasium,đời thật,Gym + House,Nhà thi đấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Climbing wall,đời thật,Climbing + Rope,Tường leo núi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Baroque,đời thật,Church + Gold,Phong cách Baroque,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gothic,đời thật,Church + Stone,Phong cách Gothic,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gallery,đời thật,Museum + Art,Phòng tranh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Canvas,đời thật,Cloth + Linen,Vải canvas,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fresco,đời thật,Wall + Church,Tranh tường fresco,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mosaic,đời thật,Tile + Church,Tranh khảm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mural,đời thật,Wall + City,Tranh tường lớn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Momentum,đời thật,Velocity + Force,Động lượng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Frequency,đời thật,Wave + Music,Tần số,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Amplitude,đời thật,Wave + Sea,Biên độ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Resonance,đời thật,Wave + Bell,Cộng hưởng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sphere,đời thật,Circle + Globe,Hình cầu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cylinder,đời thật,Circle + Barrel,Hình trụ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
@@ -2835,6 +3012,43 @@ Blessing,đời thật,Church + Language,Cách chế thay thế thứ 2 của it
 Legend,đời thật,Hero + Story,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Myth,đời thật,Epic + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Hero,đời thật,Courage + Sword,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Paris,đời thật,France + Art,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+London,đời thật,England + Thames,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Rome,đời thật,Italy + Empire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Madrid,đời thật,Spain + Museum,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Vienna,đời thật,Austria + Opera,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Istanbul,đời thật,Strait + Bridge,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Venice,đời thật,Lagoon + Island,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Florence,đời thật,Renaissance + Italy,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Sydney,đời thật,Bridge + Harbor,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Saigon,đời thật,Vietnam + Market,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Huế,đời thật,Vietnam + Palace,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hội An,đời thật,Vietnam + Lantern,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Đà Lạt,đời thật,Vietnam + Hill,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Nha Trang,đời thật,Vietnam + Reef,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cần Thơ,đời thật,Mekong + Vietnam,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hạ Long,đời thật,Bay + Vietnam,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fuji,đời thật,Volcano + Snow,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Sahara,đời thật,Desert + Africa,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Siberia,đời thật,Tundra + Forest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Amazon,đời thật,Jungle + Brazil,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mediterranean Sea,đời thật,Sea + Greece,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Strait,đời thật,Ship + Coast,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Peninsula,đời thật,Land + Bay,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Continent,đời thật,Land + Ocean,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Korea,đời thật,Peninsula + Kimchi,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Thailand,đời thật,Temple + Beach,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Netherlands,đời thật,Windmill + Country,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Norway,đời thật,Viking + Snow,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Iran,đời thật,Desert + Carpet,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Peru,đời thật,Inca + Country,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cuba,đời thật,Island + Sugar cane,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mongolia,đời thật,Steppe + Tent,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Philippines,đời thật,Archipelago + Country,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cambodia,đời thật,Angkor Wat + Country,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Iceland,đời thật,Volcano + Geyser,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+New Zealand,đời thật,Island + Mountain,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Madagascar,đời thật,Island + Africa,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Nuclear Reactor,đời thật,Nuclear Fuel Rod + Pressure Vessel Parts,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu (dùng item mới: Nuclear Fuel Rod),Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Safety Pin,đời thật,Copper Wire Coil + Copper Needle,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Paper Clip,đời thật,Paper + Copper Wire Coil,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
