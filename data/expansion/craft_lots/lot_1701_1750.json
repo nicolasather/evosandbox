@@ -1,0 +1,1506 @@
+{
+ "lot": "1701-1750",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1701,
+   "item": "Debt",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Money",
+      "Contract"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Money",
+      "Customs"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1702,
+   "item": "Insurance",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Contract",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Contract",
+      "Ship"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1703,
+   "item": "Bond",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Contract",
+      "Gold coin"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Contract",
+      "Silver coin"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1704,
+   "item": "Auction",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Trade",
+      "Gold coin"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Trade",
+      "Medal"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1705,
+   "item": "Invoice",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Money"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Tax"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1706,
+   "item": "Receipt",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Auction"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Budget"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1707,
+   "item": "Contract",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Law",
+      "Passport"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Law",
+      "Diploma"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1708,
+   "item": "Budget",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Money",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Money",
+      "Calendar"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1709,
+   "item": "Audit",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Budget",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Budget",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1710,
+   "item": "Textbook",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Lecture"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1711,
+   "item": "Desk",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Pencil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Chair"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1712,
+   "item": "Classroom",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Desk",
+      "Teacher"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Desk",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1713,
+   "item": "Exam",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Writing",
+      "Medal"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Teacher"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1714,
+   "item": "Diploma",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Medal"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Passport"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1715,
+   "item": "Scholarship",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Money",
+      "Diploma"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Money",
+      "Medal"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1716,
+   "item": "Lecture",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Teacher",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Teacher",
+      "Textbook"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1717,
+   "item": "Campus",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Classroom",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Classroom",
+      "Garden"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1718,
+   "item": "Playground",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Campus"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Trophy",
+      "Campus"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1719,
+   "item": "Trophy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medal",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Gold",
+      "Cup"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1720,
+   "item": "Race",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Marathon",
+      "Cycling"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Road",
+      "Sprint"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1721,
+   "item": "Sprint",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Race",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Race",
+      "Biology"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1722,
+   "item": "Sofa",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Table"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Cloth",
+      "Chair"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1723,
+   "item": "Wardrobe",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Drawer"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1724,
+   "item": "Drawer",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Lever"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Desk"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1725,
+   "item": "Shelf",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Paper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Textbook"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1726,
+   "item": "Rug",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Carpet"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wool",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1727,
+   "item": "Mattress",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Straw",
+      "Sofa"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Cloth",
+      "Hay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1728,
+   "item": "Fridge",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Electricity",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Electricity",
+      "Ice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1729,
+   "item": "Spatula",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Steel",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Iron",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1730,
+   "item": "Moonlight",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Moon",
+      "Aurora"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Moon",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1731,
+   "item": "Sunrise",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sun",
+      "Horizon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Sun",
+      "Moonlight"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1732,
+   "item": "Sunset",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sun",
+      "Smoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Sun",
+      "Shadow"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1733,
+   "item": "Shadow",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Light",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Light",
+      "Earth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1734,
+   "item": "Echo",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Stone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Noise",
+      "Stone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1735,
+   "item": "Noise",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Engine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Engine",
+      "Steam"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1736,
+   "item": "Rhythm",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Axle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1737,
+   "item": "Melody",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Poem"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Chord"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1738,
+   "item": "Harmony",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Geometry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1739,
+   "item": "Tempo",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Speed"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Rhythm",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1740,
+   "item": "Chord",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Lever"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1741,
+   "item": "Note",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Pencil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Lyrics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1742,
+   "item": "Lyrics",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Writing",
+      "Song"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Language",
+      "Poem"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1743,
+   "item": "Fertilizer",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Manure",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Ash",
+      "Hay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1744,
+   "item": "Harvest",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Sickle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Scythe"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1745,
+   "item": "Scarecrow",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Harvest"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Straw"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1746,
+   "item": "Silo",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone",
+      "Farm"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Brick",
+      "Farm"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1747,
+   "item": "Hay",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Grass",
+      "Harvest"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Straw",
+      "Sun"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1748,
+   "item": "Straw",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Harvest"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Hay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1749,
+   "item": "Yoke",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Ox"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Scarecrow"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  },
+  {
+   "no": 1750,
+   "item": "Trough",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone",
+      "Horse"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Yoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–5"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1701_1750/",
+   "weak_art": [
+    "Race",
+    "Chord",
+    "Fertilizer",
+    "Harvest",
+    "Debt",
+    "Sprint"
+   ]
+  }
+ ]
+}
