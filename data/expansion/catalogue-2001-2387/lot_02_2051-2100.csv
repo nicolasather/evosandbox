@@ -1,101 +1,126 @@
 stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
-2051,Morocco,đời thật,Law,Trade,Có luật và thương mại xuyên Sahara,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2051,Morocco,đời thật,Cloth,City,Thành thị dệt vải buôn bán,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2052,Mongolia,đời thật,Grass,Bow,Thảo nguyên và cung kỵ mã,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2052,Mongolia,đời thật,Grass,Spear,Thảo nguyên và giáo binh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2053,Nepal,đời thật,Stone,Music,Vùng núi đá và âm nhạc truyền thống,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2053,Nepal,đời thật,Medicine,Stone,Đá núi và dược thảo vùng cao,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2054,Philippines,đời thật,Boat,Village,"Quốc đảo, làng ven biển đi thuyền","[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2054,Philippines,đời thật,Boat,Music,Thuyền và âm nhạc vùng đảo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2055,Malaysia,đời thật,Trade,Spear,Buôn bán và đường biển,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2055,Malaysia,đời thật,Cloth,Trade,Buôn bán vải vóc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2056,Laos,đời thật,Stone,Lime,Vùng núi và làng mạc,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2056,Laos,đời thật,Grass,Stone,Đồi đá và đồng cỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2057,Cambodia,đời thật,Stone,Boat,Đá đền và thuyền sông Mê Kông,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2057,Cambodia,đời thật,Stone,Wheel,Đá xây đền và đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2058,Myanmar,đời thật,Law,Music,Nhà nước và văn hóa,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2058,Myanmar,đời thật,Law,Iron,Làng và luật lệ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2059,Ukraine,đời thật,Iron,Grass,Thảo nguyên và luyện kim,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2059,Ukraine,đời thật,Grass,Copper,Đồng cỏ và đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2060,Iceland,đời thật,Lens,Boat,Đảo băng và thuyền,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2060,Iceland,đời thật,Stone,Lens,Đảo đá và thuyền,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2061,New Zealand,đời thật,Boat,Compass,Đảo xa và đi biển bằng la bàn,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2061,New Zealand,đời thật,Compass,Village,La bàn và làng đảo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2062,Madagascar,đời thật,Grass,Sail,Đảo đồng cỏ và thuyền buồm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2062,Madagascar,đời thật,Boat,Language,Đảo và ngôn ngữ riêng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2063,Tibet,đời thật,Stone,Bronze,Cao nguyên đá và chuông đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2063,Tibet,đời thật,Stone,Salt,Cao nguyên đá và dược thảo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2064,Antibody,đời thật,Medicine,Bone,"Protein miễn dịch đặc hiệu, mẫu từ xương","[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2064,Antibody,đời thật,Medicine,Lens,Dược chất soi dưới kính,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2065,DNA strand,đời thật,Rope,Lens,"Sợi xoắn đôi, quan sát dưới kính","[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2065,DNA strand,đời thật,Medicine,Rope,Chuỗi xoắn mang thông tin,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2066,Chromosome,đời thật,Lens,Iron,Nhiễm sắc thể quan sát được dưới kính,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2066,Chromosome,đời thật,Lens,Wood,Cấu trúc gỗ quan sát bằng kính,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2067,Ecosystem,đời thật,Grass,Water,Đồng cỏ và nước tạo hệ sinh thái,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2067,Ecosystem,đời thật,Grass,Coal,Cây và đất,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2068,Habitat,đời thật,Wood,Water,Nơi sống của sinh vật,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2068,Habitat,đời thật,Wood,Salt,Rừng và đồng cỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2069,Predator,đời thật,Bow,Iron,Thợ săn có vũ khí,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2069,Predator,đời thật,Spear,Iron,Thợ săn dùng giáo,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2070,Prey,đời thật,Bone,Salt,Con mồi bị bẫy bằng dây,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2070,Prey,đời thật,Bone,Glass,Mồi và mảnh xương,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2071,Parasite,đời thật,Medicine,Village,Ký sinh trong cộng đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2071,Parasite,đời thật,Medicine,City,Ký sinh trong đô thị,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2072,Pollination,đời thật,Grass,Lens,Thụ phấn cần ánh sáng và côn trùng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2072,Pollination,đời thật,Grass,Bronze,Thụ phấn trên đồng cỏ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2073,Respiration,đời thật,Fire,Lime,Hô hấp: đốt cháy năng lượng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2073,Respiration,đời thật,Fire,Water,Oxy hóa trong nước,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2074,Digestion,đời thật,Fire,Medicine,Tiêu hóa bằng men và nhiệt,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2074,Digestion,đời thật,Fire,Copper,Nung và phân hủy,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2075,Metabolism,đời thật,Fire,Lens,Chuyển hóa: đốt năng lượng từ thức ăn,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2075,Metabolism,đời thật,Fire,Bronze,Đốt cháy trao đổi chất,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2076,Hibernation,đời thật,Cloth,Wood,Ngủ đông trong tổ ấm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2076,Hibernation,đời thật,Cloth,Stone,Ngủ đông trong hang,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2077,Instinct,đời thật,Bone,Language,Bản năng bẩm sinh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2077,Instinct,đời thật,Bone,Trade,Bản năng gắn với nhịp điệu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2078,Temperature,đời thật,Fire,Iron,Nhiệt độ đo bằng kim loại nóng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2078,Temperature,đời thật,Fire,Steel,Nhiệt và thép,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2079,Pressure,đời thật,Coal,Iron,Áp suất trong máy hơi nước,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2079,Pressure,đời thật,Coal,Rope,Áp suất trong dây căng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2080,Velocity,đời thật,Wheel,Fire,Tốc độ của bánh xe đẩy,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2080,Velocity,đời thật,Cart,Boat,Tốc độ của xe và thuyền,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2081,Acceleration,đời thật,Velocity,Coal,Gia tốc từ đốt than,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2081,Acceleration,đời thật,Velocity,Steel,Gia tốc qua thép,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2082,Force,đời thật,Iron,Cart,Lực đập búa vào thép,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2082,Force,đời thật,Rope,Wheel,Lực kéo quay bánh,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2083,Power,đời thật,Force,Velocity,Công suất là lực nhân tốc độ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2083,Power,đời thật,Force,Coal,Lực từ than,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2084,Friction,đời thật,Force,Stone,Ma sát khi lực trượt trên đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2084,Friction,đời thật,Velocity,Stone,Ma sát khi vật trượt đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2085,Wave,đời thật,Water,Velocity,Sóng lan truyền trong nước,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2085,Wave,đời thật,Water,Force,Sóng do lực tác động,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2086,Capacitance,đời thật,Copper,Lens,Khả năng tích điện,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2086,Capacitance,đời thật,Copper,Power,Khả năng tích điện theo công suất,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2087,Circle,đời thật,Compass,Rope,Vòng tròn vẽ bằng compa,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2087,Circle,đời thật,Compass,Stone,Vòng tròn khắc trên đá,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2088,Cube,đời thật,Brick,Wood,Khối lập phương từ gạch và gỗ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2088,Cube,đời thật,Brick,Lime,Khối vôi gạch,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2089,Curve,đời thật,Circle,Wave,Đường cong từ vòng tròn và sóng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2089,Curve,đời thật,Wave,Cloth,Đường cong như vải căng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2090,Spiral,đời thật,Curve,Rope,Đường xoắn ốc từ dây,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2090,Spiral,đời thật,Curve,Copper,Đường xoắn ốc bằng đồng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2091,Fraction,đời thật,Circle,Cube,Phân số là phần của khối,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2091,Fraction,đời thật,Cube,Equation,Phân số biểu diễn bằng phương trình,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2092,Percentage,đời thật,Fraction,Money,Phần trăm theo tiền,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2092,Percentage,đời thật,Equation,Money,Phần trăm tính bằng phương trình,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2093,Equation,đời thật,Language,Cube,Phương trình viết bằng ngôn ngữ toán,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2093,Equation,đời thật,Language,Circle,Phương trình mô tả hình tròn,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2094,Kayaking,đời thật,Boat,Bow,Chèo thuyền nhỏ bằng gỗ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2094,Kayaking,đời thật,Boat,Iron,Chèo thuyền buộc dây,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2095,Boxing glove,đời thật,Cloth,Steel,Găng vải đấm,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2095,Boxing glove,đời thật,Cloth,Iron,Găng vải có lớp sắt,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2096,Football pitch,đời thật,Grass,Road,Sân cỏ có đường biên,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2096,Football pitch,đời thật,Grass,Wheel,Sân cỏ thi đấu,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2097,Tennis court,đời thật,Brick,Road,Sân gạch và vôi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2097,Tennis court,đời thật,Grass,Lime,Sân cỏ và vôi kẻ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2098,Swimming pool,đời thật,Water,Brick,Bể nước xây gạch,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2098,Swimming pool,đời thật,Water,Lime,Bể nước sơn vôi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2099,Ski resort,đời thật,Wood,City,Khu nghỉ đông trên núi,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2099,Ski resort,đời thật,Wood,Village,Làng nghỉ dưỡng bằng gỗ,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2100,Golf course,đời thật,Grass,Steel,Sân cỏ đánh golf,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
-2100,Golf course,đời thật,Grass,Compass,Sân cỏ định hướng,"[Giả định] yếu: nghĩa chưa rõ, cần thay"
+2051,Morocco,đời thật,Tagine,Desert,Món tagine và sa mạc Sahara đặc trưng Maroc,[Giả định] đạt tự kiểm nghĩa
+2051,Morocco,đời thật,Atlantic Ocean,Sahara,"Bờ Đại Tây Dương phía tây, sa mạc Sahara phía nam",[Giả định] đạt tự kiểm nghĩa
+2051,Morocco,đời thật,Couscous,Spice route,Couscous và con đường hương liệu xuyên Sahara,[Giả định] đạt tự kiểm nghĩa
+2052,Mongolia,đời thật,Felt Nomad Tent,Steppe,Lều nỉ du mục trên thảo nguyên,[Giả định] đạt tự kiểm nghĩa
+2052,Mongolia,đời thật,Genghis Khan,Gobi,Thành Cát Tư Hãn và sa mạc Gobi,[Giả định] đạt tự kiểm nghĩa
+2052,Mongolia,đời thật,Horse,Steppe,Ngựa và thảo nguyên bao la,[Giả định] đạt tự kiểm nghĩa
+2053,Nepal,đời thật,Himalaya,Temple,Dãy Himalaya và đền chùa,[Giả định] đạt tự kiểm nghĩa
+2053,Nepal,đời thật,Himalaya,Kingdom,Vương quốc nằm trong dãy Himalaya,[Giả định] đạt tự kiểm nghĩa
+2054,Philippines,đời thật,Archipelago,Pacific Ocean,Quần đảo giữa Thái Bình Dương,[Giả định] đạt tự kiểm nghĩa
+2054,Philippines,đời thật,Coconut,Island,Dừa và đảo nhiệt đới,[Giả định] đạt tự kiểm nghĩa
+2054,Philippines,đời thật,Banana,South China Sea,Chuối và biển Đông bao quanh,[Giả định] đạt tự kiểm nghĩa
+2055,Malaysia,đời thật,Strait,Tin,Eo biển Malacca và nghề khai thác thiếc,[Giả định] đạt tự kiểm nghĩa
+2055,Malaysia,đời thật,Peninsula,Rubber,Bán đảo trồng cao su,[Giả định] đạt tự kiểm nghĩa
+2055,Malaysia,đời thật,Durian,Rainforest,Sầu riêng và rừng mưa nhiệt đới,[Giả định] đạt tự kiểm nghĩa
+2056,Laos,đời thật,Mekong,Mountain,Sông Mê Kông và núi non,[Giả định] đạt tự kiểm nghĩa
+2056,Laos,đời thật,Rice paddy,Plateau,Ruộng lúa và cao nguyên,[Giả định] đạt tự kiểm nghĩa
+2056,Laos,đời thật,Mekong,Kingdom,Vương quốc ven sông Mê Kông,[Giả định] đạt tự kiểm nghĩa
+2057,Cambodia,đời thật,Temple,Jungle,Đền đài giữa rừng rậm,[Giả định] đạt tự kiểm nghĩa
+2057,Cambodia,đời thật,Empire,Rice paddy,Đế chế Khmer dựa vào lúa nước,[Giả định] đạt tự kiểm nghĩa
+2057,Cambodia,đời thật,Mekong,Lake,Sông Mê Kông và hồ lớn,[Giả định] đạt tự kiểm nghĩa
+2058,Myanmar,đời thật,Pagoda,Teak,Chùa tháp và gỗ tếch,[Giả định] đạt tự kiểm nghĩa
+2058,Myanmar,đời thật,Jungle,Ruby,Rừng rậm và ngọc ruby,[Giả định] đạt tự kiểm nghĩa
+2058,Myanmar,đời thật,Pagoda,Rice paddy,Chùa tháp và đồng lúa,[Giả định] đạt tự kiểm nghĩa
+2059,Ukraine,đời thật,Wheat,Steppe,Lúa mì trên thảo nguyên,[Giả định] đạt tự kiểm nghĩa
+2059,Ukraine,đời thật,Sunflower,Borscht,Hoa hướng dương và món borscht,[Giả định] đạt tự kiểm nghĩa
+2059,Ukraine,đời thật,Wheat,Soil,Lúa mì trên đất đen màu mỡ,[Giả định] đạt tự kiểm nghĩa
+2060,Iceland,đời thật,Volcano,Iceberg,Núi lửa và băng,[Giả định] đạt tự kiểm nghĩa
+2060,Iceland,đời thật,Geyser,Island,Suối phun và hòn đảo,[Giả định] đạt tự kiểm nghĩa
+2060,Iceland,đời thật,Hot spring,Ice,Suối nước nóng giữa băng,[Giả định] đạt tự kiểm nghĩa
+2061,New Zealand,đời thật,Sheep,Island,Cừu và hòn đảo,[Giả định] đạt tự kiểm nghĩa
+2061,New Zealand,đời thật,Volcano,Pacific Ocean,Núi lửa giữa Thái Bình Dương,[Giả định] đạt tự kiểm nghĩa
+2061,New Zealand,đời thật,Wool,Mountain,Len cừu vùng núi,[Giả định] đạt tự kiểm nghĩa
+2062,Madagascar,đời thật,Lemur,Island,Vượn cáo chỉ sống trên đảo,[Giả định] đạt tự kiểm nghĩa
+2062,Madagascar,đời thật,Vanilla bean,Indian Ocean,Vani và Ấn Độ Dương,[Giả định] đạt tự kiểm nghĩa
+2062,Madagascar,đời thật,Lemur,Rainforest,Vượn cáo và rừng mưa,[Giả định] đạt tự kiểm nghĩa
+2063,Tibet,đời thật,Himalaya,Plateau,Cao nguyên cạnh dãy Himalaya,[Giả định] đạt tự kiểm nghĩa
+2063,Tibet,đời thật,Monk,Mountain,Nhà sư và núi cao,[Giả định] đạt tự kiểm nghĩa
+2063,Tibet,đời thật,Plateau,Temple,Cao nguyên và tu viện,[Giả định] đạt tự kiểm nghĩa
+2064,Antibody,đời thật,Blood,Virus,Protein trong máu chống virus,[Giả định] đạt tự kiểm nghĩa
+2064,Antibody,đời thật,Protein,Vaccine,Vắc xin kích thích tạo protein miễn dịch,[Giả định] đạt tự kiểm nghĩa
+2064,Antibody,đời thật,Blood,Bacteria,Máu tạo kháng thể chống vi khuẩn,[Giả định] đạt tự kiểm nghĩa
+2065,DNA strand,đời thật,James Watson,Francis Crick,Hai người khám phá cấu trúc xoắn kép,[Giả định] đạt tự kiểm nghĩa
+2065,DNA strand,đời thật,Gene,Cell,Gen nằm trong tế bào,[Giả định] đạt tự kiểm nghĩa
+2065,DNA strand,đời thật,Gene,Protein,Gen mã hóa protein,[Giả định] đạt tự kiểm nghĩa
+2066,Chromosome,đời thật,DNA strand,Protein,DNA quấn quanh protein tạo nhiễm sắc thể,[Giả định] đạt tự kiểm nghĩa
+2066,Chromosome,đời thật,DNA strand,Cell,DNA đóng gói trong nhân tế bào,[Giả định] đạt tự kiểm nghĩa
+2067,Ecosystem,đời thật,Ecology,Forest,Sinh thái học nghiên cứu rừng,[Giả định] đạt tự kiểm nghĩa
+2067,Ecosystem,đời thật,Coral Polyp,Reef,San hô tạo rạn là một hệ sinh thái,[Giả định] đạt tự kiểm nghĩa
+2067,Ecosystem,đời thật,Pond,Frog,Ao và ếch là hệ sinh thái nhỏ,[Giả định] đạt tự kiểm nghĩa
+2068,Habitat,đời thật,Cave,Bat,Hang là nơi sống của dơi,[Giả định] đạt tự kiểm nghĩa
+2068,Habitat,đời thật,Nest,Tree,Tổ chim trên cây,[Giả định] đạt tự kiểm nghĩa
+2068,Habitat,đời thật,Shell,Sea,"Vỏ và biển, nơi ở của sinh vật biển",[Giả định] đạt tự kiểm nghĩa
+2069,Predator,đời thật,Wolf,Deer,Sói săn hươu,[Giả định] đạt tự kiểm nghĩa
+2069,Predator,đời thật,Lion,Gazelle,Sư tử săn linh dương,[Giả định] đạt tự kiểm nghĩa
+2069,Predator,đời thật,Eagle,Rabbit,Đại bàng bắt thỏ,[Giả định] đạt tự kiểm nghĩa
+2070,Prey,đời thật,Rabbit,Fox,Thỏ là con mồi của cáo,[Giả định] đạt tự kiểm nghĩa
+2070,Prey,đời thật,Cheetah,Gazelle,Linh dương bị báo săn,[Giả định] đạt tự kiểm nghĩa
+2071,Parasite,đời thật,Flea,Dog,Bọ chét sống nhờ chó,[Giả định] đạt tự kiểm nghĩa
+2071,Parasite,đời thật,Leech,Blood,Đỉa hút máu vật chủ,[Giả định] đạt tự kiểm nghĩa
+2071,Parasite,đời thật,Plasmodium,Mosquito,Ký sinh trùng sốt rét lây qua muỗi,[Giả định] đạt tự kiểm nghĩa
+2072,Pollination,đời thật,Bee,Flower,Ong chuyển phấn hoa,[Giả định] đạt tự kiểm nghĩa
+2072,Pollination,đời thật,Hummingbird,Hibiscus,Chim ruồi thụ phấn hoa dâm bụt,[Giả định] đạt tự kiểm nghĩa
+2072,Pollination,đời thật,Honeybee,Apple,Ong mật thụ phấn cho cây táo,[Giả định] đạt tự kiểm nghĩa
+2073,Respiration,đời thật,Lung,Oxygen,Phổi hấp thụ oxy,[Giả định] đạt tự kiểm nghĩa
+2073,Respiration,đời thật,Cell,Oxygen,Tế bào dùng oxy,[Giả định] đạt tự kiểm nghĩa
+2073,Respiration,đời thật,Glucose,Oxygen,Oxy phân giải glucose,[Giả định] đạt tự kiểm nghĩa
+2074,Digestion,đời thật,Stomach,Food,Dạ dày tiêu hóa thức ăn,[Giả định] đạt tự kiểm nghĩa
+2074,Digestion,đời thật,Enzyme,Starch,Enzyme phân giải tinh bột,[Giả định] đạt tự kiểm nghĩa
+2075,Metabolism,đời thật,Enzyme,Glucose,Enzyme chuyển hóa glucose,[Giả định] đạt tự kiểm nghĩa
+2075,Metabolism,đời thật,Cell,Energy,Tế bào tạo năng lượng,[Giả định] đạt tự kiểm nghĩa
+2075,Metabolism,đời thật,Vitamin,Enzyme,Vitamin hỗ trợ enzyme,[Giả định] đạt tự kiểm nghĩa
+2076,Hibernation,đời thật,Bear,Winter,Gấu ngủ suốt mùa đông,[Giả định] đạt tự kiểm nghĩa
+2076,Hibernation,đời thật,Bear,Cave,Gấu ngủ đông trong hang,[Giả định] đạt tự kiểm nghĩa
+2077,Instinct,đời thật,Bird,Migration,Chim di cư theo bản năng,[Giả định] đạt tự kiểm nghĩa
+2077,Instinct,đời thật,Brain,Fear,Não phản ứng với sợ hãi không cần học,[Giả định] đạt tự kiểm nghĩa
+2078,Temperature,đời thật,Heat,Mercury,Thủy ngân giãn nở đo nhiệt,[Giả định] đạt tự kiểm nghĩa
+2078,Temperature,đời thật,Heat,Thermostat,Nhiệt độ được điều chỉnh bằng bộ ổn nhiệt,[Giả định] đạt tự kiểm nghĩa
+2079,Pressure,đời thật,Air,Aneroid Barometer,Khí áp kế đo áp suất không khí,[Giả định] đạt tự kiểm nghĩa
+2079,Pressure,đời thật,Steam,Valve,"Hơi nước nén sinh áp suất, van xả áp",[Giả định] đạt tự kiểm nghĩa
+2079,Pressure,đời thật,Air,Pump,Bơm nén không khí tạo áp suất,[Giả định] đạt tự kiểm nghĩa
+2080,Velocity,đời thật,Speed,Compass,Tốc độ cộng hướng đi,[Giả định] đạt tự kiểm nghĩa
+2080,Velocity,đời thật,Speed,Arrow,Tốc độ mũi tên có hướng,[Giả định] đạt tự kiểm nghĩa
+2081,Acceleration,đời thật,Velocity,Time,Vận tốc đổi theo thời gian,[Giả định] đạt tự kiểm nghĩa
+2081,Acceleration,đời thật,Gravity,Velocity,Rơi tự do tăng vận tốc,[Giả định] đạt tự kiểm nghĩa
+2082,Force,đời thật,Muscle,Lever,Cơ bắp tác dụng lên đòn bẩy,[Giả định] đạt tự kiểm nghĩa
+2082,Force,đời thật,Gravity,Stone,Trọng lực kéo đá xuống,[Giả định] đạt tự kiểm nghĩa
+2082,Force,đời thật,Magnet,Iron,Từ trường kéo sắt,[Giả định] đạt tự kiểm nghĩa
+2083,Power,đời thật,Force,Velocity,Công suất là lực nhân vận tốc,[Giả định] đạt tự kiểm nghĩa
+2083,Power,đời thật,Energy,Time,Công suất là năng lượng trên thời gian,[Giả định] đạt tự kiểm nghĩa
+2084,Friction,đời thật,Flint,Strike-a-Light,Đánh đá lửa: cọ xát tạo tia lửa,[Giả định] đạt tự kiểm nghĩa
+2084,Friction,đời thật,Sled,Snow,Xe trượt trên tuyết ít ma sát,[Giả định] đạt tự kiểm nghĩa
+2085,Wave,đời thật,Water,Wind,Gió tạo sóng nước,[Giả định] đạt tự kiểm nghĩa
+2085,Wave,đời thật,Lake,Storm,Bão tạo sóng trên hồ,[Giả định] đạt tự kiểm nghĩa
+2086,Capacitance,đời thật,Electricity,Leyden Jar,Bình Leyden tích điện,[Giả định] đạt tự kiểm nghĩa
+2086,Capacitance,đời thật,Aluminium foil,Glass,Hai lá nhôm kẹp thủy tinh tạo tụ điện,[Giả định] đạt tự kiểm nghĩa
+2087,Circle,đời thật,Wheel,Geometry,Bánh xe là vòng tròn hình học,[Giả định] đạt tự kiểm nghĩa
+2087,Circle,đời thật,Moon,Geometry,Trăng tròn và hình học,[Giả định] đạt tự kiểm nghĩa
+2088,Cube,đời thật,Dice,Geometry,Xúc xắc là hình lập phương,[Giả định] đạt tự kiểm nghĩa
+2088,Cube,đời thật,Brick,Geometry,Gạch khối vuông trong hình học,[Giả định] đạt tự kiểm nghĩa
+2089,Curve,đời thật,Rainbow,Geometry,Cầu vồng là đường cong,[Giả định] đạt tự kiểm nghĩa
+2089,Curve,đời thật,Bow,Geometry,Cung uốn cong,[Giả định] đạt tự kiểm nghĩa
+2090,Spiral,đời thật,Curve,Snail,Vỏ ốc xoắn,[Giả định] đạt tự kiểm nghĩa
+2090,Spiral,đời thật,Galaxy,Curve,Thiên hà xoắn ốc,[Giả định] đạt tự kiểm nghĩa
+2091,Fraction,đời thật,Number System,Cake,Cắt bánh thành các phần,[Giả định] đạt tự kiểm nghĩa
+2091,Fraction,đời thật,Number System,Measurement,Đo lường cần số lẻ,[Giả định] đạt tự kiểm nghĩa
+2092,Percentage,đời thật,Fraction,Money,Phần trăm của tiền,[Giả định] đạt tự kiểm nghĩa
+2092,Percentage,đời thật,Interest,Number System,Lãi suất tính theo phần trăm,[Giả định] đạt tự kiểm nghĩa
+2093,Equation,đời thật,Number System,Mathematics,Toán học cân bằng các số,[Giả định] đạt tự kiểm nghĩa
+2093,Equation,đời thật,Number System,Steelyard Balance,Cân hai vế bằng nhau,[Giả định] đạt tự kiểm nghĩa
+2094,Kayaking,đời thật,Kayak,River,Chèo kayak trên sông,[Giả định] đạt tự kiểm nghĩa
+2094,Kayaking,đời thật,Kayak,Oar,Kayak và mái chèo,[Giả định] đạt tự kiểm nghĩa
+2095,Boxing glove,đời thật,Gloves,Leather,Găng tay da độn,[Giả định] đạt tự kiểm nghĩa
+2095,Boxing glove,đời thật,Gloves,Foam,Găng tay độn mút xốp,[Giả định] đạt tự kiểm nghĩa
+2096,Football pitch,đời thật,Football,Field,Quả bóng và bãi cỏ,[Giả định] đạt tự kiểm nghĩa
+2096,Football pitch,đời thật,Association Football,Grass,Bóng đá trên sân cỏ,[Giả định] đạt tự kiểm nghĩa
+2097,Tennis court,đời thật,Tennis,Clay,Sân đất nện,[Giả định] đạt tự kiểm nghĩa
+2097,Tennis court,đời thật,Tennis,Grass,Sân cỏ Wimbledon,[Giả định] đạt tự kiểm nghĩa
+2098,Swimming pool,đời thật,Water,Tile,Bể nước lát gạch men,[Giả định] đạt tự kiểm nghĩa
+2098,Swimming pool,đời thật,Swimsuit,Water,Đồ bơi và nước,[Giả định] đạt tự kiểm nghĩa
+2098,Swimming pool,đời thật,Water,Plaster,Bể trát vữa chứa nước,[Giả định] đạt tự kiểm nghĩa
+2099,Ski resort,đời thật,Skis,Hotel,Ván trượt và khách sạn,[Giả định] đạt tự kiểm nghĩa
+2099,Ski resort,đời thật,Skis,Mountain,Trượt trên núi tuyết,[Giả định] đạt tự kiểm nghĩa
+2099,Ski resort,đời thật,Snow,Hotel,Khu nghỉ trong tuyết,[Giả định] đạt tự kiểm nghĩa
+2100,Golf course,đời thật,Golf,Grass,Golf chơi trên cỏ,[Giả định] đạt tự kiểm nghĩa
+2100,Golf course,đời thật,Golf,Pond,Sân golf có hồ nước,[Giả định] đạt tự kiểm nghĩa
