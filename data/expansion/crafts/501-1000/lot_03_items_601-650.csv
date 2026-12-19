@@ -75,6 +75,7 @@ Fufu,634,Yam,Water,đời thật,Bánh khoai nước,[Giả định] tự kiểm
 Fufu,634,Flour,Yam,đời thật,Fufu: bột và khoai mỡ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Black pudding,635,Blood,Barley,đời thật,Dồi huyết lúa mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Black pudding,635,Blood,Pork,đời thật,Dồi tiết: máu và thịt heo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Haggis,636,Grain,Lamb,đời thật,Haggis: ngũ cốc và thịt cừu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Haggis,636,Meat,Ginger,đời thật,Haggis: thịt và gừng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Trifle,637,Cake,Custard,đời thật,Bánh trifle kem trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Trifle,637,Cake,Custard,đời thật,Trifle: bánh và sốt trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -87,7 +88,8 @@ Cupcake,640,Flour,Honey,đời thật,Bánh cupcake mật ong,[Giả định] t�
 Cupcake,640,Cake,Milk,đời thật,Bánh cupcake: bánh và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Macaron,641,Almond,Sugar,đời thật,Bánh macaron hạnh nhân,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Macaron,641,Almond,Egg,đời thật,Bánh macaron trứng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Éclair,642,Dough,Fruit,đời thật,Éclair: bột nhào và trái cây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Éclair,642,Noodle,Cream,đời thật,Éclair: mì và kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Éclair,642,Grain,Cream,đời thật,Éclair: ngũ cốc và kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pudding,643,Milk,Rice,đời thật,Bánh pudding sữa gạo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pudding,643,Milk,Honey,đời thật,Bánh pudding: sữa và mật ong,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flan,644,Milk,Caramel,đời thật,Bánh flan sữa caramel,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

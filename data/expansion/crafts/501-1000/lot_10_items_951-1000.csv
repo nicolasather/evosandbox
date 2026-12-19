@@ -17,7 +17,8 @@ Compost,957,Soil,Leaf,đời thật,Phân ủ và đất và lá,[Giả định]
 Compost,957,Soil,Vegetable,đời thật,Phân ủ: đất và rau củ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Manure,958,Cow,Soil,đời thật,Phân chuồng: bò và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Manure,958,Horse,Soil,đời thật,Phân chuồng: ngựa và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Pesticide spray,959,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Pesticide spray,959,Pesticide,Water,đời thật,Thuốc xịt: thuốc trừ sâu và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pesticide spray,959,Pesticide,Pump,đời thật,Thuốc xịt: thuốc trừ sâu và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Irrigation pump,960,Pump,Pipe,đời thật,Máy bơm tưới và máy bơm và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Irrigation pump,960,Pump,Pipe,đời thật,Máy bơm tưới: máy bơm và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Greenhouse film,961,Plastic,Greenhouse,đời thật,Màng nhà kính và nhựa và nhà kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
