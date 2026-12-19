@@ -4,9 +4,9 @@ Cập nhật: 17/12/2026, sau M4–M5 (thread "M4-M5: 2.5D Rendering & Runtime A
 Điểm vào cho chat mới: `CLAUDE.md`.
 
 ## Hiệu chỉnh 17/12/2026: hình học dạng đường (nhánh `claude/project-thread-ipr700`, chỉ tài liệu) [Sự thật]
-- Anh Tuấn yêu cầu: Gemini sinh hình học dạng đường không màu, không ảnh raster; renderer hiện có dựng hình và 2.5D. Chi tiết: ARCHITECTURE mục 8, quyết định D18–D21 (D19–D21 là ĐỀ XUẤT, chờ duyệt).
+- Anh Tuấn yêu cầu (17/12): hình học dạng đường không màu, không ảnh raster; renderer hiện có dựng hình và 2.5D. Chốt thêm (19/12, D22): Gemini không tham gia phần hình, chỉ đóng góp khi game đã có người dùng; code vào file web là 100% Claude. Chi tiết: ARCHITECTURE mục 8.9, D18–D22 (D19–D21 ĐỀ XUẤT, chờ duyệt).
 - M3/M4 trên main (4144746) lệch yêu cầu mới: M3 vẽ SVG có màu (fill hex, viền #271F2C), M4 dùng mesh archetype + tint. Hai phần này cần làm lại (M3′, M4′) SAU khi anh duyệt schema. Chưa viết mã nào cho hiệu chỉnh này.
-- Đã kiểm tra: ví dụ `evo.linegeom/1` biên dịch ra markup qua `validateArtMarkup` và ngữ pháp `art.test.ts` (1 test tạm, không commit). [Chưa kiểm tra] Plate3D trong trình duyệt với markup đó; Gemini vẽ theo schema.
+- Đã kiểm tra: ví dụ `evo.linegeom/1` biên dịch ra markup qua `validateArtMarkup` và ngữ pháp `art.test.ts` (1 test tạm, không commit). [Chưa kiểm tra] Plate3D trong trình duyệt với markup đó.
 - Chưa chạy lại bộ test đầy đủ trong thread này (chỉ sửa tài liệu).
 
 ## Mốc
@@ -18,7 +18,7 @@ Cập nhật: 17/12/2026, sau M4–M5 (thread "M4-M5: 2.5D Rendering & Runtime A
 | M3 SVG procedural 40 họ | Xong theo bản cũ; **cần làm lại (M3′) theo D18, chờ duyệt** | d8b4e2b | 40 kernel vẽ SVG có màu, server vẽ, provider chỉ trả metadata |
 | M4 2.5D | Xong theo bản cũ; **cần làm lại (M4′) theo D18/D20, chờ duyệt** | 4144746 | 40 họ → 16 archetype của `lib/visual3d`, `parseSpec`+`buildMesh`, tint màu thực tế |
 | M5 Runtime | Xong, test đạt | (xem commit M4–M5) | `Engine.addRuntimeItem`, catalog API, mirror localStorage, chưa có UI riêng ngoài bench |
-| M6 Gemini | Chưa bắt đầu | | Chờ billing. Gemini trả JSON hình học (D19, chờ duyệt), không trả ảnh/SVG |
+| M6 Gemini | Chưa bắt đầu; chỉ khi game đã có người dùng (D22) | | Chỉ siêu dữ liệu, không hình |
 | M7 Deploy | Chưa bắt đầu | | |
 
 ## M4–M5 (17/12/2026) [Sự thật]
@@ -63,5 +63,5 @@ Xem `CLAUDE.md`, mục "Lệnh kiểm tra".
 
 ## Bước tiếp theo
 0. Anh duyệt (hoặc sửa) schema `evo.linegeom/1`, D19–D21. Sau đó mới làm M3′/M4′.
-1. M6 (Gemini) và M7 (triển khai): chờ anh xác nhận billing. Không làm trước.
+1. M6 (Gemini, chỉ siêu dữ liệu) và M7 (triển khai): sau khi game có người dùng và anh quyết. Không làm trước.
 2. Anh xem bản M4–M5 và quyết định merge (không tự merge).

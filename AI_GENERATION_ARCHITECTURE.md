@@ -62,7 +62,9 @@
 
 ## 8. Hiệu chỉnh 17/12/2026: hình học dạng đường (ĐỀ XUẤT, chờ Anh Tuấn duyệt)
 
-Yêu cầu của anh (17/12/2026): Gemini KHÔNG sinh ảnh hoàn chỉnh (PNG/JPG/icon minh họa). Gemini sinh hình học dạng đường (đường, đường cong, cấu trúc, vị trí hạt), không màu. Renderer hiện có dựng hình và 2.5D từ dữ liệu đó. Mô tả của item mới vẫn để trống (D3). Mục này thay đặc tả M3/M4 cũ cho tới khi anh duyệt; phần M1/M2/M5 (schema, resolver, runtime) giữ nguyên.
+**Cập nhật 19/12/2026 (anh Tuấn chốt):** Gemini KHÔNG tham gia phần hình. Gemini chỉ đóng góp khi game đã có người dùng; code đưa thẳng vào file web là 100% Claude. Hình học dạng đường do mã Claude viết (kernel xác định theo họ + seed) tạo ra; Gemini, khi tới lúc, chỉ có thể đề xuất siêu dữ liệu của item (tên, gợi ý họ), đúng như hợp đồng provider đang có trên main. Các chỗ dưới đây nói "Gemini trả JSON" là bản 17/12 đã bị thay thế bằng mục 8.9.
+
+Yêu cầu gốc 17/12/2026: không sinh ảnh hoàn chỉnh (PNG/JPG/icon minh họa); hình học dạng đường (đường, đường cong, cấu trúc, vị trí hạt), không màu. Renderer hiện có dựng hình và 2.5D từ dữ liệu đó. Mô tả của item mới vẫn để trống (D3). Mục này thay đặc tả M3/M4 cũ cho tới khi anh duyệt; phần M1/M2/M5 (schema, resolver, runtime) giữ nguyên.
 
 ### 8.1 Quy ước thật của game, đã đọc trong repo [Sự thật]
 - `data/art.json`: 2.998 khóa, mỗi khóa là markup SVG nội tuyến, hộp 100x100, chỉ nét (stroke-only), màu do CSS (`currentColor`). Phần tử dùng: `path, line, circle, rect, ellipse, polygon, polyline, g`.
@@ -81,7 +83,7 @@ Yêu cầu của anh (17/12/2026): Gemini KHÔNG sinh ảnh hoàn chỉnh (PNG/J
 | M5 runtime | Đăng ký item + mirror localStorage | Giữ nguyên; chỉ đổi dữ liệu hình trong payload |
 | DB | `color_hex NOT NULL`, `svg_2d`, `model_2_5d jsonb` | Cần cột chứa hình học (xem 8.5) |
 
-### 8.3 Hợp đồng: JSON hình học hay chuỗi SVG? [Đề xuất]
+### 8.3 (bản 17/12, ĐÃ THAY bởi 8.9) Hợp đồng: JSON hình học hay chuỗi SVG?
 Đề xuất: Gemini trả JSON có schema (`evo.linegeom/1`). Server kiểm tra, kẹp số, rồi BIÊN DỊCH xác định thành markup SVG đúng ngữ pháp `art.json`. Renderer hiện có (glyph phẳng, Plate3D 2.5D) đọc markup đó, không đổi.
 
 | Tiêu chí | Gemini trả chuỗi SVG | Gemini trả JSON hình học (đề xuất) |
@@ -144,7 +146,7 @@ Markup biên dịch (phần trong `<svg viewBox="0 0 100 100">`):
 <g data-z="-4"><line x1="10" y1="90" x2="90" y2="90" stroke-width="1.2" opacity="0.4"/></g><g data-z="0"><polygon points="22 78 18 56 30 34 48 18 66 30 72 52 62 76 42 84" stroke-width="1.9"/></g><g data-z="3"><polyline points="30 34 40 48 34 66 22 78" stroke-width="1.2" opacity="0.5"/><polyline points="48 18 50 44 46 66 42 84" stroke-width="1.2" opacity="0.5"/><path d="M66 30 Q58 50 62 76" stroke-width="1.2" opacity="0.5"/><polyline points="40 48 58 52 72 52" stroke-width="1" opacity="0.4"/></g><g data-z="8"><circle cx="48" cy="60" r="4" stroke-width="1" opacity="0.6"/><circle cx="52" cy="34" r="0.8" opacity="0.5" fill="currentColor" stroke="none"/><circle cx="36" cy="58" r="0.8" opacity="0.5" fill="currentColor" stroke="none"/></g>
 ```
 
-### 8.6 Pipeline đề xuất (thay cho M3/M4 cũ)
+### 8.6 (bản 17/12, ĐÃ THAY bởi 8.9) Pipeline đề xuất
 1. Người chơi ghép → resolver (M2, không đổi): tĩnh → cache → Supabase → provider.
 2. Provider (Gemini ở M6, Mock ở các mốc trước) trả: tên, họ gợi ý, và `LineGeometry` (JSON). Mô tả: để trống.
 3. Server: `validateLineGeometry` (strict, kẹp số, ngân sách) → biên dịch → `validateArtMarkup` → lưu. Lỗi ở bất kỳ bước nào: item không được tạo (như D10), không sửa im lặng.
@@ -157,8 +159,29 @@ Markup biên dịch (phần trong `<svg viewBox="0 0 100 100">`):
 - [Chưa kiểm tra] Plate3D dựng 2.5D từ ví dụ trong trình duyệt thật; Gemini có thực sự vẽ được hình học đủ đẹp theo schema; chi phí token của JSON; cột DB mới trên Postgres.
 - [Chưa làm] Mọi mã nguồn của hiệu chỉnh này. Lần này chỉ cập nhật tài liệu.
 
-### 8.8 Việc cần Anh Tuấn duyệt trước khi viết code
+### 8.8 (bản 17/12, ĐÃ THAY bởi 8.9) Việc cần duyệt
 1. Hợp đồng JSON `evo.linegeom/1` (8.4) thay cho chuỗi SVG từ Gemini.
 2. Bỏ M4 mesh archetype + `tint` cho item AI, dùng Plate3D từ markup (sửa nhỏ Plate3D để nhận `motes`: là file hiện có, cần anh đồng ý).
 3. Migration cộng thêm cột `line_geometry`; `color_hex` (NOT NULL) giữ nhưng không dùng để vẽ (hoặc nới lỏng: cần migration).
 4. Item AI đã tạo bằng M3/M4 cũ (chỉ có Mock, chưa có dữ liệu thật): bỏ, không migrate.
+
+### 8.9 Đề xuất lại 19/12/2026: Claude viết hình học trực tiếp, không có Gemini trong phần hình [Đề xuất, chờ duyệt]
+Điều đã đúng sẵn trên main [Sự thật, đọc `lib/ai-gen/provider.ts`, `validate.ts`]: provider chỉ trả siêu dữ liệu (tên, họ gợi ý, màu); hình do server vẽ. Vậy nguyên tắc "Gemini không vẽ" đã nằm trong kiến trúc. Chỉ cần đổi phong cách của phần Claude vẽ.
+
+**Ai làm gì**
+| Việc | Ai | Khi nào |
+|---|---|---|
+| Hình học dạng đường của item mới (nét, lớp `data-z`, hạt) | Mã Claude: 40 kernel xác định theo họ + seed, xuất `LineGeometry` rồi biên dịch sang markup nét `currentColor` | Bây giờ (M3′) |
+| 2.5D | `Plate3D` dựng từ markup đó (đã có); `motes` làm đầu vào hạt | Bây giờ (M4′) |
+| Kiểm tra, chống trùng, lưu, runtime | Mã Claude (M1, M2, M5 giữ nguyên) | Đã xong |
+| Tên item, gợi ý họ cho tổ hợp chưa có (provider) | Mock bây giờ. Gemini chỉ khi game đã có người dùng, chỉ trả siêu dữ liệu, mặc định tắt | Sau, theo quyết định của anh |
+| Gemini sinh hình/SVG/hình học | Không bao giờ trong phạm vi này | (nếu anh muốn đổi, anh nói) |
+
+**Thay đổi so với 8.3–8.8**
+1. `evo.linegeom/1` (8.4) KHÔNG còn là hợp đồng với Gemini. Nó là định dạng nội bộ giữa kernel và biên dịch viên: giữ lại vì cho phép kiểm tra từng con số, có chỗ cho `motes`, test được, và cùng một validator chạy ở server và trình duyệt. Nếu anh thấy thừa, phương án gọn hơn là kernel xuất thẳng markup bằng bộ vẽ nét kiểu `tools/exp28/svg.py` (bỏ `LineGeometry`, mất validator số và `motes` có cấu trúc). Em đề xuất giữ.
+2. Provider giữ nguyên hợp đồng hiện tại (tên, họ gợi ý). Trường `colorHex` của provider không dùng để vẽ nữa (không màu).
+3. Ví dụ 8.5 vẫn đúng làm mẫu đầu ra của một kernel (họ 02). Mỗi kernel phải sinh biến thể khác nhau theo seed, vẫn trong ngữ pháp `art.json` (nét, `data-z`, `opacity`).
+4. Khác biệt cần anh quyết (D19–D21 viết lại): xem DECISIONS.
+
+**Việc M3′/M4′ nếu anh duyệt** (chưa làm): sửa/viết lại `lib/ai-gen/art/*` để xuất `LineGeometry`; thêm validator + biên dịch; kiểm thử bằng `validateArtMarkup` và ngữ pháp `art.test.ts` cho cả 40 họ; item AI dùng `Plate3D`; sửa nhỏ `Plate3D` nhận `motes` (file hiện có); migration cộng thêm `line_geometry`. Giữ M1, M2, M5.
+
