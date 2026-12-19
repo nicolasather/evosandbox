@@ -19,7 +19,7 @@ Fuse,658,Wire,Gunpowder,đời thật,Ngòi nổ: dây và thuốc súng,[Giả 
 Circuit breaker,659,Switch,Fuse,đời thật,Aptomat công tắc và cầu chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Circuit breaker,659,Electric switch,Metal,đời thật,Aptomat vỏ kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric switch,660,Wire,Lamp,đời thật,Công tắc điện: dây dẫn và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Electric switch,660,Wire,Lamp,đời thật,Công tắc điện: dây dẫn và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric switch,660,Electricity,Button,đời thật,Công tắc điện: điện và nút bấm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric plug,661,Metal,Rubber,đời thật,Phích cắm kim loại và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric plug,661,Plastic,Wire,đời thật,Phích cắm nhựa và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Printed circuit board,662,Glass,Copper,đời thật,Bo mạch in thủy tinh và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -69,7 +69,7 @@ Electric generator,681,Motor,Turbine,đời thật,Máy phát điện: động c
 Solar water heater,682,Solar panel,Pipe,đời thật,Máy nước nóng mặt trời và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar water heater,682,Solar panel,Water,đời thật,Bình nóng lạnh mặt trời: pin mặt trời và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hair straightener,683,Metal,Heater,đời thật,Máy duỗi tóc kim loại và bộ sưởi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Hair straightener,683,Metal,Heater,đời thật,Máy duỗi tóc: kim loại và máy sưởi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hair straightener,683,Electricity,Comb,đời thật,Máy duỗi tóc: điện và lược,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric blanket,684,Wire,Cotton,đời thật,Chăn điện dây và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric blanket,684,Wire,Wool,đời thật,Chăn điện dây và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Doorbell camera,685,Camera,Doorbell,đời thật,Chuông cửa và camera,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -87,7 +87,7 @@ Barcode scanner,690,Laser,Printed circuit board,đời thật,Máy quét mã v�
 Cash register,691,Keyboard,Drawer,đời thật,Máy tính tiền bàn phím và ngăn kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cash register,691,Keyboard,Printer,đời thật,Máy tính tiền bàn phím và máy in,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 ATM,692,Computer,Electricity,đời thật,ATM: máy tính và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-ATM,692,Computer,Electricity,đời thật,ATM: máy tính và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+ATM,692,Computer,Money,đời thật,ATM: máy tính và tiền,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Parking meter,693,Metal,Solar panel,đời thật,Đồng hồ đỗ xe kim loại và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Parking meter,693,Metal,Screen,đời thật,Đồng hồ đỗ xe: kim loại và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elevator button panel,694,Metal,Switch,đời thật,Bảng nút thang máy kim loại và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -95,7 +95,6 @@ Elevator button panel,694,Metal,Light,đời thật,Bảng nút thang máy kim l
 Traffic cone,695,Rubber,Light,đời thật,Nón giao thông: cao su và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Traffic cone,695,Plastic,Silver,đời thật,Nón giao thông: nhựa và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Utility pole,696,Wood,Wire,đời thật,Cột điện gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Utility pole,696,Wood,Wire,đời thật,Cột điện: gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Power line,697,Wire,Pipe,đời thật,Đường dây điện: dây dẫn và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Power line,697,Wire,Aluminium,đời thật,Đường dây điện: dây dẫn và nhôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wind farm,698,Wind turbine,Generator,đời thật,Trang trại gió tua-bin và máy phát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

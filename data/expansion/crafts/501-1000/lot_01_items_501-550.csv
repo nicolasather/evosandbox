@@ -15,7 +15,7 @@ Stove,505,Cooking pot,Charcoal,đời thật,Bếp than có nồi,[Giả định
 Gas stove,506,Stove,Natural gas,đời thật,Bếp dùng khí đốt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gas stove,506,Stove,Fire,đời thật,Bếp gas: bếp và lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Electric stove,507,Stove,Electricity,đời thật,Bếp điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Electric stove,507,Stove,Electricity,đời thật,Bếp điện: bếp và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric stove,507,Stove,Wire,đời thật,Bếp điện: bếp và dây điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Grill,508,Stone,Metal,đời thật,Vỉ nướng kim loại trên đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Grill,508,Oven,Cast iron,đời thật,Vỉ nướng gang trên lò,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Grill,508,Brick,Metal,đời thật,Vỉ nướng kim loại trên gạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -41,11 +41,11 @@ Thermos,517,Metal,Silicone rubber,đời thật,Bình giữ nhiệt vỏ kim lo�
 Pitcher,518,Stainless steel,Water,đời thật,Bình rót inox đựng nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pitcher,518,Clay,Milk,đời thật,Bình rót: đất sét và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wine glass,519,Glass,Wine,đời thật,Ly rượu vang: thủy tinh và rượu vang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Wine glass,519,Glass,Wine,đời thật,Ly rượu vang: thủy tinh và rượu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wine glass,519,Crystal,Wine,đời thật,Ly rượu vang: pha lê và rượu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Beer mug,520,Metal,Beer,đời thật,Cốc kim loại đựng bia,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Beer mug,520,Beer,Glass,đời thật,Ly bia: bia và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Coffee cup,521,Clay,Coffee,đời thật,Tách đất nung đựng cà phê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Coffee cup,521,Coffee,Clay,đời thật,Tách cà phê: cà phê và đất sét,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Coffee cup,521,Coffee,Porcelain,đời thật,Tách cà phê: cà phê và sứ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Coffee maker,522,Metal,Coffee,đời thật,Máy pha cà phê bằng kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Coffee maker,522,Glass,Electric motor,đời thật,Máy pha có bình thủy tinh và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tea strainer,523,Sieve,Tea Leaf,đời thật,Lưới lọc trà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
