@@ -6,6 +6,7 @@ Temple,852,Stone,Priest,đời thật,Đền: đá và linh mục,[Giả định
 Pagoda,853,Wood,Tile,đời thật,Chùa tháp gỗ và ngói,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pagoda,853,Brick,Tile,đời thật,Chùa tháp gạch và ngói,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pagoda,853,Wood,Bell,đời thật,Chùa tháp gỗ và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pyramid,854,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Great Wall,855,Stone,Rammed earth,đời thật,Vạn Lý Trường Thành đá và đất nện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Colosseum,856,Stone,Empire,đời thật,Đấu trường La Mã: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Colosseum,856,Stone,Empire,đời thật,Đấu trường La Mã: đá và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -13,6 +14,7 @@ Hospital ward,857,Hospital bed,Curtain,đời thật,Phòng bệnh giường và
 Hospital ward,857,Hospital bed,Nurse,đời thật,Khu bệnh: giường bệnh và y tá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pharmacy,858,Medicine,Shelf,đời thật,Hiệu thuốc: thuốc và kệ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pharmacy,858,Medicine,Glass,đời thật,Hiệu thuốc: thuốc và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bakery,859,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Hotel,860,Bed,Stone,đời thật,Khách sạn: giường và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hotel,860,Bed,Glass,đời thật,Khách sạn: giường và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Supermarket,861,Shelf,Cart,đời thật,Siêu thị kệ và xe đẩy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -31,6 +33,8 @@ Sewage plant,866,Water,Bacteria,đời thật,Nhà máy xử lý nước thải 
 Sewage plant,866,Water,Pump,đời thật,Nhà máy xử lý nước thải và máy bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Recycling plant,867,Metal,Furnace,đời thật,Nhà máy tái chế kim loại và lò nung,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Recycling plant,867,Factory,Plastic,đời thật,Nhà máy tái chế: nhà máy và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Power bank,868,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Solar charger,869,Solar panel,Circuit,đời thật,Sạc năng lượng mặt trời: pin mặt trời và mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Solar charger,869,Solar panel,Circuit,đời thật,Sạc năng lượng mặt trời: pin mặt trời và mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bandage,870,Cloth,Medicine,đời thật,Băng gạc: vải và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bandage,870,Cotton,Medicine,đời thật,Băng gạc: bông và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -50,6 +54,8 @@ Fire truck,876,Truck,Hose,đời thật,Xe cứu hỏa và vòi,[Giả định] 
 Fire truck,876,Truck,Ladder,đời thật,Xe cứu hỏa và thang,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bus,877,Truck,Cloth,đời thật,Xe buýt: xe tải và khoang chở khách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bus,877,Car,Steel,đời thật,Xe buýt: ô tô và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Truck,878,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Motorcycle,879,Bicycle,Engine,đời thật,Xe máy: xe đạp và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Excavator,880,Engine,Bucket,đời thật,Máy xúc động cơ và gàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Excavator,880,Engine,Bucket,đời thật,Máy xúc: động cơ và gầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -63,9 +69,11 @@ Cruise ship,884,Ship,Hotel,đời thật,Tàu du lịch: tàu và khách sạn,[
 Cruise ship,884,Ship,Stadium,đời thật,Tàu du lịch: tàu và giải trí,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sailboat,885,Fiberglass,Sail,đời thật,Thuyền buồm sợi thủy tinh và buồm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sailboat,885,Wood,Canvas,đời thật,Thuyền buồm gỗ và vải bạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fusion power plant,886,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Fusion rocket,887,Rocket,Helium,đời thật,Tên lửa nhiệt hạch và heli,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Antimatter engine,888,Antimatter,Magnet,đời thật,Động cơ phản vật chất và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Antimatter engine,888,Engine,Laser,đời thật,Động cơ phản vật chất: động cơ và laser,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ion engine,889,Engine,Electricity,đời thật,Động cơ ion: động cơ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ion engine,889,Engine,Electricity,đời thật,Động cơ ion: động cơ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space habitat module,890,Habitat,Glass,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space habitat module,890,Habitat,Steel,đời thật,Mô-đun sinh sống vũ trụ: môi trường sống và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

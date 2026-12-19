@@ -1,8 +1,12 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
 Bomber aircraft,751,Fighter jet,Bomb,đời thật,Máy bay chiến đấu và bom,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tank,752,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Missile,753,Rocket,Gunpowder,đời thật,Tên lửa: tên lửa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ballistic missile,754,Missile,Engine,đời thật,Tên lửa đạn đạo: tên lửa và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Nuclear bomb,755,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Military drone,756,Drone,Army,đời thật,Drone quân sự: drone và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Radar station,757,Radar,Tower,đời thật,Trạm radar và tháp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Radar station,757,Radar,Bunker,đời thật,Trạm radar và boongke,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bunker,758,Concrete,Steel Plate,đời thật,Boongke bê tông và tấm thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -11,11 +15,13 @@ Fortress,759,Stone,Army,đời thật,Pháo đài: đá và quân đội,[Giả 
 Fortress,759,Stone,Army,đời thật,Pháo đài: đá và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Castle,760,Castle,Wood,đời thật,Lâu đài đá và gỗ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Castle,760,Stone,King,đời thật,Lâu đài: đá và vua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Shield,761,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Chainmail,762,Metal,Ring,đời thật,Áo giáp mắt xích kim loại và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Chainmail,762,Iron,Ring,đời thật,Áo giáp mắt xích sắt và vòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plate armor,763,Steel Plate,Cloth,đời thật,Giáp tấm thép và vải lót,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Plate armor,763,Steel,Army,đời thật,Giáp tấm: thép và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dagger,764,Metal,Bone,đời thật,Dao găm kim loại và xương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mace,765,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Whip,766,Leather,Rope,đời thật,Roi da và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Whip,766,Leather,Rope,đời thật,Roi: da và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Fireworks,767,Gunpowder,Paper,đời thật,Pháo hoa thuốc súng và giấy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -29,9 +35,13 @@ Military uniform,770,Wool,Belt,đời thật,Quân phục len và thắt lưng,[
 Military radio,771,Radio,Antenna,đời thật,Radio quân sự và ăng ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Military radio,771,Radio,Army,đời thật,Bộ đàm quân sự: radio và quân đội,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Satellite navigation receiver,772,Antenna,Memory chip,đời thật,Máy thu định vị vệ tinh và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Satellite navigation receiver,772,Satellite,Screen,đời thật,Máy thu định vị: vệ tinh và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Spy satellite,773,Satellite,Camera,đời thật,Vệ tinh do thám và camera,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Spy satellite,773,Satellite,Lens,đời thật,Vệ tinh do thám và thấu kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Spy satellite,773,Satellite,Antenna,đời thật,Vệ tinh do thám và ăng ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space rocket stage,774,Rocket,Tank,đời thật,Tầng tên lửa: tên lửa và bồn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lunar lander,775,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Space probe,776,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Communications satellite,777,Satellite,Radio,đời thật,Vệ tinh viễn thông và radio,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Communications satellite,777,Satellite,Radio,đời thật,Vệ tinh viễn thông: vệ tinh và radio,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Machine gun,778,Rifle,Belt,đời thật,Súng máy và băng đạn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -45,6 +55,8 @@ Samuel Morse,781,Telegraph,Key,đời thật,Morse điện báo và phím,[Giả
 Karl Benz,782,Engine,Wheel,đời thật,Benz động cơ và bánh xe,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Karl Benz,782,Engine,Carriage,đời thật,Benz động cơ và xe ngựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rudolf Diesel,783,Engineer,Engine,đời thật,Rudolf Diesel: kỹ sư và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Rudolf Diesel,783,Engineer,Engine,đời thật,Rudolf Diesel: kỹ sư và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wright brothers,784,Engineer,Wing,đời thật,Anh em nhà Wright: kỹ sư và cánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Wright brothers,784,Engineer,Wing,đời thật,Anh em nhà Wright: kỹ sư và cánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Henry Ford,785,Assembly line,Automobile,đời thật,Ford dây chuyền và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Henry Ford,785,Automobile,Steel,đời thật,Ford ô tô và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -54,18 +66,25 @@ Edward Jenner,787,Vaccine,Smallpox,đời thật,Jenner vắc-xin và đậu mù
 Edward Jenner,787,Scientist,Vaccine,đời thật,Edward Jenner: nhà khoa học và vắc-xin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Alexander Fleming,788,Penicillin,Bacteria,đời thật,Fleming penicillin và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Alexander Fleming,788,Scientist,Medicine,đời thật,Alexander Fleming: nhà khoa học và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Joseph Lister,789,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Florence Nightingale,790,Nurse,Medicine,đời thật,Florence Nightingale: y tá và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Florence Nightingale,790,Nurse,Bandage,đời thật,Florence Nightingale: y tá và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Watson,791,Scientist,Gene,đời thật,James Watson: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+James Watson,791,Scientist,Gene,đời thật,James Watson: nhà khoa học và gen,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Francis Crick,792,Scientist,Protein,đời thật,Francis Crick: nhà khoa học và protein,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Dog,Bell,đời thật,Pavlov chó và chuông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ivan Pavlov,793,Scientist,Brain,đời thật,Ivan Pavlov: nhà khoa học và não,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pythagoras,794,Scientist,Ruler,đời thật,Pythagoras: nhà khoa học và thước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pythagoras,794,Scientist,Ruler,đời thật,Pythagoras: nhà khoa học và thước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Charles Babbage,795,Scientist,Computer,đời thật,Charles Babbage: nhà khoa học và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Charles Babbage,795,Scientist,Gear,đời thật,Charles Babbage: nhà khoa học và bánh răng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Steve Jobs,796,Computer,Smartphone,đời thật,Jobs máy tính và điện thoại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Steve Jobs,796,Engineer,Computer,đời thật,Steve Jobs: kỹ sư và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Linus Torvalds,797,Engineer,Software,đời thật,Linus Torvalds: kỹ sư và phần mềm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Linus Torvalds,797,Engineer,Software,đời thật,Linus Torvalds: kỹ sư và phần mềm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marvin Minsky,798,Scientist,Artificial intelligence,đời thật,Marvin Minsky: nhà khoa học và AI,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Marvin Minsky,798,Scientist,Robot,đời thật,Marvin Minsky: nhà khoa học và robot,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 John McCarthy,799,Artificial intelligence,Algorithm,đời thật,McCarthy trí tuệ nhân tạo và thuật toán,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+John McCarthy,799,Scientist,Algorithm,đời thật,John McCarthy: nhà khoa học và thuật toán,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Elvis Presley,800,Music,Radio,đời thật,Presley âm nhạc và radio,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Elvis Presley,800,Singer,Microphone,đời thật,Elvis Presley: ca sĩ và micro,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

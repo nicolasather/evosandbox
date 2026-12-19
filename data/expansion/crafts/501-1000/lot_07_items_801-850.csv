@@ -1,8 +1,16 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
+Rembrandt,801,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Claude Monet,802,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Frida Kahlo,803,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Charlie Chaplin,804,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Walt Disney,805,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Alfred Hitchcock,806,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Pelé,807,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Marco Polo,808,Silk Road,Ship,đời thật,Polo con đường tơ lụa và tàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Christopher Columbus,809,Ship,Sextant,đời thật,Columbus tàu và sextant,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vasco da Gama,810,Ship,Astrolabe,đời thật,Da Gama tàu và thiên văn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Ferdinand Magellan,811,Ship,Compass rose,đời thật,Magellan tàu và hoa la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Ferdinand Magellan,811,Ship,Compass,đời thật,Ferdinand Magellan: tàu và la bàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 James Cook,812,Ship,Quadrant,đời thật,Cook tàu và phần tư vòng tròn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Dog,đời thật,Amundsen xe trượt và chó kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Roald Amundsen,813,Sled,Ice,đời thật,Amundsen xe trượt và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -20,10 +28,13 @@ Julius Caesar,819,Army,Republic,đời thật,Julius Caesar: quân đội và c�
 Genghis Khan,820,Horse,Arrow,đời thật,Thành Cát Tư Hãn ngựa và tên,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Genghis Khan,820,Horse,Empire,đời thật,Thành Cát Tư Hãn ngựa và đế chế,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 George Washington,821,Army,Lawyer,đời thật,George Washington: quân đội và luật sư,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+George Washington,821,Army,Lawyer,đời thật,George Washington: quân đội và luật sư,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Abraham Lincoln,822,Lawyer,Republic,đời thật,Abraham Lincoln: luật sư và cộng hòa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Abraham Lincoln,822,Lawyer,Republic,đời thật,Abraham Lincoln: luật sư và cộng hòa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mahatma Gandhi,823,Cotton,Spinning wheel,đời thật,Gandhi vải và guồng quay tơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Mahatma Gandhi,823,Lawyer,Monk,đời thật,Mahatma Gandhi: luật sư và tu sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Winston Churchill,824,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Martin Luther King Jr.,825,Priest,Law,đời thật,Martin Luther King Jr.: mục sư và luật,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Martin Luther King Jr.,825,Priest,Law,đời thật,Martin Luther King Jr.: mục sư và luật,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 John Maynard Keynes,826,Economics,Bank,đời thật,Keynes kinh tế và ngân hàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 John Maynard Keynes,826,Economics,Lawyer,đời thật,John Maynard Keynes: kinh tế và luật,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -41,6 +52,7 @@ Emerald,832,Gem,Crystal,đời thật,Ngọc lục bảo: đá quý và pha lê,
 Emerald,832,Gem,Stone,đời thật,Ngọc lục bảo: đá quý và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pearl,833,Oyster,Sand,đời thật,Ngọc trai và hàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pearl,833,Oyster,Shell,đời thật,Ngọc trai và vỏ hàu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Amber,834,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Salt flat,835,Salt,Desert,đời thật,Đồng muối và sa mạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Salt flat,835,Salt,Desert,đời thật,Đầm muối: muối và sa mạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Gypsum,836,Gypsum,Water,đời thật,Thạch cao và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -48,6 +60,8 @@ Gypsum,836,Lime,Sulfur,đời thật,Thạch cao và vôi lưu huỳnh,[Giả đ
 Gypsum,836,Limestone,Sulfur,đời thật,Thạch cao và đá vôi lưu huỳnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Lime,Clay,đời thật,Xi măng bột và vôi đất sét,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cement powder,837,Clay,Gypsum,đời thật,Xi măng bột đất sét và thạch cao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fiberboard,838,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Steel beam,839,Steel,Brick,đời thật,Dầm thép: thép và gạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Steel,Rope,đời thật,Thép cốt và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rebar,840,Iron,Concrete,đời thật,Thép cốt sắt và bê tông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Dam,841,Concrete,River,đời thật,Đập bê tông và sông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -56,9 +70,12 @@ Canal,842,Water,Shovel,đời thật,Kênh nước và xẻng,[Giả định] t�
 Canal,842,River,Steel,đời thật,Kênh đào: sông và thép,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Harbor,843,Ship,Water,đời thật,Bến cảng và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Harbor,843,Ocean,Dock,đời thật,Bến cảng: đại dương và cầu cảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Airport,844,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Railway station,845,Train,Stone,đời thật,Ga đường sắt: tàu hỏa và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Railway station,845,Train,Stone,đời thật,Ga đường sắt: tàu hỏa và đá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm và đường hầm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Subway,846,Train,Tunnel,đời thật,Tàu điện ngầm: tàu hỏa và đường hầm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Stadium,847,Concrete,Field,đời thật,Sân vận động: bê tông và sân cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Stadium,847,Concrete,Field,đời thật,Sân vận động: bê tông và sân cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Museum building,848,Stone,Museum,đời thật,Bảo tàng đá và trưng bày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 School,849,Brick,Book,đời thật,Trường học gạch và sách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

@@ -4,10 +4,12 @@ Charging station,701,Electricity,Car,đời thật,Trạm sạc: điện và ô 
 Cow,702,Milk,Hide,đời thật,Bò cho sữa và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cow,702,Grass,Water,đời thật,Bò: cỏ và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Buffalo,703,Cow,Swamp,đời thật,Trâu: bò và đầm lầy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Buffalo,703,Cow,Swamp,đời thật,Trâu: bò và đầm lầy,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Goat,704,Hay,Milk,đời thật,Dê cho sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Goat,704,Hay,Wool,đời thật,Dê cho lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sheep,705,Wool,Grass,đời thật,Cừu gặm cỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sheep,705,Milk,Wool,đời thật,Cừu cho sữa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Horse,706,Hay,Water,đời thật,Ngựa: cỏ khô và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Horse,706,Hay,Water,đời thật,Ngựa: cỏ khô và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Donkey,707,Horse,Wool,đời thật,Lừa: ngựa và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Donkey,707,Mule,Hay,đời thật,Lừa: la và cỏ khô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -22,6 +24,7 @@ Dog,711,Wolf,Bone,đời thật,Chó sói và xương,[Giả định] tự kiể
 Cat,712,Milk,Fish,đời thật,Mèo uống sữa và ăn cá,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Cat,712,Fur,Milk,đời thật,Mèo: lông và sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Honeybee,713,Flower,Honey,đời thật,Ong mật hút hoa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Silkworm,714,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Carp,715,Water,Bread,đời thật,Cá chép ăn bánh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carp,715,Water,Algae,đời thật,Cá chép ăn tảo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tuna,716,Ocean,Shrimp,đời thật,Cá ngừ ăn tôm đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -31,6 +34,7 @@ Shrimp,717,Ocean,Shell,đời thật,Tôm: biển và vỏ,[Giả định] tự 
 Oyster,718,Water,Pearl,đời thật,Hàu sinh ngọc trai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Oyster,718,Sea,Pearl,đời thật,Hàu biển sinh ngọc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Crab,719,Water,Shell,đời thật,Cua sống trong nước và vỏ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crab,719,Shell,Claw,đời thật,Cua: vỏ và càng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Horse cart,720,Horse,Iron,đời thật,Xe ngựa khung sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Horse cart,720,Horse,Metal,đời thật,Xe ngựa kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Falconry bird,721,Falcon,Leather,đời thật,Chim săn: chim ưng và da,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -72,9 +76,13 @@ Bat,738,Cave,Fruit,đời thật,Dơi hang ăn quả,[Giả định] tự kiểm
 Bat,738,Cave,Insect,đời thật,Dơi hang ăn côn trùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Arrow,739,Wood,Feather,đời thật,Mũi tên gỗ và lông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Arrow,739,Wood,Feather,đời thật,Mũi tên: gỗ và lông vũ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crossbow,740,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Catapult,741,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Musket,742,Metal,Gunpowder,đời thật,Súng hỏa mai và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Musket,742,Musket,Iron,đời thật,Súng hỏa mai: sắt và súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Rifle,743,Gunpowder,Barrel,đời thật,Súng trường thuốc súng và nòng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Bullet,744,Copper,Gunpowder,đời thật,Đạn đồng và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Bullet,744,Copper,Gunpowder,đời thật,Đạn: đồng và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hand grenade,745,Steel,Fuse,đời thật,Lựu đạn thép và ngòi nổ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Landmine,746,Plastic,Gunpowder,đời thật,Mìn nhựa và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Torpedo,747,Metal,Engine,đời thật,Ngư lôi kim loại và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

@@ -1,5 +1,6 @@
 ﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
 Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Nanomedicine robot,902,Nanotechnology,Antibody,đời thật,Robot nano và kháng thể,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Universal vaccine,903,Vaccine,Virus,đời thật,Vắc-xin phổ quát: vắc-xin và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Universal vaccine,903,Vaccine,Bacteria,đời thật,Vắc-xin phổ quát: vắc-xin và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -9,6 +10,7 @@ Telemedicine robot,905,Robot,Stethoscope,đời thật,Robot từ xa y tế và 
 Telemedicine robot,905,Robot,Doctor,đời thật,Robot từ xa y tế và bác sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flying car,906,Automobile,Drone,đời thật,Ô tô bay và máy bay không người lái,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Flying car,906,Car,Engine,đời thật,Ô tô bay: ô tô và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space plane,907,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Self-driving truck,908,Truck,Radar,đời thật,Xe tải tự lái và radar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Self-driving truck,908,Truck,Lidar,đời thật,Xe tải tự lái và lidar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Self-driving truck,908,Truck,Sensor,đời thật,Xe tải tự lái và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -21,14 +23,18 @@ Smart city grid,911,Smart speaker,Power line,đời thật,Lưới đô thị th
 Smart city grid,911,Sensor,Power line,đời thật,Lưới đô thị cảm biến và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vertical city,912,Skyscraper,Garden,đời thật,Thành phố thẳng đứng và vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Vertical city,912,Skyscraper,Garden,đời thật,Thành phố thẳng đứng: nhà chọc trời và vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thép và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Wind turbine,đời thật,Nhà máy âm carbon và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Carbon-negative factory,914,Factory,Carbon,đời thật,Nhà máy âm carbon: nhà máy và carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Green hydrogen plant,915,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ và ống nano carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ: ống nano carbon và mô-đun,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum internet,917,Quantum computer,Antenna,đời thật,Internet lượng tử: máy tính lượng tử và ăng-ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum sensor,918,Qubit,Laser,đời thật,Cảm biến lượng tử và qubit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Quantum sensor,918,Quantum computer,Sensor,đời thật,Cảm biến lượng tử và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brain upload,919,Neural implant,Computer,đời thật,Tải não và cấy thần kinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Brain upload,919,Neural implant,Memory chip,đời thật,Tải não và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Virtual world platform,920,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Metaverse city,921,Virtual world platform,City,đời thật,Thành phố vũ trụ ảo và nền tảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Metaverse city,921,Virtual reality,City,đời thật,Thành phố vũ trụ ảo và thành phố,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Robot chef,922,Robot,Cooking pot,đời thật,Robot đầu bếp và nồi nấu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -55,6 +61,7 @@ Cryosleep pod,932,Ice,Medicine,đời thật,Khoang ngủ đông: băng và thu�
 Cryosleep pod,932,Ice,Medicine,đời thật,Khoang ngủ đông: băng và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Force field generator,933,Magnet,Energy,đời thật,Máy tạo trường lực và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Force field generator,933,Generator,Electricity,đời thật,Máy tạo trường lực: máy phát và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Plasma shield,934,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
 Tractor beam,935,Laser,Magnet,đời thật,Chùm kéo và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tractor beam,935,Laser,Force field generator,đời thật,Chùm kéo và máy tạo trường lực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Antigravity platform,936,Magnet,Superconductor,đời thật,Bệ phản trọng lực và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
