@@ -1677,6 +1677,188 @@ Tai chi,đời thật,Monk + China,Thái cực quyền,Item mới,[Giả định
 Weaving,đời thật,Thread + Silk,Nghề dệt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Tattoo,đời thật,Ink + Needle,Hình xăm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Henna,đời thật,Plant + India,Henna,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Army,đời thật,Soldier + War,Quân đội,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Navy,đời thật,Ship + Sailor,Hải quân,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cavalry,đời thật,Horse + Sword,Kỵ binh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Battle,đời thật,War + Sword,Trận chiến,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Duel,đời thật,Sword + Honor,Cuộc đấu tay đôi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trench,đời thật,Soil + Shovel,Chiến hào,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bomb,đời thật,Fire + Fuse,Quả bom,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Medal,đời thật,Gold + Honor,Huân chương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Alliance,đời thật,Country + Law,Liên minh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Empire,đời thật,Country + King,Đế chế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Republic,đời thật,Country + Justice,Cộng hòa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kingdom,đời thật,Country + Castle,Vương quốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dynasty,đời thật,King + Palace,Triều đại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Revolution,đời thật,Freedom + Bread,Cách mạng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Colony,đời thật,Country + Trade,Thuộc địa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Border,đời thật,Country + Soldier,Biên giới,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Passport,đời thật,Country + Book,Hộ chiếu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Customs,đời thật,Trade + Law,Hải quan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tax,đời thật,Money + Country,Thuế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gold coin,đời thật,Gold + Crown,Đồng tiền vàng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Silver coin,đời thật,Silver + Crown,Đồng tiền bạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Interest,đời thật,Time + Money,Lãi suất,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Debt,đời thật,Law + Prison,Khoản nợ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Insurance,đời thật,Money + Fire,Bảo hiểm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bond,đời thật,Paper + Country,Trái phiếu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Auction,đời thật,Market + Bell,Đấu giá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Invoice,đời thật,Paper + Ink,Hóa đơn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Receipt,đời thật,Paper + Trade,Biên lai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Contract,đời thật,Paper + Pen,Hợp đồng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Budget,đời thật,Money + Year,Ngân sách,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Audit,đời thật,Book + Truth,Kiểm toán,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Textbook,đời thật,Book + Language,Sách giáo khoa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Desk,đời thật,Table + Chair,Bàn học,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Classroom,đời thật,School + House,Lớp học,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Exam,đời thật,Paper + School,Kỳ thi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Diploma,đời thật,Paper + Teacher,Bằng tốt nghiệp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Scholarship,đời thật,Money + Teacher,Học bổng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lecture,đời thật,Teacher + Language,Bài giảng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Campus,đời thật,School + Library,Khuôn viên trường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Playground,đời thật,School + Grass,Sân chơi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trophy,đời thật,Cup + Honor,Cúp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Race,đời thật,Speed + Horse,Cuộc đua,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sprint,đời thật,Speed + Muscle,Chạy nước rút,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sofa,đời thật,Chair + Cotton,Ghế sofa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wardrobe,đời thật,Wood + Coat,Tủ quần áo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Drawer,đời thật,Wood + Key,Ngăn kéo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shelf,đời thật,Wood + Book,Cái kệ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rug,đời thật,Carpet + Thread,Tấm thảm nhỏ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mattress,đời thật,Cotton + Wool,Nệm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fridge,đời thật,Ice + Motor,Tủ lạnh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spatula,đời thật,Wood + Chef,Cái xẻng lật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Moonlight,đời thật,Moon + Lake,Ánh trăng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sunrise,đời thật,Sun + Mountain,Mặt trời mọc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sunset,đời thật,Sun + Cloud,Hoàng hôn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shadow,đời thật,Light + Night,Cái bóng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Echo,đời thật,Cave + Mountain,Tiếng vang,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Noise,đời thật,Thunder + Market,Tiếng ồn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rhythm,đời thật,Drum + Heart,Nhịp điệu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Melody,đời thật,Song + Flute,Giai điệu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Harmony,đời thật,Music + Choir,Hòa âm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tempo,đời thật,Clock + Speed,Tốc độ nhạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chord,đời thật,Lute + Music,Hợp âm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Note,đời thật,Music + Ink,Nốt nhạc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lyrics,đời thật,Song + Paper,Lời bài hát,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fertilizer,đời thật,Soil + Ash,Phân bón,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Harvest,đời thật,Field + Wheat,Mùa gặt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Scarecrow,đời thật,Cloth + Crow,Bù nhìn rơm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Silo,đời thật,Wheat + Farm,Tháp chứa ngũ cốc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hay,đời thật,Grass + Cow,Cỏ khô,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Straw,đời thật,Wheat + Barn,Rơm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Yoke,đời thật,Ox + Plow,Cái ách,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Trough,đời thật,Wood + Barn,Máng ăn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stable,đời thật,Horse + Wood,Chuồng ngựa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Coop,đời thật,Hen + Egg,Chuồng gà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bankruptcy,đời thật,Debt + Money,Phá sản,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Methane,đời thật,Coal + Swamp,Khí mê-tan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Benzene,đời thật,Coal + Chemistry,Benzen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Glucose,đời thật,Sugar + Fruit,Glucose,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Starch,đời thật,Wheat + Flour,Tinh bột,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cellulose,đời thật,Wood + Cotton,Xenlulozơ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Carbon monoxide,đời thật,Coal + Smoke,Khí CO,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ozone,đời thật,Oxygen + Air,Ozon,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hydrogen peroxide,đời thật,Water + Medicine,Nước oxy già,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Aluminum,đời thật,Bauxite + Metal,Nhôm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Salt water,đời thật,Salt + Sea,Nước mặn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mercury planet,đời thật,Sun + Stone,Sao Thủy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pluto,đời thật,Planet + Dwarf,Sao Diêm Vương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Galaxy,đời thật,Star + Light,Thiên hà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Solar system,đời thật,Sun + Gravity,Hệ Mặt Trời,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Universe,đời thật,Time + Star,Vũ trụ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Orbit,đời thật,Gravity + Moon,Quỹ đạo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Light year,đời thật,Light + Time,Năm ánh sáng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cough,đời thật,Lung + Smoke,Cơn ho,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Headache,đời thật,Brain + Noise,Đau đầu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Infection,đời thật,Bacteria + Blood,Nhiễm trùng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wound,đời thật,Knife + Blood,Vết thương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cancer,đời thật,Cell + Blood,Ung thư,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Diabetes,đời thật,Sugar + Medicine,Tiểu đường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Asthma,đời thật,Lung + Air,Hen suyễn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Surgery,đời thật,Knife + Hospital,Phẫu thuật,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stitch,đời thật,Needle + Skin,Mũi khâu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cast,đời thật,Plaster + Bandage,Bó bột,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Therapy,đời thật,Medicine + Brain,Liệu pháp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Diagnosis,đời thật,Doctor + Book,Chẩn đoán,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Clinic,đời thật,Doctor + Nurse,Phòng khám,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ward,đời thật,Hospital + Nurse,Khoa bệnh viện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stretcher,đời thật,Cloth + Hospital,Cáng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hardware,đời thật,Metal + Computer,Phần cứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Network,đời thật,Computer + Wire,Mạng máy tính,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Password,đời thật,Key + Computer,Mật khẩu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bug,đời thật,Insect + Computer,Lỗi phần mềm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Code,đời thật,Language + Software,Mã lệnh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+App,đời thật,Software + Chip,Ứng dụng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Website,đời thật,Book + Screen,Trang web,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Browser,đời thật,Software + Screen,Trình duyệt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chat,đời thật,Language + Screen,Trò chuyện trực tuyến,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Video,đời thật,Camera + Computer,Video,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Photo,đời thật,Camera + Memory,Ảnh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stone Age,đời thật,Stone + Cave,Thời đại đồ đá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bronze Age,đời thật,Bronze + Village,Thời đại đồ đồng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Iron Age,đời thật,Iron + Sword,Thời đại đồ sắt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Middle Ages,đời thật,Castle + Knight,Trung Cổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Space Age,đời thật,Time + Satellite,Thời đại vũ trụ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Information Age,đời thật,Computer + Chip,Thời đại thông tin,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ancient Rome,đời thật,Empire + Road,La Mã cổ đại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ancient Greece,đời thật,Greece + Temple,Hy Lạp cổ đại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ancient Egypt,đời thật,Egypt + Pyramid,Ai Cập cổ đại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Viking,đời thật,Ship + Sword,Người Viking,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Samurai,đời thật,Sword + Armor,Võ sĩ samurai,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mongol,đời thật,Horse + Army,Người Mông Cổ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Aztec,đời thật,Mexico + Temple,Đế quốc Aztec,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Inca,đời thật,Mountain + Road,Đế quốc Inca,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Ottoman,đời thật,Empire + Palace,Đế quốc Ottoman,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mesopotamia,đời thật,River + Clay,Lưỡng Hà,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Board game,đời thật,Dice + Table,Trò chơi bàn cờ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Card game,đời thật,Playing Cards + Dice,Trò chơi bài,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Arcade,đời thật,Video Game + Screen,Phòng game thùng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Slide,đời thật,Playground + Stairs,Cầu trượt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Swing,đời thật,Rope + Tree,Xích đu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seesaw,đời thật,Wood + Playground,Bập bênh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bubble,đời thật,Soap + Water,Bong bóng xà phòng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Confetti,đời thật,Paper + Scissors,Hoa giấy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Solar power,đời thật,Sun + Electricity,Điện mặt trời,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hydropower,đời thật,Water + River,Thủy điện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Geothermal,đời thật,Earth + Volcano,Địa nhiệt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nuclear power,đời thật,Uranium + Electricity,Điện hạt nhân,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Coal power,đời thật,Coal + Furnace,Nhiệt điện than,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Biofuel,đời thật,Plant + Sugar cane,Nhiên liệu sinh học,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Power grid,đời thật,Electricity + Tower,Lưới điện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Substation,đời thật,Electricity + Town,Trạm biến áp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Outlet,đời thật,Wire + Switch,Ổ cắm điện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Alphabet,đời thật,Language + Paper,Bảng chữ cái,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hieroglyph,đời thật,Egypt + Stone,Chữ tượng hình,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cuneiform,đời thật,Clay + Writing,Chữ hình nêm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Newspaper,đời thật,Paper + City,Tờ báo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Encyclopedia,đời thật,Wisdom + Library,Bách khoa toàn thư,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dictionary,đời thật,Language + Library,Từ điển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Grammar,đời thật,Law + Teacher,Ngữ pháp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Poem,đời thật,Language + Rhythm,Bài thơ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Novel,đời thật,Book + Writer,Tiểu thuyết,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Play,đời thật,Theatre + Actor,Vở kịch,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Epic,đời thật,War + Story,Sử thi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fable,đời thật,Story + Fox,Truyện ngụ ngôn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Proverb,đời thật,Wisdom + Story,Tục ngữ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Riddle,đời thật,Language + Story,Câu đố,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Diary,đời thật,Book + Pen,Nhật ký,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bus stop,đời thật,Road + City,Trạm xe buýt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crosswalk,đời thật,Road + Light,Vạch qua đường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Overpass,đời thật,Road + Car,Cầu vượt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toll,đời thật,Road + Bridge,Phí cầu đường,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sidewalk,đời thật,Road + Tile,Vỉa hè,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Road sign,đời thật,Road + Wood,Biển báo giao thông,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Garage,đời thật,Car + Wall,Nhà để xe,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gas pump,đời thật,Oil + Car,Cột bơm xăng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Car wash,đời thật,Car + Soap,Tiệm rửa xe,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Subway station,đời thật,Subway + Town,Ga tàu điện ngầm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Runway,đời thật,Airplane + Airport,Đường băng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Control tower,đời thật,Airport + Radio,Tháp không lưu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dock,đời thật,Ship + Harbor,Bến tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fracture,đời thật,Bone + Cast,Gãy xương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Encryption,đời thật,Key + Password,Mã hóa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Magazine,đời thật,Paper + Newspaper,Tạp chí,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
@@ -2426,6 +2608,111 @@ Christmas,đời thật,Winter + Church,Cách chế thay thế thứ 2 của ite
 Wizard,đời thật,Magic + Book,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Angel,đời thật,Light + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Ghost,đời thật,Fog + Night,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Army,đời thật,Soldier + Sword,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Navy,đời thật,Ship + War,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Battle,đời thật,Army + War,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Empire,đời thật,King + Road,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Republic,đời thật,Law + Freedom,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Kingdom,đời thật,King + Castle,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Revolution,đời thật,Freedom + War,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Colony,đời thật,Ship + Land,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Passport,đời thật,Border + Book,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tax,đời thật,Law + Money,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Interest,đời thật,Money + Month,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Debt,đời thật,Money + Interest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Insurance,đời thật,Paper + Fire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Auction,đời thật,Hammer + Market,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Invoice,đời thật,Trade + Contract,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Contract,đời thật,Law + Ink,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Budget,đời thật,Money + Tax,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Classroom,đời thật,Teacher + School,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Diploma,đời thật,School + Exam,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Lecture,đời thật,Classroom + Book,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Shelf,đời thật,Wall + Wood,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fridge,đời thật,Kitchen + Ice,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Moonlight,đời thật,Moon + Light,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Sunrise,đời thật,Dawn + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Sunset,đời thật,Sun + Night,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Shadow,đời thật,Light + Wall,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Echo,đời thật,Mountain + Valley,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Rhythm,đời thật,Music + Heart,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Melody,đời thật,Music + Song,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Harmony,đời thật,Choir + Song,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Chord,đời thật,Music + Harp,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fertilizer,đời thật,Soil + Farm,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Harvest,đời thật,Wheat + Scythe,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hay,đời thật,Grass + Barn,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Stable,đời thật,Horse + Barn,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Coop,đời thật,Hen + Fence,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Glucose,đời thật,Fruit + Honey,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Starch,đời thật,Rice + Flour,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Methane,đời thật,Swamp + Fire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Aluminum,đời thật,Metal + Electricity,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Galaxy,đời thật,Star + Gravity,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Solar system,đời thật,Planet + Moon,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Orbit,đời thật,Gravity + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Infection,đời thật,Wound + Bacteria,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Wound,đời thật,Sword + Knife,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Surgery,đời thật,Doctor + Hospital,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Stitch,đời thật,Wound + Needle,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Therapy,đời thật,Doctor + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Clinic,đời thật,Doctor + House,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hardware,đời thật,Chip + Metal,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Network,đời thật,Computer + Antenna,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Code,đời thật,Language + Key,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Browser,đời thật,Website + Software,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Photo,đời thật,Light + Paper,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Video,đời thật,Camera + Screen,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Stone Age,đời thật,Stone + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Bronze Age,đời thật,Bronze + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Iron Age,đời thật,Iron + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Middle Ages,đời thật,Castle + Church,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Ancient Rome,đời thật,Army + Empire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Viking,đời thật,Sea + Sword,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Samurai,đời thật,Japan + Sword,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mongol,đời thật,Steppe + Horse,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Arcade,đời thật,Video Game + Game Console,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Swing,đời thật,Playground + Tree,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Solar power,đời thật,Solar Panel + Light,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hydropower,đời thật,Dam + Water,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Nuclear power,đời thật,Uranium + Steam,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Power grid,đời thật,Wire + Town,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Alphabet,đời thật,Writing + Greece,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Newspaper,đời thật,Ink + City,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Poem,đời thật,Song + Language,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Novel,đời thật,Story + Library,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Epic,đời thật,Poem + War,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Diary,đời thật,Pen + Day,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Garage,đời thật,Car + House,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Runway,đời thật,Airport + Road,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Dock,đời thật,Harbor + Wood,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cod,đời thật,Sea + Net,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Clam,đời thật,Sea + Beach,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Wasp,đời thật,Poison + Nest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Ladybug,đời thật,Garden + Insect,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mule,đời thật,Donkey + Horse,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Reindeer,đời thật,Snow + Deer,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Boar,đời thật,Forest + Pig,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hyena,đời thật,Savanna + Dog,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cement,đời thật,Limestone + Clay,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tile,đời thật,Clay + Wall,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Rubber,đời thật,Tree + Wheel,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Alloy,đời thật,Copper + Metal,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Circuit,đời thật,Wire + Bulb,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Speaker,đời thật,Magnet + Wire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Screen,đời thật,Light + Computer,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Vineyard,đời thật,Wine + Hill,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Orchard,đời thật,Fruit + Tree,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Ranch,đời thật,Horse + Farm,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Equator,đời thật,Globe + Sun,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Constellation,đời thật,Star + Telescope,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Calligraphy,đời thật,Ink + Art,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Origami,đời thật,Paper + Crane,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Kung fu,đời thật,Monk + Muscle,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Weaving,đời thật,Loom + Cloth,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Falcon,đời thật,Hunting + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Parrot,đời thật,Jungle + Bird,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Owl,đời thật,Night + Eagle,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Nuclear Reactor,đời thật,Nuclear Fuel Rod + Pressure Vessel Parts,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu (dùng item mới: Nuclear Fuel Rod),Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Safety Pin,đời thật,Copper Wire Coil + Copper Needle,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Paper Clip,đời thật,Paper + Copper Wire Coil,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
