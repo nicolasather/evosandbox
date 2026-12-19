@@ -1,0 +1,50 @@
+1251|Insect+Honey|Insect+Flower|Côn trùng làm mật từ hoa|Côn trùng hút mật hoa
+1252|Insect+Soil|Insect+Sugar|Côn trùng đào đất làm tổ|Côn trùng tha đường
+1253|Insect+Wood|Ant+Wood|Côn trùng đục gỗ|Họ hàng của kiến đục gỗ
+1254|Insect+Web|Web+Fear|Kẻ giăng tơ bắt côn trùng|Mạng nhện gợi sợ hãi
+1255|Spider+Sand|Insect+Poison|Họ nhện sống trong cát|Côn trùng có nọc độc
+1256|Insect+Wing|Insect+Lake|Côn trùng bay quanh mặt hồ|Côn trùng cánh mỏng ven nước
+1257|Insect+Light|Insect+Night|Côn trùng phát sáng|Côn trùng sáng lên trong đêm
+1258|Insect+Shell|Insect+Horn|Côn trùng cánh cứng như vỏ|Bọ có sừng
+1259|Insect+Grass|Insect+Field|Côn trùng nhảy trên cỏ|Côn trùng nhảy giữa ruộng
+1260|Insect+Compost|Insect+Bread|Côn trùng ăn tạp quanh rác|Côn trùng tìm vụn bánh
+1261|Shell+Leaf|Shell+Rain|Con vật mang vỏ ăn lá|Ốc ra khỏi vỏ sau mưa
+1262|Bird+Island|Pigeon+Island|Chim không biết bay trên đảo|Họ bồ câu trên đảo
+1263|Lizard+Claw|Fossil+Feather|Bò sát có vuốt|Hóa thạch khủng long có lông
+1264|Lizard+Wing|Fossil+Wing|Bò sát có cánh|Hóa thạch bò sát biết bay
+1265|Fossil+Shell|Octopus+Shell|Vỏ cuộn hóa thạch|Họ hàng của bạch tuộc mang vỏ
+1266|Homo erectus+Ice|Homo erectus+Fur|Người cổ thời băng hà|Người cổ mặc da lông
+1267|Grass+Forest|Grass+Tree|Cỏ khổng lồ trong rừng|Cỏ mọc cao như cây
+1268|Tree+Syrup|Oak+Leaf|Cây cho nhựa làm siro|Lá hình bàn tay như lá sồi
+1269|Flower+Perfume|Flower+Love|Hoa thơm làm nước hoa|Hoa tượng trưng cho tình yêu
+1270|Plant+Insect|Plant+Snare|Cây ăn côn trùng|Cây có bẫy sập
+1271|Cinnamon tree+Cutting|Cinnamon tree+Food Drying Rack|Bóc vỏ cây quế|Phơi vỏ quế cuộn lại
+1272|Nutmeg tree+Seed|Nutmeg tree+Grater|Hạt của cây nhục đậu khấu|Bào hạt lấy bột
+1273|Clove tree+Flower|Clove tree+Food Drying Rack|Nụ hoa của cây đinh hương|Phơi nụ cho khô
+1274|Ginger root+Soil|Ginger root+Grater|Củ gừng mọc trong đất|Bào gừng
+1275|Horseradish+River|Horseradish+Grater|Cải ngựa mọc bên suối|Bào củ cay lấy mù tạt xanh
+1276|Grass+Lemon|Lemon+Plant|Cỏ thơm mùi chanh|Cây thơm vị chanh
+1277|Cactus+Fruit|Cactus+Flower|Quả của loài xương rồng|Hoa xương rồng nở về đêm
+1278|Sugar beet+Root|Beetroot+Root|Củ rễ đỏ ngọt|Củ rễ màu đỏ thẫm
+1279|Tomato sauce+Cheese|Wheat Noodle+Cheese sauce|Sốt cà chua và phô mai xếp lớp|Lớp bột cán với sốt phô mai
+1280|Espresso+Milk|Latte+Cocoa Bean|Cà phê đậm với sữa tạo bọt|Rắc bột cacao lên latte
+1281|Broth+Cooking pot|Stew+Stove|Nước dùng sôi trong nồi|Nồi hầm trên bếp giữa bàn
+1282|Chai tea+Ginger|Milk Tea+Clove|Trà sữa gừng|Trà sữa đinh hương
+1283|Goose+Fat|Duck+Fat|Gan ngỗng béo|Vịt vỗ béo
+1284|Cheese+Grill|Cheese+Potato Tuber|Phô mai nướng chảy|Phô mai ăn cùng khoai
+1285|Egg+Fish|Brine+Fish|Trứng cá muối|Trứng cá ướp nước muối
+1286|Cheese+Maize|Cheese+Frying pan|Bánh ngô kẹp phô mai|Áp chảo phô mai
+1287|Maize+Meat|Corn+Leaf|Bột ngô nhân thịt|Bột ngô gói lá hấp
+1288|Cocoa Bean+Butter|Chocolate cake+Walnut|Bánh sô-cô-la đặc|Bánh sô-cô-la thêm óc chó
+1289|Coffee Bean+Heat|Coffee plant+Cutting|Rang hạt cà phê|Hái quả cà phê
+1290|Tea Leaf+Air|Tea Leaf+Sun|Lá chè ủ men tiếp xúc không khí|Lá chè héo nắng
+1291|Chili pepper+Vinegar|Chili sauce+Garlic|Ớt ngâm giấm|Tương ớt thêm tỏi
+1292|Limestone+Time|Calcium+Carbon Dioxide|Đá vôi kết tinh qua thời gian|Canxi và khí CO2 tạo canxit
+1293|Copper+Aluminium|Chalcopyrite+Water|Khoáng đồng nhôm màu lam|Quặng đồng gặp nước thành ngọc lam
+1294|Salt flat+Sodium|Lake+Salt|Khoáng natri trong hồ muối|Hồ mặn kết tinh
+1295|Moss+Water|Soil+Moss|Rêu ngâm nước thành than bùn|Rêu mục dưới đất
+1296|Chalcopyrite+Mining|Glass+Indigo dye|Kim loại đi cùng quặng đồng|Thủy tinh xanh coban
+1297|Iron+Mining|Meteoroid+Iron|Kim loại đi cùng quặng sắt|Sắt thiên thạch chứa niken
+1298|Light bulb+Mining|Steel+Heat|Dây tóc bóng đèn làm bằng wolfram|Thép chịu nhiệt thêm wolfram
+1299|Bauxite+Heat|Sphalerite+Chemistry|Gali thu từ quặng nhôm|Gali tách từ quặng kẽm
+1300|Coal+Silicon|Transistor+Metal|Gecmani tách từ tro than|Bán dẫn thời đầu làm từ gecmani
