@@ -23,14 +23,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1552,
@@ -53,14 +46,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1553,
@@ -83,14 +69,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1554,
@@ -113,14 +92,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1555,
@@ -143,14 +115,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1556,
@@ -173,14 +138,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": true
   },
   {
    "no": 1557,
@@ -203,14 +161,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1558,
@@ -233,14 +184,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1559,
@@ -263,14 +207,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1560,
@@ -293,14 +230,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1561,
@@ -323,14 +253,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1562,
@@ -353,14 +276,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1563,
@@ -383,14 +299,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1564,
@@ -413,14 +322,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1565,
@@ -443,14 +345,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1566,
@@ -473,14 +368,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1567,
@@ -503,14 +391,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1568,
@@ -533,14 +414,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1569,
@@ -563,14 +437,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1570,
@@ -593,14 +460,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1571,
@@ -623,14 +483,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1572,
@@ -653,14 +506,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1573,
@@ -683,14 +529,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1574,
@@ -713,14 +552,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1575,
@@ -743,14 +575,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1576,
@@ -773,14 +598,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1577,
@@ -803,14 +621,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1578,
@@ -833,14 +644,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1579,
@@ -863,14 +667,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1580,
@@ -893,14 +690,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1581,
@@ -923,14 +713,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1582,
@@ -953,14 +736,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1583,
@@ -983,14 +759,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1584,
@@ -1013,14 +782,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1585,
@@ -1043,14 +805,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1586,
@@ -1073,14 +828,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1587,
@@ -1103,14 +851,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1588,
@@ -1133,14 +874,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1589,
@@ -1163,14 +897,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1590,
@@ -1193,14 +920,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1591,
@@ -1223,14 +943,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1592,
@@ -1253,14 +966,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1593,
@@ -1283,14 +989,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1594,
@@ -1313,14 +1012,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1595,
@@ -1343,14 +1035,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1596,
@@ -1373,14 +1058,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1597,
@@ -1403,14 +1081,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1598,
@@ -1433,14 +1104,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1599,
@@ -1463,14 +1127,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   },
   {
    "no": 1600,
@@ -1493,14 +1150,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1551_1600/",
-   "weak_art": [
-    "Diving",
-    "Mangrove",
-    "Chick",
-    "Enzyme",
-    "Clam",
-    "Friendship"
-   ]
+   "weak_art": false
   }
  ]
 }

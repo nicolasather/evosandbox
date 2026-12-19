@@ -23,14 +23,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1702,
@@ -53,14 +46,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1703,
@@ -83,14 +69,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1704,
@@ -113,14 +92,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1705,
@@ -143,14 +115,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1706,
@@ -173,14 +138,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1707,
@@ -203,14 +161,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1708,
@@ -233,14 +184,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1709,
@@ -263,14 +207,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1710,
@@ -293,14 +230,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1711,
@@ -323,14 +253,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1712,
@@ -353,14 +276,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1713,
@@ -383,14 +299,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1714,
@@ -413,14 +322,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1715,
@@ -443,14 +345,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1716,
@@ -473,14 +368,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1717,
@@ -503,14 +391,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1718,
@@ -533,14 +414,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1719,
@@ -563,14 +437,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1720,
@@ -593,14 +460,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1721,
@@ -623,14 +483,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1722,
@@ -653,14 +506,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1723,
@@ -683,14 +529,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1724,
@@ -713,14 +552,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1725,
@@ -743,14 +575,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1726,
@@ -773,14 +598,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1727,
@@ -803,14 +621,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1728,
@@ -833,14 +644,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1729,
@@ -863,14 +667,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1730,
@@ -893,14 +690,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1731,
@@ -923,14 +713,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1732,
@@ -953,14 +736,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1733,
@@ -983,14 +759,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1734,
@@ -1013,14 +782,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1735,
@@ -1043,14 +805,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1736,
@@ -1073,14 +828,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1737,
@@ -1103,14 +851,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1738,
@@ -1133,14 +874,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1739,
@@ -1163,14 +897,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1740,
@@ -1193,14 +920,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1741,
@@ -1223,14 +943,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1742,
@@ -1253,14 +966,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1743,
@@ -1283,14 +989,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1744,
@@ -1313,14 +1012,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1745,
@@ -1343,14 +1035,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1746,
@@ -1373,14 +1058,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1747,
@@ -1403,14 +1081,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1748,
@@ -1433,14 +1104,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1749,
@@ -1463,14 +1127,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   },
   {
    "no": 1750,
@@ -1493,14 +1150,7 @@
     }
    ],
    "art": "data/expansion/craft_lots/art_1701_1750/",
-   "weak_art": [
-    "Race",
-    "Chord",
-    "Fertilizer",
-    "Harvest",
-    "Debt",
-    "Sprint"
-   ]
+   "weak_art": false
   }
  ]
 }
