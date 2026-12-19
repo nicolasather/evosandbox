@@ -1,12 +1,12 @@
 No,Item,Type,Ingredient A,Ingredient B,Logic (VI),Row type,Self-check
-1051,Seal,đời thật,Whale Hide,Fish,Da cá voi nuôi thân thú biển,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1051,Seal,đời thật,Whale Hide,Fresh Raw Fish,Da cá voi nuôi thân thú biển,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1051,Seal,đời thật,Whale Hide,Ocean Swell Reading,Thú biển da dày sống trên sóng,Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1052,Lobster,đời thật,Fish Trap,Shellfish Storage,Bẫy bắt giáp xác giữ trong kho,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1052,Lobster,đời thật,Fish,Bone,Giáp xác và xương đỡ vỏ [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1053,Seahorse,đời thật,Fish,Horse Fur,Cá có đầu như ngựa [Giả định],Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1053,Seahorse,đời thật,Fish,Horse Hide,Cá có da như ngựa [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1054,Goldfish,đời thật,Fish,Glass,Cá cảnh trong bình thủy tinh,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1054,Goldfish,đời thật,Fish,Multicolor Glass Bead,Cá cảnh với hạt thủy tinh màu,Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1052,Lobster,đời thật,Fresh Raw Fish,Bone,Giáp xác và xương đỡ vỏ [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1053,Seahorse,đời thật,Fresh Raw Fish,Horse Fur,Cá có đầu như ngựa [Giả định],Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1053,Seahorse,đời thật,Fresh Raw Fish,Horse Hide,Cá có da như ngựa [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1054,Goldfish,đời thật,Fresh Raw Fish,Glass,Cá cảnh trong bình thủy tinh,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1054,Goldfish,đời thật,Fresh Raw Fish,Multicolor Glass Bead,Cá cảnh với hạt thủy tinh màu,Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1055,Salamander,đời thật,Frog Fur,Fire,"Lưỡng cư da ướt, bò quanh lửa [Giả định]",Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1055,Salamander,đời thật,Frog Fur,Clay Nodule,"Lưỡng cư da ướt, nền đất ẩm [Giả định]",Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1056,Hawk,đời thật,Bird Fur,Bird Claw,Chim săn có lông và móng,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
@@ -22,7 +22,7 @@ No,Item,Type,Ingredient A,Ingredient B,Logic (VI),Row type,Self-check
 1061,Sabre-toothed cat,đời thật,Lion Claw,Aurochs Tooth,Mèo có răng nanh dài,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1061,Sabre-toothed cat,đời thật,Lion Fur,Bear Tooth,"Mèo lông dày, răng nanh lớn",Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1062,Trilobite,đời thật,Stone,Clay Nodule,Hóa thạch giáp đá trong bùn,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1062,Trilobite,đời thật,Clay Nodule,Bone,Giáp đá và cấu trúc đốt trong bùn [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1062,Trilobite,đời thật,Fossil,Ocean,Hóa thạch sống dưới đại dương cổ [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1063,Homo erectus,đời thật,Hafted Stone Axe,Fire,Người tiền sử cầm rìu đá và lửa,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1063,Homo erectus,đời thật,Hafted Stone Axe,Bone,Người cầm rìu đá và xương,Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1064,Australopithecus,đời thật,Sharp Stone,Clay Nodule,Vượn người dùng đá nhọn trên đất,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
@@ -52,7 +52,7 @@ No,Item,Type,Ingredient A,Ingredient B,Logic (VI),Row type,Self-check
 1076,Mapo tofu,đời thật,Fermented Fish Sauce Vat,Clay Griddle,Đậu đông nấu với nước mắm chua,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1076,Mapo tofu,đời thật,Fermented Fish Sauce Vat,Pottery,Đậu đông nấu trong chảo gốm [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1077,Banh xeo,đời thật,Griddle Bread Pan,Grain Grinding Set,"Bánh xèo trên chảo, bột từ cối",Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
-1077,Banh xeo,đời thật,Clay Griddle,Grain Grinding Set,"Bánh xèo trên đất nung, bột xay",Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
+1077,Banh xeo,đời thật,Clay Griddle,Rice,"Bánh xèo trên đất nung, bột gạo [Giả định]",Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1078,Tandoori chicken,đời thật,Clay Baking Dome,Salt,Gà ướp muối nướng lò đất,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1078,Tandoori chicken,đời thật,Clay Baking Dome,Bird Claw,Gà nướng lò đất [Giả định],Cách chế thay thế,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
 1079,Tabbouleh,đời thật,Grain Grinding Slab,Sun Dried Vegetables,Salad lúa mạch và rau khô,Item mới,Tự đọc: nghĩa hợp lý; 2 nguyên liệu khác nhau; không vòng; cặp không trùng game/batch; [Giả định] khi chưa tra nguồn
