@@ -13,6 +13,7 @@ Mirror,556,Glass,Silver,đời thật,Gương thủy tinh tráng bạc,[Giả đ
 Mirror,556,Glass,Silver,đời thật,Gương: thủy tinh và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Glass,Oil,đời thật,Chai thủy tinh đựng tinh dầu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Perfume,557,Flower,Glass,đời thật,Nước hoa: hoa và thủy tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lipstick,558,Beeswax,Ink,đời thật,Son môi: sáp ong và mực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Lipstick,558,Oil,Ink,đời thật,Son môi: dầu và mực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sunscreen,559,Oil,Zinc,đời thật,Kem chống nắng từ dầu và kẽm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Sunscreen,559,Oil,Sun,đời thật,Kem chống nắng: dầu và mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -82,7 +83,7 @@ Borscht,590,Beet,Cabbage,đời thật,Súp củ dền bắp cải,[Giả địn
 Borscht,590,Beet,Broth,đời thật,Súp củ dền nước dùng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pierogi,591,Flour,Cheese,đời thật,Bánh bao bột phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Pierogi,591,Dough,Cheese,đời thật,Pierogi: bột và phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
-Shashlik,592,,,đời thật,,[đợi bổ sung] chưa có công thức hợp lệ: cần viết thêm (xem ingredient_audit.csv)
+Shashlik,592,Meat,Vinegar,đời thật,Shashlik: thịt và giấm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hummus,593,Chickpea,Tahini,đời thật,Sốt đậu gà và mè,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Hummus,593,Chickpea,Lemon,đời thật,Sốt đậu gà và chanh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Falafel,594,Chickpea,Flour,đời thật,Chả đậu gà và bột,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
@@ -92,6 +93,7 @@ Kebab,595,Meat,Yogurt,đời thật,Thịt sốt sữa chua,[Giả định] tự
 Couscous,596,Wheat,Meat,đời thật,Couscous: lúa mì và thịt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Couscous,596,Wheat,Vegetable,đời thật,Couscous: lúa mì và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Tagine,597,Clay,Stew,đời thật,Món hầm trong nồi đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tagine,597,Meat,Olive,đời thật,Tagine: thịt và ô liu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Trứng sốt cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Shakshuka,598,Egg,Tomato,đời thật,Shakshuka: trứng và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
 Biryani,599,Rice,Goat,đời thật,Biryani: cơm và dê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
