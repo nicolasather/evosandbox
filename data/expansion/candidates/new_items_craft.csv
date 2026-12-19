@@ -2114,6 +2114,66 @@ Amplitude,đời thật,Wave + Sea,Biên độ,Item mới,[Giả định] kiến
 Resonance,đời thật,Wave + Bell,Cộng hưởng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Sphere,đời thật,Circle + Globe,Hình cầu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Cylinder,đời thật,Circle + Barrel,Hình trụ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Kiwi,đời thật,Fruit + New Zealand,Kiwi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Date fruit,đời thật,Palm + Desert,Chà là,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rambutan,đời thật,Fruit + Vietnam,Chôm chôm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mangosteen,đời thật,Fruit + Shell,Măng cụt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Passion fruit,đời thật,Fruit + Tropics,Chanh dây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Starfruit,đời thật,Star + Tropics,Khế,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Blackberry,đời thật,Fruit + Forest,Mâm xôi đen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Artichoke,đời thật,Flower + Italy,Atiso,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bean sprout,đời thật,Soybean + Seed,Giá đỗ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lotus root,đời thật,Root + Lotus,Ngó sen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bamboo shoot,đời thật,Bamboo + Vegetable,Măng tre,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seaweed salad,đời thật,Seaweed + Sea,Salad rong biển,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pickled cabbage,đời thật,Cabbage + Jar,Dưa cải muối,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sage,đời thật,Leaf + Medicine,Cây xô thơm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Chive,đời thật,Onion + Garden,Hẹ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Peppermint,đời thật,Tea + Garden,Bạc hà cay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cardamom,đời thật,Seed + India,Bạch đậu khấu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cumin,đời thật,Seed + Desert,Thì là Ai Cập,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Paprika,đời thật,Chili pepper + Mill,Ớt bột paprika,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Saffron spice,đời thật,Flower + Gold,Nhụy hoa nghệ tây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Star anise,đời thật,Star + Vietnam,Hoa hồi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Poppy seed,đời thật,Seed + Bread,Hạt anh túc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Quail egg,đời thật,Quail + Nest,Trứng cút,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Duck egg,đời thật,Duck + Nest,Trứng vịt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Salted egg,đời thật,Salt + Jar,Trứng muối,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Egg yolk,đời thật,Egg + Gold,Lòng đỏ trứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Egg white,đời thật,Egg + Foam,Lòng trắng trứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cheese wheel,đời thật,Cheese + Cave,Bánh phô mai tròn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Milk bottle,đời thật,Milk + Glass,Chai sữa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Honeycomb,đời thật,Bee + Beehive,Tàng ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beeswax candle,đời thật,Candle + Bee,Nến sáp ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Royal jelly,đời thật,Bee + Queen,Sữa ong chúa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Propolis,đời thật,Bee + Medicine,Keo ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mead,đời thật,Honey + Barrel,Rượu mật ong,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cider press,đời thật,Apple + Wood,Máy ép táo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wine press,đời thật,Grape + Wood,Máy ép nho,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Telegram,đời thật,Telegraph + Ink,Điện báo giấy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Telegraph key,đời thật,Telegraph + Wire,Máy gõ điện báo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Semaphore,đời thật,Tower + Army,Cờ hiệu semaphore,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Morse code,đời thật,Code + Wire,Mã Morse,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Smoke signal,đời thật,Fire + Hill,Tín hiệu khói,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Postcard,đời thật,Paper + Post office,Bưu thiếp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Stamp,đời thật,Post office + Ink,Tem thư,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mailbox,đời thật,Post office + House,Hòm thư,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Courier,đời thật,Horse + Road,Người chuyển phát,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Messenger,đời thật,Horse + Pigeon,Người đưa tin,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Intercom,đời thật,Microphone + Wire,Hệ thống liên lạc nội bộ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Switchboard,đời thật,Telephone + Switch,Tổng đài điện thoại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Phone booth,đời thật,Telephone + Glass,Bốt điện thoại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cloud storage,đời thật,Internet + Network,Lưu trữ đám mây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hard drive,đời thật,Magnet + Computer,Ổ cứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Memory card,đời thật,Chip + Camera,Thẻ nhớ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Flash drive,đời thật,Memory + Computer,USB lưu trữ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Processor,đời thật,Chip + Circuit,Bộ vi xử lý,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Power supply,đời thật,Circuit + Computer,Nguồn máy tính,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cooling fan,đời thật,Fan + Heat,Quạt tản nhiệt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gamepad,đời thật,Button + Video Game,Tay cầm chơi game,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+VR goggles,đời thật,Virtual Reality + Screen,Kính thực tế ảo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Drone camera,đời thật,Drone + Sky,Camera bay,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Smart home,đời thật,House + Sensor,Nhà thông minh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
@@ -2188,6 +2248,7 @@ Pecan pie,đời thật,Pie + Sugar,Bánh hồ đào,Item mới,[Giả định] 
 Mille-feuille,đời thật,Dough + France,Bánh ngàn lớp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Mochi,đời thật,Rice + Dough,Bánh mochi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Beignet,đời thật,Dough + Oil,Bánh beignet,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vanilla bean,đời thật,Seed + Orchid,Quả vani,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Dante Alighieri,đời thật,Aeneid + Codex,Thi sĩ Ý; tác giả Divine Comedy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Washing machine,đời thật,Electric Motor + Water Jet Pump,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Washing machine,đời thật,Steel Plate + Soap Bar,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
@@ -3049,6 +3110,64 @@ Cambodia,đời thật,Angkor Wat + Country,Cách chế thay thế thứ 2 của
 Iceland,đời thật,Volcano + Geyser,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 New Zealand,đời thật,Island + Mountain,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Madagascar,đời thật,Island + Africa,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Gold standard,đời thật,Gold + Bank,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Great Depression,đời thật,Bank Run + Money,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Dot-com crash,đời thật,Internet + Website,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tulip mania,đời thật,Netherlands + Money,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Dust Bowl,đời thật,Drought + Farm,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Irish Great Famine,đời thật,Ireland + Late Blight,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Chernobyl disaster,đời thật,Nuclear Reactor + Fire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fukushima Daiichi nuclear disaster,đời thật,Nuclear Reactor + Earthquake,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Deepwater Horizon oil spill,đời thật,Oil Rig + Crude Oil,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Exxon Valdez oil spill,đời thật,Crude Oil + Sea,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tunguska event,đời thật,Meteor + Forest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Chelyabinsk meteor event,đời thật,Meteor + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+1906 San Francisco earthquake,đời thật,Earthquake + Fire,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Lisbon earthquake of 1755,đời thật,Earthquake + Church,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Krakatoa eruption,đời thật,Volcano + Tsunami,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mount Tambora eruption,đời thật,Volcano + Ash,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mount St. Helens eruption,đời thật,Volcano + Forest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hindenburg disaster,đời thật,Dirigible Airship + Germany,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Titanic sinking,đời thật,Ship + Atlantic Ocean,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Challenger disaster,đời thật,Space shuttle + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Great Fire of London,đời thật,London + Wood,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Chicago Fire of 1871,đời thật,Chicago + Wood,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Amazon rainforest fires,đời thật,Amazon + Rainforest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Miasma theory,đời thật,Smoke + Air,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Humoral theory,đời thật,Blood + Doctor,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Radiotherapy,đời thật,Radium + Marie Curie,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Oncology,đời thật,Cancer + Hospital,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Monoclonal antibody,đời thật,Antibody + Laboratory,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tetanus vaccine,đời thật,Vaccine + Wound,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Malaria vaccine,đời thật,Vaccine + Syringe,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Clinical trial,đời thật,Medicine + Placebo effect,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Evidence-based medicine,đời thật,Medicine + Truth,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Virology,đời thật,Virus + Cell,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Speciation,đời thật,Island + Mutation,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Binomial nomenclature,đời thật,Carl Linnaeus + Book,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Epigenetics,đời thật,Gene + Protein,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Plasmid,đời thật,Bacteria + Cell,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Polymerase chain reaction,đời thật,DNA strand + Enzyme,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Gel electrophoresis,đời thật,DNA strand + Laboratory,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Bioluminescence,đời thật,Firefly + Ocean,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Photosynthesis,đời thật,Plant + Light,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cellular respiration,đời thật,Cell + Glucose,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mitosis,đời thật,Cell + Microscope,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Stem cell,đời thật,Cell + Medicine,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Circadian rhythm,đời thật,Day + Clock,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mycelium,đời thật,Mushroom + Soil,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tardigrade,đời thật,Extremophile + Moss,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Carbon cycle,đời thật,Carbon Dioxide + Forest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Trophic cascade,đời thật,Predator + Wolf,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Ecological succession,đời thật,Ecosystem + Forest,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Peatland,đời thật,Peat + Moss,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Permafrost thaw,đời thật,Tundra + Ice,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Invasive species,đời thật,Ship + Island,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Seed bank,đời thật,Seed + Library,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Eutrophication,đời thật,Fertilizer + Water,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Algal bloom,đời thật,Algae + Lake,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Microplastic pollution,đời thật,Plastic + Fish,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Metallic bond,đời thật,Metal + Atomic theory,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Nuclear Reactor,đời thật,Nuclear Fuel Rod + Pressure Vessel Parts,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu (dùng item mới: Nuclear Fuel Rod),Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Safety Pin,đời thật,Copper Wire Coil + Copper Needle,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Paper Clip,đời thật,Paper + Copper Wire Coil,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
