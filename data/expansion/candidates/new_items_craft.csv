@@ -1859,6 +1859,84 @@ Dock,đời thật,Ship + Harbor,Bến tàu,Item mới,[Giả định] kiến th
 Fracture,đời thật,Bone + Cast,Gãy xương,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Encryption,đời thật,Key + Password,Mã hóa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Magazine,đời thật,Paper + Newspaper,Tạp chí,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+French toast,đời thật,Bread + Milk,Bánh mì nướng trứng sữa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cereal,đời thật,Wheat + Seed,Ngũ cốc ăn sáng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Poached egg,đời thật,Egg + Vinegar,Trứng chần,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Meat pie,đời thật,Meat + Oven,Bánh nhân thịt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Grilled fish,đời thật,Fish + Grill,Cá nướng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fish stew,đời thật,Fish + Tomato,Cá hầm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Seafood soup,đời thật,Soup + Fish,Súp hải sản,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tomato soup,đời thật,Tomato + Butter,Súp cà chua,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pumpkin soup,đời thật,Pumpkin + Salt,Súp bí đỏ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mushroom soup,đời thật,Mushroom + Cream,Súp nấm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vegetable stew,đời thật,Vegetable + Salt,Rau hầm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Bean stew,đời thật,Soybean + Onion,Đậu hầm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Olive oil,đời thật,Olive + Mill,Dầu ô liu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Coconut milk,đời thật,Coconut + Milk,Nước cốt dừa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Almond milk,đời thật,Almond + Milk,Sữa hạnh nhân,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rice vinegar,đời thật,Rice + Jar,Giấm gạo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fish paste,đời thật,Fish + Jar,Mắm cá,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shrimp paste,đời thật,Shrimp + Jar,Mắm tôm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tahini,đời thật,Seed + Mill,Tahini,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Guacamole dip,đời thật,Avocado + Lemon,Sốt bơ guacamole,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Greek salad,đời thật,Salad + Olive,Salad Hy Lạp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Gummy,đời thật,Sugar + Candy,Kẹo dẻo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Toffee,đời thật,Butter + Candy,Kẹo bơ cứng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fudge,đời thật,Sugar + Cream,Kẹo fudge,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nougat,đời thật,Honey + Sugar,Kẹo nougat,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Marzipan,đời thật,Almond + Candy,Bánh hạnh nhân marzipan,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Praline,đời thật,Almond + Butter,Kẹo praline,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Popsicle,đời thật,Ice + Sugar,Kem que,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Sundae,đời thật,Ice cream + Cream,Kem sundae,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mocha,đời thật,Coffee + Milk,Cà phê mocha,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pumpkin pie,đời thật,Pumpkin + Sugar,Bánh bí ngô,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lemon tart,đời thật,Lemon + Sugar,Bánh tart chanh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Apple strudel,đời thật,Apple + Oven,Bánh strudel táo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Black forest cake,đời thật,Cake + Cream,Bánh Rừng Đen,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Carrot cake,đời thật,Carrot + Sugar,Bánh cà rốt,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Fruitcake,đời thật,Fruit + Oven,Bánh trái cây,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Shortcake,đời thật,Cake + Fruit,Bánh shortcake,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Profiterole,đời thật,Cream + Oven,Bánh su kem,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Creme brulee,đời thật,Cream + Fire,Kem trứng cháy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Dango,đời thật,Rice + Sugar,Bánh dango,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Scaffold,đời thật,Wood + Tower,Giàn giáo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wrench,đời thật,Iron + Hand,Cờ lê,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Plane,đời thật,Wood + Carpenter,Cái bào,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Vise,đời thật,Iron + Table,Cái ê tô,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Jack,đời thật,Lever + Car,Con đội,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pulley block,đời thật,Pulley + Wood,Ròng rọc kép,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hose,đời thật,Rubber + Garden,Ống mềm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pipe,đời thật,Iron + Clay,Ống dẫn,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hull,đời thật,Wood + Sea,Thân tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Deck,đời thật,Wood + Sail,Boong tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Porthole,đời thật,Glass + Window,Cửa sổ tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Lifeboat,đời thật,Boat + Sea,Xuồng cứu sinh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Anchor chain,đời thật,Anchor + Ship,Xích neo,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Logbook,đời thật,Book + Ink,Nhật ký hải trình,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Nautical chart,đời thật,Sea + Compass,Hải đồ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Figurehead,đời thật,Ship + Story,Tượng mũi tàu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crow's nest,đời thật,Ship + Sky,Đài quan sát cột buồm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Potion,đời thật,Medicine + Poison,Độc dược,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Spell,đời thật,Magic + Wizard,Câu thần chú,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Amulet,đời thật,Gem + Necklace,Bùa hộ mệnh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Talisman,đời thật,Magic + Paper,Bùa,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Cauldron,đời thật,Iron + Magic,Vạc phù thủy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Wand,đời thật,Wood + Wizard,Đũa phép,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Grimoire,đời thật,Book + Wizard,Sách phép,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Crystal,đời thật,Light + Stone,Tinh thể,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Rune stone,đời thật,Stone + Viking,Đá rune,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Tarot,đời thật,Playing Cards + Dream,Bài tarot,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Horoscope,đời thật,Star + Year,Tử vi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Prophecy,đời thật,Story + Temple,Lời tiên tri,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Curse,đời thật,Magic + Language,Lời nguyền,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Blessing,đời thật,Magic + Church,Lời chúc phúc,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Miracle,đời thật,Magic + Light,Phép màu,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Legend,đời thật,Story + Epic,Truyền thuyết,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Myth,đời thật,Story + Time,Thần thoại,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Hero,đời thật,Sword + Story,Anh hùng,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Villain,đời thật,Fear + Story,Nhân vật phản diện,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pump,đời thật,Water + Pipe,Máy bơm,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Valve,đời thật,Pipe + Iron,Van,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Virgil,đời thật,Odyssey + Roman Republic,Thi sĩ La Mã; tác giả Aeneid,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Thomas Kuhn,đời thật,Typewriter + Scientific Revolution,Tác giả Structure of Scientific Revolutions,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Salvador Dalí,đời thật,Oil Paint + Surrealism,Họa sĩ siêu thực,Item mới,[Giả định] kiến thức của Claude; chưa tra web
@@ -1929,6 +2007,10 @@ Lý Thường Kiệt,đời thật,Vietnam + River,Lý Thường Kiệt,Item m�
 Nguyễn Huệ,đời thật,Vietnam + Horse,Nguyễn Huệ,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Baker,đời thật,Bread + Dough,Thợ làm bánh,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Pie,đời thật,Dough + Oven,Bánh nướng nhân,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Pecan pie,đời thật,Pie + Sugar,Bánh hồ đào,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mille-feuille,đời thật,Dough + France,Bánh ngàn lớp,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Mochi,đời thật,Rice + Dough,Bánh mochi,Item mới,[Giả định] kiến thức của Claude; chưa tra web
+Beignet,đời thật,Dough + Oil,Bánh beignet,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Dante Alighieri,đời thật,Aeneid + Codex,Thi sĩ Ý; tác giả Divine Comedy,Item mới,[Giả định] kiến thức của Claude; chưa tra web
 Washing machine,đời thật,Electric Motor + Water Jet Pump,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Washing machine,đời thật,Steel Plate + Soap Bar,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
@@ -2713,6 +2795,46 @@ Weaving,đời thật,Loom + Cloth,Cách chế thay thế thứ 2 của item nà
 Falcon,đời thật,Hunting + Sky,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Parrot,đời thật,Jungle + Bird,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Owl,đời thật,Night + Eagle,Cách chế thay thế thứ 3 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+French toast,đời thật,Bread + Sugar,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Meat pie,đời thật,Meat + Pie,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Grilled fish,đời thật,Fish + Charcoal,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fish stew,đời thật,Fish + Onion,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tomato soup,đời thật,Tomato + Cream,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Pumpkin soup,đời thật,Pumpkin + Cream,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mushroom soup,đời thật,Mushroom + Salt,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Olive oil,đời thật,Olive + Jar,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Coconut milk,đời thật,Coconut + Water,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Almond milk,đời thật,Almond + Water,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Guacamole dip,đời thật,Avocado + Tomato,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Fudge,đời thật,Butter + Cream,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Nougat,đời thật,Almond + Honey,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Popsicle,đời thật,Ice + Fruit,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Sundae,đời thật,Ice cream + Cup,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mocha,đời thật,Espresso + Coffee,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Pumpkin pie,đời thật,Pumpkin + Pie,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Lemon tart,đời thật,Lemon + Tart,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Carrot cake,đời thật,Carrot + Cake,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Shortcake,đời thật,Cake + Sugar,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Profiterole,đời thật,Dough + Cream,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Creme brulee,đời thật,Cream + Egg,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Mochi,đời thật,Rice + Steam,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Beignet,đời thật,Oil + Sugar,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Plane,đời thật,Carpenter + Iron,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Vise,đời thật,Iron + Screw,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Jack,đời thật,Screw + Car,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hose,đời thật,Rubber + Water,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Logbook,đời thật,Ship + Book,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Nautical chart,đời thật,Ship + Paper,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Potion,đời thật,Medicine + Magic,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Cauldron,đời thật,Witch + Iron,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Wand,đời thật,Wizard + Spell,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Tarot,đời thật,Magic + Playing Cards,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Prophecy,đời thật,Temple + Magic,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Curse,đời thật,Witch + Magic,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Blessing,đời thật,Church + Language,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Legend,đời thật,Hero + Story,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Myth,đời thật,Epic + Time,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
+Hero,đời thật,Courage + Sword,Cách chế thay thế thứ 2 của item này (cách chính nằm ở dòng khác),Cách chế thay thế,[Giả định] kiến thức của Claude; chưa tra web
 Nuclear Reactor,đời thật,Nuclear Fuel Rod + Pressure Vessel Parts,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu (dùng item mới: Nuclear Fuel Rod),Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Safety Pin,đời thật,Copper Wire Coil + Copper Needle,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
 Paper Clip,đời thật,Paper + Copper Wire Coil,Thay công thức tự sinh vô nghĩa của item cũ bằng công thức ghép 2 nguyên liệu,Công thức item cũ,[Giả định] kiến thức của Claude; chưa tra web
