@@ -1,0 +1,50 @@
+1201|Leaf+Soil|Leaf+Compost|Lá rụng phủ trên đất|Lá mục thành lớp mùn
+1202|Bird+Feather|Feather+Bone|Cánh có lông của chim|Lông gắn vào khung xương cánh
+1203|Raw Silk Thread+Net|Insect+Rope|Sợi tơ đan lưới bắt mồi|Sợi dây giăng bắt côn trùng
+1204|Silk Cocoon+Water|Silkworm+Leaf|Ngâm kén tằm kéo tơ|Tằm ăn lá dâu nhả tơ
+1205|Cotton+Drop Spindle|Wool+Drop Spindle|Se bông thành sợi|Se len thành sợi
+1206|Paper+Ink|Paper+Story|Giấy viết mực đóng thành sách|Truyện chép lên giấy thành sách
+1207|Land+Government|Land+Law|Vùng đất có chính quyền|Vùng đất cùng một luật
+1208|Night+Memory|Sleeping mat+Night|Giấc mơ là ký ức hiện về ban đêm|Ngủ trên chiếu ban đêm thì mơ
+1209|Night+Wolf|Dream+Lion|Đêm tối và sói gợi sợ hãi|Cơn ác mộng với sư tử
+1210|Song+Flower|Dream+Ring|Bài hát và đóa hoa là lời tỏ tình|Giấc mơ và chiếc nhẫn
+1211|Crown+Robe|King+Ring|Vương miện và áo choàng của nữ hoàng|Vợ của nhà vua đeo nhẫn
+1212|Leather+Sewing|Sandal+Leather|May da thành giày|Quai sandal bọc da thành giày
+1213|Flour+Water|Flour+Yeast|Trộn bột với nước|Bột với men nở thành bột nhào
+1214|Milk+Salt|Yogurt+Cheese Press Frame|Sữa muối đông thành phô mai|Ép sữa chua trong khung ép phô mai
+1215|Tea Leaf+Heat|Tea plant+Cutting|Sấy lá chè thành trà|Hái đọt chè
+1216|Water+Meat|Broth+Salt|Nấu thịt trong nước|Nước dùng nêm muối
+1217|Garden+Plant|Carrot+Cabbage|Rau trồng trong vườn|Cà rốt và bắp cải là rau
+1218|Cat+Tree|Cheetah+Tree|Mèo lớn đốm leo cây|Họ nhà báo trên cây
+1219|Leopard+Night|Cat+Night|Báo đen sống về đêm|Mèo lớn đen trong đêm
+1220|Cat+Snow|Cat+Pine|Mèo rừng sống ở vùng tuyết|Mèo rừng trong rừng thông
+1221|Cat+Mountain|Lion+Mountain|Sư tử núi|Sư tử sống trên núi
+1222|Dog+Forest|Dog+Fur|Họ chó ở rừng|Họ chó lông đuôi rậm
+1223|Polar bear+Forest|Bear+Moss|Gấu trắng đen trong rừng|Gấu ăn cây cỏ ẩm
+1224|Tree+Bear|Teddy bear+Tree|Gấu ôm cây|Gấu bông treo trên cây
+1225|Horn+Buffalo|Horn+Hide|Sừng trên thân trâu lớn|Sừng và lớp da dày
+1226|Camel+Tree|Horse+Tree|Cổ dài với lá trên cao|Thú giống ngựa ăn lá cao
+1227|Dromedary Camel+Wool|Goat+Andean Llama Caravan|Thú Andes lông len|Đàn thồ hàng Andes
+1228|Chimpanzee+Tree|Gorilla+Fruit|Linh trưởng trên cây|Linh trưởng ăn quả
+1229|Island+Chimpanzee|Fruit Bat+Island|Linh trưởng riêng của đảo|Thú ăn quả trên đảo
+1230|River+Cat|Fish+Dog|Thú săn cá dưới sông|Thú bơi bắt cá
+1231|Seal+Tooth|Ice+Seal|Hải cẩu có ngà|Hải cẩu trên băng
+1232|Fish+Language|Fish+Sea|Thú biển thông minh giao tiếp|Thú biển trông như cá
+1233|Fish+Tooth|Ocean+Tooth|Cá có hàm răng sắc|Răng sắc ngoài biển
+1234|Ink+Ocean|Crab+Ink|Phun mực dưới biển|Chân đầu phun mực
+1235|Star+Sea|Star+Coral|Sao biển|Hình sao trên rạn san hô
+1236|Fish+Electricity|Fish+Rope|Lươn điện|Cá thân dài như sợi dây
+1237|Fish+Lake|River+Carp|Cá hồ nước lạnh|Cá sông họ cá chép
+1238|Lizard+River|Lizard+Tooth|Bò sát lớn dưới sông|Bò sát nhiều răng
+1239|Lizard+Island|Lizard+Meat|Thằn lằn khổng lồ trên đảo|Thằn lằn ăn thịt
+1240|Lizard+Plant|Lizard+Fruit|Thằn lằn ăn cây|Thằn lằn ăn quả
+1241|Lizard+Camouflage|Lizard+Tree|Thằn lằn đổi màu|Thằn lằn trên cành
+1242|Lizard+Wall|Lizard+Night|Thằn lằn bám tường|Thằn lằn hoạt động ban đêm
+1243|Frog+Stone|Frog+Poison|Ếch sần sùi dưới đá|Ếch da có độc
+1244|Bird+Language|Bird+Fruit|Chim biết bắt chước lời nói|Chim ăn quả
+1245|Bird+Lake|Bird+Algae|Chim chân dài ở hồ|Tảo tạo màu hồng cho lông chim
+1246|Bird+City|Bird+Bread|Chim sống trong thành phố|Chim nhặt vụn bánh mì
+1247|Bird+Night|Bird+Field|Chim đen đêm tối|Chim đen trên cánh đồng
+1248|Bird+Flower|Bird+Honey|Chim hút mật hoa|Chim ăn mật
+1249|Bird+Tree|Bird+Wood|Chim gõ thân cây|Chim đục gỗ
+1250|Bird+Fish|Bird+Sea|Chim biển bắt cá|Chim sống ở biển
