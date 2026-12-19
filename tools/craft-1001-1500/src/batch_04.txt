@@ -1,0 +1,50 @@
+1151|Mountain+Rain|Earth+Time|Mưa bào mòn núi thành đồi|Đất tích tụ lâu năm nổi lên thành đồi
+1152|Mountain+Water|Limestone+Water|Nước khoét xuyên núi thành hang|Nước hòa tan đá vôi tạo hang động
+1153|Soil+Stone|Sea+Soil|Đất đá hợp thành mặt đất|Đất bồi phía biển thành đất liền
+1154|Steel+Wood|Obsidian Piece+Wood|Lưỡi thép lắp cán gỗ|Lưỡi đá vỏ chai lắp cán gỗ
+1155|Iron+Comb|Saw-Edged Blade+Wood|Lưỡi sắt có răng như lược|Lưỡi răng cưa lắp tay cầm
+1156|Iron+Hammering|Wire+Cutting|Rèn sắt thành chiếc đinh|Cắt đoạn dây kim loại thành đinh
+1157|Archimedes' Screw+Iron|Rotary Lathe+Iron|Rãnh xoắn kiểu Archimedes bằng sắt|Tiện sắt thành ren vít
+1158|Ard Plough+Iron|Oxen team+Wood|Lưỡi cày sắt cho cày ard|Đàn bò kéo cày gỗ
+1159|Brick+Wood|Clay+Thatch|Gạch và khung gỗ dựng nhà|Nhà đất mái tranh
+1160|Brick+Lime|Brick+Clay|Gạch xây bằng vữa vôi|Gạch dán bằng đất sét
+1161|House+Wheat|Wood+Cow|Nhà chứa lúa|Chuồng gỗ nuôi bò
+1162|Barn+Cow|House+Agriculture|Trại có kho và bò|Nhà gắn với nghề nông
+1163|Land+Plow|Soil+Wheat|Đất được cày thành ruộng|Đất gieo lúa mì
+1164|Flower+Fence|Flower+Field|Hoa trồng trong hàng rào|Hoa nở trên đất canh tác
+1165|Trade+Town|Village+Money|Nơi buôn bán trong thị trấn|Làng có tiền để mua bán
+1166|River+Plank|River+Rope|Ván bắc qua sông|Dây thừng vắt ngang sông
+1167|Wall+Stone|Wall+Ladder|Tường đá xây cao thành tháp|Tường có thang để lên
+1168|Clay+Kiln|Pottery+Clay Lid|Nặn đất sét nung thành hũ|Đồ gốm có nắp đất sét
+1169|Glass+Air|Cork Stopper+Glass|Thổi thủy tinh thành chai|Chai thủy tinh có nút bần
+1170|Pottery+Water|Glass+Wine|Cốc gốm đựng nước|Cốc thủy tinh đựng rượu
+1171|Vegetable Oil+Fire|Candle+Glass|Đèn dầu thắp lửa|Nến trong chụp thủy tinh
+1172|Sheep Fleece+Comb|Sheep+Cutting|Chải lông cừu ra len|Cắt lông cừu lấy len
+1173|Cotton Boll+Whitney Cotton Gin|Cotton plant+Cutting|Máy tách hạt bông ra sợi|Thu hoạch cây bông
+1174|Hide+Lime|Hide+Salt|Ngâm da thuộc trong vôi|Ướp muối thuộc da
+1175|Cloth+Sewing|Raw Silk Thread+Needle|May vải thành áo choàng|Khâu chỉ tơ thành áo choàng
+1176|Charcoal+Water|Indigo dye+Water|Than hòa nước thành mực|Thuốc nhuộm chàm hòa nước làm mực
+1177|Language+Campfire|Writing+Memory|Kể chuyện bên đống lửa|Ghi lại ký ức thành truyện
+1178|Music+Language|Flute+Story|Lời hát đi cùng nhạc|Tiếng sáo kể chuyện
+1179|Ritual+Fire|Story+Ritual|Nghi lễ lửa thiêng gợi phép thuật|Truyện cổ gắn nghi lễ
+1180|Crown+Government|Crown+Village|Vương miện và quyền cai trị|Người đội vương miện đứng đầu làng
+1181|Magnetite+Iron|Magnetism+Steel|Quặng từ nhiễm vào sắt thành nam châm|Từ hóa thép
+1182|Magnet+Wire|Engine+Electricity|Dây quấn quanh nam châm quay|Động cơ chạy điện
+1183|Iron+Rope|Steel+Ship|Móc sắt nối dây neo|Neo thép giữ tàu
+1184|Brick+Fire|Refractory Brick+Heat|Gạch xây buồng đốt lửa|Gạch chịu nhiệt giữ nhiệt cao
+1185|Millstone Runner+Water|Wind Power+Wheel|Cối xay đá chạy bằng nước|Bánh xe gió quay cối
+1186|Bird+Hunting|Goose+Cutting|Săn chim lấy lông|Nhổ lông ngỗng
+1187|Bear+Cutting|Rabbit+Scraping|Lột lông gấu|Cạo lông thỏ
+1188|Lion+Bone|Eagle+Bone|Móng vuốt sư tử|Móng vuốt đại bàng
+1189|Wolf+Bone|Horse+Bone|Răng sói|Răng ngựa
+1190|Goat+Bone|Buffalo+Cutting|Sừng dê|Sừng trâu cắt lấy
+1191|Bird+Grass|Egg+Grass|Chim tha cỏ làm tổ|Trứng nằm trong ổ cỏ
+1192|Oyster+Stone|Crab+Sand|Đập hàu lấy vỏ|Vỏ cua trên bãi cát
+1193|Coral Polyp+Sea|Coral Polyp+Calcium|San hô sống dưới biển|Polyp tạo khung canxi
+1194|Diamond+Cutting|Emerald+Chisel|Cắt kim cương thành đá quý|Đục mài ngọc lục bảo
+1195|Mushroom+Water|Frog+Arrow|Chiết độc từ nấm|Mũi tên tẩm độc ếch
+1196|Olive+Oil press|Sunflower+Oil press|Ép ô liu lấy dầu|Ép hạt hướng dương lấy dầu
+1197|Night+Light|Hydrogen+Gravity|Điểm sáng trên bầu trời đêm|Khí hiđro nén bởi trọng lực thành sao
+1198|Tree+Rain|Pine+Land|Cây mọc thành rừng sau mưa|Thông phủ kín đất
+1199|Tree+Flower|Plant+Flower|Hoa trên cây kết thành quả|Hoa của cây thành quả
+1200|Mountain+River|Hill+River|Sông chảy giữa các núi thành thung lũng|Sông chảy giữa các đồi
