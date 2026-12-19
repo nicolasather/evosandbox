@@ -1,0 +1,101 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2201,Marker,đời thật,Pen,Ink,Bút chứa mực,[Giả định] đạt tự kiểm nghĩa
+2201,Marker,đời thật,Felt Sheet,Ink,Đầu nỉ thấm mực,[Giả định] đạt tự kiểm nghĩa
+2202,Banh chung,đời thật,Rice,Leaf,Gạo gói trong lá,[Giả định] đạt tự kiểm nghĩa
+2202,Banh chung,đời thật,Mung bean,Rice,Nhân đỗ xanh trong gạo nếp,[Giả định] đạt tự kiểm nghĩa
+2203,Banh tet,đời thật,Rice,Banana,Gạo nếp gói trong lá chuối,[Giả định] đạt tự kiểm nghĩa
+2203,Banh tet,đời thật,Banh chung,Banana,Biến thể hình trụ của bánh chưng gói lá chuối,[Giả định] đạt tự kiểm nghĩa
+2204,Pho bo,đời thật,Pho,Steak,Phở với thịt bò,[Giả định] đạt tự kiểm nghĩa
+2204,Pho bo,đời thật,Pho,Cow,Phở nấu từ bò,[Giả định] đạt tự kiểm nghĩa
+2205,Com tam,đời thật,Rice,Grill,Cơm với thịt nướng,[Giả định] đạt tự kiểm nghĩa
+2205,Com tam,đời thật,Rice,Fish sauce,Cơm chan nước mắm,[Giả định] đạt tự kiểm nghĩa
+2206,Banh cuon,đời thật,Rice,Steam,Bột gạo hấp,[Giả định] đạt tự kiểm nghĩa
+2206,Banh cuon,đời thật,Flour,Steam,Tráng bột hấp mỏng,[Giả định] đạt tự kiểm nghĩa
+2207,Canh chua,đời thật,Fish soup,Pineapple,Canh cá nấu dứa,[Giả định] đạt tự kiểm nghĩa
+2207,Canh chua,đời thật,Tomato,Fish stew,Cà chua nấu canh cá,[Giả định] đạt tự kiểm nghĩa
+2208,Ca kho,đời thật,Fish,Caramel,Cá kho với nước hàng,[Giả định] đạt tự kiểm nghĩa
+2208,Ca kho,đời thật,Carp,Fish sauce,Cá chép kho nước mắm,[Giả định] đạt tự kiểm nghĩa
+2209,Thit kho,đời thật,Pig,Caramel,Thịt heo kho nước hàng,[Giả định] đạt tự kiểm nghĩa
+2209,Thit kho,đời thật,Pig,Fish sauce,Thịt heo kho nước mắm,[Giả định] đạt tự kiểm nghĩa
+2210,Nuoc mam,đời thật,Anchovy,Salt,Cá cơm ủ muối,[Giả định] đạt tự kiểm nghĩa
+2210,Nuoc mam,đời thật,Fish,Oak barrel,Cá ủ trong thùng gỗ,[Giả định] đạt tự kiểm nghĩa
+2211,Ca phe sua da,đời thật,Coffee,Ice,Cà phê pha đá,[Giả định] đạt tự kiểm nghĩa
+2211,Ca phe sua da,đời thật,Iced coffee,Milk,Cà phê đá thêm sữa,[Giả định] đạt tự kiểm nghĩa
+2212,Sushi roll,đời thật,Rice,Seaweed,Cơm cuộn rong biển,[Giả định] đạt tự kiểm nghĩa
+2212,Sushi roll,đời thật,Rice,Fresh Raw Fish,Cơm cuộn cá tươi,[Giả định] đạt tự kiểm nghĩa
+2213,Sashimi,đời thật,Fresh Raw Fish,Kitchen knife,Cá tươi thái lát,[Giả định] đạt tự kiểm nghĩa
+2213,Sashimi,đời thật,Tuna,Wasabi,Cá ngừ ăn kèm wasabi,[Giả định] đạt tự kiểm nghĩa
+2214,Takoyaki,đời thật,Octopus,Flour,Bạch tuộc trong bột,[Giả định] đạt tự kiểm nghĩa
+2214,Takoyaki,đời thật,Octopus,Egg,Bạch tuộc bọc bột trứng,[Giả định] đạt tự kiểm nghĩa
+2215,Okonomiyaki,đời thật,Cabbage,Flour,Bắp cải trộn bột nướng,[Giả định] đạt tự kiểm nghĩa
+2215,Okonomiyaki,đời thật,Cabbage,Egg,Bắp cải trộn trứng,[Giả định] đạt tự kiểm nghĩa
+2216,Teriyaki chicken,đời thật,Teriyaki,Roast chicken,Gà áp chảo sốt teriyaki,[Giả định] đạt tự kiểm nghĩa
+2216,Teriyaki chicken,đời thật,Teriyaki,Hen,Thịt gà sốt teriyaki,[Giả định] đạt tự kiểm nghĩa
+2217,Natto,đời thật,Soybean,Bacteria,Đậu nành lên men bằng vi khuẩn,[Giả định] đạt tự kiểm nghĩa
+2217,Natto,đời thật,Soybean,Straw,Đậu nành ủ trong rơm,[Giả định] đạt tự kiểm nghĩa
+2218,Bulgogi beef,đời thật,Steak,Garlic,Thịt bò ướp tỏi,[Giả định] đạt tự kiểm nghĩa
+2218,Bulgogi beef,đời thật,Steak,Sesame,Thịt bò ướp mè,[Giả định] đạt tự kiểm nghĩa
+2219,Samgyeopsal,đời thật,Pig,Grill,Thịt ba chỉ nướng,[Giả định] đạt tự kiểm nghĩa
+2219,Samgyeopsal,đời thật,Bacon,Lettuce,Thịt ba chỉ cuốn xà lách,[Giả định] đạt tự kiểm nghĩa
+2220,Kimbap,đời thật,Seaweed,Rice ball,Cơm cuộn rong biển kiểu Hàn,[Giả định] đạt tự kiểm nghĩa
+2220,Kimbap,đời thật,Rice,Sesame,Cơm trộn dầu mè,[Giả định] đạt tự kiểm nghĩa
+2221,Som tam,đời thật,Papaya,Chili pepper,Đu đủ trộn ớt,[Giả định] đạt tự kiểm nghĩa
+2221,Som tam,đời thật,Papaya,Lime fruit,Đu đủ trộn chanh,[Giả định] đạt tự kiểm nghĩa
+2222,Massaman curry,đời thật,Curry,Peanut,Cà ri với đậu phộng,[Giả định] đạt tự kiểm nghĩa
+2222,Massaman curry,đời thật,Curry,Coconut milk,Cà ri nấu nước cốt dừa,[Giả định] đạt tự kiểm nghĩa
+2223,Toy car,đời thật,Car,Plastic,Xe thu nhỏ bằng nhựa,[Giả định] đạt tự kiểm nghĩa
+2223,Toy car,đời thật,Wheel,Plastic,Bánh xe nhựa lắp thân xe,[Giả định] đạt tự kiểm nghĩa
+2224,Toy train,đời thật,Train,Plastic,Tàu thu nhỏ bằng nhựa,[Giả định] đạt tự kiểm nghĩa
+2224,Toy train,đời thật,Train,Wood,Tàu gỗ chạy trên ray đồ chơi,[Giả định] đạt tự kiểm nghĩa
+2225,Building blocks,đời thật,Wood,Cube,Khối gỗ vuông xếp chồng,[Giả định] đạt tự kiểm nghĩa
+2225,Building blocks,đời thật,Plastic,Brick,Gạch nhựa lắp ghép,[Giả định] đạt tự kiểm nghĩa
+2226,Action figure,đời thật,Plastic,Hero,Nhân vật anh hùng bằng nhựa,[Giả định] đạt tự kiểm nghĩa
+2226,Action figure,đời thật,Robot,Plastic,Rô-bốt nhựa có khớp,[Giả định] đạt tự kiểm nghĩa
+2227,Stuffed animal,đời thật,Cloth,Cotton,Vải nhồi bông,[Giả định] đạt tự kiểm nghĩa
+2227,Stuffed animal,đời thật,Fur,Cotton,Lông nhồi bông,[Giả định] đạt tự kiểm nghĩa
+2228,Toy soldier,đời thật,Soldier,Plastic,Người lính nhựa,[Giả định] đạt tự kiểm nghĩa
+2228,Toy soldier,đời thật,Soldier,Tin,Người lính thiếc,[Giả định] đạt tự kiểm nghĩa
+2229,Toy boat,đời thật,Boat,Plastic,Thuyền nhựa nhỏ,[Giả định] đạt tự kiểm nghĩa
+2229,Toy boat,đời thật,Sailboat,Wood,Thuyền buồm gỗ nhỏ,[Giả định] đạt tự kiểm nghĩa
+2230,Water gun,đời thật,Water,Plastic,Bình nhựa chứa nước,[Giả định] đạt tự kiểm nghĩa
+2230,Water gun,đời thật,Water,Pump,Bơm phun nước,[Giả định] đạt tự kiểm nghĩa
+2231,Slingshot,đời thật,Sling,Rubber,Dây chun bắn đá,[Giả định] đạt tự kiểm nghĩa
+2231,Slingshot,đời thật,Wood,Rubber,Cành chạc gắn dây cao su,[Giả định] đạt tự kiểm nghĩa
+2232,Marbles game,đời thật,Glass,Sphere,Viên thủy tinh tròn,[Giả định] đạt tự kiểm nghĩa
+2232,Marbles game,đời thật,Glass,Playground,Chơi bi ở sân chơi,[Giả định] đạt tự kiểm nghĩa
+2233,Paper plane,đời thật,Paper,Airplane,Gấp giấy thành máy bay,[Giả định] đạt tự kiểm nghĩa
+2233,Paper plane,đời thật,Paper,Flight,Tờ giấy bay lượn,[Giả định] đạt tự kiểm nghĩa
+2234,Galen,đời thật,Doctor,Ancient Rome,Thầy thuốc La Mã,[Giả định] đạt tự kiểm nghĩa
+2234,Galen,đời thật,Anatomy,Ancient Rome,Giải phẫu thời La Mã,[Giả định] đạt tự kiểm nghĩa
+2235,Avicenna,đời thật,Medicine,Encyclopedia,Bộ bách khoa y học,[Giả định] đạt tự kiểm nghĩa
+2235,Avicenna,đời thật,Doctor,Philosophy,Thầy thuốc kiêm triết gia,[Giả định] đạt tự kiểm nghĩa
+2236,Paracelsus,đời thật,Poison,Medicine,Liều lượng làm nên thuốc hay độc,[Giả định] đạt tự kiểm nghĩa
+2236,Paracelsus,đời thật,Doctor,Chemistry,Thầy thuốc dùng hóa học,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2237,Vesalius,đời thật,Anatomy,Book,Sách giải phẫu có tranh,[Giả định] đạt tự kiểm nghĩa
+2237,Vesalius,đời thật,Anatomy,Surgery,Mổ xẻ nghiên cứu cơ thể,[Giả định] đạt tự kiểm nghĩa
+2238,Elizabeth Blackwell,đời thật,Doctor,Diploma,Nữ bác sĩ có bằng đầu tiên,[Giả định] đạt tự kiểm nghĩa
+2238,Elizabeth Blackwell,đời thật,University,Medicine,Trường y nhận nữ sinh,[Giả định] đạt tự kiểm nghĩa
+2239,Ignaz Semmelweis,đời thật,Doctor,Soap,Bác sĩ khuyên rửa tay xà phòng,[Giả định] đạt tự kiểm nghĩa
+2239,Ignaz Semmelweis,đời thật,Hospital ward,Infection,Giảm nhiễm trùng ở khoa sản,[Giả định] đạt tự kiểm nghĩa
+2240,Paul Ehrlich,đời thật,Doctor,Antibody,Thầy thuốc nghiên cứu miễn dịch,[Giả định] đạt tự kiểm nghĩa
+2240,Paul Ehrlich,đời thật,Chemistry,Bacteria,Hóa chất diệt khuẩn,[Giả định] đạt tự kiểm nghĩa
+2241,Frederick Banting,đời thật,Diabetes,Doctor,Bác sĩ chữa tiểu đường,[Giả định] đạt tự kiểm nghĩa
+2241,Frederick Banting,đời thật,Pancreatic Extract,Diabetes,Chiết xuất tụy chữa tiểu đường,[Giả định] đạt tự kiểm nghĩa
+2242,Karl Landsteiner,đời thật,Blood,Doctor,Thầy thuốc phân loại nhóm máu,[Giả định] đạt tự kiểm nghĩa
+2242,Karl Landsteiner,đời thật,Blood,Experiment,Thí nghiệm trộn máu,[Giả định] đạt tự kiểm nghĩa
+2243,Christiaan Barnard,đời thật,Heart,Surgery,Phẫu thuật tim,[Giả định] đạt tự kiểm nghĩa
+2243,Christiaan Barnard,đời thật,Heart,Hospital,Ca ghép tim tại bệnh viện,[Giả định] đạt tự kiểm nghĩa
+2244,Wilhelm Röntgen,đời thật,X-ray film,Scientist,Nhà khoa học chụp tia X,[Giả định] đạt tự kiểm nghĩa
+2244,Wilhelm Röntgen,đời thật,Crookes Tube (X-ray Source),Scientist,Ống tia âm cực phát tia X,[Giả định] đạt tự kiểm nghĩa
+2245,Henri Becquerel,đời thật,Radioactivity,Scientist,Nhà khoa học phát hiện phóng xạ,[Giả định] đạt tự kiểm nghĩa
+2245,Henri Becquerel,đời thật,Uranium,Scientist,Muối uranium làm đen phim,[Giả định] đạt tự kiểm nghĩa
+2246,Max Born,đời thật,Physics,Probability,Cơ học lượng tử và xác suất,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2246,Max Born,đời thật,Scientist,Probability,Nhà khoa học diễn giải xác suất sóng,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2247,Wolfgang Pauli,đời thật,Physics,Radioactivity,Vật lý phân rã phóng xạ,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2247,Wolfgang Pauli,đời thật,Physics,Electricity,Vật lý hạt mang điện,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2248,Murray Gell-Mann,đời thật,Physics,Cosmic Ray,Vật lý hạt từ tia vũ trụ,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2248,Murray Gell-Mann,đời thật,Scientist,Cosmic Ray,Nhà khoa học nghiên cứu hạt,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2249,Peter Higgs,đời thật,Physics,Gravity,Vật lý khối lượng và hấp dẫn,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2249,Peter Higgs,đời thật,Scientist,Energy,Nhà khoa học nghiên cứu năng lượng hạt,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2250,Maryam Mirzakhani,đời thật,Mathematics,Curve,Toán học về đường cong,[Giả định] đạt tự kiểm nghĩa
+2250,Maryam Mirzakhani,đời thật,Geometry,Scientist,Nhà khoa học hình học,[Giả định] đạt tự kiểm nghĩa
