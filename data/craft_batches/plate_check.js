@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Kiểm 2.5D bằng lib/plate3d.ts thật: node plate_check.js  (cần node_modules của repo, playwright)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const esbuild=require('/home/user/evosandbox/node_modules/esbuild');
 (async()=>{
