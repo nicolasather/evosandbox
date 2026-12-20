@@ -1,0 +1,476 @@
+﻿Nguyên liệu không có trong data/*.json,Số lần dùng,Lô
+Steel Plate,29,01 02 05 06 07 08 09
+Engine,24,05 06 08 09 10
+Battery,23,01 04 05 06 07 08 10
+Ship,21,07 08 09 10
+Egg,20,02 03 04 05
+Rubber,19,01 02 04 08
+Milk,17,03 04 05 10
+Robot,16,09 10
+Beef,15,02 03 04
+Yarn,14,01 02 10
+Chicken,14,02 03 04
+Rocket,14,06 07 08 09
+Magnet,13,04 08 09
+Sensor,12,04 06 08 09
+Aircraft,12,06 07 09 10
+Bamboo,11,01 02 05
+Feather,11,01 05 09
+Fish,11,02 03 05 09 10
+Tomato,10,02 03 04
+Pork,10,02 03
+Circuit board,10,04 08
+Hay,10,05
+Vegetable,9,02 03 09 10
+Camera,9,04 06 07 09
+Army,9,07
+Potato,8,02 03 04
+Corn,8,03
+Oil,7,01 02 07 10
+Spring,7,04 05 08
+Forest,7,05
+Explosive,7,05 06
+Spacecraft,7,06 07 08
+Tea Leaf,6,01 03
+Gold,6,01 04
+Glue,6,02 07 08
+Pepper,6,02 03
+Meat,6,02 03 05
+Lamb,6,02 03
+Chili,6,03 04
+Dough,6,03
+Light,6,04 07 08
+Grain,6,05 10
+Ocean,6,05 10
+Aluminium,6,05 08 10
+Chemical,6,10
+Noodle,5,03
+Lettuce,5,03 04 05
+Switch,5,04
+Antenna,5,04 06
+Pump,5,04 08 10
+Film,5,07
+Speech,5,07
+Seat,5,07 08
+Furnace,5,08 10
+Vehicle,5,08
+Turbine,5,08 10
+Wax,4,01 02 05
+Phosphorus,4,01 06
+Pipe,4,02 04 08 10
+Stock,4,02 05 07
+Bean,4,02 03 04
+Ham,4,02 04
+Butter,4,02 03
+Spice,4,02 03
+Coconut milk,4,03
+Oats,4,03 05
+Fruit,4,03 05
+Ice,4,03 05 07
+Screen,4,04
+Coin,4,04 08
+Water tank,4,04 08
+Sea,4,05
+Cargo,4,05 08 10
+Cannon,4,05 06 07
+DNA,4,06
+Bell,4,06 08
+Painting,4,07
+Train,4,07
+Shelf,4,08
+Motor,4,08
+Plasma,4,08 09
+Drone,4,09
+Coffee,3,01
+Gem,3,01 07
+Sunlight,3,02 09 10
+Gauze,3,02 08
+Basil,3,02
+Olive,3,02 10
+Batter,3,02 03
+Sausage,3,02 03 04
+Breadcrumbs,3,02 03
+Broth,3,02 03
+Skewer,3,02 03
+Rice noodle,3,03
+Miso,3,03
+Blood,3,03 09
+Sugar,3,03 05
+Clam,3,04
+Membrane,3,04
+Paint,3,04 08
+Cattle,3,05
+Mud,3,05 09
+Pond,3,05 09
+Algae,3,05 10
+Insect,3,05
+Mountain,3,05 10
+Track,3,06 07 08
+Mold,3,06 10
+Painter,3,07
+Economics,3,07
+Chromium,3,07
+Tree,3,07 10
+Monitor,3,08 09
+Stall,3,08
+Reactor,3,08 10
+Habitat,3,08
+Electrolyzer,3,09 10
+Log,3,10
+Animal,3,10
+Mill,3,10
+Machine,3,10
+Crude oil,3,10
+Natural gas,2,01 10
+Gas,2,01 10
+Cork,2,01
+Tapioca Pearl,2,01
+Air,2,02
+Helium,2,02 08
+String,2,02
+Map,2,02 07
+Saffron,2,02
+Parmesan,2,02 04
+Cucumber,2,02 05
+Zucchini,2,02
+Beet,2,02
+Lemon,2,02 03
+Semolina,2,02
+Peanut,2,03
+Rice paper,2,03
+Fish sauce,2,03
+Salmon,2,03
+Rice cake,2,03
+Avocado,2,03
+Cake,2,03
+Chocolate,2,03
+Almond,2,03
+Cream,2,03 04
+Gelatin,2,03
+Carrot,2,03 05
+Okra,2,04
+Bimetal,2,04
+Heater,2,04
+Safe,2,04
+Flower,2,05
+Mulberry leaf,2,05
+Plankton,2,05
+Shell,2,05 07
+Falcon,2,05
+Pigeon,2,05
+Ox,2,05
+Camel,2,05
+Antler,2,05
+Bird,2,05
+Ant,2,05
+Leaf litter,2,05 09
+Bowstring,2,05
+Barrel,2,05
+Bomb,2,06
+Unmanned aircraft,2,06
+Gate,2,06 07
+Magnesium,2,06
+Atom,2,06
+Key,2,06 08
+Bacteria,2,06 08
+Nursing,2,06
+Model,2,06
+Triangle,2,06
+Design,2,06 07
+Operating system,2,06
+Canvas,2,07 08
+Garden,2,07 09
+Pilot,2,07
+Electric car,2,07
+Empire,2,07
+Constitution,2,07
+Protest,2,07
+Sulfur,2,07
+Rivet,2,07
+Book,2,07 09
+Column,2,08
+Tile,2,08
+Block,2,08
+Arch,2,08
+Scale,2,08
+Bed,2,08
+Room,2,08
+Shredder,2,08
+Cuff,2,08
+Gauge,2,08
+Mattress,2,08
+Stretcher,2,08
+Frame,2,08
+Hydraulic,2,08
+Blade,2,08
+Cable,2,08 09
+Cabin,2,08
+Antimatter,2,08
+Ion,2,08
+Space suit,2,08
+Prosthetic,2,08
+Electrode,2,08
+Bioreactor,2,09
+Nanotechnology,2,09
+Doctor,2,09
+Pressure chamber,2,09
+Fiber optic,2,09
+Cryogenic,2,09
+Crystal,2,09
+Carpet,2,09
+Human,2,09
+Acorn,2,09
+Spore,2,09
+Saw,2,10
+Sprayer,2,10
+Wheat,2,10
+Press,2,10
+Sugar cane,2,10
+Still,2,10
+Barn,2,10
+Knife,2,10
+Tin can,2,10
+Acid,2,10
+Iron ore,2,10
+Dock,2,10
+Car,2,10
+Ferry,2,10
+Crystal glass,1,01
+Grape juice,1,01
+Beeswax,1,01
+Butane,1,01
+Lycra,1,01
+Foil,1,02
+Alcohol,1,02
+Zinc,1,02
+Lotion,1,02
+Foam,1,02
+Seafood,1,02
+Mozzarella,1,02
+Frying pan,1,02
+Eggplant,1,02
+Veal,1,02
+Paprika,1,02
+Cabbage,1,02
+Tahini,1,02
+Herb,1,02
+Dried fruit,1,02
+Stew,1,02
+Vinegar,1,03
+Mango,1,03
+Rose water,1,03
+Cardamom,1,03
+Lemongrass,1,03
+Green chili,1,03
+Shrimp paste,1,03
+Pate,1,03
+Peanut oil,1,03
+Plum,1,03
+Tare,1,03
+Gochujang,1,03
+Pear,1,03
+Sesame,1,03
+Fish cake,1,03
+Cassava,1,03
+Yam,1,03
+Offal,1,03
+Custard,1,03
+Jelly,1,03
+Mashed potato,1,03
+Vanilla cream,1,03
+Coffee cream,1,03
+Corn starch,1,03
+Caramel,1,03
+Vanilla,1,03
+Juice,1,03
+Mustard,1,03
+Croutons,1,04
+Muffin,1,04
+Hollandaise,1,04
+Ferrite,1,04
+Filament,1,04
+Tungsten,1,04
+Argon,1,04
+Phosphor,1,04
+Neon,1,04
+Fan,1,04
+Headband,1,04
+Drawer,1,04
+Inverter,1,04
+Canopy,1,04
+Rice paddy,1,05
+Pasture,1,05
+Burden,1,05
+Burro,1,05
+Mouse,1,05
+Cocoon,1,05
+Weed,1,05
+Glove,1,05
+Hood,1,05
+Message,1,05
+Yoke,1,05
+Wagon,1,05
+Wild,1,05
+Berry,1,05
+Hunt,1,05
+Cliff,1,05
+Fly,1,05
+Seal,1,05
+Pride,1,05
+Savanna,1,05
+Termite,1,05
+Banana,1,05
+Nut,1,05
+Lead,1,05
+Shell casing,1,05
+Guidance,1,06
+Warhead,1,06
+Uranium,1,06
+Plutonium,1,06
+Tower,1,06
+Moat,1,06
+Chain,1,06
+Propellant,1,06
+Landing gear,1,06
+Transponder,1,06
+Crank,1,06
+Radiation,1,06
+Gold foil,1,06
+Code,1,06
+Carriage,1,06
+Compression,1,06
+Metal type,1,06
+Lead type,1,06
+Cowpox,1,06
+Surgery,1,06
+Carbolic acid,1,06
+Hospital,1,06
+Lamp,1,06
+Ray,1,06
+Reflex,1,06
+Number,1,06
+Calculator,1,06
+Punched card,1,06
+Kernel,1,06
+Linux,1,06
+Neuron,1,06
+Lisp,1,06
+Algorithm,1,06
+Guitar,1,06
+Water lily,1,07
+Self-portrait,1,07
+Mexico,1,07
+Comedy,1,07
+Hat,1,07
+Cartoon,1,07
+Suspense,1,07
+Ball,1,07
+Boot,1,07
+Caravan,1,07
+Chart,1,07
+Navigator,1,07
+Cartographer,1,07
+Chronometer,1,07
+Engineer,1,07
+Scientist,1,07
+Legion,1,07
+Yurt,1,07
+Flag,1,07
+Cigar,1,07
+Crowd,1,07
+Bank,1,07
+Policy,1,07
+Armor,1,07
+Banner,1,07
+Palace,1,07
+Peat,1,07
+Pressure,1,07
+Rock,1,07
+Corundum,1,07
+Beryl,1,07
+Beryllium,1,07
+Desert,1,07
+Plain,1,07
+Ribbed,1,07
+River,1,07
+Lock,1,07
+Shovel,1,07
+Pier,1,07
+Runway,1,07
+Terminal,1,07
+Platform,1,07
+Tunnel,1,07
+Electric,1,07
+Museum,1,07
+Research,1,07
+Laboratory,1,07
+Statue,1,08
+Watchtower,1,08
+Curtain,1,08
+Cabinet,1,08
+Counter,1,08
+Pastry,1,08
+Cookie,1,08
+Lobby,1,08
+Goods,1,08
+Piston,1,08
+Filter,1,08
+Medical kit,1,08
+Hose,1,08
+Passenger,1,08
+Trailer,1,08
+Handlebar,1,08
+Bucket,1,08
+Hook,1,08
+Cooling,1,08
+Xenon,1,08
+Air filter,1,08
+Atmosphere,1,08
+Scaffold,1,08
+Amniotic fluid,1,09
+Drug,1,09
+Antibody,1,09
+Antigen,1,09
+mRNA,1,09
+Package,1,09
+Transit,1,09
+Carbon capture,1,09
+Biochar,1,09
+Metaverse,1,09
+Headset,1,09
+Avatar,1,09
+Plow,1,09
+Blackboard,1,09
+Skeleton,1,09
+Cloud seeding,1,09
+Capsule,1,09
+Energy,1,09
+Consciousness,1,09
+Cloak,1,09
+Curse,1,09
+Moss,1,10
+Kelp,1,10
+Iron hoop,1,10
+Hoop,1,10
+Metal band,1,10
+Plane,1,10
+Scissors,1,10
+Heat sealer,1,10
+Rolling mill,1,10
+Food waste,1,10
+Waste,1,10
+Pesticide,1,10
+Water mill,1,10
+Livestock,1,10
+Scrap metal,1,10
+Distillation column,1,10
+Pipeline,1,10
+Cooling system,1,10
+Pickaxe,1,10
+Geothermal energy,1,10
+Hot spring,1,10
+Tide,1,10
+Lithium battery,1,10
+Gasoline engine,1,10
+Hydrogen tank,1,10
+Towing cable,1,10

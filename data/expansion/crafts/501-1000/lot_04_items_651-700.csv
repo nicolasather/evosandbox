@@ -1,0 +1,106 @@
+﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
+Chili con carne,651,Beef,Tomato,đời thật,Thịt bò sốt cà chua ớt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Chili con carne,651,Meat,Tomato,đời thật,Chili con carne: thịt và cà chua,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gumbo,652,Shrimp,Okra,đời thật,Súp gumbo tôm đậu bắp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gumbo,652,Sausage,Okra,đời thật,Súp gumbo xúc xích đậu bắp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Clam chowder,653,Clam,Potato,đời thật,Súp hến khoai tây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Clam chowder,653,Clam,Cream,đời thật,Súp hến kem,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Clam chowder,653,Clam,Milk,đời thật,Súp hến sữa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Caesar salad,654,Lettuce,Parmesan,đời thật,Salad xà lách phô mai,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Caesar salad,654,Lettuce,Chicken,đời thật,Salad xà lách gà,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Eggs Benedict,655,Egg,Ham,đời thật,Trứng Benedict giăm bông,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Eggs Benedict,655,Egg,Muffin,đời thật,Trứng Benedict bánh muffin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wire,656,Copper,Plastic,đời thật,Dây đồng bọc nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wire,656,Copper,Rubber,đời thật,Dây đồng bọc cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Inductor,657,Copper,Silicon,đời thật,Cuộn cảm đồng và silic,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Inductor,657,Wire,Gold,đời thật,Cuộn cảm: dây dẫn và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fuse,658,Wire,Silver,đời thật,Cầu chì dây bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fuse,658,Wire,Gunpowder,đời thật,Ngòi nổ: dây và thuốc súng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Circuit breaker,659,Switch,Fuse,đời thật,Aptomat công tắc và cầu chì,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Circuit breaker,659,Electric switch,Metal,đời thật,Aptomat vỏ kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric switch,660,Wire,Lamp,đời thật,Công tắc điện: dây dẫn và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric switch,660,Electricity,Button,đời thật,Công tắc điện: điện và nút bấm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric plug,661,Metal,Rubber,đời thật,Phích cắm kim loại và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric plug,661,Plastic,Wire,đời thật,Phích cắm nhựa và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Printed circuit board,662,Glass,Copper,đời thật,Bo mạch in thủy tinh và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Printed circuit board,662,Circuit,Plastic,đời thật,Bo mạch in: mạch và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+LED,663,Semiconductor,Glass,đời thật,Đèn LED bán dẫn trong vỏ kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+LED,663,Semiconductor,Plastic,đời thật,Đèn LED bán dẫn vỏ nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+LED,663,Semiconductor,Light,đời thật,Đèn LED bán dẫn và ánh sáng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Light bulb,664,Glass,Tungsten,đời thật,Bóng đèn thủy tinh và vonfram,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Light bulb,664,Glass,Argon,đời thật,Bóng đèn thủy tinh và khí argon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fluorescent tube,665,Glass,Neon,đời thật,Đèn huỳnh quang thủy tinh và neon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fluorescent tube,665,Glass,Electricity,đời thật,Đèn ống huỳnh quang: thủy tinh và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Memory chip,666,Semiconductor,Silicon,đời thật,Chip nhớ bán dẫn silic,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Memory chip,666,Silicon,Gold,đời thật,Chip nhớ silic và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Memory chip,666,Semiconductor,Gold,đời thật,Chip nhớ bán dẫn và vàng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solid-state drive,667,Memory chip,Plastic,đời thật,Ổ SSD chip nhớ và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solid-state drive,667,Memory chip,Metal,đời thật,Ổ SSD chip nhớ và vỏ kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+USB flash drive,668,Solid-state drive,Plastic,đời thật,USB ổ SSD và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+USB flash drive,668,Memory chip,Glass,đời thật,USB chip nhớ và kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+USB flash drive,668,Memory chip,Rubber,đời thật,USB chip nhớ và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Laptop,669,Keyboard,Screen,đời thật,Máy tính xách tay bàn phím và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Laptop,669,Computer,Screen,đời thật,Laptop: máy tính và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tablet computer,670,Screen,Memory chip,đời thật,Máy tính bảng màn hình và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tablet computer,670,Screen,Circuit,đời thật,Máy tính bảng: màn hình và mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Keyboard,671,Plastic,Switch,đời thật,Bàn phím nhựa và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Keyboard,671,Computer,Plastic,đời thật,Bàn phím: máy tính và nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Router,672,Printed circuit board,Antenna,đời thật,Bộ định tuyến bo mạch và ăng ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Router,672,Printed circuit board,Plastic,đời thật,Bộ định tuyến bo mạch và vỏ nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Modem,673,Printed circuit board,Wire,đời thật,Modem bo mạch và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Modem,673,Antenna,Circuit,đời thật,Modem: ăng-ten và mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Server,674,Printed circuit board,Metal,đời thật,Máy chủ bo mạch và khung kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Server,674,Memory chip,Printed circuit board,đời thật,Máy chủ chip nhớ và bo mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Server,674,Memory chip,Fan,đời thật,Máy chủ chip nhớ và quạt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Headphones,675,Loudspeaker,Wire,đời thật,Tai nghe loa và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Headphones,675,Loudspeaker,Plastic,đời thật,Tai nghe loa và vỏ nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Loudspeaker,676,Magnet,Silicon,đời thật,Loa từ và màng silic,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Loudspeaker,676,Magnet,Speaker,đời thật,Loa: nam châm và loa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Microphone,677,Capacitor,Wire,đời thật,Micro tụ và dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Microphone,677,Speaker,Wire,đời thật,Micro: loa và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Amplifier,678,Printed circuit board,Transistor,đời thật,Bộ khuếch đại bo mạch và bóng bán dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Amplifier,678,Printed circuit board,Capacitor,đời thật,Bộ khuếch đại bo mạch và tụ điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Remote control,679,Plastic,Light,đời thật,Điều khiển từ xa nhựa và đèn LED,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Remote control,679,Circuit,Switch,đời thật,Điều khiển từ xa: mạch và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Thermostat,680,Sensor,Switch,đời thật,Bộ điều nhiệt: cảm biến và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Thermostat,680,Sensor,Metal,đời thật,Bộ điều nhiệt: cảm biến và kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric generator,681,Magnet,Copper,đời thật,Máy phát điện nam châm và đồng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric generator,681,Motor,Turbine,đời thật,Máy phát điện: động cơ và tua-bin,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solar water heater,682,Solar panel,Pipe,đời thật,Máy nước nóng mặt trời và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solar water heater,682,Solar panel,Water,đời thật,Bình nóng lạnh mặt trời: pin mặt trời và nước,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hair straightener,683,Metal,Heater,đời thật,Máy duỗi tóc kim loại và bộ sưởi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hair straightener,683,Electricity,Comb,đời thật,Máy duỗi tóc: điện và lược,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric blanket,684,Wire,Cotton,đời thật,Chăn điện dây và vải,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Electric blanket,684,Wire,Wool,đời thật,Chăn điện dây và len,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Doorbell camera,685,Camera,Doorbell,đời thật,Chuông cửa và camera,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Doorbell camera,685,Camera,Electricity,đời thật,Chuông cửa có camera: máy ảnh và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Security camera,686,Camera,Plastic,đời thật,Camera an ninh và vỏ nhựa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Security camera,686,Camera,Metal,đời thật,Camera an ninh và vỏ kim loại,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smart speaker,687,Loudspeaker,Microphone,đời thật,Loa thông minh loa và micro,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smart speaker,687,Loudspeaker,Memory chip,đời thật,Loa thông minh loa và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smartwatch,688,Screen,Sensor,đời thật,Đồng hồ thông minh màn hình và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smartwatch,688,Computer,Sensor,đời thật,Đồng hồ thông minh: máy tính và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fitness tracker,689,Sensor,Glass,đời thật,Vòng theo dõi cảm biến và kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Fitness tracker,689,Sensor,Rubber,đời thật,Vòng theo dõi cảm biến và cao su,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Barcode scanner,690,Laser,Lens,đời thật,Máy quét mã vạch laser và thấu kính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Barcode scanner,690,Laser,Printed circuit board,đời thật,Máy quét mã vạch laser và bo mạch,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cash register,691,Keyboard,Drawer,đời thật,Máy tính tiền bàn phím và ngăn kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cash register,691,Keyboard,Printer,đời thật,Máy tính tiền bàn phím và máy in,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+ATM,692,Computer,Electricity,đời thật,ATM: máy tính và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+ATM,692,Computer,Money,đời thật,ATM: máy tính và tiền,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Parking meter,693,Metal,Solar panel,đời thật,Đồng hồ đỗ xe kim loại và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Parking meter,693,Metal,Screen,đời thật,Đồng hồ đỗ xe: kim loại và màn hình,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Elevator button panel,694,Metal,Switch,đời thật,Bảng nút thang máy kim loại và công tắc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Elevator button panel,694,Metal,Light,đời thật,Bảng nút thang máy kim loại và đèn báo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Traffic cone,695,Rubber,Light,đời thật,Nón giao thông: cao su và đèn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Traffic cone,695,Plastic,Silver,đời thật,Nón giao thông: nhựa và bạc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Utility pole,696,Wood,Wire,đời thật,Cột điện gỗ và dây dẫn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Utility pole,696,Wood,Electricity,đời thật,Cột điện: gỗ và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Power line,697,Wire,Pipe,đời thật,Đường dây điện: dây dẫn và ống,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Power line,697,Wire,Aluminium,đời thật,Đường dây điện: dây dẫn và nhôm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wind farm,698,Wind turbine,Generator,đời thật,Trang trại gió tua-bin và máy phát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Wind farm,698,Wind turbine,Power line,đời thật,Trang trại gió tua-bin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solar farm,699,Solar panel,Power line,đời thật,Trang trại mặt trời tấm pin và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Solar farm,699,Solar panel,Sand,đời thật,Trang trại điện mặt trời: pin mặt trời và cát,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gas station,700,Fuel,Pump,đời thật,Trạm xăng nhiên liệu và bơm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Gas station,700,Fuel,Car,đời thật,Trạm xăng: nhiên liệu và ô tô,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue

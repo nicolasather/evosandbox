@@ -1,0 +1,103 @@
+﻿Item,Thứ tự dòng dữ liệu,Ingredient A,Ingredient B,Output type,Logic / vai trò,Trạng thái kiểm
+Artificial womb,901,Plastic,Medicine,đời thật,Tử cung nhân tạo: nhựa và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Artificial womb,901,Glass,Stem cell,đời thật,Tử cung nhân tạo: thủy tinh và tế bào gốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Nanomedicine robot,902,Nanotechnology,Antibody,đời thật,Robot nano và kháng thể,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Nanomedicine robot,902,Robot,Nanoparticle,đời thật,Robot thuốc nano: robot và hạt nano,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Universal vaccine,903,Vaccine,Virus,đời thật,Vắc-xin phổ quát: vắc-xin và virus,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Universal vaccine,903,Vaccine,Bacteria,đời thật,Vắc-xin phổ quát: vắc-xin và vi khuẩn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Personal medical AI,904,Artificial intelligence,Medicine,đời thật,AI y tế cá nhân và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Personal medical AI,904,Artificial intelligence,Doctor,đời thật,AI y tế cá nhân và bác sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Telemedicine robot,905,Robot,Stethoscope,đời thật,Robot từ xa y tế và ống nghe,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Telemedicine robot,905,Robot,Doctor,đời thật,Robot từ xa y tế và bác sĩ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Flying car,906,Automobile,Drone,đời thật,Ô tô bay và máy bay không người lái,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Flying car,906,Car,Engine,đời thật,Ô tô bay: ô tô và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space plane,907,Aircraft,Rocket,đời thật,Máy bay vũ trụ và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space plane,907,Aircraft,Fuel,đời thật,Máy bay vũ trụ và nhiên liệu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Self-driving truck,908,Truck,Radar,đời thật,Xe tải tự lái và radar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Self-driving truck,908,Truck,Lidar,đời thật,Xe tải tự lái và lidar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Self-driving truck,908,Truck,Sensor,đời thật,Xe tải tự lái và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Autonomous ship,909,Ship,Lidar,đời thật,Tàu tự hành và lidar,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Autonomous ship,909,Ship,Sensor,đời thật,Tàu tự hành và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Autonomous ship,909,Ship,Autopilot,đời thật,Tàu tự hành và lái tự động,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Delivery drone swarm,910,Drone,Swarm robot,đời thật,Đàn drone giao hàng và robot bầy đàn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Delivery drone swarm,910,Drone,Sensor,đời thật,Đàn drone giao hàng: drone và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smart city grid,911,Smart speaker,Power line,đời thật,Lưới đô thị thông minh và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Smart city grid,911,Sensor,Power line,đời thật,Lưới đô thị cảm biến và đường dây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vertical city,912,Skyscraper,Garden,đời thật,Thành phố thẳng đứng và vườn,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vertical city,912,City,Tower,đời thật,Thành phố thẳng đứng: thành phố và tháp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Underwater city,913,Steel,Ocean,đời thật,Thành phố dưới nước: thép và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Underwater city,913,Concrete,Ocean,đời thật,Thành phố dưới nước: bê tông và đại dương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carbon-negative factory,914,Factory,Wind turbine,đời thật,Nhà máy âm carbon và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Carbon-negative factory,914,Factory,Carbon,đời thật,Nhà máy âm carbon: nhà máy và carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Green hydrogen plant,915,Hydrogen,Solar panel,đời thật,Nhà máy hydro xanh: hydro và pin mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Green hydrogen plant,915,Hydrogen,Wind turbine,đời thật,Nhà máy hydro xanh: hydro và tua-bin gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space elevator station,916,Carbon nanotube,Space habitat module,đời thật,Trạm thang vũ trụ và ống nano carbon,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Space elevator station,916,Space elevator,Tower,đời thật,Trạm thang không gian: thang không gian và tháp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum internet,917,Quantum computer,Antenna,đời thật,Internet lượng tử: máy tính lượng tử và ăng-ten,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum internet,917,Computer,Laser,đời thật,Internet lượng tử: máy tính và laser,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum sensor,918,Qubit,Laser,đời thật,Cảm biến lượng tử và qubit,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Quantum sensor,918,Quantum computer,Sensor,đời thật,Cảm biến lượng tử và máy tính,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Brain upload,919,Neural implant,Computer,đời thật,Tải não và cấy thần kinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Brain upload,919,Neural implant,Memory chip,đời thật,Tải não và chip nhớ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Virtual world platform,920,Computer,Speaker,đời thật,Nền tảng thế giới ảo: máy tính và loa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Virtual world platform,920,Computer,Microphone,đời thật,Nền tảng thế giới ảo: máy tính và micro,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Metaverse city,921,Virtual world platform,City,đời thật,Thành phố vũ trụ ảo và nền tảng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Metaverse city,921,Virtual reality,City,đời thật,Thành phố vũ trụ ảo và thành phố,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot chef,922,Robot,Cooking pot,đời thật,Robot đầu bếp và nồi nấu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot chef,922,Robot,Oven,đời thật,Robot đầu bếp và lò nướng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot farmer,923,Robot,Tractor,đời thật,Robot nông dân và máy kéo,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot farmer,923,Robot,Plow,đời thật,Robot nông dân và cày,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot nurse,924,Robot,Hospital bed,đời thật,Robot y tá và giường bệnh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot nurse,924,Robot,Bandage,đời thật,Robot y tá và băng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot teacher,925,Robot,Book,đời thật,Robot giáo viên và sách,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Robot teacher,925,Robot,School,đời thật,Robot giáo viên: robot và trường học,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Humanoid robot,926,Robot,Exoskeleton,đời thật,Robot hình người và khung ngoài,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Humanoid robot,926,Robot,Organ,đời thật,Robot hình người: robot và cơ quan,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Swarm robot,927,Robot,Drone,đời thật,Robot bầy đàn và drone,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Swarm robot,927,Robot,Sensor,đời thật,Robot bầy đàn và cảm biến,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vertical aquaponics farm,928,Fish,Vegetable,đời thật,Nông trại thủy canh thẳng đứng và rau,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vertical aquaponics farm,928,Fish,Hydroponics,đời thật,Nông trại thủy canh thẳng đứng và thủy canh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Weather control station,929,Radar,Anemometer,đời thật,Trạm kiểm soát thời tiết và máy đo gió,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Weather control station,929,Radar,Cloud,đời thật,Trạm kiểm soát thời tiết: radar và mây,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Planetary defense system,930,Satellite,Missile,đời thật,Hệ thống phòng thủ hành tinh và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Planetary defense system,930,Radar,Missile,đời thật,Hệ thống phòng thủ hành tinh và radar tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Interstellar probe,931,Space probe,Ion engine,đời thật,Tàu thăm dò liên sao và động cơ ion,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Interstellar probe,931,Space probe,Antimatter engine,đời thật,Tàu thăm dò liên sao và phản vật chất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cryosleep pod,932,Ice,Medicine,đời thật,Khoang ngủ đông: băng và thuốc,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Cryosleep pod,932,Ice,Bed,đời thật,Khoang ngủ đông: băng và giường,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Force field generator,933,Magnet,Energy,đời thật,Máy tạo trường lực và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Force field generator,933,Generator,Electricity,đời thật,Máy tạo trường lực: máy phát và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Plasma shield,934,Electricity,Armor,đời thật,Khiên plasma: điện và giáp,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Plasma shield,934,Electricity,Iron,đời thật,Khiên plasma: điện và sắt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tractor beam,935,Laser,Magnet,đời thật,Chùm kéo và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Tractor beam,935,Laser,Force field generator,đời thật,Chùm kéo và máy tạo trường lực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Antigravity platform,936,Magnet,Superconductor,đời thật,Bệ phản trọng lực và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Antigravity platform,936,Superconductor,Force field generator,đời thật,Bệ phản trọng lực và trường lực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Dyson ring,937,Satellite,Solar panel,đời thật,Vòng Dyson và vệ tinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Dyson ring,937,Solar panel,Space habitat module,đời thật,Vòng Dyson và mô-đun,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sentient AI,938,Artificial intelligence,Neural implant,đời thật,AI có ý thức và cấy thần kinh,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Sentient AI,938,Artificial intelligence,Brain,đời thật,AI có ý thức: AI và não,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hoverboard,939,Antigravity platform,Skateboard,đời thật,Ván trượt bay và ván trượt,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Hoverboard,939,Magnet,Skateboard,đời thật,Ván trượt bay và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Jetpack,940,Engine,Backpack,đời thật,Ba lô phản lực và động cơ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Jetpack,940,Rocket,Backpack,đời thật,Ba lô phản lực và tên lửa,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Invisibility cloak device,941,Metamaterial,Camera,đời thật,Thiết bị áo choàng tàng hình và camera,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Invisibility cloak device,941,Cloth,Electricity,đời thật,Thiết bị áo choàng tàng hình: vải và điện,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Magic wand,942,Wood,Crystal,đời thật,Đũa phép gỗ và pha lê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Magic wand,942,Magic,Wood,đời thật,Đũa phép: phép thuật và gỗ,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Flying carpet,943,Carpet,Antigravity platform,đời thật,Thảm bay và bệ phản trọng lực,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Flying carpet,943,Carpet,Magnet,đời thật,Thảm bay và nam châm,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crystal ball,944,Glass,Crystal,đời thật,Quả cầu pha lê và pha lê,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Crystal ball,944,Crystal,Mirror,đời thật,Quả cầu pha lê: pha lê và gương,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Werewolf,945,Wolf,Curse,đời thật,Người sói và lời nguyền,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Werewolf,945,Wolf,Moon,đời thật,Người sói: sói và mặt trăng,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vampire,946,Bat,Blood,đời thật,Ma cà rồng và dơi,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Vampire,946,Werewolf,Blood,đời thật,Ma cà rồng: người sói và máu,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oak,947,Tree,Soil,đời thật,Cây sồi: cây và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Oak,947,Tree,Sun,đời thật,Cây sồi: cây và mặt trời,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pine,948,Seed,Soil,đời thật,Cây thông từ hạt và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Pine,948,Tree,Snow,đời thật,Cây thông: cây và tuyết,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lotus,949,Seed,Pond,đời thật,Sen từ hạt và ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Lotus,949,Flower,Pond,đời thật,Sen: hoa và ao,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mushroom,950,Spore,Soil,đời thật,Nấm từ bào tử và đất,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
+Mushroom,950,Spore,Leaf litter,đời thật,Nấm từ bào tử và lá mục,[Giả định] tự kiểm nghĩa; nguyên liệu đã đối chiếu với game/catalogue
