@@ -33,7 +33,7 @@
 2317|Andy Warhol|Tin can|Canvas|Tranh lon súp
 2317|Andy Warhol|Soup|Paintbrush|Cọ vẽ hộp súp
 2318|Marcel Duchamp|Art|Revolution|Nghệ thuật đảo lộn khái niệm
-2318|Marcel Duchamp|Art|Mirror|Nghệ thuật đặt vật thường ngày|~
+2318|Marcel Duchamp|Art|Sink|Vật dụng thường ngày thành tác phẩm
 2319|Acoustic Guitar|Lute|Wire|Đàn dây cổ thành guitar mộc
 2319|Acoustic Guitar|Wood|Wire|Thùng gỗ căng dây
 2320|Dough|Flour|Water|Bột trộn nước

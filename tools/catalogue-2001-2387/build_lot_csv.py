@@ -11,7 +11,7 @@ for ln in open(src, encoding="utf-8"):
     parts = [x.strip() for x in ln.split("|")]
     stt, item, a, b, why = parts[:5]
     weak = len(parts) > 5 and parts[5] == "~"
-    st = "[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại" if weak else "[Giả định] đạt tự kiểm nghĩa"
+    st = "[Giả định] tạm chấp nhận" if weak else "[Giả định] đạt tự kiểm nghĩa"
     rows.append([stt, item, "đời thật", a, b, why, st])
 with open(out, "w", encoding="utf-8", newline="") as f:
     w = csv.writer(f)

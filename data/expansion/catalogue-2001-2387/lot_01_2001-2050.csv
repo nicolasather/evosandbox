@@ -1,60 +1,60 @@
 stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2001,Strait,đời thật,Continent,Boat,Thuyền đi qua khoảng nước giữa hai lục địa,[Giả định] đạt tự kiểm nghĩa
 2001,Strait,đời thật,Water,Boat,Nước rộng hẹp giữa hai bờ; thuyền là cách vượt eo,[Giả định] đạt tự kiểm nghĩa
-2002,Peninsula,đời thật,Continent,Water,Lục địa bị nước bao ba mặt thành dải đất nhô ra,[Giả định] đạt tự kiểm nghĩa
-2002,Peninsula,đời thật,Continent,Stone,Dải đất đá nhô ra từ lục địa,[Giả định] đạt tự kiểm nghĩa
-2003,Archipelago,đời thật,Atoll,Boat,Nhiều đảo rải rác; thuyền nối các đảo,[Giả định] đạt tự kiểm nghĩa
-2003,Archipelago,đời thật,Atoll,Strait,Chuỗi đảo nằm dọc các eo biển,[Giả định] đạt tự kiểm nghĩa
-2004,Continent,đời thật,Stone,Water,Khối đất đá lớn bao quanh bởi đại dương,[Giả định] đạt tự kiểm nghĩa
-2004,Continent,đời thật,Stone,Trade,Vùng đất rộng có nhiều miền nối với nhau bằng thương mại,[Giả định] đạt tự kiểm nghĩa
-2005,Atoll,đời thật,Bone,Water,Đảo san hô vòng: xương san hô hóa đá tạo vòng đảo,[Giả định] đạt tự kiểm nghĩa
-2005,Atoll,đời thật,Strait,Bone,Vòng đảo san hô bao quanh đầm nước sau eo,[Giả định] đạt tự kiểm nghĩa
+2002,Peninsula,đời thật,Land,Sea,"Dải đất nhô ra biển, nước ở ba phía",[Giả định] đạt tự kiểm nghĩa
+2002,Peninsula,đời thật,Continent,Water,Lục địa bị nước bao ba mặt,[Giả định] đạt tự kiểm nghĩa
+2003,Archipelago,đời thật,Island,Sea,Nhiều đảo giữa biển,[Giả định] đạt tự kiểm nghĩa
+2003,Archipelago,đời thật,Island,Ocean,Cụm đảo giữa đại dương,[Giả định] đạt tự kiểm nghĩa
+2004,Continent,đời thật,Land,Ocean,Khối đất lớn giữa đại dương,[Giả định] đạt tự kiểm nghĩa
+2004,Continent,đời thật,Earth,Land,Phần đất lớn của Trái Đất,[Giả định] đạt tự kiểm nghĩa
+2005,Atoll,đời thật,Coral Polyp,Island,San hô dựng nên đảo vòng,[Giả định] đạt tự kiểm nghĩa
+2005,Atoll,đời thật,Reef,Lagoon,Rạn san hô bao quanh đầm nước,[Giả định] đạt tự kiểm nghĩa
 2006,Strainer,đời thật,Sieve,Wire,Lưới dây để lọc,[Giả định] đạt tự kiểm nghĩa
 2006,Strainer,đời thật,Wire,Bowl,Bát đáy lưới dây,[Giả định] đạt tự kiểm nghĩa
-2007,Peeler,đời thật,Iron,Wood,Lưỡi sắt gắn cán gỗ để bào vỏ,[Giả định] đạt tự kiểm nghĩa
-2007,Peeler,đời thật,Iron,Steel,Lưỡi sắt được rèn mỏng bằng búa,[Giả định] đạt tự kiểm nghĩa
-2008,Tongs,đời thật,Steel,Wood,Hai nhánh thép nối bằng cán gỗ,[Giả định] đạt tự kiểm nghĩa
-2008,Tongs,đời thật,Copper,Rope,Hai nhánh đồng nối bằng dây,[Giả định] đạt tự kiểm nghĩa
+2007,Peeler,đời thật,Kitchen knife,Vegetable,Dao gọt vỏ rau củ,[Giả định] đạt tự kiểm nghĩa
+2007,Peeler,đời thật,Kitchen knife,Potato tuber,Dụng cụ gọt khoai,[Giả định] đạt tự kiểm nghĩa
+2008,Tongs,đời thật,Metal,Fire,Kẹp kim loại nung nóng,[Giả định] đạt tự kiểm nghĩa
+2008,Tongs,đời thật,Steel,Wood,Cán gỗ và đầu thép kẹp,[Giả định] đạt tự kiểm nghĩa
 2009,Shampoo,đời thật,Soap,Water,Xà phòng hòa nước gội đầu,[Giả định] đạt tự kiểm nghĩa
 2009,Shampoo,đời thật,Soap,Perfume,Xà phòng thêm hương,[Giả định] đạt tự kiểm nghĩa
-2010,Razor,đời thật,Steel,Bronze,Lưỡi thép được rèn mỏng và mài sắc,[Giả định] đạt tự kiểm nghĩa
-2010,Razor,đời thật,Bronze,Glass,Lưỡi kim loại gắn mảnh thủy tinh sắc,[Giả định] đạt tự kiểm nghĩa
-2011,Lotion,đời thật,Medicine,Grass,Dược liệu thảo mộc pha thành kem dưỡng,[Giả định] đạt tự kiểm nghĩa
-2011,Lotion,đời thật,Medicine,Copper,Dung dịch dược liệu nhẹ dùng dưỡng da,[Giả định] đạt tự kiểm nghĩa
-2012,Nail polish,đời thật,Plastic,Medicine,Lớp phủ polymer có màu bám lên móng,[Giả định] đạt tự kiểm nghĩa
-2012,Nail polish,đời thật,Glass,Medicine,Chất lỏng sơn phủ móng từ dược liệu và bột thủy tinh,[Giả định] đạt tự kiểm nghĩa
-2013,Face mask,đời thật,Cloth,Lotion,Miếng vải thấm kem dưỡng đắp lên mặt,[Giả định] đạt tự kiểm nghĩa
-2013,Face mask,đời thật,Cloth,Water,Miếng vải thấm thảo mộc đắp mặt,[Giả định] đạt tự kiểm nghĩa
-2014,Tissue,đời thật,Paper,Water,Giấy mỏng làm từ bột giấy ướt,[Giả định] đạt tự kiểm nghĩa
-2014,Tissue,đời thật,Paper,Cloth,Giấy mềm kết hợp sợi vải để lau,[Giả định] đạt tự kiểm nghĩa
+2010,Razor,đời thật,Knife,Soap,Dao cạo và xà phòng cạo râu,[Giả định] đạt tự kiểm nghĩa
+2010,Razor,đời thật,Steel,Soap,Lưỡi thép cạo mặt,[Giả định] đạt tự kiểm nghĩa
+2011,Lotion,đời thật,Aloe vera,Water,Lô hội thoa dưỡng da,[Giả định] đạt tự kiểm nghĩa
+2011,Lotion,đời thật,Aloe vera,Oil,Dầu dưỡng từ lô hội,[Giả định] đạt tự kiểm nghĩa
+2012,Nail polish,đời thật,Pigment Mixture,Bottle,Màu pha đựng trong lọ,[Giả định] đạt tự kiểm nghĩa
+2012,Nail polish,đời thật,Lipstick,Bottle,Mỹ phẩm màu trong lọ,[Giả định] đạt tự kiểm nghĩa
+2013,Face mask,đời thật,Cloth,Lotion,Vải thấm dưỡng chất đắp mặt,[Giả định] đạt tự kiểm nghĩa
+2013,Face mask,đời thật,Cloth,Aloe vera,Vải đắp lô hội,[Giả định] đạt tự kiểm nghĩa
+2014,Tissue,đời thật,Pulp,Water,Bột giấy mịn,[Giả định] đạt tự kiểm nghĩa
+2014,Tissue,đời thật,Paper,Cotton,Giấy mềm làm từ sợi bông,[Giả định] đạt tự kiểm nghĩa
 2015,Piano key,đời thật,Organ,Bone,Phím đàn bằng ngà xương,[Giả định] đạt tự kiểm nghĩa
 2015,Piano key,đời thật,Organ,Wood,Phím đàn bằng gỗ,[Giả định] đạt tự kiểm nghĩa
-2016,Guitar string,đời thật,Steel,Rope,Dây thép xoắn như dây thừng mảnh,[Giả định] đạt tự kiểm nghĩa
-2016,Guitar string,đời thật,Bronze,Cloth,Dây đồng bọc vải dùng căng đàn,[Giả định] đạt tự kiểm nghĩa
-2017,Reed,đời thật,Grass,Bone,Cây sậy mọc quanh nước,[Giả định] đạt tự kiểm nghĩa
-2017,Reed,đời thật,Grass,Rope,Thân cỏ cứng làm lưỡi gà,[Giả định] đạt tự kiểm nghĩa
-2018,Sheet music,đời thật,Paper,Music,Giấy ghi nốt nhạc,[Giả định] đạt tự kiểm nghĩa
-2018,Sheet music,đời thật,Paper,Language,Giấy ghi ký hiệu và lời nhạc,[Giả định] đạt tự kiểm nghĩa
+2016,Guitar string,đời thật,Wire,Acoustic Guitar,Dây căng trên guitar,[Giả định] đạt tự kiểm nghĩa
+2016,Guitar string,đời thật,Steel,Acoustic Guitar,Dây thép của guitar,[Giả định] đạt tự kiểm nghĩa
+2017,Reed,đời thật,Grass,River,Cỏ cao mọc ven sông,[Giả định] đạt tự kiểm nghĩa
+2017,Reed,đời thật,Grass,Pond,Lau sậy mọc ở ao,[Giả định] đạt tự kiểm nghĩa
+2018,Sheet music,đời thật,Paper,Music,Ký hiệu nhạc viết trên giấy,[Giả định] đạt tự kiểm nghĩa
+2018,Sheet music,đời thật,Paper,Song,Bài hát ghi trên giấy,[Giả định] đạt tự kiểm nghĩa
 2019,Concert,đời thật,Singer,Stage,Ca sĩ biểu diễn trên sân khấu,[Giả định] đạt tự kiểm nghĩa
 2019,Concert,đời thật,Music,Stadium,Âm nhạc trong sân vận động,[Giả định] đạt tự kiểm nghĩa
-2020,Stage,đời thật,Wood,Brick,Bục gỗ đặt trên nền gạch,[Giả định] đạt tự kiểm nghĩa
-2020,Stage,đời thật,Wood,Cloth,Bục gỗ có màn vải,[Giả định] đạt tự kiểm nghĩa
+2020,Stage,đời thật,Theatre,Wood,Sân khấu sàn gỗ,[Giả định] đạt tự kiểm nghĩa
+2020,Stage,đời thật,Theatre,Curtain,Sân khấu có màn,[Giả định] đạt tự kiểm nghĩa
 2021,Recording studio,đời thật,Microphone,Music,Micro thu âm nhạc,[Giả định] đạt tự kiểm nghĩa
 2021,Recording studio,đời thật,Microphone,Loudspeaker,Micro và loa kiểm âm,[Giả định] đạt tự kiểm nghĩa
 2022,Vinyl,đời thật,Plastic,Music,Nhựa khắc rãnh nhạc,[Giả định] đạt tự kiểm nghĩa
 2022,Vinyl,đời thật,Plastic,Edison Tinfoil Phonograph,Đĩa nhựa cho máy hát,[Giả định] đạt tự kiểm nghĩa
 2023,Test tube,đời thật,Glass,Experiment,Ống thủy tinh dùng trong thí nghiệm,[Giả định] đạt tự kiểm nghĩa
 2023,Test tube,đời thật,Glass,Laboratory,Ống thủy tinh trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
-2024,Beaker,đời thật,Glass,Charcoal,Cốc thủy tinh được tạo hình bằng than củi,[Giả định] đạt tự kiểm nghĩa
-2024,Beaker,đời thật,Glass,Kiln,Cốc thủy tinh nung trong lò,[Giả định] đạt tự kiểm nghĩa
-2025,Flask,đời thật,Glass,Copper,Bình thủy tinh có nút đồng,[Giả định] đạt tự kiểm nghĩa
-2025,Flask,đời thật,Glass,Salt,Bình thủy tinh ủ trong lò,[Giả định] đạt tự kiểm nghĩa
+2024,Beaker,đời thật,Glass,Cup,Cốc thủy tinh chia vạch,[Giả định] đạt tự kiểm nghĩa
+2024,Beaker,đời thật,Laboratory,Cup,Cốc dùng trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
+2025,Flask,đời thật,Glass,Bottle,Chai thủy tinh,[Giả định] đạt tự kiểm nghĩa
+2025,Flask,đời thật,Bottle,Laboratory,Bình trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
 2026,Lab coat,đời thật,Cloth,Laboratory,Áo vải mặc trong phòng thí nghiệm,[Giả định] đạt tự kiểm nghĩa
 2026,Lab coat,đời thật,Coat,Scientist,Áo khoác của nhà khoa học,[Giả định] đạt tự kiểm nghĩa
-2027,Goggles,đời thật,Glass,Iron,Kính bảo hộ có khung sắt,[Giả định] đạt tự kiểm nghĩa
-2027,Goggles,đời thật,Glass,Wood,Kính bảo hộ có gọng gỗ,[Giả định] đạt tự kiểm nghĩa
-2028,Specimen,đời thật,Bone,Lens,Mẫu xương đặt dưới kính hiển vi,[Giả định] đạt tự kiểm nghĩa
-2028,Specimen,đời thật,Bone,Glass,Mẫu vật được lưu trong lọ thủy tinh,[Giả định] đạt tự kiểm nghĩa
+2027,Goggles,đời thật,Glasses,Mask,Kính che mặt kín,[Giả định] đạt tự kiểm nghĩa
+2027,Goggles,đời thật,Glasses,Rubber,Kính viền cao su ôm mặt,[Giả định] đạt tự kiểm nghĩa
+2028,Specimen,đời thật,Bone,Lens,Mẫu xương soi dưới kính,[Giả định] đạt tự kiểm nghĩa
+2028,Specimen,đời thật,Fossil,Jar,Mẫu vật giữ trong hũ,[Giả định] đạt tự kiểm nghĩa
 2029,Scalpel,đời thật,Steel,Surgery,Dao thép dùng trong phẫu thuật,[Giả định] đạt tự kiểm nghĩa
 2029,Scalpel,đời thật,Knife,Surgery,Dao mổ,[Giả định] đạt tự kiểm nghĩa
 2030,Forceps,đời thật,Tongs,Medicine,Kẹp y tế dùng với dược chất,[Giả định] đạt tự kiểm nghĩa

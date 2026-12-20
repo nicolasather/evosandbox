@@ -1,59 +1,59 @@
 2001|Strait|Continent|Boat|Thuyền đi qua khoảng nước giữa hai lục địa
 2001|Strait|Water|Boat|Nước rộng hẹp giữa hai bờ; thuyền là cách vượt eo
-2002|Peninsula|Continent|Water|Lục địa bị nước bao ba mặt thành dải đất nhô ra
-2002|Peninsula|Continent|Stone|Dải đất đá nhô ra từ lục địa
-2003|Archipelago|Atoll|Boat|Nhiều đảo rải rác; thuyền nối các đảo
-2003|Archipelago|Atoll|Strait|Chuỗi đảo nằm dọc các eo biển
-2004|Continent|Stone|Water|Khối đất đá lớn bao quanh bởi đại dương
-2004|Continent|Stone|Trade|Vùng đất rộng có nhiều miền nối với nhau bằng thương mại
-2005|Atoll|Bone|Water|Đảo san hô vòng: xương san hô hóa đá tạo vòng đảo
-2005|Atoll|Strait|Bone|Vòng đảo san hô bao quanh đầm nước sau eo
+2002|Peninsula|Land|Sea|Dải đất nhô ra biển, nước ở ba phía
+2002|Peninsula|Continent|Water|Lục địa bị nước bao ba mặt
+2003|Archipelago|Island|Sea|Nhiều đảo giữa biển
+2003|Archipelago|Island|Ocean|Cụm đảo giữa đại dương
+2004|Continent|Land|Ocean|Khối đất lớn giữa đại dương
+2004|Continent|Earth|Land|Phần đất lớn của Trái Đất
+2005|Atoll|Coral Polyp|Island|San hô dựng nên đảo vòng
+2005|Atoll|Reef|Lagoon|Rạn san hô bao quanh đầm nước
 2006|Strainer|Sieve|Wire|Lưới dây để lọc
 2006|Strainer|Wire|Bowl|Bát đáy lưới dây
-2007|Peeler|Iron|Wood|Lưỡi sắt gắn cán gỗ để bào vỏ
-2007|Peeler|Iron|Steel|Lưỡi sắt được rèn mỏng bằng búa
-2008|Tongs|Steel|Wood|Hai nhánh thép nối bằng cán gỗ
-2008|Tongs|Copper|Rope|Hai nhánh đồng nối bằng dây
+2007|Peeler|Kitchen knife|Vegetable|Dao gọt vỏ rau củ
+2007|Peeler|Kitchen knife|Potato tuber|Dụng cụ gọt khoai
+2008|Tongs|Metal|Fire|Kẹp kim loại nung nóng
+2008|Tongs|Steel|Wood|Cán gỗ và đầu thép kẹp
 2009|Shampoo|Soap|Water|Xà phòng hòa nước gội đầu
 2009|Shampoo|Soap|Perfume|Xà phòng thêm hương
-2010|Razor|Steel|Bronze|Lưỡi thép được rèn mỏng và mài sắc
-2010|Razor|Bronze|Glass|Lưỡi kim loại gắn mảnh thủy tinh sắc
-2011|Lotion|Medicine|Grass|Dược liệu thảo mộc pha thành kem dưỡng
-2011|Lotion|Medicine|Copper|Dung dịch dược liệu nhẹ dùng dưỡng da
-2012|Nail polish|Plastic|Medicine|Lớp phủ polymer có màu bám lên móng
-2012|Nail polish|Glass|Medicine|Chất lỏng sơn phủ móng từ dược liệu và bột thủy tinh
-2013|Face mask|Cloth|Lotion|Miếng vải thấm kem dưỡng đắp lên mặt
-2013|Face mask|Cloth|Water|Miếng vải thấm thảo mộc đắp mặt
-2014|Tissue|Paper|Water|Giấy mỏng làm từ bột giấy ướt
-2014|Tissue|Paper|Cloth|Giấy mềm kết hợp sợi vải để lau
+2010|Razor|Knife|Soap|Dao cạo và xà phòng cạo râu
+2010|Razor|Steel|Soap|Lưỡi thép cạo mặt
+2011|Lotion|Aloe vera|Water|Lô hội thoa dưỡng da
+2011|Lotion|Aloe vera|Oil|Dầu dưỡng từ lô hội
+2012|Nail polish|Pigment Mixture|Bottle|Màu pha đựng trong lọ
+2012|Nail polish|Lipstick|Bottle|Mỹ phẩm màu trong lọ
+2013|Face mask|Cloth|Lotion|Vải thấm dưỡng chất đắp mặt
+2013|Face mask|Cloth|Aloe vera|Vải đắp lô hội
+2014|Tissue|Pulp|Water|Bột giấy mịn
+2014|Tissue|Paper|Cotton|Giấy mềm làm từ sợi bông
 2015|Piano key|Organ|Bone|Phím đàn bằng ngà xương
 2015|Piano key|Organ|Wood|Phím đàn bằng gỗ
-2016|Guitar string|Steel|Rope|Dây thép xoắn như dây thừng mảnh
-2016|Guitar string|Bronze|Cloth|Dây đồng bọc vải dùng căng đàn
-2017|Reed|Grass|Bone|Cây sậy mọc quanh nước
-2017|Reed|Grass|Rope|Thân cỏ cứng làm lưỡi gà
-2018|Sheet music|Paper|Music|Giấy ghi nốt nhạc
-2018|Sheet music|Paper|Language|Giấy ghi ký hiệu và lời nhạc
+2016|Guitar string|Wire|Acoustic Guitar|Dây căng trên guitar
+2016|Guitar string|Steel|Acoustic Guitar|Dây thép của guitar
+2017|Reed|Grass|River|Cỏ cao mọc ven sông
+2017|Reed|Grass|Pond|Lau sậy mọc ở ao
+2018|Sheet music|Paper|Music|Ký hiệu nhạc viết trên giấy
+2018|Sheet music|Paper|Song|Bài hát ghi trên giấy
 2019|Concert|Singer|Stage|Ca sĩ biểu diễn trên sân khấu
 2019|Concert|Music|Stadium|Âm nhạc trong sân vận động
-2020|Stage|Wood|Brick|Bục gỗ đặt trên nền gạch
-2020|Stage|Wood|Cloth|Bục gỗ có màn vải
+2020|Stage|Theatre|Wood|Sân khấu sàn gỗ
+2020|Stage|Theatre|Curtain|Sân khấu có màn
 2021|Recording studio|Microphone|Music|Micro thu âm nhạc
 2021|Recording studio|Microphone|Loudspeaker|Micro và loa kiểm âm
 2022|Vinyl|Plastic|Music|Nhựa khắc rãnh nhạc
 2022|Vinyl|Plastic|Edison Tinfoil Phonograph|Đĩa nhựa cho máy hát
 2023|Test tube|Glass|Experiment|Ống thủy tinh dùng trong thí nghiệm
 2023|Test tube|Glass|Laboratory|Ống thủy tinh trong phòng thí nghiệm
-2024|Beaker|Glass|Charcoal|Cốc thủy tinh được tạo hình bằng than củi
-2024|Beaker|Glass|Kiln|Cốc thủy tinh nung trong lò
-2025|Flask|Glass|Copper|Bình thủy tinh có nút đồng
-2025|Flask|Glass|Salt|Bình thủy tinh ủ trong lò
+2024|Beaker|Glass|Cup|Cốc thủy tinh chia vạch
+2024|Beaker|Laboratory|Cup|Cốc dùng trong phòng thí nghiệm
+2025|Flask|Glass|Bottle|Chai thủy tinh
+2025|Flask|Bottle|Laboratory|Bình trong phòng thí nghiệm
 2026|Lab coat|Cloth|Laboratory|Áo vải mặc trong phòng thí nghiệm
 2026|Lab coat|Coat|Scientist|Áo khoác của nhà khoa học
-2027|Goggles|Glass|Iron|Kính bảo hộ có khung sắt
-2027|Goggles|Glass|Wood|Kính bảo hộ có gọng gỗ
-2028|Specimen|Bone|Lens|Mẫu xương đặt dưới kính hiển vi
-2028|Specimen|Bone|Glass|Mẫu vật được lưu trong lọ thủy tinh
+2027|Goggles|Glasses|Mask|Kính che mặt kín
+2027|Goggles|Glasses|Rubber|Kính viền cao su ôm mặt
+2028|Specimen|Bone|Lens|Mẫu xương soi dưới kính
+2028|Specimen|Fossil|Jar|Mẫu vật giữ trong hũ
 2029|Scalpel|Steel|Surgery|Dao thép dùng trong phẫu thuật
 2029|Scalpel|Knife|Surgery|Dao mổ
 2030|Forceps|Tongs|Medicine|Kẹp y tế dùng với dược chất

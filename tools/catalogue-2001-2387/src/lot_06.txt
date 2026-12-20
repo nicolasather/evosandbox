@@ -1,7 +1,7 @@
 2251|Donald Knuth|Programming|Algorithm|Người viết về thuật toán lập trình
 2251|Donald Knuth|Programmer|Book|Bộ sách kinh điển của lập trình viên
 2252|Dennis Ritchie|Programmer|Code|Lập trình viên tạo ngôn ngữ mã
-2252|Dennis Ritchie|Programming|Command Line Shell|Lập trình hệ thống dòng lệnh|~
+2252|Dennis Ritchie|Programming|Command Line Shell|Ngôn ngữ C và dòng lệnh Unix
 2253|Georgia O'Keeffe|Flower|Canvas|Tranh hoa phóng lớn trên vải
 2253|Georgia O'Keeffe|Desert|Paintbrush|Cọ vẽ cảnh sa mạc
 2254|Paul Cézanne|Apple|Paintbrush|Cọ vẽ tĩnh vật táo
@@ -25,7 +25,7 @@
 2263|Napoleon III|France|Empire|Hoàng đế nước Pháp
 2263|Napoleon III|Napoleon Bonaparte|Paris|Cháu của Napoleon, cải tạo Paris
 2264|Otto von Bismarck|Germany|Iron|Chính sách thép và máu
-2264|Otto von Bismarck|Germany|Alliance|Hệ thống liên minh của Đức|~
+2264|Otto von Bismarck|Germany|Alliance|Hệ thống liên minh của Đức
 2265|Catherine de Medici|Florence|Queen|Hoàng hậu gốc Florence
 2265|Catherine de Medici|France|Queen|Hoàng hậu nước Pháp
 2266|Suleiman the Magnificent|Ottoman|Empire|Đế chế Ottoman hùng mạnh
@@ -33,7 +33,7 @@
 2267|Qin Shi Huang|China|Empire|Hoàng đế thống nhất Trung Hoa
 2267|Qin Shi Huang|Great Wall|King|Vị vua nối các đoạn Vạn Lý Trường Thành
 2268|Kublai Khan|Mongol|Dynasty|Hoàng đế lập triều Nguyên
-2268|Kublai Khan|Genghis Khan|Beijing|Cháu của Thành Cát Tư Hãn đóng đô ở Bắc Kinh|~
+2268|Kublai Khan|Mongol|China|Người Mông Cổ cai trị Trung Hoa
 2269|Ramses II|Egypt|Temple|Pharaoh xây đền lớn
 2269|Ramses II|Egypt|King|Pharaoh Ai Cập
 2270|Tutankhamun|Egypt|Gold|Mặt nạ vàng Ai Cập
@@ -41,7 +41,7 @@
 2271|Nebuchadnezzar|Mesopotamia|Garden|Vườn treo Babylon
 2271|Nebuchadnezzar|Mesopotamia|King|Vua của Babylon
 2272|Xerxes|Army|Empire|Đế chế Ba Tư và đạo quân lớn
-2272|Xerxes|Bridge|Army|Cầu phao cho quân vượt eo biển|~
+2272|Xerxes|Bridge|Army|Cầu phao cho quân vượt eo biển Hellespont
 2273|Pericles|Athens|Temple|Xây đền Parthenon
 2273|Pericles|Athens|Justice|Nền dân chủ Athens
 2274|Hannibal|Alps|Army|Vượt dãy Alps với quân đội
@@ -63,7 +63,7 @@
 2282|Bà Triệu|Vietnam|Army|Nữ tướng nước Việt
 2282|Bà Triệu|Queen|Battle|Người phụ nữ ra trận
 2283|Lý Thái Tổ|Vietnam|Dynasty|Vị vua lập triều Lý
-2283|Lý Thái Tổ|Dynasty|Pagoda|Triều Lý gắn với chùa tháp|~
+2283|Lý Thái Tổ|Pagoda|King|Vua sùng đạo Phật, xây chùa
 2284|Trần Nhân Tông|Vietnam|Monk|Vua xuất gia tu hành
 2284|Trần Nhân Tông|Monk|King|Vua Phật hoàng
 2285|Nguyễn Trãi|Vietnam|Poem|Nhà thơ của Việt Nam
@@ -75,7 +75,7 @@
 2288|Phan Bội Châu|Vietnam|Japan|Phong trào Đông Du
 2288|Phan Bội Châu|Japan|Revolution|Cách mạng sang Nhật cầu học
 2289|Võ Nguyên Giáp|Fortress|Battle|Chiến thắng Điện Biên Phủ
-2289|Võ Nguyên Giáp|Vietnam|Soldier|Vị tướng của quân đội Việt Nam|~
+2289|Võ Nguyên Giáp|Army|Fortress|Vị tướng đánh đồn Điện Biên
 2290|Nguyễn Du|Vietnam|Epic|Truyện Kiều
 2290|Nguyễn Du|Epic|Poem|Truyện thơ dài
 2291|Xuân Diệu|Vietnam|Love|Thi sĩ của tình yêu
@@ -93,8 +93,8 @@
 2297|Typhoon|Tropical Cyclone|Pacific Ocean|Bão nhiệt đới ở Thái Bình Dương
 2297|Typhoon|Storm|South China Sea|Bão trên Biển Đông
 2298|Levee|Flood|Wall|Tường ngăn nước lũ
-2298|Levee|Soil|River|Đất đắp bờ sông|~
+2298|Levee|Soil|River|Đất đắp bờ sông
 2299|Sandbag|Sand|Sack|Bao chứa cát
 2299|Sandbag|Flood|Sack|Bao cát chắn lũ
 2300|Siren|Fire truck|Loudspeaker|Còi hú trên xe cứu hỏa
-2300|Siren|Ambulance|Noise|Tiếng còi xe cứu thương|~
+2300|Siren|Ambulance|Noise|Tiếng còi xe cứu thương

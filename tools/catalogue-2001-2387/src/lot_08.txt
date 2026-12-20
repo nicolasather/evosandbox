@@ -25,7 +25,7 @@
 2363|Blaise Pascal|Mathematics|France|Nhà toán học Pháp
 2363|Blaise Pascal|Probability|Mathematics|Lý thuyết xác suất
 2364|David Hilbert|Mathematics|Geometry|Nền tảng hình học
-2364|David Hilbert|Mathematics|Lecture|Bài giảng toán học nổi tiếng|~
+2364|David Hilbert|Mathematics|Paris|Bài giảng 23 bài toán ở Paris
 2365|Srinivasa Ramanujan|Mathematics|India|Nhà toán học Ấn Độ
 2365|Srinivasa Ramanujan|Number System|India|Công thức số của Ấn Độ
 2366|Jean-Baptiste Lamarck|Giraffe|Biology|Ví dụ cổ hươu dài ra
@@ -33,7 +33,7 @@
 2367|Antoine Lavoisier|Chemistry|Oxygen|Khám phá vai trò của oxy
 2367|Antoine Lavoisier|Chemistry|France|Nhà hóa học Pháp
 2368|John Dalton|Chemistry|England|Nhà hóa học Anh
-2368|John Dalton|Scientist|Chemistry|Nhà khoa học hóa học|~
+2368|John Dalton|Pressure|Chemistry|Định luật áp suất riêng phần của khí
 2369|John Logie Baird|Television|Scotland|Người Scotland chế tạo truyền hình
 2369|John Logie Baird|Television|Scientist|Nhà phát minh truyền hình
 2370|Konrad Zuse|Computer|Germany|Máy tính đầu tiên của Đức
@@ -43,13 +43,13 @@
 2372|Martin Luther|Church|Germany|Cải cách nhà thờ ở Đức
 2372|Martin Luther|Church|Revolution|Cuộc cải cách tôn giáo
 2373|Friedrich Nietzsche|Philosophy|Germany|Triết gia Đức
-2373|Friedrich Nietzsche|Philosophy|Mountain|Tác phẩm viết trên núi cao|~
+2373|Friedrich Nietzsche|Philosophy|Music|Triết lý bàn về âm nhạc
 2374|Carl Jung|Psychology|Dream|Tâm lý học về giấc mơ
 2374|Carl Jung|Psychology|Switzerland|Nhà tâm lý học Thụy Sĩ
 2375|Fyodor Dostoevsky|Novel|Russia|Tiểu thuyết gia Nga
 2375|Fyodor Dostoevsky|Prison|Writer|Nhà văn bị tù
 2376|Charles Dickens|Novel|London|Tiểu thuyết gắn với London
-2376|Charles Dickens|Writer|Newspaper|Nhà văn đăng truyện trên báo|~
+2376|Charles Dickens|Writer|Newspaper|Nhà văn đăng truyện nhiều kỳ trên báo
 2377|Antoni Gaudí|Architect|Church|Kiến trúc sư nhà thờ Sagrada Família
 2377|Antoni Gaudí|Architect|Mosaic|Kiến trúc dùng gạch khảm
 2378|Trần Hưng Đạo|Vietnam|Mongol|Chống quân Mông Cổ

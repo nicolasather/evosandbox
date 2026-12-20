@@ -70,7 +70,7 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2235,Avicenna,đời thật,Medicine,Encyclopedia,Bộ bách khoa y học,[Giả định] đạt tự kiểm nghĩa
 2235,Avicenna,đời thật,Doctor,Philosophy,Thầy thuốc kiêm triết gia,[Giả định] đạt tự kiểm nghĩa
 2236,Paracelsus,đời thật,Poison,Medicine,Liều lượng làm nên thuốc hay độc,[Giả định] đạt tự kiểm nghĩa
-2236,Paracelsus,đời thật,Doctor,Chemistry,Thầy thuốc dùng hóa học,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2236,Paracelsus,đời thật,Doctor,Poison,Liều lượng làm nên độc hay thuốc,[Giả định] đạt tự kiểm nghĩa
 2237,Vesalius,đời thật,Anatomy,Book,Sách giải phẫu có tranh,[Giả định] đạt tự kiểm nghĩa
 2237,Vesalius,đời thật,Anatomy,Surgery,Mổ xẻ nghiên cứu cơ thể,[Giả định] đạt tự kiểm nghĩa
 2238,Elizabeth Blackwell,đời thật,Doctor,Diploma,Nữ bác sĩ có bằng đầu tiên,[Giả định] đạt tự kiểm nghĩa
@@ -89,13 +89,13 @@ stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
 2244,Wilhelm Röntgen,đời thật,Crookes Tube (X-ray Source),Scientist,Ống tia âm cực phát tia X,[Giả định] đạt tự kiểm nghĩa
 2245,Henri Becquerel,đời thật,Radioactivity,Scientist,Nhà khoa học phát hiện phóng xạ,[Giả định] đạt tự kiểm nghĩa
 2245,Henri Becquerel,đời thật,Uranium,Scientist,Muối uranium làm đen phim,[Giả định] đạt tự kiểm nghĩa
-2246,Max Born,đời thật,Physics,Probability,Cơ học lượng tử và xác suất,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2246,Max Born,đời thật,Scientist,Probability,Nhà khoa học diễn giải xác suất sóng,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2247,Wolfgang Pauli,đời thật,Physics,Radioactivity,Vật lý phân rã phóng xạ,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2247,Wolfgang Pauli,đời thật,Physics,Electricity,Vật lý hạt mang điện,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2248,Murray Gell-Mann,đời thật,Physics,Cosmic Ray,Vật lý hạt từ tia vũ trụ,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2248,Murray Gell-Mann,đời thật,Scientist,Cosmic Ray,Nhà khoa học nghiên cứu hạt,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2249,Peter Higgs,đời thật,Physics,Gravity,Vật lý khối lượng và hấp dẫn,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
-2249,Peter Higgs,đời thật,Scientist,Energy,Nhà khoa học nghiên cứu năng lượng hạt,"[Giả định] tạm chấp nhận: gần nghĩa, cần rà lại"
+2246,Max Born,đời thật,Physics,Probability,Cơ học lượng tử và xác suất,[Giả định] đạt tự kiểm nghĩa
+2246,Max Born,đời thật,Wave,Probability,Biên độ sóng cho xác suất,[Giả định] đạt tự kiểm nghĩa
+2247,Wolfgang Pauli,đời thật,Physics,Radioactivity,Đề xuất hạt trong phân rã phóng xạ,[Giả định] đạt tự kiểm nghĩa
+2247,Wolfgang Pauli,đời thật,Physics,Electricity,Nguyên lý loại trừ cho electron,[Giả định] đạt tự kiểm nghĩa
+2248,Murray Gell-Mann,đời thật,Physics,Cosmic Ray,Hạt lạ phát hiện từ tia vũ trụ,[Giả định] đạt tự kiểm nghĩa
+2248,Murray Gell-Mann,đời thật,Physics,Uranium,Vật lý hạt nhân và hạt cấu tạo,[Giả định] đạt tự kiểm nghĩa
+2249,Peter Higgs,đời thật,Physics,Gravity,Cơ chế tạo khối lượng cho hạt,[Giả định] đạt tự kiểm nghĩa
+2249,Peter Higgs,đời thật,Physics,Energy,Trường năng lượng cho hạt khối lượng,[Giả định] đạt tự kiểm nghĩa
 2250,Maryam Mirzakhani,đời thật,Mathematics,Curve,Toán học về đường cong,[Giả định] đạt tự kiểm nghĩa
 2250,Maryam Mirzakhani,đời thật,Geometry,Scientist,Nhà khoa học hình học,[Giả định] đạt tự kiểm nghĩa
