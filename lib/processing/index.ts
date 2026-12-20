@@ -5,6 +5,7 @@ import earlyRoutesJson from '@/data/crew/routes.early.json';
 import stateRoutesJson from '@/data/crew/routes.state.json';
 import eraRoutesJson from '@/data/crew/routes.eras.json';
 import versatileRoutesJson from '@/data/crew/routes.versatile.json';
+import min2RoutesJson from '@/data/crew/routes.min2.json';
 import type { Db } from '../types';
 import { applyProcessing, multiKey } from './overlay';
 import type { ProcessingData } from './types';
@@ -72,8 +73,13 @@ export const versatileRoutes = (versatileRoutesJson as unknown as { routes?: App
 const takenWithEras = new Set<string>([...takenWithState, ...eraRoutes.map(r => multiKey(r.ingredientIds))]);
 const withVersatile: ProcessingData = mergeAltRoutes(withEras, versatileRoutes, known, takenWithEras);
 
+/** Extra routes so that items with fewer than two ways in gain more (data/crew/routes.min2.json; existing recipes and earlier routes always win). */
+export const min2Routes = (min2RoutesJson as unknown as { routes?: ApprovedAltRoute[] }).routes ?? [];
+const takenWithVersatile = new Set<string>([...takenWithEras, ...versatileRoutes.map(r => multiKey(r.ingredientIds))]);
+const withMin2: ProcessingData = mergeAltRoutes(withVersatile, min2Routes, known, takenWithVersatile);
+
 /** By-products of material reactions, held like any worked state (see ./reactions.ts). */
-export const processingData: ProcessingData = { ...withVersatile, states: [...withVersatile.states, ...REACTION_STATES] };
+export const processingData: ProcessingData = { ...withMin2, states: [...withMin2.states, ...REACTION_STATES] };
 
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
 export const playDb: Db = applyProcessing(baseDb, processingData);

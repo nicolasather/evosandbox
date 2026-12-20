@@ -1,0 +1,10156 @@
+{
+"schemaVersion": 1,
+"note": "Thêm cách chế cho item có <2 cách (20/12/2026). Nguồn: data/expansion/candidates/new_items_craft.csv đã lọc theo tên trong playDb, cặp chưa dùng, không vòng, tự đọc nghĩa từng dòng. [Giả định] nghĩa công thức do Claude đánh giá, chưa nguồn chính thức.",
+"routes": [
+{
+"targetId": "safety_pin",
+"ingredientIds": [
+"exp26_copper_wire_coil",
+"anc27_copper_needle"
+]
+},
+{
+"targetId": "paper_clip",
+"ingredientIds": [
+"paper",
+"exp26_copper_wire_coil"
+]
+},
+{
+"targetId": "alarm_clock",
+"ingredientIds": [
+"exp26_escapement_clock",
+"anc27_bronze_bell_casting"
+]
+},
+{
+"targetId": "alarm_clock",
+"ingredientIds": [
+"clock",
+"anc27_bronze_bell_casting"
+]
+},
+{
+"targetId": "pressure_cooker",
+"ingredientIds": [
+"exp26_sealed_slow_cooker_pot",
+"exp26_steam_whistle_valve"
+]
+},
+{
+"targetId": "escalator",
+"ingredientIds": [
+"elevator",
+"exp26_linked_iron_chain"
+]
+},
+{
+"targetId": "escalator",
+"ingredientIds": [
+"elevator",
+"electric_motor"
+]
+},
+{
+"targetId": "vinyl_record",
+"ingredientIds": [
+"exp28_edison_phonograph",
+"plastic"
+]
+},
+{
+"targetId": "video_game_controller",
+"ingredientIds": [
+"game_console",
+"exp26_snap_action_switch"
+]
+},
+{
+"targetId": "video_game_controller",
+"ingredientIds": [
+"game_console",
+"plastic"
+]
+},
+{
+"targetId": "classical_architecture",
+"ingredientIds": [
+"anc27_ionic_column_order",
+"anc27_column_and_lintel_temple"
+]
+},
+{
+"targetId": "rubik_s_cube",
+"ingredientIds": [
+"plastic",
+"jigsaw_puzzle"
+]
+},
+{
+"targetId": "rubik_s_cube",
+"ingredientIds": [
+"jigsaw_puzzle",
+"geometry"
+]
+},
+{
+"targetId": "tetris",
+"ingredientIds": [
+"video_game",
+"jigsaw_puzzle"
+]
+},
+{
+"targetId": "tetris",
+"ingredientIds": [
+"video_game",
+"geometry"
+]
+},
+{
+"targetId": "pokemon",
+"ingredientIds": [
+"video_game",
+"playing_cards"
+]
+},
+{
+"targetId": "floating_city",
+"ingredientIds": [
+"modular_housing_unit",
+"exp26_pontoon_float"
+]
+},
+{
+"targetId": "steam_turbine",
+"ingredientIds": [
+"exp26_superheated_steam_boiler",
+"exp26_impulse_turbine"
+]
+},
+{
+"targetId": "steam_turbine",
+"ingredientIds": [
+"steam_engine",
+"generator"
+]
+},
+{
+"targetId": "quantum_computer",
+"ingredientIds": [
+"qubit",
+"superconductor"
+]
+},
+{
+"targetId": "quantum_computer",
+"ingredientIds": [
+"qubit",
+"cryostat"
+]
+},
+{
+"targetId": "generation_ship",
+"ingredientIds": [
+"space_station",
+"vertical_farm"
+]
+},
+{
+"targetId": "terraforming_system",
+"ingredientIds": [
+"nitrogen_cycle",
+"space_based_solar_power_station"
+]
+},
+{
+"targetId": "fusion_drive",
+"ingredientIds": [
+"fusion_reactor",
+"ion_thruster"
+]
+},
+{
+"targetId": "matrioshka_brain",
+"ingredientIds": [
+"dyson_sphere",
+"supercomputer"
+]
+},
+{
+"targetId": "interactive_dream_recorder",
+"ingredientIds": [
+"electroencephalogram",
+"brain_computer_interface"
+]
+},
+{
+"targetId": "artificial_star",
+"ingredientIds": [
+"inertial_confinement_fusion",
+"dyson_swarm_collector"
+]
+},
+{
+"targetId": "galactic_civilization_network",
+"ingredientIds": [
+"interstellar_colony",
+"kardashev_type_ii_civilization"
+]
+},
+{
+"targetId": "heated_blanket",
+"ingredientIds": [
+"exp26_woven_wool_blanket",
+"electric_heating_pad"
+]
+},
+{
+"targetId": "heated_blanket",
+"ingredientIds": [
+"exp26_woven_wool_blanket",
+"electricity"
+]
+},
+{
+"targetId": "garlic_press",
+"ingredientIds": [
+"anc27_pestle_and_mortar_set",
+"exp26_hand_screw_press"
+]
+},
+{
+"targetId": "mandoline_slicer",
+"ingredientIds": [
+"steel",
+"exp26_edge_joined_board"
+]
+},
+{
+"targetId": "cheese_grater",
+"ingredientIds": [
+"exp26_aged_hard_cheese",
+"exp26_hammered_copper_sheet"
+]
+},
+{
+"targetId": "correction_tape",
+"ingredientIds": [
+"adhesive_tape",
+"correction_fluid"
+]
+},
+{
+"targetId": "ring_binder",
+"ingredientIds": [
+"exp26_book_cover_board",
+"exp26_iron_hinge_strap"
+]
+},
+{
+"targetId": "belt_buckle",
+"ingredientIds": [
+"exp26_supple_garment_leather",
+"exp26_iron_hook_blank"
+]
+},
+{
+"targetId": "belt_buckle",
+"ingredientIds": [
+"exp26_supple_garment_leather",
+"iron"
+]
+},
+{
+"targetId": "safety_helmet",
+"ingredientIds": [
+"plastic",
+"exp26_stiffened_felt_hat"
+]
+},
+{
+"targetId": "spinning_top",
+"ingredientIds": [
+"wood",
+"exp26_two_ply_cord"
+]
+},
+{
+"targetId": "lego_brick",
+"ingredientIds": [
+"plastic",
+"exp26_knockdown_dowel_assembly"
+]
+},
+{
+"targetId": "lego_brick",
+"ingredientIds": [
+"plastic",
+"injection_molding"
+]
+},
+{
+"targetId": "rubik_s_snake",
+"ingredientIds": [
+"plastic",
+"slinky"
+]
+},
+{
+"targetId": "tamagotchi",
+"ingredientIds": [
+"digital_clock",
+"video_game"
+]
+},
+{
+"targetId": "quill_pen",
+"ingredientIds": [
+"exp26_writing_quill",
+"exp26_thickened_writing_ink"
+]
+},
+{
+"targetId": "quill_pen",
+"ingredientIds": [
+"exp26_writing_quill",
+"paper"
+]
+},
+{
+"targetId": "plumb_bob",
+"ingredientIds": [
+"exp26_clock_weight",
+"exp26_twisted_bast_strand"
+]
+},
+{
+"targetId": "plumb_bob",
+"ingredientIds": [
+"exp26_clock_weight",
+"rope"
+]
+},
+{
+"targetId": "loom",
+"ingredientIds": [
+"anc27_warp_weighted_loom",
+"anc27_linen_loom_heddle"
+]
+},
+{
+"targetId": "flying_buttress",
+"ingredientIds": [
+"exp26_buttressed_retaining_wall",
+"gothic_cathedral"
+]
+},
+{
+"targetId": "flying_buttress",
+"ingredientIds": [
+"gothic_cathedral",
+"stone"
+]
+},
+{
+"targetId": "sewer_manhole",
+"ingredientIds": [
+"anc27_stone_sewer_culvert",
+"anc27_stone_cistern_lid"
+]
+},
+{
+"targetId": "storm_drain",
+"ingredientIds": [
+"anc27_stormwater_catch_basin",
+"exp26_precast_drain_culvert"
+]
+},
+{
+"targetId": "sextant",
+"ingredientIds": [
+"quadrant",
+"navigation"
+]
+},
+{
+"targetId": "caravel",
+"ingredientIds": [
+"exp26_lateen_yard_rig",
+"exp26_carvel_built_hull"
+]
+},
+{
+"targetId": "steam_locomotive",
+"ingredientIds": [
+"steam_engine",
+"exp26_rail_wheelset"
+]
+},
+{
+"targetId": "steam_locomotive",
+"ingredientIds": [
+"steam_engine",
+"coal"
+]
+},
+{
+"targetId": "hang_glider",
+"ingredientIds": [
+"glider",
+"exp26_reinforced_sailcloth"
+]
+},
+{
+"targetId": "rotary_telephone",
+"ingredientIds": [
+"telephone",
+"exp26_rotary_telephone_dial"
+]
+},
+{
+"targetId": "payphone",
+"ingredientIds": [
+"telephone",
+"vending_machine"
+]
+},
+{
+"targetId": "fax_machine",
+"ingredientIds": [
+"telephone",
+"scanner"
+]
+},
+{
+"targetId": "fax_machine",
+"ingredientIds": [
+"telephone",
+"printer"
+]
+},
+{
+"targetId": "boombox",
+"ingredientIds": [
+"exp26_enclosed_radio_loudspeaker",
+"cassette_tape"
+]
+},
+{
+"targetId": "boombox",
+"ingredientIds": [
+"radio",
+"cassette_tape"
+]
+},
+{
+"targetId": "capacitor",
+"ingredientIds": [
+"exp28_leyden_jar",
+"exp26_electrical_contact_blank"
+]
+},
+{
+"targetId": "diode",
+"ingredientIds": [
+"exp26_crystal_detector_contact",
+"silicon"
+]
+},
+{
+"targetId": "diode",
+"ingredientIds": [
+"semiconductor",
+"exp26_crystal_detector_contact"
+]
+},
+{
+"targetId": "magnetic_core_memory",
+"ingredientIds": [
+"exp26_computer_memory_cell",
+"exp26_electromagnet_core"
+]
+},
+{
+"targetId": "graphics_card",
+"ingredientIds": [
+"exp26_multicore_processor",
+"computer_graphics"
+]
+},
+{
+"targetId": "graphics_card",
+"ingredientIds": [
+"computer_graphics",
+"computer"
+]
+},
+{
+"targetId": "bubble_chamber",
+"ingredientIds": [
+"cloud_chamber",
+"particle_accelerator"
+]
+},
+{
+"targetId": "mass_spectrometer",
+"ingredientIds": [
+"exp26_prism_spectrometer",
+"exp26_electromagnet_core"
+]
+},
+{
+"targetId": "mass_spectrometer",
+"ingredientIds": [
+"exp26_electromagnet_core",
+"vacuum_chamber"
+]
+},
+{
+"targetId": "laboratory_pipette",
+"ingredientIds": [
+"exp26_glass_medicine_syringe",
+"exp26_graduated_pipette_tube"
+]
+},
+{
+"targetId": "laboratory_pipette",
+"ingredientIds": [
+"glass",
+"exp26_graduated_pipette_tube"
+]
+},
+{
+"targetId": "teflon",
+"ingredientIds": [
+"plastic",
+"chemistry"
+]
+},
+{
+"targetId": "kevlar",
+"ingredientIds": [
+"aramid_fiber",
+"plastic"
+]
+},
+{
+"targetId": "fiberglass",
+"ingredientIds": [
+"exp26_drawn_glass_tube",
+"plastic"
+]
+},
+{
+"targetId": "defibrillator",
+"ingredientIds": [
+"capacitor",
+"electrocardiogram"
+]
+},
+{
+"targetId": "defibrillator",
+"ingredientIds": [
+"electrocardiogram",
+"electricity"
+]
+},
+{
+"targetId": "ventilator",
+"ingredientIds": [
+"exp26_double_acting_water_pump",
+"surgical_mask"
+]
+},
+{
+"targetId": "chinese_remainder_theorem",
+"ingredientIds": [
+"modular_arithmetic",
+"euclid_s_algorithm"
+]
+},
+{
+"targetId": "fermat_s_last_theorem",
+"ingredientIds": [
+"pythagorean_theorem",
+"modular_arithmetic"
+]
+},
+{
+"targetId": "euler_s_identity",
+"ingredientIds": [
+"euler_s_formula",
+"complex_analysis"
+]
+},
+{
+"targetId": "four_color_theorem",
+"ingredientIds": [
+"graph_theory",
+"computer"
+]
+},
+{
+"targetId": "bayes_theorem",
+"ingredientIds": [
+"statistics",
+"actuarial_table"
+]
+},
+{
+"targetId": "central_limit_theorem",
+"ingredientIds": [
+"statistics",
+"binomial_theorem"
+]
+},
+{
+"targetId": "mandelbrot_set",
+"ingredientIds": [
+"fractal_geometry",
+"complex_analysis"
+]
+},
+{
+"targetId": "mandelbrot_set",
+"ingredientIds": [
+"complex_analysis",
+"computer"
+]
+},
+{
+"targetId": "julia_set",
+"ingredientIds": [
+"mandelbrot_set",
+"complex_analysis"
+]
+},
+{
+"targetId": "koch_snowflake",
+"ingredientIds": [
+"geometry",
+"sierpinski_triangle"
+]
+},
+{
+"targetId": "fibonacci_spiral",
+"ingredientIds": [
+"fibonacci_sequence",
+"golden_ratio"
+]
+},
+{
+"targetId": "fibonacci_spiral",
+"ingredientIds": [
+"golden_ratio",
+"geometry"
+]
+},
+{
+"targetId": "lorenz_attractor",
+"ingredientIds": [
+"numerical_weather_prediction",
+"differential_equations"
+]
+},
+{
+"targetId": "torus",
+"ingredientIds": [
+"topology",
+"borromean_rings"
+]
+},
+{
+"targetId": "projective_plane",
+"ingredientIds": [
+"renaissance_perspective",
+"topology"
+]
+},
+{
+"targetId": "riemann_hypothesis",
+"ingredientIds": [
+"prime_number",
+"complex_analysis"
+]
+},
+{
+"targetId": "goldbach_conjecture",
+"ingredientIds": [
+"prime_number",
+"modular_arithmetic"
+]
+},
+{
+"targetId": "twin_prime_conjecture",
+"ingredientIds": [
+"prime_number",
+"infinitude_of_primes"
+]
+},
+{
+"targetId": "collatz_conjecture",
+"ingredientIds": [
+"modular_arithmetic",
+"computer"
+]
+},
+{
+"targetId": "p_versus_np",
+"ingredientIds": [
+"sat_problem",
+"turing_machine"
+]
+},
+{
+"targetId": "navier_stokes_existence_problem",
+"ingredientIds": [
+"navier_stokes_equations",
+"chaos_theory"
+]
+},
+{
+"targetId": "birch_and_swinnerton_dyer_conjecture",
+"ingredientIds": [
+"fermat_s_last_theorem",
+"complex_analysis"
+]
+},
+{
+"targetId": "hodge_conjecture",
+"ingredientIds": [
+"topology",
+"linear_algebra"
+]
+},
+{
+"targetId": "yang_mills_existence_and_mass_gap",
+"ingredientIds": [
+"quantum_field_theory",
+"differential_equations"
+]
+},
+{
+"targetId": "abc_conjecture",
+"ingredientIds": [
+"prime_number",
+"fermat_s_last_theorem"
+]
+},
+{
+"targetId": "kepler_conjecture",
+"ingredientIds": [
+"johannes_kepler",
+"geometry"
+]
+},
+{
+"targetId": "syracuse_problem",
+"ingredientIds": [
+"collatz_conjecture",
+"modular_arithmetic"
+]
+},
+{
+"targetId": "traveling_salesperson_problem",
+"ingredientIds": [
+"graph_theory",
+"hamiltonian_path"
+]
+},
+{
+"targetId": "continuum_problem",
+"ingredientIds": [
+"set_theory",
+"topology"
+]
+},
+{
+"targetId": "proton",
+"ingredientIds": [
+"rutherford_atomic_model",
+"electron"
+]
+},
+{
+"targetId": "neutron",
+"ingredientIds": [
+"proton",
+"particle_detector"
+]
+},
+{
+"targetId": "neutrino",
+"ingredientIds": [
+"neutron",
+"particle_detector"
+]
+},
+{
+"targetId": "tau_lepton",
+"ingredientIds": [
+"muon",
+"particle_accelerator"
+]
+},
+{
+"targetId": "up_quark",
+"ingredientIds": [
+"proton",
+"particle_accelerator"
+]
+},
+{
+"targetId": "down_quark",
+"ingredientIds": [
+"neutron",
+"particle_accelerator"
+]
+},
+{
+"targetId": "charm_quark",
+"ingredientIds": [
+"strange_quark",
+"synchrotron"
+]
+},
+{
+"targetId": "top_quark",
+"ingredientIds": [
+"bottom_quark",
+"large_hadron_collider"
+]
+},
+{
+"targetId": "gluon",
+"ingredientIds": [
+"quantum_field_theory",
+"up_quark"
+]
+},
+{
+"targetId": "w_boson",
+"ingredientIds": [
+"quantum_field_theory",
+"neutrino"
+]
+},
+{
+"targetId": "higgs_boson",
+"ingredientIds": [
+"z_boson",
+"large_hadron_collider"
+]
+},
+{
+"targetId": "higgs_boson",
+"ingredientIds": [
+"large_hadron_collider",
+"particle_detector"
+]
+},
+{
+"targetId": "black_hole",
+"ingredientIds": [
+"neutron_star",
+"general_relativity"
+]
+},
+{
+"targetId": "quasar",
+"ingredientIds": [
+"black_hole",
+"radio_telescope"
+]
+},
+{
+"targetId": "quasar",
+"ingredientIds": [
+"black_hole",
+"telescope"
+]
+},
+{
+"targetId": "nebula",
+"ingredientIds": [
+"telescope",
+"hubble_space_telescope"
+]
+},
+{
+"targetId": "open_cluster",
+"ingredientIds": [
+"exp26_hand_drawn_star_chart",
+"telescope"
+]
+},
+{
+"targetId": "cosmic_microwave_background",
+"ingredientIds": [
+"big_bang_theory",
+"radio_telescope"
+]
+},
+{
+"targetId": "aurora_borealis",
+"ingredientIds": [
+"solar_wind",
+"earth_s_magnetic_field"
+]
+},
+{
+"targetId": "aurora_australis",
+"ingredientIds": [
+"solar_flare",
+"earth_s_magnetic_field"
+]
+},
+{
+"targetId": "supervolcano",
+"ingredientIds": [
+"hotspot_volcano",
+"subduction_zone"
+]
+},
+{
+"targetId": "ice_core",
+"ingredientIds": [
+"glacier",
+"cordless_drill"
+]
+},
+{
+"targetId": "ice_core",
+"ingredientIds": [
+"glacier",
+"drill"
+]
+},
+{
+"targetId": "albert_einstein",
+"ingredientIds": [
+"photon",
+"brownian_motion"
+]
+},
+{
+"targetId": "albert_einstein",
+"ingredientIds": [
+"photon",
+"physics"
+]
+},
+{
+"targetId": "benjamin_franklin",
+"ingredientIds": [
+"electricity",
+"exp28_leyden_jar"
+]
+},
+{
+"targetId": "benjamin_franklin",
+"ingredientIds": [
+"electricity",
+"kite"
+]
+},
+{
+"targetId": "alexander_graham_bell",
+"ingredientIds": [
+"telephone",
+"teaching"
+]
+},
+{
+"targetId": "thomas_edison",
+"ingredientIds": [
+"exp28_edison_phonograph",
+"exp28_carbon_filament_bulb"
+]
+},
+{
+"targetId": "rosalind_franklin",
+"ingredientIds": [
+"dna_double_helix",
+"x_ray_diffraction"
+]
+},
+{
+"targetId": "dorothy_hodgkin",
+"ingredientIds": [
+"x_ray_diffraction",
+"penicillin"
+]
+},
+{
+"targetId": "dorothy_hodgkin",
+"ingredientIds": [
+"x_ray_diffraction",
+"insulin"
+]
+},
+{
+"targetId": "lise_meitner",
+"ingredientIds": [
+"neutron",
+"discovery_of_radioactivity"
+]
+},
+{
+"targetId": "chien_shiung_wu",
+"ingredientIds": [
+"neutrino",
+"geiger_counter"
+]
+},
+{
+"targetId": "niels_bohr",
+"ingredientIds": [
+"rutherford_atomic_model",
+"photon"
+]
+},
+{
+"targetId": "niels_bohr",
+"ingredientIds": [
+"rutherford_atomic_model",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "max_planck",
+"ingredientIds": [
+"thermodynamics",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "erwin_schrodinger",
+"ingredientIds": [
+"wave_particle_duality",
+"differential_equations"
+]
+},
+{
+"targetId": "werner_heisenberg",
+"ingredientIds": [
+"wave_particle_duality",
+"linear_algebra"
+]
+},
+{
+"targetId": "werner_heisenberg",
+"ingredientIds": [
+"quantum_mechanics",
+"linear_algebra"
+]
+},
+{
+"targetId": "edwin_hubble",
+"ingredientIds": [
+"telescope",
+"galaxy_cluster"
+]
+},
+{
+"targetId": "instant_stain_eraser",
+"ingredientIds": [
+"soap_bar",
+"laser"
+]
+},
+{
+"targetId": "smart_reusable_packaging",
+"ingredientIds": [
+"rfid_tag",
+"plastic"
+]
+},
+{
+"targetId": "instant_shoe_fitting_device",
+"ingredientIds": [
+"3d_printer",
+"sneaker"
+]
+},
+{
+"targetId": "personal_ai_twin",
+"ingredientIds": [
+"large_language_model",
+"recommendation_system"
+]
+},
+{
+"targetId": "brain_to_brain_communication_link",
+"ingredientIds": [
+"brain_computer_interface",
+"internet"
+]
+},
+{
+"targetId": "direct_neural_text_interface",
+"ingredientIds": [
+"brain_computer_interface",
+"large_language_model"
+]
+},
+{
+"targetId": "room_scale_holographic_workspace",
+"ingredientIds": [
+"volumetric_display",
+"ambient_intelligence_room"
+]
+},
+{
+"targetId": "ai_memory_archive",
+"ingredientIds": [
+"large_language_model",
+"database"
+]
+},
+{
+"targetId": "universal_simulation_engine",
+"ingredientIds": [
+"physics_engine",
+"supercomputer"
+]
+},
+{
+"targetId": "gesture_only_operating_system",
+"ingredientIds": [
+"windows_operating_system",
+"computer_vision"
+]
+},
+{
+"targetId": "regenerative_limb_chamber",
+"ingredientIds": [
+"prosthetic_hand",
+"regenerative_medicine"
+]
+},
+{
+"targetId": "personalized_vaccine_printer",
+"ingredientIds": [
+"mrna_vaccine",
+"3d_printer"
+]
+},
+{
+"targetId": "universal_blood_substitute",
+"ingredientIds": [
+"blood_transfusion",
+"stem_cell_therapy"
+]
+},
+{
+"targetId": "programmable_immune_cell",
+"ingredientIds": [
+"crispr_cas9",
+"immunology"
+]
+},
+{
+"targetId": "synthetic_organ_factory",
+"ingredientIds": [
+"whole_organ_bioprinter",
+"organ_transplantation"
+]
+},
+{
+"targetId": "neural_tissue_regenerator",
+"ingredientIds": [
+"tissue_engineering",
+"brain_computer_interface"
+]
+},
+{
+"targetId": "on_demand_bone_printer",
+"ingredientIds": [
+"bioprinting",
+"x_ray_radiography"
+]
+},
+{
+"targetId": "organ_preservation_pod",
+"ingredientIds": [
+"organ_transplantation",
+"refrigerator"
+]
+},
+{
+"targetId": "antimatter_power_plant",
+"ingredientIds": [
+"antimatter_containment",
+"generator"
+]
+},
+{
+"targetId": "stellar_engine",
+"ingredientIds": [
+"shkadov_thruster",
+"fusion_drive"
+]
+},
+{
+"targetId": "nicoll_dyson_beam",
+"ingredientIds": [
+"dyson_swarm_collector",
+"laser"
+]
+},
+{
+"targetId": "alderson_disk",
+"ingredientIds": [
+"ringworld",
+"dyson_sphere"
+]
+},
+{
+"targetId": "topopolis",
+"ingredientIds": [
+"ringworld",
+"o_neill_cylinder"
+]
+},
+{
+"targetId": "orbital_solar_collector_swarm",
+"ingredientIds": [
+"solar_panel",
+"orbital_foundry"
+]
+},
+{
+"targetId": "space_based_foundry",
+"ingredientIds": [
+"orbital_foundry",
+"space_manufacturing"
+]
+},
+{
+"targetId": "asteroid_processing_station",
+"ingredientIds": [
+"space_station",
+"asteroid_belt"
+]
+},
+{
+"targetId": "comet_water_refinery",
+"ingredientIds": [
+"kuiper_belt",
+"desalination_plant"
+]
+},
+{
+"targetId": "self_growing_space_habitat",
+"ingredientIds": [
+"space_station",
+"bioprinting"
+]
+},
+{
+"targetId": "magnetic_launch_loop",
+"ingredientIds": [
+"orbital_ring",
+"maglev_train"
+]
+},
+{
+"targetId": "launch_assist_skyhook",
+"ingredientIds": [
+"satellite",
+"carbon_nanotube"
+]
+},
+{
+"targetId": "nuclear_thermal_spacecraft",
+"ingredientIds": [
+"nuclear_thermal_rocket",
+"space_capsule"
+]
+},
+{
+"targetId": "nuclear_pulse_spacecraft",
+"ingredientIds": [
+"manhattan_project",
+"space_capsule"
+]
+},
+{
+"targetId": "sleeper_ship",
+"ingredientIds": [
+"space_capsule",
+"organ_preservation_pod"
+]
+},
+{
+"targetId": "mars_cycler",
+"ingredientIds": [
+"space_station",
+"mars_rover"
+]
+},
+{
+"targetId": "interplanetary_railway",
+"ingredientIds": [
+"maglev_freight",
+"space_station"
+]
+},
+{
+"targetId": "hypersonic_passenger_craft",
+"ingredientIds": [
+"jet_engine",
+"rocket_engine"
+]
+},
+{
+"targetId": "undersea_maglev_tunnel",
+"ingredientIds": [
+"maglev_train",
+"tunnel_boring_machine"
+]
+},
+{
+"targetId": "persistent_shared_dreamworld",
+"ingredientIds": [
+"interactive_dream_recorder",
+"metaverse_concept"
+]
+},
+{
+"targetId": "fully_embodied_virtual_theme_park",
+"ingredientIds": [
+"full_dive_vr",
+"virtual_world"
+]
+},
+{
+"targetId": "real_time_worldbuilding_game",
+"ingredientIds": [
+"game_engine",
+"ai_generated_living_game_world"
+]
+},
+{
+"targetId": "neural_rhythm_game",
+"ingredientIds": [
+"brain_computer_interface",
+"video_game"
+]
+},
+{
+"targetId": "mixed_reality_city_quest",
+"ingredientIds": [
+"mixed_reality",
+"smart_city"
+]
+},
+{
+"targetId": "mixed_reality_city_quest",
+"ingredientIds": [
+"mixed_reality",
+"video_game"
+]
+},
+{
+"targetId": "adaptive_storybook",
+"ingredientIds": [
+"large_language_model",
+"exp26_bound_paper_codex"
+]
+},
+{
+"targetId": "audience_controlled_film",
+"ingredientIds": [
+"cinema",
+"recommendation_system"
+]
+},
+{
+"targetId": "persistent_virtual_civilization",
+"ingredientIds": [
+"persistent_shared_dreamworld",
+"digital_immortality"
+]
+},
+{
+"targetId": "emotion_driven_soundtrack_engine",
+"ingredientIds": [
+"emotion_responsive_interface",
+"digital_audio_workstation"
+]
+},
+{
+"targetId": "volumetric_concert_hall",
+"ingredientIds": [
+"volumetric_display",
+"grand_piano"
+]
+},
+{
+"targetId": "immersive_memory_theatre",
+"ingredientIds": [
+"ai_memory_archive",
+"holographic_cinema"
+]
+},
+{
+"targetId": "ai_improvisational_opera",
+"ingredientIds": [
+"synthesizer",
+"large_language_model"
+]
+},
+{
+"targetId": "ocean_plastic_harvester_network",
+"ingredientIds": [
+"auv_underwater_vehicle",
+"plastic"
+]
+},
+{
+"targetId": "artificial_glacier_stabilizer",
+"ingredientIds": [
+"glacier",
+"heat_pump"
+]
+},
+{
+"targetId": "desert_greening_megasystem",
+"ingredientIds": [
+"desalination_plant",
+"anc27_main_distribution_canal"
+]
+},
+{
+"targetId": "autonomous_forest_restoration_fleet",
+"ingredientIds": [
+"anc27_forest_garden_plot",
+"quadcopter_drone"
+]
+},
+{
+"targetId": "synthetic_pollinator_network",
+"ingredientIds": [
+"quadcopter_drone",
+"mesh_network"
+]
+},
+{
+"targetId": "planetary_climate_regulator",
+"ingredientIds": [
+"weather_satellite",
+"computer"
+]
+},
+{
+"targetId": "floating_desalination_city",
+"ingredientIds": [
+"floating_city",
+"desalination_plant"
+]
+},
+{
+"targetId": "global_biodiversity_archive",
+"ingredientIds": [
+"database",
+"linnaean_taxonomy"
+]
+},
+{
+"targetId": "global_biodiversity_archive",
+"ingredientIds": [
+"database",
+"biology"
+]
+},
+{
+"targetId": "self_repairing_ecosystem",
+"ingredientIds": [
+"global_biodiversity_archive",
+"autonomous_forest_restoration_fleet"
+]
+},
+{
+"targetId": "orbital_climate_shade",
+"ingredientIds": [
+"orbital_solar_collector_swarm",
+"greenhouse_effect"
+]
+},
+{
+"targetId": "great_plague_of_london",
+"ingredientIds": [
+"bubonic_plague",
+"city"
+]
+},
+{
+"targetId": "great_plague_of_london",
+"ingredientIds": [
+"bubonic_plague",
+"fire"
+]
+},
+{
+"targetId": "spanish_flu",
+"ingredientIds": [
+"h1n1_influenza",
+"field_hospital"
+]
+},
+{
+"targetId": "west_african_ebola_epidemic",
+"ingredientIds": [
+"ebola_epidemic",
+"contact_tracing"
+]
+},
+{
+"targetId": "plague_doctor",
+"ingredientIds": [
+"bubonic_plague",
+"surgical_mask"
+]
+},
+{
+"targetId": "plague_doctor",
+"ingredientIds": [
+"surgical_mask",
+"medicine"
+]
+},
+{
+"targetId": "vaccination_campaign",
+"ingredientIds": [
+"vaccine",
+"field_hospital"
+]
+},
+{
+"targetId": "herd_immunity",
+"ingredientIds": [
+"vaccination_campaign",
+"immunology"
+]
+},
+{
+"targetId": "wastewater_epidemiology",
+"ingredientIds": [
+"exp26_covered_wastewater_drain",
+"pathogen_surveillance"
+]
+},
+{
+"targetId": "one_health_surveillance",
+"ingredientIds": [
+"pathogen_surveillance",
+"anc27_herding_staff"
+]
+},
+{
+"targetId": "pandemic_preparedness",
+"ingredientIds": [
+"pathogen_surveillance",
+"vaccine_cold_chain"
+]
+},
+{
+"targetId": "international_health_regulations",
+"ingredientIds": [
+"united_nations",
+"public_health_emergency"
+]
+},
+{
+"targetId": "international_health_regulations",
+"ingredientIds": [
+"united_nations",
+"law"
+]
+},
+{
+"targetId": "great_depression",
+"ingredientIds": [
+"wall_street_crash_of_1929",
+"bank_run"
+]
+},
+{
+"targetId": "great_depression",
+"ingredientIds": [
+"bank_run",
+"money"
+]
+},
+{
+"targetId": "long_depression",
+"ingredientIds": [
+"panic_of_1873",
+"industrial_capitalism"
+]
+},
+{
+"targetId": "panic_of_1873",
+"ingredientIds": [
+"bank_run",
+"steam_locomotive"
+]
+},
+{
+"targetId": "panic_of_1893",
+"ingredientIds": [
+"bank_run",
+"gold_standard"
+]
+},
+{
+"targetId": "panic_of_1907",
+"ingredientIds": [
+"bank_run",
+"copper"
+]
+},
+{
+"targetId": "global_financial_crisis_of_2008",
+"ingredientIds": [
+"mortgage_backed_security",
+"bank_run"
+]
+},
+{
+"targetId": "latin_american_debt_crisis",
+"ingredientIds": [
+"government_bond",
+"oil_crisis_of_1973"
+]
+},
+{
+"targetId": "dot_com_crash",
+"ingredientIds": [
+"internet",
+"initial_public_offering"
+]
+},
+{
+"targetId": "european_sovereign_debt_crisis",
+"ingredientIds": [
+"euro_currency",
+"government_bond"
+]
+},
+{
+"targetId": "german_hyperinflation_of_1923",
+"ingredientIds": [
+"hyperinflation_in_weimar_germany",
+"banknote"
+]
+},
+{
+"targetId": "great_recession",
+"ingredientIds": [
+"global_financial_crisis_of_2008",
+"stock_index"
+]
+},
+{
+"targetId": "covid_19_recession",
+"ingredientIds": [
+"covid_19_pandemic",
+"great_recession"
+]
+},
+{
+"targetId": "chernobyl_disaster",
+"ingredientIds": [
+"nuclear_reactor",
+"fire"
+]
+},
+{
+"targetId": "fukushima_daiichi_nuclear_disaster",
+"ingredientIds": [
+"nuclear_reactor",
+"tsunami"
+]
+},
+{
+"targetId": "rana_plaza_collapse",
+"ingredientIds": [
+"reinforced_concrete",
+"sewing_machine"
+]
+},
+{
+"targetId": "sampoong_department_store_collapse",
+"ingredientIds": [
+"reinforced_concrete",
+"escalator"
+]
+},
+{
+"targetId": "2021_pacific_northwest_heat_dome",
+"ingredientIds": [
+"jet_stream",
+"greenhouse_effect"
+]
+},
+{
+"targetId": "great_fire_of_london",
+"ingredientIds": [
+"fire",
+"city"
+]
+},
+{
+"targetId": "chicago_fire_of_1871",
+"ingredientIds": [
+"fire",
+"exp26_elevated_boardwalk_road"
+]
+},
+{
+"targetId": "triangle_shirtwaist_factory_fire",
+"ingredientIds": [
+"fire",
+"sewing_machine"
+]
+},
+{
+"targetId": "grenfell_tower_fire",
+"ingredientIds": [
+"fire",
+"exp26_weatherboard_cladding"
+]
+},
+{
+"targetId": "centralia_mine_fire",
+"ingredientIds": [
+"fire",
+"anc27_underground_mine_gallery"
+]
+},
+{
+"targetId": "great_barrier_reef_bleaching_event",
+"ingredientIds": [
+"coral_reef",
+"greenhouse_effect"
+]
+},
+{
+"targetId": "amazon_rainforest_fires",
+"ingredientIds": [
+"fire",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "humoral_theory",
+"ingredientIds": [
+"medicine",
+"aristotle"
+]
+},
+{
+"targetId": "germ_free_surgery",
+"ingredientIds": [
+"aseptic_technique",
+"surgical_mask"
+]
+},
+{
+"targetId": "radiotherapy",
+"ingredientIds": [
+"x_ray_radiography",
+"marie_curie"
+]
+},
+{
+"targetId": "immunotherapy",
+"ingredientIds": [
+"immunology",
+"oncology"
+]
+},
+{
+"targetId": "car_t_cell_therapy",
+"ingredientIds": [
+"immunotherapy",
+"gene_editing_therapy"
+]
+},
+{
+"targetId": "prosthetic_limb",
+"ingredientIds": [
+"prosthetic_hand",
+"steel"
+]
+},
+{
+"targetId": "bionic_eye",
+"ingredientIds": [
+"exp26_photodiode_package",
+"brain_computer_interface"
+]
+},
+{
+"targetId": "biobank",
+"ingredientIds": [
+"blood_bank",
+"database"
+]
+},
+{
+"targetId": "clinical_trial",
+"ingredientIds": [
+"medicine",
+"placebo_effect"
+]
+},
+{
+"targetId": "double_blind_trial",
+"ingredientIds": [
+"clinical_trial",
+"placebo_effect"
+]
+},
+{
+"targetId": "placebo_effect",
+"ingredientIds": [
+"medicine",
+"symbolic_thought"
+]
+},
+{
+"targetId": "evidence_based_medicine",
+"ingredientIds": [
+"clinical_trial",
+"medicine"
+]
+},
+{
+"targetId": "personalized_medicine",
+"ingredientIds": [
+"medicine",
+"human_genome_project"
+]
+},
+{
+"targetId": "neuroprosthetics",
+"ingredientIds": [
+"prosthetic_limb",
+"brain_computer_interface"
+]
+},
+{
+"targetId": "artificial_pancreas",
+"ingredientIds": [
+"insulin_pump",
+"continuous_glucose_monitor"
+]
+},
+{
+"targetId": "oncology",
+"ingredientIds": [
+"pathology",
+"histology"
+]
+},
+{
+"targetId": "speciation",
+"ingredientIds": [
+"natural_selection",
+"mutation"
+]
+},
+{
+"targetId": "adaptive_radiation",
+"ingredientIds": [
+"speciation",
+"charles_darwin"
+]
+},
+{
+"targetId": "convergent_evolution",
+"ingredientIds": [
+"natural_selection",
+"phylogenetic_tree"
+]
+},
+{
+"targetId": "kin_selection",
+"ingredientIds": [
+"natural_selection",
+"social_gathering"
+]
+},
+{
+"targetId": "phylogenetic_tree",
+"ingredientIds": [
+"linnaean_taxonomy",
+"natural_selection"
+]
+},
+{
+"targetId": "linnaean_taxonomy",
+"ingredientIds": [
+"anatomical_atlas",
+"papyrus_scroll"
+]
+},
+{
+"targetId": "binomial_nomenclature",
+"ingredientIds": [
+"linnaean_taxonomy",
+"exp26_alphabetical_card_index"
+]
+},
+{
+"targetId": "rna_world_hypothesis",
+"ingredientIds": [
+"ribosome",
+"central_dogma_of_molecular_biology"
+]
+},
+{
+"targetId": "gel_electrophoresis",
+"ingredientIds": [
+"dna_double_helix",
+"electricity"
+]
+},
+{
+"targetId": "synthetic_biology",
+"ingredientIds": [
+"plasmid",
+"computer"
+]
+},
+{
+"targetId": "directed_evolution",
+"ingredientIds": [
+"natural_selection",
+"polymerase_chain_reaction"
+]
+},
+{
+"targetId": "gene_drive",
+"ingredientIds": [
+"crispr_cas9",
+"natural_selection"
+]
+},
+{
+"targetId": "gfp",
+"ingredientIds": [
+"bioluminescence",
+"plasmid"
+]
+},
+{
+"targetId": "mycorrhiza",
+"ingredientIds": [
+"mycelium",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "food_web",
+"ingredientIds": [
+"photosynthesis",
+"natural_selection"
+]
+},
+{
+"targetId": "keystone_species",
+"ingredientIds": [
+"food_web",
+"coral_reef"
+]
+},
+{
+"targetId": "biodiversity_hotspot",
+"ingredientIds": [
+"linnaean_taxonomy",
+"coral_reef"
+]
+},
+{
+"targetId": "ecological_restoration",
+"ingredientIds": [
+"ecological_succession",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "rewilding",
+"ingredientIds": [
+"ecological_restoration",
+"keystone_species"
+]
+},
+{
+"targetId": "seed_bank",
+"ingredientIds": [
+"seeds_container",
+"refrigerator"
+]
+},
+{
+"targetId": "gene_bank",
+"ingredientIds": [
+"seed_bank",
+"database"
+]
+},
+{
+"targetId": "wildlife_corridor",
+"ingredientIds": [
+"food_web",
+"highway_system"
+]
+},
+{
+"targetId": "mycelium",
+"ingredientIds": [
+"exp26_compound_microscope",
+"wood"
+]
+},
+{
+"targetId": "lichen",
+"ingredientIds": [
+"mycelium",
+"photosynthesis"
+]
+},
+{
+"targetId": "tardigrade",
+"ingredientIds": [
+"extremophile",
+"exp26_compound_microscope"
+]
+},
+{
+"targetId": "deep_sea_vent_ecosystem",
+"ingredientIds": [
+"hydrothermal_vent",
+"extremophile"
+]
+},
+{
+"targetId": "hydrothermal_vent_worm",
+"ingredientIds": [
+"deep_sea_vent_ecosystem",
+"electron_microscope"
+]
+},
+{
+"targetId": "atomic_theory",
+"ingredientIds": [
+"dalton_s_atomic_model",
+"brownian_motion"
+]
+},
+{
+"targetId": "dalton_s_atomic_model",
+"ingredientIds": [
+"chemistry",
+"exp28_roman_steelyard"
+]
+},
+{
+"targetId": "metallic_bond",
+"ingredientIds": [
+"atomic_theory",
+"copper"
+]
+},
+{
+"targetId": "van_der_waals_force",
+"ingredientIds": [
+"atomic_theory",
+"kinetic_theory_of_gases"
+]
+},
+{
+"targetId": "electronegativity",
+"ingredientIds": [
+"periodic_table",
+"covalent_bond"
+]
+},
+{
+"targetId": "solvay_process",
+"ingredientIds": [
+"salt",
+"lime"
+]
+},
+{
+"targetId": "ostwald_process",
+"ingredientIds": [
+"haber_process",
+"catalysis"
+]
+},
+{
+"targetId": "galvanization",
+"ingredientIds": [
+"steel",
+"electroplating"
+]
+},
+{
+"targetId": "polymerization",
+"ingredientIds": [
+"plastic",
+"catalysis"
+]
+},
+{
+"targetId": "vulcanization",
+"ingredientIds": [
+"vulcanized_rubber",
+"polymerization"
+]
+},
+{
+"targetId": "aerogel",
+"ingredientIds": [
+"silica_gel",
+"supercritical_fluid"
+]
+},
+{
+"targetId": "quantum_dot",
+"ingredientIds": [
+"nanoparticle",
+"exp26_doped_silicon_wafer"
+]
+},
+{
+"targetId": "metal_organic_framework",
+"ingredientIds": [
+"crystallography",
+"fullerene"
+]
+},
+{
+"targetId": "zeolite",
+"ingredientIds": [
+"crystallography",
+"silica_gel"
+]
+},
+{
+"targetId": "shape_memory_alloy",
+"ingredientIds": [
+"metallurgy",
+"exp26_watch_mainspring"
+]
+},
+{
+"targetId": "superalloy",
+"ingredientIds": [
+"metallurgy",
+"rocket_engine"
+]
+},
+{
+"targetId": "conductive_polymer",
+"ingredientIds": [
+"polymerization",
+"electricity"
+]
+},
+{
+"targetId": "high_entropy_alloy",
+"ingredientIds": [
+"superalloy",
+"entropy"
+]
+},
+{
+"targetId": "direct_air_capture_sorbent",
+"ingredientIds": [
+"carbon_capture_solvent",
+"zeolite"
+]
+},
+{
+"targetId": "artificial_photosynthesis",
+"ingredientIds": [
+"photosynthesis",
+"photocatalysis"
+]
+},
+{
+"targetId": "electrochemical_synthesis",
+"ingredientIds": [
+"electrolysis",
+"catalysis"
+]
+},
+{
+"targetId": "3d_printing_resin",
+"ingredientIds": [
+"3d_printer",
+"polymerization"
+]
+},
+{
+"targetId": "surfactant",
+"ingredientIds": [
+"soap_bar",
+"emulsion"
+]
+},
+{
+"targetId": "liquid_crystal",
+"ingredientIds": [
+"crystallography",
+"electricity"
+]
+},
+{
+"targetId": "glass_transition",
+"ingredientIds": [
+"glass",
+"thermodynamics"
+]
+},
+{
+"targetId": "crystallography",
+"ingredientIds": [
+"x_ray_diffraction",
+"periodic_table"
+]
+},
+{
+"targetId": "mass_spectrometry",
+"ingredientIds": [
+"mass_spectrometer",
+"chemistry"
+]
+},
+{
+"targetId": "titration",
+"ingredientIds": [
+"laboratory_pipette",
+"volumetric_flask"
+]
+},
+{
+"targetId": "buffer_solution",
+"ingredientIds": [
+"titration",
+"chemical_equilibrium"
+]
+},
+{
+"targetId": "noether_s_theorem",
+"ingredientIds": [
+"lagrangian_mechanics",
+"linear_algebra"
+]
+},
+{
+"targetId": "pauli_exclusion_principle",
+"ingredientIds": [
+"quantum_mechanics",
+"electron"
+]
+},
+{
+"targetId": "quantum_entanglement",
+"ingredientIds": [
+"quantum_mechanics",
+"photon"
+]
+},
+{
+"targetId": "quantum_superposition",
+"ingredientIds": [
+"quantum_mechanics",
+"wave_particle_duality"
+]
+},
+{
+"targetId": "standard_model_of_particle_physics",
+"ingredientIds": [
+"higgs_mechanism",
+"quantum_chromodynamics"
+]
+},
+{
+"targetId": "higgs_mechanism",
+"ingredientIds": [
+"higgs_boson",
+"quantum_field_theory"
+]
+},
+{
+"targetId": "electroweak_theory",
+"ingredientIds": [
+"w_boson",
+"photon"
+]
+},
+{
+"targetId": "quantum_chromodynamics",
+"ingredientIds": [
+"gluon",
+"strange_quark"
+]
+},
+{
+"targetId": "string_theory",
+"ingredientIds": [
+"quantum_field_theory",
+"general_relativity"
+]
+},
+{
+"targetId": "loop_quantum_gravity",
+"ingredientIds": [
+"general_relativity",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "inflationary_cosmology",
+"ingredientIds": [
+"big_bang_theory",
+"higgs_mechanism"
+]
+},
+{
+"targetId": "mond_theory",
+"ingredientIds": [
+"newton_s_laws_of_motion",
+"galaxy_cluster"
+]
+},
+{
+"targetId": "zeroth_law_of_thermodynamics",
+"ingredientIds": [
+"thermodynamics",
+"thermometer"
+]
+},
+{
+"targetId": "second_law_of_thermodynamics",
+"ingredientIds": [
+"thermodynamics",
+"entropy"
+]
+},
+{
+"targetId": "butterfly_effect",
+"ingredientIds": [
+"lorenz_attractor",
+"weather_radar"
+]
+},
+{
+"targetId": "set_theory",
+"ingredientIds": [
+"boolean_algebra",
+"prime_number"
+]
+},
+{
+"targetId": "godel_incompleteness_theorems",
+"ingredientIds": [
+"set_theory",
+"entscheidungsproblem"
+]
+},
+{
+"targetId": "prime_number_theorem",
+"ingredientIds": [
+"prime_number",
+"calculus"
+]
+},
+{
+"targetId": "euler_identity",
+"ingredientIds": [
+"euler_s_formula",
+"fourier_transform"
+]
+},
+{
+"targetId": "tensor_calculus",
+"ingredientIds": [
+"calculus",
+"linear_algebra"
+]
+},
+{
+"targetId": "finite_element_method",
+"ingredientIds": [
+"differential_equations",
+"linear_algebra"
+]
+},
+{
+"targetId": "cellular_automaton",
+"ingredientIds": [
+"turing_machine",
+"graph_theory"
+]
+},
+{
+"targetId": "optimal_control_theory",
+"ingredientIds": [
+"differential_equations",
+"kalman_filter"
+]
+},
+{
+"targetId": "elliptic_curve_cryptography",
+"ingredientIds": [
+"public_key_cryptography",
+"complex_analysis"
+]
+},
+{
+"targetId": "category_theory",
+"ingredientIds": [
+"set_theory",
+"graph_theory"
+]
+},
+{
+"targetId": "numerical_analysis",
+"ingredientIds": [
+"calculus",
+"computer"
+]
+},
+{
+"targetId": "computational_fluid_dynamics",
+"ingredientIds": [
+"navier_stokes_equations",
+"supercomputer"
+]
+},
+{
+"targetId": "finite_difference_method",
+"ingredientIds": [
+"numerical_analysis",
+"differential_equations"
+]
+},
+{
+"targetId": "doppler_effect",
+"ingredientIds": [
+"exp26_steam_whistle",
+"locomotive"
+]
+},
+{
+"targetId": "photoelectric_effect",
+"ingredientIds": [
+"photon",
+"electron"
+]
+},
+{
+"targetId": "compton_scattering",
+"ingredientIds": [
+"photon",
+"x_ray_radiography"
+]
+},
+{
+"targetId": "casimir_effect",
+"ingredientIds": [
+"quantum_field_theory",
+"plasma_physics"
+]
+},
+{
+"targetId": "fermi_gas",
+"ingredientIds": [
+"pauli_exclusion_principle",
+"kinetic_theory_of_gases"
+]
+},
+{
+"targetId": "milankovitch_cycles",
+"ingredientIds": [
+"ice_age",
+"kepler_s_laws"
+]
+},
+{
+"targetId": "climate_sensitivity",
+"ingredientIds": [
+"enhanced_greenhouse_effect",
+"thermometer"
+]
+},
+{
+"targetId": "younger_dryas",
+"ingredientIds": [
+"ice_age",
+"thermohaline_circulation"
+]
+},
+{
+"targetId": "holocene",
+"ingredientIds": [
+"ice_age",
+"anc27_raised_field_agriculture"
+]
+},
+{
+"targetId": "tidal_bore",
+"ingredientIds": [
+"anc27_marine_tide_observation",
+"estuary"
+]
+},
+{
+"targetId": "sediment_core",
+"ingredientIds": [
+"sediment_chunk",
+"cordless_drill"
+]
+},
+{
+"targetId": "paleomagnetism",
+"ingredientIds": [
+"earth_s_magnetic_field",
+"rock_cycle"
+]
+},
+{
+"targetId": "aurora",
+"ingredientIds": [
+"aurora_borealis",
+"aurora_australis"
+]
+},
+{
+"targetId": "soil_salinization",
+"ingredientIds": [
+"salt",
+"anc27_irrigation_headgate"
+]
+},
+{
+"targetId": "groundwater_depletion",
+"ingredientIds": [
+"aquifer",
+"exp26_multi_stage_piston_pump"
+]
+},
+{
+"targetId": "watershed",
+"ingredientIds": [
+"water_cycle",
+"anc27_river_diversion_canal"
+]
+},
+{
+"targetId": "permafrost_carbon_feedback",
+"ingredientIds": [
+"permafrost",
+"carbon_cycle"
+]
+},
+{
+"targetId": "sea_level_rise",
+"ingredientIds": [
+"ice_shelf",
+"enhanced_greenhouse_effect"
+]
+},
+{
+"targetId": "managed_retreat",
+"ingredientIds": [
+"coastal_erosion",
+"city"
+]
+},
+{
+"targetId": "geoengineering",
+"ingredientIds": [
+"atmospheric_carbon_mineralizer",
+"orbital_climate_shade"
+]
+},
+{
+"targetId": "marine_cloud_brightening",
+"ingredientIds": [
+"geoengineering",
+"salt"
+]
+},
+{
+"targetId": "carbon_budget",
+"ingredientIds": [
+"carbon_cycle",
+"enhanced_greenhouse_effect"
+]
+},
+{
+"targetId": "planetary_boundaries",
+"ingredientIds": [
+"carbon_budget",
+"anthropocene_concept"
+]
+},
+{
+"targetId": "earth_system_model",
+"ingredientIds": [
+"supercomputer",
+"climate_sensitivity"
+]
+},
+{
+"targetId": "ball_lightning",
+"ingredientIds": [
+"lightning",
+"plasma_physics"
+]
+},
+{
+"targetId": "volcanic_lightning",
+"ingredientIds": [
+"lightning",
+"hotspot_volcano"
+]
+},
+{
+"targetId": "cosmic_web",
+"ingredientIds": [
+"observable_universe",
+"dark_matter_hypothesis"
+]
+},
+{
+"targetId": "andromeda_galaxy",
+"ingredientIds": [
+"edwin_hubble",
+"milky_way"
+]
+},
+{
+"targetId": "local_group",
+"ingredientIds": [
+"milky_way",
+"andromeda_galaxy"
+]
+},
+{
+"targetId": "virgo_supercluster",
+"ingredientIds": [
+"local_group",
+"galaxy_cluster"
+]
+},
+{
+"targetId": "supermassive_black_hole",
+"ingredientIds": [
+"black_hole",
+"galaxy_formation"
+]
+},
+{
+"targetId": "supermassive_black_hole",
+"ingredientIds": [
+"black_hole",
+"quasar"
+]
+},
+{
+"targetId": "stellar_black_hole",
+"ingredientIds": [
+"black_hole",
+"supernova"
+]
+},
+{
+"targetId": "accretion_disk",
+"ingredientIds": [
+"black_hole",
+"plasma_physics"
+]
+},
+{
+"targetId": "wolf_rayet_star",
+"ingredientIds": [
+"blue_supergiant",
+"solar_wind"
+]
+},
+{
+"targetId": "trojan_asteroid",
+"ingredientIds": [
+"asteroid_belt",
+"lagrange_point"
+]
+},
+{
+"targetId": "interstellar_object",
+"ingredientIds": [
+"comet_nucleus",
+"observable_universe"
+]
+},
+{
+"targetId": "oumuamua",
+"ingredientIds": [
+"interstellar_object",
+"telescope"
+]
+},
+{
+"targetId": "bennu_asteroid",
+"ingredientIds": [
+"near_earth_object",
+"spectroscope"
+]
+},
+{
+"targetId": "perseid_meteor_shower",
+"ingredientIds": [
+"meteor_shower",
+"exp26_hand_drawn_star_chart"
+]
+},
+{
+"targetId": "coronal_mass_ejection",
+"ingredientIds": [
+"solar_flare",
+"sunspot"
+]
+},
+{
+"targetId": "artemis_program",
+"ingredientIds": [
+"apollo_program",
+"lunar_gateway"
+]
+},
+{
+"targetId": "new_horizons_probe",
+"ingredientIds": [
+"pioneer_probes",
+"kuiper_belt"
+]
+},
+{
+"targetId": "juno_mission",
+"ingredientIds": [
+"pioneer_probes",
+"solar_panel"
+]
+},
+{
+"targetId": "europa_clipper",
+"ingredientIds": [
+"juno_mission",
+"ocean_world"
+]
+},
+{
+"targetId": "dragon_spacecraft",
+"ingredientIds": [
+"space_capsule",
+"rocket_engine"
+]
+},
+{
+"targetId": "curiosity_rover",
+"ingredientIds": [
+"mars_rover",
+"radioisotope_thermoelectric_generator"
+]
+},
+{
+"targetId": "perseverance_rover",
+"ingredientIds": [
+"curiosity_rover",
+"ingenuity_helicopter"
+]
+},
+{
+"targetId": "huygens_probe",
+"ingredientIds": [
+"cassini_huygens_mission",
+"space_capsule"
+]
+},
+{
+"targetId": "hayabusa_sample_return",
+"ingredientIds": [
+"near_earth_object",
+"space_capsule"
+]
+},
+{
+"targetId": "osiris_rex",
+"ingredientIds": [
+"bennu_asteroid",
+"space_capsule"
+]
+},
+{
+"targetId": "square_kilometre_array",
+"ingredientIds": [
+"radio_telescope",
+"supercomputer"
+]
+},
+{
+"targetId": "square_kilometre_array",
+"ingredientIds": [
+"radio_telescope",
+"computer"
+]
+},
+{
+"targetId": "mars_terraforming_concept",
+"ingredientIds": [
+"terraforming_system",
+"mars_rover"
+]
+},
+{
+"targetId": "bernal_sphere",
+"ingredientIds": [
+"space_station",
+"exp26_hollow_glass_sphere"
+]
+},
+{
+"targetId": "stanford_torus",
+"ingredientIds": [
+"space_station",
+"torus"
+]
+},
+{
+"targetId": "bishop_ring",
+"ingredientIds": [
+"stanford_torus",
+"carbon_nanotube"
+]
+},
+{
+"targetId": "dyson_swarm",
+"ingredientIds": [
+"dyson_sphere",
+"satellite"
+]
+},
+{
+"targetId": "interstellar_ark",
+"ingredientIds": [
+"generation_ship",
+"fusion_drive"
+]
+},
+{
+"targetId": "breakthrough_starshot",
+"ingredientIds": [
+"laser_sail",
+"laser"
+]
+},
+{
+"targetId": "mars_orbital_habitat",
+"ingredientIds": [
+"mars_cycler",
+"rotating_habitat"
+]
+},
+{
+"targetId": "planetary_defense",
+"ingredientIds": [
+"near_earth_object",
+"telescope"
+]
+},
+{
+"targetId": "dart_mission",
+"ingredientIds": [
+"planetary_defense",
+"space_capsule"
+]
+},
+{
+"targetId": "oberth_effect",
+"ingredientIds": [
+"gravity_assist",
+"rocket_engine"
+]
+},
+{
+"targetId": "fermi_paradox",
+"ingredientIds": [
+"drake_equation",
+"technosignature"
+]
+},
+{
+"targetId": "great_filter_hypothesis",
+"ingredientIds": [
+"fermi_paradox",
+"cretaceous_paleogene_extinction"
+]
+},
+{
+"targetId": "qwerty_keyboard",
+"ingredientIds": [
+"typewriter",
+"mechanical_keyboard"
+]
+},
+{
+"targetId": "html",
+"ingredientIds": [
+"http",
+"exp26_text_user_interface"
+]
+},
+{
+"targetId": "url",
+"ingredientIds": [
+"http",
+"postal_service"
+]
+},
+{
+"targetId": "dns",
+"ingredientIds": [
+"tcp_ip",
+"exp26_alphabetical_card_index"
+]
+},
+{
+"targetId": "usb",
+"ingredientIds": [
+"exp26_computer_bus_connector",
+"exp26_modular_signal_connector"
+]
+},
+{
+"targetId": "edge_computing",
+"ingredientIds": [
+"data_center_server_rack",
+"mesh_network"
+]
+},
+{
+"targetId": "diffusion_model",
+"ingredientIds": [
+"neural_network",
+"brownian_motion"
+]
+},
+{
+"targetId": "ai_alignment",
+"ingredientIds": [
+"large_language_model",
+"game_theory"
+]
+},
+{
+"targetId": "explainable_ai",
+"ingredientIds": [
+"neural_network",
+"decision_tree_algorithm"
+]
+},
+{
+"targetId": "social_network",
+"ingredientIds": [
+"internet",
+"graph_theory"
+]
+},
+{
+"targetId": "version_control",
+"ingredientIds": [
+"software",
+"exp26_alphabetical_card_index"
+]
+},
+{
+"targetId": "containerization",
+"ingredientIds": [
+"cargo_container",
+"software"
+]
+},
+{
+"targetId": "docker",
+"ingredientIds": [
+"containerization",
+"linux_kernel"
+]
+},
+{
+"targetId": "api",
+"ingredientIds": [
+"software",
+"exp26_modular_signal_connector"
+]
+},
+{
+"targetId": "relational_database",
+"ingredientIds": [
+"database",
+"set_theory"
+]
+},
+{
+"targetId": "nosql_database",
+"ingredientIds": [
+"database",
+"graph_theory"
+]
+},
+{
+"targetId": "data_warehouse",
+"ingredientIds": [
+"database",
+"automated_warehouse"
+]
+},
+{
+"targetId": "optical_character_recognition",
+"ingredientIds": [
+"scanner",
+"computer"
+]
+},
+{
+"targetId": "digital_twin",
+"ingredientIds": [
+"internet_of_things",
+"supercomputer"
+]
+},
+{
+"targetId": "dna_data_storage",
+"ingredientIds": [
+"dna_double_helix",
+"database"
+]
+},
+{
+"targetId": "memristor",
+"ingredientIds": [
+"resistor",
+"capacitor"
+]
+},
+{
+"targetId": "content_delivery_network",
+"ingredientIds": [
+"internet",
+"data_center_server_rack"
+]
+},
+{
+"targetId": "cybersecurity",
+"ingredientIds": [
+"cryptography",
+"computer_network"
+]
+},
+{
+"targetId": "firewall",
+"ingredientIds": [
+"computer_network",
+"exp26_refractory_brick"
+]
+},
+{
+"targetId": "password_manager",
+"ingredientIds": [
+"database",
+"cryptography"
+]
+},
+{
+"targetId": "watt_steam_engine",
+"ingredientIds": [
+"steam_engine",
+"james_watt"
+]
+},
+{
+"targetId": "jet_engine",
+"ingredientIds": [
+"internal_combustion_engine",
+"exp26_impulse_turbine"
+]
+},
+{
+"targetId": "wankel_engine",
+"ingredientIds": [
+"internal_combustion_engine",
+"exp26_rotary_steam_engine"
+]
+},
+{
+"targetId": "direct_current_transmission",
+"ingredientIds": [
+"electricity",
+"exp28_mercury_arc_rectifier"
+]
+},
+{
+"targetId": "floating_wind_turbine",
+"ingredientIds": [
+"wind_turbine",
+"exp26_pontoon_float"
+]
+},
+{
+"targetId": "concentrated_solar_power",
+"ingredientIds": [
+"solar_panel",
+"exp26_polished_concave_mirror"
+]
+},
+{
+"targetId": "perovskite_solar_cell",
+"ingredientIds": [
+"perovskite_crystal",
+"solar_panel"
+]
+},
+{
+"targetId": "geothermal_power_plant",
+"ingredientIds": [
+"steam_turbine",
+"hotspot_volcano"
+]
+},
+{
+"targetId": "nuclear_fission_reactor",
+"ingredientIds": [
+"nuclear_reactor",
+"neutron"
+]
+},
+{
+"targetId": "boiling_water_reactor",
+"ingredientIds": [
+"nuclear_fission_reactor",
+"steam_turbine"
+]
+},
+{
+"targetId": "laser_ignition_fusion",
+"ingredientIds": [
+"laser",
+"inertial_confinement_fusion"
+]
+},
+{
+"targetId": "thorium_fuel_cycle",
+"ingredientIds": [
+"nuclear_fission_reactor",
+"periodic_table"
+]
+},
+{
+"targetId": "radioisotope_thermoelectric_generator",
+"ingredientIds": [
+"discovery_of_radioactivity",
+"generator"
+]
+},
+{
+"targetId": "regenerative_braking",
+"ingredientIds": [
+"exp26_dc_traction_motor",
+"generator"
+]
+},
+{
+"targetId": "hyperloop_concept",
+"ingredientIds": [
+"maglev_freight",
+"tunnel_boring_machine"
+]
+},
+{
+"targetId": "selective_laser_sintering",
+"ingredientIds": [
+"3d_printer",
+"laser"
+]
+},
+{
+"targetId": "computer_aided_design",
+"ingredientIds": [
+"computer_graphics",
+"euclid"
+]
+},
+{
+"targetId": "self_driving_car",
+"ingredientIds": [
+"autonomous_vehicle",
+"battery_electric_vehicle"
+]
+},
+{
+"targetId": "sonar",
+"ingredientIds": [
+"exp26_electronic_depth_sounder",
+"radio"
+]
+},
+{
+"targetId": "semiconductor_fabrication",
+"ingredientIds": [
+"photolithography",
+"exp26_doped_silicon_wafer"
+]
+},
+{
+"targetId": "wafer_fabrication",
+"ingredientIds": [
+"semiconductor_fabrication",
+"clean_room"
+]
+},
+{
+"targetId": "wastewater_treatment",
+"ingredientIds": [
+"exp26_separated_sewer_network",
+"exp26_slow_sand_water_filter"
+]
+},
+{
+"targetId": "district_heating",
+"ingredientIds": [
+"geothermal_power_plant",
+"exp26_pressure_water_main"
+]
+},
+{
+"targetId": "carbon_capture_plant",
+"ingredientIds": [
+"carbon_capture_solvent",
+"exp26_pressure_vessel_parts"
+]
+},
+{
+"targetId": "direct_air_capture_plant",
+"ingredientIds": [
+"direct_air_capture_sorbent",
+"carbon_capture_plant"
+]
+},
+{
+"targetId": "cement_kiln",
+"ingredientIds": [
+"portland_cement",
+"anc27_downdraft_pottery_kiln"
+]
+},
+{
+"targetId": "synthetic_biology_factory",
+"ingredientIds": [
+"synthetic_biology",
+"assembly_line"
+]
+},
+{
+"targetId": "container_port",
+"ingredientIds": [
+"cargo_container",
+"shipping_port_crane"
+]
+},
+{
+"targetId": "floating_nuclear_power_plant",
+"ingredientIds": [
+"nuclear_fission_reactor",
+"exp26_pontoon_float"
+]
+},
+{
+"targetId": "acheulean_hand_axe",
+"ingredientIds": [
+"oldowan_stone_tools",
+"hand_axe_head"
+]
+},
+{
+"targetId": "mousterian_tool",
+"ingredientIds": [
+"acheulean_hand_axe",
+"levallois_core"
+]
+},
+{
+"targetId": "clovis_point",
+"ingredientIds": [
+"stone_spearhead",
+"pressure_flaker"
+]
+},
+{
+"targetId": "composite_bow",
+"ingredientIds": [
+"bow_and_arrow",
+"ochre_gum_adhesive"
+]
+},
+{
+"targetId": "boats_of_reed",
+"ingredientIds": [
+"exp26_reed_bundle_canoe",
+"exp26_reed_pontoon_float"
+]
+},
+{
+"targetId": "outrigger_canoe",
+"ingredientIds": [
+"exp26_outrigger_canoe_hull",
+"exp26_lateen_yard_rig"
+]
+},
+{
+"targetId": "junk_ship",
+"ingredientIds": [
+"exp26_frame_first_ship_hull",
+"exp26_paneled_linen_sail"
+]
+},
+{
+"targetId": "armillary_sphere",
+"ingredientIds": [
+"celestial_globe",
+"exp26_calibrated_sundial"
+]
+},
+{
+"targetId": "counting_rods",
+"ingredientIds": [
+"counting_rod",
+"abacus"
+]
+},
+{
+"targetId": "phaistos_disc",
+"ingredientIds": [
+"clay_tablet",
+"anc27_coin_striking_die"
+]
+},
+{
+"targetId": "linear_b_tablet",
+"ingredientIds": [
+"clay_tablet",
+"anc27_census_registration_tablet"
+]
+},
+{
+"targetId": "bamboo_slips",
+"ingredientIds": [
+"anc27_wooden_writing_slip",
+"exp26_twisted_bast_strand"
+]
+},
+{
+"targetId": "oracle_bone_script",
+"ingredientIds": [
+"bone",
+"language"
+]
+},
+{
+"targetId": "hieroglyphic_inscription",
+"ingredientIds": [
+"papyrus_scroll",
+"exp26_forged_cold_chisel"
+]
+},
+{
+"targetId": "tower_clock",
+"ingredientIds": [
+"exp26_weight_driven_clock",
+"gothic_cathedral"
+]
+},
+{
+"targetId": "damascus_steel",
+"ingredientIds": [
+"wootz_steel",
+"anc27_iron_smithing_forge"
+]
+},
+{
+"targetId": "wootz_steel",
+"ingredientIds": [
+"steel",
+"exp26_clay_crucible"
+]
+},
+{
+"targetId": "blast_furnace_ancient_china",
+"ingredientIds": [
+"blast_furnace",
+"anc27_bellows_waterwheel_drive"
+]
+},
+{
+"targetId": "corbel_vault",
+"ingredientIds": [
+"anc27_corbelled_stone_chamber",
+"exp26_barrel_vault"
+]
+},
+{
+"targetId": "pyramid_construction_ramp",
+"ingredientIds": [
+"anc27_stepped_stone_pyramid",
+"anc27_timber_hauling_wagon"
+]
+},
+{
+"targetId": "noria_water_wheel",
+"ingredientIds": [
+"exp26_overshot_waterwheel",
+"exp26_chain_of_pots_lift"
+]
+},
+{
+"targetId": "qanat_irrigation",
+"ingredientIds": [
+"anc27_ancient_qanat_tunnel",
+"anc27_main_distribution_canal"
+]
+},
+{
+"targetId": "terrace_farming",
+"ingredientIds": [
+"anc27_terraced_hillside_field",
+"anc27_irrigation_water_gate"
+]
+},
+{
+"targetId": "chinampa_agriculture",
+"ingredientIds": [
+"anc27_raised_marsh_causeway",
+"anc27_mulched_crop_bed"
+]
+},
+{
+"targetId": "crop_rotation",
+"ingredientIds": [
+"anc27_legume_rotation_field",
+"anc27_manured_agricultural_field"
+]
+},
+{
+"targetId": "megalithic_observatory",
+"ingredientIds": [
+"stonehenge",
+"anc27_solar_calendar_circle"
+]
+},
+{
+"targetId": "gobekli_tepe",
+"ingredientIds": [
+"anc27_megalithic_triliton",
+"anc27_orthostatic_wall"
+]
+},
+{
+"targetId": "catalhoyuk",
+"ingredientIds": [
+"anc27_mud_brick_courtyard_house",
+"anc27_plastered_floor_room"
+]
+},
+{
+"targetId": "mohenjo_daro",
+"ingredientIds": [
+"anc27_covered_street_drain",
+"anc27_public_bath_complex"
+]
+},
+{
+"targetId": "petra_water_system",
+"ingredientIds": [
+"anc27_rock_cut_cliff_temple",
+"anc27_rock_hewn_cistern"
+]
+},
+{
+"targetId": "machu_picchu_terraces",
+"ingredientIds": [
+"terrace_farming",
+"anc27_andean_highland_road_segment"
+]
+},
+{
+"targetId": "great_zimbabwe",
+"ingredientIds": [
+"anc27_cyclopean_stone_masonry",
+"indian_ocean_trade_network"
+]
+},
+{
+"targetId": "angkor_hydraulic_system",
+"ingredientIds": [
+"anc27_main_distribution_canal",
+"anc27_column_and_lintel_temple"
+]
+},
+{
+"targetId": "grand_canal_of_china",
+"ingredientIds": [
+"canal_lock",
+"anc27_river_diversion_canal"
+]
+},
+{
+"targetId": "barter_economy",
+"ingredientIds": [
+"trade",
+"anc27_market_stall_arcade"
+]
+},
+{
+"targetId": "coinage",
+"ingredientIds": [
+"anc27_coin_striking_die",
+"anc27_copper_trade_ingot"
+]
+},
+{
+"targetId": "lydian_electrum_coin",
+"ingredientIds": [
+"coinage",
+"anc27_bronze_cash_coin"
+]
+},
+{
+"targetId": "bond_market",
+"ingredientIds": [
+"government_bond",
+"stock_exchange"
+]
+},
+{
+"targetId": "physiocracy",
+"ingredientIds": [
+"agriculture",
+"money"
+]
+},
+{
+"targetId": "laissez_faire_economics",
+"ingredientIds": [
+"physiocracy",
+"industrial_capitalism"
+]
+},
+{
+"targetId": "keynesian_economics",
+"ingredientIds": [
+"great_depression",
+"government"
+]
+},
+{
+"targetId": "monetarism",
+"ingredientIds": [
+"keynesian_economics",
+"central_bank"
+]
+},
+{
+"targetId": "austrian_school_of_economics",
+"ingredientIds": [
+"laissez_faire_economics",
+"money"
+]
+},
+{
+"targetId": "marxian_economics",
+"ingredientIds": [
+"industrial_capitalism",
+"labor_union"
+]
+},
+{
+"targetId": "development_economics",
+"ingredientIds": [
+"industrial_revolution",
+"gini_coefficient"
+]
+},
+{
+"targetId": "circular_economy",
+"ingredientIds": [
+"industrial_capitalism",
+"carbon_cycle"
+]
+},
+{
+"targetId": "sharing_economy",
+"ingredientIds": [
+"internet",
+"barter_economy"
+]
+},
+{
+"targetId": "platform_economy",
+"ingredientIds": [
+"internet",
+"anc27_market_stall_arcade"
+]
+},
+{
+"targetId": "gig_economy",
+"ingredientIds": [
+"platform_economy",
+"smartphone"
+]
+},
+{
+"targetId": "universal_basic_income",
+"ingredientIds": [
+"welfare_state",
+"digital_payment"
+]
+},
+{
+"targetId": "progressive_taxation",
+"ingredientIds": [
+"taxation",
+"gini_coefficient"
+]
+},
+{
+"targetId": "value_added_tax",
+"ingredientIds": [
+"taxation",
+"anc27_merchant_partnership_contract"
+]
+},
+{
+"targetId": "credit_union",
+"ingredientIds": [
+"cooperative_movement",
+"money"
+]
+},
+{
+"targetId": "credit_default_swap",
+"ingredientIds": [
+"insurance_contract",
+"mortgage_backed_security"
+]
+},
+{
+"targetId": "mortgage_backed_security",
+"ingredientIds": [
+"government_bond",
+"insurance_contract"
+]
+},
+{
+"targetId": "quantitative_easing",
+"ingredientIds": [
+"central_bank",
+"bond_market"
+]
+},
+{
+"targetId": "gold_standard",
+"ingredientIds": [
+"money",
+"banknote"
+]
+},
+{
+"targetId": "special_economic_zone",
+"ingredientIds": [
+"container_port",
+"taxation"
+]
+},
+{
+"targetId": "silicon_valley_startup_ecosystem",
+"ingredientIds": [
+"semiconductor_fabrication",
+"venture_capital"
+]
+},
+{
+"targetId": "s_p_500",
+"ingredientIds": [
+"stock_index",
+"dow_jones_industrial_average"
+]
+},
+{
+"targetId": "nikkei_225",
+"ingredientIds": [
+"stock_index",
+"stock_exchange"
+]
+},
+{
+"targetId": "ftse_100",
+"ingredientIds": [
+"stock_index",
+"government_bond"
+]
+},
+{
+"targetId": "purchasing_power_parity",
+"ingredientIds": [
+"money",
+"gross_domestic_product"
+]
+},
+{
+"targetId": "gross_domestic_product",
+"ingredientIds": [
+"money",
+"census"
+]
+},
+{
+"targetId": "human_development_index",
+"ingredientIds": [
+"gross_domestic_product",
+"public_library"
+]
+},
+{
+"targetId": "laffer_curve",
+"ingredientIds": [
+"taxation",
+"gross_domestic_product"
+]
+},
+{
+"targetId": "supply_and_demand",
+"ingredientIds": [
+"anc27_market_stall_arcade",
+"money"
+]
+},
+{
+"targetId": "comparative_advantage",
+"ingredientIds": [
+"trade",
+"supply_and_demand"
+]
+},
+{
+"targetId": "tragedy_of_the_commons",
+"ingredientIds": [
+"prisoner_s_dilemma",
+"anc27_pasture_water_trough"
+]
+},
+{
+"targetId": "public_goods",
+"ingredientIds": [
+"tragedy_of_the_commons",
+"taxation"
+]
+},
+{
+"targetId": "externality",
+"ingredientIds": [
+"supply_and_demand",
+"industrial_revolution"
+]
+},
+{
+"targetId": "market_failure",
+"ingredientIds": [
+"externality",
+"public_goods"
+]
+},
+{
+"targetId": "creative_destruction",
+"ingredientIds": [
+"industrial_capitalism",
+"electric_light"
+]
+},
+{
+"targetId": "economies_of_scale",
+"ingredientIds": [
+"assembly_line",
+"supply_and_demand"
+]
+},
+{
+"targetId": "network_effect",
+"ingredientIds": [
+"internet",
+"supply_and_demand"
+]
+},
+{
+"targetId": "eight_hour_workday",
+"ingredientIds": [
+"labor_union",
+"exp26_weight_driven_clock"
+]
+},
+{
+"targetId": "minimum_wage",
+"ingredientIds": [
+"labor_union",
+"money"
+]
+},
+{
+"targetId": "social_safety_net",
+"ingredientIds": [
+"government",
+"welfare_state"
+]
+},
+{
+"targetId": "welfare_state",
+"ingredientIds": [
+"government",
+"insurance_contract"
+]
+},
+{
+"targetId": "social_security",
+"ingredientIds": [
+"welfare_state",
+"insurance_contract"
+]
+},
+{
+"targetId": "pension_system",
+"ingredientIds": [
+"social_security",
+"actuarial_table"
+]
+},
+{
+"targetId": "cooperative_movement",
+"ingredientIds": [
+"labor_union",
+"anc27_merchant_grain_warehouse"
+]
+},
+{
+"targetId": "microcredit",
+"ingredientIds": [
+"microfinance",
+"credit_union"
+]
+},
+{
+"targetId": "remittance",
+"ingredientIds": [
+"money",
+"postal_service"
+]
+},
+{
+"targetId": "mobile_money",
+"ingredientIds": [
+"smartphone",
+"digital_payment"
+]
+},
+{
+"targetId": "contactless_payment",
+"ingredientIds": [
+"nfc_payment_tag",
+"digital_payment"
+]
+},
+{
+"targetId": "sovereign_default",
+"ingredientIds": [
+"government_bond",
+"debt_spiral"
+]
+},
+{
+"targetId": "austerity_policy",
+"ingredientIds": [
+"debt_spiral",
+"government"
+]
+},
+{
+"targetId": "marshall_plan",
+"ingredientIds": [
+"bretton_woods_system",
+"treaty"
+]
+},
+{
+"targetId": "new_deal",
+"ingredientIds": [
+"great_depression",
+"welfare_state"
+]
+},
+{
+"targetId": "athenian_democracy",
+"ingredientIds": [
+"city",
+"anc27_public_assembly_plaza"
+]
+},
+{
+"targetId": "roman_republic",
+"ingredientIds": [
+"senate",
+"law"
+]
+},
+{
+"targetId": "senate",
+"ingredientIds": [
+"anc27_city_magistrate_court",
+"anc27_civic_meeting_courtyard"
+]
+},
+{
+"targetId": "magna_carta",
+"ingredientIds": [
+"law",
+"treaty"
+]
+},
+{
+"targetId": "english_bill_of_rights",
+"ingredientIds": [
+"magna_carta",
+"parliamentary_system"
+]
+},
+{
+"targetId": "united_states_constitution",
+"ingredientIds": [
+"representative_government",
+"english_bill_of_rights"
+]
+},
+{
+"targetId": "declaration_of_independence",
+"ingredientIds": [
+"freedom_of_the_press",
+"treaty"
+]
+},
+{
+"targetId": "declaration_of_the_rights_of_man",
+"ingredientIds": [
+"declaration_of_independence",
+"democracy"
+]
+},
+{
+"targetId": "universal_declaration_of_human_rights",
+"ingredientIds": [
+"declaration_of_the_rights_of_man",
+"united_nations"
+]
+},
+{
+"targetId": "geneva_conventions",
+"ingredientIds": [
+"red_cross",
+"treaty"
+]
+},
+{
+"targetId": "international_court_of_justice",
+"ingredientIds": [
+"united_nations",
+"anc27_city_magistrate_court"
+]
+},
+{
+"targetId": "african_union",
+"ingredientIds": [
+"european_union",
+"treaty"
+]
+},
+{
+"targetId": "asean",
+"ingredientIds": [
+"treaty",
+"indian_ocean_trade_network"
+]
+},
+{
+"targetId": "world_trade_organization",
+"ingredientIds": [
+"trade",
+"united_nations"
+]
+},
+{
+"targetId": "nato",
+"ingredientIds": [
+"treaty",
+"manhattan_project"
+]
+},
+{
+"targetId": "red_cross",
+"ingredientIds": [
+"field_hospital",
+"blood_bank"
+]
+},
+{
+"targetId": "international_space_treaty",
+"ingredientIds": [
+"treaty",
+"space_race"
+]
+},
+{
+"targetId": "paris_agreement",
+"ingredientIds": [
+"kyoto_protocol",
+"climate_sensitivity"
+]
+},
+{
+"targetId": "montreal_protocol",
+"ingredientIds": [
+"treaty",
+"ozone_hole"
+]
+},
+{
+"targetId": "convention_on_biological_diversity",
+"ingredientIds": [
+"treaty",
+"biodiversity_hotspot"
+]
+},
+{
+"targetId": "civil_service",
+"ingredientIds": [
+"government",
+"anc27_royal_tax_bureau"
+]
+},
+{
+"targetId": "public_school_system",
+"ingredientIds": [
+"teaching",
+"government"
+]
+},
+{
+"targetId": "universal_suffrage",
+"ingredientIds": [
+"secret_ballot",
+"democracy"
+]
+},
+{
+"targetId": "separation_of_powers",
+"ingredientIds": [
+"anc27_city_magistrate_court",
+"representative_government"
+]
+},
+{
+"targetId": "checks_and_balances",
+"ingredientIds": [
+"separation_of_powers",
+"senate"
+]
+},
+{
+"targetId": "federalism",
+"ingredientIds": [
+"separation_of_powers",
+"city"
+]
+},
+{
+"targetId": "constitutional_monarchy",
+"ingredientIds": [
+"parliamentary_system",
+"law"
+]
+},
+{
+"targetId": "republicanism",
+"ingredientIds": [
+"roman_republic",
+"representative_government"
+]
+},
+{
+"targetId": "parliamentary_system",
+"ingredientIds": [
+"representative_government",
+"senate"
+]
+},
+{
+"targetId": "presidential_system",
+"ingredientIds": [
+"united_states_constitution",
+"secret_ballot"
+]
+},
+{
+"targetId": "ombudsman",
+"ingredientIds": [
+"law",
+"freedom_of_the_press"
+]
+},
+{
+"targetId": "jury_trial",
+"ingredientIds": [
+"anc27_city_magistrate_court",
+"democracy"
+]
+},
+{
+"targetId": "habeas_corpus",
+"ingredientIds": [
+"magna_carta",
+"anc27_city_magistrate_court"
+]
+},
+{
+"targetId": "due_process",
+"ingredientIds": [
+"habeas_corpus",
+"law"
+]
+},
+{
+"targetId": "common_law",
+"ingredientIds": [
+"law",
+"jury_trial"
+]
+},
+{
+"targetId": "civil_law_code",
+"ingredientIds": [
+"law",
+"codex"
+]
+},
+{
+"targetId": "napoleonic_code",
+"ingredientIds": [
+"civil_law_code",
+"declaration_of_the_rights_of_man"
+]
+},
+{
+"targetId": "patent_system",
+"ingredientIds": [
+"copyright",
+"printing_press"
+]
+},
+{
+"targetId": "trademark",
+"ingredientIds": [
+"copyright",
+"anc27_market_stall_arcade"
+]
+},
+{
+"targetId": "freedom_of_information_law",
+"ingredientIds": [
+"freedom_of_the_press",
+"public_library"
+]
+},
+{
+"targetId": "census",
+"ingredientIds": [
+"anc27_census_registration_tablet",
+"city"
+]
+},
+{
+"targetId": "public_pension",
+"ingredientIds": [
+"pension_system",
+"government"
+]
+},
+{
+"targetId": "national_park_system",
+"ingredientIds": [
+"anc27_forest_garden_plot",
+"government"
+]
+},
+{
+"targetId": "police_force",
+"ingredientIds": [
+"law",
+"anc27_city_gate_complex"
+]
+},
+{
+"targetId": "civil_defense",
+"ingredientIds": [
+"emergency_services",
+"radio"
+]
+},
+{
+"targetId": "disaster_relief_agency",
+"ingredientIds": [
+"emergency_services",
+"red_cross"
+]
+},
+{
+"targetId": "ombudsman_institution",
+"ingredientIds": [
+"ombudsman",
+"government"
+]
+},
+{
+"targetId": "truth_and_reconciliation_commission",
+"ingredientIds": [
+"jury_trial",
+"treaty"
+]
+},
+{
+"targetId": "peacekeeping_mission",
+"ingredientIds": [
+"united_nations",
+"treaty"
+]
+},
+{
+"targetId": "diplomatic_passport",
+"ingredientIds": [
+"treaty",
+"paper"
+]
+},
+{
+"targetId": "ceasefire_agreement",
+"ingredientIds": [
+"armistice",
+"peacekeeping_mission"
+]
+},
+{
+"targetId": "international_arbitration",
+"ingredientIds": [
+"international_court_of_justice",
+"treaty"
+]
+},
+{
+"targetId": "roman_legion",
+"ingredientIds": [
+"phalanx_formation",
+"roman_road"
+]
+},
+{
+"targetId": "trebuchet",
+"ingredientIds": [
+"anc27_simple_lever_crane",
+"exp26_clock_weight"
+]
+},
+{
+"targetId": "pike_square",
+"ingredientIds": [
+"phalanx_formation",
+"gunpowder_artillery"
+]
+},
+{
+"targetId": "total_war",
+"ingredientIds": [
+"trench_warfare",
+"industrial_revolution"
+]
+},
+{
+"targetId": "blitzkrieg_doctrine",
+"ingredientIds": [
+"total_war",
+"radio"
+]
+},
+{
+"targetId": "atomic_age",
+"ingredientIds": [
+"manhattan_project",
+"nuclear_reactor"
+]
+},
+{
+"targetId": "nuclear_deterrence",
+"ingredientIds": [
+"atomic_age",
+"treaty"
+]
+},
+{
+"targetId": "cold_war",
+"ingredientIds": [
+"nato",
+"atomic_age"
+]
+},
+{
+"targetId": "nuclear_test_ban",
+"ingredientIds": [
+"nuclear_deterrence",
+"treaty"
+]
+},
+{
+"targetId": "land_mine_ban_treaty",
+"ingredientIds": [
+"treaty",
+"tripwire"
+]
+},
+{
+"targetId": "peacekeeping",
+"ingredientIds": [
+"united_nations",
+"armistice"
+]
+},
+{
+"targetId": "humanitarian_corridor",
+"ingredientIds": [
+"red_cross",
+"armistice"
+]
+},
+{
+"targetId": "demilitarized_zone",
+"ingredientIds": [
+"ceasefire_agreement",
+"berlin_wall"
+]
+},
+{
+"targetId": "marshall_plan_reconstruction",
+"ingredientIds": [
+"marshall_plan",
+"cold_war"
+]
+},
+{
+"targetId": "nonviolent_resistance",
+"ingredientIds": [
+"civil_disobedience",
+"democracy"
+]
+},
+{
+"targetId": "civil_disobedience",
+"ingredientIds": [
+"law",
+"salt"
+]
+},
+{
+"targetId": "gandhian_satyagraha",
+"ingredientIds": [
+"nonviolent_resistance",
+"salt"
+]
+},
+{
+"targetId": "anti_apartheid_movement",
+"ingredientIds": [
+"nonviolent_resistance",
+"labor_union"
+]
+},
+{
+"targetId": "abolitionism",
+"ingredientIds": [
+"freedom_of_the_press",
+"declaration_of_independence"
+]
+},
+{
+"targetId": "women_s_suffrage_movement",
+"ingredientIds": [
+"universal_suffrage",
+"civil_disobedience"
+]
+},
+{
+"targetId": "civil_rights_movement",
+"ingredientIds": [
+"nonviolent_resistance",
+"law"
+]
+},
+{
+"targetId": "velvet_revolution",
+"ingredientIds": [
+"nonviolent_resistance",
+"berlin_wall"
+]
+},
+{
+"targetId": "solidarity_movement",
+"ingredientIds": [
+"labor_union",
+"cold_war"
+]
+},
+{
+"targetId": "arab_spring",
+"ingredientIds": [
+"social_network",
+"nonviolent_resistance"
+]
+},
+{
+"targetId": "decolonization",
+"ingredientIds": [
+"democracy",
+"mercantilism"
+]
+},
+{
+"targetId": "partition_of_india",
+"ingredientIds": [
+"decolonization",
+"treaty"
+]
+},
+{
+"targetId": "unification_of_germany",
+"ingredientIds": [
+"fall_of_the_berlin_wall",
+"european_union"
+]
+},
+{
+"targetId": "unification_of_italy",
+"ingredientIds": [
+"unification_of_germany",
+"roman_republic"
+]
+},
+{
+"targetId": "meiji_restoration",
+"ingredientIds": [
+"steam_locomotive",
+"constitutional_monarchy"
+]
+},
+{
+"targetId": "scientific_revolution",
+"ingredientIds": [
+"galileo_galilei",
+"isaac_newton"
+]
+},
+{
+"targetId": "enlightenment",
+"ingredientIds": [
+"scientific_revolution",
+"freedom_of_the_press"
+]
+},
+{
+"targetId": "renaissance",
+"ingredientIds": [
+"leonardo_da_vinci",
+"printing_press"
+]
+},
+{
+"targetId": "reformation",
+"ingredientIds": [
+"printing_press",
+"codex"
+]
+},
+{
+"targetId": "french_revolution",
+"ingredientIds": [
+"enlightenment",
+"representative_government"
+]
+},
+{
+"targetId": "haitian_revolution",
+"ingredientIds": [
+"french_revolution",
+"abolitionism"
+]
+},
+{
+"targetId": "american_revolution",
+"ingredientIds": [
+"enlightenment",
+"declaration_of_independence"
+]
+},
+{
+"targetId": "russian_revolution",
+"ingredientIds": [
+"marxian_economics",
+"steam_locomotive"
+]
+},
+{
+"targetId": "glorious_revolution",
+"ingredientIds": [
+"reformation",
+"parliamentary_system"
+]
+},
+{
+"targetId": "october_revolution",
+"ingredientIds": [
+"russian_revolution",
+"labor_union"
+]
+},
+{
+"targetId": "may_fourth_movement",
+"ingredientIds": [
+"chinese_revolution",
+"public_school_system"
+]
+},
+{
+"targetId": "fall_of_constantinople",
+"ingredientIds": [
+"gunpowder_artillery",
+"anc27_walled_city_perimeter"
+]
+},
+{
+"targetId": "voyages_of_zheng_he",
+"ingredientIds": [
+"junk_ship",
+"compass_navigation"
+]
+},
+{
+"targetId": "epic_of_gilgamesh",
+"ingredientIds": [
+"cuneiform_tablet",
+"ritual"
+]
+},
+{
+"targetId": "mahabharata",
+"ingredientIds": [
+"language",
+"chariot_warfare"
+]
+},
+{
+"targetId": "ramayana",
+"ingredientIds": [
+"mahabharata",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "one_thousand_and_one_nights",
+"ingredientIds": [
+"silk_road",
+"codex"
+]
+},
+{
+"targetId": "silent_spring",
+"ingredientIds": [
+"rachel_carson",
+"bioaccumulation"
+]
+},
+{
+"targetId": "the_lord_of_the_rings",
+"ingredientIds": [
+"the_hobbit",
+"odyssey"
+]
+},
+{
+"targetId": "the_last_supper",
+"ingredientIds": [
+"leonardo_da_vinci",
+"exp26_tempera_paint"
+]
+},
+{
+"targetId": "venus_de_milo",
+"ingredientIds": [
+"exp26_forged_cold_chisel",
+"exp26_dressed_ashlar"
+]
+},
+{
+"targetId": "bauhaus",
+"ingredientIds": [
+"assembly_line",
+"art"
+]
+},
+{
+"targetId": "art_nouveau",
+"ingredientIds": [
+"stained_glass",
+"exp26_relief_woodblock_print"
+]
+},
+{
+"targetId": "cubism",
+"ingredientIds": [
+"impressionism",
+"geometry"
+]
+},
+{
+"targetId": "surrealism",
+"ingredientIds": [
+"the_interpretation_of_dreams",
+"art"
+]
+},
+{
+"targetId": "dadaism",
+"ingredientIds": [
+"total_war",
+"art"
+]
+},
+{
+"targetId": "fugue",
+"ingredientIds": [
+"pipe_organ",
+"codex"
+]
+},
+{
+"targetId": "sonata_form",
+"ingredientIds": [
+"harpsichord",
+"fugue"
+]
+},
+{
+"targetId": "symphony",
+"ingredientIds": [
+"sonata_form",
+"violin"
+]
+},
+{
+"targetId": "concerto",
+"ingredientIds": [
+"symphony",
+"piano"
+]
+},
+{
+"targetId": "opera",
+"ingredientIds": [
+"symphony",
+"theatre_masks"
+]
+},
+{
+"targetId": "jazz",
+"ingredientIds": [
+"saxophone",
+"ragtime"
+]
+},
+{
+"targetId": "ragtime",
+"ingredientIds": [
+"piano",
+"blues"
+]
+},
+{
+"targetId": "hip_hop",
+"ingredientIds": [
+"gramophone_record",
+"sampling"
+]
+},
+{
+"targetId": "electronic_dance_music",
+"ingredientIds": [
+"synthesizer",
+"digital_audio_workstation"
+]
+},
+{
+"targetId": "gamelan",
+"ingredientIds": [
+"anc27_bronze_bell_casting",
+"anc27_dong_son_bronze_drum"
+]
+},
+{
+"targetId": "qawwali",
+"ingredientIds": [
+"ritual",
+"silk_road"
+]
+},
+{
+"targetId": "reggae",
+"ingredientIds": [
+"blues",
+"drum_kit"
+]
+},
+{
+"targetId": "k_pop",
+"ingredientIds": [
+"hip_hop",
+"electronic_dance_music"
+]
+},
+{
+"targetId": "film_score",
+"ingredientIds": [
+"symphony",
+"motion_picture_camera"
+]
+},
+{
+"targetId": "harpsichord",
+"ingredientIds": [
+"wood",
+"exp26_copper_wire_coil"
+]
+},
+{
+"targetId": "saxophone",
+"ingredientIds": [
+"exp26_sorted_weaving_reeds",
+"exp26_brazed_copper_tube"
+]
+},
+{
+"targetId": "drum_kit",
+"ingredientIds": [
+"anc27_skin_head_hand_drum",
+"anc27_bronze_mirror_disc"
+]
+},
+{
+"targetId": "gramophone_record",
+"ingredientIds": [
+"exp28_edison_phonograph",
+"anc27_bronze_mirror_disc"
+]
+},
+{
+"targetId": "puppetry",
+"ingredientIds": [
+"exp26_wooden_dowel",
+"theatre_masks"
+]
+},
+{
+"targetId": "shadow_theatre",
+"ingredientIds": [
+"puppetry",
+"exp26_clay_lamp"
+]
+},
+{
+"targetId": "kabuki",
+"ingredientIds": [
+"noh_theatre",
+"exp26_woodblock_printing_plate"
+]
+},
+{
+"targetId": "noh_theatre",
+"ingredientIds": [
+"theatre_masks",
+"ritual"
+]
+},
+{
+"targetId": "wayang_kulit",
+"ingredientIds": [
+"shadow_theatre",
+"exp26_supple_garment_leather"
+]
+},
+{
+"targetId": "peking_opera",
+"ingredientIds": [
+"opera",
+"silk_production"
+]
+},
+{
+"targetId": "broadway_musical",
+"ingredientIds": [
+"opera",
+"jazz"
+]
+},
+{
+"targetId": "stand_up_comedy",
+"ingredientIds": [
+"exp26_carbon_microphone_capsule",
+"theatre_masks"
+]
+},
+{
+"targetId": "circus_arts",
+"ingredientIds": [
+"anc27_horse_saddle_pad",
+"theatre_masks"
+]
+},
+{
+"targetId": "street_art",
+"ingredientIds": [
+"graffiti",
+"exp26_stencil_sheet"
+]
+},
+{
+"targetId": "graffiti",
+"ingredientIds": [
+"exp26_ochre_wall_painting",
+"city"
+]
+},
+{
+"targetId": "the_cabinet_of_dr_caligari",
+"ingredientIds": [
+"motion_picture_camera",
+"theatre_masks"
+]
+},
+{
+"targetId": "metropolis_film",
+"ingredientIds": [
+"motion_picture_camera",
+"skyscraper"
+]
+},
+{
+"targetId": "modern_times_film",
+"ingredientIds": [
+"motion_picture_camera",
+"assembly_line"
+]
+},
+{
+"targetId": "citizen_kane",
+"ingredientIds": [
+"motion_picture_camera",
+"photojournalism"
+]
+},
+{
+"targetId": "psycho",
+"ingredientIds": [
+"motion_picture_camera",
+"shower_curtain"
+]
+},
+{
+"targetId": "2001_a_space_odyssey",
+"ingredientIds": [
+"motion_picture_camera",
+"space_station"
+]
+},
+{
+"targetId": "star_wars",
+"ingredientIds": [
+"computer_generated_imagery",
+"motion_picture_camera"
+]
+},
+{
+"targetId": "alien_film",
+"ingredientIds": [
+"cinema",
+"space_shuttle"
+]
+},
+{
+"targetId": "blade_runner",
+"ingredientIds": [
+"cinema",
+"android"
+]
+},
+{
+"targetId": "e_t_the_extra_terrestrial",
+"ingredientIds": [
+"cinema",
+"bicycle"
+]
+},
+{
+"targetId": "jurassic_park",
+"ingredientIds": [
+"computer_generated_imagery",
+"dna_sequencing"
+]
+},
+{
+"targetId": "the_matrix",
+"ingredientIds": [
+"cinema",
+"virtual_reality"
+]
+},
+{
+"targetId": "spirited_away",
+"ingredientIds": [
+"cel_animation",
+"anc27_public_bath_complex"
+]
+},
+{
+"targetId": "the_lord_of_the_rings_film_trilogy",
+"ingredientIds": [
+"cinema",
+"the_lord_of_the_rings"
+]
+},
+{
+"targetId": "avatar_film",
+"ingredientIds": [
+"cinema",
+"volumetric_capture"
+]
+},
+{
+"targetId": "inception",
+"ingredientIds": [
+"cinema",
+"interactive_dream_recorder"
+]
+},
+{
+"targetId": "interstellar",
+"ingredientIds": [
+"cinema",
+"black_hole"
+]
+},
+{
+"targetId": "parasite_film",
+"ingredientIds": [
+"cinema",
+"storm_drain"
+]
+},
+{
+"targetId": "everything_everywhere_all_at_once",
+"ingredientIds": [
+"cinema",
+"metaverse_concept"
+]
+},
+{
+"targetId": "oppenheimer_film",
+"ingredientIds": [
+"cinema",
+"manhattan_project"
+]
+},
+{
+"targetId": "barbie_film",
+"ingredientIds": [
+"cinema",
+"plastic"
+]
+},
+{
+"targetId": "the_wizard_of_oz",
+"ingredientIds": [
+"technicolor",
+"cinema"
+]
+},
+{
+"targetId": "snow_white_and_the_seven_dwarfs",
+"ingredientIds": [
+"cel_animation",
+"technicolor"
+]
+},
+{
+"targetId": "fantasia",
+"ingredientIds": [
+"cel_animation",
+"symphony"
+]
+},
+{
+"targetId": "akira_anime_film",
+"ingredientIds": [
+"cel_animation",
+"atomic_age"
+]
+},
+{
+"targetId": "ghost_in_the_shell",
+"ingredientIds": [
+"cel_animation",
+"brain_computer_interface"
+]
+},
+{
+"targetId": "the_simpsons",
+"ingredientIds": [
+"sitcom",
+"cel_animation"
+]
+},
+{
+"targetId": "music_video",
+"ingredientIds": [
+"cinema",
+"compact_disc"
+]
+},
+{
+"targetId": "soap_opera",
+"ingredientIds": [
+"radio",
+"soap_bar"
+]
+},
+{
+"targetId": "video_on_demand",
+"ingredientIds": [
+"streaming_service",
+"recommendation_system"
+]
+},
+{
+"targetId": "podcast",
+"ingredientIds": [
+"internet",
+"mp3_player"
+]
+},
+{
+"targetId": "web_series",
+"ingredientIds": [
+"internet",
+"sitcom"
+]
+},
+{
+"targetId": "youtube_culture",
+"ingredientIds": [
+"internet",
+"video_on_demand"
+]
+},
+{
+"targetId": "livestream",
+"ingredientIds": [
+"internet",
+"webcam"
+]
+},
+{
+"targetId": "internet_meme",
+"ingredientIds": [
+"social_network",
+"cultural_transmission"
+]
+},
+{
+"targetId": "viral_challenge",
+"ingredientIds": [
+"social_network",
+"livestream"
+]
+},
+{
+"targetId": "fan_fiction",
+"ingredientIds": [
+"internet",
+"codex"
+]
+},
+{
+"targetId": "cosplay",
+"ingredientIds": [
+"fan_fiction",
+"clothing"
+]
+},
+{
+"targetId": "projector",
+"ingredientIds": [
+"electric_light",
+"exp26_mounted_camera_lens"
+]
+},
+{
+"targetId": "technicolor",
+"ingredientIds": [
+"cinema",
+"exp26_color_enlarger"
+]
+},
+{
+"targetId": "cinemascope",
+"ingredientIds": [
+"cinema",
+"exp26_interchangeable_camera_lens"
+]
+},
+{
+"targetId": "imax",
+"ingredientIds": [
+"cinemascope",
+"projector"
+]
+},
+{
+"targetId": "digital_cinema",
+"ingredientIds": [
+"cinema",
+"digital_camera"
+]
+},
+{
+"targetId": "virtual_production",
+"ingredientIds": [
+"led_volume_stage",
+"game_engine"
+]
+},
+{
+"targetId": "green_screen",
+"ingredientIds": [
+"cinema",
+"nonlinear_editing_system"
+]
+},
+{
+"targetId": "rototoscoping",
+"ingredientIds": [
+"cel_animation",
+"motion_picture_camera"
+]
+},
+{
+"targetId": "anime_production",
+"ingredientIds": [
+"cel_animation",
+"computer"
+]
+},
+{
+"targetId": "visual_effects_compositing",
+"ingredientIds": [
+"computer_generated_imagery",
+"nonlinear_editing_system"
+]
+},
+{
+"targetId": "led_volume_stage",
+"ingredientIds": [
+"led_bulb",
+"motion_picture_camera"
+]
+},
+{
+"targetId": "3d_animation_pipeline",
+"ingredientIds": [
+"computer_generated_imagery",
+"exp26_skeleton_animation_system"
+]
+},
+{
+"targetId": "film_editing",
+"ingredientIds": [
+"motion_picture_camera",
+"surgical_scalpel"
+]
+},
+{
+"targetId": "oled_display",
+"ingredientIds": [
+"plasma_display",
+"conductive_polymer"
+]
+},
+{
+"targetId": "shogi",
+"ingredientIds": [
+"chess",
+"go_board_game"
+]
+},
+{
+"targetId": "backgammon",
+"ingredientIds": [
+"backgammon_board",
+"dice"
+]
+},
+{
+"targetId": "mahjong",
+"ingredientIds": [
+"mahjong_set",
+"dominoes"
+]
+},
+{
+"targetId": "poker",
+"ingredientIds": [
+"playing_cards",
+"money"
+]
+},
+{
+"targetId": "tarot_cards",
+"ingredientIds": [
+"playing_cards",
+"ritual"
+]
+},
+{
+"targetId": "mancala",
+"ingredientIds": [
+"exp26_clay_bowl",
+"seeds_container"
+]
+},
+{
+"targetId": "dungeons_dragons",
+"ingredientIds": [
+"dice",
+"chess"
+]
+},
+{
+"targetId": "role_playing_game",
+"ingredientIds": [
+"dungeons_dragons",
+"video_game"
+]
+},
+{
+"targetId": "trading_card_game",
+"ingredientIds": [
+"playing_cards",
+"exp26_offset_lithographic_plate"
+]
+},
+{
+"targetId": "magic_the_gathering",
+"ingredientIds": [
+"trading_card_game",
+"dungeons_dragons"
+]
+},
+{
+"targetId": "pokemon_trading_card_game",
+"ingredientIds": [
+"trading_card_game",
+"pokemon"
+]
+},
+{
+"targetId": "yu_gi_oh",
+"ingredientIds": [
+"trading_card_game",
+"cel_animation"
+]
+},
+{
+"targetId": "warhammer_40_000",
+"ingredientIds": [
+"dungeons_dragons",
+"plastic"
+]
+},
+{
+"targetId": "crossword_puzzle",
+"ingredientIds": [
+"graph_paper",
+"exp26_alphabetical_card_index"
+]
+},
+{
+"targetId": "wordle",
+"ingredientIds": [
+"crossword_puzzle",
+"smartphone"
+]
+},
+{
+"targetId": "the_legend_of_zelda",
+"ingredientIds": [
+"video_game",
+"role_playing_game"
+]
+},
+{
+"targetId": "sonic_the_hedgehog",
+"ingredientIds": [
+"video_game",
+"roller_skates"
+]
+},
+{
+"targetId": "street_fighter_ii",
+"ingredientIds": [
+"video_game",
+"video_game_controller"
+]
+},
+{
+"targetId": "mortal_kombat",
+"ingredientIds": [
+"street_fighter_ii",
+"motion_picture_camera"
+]
+},
+{
+"targetId": "doom_video_game",
+"ingredientIds": [
+"video_game",
+"three_d_graphics"
+]
+},
+{
+"targetId": "half_life",
+"ingredientIds": [
+"doom_video_game",
+"physics_engine"
+]
+},
+{
+"targetId": "counter_strike",
+"ingredientIds": [
+"half_life",
+"internet"
+]
+},
+{
+"targetId": "world_of_warcraft",
+"ingredientIds": [
+"role_playing_game",
+"internet"
+]
+},
+{
+"targetId": "roblox",
+"ingredientIds": [
+"game_engine",
+"social_network"
+]
+},
+{
+"targetId": "the_sims",
+"ingredientIds": [
+"video_game",
+"modular_housing_unit"
+]
+},
+{
+"targetId": "red_dead_redemption",
+"ingredientIds": [
+"video_game",
+"steam_locomotive"
+]
+},
+{
+"targetId": "elden_ring",
+"ingredientIds": [
+"role_playing_game",
+"physics_engine"
+]
+},
+{
+"targetId": "portal_video_game",
+"ingredientIds": [
+"video_game",
+"physics_engine"
+]
+},
+{
+"targetId": "celeste_video_game",
+"ingredientIds": [
+"video_game",
+"mountaineering"
+]
+},
+{
+"targetId": "stardew_valley",
+"ingredientIds": [
+"video_game",
+"anc27_raised_field_agriculture"
+]
+},
+{
+"targetId": "pokemon_video_game",
+"ingredientIds": [
+"pokemon",
+"game_boy"
+]
+},
+{
+"targetId": "final_fantasy_series",
+"ingredientIds": [
+"role_playing_game",
+"symphony"
+]
+},
+{
+"targetId": "animal_crossing",
+"ingredientIds": [
+"video_game",
+"social_network"
+]
+},
+{
+"targetId": "among_us",
+"ingredientIds": [
+"video_game",
+"smartphone"
+]
+},
+{
+"targetId": "rocket_league",
+"ingredientIds": [
+"video_game",
+"battery_electric_vehicle"
+]
+},
+{
+"targetId": "fifa_video_game_series",
+"ingredientIds": [
+"video_game",
+"fifa_world_cup"
+]
+},
+{
+"targetId": "speedrunning",
+"ingredientIds": [
+"video_game",
+"pocket_watch"
+]
+},
+{
+"targetId": "esports",
+"ingredientIds": [
+"video_game",
+"livestream"
+]
+},
+{
+"targetId": "arcade_cabinet",
+"ingredientIds": [
+"video_game",
+"vending_machine"
+]
+},
+{
+"targetId": "pinball_machine",
+"ingredientIds": [
+"marbles",
+"exp26_electromagnetic_signal_relay"
+]
+},
+{
+"targetId": "joystick",
+"ingredientIds": [
+"lever",
+"exp26_sealed_limit_switch"
+]
+},
+{
+"targetId": "nintendo_entertainment_system",
+"ingredientIds": [
+"game_console",
+"joystick"
+]
+},
+{
+"targetId": "xbox",
+"ingredientIds": [
+"game_console",
+"windows_operating_system"
+]
+},
+{
+"targetId": "virtual_boy",
+"ingredientIds": [
+"game_boy",
+"virtual_reality"
+]
+},
+{
+"targetId": "wii_remote",
+"ingredientIds": [
+"video_game_controller",
+"gyroscope"
+]
+},
+{
+"targetId": "board_game_cafe",
+"ingredientIds": [
+"monopoly",
+"coffee_machine"
+]
+},
+{
+"targetId": "paralympic_games",
+"ingredientIds": [
+"olympic_games",
+"wheelchair"
+]
+},
+{
+"targetId": "tour_de_france",
+"ingredientIds": [
+"safety_bicycle",
+"anc27_mountain_pass_switchback"
+]
+},
+{
+"targetId": "marathon_race",
+"ingredientIds": [
+"ancient_olympic_games",
+"sneaker"
+]
+},
+{
+"targetId": "decathlon",
+"ingredientIds": [
+"ancient_olympic_games",
+"spear"
+]
+},
+{
+"targetId": "gymnastics",
+"ingredientIds": [
+"ancient_olympic_games",
+"jump_rope"
+]
+},
+{
+"targetId": "skateboarding",
+"ingredientIds": [
+"skateboard",
+"asphalt"
+]
+},
+{
+"targetId": "parkour",
+"ingredientIds": [
+"city",
+"gymnastics"
+]
+},
+{
+"targetId": "mountaineering",
+"ingredientIds": [
+"anc27_mountain_pass_switchback",
+"exp26_hawser_laid_rope"
+]
+},
+{
+"targetId": "rock_climbing",
+"ingredientIds": [
+"mountaineering",
+"stone"
+]
+},
+{
+"targetId": "bouldering",
+"ingredientIds": [
+"rock_climbing",
+"exp26_reed_floor_mat"
+]
+},
+{
+"targetId": "sailing_regatta",
+"ingredientIds": [
+"clipper_ship",
+"olympic_games"
+]
+},
+{
+"targetId": "rowing",
+"ingredientIds": [
+"trireme",
+"olympic_games"
+]
+},
+{
+"targetId": "fencing",
+"ingredientIds": [
+"steel",
+"theatre_masks"
+]
+},
+{
+"targetId": "taekwondo",
+"ingredientIds": [
+"karate",
+"olympic_games"
+]
+},
+{
+"targetId": "karate",
+"ingredientIds": [
+"wrestling",
+"teaching"
+]
+},
+{
+"targetId": "wrestling",
+"ingredientIds": [
+"ancient_olympic_games",
+"ritual"
+]
+},
+{
+"targetId": "boxing",
+"ingredientIds": [
+"wrestling",
+"exp26_supple_garment_leather"
+]
+},
+{
+"targetId": "muay_thai",
+"ingredientIds": [
+"boxing",
+"ritual"
+]
+},
+{
+"targetId": "sumo",
+"ingredientIds": [
+"wrestling",
+"ritual"
+]
+},
+{
+"targetId": "volleyball",
+"ingredientIds": [
+"basketball",
+"exp26_square_net_panel"
+]
+},
+{
+"targetId": "american_football",
+"ingredientIds": [
+"rugby",
+"safety_helmet"
+]
+},
+{
+"targetId": "billiards",
+"ingredientIds": [
+"marbles",
+"exp26_wool_cloth"
+]
+},
+{
+"targetId": "archery",
+"ingredientIds": [
+"bow_and_arrow",
+"olympic_games"
+]
+},
+{
+"targetId": "sport_climbing",
+"ingredientIds": [
+"rock_climbing",
+"anc27_iron_clench_nail"
+]
+},
+{
+"targetId": "agricultural_revolution",
+"ingredientIds": [
+"agriculture",
+"crop_rotation"
+]
+},
+{
+"targetId": "selective_breeding",
+"ingredientIds": [
+"natural_selection",
+"anc27_raised_field_agriculture"
+]
+},
+{
+"targetId": "aquaponics",
+"ingredientIds": [
+"hydroponics",
+"aquaculture"
+]
+},
+{
+"targetId": "vertical_farming",
+"ingredientIds": [
+"vertical_farm",
+"hydroponics"
+]
+},
+{
+"targetId": "precision_agriculture",
+"ingredientIds": [
+"tractor",
+"gps"
+]
+},
+{
+"targetId": "agricultural_drone",
+"ingredientIds": [
+"quadcopter_drone",
+"precision_agriculture"
+]
+},
+{
+"targetId": "combine_harvester",
+"ingredientIds": [
+"mechanical_reaper",
+"exp26_mechanical_grain_thresher"
+]
+},
+{
+"targetId": "irrigation_canal",
+"ingredientIds": [
+"anc27_lateral_field_canal",
+"anc27_irrigation_water_gate"
+]
+},
+{
+"targetId": "drip_irrigation",
+"ingredientIds": [
+"plastic",
+"exp26_pipe_culvert"
+]
+},
+{
+"targetId": "center_pivot_irrigation",
+"ingredientIds": [
+"exp26_pressure_water_main",
+"electric_motor"
+]
+},
+{
+"targetId": "terrace_agriculture",
+"ingredientIds": [
+"anc27_terraced_hillside_field",
+"anc27_stone_field_boundary"
+]
+},
+{
+"targetId": "greenhouse",
+"ingredientIds": [
+"exp26_glass_window_pane",
+"anc27_raised_field_agriculture"
+]
+},
+{
+"targetId": "freeze_drying",
+"ingredientIds": [
+"refrigeration",
+"exp26_vacuum_insulated_glass_vessel"
+]
+},
+{
+"targetId": "cheese_aging",
+"ingredientIds": [
+"anc27_cheese_press_frame",
+"anc27_cellar_storage_room"
+]
+},
+{
+"targetId": "tempeh_fermentation",
+"ingredientIds": [
+"fermentation",
+"mycelium"
+]
+},
+{
+"targetId": "soy_sauce_fermentation",
+"ingredientIds": [
+"fermentation",
+"salt"
+]
+},
+{
+"targetId": "kimchi_fermentation",
+"ingredientIds": [
+"fermentation",
+"exp26_salted_vegetable_ferment"
+]
+},
+{
+"targetId": "vinegar_fermentation",
+"ingredientIds": [
+"fermentation",
+"exp26_vinegar_mother"
+]
+},
+{
+"targetId": "salt_production",
+"ingredientIds": [
+"salt",
+"exp26_settling_pond"
+]
+},
+{
+"targetId": "silk_road_spice_routes",
+"ingredientIds": [
+"spice_trade",
+"silk_road"
+]
+},
+{
+"targetId": "apple_grafting",
+"ingredientIds": [
+"anc27_orchard_irrigation_basin",
+"anc27_harvesting_hook_knife"
+]
+},
+{
+"targetId": "fish_farming",
+"ingredientIds": [
+"aquaculture",
+"exp26_open_fish_trap_basket"
+]
+},
+{
+"targetId": "oyster_farming",
+"ingredientIds": [
+"aquaculture",
+"anc27_marine_tide_observation"
+]
+},
+{
+"targetId": "cell_cultured_meat",
+"ingredientIds": [
+"stem_cell",
+"meat_processing"
+]
+},
+{
+"targetId": "precision_fermentation_food",
+"ingredientIds": [
+"fermentation",
+"synthetic_biology"
+]
+},
+{
+"targetId": "mycoprotein",
+"ingredientIds": [
+"mycelium",
+"exp26_food_fermentation_vessel"
+]
+},
+{
+"targetId": "iodized_salt",
+"ingredientIds": [
+"salt",
+"seaweed_farming"
+]
+},
+{
+"targetId": "vacuum_packing",
+"ingredientIds": [
+"plastic",
+"exp26_vacuum_insulated_glass_vessel"
+]
+},
+{
+"targetId": "haccp_system",
+"ingredientIds": [
+"food_safety_inspection",
+"space_capsule"
+]
+},
+{
+"targetId": "calorie_concept",
+"ingredientIds": [
+"calorimeter",
+"nutrition_science"
+]
+},
+{
+"targetId": "vitamin_discovery",
+"ingredientIds": [
+"scurvy_prevention",
+"chemistry"
+]
+},
+{
+"targetId": "scurvy_prevention",
+"ingredientIds": [
+"sailor_s_lime_ration",
+"medicine"
+]
+},
+{
+"targetId": "food_pyramid",
+"ingredientIds": [
+"nutrition_science",
+"graph_paper"
+]
+},
+{
+"targetId": "molecular_gastronomy",
+"ingredientIds": [
+"emulsion",
+"sous_vide_cooking"
+]
+},
+{
+"targetId": "sous_vide_cooking",
+"ingredientIds": [
+"exp26_heat_resistant_glass_beaker",
+"exp26_digital_thermometer"
+]
+},
+{
+"targetId": "induction_cooktop",
+"ingredientIds": [
+"exp26_multi_zone_cooktop",
+"faraday_s_law"
+]
+},
+{
+"targetId": "espresso_machine",
+"ingredientIds": [
+"coffee_machine",
+"moka_pot"
+]
+},
+{
+"targetId": "sports_drink",
+"ingredientIds": [
+"soft_drink",
+"salt"
+]
+},
+{
+"targetId": "meat_analogue",
+"ingredientIds": [
+"seitan",
+"mycoprotein"
+]
+},
+{
+"targetId": "gobekli_tepe_architecture",
+"ingredientIds": [
+"gobekli_tepe",
+"anc27_megalithic_passage_tomb"
+]
+},
+{
+"targetId": "ziggurat",
+"ingredientIds": [
+"anc27_terraced_monumental_platform",
+"exp26_sun_dried_brick"
+]
+},
+{
+"targetId": "step_pyramid",
+"ingredientIds": [
+"anc27_stepped_stone_pyramid",
+"exp26_stone_stair_flight"
+]
+},
+{
+"targetId": "greek_temple",
+"ingredientIds": [
+"anc27_doric_column_order",
+"exp26_stone_colonnade"
+]
+},
+{
+"targetId": "romanesque_arch",
+"ingredientIds": [
+"exp26_barrel_vault",
+"anc27_masonry_keystone_arch"
+]
+},
+{
+"targetId": "islamic_muqarnas",
+"ingredientIds": [
+"anc27_corbelled_archway",
+"exp26_geometric_tile_panel"
+]
+},
+{
+"targetId": "chinese_pagoda",
+"ingredientIds": [
+"exp26_pegged_timber_truss",
+"exp26_stone_foundation_block"
+]
+},
+{
+"targetId": "japanese_pagoda",
+"ingredientIds": [
+"chinese_pagoda",
+"anc27_interlocking_timber_house"
+]
+},
+{
+"targetId": "stupa",
+"ingredientIds": [
+"exp26_stepped_foundation",
+"anc27_domed_granary_roof"
+]
+},
+{
+"targetId": "machu_picchu_urban_plan",
+"ingredientIds": [
+"machu_picchu_terraces",
+"anc27_street_grid_survey"
+]
+},
+{
+"targetId": "angkor_wat",
+"ingredientIds": [
+"angkor_hydraulic_system",
+"anc27_hypostyle_hall"
+]
+},
+{
+"targetId": "versailles_gardens",
+"ingredientIds": [
+"anc27_public_fountain_courtyard",
+"exp26_gravity_fed_fountain"
+]
+},
+{
+"targetId": "baroque_urban_plan",
+"ingredientIds": [
+"anc27_street_grid_survey",
+"anc27_public_assembly_plaza"
+]
+},
+{
+"targetId": "haussmann_renovation_of_paris",
+"ingredientIds": [
+"baroque_urban_plan",
+"sewer_manhole"
+]
+},
+{
+"targetId": "garden_city_movement",
+"ingredientIds": [
+"garden_suburb",
+"city"
+]
+},
+{
+"targetId": "modernist_architecture",
+"ingredientIds": [
+"reinforced_concrete",
+"steel_frame_construction"
+]
+},
+{
+"targetId": "bauhaus_building",
+"ingredientIds": [
+"bauhaus",
+"modernist_architecture"
+]
+},
+{
+"targetId": "international_style",
+"ingredientIds": [
+"modernist_architecture",
+"exp26_glass_window_pane"
+]
+},
+{
+"targetId": "brutalist_architecture",
+"ingredientIds": [
+"modernist_architecture",
+"concrete"
+]
+},
+{
+"targetId": "postmodern_architecture",
+"ingredientIds": [
+"international_style",
+"pop_art"
+]
+},
+{
+"targetId": "parametric_architecture",
+"ingredientIds": [
+"postmodern_architecture",
+"computer_aided_design"
+]
+},
+{
+"targetId": "metabolism_movement",
+"ingredientIds": [
+"modernist_architecture",
+"modular_housing_unit"
+]
+},
+{
+"targetId": "high_tech_architecture",
+"ingredientIds": [
+"international_style",
+"prefabricated_house"
+]
+},
+{
+"targetId": "net_zero_building",
+"ingredientIds": [
+"passive_house",
+"solar_panel"
+]
+},
+{
+"targetId": "earthship",
+"ingredientIds": [
+"anc27_rammed_earth_house",
+"exp26_rainwater_harvesting_tank"
+]
+},
+{
+"targetId": "green_roof",
+"ingredientIds": [
+"anc27_earthen_roof_terrace",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "living_building",
+"ingredientIds": [
+"net_zero_building",
+"green_roof"
+]
+},
+{
+"targetId": "steel_frame_construction",
+"ingredientIds": [
+"steel",
+"exp26_pegged_frame_joint"
+]
+},
+{
+"targetId": "elevator_skyscraper",
+"ingredientIds": [
+"elevator",
+"steel_frame_construction"
+]
+},
+{
+"targetId": "aqueduct_bridge",
+"ingredientIds": [
+"roman_aqueduct",
+"exp26_stone_arch_span"
+]
+},
+{
+"targetId": "subway_system",
+"ingredientIds": [
+"tunnel_boring_machine",
+"exp26_rail_wheelset"
+]
+},
+{
+"targetId": "new_york_city_subway",
+"ingredientIds": [
+"subway_system",
+"steel_frame_construction"
+]
+},
+{
+"targetId": "paris_metro",
+"ingredientIds": [
+"subway_system",
+"art_nouveau"
+]
+},
+{
+"targetId": "high_line_park",
+"ingredientIds": [
+"green_roof",
+"exp26_iron_rail_section"
+]
+},
+{
+"targetId": "urban_greenway",
+"ingredientIds": [
+"high_line_park",
+"bicycle"
+]
+},
+{
+"targetId": "bicycle_lane_network",
+"ingredientIds": [
+"bicycle",
+"road_marking"
+]
+},
+{
+"targetId": "bus_rapid_transit",
+"ingredientIds": [
+"trolleybus",
+"traffic_signal"
+]
+},
+{
+"targetId": "light_rail_transit",
+"ingredientIds": [
+"tram_network",
+"exp26_rail_wheelset"
+]
+},
+{
+"targetId": "pedestrian_plaza",
+"ingredientIds": [
+"anc27_public_assembly_plaza",
+"pedestrian_crossing"
+]
+},
+{
+"targetId": "15_minute_city",
+"ingredientIds": [
+"smart_city",
+"bicycle_lane_network"
+]
+},
+{
+"targetId": "transit_oriented_development",
+"ingredientIds": [
+"light_rail_transit",
+"public_housing"
+]
+},
+{
+"targetId": "public_housing",
+"ingredientIds": [
+"modular_housing_unit",
+"government"
+]
+},
+{
+"targetId": "garden_suburb",
+"ingredientIds": [
+"public_housing",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "megacity",
+"ingredientIds": [
+"city",
+"interstate_highway"
+]
+},
+{
+"targetId": "arcology",
+"ingredientIds": [
+"megacity",
+"vertical_farm"
+]
+},
+{
+"targetId": "underground_city",
+"ingredientIds": [
+"city",
+"tunnel_boring_machine"
+]
+},
+{
+"targetId": "desalination_city",
+"ingredientIds": [
+"desalination_plant",
+"city"
+]
+},
+{
+"targetId": "sponge_city",
+"ingredientIds": [
+"city",
+"exp26_rainwater_harvesting_tank"
+]
+},
+{
+"targetId": "thames_barrier",
+"ingredientIds": [
+"flood_barrier",
+"storm_surge"
+]
+},
+{
+"targetId": "delta_works",
+"ingredientIds": [
+"flood_barrier",
+"river_delta"
+]
+},
+{
+"targetId": "panama_canal",
+"ingredientIds": [
+"canal_lock",
+"yellow_fever_epidemic"
+]
+},
+{
+"targetId": "suez_canal",
+"ingredientIds": [
+"canal_lock",
+"anc27_red_sea_port_market"
+]
+},
+{
+"targetId": "kiel_canal",
+"ingredientIds": [
+"canal_lock",
+"hanseatic_league"
+]
+},
+{
+"targetId": "grand_canal",
+"ingredientIds": [
+"grand_canal_of_china",
+"anc27_canal_freight_barge"
+]
+},
+{
+"targetId": "gotthard_base_tunnel",
+"ingredientIds": [
+"tunnel_boring_machine",
+"anc27_mountain_pass_switchback"
+]
+},
+{
+"targetId": "aswan_high_dam",
+"ingredientIds": [
+"hydroelectric_dam",
+"anc27_egyptian_nilometer_field_gate"
+]
+},
+{
+"targetId": "danyang_kunshan_grand_bridge",
+"ingredientIds": [
+"high_speed_rail",
+"anc27_masonry_multiarch_viaduct"
+]
+},
+{
+"targetId": "millau_viaduct",
+"ingredientIds": [
+"cable_stayed_bridge",
+"exp26_reinforced_concrete_bridge_pier"
+]
+},
+{
+"targetId": "brooklyn_bridge",
+"ingredientIds": [
+"suspension_bridge",
+"anc27_stone_bridge_pier"
+]
+},
+{
+"targetId": "petronas_towers",
+"ingredientIds": [
+"skyscraper",
+"exp26_cable_stayed_footbridge"
+]
+},
+{
+"targetId": "international_space_station_architecture",
+"ingredientIds": [
+"international_space_station",
+"modular_housing_unit"
+]
+},
+{
+"targetId": "staple_remover",
+"ingredientIds": [
+"stapler",
+"exp26_locking_hemostat"
+]
+},
+{
+"targetId": "hole_punch",
+"ingredientIds": [
+"paper",
+"exp26_forged_cold_chisel"
+]
+},
+{
+"targetId": "spinning_wheel",
+"ingredientIds": [
+"spindle_whorl",
+"wheel"
+]
+},
+{
+"targetId": "jacquard_loom",
+"ingredientIds": [
+"exp28_cartwright_power_loom",
+"playing_cards"
+]
+},
+{
+"targetId": "thimble",
+"ingredientIds": [
+"needle",
+"exp26_hammered_copper_sheet"
+]
+},
+{
+"targetId": "ruler",
+"ingredientIds": [
+"graph_paper",
+"exp26_wooden_dowel"
+]
+},
+{
+"targetId": "compass_drafting_tool",
+"ingredientIds": [
+"protractor",
+"exp26_iron_hinge_strap"
+]
+},
+{
+"targetId": "felt_tip_marker",
+"ingredientIds": [
+"exp26_felt_sheet",
+"exp26_thickened_writing_ink"
+]
+},
+{
+"targetId": "highlighter_pen",
+"ingredientIds": [
+"felt_tip_marker",
+"exp26_plant_yellow_dye"
+]
+},
+{
+"targetId": "notebook",
+"ingredientIds": [
+"paper",
+"exp26_book_cover_board"
+]
+},
+{
+"targetId": "spiral_notebook",
+"ingredientIds": [
+"notebook",
+"exp26_copper_wire_coil"
+]
+},
+{
+"targetId": "binder",
+"ingredientIds": [
+"ring_binder",
+"paper"
+]
+},
+{
+"targetId": "index_card",
+"ingredientIds": [
+"paper",
+"exp26_alphabetical_card_index"
+]
+},
+{
+"targetId": "envelope",
+"ingredientIds": [
+"paper",
+"anc27_ancient_credit_letter"
+]
+},
+{
+"targetId": "photocopier",
+"ingredientIds": [
+"electricity",
+"exp26_photographic_enlarger"
+]
+},
+{
+"targetId": "printer",
+"ingredientIds": [
+"photocopier",
+"computer"
+]
+},
+{
+"targetId": "qr_code",
+"ingredientIds": [
+"barcode",
+"smartphone_camera"
+]
+},
+{
+"targetId": "shopping_cart",
+"ingredientIds": [
+"exp26_wicker_carry_basket",
+"wheel"
+]
+},
+{
+"targetId": "eyeglasses",
+"ingredientIds": [
+"exp26_convex_lens_pair",
+"exp26_copper_wire_coil"
+]
+},
+{
+"targetId": "incandescent_bulb",
+"ingredientIds": [
+"exp28_carbon_filament_bulb",
+"exp26_vacuum_insulated_glass_vessel"
+]
+},
+{
+"targetId": "fluorescent_lamp",
+"ingredientIds": [
+"exp26_drawn_glass_tube",
+"exp26_mercury_thermometer_tube"
+]
+},
+{
+"targetId": "desk_lamp",
+"ingredientIds": [
+"electric_light",
+"exp26_strap_hinge"
+]
+},
+{
+"targetId": "street_lamp",
+"ingredientIds": [
+"exp28_murdoch_coal_gas_lamp",
+"exp26_road_marker_stone"
+]
+},
+{
+"targetId": "doorbell",
+"ingredientIds": [
+"anc27_bronze_bell_casting",
+"electricity"
+]
+},
+{
+"targetId": "fire_extinguisher",
+"ingredientIds": [
+"fire",
+"exp26_pressure_vessel_parts"
+]
+},
+{
+"targetId": "padlock",
+"ingredientIds": [
+"anc27_iron_door_lock",
+"steel"
+]
+},
+{
+"targetId": "padlock",
+"ingredientIds": [
+"iron",
+"anc27_iron_door_lock"
+]
+},
+{
+"targetId": "combination_lock",
+"ingredientIds": [
+"padlock",
+"number_system"
+]
+},
+{
+"targetId": "keycard",
+"ingredientIds": [
+"plastic",
+"radio"
+]
+},
+{
+"targetId": "smart_lock",
+"ingredientIds": [
+"deadbolt",
+"software"
+]
+},
+{
+"targetId": "smart_lock",
+"ingredientIds": [
+"padlock",
+"smartphone"
+]
+},
+{
+"targetId": "doorknob",
+"ingredientIds": [
+"bronze",
+"anc27_iron_door_lock"
+]
+},
+{
+"targetId": "window_latch",
+"ingredientIds": [
+"glass",
+"door_hinge"
+]
+},
+{
+"targetId": "window_latch",
+"ingredientIds": [
+"iron",
+"exp26_glass_window_pane"
+]
+},
+{
+"targetId": "blinds",
+"ingredientIds": [
+"wood",
+"cloth"
+]
+},
+{
+"targetId": "air_conditioner",
+"ingredientIds": [
+"refrigerator",
+"electric_fan"
+]
+},
+{
+"targetId": "vacuum_cleaner",
+"ingredientIds": [
+"electric_motor",
+"cloth"
+]
+},
+{
+"targetId": "washing_machine",
+"ingredientIds": [
+"electric_motor",
+"soap_bar"
+]
+},
+{
+"targetId": "tumble_dryer",
+"ingredientIds": [
+"washing_machine",
+"electricity"
+]
+},
+{
+"targetId": "freezer",
+"ingredientIds": [
+"heat_pump",
+"electricity"
+]
+},
+{
+"targetId": "slow_cooker",
+"ingredientIds": [
+"pottery",
+"electricity"
+]
+},
+{
+"targetId": "screwdriver",
+"ingredientIds": [
+"steel",
+"blade_handle"
+]
+},
+{
+"targetId": "screwdriver",
+"ingredientIds": [
+"steel",
+"exp26_wooden_dowel"
+]
+},
+{
+"targetId": "adjustable_wrench",
+"ingredientIds": [
+"steel",
+"anc27_worm_gear_drive"
+]
+},
+{
+"targetId": "adjustable_wrench",
+"ingredientIds": [
+"steel",
+"exp26_threaded_iron_rod"
+]
+},
+{
+"targetId": "hammer",
+"ingredientIds": [
+"iron",
+"wood"
+]
+},
+{
+"targetId": "handsaw",
+"ingredientIds": [
+"exp28_crosscut_saw",
+"blade_handle"
+]
+},
+{
+"targetId": "handsaw",
+"ingredientIds": [
+"steel",
+"exp28_crosscut_saw"
+]
+},
+{
+"targetId": "spirit_level",
+"ingredientIds": [
+"exp28_spirit_level",
+"steel"
+]
+},
+{
+"targetId": "spirit_level",
+"ingredientIds": [
+"exp28_spirit_level",
+"wood"
+]
+},
+{
+"targetId": "drill",
+"ingredientIds": [
+"electric_motor",
+"bow_drill"
+]
+},
+{
+"targetId": "drill",
+"ingredientIds": [
+"electric_motor",
+"screwdriver"
+]
+},
+{
+"targetId": "tape_measure",
+"ingredientIds": [
+"steel",
+"exp28_elliptic_leaf_spring"
+]
+},
+{
+"targetId": "tape_measure",
+"ingredientIds": [
+"steel",
+"measuring_tape"
+]
+},
+{
+"targetId": "wheelbarrow",
+"ingredientIds": [
+"wheel",
+"shovel_handle"
+]
+},
+{
+"targetId": "wheelbarrow",
+"ingredientIds": [
+"wheel",
+"axle"
+]
+},
+{
+"targetId": "lawn_mower",
+"ingredientIds": [
+"electric_motor",
+"blade_head"
+]
+},
+{
+"targetId": "snow_shovel",
+"ingredientIds": [
+"shovel_blank",
+"steel"
+]
+},
+{
+"targetId": "broom",
+"ingredientIds": [
+"plant_fiber_piece",
+"wood"
+]
+},
+{
+"targetId": "broom",
+"ingredientIds": [
+"wood",
+"plant_fiber_fragment"
+]
+},
+{
+"targetId": "mop",
+"ingredientIds": [
+"plant_fiber_piece",
+"exp26_wooden_dowel"
+]
+},
+{
+"targetId": "dustpan",
+"ingredientIds": [
+"broom",
+"plastic"
+]
+},
+{
+"targetId": "dustpan",
+"ingredientIds": [
+"plastic",
+"shovel_blank"
+]
+},
+{
+"targetId": "electric_toothbrush",
+"ingredientIds": [
+"toothbrush",
+"electric_motor"
+]
+},
+{
+"targetId": "safety_razor",
+"ingredientIds": [
+"steel",
+"blade_head"
+]
+},
+{
+"targetId": "safety_razor",
+"ingredientIds": [
+"iron",
+"blade_head"
+]
+},
+{
+"targetId": "disposable_razor",
+"ingredientIds": [
+"safety_razor",
+"plastic"
+]
+},
+{
+"targetId": "disposable_razor",
+"ingredientIds": [
+"safety_razor",
+"steel"
+]
+},
+{
+"targetId": "hair_clipper",
+"ingredientIds": [
+"electric_motor",
+"hairbrush"
+]
+},
+{
+"targetId": "hair_clipper",
+"ingredientIds": [
+"electric_motor",
+"comb"
+]
+},
+{
+"targetId": "hairbrush",
+"ingredientIds": [
+"plastic",
+"horse_fur"
+]
+},
+{
+"targetId": "hairbrush",
+"ingredientIds": [
+"plastic",
+"comb"
+]
+},
+{
+"targetId": "shampoo_bottle",
+"ingredientIds": [
+"soap_bar",
+"exp26_stoppered_glass_bottle"
+]
+},
+{
+"targetId": "plunger",
+"ingredientIds": [
+"toilet_plunger",
+"wood"
+]
+},
+{
+"targetId": "plunger",
+"ingredientIds": [
+"toilet_plunger",
+"exp26_wooden_dowel"
+]
+},
+{
+"targetId": "menstrual_cup",
+"ingredientIds": [
+"silicone_rubber",
+"medicine"
+]
+},
+{
+"targetId": "wet_wipe",
+"ingredientIds": [
+"cloth",
+"soap_bar"
+]
+},
+{
+"targetId": "tissue_box",
+"ingredientIds": [
+"paper",
+"plastic"
+]
+},
+{
+"targetId": "toilet_roll_holder",
+"ingredientIds": [
+"toilet_paper",
+"steel"
+]
+},
+{
+"targetId": "flush_toilet",
+"ingredientIds": [
+"public_toilet",
+"exp26_pipe_culvert"
+]
+},
+{
+"targetId": "composting_toilet",
+"ingredientIds": [
+"public_toilet",
+"wood_shard"
+]
+},
+{
+"targetId": "public_urinal",
+"ingredientIds": [
+"public_toilet",
+"exp26_stone_curb_block"
+]
+},
+{
+"targetId": "public_restroom",
+"ingredientIds": [
+"public_toilet",
+"exp26_settlement_water_network"
+]
+},
+{
+"targetId": "hand_dryer",
+"ingredientIds": [
+"electric_fan",
+"electricity"
+]
+},
+{
+"targetId": "handwashing_station",
+"ingredientIds": [
+"soap_bar",
+"exp26_settlement_water_network"
+]
+},
+{
+"targetId": "drinking_straw",
+"ingredientIds": [
+"plastic",
+"polyethylene"
+]
+},
+{
+"targetId": "reusable_bottle",
+"ingredientIds": [
+"steel",
+"exp26_stoppered_glass_bottle"
+]
+},
+{
+"targetId": "vacuum_flask",
+"ingredientIds": [
+"exp26_vacuum_insulated_glass_vessel",
+"exp26_stoppered_glass_bottle"
+]
+},
+{
+"targetId": "duvet",
+"ingredientIds": [
+"exp26_wool_roving",
+"cloth"
+]
+},
+{
+"targetId": "mattress_spring",
+"ingredientIds": [
+"exp28_elliptic_leaf_spring",
+"cloth"
+]
+},
+{
+"targetId": "memory_foam_mattress",
+"ingredientIds": [
+"mattress_spring",
+"cloth"
+]
+},
+{
+"targetId": "bed_frame",
+"ingredientIds": [
+"wood",
+"mattress_spring"
+]
+},
+{
+"targetId": "bed_frame",
+"ingredientIds": [
+"wood",
+"door_hinge"
+]
+},
+{
+"targetId": "standing_desk",
+"ingredientIds": [
+"anc27_copyist_writing_desk",
+"electric_motor"
+]
+},
+{
+"targetId": "standing_desk",
+"ingredientIds": [
+"anc27_copyist_writing_desk",
+"steel"
+]
+},
+{
+"targetId": "bookshelf",
+"ingredientIds": [
+"paper",
+"anc27_domestic_pottery_shelf"
+]
+},
+{
+"targetId": "drawer_slide",
+"ingredientIds": [
+"steel",
+"wheel"
+]
+},
+{
+"targetId": "flat_pack_furniture",
+"ingredientIds": [
+"wood",
+"screwdriver"
+]
+},
+{
+"targetId": "flat_pack_furniture",
+"ingredientIds": [
+"wood",
+"plywood"
+]
+},
+{
+"targetId": "modular_shelving",
+"ingredientIds": [
+"bookshelf",
+"exp26_modular_signal_connector"
+]
+},
+{
+"targetId": "keel",
+"ingredientIds": [
+"exp26_wooden_keel_timber",
+"iron"
+]
+},
+{
+"targetId": "horse_collar",
+"ingredientIds": [
+"exp28_horse_collar",
+"anc27_oxen_plough_collar"
+]
+},
+{
+"targetId": "stirrup",
+"ingredientIds": [
+"anc27_early_treed_riding_saddle",
+"iron"
+]
+},
+{
+"targetId": "stirrup",
+"ingredientIds": [
+"iron",
+"exp26_leather_lace"
+]
+},
+{
+"targetId": "penny_farthing",
+"ingredientIds": [
+"bicycle",
+"axle"
+]
+},
+{
+"targetId": "penny_farthing",
+"ingredientIds": [
+"bicycle",
+"steel"
+]
+},
+{
+"targetId": "ford_model_t",
+"ingredientIds": [
+"assembly_line_automobile",
+"automobile"
+]
+},
+{
+"targetId": "seat_belt",
+"ingredientIds": [
+"cloth",
+"automobile"
+]
+},
+{
+"targetId": "magnetic_compass",
+"ingredientIds": [
+"exp26_magnetized_compass_needle",
+"compass"
+]
+},
+{
+"targetId": "magnetic_compass",
+"ingredientIds": [
+"exp26_magnetized_compass_needle",
+"glass"
+]
+},
+{
+"targetId": "freight_train",
+"ingredientIds": [
+"locomotive",
+"exp26_rail_wagon_wheel"
+]
+},
+{
+"targetId": "freight_train",
+"ingredientIds": [
+"locomotive",
+"shipping_container"
+]
+},
+{
+"targetId": "railway_signal",
+"ingredientIds": [
+"exp26_semaphore_signal",
+"railway"
+]
+},
+{
+"targetId": "electric_locomotive",
+"ingredientIds": [
+"locomotive",
+"electric_motor"
+]
+},
+{
+"targetId": "bullet_train",
+"ingredientIds": [
+"electric_locomotive",
+"exp26_slab_track_rail"
+]
+},
+{
+"targetId": "bullet_train",
+"ingredientIds": [
+"electric_locomotive",
+"exp26_continuous_welded_rail"
+]
+},
+{
+"targetId": "shinkansen",
+"ingredientIds": [
+"bullet_train",
+"exp26_continuous_welded_rail"
+]
+},
+{
+"targetId": "tgv",
+"ingredientIds": [
+"bullet_train",
+"exp26_concrete_rail_sleeper"
+]
+},
+{
+"targetId": "eurostar",
+"ingredientIds": [
+"tgv",
+"channel_tunnel"
+]
+},
+{
+"targetId": "air_traffic_control",
+"ingredientIds": [
+"radar",
+"airport_runway"
+]
+},
+{
+"targetId": "jet_airliner",
+"ingredientIds": [
+"jet_engine",
+"airport_runway"
+]
+},
+{
+"targetId": "jet_airliner",
+"ingredientIds": [
+"jet_engine",
+"radar"
+]
+},
+{
+"targetId": "supersonic_transport",
+"ingredientIds": [
+"supersonic_aircraft",
+"jet_airliner"
+]
+},
+{
+"targetId": "parachute",
+"ingredientIds": [
+"cloth",
+"exp28_silk_parachute"
+]
+},
+{
+"targetId": "air_traffic_radar",
+"ingredientIds": [
+"air_traffic_control",
+"radar"
+]
+},
+{
+"targetId": "runway_instrument_landing_system",
+"ingredientIds": [
+"airport_runway",
+"radio"
+]
+},
+{
+"targetId": "airport_terminal",
+"ingredientIds": [
+"airport_runway",
+"city"
+]
+},
+{
+"targetId": "airport_terminal",
+"ingredientIds": [
+"airport_runway",
+"industrial_conveyor_belt"
+]
+},
+{
+"targetId": "baggage_carousel",
+"ingredientIds": [
+"airport_terminal",
+"industrial_conveyor_belt"
+]
+},
+{
+"targetId": "aerial_tramway",
+"ingredientIds": [
+"cable_car",
+"anc27_mountain_cable_traverse"
+]
+},
+{
+"targetId": "auto_rickshaw",
+"ingredientIds": [
+"rickshaw",
+"internal_combustion_engine"
+]
+},
+{
+"targetId": "tuk_tuk",
+"ingredientIds": [
+"auto_rickshaw",
+"city"
+]
+},
+{
+"targetId": "shared_bicycle",
+"ingredientIds": [
+"bicycle",
+"smart_lock"
+]
+},
+{
+"targetId": "shared_bicycle",
+"ingredientIds": [
+"bicycle",
+"computer_network"
+]
+},
+{
+"targetId": "ride_hailing_platform",
+"ingredientIds": [
+"automobile",
+"smartphone"
+]
+},
+{
+"targetId": "ride_hailing_platform",
+"ingredientIds": [
+"automobile",
+"internet"
+]
+},
+{
+"targetId": "last_mile_delivery_drone",
+"ingredientIds": [
+"quadcopter_drone",
+"parcel_locker"
+]
+},
+{
+"targetId": "vacuum_train_concept",
+"ingredientIds": [
+"exp26_vacuum_train_brake",
+"maglev_freight"
+]
+},
+{
+"targetId": "underground_freight_pipeline",
+"ingredientIds": [
+"pneumatic_tube",
+"tunnel_boring_machine"
+]
+},
+{
+"targetId": "parcel_locker",
+"ingredientIds": [
+"postal_code",
+"padlock"
+]
+},
+{
+"targetId": "parcel_locker",
+"ingredientIds": [
+"postal_code",
+"keycard"
+]
+},
+{
+"targetId": "pneumatic_tube",
+"ingredientIds": [
+"exp26_air_train_brake",
+"exp26_pipe_culvert"
+]
+},
+{
+"targetId": "postal_code",
+"ingredientIds": [
+"postal_service",
+"number_system"
+]
+},
+{
+"targetId": "address_system",
+"ingredientIds": [
+"postal_service",
+"anc27_street_grid_survey"
+]
+},
+{
+"targetId": "express_mail",
+"ingredientIds": [
+"postal_service",
+"railway"
+]
+},
+{
+"targetId": "electronic_toll_collection",
+"ingredientIds": [
+"highway_system",
+"radio"
+]
+},
+{
+"targetId": "electronic_toll_collection",
+"ingredientIds": [
+"highway_system",
+"computer"
+]
+},
+{
+"targetId": "roundabout",
+"ingredientIds": [
+"highway_system",
+"exp26_asphalt_road_surface"
+]
+},
+{
+"targetId": "cloverleaf_interchange",
+"ingredientIds": [
+"highway_system",
+"concrete"
+]
+},
+{
+"targetId": "cloverleaf_interchange",
+"ingredientIds": [
+"highway_system",
+"road"
+]
+},
+{
+"targetId": "motorway",
+"ingredientIds": [
+"highway_system",
+"automobile"
+]
+},
+{
+"targetId": "motorway",
+"ingredientIds": [
+"road",
+"exp26_asphalt_road_surface"
+]
+},
+{
+"targetId": "bicycle_highway",
+"ingredientIds": [
+"bicycle",
+"highway_system"
+]
+},
+{
+"targetId": "underground_parking",
+"ingredientIds": [
+"automobile",
+"tunnel_boring_machine"
+]
+},
+{
+"targetId": "underground_parking",
+"ingredientIds": [
+"automobile",
+"concrete"
+]
+},
+{
+"targetId": "car_sharing_system",
+"ingredientIds": [
+"automobile",
+"computer_network"
+]
+},
+{
+"targetId": "car_sharing_system",
+"ingredientIds": [
+"automobile",
+"smart_lock"
+]
+},
+{
+"targetId": "vehicle_to_everything_communication",
+"ingredientIds": [
+"autonomous_vehicle",
+"radio"
+]
+},
+{
+"targetId": "lime_mortar",
+"ingredientIds": [
+"lime",
+"brick"
+]
+},
+{
+"targetId": "prestressed_concrete",
+"ingredientIds": [
+"concrete",
+"steel"
+]
+},
+{
+"targetId": "tar_paper",
+"ingredientIds": [
+"bitumen",
+"paper"
+]
+},
+{
+"targetId": "roofing_slate",
+"ingredientIds": [
+"slate_shard",
+"exp26_flat_roof_tile"
+]
+},
+{
+"targetId": "terracotta",
+"ingredientIds": [
+"kiln",
+"fire"
+]
+},
+{
+"targetId": "stoneware",
+"ingredientIds": [
+"anc27_high_fired_stoneware_jar",
+"kiln"
+]
+},
+{
+"targetId": "bullet_resistant_glass",
+"ingredientIds": [
+"laminated_glass",
+"plastic"
+]
+},
+{
+"targetId": "fiberglass_insulation",
+"ingredientIds": [
+"glass",
+"fiberglass"
+]
+},
+{
+"targetId": "fiberglass_insulation",
+"ingredientIds": [
+"glass",
+"mineral_wool"
+]
+},
+{
+"targetId": "cellulose_insulation",
+"ingredientIds": [
+"paper",
+"anc27_plastered_wall_insulation"
+]
+},
+{
+"targetId": "bamboo_composite",
+"ingredientIds": [
+"engineered_bamboo",
+"carbon_fiber"
+]
+},
+{
+"targetId": "papercrete",
+"ingredientIds": [
+"paper",
+"concrete"
+]
+},
+{
+"targetId": "hempcrete",
+"ingredientIds": [
+"lime",
+"plant_fiber_fragment"
+]
+},
+{
+"targetId": "rattan_weaving",
+"ingredientIds": [
+"exp26_coiled_reed_basket",
+"plant_fiber_piece"
+]
+},
+{
+"targetId": "basket_weaving",
+"ingredientIds": [
+"exp26_wicker_carry_basket",
+"plant_fiber_piece"
+]
+},
+{
+"targetId": "anvil",
+"ingredientIds": [
+"anc27_iron_smithing_forge",
+"iron"
+]
+},
+{
+"targetId": "anvil",
+"ingredientIds": [
+"iron",
+"hammer"
+]
+},
+{
+"targetId": "blacksmith_forge",
+"ingredientIds": [
+"anc27_iron_smithing_forge",
+"anvil"
+]
+},
+{
+"targetId": "basic_oxygen_steelmaking",
+"ingredientIds": [
+"exp28_bessemer_converter",
+"steel"
+]
+},
+{
+"targetId": "coke_oven",
+"ingredientIds": [
+"coal",
+"exp26_insulated_furnace_brick"
+]
+},
+{
+"targetId": "charcoal_production",
+"ingredientIds": [
+"wood",
+"anc27_earthen_kiln_construction"
+]
+},
+{
+"targetId": "bloomery_furnace",
+"ingredientIds": [
+"anc27_iron_bloomery_furnace",
+"iron"
+]
+},
+{
+"targetId": "crucible_steel",
+"ingredientIds": [
+"exp26_clay_crucible",
+"iron"
+]
+},
+{
+"targetId": "damascus_pattern_welding",
+"ingredientIds": [
+"crucible_steel",
+"anvil"
+]
+},
+{
+"targetId": "injection_molding",
+"ingredientIds": [
+"plastic",
+"die_casting"
+]
+},
+{
+"targetId": "blow_molding",
+"ingredientIds": [
+"plastic",
+"exp26_stoppered_glass_bottle"
+]
+},
+{
+"targetId": "rotational_molding",
+"ingredientIds": [
+"plastic",
+"stone_mold"
+]
+},
+{
+"targetId": "extrusion",
+"ingredientIds": [
+"plastic",
+"anc27_worm_gear_drive"
+]
+},
+{
+"targetId": "ultra_high_molecular_weight_polyethylene",
+"ingredientIds": [
+"polyethylene",
+"polymerization"
+]
+},
+{
+"targetId": "plant_based_leather",
+"ingredientIds": [
+"plant_fiber_piece",
+"exp26_supple_garment_leather"
+]
+},
+{
+"targetId": "phase_change_textile",
+"ingredientIds": [
+"cloth",
+"thermal_barrier_coating"
+]
+},
+{
+"targetId": "thermal_barrier_coating",
+"ingredientIds": [
+"anti_corrosion_coating",
+"exp26_insulated_furnace_brick"
+]
+},
+{
+"targetId": "activated_carbon",
+"ingredientIds": [
+"charcoal",
+"exp26_superheated_steam_boiler"
+]
+},
+{
+"targetId": "activated_carbon",
+"ingredientIds": [
+"charcoal",
+"steam_engine"
+]
+},
+{
+"targetId": "zeolite_catalyst",
+"ingredientIds": [
+"zeolite",
+"catalysis"
+]
+},
+{
+"targetId": "ceramic_matrix_composite",
+"ingredientIds": [
+"anc27_ceramic_kiln_shelf",
+"carbon_fiber"
+]
+},
+{
+"targetId": "mars_elevator",
+"ingredientIds": [
+"space_elevator",
+"mars_rover"
+]
+},
+{
+"targetId": "orbital_tether",
+"ingredientIds": [
+"space_elevator",
+"carbon_nanotube"
+]
+},
+{
+"targetId": "lunar_industrial_complex",
+"ingredientIds": [
+"lunar_regolith",
+"industrial_robot"
+]
+},
+{
+"targetId": "asteroid_hollow_habitat",
+"ingredientIds": [
+"asteroid_mining",
+"rotating_habitat"
+]
+},
+{
+"targetId": "comet_resource_station",
+"ingredientIds": [
+"asteroid_processing_station",
+"comet_nucleus"
+]
+},
+{
+"targetId": "solar_power_satellite",
+"ingredientIds": [
+"solar_panel",
+"microwave_power_beaming"
+]
+},
+{
+"targetId": "solar_power_satellite",
+"ingredientIds": [
+"solar_panel",
+"radio"
+]
+},
+{
+"targetId": "space_based_solar_power",
+"ingredientIds": [
+"solar_power_satellite",
+"laser_power_beaming"
+]
+},
+{
+"targetId": "orbital_shipyard",
+"ingredientIds": [
+"space_station",
+"industrial_robot"
+]
+},
+{
+"targetId": "space_based_data_center",
+"ingredientIds": [
+"space_station",
+"exp26_network_attached_storage_array"
+]
+},
+{
+"targetId": "interplanetary_internet",
+"ingredientIds": [
+"internet",
+"space_station"
+]
+},
+{
+"targetId": "interplanetary_internet",
+"ingredientIds": [
+"internet",
+"radio"
+]
+},
+{
+"targetId": "solar_system_wide_transport_network",
+"ingredientIds": [
+"interplanetary_railway",
+"space_station"
+]
+},
+{
+"targetId": "interplanetary_cycler",
+"ingredientIds": [
+"mars_cycler",
+"space_station"
+]
+},
+{
+"targetId": "orbital_launch_loop",
+"ingredientIds": [
+"electromagnetic_launch_track",
+"orbital_ring"
+]
+},
+{
+"targetId": "rotating_tether_launcher",
+"ingredientIds": [
+"orbital_tether",
+"rotating_habitat"
+]
+},
+{
+"targetId": "planetary_sunshade",
+"ingredientIds": [
+"orbital_climate_shade",
+"solar_sail"
+]
+},
+{
+"targetId": "mars_greenhouse_network",
+"ingredientIds": [
+"greenhouse",
+"computer_network"
+]
+},
+{
+"targetId": "helium_3_mining_outpost",
+"ingredientIds": [
+"lunar_regolith",
+"nuclear_fusion_reactor"
+]
+},
+{
+"targetId": "asteroid_metal_refinery",
+"ingredientIds": [
+"asteroid_mining",
+"smelting"
+]
+},
+{
+"targetId": "asteroid_metal_refinery",
+"ingredientIds": [
+"asteroid_mining",
+"industrial_robot"
+]
+},
+{
+"targetId": "kuiper_belt_outpost",
+"ingredientIds": [
+"kuiper_belt",
+"space_station"
+]
+},
+{
+"targetId": "kuiper_belt_outpost",
+"ingredientIds": [
+"kuiper_belt",
+"comet_nucleus"
+]
+},
+{
+"targetId": "interstellar_communication_array",
+"ingredientIds": [
+"laser_communication_relay",
+"telescope"
+]
+},
+{
+"targetId": "laser_communication_relay",
+"ingredientIds": [
+"laser",
+"satellite"
+]
+},
+{
+"targetId": "neutrino_communication_concept",
+"ingredientIds": [
+"neutrino_observatory",
+"radio"
+]
+},
+{
+"targetId": "icarus_starship",
+"ingredientIds": [
+"daedalus_starship",
+"laser_sail"
+]
+},
+{
+"targetId": "world_ship",
+"ingredientIds": [
+"generation_ship",
+"rotating_habitat"
+]
+},
+{
+"targetId": "world_ship",
+"ingredientIds": [
+"generation_ship",
+"greenhouse"
+]
+},
+{
+"targetId": "generation_ark",
+"ingredientIds": [
+"generation_ship",
+"seed_bank"
+]
+},
+{
+"targetId": "seed_ship",
+"ingredientIds": [
+"generation_ship",
+"seeds_container"
+]
+},
+{
+"targetId": "self_replicating_factory",
+"ingredientIds": [
+"industrial_robot",
+"3d_printer"
+]
+},
+{
+"targetId": "von_neumann_machine",
+"ingredientIds": [
+"self_replicating_factory",
+"computer"
+]
+},
+{
+"targetId": "von_neumann_machine",
+"ingredientIds": [
+"self_replicating_factory",
+"industrial_robot"
+]
+},
+{
+"targetId": "star_lifting_industry",
+"ingredientIds": [
+"stellar_lifting",
+"industrial_robot"
+]
+},
+{
+"targetId": "black_hole_power_plant",
+"ingredientIds": [
+"black_hole",
+"dyson_sphere"
+]
+},
+{
+"targetId": "black_hole_starship",
+"ingredientIds": [
+"black_hole",
+"starship"
+]
+},
+{
+"targetId": "dyson_bubble",
+"ingredientIds": [
+"dyson_sphere",
+"solar_sail"
+]
+},
+{
+"targetId": "dyson_cloud",
+"ingredientIds": [
+"dyson_sphere",
+"dyson_swarm_collector"
+]
+},
+{
+"targetId": "matrioshka_shell",
+"ingredientIds": [
+"dyson_sphere",
+"dyson_swarm"
+]
+},
+{
+"targetId": "planetary_ring_habitat",
+"ingredientIds": [
+"orbital_ring",
+"rotating_habitat"
+]
+},
+{
+"targetId": "interstellar_laser_highway",
+"ingredientIds": [
+"laser",
+"starship"
+]
+},
+{
+"targetId": "kardashev_type_iii_civilization",
+"ingredientIds": [
+"kardashev_type_ii_civilization",
+"galactic_civilization_network"
+]
+},
+{
+"targetId": "matrioshka_brain_computer",
+"ingredientIds": [
+"matrioshka_shell",
+"computer"
+]
+},
+{
+"targetId": "self_cleaning_clothing",
+"ingredientIds": [
+"cloth",
+"self_cleaning_coating"
+]
+},
+{
+"targetId": "instant_food_synthesizer",
+"ingredientIds": [
+"3d_printer",
+"exp26_food_fermentation_vessel"
+]
+},
+{
+"targetId": "countertop_fermentation_printer",
+"ingredientIds": [
+"3d_printer",
+"exp26_weighted_fermentation_crock"
+]
+},
+{
+"targetId": "shape_shifting_suitcase",
+"ingredientIds": [
+"shape_memory_polymer",
+"exp26_leather_pouch"
+]
+},
+{
+"targetId": "on_demand_shoe_printer",
+"ingredientIds": [
+"3d_printer",
+"exp26_sewn_leather_shoe"
+]
+},
+{
+"targetId": "personal_climate_bubble",
+"ingredientIds": [
+"air_conditioner",
+"smart_textile"
+]
+},
+{
+"targetId": "window_that_stores_sunlight",
+"ingredientIds": [
+"exp26_glass_window_pane",
+"solar_panel"
+]
+},
+{
+"targetId": "self_cleaning_public_toilet",
+"ingredientIds": [
+"public_toilet",
+"self_cleaning_coating"
+]
+},
+{
+"targetId": "universal_composting_station",
+"ingredientIds": [
+"composting_toilet",
+"exp26_food_fermentation_vessel"
+]
+},
+{
+"targetId": "modular_emergency_shelter",
+"ingredientIds": [
+"exp26_demountable_timber_frame",
+"exp26_insulated_furnace_brick"
+]
+},
+{
+"targetId": "personal_emergency_beacon_mesh",
+"ingredientIds": [
+"beacon",
+"computer_network"
+]
+},
+{
+"targetId": "wearable_translation_lens",
+"ingredientIds": [
+"universal_translator_earbud",
+"smart_contact_lens"
+]
+},
+{
+"targetId": "wearable_translation_lens",
+"ingredientIds": [
+"universal_translator_earbud",
+"machine_translation"
+]
+},
+{
+"targetId": "universal_tactile_translator",
+"ingredientIds": [
+"universal_translator_earbud",
+"prosthetic_hand"
+]
+},
+{
+"targetId": "portable_3d_telepresence_projector",
+"ingredientIds": [
+"volumetric_telepresence_booth",
+"smartphone"
+]
+},
+{
+"targetId": "thought_controlled_cursor",
+"ingredientIds": [
+"brain_computer_interface",
+"computer"
+]
+},
+{
+"targetId": "thought_controlled_cursor",
+"ingredientIds": [
+"brain_computer_interface",
+"computer_mouse"
+]
+},
+{
+"targetId": "non_invasive_neural_remote",
+"ingredientIds": [
+"brain_computer_interface",
+"exp26_electromagnet_core"
+]
+},
+{
+"targetId": "personal_ai_archivist",
+"ingredientIds": [
+"artificial_intelligence",
+"brain_storage"
+]
+},
+{
+"targetId": "universal_offline_translator",
+"ingredientIds": [
+"machine_translation",
+"smartphone"
+]
+},
+{
+"targetId": "privacy_preserving_personal_cloud",
+"ingredientIds": [
+"cloud_computing",
+"homomorphic_encryption"
+]
+},
+{
+"targetId": "personal_data_vault",
+"ingredientIds": [
+"blockchain",
+"brain_storage"
+]
+},
+{
+"targetId": "personal_data_vault",
+"ingredientIds": [
+"blockchain",
+"homomorphic_encryption"
+]
+},
+{
+"targetId": "digital_legacy_capsule",
+"ingredientIds": [
+"personal_data_vault",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "instant_skill_simulator",
+"ingredientIds": [
+"virtual_reality",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "portable_mixed_reality_classroom",
+"ingredientIds": [
+"smartphone",
+"augmented_reality"
+]
+},
+{
+"targetId": "haptic_language_tutor",
+"ingredientIds": [
+"universal_tactile_translator",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "personal_science_lab",
+"ingredientIds": [
+"petri_dish",
+"portable_gene_sequencer"
+]
+},
+{
+"targetId": "pocket_dna_analyzer",
+"ingredientIds": [
+"portable_gene_sequencer",
+"smartphone"
+]
+},
+{
+"targetId": "smart_wound_dressing",
+"ingredientIds": [
+"smart_wound_patch",
+"exp26_wound_dressing_pad"
+]
+},
+{
+"targetId": "regenerative_dental_patch",
+"ingredientIds": [
+"stem_cell_therapy",
+"toothbrush"
+]
+},
+{
+"targetId": "at_home_organoid_kit",
+"ingredientIds": [
+"organoid",
+"petri_dish"
+]
+},
+{
+"targetId": "non_invasive_glucose_patch",
+"ingredientIds": [
+"continuous_glucose_monitor",
+"smart_wound_patch"
+]
+},
+{
+"targetId": "adaptive_mattress_climate_grid",
+"ingredientIds": [
+"memory_foam_mattress",
+"smart_textile"
+]
+},
+{
+"targetId": "personal_food_fermenter",
+"ingredientIds": [
+"exp26_weighted_fermentation_crock",
+"electricity"
+]
+},
+{
+"targetId": "home_grown_protein_reactor",
+"ingredientIds": [
+"precision_fermentation_food",
+"electricity"
+]
+},
+{
+"targetId": "portable_desalination_bottle",
+"ingredientIds": [
+"desalination_plant",
+"reusable_bottle"
+]
+},
+{
+"targetId": "self_healing_road_surface",
+"ingredientIds": [
+"exp26_asphalt_road_surface",
+"bitumen"
+]
+},
+{
+"targetId": "modular_floating_neighborhood",
+"ingredientIds": [
+"floating_desalination_city",
+"exp26_demountable_timber_frame"
+]
+},
+{
+"targetId": "quiet_delivery_tunnel",
+"ingredientIds": [
+"tunnel_boring_machine",
+"autonomous_delivery_robot"
+]
+},
+{
+"targetId": "automated_recycling_wall",
+"ingredientIds": [
+"self_sorting_recycling_bin",
+"industrial_conveyor_belt"
+]
+},
+{
+"targetId": "universal_repair_kiosk",
+"ingredientIds": [
+"3d_printer",
+"toolbox"
+]
+},
+{
+"targetId": "self_charging_bicycle",
+"ingredientIds": [
+"bicycle",
+"exp26_permanent_magnet_alternator"
+]
+},
+{
+"targetId": "kinetic_pavement_tile",
+"ingredientIds": [
+"exp26_permanent_magnet_alternator",
+"exp26_flat_roof_tile"
+]
+},
+{
+"targetId": "personal_solar_canopy",
+"ingredientIds": [
+"solar_panel",
+"exp26_wooden_mast_section"
+]
+},
+{
+"targetId": "foldable_micro_wind_turbine",
+"ingredientIds": [
+"wind_turbine",
+"exp26_demountable_timber_frame"
+]
+},
+{
+"targetId": "long_life_solid_state_battery",
+"ingredientIds": [
+"lithium_ion_battery",
+"anc27_ceramic_kiln_shelf"
+]
+},
+{
+"targetId": "autonomous_parcel_drone_dock",
+"ingredientIds": [
+"last_mile_delivery_drone",
+"parcel_locker"
+]
+},
+{
+"targetId": "underground_neighborhood_freight",
+"ingredientIds": [
+"underground_freight_pipeline",
+"smart_city"
+]
+},
+{
+"targetId": "smart_pedestrian_canopy",
+"ingredientIds": [
+"smart_city",
+"solar_panel"
+]
+},
+{
+"targetId": "instant_privacy_glass",
+"ingredientIds": [
+"electrochromic_glass",
+"exp26_glass_window_pane"
+]
+},
+{
+"targetId": "acoustic_privacy_curtain",
+"ingredientIds": [
+"curtain_rod",
+"portable_soundproof_field"
+]
+},
+{
+"targetId": "personal_vertical_farm_cabinet",
+"ingredientIds": [
+"vertical_farm",
+"filing_cabinet"
+]
+},
+{
+"targetId": "mobility_support_smart_garment",
+"ingredientIds": [
+"smart_textile",
+"prosthetic_hand"
+]
+},
+{
+"targetId": "personal_rescue_drone",
+"ingredientIds": [
+"quadcopter_drone",
+"personal_emergency_beacon_mesh"
+]
+},
+{
+"targetId": "wearable_fall_prevention_airbag",
+"ingredientIds": [
+"airbag",
+"smart_textile"
+]
+},
+{
+"targetId": "self_deploying_bicycle_helmet",
+"ingredientIds": [
+"safety_helmet",
+"airbag"
+]
+},
+{
+"targetId": "universal_charging_surface",
+"ingredientIds": [
+"ambient_wireless_power_room",
+"standing_desk"
+]
+},
+{
+"targetId": "self_sanitizing_public_handrail",
+"ingredientIds": [
+"self_cleaning_coating",
+"steel"
+]
+},
+{
+"targetId": "reusable_sterile_medical_patch",
+"ingredientIds": [
+"smart_wound_patch",
+"autoclave"
+]
+},
+{
+"targetId": "refracting_telescope",
+"ingredientIds": [
+"exp26_simple_refracting_telescope",
+"lens"
+]
+},
+{
+"targetId": "refracting_telescope",
+"ingredientIds": [
+"telescope",
+"exp26_simple_refracting_telescope"
+]
+},
+{
+"targetId": "radio_telescope",
+"ingredientIds": [
+"exp26_tuned_loop_antenna",
+"telescope"
+]
+},
+{
+"targetId": "radio_telescope",
+"ingredientIds": [
+"radio",
+"exp26_tuned_loop_antenna"
+]
+},
+{
+"targetId": "ligo_detector",
+"ingredientIds": [
+"laser_interferometer",
+"interferometer"
+]
+},
+{
+"targetId": "linear_accelerator",
+"ingredientIds": [
+"particle_accelerator",
+"radio"
+]
+},
+{
+"targetId": "scintillation_detector",
+"ingredientIds": [
+"photomultiplier_tube",
+"exp26_crystal_detector_contact"
+]
+},
+{
+"targetId": "semiconductor_detector",
+"ingredientIds": [
+"semiconductor_wafer",
+"electron"
+]
+},
+{
+"targetId": "transmission_electron_microscope",
+"ingredientIds": [
+"electron_microscope",
+"electron"
+]
+},
+{
+"targetId": "transmission_electron_microscope",
+"ingredientIds": [
+"electron_microscope",
+"vacuum_chamber"
+]
+},
+{
+"targetId": "optical_microscope",
+"ingredientIds": [
+"microscope",
+"lens"
+]
+},
+{
+"targetId": "optical_microscope",
+"ingredientIds": [
+"microscope",
+"glass"
+]
+},
+{
+"targetId": "confocal_microscope",
+"ingredientIds": [
+"optical_microscope",
+"laser"
+]
+},
+{
+"targetId": "confocal_microscope",
+"ingredientIds": [
+"optical_microscope",
+"computer"
+]
+},
+{
+"targetId": "super_resolution_microscope",
+"ingredientIds": [
+"fluorescence_microscope",
+"laser"
+]
+},
+{
+"targetId": "atomic_clock",
+"ingredientIds": [
+"clock",
+"laser"
+]
+},
+{
+"targetId": "optical_lattice_clock",
+"ingredientIds": [
+"atomic_clock",
+"laser"
+]
+},
+{
+"targetId": "franck_hertz_experiment",
+"ingredientIds": [
+"electron",
+"bohr_atomic_model"
+]
+},
+{
+"targetId": "double_slit_experiment",
+"ingredientIds": [
+"interferometer",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "double_slit_experiment",
+"ingredientIds": [
+"interferometer",
+"electron"
+]
+},
+{
+"targetId": "davisson_germer_experiment",
+"ingredientIds": [
+"electron",
+"crystallography"
+]
+},
+{
+"targetId": "lhc_atlas_detector",
+"ingredientIds": [
+"particle_detector",
+"particle_accelerator"
+]
+},
+{
+"targetId": "lhc_cms_detector",
+"ingredientIds": [
+"particle_detector",
+"exp26_electromagnet_core"
+]
+},
+{
+"targetId": "neutrino_observatory",
+"ingredientIds": [
+"particle_detector",
+"neutrino"
+]
+},
+{
+"targetId": "super_kamiokande",
+"ingredientIds": [
+"neutrino_observatory",
+"photomultiplier_tube"
+]
+},
+{
+"targetId": "dark_matter_detector",
+"ingredientIds": [
+"particle_detector",
+"cryostat"
+]
+},
+{
+"targetId": "neutron_scattering_instrument",
+"ingredientIds": [
+"neutron",
+"crystallography"
+]
+},
+{
+"targetId": "x_ray_crystallography_diffractometer",
+"ingredientIds": [
+"x_ray_diffraction",
+"crystallography"
+]
+},
+{
+"targetId": "x_ray_crystallography_diffractometer",
+"ingredientIds": [
+"x_ray_diffraction",
+"x_ray_machine"
+]
+},
+{
+"targetId": "vacuum_chamber",
+"ingredientIds": [
+"vacuum_tube",
+"steel"
+]
+},
+{
+"targetId": "ultracentrifuge",
+"ingredientIds": [
+"centrifuge",
+"electric_motor"
+]
+},
+{
+"targetId": "ultracentrifuge",
+"ingredientIds": [
+"centrifuge",
+"vacuum_chamber"
+]
+},
+{
+"targetId": "autoclave",
+"ingredientIds": [
+"exp26_superheated_steam_boiler",
+"exp26_pressure_vessel_parts"
+]
+},
+{
+"targetId": "tensile_testing_machine",
+"ingredientIds": [
+"steel",
+"exp26_hand_screw_press"
+]
+},
+{
+"targetId": "universal_testing_machine",
+"ingredientIds": [
+"tensile_testing_machine",
+"hardness_tester"
+]
+},
+{
+"targetId": "seismometer",
+"ingredientIds": [
+"seismograph",
+"computer"
+]
+},
+{
+"targetId": "lidar_instrument",
+"ingredientIds": [
+"lidar",
+"laser"
+]
+},
+{
+"targetId": "deep_sea_submersible",
+"ingredientIds": [
+"submarine",
+"exp28_diving_bell"
+]
+},
+{
+"targetId": "ice_penetrating_radar",
+"ingredientIds": [
+"radar",
+"satellite"
+]
+},
+{
+"targetId": "satellite_altimeter",
+"ingredientIds": [
+"satellite",
+"altimeter"
+]
+},
+{
+"targetId": "penrose_triangle",
+"ingredientIds": [
+"renaissance_perspective",
+"geometry"
+]
+},
+{
+"targetId": "strange_attractor",
+"ingredientIds": [
+"chaos_theory",
+"lorenz_attractor"
+]
+},
+{
+"targetId": "dragon_curve",
+"ingredientIds": [
+"fractal_geometry",
+"paper"
+]
+},
+{
+"targetId": "hilbert_curve",
+"ingredientIds": [
+"fractal_geometry",
+"anc27_euclidean_compass_and_straightedge"
+]
+},
+{
+"targetId": "cantor_set",
+"ingredientIds": [
+"fractal_geometry",
+"number_system"
+]
+},
+{
+"targetId": "mandelbrot_fractal",
+"ingredientIds": [
+"fractal_geometry",
+"computer"
+]
+},
+{
+"targetId": "latin_square",
+"ingredientIds": [
+"magic_square",
+"linear_algebra"
+]
+},
+{
+"targetId": "sudoku_grid",
+"ingredientIds": [
+"latin_square",
+"number_system"
+]
+},
+{
+"targetId": "seven_bridges_of_konigsberg",
+"ingredientIds": [
+"leonhard_euler",
+"exp26_timber_beam_footbridge"
+]
+},
+{
+"targetId": "busy_beaver_function",
+"ingredientIds": [
+"turing_machine",
+"computer"
+]
+},
+{
+"targetId": "p_vs_np",
+"ingredientIds": [
+"knapsack_problem",
+"turing_machine"
+]
+},
+{
+"targetId": "truth_table",
+"ingredientIds": [
+"boolean_algebra",
+"paper"
+]
+},
+{
+"targetId": "truth_table",
+"ingredientIds": [
+"boolean_algebra",
+"exp26_silicon_logic_gate"
+]
+},
+{
+"targetId": "binary_number_system",
+"ingredientIds": [
+"number_system",
+"exp26_silicon_logic_gate"
+]
+},
+{
+"targetId": "binary_number_system",
+"ingredientIds": [
+"number_system",
+"boolean_algebra"
+]
+},
+{
+"targetId": "hexadecimal_system",
+"ingredientIds": [
+"binary_number_system",
+"number_system"
+]
+},
+{
+"targetId": "roman_numerals",
+"ingredientIds": [
+"number_system",
+"anc27_roman_surveyor_calculation_tablet"
+]
+},
+{
+"targetId": "sieve_of_eratosthenes",
+"ingredientIds": [
+"prime_number",
+"anc27_greek_abacus_board"
+]
+},
+{
+"targetId": "pythagorean_triples",
+"ingredientIds": [
+"pythagorean_theorem",
+"number_system"
+]
+},
+{
+"targetId": "pythagorean_triples",
+"ingredientIds": [
+"pythagorean_theorem",
+"geometry"
+]
+},
+{
+"targetId": "logarithmic_spiral",
+"ingredientIds": [
+"archimedean_spiral",
+"logarithm"
+]
+},
+{
+"targetId": "logarithmic_spiral",
+"ingredientIds": [
+"archimedean_spiral",
+"fibonacci_spiral"
+]
+},
+{
+"targetId": "ellipse",
+"ingredientIds": [
+"conic_sections",
+"geometry"
+]
+},
+{
+"targetId": "cycloid",
+"ingredientIds": [
+"wheel",
+"geometry"
+]
+},
+{
+"targetId": "bezier_curve",
+"ingredientIds": [
+"computer",
+"parabola"
+]
+},
+{
+"targetId": "bezier_curve",
+"ingredientIds": [
+"computer",
+"linear_algebra"
+]
+},
+{
+"targetId": "b_spline",
+"ingredientIds": [
+"bezier_curve",
+"linear_algebra"
+]
+},
+{
+"targetId": "voronoi_tessellation",
+"ingredientIds": [
+"geometry",
+"cartography"
+]
+},
+{
+"targetId": "rsa_encryption",
+"ingredientIds": [
+"public_key_cryptography",
+"prime_number"
+]
+},
+{
+"targetId": "rsa_encryption",
+"ingredientIds": [
+"public_key_cryptography",
+"computer"
+]
+},
+{
+"targetId": "diffie_hellman_key_exchange",
+"ingredientIds": [
+"public_key_cryptography",
+"number_system"
+]
+},
+{
+"targetId": "reed_muller_code",
+"ingredientIds": [
+"reed_solomon_code",
+"boolean_algebra"
+]
+},
+{
+"targetId": "langton_s_ant",
+"ingredientIds": [
+"cellular_automaton",
+"turing_machine"
+]
+},
+{
+"targetId": "rule_30_cellular_automaton",
+"ingredientIds": [
+"cellular_automaton",
+"boolean_algebra"
+]
+},
+{
+"targetId": "rule_110_cellular_automaton",
+"ingredientIds": [
+"rule_30_cellular_automaton",
+"turing_machine"
+]
+},
+{
+"targetId": "game_of_life_glider",
+"ingredientIds": [
+"conway_s_game_of_life",
+"cellular_automaton"
+]
+},
+{
+"targetId": "game_of_life_spaceship",
+"ingredientIds": [
+"game_of_life_glider",
+"cellular_automaton"
+]
+},
+{
+"targetId": "discovery_of_fire",
+"ingredientIds": [
+"fire",
+"lightning"
+]
+},
+{
+"targetId": "control_of_fire",
+"ingredientIds": [
+"controlled_fire",
+"stone_tool"
+]
+},
+{
+"targetId": "out_of_africa_migration",
+"ingredientIds": [
+"migration",
+"stone_tool"
+]
+},
+{
+"targetId": "out_of_africa_migration",
+"ingredientIds": [
+"migration",
+"fire"
+]
+},
+{
+"targetId": "polynesian_navigation",
+"ingredientIds": [
+"anc27_polynesian_star_compass",
+"anc27_island_bird_navigation"
+]
+},
+{
+"targetId": "magellan_elcano_circumnavigation",
+"ingredientIds": [
+"circumnavigation_of_earth",
+"sextant_navigation"
+]
+},
+{
+"targetId": "discovery_of_x_rays",
+"ingredientIds": [
+"exp28_crookes_tube_xray",
+"electricity"
+]
+},
+{
+"targetId": "discovery_of_nucleus",
+"ingredientIds": [
+"rutherford_gold_foil_experiment",
+"atomic_theory"
+]
+},
+{
+"targetId": "discovery_of_pulsars",
+"ingredientIds": [
+"pulsar",
+"radio"
+]
+},
+{
+"targetId": "discovery_of_pulsars",
+"ingredientIds": [
+"pulsar",
+"radio_telescope"
+]
+},
+{
+"targetId": "discovery_of_quasars",
+"ingredientIds": [
+"quasar",
+"telescope"
+]
+},
+{
+"targetId": "discovery_of_cosmic_microwave_background",
+"ingredientIds": [
+"cosmic_microwave_background",
+"radio"
+]
+},
+{
+"targetId": "discovery_of_exoplanets",
+"ingredientIds": [
+"exoplanet",
+"telescope"
+]
+},
+{
+"targetId": "discovery_of_exoplanets",
+"ingredientIds": [
+"exoplanet",
+"spectroscope"
+]
+},
+{
+"targetId": "first_reusable_spacecraft",
+"ingredientIds": [
+"space_shuttle",
+"reusable_launch_vehicle"
+]
+},
+{
+"targetId": "first_image_of_a_black_hole",
+"ingredientIds": [
+"event_horizon_telescope",
+"black_hole"
+]
+},
+{
+"targetId": "first_image_of_a_black_hole",
+"ingredientIds": [
+"event_horizon_telescope",
+"radio_telescope"
+]
+},
+{
+"targetId": "first_detection_of_gravitational_waves",
+"ingredientIds": [
+"ligo_detector",
+"black_hole"
+]
+},
+{
+"targetId": "first_complete_human_genome",
+"ingredientIds": [
+"human_genome_project",
+"next_generation_sequencing"
+]
+},
+{
+"targetId": "first_complete_human_genome",
+"ingredientIds": [
+"human_genome_project",
+"dna_sequencing"
+]
+},
+{
+"targetId": "first_mrna_vaccine",
+"ingredientIds": [
+"mrna_vaccine",
+"vaccine"
+]
+},
+{
+"targetId": "first_comet_landing",
+"ingredientIds": [
+"huygens_probe",
+"comet_nucleus"
+]
+},
+{
+"targetId": "first_asteroid_sample_return",
+"ingredientIds": [
+"hayabusa_sample_return",
+"asteroid_belt"
+]
+},
+{
+"targetId": "first_landing_on_a_comet",
+"ingredientIds": [
+"comet_nucleus",
+"space_capsule"
+]
+},
+{
+"targetId": "first_detection_of_neutrino_oscillation",
+"ingredientIds": [
+"super_kamiokande",
+"neutrino"
+]
+},
+{
+"targetId": "first_observation_of_higgs_boson",
+"ingredientIds": [
+"lhc_atlas_detector",
+"higgs_mechanism"
+]
+},
+{
+"targetId": "first_observation_of_bose_einstein_condensate",
+"ingredientIds": [
+"bose_einstein_condensate",
+"laser"
+]
+},
+{
+"targetId": "first_integrated_circuit",
+"ingredientIds": [
+"transistor",
+"semiconductor_wafer"
+]
+},
+{
+"targetId": "first_web_browser",
+"ingredientIds": [
+"web_browser",
+"world_wide_web"
+]
+},
+{
+"targetId": "first_web_browser",
+"ingredientIds": [
+"web_browser",
+"software"
+]
+},
+{
+"targetId": "first_website",
+"ingredientIds": [
+"world_wide_web",
+"internet"
+]
+},
+{
+"targetId": "first_email",
+"ingredientIds": [
+"internet",
+"telephone"
+]
+},
+{
+"targetId": "first_mobile_phone_call",
+"ingredientIds": [
+"telephone",
+"radio"
+]
+},
+{
+"targetId": "first_commercial_smartphone",
+"ingredientIds": [
+"smartphone",
+"microprocessor"
+]
+},
+{
+"targetId": "first_ai_chatbot",
+"ingredientIds": [
+"artificial_intelligence",
+"language"
+]
+},
+{
+"targetId": "first_neural_network_perceptron",
+"ingredientIds": [
+"perceptron",
+"neural_network"
+]
+},
+{
+"targetId": "hippocrates",
+"ingredientIds": [
+"medicine",
+"anatomy"
+]
+},
+{
+"targetId": "imhotep",
+"ingredientIds": [
+"medicine",
+"anc27_terraced_monumental_platform"
+]
+},
+{
+"targetId": "hipparchus",
+"ingredientIds": [
+"astronomy",
+"anc27_ancient_star_catalogue"
+]
+},
+{
+"targetId": "ptolemy",
+"ingredientIds": [
+"ptolemaic_model",
+"cartography"
+]
+},
+{
+"targetId": "ptolemy",
+"ingredientIds": [
+"ptolemaic_model",
+"astronomy"
+]
+},
+{
+"targetId": "al_biruni",
+"ingredientIds": [
+"cartography",
+"astronomy"
+]
+},
+{
+"targetId": "ibn_al_nafis",
+"ingredientIds": [
+"anatomy",
+"ibn_sina"
+]
+},
+{
+"targetId": "omar_khayyam",
+"ingredientIds": [
+"anc27_solar_calendar_circle",
+"mathematics"
+]
+},
+{
+"targetId": "al_jazari",
+"ingredientIds": [
+"exp26_automated_water_clock",
+"anc27_automaton_camshaft"
+]
+},
+{
+"targetId": "shen_kuo",
+"ingredientIds": [
+"exp26_magnetized_compass_needle",
+"astronomy"
+]
+},
+{
+"targetId": "zhang_heng",
+"ingredientIds": [
+"astronomy",
+"seismograph"
+]
+},
+{
+"targetId": "aryabhata",
+"ingredientIds": [
+"anc27_indian_place_value_numerals",
+"astronomy"
+]
+},
+{
+"targetId": "brahmagupta",
+"ingredientIds": [
+"anc27_indian_place_value_numerals",
+"mathematics"
+]
+},
+{
+"targetId": "liu_hui",
+"ingredientIds": [
+"geometry",
+"abacus"
+]
+},
+{
+"targetId": "zu_chongzhi",
+"ingredientIds": [
+"liu_hui",
+"anc27_lunar_calendar_intercalation_table"
+]
+},
+{
+"targetId": "fibonacci",
+"ingredientIds": [
+"anc27_indian_place_value_numerals",
+"anc27_merchant_account_abacus"
+]
+},
+{
+"targetId": "andreas_vesalius",
+"ingredientIds": [
+"anatomy",
+"anatomical_atlas"
+]
+},
+{
+"targetId": "robert_boyle",
+"ingredientIds": [
+"chemistry",
+"exp26_reciprocating_water_pump"
+]
+},
+{
+"targetId": "antonie_van_leeuwenhoek",
+"ingredientIds": [
+"microscope",
+"biology"
+]
+},
+{
+"targetId": "robert_hooke",
+"ingredientIds": [
+"microscope",
+"exp28_elliptic_leaf_spring"
+]
+},
+{
+"targetId": "robert_hooke",
+"ingredientIds": [
+"microscope",
+"physics"
+]
+},
+{
+"targetId": "edmond_halley",
+"ingredientIds": [
+"comet_nucleus",
+"astronomy"
+]
+},
+{
+"targetId": "gottfried_wilhelm_leibniz",
+"ingredientIds": [
+"calculus",
+"binary_number_system"
+]
+},
+{
+"targetId": "leonhard_euler",
+"ingredientIds": [
+"calculus",
+"fibonacci_sequence"
+]
+},
+{
+"targetId": "carl_friedrich_gauss",
+"ingredientIds": [
+"statistics",
+"number_system"
+]
+},
+{
+"targetId": "robert_koch",
+"ingredientIds": [
+"germ_theory_of_disease",
+"petri_dish"
+]
+},
+{
+"targetId": "dmitri_mendeleev",
+"ingredientIds": [
+"exp28_mendeleev_periodic_table",
+"chemistry"
+]
+},
+{
+"targetId": "emmy_noether",
+"ingredientIds": [
+"linear_algebra",
+"classical_mechanics"
+]
+},
+{
+"targetId": "henrietta_leavitt",
+"ingredientIds": [
+"exp26_photographic_print_plate",
+"telescope"
+]
+},
+{
+"targetId": "paul_dirac",
+"ingredientIds": [
+"quantum_mechanics",
+"physics"
+]
+},
+{
+"targetId": "satyendra_nath_bose",
+"ingredientIds": [
+"photon",
+"statistical_mechanics"
+]
+},
+{
+"targetId": "katherine_johnson",
+"ingredientIds": [
+"mathematics",
+"space_capsule"
+]
+},
+{
+"targetId": "mary_jackson",
+"ingredientIds": [
+"wind_tunnel",
+"physics"
+]
+},
+{
+"targetId": "grace_hopper",
+"ingredientIds": [
+"software",
+"transistor_computer"
+]
+},
+{
+"targetId": "claude_shannon",
+"ingredientIds": [
+"information_theory",
+"boolean_algebra"
+]
+},
+{
+"targetId": "john_von_neumann",
+"ingredientIds": [
+"quantum_mechanics",
+"computer"
+]
+},
+{
+"targetId": "kurt_godel",
+"ingredientIds": [
+"mathematics",
+"halting_problem"
+]
+},
+{
+"targetId": "kurt_godel",
+"ingredientIds": [
+"mathematics",
+"set_theory"
+]
+},
+{
+"targetId": "jane_goodall",
+"ingredientIds": [
+"biology",
+"stone_tool"
+]
+},
+{
+"targetId": "vera_rubin",
+"ingredientIds": [
+"dark_matter_hypothesis",
+"telescope"
+]
+},
+{
+"targetId": "subrahmanyan_chandrasekhar",
+"ingredientIds": [
+"neutron_star",
+"special_relativity"
+]
+},
+{
+"targetId": "stephen_hawking",
+"ingredientIds": [
+"black_hole",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "richard_feynman",
+"ingredientIds": [
+"quantum_field_theory",
+"photon"
+]
+},
+{
+"targetId": "richard_feynman",
+"ingredientIds": [
+"quantum_field_theory",
+"teaching"
+]
+},
+{
+"targetId": "abdus_salam",
+"ingredientIds": [
+"w_boson",
+"z_boson"
+]
+},
+{
+"targetId": "jennifer_doudna",
+"ingredientIds": [
+"crispr_cas9",
+"dna_double_helix"
+]
+},
+{
+"targetId": "tim_berners_lee",
+"ingredientIds": [
+"internet",
+"web_browser"
+]
+},
+{
+"targetId": "tim_berners_lee",
+"ingredientIds": [
+"internet",
+"computer_network"
+]
+},
+{
+"targetId": "geoffrey_hinton",
+"ingredientIds": [
+"neural_network",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "yoshua_bengio",
+"ingredientIds": [
+"large_language_model",
+"neural_network"
+]
+},
+{
+"targetId": "katherine_freese",
+"ingredientIds": [
+"dark_matter_detector",
+"astronomy"
+]
+},
+{
+"targetId": "sara_seager",
+"ingredientIds": [
+"exoplanet",
+"spectrophotometer"
+]
+},
+{
+"targetId": "mae_jemison",
+"ingredientIds": [
+"medicine",
+"space_shuttle"
+]
+},
+{
+"targetId": "carl_sagan",
+"ingredientIds": [
+"voyager_probes",
+"astronomy"
+]
+},
+{
+"targetId": "vint_cerf",
+"ingredientIds": [
+"computer_network",
+"telephone"
+]
+},
+{
+"targetId": "radia_perlman",
+"ingredientIds": [
+"computer_network",
+"minimum_spanning_tree"
+]
+},
+{
+"targetId": "margaret_hamilton",
+"ingredientIds": [
+"software",
+"apollo_program"
+]
+},
+{
+"targetId": "margaret_hamilton",
+"ingredientIds": [
+"software",
+"space_capsule"
+]
+},
+{
+"targetId": "may_britt_moser",
+"ingredientIds": [
+"neural_network_in_brain",
+"navigation"
+]
+},
+{
+"targetId": "edvard_moser",
+"ingredientIds": [
+"neural_network_in_brain",
+"compass_navigation"
+]
+},
+{
+"targetId": "demis_hassabis",
+"ingredientIds": [
+"reinforcement_learning",
+"chess"
+]
+},
+{
+"targetId": "yann_lecun",
+"ingredientIds": [
+"convolutional_neural_network",
+"postal_code"
+]
+},
+{
+"targetId": "barbara_liskov",
+"ingredientIds": [
+"programming",
+"distributed_computing"
+]
+},
+{
+"targetId": "shangri_la",
+"ingredientIds": [
+"utopia",
+"mountain_feature"
+]
+},
+{
+"targetId": "camelot",
+"ingredientIds": [
+"excalibur",
+"city"
+]
+},
+{
+"targetId": "arcadia",
+"ingredientIds": [
+"utopia",
+"anc27_sheepfold_gate"
+]
+},
+{
+"targetId": "eden",
+"ingredientIds": [
+"utopia",
+"anc27_forest_garden_plot"
+]
+},
+{
+"targetId": "eden",
+"ingredientIds": [
+"utopia",
+"plant_processing"
+]
+},
+{
+"targetId": "tower_of_babel",
+"ingredientIds": [
+"brick",
+"cultural_transmission"
+]
+},
+{
+"targetId": "holy_grail",
+"ingredientIds": [
+"exp26_handled_drinking_cup",
+"camelot"
+]
+},
+{
+"targetId": "philosopher_s_stone",
+"ingredientIds": [
+"alchemical_transmutation",
+"stone"
+]
+},
+{
+"targetId": "phoenix",
+"ingredientIds": [
+"fire",
+"bird_fur"
+]
+},
+{
+"targetId": "dragon",
+"ingredientIds": [
+"fire",
+"bird_claw"
+]
+},
+{
+"targetId": "unicorn",
+"ingredientIds": [
+"horse_fur",
+"horse_horn"
+]
+},
+{
+"targetId": "automaton_of_talos",
+"ingredientIds": [
+"bronze",
+"anc27_automaton_camshaft"
+]
+},
+{
+"targetId": "genie_lamp",
+"ingredientIds": [
+"exp26_clay_lamp",
+"exp28_magic_lantern"
+]
+},
+{
+"targetId": "magic_mirror",
+"ingredientIds": [
+"obsidian_mirror",
+"exp28_magic_lantern"
+]
+},
+{
+"targetId": "teleportation_device",
+"ingredientIds": [
+"quantum_entanglement",
+"radio"
+]
+},
+{
+"targetId": "universal_translator",
+"ingredientIds": [
+"machine_translation",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "universal_translator",
+"ingredientIds": [
+"machine_translation",
+"language"
+]
+},
+{
+"targetId": "replicator_from_science_fiction",
+"ingredientIds": [
+"star_trek",
+"3d_printer"
+]
+},
+{
+"targetId": "warp_drive",
+"ingredientIds": [
+"star_trek",
+"general_relativity"
+]
+},
+{
+"targetId": "hyperspace",
+"ingredientIds": [
+"star_wars",
+"wormhole"
+]
+},
+{
+"targetId": "wormhole",
+"ingredientIds": [
+"general_relativity",
+"black_hole"
+]
+},
+{
+"targetId": "parallel_universe",
+"ingredientIds": [
+"multiverse",
+"quantum_superposition"
+]
+},
+{
+"targetId": "multiverse",
+"ingredientIds": [
+"cosmic_inflation",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "multiverse",
+"ingredientIds": [
+"cosmic_inflation",
+"quantum_superposition"
+]
+},
+{
+"targetId": "simulation_hypothesis",
+"ingredientIds": [
+"large_scale_simulation",
+"computer"
+]
+},
+{
+"targetId": "time_loop",
+"ingredientIds": [
+"time_machine",
+"clock"
+]
+},
+{
+"targetId": "bootstrap_paradox",
+"ingredientIds": [
+"time_machine",
+"information_theory"
+]
+},
+{
+"targetId": "infinite_library",
+"ingredientIds": [
+"public_library",
+"computer_network"
+]
+},
+{
+"targetId": "library_of_babel",
+"ingredientIds": [
+"infinite_library",
+"tower_of_babel"
+]
+},
+{
+"targetId": "monolith_from_2001",
+"ingredientIds": [
+"2001_a_space_odyssey",
+"anc27_granite_monolith_quarry"
+]
+},
+{
+"targetId": "tardis",
+"ingredientIds": [
+"doctor_who",
+"time_machine"
+]
+},
+{
+"targetId": "sonic_screwdriver",
+"ingredientIds": [
+"doctor_who",
+"screwdriver"
+]
+},
+{
+"targetId": "lightsaber",
+"ingredientIds": [
+"star_wars",
+"laser"
+]
+},
+{
+"targetId": "batcomputer",
+"ingredientIds": [
+"batsuit",
+"computer"
+]
+},
+{
+"targetId": "iron_man_armor",
+"ingredientIds": [
+"power_armor",
+"artificial_intelligence"
+]
+},
+{
+"targetId": "poke_ball",
+"ingredientIds": [
+"pokemon",
+"video_game"
+]
+},
+{
+"targetId": "triforce",
+"ingredientIds": [
+"the_legend_of_zelda",
+"triskelion"
+]
+},
+{
+"targetId": "infinity_gauntlet",
+"ingredientIds": [
+"infinity_stones",
+"power_armor"
+]
+},
+{
+"targetId": "portal_gun",
+"ingredientIds": [
+"portal_video_game",
+"wormhole"
+]
+},
+{
+"targetId": "companion_cube",
+"ingredientIds": [
+"portal_video_game",
+"hypercube"
+]
+},
+{
+"targetId": "dune_stillsuit",
+"ingredientIds": [
+"dune_novel",
+"pocket_water_recycler"
+]
+},
+{
+"targetId": "adamantium",
+"ingredientIds": [
+"steel",
+"carbon_nanotube"
+]
+},
+{
+"targetId": "beskar",
+"ingredientIds": [
+"iron",
+"star_wars"
+]
+},
+{
+"targetId": "dilithium_crystal",
+"ingredientIds": [
+"star_trek",
+"exp26_quartz_crystal_blank"
+]
+},
+{
+"targetId": "infinity_stones",
+"ingredientIds": [
+"cosmic_cube",
+"stone"
+]
+},
+{
+"targetId": "scp_foundation_concept",
+"ingredientIds": [
+"public_library",
+"internet_meme"
+]
+},
+{
+"targetId": "backrooms_concept",
+"ingredientIds": [
+"internet_meme",
+"liminal_space"
+]
+},
+{
+"targetId": "dream_logic",
+"ingredientIds": [
+"the_interpretation_of_dreams",
+"fuzzy_logic"
+]
+},
+{
+"targetId": "hero_s_journey",
+"ingredientIds": [
+"monomyth",
+"star_wars"
+]
+},
+{
+"targetId": "world_tree",
+"ingredientIds": [
+"axis_mundi",
+"plant_processing"
+]
+},
+{
+"targetId": "axis_mundi",
+"ingredientIds": [
+"stone_circle",
+"compass"
+]
+},
+{
+"targetId": "mandala",
+"ingredientIds": [
+"geometry",
+"anc27_solar_calendar_circle"
+]
+},
+{
+"targetId": "yin_yang",
+"ingredientIds": [
+"mandala",
+"anc27_lunar_phase_calendar_tablet"
+]
+},
+{
+"targetId": "ouroboros",
+"ingredientIds": [
+"dragon",
+"mandala"
+]
+},
+{
+"targetId": "caduceus",
+"ingredientIds": [
+"medicine",
+"exp26_wooden_dowel"
+]
+},
+{
+"targetId": "caduceus",
+"ingredientIds": [
+"medicine",
+"mandala"
+]
+},
+{
+"targetId": "eye_of_horus",
+"ingredientIds": [
+"ankh",
+"number_system"
+]
+},
+{
+"targetId": "triskelion",
+"ingredientIds": [
+"fibonacci_spiral",
+"mandala"
+]
+},
+{
+"targetId": "mobius_infinity_symbol",
+"ingredientIds": [
+"mobius_strip",
+"infinitude_of_primes"
+]
+}
+]
+}

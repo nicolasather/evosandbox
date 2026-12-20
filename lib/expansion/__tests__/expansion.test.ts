@@ -2,7 +2,7 @@
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
 import rawDb from '@/data/db.json';
 import { EXPANSION_IDS, EXPANSION_RECIPE_STATE } from '..';
-import { playDb } from '@/lib/processing';
+import { playDb, min2Routes } from '@/lib/processing';
 import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
 import { svg } from '@/lib/glyphs';
@@ -33,7 +33,11 @@ describe('expansion layer (on)', () => {
   it('every new item has a 2–5 piece recipe made only of existing items, never itself', () => {
     const ids = new Set(playDb.nodes.map(n => n.id));
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
-      if (EXPANSION_RECIPE_STATE[n.id] === 'no_recipe') { expect(n.rec).toEqual([]); continue; }
+      if (EXPANSION_RECIPE_STATE[n.id] === 'no_recipe') {
+        // since 20/12/2026 such an item may only have ways in from data/crew/routes.min2.json
+        const extra = new Set(min2Routes.filter(r => r.targetId === n.id).map(r => multiKey(r.ingredientIds)));
+        expect(n.rec.every(r => extra.has(multiKey(r)))).toBe(true); continue;
+      }
       expect(n.rec.length).toBeGreaterThan(0);
       for (const r of n.rec) {
         expect(r.length).toBeGreaterThanOrEqual(2);

@@ -1,0 +1,3183 @@
+﻿id,item,nguồn,cách trước,cách sau,ghi chú
+stone,Stone,gốc,0,0,"item nền, không chế được"
+wood,Wood,gốc,0,0,"item nền, không chế được"
+bone,Bone,gốc,0,0,"item nền, không chế được"
+fiber,Fibre,gốc,0,0,"item nền, không chế được"
+exp28_dioptra,Dioptra,gốc,1,1,còn <2
+exp28_arrastra,Arrastra,gốc,1,1,còn <2
+exp28_slide_rule,Slide Rule,gốc,1,1,còn <2
+exp28_theodolite,Great Theodolite,gốc,1,1,còn <2
+exp28_triode_audion,Triode Audion Tube,gốc,1,1,còn <2
+grand_theft_auto_vi,Grand Theft Auto VI,gốc,1,1,còn <2
+virtual_world,Virtual World,gốc,1,1,còn <2
+digging_stick,Digging Stick,gốc,1,1,còn <2
+sewing_needle,Sewing Needle,gốc,1,1,còn <2
+divje_babe_flute,Divje Babe Flute,gốc,1,1,còn <2
+ishango_bone,Ishango Bone,gốc,1,1,còn <2
+tally_stick,Tally Stick,gốc,1,1,còn <2
+venus_figurine,Venus Figurine,gốc,1,1,còn <2
+linen,Linen,gốc,1,1,còn <2
+flax_fibre,Flax Fibre,gốc,1,1,còn <2
+quern_stone,Quern-stone,gốc,1,1,còn <2
+mortar_and_pestle,Mortar and Pestle,gốc,1,1,còn <2
+fishing_net,Fishing Net,gốc,1,1,còn <2
+spoon,Spoon,gốc,1,1,còn <2
+spindle_whorl,Spindle Whorl,gốc,1,1,còn <2
+boomerang,Boomerang,gốc,1,1,còn <2
+granary,Granary,gốc,1,1,còn <2
+stone_circle,Stone Circle,gốc,1,1,còn <2
+lapis_lazuli,Lapis Lazuli,gốc,1,1,còn <2
+basket,Basket,gốc,1,1,còn <2
+tent,Tent,gốc,1,1,còn <2
+salt,Salt,gốc,1,1,còn <2
+obsidian_mirror,Obsidian Mirror,gốc,1,1,còn <2
+oar,Oar,gốc,1,1,còn <2
+sail,Sail,gốc,1,1,còn <2
+ard_plough,Ard Plough,gốc,1,1,còn <2
+comb,Comb,gốc,1,1,còn <2
+malachite,Malachite,gốc,1,1,còn <2
+dolmen,Dolmen,gốc,1,1,còn <2
+cylinder_seal,Cylinder Seal,gốc,1,1,còn <2
+road,Road,gốc,1,1,còn <2
+papyrus,Papyrus,gốc,1,1,còn <2
+cairn,Cairn,gốc,1,1,còn <2
+sundial,Sundial,gốc,1,1,còn <2
+sandal,Sandal,gốc,1,1,còn <2
+grape,Grape,gốc,1,1,còn <2
+red_ochre,Red Ochre,gốc,1,1,còn <2
+plant_resin,Plant Resin,gốc,1,1,còn <2
+levallois_core,Levallois Core,gốc,1,1,còn <2
+bone_arrow_point,Bone Point,gốc,1,1,còn <2
+bicycle,Bicycle,mở rộng,1,1,còn <2
+typewriter,Typewriter,mở rộng,1,1,còn <2
+microscope,Microscope,mở rộng,1,1,còn <2
+electric_guitar,Electric Guitar,mở rộng,1,1,còn <2
+nuclear_reactor,Nuclear Reactor,mở rộng,0,0,còn <2
+artificial_satellite,Artificial Satellite,mở rộng,1,1,còn <2
+semiconductor_wafer,Semiconductor Wafer,mở rộng,1,1,còn <2
+industrial_robot,Industrial Robot,mở rộng,1,1,còn <2
+particle_accelerator,Particle Accelerator,mở rộng,1,1,còn <2
+toilet_paper,Toilet Paper,mở rộng,1,1,còn <2
+toothbrush,Toothbrush,mở rộng,1,1,còn <2
+toilet_plunger,Toilet Plunger,mở rộng,1,1,còn <2
+soap_bar,Soap Bar,mở rộng,1,1,còn <2
+safety_pin,Safety Pin,mở rộng,0,1,còn <2
+velcro,Velcro,mở rộng,1,1,còn <2
+paper_clip,Paper Clip,mở rộng,0,1,còn <2
+stapler,Stapler,mở rộng,1,1,còn <2
+umbrella,Umbrella,mở rộng,1,1,còn <2
+alarm_clock,Alarm Clock,mở rộng,0,2,đạt ≥2
+electric_kettle,Electric Kettle,mở rộng,1,1,còn <2
+instant_noodles,Instant Noodles,mở rộng,0,0,còn <2
+bubble_tea,Bubble Tea,mở rộng,0,0,còn <2
+croissant,Croissant,mở rộng,0,0,còn <2
+ice_cream_cone,Ice Cream Cone,mở rộng,0,0,còn <2
+microwave_oven,Microwave Oven,mở rộng,1,1,còn <2
+pressure_cooker,Pressure Cooker,mở rộng,0,1,còn <2
+refrigerator,Refrigerator,mở rộng,1,1,còn <2
+rice_cooker,Rice Cooker,mở rộng,1,1,còn <2
+vending_machine,Vending Machine,mở rộng,1,1,còn <2
+coffee_machine,Coffee Machine,mở rộng,1,1,còn <2
+soy_sauce,Soy Sauce,mở rộng,1,1,còn <2
+potato_chips,Potato Chips,mở rộng,0,0,còn <2
+skateboard,Skateboard,mở rộng,1,1,còn <2
+helicopter,Helicopter,mở rộng,0,0,còn <2
+submarine,Submarine,mở rộng,1,1,còn <2
+cargo_container,Cargo Container,mở rộng,0,0,còn <2
+escalator,Escalator,mở rộng,0,2,đạt ≥2
+elevator,Elevator,mở rộng,1,1,còn <2
+tunnel_boring_machine,Tunnel Boring Machine,mở rộng,1,1,còn <2
+stethoscope,Stethoscope,mở rộng,1,1,còn <2
+x_ray_machine,X-Ray Machine,mở rộng,1,1,còn <2
+pacemaker,Pacemaker,mở rộng,1,1,còn <2
+prosthetic_hand,Prosthetic Hand,mở rộng,1,1,còn <2
+wheelchair,Wheelchair,mở rộng,0,0,còn <2
+syringe,Syringe,mở rộng,1,1,còn <2
+dna_model,DNA Model,mở rộng,1,1,còn <2
+petri_dish,Petri Dish,mở rộng,1,1,còn <2
+centrifuge,Centrifuge,mở rộng,1,1,còn <2
+mri_scanner,MRI Scanner,mở rộng,0,0,còn <2
+chess,Chess,mở rộng,0,0,còn <2
+vinyl_record,Vinyl Record,mở rộng,0,1,còn <2
+grand_piano,Grand Piano,mở rộng,1,1,còn <2
+video_game_controller,Video Game Controller,mở rộng,0,2,đạt ≥2
+theatre_masks,Theatre Masks,mở rộng,0,0,còn <2
+classical_architecture,Classical Architecture,mở rộng,0,1,còn <2
+the_starry_night,The Starry Night,mở rộng,0,0,còn <2
+mona_lisa,Mona Lisa,mở rộng,0,0,còn <2
+rubik_s_cube,Rubik's Cube,mở rộng,0,2,đạt ≥2
+tetris,Tetris,mở rộng,0,2,đạt ≥2
+super_mario_bros,Super Mario Bros.,mở rộng,1,1,còn <2
+pokemon,Pokémon,mở rộng,0,1,còn <2
+playstation,PlayStation,mở rộng,1,1,còn <2
+vhs_cassette,VHS Cassette,mở rộng,1,1,còn <2
+compact_disc,Compact Disc,mở rộng,1,1,còn <2
+underground_metro_system,Underground Metro System,mở rộng,1,1,còn <2
+skyscraper,Skyscraper,mở rộng,1,1,còn <2
+desalination_plant,Desalination Plant,mở rộng,0,0,còn <2
+floating_city,Floating City,mở rộng,0,1,còn <2
+orbital_ring,Orbital Ring,mở rộng,1,1,còn <2
+interstellar_colony,Interstellar Colony,mở rộng,1,1,còn <2
+steam_turbine,Steam Turbine,mở rộng,0,2,đạt ≥2
+hydroelectric_turbine,Hydroelectric Turbine,mở rộng,1,1,còn <2
+oil_rig,Oil Rig,mở rộng,0,0,còn <2
+blast_furnace,Blast Furnace,mở rộng,1,1,còn <2
+industrial_conveyor_belt,Industrial Conveyor Belt,mở rộng,1,1,còn <2
+radio_transmitter,Radio Transmitter,mở rộng,1,1,còn <2
+fiber_optic_cable,Fiber Optic Cable,mở rộng,1,1,còn <2
+data_center_server_rack,Data Center Server Rack,mở rộng,1,1,còn <2
+nuclear_fusion_tokamak,Nuclear Fusion Tokamak,mở rộng,1,1,còn <2
+quantum_computer,Quantum Computer,mở rộng,0,2,đạt ≥2
+space_elevator,Space Elevator,mở rộng,0,0,còn <2
+dyson_sphere,Dyson Sphere,mở rộng,1,1,còn <2
+generation_ship,Generation Ship,mở rộng,0,1,còn <2
+o_neill_cylinder,O'Neill Cylinder,mở rộng,0,0,còn <2
+android,Android,mở rộng,1,1,còn <2
+molecular_assembler,Molecular Assembler,mở rộng,1,1,còn <2
+terraforming_system,Terraforming System,mở rộng,0,1,còn <2
+fusion_drive,Fusion Drive,mở rộng,0,1,còn <2
+von_neumann_probe,Von Neumann Probe,mở rộng,1,1,còn <2
+matrioshka_brain,Matrioshka Brain,mở rộng,0,1,còn <2
+antimatter_containment,Antimatter Containment,mở rộng,0,0,còn <2
+wave_energy_converter,Wave Energy Converter,mở rộng,0,0,còn <2
+ringworld,Ringworld,mở rộng,1,1,còn <2
+self_cleaning_clothes,Self-Cleaning Clothes,mở rộng,0,0,còn <2
+universal_translator_earbud,Universal Translator Earbud,mở rộng,1,1,còn <2
+smart_contact_lens,Smart Contact Lens,mở rộng,1,1,còn <2
+automatic_room_organizer,Automatic Room Organizer,mở rộng,1,1,còn <2
+self_charging_smartphone,Self-Charging Smartphone,mở rộng,1,1,còn <2
+personal_weather_controller,Personal Weather Controller,mở rộng,0,0,còn <2
+holographic_keyboard,Holographic Keyboard,mở rộng,0,0,còn <2
+programmable_furniture,Programmable Furniture,mở rộng,0,0,còn <2
+holographic_cinema,Holographic Cinema,mở rộng,0,0,còn <2
+ai_generated_living_game_world,AI-Generated Living Game World,mở rộng,1,1,còn <2
+interactive_dream_recorder,Interactive Dream Recorder,mở rộng,0,1,còn <2
+digital_immortality,Digital Immortality,mở rộng,1,1,còn <2
+interstellar_wormhole_gate,Interstellar Wormhole Gate,mở rộng,0,0,còn <2
+artificial_star,Artificial Star,mở rộng,0,1,còn <2
+galactic_civilization_network,Galactic Civilization Network,mở rộng,0,1,còn <2
+dna_double_helix,DNA Double Helix,mở rộng,1,1,còn <2
+neural_network,Neural Network,mở rộng,1,1,còn <2
+heated_blanket,Heated blanket,mở rộng,0,2,đạt ≥2
+hammock,Hammock,mở rộng,1,1,còn <2
+bean_bag_chair,Bean bag chair,mở rộng,0,0,còn <2
+folding_chair,Folding chair,mở rộng,0,0,còn <2
+rocking_chair,Rocking chair,mở rộng,0,0,còn <2
+recliner,Recliner,mở rộng,1,1,còn <2
+sleeping_bag,Sleeping bag,mở rộng,1,1,còn <2
+mosquito_net,Mosquito net,mở rộng,1,1,còn <2
+earplugs,Earplugs,mở rộng,0,0,còn <2
+eye_mask,Eye mask,mở rộng,1,1,còn <2
+shower_curtain,Shower curtain,mở rộng,1,1,còn <2
+bath_sponge,Bath sponge,mở rộng,0,0,còn <2
+loofah,Loofah,mở rộng,0,0,còn <2
+bidet_attachment,Bidet attachment,mở rộng,1,1,còn <2
+wet_wipes,Wet wipes,mở rộng,0,0,còn <2
+can_opener,Can opener,mở rộng,1,1,còn <2
+corkscrew,Corkscrew,mở rộng,0,0,còn <2
+bottle_opener,Bottle opener,mở rộng,1,1,còn <2
+garlic_press,Garlic press,mở rộng,0,1,còn <2
+potato_masher,Potato masher,mở rộng,1,1,còn <2
+mandoline_slicer,Mandoline slicer,mở rộng,0,1,còn <2
+cheese_grater,Cheese grater,mở rộng,0,1,còn <2
+egg_timer,Egg timer,mở rộng,0,0,còn <2
+pepper_mill,Pepper mill,mở rộng,0,0,còn <2
+salt_shaker,Salt shaker,mở rộng,1,1,còn <2
+tea_infuser,Tea infuser,mở rộng,0,0,còn <2
+french_press,French press,mở rộng,0,0,còn <2
+moka_pot,Moka pot,mở rộng,1,1,còn <2
+blender,Blender,mở rộng,1,1,còn <2
+food_processor,Food processor,mở rộng,1,1,còn <2
+waffle,Waffle,mở rộng,1,1,còn <2
+pancake,Pancake,mở rộng,1,1,còn <2
+dumpling,Dumpling,mở rộng,1,1,còn <2
+sushi,Sushi,mở rộng,0,0,còn <2
+ramen,Ramen,mở rộng,0,0,còn <2
+kimchi,Kimchi,mở rộng,1,1,còn <2
+sauerkraut,Sauerkraut,mở rộng,1,1,còn <2
+chocolate_bar,Chocolate bar,mở rộng,0,0,còn <2
+marshmallow,Marshmallow,mở rộng,0,0,còn <2
+cotton_candy,Cotton candy,mở rộng,0,0,còn <2
+ketchup,Ketchup,mở rộng,0,0,còn <2
+marmalade,Marmalade,mở rộng,0,0,còn <2
+whiteboard,Whiteboard,mở rộng,1,1,còn <2
+correction_fluid,Correction fluid,mở rộng,0,0,còn <2
+correction_tape,Correction tape,mở rộng,0,1,còn <2
+hole_puncher,Hole puncher,mở rộng,1,1,còn <2
+binder_clip,Binder clip,mở rộng,0,0,còn <2
+ring_binder,Ring binder,mở rộng,0,1,còn <2
+pencil_sharpener,Pencil sharpener,mở rộng,1,1,còn <2
+mechanical_pencil,Mechanical pencil,mở rộng,0,0,còn <2
+ballpoint_pen,Ballpoint pen,mở rộng,1,1,còn <2
+necktie,Necktie,mở rộng,1,1,còn <2
+bow_tie,Bow tie,mở rộng,1,1,còn <2
+wristband,Wristband,mở rộng,0,0,còn <2
+belt_buckle,Belt buckle,mở rộng,0,2,đạt ≥2
+shoelace,Shoelace,mở rộng,1,1,còn <2
+button,Button,mở rộng,1,1,còn <2
+snap_fastener,Snap fastener,mở rộng,1,1,còn <2
+safety_helmet,Safety helmet,mở rộng,0,1,còn <2
+baseball_cap,Baseball cap,mở rộng,1,1,còn <2
+beanie,Beanie,mở rộng,0,0,còn <2
+raincoat,Raincoat,mở rộng,1,1,còn <2
+sneaker,Sneaker,mở rộng,1,1,còn <2
+backpack,Backpack,mở rộng,1,1,còn <2
+spinning_top,Spinning top,mở rộng,0,1,còn <2
+marbles,Marbles,mở rộng,1,1,còn <2
+jump_rope,Jump rope,mở rộng,1,1,còn <2
+kite,Kite,mở rộng,1,1,còn <2
+jigsaw_puzzle,Jigsaw puzzle,mở rộng,1,1,còn <2
+playing_cards,Playing cards,mở rộng,1,1,còn <2
+mahjong_set,Mahjong set,mở rộng,1,1,còn <2
+checkers,Checkers,mở rộng,0,0,còn <2
+lego_brick,LEGO brick,mở rộng,0,2,đạt ≥2
+etch_a_sketch,Etch A Sketch,mở rộng,1,1,còn <2
+slinky,Slinky,mở rộng,1,1,còn <2
+rubik_s_snake,Rubik's Snake,mở rộng,0,1,còn <2
+tamagotchi,Tamagotchi,mở rộng,0,1,còn <2
+papyrus_scroll,Papyrus scroll,mở rộng,1,1,còn <2
+quill_pen,Quill pen,mở rộng,0,2,đạt ≥2
+wax_tablet,Wax tablet,mở rộng,0,0,còn <2
+water_clock,Water clock,mở rộng,1,1,còn <2
+clepsydra,Clepsydra,mở rộng,1,1,còn <2
+counting_rod,Counting rod,mở rộng,1,1,còn <2
+roman_concrete_block,Roman concrete block,mở rộng,1,1,còn <2
+plumb_bob,Plumb bob,mở rộng,0,2,đạt ≥2
+loom,Loom,mở rộng,0,1,còn <2
+flying_buttress,Flying buttress,mở rộng,0,2,đạt ≥2
+gothic_rose_window,Gothic rose window,mở rộng,1,1,còn <2
+roman_road_milestone,Roman road milestone,mở rộng,1,1,còn <2
+drawbridge,Drawbridge,mở rộng,1,1,còn <2
+windmill,Windmill,mở rộng,0,0,còn <2
+geodesic_dome,Geodesic dome,mở rộng,1,1,còn <2
+prefabricated_house,Prefabricated house,mở rộng,1,1,còn <2
+sewer_manhole,Sewer manhole,mở rộng,0,1,còn <2
+storm_drain,Storm drain,mở rộng,0,1,còn <2
+sextant,Sextant,mở rộng,0,1,còn <2
+caravel,Caravel,mở rộng,0,1,còn <2
+steam_locomotive,Steam locomotive,mở rộng,0,2,đạt ≥2
+monorail_train,Monorail train,mở rộng,1,1,còn <2
+cable_car,Cable car,mở rộng,1,1,còn <2
+snowmobile,Snowmobile,mở rộng,0,0,còn <2
+jet_ski,Jet ski,mở rộng,0,0,còn <2
+hovercraft,Hovercraft,mở rộng,0,0,còn <2
+hang_glider,Hang glider,mở rộng,0,1,còn <2
+rotary_telephone,Rotary telephone,mở rộng,0,1,còn <2
+payphone,Payphone,mở rộng,0,1,còn <2
+fax_machine,Fax machine,mở rộng,0,2,đạt ≥2
+pager,Pager,mở rộng,1,1,còn <2
+walkie_talkie,Walkie-talkie,mở rộng,1,1,còn <2
+cb_radio,CB radio,mở rộng,1,1,còn <2
+boombox,Boombox,mở rộng,0,2,đạt ≥2
+portable_cassette_player,Portable cassette player,mở rộng,0,0,còn <2
+webcam,Webcam,mở rộng,1,1,còn <2
+digital_camera,Digital camera,mở rộng,1,1,còn <2
+polaroid_camera,Polaroid camera,mở rộng,1,1,còn <2
+camcorder,Camcorder,mở rộng,1,1,còn <2
+plasma_display,Plasma display,mở rộng,1,1,còn <2
+resistor,Resistor,mở rộng,1,1,còn <2
+capacitor,Capacitor,mở rộng,0,1,còn <2
+diode,Diode,mở rộng,0,2,đạt ≥2
+relay,Relay,mở rộng,1,1,còn <2
+magnetic_core_memory,Magnetic core memory,mở rộng,0,1,còn <2
+ram_module,RAM module,mở rộng,1,1,còn <2
+optical_mouse,Optical mouse,mở rộng,1,1,còn <2
+trackball,Trackball,mở rộng,1,1,còn <2
+graphics_card,Graphics card,mở rộng,0,2,đạt ≥2
+barometer,Barometer,mở rộng,0,0,còn <2
+thermometer,Thermometer,mở rộng,1,1,còn <2
+hygrometer,Hygrometer,mở rộng,0,0,còn <2
+seismograph,Seismograph,mở rộng,1,1,còn <2
+spectroscope,Spectroscope,mở rộng,1,1,còn <2
+calorimeter,Calorimeter,mở rộng,1,1,còn <2
+geiger_counter,Geiger counter,mở rộng,1,1,còn <2
+cloud_chamber,Cloud chamber,mở rộng,0,0,còn <2
+bubble_chamber,Bubble chamber,mở rộng,0,1,còn <2
+mass_spectrometer,Mass spectrometer,mở rộng,0,2,đạt ≥2
+chromatography_column,Chromatography column,mở rộng,0,0,còn <2
+retort_stand,Retort stand,mở rộng,1,1,còn <2
+laboratory_pipette,Laboratory pipette,mở rộng,0,2,đạt ≥2
+vulcanized_rubber,Vulcanized rubber,mở rộng,0,0,còn <2
+bakelite,Bakelite,mở rộng,0,0,còn <2
+nylon,Nylon,mở rộng,0,0,còn <2
+teflon,Teflon,mở rộng,0,1,còn <2
+kevlar,Kevlar,mở rộng,0,1,còn <2
+fiberglass,Fiberglass,mở rộng,0,1,còn <2
+stainless_steel,Stainless steel,mở rộng,0,0,còn <2
+lithium_ion_battery,Lithium-ion battery,mở rộng,0,0,còn <2
+alkaline_battery,Alkaline battery,mở rộng,1,1,còn <2
+lead_acid_battery,Lead-acid battery,mở rộng,0,0,còn <2
+fuel_cell,Fuel cell,mở rộng,0,0,còn <2
+electroplating,Electroplating,mở rộng,1,1,còn <2
+haber_process,Haber process,mở rộng,1,1,còn <2
+smallpox_vaccine,Smallpox vaccine,mở rộng,0,0,còn <2
+penicillin,Penicillin,mở rộng,1,1,còn <2
+insulin,Insulin,mở rộng,0,0,còn <2
+blood_transfusion,Blood transfusion,mở rộng,0,0,còn <2
+blood_pressure_cuff,Blood pressure cuff,mở rộng,1,1,còn <2
+defibrillator,Defibrillator,mở rộng,0,2,đạt ≥2
+dialysis_machine,Dialysis machine,mở rộng,0,0,còn <2
+ventilator,Ventilator,mở rộng,0,1,còn <2
+dental_drill,Dental drill,mở rộng,1,1,còn <2
+hearing_aid,Hearing aid,mở rộng,1,1,còn <2
+cochlear_implant,Cochlear implant,mở rộng,1,1,còn <2
+dna_sequencing,DNA sequencing,mở rộng,1,1,còn <2
+pythagorean_theorem,Pythagorean theorem,mở rộng,1,1,còn <2
+prime_number,Prime number,mở rộng,1,1,còn <2
+golden_ratio,Golden ratio,mở rộng,1,1,còn <2
+pigeonhole_principle,Pigeonhole principle,mở rộng,0,0,còn <2
+chinese_remainder_theorem,Chinese remainder theorem,mở rộng,0,1,còn <2
+fermat_s_last_theorem,Fermat's Last Theorem,mở rộng,0,1,còn <2
+euler_s_identity,Euler's identity,mở rộng,0,1,còn <2
+euler_s_formula,Euler's formula,mở rộng,1,1,còn <2
+four_color_theorem,Four color theorem,mở rộng,0,1,còn <2
+bayes_theorem,Bayes' theorem,mở rộng,0,1,còn <2
+central_limit_theorem,Central limit theorem,mở rộng,0,1,còn <2
+mobius_strip,Möbius strip,mở rộng,1,1,còn <2
+klein_bottle,Klein bottle,mở rộng,0,0,còn <2
+tesseract,Tesseract,mở rộng,0,0,còn <2
+hypercube,Hypercube,mở rộng,1,1,còn <2
+mandelbrot_set,Mandelbrot set,mở rộng,0,2,đạt ≥2
+julia_set,Julia set,mở rộng,0,1,còn <2
+sierpinski_triangle,Sierpiński triangle,mở rộng,1,1,còn <2
+koch_snowflake,Koch snowflake,mở rộng,0,1,còn <2
+penrose_tiling,Penrose tiling,mở rộng,1,1,còn <2
+voronoi_diagram,Voronoi diagram,mở rộng,1,1,còn <2
+fibonacci_spiral,Fibonacci spiral,mở rộng,0,2,đạt ≥2
+lorenz_attractor,Lorenz attractor,mở rộng,0,1,còn <2
+trefoil_knot,Trefoil knot,mở rộng,1,1,còn <2
+torus,Torus,mở rộng,0,1,còn <2
+projective_plane,Projective plane,mở rộng,0,1,còn <2
+riemann_hypothesis,Riemann hypothesis,mở rộng,0,1,còn <2
+goldbach_conjecture,Goldbach conjecture,mở rộng,0,1,còn <2
+twin_prime_conjecture,Twin prime conjecture,mở rộng,0,1,còn <2
+collatz_conjecture,Collatz conjecture,mở rộng,0,1,còn <2
+p_versus_np,P versus NP,mở rộng,0,1,còn <2
+navier_stokes_existence_problem,Navier–Stokes existence problem,mở rộng,0,1,còn <2
+birch_and_swinnerton_dyer_conjecture,Birch and Swinnerton-Dyer conjecture,mở rộng,0,1,còn <2
+hodge_conjecture,Hodge conjecture,mở rộng,0,1,còn <2
+yang_mills_existence_and_mass_gap,Yang–Mills existence and mass gap,mở rộng,0,1,còn <2
+abc_conjecture,abc conjecture,mở rộng,0,1,còn <2
+kepler_conjecture,Kepler conjecture,mở rộng,0,1,còn <2
+syracuse_problem,Syracuse problem,mở rộng,0,1,còn <2
+happy_number_problem,Happy number problem,mở rộng,0,0,còn <2
+traveling_salesperson_problem,Traveling salesperson problem,mở rộng,0,1,còn <2
+halting_problem,Halting problem,mở rộng,0,0,còn <2
+entscheidungsproblem,Entscheidungsproblem,mở rộng,1,1,còn <2
+continuum_problem,Continuum problem,mở rộng,0,1,còn <2
+newton_s_laws_of_motion,Newton's laws of motion,mở rộng,1,1,còn <2
+law_of_universal_gravitation,Law of universal gravitation,mở rộng,1,1,còn <2
+maxwell_s_equations,Maxwell's equations,mở rộng,1,1,còn <2
+special_relativity,Special relativity,mở rộng,1,1,còn <2
+general_relativity,General relativity,mở rộng,1,1,còn <2
+equivalence_principle,Equivalence principle,mở rộng,1,1,còn <2
+thermodynamics_first_law,Thermodynamics first law,mở rộng,1,1,còn <2
+thermodynamics_second_law,Thermodynamics second law,mở rộng,1,1,còn <2
+thermodynamics_third_law,Thermodynamics third law,mở rộng,1,1,còn <2
+carnot_cycle,Carnot cycle,mở rộng,1,1,còn <2
+bernoulli_principle,Bernoulli principle,mở rộng,1,1,còn <2
+archimedes_principle,Archimedes' principle,mở rộng,1,1,còn <2
+pascal_s_law,Pascal's law,mở rộng,1,1,còn <2
+hooke_s_law,Hooke's law,mở rộng,1,1,còn <2
+ohm_s_law,Ohm's law,mở rộng,1,1,còn <2
+faraday_s_law,Faraday's law,mở rộng,1,1,còn <2
+lenz_s_law,Lenz's law,mở rộng,1,1,còn <2
+electron,Electron,mở rộng,1,1,còn <2
+proton,Proton,mở rộng,0,1,còn <2
+neutron,Neutron,mở rộng,0,1,còn <2
+photon,Photon,mở rộng,0,0,còn <2
+neutrino,Neutrino,mở rộng,0,1,còn <2
+muon,Muon,mở rộng,0,0,còn <2
+tau_lepton,Tau lepton,mở rộng,0,1,còn <2
+up_quark,Up quark,mở rộng,0,1,còn <2
+down_quark,Down quark,mở rộng,0,1,còn <2
+strange_quark,Strange quark,mở rộng,0,0,còn <2
+charm_quark,Charm quark,mở rộng,0,1,còn <2
+top_quark,Top quark,mở rộng,0,1,còn <2
+bottom_quark,Bottom quark,mở rộng,0,0,còn <2
+gluon,Gluon,mở rộng,0,1,còn <2
+w_boson,W boson,mở rộng,0,1,còn <2
+z_boson,Z boson,mở rộng,0,0,còn <2
+higgs_boson,Higgs boson,mở rộng,0,2,đạt ≥2
+black_hole,Black hole,mở rộng,0,1,còn <2
+neutron_star,Neutron star,mở rộng,1,1,còn <2
+pulsar,Pulsar,mở rộng,1,1,còn <2
+quasar,Quasar,mở rộng,0,2,đạt ≥2
+supernova,Supernova,mở rộng,1,1,còn <2
+nebula,Nebula,mở rộng,0,1,còn <2
+exoplanet,Exoplanet,mở rộng,1,1,còn <2
+rogue_planet,Rogue planet,mở rộng,0,0,còn <2
+white_dwarf,White dwarf,mở rộng,0,0,còn <2
+red_giant,Red giant,mở rộng,0,0,còn <2
+red_dwarf,Red dwarf,mở rộng,0,0,còn <2
+brown_dwarf,Brown dwarf,mở rộng,0,0,còn <2
+binary_star,Binary star,mở rộng,0,0,còn <2
+globular_cluster,Globular cluster,mở rộng,0,0,còn <2
+open_cluster,Open cluster,mở rộng,0,1,còn <2
+galaxy_cluster,Galaxy cluster,mở rộng,0,0,còn <2
+cosmic_microwave_background,Cosmic microwave background,mở rộng,0,1,còn <2
+plate_tectonics,Plate tectonics,mở rộng,1,1,còn <2
+earth_s_magnetic_field,Earth's magnetic field,mở rộng,0,0,còn <2
+jet_stream,Jet stream,mở rộng,0,0,còn <2
+el_nino,El Niño,mở rộng,0,0,còn <2
+la_nina,La Niña,mở rộng,0,0,còn <2
+thermohaline_circulation,Thermohaline circulation,mở rộng,0,0,còn <2
+ozone_layer,Ozone layer,mở rộng,0,0,còn <2
+greenhouse_effect,Greenhouse effect,mở rộng,0,0,còn <2
+aurora_borealis,Aurora borealis,mở rộng,0,1,còn <2
+aurora_australis,Aurora australis,mở rộng,0,1,còn <2
+tsunami,Tsunami,mở rộng,0,0,còn <2
+supervolcano,Supervolcano,mở rộng,0,1,còn <2
+glacier,Glacier,mở rộng,0,0,còn <2
+ice_core,Ice core,mở rộng,0,2,đạt ≥2
+coral_reef,Coral reef,mở rộng,0,0,còn <2
+hydrothermal_vent,Hydrothermal vent,mở rộng,0,0,còn <2
+isaac_newton,Isaac Newton,mở rộng,1,1,còn <2
+charles_darwin,Charles Darwin,mở rộng,0,0,còn <2
+albert_einstein,Albert Einstein,mở rộng,0,2,đạt ≥2
+marie_curie,Marie Curie,mở rộng,1,1,còn <2
+galileo_galilei,Galileo Galilei,mở rộng,1,1,còn <2
+nikola_tesla,Nikola Tesla,mở rộng,1,1,còn <2
+michael_faraday,Michael Faraday,mở rộng,1,1,còn <2
+james_clerk_maxwell,James Clerk Maxwell,mở rộng,1,1,còn <2
+ada_lovelace,Ada Lovelace,mở rộng,1,1,còn <2
+alan_turing,Alan Turing,mở rộng,1,1,còn <2
+johannes_kepler,Johannes Kepler,mở rộng,1,1,còn <2
+nicolaus_copernicus,Nicolaus Copernicus,mở rộng,0,0,còn <2
+archimedes,Archimedes,mở rộng,1,1,còn <2
+euclid,Euclid,mở rộng,1,1,còn <2
+aristotle,Aristotle,mở rộng,0,0,còn <2
+ibn_al_haytham,Ibn al-Haytham,mở rộng,0,0,còn <2
+leonardo_da_vinci,Leonardo da Vinci,mở rộng,1,1,còn <2
+benjamin_franklin,Benjamin Franklin,mở rộng,0,2,đạt ≥2
+james_watt,James Watt,mở rộng,1,1,còn <2
+alexander_graham_bell,Alexander Graham Bell,mở rộng,0,1,còn <2
+thomas_edison,Thomas Edison,mở rộng,0,1,còn <2
+louis_pasteur,Louis Pasteur,mở rộng,1,1,còn <2
+gregor_mendel,Gregor Mendel,mở rộng,1,1,còn <2
+rosalind_franklin,Rosalind Franklin,mở rộng,0,1,còn <2
+dorothy_hodgkin,Dorothy Hodgkin,mở rộng,0,2,đạt ≥2
+lise_meitner,Lise Meitner,mở rộng,0,1,còn <2
+chien_shiung_wu,Chien-Shiung Wu,mở rộng,0,1,còn <2
+niels_bohr,Niels Bohr,mở rộng,0,2,đạt ≥2
+max_planck,Max Planck,mở rộng,0,1,còn <2
+erwin_schrodinger,Erwin Schrödinger,mở rộng,0,1,còn <2
+werner_heisenberg,Werner Heisenberg,mở rộng,0,2,đạt ≥2
+edwin_hubble,Edwin Hubble,mở rộng,0,1,còn <2
+self_folding_laundry_system,Self-folding laundry system,mở rộng,0,0,còn <2
+autonomous_dish_unloading_robot,Autonomous dish-unloading robot,mở rộng,0,0,còn <2
+self_repairing_furniture,Self-repairing furniture,mở rộng,0,0,còn <2
+instant_stain_eraser,Instant stain eraser,mở rộng,0,1,còn <2
+universal_household_robot,Universal household robot,mở rộng,0,0,còn <2
+self_refilling_water_bottle,Self-refilling water bottle,mở rộng,0,0,còn <2
+adaptive_privacy_window,Adaptive privacy window,mở rộng,0,0,còn <2
+personal_air_quality_bubble,Personal air-quality bubble,mở rộng,0,0,còn <2
+automatic_wardrobe_curator,Automatic wardrobe curator,mở rộng,0,0,còn <2
+smart_reusable_packaging,Smart reusable packaging,mở rộng,0,1,còn <2
+self_sorting_recycling_bin,Self-sorting recycling bin,mở rộng,0,0,còn <2
+portable_clean_air_canopy,Portable clean-air canopy,mở rộng,0,0,còn <2
+instant_shoe_fitting_device,Instant shoe fitting device,mở rộng,0,1,còn <2
+self_adjusting_mattress,Self-adjusting mattress,mở rộng,0,0,còn <2
+universal_remote_assistant,Universal remote assistant,mở rộng,0,0,còn <2
+robotic_grocery_unpacker,Robotic grocery unpacker,mở rộng,0,0,còn <2
+personal_ai_twin,Personal AI twin,mở rộng,0,1,còn <2
+ambient_intelligence_room,Ambient intelligence room,mở rộng,0,0,còn <2
+brain_to_brain_communication_link,Brain-to-brain communication link,mở rộng,0,1,còn <2
+direct_neural_text_interface,Direct neural text interface,mở rộng,0,1,còn <2
+self_programming_computer,Self-programming computer,mở rộng,0,0,còn <2
+photonic_computer,Photonic computer,mở rộng,1,1,còn <2
+optical_neural_processor,Optical neural processor,mở rộng,1,1,còn <2
+reconfigurable_matter_interface,Reconfigurable matter interface,mở rộng,0,0,còn <2
+volumetric_display,Volumetric display,mở rộng,0,0,còn <2
+room_scale_holographic_workspace,Room-scale holographic workspace,mở rộng,0,1,còn <2
+ai_memory_archive,AI memory archive,mở rộng,0,1,còn <2
+personal_knowledge_graph_engine,Personal knowledge graph engine,mở rộng,0,0,còn <2
+autonomous_research_lab,Autonomous research lab,mở rộng,0,0,còn <2
+universal_simulation_engine,Universal simulation engine,mở rộng,0,1,còn <2
+emotion_responsive_interface,Emotion-responsive interface,mở rộng,0,0,còn <2
+gesture_only_operating_system,Gesture-only operating system,mở rộng,0,1,còn <2
+whole_organ_bioprinter,Whole-organ bioprinter,mở rộng,1,1,còn <2
+regenerative_limb_chamber,Regenerative limb chamber,mở rộng,0,1,còn <2
+personalized_vaccine_printer,Personalized vaccine printer,mở rộng,0,1,còn <2
+cellular_repair_capsule,Cellular repair capsule,mở rộng,0,0,còn <2
+artificial_placenta,Artificial placenta,mở rộng,0,0,còn <2
+universal_blood_substitute,Universal blood substitute,mở rộng,0,1,còn <2
+nanorobotic_diagnostic_swarm,Nanorobotic diagnostic swarm,mở rộng,0,0,còn <2
+programmable_immune_cell,Programmable immune cell,mở rộng,0,1,còn <2
+synthetic_organ_factory,Synthetic organ factory,mở rộng,0,1,còn <2
+senescence_reversal_therapy,Senescence-reversal therapy,mở rộng,0,0,còn <2
+neural_tissue_regenerator,Neural tissue regenerator,mở rộng,0,1,còn <2
+on_demand_bone_printer,On-demand bone printer,mở rộng,0,1,còn <2
+smart_wound_patch,Smart wound patch,mở rộng,1,1,còn <2
+artificial_pancreas_implant,Artificial pancreas implant,mở rộng,1,1,còn <2
+portable_gene_sequencer,Portable gene sequencer,mở rộng,1,1,còn <2
+organ_preservation_pod,Organ preservation pod,mở rộng,0,1,còn <2
+antimatter_power_plant,Antimatter power plant,mở rộng,0,1,còn <2
+stellar_engine,Stellar engine,mở rộng,0,1,còn <2
+shkadov_thruster,Shkadov thruster,mở rộng,0,0,còn <2
+nicoll_dyson_beam,Nicoll-Dyson beam,mở rộng,0,1,còn <2
+birch_planet,Birch planet,mở rộng,0,0,còn <2
+alderson_disk,Alderson disk,mở rộng,0,1,còn <2
+topopolis,Topopolis,mở rộng,0,1,còn <2
+orbital_solar_collector_swarm,Orbital solar collector swarm,mở rộng,0,1,còn <2
+lunar_mass_driver,Lunar mass driver,mở rộng,0,0,còn <2
+space_based_foundry,Space-based foundry,mở rộng,0,1,còn <2
+asteroid_processing_station,Asteroid processing station,mở rộng,0,1,còn <2
+comet_water_refinery,Comet water refinery,mở rộng,0,1,còn <2
+self_growing_space_habitat,Self-growing space habitat,mở rộng,0,1,còn <2
+magnetic_launch_loop,Magnetic launch loop,mở rộng,0,1,còn <2
+launch_assist_skyhook,Launch-assist skyhook,mở rộng,0,1,còn <2
+planetary_shield_network,Planetary shield network,mở rộng,0,0,còn <2
+reusable_single_stage_to_orbit_craft,Reusable single-stage-to-orbit craft,mở rộng,0,0,còn <2
+nuclear_thermal_spacecraft,Nuclear thermal spacecraft,mở rộng,0,1,còn <2
+nuclear_pulse_spacecraft,Nuclear pulse spacecraft,mở rộng,0,1,còn <2
+laser_sail_probe,Laser sail probe,mở rộng,1,1,còn <2
+bussard_ramjet,Bussard ramjet,mở rộng,0,0,còn <2
+antimatter_starship,Antimatter starship,mở rộng,0,0,còn <2
+sleeper_ship,Sleeper ship,mở rộng,0,1,còn <2
+rotating_habitat_ship,Rotating habitat ship,mở rộng,0,0,còn <2
+autonomous_asteroid_tug,Autonomous asteroid tug,mở rộng,0,0,còn <2
+lunar_commuter_shuttle,Lunar commuter shuttle,mở rộng,0,0,còn <2
+mars_cycler,Mars cycler,mở rộng,0,1,còn <2
+interplanetary_railway,Interplanetary railway,mở rộng,0,1,còn <2
+suborbital_passenger_capsule,Suborbital passenger capsule,mở rộng,0,0,còn <2
+hypersonic_passenger_craft,Hypersonic passenger craft,mở rộng,0,1,còn <2
+undersea_maglev_tunnel,Undersea maglev tunnel,mở rộng,0,1,còn <2
+autonomous_flying_taxi,Autonomous flying taxi,mở rộng,1,1,còn <2
+persistent_shared_dreamworld,Persistent shared dreamworld,mở rộng,0,1,còn <2
+fully_embodied_virtual_theme_park,Fully embodied virtual theme park,mở rộng,0,1,còn <2
+ai_directed_live_cinema,AI-directed live cinema,mở rộng,0,0,còn <2
+infinite_procedural_open_world,Infinite procedural open world,mở rộng,1,1,còn <2
+holographic_tabletop_rpg,Holographic tabletop RPG,mở rộng,0,0,còn <2
+real_time_worldbuilding_game,Real-time worldbuilding game,mở rộng,0,1,còn <2
+neural_rhythm_game,Neural rhythm game,mở rộng,0,1,còn <2
+mixed_reality_city_quest,Mixed-reality city quest,mở rộng,0,2,đạt ≥2
+adaptive_storybook,Adaptive storybook,mở rộng,0,1,còn <2
+audience_controlled_film,Audience-controlled film,mở rộng,0,1,còn <2
+persistent_virtual_civilization,Persistent virtual civilization,mở rộng,0,1,còn <2
+emotion_driven_soundtrack_engine,Emotion-driven soundtrack engine,mở rộng,0,1,còn <2
+volumetric_concert_hall,Volumetric concert hall,mở rộng,0,1,còn <2
+immersive_memory_theatre,Immersive memory theatre,mở rộng,0,1,còn <2
+multi_sensory_simulation_pod,Multi-sensory simulation pod,mở rộng,0,0,còn <2
+ai_improvisational_opera,AI improvisational opera,mở rộng,0,1,còn <2
+ocean_plastic_harvester_network,Ocean plastic harvester network,mở rộng,0,1,còn <2
+atmospheric_carbon_mineralizer,Atmospheric carbon mineralizer,mở rộng,0,0,còn <2
+artificial_glacier_stabilizer,Artificial glacier stabilizer,mở rộng,0,1,còn <2
+desert_greening_megasystem,Desert greening megasystem,mở rộng,0,1,còn <2
+coral_reef_builder_swarm,Coral reef builder swarm,mở rộng,0,0,còn <2
+autonomous_forest_restoration_fleet,Autonomous forest restoration fleet,mở rộng,0,1,còn <2
+synthetic_pollinator_network,Synthetic pollinator network,mở rộng,0,1,còn <2
+planetary_climate_regulator,Planetary climate regulator,mở rộng,0,1,còn <2
+floating_desalination_city,Floating desalination city,mở rộng,0,1,còn <2
+global_biodiversity_archive,Global biodiversity archive,mở rộng,0,2,đạt ≥2
+self_repairing_ecosystem,Self-repairing ecosystem,mở rộng,0,1,còn <2
+methane_capture_airship,Methane capture airship,mở rộng,0,0,còn <2
+orbital_climate_shade,Orbital climate shade,mở rộng,0,1,còn <2
+arctic_sea_ice_restoration_system,Arctic sea-ice restoration system,mở rộng,0,0,còn <2
+ocean_alkalinity_platform,Ocean alkalinity platform,mở rộng,0,0,còn <2
+artificial_soil_factory,Artificial soil factory,mở rộng,0,0,còn <2
+black_death,Black Death,mở rộng,1,1,còn <2
+bubonic_plague,Bubonic plague,mở rộng,0,0,còn <2
+justinianic_plague,Justinianic Plague,mở rộng,1,1,còn <2
+antonine_plague,Antonine Plague,mở rộng,1,1,còn <2
+plague_of_cyprian,Plague of Cyprian,mở rộng,0,0,còn <2
+great_plague_of_london,Great Plague of London,mở rộng,0,2,đạt ≥2
+third_plague_pandemic,Third Plague Pandemic,mở rộng,1,1,còn <2
+spanish_flu,Spanish flu,mở rộng,0,1,còn <2
+asian_flu,Asian flu,mở rộng,0,0,còn <2
+hong_kong_flu,Hong Kong flu,mở rộng,0,0,còn <2
+swine_flu_pandemic,Swine flu pandemic,mở rộng,0,0,còn <2
+covid_19_pandemic,COVID-19 pandemic,mở rộng,0,0,còn <2
+sars_outbreak,SARS outbreak,mở rộng,0,0,còn <2
+mers_outbreak,MERS outbreak,mở rộng,0,0,còn <2
+ebola_epidemic,Ebola epidemic,mở rộng,0,0,còn <2
+west_african_ebola_epidemic,West African Ebola epidemic,mở rộng,0,1,còn <2
+zika_epidemic,Zika epidemic,mở rộng,0,0,còn <2
+yellow_fever_epidemic,Yellow fever epidemic,mở rộng,0,0,còn <2
+cholera_pandemics,Cholera pandemics,mở rộng,0,0,còn <2
+seventh_cholera_pandemic,Seventh cholera pandemic,mở rộng,0,0,còn <2
+1918_influenza_pandemic,1918 influenza pandemic,mở rộng,0,0,còn <2
+hiv_aids_pandemic,HIV/AIDS pandemic,mở rộng,0,0,còn <2
+smallpox,Smallpox,mở rộng,0,0,còn <2
+variola_major,Variola major,mở rộng,0,0,còn <2
+polio_epidemic,Polio epidemic,mở rộng,0,0,còn <2
+measles_outbreak,Measles outbreak,mở rộng,0,0,còn <2
+dengue_epidemic,Dengue epidemic,mở rộng,0,0,còn <2
+malaria_burden,Malaria burden,mở rộng,0,0,còn <2
+tuberculosis_epidemic,Tuberculosis epidemic,mở rộng,0,0,còn <2
+typhus_epidemic,Typhus epidemic,mở rộng,0,0,còn <2
+great_smog_respiratory_crisis,Great Smog respiratory crisis,mở rộng,0,0,còn <2
+mpox_outbreak,Mpox outbreak,mở rộng,0,0,còn <2
+h1n1_influenza,H1N1 influenza,mở rộng,0,0,còn <2
+h5n1_avian_influenza,H5N1 avian influenza,mở rộng,0,0,còn <2
+h7n9_influenza,H7N9 influenza,mở rộng,0,0,còn <2
+nipah_virus_outbreak,Nipah virus outbreak,mở rộng,0,0,còn <2
+marburg_virus_disease,Marburg virus disease,mở rộng,0,0,còn <2
+lassa_fever,Lassa fever,mở rộng,0,0,còn <2
+chikungunya_epidemic,Chikungunya epidemic,mở rộng,0,0,còn <2
+rift_valley_fever,Rift Valley fever,mở rộng,0,0,còn <2
+hantavirus_outbreak,hantavirus outbreak,mở rộng,0,0,còn <2
+legionnaires_disease_outbreak,Legionnaires' disease outbreak,mở rộng,0,0,còn <2
+sars_cov_2,SARS-CoV-2,mở rộng,0,0,còn <2
+influenza_a,Influenza A,mở rộng,0,0,còn <2
+influenza_b,Influenza B,mở rộng,0,0,còn <2
+respiratory_syncytial_virus,Respiratory syncytial virus,mở rộng,0,0,còn <2
+norovirus_outbreak,Norovirus outbreak,mở rộng,0,0,còn <2
+rotavirus,Rotavirus,mở rộng,0,0,còn <2
+pertussis_epidemic,Pertussis epidemic,mở rộng,0,0,còn <2
+diphtheria_epidemic,Diphtheria epidemic,mở rộng,0,0,còn <2
+scarlet_fever_epidemic,Scarlet fever epidemic,mở rộng,0,0,còn <2
+sleeping_sickness,Sleeping sickness,mở rộng,0,0,còn <2
+leprosy,Leprosy,mở rộng,0,0,còn <2
+plague_doctor,Plague doctor,mở rộng,0,2,đạt ≥2
+quarantine_station,Quarantine station,mở rộng,1,1,còn <2
+lazaretto,Lazaretto,mở rộng,1,1,còn <2
+contact_tracing,Contact tracing,mở rộng,1,1,còn <2
+vaccination_campaign,Vaccination campaign,mở rộng,0,1,còn <2
+herd_immunity,Herd immunity,mở rộng,0,1,còn <2
+epidemiological_curve,Epidemiological curve,mở rộng,1,1,còn <2
+patient_zero_concept,Patient zero concept,mở rộng,0,0,còn <2
+pathogen_surveillance,Pathogen surveillance,mở rộng,0,0,còn <2
+wastewater_epidemiology,Wastewater epidemiology,mở rộng,0,1,còn <2
+one_health_surveillance,One Health surveillance,mở rộng,0,1,còn <2
+pandemic_preparedness,Pandemic preparedness,mở rộng,0,1,còn <2
+field_hospital,Field hospital,mở rộng,1,1,còn <2
+mobile_testing_laboratory,Mobile testing laboratory,mở rộng,0,0,còn <2
+vaccine_cold_chain,Vaccine cold chain,mở rộng,1,1,còn <2
+public_health_emergency,Public health emergency,mở rộng,0,0,còn <2
+international_health_regulations,International health regulations,mở rộng,0,2,đạt ≥2
+great_depression,Great Depression,mở rộng,0,2,đạt ≥2
+long_depression,Long Depression,mở rộng,0,1,còn <2
+panic_of_1873,Panic of 1873,mở rộng,0,1,còn <2
+panic_of_1893,Panic of 1893,mở rộng,0,1,còn <2
+panic_of_1907,Panic of 1907,mở rộng,0,1,còn <2
+wall_street_crash_of_1929,Wall Street Crash of 1929,mở rộng,0,0,còn <2
+global_financial_crisis_of_2008,Global financial crisis of 2008,mở rộng,0,1,còn <2
+asian_financial_crisis,Asian financial crisis,mở rộng,0,0,còn <2
+latin_american_debt_crisis,Latin American debt crisis,mở rộng,0,1,còn <2
+dot_com_crash,Dot-com crash,mở rộng,0,1,còn <2
+oil_crisis_of_1973,Oil crisis of 1973,mở rộng,0,0,còn <2
+oil_crisis_of_1979,Oil crisis of 1979,mở rộng,0,0,còn <2
+european_sovereign_debt_crisis,European sovereign debt crisis,mở rộng,0,1,còn <2
+tulip_mania,Tulip mania,mở rộng,0,0,còn <2
+south_sea_bubble,South Sea Bubble,mở rộng,0,0,còn <2
+mississippi_bubble,Mississippi Bubble,mở rộng,0,0,còn <2
+hyperinflation_in_weimar_germany,Hyperinflation in Weimar Germany,mở rộng,0,0,còn <2
+german_hyperinflation_of_1923,German hyperinflation of 1923,mở rộng,0,1,còn <2
+zimbabwe_hyperinflation,Zimbabwe hyperinflation,mở rộng,0,0,còn <2
+venezuelan_economic_crisis,Venezuelan economic crisis,mở rộng,0,0,còn <2
+great_recession,Great Recession,mở rộng,0,1,còn <2
+covid_19_recession,COVID-19 recession,mở rộng,0,1,còn <2
+dust_bowl,Dust Bowl,mở rộng,0,0,còn <2
+irish_great_famine,Irish Great Famine,mở rộng,0,0,còn <2
+bengal_famine_of_1943,Bengal famine of 1943,mở rộng,0,0,còn <2
+great_chinese_famine,Great Chinese Famine,mở rộng,0,0,còn <2
+ethiopian_famine_of_1983_1985,Ethiopian famine of 1983–1985,mở rộng,0,0,còn <2
+holodomor,Holodomor,mở rộng,0,0,còn <2
+sahel_drought,Sahel drought,mở rộng,0,0,còn <2
+chernobyl_disaster,Chernobyl disaster,mở rộng,0,1,còn <2
+fukushima_daiichi_nuclear_disaster,Fukushima Daiichi nuclear disaster,mở rộng,0,1,còn <2
+bhopal_disaster,Bhopal disaster,mở rộng,0,0,còn <2
+deepwater_horizon_oil_spill,Deepwater Horizon oil spill,mở rộng,0,0,còn <2
+exxon_valdez_oil_spill,Exxon Valdez oil spill,mở rộng,0,0,còn <2
+minamata_disease_disaster,Minamata disease disaster,mở rộng,0,0,còn <2
+seveso_disaster,Seveso disaster,mở rộng,0,0,còn <2
+three_mile_island_accident,Three Mile Island accident,mở rộng,0,0,còn <2
+tunguska_event,Tunguska event,mở rộng,0,0,còn <2
+chelyabinsk_meteor_event,Chelyabinsk meteor event,mở rộng,0,0,còn <2
+1906_san_francisco_earthquake,1906 San Francisco earthquake,mở rộng,0,0,còn <2
+2011_tohoku_earthquake,2011 Tōhoku earthquake,mở rộng,1,1,còn <2
+2004_indian_ocean_tsunami,2004 Indian Ocean tsunami,mở rộng,1,1,còn <2
+lisbon_earthquake_of_1755,Lisbon earthquake of 1755,mở rộng,0,0,còn <2
+mount_tambora_eruption,Mount Tambora eruption,mở rộng,0,0,còn <2
+krakatoa_eruption,Krakatoa eruption,mở rộng,0,0,còn <2
+mount_st_helens_eruption,Mount St. Helens eruption,mở rộng,0,0,còn <2
+yellowstone_supereruption_hypothesis,Yellowstone supereruption hypothesis,mở rộng,0,0,còn <2
+hindenburg_disaster,Hindenburg disaster,mở rộng,0,0,còn <2
+titanic_sinking,Titanic sinking,mở rộng,0,0,còn <2
+challenger_disaster,Challenger disaster,mở rộng,0,0,còn <2
+columbia_shuttle_disaster,Columbia shuttle disaster,mở rộng,0,0,còn <2
+rana_plaza_collapse,Rana Plaza collapse,mở rộng,0,1,còn <2
+sampoong_department_store_collapse,Sampoong Department Store collapse,mở rộng,0,1,còn <2
+great_molasses_flood,Great Molasses Flood,mở rộng,0,0,còn <2
+johnstown_flood,Johnstown Flood,mở rộng,0,0,còn <2
+galveston_hurricane_of_1900,Galveston hurricane of 1900,mở rộng,0,0,còn <2
+hurricane_katrina,Hurricane Katrina,mở rộng,0,0,còn <2
+cyclone_nargis,Cyclone Nargis,mở rộng,0,0,còn <2
+typhoon_haiyan,Typhoon Haiyan,mở rộng,0,0,còn <2
+european_heatwave_of_2003,European heatwave of 2003,mở rộng,0,0,còn <2
+2021_pacific_northwest_heat_dome,2021 Pacific Northwest heat dome,mở rộng,0,1,còn <2
+great_smog_of_1952,Great Smog of 1952,mở rộng,0,0,còn <2
+london_beer_flood,London Beer Flood,mở rộng,0,0,còn <2
+great_fire_of_london,Great Fire of London,mở rộng,0,1,còn <2
+chicago_fire_of_1871,Chicago Fire of 1871,mở rộng,0,1,còn <2
+triangle_shirtwaist_factory_fire,Triangle Shirtwaist Factory fire,mở rộng,0,1,còn <2
+grenfell_tower_fire,Grenfell Tower fire,mở rộng,0,1,còn <2
+station_nightclub_fire,Station nightclub fire,mở rộng,0,0,còn <2
+centralia_mine_fire,Centralia mine fire,mở rộng,0,1,còn <2
+sichuan_earthquake,Sichuan earthquake,mở rộng,0,0,còn <2
+tangshan_earthquake,Tangshan earthquake,mở rộng,0,0,còn <2
+bhola_cyclone,Bhola cyclone,mở rộng,0,0,còn <2
+banqiao_dam_failure,Banqiao Dam failure,mở rộng,0,0,còn <2
+aral_sea_ecological_disaster,Aral Sea ecological disaster,mở rộng,0,0,còn <2
+love_canal_environmental_crisis,Love Canal environmental crisis,mở rộng,0,0,còn <2
+great_barrier_reef_bleaching_event,Great Barrier Reef bleaching event,mở rộng,0,1,còn <2
+amazon_rainforest_fires,Amazon rainforest fires,mở rộng,0,1,còn <2
+exxon_valdez_ecological_impact,Exxon Valdez ecological impact,mở rộng,0,0,còn <2
+germ_theory_of_disease,Germ theory of disease,mở rộng,1,1,còn <2
+miasma_theory,Miasma theory,mở rộng,0,0,còn <2
+cell_theory,Cell theory,mở rộng,1,1,còn <2
+humoral_theory,Humoral theory,mở rộng,0,1,còn <2
+anesthesia,Anesthesia,mở rộng,1,1,còn <2
+antiseptic_surgery,Antiseptic surgery,mở rộng,1,1,còn <2
+aseptic_technique,Aseptic technique,mở rộng,1,1,còn <2
+germ_free_surgery,Germ-free surgery,mở rộng,0,1,còn <2
+blood_typing,Blood typing,mở rộng,1,1,còn <2
+rh_factor,Rh factor,mở rộng,1,1,còn <2
+organ_transplantation,Organ transplantation,mở rộng,1,1,còn <2
+kidney_dialysis,Kidney dialysis,mở rộng,0,0,còn <2
+heart_lung_machine,Heart-lung machine,mở rộng,1,1,còn <2
+cardiac_pacemaker,Cardiac pacemaker,mở rộng,0,0,còn <2
+insulin_therapy,Insulin therapy,mở rộng,1,1,còn <2
+streptomycin,Streptomycin,mở rộng,1,1,còn <2
+sulfonamide_drugs,Sulfonamide drugs,mở rộng,0,0,còn <2
+antibiotic_resistance,Antibiotic resistance,mở rộng,1,1,còn <2
+antiviral_therapy,Antiviral therapy,mở rộng,1,1,còn <2
+antiretroviral_therapy,Antiretroviral therapy,mở rộng,1,1,còn <2
+chemotherapy,Chemotherapy,mở rộng,1,1,còn <2
+radiotherapy,Radiotherapy,mở rộng,0,1,còn <2
+immunotherapy,Immunotherapy,mở rộng,0,1,còn <2
+car_t_cell_therapy,CAR T-cell therapy,mở rộng,0,1,còn <2
+monoclonal_antibody,Monoclonal antibody,mở rộng,0,0,còn <2
+mrna_vaccine,mRNA vaccine,mở rộng,1,1,còn <2
+attenuated_vaccine,Attenuated vaccine,mở rộng,1,1,còn <2
+inactivated_vaccine,Inactivated vaccine,mở rộng,1,1,còn <2
+toxoid_vaccine,Toxoid vaccine,mở rộng,1,1,còn <2
+viral_vector_vaccine,Viral vector vaccine,mở rộng,0,0,còn <2
+smallpox_vaccination,Smallpox vaccination,mở rộng,1,1,còn <2
+bcg_vaccine,BCG vaccine,mở rộng,1,1,còn <2
+polio_vaccine,Polio vaccine,mở rộng,1,1,còn <2
+rabies_vaccine,Rabies vaccine,mở rộng,1,1,còn <2
+tetanus_vaccine,Tetanus vaccine,mở rộng,0,0,còn <2
+hpv_vaccine,HPV vaccine,mở rộng,0,0,còn <2
+malaria_vaccine,Malaria vaccine,mở rộng,0,0,còn <2
+crispr_gene_therapy,CRISPR gene therapy,mở rộng,1,1,còn <2
+gene_editing_therapy,Gene editing therapy,mở rộng,1,1,còn <2
+stem_cell_therapy,Stem cell therapy,mở rộng,1,1,còn <2
+regenerative_medicine,Regenerative medicine,mở rộng,1,1,còn <2
+tissue_engineering,Tissue engineering,mở rộng,1,1,còn <2
+organoid,Organoid,mở rộng,1,1,còn <2
+bioprinting,Bioprinting,mở rộng,1,1,còn <2
+prosthetic_limb,Prosthetic limb,mở rộng,0,1,còn <2
+bionic_eye,Bionic eye,mở rộng,0,1,còn <2
+insulin_pump,Insulin pump,mở rộng,1,1,còn <2
+continuous_glucose_monitor,Continuous glucose monitor,mở rộng,1,1,còn <2
+pulse_oximeter,Pulse oximeter,mở rộng,1,1,còn <2
+electrocardiogram,Electrocardiogram,mở rộng,1,1,còn <2
+electroencephalogram,Electroencephalogram,mở rộng,1,1,còn <2
+ct_scanner,CT scanner,mở rộng,1,1,còn <2
+pet_scanner,PET scanner,mở rộng,1,1,còn <2
+ultrasound_imaging,Ultrasound imaging,mở rộng,1,1,còn <2
+x_ray_radiography,X-ray radiography,mở rộng,1,1,còn <2
+endoscope,Endoscope,mở rộng,1,1,còn <2
+laparoscope,Laparoscope,mở rộng,1,1,còn <2
+robotic_surgery_system,Robotic surgery system,mở rộng,1,1,còn <2
+iron_lung,Iron lung,mở rộng,1,1,còn <2
+incubator_for_newborns,Incubator for newborns,mở rộng,0,0,còn <2
+blood_bank,Blood bank,mở rộng,1,1,còn <2
+biobank,Biobank,mở rộng,0,1,còn <2
+clinical_trial,Clinical trial,mở rộng,0,1,còn <2
+double_blind_trial,Double-blind trial,mở rộng,0,1,còn <2
+placebo_effect,Placebo effect,mở rộng,0,1,còn <2
+evidence_based_medicine,Evidence-based medicine,mở rộng,0,1,còn <2
+epidemiological_transition,Epidemiological transition,mở rộng,0,0,còn <2
+reproductive_health,Reproductive health,mở rộng,0,0,còn <2
+microbiome,Microbiome,mở rộng,1,1,còn <2
+human_genome_project,Human genome project,mở rộng,1,1,còn <2
+personalized_medicine,Personalized medicine,mở rộng,0,1,còn <2
+pharmacogenomics,Pharmacogenomics,mở rộng,0,0,còn <2
+neuroprosthetics,Neuroprosthetics,mở rộng,0,1,còn <2
+artificial_pancreas,Artificial pancreas,mở rộng,0,1,còn <2
+vaccine_adjuvant,Vaccine adjuvant,mở rộng,0,0,còn <2
+prion,Prion,mở rộng,0,0,còn <2
+oncology,Oncology,mở rộng,0,1,còn <2
+virology,Virology,mở rộng,0,0,còn <2
+immunology,Immunology,mở rộng,1,1,còn <2
+pathology,Pathology,mở rộng,1,1,còn <2
+histology,Histology,mở rộng,1,1,còn <2
+anatomical_atlas,Anatomical atlas,mở rộng,1,1,còn <2
+gray_s_anatomy,Gray's Anatomy,mở rộng,1,1,còn <2
+natural_selection,Natural selection,mở rộng,1,1,còn <2
+genetic_drift,Genetic drift,mở rộng,0,0,còn <2
+gene_flow,Gene flow,mở rộng,0,0,còn <2
+mutation,Mutation,mở rộng,0,0,còn <2
+speciation,Speciation,mở rộng,0,1,còn <2
+adaptive_radiation,Adaptive radiation,mở rộng,0,1,còn <2
+convergent_evolution,Convergent evolution,mở rộng,0,1,còn <2
+coevolution,Coevolution,mở rộng,0,0,còn <2
+sexual_selection,Sexual selection,mở rộng,0,0,còn <2
+kin_selection,Kin selection,mở rộng,0,1,còn <2
+inclusive_fitness,Inclusive fitness,mở rộng,0,0,còn <2
+punctuated_equilibrium,Punctuated equilibrium,mở rộng,0,0,còn <2
+phylogenetic_tree,Phylogenetic tree,mở rộng,0,1,còn <2
+cladistics,Cladistics,mở rộng,0,0,còn <2
+linnaean_taxonomy,Linnaean taxonomy,mở rộng,0,1,còn <2
+binomial_nomenclature,Binomial nomenclature,mở rộng,0,1,còn <2
+mendelian_inheritance,Mendelian inheritance,mở rộng,1,1,còn <2
+chromosome_theory_of_inheritance,Chromosome theory of inheritance,mở rộng,1,1,còn <2
+rna_world_hypothesis,RNA world hypothesis,mở rộng,0,1,còn <2
+central_dogma_of_molecular_biology,Central dogma of molecular biology,mở rộng,1,1,còn <2
+epigenetics,Epigenetics,mở rộng,0,0,còn <2
+transposon,Transposon,mở rộng,0,0,còn <2
+plasmid,Plasmid,mở rộng,0,0,còn <2
+bacteriophage,Bacteriophage,mở rộng,1,1,còn <2
+crispr_cas9,CRISPR-Cas9,mở rộng,1,1,còn <2
+restriction_enzyme,Restriction enzyme,mở rộng,0,0,còn <2
+polymerase_chain_reaction,Polymerase chain reaction,mở rộng,0,0,còn <2
+gel_electrophoresis,Gel electrophoresis,mở rộng,0,1,còn <2
+sanger_sequencing,Sanger sequencing,mở rộng,1,1,còn <2
+next_generation_sequencing,Next-generation sequencing,mở rộng,1,1,còn <2
+metagenomics,Metagenomics,mở rộng,0,0,còn <2
+synthetic_biology,Synthetic biology,mở rộng,0,1,còn <2
+directed_evolution,Directed evolution,mở rộng,0,1,còn <2
+gene_drive,Gene drive,mở rộng,0,1,còn <2
+gfp,GFP,mở rộng,0,1,còn <2
+bioluminescence,Bioluminescence,mở rộng,0,0,còn <2
+photosynthesis,Photosynthesis,mở rộng,0,0,còn <2
+calvin_cycle,Calvin cycle,mở rộng,0,0,còn <2
+cellular_respiration,Cellular respiration,mở rộng,0,0,còn <2
+krebs_cycle,Krebs cycle,mở rộng,1,1,còn <2
+electron_transport_chain,Electron transport chain,mở rộng,1,1,còn <2
+mitochondrion,Mitochondrion,mở rộng,1,1,còn <2
+chloroplast,Chloroplast,mở rộng,1,1,còn <2
+ribosome,Ribosome,mở rộng,1,1,còn <2
+golgi_apparatus,Golgi apparatus,mở rộng,0,0,còn <2
+endoplasmic_reticulum,Endoplasmic reticulum,mở rộng,0,0,còn <2
+lysosome,Lysosome,mở rộng,0,0,còn <2
+cytoskeleton,Cytoskeleton,mở rộng,0,0,còn <2
+cell_membrane,Cell membrane,mở rộng,0,0,còn <2
+stem_cell,Stem cell,mở rộng,0,0,còn <2
+apoptosis,Apoptosis,mở rộng,0,0,còn <2
+mitosis,Mitosis,mở rộng,0,0,còn <2
+meiosis,Meiosis,mở rộng,0,0,còn <2
+embryogenesis,Embryogenesis,mở rộng,0,0,còn <2
+morphogenesis,Morphogenesis,mở rộng,0,0,còn <2
+circadian_rhythm,Circadian rhythm,mở rộng,0,0,còn <2
+neural_network_in_brain,Neural network in brain,mở rộng,0,0,còn <2
+synapse,Synapse,mở rộng,1,1,còn <2
+action_potential,Action potential,mở rộng,1,1,còn <2
+neurotransmitter,Neurotransmitter,mở rộng,1,1,còn <2
+mycorrhiza,Mycorrhiza,mở rộng,0,1,còn <2
+nitrogen_fixation,Nitrogen fixation,mở rộng,1,1,còn <2
+carbon_cycle,Carbon cycle,mở rộng,0,0,còn <2
+nitrogen_cycle,Nitrogen cycle,mở rộng,1,1,còn <2
+food_web,Food web,mở rộng,0,1,còn <2
+trophic_cascade,Trophic cascade,mở rộng,0,0,còn <2
+keystone_species,Keystone species,mở rộng,0,1,còn <2
+ecological_succession,Ecological succession,mở rộng,0,0,còn <2
+island_biogeography,Island biogeography,mở rộng,0,0,còn <2
+metapopulation,Metapopulation,mở rộng,0,0,còn <2
+biodiversity_hotspot,Biodiversity hotspot,mở rộng,0,1,còn <2
+coral_bleaching,Coral bleaching,mở rộng,0,0,còn <2
+mangrove_ecosystem,Mangrove ecosystem,mở rộng,0,0,còn <2
+peatland,Peatland,mở rộng,0,0,còn <2
+permafrost_thaw,Permafrost thaw,mở rộng,0,0,còn <2
+invasive_species,Invasive species,mở rộng,0,0,còn <2
+ecological_restoration,Ecological restoration,mở rộng,0,1,còn <2
+rewilding,Rewilding,mở rộng,0,1,còn <2
+seed_bank,Seed bank,mở rộng,0,1,còn <2
+gene_bank,Gene bank,mở rộng,0,1,còn <2
+wildlife_corridor,Wildlife corridor,mở rộng,0,1,còn <2
+pollinator_decline,Pollinator decline,mở rộng,0,0,còn <2
+colony_collapse_disorder,Colony collapse disorder,mở rộng,0,0,còn <2
+algal_bloom,Algal bloom,mở rộng,0,0,còn <2
+eutrophication,Eutrophication,mở rộng,0,0,còn <2
+ocean_acidification,Ocean acidification,mở rộng,0,0,còn <2
+biomagnification,Biomagnification,mở rộng,0,0,còn <2
+bioaccumulation,Bioaccumulation,mở rộng,0,0,còn <2
+microplastic_pollution,Microplastic pollution,mở rộng,0,0,còn <2
+mycelium,Mycelium,mở rộng,0,1,còn <2
+lichen,Lichen,mở rộng,0,1,còn <2
+extremophile,Extremophile,mở rộng,0,0,còn <2
+tardigrade,Tardigrade,mở rộng,0,1,còn <2
+deep_sea_vent_ecosystem,Deep-sea vent ecosystem,mở rộng,0,1,còn <2
+hydrothermal_vent_worm,Hydrothermal vent worm,mở rộng,0,1,còn <2
+synthetic_organism,Synthetic organism,mở rộng,0,0,còn <2
+periodic_table,Periodic table,mở rộng,1,1,còn <2
+atomic_theory,Atomic theory,mở rộng,0,1,còn <2
+dalton_s_atomic_model,Dalton's atomic model,mở rộng,0,1,còn <2
+thomson_plum_pudding_model,Thomson plum pudding model,mở rộng,1,1,còn <2
+rutherford_atomic_model,Rutherford atomic model,mở rộng,1,1,còn <2
+bohr_atomic_model,Bohr atomic model,mở rộng,1,1,còn <2
+quantum_atomic_model,Quantum atomic model,mở rộng,1,1,còn <2
+covalent_bond,Covalent bond,mở rộng,1,1,còn <2
+ionic_bond,Ionic bond,mở rộng,1,1,còn <2
+metallic_bond,Metallic bond,mở rộng,0,1,còn <2
+hydrogen_bond,Hydrogen bond,mở rộng,0,0,còn <2
+van_der_waals_force,Van der Waals force,mở rộng,0,1,còn <2
+electronegativity,Electronegativity,mở rộng,0,1,còn <2
+chemical_equilibrium,Chemical equilibrium,mở rộng,1,1,còn <2
+le_chatelier_s_principle,Le Chatelier's principle,mở rộng,1,1,còn <2
+reaction_kinetics,Reaction kinetics,mở rộng,0,0,còn <2
+activation_energy,Activation energy,mở rộng,0,0,còn <2
+catalysis,Catalysis,mở rộng,0,0,còn <2
+haber_bosch_process,Haber-Bosch process,mở rộng,1,1,còn <2
+contact_process,Contact process,mở rộng,0,0,còn <2
+solvay_process,Solvay process,mở rộng,0,1,còn <2
+ostwald_process,Ostwald process,mở rộng,0,1,còn <2
+electrolysis,Electrolysis,mở rộng,1,1,còn <2
+galvanization,Galvanization,mở rộng,0,1,còn <2
+polymerization,Polymerization,mở rộng,0,1,còn <2
+vulcanization,Vulcanization,mở rộng,0,1,còn <2
+polyethylene,Polyethylene,mở rộng,1,1,còn <2
+polypropylene,Polypropylene,mở rộng,0,0,còn <2
+polycarbonate,Polycarbonate,mở rộng,0,0,còn <2
+epoxy_resin,Epoxy resin,mở rộng,0,0,còn <2
+aerogel,Aerogel,mở rộng,0,1,còn <2
+graphene,Graphene,mở rộng,0,0,còn <2
+carbon_nanotube,Carbon nanotube,mở rộng,1,1,còn <2
+fullerene,Fullerene,mở rộng,0,0,còn <2
+quantum_dot,Quantum dot,mở rộng,0,1,còn <2
+perovskite_crystal,Perovskite crystal,mở rộng,0,0,còn <2
+metal_organic_framework,Metal-organic framework,mở rộng,0,1,còn <2
+zeolite,Zeolite,mở rộng,0,1,còn <2
+silica_gel,Silica gel,mở rộng,0,0,còn <2
+shape_memory_alloy,Shape-memory alloy,mở rộng,0,1,còn <2
+superalloy,Superalloy,mở rộng,0,1,còn <2
+self_healing_concrete,Self-healing concrete,mở rộng,0,0,còn <2
+transparent_aluminum_concept,Transparent aluminum concept,mở rộng,0,0,còn <2
+bioplastic,Bioplastic,mở rộng,0,0,còn <2
+conductive_polymer,Conductive polymer,mở rộng,0,1,còn <2
+hydrogel,Hydrogel,mở rộng,0,0,còn <2
+phase_change_material,Phase-change material,mở rộng,0,0,còn <2
+photonic_crystal,Photonic crystal,mở rộng,0,0,còn <2
+metamaterial,Metamaterial,mở rộng,0,0,còn <2
+superconductor,Superconductor,mở rộng,1,1,còn <2
+high_entropy_alloy,High-entropy alloy,mở rộng,0,1,còn <2
+lithium_ion_battery_chemistry,Lithium-ion battery chemistry,mở rộng,0,0,còn <2
+solid_state_electrolyte,Solid-state electrolyte,mở rộng,0,0,còn <2
+sodium_ion_battery,Sodium-ion battery,mở rộng,0,0,còn <2
+flow_battery,Flow battery,mở rộng,0,0,còn <2
+hydrogen_storage_alloy,Hydrogen storage alloy,mở rộng,0,0,còn <2
+carbon_capture_solvent,Carbon capture solvent,mở rộng,0,0,còn <2
+direct_air_capture_sorbent,Direct air capture sorbent,mở rộng,0,1,còn <2
+green_ammonia,Green ammonia,mở rộng,0,0,còn <2
+synthetic_fuel,Synthetic fuel,mở rộng,0,0,còn <2
+photocatalysis,Photocatalysis,mở rộng,0,0,còn <2
+artificial_photosynthesis,Artificial photosynthesis,mở rộng,0,1,còn <2
+electrochemical_synthesis,Electrochemical synthesis,mở rộng,0,1,còn <2
+microfluidic_chip,Microfluidic chip,mở rộng,1,1,còn <2
+lab_on_a_chip,Lab-on-a-chip,mở rộng,1,1,còn <2
+chemical_vapor_deposition,Chemical vapor deposition,mở rộng,0,0,còn <2
+atomic_layer_deposition,Atomic layer deposition,mở rộng,0,0,còn <2
+3d_printing_resin,3D printing resin,mở rộng,0,1,còn <2
+nanoparticle,Nanoparticle,mở rộng,0,0,còn <2
+colloid,Colloid,mở rộng,0,0,còn <2
+emulsion,Emulsion,mở rộng,0,0,còn <2
+surfactant,Surfactant,mở rộng,0,1,còn <2
+liquid_crystal,Liquid crystal,mở rộng,0,1,còn <2
+glass_transition,Glass transition,mở rộng,0,1,còn <2
+crystallography,Crystallography,mở rộng,0,1,còn <2
+x_ray_diffraction,X-ray diffraction,mở rộng,1,1,còn <2
+mass_spectrometry,Mass spectrometry,mở rộng,0,1,còn <2
+nuclear_magnetic_resonance_spectroscopy,Nuclear magnetic resonance spectroscopy,mở rộng,0,0,còn <2
+chromatography,Chromatography,mở rộng,1,1,còn <2
+titration,Titration,mở rộng,0,1,còn <2
+ph_indicator,pH indicator,mở rộng,0,0,còn <2
+buffer_solution,Buffer solution,mở rộng,0,1,còn <2
+supercritical_fluid,Supercritical fluid,mở rộng,0,0,còn <2
+classical_mechanics,Classical mechanics,mở rộng,1,1,còn <2
+universal_gravitation,Universal gravitation,mở rộng,0,0,còn <2
+kepler_s_laws,Kepler's laws,mở rộng,1,1,còn <2
+lagrangian_mechanics,Lagrangian mechanics,mở rộng,1,1,còn <2
+hamiltonian_mechanics,Hamiltonian mechanics,mở rộng,1,1,còn <2
+noether_s_theorem,Noether's theorem,mở rộng,0,1,còn <2
+spacetime_curvature,Spacetime curvature,mở rộng,1,1,còn <2
+lorentz_transformation,Lorentz transformation,mở rộng,1,1,còn <2
+mass_energy_equivalence,Mass-energy equivalence,mở rộng,1,1,còn <2
+quantum_mechanics,Quantum mechanics,mở rộng,1,1,còn <2
+schrodinger_equation,Schrödinger equation,mở rộng,1,1,còn <2
+heisenberg_uncertainty_principle,Heisenberg uncertainty principle,mở rộng,1,1,còn <2
+pauli_exclusion_principle,Pauli exclusion principle,mở rộng,0,1,còn <2
+born_rule,Born rule,mở rộng,0,0,còn <2
+quantum_entanglement,Quantum entanglement,mở rộng,0,1,còn <2
+quantum_tunneling,Quantum tunneling,mở rộng,0,0,còn <2
+quantum_superposition,Quantum superposition,mở rộng,0,1,còn <2
+quantum_decoherence,Quantum decoherence,mở rộng,0,0,còn <2
+quantum_field_theory,Quantum field theory,mở rộng,1,1,còn <2
+standard_model_of_particle_physics,Standard Model of particle physics,mở rộng,0,1,còn <2
+higgs_mechanism,Higgs mechanism,mở rộng,0,1,còn <2
+electroweak_theory,Electroweak theory,mở rộng,0,1,còn <2
+quantum_chromodynamics,Quantum chromodynamics,mở rộng,0,1,còn <2
+string_theory,String theory,mở rộng,0,1,còn <2
+loop_quantum_gravity,Loop quantum gravity,mở rộng,0,1,còn <2
+inflationary_cosmology,Inflationary cosmology,mở rộng,0,1,còn <2
+dark_matter_hypothesis,Dark matter hypothesis,mở rộng,0,0,còn <2
+dark_energy_hypothesis,Dark energy hypothesis,mở rộng,0,0,còn <2
+mond_theory,MOND theory,mở rộng,0,1,còn <2
+thermodynamics,Thermodynamics,mở rộng,1,1,còn <2
+zeroth_law_of_thermodynamics,Zeroth law of thermodynamics,mở rộng,0,1,còn <2
+first_law_of_thermodynamics,First law of thermodynamics,mở rộng,0,0,còn <2
+second_law_of_thermodynamics,Second law of thermodynamics,mở rộng,0,1,còn <2
+third_law_of_thermodynamics,Third law of thermodynamics,mở rộng,0,0,còn <2
+entropy,Entropy,mở rộng,1,1,còn <2
+statistical_mechanics,Statistical mechanics,mở rộng,1,1,còn <2
+brownian_motion,Brownian motion,mở rộng,1,1,còn <2
+kinetic_theory_of_gases,Kinetic theory of gases,mở rộng,1,1,còn <2
+fluid_dynamics,Fluid dynamics,mở rộng,1,1,còn <2
+navier_stokes_equations,Navier-Stokes equations,mở rộng,1,1,còn <2
+chaos_theory,Chaos theory,mở rộng,1,1,còn <2
+butterfly_effect,Butterfly effect,mở rộng,0,1,còn <2
+fractal_geometry,Fractal geometry,mở rộng,1,1,còn <2
+topology,Topology,mở rộng,1,1,còn <2
+knot_theory,Knot theory,mở rộng,1,1,còn <2
+set_theory,Set theory,mở rộng,0,1,còn <2
+godel_incompleteness_theorems,Gödel incompleteness theorems,mở rộng,0,1,còn <2
+turing_machine,Turing machine,mở rộng,1,1,còn <2
+church_turing_thesis,Church-Turing thesis,mở rộng,1,1,còn <2
+p_versus_np_problem,P versus NP problem,mở rộng,0,0,còn <2
+prime_number_theorem,Prime number theorem,mở rộng,0,1,còn <2
+euler_identity,Euler identity,mở rộng,0,1,còn <2
+fourier_transform,Fourier transform,mở rộng,1,1,còn <2
+laplace_transform,Laplace transform,mở rộng,1,1,còn <2
+calculus,Calculus,mở rộng,1,1,còn <2
+differential_equations,Differential equations,mở rộng,1,1,còn <2
+complex_analysis,Complex analysis,mở rộng,1,1,còn <2
+linear_algebra,Linear algebra,mở rộng,1,1,còn <2
+tensor_calculus,Tensor calculus,mở rộng,0,1,còn <2
+graph_theory,Graph theory,mở rộng,1,1,còn <2
+game_theory,Game theory,mở rộng,1,1,còn <2
+information_theory,Information theory,mở rộng,1,1,còn <2
+shannon_entropy,Shannon entropy,mở rộng,1,1,còn <2
+bayesian_inference,Bayesian inference,mở rộng,0,0,còn <2
+monte_carlo_method,Monte Carlo method,mở rộng,0,0,còn <2
+finite_element_method,Finite element method,mở rộng,0,1,còn <2
+cellular_automaton,Cellular automaton,mở rộng,0,1,còn <2
+conway_s_game_of_life,Conway's Game of Life,mở rộng,1,1,còn <2
+percolation_theory,Percolation theory,mở rộng,0,0,còn <2
+optimal_control_theory,Optimal control theory,mở rộng,0,1,còn <2
+operations_research,Operations research,mở rộng,0,0,còn <2
+cryptography,Cryptography,mở rộng,1,1,còn <2
+public_key_cryptography,Public-key cryptography,mở rộng,1,1,còn <2
+rsa_algorithm,RSA algorithm,mở rộng,1,1,còn <2
+elliptic_curve_cryptography,Elliptic-curve cryptography,mở rộng,0,1,còn <2
+error_correcting_code,Error-correcting code,mở rộng,1,1,còn <2
+hamming_code,Hamming code,mở rộng,1,1,còn <2
+reed_solomon_code,Reed-Solomon code,mở rộng,1,1,còn <2
+fuzzy_logic,Fuzzy logic,mở rộng,0,0,còn <2
+category_theory,Category theory,mở rộng,0,1,còn <2
+numerical_analysis,Numerical analysis,mở rộng,0,1,còn <2
+computational_fluid_dynamics,Computational fluid dynamics,mở rộng,0,1,còn <2
+finite_difference_method,Finite difference method,mở rộng,0,1,còn <2
+wave_particle_duality,Wave-particle duality,mở rộng,1,1,còn <2
+doppler_effect,Doppler effect,mở rộng,0,1,còn <2
+photoelectric_effect,Photoelectric effect,mở rộng,0,1,còn <2
+compton_scattering,Compton scattering,mở rộng,0,1,còn <2
+casimir_effect,Casimir effect,mở rộng,0,1,còn <2
+cherenkov_radiation,Cherenkov radiation,mở rộng,0,0,còn <2
+meissner_effect,Meissner effect,mở rộng,1,1,còn <2
+josephson_effect,Josephson effect,mở rộng,1,1,còn <2
+hall_effect,Hall effect,mở rộng,1,1,còn <2
+quantum_hall_effect,Quantum Hall effect,mở rộng,1,1,còn <2
+superfluidity,Superfluidity,mở rộng,0,0,còn <2
+bose_einstein_condensate,Bose-Einstein condensate,mở rộng,1,1,còn <2
+fermi_gas,Fermi gas,mở rộng,0,1,còn <2
+plasma_physics,Plasma physics,mở rộng,1,1,còn <2
+magnetohydrodynamics,Magnetohydrodynamics,mở rộng,1,1,còn <2
+acoustic_levitation,Acoustic levitation,mở rộng,0,0,còn <2
+sonoluminescence,Sonoluminescence,mở rộng,0,0,còn <2
+continental_drift,Continental drift,mở rộng,0,0,còn <2
+seafloor_spreading,Seafloor spreading,mở rộng,1,1,còn <2
+wilson_cycle,Wilson cycle,mở rộng,1,1,còn <2
+rock_cycle,Rock cycle,mở rộng,0,0,còn <2
+water_cycle,Water cycle,mở rộng,0,0,còn <2
+milankovitch_cycles,Milankovitch cycles,mở rộng,0,1,còn <2
+enhanced_greenhouse_effect,Enhanced greenhouse effect,mở rộng,0,0,còn <2
+climate_sensitivity,Climate sensitivity,mở rộng,0,1,còn <2
+ice_age,Ice age,mở rộng,0,0,còn <2
+younger_dryas,Younger Dryas,mở rộng,0,1,còn <2
+snowball_earth,Snowball Earth,mở rộng,0,0,còn <2
+great_oxidation_event,Great Oxidation Event,mở rộng,0,0,còn <2
+cambrian_explosion,Cambrian explosion,mở rộng,0,0,còn <2
+permian_triassic_extinction,Permian-Triassic extinction,mở rộng,0,0,còn <2
+cretaceous_paleogene_extinction,Cretaceous-Paleogene extinction,mở rộng,0,0,còn <2
+anthropocene_concept,Anthropocene concept,mở rộng,0,0,còn <2
+holocene,Holocene,mở rộng,0,1,còn <2
+paleocene_eocene_thermal_maximum,Paleocene-Eocene Thermal Maximum,mở rộng,0,0,còn <2
+north_atlantic_oscillation,North Atlantic Oscillation,mở rộng,0,0,còn <2
+indian_ocean_dipole,Indian Ocean Dipole,mở rộng,0,0,còn <2
+atmospheric_river,Atmospheric river,mở rộng,0,0,còn <2
+polar_vortex,Polar vortex,mở rộng,0,0,còn <2
+monsoon,Monsoon,mở rộng,0,0,còn <2
+hadley_cell,Hadley cell,mở rộng,0,0,còn <2
+coriolis_effect,Coriolis effect,mở rộng,0,0,còn <2
+ocean_conveyor_belt,Ocean conveyor belt,mở rộng,0,0,còn <2
+upwelling,Upwelling,mở rộng,0,0,còn <2
+tidal_bore,Tidal bore,mở rộng,0,1,còn <2
+storm_surge,Storm surge,mở rộng,0,0,còn <2
+seiche,Seiche,mở rộng,0,0,còn <2
+ocean_gyre,Ocean gyre,mở rộng,0,0,còn <2
+subduction_zone,Subduction zone,mở rộng,1,1,còn <2
+mid_ocean_ridge,Mid-ocean ridge,mở rộng,0,0,còn <2
+hotspot_volcano,Hotspot volcano,mở rộng,1,1,còn <2
+caldera,Caldera,mở rộng,0,0,còn <2
+karst_landscape,Karst landscape,mở rộng,0,0,còn <2
+ice_shelf,Ice shelf,mở rộng,0,0,còn <2
+tree_ring_climate_record,Tree-ring climate record,mở rộng,0,0,còn <2
+sediment_core,Sediment core,mở rộng,0,1,còn <2
+paleomagnetism,Paleomagnetism,mở rộng,0,1,còn <2
+geomagnetic_reversal,Geomagnetic reversal,mở rộng,1,1,còn <2
+aurora,Aurora,mở rộng,0,1,còn <2
+ozone_hole,Ozone hole,mở rộng,1,1,còn <2
+acid_rain,Acid rain,mở rộng,0,0,còn <2
+desertification,Desertification,mở rộng,0,0,còn <2
+soil_salinization,Soil salinization,mở rộng,0,1,còn <2
+groundwater_depletion,Groundwater depletion,mở rộng,0,1,còn <2
+aquifer,Aquifer,mở rộng,0,0,còn <2
+watershed,Watershed,mở rộng,0,1,còn <2
+river_delta,River delta,mở rộng,0,0,còn <2
+estuary,Estuary,mở rộng,0,0,còn <2
+seamount,Seamount,mở rộng,0,0,còn <2
+abyssal_plain,Abyssal plain,mở rộng,0,0,còn <2
+ocean_trench,Ocean trench,mở rộng,0,0,còn <2
+methane_hydrate,Methane hydrate,mở rộng,0,0,còn <2
+permafrost,Permafrost,mở rộng,0,0,còn <2
+permafrost_carbon_feedback,Permafrost carbon feedback,mở rộng,0,1,còn <2
+sea_level_rise,Sea-level rise,mở rộng,0,1,còn <2
+coastal_erosion,Coastal erosion,mở rộng,0,0,còn <2
+managed_retreat,Managed retreat,mở rộng,0,1,còn <2
+geoengineering,Geoengineering,mở rộng,0,1,còn <2
+stratospheric_aerosol_injection,Stratospheric aerosol injection,mở rộng,0,0,còn <2
+marine_cloud_brightening,Marine cloud brightening,mở rộng,0,1,còn <2
+carbon_budget,Carbon budget,mở rộng,0,1,còn <2
+planetary_boundaries,Planetary boundaries,mở rộng,0,1,còn <2
+earth_system_model,Earth system model,mở rộng,0,1,còn <2
+weather_radar,Weather radar,mở rộng,1,1,còn <2
+doppler_weather_radar,Doppler weather radar,mở rộng,1,1,còn <2
+weather_satellite,Weather satellite,mở rộng,1,1,còn <2
+numerical_weather_prediction,Numerical weather prediction,mở rộng,1,1,còn <2
+hurricane_eye,Hurricane eye,mở rộng,0,0,còn <2
+tornado_vortex,Tornado vortex,mở rộng,0,0,còn <2
+supercell_thunderstorm,Supercell thunderstorm,mở rộng,0,0,còn <2
+lightning,Lightning,mở rộng,0,0,còn <2
+ball_lightning,Ball lightning,mở rộng,0,1,còn <2
+volcanic_lightning,Volcanic lightning,mở rộng,0,1,còn <2
+big_bang_theory,Big Bang theory,mở rộng,1,1,còn <2
+hubble_lemaitre_law,Hubble-Lemaître law,mở rộng,1,1,còn <2
+observable_universe,Observable universe,mở rộng,0,0,còn <2
+cosmic_inflation,Cosmic inflation,mở rộng,1,1,còn <2
+cosmic_web,Cosmic web,mở rộng,0,1,còn <2
+galaxy_formation,Galaxy formation,mở rộng,0,0,còn <2
+milky_way,Milky Way,mở rộng,0,0,còn <2
+andromeda_galaxy,Andromeda Galaxy,mở rộng,0,1,còn <2
+local_group,Local Group,mở rộng,0,1,còn <2
+virgo_supercluster,Virgo Supercluster,mở rộng,0,1,còn <2
+supermassive_black_hole,Supermassive black hole,mở rộng,0,2,đạt ≥2
+stellar_black_hole,Stellar black hole,mở rộng,0,1,còn <2
+event_horizon,Event horizon,mở rộng,1,1,còn <2
+accretion_disk,Accretion disk,mở rộng,0,1,còn <2
+hawking_radiation,Hawking radiation,mở rộng,1,1,còn <2
+magnetar,Magnetar,mở rộng,0,0,còn <2
+red_supergiant,Red supergiant,mở rộng,0,0,còn <2
+blue_supergiant,Blue supergiant,mở rộng,0,0,còn <2
+wolf_rayet_star,Wolf-Rayet star,mở rộng,0,1,còn <2
+hot_jupiter,Hot Jupiter,mở rộng,0,0,còn <2
+super_earth,Super-Earth,mở rộng,0,0,còn <2
+ocean_world,Ocean world,mở rộng,0,0,còn <2
+protoplanetary_disk,Protoplanetary disk,mở rộng,0,0,còn <2
+oort_cloud,Oort cloud,mở rộng,0,0,còn <2
+kuiper_belt,Kuiper belt,mở rộng,1,1,còn <2
+scattered_disc,Scattered disc,mở rộng,1,1,còn <2
+asteroid_belt,Asteroid belt,mở rộng,1,1,còn <2
+trojan_asteroid,Trojan asteroid,mở rộng,0,1,còn <2
+near_earth_object,Near-Earth object,mở rộng,0,0,còn <2
+comet_nucleus,Comet nucleus,mở rộng,0,0,còn <2
+interstellar_object,Interstellar object,mở rộng,0,1,còn <2
+oumuamua,Oumuamua,mở rộng,0,1,còn <2
+bennu_asteroid,Bennu asteroid,mở rộng,0,1,còn <2
+chicxulub_impactor,Chicxulub impactor,mở rộng,0,0,còn <2
+meteor_shower,Meteor shower,mở rộng,0,0,còn <2
+perseid_meteor_shower,Perseid meteor shower,mở rộng,0,1,còn <2
+solar_flare,Solar flare,mở rộng,1,1,còn <2
+coronal_mass_ejection,Coronal mass ejection,mở rộng,0,1,còn <2
+solar_wind,Solar wind,mở rộng,1,1,còn <2
+heliosphere,Heliosphere,mở rộng,0,0,còn <2
+solar_cycle,Solar cycle,mở rộng,1,1,còn <2
+sunspot,Sunspot,mở rộng,0,0,còn <2
+solar_sail,Solar sail,mở rộng,0,0,còn <2
+ion_thruster,Ion thruster,mở rộng,1,1,còn <2
+hall_effect_thruster,Hall-effect thruster,mở rộng,1,1,còn <2
+nuclear_thermal_rocket,Nuclear thermal rocket,mở rộng,1,1,còn <2
+nuclear_electric_propulsion,Nuclear electric propulsion,mở rộng,1,1,còn <2
+chemical_rocket,Chemical rocket,mở rộng,1,1,còn <2
+reusable_launch_vehicle,Reusable launch vehicle,mở rộng,0,0,còn <2
+space_capsule,Space capsule,mở rộng,1,1,còn <2
+space_shuttle,Space shuttle,mở rộng,1,1,còn <2
+space_station,Space station,mở rộng,1,1,còn <2
+international_space_station,International Space Station,mở rộng,1,1,còn <2
+lunar_gateway,Lunar Gateway,mở rộng,0,0,còn <2
+apollo_program,Apollo program,mở rộng,0,0,còn <2
+artemis_program,Artemis program,mở rộng,0,1,còn <2
+voyager_probes,Voyager probes,mở rộng,1,1,còn <2
+pioneer_probes,Pioneer probes,mở rộng,0,0,còn <2
+new_horizons_probe,New Horizons probe,mở rộng,0,1,còn <2
+cassini_huygens_mission,Cassini-Huygens mission,mở rộng,0,0,còn <2
+juno_mission,Juno mission,mở rộng,0,1,còn <2
+europa_clipper,Europa Clipper,mở rộng,0,1,còn <2
+dragon_spacecraft,Dragon spacecraft,mở rộng,0,1,còn <2
+starship,Starship,mở rộng,0,0,còn <2
+mars_rover,Mars rover,mở rộng,1,1,còn <2
+curiosity_rover,Curiosity rover,mở rộng,0,1,còn <2
+perseverance_rover,Perseverance rover,mở rộng,0,1,còn <2
+ingenuity_helicopter,Ingenuity helicopter,mở rộng,1,1,còn <2
+viking_lander,Viking lander,mở rộng,0,0,còn <2
+venera_lander,Venera lander,mở rộng,0,0,còn <2
+huygens_probe,Huygens probe,mở rộng,0,1,còn <2
+hayabusa_sample_return,Hayabusa sample return,mở rộng,0,1,còn <2
+osiris_rex,OSIRIS-REx,mở rộng,0,1,còn <2
+james_webb_space_telescope,James Webb Space Telescope,mở rộng,1,1,còn <2
+hubble_space_telescope,Hubble Space Telescope,mở rộng,1,1,còn <2
+chandra_x_ray_observatory,Chandra X-ray Observatory,mở rộng,1,1,còn <2
+event_horizon_telescope,Event Horizon Telescope,mở rộng,1,1,còn <2
+very_large_telescope,Very Large Telescope,mở rộng,1,1,còn <2
+square_kilometre_array,Square Kilometre Array,mở rộng,0,2,đạt ≥2
+lagrange_point,Lagrange point,mở rộng,1,1,còn <2
+lunar_regolith,Lunar regolith,mở rộng,0,0,còn <2
+mars_terraforming_concept,Mars terraforming concept,mở rộng,0,1,còn <2
+bernal_sphere,Bernal sphere,mở rộng,0,1,còn <2
+stanford_torus,Stanford torus,mở rộng,0,1,còn <2
+bishop_ring,Bishop ring,mở rộng,0,1,còn <2
+dyson_swarm,Dyson swarm,mở rộng,0,1,còn <2
+interstellar_ark,Interstellar ark,mở rộng,0,1,còn <2
+laser_sail,Laser sail,mở rộng,1,1,còn <2
+breakthrough_starshot,Breakthrough Starshot,mở rộng,0,1,còn <2
+rotating_habitat,Rotating habitat,mở rộng,0,0,còn <2
+lunar_lava_tube_base,Lunar lava tube base,mở rộng,0,0,còn <2
+mars_orbital_habitat,Mars orbital habitat,mở rộng,0,1,còn <2
+asteroid_mining,Asteroid mining,mở rộng,0,0,còn <2
+in_situ_resource_utilization,In-situ resource utilization,mở rộng,0,0,còn <2
+space_debris_removal,Space debris removal,mở rộng,0,0,còn <2
+kessler_syndrome,Kessler syndrome,mở rộng,0,0,còn <2
+planetary_defense,Planetary defense,mở rộng,0,1,còn <2
+dart_mission,DART mission,mở rộng,0,1,còn <2
+gravity_assist,Gravity assist,mở rộng,0,0,còn <2
+oberth_effect,Oberth effect,mở rộng,0,1,còn <2
+panspermia,Panspermia,mở rộng,0,0,còn <2
+fermi_paradox,Fermi paradox,mở rộng,0,1,còn <2
+drake_equation,Drake equation,mở rộng,0,0,còn <2
+great_filter_hypothesis,Great Filter hypothesis,mở rộng,0,1,còn <2
+kardashev_scale,Kardashev scale,mở rộng,0,0,còn <2
+technosignature,Technosignature,mở rộng,0,0,còn <2
+difference_engine,Difference Engine,mở rộng,1,1,còn <2
+eniac,ENIAC,mở rộng,1,1,còn <2
+univac_i,UNIVAC I,mở rộng,0,0,còn <2
+transistor_computer,Transistor computer,mở rộng,1,1,còn <2
+intel_4004,Intel 4004,mở rộng,1,1,còn <2
+graphical_user_interface,Graphical user interface,mở rộng,1,1,còn <2
+computer_mouse,Computer mouse,mở rộng,1,1,còn <2
+qwerty_keyboard,QWERTY keyboard,mở rộng,0,1,còn <2
+unix,Unix,mở rộng,1,1,còn <2
+linux_kernel,Linux kernel,mở rộng,1,1,còn <2
+windows_operating_system,Windows operating system,mở rộng,1,1,còn <2
+macintosh_computer,Macintosh computer,mở rộng,1,1,còn <2
+http,HTTP,mở rộng,1,1,còn <2
+html,HTML,mở rộng,0,1,còn <2
+url,URL,mở rộng,0,1,còn <2
+dns,DNS,mở rộng,0,1,còn <2
+tcp_ip,TCP/IP,mở rộng,1,1,còn <2
+ethernet,Ethernet,mở rộng,1,1,còn <2
+wi_fi,Wi-Fi,mở rộng,1,1,còn <2
+bluetooth,Bluetooth,mở rộng,1,1,còn <2
+usb,USB,mở rộng,0,1,còn <2
+edge_computing,Edge computing,mở rộng,0,1,còn <2
+distributed_computing,Distributed computing,mở rộng,1,1,còn <2
+grid_computing,Grid computing,mở rộng,1,1,còn <2
+mainframe_computer,Mainframe computer,mở rộng,1,1,còn <2
+supercomputer,Supercomputer,mở rộng,1,1,còn <2
+qubit,Qubit,mở rộng,1,1,còn <2
+quantum_error_correction,Quantum error correction,mở rộng,1,1,còn <2
+perceptron,Perceptron,mở rộng,1,1,còn <2
+backpropagation,Backpropagation,mở rộng,1,1,còn <2
+convolutional_neural_network,Convolutional neural network,mở rộng,1,1,còn <2
+transformer_architecture,Transformer architecture,mở rộng,1,1,còn <2
+attention_mechanism,Attention mechanism,mở rộng,1,1,còn <2
+diffusion_model,Diffusion model,mở rộng,0,1,còn <2
+generative_adversarial_network,Generative adversarial network,mở rộng,1,1,còn <2
+reinforcement_learning,Reinforcement learning,mở rộng,0,0,còn <2
+expert_system,Expert system,mở rộng,1,1,còn <2
+decision_tree_algorithm,Decision tree algorithm,mở rộng,0,0,còn <2
+random_forest,Random forest,mở rộng,0,0,còn <2
+support_vector_machine,Support vector machine,mở rộng,0,0,còn <2
+k_means_clustering,K-means clustering,mở rộng,0,0,còn <2
+gradient_descent,Gradient descent,mở rộng,0,0,còn <2
+artificial_general_intelligence_concept,Artificial general intelligence concept,mở rộng,1,1,còn <2
+ai_alignment,AI alignment,mở rộng,0,1,còn <2
+explainable_ai,Explainable AI,mở rộng,0,1,còn <2
+federated_learning,Federated learning,mở rộng,1,1,còn <2
+homomorphic_encryption,Homomorphic encryption,mở rộng,1,1,còn <2
+smart_contract,Smart contract,mở rộng,1,1,còn <2
+cryptocurrency,Cryptocurrency,mở rộng,1,1,còn <2
+bitcoin,Bitcoin,mở rộng,1,1,còn <2
+ethereum,Ethereum,mở rộng,1,1,còn <2
+zero_knowledge_proof,Zero-knowledge proof,mở rộng,0,0,còn <2
+digital_signature,Digital signature,mở rộng,1,1,còn <2
+public_key_infrastructure,Public-key infrastructure,mở rộng,1,1,còn <2
+search_engine,Search engine,mở rộng,1,1,còn <2
+social_network,Social network,mở rộng,0,1,còn <2
+wikipedia,Wikipedia,mở rộng,1,1,còn <2
+open_source_software,Open-source software,mở rộng,1,1,còn <2
+version_control,Version control,mở rộng,0,1,còn <2
+git,Git,mở rộng,1,1,còn <2
+containerization,Containerization,mở rộng,0,1,còn <2
+docker,Docker,mở rộng,0,1,còn <2
+kubernetes,Kubernetes,mở rộng,1,1,còn <2
+api,API,mở rộng,0,1,còn <2
+database,Database,mở rộng,1,1,còn <2
+relational_database,Relational database,mở rộng,0,1,còn <2
+sql,SQL,mở rộng,1,1,còn <2
+nosql_database,NoSQL database,mở rộng,0,1,còn <2
+data_warehouse,Data warehouse,mở rộng,0,1,còn <2
+data_lake,Data lake,mở rộng,0,0,còn <2
+computer_vision,Computer vision,mở rộng,1,1,còn <2
+optical_character_recognition,Optical character recognition,mở rộng,0,1,còn <2
+speech_recognition,Speech recognition,mở rộng,1,1,còn <2
+text_to_speech,Text-to-speech,mở rộng,1,1,còn <2
+machine_translation,Machine translation,mở rộng,0,0,còn <2
+recommendation_system,Recommendation system,mở rộng,1,1,còn <2
+autonomous_agent,Autonomous agent,mở rộng,0,0,còn <2
+robotics_operating_system,Robotics operating system,mở rộng,1,1,còn <2
+internet_of_things,Internet of Things,mở rộng,0,0,còn <2
+digital_twin,Digital twin,mở rộng,0,1,còn <2
+augmented_reality,Augmented reality,mở rộng,0,0,còn <2
+virtual_reality,Virtual reality,mở rộng,1,1,còn <2
+mixed_reality,Mixed reality,mở rộng,1,1,còn <2
+haptic_interface,Haptic interface,mở rộng,0,0,còn <2
+brain_computer_interface,Brain-computer interface,mở rộng,1,1,còn <2
+neuromorphic_chip,Neuromorphic chip,mở rộng,1,1,còn <2
+dna_data_storage,DNA data storage,mở rộng,0,1,còn <2
+memristor,Memristor,mở rộng,0,1,còn <2
+optical_computing,Optical computing,mở rộng,1,1,còn <2
+cloud_gaming,Cloud gaming,mở rộng,1,1,còn <2
+metaverse_concept,Metaverse concept,mở rộng,1,1,còn <2
+satellite_internet,Satellite internet,mở rộng,1,1,còn <2
+mesh_network,Mesh network,mở rộng,1,1,còn <2
+content_delivery_network,Content delivery network,mở rộng,0,1,còn <2
+cybersecurity,Cybersecurity,mở rộng,0,1,còn <2
+computer_virus,Computer virus,mở rộng,0,0,còn <2
+ransomware,Ransomware,mở rộng,1,1,còn <2
+firewall,Firewall,mở rộng,0,1,còn <2
+intrusion_detection_system,Intrusion detection system,mở rộng,0,0,còn <2
+password_manager,Password manager,mở rộng,0,1,còn <2
+captcha,Captcha,mở rộng,1,1,còn <2
+open_data,Open data,mở rộng,1,1,còn <2
+algorithmic_bias,Algorithmic bias,mở rộng,0,0,còn <2
+watt_steam_engine,Watt steam engine,mở rộng,0,1,còn <2
+diesel_engine,Diesel engine,mở rộng,1,1,còn <2
+jet_engine,Jet engine,mở rộng,0,1,còn <2
+turbofan_engine,Turbofan engine,mở rộng,0,0,còn <2
+rocket_engine,Rocket engine,mở rộng,1,1,còn <2
+wankel_engine,Wankel engine,mở rộng,0,1,còn <2
+induction_motor,Induction motor,mở rộng,1,1,còn <2
+brushless_dc_motor,Brushless DC motor,mở rộng,1,1,còn <2
+generator,Generator,mở rộng,1,1,còn <2
+dynamo,Dynamo,mở rộng,1,1,còn <2
+transformer,Transformer,mở rộng,1,1,còn <2
+alternating_current_grid,Alternating current grid,mở rộng,1,1,còn <2
+direct_current_transmission,Direct current transmission,mở rộng,0,1,còn <2
+three_phase_power,Three-phase power,mở rộng,1,1,còn <2
+tidal_power_station,Tidal power station,mở rộng,1,1,còn <2
+offshore_wind_farm,Offshore wind farm,mở rộng,0,0,còn <2
+floating_wind_turbine,Floating wind turbine,mở rộng,0,1,còn <2
+solar_photovoltaic_cell,Solar photovoltaic cell,mở rộng,1,1,còn <2
+concentrated_solar_power,Concentrated solar power,mở rộng,0,1,còn <2
+perovskite_solar_cell,Perovskite solar cell,mở rộng,0,1,còn <2
+solar_thermal_collector,Solar thermal collector,mở rộng,0,0,còn <2
+geothermal_power_plant,Geothermal power plant,mở rộng,0,1,còn <2
+nuclear_fission_reactor,Nuclear fission reactor,mở rộng,0,1,còn <2
+pressurized_water_reactor,Pressurized water reactor,mở rộng,0,0,còn <2
+boiling_water_reactor,Boiling water reactor,mở rộng,0,1,còn <2
+candu_reactor,CANDU reactor,mở rộng,0,0,còn <2
+fast_breeder_reactor,Fast breeder reactor,mở rộng,0,0,còn <2
+molten_salt_reactor,Molten salt reactor,mở rộng,1,1,còn <2
+small_modular_reactor,Small modular reactor,mở rộng,1,1,còn <2
+nuclear_fusion_reactor,Nuclear fusion reactor,mở rộng,0,0,còn <2
+tokamak,Tokamak,mở rộng,1,1,còn <2
+stellarator,Stellarator,mở rộng,0,0,còn <2
+inertial_confinement_fusion,Inertial confinement fusion,mở rộng,1,1,còn <2
+iter,ITER,mở rộng,0,0,còn <2
+magnetic_confinement,Magnetic confinement,mở rộng,0,0,còn <2
+laser_ignition_fusion,Laser ignition fusion,mở rộng,0,1,còn <2
+thorium_fuel_cycle,Thorium fuel cycle,mở rộng,0,1,còn <2
+radioisotope_thermoelectric_generator,Radioisotope thermoelectric generator,mở rộng,0,1,còn <2
+battery_electric_vehicle,Battery electric vehicle,mở rộng,1,1,còn <2
+hybrid_vehicle,Hybrid vehicle,mở rộng,1,1,còn <2
+hydrogen_fuel_cell_vehicle,Hydrogen fuel-cell vehicle,mở rộng,1,1,còn <2
+regenerative_braking,Regenerative braking,mở rộng,0,1,còn <2
+maglev_train,Maglev train,mở rộng,1,1,còn <2
+hyperloop_concept,Hyperloop concept,mở rộng,0,1,còn <2
+monorail,Monorail,mở rộng,0,0,còn <2
+conveyor_belt,Conveyor belt,mở rộng,0,0,còn <2
+assembly_line,Assembly line,mở rộng,1,1,còn <2
+industrial_robot_arm,Industrial robot arm,mở rộng,0,0,còn <2
+lathe,Lathe,mở rộng,1,1,còn <2
+milling_machine,Milling machine,mở rộng,1,1,còn <2
+stereolithography,Stereolithography,mở rộng,1,1,còn <2
+selective_laser_sintering,Selective laser sintering,mở rộng,0,1,còn <2
+additive_manufacturing,Additive manufacturing,mở rộng,1,1,còn <2
+computer_aided_design,Computer-aided design,mở rộng,0,1,còn <2
+finite_element_analysis,Finite element analysis,mở rộng,1,1,còn <2
+wind_tunnel,Wind tunnel,mở rộng,0,0,còn <2
+supersonic_aircraft,Supersonic aircraft,mở rộng,0,0,còn <2
+concorde,Concorde,mở rộng,0,0,còn <2
+boeing_747,Boeing 747,mở rộng,0,0,còn <2
+airship,Airship,mở rộng,1,1,còn <2
+quadcopter_drone,Quadcopter drone,mở rộng,1,1,còn <2
+autonomous_vehicle,Autonomous vehicle,mở rộng,0,0,còn <2
+self_driving_car,Self-driving car,mở rộng,0,1,còn <2
+lidar,LiDAR,mở rộng,1,1,còn <2
+sonar,Sonar,mở rộng,0,1,còn <2
+submarine_cable,Submarine cable,mở rộng,1,1,còn <2
+semiconductor_fabrication,Semiconductor fabrication,mở rộng,0,1,còn <2
+photolithography,Photolithography,mở rộng,1,1,còn <2
+euv_lithography,EUV lithography,mở rộng,1,1,còn <2
+clean_room,Clean room,mở rộng,0,0,còn <2
+wafer_fabrication,Wafer fabrication,mở rộng,0,1,còn <2
+mems,MEMS,mở rộng,0,0,còn <2
+nanofabrication,Nanofabrication,mở rộng,0,0,còn <2
+reverse_osmosis,Reverse osmosis,mở rộng,0,0,còn <2
+water_treatment_plant,Water treatment plant,mở rộng,0,0,còn <2
+wastewater_treatment,Wastewater treatment,mở rộng,0,1,còn <2
+anaerobic_digester,Anaerobic digester,mở rộng,0,0,còn <2
+district_heating,District heating,mở rộng,0,1,còn <2
+heat_pump,Heat pump,mở rộng,1,1,còn <2
+carbon_capture_plant,Carbon capture plant,mở rộng,0,1,còn <2
+direct_air_capture_plant,Direct air capture plant,mở rộng,0,1,còn <2
+green_steel,Green steel,mở rộng,0,0,còn <2
+electric_arc_furnace,Electric arc furnace,mở rộng,1,1,còn <2
+cement_kiln,Cement kiln,mở rộng,0,1,còn <2
+industrial_ammonia_plant,Industrial ammonia plant,mở rộng,1,1,còn <2
+synthetic_biology_factory,Synthetic biology factory,mở rộng,0,1,còn <2
+automated_warehouse,Automated warehouse,mở rộng,1,1,còn <2
+container_port,Container port,mở rộng,0,1,còn <2
+dry_dock,Dry dock,mở rộng,0,0,còn <2
+floating_nuclear_power_plant,Floating nuclear power plant,mở rộng,0,1,còn <2
+space_manufacturing,Space manufacturing,mở rộng,1,1,còn <2
+orbital_foundry,Orbital foundry,mở rộng,1,1,còn <2
+moon_based_observatory,Moon-based observatory,mở rộng,0,0,còn <2
+oldowan_stone_tools,Oldowan stone tools,mở rộng,0,0,còn <2
+acheulean_hand_axe,Acheulean hand axe,mở rộng,0,1,còn <2
+mousterian_tool,Mousterian tool,mở rộng,0,1,còn <2
+clovis_point,Clovis point,mở rộng,0,1,còn <2
+bow_and_arrow,Bow and arrow,mở rộng,0,0,còn <2
+composite_bow,Composite bow,mở rộng,0,1,còn <2
+boats_of_reed,Boats of reed,mở rộng,0,1,còn <2
+outrigger_canoe,Outrigger canoe,mở rộng,0,1,còn <2
+trireme,Trireme,mở rộng,1,1,còn <2
+viking_longship,Viking longship,mở rộng,1,1,còn <2
+junk_ship,Junk ship,mở rộng,0,1,còn <2
+armillary_sphere,Armillary sphere,mở rộng,0,1,còn <2
+counting_rods,Counting rods,mở rộng,0,1,còn <2
+quipu,Quipu,mở rộng,1,1,còn <2
+rosetta_stone,Rosetta Stone,mở rộng,1,1,còn <2
+phaistos_disc,Phaistos Disc,mở rộng,0,1,còn <2
+indus_script,Indus script,mở rộng,0,0,còn <2
+linear_b_tablet,Linear B tablet,mở rộng,0,1,còn <2
+codex,Codex,mở rộng,0,0,còn <2
+bamboo_slips,Bamboo slips,mở rộng,0,1,còn <2
+clay_tablet,Clay tablet,mở rộng,1,1,còn <2
+oracle_bone_script,Oracle bone script,mở rộng,0,1,còn <2
+hieroglyphic_inscription,Hieroglyphic inscription,mở rộng,0,1,còn <2
+candle_clock,Candle clock,mở rộng,0,0,còn <2
+incense_clock,Incense clock,mở rộng,0,0,còn <2
+mechanical_clock,Mechanical clock,mở rộng,1,1,còn <2
+tower_clock,Tower clock,mở rộng,0,1,còn <2
+mayan_calendar,Mayan calendar,mở rộng,1,1,còn <2
+mesoamerican_ballgame,Mesoamerican ballgame,mở rộng,0,0,còn <2
+roman_concrete,Roman concrete,mở rộng,1,1,còn <2
+greek_fire,Greek fire,mở rộng,0,0,còn <2
+damascus_steel,Damascus steel,mở rộng,0,1,còn <2
+wootz_steel,Wootz steel,mở rộng,0,1,còn <2
+lost_wax_casting,Lost-wax casting,mở rộng,0,0,còn <2
+blast_furnace_ancient_china,Blast furnace ancient China,mở rộng,0,1,còn <2
+aqueduct,Aqueduct,mở rộng,1,1,còn <2
+roman_road,Roman road,mở rộng,1,1,còn <2
+arch_bridge,Arch bridge,mở rộng,1,1,còn <2
+corbel_vault,Corbel vault,mở rộng,0,1,còn <2
+gothic_cathedral,Gothic cathedral,mở rộng,1,1,còn <2
+pyramid_construction_ramp,Pyramid construction ramp,mở rộng,0,1,còn <2
+noria_water_wheel,Noria water wheel,mở rộng,0,1,còn <2
+qanat_irrigation,qanat irrigation,mở rộng,0,1,còn <2
+terrace_farming,Terrace farming,mở rộng,0,1,còn <2
+chinampa_agriculture,Chinampa agriculture,mở rộng,0,1,còn <2
+three_field_system,Three-field system,mở rộng,0,0,còn <2
+crop_rotation,Crop rotation,mở rộng,0,1,còn <2
+silk_production,Silk production,mở rộng,0,0,còn <2
+paper_making,Paper making,mở rộng,0,0,còn <2
+woodblock_printing,Woodblock printing,mở rộng,1,1,còn <2
+movable_type,Movable type,mở rộng,0,0,còn <2
+porcelain,Porcelain,mở rộng,1,1,còn <2
+compass_navigation,Compass navigation,mở rộng,1,1,còn <2
+quadrant,Quadrant,mở rộng,1,1,còn <2
+ptolemaic_model,Ptolemaic model,mở rộng,1,1,còn <2
+copernican_heliocentric_model,Copernican heliocentric model,mở rộng,0,0,còn <2
+antikythera_eclipse_prediction,Antikythera eclipse prediction,mở rộng,1,1,còn <2
+megalithic_observatory,Megalithic observatory,mở rộng,0,1,còn <2
+stonehenge,Stonehenge,mở rộng,1,1,còn <2
+gobekli_tepe,Göbekli Tepe,mở rộng,0,1,còn <2
+catalhoyuk,Çatalhöyük,mở rộng,0,1,còn <2
+mohenjo_daro,Mohenjo-daro,mở rộng,0,1,còn <2
+petra_water_system,Petra water system,mở rộng,0,1,còn <2
+machu_picchu_terraces,Machu Picchu terraces,mở rộng,0,1,còn <2
+nazca_lines,Nazca Lines,mở rộng,0,0,còn <2
+great_zimbabwe,Great Zimbabwe,mở rộng,0,1,còn <2
+angkor_hydraulic_system,Angkor hydraulic system,mở rộng,0,1,còn <2
+grand_canal_of_china,Grand Canal of China,mở rộng,0,1,còn <2
+barter_economy,Barter economy,mở rộng,0,1,còn <2
+coinage,Coinage,mở rộng,0,1,còn <2
+lydian_electrum_coin,Lydian electrum coin,mở rộng,0,1,còn <2
+paper_money,Paper money,mở rộng,1,1,còn <2
+banknote,Banknote,mở rộng,1,1,còn <2
+central_bank,Central bank,mở rộng,1,1,còn <2
+fractional_reserve_banking,Fractional reserve banking,mở rộng,0,0,còn <2
+joint_stock_company,Joint-stock company,mở rộng,1,1,còn <2
+stock_exchange,Stock exchange,mở rộng,1,1,còn <2
+bond_market,Bond market,mở rộng,0,1,còn <2
+government_bond,Government bond,mở rộng,1,1,còn <2
+insurance_contract,Insurance contract,mở rộng,1,1,còn <2
+actuarial_table,Actuarial table,mở rộng,1,1,còn <2
+limited_liability_corporation,Limited liability corporation,mở rộng,1,1,còn <2
+industrial_capitalism,Industrial capitalism,mở rộng,1,1,còn <2
+mercantilism,Mercantilism,mở rộng,1,1,còn <2
+physiocracy,Physiocracy,mở rộng,0,1,còn <2
+laissez_faire_economics,Laissez-faire economics,mở rộng,0,1,còn <2
+keynesian_economics,Keynesian economics,mở rộng,0,1,còn <2
+monetarism,Monetarism,mở rộng,0,1,còn <2
+austrian_school_of_economics,Austrian school of economics,mở rộng,0,1,còn <2
+marxian_economics,Marxian economics,mở rộng,0,1,còn <2
+game_theory_in_economics,Game theory in economics,mở rộng,1,1,còn <2
+behavioral_economics,Behavioral economics,mở rộng,0,0,còn <2
+development_economics,Development economics,mở rộng,0,1,còn <2
+circular_economy,Circular economy,mở rộng,0,1,còn <2
+sharing_economy,Sharing economy,mở rộng,0,1,còn <2
+platform_economy,Platform economy,mở rộng,0,1,còn <2
+gig_economy,Gig economy,mở rộng,0,1,còn <2
+universal_basic_income,Universal basic income,mở rộng,0,1,còn <2
+progressive_taxation,Progressive taxation,mở rộng,0,1,còn <2
+value_added_tax,Value-added tax,mở rộng,0,1,còn <2
+carbon_tax,Carbon tax,mở rộng,0,0,còn <2
+cap_and_trade_system,Cap-and-trade system,mở rộng,1,1,còn <2
+microfinance,Microfinance,mở rộng,0,0,còn <2
+credit_union,Credit union,mở rộng,0,1,còn <2
+mortgage,Mortgage,mở rộng,0,0,còn <2
+credit_score,Credit score,mở rộng,0,0,còn <2
+credit_default_swap,Credit default swap,mở rộng,0,1,còn <2
+mortgage_backed_security,Mortgage-backed security,mở rộng,0,1,còn <2
+quantitative_easing,Quantitative easing,mở rộng,0,1,còn <2
+inflation_targeting,Inflation targeting,mở rộng,0,0,còn <2
+gold_standard,Gold standard,mở rộng,0,1,còn <2
+bretton_woods_system,Bretton Woods system,mở rộng,1,1,còn <2
+petrodollar_system,Petrodollar system,mở rộng,0,0,còn <2
+european_single_market,European single market,mở rộng,1,1,còn <2
+euro_currency,Euro currency,mở rộng,1,1,còn <2
+special_economic_zone,Special economic zone,mở rộng,0,1,còn <2
+silicon_valley_startup_ecosystem,Silicon Valley startup ecosystem,mở rộng,0,1,còn <2
+venture_capital,Venture capital,mở rộng,0,0,còn <2
+initial_public_offering,Initial public offering,mở rộng,1,1,còn <2
+stock_index,Stock index,mở rộng,1,1,còn <2
+dow_jones_industrial_average,Dow Jones Industrial Average,mở rộng,1,1,còn <2
+s_p_500,S&P 500,mở rộng,0,1,còn <2
+nikkei_225,Nikkei 225,mở rộng,0,1,còn <2
+ftse_100,FTSE 100,mở rộng,0,1,còn <2
+purchasing_power_parity,Purchasing power parity,mở rộng,0,1,còn <2
+gross_domestic_product,Gross domestic product,mở rộng,0,1,còn <2
+human_development_index,Human Development Index,mở rộng,0,1,còn <2
+gini_coefficient,Gini coefficient,mở rộng,1,1,còn <2
+lorenz_curve,Lorenz curve,mở rộng,1,1,còn <2
+phillips_curve,Phillips curve,mở rộng,0,0,còn <2
+laffer_curve,Laffer curve,mở rộng,0,1,còn <2
+supply_and_demand,Supply and demand,mở rộng,0,1,còn <2
+comparative_advantage,Comparative advantage,mở rộng,0,1,còn <2
+prisoner_s_dilemma,Prisoner's dilemma,mở rộng,1,1,còn <2
+tragedy_of_the_commons,Tragedy of the commons,mở rộng,0,1,còn <2
+public_goods,Public goods,mở rộng,0,1,còn <2
+externality,Externality,mở rộng,0,1,còn <2
+market_failure,Market failure,mở rộng,0,1,còn <2
+creative_destruction,Creative destruction,mở rộng,0,1,còn <2
+economies_of_scale,Economies of scale,mở rộng,0,1,còn <2
+network_effect,Network effect,mở rộng,0,1,còn <2
+labor_union,Labor union,mở rộng,1,1,còn <2
+eight_hour_workday,Eight-hour workday,mở rộng,0,1,còn <2
+minimum_wage,Minimum wage,mở rộng,0,1,còn <2
+social_safety_net,Social safety net,mở rộng,0,1,còn <2
+welfare_state,Welfare state,mở rộng,0,1,còn <2
+social_security,Social security,mở rộng,0,1,còn <2
+pension_system,Pension system,mở rộng,0,1,còn <2
+cooperative_movement,Cooperative movement,mở rộng,0,1,còn <2
+microcredit,Microcredit,mở rộng,0,1,còn <2
+remittance,Remittance,mở rộng,0,1,còn <2
+digital_payment,Digital payment,mở rộng,1,1,còn <2
+mobile_money,Mobile money,mở rộng,0,1,còn <2
+contactless_payment,Contactless payment,mở rộng,0,1,còn <2
+central_bank_digital_currency,Central bank digital currency,mở rộng,1,1,còn <2
+stablecoin,Stablecoin,mở rộng,1,1,còn <2
+algorithmic_trading,Algorithmic trading,mở rộng,1,1,còn <2
+high_frequency_trading,High-frequency trading,mở rộng,1,1,còn <2
+commodity_futures,Commodity futures,mở rộng,0,0,còn <2
+tulip_speculation,Tulip speculation,mở rộng,0,0,còn <2
+bank_run,Bank run,mở rộng,0,0,còn <2
+debt_spiral,Debt spiral,mở rộng,0,0,còn <2
+sovereign_default,Sovereign default,mở rộng,0,1,còn <2
+austerity_policy,Austerity policy,mở rộng,0,1,còn <2
+marshall_plan,Marshall Plan,mở rộng,0,1,còn <2
+new_deal,New Deal,mở rộng,0,1,còn <2
+democracy,Democracy,mở rộng,1,1,còn <2
+athenian_democracy,Athenian democracy,mở rộng,0,1,còn <2
+roman_republic,Roman Republic,mở rộng,0,1,còn <2
+senate,Senate,mở rộng,0,1,còn <2
+magna_carta,Magna Carta,mở rộng,0,1,còn <2
+english_bill_of_rights,English Bill of Rights,mở rộng,0,1,còn <2
+united_states_constitution,United States Constitution,mở rộng,0,1,còn <2
+declaration_of_independence,Declaration of Independence,mở rộng,0,1,còn <2
+declaration_of_the_rights_of_man,Declaration of the Rights of Man,mở rộng,0,1,còn <2
+universal_declaration_of_human_rights,Universal Declaration of Human Rights,mở rộng,0,1,còn <2
+geneva_conventions,Geneva Conventions,mở rộng,0,1,còn <2
+international_court_of_justice,International Court of Justice,mở rộng,0,1,còn <2
+united_nations,United Nations,mở rộng,1,1,còn <2
+league_of_nations,League of Nations,mở rộng,1,1,còn <2
+european_union,European Union,mở rộng,1,1,còn <2
+african_union,African Union,mở rộng,0,1,còn <2
+asean,ASEAN,mở rộng,0,1,còn <2
+world_trade_organization,World Trade Organization,mở rộng,0,1,còn <2
+world_health_organization,World Health Organization,mở rộng,0,0,còn <2
+international_monetary_fund,International Monetary Fund,mở rộng,1,1,còn <2
+world_bank,World Bank,mở rộng,0,0,còn <2
+nato,NATO,mở rộng,0,1,còn <2
+red_cross,Red Cross,mở rộng,0,1,còn <2
+international_space_treaty,International Space Treaty,mở rộng,0,1,còn <2
+non_proliferation_treaty,Non-Proliferation Treaty,mở rộng,1,1,còn <2
+paris_agreement,Paris Agreement,mở rộng,0,1,còn <2
+montreal_protocol,Montreal Protocol,mở rộng,0,1,còn <2
+kyoto_protocol,Kyoto Protocol,mở rộng,1,1,còn <2
+convention_on_biological_diversity,Convention on Biological Diversity,mở rộng,0,1,còn <2
+civil_service,Civil service,mở rộng,0,1,còn <2
+public_library,Public library,mở rộng,1,1,còn <2
+public_school_system,Public school system,mở rộng,0,1,còn <2
+universal_suffrage,Universal suffrage,mở rộng,0,1,còn <2
+secret_ballot,Secret ballot,mở rộng,1,1,còn <2
+representative_government,Representative government,mở rộng,1,1,còn <2
+separation_of_powers,Separation of powers,mở rộng,0,1,còn <2
+checks_and_balances,Checks and balances,mở rộng,0,1,còn <2
+federalism,Federalism,mở rộng,0,1,còn <2
+constitutional_monarchy,Constitutional monarchy,mở rộng,0,1,còn <2
+republicanism,Republicanism,mở rộng,0,1,còn <2
+parliamentary_system,Parliamentary system,mở rộng,0,1,còn <2
+presidential_system,Presidential system,mở rộng,0,1,còn <2
+ombudsman,Ombudsman,mở rộng,0,1,còn <2
+jury_trial,Jury trial,mở rộng,0,1,còn <2
+habeas_corpus,Habeas corpus,mở rộng,0,1,còn <2
+due_process,Due process,mở rộng,0,1,còn <2
+common_law,Common law,mở rộng,0,1,còn <2
+civil_law_code,Civil law code,mở rộng,0,1,còn <2
+napoleonic_code,Napoleonic Code,mở rộng,0,1,còn <2
+copyright,Copyright,mở rộng,1,1,còn <2
+patent_system,Patent system,mở rộng,0,1,còn <2
+trademark,Trademark,mở rộng,0,1,còn <2
+public_domain,Public domain,mở rộng,0,0,còn <2
+freedom_of_the_press,Freedom of the press,mở rộng,1,1,còn <2
+freedom_of_information_law,Freedom of information law,mở rộng,0,1,còn <2
+census,Census,mở rộng,0,1,còn <2
+postal_service,Postal service,mở rộng,1,1,còn <2
+public_pension,Public pension,mở rộng,0,1,còn <2
+national_park_system,National park system,mở rộng,0,1,còn <2
+public_health_department,Public health department,mở rộng,0,0,còn <2
+fire_brigade,Fire brigade,mở rộng,1,1,còn <2
+police_force,Police force,mở rộng,0,1,còn <2
+emergency_services,Emergency services,mở rộng,0,0,còn <2
+civil_defense,Civil defense,mở rộng,0,1,còn <2
+disaster_relief_agency,Disaster relief agency,mở rộng,0,1,còn <2
+ombudsman_institution,Ombudsman institution,mở rộng,0,1,còn <2
+truth_and_reconciliation_commission,Truth and reconciliation commission,mở rộng,0,1,còn <2
+peacekeeping_mission,Peacekeeping mission,mở rộng,0,1,còn <2
+diplomatic_passport,Diplomatic passport,mở rộng,0,1,còn <2
+treaty,Treaty,mở rộng,1,1,còn <2
+armistice,Armistice,mở rộng,0,0,còn <2
+ceasefire_agreement,Ceasefire agreement,mở rộng,0,1,còn <2
+international_arbitration,International arbitration,mở rộng,0,1,còn <2
+bronze_age_warfare,Bronze Age warfare,mở rộng,0,0,còn <2
+chariot_warfare,Chariot warfare,mở rộng,0,0,còn <2
+phalanx_formation,Phalanx formation,mở rộng,0,0,còn <2
+roman_legion,Roman legion,mở rộng,0,1,còn <2
+castle_siege,Castle siege,mở rộng,0,0,còn <2
+trebuchet,Trebuchet,mở rộng,0,1,còn <2
+longbow_warfare,Longbow warfare,mở rộng,0,0,còn <2
+pike_square,Pike square,mở rộng,0,1,còn <2
+gunpowder_artillery,Gunpowder artillery,mở rộng,1,1,còn <2
+fortification_star_fort,Fortification star fort,mở rộng,1,1,còn <2
+trench_warfare,Trench warfare,mở rộng,0,0,còn <2
+total_war,Total war,mở rộng,0,1,còn <2
+blitzkrieg_doctrine,Blitzkrieg doctrine,mở rộng,0,1,còn <2
+aircraft_carrier,Aircraft carrier,mở rộng,0,0,còn <2
+dreadnought_battleship,Dreadnought battleship,mở rộng,1,1,còn <2
+submarine_warfare,Submarine warfare,mở rộng,1,1,còn <2
+radar_in_wartime,Radar in wartime,mở rộng,0,0,còn <2
+codebreaking_at_bletchley_park,Codebreaking at Bletchley Park,mở rộng,1,1,còn <2
+enigma_machine,Enigma machine,mở rộng,1,1,còn <2
+manhattan_project,Manhattan Project,mở rộng,1,1,còn <2
+atomic_age,Atomic age,mở rộng,0,1,còn <2
+nuclear_deterrence,Nuclear deterrence,mở rộng,0,1,còn <2
+mutually_assured_destruction,Mutually assured destruction,mở rộng,0,0,còn <2
+cold_war,Cold War,mở rộng,0,1,còn <2
+space_race,Space Race,mở rộng,1,1,còn <2
+arms_race,Arms race,mở rộng,0,0,còn <2
+nuclear_test_ban,Nuclear test ban,mở rộng,0,1,còn <2
+land_mine_ban_treaty,Land mine ban treaty,mở rộng,0,1,còn <2
+peacekeeping,Peacekeeping,mở rộng,0,1,còn <2
+humanitarian_corridor,Humanitarian corridor,mở rộng,0,1,còn <2
+demilitarized_zone,Demilitarized zone,mở rộng,0,1,còn <2
+marshall_plan_reconstruction,Marshall Plan reconstruction,mở rộng,0,1,còn <2
+berlin_airlift,Berlin Airlift,mở rộng,0,0,còn <2
+berlin_wall,Berlin Wall,mở rộng,1,1,còn <2
+fall_of_the_berlin_wall,Fall of the Berlin Wall,mở rộng,1,1,còn <2
+nonviolent_resistance,Nonviolent resistance,mở rộng,0,1,còn <2
+civil_disobedience,Civil disobedience,mở rộng,0,1,còn <2
+gandhian_satyagraha,Gandhian satyagraha,mở rộng,0,1,còn <2
+anti_apartheid_movement,Anti-apartheid movement,mở rộng,0,1,còn <2
+abolitionism,Abolitionism,mở rộng,0,1,còn <2
+women_s_suffrage_movement,Women's suffrage movement,mở rộng,0,1,còn <2
+civil_rights_movement,Civil rights movement,mở rộng,0,1,còn <2
+velvet_revolution,Velvet Revolution,mở rộng,0,1,còn <2
+solidarity_movement,Solidarity movement,mở rộng,0,1,còn <2
+arab_spring,Arab Spring,mở rộng,0,1,còn <2
+decolonization,Decolonization,mở rộng,0,1,còn <2
+partition_of_india,Partition of India,mở rộng,0,1,còn <2
+unification_of_germany,Unification of Germany,mở rộng,0,1,còn <2
+unification_of_italy,Unification of Italy,mở rộng,0,1,còn <2
+meiji_restoration,Meiji Restoration,mở rộng,0,1,còn <2
+industrial_revolution,Industrial Revolution,mở rộng,1,1,còn <2
+scientific_revolution,Scientific Revolution,mở rộng,0,1,còn <2
+enlightenment,Enlightenment,mở rộng,0,1,còn <2
+renaissance,Renaissance,mở rộng,0,1,còn <2
+reformation,Reformation,mở rộng,0,1,còn <2
+french_revolution,French Revolution,mở rộng,0,1,còn <2
+haitian_revolution,Haitian Revolution,mở rộng,0,1,còn <2
+american_revolution,American Revolution,mở rộng,0,1,còn <2
+russian_revolution,Russian Revolution,mở rộng,0,1,còn <2
+chinese_revolution,Chinese Revolution,mở rộng,0,0,còn <2
+cuban_revolution,Cuban Revolution,mở rộng,0,0,còn <2
+iranian_revolution,Iranian Revolution,mở rộng,0,0,còn <2
+glorious_revolution,Glorious Revolution,mở rộng,0,1,còn <2
+october_revolution,October Revolution,mở rộng,0,1,còn <2
+may_fourth_movement,May Fourth Movement,mở rộng,0,1,còn <2
+fall_of_constantinople,Fall of Constantinople,mở rộng,0,1,còn <2
+voyages_of_zheng_he,Voyages of Zheng He,mở rộng,0,1,còn <2
+age_of_discovery,Age of Discovery,mở rộng,1,1,còn <2
+silk_road,Silk Road,mở rộng,1,1,còn <2
+trans_saharan_trade,Trans-Saharan trade,mở rộng,1,1,còn <2
+indian_ocean_trade_network,Indian Ocean trade network,mở rộng,1,1,còn <2
+hanseatic_league,Hanseatic League,mở rộng,0,0,còn <2
+epic_of_gilgamesh,Epic of Gilgamesh,mở rộng,0,1,còn <2
+iliad,Iliad,mở rộng,0,0,còn <2
+odyssey,Odyssey,mở rộng,0,0,còn <2
+aeneid,Aeneid,mở rộng,0,0,còn <2
+mahabharata,Mahabharata,mở rộng,0,1,còn <2
+ramayana,Ramayana,mở rộng,0,1,còn <2
+one_thousand_and_one_nights,One Thousand and One Nights,mở rộng,0,1,còn <2
+divine_comedy,Divine Comedy,mở rộng,0,0,còn <2
+canterbury_tales,Canterbury Tales,mở rộng,0,0,còn <2
+don_quixote,Don Quixote,mở rộng,0,0,còn <2
+hamlet,Hamlet,mở rộng,0,0,còn <2
+macbeth,Macbeth,mở rộng,0,0,còn <2
+pride_and_prejudice,Pride and Prejudice,mở rộng,0,0,còn <2
+frankenstein_novel,Frankenstein novel,mở rộng,0,0,còn <2
+les_miserables,Les Misérables,mở rộng,0,0,còn <2
+war_and_peace,War and Peace,mở rộng,0,0,còn <2
+the_great_gatsby,The Great Gatsby,mở rộng,0,0,còn <2
+nineteen_eighty_four,Nineteen Eighty-Four,mở rộng,0,0,còn <2
+brave_new_world,Brave New World,mở rộng,0,0,còn <2
+one_hundred_years_of_solitude,One Hundred Years of Solitude,mở rộng,0,0,còn <2
+things_fall_apart,Things Fall Apart,mở rộng,0,0,còn <2
+the_tale_of_genji,The Tale of Genji,mở rộng,0,0,còn <2
+journey_to_the_west,Journey to the West,mở rộng,0,0,còn <2
+dream_of_the_red_chamber,Dream of the Red Chamber,mở rộng,0,0,còn <2
+the_art_of_war,The Art of War,mở rộng,0,0,còn <2
+the_republic_by_plato,The Republic by Plato,mở rộng,0,0,còn <2
+principia_mathematica_by_newton,Principia Mathematica by Newton,mở rộng,1,1,còn <2
+on_the_origin_of_species,On the Origin of Species,mở rộng,1,1,còn <2
+silent_spring,Silent Spring,mở rộng,0,1,còn <2
+the_structure_of_scientific_revolutions,The Structure of Scientific Revolutions,mở rộng,0,0,còn <2
+the_wealth_of_nations,The Wealth of Nations,mở rộng,0,0,còn <2
+capital_by_marx,Capital by Marx,mở rộng,0,0,còn <2
+the_communist_manifesto,The Communist Manifesto,mở rộng,0,0,còn <2
+the_interpretation_of_dreams,The Interpretation of Dreams,mở rộng,0,0,còn <2
+the_selfish_gene,The Selfish Gene,mở rộng,0,0,còn <2
+godel_escher_bach,"Gödel, Escher, Bach",mở rộng,0,0,còn <2
+the_little_prince,The Little Prince,mở rộng,0,0,còn <2
+alice_s_adventures_in_wonderland,Alice's Adventures in Wonderland,mở rộng,0,0,còn <2
+the_hobbit,The Hobbit,mở rộng,0,0,còn <2
+the_lord_of_the_rings,The Lord of the Rings,mở rộng,0,1,còn <2
+dune_novel,Dune novel,mở rộng,0,0,còn <2
+foundation_novel,Foundation novel,mở rộng,0,0,còn <2
+neuromancer,Neuromancer,mở rộng,0,0,còn <2
+snow_crash,Snow Crash,mở rộng,0,0,còn <2
+the_three_body_problem,The Three-Body Problem,mở rộng,0,0,còn <2
+the_last_supper,The Last Supper,mở rộng,0,1,còn <2
+guernica,Guernica,mở rộng,0,0,còn <2
+the_persistence_of_memory,The Persistence of Memory,mở rộng,0,0,còn <2
+girl_with_a_pearl_earring,Girl with a Pearl Earring,mở rộng,0,0,còn <2
+the_birth_of_venus,The Birth of Venus,mở rộng,0,0,còn <2
+the_thinker_sculpture,The Thinker sculpture,mở rộng,0,0,còn <2
+venus_de_milo,Venus de Milo,mở rộng,0,1,còn <2
+terracotta_army,Terracotta Army,mở rộng,0,0,còn <2
+david_by_michelangelo,David by Michelangelo,mở rộng,0,0,còn <2
+the_kiss_by_klimt,The Kiss by Klimt,mở rộng,0,0,còn <2
+the_scream,The Scream,mở rộng,0,0,còn <2
+campbell_s_soup_cans,Campbell's Soup Cans,mở rộng,0,0,còn <2
+fountain_by_duchamp,Fountain by Duchamp,mở rộng,0,0,còn <2
+bauhaus,Bauhaus,mở rộng,0,1,còn <2
+art_nouveau,Art Nouveau,mở rộng,0,1,còn <2
+impressionism,Impressionism,mở rộng,0,0,còn <2
+cubism,Cubism,mở rộng,0,1,còn <2
+surrealism,Surrealism,mở rộng,0,1,còn <2
+abstract_expressionism,Abstract expressionism,mở rộng,0,0,còn <2
+pop_art,Pop art,mở rộng,0,0,còn <2
+minimalism,Minimalism,mở rộng,0,0,còn <2
+dadaism,Dadaism,mở rộng,0,1,còn <2
+renaissance_perspective,Renaissance perspective,mở rộng,1,1,còn <2
+fugue,Fugue,mở rộng,0,1,còn <2
+sonata_form,Sonata form,mở rộng,0,1,còn <2
+symphony,Symphony,mở rộng,0,1,còn <2
+concerto,Concerto,mở rộng,0,1,còn <2
+opera,Opera,mở rộng,0,1,còn <2
+ballet,Ballet,mở rộng,0,0,còn <2
+jazz,Jazz,mở rộng,0,1,còn <2
+blues,Blues,mở rộng,0,0,còn <2
+ragtime,Ragtime,mở rộng,0,1,còn <2
+rock_and_roll,Rock and roll,mở rộng,1,1,còn <2
+hip_hop,Hip-hop,mở rộng,0,1,còn <2
+electronic_dance_music,Electronic dance music,mở rộng,0,1,còn <2
+gamelan,Gamelan,mở rộng,0,1,còn <2
+qawwali,Qawwali,mở rộng,0,1,còn <2
+flamenco,Flamenco,mở rộng,0,0,còn <2
+fado,Fado,mở rộng,0,0,còn <2
+reggae,Reggae,mở rộng,0,1,còn <2
+samba,Samba,mở rộng,0,0,còn <2
+tango,Tango,mở rộng,0,0,còn <2
+k_pop,K-pop,mở rộng,0,1,còn <2
+afrobeats,Afrobeats,mở rộng,0,0,còn <2
+film_score,Film score,mở rộng,0,1,còn <2
+synthesizer,Synthesizer,mở rộng,1,1,còn <2
+theremin,Theremin,mở rộng,0,0,còn <2
+piano,Piano,mở rộng,0,0,còn <2
+harpsichord,Harpsichord,mở rộng,0,1,còn <2
+pipe_organ,Pipe organ,mở rộng,1,1,còn <2
+violin,Violin,mở rộng,0,0,còn <2
+cello,Cello,mở rộng,0,0,còn <2
+saxophone,Saxophone,mở rộng,0,1,còn <2
+drum_kit,Drum kit,mở rộng,0,1,còn <2
+gramophone_record,Gramophone record,mở rộng,0,1,còn <2
+cassette_tape,Cassette tape,mở rộng,0,0,còn <2
+digital_audio_workstation,Digital audio workstation,mở rộng,1,1,còn <2
+midi,MIDI,mở rộng,1,1,còn <2
+sampling,Sampling,mở rộng,0,0,còn <2
+auto_tune,Auto-Tune,mở rộng,0,0,còn <2
+stop_motion_animation,Stop-motion animation,mở rộng,1,1,còn <2
+puppetry,Puppetry,mở rộng,0,1,còn <2
+shadow_theatre,Shadow theatre,mở rộng,0,1,còn <2
+kabuki,Kabuki,mở rộng,0,1,còn <2
+noh_theatre,Noh theatre,mở rộng,0,1,còn <2
+wayang_kulit,Wayang kulit,mở rộng,0,1,còn <2
+peking_opera,Peking opera,mở rộng,0,1,còn <2
+broadway_musical,Broadway musical,mở rộng,0,1,còn <2
+stand_up_comedy,Stand-up comedy,mở rộng,0,1,còn <2
+circus_arts,Circus arts,mở rộng,0,1,còn <2
+street_art,Street art,mở rộng,0,1,còn <2
+graffiti,Graffiti,mở rộng,0,1,còn <2
+the_cabinet_of_dr_caligari,The Cabinet of Dr. Caligari,mở rộng,0,1,còn <2
+metropolis_film,Metropolis film,mở rộng,0,1,còn <2
+modern_times_film,Modern Times film,mở rộng,0,1,còn <2
+citizen_kane,Citizen Kane,mở rộng,0,1,còn <2
+casablanca,Casablanca,mở rộng,0,0,còn <2
+seven_samurai,Seven Samurai,mở rộng,0,0,còn <2
+psycho,Psycho,mở rộng,0,1,còn <2
+2001_a_space_odyssey,2001: A Space Odyssey,mở rộng,0,1,còn <2
+the_godfather,The Godfather,mở rộng,0,0,còn <2
+star_wars,Star Wars,mở rộng,0,1,còn <2
+alien_film,Alien film,mở rộng,0,1,còn <2
+blade_runner,Blade Runner,mở rộng,0,1,còn <2
+e_t_the_extra_terrestrial,E.T. the Extra-Terrestrial,mở rộng,0,1,còn <2
+jurassic_park,Jurassic Park,mở rộng,0,1,còn <2
+toy_story,Toy Story,mở rộng,1,1,còn <2
+the_matrix,The Matrix,mở rộng,0,1,còn <2
+spirited_away,Spirited Away,mở rộng,0,1,còn <2
+the_lord_of_the_rings_film_trilogy,The Lord of the Rings film trilogy,mở rộng,0,1,còn <2
+avatar_film,Avatar film,mở rộng,0,1,còn <2
+inception,Inception,mở rộng,0,1,còn <2
+interstellar,Interstellar,mở rộng,0,1,còn <2
+parasite_film,Parasite film,mở rộng,0,1,còn <2
+everything_everywhere_all_at_once,Everything Everywhere All at Once,mở rộng,0,1,còn <2
+oppenheimer_film,Oppenheimer film,mở rộng,0,1,còn <2
+barbie_film,Barbie film,mở rộng,0,1,còn <2
+the_wizard_of_oz,The Wizard of Oz,mở rộng,0,1,còn <2
+snow_white_and_the_seven_dwarfs,Snow White and the Seven Dwarfs,mở rộng,0,1,còn <2
+fantasia,Fantasia,mở rộng,0,1,còn <2
+akira_anime_film,Akira anime film,mở rộng,0,1,còn <2
+ghost_in_the_shell,Ghost in the Shell,mở rộng,0,1,còn <2
+neon_genesis_evangelion,Neon Genesis Evangelion,mở rộng,0,0,còn <2
+spongebob_squarepants,SpongeBob SquarePants,mở rộng,0,0,còn <2
+the_simpsons,The Simpsons,mở rộng,0,1,còn <2
+doctor_who,Doctor Who,mở rộng,0,0,còn <2
+star_trek,Star Trek,mở rộng,0,0,còn <2
+the_twilight_zone,The Twilight Zone,mở rộng,0,0,còn <2
+sesame_street,Sesame Street,mở rộng,0,0,còn <2
+planet_earth_documentary,Planet Earth documentary,mở rộng,0,0,còn <2
+blue_planet_documentary,Blue Planet documentary,mở rộng,0,0,còn <2
+the_beatles_on_television,The Beatles on television,mở rộng,0,0,còn <2
+mtv,MTV,mở rộng,0,0,còn <2
+music_video,Music video,mở rộng,0,1,còn <2
+sitcom,Sitcom,mở rộng,0,0,còn <2
+soap_opera,Soap opera,mở rộng,0,1,còn <2
+reality_television,Reality television,mở rộng,0,0,còn <2
+news_broadcast,News broadcast,mở rộng,0,0,còn <2
+teletext,Teletext,mở rộng,0,0,còn <2
+streaming_service,Streaming service,mở rộng,0,0,còn <2
+video_on_demand,Video-on-demand,mở rộng,0,1,còn <2
+podcast,Podcast,mở rộng,0,1,còn <2
+web_series,Web series,mở rộng,0,1,còn <2
+youtube_culture,YouTube culture,mở rộng,0,1,còn <2
+livestream,Livestream,mở rộng,0,1,còn <2
+internet_meme,Internet meme,mở rộng,0,1,còn <2
+viral_challenge,Viral challenge,mở rộng,0,1,còn <2
+fan_fiction,Fan fiction,mở rộng,0,1,còn <2
+cosplay,Cosplay,mở rộng,0,1,còn <2
+motion_picture_camera,Motion picture camera,mở rộng,1,1,còn <2
+kinetoscope,Kinetoscope,mở rộng,1,1,còn <2
+projector,Projector,mở rộng,0,1,còn <2
+technicolor,Technicolor,mở rộng,0,1,còn <2
+cinemascope,CinemaScope,mở rộng,0,1,còn <2
+imax,IMAX,mở rộng,0,1,còn <2
+digital_cinema,Digital cinema,mở rộng,0,1,còn <2
+computer_generated_imagery,Computer-generated imagery,mở rộng,1,1,còn <2
+ray_tracing,Ray tracing,mở rộng,0,0,còn <2
+virtual_production,Virtual production,mở rộng,0,1,còn <2
+green_screen,Green screen,mở rộng,0,1,còn <2
+rototoscoping,Rototoscoping,mở rộng,0,1,còn <2
+cel_animation,Cel animation,mở rộng,1,1,còn <2
+anime_production,Anime production,mở rộng,0,1,còn <2
+motion_graphics,Motion graphics,mở rộng,0,0,còn <2
+visual_effects_compositing,Visual effects compositing,mở rộng,0,1,còn <2
+volumetric_capture,Volumetric capture,mở rộng,0,0,còn <2
+led_volume_stage,LED volume stage,mở rộng,0,1,còn <2
+3d_animation_pipeline,3D animation pipeline,mở rộng,0,1,còn <2
+film_editing,Film editing,mở rộng,0,1,còn <2
+nonlinear_editing_system,Nonlinear editing system,mở rộng,1,1,còn <2
+television_remote_control,Television remote control,mở rộng,1,1,còn <2
+cathode_ray_television,Cathode-ray television,mở rộng,1,1,còn <2
+lcd_television,LCD television,mở rộng,1,1,còn <2
+oled_display,OLED display,mở rộng,0,1,còn <2
+e_ink_reader,E-ink reader,mở rộng,0,0,còn <2
+smartphone_camera,Smartphone camera,mở rộng,1,1,còn <2
+instant_camera,Instant camera,mở rộng,0,0,còn <2
+polaroid_photography,Polaroid photography,mở rộng,1,1,còn <2
+35mm_film_photography,35mm film photography,mở rộng,1,1,còn <2
+photojournalism,Photojournalism,mở rộng,1,1,còn <2
+go_board_game,Go board game,mở rộng,0,0,còn <2
+shogi,Shogi,mở rộng,0,1,còn <2
+xiangqi,Xiangqi,mở rộng,0,0,còn <2
+backgammon,Backgammon,mở rộng,0,1,còn <2
+mahjong,Mahjong,mở rộng,0,1,còn <2
+poker,Poker,mở rộng,0,1,còn <2
+bridge_card_game,Bridge card game,mở rộng,0,0,còn <2
+tarot_cards,Tarot cards,mở rộng,0,1,còn <2
+mancala,Mancala,mở rộng,0,1,còn <2
+senet,Senet,mở rộng,0,0,còn <2
+royal_game_of_ur,Royal Game of Ur,mở rộng,0,0,còn <2
+snakes_and_ladders,Snakes and Ladders,mở rộng,0,0,còn <2
+monopoly,Monopoly,mở rộng,0,0,còn <2
+scrabble,Scrabble,mở rộng,0,0,còn <2
+dungeons_dragons,Dungeons & Dragons,mở rộng,0,1,còn <2
+role_playing_game,Role-playing game,mở rộng,0,1,còn <2
+trading_card_game,Trading card game,mở rộng,0,1,còn <2
+magic_the_gathering,Magic: The Gathering,mở rộng,0,1,còn <2
+pokemon_trading_card_game,Pokémon Trading Card Game,mở rộng,0,1,còn <2
+yu_gi_oh,Yu-Gi-Oh!,mở rộng,0,1,còn <2
+warhammer_40_000,"Warhammer 40,000",mở rộng,0,1,còn <2
+sudoku,Sudoku,mở rộng,0,0,còn <2
+crossword_puzzle,Crossword puzzle,mở rộng,0,1,còn <2
+wordle,Wordle,mở rộng,0,1,còn <2
+space_invaders,Space Invaders,mở rộng,0,0,còn <2
+the_legend_of_zelda,The Legend of Zelda,mở rộng,0,1,còn <2
+sonic_the_hedgehog,Sonic the Hedgehog,mở rộng,0,1,còn <2
+street_fighter_ii,Street Fighter II,mở rộng,0,1,còn <2
+mortal_kombat,Mortal Kombat,mở rộng,0,1,còn <2
+doom_video_game,Doom video game,mở rộng,0,1,còn <2
+half_life,Half-Life,mở rộng,0,1,còn <2
+counter_strike,Counter-Strike,mở rộng,0,1,còn <2
+world_of_warcraft,World of Warcraft,mở rộng,0,1,còn <2
+league_of_legends,League of Legends,mở rộng,0,0,còn <2
+dota_2,Dota 2,mở rộng,0,0,còn <2
+fortnite,Fortnite,mở rộng,0,0,còn <2
+roblox,Roblox,mở rộng,0,1,còn <2
+the_sims,The Sims,mở rộng,0,1,còn <2
+red_dead_redemption,Red Dead Redemption,mở rộng,0,1,còn <2
+elden_ring,Elden Ring,mở rộng,0,1,còn <2
+portal_video_game,Portal video game,mở rộng,0,1,còn <2
+celeste_video_game,Celeste video game,mở rộng,0,1,còn <2
+stardew_valley,Stardew Valley,mở rộng,0,1,còn <2
+pokemon_video_game,Pokémon video game,mở rộng,0,1,còn <2
+final_fantasy_series,Final Fantasy series,mở rộng,0,1,còn <2
+animal_crossing,Animal Crossing,mở rộng,0,1,còn <2
+among_us,Among Us,mở rộng,0,1,còn <2
+rocket_league,Rocket League,mở rộng,0,1,còn <2
+fifa_video_game_series,FIFA video game series,mở rộng,0,1,còn <2
+chess_engine,Chess engine,mở rộng,1,1,còn <2
+deep_blue,Deep Blue,mở rộng,1,1,còn <2
+alphago,AlphaGo,mở rộng,1,1,còn <2
+speedrunning,Speedrunning,mở rộng,0,1,còn <2
+esports,Esports,mở rộng,0,1,còn <2
+arcade_cabinet,Arcade cabinet,mở rộng,0,1,còn <2
+pinball_machine,Pinball machine,mở rộng,0,1,còn <2
+game_controller,Game controller,mở rộng,1,1,còn <2
+joystick,Joystick,mở rộng,0,1,còn <2
+game_boy,Game Boy,mở rộng,0,0,còn <2
+nintendo_entertainment_system,Nintendo Entertainment System,mở rộng,0,1,còn <2
+xbox,Xbox,mở rộng,0,1,còn <2
+virtual_boy,Virtual Boy,mở rộng,0,1,còn <2
+wii_remote,Wii Remote,mở rộng,0,1,còn <2
+vr_headset,VR headset,mở rộng,1,1,còn <2
+board_game_cafe,Board game cafe,mở rộng,0,1,còn <2
+olympic_games,Olympic Games,mở rộng,0,0,còn <2
+ancient_olympic_games,Ancient Olympic Games,mở rộng,0,0,còn <2
+paralympic_games,Paralympic Games,mở rộng,0,1,còn <2
+fifa_world_cup,FIFA World Cup,mở rộng,0,0,còn <2
+tour_de_france,Tour de France,mở rộng,0,1,còn <2
+wimbledon_championships,Wimbledon Championships,mở rộng,0,0,còn <2
+cricket_test_match,Cricket Test match,mở rộng,0,0,còn <2
+formula_one,Formula One,mở rộng,0,0,còn <2
+marathon_race,Marathon race,mở rộng,0,1,còn <2
+decathlon,Decathlon,mở rộng,0,1,còn <2
+gymnastics,Gymnastics,mở rộng,0,1,còn <2
+figure_skating,Figure skating,mở rộng,0,0,còn <2
+skateboarding,Skateboarding,mở rộng,0,1,còn <2
+surfing,Surfing,mở rộng,0,0,còn <2
+parkour,Parkour,mở rộng,0,1,còn <2
+mountaineering,Mountaineering,mở rộng,0,1,còn <2
+rock_climbing,Rock climbing,mở rộng,0,1,còn <2
+bouldering,Bouldering,mở rộng,0,1,còn <2
+sailing_regatta,Sailing regatta,mở rộng,0,1,còn <2
+rowing,Rowing,mở rộng,0,1,còn <2
+fencing,Fencing,mở rộng,0,1,còn <2
+judo,Judo,mở rộng,0,0,còn <2
+taekwondo,Taekwondo,mở rộng,0,1,còn <2
+karate,Karate,mở rộng,0,1,còn <2
+wrestling,Wrestling,mở rộng,0,1,còn <2
+boxing,Boxing,mở rộng,0,1,còn <2
+muay_thai,Muay Thai,mở rộng,0,1,còn <2
+sumo,Sumo,mở rộng,0,1,còn <2
+basketball,Basketball,mở rộng,0,0,còn <2
+volleyball,Volleyball,mở rộng,0,1,còn <2
+badminton,Badminton,mở rộng,0,0,còn <2
+table_tennis,Table tennis,mở rộng,0,0,còn <2
+baseball,Baseball,mở rộng,0,0,còn <2
+rugby,Rugby,mở rộng,0,0,còn <2
+american_football,American football,mở rộng,0,1,còn <2
+ice_hockey,Ice hockey,mở rộng,0,0,còn <2
+curling,Curling,mở rộng,0,0,còn <2
+billiards,Billiards,mở rộng,0,1,còn <2
+snooker,Snooker,mở rộng,0,0,còn <2
+darts,Darts,mở rộng,0,0,còn <2
+archery,Archery,mở rộng,0,1,còn <2
+sport_climbing,Sport climbing,mở rộng,0,1,còn <2
+agricultural_revolution,Agricultural Revolution,mở rộng,0,1,còn <2
+domestication_of_wheat,Domestication of wheat,mở rộng,0,0,còn <2
+domestication_of_rice,Domestication of rice,mở rộng,0,0,còn <2
+domestication_of_maize,Domestication of maize,mở rộng,0,0,còn <2
+potato_domestication,Potato domestication,mở rộng,0,0,còn <2
+selective_breeding,Selective breeding,mở rộng,0,1,còn <2
+hybrid_corn,Hybrid corn,mở rộng,0,0,còn <2
+green_revolution,Green Revolution,mở rộng,1,1,còn <2
+norman_borlaug_wheat,Norman Borlaug wheat,mở rộng,0,0,còn <2
+hydroponics,Hydroponics,mở rộng,0,0,còn <2
+aeroponics,Aeroponics,mở rộng,0,0,còn <2
+aquaponics,Aquaponics,mở rộng,0,1,còn <2
+vertical_farming,Vertical farming,mở rộng,0,1,còn <2
+precision_agriculture,Precision agriculture,mở rộng,0,1,còn <2
+agricultural_drone,Agricultural drone,mở rộng,0,1,còn <2
+combine_harvester,Combine harvester,mở rộng,0,1,còn <2
+tractor,Tractor,mở rộng,1,1,còn <2
+mechanical_reaper,Mechanical reaper,mở rộng,1,1,còn <2
+irrigation_canal,Irrigation canal,mở rộng,0,1,còn <2
+drip_irrigation,Drip irrigation,mở rộng,0,1,còn <2
+center_pivot_irrigation,Center-pivot irrigation,mở rộng,0,1,còn <2
+terrace_agriculture,Terrace agriculture,mở rộng,0,1,còn <2
+greenhouse,Greenhouse,mở rộng,0,1,còn <2
+cold_storage,Cold storage,mở rộng,0,0,còn <2
+refrigeration,Refrigeration,mở rộng,0,0,còn <2
+pasteurization,Pasteurization,mở rộng,0,0,còn <2
+canning,Canning,mở rộng,1,1,còn <2
+freeze_drying,Freeze-drying,mở rộng,0,1,còn <2
+dehydration,Dehydration,mở rộng,0,0,còn <2
+fermentation,Fermentation,mở rộng,0,0,còn <2
+sourdough_starter,Sourdough starter,mở rộng,0,0,còn <2
+cheese_aging,Cheese aging,mở rộng,0,1,còn <2
+yogurt_culture,Yogurt culture,mở rộng,0,0,còn <2
+tempeh_fermentation,Tempeh fermentation,mở rộng,0,1,còn <2
+soy_sauce_fermentation,Soy sauce fermentation,mở rộng,0,1,còn <2
+kimchi_fermentation,Kimchi fermentation,mở rộng,0,1,còn <2
+kombucha,Kombucha,mở rộng,0,0,còn <2
+vinegar_fermentation,Vinegar fermentation,mở rộng,0,1,còn <2
+chocolate_processing,Chocolate processing,mở rộng,0,0,còn <2
+coffee_roasting,Coffee roasting,mở rộng,0,0,còn <2
+tea_oxidation,Tea oxidation,mở rộng,0,0,còn <2
+sugar_refining,Sugar refining,mở rộng,0,0,còn <2
+salt_production,Salt production,mở rộng,0,1,còn <2
+spice_trade,Spice trade,mở rộng,0,0,còn <2
+silk_road_spice_routes,Silk Road spice routes,mở rộng,0,1,còn <2
+cocoa_domestication,Cocoa domestication,mở rộng,0,0,còn <2
+vanilla_cultivation,Vanilla cultivation,mở rộng,0,0,còn <2
+citrus_grafting,Citrus grafting,mở rộng,0,0,còn <2
+apple_grafting,Apple grafting,mở rộng,0,1,còn <2
+aquaculture,Aquaculture,mở rộng,0,0,còn <2
+fish_farming,Fish farming,mở rộng,0,1,còn <2
+oyster_farming,Oyster farming,mở rộng,0,1,còn <2
+seaweed_farming,Seaweed farming,mở rộng,0,0,còn <2
+cell_cultured_meat,Cell-cultured meat,mở rộng,0,1,còn <2
+precision_fermentation_food,Precision fermentation food,mở rộng,0,1,còn <2
+mycoprotein,Mycoprotein,mở rộng,0,1,còn <2
+plant_based_meat,Plant-based meat,mở rộng,0,0,còn <2
+fortified_flour,Fortified flour,mở rộng,0,0,còn <2
+iodized_salt,Iodized salt,mở rộng,0,1,còn <2
+fortification_of_milk,Fortification of milk,mở rộng,0,0,còn <2
+food_irradiation,Food irradiation,mở rộng,0,0,còn <2
+modified_atmosphere_packaging,Modified atmosphere packaging,mở rộng,0,0,còn <2
+vacuum_packing,Vacuum packing,mở rộng,0,1,còn <2
+food_safety_inspection,Food safety inspection,mở rộng,0,0,còn <2
+haccp_system,HACCP system,mở rộng,0,1,còn <2
+nutrition_science,Nutrition science,mở rộng,0,0,còn <2
+calorie_concept,Calorie concept,mở rộng,0,1,còn <2
+vitamin_discovery,Vitamin discovery,mở rộng,0,1,còn <2
+scurvy_prevention,Scurvy prevention,mở rộng,0,1,còn <2
+sailor_s_lime_ration,Sailor's lime ration,mở rộng,0,0,còn <2
+food_pyramid,Food pyramid,mở rộng,0,1,còn <2
+dietary_reference_intake,Dietary reference intake,mở rộng,0,0,còn <2
+molecular_gastronomy,Molecular gastronomy,mở rộng,0,1,còn <2
+sous_vide_cooking,Sous-vide cooking,mở rộng,0,1,còn <2
+induction_cooktop,Induction cooktop,mở rộng,0,1,còn <2
+air_fryer,Air fryer,mở rộng,0,0,còn <2
+espresso_machine,Espresso machine,mở rộng,0,1,còn <2
+instant_coffee,Instant coffee,mở rộng,0,0,còn <2
+tea_bag,Tea bag,mở rộng,0,0,còn <2
+frozen_food,Frozen food,mở rộng,0,0,còn <2
+breakfast_cereal,Breakfast cereal,mở rộng,0,0,còn <2
+sliced_bread,Sliced bread,mở rộng,0,0,còn <2
+margarine,Margarine,mở rộng,0,0,còn <2
+tofu,Tofu,mở rộng,0,0,còn <2
+seitan,Seitan,mở rộng,0,0,còn <2
+pasta,Pasta,mở rộng,0,0,còn <2
+baguette,Baguette,mở rộng,0,0,còn <2
+soft_drink,Soft drink,mở rộng,0,0,còn <2
+energy_drink,Energy drink,mở rộng,0,0,còn <2
+sports_drink,Sports drink,mở rộng,0,1,còn <2
+plant_milk,Plant milk,mở rộng,0,0,còn <2
+meat_analogue,Meat analogue,mở rộng,0,1,còn <2
+gobekli_tepe_architecture,Göbekli Tepe architecture,mở rộng,0,1,còn <2
+ziggurat,Ziggurat,mở rộng,0,1,còn <2
+step_pyramid,Step pyramid,mở rộng,0,1,còn <2
+egyptian_pyramid,Egyptian pyramid,mở rộng,1,1,còn <2
+greek_temple,Greek temple,mở rộng,0,1,còn <2
+roman_dome,Roman dome,mở rộng,1,1,còn <2
+pantheon_dome,Pantheon dome,mở rộng,1,1,còn <2
+hagia_sophia_dome,Hagia Sophia dome,mở rộng,1,1,còn <2
+gothic_flying_buttress,Gothic flying buttress,mở rộng,1,1,còn <2
+romanesque_arch,Romanesque arch,mở rộng,0,1,còn <2
+islamic_muqarnas,Islamic muqarnas,mở rộng,0,1,còn <2
+chinese_pagoda,Chinese pagoda,mở rộng,0,1,còn <2
+japanese_pagoda,Japanese pagoda,mở rộng,0,1,còn <2
+stupa,Stupa,mở rộng,0,1,còn <2
+machu_picchu_urban_plan,Machu Picchu urban plan,mở rộng,0,1,còn <2
+angkor_wat,Angkor Wat,mở rộng,0,1,còn <2
+forbidden_city,Forbidden City,mở rộng,0,0,còn <2
+taj_mahal,Taj Mahal,mở rộng,0,0,còn <2
+versailles_gardens,Versailles gardens,mở rộng,0,1,còn <2
+baroque_urban_plan,Baroque urban plan,mở rộng,0,1,còn <2
+haussmann_renovation_of_paris,Haussmann renovation of Paris,mở rộng,0,1,còn <2
+garden_city_movement,Garden city movement,mở rộng,0,1,còn <2
+modernist_architecture,Modernist architecture,mở rộng,0,1,còn <2
+bauhaus_building,Bauhaus building,mở rộng,0,1,còn <2
+international_style,International Style,mở rộng,0,1,còn <2
+brutalist_architecture,Brutalist architecture,mở rộng,0,1,còn <2
+postmodern_architecture,Postmodern architecture,mở rộng,0,1,còn <2
+parametric_architecture,Parametric architecture,mở rộng,0,1,còn <2
+metabolism_movement,Metabolism movement,mở rộng,0,1,còn <2
+high_tech_architecture,High-tech architecture,mở rộng,0,1,còn <2
+passive_house,Passive house,mở rộng,0,0,còn <2
+net_zero_building,Net-zero building,mở rộng,0,1,còn <2
+earthship,Earthship,mở rộng,0,1,còn <2
+green_roof,Green roof,mở rộng,0,1,còn <2
+living_building,Living building,mở rộng,0,1,còn <2
+steel_frame_construction,Steel-frame construction,mở rộng,0,1,còn <2
+elevator_skyscraper,Elevator skyscraper,mở rộng,0,1,còn <2
+cable_stayed_bridge,Cable-stayed bridge,mở rộng,1,1,còn <2
+cantilever_bridge,Cantilever bridge,mở rộng,0,0,còn <2
+truss_bridge,Truss bridge,mở rộng,1,1,còn <2
+pontoon_bridge,Pontoon bridge,mở rộng,1,1,còn <2
+aqueduct_bridge,Aqueduct bridge,mở rộng,0,1,còn <2
+subway_system,Subway system,mở rộng,0,1,còn <2
+london_underground,London Underground,mở rộng,1,1,còn <2
+new_york_city_subway,New York City Subway,mở rộng,0,1,còn <2
+paris_metro,Paris Métro,mở rộng,0,1,còn <2
+tokyo_metro,Tokyo Metro,mở rộng,0,0,còn <2
+high_line_park,High Line park,mở rộng,0,1,còn <2
+urban_greenway,Urban greenway,mở rộng,0,1,còn <2
+bicycle_lane_network,Bicycle lane network,mở rộng,0,1,còn <2
+bus_rapid_transit,Bus rapid transit,mở rộng,0,1,còn <2
+light_rail_transit,Light rail transit,mở rộng,0,1,còn <2
+tram_network,Tram network,mở rộng,1,1,còn <2
+pedestrian_plaza,Pedestrian plaza,mở rộng,0,1,còn <2
+smart_city,Smart city,mở rộng,1,1,còn <2
+15_minute_city,15-minute city,mở rộng,0,1,còn <2
+transit_oriented_development,Transit-oriented development,mở rộng,0,1,còn <2
+public_housing,Public housing,mở rộng,0,1,còn <2
+garden_suburb,Garden suburb,mở rộng,0,1,còn <2
+megacity,Megacity,mở rộng,0,1,còn <2
+arcology,Arcology,mở rộng,0,1,còn <2
+underground_city,Underground city,mở rộng,0,1,còn <2
+seastead,Seastead,mở rộng,0,0,còn <2
+desalination_city,Desalination city,mở rộng,0,1,còn <2
+sponge_city,Sponge city,mở rộng,0,1,còn <2
+flood_barrier,Flood barrier,mở rộng,0,0,còn <2
+thames_barrier,Thames Barrier,mở rộng,0,1,còn <2
+delta_works,Delta Works,mở rộng,0,1,còn <2
+panama_canal,Panama Canal,mở rộng,0,1,còn <2
+suez_canal,Suez Canal,mở rộng,0,1,còn <2
+kiel_canal,Kiel Canal,mở rộng,0,1,còn <2
+grand_canal,Grand Canal,mở rộng,0,1,còn <2
+channel_tunnel,Channel Tunnel,mở rộng,0,0,còn <2
+gotthard_base_tunnel,Gotthard Base Tunnel,mở rộng,0,1,còn <2
+three_gorges_dam,Three Gorges Dam,mở rộng,1,1,còn <2
+hoover_dam,Hoover Dam,mở rộng,1,1,còn <2
+itaipu_dam,Itaipu Dam,mở rộng,1,1,còn <2
+aswan_high_dam,Aswan High Dam,mở rộng,0,1,còn <2
+danyang_kunshan_grand_bridge,Danyang-Kunshan Grand Bridge,mở rộng,0,1,còn <2
+millau_viaduct,Millau Viaduct,mở rộng,0,1,còn <2
+golden_gate_bridge,Golden Gate Bridge,mở rộng,1,1,còn <2
+brooklyn_bridge,Brooklyn Bridge,mở rộng,0,1,còn <2
+akashi_kaikyo_bridge,Akashi Kaikyo Bridge,mở rộng,0,0,còn <2
+burj_khalifa,Burj Khalifa,mở rộng,1,1,còn <2
+shanghai_tower,Shanghai Tower,mở rộng,0,0,còn <2
+petronas_towers,Petronas Towers,mở rộng,0,1,còn <2
+empire_state_building,Empire State Building,mở rộng,1,1,còn <2
+one_world_trade_center,One World Trade Center,mở rộng,0,0,còn <2
+marina_bay_sands,Marina Bay Sands,mở rộng,0,0,còn <2
+palm_jumeirah,Palm Jumeirah,mở rộng,0,0,còn <2
+international_space_station_architecture,International Space Station architecture,mở rộng,0,1,còn <2
+staple_remover,Staple remover,mở rộng,0,1,còn <2
+hole_punch,Hole punch,mở rộng,0,1,còn <2
+adhesive_tape,Adhesive tape,mở rộng,0,0,còn <2
+duct_tape,Duct tape,mở rộng,0,0,còn <2
+sewing_machine,Sewing machine,mở rộng,1,1,còn <2
+knitting_machine,Knitting machine,mở rộng,1,1,còn <2
+spinning_wheel,Spinning wheel,mở rộng,0,1,còn <2
+jacquard_loom,Jacquard loom,mở rộng,0,1,còn <2
+thimble,Thimble,mở rộng,0,1,còn <2
+measuring_tape,Measuring tape,mở rộng,0,0,còn <2
+ruler,Ruler,mở rộng,0,1,còn <2
+compass_drafting_tool,Compass drafting tool,mở rộng,0,1,còn <2
+pencil,Pencil,mở rộng,0,0,còn <2
+felt_tip_marker,Felt-tip marker,mở rộng,0,1,còn <2
+highlighter_pen,Highlighter pen,mở rộng,0,1,còn <2
+eraser,Eraser,mở rộng,0,0,còn <2
+crayon,Crayon,mở rộng,0,0,còn <2
+chalk,Chalk,mở rộng,0,0,còn <2
+notebook,Notebook,mở rộng,0,1,còn <2
+spiral_notebook,Spiral notebook,mở rộng,0,1,còn <2
+binder,Binder,mở rộng,0,1,còn <2
+index_card,Index card,mở rộng,0,1,còn <2
+envelope,Envelope,mở rộng,0,1,còn <2
+postage_stamp,Postage stamp,mở rộng,1,1,còn <2
+photocopier,Photocopier,mở rộng,0,1,còn <2
+printer,Printer,mở rộng,0,1,còn <2
+scanner,Scanner,mở rộng,0,0,còn <2
+barcode,Barcode,mở rộng,0,0,còn <2
+qr_code,QR code,mở rộng,0,1,còn <2
+shopping_cart,Shopping cart,mở rộng,0,1,còn <2
+reusable_shopping_bag,Reusable shopping bag,mở rộng,0,0,còn <2
+eyeglasses,Eyeglasses,mở rộng,0,1,còn <2
+contact_lens,Contact lens,mở rộng,1,1,còn <2
+digital_clock,Digital clock,mở rộng,1,1,còn <2
+flashlight,Flashlight,mở rộng,0,0,còn <2
+led_bulb,LED bulb,mở rộng,1,1,còn <2
+incandescent_bulb,Incandescent bulb,mở rộng,0,1,còn <2
+fluorescent_lamp,Fluorescent lamp,mở rộng,0,1,còn <2
+desk_lamp,Desk lamp,mở rộng,0,1,còn <2
+street_lamp,Street lamp,mở rộng,0,1,còn <2
+battery_flashlight,Battery flashlight,mở rộng,0,0,còn <2
+doorbell,Doorbell,mở rộng,0,1,còn <2
+smoke_detector,Smoke detector,mở rộng,0,0,còn <2
+carbon_monoxide_detector,Carbon monoxide detector,mở rộng,0,0,còn <2
+fire_extinguisher,Fire extinguisher,mở rộng,0,1,còn <2
+padlock,Padlock,mở rộng,0,2,đạt ≥2
+combination_lock,Combination lock,mở rộng,0,1,còn <2
+deadbolt,Deadbolt,mở rộng,0,0,còn <2
+keycard,Keycard,mở rộng,0,1,còn <2
+smart_lock,Smart lock,mở rộng,0,2,đạt ≥2
+door_hinge,Door hinge,mở rộng,0,0,còn <2
+doorknob,Doorknob,mở rộng,0,1,còn <2
+window_latch,Window latch,mở rộng,0,2,đạt ≥2
+curtain_rod,Curtain rod,mở rộng,0,0,còn <2
+blinds,Blinds,mở rộng,0,1,còn <2
+ceiling_fan,Ceiling fan,mở rộng,0,0,còn <2
+electric_fan,Electric fan,mở rộng,0,0,còn <2
+air_conditioner,Air conditioner,mở rộng,0,1,còn <2
+dehumidifier,Dehumidifier,mở rộng,0,0,còn <2
+humidifier,Humidifier,mở rộng,0,0,còn <2
+vacuum_cleaner,Vacuum cleaner,mở rộng,0,1,còn <2
+robot_vacuum,Robot vacuum,mở rộng,1,1,còn <2
+washing_machine,Washing machine,mở rộng,0,1,còn <2
+tumble_dryer,Tumble dryer,mở rộng,0,1,còn <2
+dishwasher,Dishwasher,mở rộng,0,0,còn <2
+freezer,Freezer,mở rộng,0,1,còn <2
+water_heater,Water heater,mở rộng,0,0,còn <2
+toaster,Toaster,mở rộng,0,0,còn <2
+coffee_grinder,Coffee grinder,mở rộng,0,0,còn <2
+slow_cooker,Slow cooker,mở rộng,0,1,còn <2
+sewing_kit,Sewing kit,mở rộng,0,0,còn <2
+toolbox,Toolbox,mở rộng,0,0,còn <2
+screwdriver,Screwdriver,mở rộng,0,2,đạt ≥2
+adjustable_wrench,Adjustable wrench,mở rộng,0,2,đạt ≥2
+pliers,Pliers,mở rộng,0,0,còn <2
+hammer,Hammer,mở rộng,0,1,còn <2
+handsaw,Handsaw,mở rộng,0,2,đạt ≥2
+spirit_level,Spirit level,mở rộng,0,2,đạt ≥2
+drill,Drill,mở rộng,0,2,đạt ≥2
+cordless_drill,Cordless drill,mở rộng,1,1,còn <2
+tape_measure,Tape measure,mở rộng,0,2,đạt ≥2
+wheelbarrow,Wheelbarrow,mở rộng,0,2,đạt ≥2
+garden_hose,Garden hose,mở rộng,0,0,còn <2
+sprinkler,Sprinkler,mở rộng,0,0,còn <2
+lawn_mower,Lawn mower,mở rộng,0,1,còn <2
+snow_shovel,Snow shovel,mở rộng,0,1,còn <2
+broom,Broom,mở rộng,0,2,đạt ≥2
+mop,Mop,mở rộng,0,1,còn <2
+dustpan,Dustpan,mở rộng,0,2,đạt ≥2
+sponge,Sponge,mở rộng,0,0,còn <2
+electric_toothbrush,Electric toothbrush,mở rộng,0,1,còn <2
+dental_floss,Dental floss,mở rộng,0,0,còn <2
+safety_razor,Safety razor,mở rộng,0,2,đạt ≥2
+disposable_razor,Disposable razor,mở rộng,0,2,đạt ≥2
+hair_dryer,Hair dryer,mở rộng,0,0,còn <2
+hair_clipper,Hair clipper,mở rộng,0,2,đạt ≥2
+hairbrush,Hairbrush,mở rộng,0,2,đạt ≥2
+liquid_soap_dispenser,Liquid soap dispenser,mở rộng,0,0,còn <2
+shampoo_bottle,Shampoo bottle,mở rộng,0,1,còn <2
+toilet_brush,Toilet brush,mở rộng,0,0,còn <2
+plunger,Plunger,mở rộng,0,2,đạt ≥2
+sanitary_pad,Sanitary pad,mở rộng,0,0,còn <2
+tampon,Tampon,mở rộng,0,0,còn <2
+menstrual_cup,Menstrual cup,mở rộng,0,1,còn <2
+diaper,Diaper,mở rộng,0,0,còn <2
+wet_wipe,Wet wipe,mở rộng,0,1,còn <2
+tissue_box,Tissue box,mở rộng,0,1,còn <2
+paper_towel_dispenser,Paper towel dispenser,mở rộng,0,0,còn <2
+toilet_roll_holder,Toilet roll holder,mở rộng,0,1,còn <2
+bidet,Bidet,mở rộng,0,0,còn <2
+water_closet,Water closet,mở rộng,0,0,còn <2
+flush_toilet,Flush toilet,mở rộng,0,1,còn <2
+composting_toilet,Composting toilet,mở rộng,0,1,còn <2
+public_urinal,Public urinal,mở rộng,0,1,còn <2
+public_restroom,Public restroom,mở rộng,0,1,còn <2
+hand_dryer,Hand dryer,mở rộng,0,1,còn <2
+handwashing_station,Handwashing station,mở rộng,0,1,còn <2
+water_fountain,Water fountain,mở rộng,0,0,còn <2
+drinking_straw,Drinking straw,mở rộng,0,1,còn <2
+reusable_bottle,Reusable bottle,mở rộng,0,1,còn <2
+lunchbox,Lunchbox,mở rộng,0,0,còn <2
+vacuum_flask,Vacuum flask,mở rộng,0,1,còn <2
+travel_mug,Travel mug,mở rộng,0,0,còn <2
+pillowcase,Pillowcase,mở rộng,0,0,còn <2
+duvet,Duvet,mở rộng,0,1,còn <2
+mattress_spring,Mattress spring,mở rộng,0,1,còn <2
+memory_foam_mattress,Memory foam mattress,mở rộng,0,1,còn <2
+bed_frame,Bed frame,mở rộng,0,2,đạt ≥2
+office_chair,Office chair,mở rộng,0,0,còn <2
+ergonomic_keyboard,Ergonomic keyboard,mở rộng,0,0,còn <2
+standing_desk,Standing desk,mở rộng,0,2,đạt ≥2
+bookshelf,Bookshelf,mở rộng,0,1,còn <2
+filing_cabinet,Filing cabinet,mở rộng,0,0,còn <2
+drawer_slide,Drawer slide,mở rộng,0,1,còn <2
+flat_pack_furniture,Flat-pack furniture,mở rộng,0,2,đạt ≥2
+modular_shelving,Modular shelving,mở rộng,0,1,còn <2
+keel,Keel,mở rộng,0,1,còn <2
+horse_collar,Horse collar,mở rộng,0,1,còn <2
+stirrup,Stirrup,mở rộng,0,2,đạt ≥2
+horseshoe,Horseshoe,mở rộng,0,0,còn <2
+penny_farthing,Penny-farthing,mở rộng,0,2,đạt ≥2
+safety_bicycle,Safety bicycle,mở rộng,1,1,còn <2
+pneumatic_tire,Pneumatic tire,mở rộng,1,1,còn <2
+ford_model_t,Ford Model T,mở rộng,0,1,còn <2
+assembly_line_automobile,Assembly-line automobile,mở rộng,1,1,còn <2
+electric_starter,Electric starter,mở rộng,0,0,còn <2
+automatic_transmission,Automatic transmission,mở rộng,0,0,còn <2
+seat_belt,Seat belt,mở rộng,0,1,còn <2
+airbag,Airbag,mở rộng,0,0,còn <2
+catalytic_converter,Catalytic converter,mở rộng,0,0,còn <2
+anti_lock_braking_system,Anti-lock braking system,mở rộng,0,0,còn <2
+cruise_control,Cruise control,mở rộng,0,0,còn <2
+gps_navigation,GPS navigation,mở rộng,1,1,còn <2
+inertial_navigation_system,Inertial navigation system,mở rộng,1,1,còn <2
+magnetic_compass,Magnetic compass,mở rộng,0,2,đạt ≥2
+sextant_navigation,Sextant navigation,mở rộng,1,1,còn <2
+fresnel_lens,Fresnel lens,mở rộng,1,1,còn <2
+buoy,Buoy,mở rộng,0,0,còn <2
+shipping_container,Shipping container,mở rộng,0,0,còn <2
+pallet,Pallet,mở rộng,1,1,còn <2
+forklift,Forklift,mở rộng,1,1,còn <2
+freight_train,Freight train,mở rộng,0,2,đạt ≥2
+railway_signal,Railway signal,mở rộng,0,1,còn <2
+diesel_locomotive,Diesel locomotive,mở rộng,1,1,còn <2
+electric_locomotive,Electric locomotive,mở rộng,0,1,còn <2
+bullet_train,Bullet train,mở rộng,0,2,đạt ≥2
+shinkansen,Shinkansen,mở rộng,0,1,còn <2
+tgv,TGV,mở rộng,0,1,còn <2
+eurostar,Eurostar,mở rộng,0,1,còn <2
+air_traffic_control,Air traffic control,mở rộng,0,1,còn <2
+black_box_flight_recorder,Black box flight recorder,mở rộng,0,0,còn <2
+autopilot,Autopilot,mở rộng,0,0,còn <2
+gyroscope,Gyroscope,mở rộng,1,1,còn <2
+altimeter,Altimeter,mở rộng,0,0,còn <2
+jet_airliner,Jet airliner,mở rộng,0,2,đạt ≥2
+supersonic_transport,Supersonic transport,mở rộng,0,1,còn <2
+parachute,Parachute,mở rộng,0,1,còn <2
+montgolfier_balloon,Montgolfier balloon,mở rộng,0,0,còn <2
+paramotor,Paramotor,mở rộng,0,0,còn <2
+seaplane,Seaplane,mở rộng,0,0,còn <2
+flying_boat,Flying boat,mở rộng,0,0,còn <2
+tiltrotor_aircraft,Tiltrotor aircraft,mở rộng,0,0,còn <2
+autogyro,Autogyro,mở rộng,0,0,còn <2
+air_traffic_radar,Air traffic radar,mở rộng,0,1,còn <2
+runway_instrument_landing_system,Runway instrument landing system,mở rộng,0,1,còn <2
+airport_terminal,Airport terminal,mở rộng,0,2,đạt ≥2
+baggage_carousel,Baggage carousel,mở rộng,0,1,còn <2
+aerial_tramway,Aerial tramway,mở rộng,0,1,còn <2
+funicular_railway,Funicular railway,mở rộng,1,1,còn <2
+rickshaw,Rickshaw,mở rộng,0,0,còn <2
+auto_rickshaw,Auto rickshaw,mở rộng,0,1,còn <2
+tuk_tuk,Tuk-tuk,mở rộng,0,1,còn <2
+electric_scooter,Electric scooter,mở rộng,0,0,còn <2
+shared_bicycle,Shared bicycle,mở rộng,0,2,đạt ≥2
+ride_hailing_platform,Ride-hailing platform,mở rộng,0,2,đạt ≥2
+autonomous_delivery_robot,Autonomous delivery robot,mở rộng,0,0,còn <2
+last_mile_delivery_drone,Last-mile delivery drone,mở rộng,0,1,còn <2
+hyperloop_pod,Hyperloop pod,mở rộng,1,1,còn <2
+vacuum_train_concept,Vacuum train concept,mở rộng,0,1,còn <2
+maglev_freight,Maglev freight,mở rộng,1,1,còn <2
+underground_freight_pipeline,Underground freight pipeline,mở rộng,0,1,còn <2
+automated_container_terminal,Automated container terminal,mở rộng,1,1,còn <2
+warehouse_robot,Warehouse robot,mở rộng,1,1,còn <2
+parcel_locker,Parcel locker,mở rộng,0,2,đạt ≥2
+pneumatic_tube,Pneumatic tube,mở rộng,0,1,còn <2
+postal_code,Postal code,mở rộng,0,1,còn <2
+address_system,Address system,mở rộng,0,1,còn <2
+express_mail,Express mail,mở rộng,0,1,còn <2
+cold_chain_logistics,Cold-chain logistics,mở rộng,1,1,còn <2
+supply_chain_tracking,Supply chain tracking,mở rộng,1,1,còn <2
+rfid_tag,RFID tag,mở rộng,1,1,còn <2
+nfc_payment_tag,NFC payment tag,mở rộng,1,1,còn <2
+electronic_toll_collection,Electronic toll collection,mở rộng,0,2,đạt ≥2
+smart_traffic_light,Smart traffic light,mở rộng,1,1,còn <2
+roundabout,Roundabout,mở rộng,0,1,còn <2
+cloverleaf_interchange,Cloverleaf interchange,mở rộng,0,2,đạt ≥2
+traffic_signal,Traffic signal,mở rộng,1,1,còn <2
+pedestrian_crossing,Pedestrian crossing,mở rộng,1,1,còn <2
+road_marking,Road marking,mở rộng,1,1,còn <2
+highway_system,Highway system,mở rộng,1,1,còn <2
+interstate_highway,Interstate highway,mở rộng,1,1,còn <2
+motorway,Motorway,mở rộng,0,2,đạt ≥2
+bicycle_highway,Bicycle highway,mở rộng,0,1,còn <2
+underground_parking,Underground parking,mở rộng,0,2,đạt ≥2
+car_sharing_system,Car-sharing system,mở rộng,0,2,đạt ≥2
+vehicle_to_grid,Vehicle-to-grid,mở rộng,1,1,còn <2
+vehicle_to_everything_communication,Vehicle-to-everything communication,mở rộng,0,1,còn <2
+adobe_brick,Adobe brick,mở rộng,0,0,còn <2
+mudbrick,Mudbrick,mở rộng,0,0,còn <2
+rammed_earth,Rammed earth,mở rộng,0,0,còn <2
+wattle_and_daub,Wattle and daub,mở rộng,0,0,còn <2
+lime_mortar,Lime mortar,mở rộng,0,1,còn <2
+concrete,Concrete,mở rộng,1,1,còn <2
+prestressed_concrete,Prestressed concrete,mở rộng,0,1,còn <2
+asphalt,Asphalt,mở rộng,1,1,còn <2
+bitumen,Bitumen,mở rộng,0,0,còn <2
+tar_paper,Tar paper,mở rộng,0,1,còn <2
+roofing_slate,Roofing slate,mở rộng,0,1,còn <2
+terracotta,Terracotta,mở rộng,0,1,còn <2
+ceramic_glaze,Ceramic glaze,mở rộng,0,0,còn <2
+stoneware,Stoneware,mở rộng,0,1,còn <2
+earthenware,Earthenware,mở rộng,0,0,còn <2
+tempered_glass,Tempered glass,mở rộng,0,0,còn <2
+laminated_glass,Laminated glass,mở rộng,0,0,còn <2
+bullet_resistant_glass,Bullet-resistant glass,mở rộng,0,1,còn <2
+stained_glass,Stained glass,mở rộng,1,1,còn <2
+float_glass,Float glass,mở rộng,0,0,còn <2
+optical_glass,Optical glass,mở rộng,0,0,còn <2
+fiberglass_insulation,Fiberglass insulation,mở rộng,0,2,đạt ≥2
+mineral_wool,Mineral wool,mở rộng,0,0,còn <2
+cork_insulation,Cork insulation,mở rộng,0,0,còn <2
+cellulose_insulation,Cellulose insulation,mở rộng,0,1,còn <2
+cross_laminated_timber,Cross-laminated timber,mở rộng,0,0,còn <2
+plywood,Plywood,mở rộng,0,0,còn <2
+particle_board,Particle board,mở rộng,0,0,còn <2
+medium_density_fiberboard,Medium-density fiberboard,mở rộng,0,0,còn <2
+engineered_bamboo,Engineered bamboo,mở rộng,0,0,còn <2
+bamboo_composite,Bamboo composite,mở rộng,0,1,còn <2
+papercrete,Papercrete,mở rộng,0,1,còn <2
+hempcrete,Hempcrete,mở rộng,0,1,còn <2
+rattan_weaving,Rattan weaving,mở rộng,0,1,còn <2
+basket_weaving,Basket weaving,mở rộng,0,1,còn <2
+pottery_wheel,Pottery wheel,mở rộng,1,1,còn <2
+anvil,Anvil,mở rộng,0,2,đạt ≥2
+blacksmith_forge,Blacksmith forge,mở rộng,0,1,còn <2
+open_hearth_furnace,Open-hearth furnace,mở rộng,0,0,còn <2
+basic_oxygen_steelmaking,Basic oxygen steelmaking,mở rộng,0,1,còn <2
+electric_arc_furnace_steelmaking,Electric arc furnace steelmaking,mở rộng,1,1,còn <2
+coke_oven,Coke oven,mở rộng,0,1,còn <2
+charcoal_production,Charcoal production,mở rộng,0,1,còn <2
+bloomery_furnace,Bloomery furnace,mở rộng,0,1,còn <2
+crucible_steel,Crucible steel,mở rộng,0,1,còn <2
+damascus_pattern_welding,Damascus pattern welding,mở rộng,0,1,còn <2
+lost_wax_bronze_casting,Lost-wax bronze casting,mở rộng,0,0,còn <2
+sand_casting,Sand casting,mở rộng,0,0,còn <2
+die_casting,Die casting,mở rộng,0,0,còn <2
+injection_molding,Injection molding,mở rộng,0,1,còn <2
+blow_molding,Blow molding,mở rộng,0,1,còn <2
+rotational_molding,Rotational molding,mở rộng,0,1,còn <2
+extrusion,Extrusion,mở rộng,0,1,còn <2
+pultrusion,Pultrusion,mở rộng,0,0,còn <2
+laminated_composite,Laminated composite,mở rộng,0,0,còn <2
+carbon_carbon_composite,Carbon-carbon composite,mở rộng,0,0,còn <2
+aramid_fiber,Aramid fiber,mở rộng,0,0,còn <2
+ultra_high_molecular_weight_polyethylene,Ultra-high-molecular-weight polyethylene,mở rộng,0,1,còn <2
+silicone_rubber,Silicone rubber,mở rộng,0,0,còn <2
+natural_rubber,Natural rubber,mở rộng,0,0,còn <2
+gutta_percha,Gutta-percha,mở rộng,0,0,còn <2
+celluloid,Celluloid,mở rộng,0,0,còn <2
+synthetic_leather,Synthetic leather,mở rộng,0,0,còn <2
+plant_based_leather,Plant-based leather,mở rộng,0,1,còn <2
+smart_textile,Smart textile,mở rộng,0,0,còn <2
+phase_change_textile,Phase-change textile,mở rộng,0,1,còn <2
+waterproof_breathable_membrane,Waterproof breathable membrane,mở rộng,0,0,còn <2
+gore_tex_membrane,Gore-Tex membrane,mở rộng,0,0,còn <2
+reflective_insulation,Reflective insulation,mở rộng,0,0,còn <2
+aerogel_blanket,Aerogel blanket,mở rộng,1,1,còn <2
+photovoltaic_glass,Photovoltaic glass,mở rộng,1,1,còn <2
+electrochromic_glass,Electrochromic glass,mở rộng,0,0,còn <2
+self_cleaning_coating,Self-cleaning coating,mở rộng,0,0,còn <2
+anti_corrosion_coating,Anti-corrosion coating,mở rộng,0,0,còn <2
+thermal_barrier_coating,Thermal barrier coating,mở rộng,0,1,còn <2
+superhydrophobic_surface,Superhydrophobic surface,mở rộng,0,0,còn <2
+oleophobic_coating,Oleophobic coating,mở rộng,0,0,còn <2
+graphite_electrode,Graphite electrode,mở rộng,0,0,còn <2
+carbon_black,Carbon black,mở rộng,0,0,còn <2
+activated_carbon,Activated carbon,mở rộng,0,2,đạt ≥2
+zeolite_catalyst,Zeolite catalyst,mở rộng,0,1,còn <2
+ceramic_matrix_composite,Ceramic matrix composite,mở rộng,0,1,còn <2
+metal_matrix_composite,Metal matrix composite,mở rộng,0,0,còn <2
+shape_memory_polymer,Shape-memory polymer,mở rộng,0,0,còn <2
+lunar_elevator,Lunar elevator,mở rộng,0,0,còn <2
+mars_elevator,Mars elevator,mở rộng,0,1,còn <2
+orbital_tether,Orbital tether,mở rộng,0,1,còn <2
+rotating_space_station,Rotating space station,mở rộng,0,0,còn <2
+artificial_gravity_habitat,Artificial-gravity habitat,mở rộng,0,0,còn <2
+lunar_industrial_complex,Lunar industrial complex,mở rộng,0,1,còn <2
+mars_industrial_settlement,Mars industrial settlement,mở rộng,0,0,còn <2
+venus_cloud_city,Venus cloud city,mở rộng,0,0,còn <2
+mercury_polar_habitat,Mercury polar habitat,mở rộng,0,0,còn <2
+ceres_mining_settlement,Ceres mining settlement,mở rộng,0,0,còn <2
+callisto_ocean_habitat,Callisto ocean habitat,mở rộng,0,0,còn <2
+europa_research_station,Europa research station,mở rộng,0,0,còn <2
+titan_floating_habitat,Titan floating habitat,mở rộng,0,0,còn <2
+enceladus_plume_laboratory,Enceladus plume laboratory,mở rộng,0,0,còn <2
+asteroid_hollow_habitat,Asteroid hollow habitat,mở rộng,0,1,còn <2
+comet_resource_station,Comet resource station,mở rộng,0,1,còn <2
+solar_power_satellite,Solar power satellite,mở rộng,0,2,đạt ≥2
+space_based_solar_power,Space-based solar power,mở rộng,0,1,còn <2
+microwave_power_beaming,Microwave power beaming,mở rộng,0,0,còn <2
+laser_power_beaming,Laser power beaming,mở rộng,1,1,còn <2
+orbital_shipyard,Orbital shipyard,mở rộng,0,1,còn <2
+space_based_data_center,Space-based data center,mở rộng,0,1,còn <2
+interplanetary_internet,Interplanetary internet,mở rộng,0,2,đạt ≥2
+solar_system_wide_transport_network,Solar system-wide transport network,mở rộng,0,1,còn <2
+interplanetary_cycler,Interplanetary cycler,mở rộng,0,1,còn <2
+electromagnetic_launch_track,Electromagnetic launch track,mở rộng,0,0,còn <2
+orbital_launch_loop,Orbital launch loop,mở rộng,0,1,còn <2
+space_fountain,Space fountain,mở rộng,0,0,còn <2
+rotating_tether_launcher,Rotating tether launcher,mở rộng,0,1,còn <2
+momentum_exchange_tether,Momentum-exchange tether,mở rộng,0,0,còn <2
+lunar_railgun_concept,Lunar railgun concept,mở rộng,0,0,còn <2
+asteroid_deflection_tug,Asteroid deflection tug,mở rộng,0,0,còn <2
+comet_capture_system,Comet capture system,mở rộng,0,0,còn <2
+planetary_sunshade,Planetary sunshade,mở rộng,0,1,còn <2
+venus_atmospheric_processor,Venus atmospheric processor,mở rộng,0,0,còn <2
+mars_greenhouse_network,Mars greenhouse network,mở rộng,0,1,còn <2
+mars_regolith_sintering_plant,Mars regolith sintering plant,mở rộng,0,0,còn <2
+lunar_oxygen_factory,Lunar oxygen factory,mở rộng,0,0,còn <2
+lunar_water_ice_refinery,Lunar water ice refinery,mở rộng,0,0,còn <2
+helium_3_mining_outpost,Helium-3 mining outpost,mở rộng,0,1,còn <2
+asteroid_metal_refinery,Asteroid metal refinery,mở rộng,0,2,đạt ≥2
+phobos_space_elevator,Phobos space elevator,mở rộng,0,0,còn <2
+deimos_logistics_hub,Deimos logistics hub,mở rộng,0,0,còn <2
+jovian_radiation_shielded_habitat,Jovian radiation-shielded habitat,mở rộng,0,0,còn <2
+saturn_ring_research_station,Saturn ring research station,mở rộng,0,0,còn <2
+kuiper_belt_outpost,Kuiper belt outpost,mở rộng,0,2,đạt ≥2
+oort_cloud_observatory,Oort cloud observatory,mở rộng,1,1,còn <2
+interstellar_communication_array,Interstellar communication array,mở rộng,0,1,còn <2
+laser_communication_relay,Laser communication relay,mở rộng,0,1,còn <2
+neutrino_communication_concept,Neutrino communication concept,mở rộng,0,1,còn <2
+antimatter_production_facility,Antimatter production facility,mở rộng,0,0,còn <2
+antimatter_storage_ring,Antimatter storage ring,mở rộng,0,0,còn <2
+fusion_torch_spacecraft,Fusion torch spacecraft,mở rộng,1,1,còn <2
+project_orion_spacecraft,Project Orion spacecraft,mở rộng,0,0,còn <2
+daedalus_starship,Daedalus starship,mở rộng,0,0,còn <2
+icarus_starship,Icarus starship,mở rộng,0,1,còn <2
+world_ship,World ship,mở rộng,0,2,đạt ≥2
+generation_ark,Generation ark,mở rộng,0,1,còn <2
+seed_ship,Seed ship,mở rộng,0,1,còn <2
+embryo_space_colony,Embryo space colony,mở rộng,0,0,còn <2
+self_replicating_factory,Self-replicating factory,mở rộng,0,1,còn <2
+von_neumann_machine,Von Neumann machine,mở rộng,0,2,đạt ≥2
+stellar_lifting,Stellar lifting,mở rộng,0,0,còn <2
+star_lifting_industry,Star-lifting industry,mở rộng,0,1,còn <2
+black_hole_power_plant,Black hole power plant,mở rộng,0,1,còn <2
+black_hole_starship,Black hole starship,mở rộng,0,1,còn <2
+penrose_process_power_station,Penrose process power station,mở rộng,0,0,còn <2
+dyson_bubble,Dyson bubble,mở rộng,0,1,còn <2
+dyson_cloud,Dyson cloud,mở rộng,0,1,còn <2
+dyson_swarm_collector,Dyson swarm collector,mở rộng,1,1,còn <2
+matrioshka_shell,Matrioshka shell,mở rộng,0,1,còn <2
+jupiter_brain,Jupiter brain,mở rộng,0,0,còn <2
+discworld_megastructure_concept,Discworld megastructure concept,mở rộng,0,0,còn <2
+shellworld,Shellworld,mở rộng,0,0,còn <2
+artificial_planet,Artificial planet,mở rộng,0,0,còn <2
+planetary_ring_habitat,Planetary ring habitat,mở rộng,0,1,còn <2
+interstellar_laser_highway,Interstellar laser highway,mở rộng,0,1,còn <2
+kardashev_type_ii_civilization,Kardashev Type II civilization,mở rộng,1,1,còn <2
+kardashev_type_iii_civilization,Kardashev Type III civilization,mở rộng,0,1,còn <2
+post_scarcity_replicator,Post-scarcity replicator,mở rộng,0,0,còn <2
+universal_constructor,Universal constructor,mở rộng,0,0,còn <2
+self_sustaining_ecumenopolis,Self-sustaining ecumenopolis,mở rộng,0,0,còn <2
+planet_sized_computer,Planet-sized computer,mở rộng,0,0,còn <2
+matrioshka_brain_computer,Matrioshka brain computer,mở rộng,0,1,còn <2
+self_cleaning_clothing,Self-cleaning clothing,mở rộng,0,1,còn <2
+self_repairing_shoe,Self-repairing shoe,mở rộng,0,0,còn <2
+adaptive_eyeglasses,Adaptive eyeglasses,mở rộng,1,1,còn <2
+autofocusing_contact_lens,Autofocusing contact lens,mở rộng,1,1,còn <2
+personal_air_purifier_collar,Personal air purifier collar,mở rộng,0,0,còn <2
+pocket_water_recycler,Pocket water recycler,mở rộng,0,0,còn <2
+instant_food_synthesizer,Instant food synthesizer,mở rộng,0,1,còn <2
+countertop_fermentation_printer,Countertop fermentation printer,mở rộng,0,1,còn <2
+programmable_matter_furniture,Programmable matter furniture,mở rộng,0,0,còn <2
+shape_shifting_suitcase,Shape-shifting suitcase,mở rộng,0,1,còn <2
+autonomous_ironing_cabinet,Autonomous ironing cabinet,mở rộng,0,0,còn <2
+robotic_wardrobe_organizer,Robotic wardrobe organizer,mở rộng,0,0,còn <2
+on_demand_shoe_printer,On-demand shoe printer,mở rộng,0,1,còn <2
+personal_climate_bubble,Personal climate bubble,mở rộng,0,1,còn <2
+portable_soundproof_field,Portable soundproof field,mở rộng,0,0,còn <2
+adaptive_noise_canceling_room,Adaptive noise-canceling room,mở rộng,0,0,còn <2
+window_that_stores_sunlight,Window that stores sunlight,mở rộng,0,1,còn <2
+transparent_solar_curtain,Transparent solar curtain,mở rộng,0,0,còn <2
+home_microgrid_battery_wall,Home microgrid battery wall,mở rộng,0,0,còn <2
+household_carbon_scrubber,Household carbon scrubber,mở rộng,0,0,còn <2
+atmospheric_water_backpack,Atmospheric water backpack,mở rộng,0,0,còn <2
+self_cleaning_public_toilet,Self-cleaning public toilet,mở rộng,0,1,còn <2
+universal_composting_station,Universal composting station,mở rộng,0,1,còn <2
+smart_public_drinking_fountain,Smart public drinking fountain,mở rộng,0,0,còn <2
+automated_street_cleaning_swarm,Automated street-cleaning swarm,mở rộng,0,0,còn <2
+pothole_repair_robot,Pothole-repair robot,mở rộng,0,0,còn <2
+modular_emergency_shelter,Modular emergency shelter,mở rộng,0,1,còn <2
+deployable_flood_barrier,Deployable flood barrier,mở rộng,0,0,còn <2
+personal_emergency_beacon_mesh,Personal emergency beacon mesh,mở rộng,0,1,còn <2
+wearable_translation_lens,Wearable translation lens,mở rộng,0,2,đạt ≥2
+real_time_sign_language_glasses,Real-time sign-language glasses,mở rộng,0,0,còn <2
+universal_tactile_translator,Universal tactile translator,mở rộng,0,1,còn <2
+holographic_notebook,Holographic notebook,mở rộng,0,0,còn <2
+volumetric_telepresence_booth,Volumetric telepresence booth,mở rộng,0,0,còn <2
+portable_3d_telepresence_projector,Portable 3D telepresence projector,mở rộng,0,1,còn <2
+gesture_only_computer,Gesture-only computer,mở rộng,0,0,còn <2
+thought_controlled_cursor,Thought-controlled cursor,mở rộng,0,2,đạt ≥2
+non_invasive_neural_remote,Non-invasive neural remote,mở rộng,0,1,còn <2
+personal_ai_archivist,Personal AI archivist,mở rộng,0,1,còn <2
+context_aware_memory_assistant,Context-aware memory assistant,mở rộng,0,0,còn <2
+universal_offline_translator,Universal offline translator,mở rộng,0,1,còn <2
+privacy_preserving_personal_cloud,Privacy-preserving personal cloud,mở rộng,0,1,còn <2
+personal_data_vault,Personal data vault,mở rộng,0,2,đạt ≥2
+digital_legacy_capsule,Digital legacy capsule,mở rộng,0,1,còn <2
+adaptive_learning_desk,Adaptive learning desk,mở rộng,0,0,còn <2
+instant_skill_simulator,Instant skill simulator,mở rộng,0,1,còn <2
+portable_mixed_reality_classroom,Portable mixed-reality classroom,mở rộng,0,1,còn <2
+haptic_language_tutor,Haptic language tutor,mở rộng,0,1,còn <2
+personal_science_lab,Personal science lab,mở rộng,0,1,còn <2
+pocket_dna_analyzer,Pocket DNA analyzer,mở rộng,0,1,còn <2
+home_microbiome_monitor,Home microbiome monitor,mở rộng,0,0,còn <2
+portable_pathogen_detector,Portable pathogen detector,mở rộng,0,0,còn <2
+smart_wound_dressing,Smart wound dressing,mở rộng,0,1,còn <2
+self_fitting_prosthetic,Self-fitting prosthetic,mở rộng,0,0,còn <2
+regenerative_dental_patch,Regenerative dental patch,mở rộng,0,1,còn <2
+at_home_organoid_kit,At-home organoid kit,mở rộng,0,1,còn <2
+non_invasive_glucose_patch,Non-invasive glucose patch,mở rộng,0,1,còn <2
+closed_loop_sleep_environment,Closed-loop sleep environment,mở rộng,0,0,còn <2
+circadian_lighting_ceiling,Circadian lighting ceiling,mở rộng,0,0,còn <2
+adaptive_mattress_climate_grid,Adaptive mattress climate grid,mở rộng,0,1,còn <2
+self_cleaning_kitchen_surface,Self-cleaning kitchen surface,mở rộng,0,0,còn <2
+food_freshness_scanner,Food freshness scanner,mở rộng,0,0,còn <2
+allergen_detector_fork,Allergen detector fork,mở rộng,0,0,còn <2
+reusable_edible_packaging,Reusable edible packaging,mở rộng,0,0,còn <2
+personal_food_fermenter,Personal food fermenter,mở rộng,0,1,còn <2
+home_grown_protein_reactor,Home-grown protein reactor,mở rộng,0,1,còn <2
+portable_desalination_bottle,Portable desalination bottle,mở rộng,0,1,còn <2
+smart_leak_stopping_pipe,Smart leak-stopping pipe,mở rộng,0,0,còn <2
+self_healing_road_surface,Self-healing road surface,mở rộng,0,1,còn <2
+modular_floating_neighborhood,Modular floating neighborhood,mở rộng,0,1,còn <2
+quiet_delivery_tunnel,Quiet delivery tunnel,mở rộng,0,1,còn <2
+automated_recycling_wall,Automated recycling wall,mở rộng,0,1,còn <2
+household_material_sorter,Household material sorter,mở rộng,0,0,còn <2
+universal_repair_kiosk,Universal repair kiosk,mở rộng,0,1,còn <2
+self_charging_bicycle,Self-charging bicycle,mở rộng,0,1,còn <2
+kinetic_pavement_tile,Kinetic pavement tile,mở rộng,0,1,còn <2
+personal_solar_canopy,Personal solar canopy,mở rộng,0,1,còn <2
+foldable_micro_wind_turbine,Foldable micro wind turbine,mở rộng,0,1,còn <2
+portable_fusion_battery_concept,Portable fusion battery concept,mở rộng,0,0,còn <2
+ambient_wireless_power_room,Ambient wireless power room,mở rộng,0,0,còn <2
+long_life_solid_state_battery,Long-life solid-state battery,mở rộng,0,1,còn <2
+room_scale_battery_fabric,Room-scale battery fabric,mở rộng,0,0,còn <2
+autonomous_parcel_drone_dock,Autonomous parcel drone dock,mở rộng,0,1,còn <2
+sidewalk_delivery_capsule,Sidewalk delivery capsule,mở rộng,0,0,còn <2
+underground_neighborhood_freight,Underground neighborhood freight,mở rộng,0,1,còn <2
+smart_pedestrian_canopy,Smart pedestrian canopy,mở rộng,0,1,còn <2
+climate_adaptive_public_bench,Climate-adaptive public bench,mở rộng,0,0,còn <2
+universal_modular_connector,Universal modular connector,mở rộng,0,0,còn <2
+instant_privacy_glass,Instant privacy glass,mở rộng,0,1,còn <2
+programmable_light_wall,Programmable light wall,mở rộng,0,0,còn <2
+acoustic_privacy_curtain,Acoustic privacy curtain,mở rộng,0,1,còn <2
+adaptive_indoor_garden,Adaptive indoor garden,mở rộng,0,0,còn <2
+automated_pollinator_greenhouse,Automated pollinator greenhouse,mở rộng,0,0,còn <2
+personal_vertical_farm_cabinet,Personal vertical farm cabinet,mở rộng,0,1,còn <2
+robotic_companion_pet,Robotic companion pet,mở rộng,0,0,còn <2
+low_cost_household_robot,Low-cost household robot,mở rộng,0,0,còn <2
+elder_care_assistive_exosuit,Elder-care assistive exosuit,mở rộng,0,0,còn <2
+mobility_support_smart_garment,Mobility-support smart garment,mở rộng,0,1,còn <2
+personal_rescue_drone,Personal rescue drone,mở rộng,0,1,còn <2
+wearable_fall_prevention_airbag,Wearable fall-prevention airbag,mở rộng,0,1,còn <2
+self_deploying_bicycle_helmet,Self-deploying bicycle helmet,mở rộng,0,1,còn <2
+universal_charging_surface,Universal charging surface,mở rộng,0,1,còn <2
+self_sanitizing_public_handrail,Self-sanitizing public handrail,mở rộng,0,1,còn <2
+automatic_shoe_cleaning_entryway,Automatic shoe-cleaning entryway,mở rộng,0,0,còn <2
+reusable_sterile_medical_patch,Reusable sterile medical patch,mở rộng,0,1,còn <2
+instant_household_leak_sealant,Instant household leak sealant,mở rộng,0,0,còn <2
+galileo_telescope,Galileo telescope,mở rộng,1,1,còn <2
+refracting_telescope,Refracting telescope,mở rộng,0,2,đạt ≥2
+reflecting_telescope,Reflecting telescope,mở rộng,1,1,còn <2
+radio_telescope,Radio telescope,mở rộng,0,2,đạt ≥2
+optical_interferometer,Optical interferometer,mở rộng,1,1,còn <2
+michelson_interferometer,Michelson interferometer,mở rộng,0,0,còn <2
+laser_interferometer,Laser interferometer,mở rộng,1,1,còn <2
+ligo_detector,LIGO detector,mở rộng,0,1,còn <2
+cyclotron,Cyclotron,mở rộng,0,0,còn <2
+synchrotron,Synchrotron,mở rộng,1,1,còn <2
+linear_accelerator,Linear accelerator,mở rộng,0,1,còn <2
+large_hadron_collider,Large Hadron Collider,mở rộng,1,1,còn <2
+scintillation_detector,Scintillation detector,mở rộng,0,1,còn <2
+photomultiplier_tube,Photomultiplier tube,mở rộng,1,1,còn <2
+semiconductor_detector,Semiconductor detector,mở rộng,0,1,còn <2
+atomic_force_microscope,Atomic force microscope,mở rộng,1,1,còn <2
+scanning_tunneling_microscope,Scanning tunneling microscope,mở rộng,1,1,còn <2
+transmission_electron_microscope,Transmission electron microscope,mở rộng,0,2,đạt ≥2
+scanning_electron_microscope,Scanning electron microscope,mở rộng,0,0,còn <2
+optical_microscope,Optical microscope,mở rộng,0,2,đạt ≥2
+confocal_microscope,Confocal microscope,mở rộng,0,2,đạt ≥2
+fluorescence_microscope,Fluorescence microscope,mở rộng,0,0,còn <2
+cryo_electron_microscope,Cryo-electron microscope,mở rộng,0,0,còn <2
+super_resolution_microscope,Super-resolution microscope,mở rộng,0,1,còn <2
+interferometer,Interferometer,mở rộng,1,1,còn <2
+laser,Laser,mở rộng,1,1,còn <2
+maser,Maser,mở rộng,1,1,còn <2
+atomic_clock,Atomic clock,mở rộng,0,1,còn <2
+cesium_clock,Cesium clock,mở rộng,0,0,còn <2
+optical_lattice_clock,Optical lattice clock,mở rộng,0,1,còn <2
+pendulum_clock_experiment,Pendulum clock experiment,mở rộng,0,0,còn <2
+foucault_pendulum,Foucault pendulum,mở rộng,0,0,còn <2
+cavendish_experiment,Cavendish experiment,mở rộng,0,0,còn <2
+michelson_morley_experiment,Michelson-Morley experiment,mở rộng,0,0,còn <2
+millikan_oil_drop_experiment,Millikan oil-drop experiment,mở rộng,0,0,còn <2
+rutherford_gold_foil_experiment,Rutherford gold foil experiment,mở rộng,0,0,còn <2
+franck_hertz_experiment,Franck-Hertz experiment,mở rộng,0,1,còn <2
+stern_gerlach_experiment,Stern-Gerlach experiment,mở rộng,0,0,còn <2
+double_slit_experiment,Double-slit experiment,mở rộng,0,2,đạt ≥2
+davisson_germer_experiment,Davisson-Germer experiment,mở rộng,0,1,còn <2
+lhc_atlas_detector,LHC ATLAS detector,mở rộng,0,1,còn <2
+lhc_cms_detector,LHC CMS detector,mở rộng,0,1,còn <2
+neutrino_observatory,Neutrino observatory,mở rộng,0,1,còn <2
+icecube_detector,IceCube detector,mở rộng,0,0,còn <2
+super_kamiokande,Super-Kamiokande,mở rộng,0,1,còn <2
+gravitational_wave_detector,Gravitational wave detector,mở rộng,0,0,còn <2
+dark_matter_detector,Dark matter detector,mở rộng,0,1,còn <2
+neutron_scattering_instrument,Neutron scattering instrument,mở rộng,0,1,còn <2
+x_ray_crystallography_diffractometer,X-ray crystallography diffractometer,mở rộng,0,2,đạt ≥2
+synchrotron_light_source,Synchrotron light source,mở rộng,1,1,còn <2
+free_electron_laser,Free-electron laser,mở rộng,1,1,còn <2
+cryostat,Cryostat,mở rộng,0,0,còn <2
+vacuum_chamber,Vacuum chamber,mở rộng,0,1,còn <2
+glovebox_laboratory,Glovebox laboratory,mở rộng,0,0,còn <2
+cleanroom_laboratory,Cleanroom laboratory,mở rộng,0,0,còn <2
+ultracentrifuge,Ultracentrifuge,mở rộng,0,2,đạt ≥2
+autoclave,Autoclave,mở rộng,0,1,còn <2
+spectrophotometer,Spectrophotometer,mở rộng,1,1,còn <2
+fluorimeter,Fluorimeter,mở rộng,0,0,còn <2
+ph_meter,pH meter,mở rộng,0,0,còn <2
+conductivity_meter,Conductivity meter,mở rộng,0,0,còn <2
+differential_scanning_calorimeter,Differential scanning calorimeter,mở rộng,0,0,còn <2
+thermogravimetric_analyzer,Thermogravimetric analyzer,mở rộng,0,0,còn <2
+rheometer,Rheometer,mở rộng,0,0,còn <2
+tensile_testing_machine,Tensile testing machine,mở rộng,0,1,còn <2
+hardness_tester,Hardness tester,mở rộng,0,0,còn <2
+universal_testing_machine,Universal testing machine,mở rộng,0,1,còn <2
+wind_tunnel_balance,Wind tunnel balance,mở rộng,0,0,còn <2
+seismometer,Seismometer,mở rộng,0,1,còn <2
+gravimeter,Gravimeter,mở rộng,0,0,còn <2
+magnetometer,Magnetometer,mở rộng,0,0,còn <2
+fluxgate_magnetometer,Fluxgate magnetometer,mở rộng,1,1,còn <2
+cloud_seeding_generator,Cloud seeding generator,mở rộng,0,0,còn <2
+weather_balloon,Weather balloon,mở rộng,1,1,còn <2
+radiosonde,Radiosonde,mở rộng,1,1,còn <2
+lidar_instrument,Lidar instrument,mở rộng,0,1,còn <2
+sonar_array,Sonar array,mở rộng,1,1,còn <2
+hydrophone,Hydrophone,mở rộng,0,0,còn <2
+ocean_glider,Ocean glider,mở rộng,0,0,còn <2
+argo_float,Argo float,mở rộng,0,0,còn <2
+deep_sea_submersible,Deep-sea submersible,mở rộng,0,1,còn <2
+rov_underwater_robot,ROV underwater robot,mở rộng,0,0,còn <2
+auv_underwater_vehicle,AUV underwater vehicle,mở rộng,1,1,còn <2
+ice_penetrating_radar,Ice-penetrating radar,mở rộng,0,1,còn <2
+ground_penetrating_radar,Ground-penetrating radar,mở rộng,0,0,còn <2
+satellite_altimeter,Satellite altimeter,mở rộng,0,1,còn <2
+interferometric_radar,Interferometric radar,mở rộng,1,1,còn <2
+hyperspectral_camera,Hyperspectral camera,mở rộng,1,1,còn <2
+spectral_imaging_system,Spectral imaging system,mở rộng,0,0,còn <2
+penrose_triangle,Penrose triangle,mở rộng,0,1,còn <2
+impossible_cube,Impossible cube,mở rộng,0,0,còn <2
+necker_cube,Necker cube,mở rộng,0,0,còn <2
+strange_attractor,Strange attractor,mở rộng,0,1,còn <2
+sierpinski_carpet,Sierpiński carpet,mở rộng,1,1,còn <2
+dragon_curve,Dragon curve,mở rộng,0,1,còn <2
+hilbert_curve,Hilbert curve,mở rộng,0,1,còn <2
+peano_curve,Peano curve,mở rộng,0,0,còn <2
+cantor_set,Cantor set,mở rộng,0,1,còn <2
+mandelbrot_fractal,Mandelbrot fractal,mở rộng,0,1,còn <2
+apollonian_gasket,Apollonian gasket,mở rộng,0,0,còn <2
+pascal_triangle,Pascal triangle,mở rộng,0,0,còn <2
+magic_square,Magic square,mở rộng,0,0,còn <2
+latin_square,Latin square,mở rộng,0,1,còn <2
+sudoku_grid,Sudoku grid,mở rộng,0,1,còn <2
+knight_s_tour,Knight's tour,mở rộng,0,0,còn <2
+hamiltonian_path,Hamiltonian path,mở rộng,1,1,còn <2
+eulerian_circuit,Eulerian circuit,mở rộng,0,0,còn <2
+seven_bridges_of_konigsberg,Seven Bridges of Königsberg,mở rộng,0,1,còn <2
+traveling_salesman_problem,Traveling salesman problem,mở rộng,1,1,còn <2
+knapsack_problem,Knapsack problem,mở rộng,0,0,còn <2
+busy_beaver_function,Busy Beaver function,mở rộng,0,1,còn <2
+p_vs_np,P vs NP,mở rộng,0,1,còn <2
+sat_problem,SAT problem,mở rộng,1,1,còn <2
+boolean_algebra,Boolean algebra,mở rộng,1,1,còn <2
+truth_table,Truth table,mở rộng,0,2,đạt ≥2
+binary_number_system,Binary number system,mở rộng,0,2,đạt ≥2
+hexadecimal_system,Hexadecimal system,mở rộng,0,1,còn <2
+roman_numerals,Roman numerals,mở rộng,0,1,còn <2
+mayan_numerals,Mayan numerals,mở rộng,1,1,còn <2
+babylonian_base_60_system,Babylonian base-60 system,mở rộng,1,1,còn <2
+logarithm,Logarithm,mở rộng,0,0,còn <2
+abacus_algorithm,Abacus algorithm,mở rộng,0,0,còn <2
+euclidean_algorithm,Euclidean algorithm,mở rộng,0,0,còn <2
+sieve_of_eratosthenes,Sieve of Eratosthenes,mở rộng,0,1,còn <2
+pythagorean_triples,Pythagorean triples,mở rộng,0,2,đạt ≥2
+fermat_spiral,Fermat spiral,mở rộng,0,0,còn <2
+archimedean_spiral,Archimedean spiral,mở rộng,1,1,còn <2
+logarithmic_spiral,Logarithmic spiral,mở rộng,0,2,đạt ≥2
+conic_sections,Conic sections,mở rộng,0,0,còn <2
+ellipse,Ellipse,mở rộng,0,1,còn <2
+parabola,Parabola,mở rộng,0,0,còn <2
+hyperbola,Hyperbola,mở rộng,0,0,còn <2
+catenary_curve,Catenary curve,mở rộng,0,0,còn <2
+cycloid,Cycloid,mở rộng,0,1,còn <2
+involute_curve,Involute curve,mở rộng,0,0,còn <2
+bezier_curve,Bezier curve,mở rộng,0,2,đạt ≥2
+b_spline,B-spline,mở rộng,0,1,còn <2
+voronoi_tessellation,Voronoi tessellation,mở rộng,0,1,còn <2
+graph_coloring,Graph coloring,mở rộng,0,0,còn <2
+network_flow,Network flow,mở rộng,0,0,còn <2
+minimum_spanning_tree,Minimum spanning tree,mở rộng,0,0,còn <2
+shortest_path_algorithm,Shortest path algorithm,mở rộng,1,1,còn <2
+a_search,A* search,mở rộng,0,0,còn <2
+dijkstra_s_algorithm,Dijkstra's algorithm,mở rộng,1,1,còn <2
+pagerank,PageRank,mở rộng,1,1,còn <2
+kalman_filter,Kalman filter,mở rộng,1,1,còn <2
+fast_fourier_transform,Fast Fourier transform,mở rộng,1,1,còn <2
+wavelet_transform,Wavelet transform,mở rộng,0,0,còn <2
+discrete_cosine_transform,Discrete cosine transform,mở rộng,1,1,còn <2
+compression_algorithm,Compression algorithm,mở rộng,1,1,còn <2
+lempel_ziv_compression,Lempel-Ziv compression,mở rộng,1,1,còn <2
+huffman_coding,Huffman coding,mở rộng,1,1,còn <2
+rsa_encryption,RSA encryption,mở rộng,0,2,đạt ≥2
+diffie_hellman_key_exchange,Diffie-Hellman key exchange,mở rộng,0,1,còn <2
+elliptic_curve,Elliptic curve,mở rộng,0,0,còn <2
+modular_arithmetic,Modular arithmetic,mở rộng,1,1,còn <2
+finite_field,Finite field,mở rộng,0,0,còn <2
+hamming_distance,Hamming distance,mở rộng,1,1,còn <2
+reed_muller_code,Reed-Muller code,mở rộng,0,1,còn <2
+langton_s_ant,Langton's ant,mở rộng,0,1,còn <2
+rule_30_cellular_automaton,Rule 30 cellular automaton,mở rộng,0,1,còn <2
+rule_110_cellular_automaton,Rule 110 cellular automaton,mở rộng,0,1,còn <2
+game_of_life_glider,Game of Life glider,mở rộng,0,1,còn <2
+game_of_life_spaceship,Game of Life spaceship,mở rộng,0,1,còn <2
+discovery_of_fire,Discovery of fire,mở rộng,0,1,còn <2
+control_of_fire,Control of fire,mở rộng,0,1,còn <2
+out_of_africa_migration,Out-of-Africa migration,mở rộng,0,2,đạt ≥2
+peopling_of_the_americas,Peopling of the Americas,mở rộng,0,0,còn <2
+polynesian_navigation,Polynesian navigation,mở rộng,0,1,còn <2
+settlement_of_australia,Settlement of Australia,mở rộng,0,0,còn <2
+silk_road_opening,Silk Road opening,mở rộng,1,1,còn <2
+circumnavigation_of_earth,Circumnavigation of Earth,mở rộng,0,0,còn <2
+columbus_exchange,Columbus exchange,mở rộng,0,0,còn <2
+magellan_elcano_circumnavigation,Magellan-Elcano circumnavigation,mở rộng,0,1,còn <2
+cook_s_pacific_voyages,Cook's Pacific voyages,mở rộng,0,0,còn <2
+discovery_of_antarctica,Discovery of Antarctica,mở rộng,0,0,còn <2
+mapping_of_the_ocean_floor,Mapping of the ocean floor,mở rộng,0,0,còn <2
+discovery_of_penicillin,Discovery of penicillin,mở rộng,0,0,còn <2
+discovery_of_x_rays,Discovery of X-rays,mở rộng,0,1,còn <2
+discovery_of_radioactivity,Discovery of radioactivity,mở rộng,0,0,còn <2
+discovery_of_electron,Discovery of electron,mở rộng,0,0,còn <2
+discovery_of_nucleus,Discovery of nucleus,mở rộng,0,1,còn <2
+discovery_of_neutron,Discovery of neutron,mở rộng,0,0,còn <2
+discovery_of_positron,Discovery of positron,mở rộng,0,0,còn <2
+discovery_of_cosmic_rays,Discovery of cosmic rays,mở rộng,0,0,còn <2
+discovery_of_pluto,Discovery of Pluto,mở rộng,1,1,còn <2
+discovery_of_pulsars,Discovery of pulsars,mở rộng,0,2,đạt ≥2
+discovery_of_quasars,Discovery of quasars,mở rộng,0,1,còn <2
+discovery_of_cosmic_microwave_background,Discovery of cosmic microwave background,mở rộng,0,1,còn <2
+discovery_of_exoplanets,Discovery of exoplanets,mở rộng,0,2,đạt ≥2
+first_powered_flight,First powered flight,mở rộng,0,0,còn <2
+first_human_in_space,First human in space,mở rộng,0,0,còn <2
+first_moon_landing,First Moon landing,mở rộng,0,0,còn <2
+first_spacewalk,First spacewalk,mở rộng,0,0,còn <2
+first_reusable_spacecraft,First reusable spacecraft,mở rộng,0,1,còn <2
+first_image_of_a_black_hole,First image of a black hole,mở rộng,0,2,đạt ≥2
+first_detection_of_gravitational_waves,First detection of gravitational waves,mở rộng,0,1,còn <2
+first_image_of_an_exoplanet,First image of an exoplanet,mở rộng,0,0,còn <2
+first_complete_human_genome,First complete human genome,mở rộng,0,2,đạt ≥2
+first_crispr_edited_crop,First CRISPR-edited crop,mở rộng,0,0,còn <2
+first_synthetic_bacterial_cell,First synthetic bacterial cell,mở rộng,0,0,còn <2
+first_cloned_mammal,First cloned mammal,mở rộng,0,0,còn <2
+first_mrna_vaccine,First mRNA vaccine,mở rộng,0,1,còn <2
+first_controlled_nuclear_chain_reaction,First controlled nuclear chain reaction,mở rộng,0,0,còn <2
+first_artificial_satellite,First artificial satellite,mở rộng,1,1,còn <2
+first_interplanetary_probe,First interplanetary probe,mở rộng,0,0,còn <2
+first_mars_landing,First Mars landing,mở rộng,0,0,còn <2
+first_comet_landing,First comet landing,mở rộng,0,1,còn <2
+first_asteroid_sample_return,First asteroid sample return,mở rộng,0,1,còn <2
+first_landing_on_titan,First landing on Titan,mở rộng,0,0,còn <2
+first_landing_on_venus,First landing on Venus,mở rộng,0,0,còn <2
+first_landing_on_a_comet,First landing on a comet,mở rộng,0,1,còn <2
+first_detection_of_neutrino_oscillation,First detection of neutrino oscillation,mở rộng,0,1,còn <2
+first_observation_of_higgs_boson,First observation of Higgs boson,mở rộng,0,1,còn <2
+first_observation_of_bose_einstein_condensate,First observation of Bose-Einstein condensate,mở rộng,0,1,còn <2
+first_laser,First laser,mở rộng,0,0,còn <2
+first_transistor,First transistor,mở rộng,1,1,còn <2
+first_integrated_circuit,First integrated circuit,mở rộng,0,1,còn <2
+first_microprocessor,First microprocessor,mở rộng,0,0,còn <2
+first_web_browser,First web browser,mở rộng,0,2,đạt ≥2
+first_website,First website,mở rộng,0,1,còn <2
+first_email,First email,mở rộng,0,1,còn <2
+first_mobile_phone_call,First mobile phone call,mở rộng,0,1,còn <2
+first_commercial_smartphone,First commercial smartphone,mở rộng,0,1,còn <2
+first_quantum_supremacy_claim,First quantum supremacy claim,mở rộng,0,0,còn <2
+first_ai_chatbot,First AI chatbot,mở rộng,0,1,còn <2
+first_neural_network_perceptron,First neural network perceptron,mở rộng,0,1,còn <2
+hippocrates,Hippocrates,mở rộng,0,1,còn <2
+imhotep,Imhotep,mở rộng,0,1,còn <2
+theophrastus,Theophrastus,mở rộng,0,0,còn <2
+eratosthenes,Eratosthenes,mở rộng,0,0,còn <2
+hipparchus,Hipparchus,mở rộng,0,1,còn <2
+ptolemy,Ptolemy,mở rộng,0,2,đạt ≥2
+al_biruni,Al-Biruni,mở rộng,0,1,còn <2
+ibn_sina,Ibn Sina,mở rộng,0,0,còn <2
+ibn_al_nafis,Ibn al-Nafis,mở rộng,0,1,còn <2
+al_khwarizmi,Al-Khwarizmi,mở rộng,0,0,còn <2
+omar_khayyam,Omar Khayyam,mở rộng,0,1,còn <2
+al_jazari,Al-Jazari,mở rộng,0,1,còn <2
+shen_kuo,Shen Kuo,mở rộng,0,1,còn <2
+zhang_heng,Zhang Heng,mở rộng,0,1,còn <2
+aryabhata,Aryabhata,mở rộng,0,1,còn <2
+brahmagupta,Brahmagupta,mở rộng,0,1,còn <2
+bhaskara_ii,Bhaskara II,mở rộng,0,0,còn <2
+liu_hui,Liu Hui,mở rộng,0,1,còn <2
+zu_chongzhi,Zu Chongzhi,mở rộng,0,1,còn <2
+fibonacci,Fibonacci,mở rộng,0,1,còn <2
+andreas_vesalius,Andreas Vesalius,mở rộng,0,1,còn <2
+tycho_brahe,Tycho Brahe,mở rộng,1,1,còn <2
+william_harvey,William Harvey,mở rộng,0,0,còn <2
+robert_boyle,Robert Boyle,mở rộng,0,1,còn <2
+antonie_van_leeuwenhoek,Antonie van Leeuwenhoek,mở rộng,0,1,còn <2
+robert_hooke,Robert Hooke,mở rộng,0,2,đạt ≥2
+edmond_halley,Edmond Halley,mở rộng,0,1,còn <2
+gottfried_wilhelm_leibniz,Gottfried Wilhelm Leibniz,mở rộng,0,1,còn <2
+leonhard_euler,Leonhard Euler,mở rộng,0,1,còn <2
+carl_friedrich_gauss,Carl Friedrich Gauss,mở rộng,0,1,còn <2
+mary_anning,Mary Anning,mở rộng,0,0,còn <2
+robert_koch,Robert Koch,mở rộng,0,1,còn <2
+dmitri_mendeleev,Dmitri Mendeleev,mở rộng,0,1,còn <2
+emmy_noether,Emmy Noether,mở rộng,0,1,còn <2
+henrietta_leavitt,Henrietta Leavitt,mở rộng,0,1,còn <2
+paul_dirac,Paul Dirac,mở rộng,0,1,còn <2
+satyendra_nath_bose,Satyendra Nath Bose,mở rộng,0,1,còn <2
+c_v_raman,C. V. Raman,mở rộng,0,0,còn <2
+katherine_johnson,Katherine Johnson,mở rộng,0,1,còn <2
+dorothy_vaughan,Dorothy Vaughan,mở rộng,0,0,còn <2
+mary_jackson,Mary Jackson,mở rộng,0,1,còn <2
+grace_hopper,Grace Hopper,mở rộng,0,1,còn <2
+claude_shannon,Claude Shannon,mở rộng,0,1,còn <2
+john_von_neumann,John von Neumann,mở rộng,0,1,còn <2
+kurt_godel,Kurt Gödel,mở rộng,0,2,đạt ≥2
+barbara_mcclintock,Barbara McClintock,mở rộng,0,0,còn <2
+rachel_carson,Rachel Carson,mở rộng,0,0,còn <2
+jane_goodall,Jane Goodall,mở rộng,0,1,còn <2
+vera_rubin,Vera Rubin,mở rộng,0,1,còn <2
+jocelyn_bell_burnell,Jocelyn Bell Burnell,mở rộng,0,0,còn <2
+subrahmanyan_chandrasekhar,Subrahmanyan Chandrasekhar,mở rộng,0,1,còn <2
+stephen_hawking,Stephen Hawking,mở rộng,0,1,còn <2
+richard_feynman,Richard Feynman,mở rộng,0,2,đạt ≥2
+abdus_salam,Abdus Salam,mở rộng,0,1,còn <2
+tu_youyou,Tu Youyou,mở rộng,0,0,còn <2
+jennifer_doudna,Jennifer Doudna,mở rộng,0,1,còn <2
+emmanuelle_charpentier,Emmanuelle Charpentier,mở rộng,0,0,còn <2
+katalin_kariko,Katalin Karikó,mở rộng,0,0,còn <2
+drew_weissman,Drew Weissman,mở rộng,0,0,còn <2
+tim_berners_lee,Tim Berners-Lee,mở rộng,0,2,đạt ≥2
+geoffrey_hinton,Geoffrey Hinton,mở rộng,0,1,còn <2
+yoshua_bengio,Yoshua Bengio,mở rộng,0,1,còn <2
+fei_fei_li,Fei-Fei Li,mở rộng,0,0,còn <2
+katherine_freese,Katherine Freese,mở rộng,0,1,còn <2
+sara_seager,Sara Seager,mở rộng,0,1,còn <2
+mae_jemison,Mae Jemison,mở rộng,0,1,còn <2
+neil_degrasse_tyson,Neil deGrasse Tyson,mở rộng,0,0,còn <2
+carl_sagan,Carl Sagan,mở rộng,0,1,còn <2
+jacques_cousteau,Jacques Cousteau,mở rộng,0,0,còn <2
+sylvia_earle,Sylvia Earle,mở rộng,0,0,còn <2
+e_o_wilson,E. O. Wilson,mở rộng,0,0,còn <2
+lynn_margulis,Lynn Margulis,mở rộng,0,0,còn <2
+james_lovelock,James Lovelock,mở rộng,0,0,còn <2
+vint_cerf,Vint Cerf,mở rộng,0,1,còn <2
+radia_perlman,Radia Perlman,mở rộng,0,1,còn <2
+margaret_hamilton,Margaret Hamilton,mở rộng,0,2,đạt ≥2
+frances_arnold,Frances Arnold,mở rộng,0,0,còn <2
+may_britt_moser,May-Britt Moser,mở rộng,0,1,còn <2
+edvard_moser,Edvard Moser,mở rộng,0,1,còn <2
+demis_hassabis,Demis Hassabis,mở rộng,0,1,còn <2
+andrew_ng,Andrew Ng,mở rộng,0,0,còn <2
+yann_lecun,Yann LeCun,mở rộng,0,1,còn <2
+judea_pearl,Judea Pearl,mở rộng,0,0,còn <2
+leslie_lamport,Leslie Lamport,mở rộng,0,0,còn <2
+barbara_liskov,Barbara Liskov,mở rộng,0,1,còn <2
+atlantis,Atlantis,mở rộng,0,0,còn <2
+el_dorado,El Dorado,mở rộng,0,0,còn <2
+shangri_la,Shangri-La,mở rộng,0,1,còn <2
+camelot,Camelot,mở rộng,0,1,còn <2
+avalon,Avalon,mở rộng,0,0,còn <2
+utopia,Utopia,mở rộng,0,0,còn <2
+arcadia,Arcadia,mở rộng,0,1,còn <2
+eden,Eden,mở rộng,0,2,đạt ≥2
+tower_of_babel,Tower of Babel,mở rộng,0,1,còn <2
+labyrinth_of_crete,Labyrinth of Crete,mở rộng,0,0,còn <2
+pandora_s_box,Pandora's box,mở rộng,0,0,còn <2
+icarus_wings,Icarus wings,mở rộng,0,0,còn <2
+excalibur,Excalibur,mở rộng,0,0,còn <2
+holy_grail,Holy Grail,mở rộng,0,1,còn <2
+philosopher_s_stone,Philosopher's stone,mở rộng,0,1,còn <2
+fountain_of_youth,Fountain of youth,mở rộng,0,0,còn <2
+golden_fleece,Golden Fleece,mở rộng,0,0,còn <2
+midas_touch,Midas touch,mở rộng,0,0,còn <2
+phoenix,Phoenix,mở rộng,0,1,còn <2
+dragon,Dragon,mở rộng,0,1,còn <2
+unicorn,Unicorn,mở rộng,0,1,còn <2
+kraken,Kraken,mở rộng,0,0,còn <2
+leviathan,Leviathan,mở rộng,0,0,còn <2
+golem,Golem,mở rộng,0,0,còn <2
+automaton_of_talos,Automaton of Talos,mở rộng,0,1,còn <2
+homunculus,Homunculus,mở rộng,0,0,còn <2
+genie_lamp,Genie lamp,mở rộng,0,1,còn <2
+magic_mirror,Magic mirror,mở rộng,0,1,còn <2
+invisible_cloak,Invisible cloak,mở rộng,0,0,còn <2
+time_machine,Time machine,mở rộng,0,0,còn <2
+teleportation_device,Teleportation device,mở rộng,0,1,còn <2
+universal_translator,Universal translator,mở rộng,0,2,đạt ≥2
+holodeck,Holodeck,mở rộng,0,0,còn <2
+replicator_from_science_fiction,Replicator from science fiction,mở rộng,0,1,còn <2
+warp_drive,Warp drive,mở rộng,0,1,còn <2
+hyperspace,Hyperspace,mở rộng,0,1,còn <2
+wormhole,Wormhole,mở rộng,0,1,còn <2
+stargate,Stargate,mở rộng,0,0,còn <2
+parallel_universe,Parallel universe,mở rộng,0,1,còn <2
+multiverse,Multiverse,mở rộng,0,2,đạt ≥2
+simulation_hypothesis,Simulation hypothesis,mở rộng,0,1,còn <2
+time_loop,Time loop,mở rộng,0,1,còn <2
+bootstrap_paradox,Bootstrap paradox,mở rộng,0,1,còn <2
+grandfather_paradox,Grandfather paradox,mở rộng,0,0,còn <2
+ship_of_theseus,Ship of Theseus,mở rộng,0,0,còn <2
+infinite_library,Infinite library,mở rộng,0,1,còn <2
+library_of_babel,Library of Babel,mở rộng,0,1,còn <2
+panopticon,Panopticon,mở rộng,0,0,còn <2
+big_brother,Big Brother,mở rộng,0,0,còn <2
+monolith_from_2001,Monolith from 2001,mở rộng,0,1,còn <2
+one_ring,One Ring,mở rộng,0,0,còn <2
+tardis,TARDIS,mở rộng,0,1,còn <2
+sonic_screwdriver,Sonic screwdriver,mở rộng,0,1,còn <2
+lightsaber,Lightsaber,mở rộng,0,1,còn <2
+batcomputer,Batcomputer,mở rộng,0,1,còn <2
+iron_man_armor,Iron Man armor,mở rộng,0,1,còn <2
+batsuit,Batsuit,mở rộng,0,0,còn <2
+web_shooter,Web-shooter,mở rộng,0,0,còn <2
+poke_ball,Poké Ball,mở rộng,0,1,còn <2
+master_sword,Master Sword,mở rộng,0,0,còn <2
+triforce,Triforce,mở rộng,0,1,còn <2
+infinity_gauntlet,Infinity Gauntlet,mở rộng,0,1,còn <2
+portal_gun,Portal gun,mở rộng,0,1,còn <2
+companion_cube,Companion cube,mở rộng,0,1,còn <2
+omnitrix,Omnitrix,mở rộng,0,0,còn <2
+pip_boy,Pip-Boy,mở rộng,0,0,còn <2
+power_armor,Power armor,mở rộng,0,0,còn <2
+dune_stillsuit,Dune stillsuit,mở rộng,0,1,còn <2
+spice_melange,Spice melange,mở rộng,0,0,còn <2
+vibranium,Vibranium,mở rộng,0,0,còn <2
+unobtainium,Unobtainium,mở rộng,0,0,còn <2
+adamantium,Adamantium,mở rộng,0,1,còn <2
+kryptonite,Kryptonite,mở rộng,0,0,còn <2
+beskar,Beskar,mở rộng,0,1,còn <2
+dilithium_crystal,Dilithium crystal,mở rộng,0,1,còn <2
+cosmic_cube,Cosmic cube,mở rộng,0,0,còn <2
+infinity_stones,Infinity Stones,mở rộng,0,1,còn <2
+scp_foundation_concept,SCP Foundation concept,mở rộng,0,1,còn <2
+backrooms_concept,Backrooms concept,mở rộng,0,1,còn <2
+liminal_space,Liminal space,mở rộng,0,0,còn <2
+dream_logic,Dream logic,mở rộng,0,1,còn <2
+collective_unconscious,Collective unconscious,mở rộng,0,0,còn <2
+archetype,Archetype,mở rộng,0,0,còn <2
+hero_s_journey,Hero's journey,mở rộng,0,1,còn <2
+monomyth,Monomyth,mở rộng,0,0,còn <2
+world_tree,World tree,mở rộng,0,1,còn <2
+axis_mundi,Axis mundi,mở rộng,0,1,còn <2
+yggdrasil,Yggdrasil,mở rộng,0,0,còn <2
+mandala,Mandala,mở rộng,0,1,còn <2
+yin_yang,Yin-yang,mở rộng,0,1,còn <2
+ouroboros,Ouroboros,mở rộng,0,1,còn <2
+labyrinth_symbol,Labyrinth symbol,mở rộng,0,0,còn <2
+caduceus,Caduceus,mở rộng,0,2,đạt ≥2
+ankh,Ankh,mở rộng,0,0,còn <2
+eye_of_horus,Eye of Horus,mở rộng,0,1,còn <2
+triskelion,Triskelion,mở rộng,0,1,còn <2
+mobius_infinity_symbol,Möbius infinity symbol,mở rộng,0,1,còn <2
+alchemical_transmutation,Alchemical transmutation,mở rộng,0,0,còn <2
