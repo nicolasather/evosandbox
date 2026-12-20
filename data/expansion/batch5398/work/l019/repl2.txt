@@ -1,0 +1,3 @@
+ev_cryo_bioreactor exp26_iron_hook_blank,steam exp26_glass_tube_blank,steam
+ev_cryo_prosthetic_joint steel,exp26_quartz_crucible steel,exp26_glass_flask_blank
+ev_recombinant_retinal_array exp26_glass_prism_blank,electronics exp26_glass_prism_blank,steam

@@ -1,0 +1,212 @@
+{
+"ev_electric_hydraulic_press": {
+"rec": [
+[
+"exp26_hand_screw_press",
+"exp26_iron_chain_link"
+],
+[
+"bronze",
+"exp26_printing_press_screw"
+],
+[
+"exp26_screw_operated_sluice",
+"iron"
+],
+[
+"copper",
+"exp26_pressure_water_main"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M10 90 L90 90 L90 96 L10 96 Z\"/><path d=\"M24 90 L24 40 L76 40 L76 90\"/><rect x=\"36\" y=\"20\" width=\"28\" height=\"12\" rx=\"2\"/><rect x=\"32\" y=\"62\" width=\"36\" height=\"8\"/></g><g data-z=\"4\"><path d=\"M50 32 L50 40 M50 52 L50 62\" stroke-width=\"2.2\"/><path d=\"M36 70 L64 70\" opacity=\"0.4\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"26\" r=\"2\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"70\" cy=\"26\" r=\"2\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><circle cx=\"84\" cy=\"74\" r=\"8\" stroke-width=\"1.5\"/><path d=\"M84 74 L90 68\" stroke-width=\"1.2\"/><path d=\"M76 74 L78 70 M92 74 L90 80\" opacity=\"0.5\" stroke-width=\"1\"/><path d=\"M24 52 L14 52 L14 76 L8 76\" opacity=\"0.6\" stroke-width=\"1.2\"/><path d=\"M76 52 L86 52 L86 62\" opacity=\"0.6\" stroke-width=\"1.2\"/><path d=\"M40 12 L60 12\" opacity=\"0.4\" stroke-width=\"1\"/></g>"
+},
+"ev_electric_gas_turbine": {
+"rec": [
+[
+"exp28_flywheel",
+"exp26_hammered_copper_nail"
+],
+[
+"exp26_linked_iron_chain",
+"exp28_flywheel"
+],
+[
+"exp26_copper_rivet_set",
+"exp28_flywheel"
+],
+[
+"anc27_bellows_waterwheel_drive",
+"exp26_copper_rivet_set"
+]
+],
+"svg": "<g data-z=\"0\"><rect x=\"10\" y=\"34\" width=\"80\" height=\"32\" rx=\"4\"/><path d=\"M10 40 L26 34 M10 60 L26 66\" stroke-width=\"1.5\"/><circle cx=\"50\" cy=\"50\" r=\"12\"/><path d=\"M50 38 L50 62 M38 50 L62 50\" stroke-width=\"1.6\"/></g><g data-z=\"4\"><path d=\"M40 40 Q50 30 60 40 M40 60 Q50 70 60 60\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M22 42 L32 42 M22 50 L32 50 M22 58 L32 58\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M68 42 L78 42 M68 50 L78 50 M68 58 L78 58\" opacity=\"0.5\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"50\" r=\"3\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><path d=\"M10 74 L90 74 L90 80 L10 80 Z\" stroke-width=\"1.5\"/><path d=\"M20 80 L20 90 M80 80 L80 90\" opacity=\"0.6\" stroke-width=\"1.2\"/><path d=\"M90 50 L96 50\" stroke-width=\"2\"/><path d=\"M24 24 L76 24\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M14 16 L24 22 M86 16 L76 22\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M46 16 L54 16\" opacity=\"0.6\" stroke-width=\"1.5\"/></g>"
+},
+"ev_electric_jet_nozzle": {
+"rec": [
+[
+"copper",
+"exp26_pipe_culvert"
+],
+[
+"exp26_socketed_drain_pipe",
+"iron"
+],
+[
+"exp26_calibrated_glass_pipette",
+"iron"
+],
+[
+"exp26_welded_link_chain",
+"steam"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M10 40 L60 34 L60 66 L10 60 Z\"/><path d=\"M60 34 L86 42 L86 58 L60 66\"/><path d=\"M86 42 L94 48 L94 52 L86 58\" stroke-width=\"1.8\"/></g><g data-z=\"4\"><path d=\"M18 44 L54 40 M18 56 L54 60\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M26 42 L26 58 M38 40 L38 60 M50 38 L50 62\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M66 44 L80 46 M66 56 L80 54\" opacity=\"0.5\" stroke-width=\"1.2\"/></g><g data-z=\"8\"><path d=\"M96 46 L98 46 M96 54 L98 54\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M4 36 L10 36 M4 64 L10 64\" stroke-width=\"1.5\"/><path d=\"M86 30 L92 22 M90 36 L98 30\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M14 74 L14 84 M28 74 L28 84 M42 74 L42 84\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M22 26 L36 26 L36 32 L22 32 Z\" stroke-width=\"1.2\"/></g>"
+},
+"ev_electric_turbocharger": {
+"rec": [
+[
+"exp28_flywheel",
+"exp26_copper_nail_blank"
+],
+[
+"c_alloy",
+"exp26_hammered_copper_nail"
+],
+[
+"anc27_bronze_socketed_tool",
+"exp28_flywheel"
+],
+[
+"anc27_iron_clench_nail",
+"exp28_flywheel"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M16 36 Q16 12 44 12 Q72 12 72 36 Q72 60 44 60 Q16 60 16 36 Z\"/><circle cx=\"44\" cy=\"36\" r=\"8\"/><path d=\"M44 36 L52 30 M44 36 L38 44 M44 36 L52 44\" stroke-width=\"1.8\"/><path d=\"M72 36 L84 36\" stroke-width=\"2\"/><path d=\"M44 60 L44 78 L70 78\" stroke-width=\"2\"/></g><g data-z=\"4\"><path d=\"M26 24 Q36 16 46 22\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M28 48 Q38 56 50 50\" opacity=\"0.5\" stroke-width=\"1.2\"/><circle cx=\"44\" cy=\"36\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/><path d=\"M84 30 L84 42\" opacity=\"0.5\" stroke-width=\"1.2\"/></g><g data-z=\"8\"><path d=\"M70 78 L70 90 L88 90\" stroke-width=\"1.5\"/><path d=\"M6 54 L16 50 M6 62 L16 58\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M40 12 L40 4 M50 12 L54 6\" opacity=\"0.5\" stroke-width=\"1.2\"/><rect x=\"80\" y=\"30\" width=\"12\" height=\"12\" rx=\"2\" stroke-width=\"1.5\"/><path d=\"M24 80 L34 88 M38 80 L44 88\" opacity=\"0.4\" stroke-width=\"1\"/></g>"
+},
+"ev_electric_fuel_injector": {
+"rec": [
+[
+"c_magnetite",
+"exp26_calibrated_glass_pipette"
+],
+[
+"exp26_linked_iron_chain",
+"c_magnetite"
+],
+[
+"c_solder",
+"exp26_iron_hinge_strap"
+],
+[
+"c_alloy",
+"exp26_calibrated_glass_pipette"
+]
+],
+"svg": "<g data-z=\"0\"><rect x=\"20\" y=\"22\" width=\"34\" height=\"46\" rx=\"6\"/><path d=\"M54 36 L72 36 L72 52 L54 52\" stroke-width=\"1.8\"/><path d=\"M72 42 L84 46\" stroke-width=\"1.5\"/><path d=\"M36 68 L36 82 L44 90 L52 82 L52 68\"/></g><g data-z=\"4\"><path d=\"M28 30 L46 30 M28 38 L46 38 M28 46 L46 46 M28 54 L46 54 M28 62 L46 62\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M44 90 L40 96 M44 90 L44 96 M44 90 L48 96\" opacity=\"0.5\" stroke-width=\"1.2\"/><circle cx=\"44\" cy=\"78\" r=\"2\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><path d=\"M4 44 L20 44\" stroke-width=\"1.5\"/><path d=\"M4 52 L20 52\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M84 44 L92 38 M84 46 L94 46 M84 48 L92 54\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M76 34 L84 30\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M60 20 L60 12 M68 20 L68 12\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M10 86 L90 86\" opacity=\"0.3\" stroke-width=\"1\"/></g>"
+},
+"ev_electric_lidar_scanner": {
+"rec": [
+[
+"exp26_sundial_gnomon",
+"lens"
+],
+[
+"exp26_equatorial_sundial",
+"c_antenna"
+],
+[
+"exp26_regulated_water_clock",
+"c_antenna"
+],
+[
+"c_antenna",
+"exp28_torricelli_barometer"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M30 86 L50 58 L70 86 Z\"/><path d=\"M50 58 L50 44\" stroke-width=\"2\"/><rect x=\"38\" y=\"30\" width=\"24\" height=\"14\" rx=\"3\"/><path d=\"M62 36 L70 30\" stroke-width=\"1.8\"/></g><g data-z=\"4\"><path d=\"M40 40 L60 40\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M38 66 L62 66\" opacity=\"0.4\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"37\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/></g><g data-z=\"8\"><path d=\"M50 30 L14 14\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M50 30 L20 22\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 30 L30 10\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 30 L50 8\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 30 L72 10\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 30 L84 22\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 30 L88 14\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M10 90 L90 90\" stroke-width=\"1.5\"/></g>"
+},
+"ev_electric_radar_array": {
+"rec": [
+[
+"c_antenna",
+"anc27_bronze_signal_trumpet"
+],
+[
+"c_antenna",
+"anc27_bronze_astronomical_sight_tube"
+],
+[
+"c_antenna",
+"anc27_bronze_socketed_tool"
+],
+[
+"anc27_bronze_mirror_disc",
+"exp26_quartz_crystal_blank"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M20 30 Q50 6 80 30 L70 46 Q50 38 30 46 Z\"/><path d=\"M50 46 L50 76\" stroke-width=\"2.2\"/><path d=\"M32 80 L68 80 L72 90 L28 90 Z\" stroke-width=\"1.5\"/></g><g data-z=\"4\"><path d=\"M30 30 Q50 16 70 30\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M36 34 Q50 24 64 34\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 36 L50 44\" opacity=\"0.5\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"46\" r=\"3\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><path d=\"M50 6 A44 44 0 0 1 94 50\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M50 14 A36 36 0 0 1 86 50\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M50 24 L50 14\" stroke-width=\"1.5\"/><path d=\"M14 88 L86 88\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M22 88 L22 96 M78 88 L78 96\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M12 70 L20 66 M88 70 L80 66\" opacity=\"0.5\" stroke-width=\"1.2\"/></g>"
+},
+"ev_electric_sonar_transducer": {
+"rec": [
+[
+"anc27_bronze_signal_trumpet",
+"exp26_quartz_crystal_blank"
+],
+[
+"anc27_sounding_lead_weight",
+"exp26_iron_chain_link"
+],
+[
+"exp26_multi_color_screen_print",
+"exp26_quartz_crystal_blank"
+],
+[
+"anc27_sounding_lead_weight",
+"c_magnetite"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M30 30 L70 30 L62 56 L38 56 Z\"/><rect x=\"44\" y=\"56\" width=\"12\" height=\"12\"/><path d=\"M50 30 L50 16\" stroke-width=\"2\"/><path d=\"M40 16 L60 16\" stroke-width=\"1.8\"/></g><g data-z=\"4\"><path d=\"M36 40 L64 40\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M40 48 L60 48\" opacity=\"0.5\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"40\" r=\"3\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><path d=\"M8 74 Q18 70 28 74 T48 74 T68 74 T88 74\" stroke-width=\"1.5\"/><path d=\"M14 84 Q24 80 34 84 T54 84 T74 84 T94 84\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M24 52 Q18 46 24 40\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M76 52 Q82 46 76 40\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M8 66 L92 66\" opacity=\"0.3\" stroke-width=\"1\"/><path d=\"M50 68 L50 72\" opacity=\"0.4\" stroke-width=\"1\"/></g>"
+},
+"ev_electric_fiber_optic_cable": {
+"rec": [
+[
+"exp26_drawn_glass_bead",
+"exp26_hollow_glass_sphere"
+],
+[
+"exp26_hollow_glass_sphere",
+"glass"
+],
+[
+"exp26_glass_sphere_blank",
+"glass"
+],
+[
+"exp26_drawn_glass_bead",
+"exp26_silvered_glass_ornament"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M8 40 L92 40 L92 60 L8 60 Z\"/><path d=\"M8 46 L92 46 M8 54 L92 54\" stroke-width=\"1\" opacity=\"0.6\"/></g><g data-z=\"4\"><circle cx=\"18\" cy=\"50\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/><circle cx=\"34\" cy=\"50\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"50\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/><circle cx=\"66\" cy=\"50\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/><circle cx=\"82\" cy=\"50\" r=\"3\" opacity=\"0.6\" stroke-width=\"1.2\"/></g><g data-z=\"8\"><path d=\"M4 30 Q20 22 36 30 T68 30 T96 30\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M4 74 Q20 66 36 74 T68 74 T96 74\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M46 64 L46 84 M54 64 L54 84\" opacity=\"0.4\" stroke-width=\"1\"/><path d=\"M14 40 L14 30 M28 60 L28 70 M76 40 L76 30 M86 60 L86 70\" opacity=\"0.4\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"84\" r=\"6\" stroke-width=\"1.2\"/><path d=\"M46 84 L54 84\" opacity=\"0.5\" stroke-width=\"1.2\"/></g>"
+},
+"ev_electric_photodiode": {
+"rec": [
+[
+"c_solder",
+"exp26_multi_color_screen_print"
+],
+[
+"c_solder",
+"exp26_composed_letterpress_form"
+],
+[
+"c_solder",
+"exp26_cast_movable_type"
+],
+[
+"exp26_composed_letterpress_form",
+"exp26_quartz_crystal_blank"
+]
+],
+"svg": "<g data-z=\"0\"><path d=\"M30 40 A20 20 0 0 1 70 40 L70 74 L30 74 Z\"/><path d=\"M30 74 L30 84 M70 74 L70 84\" stroke-width=\"2\"/><path d=\"M40 40 L40 20 M60 40 L60 20\" stroke-width=\"1.2\" opacity=\"0.6\"/></g><g data-z=\"4\"><circle cx=\"50\" cy=\"52\" r=\"8\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M44 52 L56 52 M50 46 L50 58\" opacity=\"0.4\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"52\" r=\"2\" opacity=\"0.6\" fill=\"currentColor\" stroke=\"none\"/></g><g data-z=\"8\"><path d=\"M10 18 L24 30 M14 8 L30 24 M8 28 L18 36\" opacity=\"0.6\" stroke-width=\"1.2\"/><path d=\"M84 14 L72 26 M90 22 L76 34\" opacity=\"0.5\" stroke-width=\"1.2\"/><path d=\"M26 84 L24 94 M74 84 L76 94\" stroke-width=\"1.5\"/><path d=\"M22 94 L30 94 M70 94 L78 94\" stroke-width=\"1.2\"/><path d=\"M86 62 L94 62 L94 74 L86 74\" opacity=\"0.4\" stroke-width=\"1\"/></g>"
+}
+}

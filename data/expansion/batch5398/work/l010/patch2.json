@@ -1,0 +1,12 @@
+{
+"ev_water_powered_sailing_keel": [["keel|sail", ["keel|anc27_iron_ship_fastener", "sail|anc27_iron_ship_fastener"]]],
+"ev_wind_driven_archimedes_screw": [["copper|cordage", ["copper|anc27_iron_mortise_axe", "copper|anc27_iron_clench_nail", "copper|anc27_wooden_wedge_splitter"]]],
+"ev_wind_driven_orrery": [["anc27_greek_celestial_sphere|gear", ["anc27_greek_celestial_sphere|anc27_iron_clench_nail", "anc27_greek_celestial_sphere|anc27_mesopotamian_mina_weight"]]],
+"ev_wind_driven_quadrant": [["anc27_stone_mason_measuring_square|anc27_bronze_astronomical_sight_tube", ["anc27_surveyor_geometry_diagram|anc27_bronze_astronomical_sight_tube", "anc27_surveyor_geometry_diagram|anc27_iron_mortise_axe"]]],
+"ev_wind_driven_camera_obscura": [["anc27_stone_mason_measuring_square|cloth", ["anc27_stone_mason_measuring_square|flint", "cloth|anc27_iron_mortise_axe", "cloth|flint"]]],
+"ev_wind_driven_spinning_wheel": [["anc27_wooden_gear_pair|cordage", ["anc27_wooden_gear_pair|rope", "anc27_wooden_gear_pair|anc27_iron_clench_nail"]]],
+"ev_wind_driven_jacquard_loom": [["anc27_ratchet_lift_mechanism|cloth", ["anc27_ratchet_lift_mechanism|anc27_stone_lifting_shears", "anc27_ratchet_lift_mechanism|anc27_iron_mortise_axe"]], ["anc27_wooden_wedge_splitter|cloth", ["anc27_wooden_wedge_splitter|anc27_iron_clench_nail", "anc27_wooden_wedge_splitter|rope"]]],
+"ev_articulated_windmill_sails": [["anc27_iron_door_lock|cloth", ["cloth|anc27_iron_smithing_tongs", "anc27_iron_clench_nail|cloth", "sail|anc27_iron_door_lock"]]],
+"ev_articulated_crossbow_trigger": [["anc27_iron_gate_hinge|anc27_ratchet_lift_mechanism", ["anc27_iron_mortise_axe|anc27_ratchet_lift_mechanism", "anc27_iron_forging_anvil|anc27_ratchet_lift_mechanism"]]],
+"ev_articulated_chainmail_ring": [["anc27_iron_door_lock|iron", ["anc27_iron_smithing_tongs|iron", "anc27_iron_mortise_axe|iron"]]]
+}

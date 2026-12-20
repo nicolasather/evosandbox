@@ -1,0 +1,10 @@
+{"ev_burnished_bronze_ingot":[["charcoal_shard","iron_ore_shard"],["binding","iron_ore_shard"],["iron_ore_shard","ochre_shard"],["iron_ore_shard","ochre_piece"]],
+"ev_burnished_tin_ore":[["iron_ore_piece","ochre_shard"],["iron_ore_piece","stone_core"],["iron_ore_piece","wood_shard"],["grass","iron_ore_piece"]],
+"ev_burnished_arsenic_bronze":[["cooling_iron_ore","ochre_shard"],["cooling_iron_ore","ochre_piece"],["cooling_iron_ore","stone_core"],["cooling_iron_ore","sand_core"]],
+"ev_burnished_charcoal_kiln":[["charcoal_shard","ochre_piece"],["charcoal_shard","sand_core"],["charcoal_shard","wood_shard"],["charcoal_shard","heat_treatment"]],
+"ev_burnished_limestone_block":[["charcoal_shard","granite_fragment"],["binding","granite_fragment"],["granite_fragment","ochre_shard"],["granite_fragment","ochre_piece"]],
+"ev_burnished_cedar_plank":[["ochre_shard","wood"],["ochre_piece","wood"],["sand_core","wood"],["granite_piece","wood"]],
+"ev_burnished_hemp_rope":[["fiber","granite_piece"],["fiber","stone_point"],["fiber","wood_shard"],["charcoal_shard","sinew_shard"]],
+"ev_burnished_linen_cloth":[["grass","granite_piece"],["grass","wood_shard"],["grass","stone_chunk"],["bone","granite_piece"]],
+"ev_burnished_ivory_comb":[["deer_horn","ochre_piece"],["deer_horn","stone_core"],["deer_horn","sand_core"],["deer_horn","granite_piece"]],
+"ev_burnished_shell_bead":[["charcoal_shard","shellfish_cache"],["ash","shellfish_cache"],["binding","shellfish_cache"],["ochre_shard","shellfish_cache"]]}

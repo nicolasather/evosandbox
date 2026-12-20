@@ -1,0 +1,10 @@
+{"ev_burnished_flint_blade":[["flint","ochre_shard"],["cooking","flint"],["flint","grass"],["smoke","stone_flake"]],
+"ev_burnished_obsidian_spearhead":[["obsidian_knife","smoke"],["charcoal_shard","obsidian_knife"],["ash","obsidian_knife"],["obsidian_knife","wood_piece"]],
+"ev_burnished_basalt_adze":[["basalt_piece","charcoal"],["ash","basalt_piece"],["basalt_piece","binding"],["basalt_piece","ochre_shard"]],
+"ev_burnished_antler_harpoon":[["br_antler_tine","smoke"],["br_antler_tine","charcoal"],["ash","br_antler_tine"],["binding","br_antler_tine"]],
+"ev_burnished_sinew_cord":[["hearth","sinew_piece"],["charcoal","sinew_piece"],["sand_core","sinew_piece"],["granite_piece","sinew_piece"]],
+"ev_burnished_birch_pitch":[["br_birch_bark","granite_piece"],["br_birch_bark","stone_point"],["br_birch_bark","heat_treatment"],["br_birch_bark","grass"]],
+"ev_burnished_bone_needle":[["bone","ochre_shard"],["bone","ochre_piece"],["ochre_shard","stone_point"],["charcoal_shard","stone_point"]],
+"ev_burnished_ochre_pigment":[["charcoal_shard","ochre_shard"],["ochre_piece","ochre_shard"],["granite_piece","ochre_shard"],["ochre_shard","stone_core"]],
+"ev_burnished_reeds_basket":[["ash","grass"],["grass","ochre_shard"],["grass","stone_core"],["fiber","ochre_piece"]],
+"ev_burnished_clay_vessel":[["ash","charcoal"],["ash","charcoal_shard"],["ash","ochre_shard"],["ash","wood_shard"]]}

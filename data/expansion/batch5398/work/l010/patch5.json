@@ -1,0 +1,6 @@
+{
+"ev_water_powered_glass_lens": [["flint|anc27_iron_forging_anvil", ["fire|quartz_nodule", "fire|silica_nodule", "quartz_nodule|anc27_iron_smithing_tongs"]]],
+"ev_articulated_jacquard_loom": [["anc27_iron_smithing_tongs|cloth", ["iron|cloth", "cloth|anc27_iron_clench_nail", "cloth|anc27_iron_forging_anvil"]]],
+"ev_articulated_spinning_wheel": [["anc27_iron_forging_anvil|cordage", ["cordage|wheel", "cordage|anc27_wooden_gear_pair", "cordage|anc27_worm_gear_drive"]]],
+"ev_wind_driven_jacquard_loom": [["anc27_ratchet_lift_mechanism|anc27_stone_lifting_shears", ["anc27_ratchet_lift_mechanism|wood", "wood|cordage", "cloth|wood"]]]
+}

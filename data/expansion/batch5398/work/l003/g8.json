@@ -1,0 +1,10 @@
+{"ev_smelted_leather_sling":[["bone","stone_chunk"],["cooking","stone_chunk"],["charcoal","stone_chunk"],["bone","sand_core"]],
+"ev_smelted_obsidian_mirror":[["charcoal","obsidian_piece"],["clay_core","obsidian_piece"],["binding","obsidian_piece"],["obsidian_piece","ochre_piece"]],
+"ev_smelted_jade_chisel":[["cooking","quartz_point"],["quartz_point","smoke"],["hearth","quartz_point"],["charcoal","quartz_point"]],
+"ev_smelted_amber_pendant":[["controlled_fire","resin_piece"],["cooking","resin_piece"],["hearth","resin_piece"],["charcoal_shard","resin_piece"]],
+"ev_smelted_quartz_drill":[["cooking","quartz_nodule"],["quartz_nodule","smoke"],["hearth","quartz_nodule"],["charcoal","quartz_nodule"]],
+"ev_smelted_pumice_scraper":[["controlled_fire","stone_blade"],["cooking","stone_blade"],["hearth","stone_blade"],["charcoal","stone_blade"]],
+"ev_smelted_horn_spoon":[["horse_horn","smoke"],["hearth","horse_horn"],["charcoal","horse_horn"],["charcoal_shard","horse_horn"]],
+"ev_smelted_bamboo_tube":[["ochre_piece","wood_piece"],["sand_core","wood_piece"],["granite_piece","wood_piece"],["heat_treatment","wood_piece"]],
+"ev_smelted_soapstone_bowl":[["charcoal","stone_core"],["charcoal_shard","stone_core"],["ash","stone_core"],["ochre_piece","stone_core"]],
+"ev_smelted_terracotta_pipe":[["clay_core","clay_nodule"],["ash","clay_nodule"],["binding","clay_nodule"],["ochre_shard","clay_nodule"]]}

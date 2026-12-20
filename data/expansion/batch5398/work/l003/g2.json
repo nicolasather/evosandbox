@@ -1,0 +1,10 @@
+{"ev_fired_bronze_ingot":[["controlled_fire","iron_ore_fragment"],["charcoal","controlled_fire"],["cooling_iron_ore","fire"],["hearth","iron_ore_shard"]],
+"ev_fired_tin_ore":[["hearth","iron_ore_fragment"],["charcoal_shard","fire"],["iron_ore_shard","smoke"],["iron_ore_fragment","cooking"]],
+"ev_fired_arsenic_bronze":[["charcoal_shard","clay_core"],["cooking","iron_ore_piece"],["iron_ore_piece","sand_core"],["clay_core","cooling_iron_ore"]],
+"ev_fired_charcoal_kiln":[["charcoal_shard","hearth"],["smoke","stone_core"],["stone_core","controlled_fire"],["fire","stone_core"]],
+"ev_fired_limestone_block":[["fire","sand_chunk"],["cooking","sand_chunk"],["granite_fragment","smoke"],["sand_chunk","controlled_fire"]],
+"ev_fired_cedar_plank":[["fire","wood_piece"],["controlled_fire","wood_piece"],["hearth","wood_piece"],["fire","wood_shard"]],
+"ev_fired_hemp_rope":[["fire","plant_thread"],["cordage","hearth"],["fire","flax_fibre"],["hearth","plant_thread"]],
+"ev_fired_linen_cloth":[["controlled_fire","fiber"],["charcoal","grass"],["clay_core","fiber"],["grass","hammering"]],
+"ev_fired_ivory_comb":[["deer_horn","fire"],["cooking","deer_horn"],["deer_horn","hearth"],["deer_horn","charcoal"]],
+"ev_fired_shell_bead":[["fire","shellfish_cache"],["controlled_fire","shellfish_cache"],["hearth","shellfish_cache"],["smoke","stone"]]}

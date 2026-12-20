@@ -1,0 +1,6 @@
+{
+"ev_water_powered_glass_lens": [["quartz_nodule|anc27_iron_smithing_tongs", ["exp26_molten_glass_batch|anc27_grain_grinding_slab", "exp26_molten_glass_batch|fire", "exp26_molten_glass_batch|anc27_iron_smithing_tongs"]]],
+"ev_articulated_jacquard_loom": [["anc27_iron_smithing_tongs|cloth", ["anc27_warp_weighted_loom|anc27_linen_loom_heddle", "anc27_shuttle_weft_tool|anc27_warp_weighted_loom", "anc27_upright_two_beam_loom|anc27_drop_spindle"]]],
+"ev_articulated_spinning_wheel": [["cordage|anc27_worm_gear_drive", ["anc27_drop_spindle|anc27_wool_spinning_spindle", "anc27_linen_spindle_whorl|cordage", "anc27_drop_spindle|cordage"]]],
+"ev_wind_driven_jacquard_loom": [["anc27_ratchet_lift_mechanism|wood", ["anc27_warp_weighted_loom|anc27_ratchet_lift_mechanism", "anc27_shuttle_weft_tool|anc27_ratchet_lift_mechanism", "anc27_linen_loom_heddle|wood"]]]
+}

@@ -1,0 +1,200 @@
+## ev_iron_astrolabe
+REC: iron|exp26_copper_sheet_blank ; gear|exp26_copper_rivet_set ; iron|exp26_glass_bead_blank ; copper|exp26_hammered_copper_sheet
+## ev_iron_trebuchet
+REC: iron|exp26_braided_plant_cord ; wood|exp26_timber_peg ; iron|exp26_strap_hinge ; bronze|exp26_two_ply_cord
+## ev_iron_capstan
+REC: iron|exp26_iron_bar_blank ; gear|exp26_seasoned_construction_timber ; iron|exp26_iron_chisel_blank ; copper|exp26_three_ply_cord
+## ev_iron_archimedes_screw
+REC: iron|watermill ; wood|exp26_shaped_rafter ; copper|exp26_copper_rod_blank ; gear|watermill
+## ev_iron_torsion_ballista
+REC: iron|bow ; copper|exp26_leather_lace ; gear|exp26_leather_lace ; iron|cloth
+## ev_iron_sundial
+REC: iron|exp26_firebox_lining_brick ; gear|sundial ; copper|exp26_firebox_lining_brick ; iron|exp26_sun_dried_brick
+## ev_iron_orrery
+REC: iron|exp26_insulated_copper_winding ; gear|exp26_knotted_fishing_mesh ; copper|axle ; iron|exp26_copper_tube_blank
+## ev_iron_sextant
+REC: glass|gear ; iron|armillary_sphere ; gear|armillary_sphere ; iron|exp26_glass_tube_blank
+## ev_iron_quadrant
+REC: iron|exp26_copper_foil_sheet ; gear|exp26_copper_foil_sheet ; iron|exp26_clay_cup ; gear|stone
+## ev_iron_pulley_block
+REC: iron|pulley ; wood|pulley ; iron|exp26_iron_hook_blank ; copper|pulley
+## ev_iron_crankshaft
+REC: iron|axle ; bronze|gear ; bronze|axle ; copper|gear
+## ev_iron_flywheel
+REC: bronze|wheel ; copper|wheel ; gear|anvil ; iron|brick
+## ev_iron_camshaft
+REC: copper|exp26_copper_nail_blank ; bronze|pulley ; iron|exp26_iron_horseshoe_blank ; copper|anvil
+## ev_iron_bellows
+REC: copper|cloth ; iron|exp26_oiled_hide ; exp26_leather_pouch|iron ; wood|exp26_leather_pouch
+## ev_iron_waterwheel
+REC: iron|exp26_water_lift_bucket ; copper|exp26_water_lift_bucket ; bronze|watermill ; gear|exp26_reed_raft_mat
+## ev_iron_windmill_sails
+REC: iron|windmill ; copper|sail ; iron|sail ; copper|exp26_felt_sheet
+## ev_iron_drawbridge
+REC: iron|exp26_iron_chain_link ; bronze|exp26_iron_chain_link ; bronze|exp26_rope_suspension_crossing ; iron|anvil
+## ev_iron_portcullis
+REC: gear|exp26_iron_chain_link ; copper|exp26_iron_chain_link ; iron|exp26_nailless_horseshoe ; bronze|exp26_nailless_horseshoe
+## ev_iron_aqueduct_arch
+REC: bronze|brick ; copper|brick ; iron|lime_mortar ; stone|lime_mortar
+## ev_iron_canal_lock
+REC: iron|mudbrick ; copper|mudbrick ; bronze|mudbrick ; gear|mudbrick
+## ev_iron_printing_press
+REC: gear|exp26_copper_bowl_blank ; iron|hammer ; copper|exp26_iron_bar_blank ; iron|exp26_hammered_copper_nail
+## ev_iron_movable_type
+REC: iron|exp26_forged_cold_chisel ; copper|hammer ; bronze|anvil ; copper|exp26_hammered_copper_nail
+## ev_iron_astrolabic_clock
+REC: iron|gear ; copper|exp26_stone_column_drum ; iron|water_clock ; copper|exp26_wooden_dowel
+## ev_iron_verge_escapement
+REC: copper|exp26_copper_rivet_set ; gear|exp26_iron_bar_blank ; bronze|exp26_iron_bar_blank ; copper|exp26_copper_bowl_blank
+## ev_iron_pendulum_mechanism
+REC: copper|exp26_copper_foil_sheet ; bronze|exp26_square_iron_bar ; iron|exp26_threaded_iron_rod ; copper|exp26_drawn_copper_rod
+## ev_iron_armillary_sphere
+REC: iron|archimedes ; gear|archimedes ; bronze|sundial ; copper|archimedes
+## ev_iron_dioptra
+REC: copper|exp26_glass_tube_blank ; bronze|exp26_glass_tube_blank ; bronze|glass ; gear|exp26_glass_window_pane
+## ev_iron_groma
+REC: iron|cordage ; copper|cordage ; bronze|cordage ; iron|exp26_wooden_dowel
+## ev_iron_crossbow_trigger
+REC: bronze|bow ; copper|exp26_forged_s_hook ; bronze|exp26_forged_s_hook ; iron|exp26_forged_j_hook
+## ev_iron_chainmail_ring
+REC: iron|exp26_linked_iron_chain ; copper|exp26_copper_wire_coil ; bronze|exp26_copper_wire_coil ; copper|exp26_clay_lamp
+## ev_iron_plate_cuirass
+REC: iron|clothing ; bronze|cloth ; copper|clothing ; gear|clothing
+## ev_iron_compass_rose
+REC: iron|paper ; copper|paper ; gear|paper ; bronze|paper
+## ev_iron_mercator_chart
+REC: maps|iron ; paper|compass_drafting_tool ; copper|maps ; gear|maps
+## ev_iron_glass_lens
+REC: copper|exp26_glass_window_pane ; bronze|exp26_glass_window_pane ; gear|exp26_glass_tube_blank ; iron|exp26_glass_window_pane
+## ev_iron_camera_obscura
+REC: wood|glass ; cloth|glass ; stone|exp26_glass_window_pane ; clothing|exp26_glass_window_pane
+## ev_iron_blast_furnace
+REC: iron|charcoal ; bronze|charcoal ; brick|charcoal ; iron|exp26_insulated_furnace_brick
+## ev_iron_trip_hammer
+REC: gear|hammer ; wood|exp26_split_wooden_plank ; bronze|hammer ; copper|exp26_raised_copper_bowl
+## ev_iron_spinning_wheel
+REC: iron|exp26_twisted_bast_strand ; bronze|exp26_round_braided_cord ; copper|exp26_flat_plaited_cord ; bronze|exp26_twisted_bast_strand
+## ev_iron_jacquard_loom
+REC: iron|loom ; cordage|loom ; gear|loom ; iron|exp26_welded_link_chain
+## ev_iron_sailing_keel
+REC: iron|exp26_wooden_mast_section ; wood|sail ; bronze|sail ; copper|exp26_wooden_mast_section
+## ev_brass_astrolabe
+REC: copper|sundial ; bronze|armillary_sphere ; copper|exp26_seamless_copper_tube ; bronze|exp26_glass_bead_blank
+## ev_brass_trebuchet
+REC: copper|exp26_braided_plant_cord ; bronze|exp26_braided_plant_cord ; copper|exp26_timber_peg ; bronze|exp26_timber_peg
+## ev_brass_capstan
+REC: copper|exp26_rolled_copper_tube ; bronze|exp26_rolled_copper_tube ; copper|exp26_thin_copper_foil ; bronze|exp26_thin_copper_foil
+## ev_brass_archimedes_screw
+REC: copper|watermill ; bronze|exp26_settling_pond ; copper|exp26_scraped_hide ; bronze|exp26_insulated_copper_winding
+## ev_brass_torsion_ballista
+REC: gear|exp26_copper_rod_blank ; bronze|exp26_copper_rod_blank ; copper|exp26_wooden_keel_timber ; bronze|exp26_wooden_keel_timber
+## ev_brass_sundial
+REC: copper|exp26_sundial_gnomon ; bronze|exp26_sundial_gnomon ; gear|exp26_sundial_gnomon ; copper|exp26_sun_dried_brick
+## ev_brass_orrery
+REC: copper|exp26_flush_copper_rivet ; gear|exp26_flush_copper_rivet ; bronze|exp26_copper_nail_blank ; copper|exp26_drawstring_pouch
+## ev_brass_sextant
+REC: copper|exp26_calibrated_glass_pipette ; bronze|exp26_calibrated_glass_pipette ; copper|lens ; gear|lens
+## ev_brass_quadrant
+REC: copper|exp26_copper_sheet_blank ; bronze|exp26_copper_sheet_blank ; copper|exp26_annealed_copper_sheet ; gear|exp26_copper_sheet_blank
+## ev_brass_pulley_block
+REC: copper|exp26_copper_tube_blank ; bronze|exp26_copper_bowl_blank ; bronze|exp26_iron_hook_blank ; copper|exp26_standing_rigging_rope
+## ev_brass_crankshaft
+REC: copper|exp26_iron_hook_blank ; bronze|exp26_forged_horseshoe ; copper|exp26_square_sail_panel ; bronze|exp26_wooden_dowel
+## ev_brass_flywheel
+REC: copper|exp26_patterned_copper_foil ; bronze|exp26_copper_foil_sheet ; copper|exp26_spun_copper_vessel ; gear|exp26_patterned_copper_foil
+## ev_brass_camshaft
+REC: copper|exp26_brazed_copper_tube ; bronze|exp26_hammered_copper_nail ; copper|exp26_planished_copper_bowl ; gear|exp26_copper_tube_blank
+## ev_brass_bellows
+REC: copper|exp26_leather_pouch ; bronze|exp26_leather_pouch ; copper|exp26_oiled_hide ; bronze|exp26_oiled_hide
+## ev_brass_waterwheel
+REC: copper|exp26_chain_water_lift ; bronze|exp26_water_lift_bucket ; copper|exp26_clay_drainage_tile ; bronze|exp26_chain_water_lift
+## ev_brass_windmill_sails
+REC: copper|exp26_stayed_mast ; bronze|exp26_stayed_mast ; copper|windmill ; bronze|windmill
+## ev_brass_drawbridge
+REC: copper|exp26_linked_iron_chain ; bronze|exp26_hawser_laid_rope ; iron|exp26_calibrated_hoist_chain ; bronze|exp26_forged_j_hook
+## ev_brass_portcullis
+REC: copper|exp26_pin_hinged_gate ; bronze|exp26_forged_cold_chisel ; copper|exp26_iron_chisel_blank ; bronze|exp26_iron_chisel_blank
+## ev_brass_aqueduct_arch
+REC: copper|lime_mortar ; bronze|lime_mortar ; gear|brick ; copper|exp26_fired_building_brick
+## ev_brass_canal_lock
+REC: copper|exp26_stone_check_weir ; bronze|exp26_clay_drainage_tile ; gear|exp26_clay_drainage_tile ; copper|exp26_settling_pond
+## ev_brass_printing_press
+REC: copper|exp26_repousse_copper_panel ; bronze|exp26_hammered_copper_sheet ; copper|exp26_wrought_iron_stock ; bronze|exp26_printed_circuit_copper_trace
+## ev_brass_movable_type
+REC: copper|exp26_geared_grain_mill ; bronze|exp26_flush_copper_rivet ; iron|exp26_copper_rivet_set ; bronze|exp26_seamless_copper_tube
+## ev_brass_astrolabic_clock
+REC: copper|water_clock ; bronze|water_clock ; gear|exp26_geared_grain_mill ; copper|exp26_clay_cup
+## ev_brass_verge_escapement
+REC: copper|exp26_coil_pot ; bronze|exp26_coil_pot ; copper|exp26_clay_bowl ; bronze|exp26_clay_bowl
+## ev_brass_pendulum_mechanism
+REC: copper|exp26_iron_horseshoe_blank ; bronze|exp26_iron_horseshoe_blank ; copper|exp26_orthopedic_horseshoe ; bronze|exp26_orthopedic_horseshoe
+## ev_brass_armillary_sphere
+REC: copper|compass_drafting_tool ; bronze|compass_drafting_tool ; copper|exp26_knotted_net_cord ; bronze|exp26_knotted_net_cord
+## ev_brass_dioptra
+REC: copper|exp26_glass_bead_blank ; bronze|exp26_drawn_glass_bead ; copper|exp26_glass_sphere_blank ; bronze|exp26_glass_sphere_blank
+## ev_brass_groma
+REC: copper|exp26_cord_net_mesh ; bronze|exp26_cord_net_mesh ; copper|exp26_mortise_cut ; bronze|exp26_mortise_cut
+## ev_brass_crossbow_trigger
+REC: copper|exp26_stitched_leather_seam ; bronze|exp26_leather_lace ; copper|exp26_load_rated_lifting_hook ; bronze|exp26_calibrated_hoist_chain
+## ev_brass_chainmail_ring
+REC: copper|exp26_knotted_fishing_mesh ; bronze|exp26_knotted_fishing_mesh ; copper|exp26_square_rig_sail ; bronze|exp26_square_sail_panel
+## ev_brass_plate_cuirass
+REC: copper|exp26_wool_cloth ; bronze|exp26_wool_cloth ; copper|exp26_linen_sailcloth ; bronze|exp26_linen_sailcloth
+## ev_brass_compass_rose
+REC: copper|exp26_bookmaking_materials ; bronze|compass ; copper|compass ; gear|compass
+## ev_brass_mercator_chart
+REC: bronze|maps ; copper|exp26_hand_cut_paper_sheet ; gear|exp26_folded_paper_quire ; bronze|exp26_wax_writing_tablet
+## ev_brass_glass_lens
+REC: copper|exp26_glass_prism_blank ; bronze|exp26_glass_prism_blank ; copper|exp26_glass_reticle_blank ; bronze|exp26_glass_reticle_blank
+## ev_brass_camera_obscura
+REC: copper|exp26_glass_cup_blank ; bronze|exp26_tempered_cold_chisel ; copper|exp26_pegged_frame_joint ; bronze|exp26_glass_cup_blank
+## ev_brass_blast_furnace
+REC: copper|charcoal ; bronze|exp26_firebox_lining_brick ; copper|exp26_refractory_brick ; bronze|exp26_refractory_brick
+## ev_brass_trip_hammer
+REC: copper|exp26_wheel_driven_rudder ; copper|exp26_geared_roasting_spit ; bronze|exp26_clay_lamp ; gear|exp26_geared_roasting_spit
+## ev_brass_spinning_wheel
+REC: copper|exp26_twined_fishing_leader ; bronze|exp26_twined_fishing_leader ; copper|loom ; bronze|loom
+## ev_brass_jacquard_loom
+REC: copper|exp26_square_net_panel ; bronze|exp26_square_net_panel ; copper|exp26_calibrated_hoist_chain ; bronze|exp26_linked_iron_chain
+## ev_brass_sailing_keel
+REC: copper|exp26_sail_cleat ; bronze|exp26_sail_cleat ; copper|exp26_sail_steering_oar ; bronze|exp26_wooden_mast_section
+## ev_bronze_astrolabe
+REC: copper|exp26_stone_lintel ; bronze|exp26_stone_column_drum ; iron|exp26_adjustable_iron_hinge ; copper|exp26_forged_horseshoe
+## ev_bronze_trebuchet
+REC: iron|exp26_plain_linen_cloth ; bronze|exp26_split_wooden_plank ; gear|rope ; gear|exp26_cross_lash
+## ev_bronze_capstan
+REC: copper|exp26_net_repair_cord ; bronze|exp26_lapped_beam ; copper|exp26_pegged_timber_truss ; bronze|exp26_rod_rigging_assembly
+## ev_bronze_archimedes_screw
+REC: copper|exp26_reinforced_leather_seam ; bronze|exp26_shaped_rafter ; copper|exp26_square_iron_bar ; bronze|exp26_drawn_copper_rod
+## ev_bronze_torsion_ballista
+REC: bronze|exp26_fiber_fishing_line ; copper|exp26_fiber_carry_loop ; gear|bow ; copper|exp26_damask_linen_cloth
+## ev_bronze_sundial
+REC: copper|exp26_clay_lid ; bronze|exp26_sun_dried_brick ; bronze|stone ; copper|exp26_clay_griddle
+## ev_bronze_orrery
+REC: bronze|exp26_geared_grain_mill ; copper|exp26_pinch_pot ; copper|exp26_stone_stair_tread ; bronze|exp26_mortise_and_tenon_joint
+## ev_bronze_sextant
+REC: bronze|exp26_glass_bottle_blank ; copper|exp26_glass_bottle_blank ; bronze|exp26_drawn_glass_tube ; copper|exp26_flattened_glass_pane
+## ev_bronze_quadrant
+REC: copper|exp26_coil_jar ; bronze|exp26_annealed_copper_sheet ; copper|exp26_collared_storage_jar ; bronze|exp26_coil_jar
+## ev_bronze_pulley_block
+REC: copper|exp26_simple_rope_bridge ; bronze|exp26_simple_rope_bridge ; bronze|exp26_wool_twill ; copper|exp26_pontoon_float
+## ev_bronze_crankshaft
+REC: bronze|exp26_brazed_copper_tube ; copper|exp26_cooking_spit ; bronze|exp26_stone_stair_tread ; copper|exp26_cross_dowel_joint
+## ev_bronze_flywheel
+REC: copper|exp26_ballasted_keel_hull ; gear|exp26_thin_copper_foil ; bronze|exp26_patterned_copper_foil ; copper|exp26_punt_boat
+## ev_bronze_camshaft
+REC: copper|exp26_flat_bottom_skiff ; bronze|exp26_clay_cup ; copper|exp26_tempered_cold_chisel ; bronze|exp26_threaded_iron_rod
+## ev_bronze_bellows
+REC: copper|exp26_carried_water_skin ; bronze|exp26_drawstring_pouch ; copper|exp26_softened_hide ; bronze|exp26_scraped_hide
+## ev_bronze_waterwheel
+REC: copper|exp26_reed_raft_mat ; bronze|exp26_counterpoise_water_lift ; copper|exp26_counterpoise_water_lift ; bronze|exp26_reed_floating_bundle
+## ev_bronze_windmill_sails
+REC: copper|exp26_reefed_square_sail ; copper|exp26_multi_spreader_mast ; bronze|exp26_lateen_yard_rig ; bronze|exp26_standing_rigging_rope
+## ev_bronze_drawbridge
+REC: copper|exp26_king_post_roof_truss ; bronze|exp26_welded_link_chain ; iron|exp26_pin_hinged_gate ; bronze|exp26_wheel_driven_rudder
+## ev_bronze_portcullis
+REC: copper|exp26_stone_culvert_slab ; bronze|exp26_wrought_iron_stock ; iron|exp26_orthopedic_horseshoe ; copper|exp26_set_of_cold_chisels
+## ev_bronze_aqueduct_arch
+REC: copper|exp26_architectural_clay_batch ; bronze|exp26_architectural_clay_batch ; copper|exp26_roof_tile_blank ; bronze|exp26_perforated_building_brick
+## ev_bronze_canal_lock
+REC: copper|exp26_terracotta_drain ; bronze|exp26_stone_check_weir ; copper|exp26_sliding_sluice_board ; bronze|exp26_field_tile_drain

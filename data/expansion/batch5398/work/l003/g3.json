@@ -1,0 +1,10 @@
+{"ev_fired_copper_awl":[["fire","stone_point"],["cooking","cooling_iron_ore"],["clay_core","stone_point"],["charcoal_shard","cooling_iron_ore"]],
+"ev_fired_flax_fiber":[["charcoal","fiber"],["grass","sharp_stone"],["hammering","smoke"],["cutting","cooking"]],
+"ev_fired_rawhide_strap":[["deer_hide","fire"],["cooking","deer_hide"],["deer_hide","smoke"],["squirrel_hide","cooking"]],
+"ev_fired_slate_tile":[["controlled_fire","slate_shard"],["slate_shard","smoke"],["granite_piece","smoke"],["clay_core","slate_shard"]],
+"ev_fired_sandstone_quern":[["sand_chunk","smoke"],["controlled_fire","sand_core"],["stone_chunk","controlled_fire"],["sand_core","stone_chunk"]],
+"ev_fired_granite_mortar":[["controlled_fire","granite_piece"],["granite_piece","smoke"],["granite_fragment","cooking"],["granite_fragment","hearth"]],
+"ev_fired_tallow_candle":[["bone","charcoal"],["cordage","charcoal"],["charcoal","wood"],["honey_cache","fire"]],
+"ev_fired_beeswax_seal":[["fire","honey_cache"],["honey_cache","hearth"],["clay_core","ochre_piece"],["honey_cache","smoke"]],
+"ev_fired_pitch_torch":[["br_birch_bark","charcoal"],["binding","br_birch_bark"],["wood","charcoal_shard"],["wood_piece","cooking"]],
+"ev_fired_wicker_shield":[["controlled_fire","wood_shard"],["binding","charcoal"],["binding","ochre_shard"],["grass","stone_point"]]}

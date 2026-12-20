@@ -1,0 +1,4 @@
+{
+"ev_wind_driven_crossbow_trigger": [["lever|anc27_wooden_wedge_splitter", ["lever|anc27_iron_smithing_tongs", "lever|anc27_iron_mining_pick"]]],
+"ev_wind_driven_pulley_block": [["cordage|anc27_inclined_plane_ramp", ["cordage|anc27_simple_lever_crane", "cordage|anc27_compound_pulley_block"]]]
+}

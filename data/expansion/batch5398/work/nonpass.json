@@ -1,0 +1,14 @@
+{
+ "002": [
+  "ev_carved_leather_sling",
+  "ev_carved_pumice_scraper",
+  "ev_knapped_shell_bead",
+  "ev_woven_leather_sling",
+  "ev_woven_pumice_scraper"
+ ],
+ "004": [
+  "ev_burnished_leather_sling",
+  "ev_composite_leather_sling",
+  "ev_flaked_leather_sling"
+ ]
+}

@@ -1,0 +1,5 @@
+{
+"ev_water_powered_spinning_wheel": [["rope|anc27_iron_mining_pick", ["cordage|anc27_wooden_gear_pair", "anc27_water_driven_textile_fulling|rope", "rope|anc27_water_driven_textile_fulling"]]],
+"ev_articulated_spinning_wheel": [["anc27_iron_forging_anvil|cordage", ["axle|cordage", "anc27_wooden_gear_pair|cordage", "cordage|anc27_water_driven_textile_fulling"]]],
+"ev_wind_driven_camera_obscura": [["anc27_stone_mason_measuring_square|flint", ["cloth|anc27_hearth_wind_screen", "anc27_iron_mortise_axe|cloth", "cloth|anc27_stone_mason_measuring_square"]]]
+}
