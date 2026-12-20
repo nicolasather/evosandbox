@@ -10151,6 +10151,573 @@
 "mobius_strip",
 "infinitude_of_primes"
 ]
+},
+{
+"targetId": "nuclear_reactor",
+"ingredientIds": [
+"steam_turbine",
+"neutron"
+]
+},
+{
+"targetId": "instant_noodles",
+"ingredientIds": [
+"c_noodle_soup",
+"c_frying_pan"
+]
+},
+{
+"targetId": "bubble_tea",
+"ingredientIds": [
+"c_tea",
+"c_milk"
+]
+},
+{
+"targetId": "croissant",
+"ingredientIds": [
+"c_bread",
+"c_oven"
+]
+},
+{
+"targetId": "ice_cream_cone",
+"ingredientIds": [
+"c_ice_cream",
+"c_flour"
+]
+},
+{
+"targetId": "potato_chips",
+"ingredientIds": [
+"c_oil",
+"salt"
+]
+},
+{
+"targetId": "wheelchair",
+"ingredientIds": [
+"c_chair",
+"wheel"
+]
+},
+{
+"targetId": "mri_scanner",
+"ingredientIds": [
+"superconductor",
+"exp26_electromagnet_core"
+]
+},
+{
+"targetId": "wave_energy_converter",
+"ingredientIds": [
+"c_ocean",
+"generator"
+]
+},
+{
+"targetId": "bean_bag_chair",
+"ingredientIds": [
+"c_chair",
+"c_wool"
+]
+},
+{
+"targetId": "folding_chair",
+"ingredientIds": [
+"c_chair",
+"door_hinge"
+]
+},
+{
+"targetId": "rocking_chair",
+"ingredientIds": [
+"c_chair",
+"c_rolling_pin"
+]
+},
+{
+"targetId": "egg_timer",
+"ingredientIds": [
+"c_egg",
+"exp28_hourglass"
+]
+},
+{
+"targetId": "sushi",
+"ingredientIds": [
+"c_rice",
+"c_fish"
+]
+},
+{
+"targetId": "ramen",
+"ingredientIds": [
+"c_noodle_soup",
+"c_egg"
+]
+},
+{
+"targetId": "marmalade",
+"ingredientIds": [
+"c_sugar",
+"c_orange"
+]
+},
+{
+"targetId": "windmill",
+"ingredientIds": [
+"c_wind",
+"exp26_rotary_hand_mill"
+]
+},
+{
+"targetId": "hovercraft",
+"ingredientIds": [
+"c_engine",
+"boat"
+]
+},
+{
+"targetId": "jet_ski",
+"ingredientIds": [
+"boat",
+"jet_engine"
+]
+},
+{
+"targetId": "snowmobile",
+"ingredientIds": [
+"c_engine",
+"c_sled"
+]
+},
+{
+"targetId": "vulcanized_rubber",
+"ingredientIds": [
+"c_natural_rubber_sheet",
+"c_sulfur"
+]
+},
+{
+"targetId": "nylon",
+"ingredientIds": [
+"polymerization",
+"silk_production"
+]
+},
+{
+"targetId": "stainless_steel",
+"ingredientIds": [
+"steel",
+"c_chromium"
+]
+},
+{
+"targetId": "fuel_cell",
+"ingredientIds": [
+"c_hydrogen",
+"electrolysis"
+]
+},
+{
+"targetId": "lithium_ion_battery",
+"ingredientIds": [
+"c_lithium",
+"c_battery_cell"
+]
+},
+{
+"targetId": "insulin",
+"ingredientIds": [
+"medicine",
+"c_diabetes"
+]
+},
+{
+"targetId": "blood_transfusion",
+"ingredientIds": [
+"c_blood",
+"syringe"
+]
+},
+{
+"targetId": "dialysis_machine",
+"ingredientIds": [
+"kidney_dialysis",
+"c_blood"
+]
+},
+{
+"targetId": "ketchup",
+"ingredientIds": [
+"c_tomato",
+"c_vinegar"
+]
+},
+{
+"targetId": "pepper_mill",
+"ingredientIds": [
+"c_peppercorn",
+"anc27_rotary_hand_quern"
+]
+},
+{
+"targetId": "cotton_candy",
+"ingredientIds": [
+"c_sugar",
+"electric_motor"
+]
+},
+{
+"targetId": "chocolate_bar",
+"ingredientIds": [
+"c_cocoa_bean",
+"c_sugar"
+]
+},
+{
+"targetId": "bakelite",
+"ingredientIds": [
+"c_phenol",
+"plastic"
+]
+},
+{
+"targetId": "loofah",
+"ingredientIds": [
+"sponge",
+"plant_fiber_piece"
+]
+},
+{
+"targetId": "beanie",
+"ingredientIds": [
+"c_wool",
+"c_thread"
+]
+},
+{
+"targetId": "portable_cassette_player",
+"ingredientIds": [
+"cassette_tape",
+"c_battery_cell"
+]
+},
+{
+"targetId": "chromatography_column",
+"ingredientIds": [
+"exp26_glass_tube_blank",
+"silica_gel"
+]
+},
+{
+"targetId": "teflon",
+"ingredientIds": [
+"plastic",
+"c_fluorine"
+]
+},
+{
+"targetId": "lead_acid_battery",
+"ingredientIds": [
+"c_lead",
+"c_sulfuric_acid"
+]
+},
+{
+"targetId": "smallpox_vaccine",
+"ingredientIds": [
+"smallpox",
+"vaccine"
+]
+},
+{
+"targetId": "klein_bottle",
+"ingredientIds": [
+"mobius_strip",
+"exp26_glass_bottle_blank"
+]
+},
+{
+"targetId": "halting_problem",
+"ingredientIds": [
+"turing_machine",
+"entscheidungsproblem"
+]
+},
+{
+"targetId": "photon",
+"ingredientIds": [
+"c_light",
+"quantum_mechanics"
+]
+},
+{
+"targetId": "muon",
+"ingredientIds": [
+"c_cosmic_ray",
+"particle_detector"
+]
+},
+{
+"targetId": "z_boson",
+"ingredientIds": [
+"electroweak_theory",
+"particle_accelerator"
+]
+},
+{
+"targetId": "red_dwarf",
+"ingredientIds": [
+"c_star",
+"spectroscope"
+]
+},
+{
+"targetId": "brown_dwarf",
+"ingredientIds": [
+"c_star",
+"c_planet"
+]
+},
+{
+"targetId": "binary_star",
+"ingredientIds": [
+"c_star",
+"c_gravity"
+]
+},
+{
+"targetId": "earth_s_magnetic_field",
+"ingredientIds": [
+"compass",
+"c_magnetism"
+]
+},
+{
+"targetId": "jet_stream",
+"ingredientIds": [
+"c_wind",
+"weather_balloon"
+]
+},
+{
+"targetId": "el_nino",
+"ingredientIds": [
+"c_ocean",
+"weather_satellite"
+]
+},
+{
+"targetId": "thermohaline_circulation",
+"ingredientIds": [
+"c_ocean",
+"salt"
+]
+},
+{
+"targetId": "ozone_layer",
+"ingredientIds": [
+"c_oxygen",
+"c_light"
+]
+},
+{
+"targetId": "greenhouse_effect",
+"ingredientIds": [
+"c_light",
+"exp26_glass_window_pane"
+]
+},
+{
+"targetId": "glacier",
+"ingredientIds": [
+"c_ice",
+"c_mountain"
+]
+},
+{
+"targetId": "hydrothermal_vent",
+"ingredientIds": [
+"c_ocean",
+"c_volcano"
+]
+},
+{
+"targetId": "volumetric_display",
+"ingredientIds": [
+"c_hologram",
+"laser"
+]
+},
+{
+"targetId": "lunar_mass_driver",
+"ingredientIds": [
+"c_moon",
+"electromagnetic_launch_track"
+]
+},
+{
+"targetId": "bussard_ramjet",
+"ingredientIds": [
+"fusion_reactor",
+"c_hydrogen"
+]
+},
+{
+"targetId": "antimatter_starship",
+"ingredientIds": [
+"antimatter_containment",
+"starship"
+]
+},
+{
+"targetId": "methane_capture_airship",
+"ingredientIds": [
+"airship",
+"c_methane"
+]
+},
+{
+"targetId": "bubonic_plague",
+"ingredientIds": [
+"c_bacterium",
+"c_flea"
+]
+},
+{
+"targetId": "hong_kong_flu",
+"ingredientIds": [
+"influenza_a",
+"airport_terminal"
+]
+},
+{
+"targetId": "sars_outbreak",
+"ingredientIds": [
+"c_virus",
+"c_hospital"
+]
+},
+{
+"targetId": "zika_epidemic",
+"ingredientIds": [
+"c_virus",
+"c_mosquito"
+]
+},
+{
+"targetId": "malaria_burden",
+"ingredientIds": [
+"c_mosquito",
+"c_parasite"
+]
+},
+{
+"targetId": "tuberculosis_epidemic",
+"ingredientIds": [
+"c_bacterium",
+"city"
+]
+},
+{
+"targetId": "mpox_outbreak",
+"ingredientIds": [
+"smallpox",
+"c_virus"
+]
+},
+{
+"targetId": "h1n1_influenza",
+"ingredientIds": [
+"influenza_a",
+"c_pig"
+]
+},
+{
+"targetId": "h5n1_avian_influenza",
+"ingredientIds": [
+"influenza_a",
+"c_bird"
+]
+},
+{
+"targetId": "sars_cov_2",
+"ingredientIds": [
+"c_virus",
+"c_bat"
+]
+},
+{
+"targetId": "influenza_a",
+"ingredientIds": [
+"c_virus",
+"c_bird"
+]
+},
+{
+"targetId": "rotavirus",
+"ingredientIds": [
+"c_virus",
+"c_water"
+]
+},
+{
+"targetId": "leprosy",
+"ingredientIds": [
+"c_bacterium",
+"c_skin"
+]
+},
+{
+"targetId": "wall_street_crash_of_1929",
+"ingredientIds": [
+"stock_exchange",
+"bank_run"
+]
+},
+{
+"targetId": "south_sea_bubble",
+"ingredientIds": [
+"stock_exchange",
+"trade"
+]
+},
+{
+"targetId": "tunguska_event",
+"ingredientIds": [
+"c_asteroid",
+"c_siberia"
+]
+},
+{
+"targetId": "lisbon_earthquake_of_1755",
+"ingredientIds": [
+"c_earthquake",
+"tsunami"
+]
+},
+{
+"targetId": "krakatoa_eruption",
+"ingredientIds": [
+"c_volcano",
+"tsunami"
+]
+},
+{
+"targetId": "mount_tambora_eruption",
+"ingredientIds": [
+"c_volcano",
+"climate_sensitivity"
+]
+},
+{
+"targetId": "hindenburg_disaster",
+"ingredientIds": [
+"airship",
+"c_hydrogen"
+]
 }
 ]
 }
