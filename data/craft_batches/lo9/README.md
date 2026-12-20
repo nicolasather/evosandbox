@@ -7,7 +7,7 @@
 
 ## Làm lại 20/12/2026: công thức sâu hơn
 - Công thức 2 của mỗi cây đổi từ "nơi trồng + từ khí hậu (Sun/Rain/Wind...)" sang "sản phẩm hoặc công cụ chế biến cụ thể của cây" (vd Barley = Beer + Raised Field Agriculture; Turmeric Root = Ginger Root + Plant Yellow Dye; Tea Plant = Tea Leaf + Tea infuser). Không thêm item mới vào catalogue.
-- Công thức 1 vẫn là "nơi trồng + giống" (gieo hạt). [Giả định] logic là kiến thức của Claude, chưa tra nguồn.
+- Công thức 1 cũng đã đổi: "món/cây họ hàng có sẵn + bối cảnh canh tác" (vd Garlic = Kimchi + Raked Seed Bed, Strawberry = Ice Cream + Mixed Intercropping Plot), không còn dùng "giống" chung chung. [Giả định] logic là kiến thức của Claude, chưa tra nguồn.
 - Kiểm bằng script: build_any 0 lỗi, 0 cặp trùng toàn lô 1–10 (500 item, 1000 công thức), Plate3D 350/350 dựng được.
 - Lentil, Chickpea, Mung Bean vẽ lại khác hẳn (thấu kính dẹt / hạt có mỏ / mầm nảy).
-- **CHƯA (giới hạn còn lại):** game chưa có item "Seed", "Spade", "Millstone", "Compost", "Vinegar", "Oven"... nên một số cặp vẫn là xấp xỉ (vd Olive = Vegetable Oil + Terrace farming; Sunflower = Vegetable Oil + Forged Iron Sickle); công thức 1 của cây còn mang tính gieo trồng chung. Muốn sâu hơn nữa cần thêm item nền, việc này chưa được Anh Tuấn duyệt.
+- **Còn CHƯA (liệt kê để Anh quyết):** không còn cặp nào thiếu nguyên liệu. Chỉ còn tính xấp xỉ: nhiều cặp "món + bối cảnh" thể hiện sự liên quan, chưa phải chuỗi sản xuất đầy đủ, vì game chưa có item nền Seed, Spade, Millstone, Compost, Vinegar, Oven. Thêm các item đó cần Anh duyệt.
