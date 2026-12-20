@@ -10,7 +10,7 @@ def toque(): return R(26, 14, 16, 12, 2), C(28, 12, 5), C(34, 9, 5), C(40, 12, 5
 def wig(): return P('M22 36 Q18 18 34 18 Q50 18 46 36'), C(20, 40, 4), C(48, 40, 4)
 def hood(): return P('M20 44 Q16 16 34 14 Q52 16 48 44')
 def worker(name, head, tool, feats=None, extra=()):
-    A[name] = G(0, bust(CX, CY, 12, feats or [])) + G(4, *head, *tool) + (G(8, *extra) if extra else '')
+    A[name] = G(0, bust(CX, CY, 12, feats or []), *head) + G(4, *tool) + (G(8, *extra) if extra else '')
 worker('Stairs', [], [], None); A['Stairs'] = G(0, poly((8, 88), (8, 72), (24, 72), (24, 56), (40, 56), (40, 40), (56, 40), (56, 24), (72, 24), (72, 10), (92, 10), (92, 88))) + G(4, L((8,72),(24,72)), L((24,56),(40,56)), L((40,40),(56,40)), L((56,24),(72,24)), L((72,10),(92,10))) + G(8, L((4,92),(96,92)), L((8,88),(92,88)))
 worker('Farmer', hat(), [L((60,16),(60,90)), P('M60 16 L80 22 L74 30 L60 24')], extra=[L((50,92),(76,92))])
 worker('Fisherman', hat(), [L((54,14),(92,34)), P('M92 34 Q92 60 80 66'), P('M70 74 Q78 66 88 72 L94 66 L94 80 L88 76 Q78 82 70 74 Z')], extra=[wave(40, 96, 90, 2, 5)])

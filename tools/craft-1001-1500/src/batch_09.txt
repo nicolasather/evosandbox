@@ -16,7 +16,7 @@
 1416|Telescope+Lens|Triangular Optical Prism+Telescope|Hai ống kính viễn vọng ghép đôi|Lăng kính trong ống nhòm
 1417|Lamp+Glass|Candle+Metal|Đèn có chụp kính|Nến trong khung kim loại
 1418|Feather+Wood|Paper+Bamboo|Quạt lông gắn cán|Quạt giấy nan tre
-1419|Heat+Metal|Electric stove+Fan|Kim loại tỏa nhiệt|Bếp điện cùng quạt thổi hơi nóng
+1419|Wire+Heat|Electric stove+Fan|Dây điện trở nóng lên|Bếp điện cùng quạt thổi hơi nóng
 1420|Clay+Mesopotamian Reed Stylus|Plank+Beeswax|Bảng đất sét ghi bằng bút lau|Ván phủ sáp ong
 1421|Engine+Wheel|Henry Ford+Automobile|Động cơ truyền bánh xe|Sản xuất ô tô hàng loạt
 1422|Locomotive+Cart|Railway+Cart|Đầu máy kéo các toa|Toa chạy trên đường ray
@@ -37,7 +37,7 @@
 1437|Sun+Moon|Moon+Earth|Mặt Trăng che Mặt Trời|Bóng của Trái Đất che Mặt Trăng
 1438|Ice+Sun|Ice+Star|Khối băng bay gần Mặt Trời|Băng bay vào quỹ đạo gần sao
 1439|Meteoroid+Air|Meteoroid+Fire|Thiên thạch vào khí quyển|Thiên thạch cháy sáng
-1440|Meteoroid+Gravity|Stone+Planet|Mảnh đá vũ trụ bị hút vào quỹ đạo|Đá trôi trong không gian
+1440|Meteoroid+Gravity|Ceres+Meteoroid|Mảnh đá vũ trụ bị hút vào quỹ đạo|Ceres là vật lớn nhất vành đai tiểu hành tinh
 1441|Night+Sun|Night+Day|Mặt Trời lên sau đêm|Chuyển từ đêm sang ngày
 1442|Sun+Heat|Day+Time|Mùa nắng nóng|Ngày dài
 1443|Leaf+Time|Tree+Wind|Lá đổi màu rồi rụng|Gió làm rụng lá cây

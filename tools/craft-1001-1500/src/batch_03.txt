@@ -8,7 +8,7 @@
 1108|Seaweed+Sulfuric acid|Seaweed+Ash|Courtois tìm ra iot khi xử lý tro rong biển|Tro rong biển chứa iot
 1109|Bone+Carbon|Apatite+Carbon|Khử xương nung ra phốt pho|Khử quặng apatit bằng than ra phốt pho
 1110|Copper+Sulfur|Chalcopyrite+Sulfuric acid|Selen đi cùng lưu huỳnh trong quặng đồng|Xử lý quặng đồng sunfua thu selen
-1111|Chalcopyrite+Sulfur|Cassiterite+Heat|Asen đi cùng quặng đồng sunfua|Nung quặng thiếc có lẫn asen
+1111|Chalcopyrite+Sulfur|Mine+Heat|Asen đi cùng quặng đồng sunfua|Nung quặng khai thác được thì asen bay hơi, ngưng lại thành asen
 1112|Mathematics+Astronomy|Plato+Mathematics|Nữ học giả toán học và thiên văn Alexandria|Học trò trường phái Plato, giảng toán
 1113|Mathematics+Law|Pythagoras+Probability|Luật sư kiêm nhà toán học|Cùng Pascal đặt nền xác suất
 1114|Heat+Physics|Gutta-Percha Submarine Cable+Physics|Nhiệt động lực học, thang nhiệt độ tuyệt đối|Kelvin tính toán cáp điện báo dưới biển

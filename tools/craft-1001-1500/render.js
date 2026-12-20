@@ -9,7 +9,7 @@ function cell(name, inner, mode) {
     const re = /<g data-z="(-?\d+)">([\s\S]*?)<\/g>/g; let m, layers = [];
     while ((m = re.exec(inner))) layers.push([+m[1], m[2]]);
     layers.sort((a, b) => a[0] - b[0]);
-    body = layers.map(([z, s]) => `<g transform="translate(${z*0.9},${-z*0.9})" opacity="${z===0?0.55:1}">${s}</g>`).join('');
+    body = layers.map(([z, s]) => `<g transform="translate(${z*0.45},${-z*0.45})" opacity="${z===0?0.55:1}">${s}</g>`).join('');
     body = `<g transform="translate(-2,3)" opacity="0.18" stroke-width="5">${layers[0]?layers[0][1]:''}</g>` + body;
   }
   return `<div class="c"><svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${body}</svg><div class="n">${name}</div></div>`;

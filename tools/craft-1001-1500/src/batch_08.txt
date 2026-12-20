@@ -39,7 +39,7 @@
 1389|Computer+Algorithm|Software+Keyboard|Người viết mã máy tính|Người gõ phần mềm
 1390|Camera+Light|Photography+Sun|Người chụp ảnh bằng ánh sáng|Người chụp ảnh ngoài nắng
 1391|Book+House|Temple Archive Room+Book|Nhà chứa sách|Phòng lưu trữ có sách
-1392|Fossil+Library|Art+Library|Nơi trưng bày hóa thạch|Nơi lưu giữ nghệ thuật
+1392|Fossil+Library|Cave Art+House|Nơi trưng bày hóa thạch|Nhà giữ gìn tác phẩm nghệ thuật
 1393|Story+Open-Air Amphitheatre|Music+House|Nơi diễn truyện|Nhà có âm nhạc
 1394|Laboratory Glassware Batch+Table|Chemistry+Table|Bàn thí nghiệm với dụng cụ thủy tinh|Bàn hóa học
 1395|Telescope+Tower|Astronomy+House|Tháp đặt kính thiên văn|Nhà quan sát thiên văn

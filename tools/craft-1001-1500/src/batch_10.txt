@@ -14,7 +14,7 @@
 1464|Hide+Sun|Fat+Hide|Lớp da phơi nắng|Da có lớp mỡ bên dưới
 1465|Shoe+Road|Sandal+Land|Bàn chân đi giày trên đường|Bàn chân đi sandal trên đất
 1466|Blood+Love|Blood+Well pump|Máu và tình cảm|Bơm máu như máy bơm giếng
-1467|Memory+Fat|Memory+Blood|Cơ quan lưu giữ ký ức|Ký ức cần máu nuôi dưỡng
+1467|Symbolic Thought+Memory|Memory+Blood|Cơ quan của tư duy và ký ức|Ký ức cần máu nuôi dưỡng
 1468|Lens+Water|Light+Skin|Thấu kính chứa nước|Da nhạy sáng
 1469|Language+Tooth|Food+Tooth|Nơi phát ra lời và có răng|Nơi nhai thức ăn
 1470|Meat+Blood|Meat+Energy|Thịt có máu nuôi|Thịt sinh ra sức
@@ -35,7 +35,7 @@
 1485|Heart+Lion|Knight+Fear|Trái tim sư tử|Hiệp sĩ đối mặt nỗi sợ
 1486|Owl+Book|Teacher+Memory|Cú đọc sách|Thầy gìn giữ ký ức
 1487|Law+Judge|Judge+Sword|Luật do thẩm phán giữ|Thẩm phán cầm gươm công lý
-1488|Bird+Sky|Courage+Law|Chim bay tự do|Dũng khí bảo vệ quyền tự do
+1488|Bird+Sky|Justice+Hope|Chim bay tự do|Công lý và hy vọng mở đường cho tự do
 1489|Flower+Art|Rainbow+Eye|Hoa và nghệ thuật|Mắt ngắm cầu vồng
 1490|Light+Law|Judge+Memory|Ánh sáng soi sách|Thẩm phán nhớ đúng sự việc
 1491|Dream+Story|Brain+Art|Giấc mơ thành truyện|Trí óc sáng tạo nghệ thuật
