@@ -1,0 +1,1156 @@
+{
+ "lot": "1651-1700",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1651,
+   "item": "Orchard",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Tree",
+      "Farm"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Money"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1652,
+   "item": "Apiary",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Honey",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Honey",
+      "Wood"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1653,
+   "item": "Fish farm",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1654,
+   "item": "Ranch",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Horse",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Horse",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1655,
+   "item": "Salt pan",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Salt",
+      "Ice"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Salt",
+      "Wind"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1656,
+   "item": "Refinery",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Crude Oil",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Crude Oil",
+      "Steam"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1657,
+   "item": "Equator",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Earth",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Globe",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1658,
+   "item": "North Pole",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ice",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Glacier",
+      "Compass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1659,
+   "item": "South Pole",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ice",
+      "Sun"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Glacier",
+      "Sun"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1660,
+   "item": "Horizon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sun",
+      "Geometry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Ocean",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1661,
+   "item": "Globe",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Earth",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Earth",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1662,
+   "item": "Year",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Moon",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Moon",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1663,
+   "item": "Month",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Moon",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Moon",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1664,
+   "item": "Week",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Time",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Time",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1665,
+   "item": "Hour",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Time",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Time",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1666,
+   "item": "Constellation",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Star",
+      "Astronomy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Astronomy",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1667,
+   "item": "Beehive",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bee",
+      "Clay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Honey",
+      "Clay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1668,
+   "item": "Termite mound",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Termite",
+      "Clay"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Termite",
+      "Soil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1669,
+   "item": "Herd",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Horse",
+      "Hunting"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Sheep Fleece",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1670,
+   "item": "Swarm",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bee",
+      "Ocean"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Bee",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1671,
+   "item": "Tea ceremony",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Tea Leaf",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Tea Leaf",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1672,
+   "item": "Calligraphy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Writing",
+      "Art"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Ink"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1673,
+   "item": "Origami",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Geometry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1674,
+   "item": "Kung fu",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Hand"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Hand",
+      "Chess"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1675,
+   "item": "Tai chi",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Yoga",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Physics"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1676,
+   "item": "Weaving",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Cloth",
+      "Rope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Cloth",
+      "Wheel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1677,
+   "item": "Tattoo",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Needle",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Needle",
+      "Pencil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1678,
+   "item": "Henna",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Tattoo"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Calligraphy"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1679,
+   "item": "Army",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Soldier",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Soldier",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1680,
+   "item": "Navy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Boat",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Boat",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1681,
+   "item": "Cavalry",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Horse",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Horse",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1682,
+   "item": "Battle",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Iron",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Bow",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1683,
+   "item": "Duel",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bow",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Sword",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1684,
+   "item": "Trench",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Soil",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1685,
+   "item": "Bomb",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Gunpowder",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Chemistry",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1686,
+   "item": "Medal",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Gold",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Gold",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1687,
+   "item": "Alliance",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Army",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Empire",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1688,
+   "item": "Empire",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "City",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Kingdom",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1689,
+   "item": "Republic",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Village",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Writing",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1690,
+   "item": "Kingdom",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Village",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Village",
+      "Castle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1691,
+   "item": "Dynasty",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Kingdom",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Kingdom",
+      "Time"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1692,
+   "item": "Revolution",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Army",
+      "Trade"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Army",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1693,
+   "item": "Colony",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Village",
+      "Road"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Village",
+      "Ocean"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1694,
+   "item": "Border",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Stone",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Law",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1695,
+   "item": "Passport",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Paper",
+      "Customs"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Paper",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1696,
+   "item": "Customs",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Law",
+      "Road"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Trade",
+      "Road"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1697,
+   "item": "Tax",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Money",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Money",
+      "Army"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1698,
+   "item": "Gold coin",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Gold",
+      "Money"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Gold",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1699,
+   "item": "Silver coin",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Silver",
+      "Money"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Silver",
+      "Copper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  },
+  {
+   "no": 1700,
+   "item": "Interest",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Money",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    },
+    {
+     "ingredients": [
+      "Money",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game hoặc catalogue đã có trong file; không trùng game/lô 1–4"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1651_1700/",
+   "weak_art": false
+  }
+ ]
+}

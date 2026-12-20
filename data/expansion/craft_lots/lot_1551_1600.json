@@ -1,0 +1,1156 @@
+{
+ "lot": "1551-1600",
+ "thread": "claude/project-thread-01qj2a",
+ "items": [
+  {
+   "no": 1551,
+   "item": "Diving",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Boat",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Boat",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1552,
+   "item": "Yoga",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Clothing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1553,
+   "item": "Gym",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Steel",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Iron",
+      "Lever"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1554,
+   "item": "Hand",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bone",
+      "Lever"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Bone",
+      "Pencil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1555,
+   "item": "Kidney",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Vaccine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1556,
+   "item": "Enzyme",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Chemistry",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Chemistry",
+      "Vaccine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1557,
+   "item": "Curiosity",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Telescope",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Physics",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1558,
+   "item": "Friendship",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Village",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Trade",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1559,
+   "item": "Zombie",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ash",
+      "Biology"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Ash",
+      "Vaccine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1560,
+   "item": "Cyborg",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Medicine",
+      "Computer"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Medicine",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1561,
+   "item": "Willow",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1562,
+   "item": "Cedar",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Ash"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1563,
+   "item": "Palm",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Sail"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Wheel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1564,
+   "item": "Mangrove",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1565,
+   "item": "Banyan",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Village"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "City"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1566,
+   "item": "Teak",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Wood",
+      "Steel"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Wood",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1567,
+   "item": "Eucalyptus",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Medicine"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Ash"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1568,
+   "item": "Acacia",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Dragon"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1569,
+   "item": "Lily",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Paper"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1570,
+   "item": "Hibiscus",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Chess"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1571,
+   "item": "Chrysanthemum",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Pencil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1572,
+   "item": "Cherry blossom",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Lightning"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1573,
+   "item": "Magnolia",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Pulley"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Axle"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1574,
+   "item": "Bonsai",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Stone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1575,
+   "item": "Sparrow",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Hunting",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1576,
+   "item": "Swallow",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Sail",
+      "Fibre"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Sail",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1577,
+   "item": "Heron",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1578,
+   "item": "Seagull",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Kite",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Kite",
+      "Boat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1579,
+   "item": "Falcon",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Bow",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Kite",
+      "Telescope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1580,
+   "item": "Vulture",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Dragon",
+      "Wood"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Dragon",
+      "Pottery"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1581,
+   "item": "Raven",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Ash",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Ash",
+      "Law"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1582,
+   "item": "Kingfisher",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1583,
+   "item": "Nightingale",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Music",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Music",
+      "Glacier"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1584,
+   "item": "Parakeet",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Plant",
+      "Language"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Plant",
+      "Writing"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1585,
+   "item": "Canary",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Coal",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Coal",
+      "Clock"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1586,
+   "item": "Quail",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hunting",
+      "Plant"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Hunting",
+      "Chess"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1587,
+   "item": "Pheasant",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hunting",
+      "Bow"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Hunting",
+      "Gear"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1588,
+   "item": "Rooster",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Clock",
+      "Fire"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Clock",
+      "Kite"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1589,
+   "item": "Chick",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Hunting",
+      "Smoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Hunting",
+      "Kiln"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1590,
+   "item": "Cod",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Salt"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Iron"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1591,
+   "item": "Herring",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Cloth"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Ruler"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1592,
+   "item": "Anchovy",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Salt",
+      "Boat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Salt",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1593,
+   "item": "Catfish",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Stone"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Rope"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1594,
+   "item": "Swordfish",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Steel",
+      "Boat"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Steel",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1595,
+   "item": "Stingray",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Boat",
+      "Chemistry"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Boat",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1596,
+   "item": "Pufferfish",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Smoke"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Steam"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1597,
+   "item": "Clownfish",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Music"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Glass"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1598,
+   "item": "Barracuda",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Biology",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Biology",
+      "Lightning"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1599,
+   "item": "Mussel",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Fishing",
+      "Pottery"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Kiln"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  },
+  {
+   "no": 1600,
+   "item": "Clam",
+   "type": "đời thật",
+   "recipes": [
+    {
+     "ingredients": [
+      "Salt",
+      "Kiln"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    },
+    {
+     "ingredients": [
+      "Fishing",
+      "Anvil"
+     ],
+     "status": "[Giả định] Claude tự kiểm: nguyên liệu có trong game, cặp không trùng game/lô 1"
+    }
+   ],
+   "art": "data/expansion/craft_lots/art_1551_1600/",
+   "weak_art": false
+  }
+ ]
+}
