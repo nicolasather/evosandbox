@@ -23,7 +23,7 @@ GLASSES = ["C 43,37 5 ~1.1", "C 57,37 5 ~1.1", "L 48,37 52,37 ~1"]
 
 SPEC = [
  ("Cao Xueqin", "đời thật",
-  [("Paper", "Porcelain", "Viết tiểu thuyết gia tộc quý tộc với đồ sứ trên giấy."), ("Paper", "Raw Silk Thread", "Bản thảo chép tay đóng chỉ tơ.")],
+  [("Paper", "Language", "Viết tiểu thuyết bằng ngôn ngữ trên giấy."), ("Paper", "Raw Silk Thread", "Bản thảo chép tay đóng chỉ tơ.")],
   person(["Q 34,26 50,10 66,26 ~1.5", "L 30,28 70,28 ~1.5"], ["Q 72,64 70,80 76,88 ~1.4", "Q 86,64 88,80 82,88 ~1.4", "L 74,62 84,62 ~1.4", "L 74,88 84,88 ~1.4"], ["Q 45,47 50,50 55,47 ~1.1"])),
  ("Sun Tzu", "đời thật",
   [("Bamboo Slips", "War", "Binh pháp chép trên thẻ tre."), ("Teaching", "War", "Dạy nghệ thuật chiến tranh.")],

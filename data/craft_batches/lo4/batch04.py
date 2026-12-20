@@ -42,7 +42,7 @@ def person(head=(), body=(), face=()):
 
 SPEC = [
  ("Black Rat", "đời thật",
-  [("Ship", "Wheat", "Chuột đen theo tàu ăn lúa mì trong hầm."), ("Grain Rodent Barrier", "Ship", "Rào chống chuột cho kho lúa trên tàu; chuột vẫn theo tàu.")],
+  [("Ship", "Wheat", "Chuột đen theo tàu ăn lúa mì trong hầm."), ("Granary", "Ship", "Chuột từ kho lúa theo tàu đi xa.")],
   [(0, ["G 28,60 36,46 58,44 72,52 74,64 60,70 38,70 ~1.8", "G 72,52 88,58 72,64 ~1.6", "Q 28,62 10,70 14,86 ~1.4"]),
    (3, ["C 66,46 4 ~1.2", "L 40,70 40,80 ~1.4", "L 62,70 62,80 ~1.4", "L 88,58 96,55 ~1 @0.7"]), (8, ["D 80,57 1.4"])]),
  ("Rat Flea", "đời thật",
@@ -119,7 +119,7 @@ SPEC = [
   [("Crude Oil", "Treaty", "Các nước ký cấm vận dầu."), ("Crude Oil", "Government", "Chính phủ cấm xuất dầu.")],
   [(0, ["G 30,26 70,26 72,50 70,74 30,74 28,50 ~1.8"]), (3, ["L 29,40 71,40 ~1.4", "L 28,60 72,60 ~1.4"]), (8, ["C 50,50 38 ~1.8", "L 24,76 76,24 ~1.8"])]),
  ("Tulip Bulb", "đời thật",
-  [("Plant", "Silk Road", "Củ tulip theo Con đường Tơ lụa sang châu Âu."), ("Plant", "Tulip Mania", "Củ tulip là mặt hàng đầu cơ.")],
+  [("Plant", "Silk Road", "Củ tulip theo Con đường Tơ lụa sang châu Âu."), ("Plant", "Trade", "Củ tulip là hàng hóa buôn bán.")],
   [(0, ["Q 32,82 50,44 68,82 ~1.8", "Q 32,82 50,98 68,82 ~1.8"]),
    (3, ["L 50,63 50,38 ~1.8", "P 34,38 34,16 42,26 50,10 58,26 66,16 66,38 ~1.7", "Q 34,38 50,50 66,38 ~1.6", "L 44,94 40,99 ~1 @0.6", "L 56,94 60,99 ~1 @0.6"]), (8, ["Q 42,70 50,64 58,70 ~0.9 @0.5", "L 50,38 50,44 ~1 @0.5"])]),
  ("Late Blight", "đời thật",
