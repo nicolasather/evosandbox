@@ -1,0 +1,101 @@
+2151|Cider press|Apple|Hand Screw Press|Ép táo bằng trục vít
+2151|Cider press|Cider|Screw|Máy ép làm ra cider
+2152|Wine press|Grape|Hand Screw Press|Ép nho bằng trục vít
+2152|Wine press|Wine|Screw|Máy ép làm ra rượu vang
+2153|Telegram|Telegraph|Paper|Bản tin điện báo in trên giấy
+2153|Telegram|Samuel Morse|Paper|Người phát minh điện báo và tờ giấy tin
+2154|Telegraph key|Telegraph|Electric switch|Công tắc gõ nhịp cho điện báo
+2154|Telegraph key|Samuel Morse|Electric switch|Công tắc của hệ thống Morse
+2155|Semaphore|Sailor|Cloth|Thủy thủ ra hiệu bằng cờ vải
+2155|Semaphore|Tower|Cloth|Tháp tín hiệu cờ
+2156|Morse code|Samuel Morse|Alphabet|Bảng ký hiệu chấm gạch thay chữ cái
+2156|Morse code|Telegraph|Alphabet|Điện báo truyền chữ cái dạng chấm gạch
+2156|Morse code|Samuel Morse|Telegraph|Mã do Morse tạo cho điện báo
+2157|Smoke signal|Smoke|Blanket|Đậy mở tấm chăn để ngắt khói thành tín hiệu
+2157|Smoke signal|Smoke|Mountain|Khói báo tin từ đỉnh núi
+2158|Postcard|Photo|Paper|Tấm ảnh in trên giấy cứng
+2158|Postcard|Paper|Post office|Giấy gửi qua bưu điện
+2159|Stamp|Post office|Ink|Dấu mực của bưu điện
+2159|Stamp|Paper|Pressure-Sensitive Adhesive|Mảnh giấy có keo dán lên thư
+2160|Mailbox|Post office|Drawer|Hộp đựng thư của bưu điện
+2160|Mailbox|Postcard|Key|Hộp khóa chứa thư từ
+2161|Courier|Motorcycle|Post office|Người chở thư bằng xe máy
+2161|Courier|Truck|Receipt|Chuyển hàng có biên nhận
+2162|Messenger|Horse|Post office|Người cưỡi ngựa đưa thư
+2162|Messenger|Carrier pigeon|Paper|Bồ câu mang giấy tin
+2163|Intercom|Speaker|Microphone|Loa và micro liên lạc hai chiều
+2163|Intercom|Telephone|Wall|Điện thoại gắn tường nội bộ
+2164|Switchboard|Telephone|Electric switch|Tổng đài nối cuộc gọi bằng công tắc
+2164|Switchboard|Telephone|Electric plug|Người trực cắm phích để nối máy
+2165|Phone booth|Telephone|Glass|Máy điện thoại trong buồng kính
+2165|Phone booth|Telephone|Sidewalk|Điện thoại công cộng ven đường
+2166|Cloud storage|Cloud|Server|Máy chủ lưu dữ liệu trên đám mây
+2166|Cloud storage|Data center|Network|Trung tâm dữ liệu nối mạng
+2167|Hard drive|Magnetic Storage Platter|Motor|Đĩa từ quay bằng động cơ
+2167|Hard drive|Magnetic Recording Tape|Computer|Lưu từ tính cho máy tính
+2168|Memory card|Memory chip|Camera|Thẻ nhớ ghi ảnh cho máy ảnh
+2168|Memory card|Memory chip|Plastic|Chip nhớ bọc nhựa
+2169|Flash drive|Memory chip|Key|Chip nhớ gọn như chiếc chìa khóa
+2169|Flash drive|Solid-state drive|Key|Ổ nhớ nhỏ cắm như chìa
+2170|Processor|Chip|Computer|Chip xử lý của máy tính
+2170|Processor|Silicon|Circuit|Mạch tích hợp trên silicon
+2171|Power supply|Electric plug|Transformer Core|Phích cắm qua biến áp hạ điện
+2171|Power supply|Computer|Electricity|Điện cấp cho máy tính
+2172|Cooling fan|Fan|Motor|Quạt chạy bằng động cơ
+2172|Cooling fan|Fan|Computer|Quạt làm mát máy tính
+2173|Gamepad|Game Console|Hand|Thiết bị cầm tay điều khiển máy chơi game
+2173|Gamepad|Video Game|Hand|Tay điều khiển trò chơi
+2174|VR goggles|Glasses|Screen|Kính có màn hình trước mắt
+2174|VR goggles|Mask|Screen|Mặt nạ gắn màn hình
+2175|Drone camera|Drone|Camera|Máy bay không người lái gắn máy ảnh
+2175|Drone camera|Drone|Photo|Chụp ảnh từ trên không
+2176|Smart home|House|Internet|Ngôi nhà nối mạng
+2176|Smart home|Smart speaker|House|Loa thông minh điều khiển ngôi nhà
+2177|Knitting|Yarn|Knitting needle|Dùng kim đan với len
+2177|Knitting|Wool|Needle|Len đan bằng kim
+2178|Crochet|Yarn|Hook|Móc len bằng kim móc
+2178|Crochet|Wool|Hook|Móc sợi len
+2179|Gardening|Garden|Shovel|Xới đất vườn
+2179|Gardening|Garden|Seed|Gieo hạt trong vườn
+2180|Bird watching|Bird|Binoculars|Quan sát chim bằng ống nhòm
+2180|Bird watching|Bird|Forest|Ngắm chim trong rừng
+2181|Camping|Tent|Campfire|Lều và lửa trại
+2181|Camping|Sleeping mat|Forest|Nằm nghỉ trong rừng
+2182|Hiking|Boots|Mountain|Giày leo núi đi đường dài
+2182|Hiking|Boots|Forest|Đi bộ xuyên rừng
+2183|Baking|Oven|Flour|Nướng bột trong lò
+2183|Baking|Oven|Bread dough|Nướng bột nhào
+2184|Reading|Book|Eye|Mắt đọc sách
+2184|Reading|Book|Library|Đọc sách ở thư viện
+2185|Stamp collecting|Stamp|Book|Cuốn album tem
+2185|Stamp collecting|Stamp|Postcard|Tem trên bưu thiếp
+2186|Kite flying|Wind|Thread|Gió kéo diều qua dây
+2186|Kite flying|Wind|Paper|Diều giấy bay trong gió
+2187|Dancing|Music|Foot|Chân bước theo nhạc
+2187|Dancing|Rhythm|Foot|Chân bước theo nhịp
+2188|Singing|Mouth|Melody|Miệng hát giai điệu
+2188|Singing|Lyrics|Melody|Lời bài hát và giai điệu
+2189|Karaoke|Singing|Microphone|Hát với micro
+2189|Karaoke|Lyrics|Screen|Lời bài hát hiện trên màn hình
+2190|Woodworking|Wood|Saw|Cưa gỗ
+2190|Woodworking|Wood|Plane|Bào gỗ
+2191|Metalworking|Metal|Furnace|Nung kim loại trong lò
+2191|Metalworking|Metal|Foundry|Đúc kim loại ở xưởng đúc
+2192|Brewing|Barley|Yeast|Mạch nha lên men
+2192|Brewing|Brewer|Brewery|Người nấu bia ở nhà máy bia
+2193|Beekeeping|Honeybee|Apiary|Nuôi ong ở trại ong
+2193|Beekeeping|Beehive|Farmer|Người nuôi tổ ong
+2194|Stargazing|Star|Telescope|Ngắm sao qua kính thiên văn
+2194|Stargazing|Night|Sky|Bầu trời đêm
+2195|Yarn|Wool|Drop Spindle|Xe len bằng suốt quay
+2195|Yarn|Cotton|Thread|Se bông thành sợi
+2196|Knitting needle|Bamboo|Needle|Kim đan bằng tre
+2196|Knitting needle|Metal|Needle|Kim đan bằng kim loại
+2197|Spool|Thread|Wood|Sợi chỉ quấn quanh lõi gỗ
+2197|Spool|Thread|Wheel|Ống chỉ quay như bánh xe
+2198|Sketchbook|Book|Pen|Sổ để vẽ bằng bút
+2198|Sketchbook|Paper|Graphite|Giấy với than chì
+2199|Watercolor|Water|Pigment Mixture|Màu pha với nước
+2199|Watercolor|Water|Paintbrush|Cọ nhúng nước
+2200|Clay sculpture|Clay|Hand|Nặn đất sét bằng tay
+2200|Clay sculpture|Clay|Art|Nghệ thuật tạo hình bằng đất

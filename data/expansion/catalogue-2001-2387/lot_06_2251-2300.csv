@@ -1,0 +1,101 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2251,Donald Knuth,đời thật,Programming,Algorithm,Người viết về thuật toán lập trình,[Giả định] đạt tự kiểm nghĩa
+2251,Donald Knuth,đời thật,Programmer,Book,Bộ sách kinh điển của lập trình viên,[Giả định] đạt tự kiểm nghĩa
+2252,Dennis Ritchie,đời thật,Programmer,Code,Lập trình viên tạo ngôn ngữ mã,[Giả định] đạt tự kiểm nghĩa
+2252,Dennis Ritchie,đời thật,Programming,Command Line Shell,Ngôn ngữ C và dòng lệnh Unix,[Giả định] đạt tự kiểm nghĩa
+2253,Georgia O'Keeffe,đời thật,Flower,Canvas,Tranh hoa phóng lớn trên vải,[Giả định] đạt tự kiểm nghĩa
+2253,Georgia O'Keeffe,đời thật,Desert,Paintbrush,Cọ vẽ cảnh sa mạc,[Giả định] đạt tự kiểm nghĩa
+2254,Paul Cézanne,đời thật,Apple,Paintbrush,Cọ vẽ tĩnh vật táo,[Giả định] đạt tự kiểm nghĩa
+2254,Paul Cézanne,đời thật,Fruit,Canvas,Tranh trái cây trên vải,[Giả định] đạt tự kiểm nghĩa
+2255,Francisco Goya,đời thật,War,Paintbrush,Cọ vẽ cảnh chiến tranh,[Giả định] đạt tự kiểm nghĩa
+2255,Francisco Goya,đời thật,Spain,Paintbrush,Họa sĩ cung đình Tây Ban Nha,[Giả định] đạt tự kiểm nghĩa
+2256,Diego Velázquez,đời thật,Spain,Oil Paint,Sơn dầu của họa sĩ Tây Ban Nha,[Giả định] đạt tự kiểm nghĩa
+2256,Diego Velázquez,đời thật,King,Canvas,Chân dung nhà vua,[Giả định] đạt tự kiểm nghĩa
+2257,El Greco,đời thật,Church,Paintbrush,Cọ vẽ tranh tôn giáo,[Giả định] đạt tự kiểm nghĩa
+2257,El Greco,đời thật,Spain,Church,Họa sĩ nhà thờ Tây Ban Nha,[Giả định] đạt tự kiểm nghĩa
+2258,Caravaggio,đời thật,Light,Oil Paint,Tương phản sáng tối bằng sơn dầu,[Giả định] đạt tự kiểm nghĩa
+2258,Caravaggio,đời thật,Shadow,Paintbrush,Cọ vẽ bóng tối đậm,[Giả định] đạt tự kiểm nghĩa
+2259,Titian,đời thật,Venice,Oil Paint,Họa sĩ sơn dầu Venice,[Giả định] đạt tự kiểm nghĩa
+2259,Titian,đời thật,Venice,Canvas,Tranh trên vải của Venice,[Giả định] đạt tự kiểm nghĩa
+2260,Botticelli,đời thật,Florence,Paintbrush,Họa sĩ Florence,[Giả định] đạt tự kiểm nghĩa
+2260,Botticelli,đời thật,Florence,Tempera Paint,Tranh sơn tempera ở Florence,[Giả định] đạt tự kiểm nghĩa
+2261,Giotto,đời thật,Church,Fresco,Tranh fresco trong nhà thờ,[Giả định] đạt tự kiểm nghĩa
+2261,Giotto,đời thật,Florence,Wall,Vẽ lên tường ở Florence,[Giả định] đạt tự kiểm nghĩa
+2262,Hokusai,đời thật,Wave,Paintbrush,Cọ vẽ cơn sóng lớn,[Giả định] đạt tự kiểm nghĩa
+2262,Hokusai,đời thật,Fuji,Paintbrush,Cọ vẽ núi Phú Sĩ,[Giả định] đạt tự kiểm nghĩa
+2263,Napoleon III,đời thật,France,Empire,Hoàng đế nước Pháp,[Giả định] đạt tự kiểm nghĩa
+2263,Napoleon III,đời thật,Napoleon Bonaparte,Paris,"Cháu của Napoleon, cải tạo Paris",[Giả định] đạt tự kiểm nghĩa
+2264,Otto von Bismarck,đời thật,Germany,Iron,Chính sách thép và máu,[Giả định] đạt tự kiểm nghĩa
+2264,Otto von Bismarck,đời thật,Germany,Alliance,Hệ thống liên minh của Đức,[Giả định] đạt tự kiểm nghĩa
+2265,Catherine de Medici,đời thật,Florence,Queen,Hoàng hậu gốc Florence,[Giả định] đạt tự kiểm nghĩa
+2265,Catherine de Medici,đời thật,France,Queen,Hoàng hậu nước Pháp,[Giả định] đạt tự kiểm nghĩa
+2266,Suleiman the Magnificent,đời thật,Ottoman,Empire,Đế chế Ottoman hùng mạnh,[Giả định] đạt tự kiểm nghĩa
+2266,Suleiman the Magnificent,đời thật,Istanbul,King,Vua cai trị Istanbul,[Giả định] đạt tự kiểm nghĩa
+2267,Qin Shi Huang,đời thật,China,Empire,Hoàng đế thống nhất Trung Hoa,[Giả định] đạt tự kiểm nghĩa
+2267,Qin Shi Huang,đời thật,Great Wall,King,Vị vua nối các đoạn Vạn Lý Trường Thành,[Giả định] đạt tự kiểm nghĩa
+2268,Kublai Khan,đời thật,Mongol,Dynasty,Hoàng đế lập triều Nguyên,[Giả định] đạt tự kiểm nghĩa
+2268,Kublai Khan,đời thật,Mongol,China,Người Mông Cổ cai trị Trung Hoa,[Giả định] đạt tự kiểm nghĩa
+2269,Ramses II,đời thật,Egypt,Temple,Pharaoh xây đền lớn,[Giả định] đạt tự kiểm nghĩa
+2269,Ramses II,đời thật,Egypt,King,Pharaoh Ai Cập,[Giả định] đạt tự kiểm nghĩa
+2270,Tutankhamun,đời thật,Egypt,Gold,Mặt nạ vàng Ai Cập,[Giả định] đạt tự kiểm nghĩa
+2270,Tutankhamun,đời thật,King,Pyramid,Vua Ai Cập và lăng mộ,[Giả định] đạt tự kiểm nghĩa
+2271,Nebuchadnezzar,đời thật,Mesopotamia,Garden,Vườn treo Babylon,[Giả định] đạt tự kiểm nghĩa
+2271,Nebuchadnezzar,đời thật,Mesopotamia,King,Vua của Babylon,[Giả định] đạt tự kiểm nghĩa
+2272,Xerxes,đời thật,Army,Empire,Đế chế Ba Tư và đạo quân lớn,[Giả định] đạt tự kiểm nghĩa
+2272,Xerxes,đời thật,Bridge,Army,Cầu phao cho quân vượt eo biển Hellespont,[Giả định] đạt tự kiểm nghĩa
+2273,Pericles,đời thật,Athens,Temple,Xây đền Parthenon,[Giả định] đạt tự kiểm nghĩa
+2273,Pericles,đời thật,Athens,Justice,Nền dân chủ Athens,[Giả định] đạt tự kiểm nghĩa
+2274,Hannibal,đời thật,Alps,Army,Vượt dãy Alps với quân đội,[Giả định] đạt tự kiểm nghĩa
+2274,Hannibal,đời thật,Alps,Battle,Chiến dịch qua dãy Alps,[Giả định] đạt tự kiểm nghĩa
+2275,Spartacus,đời thật,Ancient Rome,Revolution,Cuộc nổi dậy chống La Mã,[Giả định] đạt tự kiểm nghĩa
+2275,Spartacus,đời thật,Sword,Freedom,Đấu sĩ cầm gươm giành tự do,[Giả định] đạt tự kiểm nghĩa
+2276,Marcus Aurelius,đời thật,Ancient Rome,Philosophy,Hoàng đế triết gia,[Giả định] đạt tự kiểm nghĩa
+2276,Marcus Aurelius,đời thật,Diary,Empire,Nhật ký của hoàng đế,[Giả định] đạt tự kiểm nghĩa
+2277,Constantine,đời thật,Ancient Rome,Church,Hoàng đế công nhận Kitô giáo,[Giả định] đạt tự kiểm nghĩa
+2277,Constantine,đời thật,Empire,Church,Đế chế và nhà thờ,[Giả định] đạt tự kiểm nghĩa
+2278,Justinian,đời thật,Law,Empire,Bộ luật của đế chế,[Giả định] đạt tự kiểm nghĩa
+2278,Justinian,đời thật,Istanbul,Church,Xây thánh đường lớn ở Constantinople,[Giả định] đạt tự kiểm nghĩa
+2279,Lê Lợi,đời thật,Vietnam,Sword,Thanh gươm khởi nghĩa Lam Sơn,[Giả định] đạt tự kiểm nghĩa
+2279,Lê Lợi,đời thật,Vietnam,Revolution,Cuộc khởi nghĩa giành độc lập,[Giả định] đạt tự kiểm nghĩa
+2280,Ngô Quyền,đời thật,Vietnam,Battle,Trận Bạch Đằng,[Giả định] đạt tự kiểm nghĩa
+2280,Ngô Quyền,đời thật,River,Battle,Trận thủy chiến trên sông,[Giả định] đạt tự kiểm nghĩa
+2281,Hai Bà Trưng,đời thật,Vietnam,Queen,Hai nữ vương nước Việt,[Giả định] đạt tự kiểm nghĩa
+2281,Hai Bà Trưng,đời thật,Queen,Army,Nữ vương chỉ huy quân,[Giả định] đạt tự kiểm nghĩa
+2282,Bà Triệu,đời thật,Vietnam,Army,Nữ tướng nước Việt,[Giả định] đạt tự kiểm nghĩa
+2282,Bà Triệu,đời thật,Queen,Battle,Người phụ nữ ra trận,[Giả định] đạt tự kiểm nghĩa
+2283,Lý Thái Tổ,đời thật,Vietnam,Dynasty,Vị vua lập triều Lý,[Giả định] đạt tự kiểm nghĩa
+2283,Lý Thái Tổ,đời thật,Pagoda,King,"Vua sùng đạo Phật, xây chùa",[Giả định] đạt tự kiểm nghĩa
+2284,Trần Nhân Tông,đời thật,Vietnam,Monk,Vua xuất gia tu hành,[Giả định] đạt tự kiểm nghĩa
+2284,Trần Nhân Tông,đời thật,Monk,King,Vua Phật hoàng,[Giả định] đạt tự kiểm nghĩa
+2285,Nguyễn Trãi,đời thật,Vietnam,Poem,Nhà thơ của Việt Nam,[Giả định] đạt tự kiểm nghĩa
+2285,Nguyễn Trãi,đời thật,Poem,Battle,Bài văn trong cuộc kháng chiến,[Giả định] đạt tự kiểm nghĩa
+2286,Lê Thánh Tông,đời thật,Vietnam,King,Vua của Đại Việt,[Giả định] đạt tự kiểm nghĩa
+2286,Lê Thánh Tông,đời thật,Vietnam,Law,Bộ luật Hồng Đức,[Giả định] đạt tự kiểm nghĩa
+2287,Gia Long,đời thật,Huế,King,Vua đóng đô ở Huế,[Giả định] đạt tự kiểm nghĩa
+2287,Gia Long,đời thật,Vietnam,Empire,Vị hoàng đế đầu triều Nguyễn,[Giả định] đạt tự kiểm nghĩa
+2288,Phan Bội Châu,đời thật,Vietnam,Japan,Phong trào Đông Du,[Giả định] đạt tự kiểm nghĩa
+2288,Phan Bội Châu,đời thật,Japan,Revolution,Cách mạng sang Nhật cầu học,[Giả định] đạt tự kiểm nghĩa
+2289,Võ Nguyên Giáp,đời thật,Fortress,Battle,Chiến thắng Điện Biên Phủ,[Giả định] đạt tự kiểm nghĩa
+2289,Võ Nguyên Giáp,đời thật,Army,Fortress,Vị tướng đánh đồn Điện Biên,[Giả định] đạt tự kiểm nghĩa
+2290,Nguyễn Du,đời thật,Vietnam,Epic,Truyện Kiều,[Giả định] đạt tự kiểm nghĩa
+2290,Nguyễn Du,đời thật,Epic,Poem,Truyện thơ dài,[Giả định] đạt tự kiểm nghĩa
+2291,Xuân Diệu,đời thật,Vietnam,Love,Thi sĩ của tình yêu,[Giả định] đạt tự kiểm nghĩa
+2291,Xuân Diệu,đời thật,Love,Poem,Bài thơ tình,[Giả định] đạt tự kiểm nghĩa
+2292,Trịnh Công Sơn,đời thật,Vietnam,Song,Nhạc sĩ Việt Nam,[Giả định] đạt tự kiểm nghĩa
+2292,Trịnh Công Sơn,đời thật,Song,Love,Tình ca,[Giả định] đạt tự kiểm nghĩa
+2293,Landslide,đời thật,Mountain,Rain,Mưa lớn làm sạt núi,[Giả định] đạt tự kiểm nghĩa
+2293,Landslide,đời thật,Hill,Flood,Nước lũ làm trượt đồi,[Giả định] đạt tự kiểm nghĩa
+2294,Heatwave,đời thật,Summer,Heat,Nắng nóng mùa hè,[Giả định] đạt tự kiểm nghĩa
+2294,Heatwave,đời thật,Air,Heat,Không khí nóng kéo dài,[Giả định] đạt tự kiểm nghĩa
+2295,Blizzard,đời thật,Snow,Wind,Tuyết kèm gió mạnh,[Giả định] đạt tự kiểm nghĩa
+2295,Blizzard,đời thật,Snow,Storm,Bão tuyết,[Giả định] đạt tự kiểm nghĩa
+2296,Hailstorm,đời thật,Ice,Storm,Mưa đá trong cơn bão,[Giả định] đạt tự kiểm nghĩa
+2296,Hailstorm,đời thật,Ice,Cloud,Đá hình thành trong mây,[Giả định] đạt tự kiểm nghĩa
+2297,Typhoon,đời thật,Tropical Cyclone,Pacific Ocean,Bão nhiệt đới ở Thái Bình Dương,[Giả định] đạt tự kiểm nghĩa
+2297,Typhoon,đời thật,Storm,South China Sea,Bão trên Biển Đông,[Giả định] đạt tự kiểm nghĩa
+2298,Levee,đời thật,Flood,Wall,Tường ngăn nước lũ,[Giả định] đạt tự kiểm nghĩa
+2298,Levee,đời thật,Soil,River,Đất đắp bờ sông,[Giả định] đạt tự kiểm nghĩa
+2299,Sandbag,đời thật,Sand,Sack,Bao chứa cát,[Giả định] đạt tự kiểm nghĩa
+2299,Sandbag,đời thật,Flood,Sack,Bao cát chắn lũ,[Giả định] đạt tự kiểm nghĩa
+2300,Siren,đời thật,Fire truck,Loudspeaker,Còi hú trên xe cứu hỏa,[Giả định] đạt tự kiểm nghĩa
+2300,Siren,đời thật,Ambulance,Noise,Tiếng còi xe cứu thương,[Giả định] đạt tự kiểm nghĩa

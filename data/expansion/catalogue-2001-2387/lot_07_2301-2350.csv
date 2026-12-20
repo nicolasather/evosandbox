@@ -1,0 +1,101 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2301,Quill,đời thật,Feather,Ink,Lông chim chấm mực để viết,[Giả định] đạt tự kiểm nghĩa
+2301,Quill,đời thật,Feather,Pen,Lông chim làm bút,[Giả định] đạt tự kiểm nghĩa
+2302,Parchment,đời thật,Hide,Lime,Da ngâm vôi làm giấy da,[Giả định] đạt tự kiểm nghĩa
+2302,Parchment,đời thật,Leather,Scraper,Da nạo mỏng thành giấy da,[Giả định] đạt tự kiểm nghĩa
+2303,Seal ring,đời thật,Ring,Cylinder Seal,Nhẫn mang con dấu,[Giả định] đạt tự kiểm nghĩa
+2303,Seal ring,đời thật,Ring,Stamp,Nhẫn khắc dấu,[Giả định] đạt tự kiểm nghĩa
+2304,Wax seal,đời thật,Beeswax,Seal ring,Sáp đóng dấu bằng nhẫn,[Giả định] đạt tự kiểm nghĩa
+2304,Wax seal,đời thật,Contract,Beeswax,Sáp niêm hợp đồng,[Giả định] đạt tự kiểm nghĩa
+2305,Inkwell,đời thật,Ink,Bottle,Mực đựng trong lọ,[Giả định] đạt tự kiểm nghĩa
+2305,Inkwell,đời thật,Ink,Jar,Mực đựng trong hũ,[Giả định] đạt tự kiểm nghĩa
+2306,Gramophone,đời thật,Edison Tinfoil Phonograph,Needle,Kim đặt lên đĩa nghe nhạc,[Giả định] đạt tự kiểm nghĩa
+2306,Gramophone,đời thật,Music,Needle,Kim đọc rãnh nhạc,[Giả định] đạt tự kiểm nghĩa
+2307,Jukebox,đời thật,Gramophone,Gold coin,Bỏ xu để máy hát phát nhạc,[Giả định] đạt tự kiểm nghĩa
+2307,Jukebox,đời thật,Gramophone,Silver coin,Đồng xu kích hoạt máy hát,[Giả định] đạt tự kiểm nghĩa
+2308,Cassette,đời thật,Magnetic Recording Tape,Plastic,Băng từ trong vỏ nhựa,[Giả định] đạt tự kiểm nghĩa
+2308,Cassette,đời thật,Magnetic Recording Tape,Music,Băng từ thu nhạc,[Giả định] đạt tự kiểm nghĩa
+2309,Walkman,đời thật,Cassette,Headphones,Nghe băng bằng tai nghe,[Giả định] đạt tự kiểm nghĩa
+2309,Walkman,đời thật,Cassette,Battery Cell,Máy phát băng chạy pin,[Giả định] đạt tự kiểm nghĩa
+2310,Rotary phone,đời thật,Telephone,Wheel,Điện thoại có đĩa quay số,[Giả định] đạt tự kiểm nghĩa
+2310,Rotary phone,đời thật,Handset Telephone,Wheel,Ống nghe có đĩa quay,[Giả định] đạt tự kiểm nghĩa
+2311,Punch card,đời thật,Paper,Computer,Thẻ giấy đục lỗ đưa vào máy,[Giả định] đạt tự kiểm nghĩa
+2311,Punch card,đời thật,Paper,Hollerith Tabulating Machine,Thẻ cho máy thống kê Hollerith,[Giả định] đạt tự kiểm nghĩa
+2312,Smart glasses,đời thật,Glasses,Smartphone,Kính hiện thông tin như điện thoại,[Giả định] đạt tự kiểm nghĩa
+2312,Smart glasses,đời thật,Glasses,Camera,Kính có camera,[Giả định] đạt tự kiểm nghĩa
+2313,Virgil,đời thật,Poem,Ancient Rome,Thi sĩ La Mã,[Giả định] đạt tự kiểm nghĩa
+2313,Virgil,đời thật,Epic,Ancient Rome,Sử thi La Mã,[Giả định] đạt tự kiểm nghĩa
+2314,Thomas Kuhn,đời thật,Scientific Method,Revolution,Các cuộc cách mạng khoa học,[Giả định] đạt tự kiểm nghĩa
+2314,Thomas Kuhn,đời thật,Scientist,Philosophy,Triết học khoa học,[Giả định] đạt tự kiểm nghĩa
+2315,Salvador Dalí,đời thật,Clock,Dream,Đồng hồ chảy trong giấc mơ,[Giả định] đạt tự kiểm nghĩa
+2315,Salvador Dalí,đời thật,Dream,Canvas,Tranh siêu thực,[Giả định] đạt tự kiểm nghĩa
+2316,Michelangelo,đời thật,Chisel,Florence,Điêu khắc ở Florence,[Giả định] đạt tự kiểm nghĩa
+2316,Michelangelo,đời thật,Chisel,Rome,Tạc tượng ở La Mã,[Giả định] đạt tự kiểm nghĩa
+2317,Andy Warhol,đời thật,Tin can,Canvas,Tranh lon súp,[Giả định] đạt tự kiểm nghĩa
+2317,Andy Warhol,đời thật,Soup,Paintbrush,Cọ vẽ hộp súp,[Giả định] đạt tự kiểm nghĩa
+2318,Marcel Duchamp,đời thật,Art,Revolution,Nghệ thuật đảo lộn khái niệm,[Giả định] đạt tự kiểm nghĩa
+2318,Marcel Duchamp,đời thật,Art,Sink,Vật dụng thường ngày thành tác phẩm,[Giả định] đạt tự kiểm nghĩa
+2319,Acoustic Guitar,đời thật,Lute,Wire,Đàn dây cổ thành guitar mộc,[Giả định] đạt tự kiểm nghĩa
+2319,Acoustic Guitar,đời thật,Wood,Wire,Thùng gỗ căng dây,[Giả định] đạt tự kiểm nghĩa
+2320,Dough,đời thật,Flour,Water,Bột trộn nước,[Giả định] đạt tự kiểm nghĩa
+2320,Dough,đời thật,Flour,Egg,Bột trộn trứng,[Giả định] đạt tự kiểm nghĩa
+2321,French fries,đời thật,Potato tuber,Vegetable Oil,Khoai chiên trong dầu,[Giả định] đạt tự kiểm nghĩa
+2321,French fries,đời thật,Potato tuber,Frying pan,Khoai chiên trên chảo,[Giả định] đạt tự kiểm nghĩa
+2322,Lemonade,đời thật,Lemon,Water,Chanh pha nước,[Giả định] đạt tự kiểm nghĩa
+2322,Lemonade,đời thật,Lemon,Sugar,Chanh pha đường,[Giả định] đạt tự kiểm nghĩa
+2323,Brandy,đời thật,Wine,Distillery,Rượu vang chưng cất,[Giả định] đạt tự kiểm nghĩa
+2323,Brandy,đời thật,Grape,Distillery,Nho chưng cất,[Giả định] đạt tự kiểm nghĩa
+2324,Champagne,đời thật,Wine,Bubble,Rượu vang sủi bọt,[Giả định] đạt tự kiểm nghĩa
+2324,Champagne,đời thật,Wine,France,Rượu vang vùng Champagne nước Pháp,[Giả định] đạt tự kiểm nghĩa
+2325,Rice wine,đời thật,Rice,Yeast,Gạo lên men,[Giả định] đạt tự kiểm nghĩa
+2325,Rice wine,đời thật,Rice,Brewing,Gạo ủ thành rượu,[Giả định] đạt tự kiểm nghĩa
+2326,Fish and chips,đời thật,Fish,French fries,Cá chiên kèm khoai,[Giả định] đạt tự kiểm nghĩa
+2326,Fish and chips,đời thật,England,French fries,Món khoai chiên của Anh,[Giả định] đạt tự kiểm nghĩa
+2327,Tortilla,đời thật,Corn,Clay Griddle,Bột bắp nướng trên đĩa đất,[Giả định] đạt tự kiểm nghĩa
+2327,Tortilla,đời thật,Maize,Flour,Bột bắp ép mỏng,[Giả định] đạt tự kiểm nghĩa
+2328,Taco,đời thật,Tortilla,Meat,Bánh bắp kẹp thịt,[Giả định] đạt tự kiểm nghĩa
+2328,Taco,đời thật,Tortilla,Salsa,Bánh bắp kèm sốt salsa,[Giả định] đạt tự kiểm nghĩa
+2329,Apple pie,đời thật,Apple,Pie crust,Táo trong vỏ bánh,[Giả định] đạt tự kiểm nghĩa
+2329,Apple pie,đời thật,Apple,Pie,Bánh nướng nhân táo,[Giả định] đạt tự kiểm nghĩa
+2330,Quiche,đời thật,Egg,Pie crust,Trứng sữa trong vỏ bánh,[Giả định] đạt tự kiểm nghĩa
+2330,Quiche,đời thật,Cheese,Pie crust,Phô mai trong vỏ bánh,[Giả định] đạt tự kiểm nghĩa
+2331,Flatbread,đời thật,Dough,Clay Griddle,Bột nhào áp lên đĩa đất nóng,[Giả định] đạt tự kiểm nghĩa
+2331,Flatbread,đời thật,Dough,Flatbread Baking Stone,Bột nướng trên đá,[Giả định] đạt tự kiểm nghĩa
+2332,Naan,đời thật,Flatbread,Yogurt,Bánh dẹt nhào với sữa chua,[Giả định] đạt tự kiểm nghĩa
+2332,Naan,đời thật,Flatbread,Oven,Bánh dẹt nướng lò đất,[Giả định] đạt tự kiểm nghĩa
+2333,Bagel,đời thật,Dough,Ring,Bột nhào vòng tròn,[Giả định] đạt tự kiểm nghĩa
+2333,Bagel,đời thật,Bread,Ring,Bánh mì hình vòng,[Giả định] đạt tự kiểm nghĩa
+2334,Pie crust,đời thật,Flour,Butter,Bột nhào bơ,[Giả định] đạt tự kiểm nghĩa
+2334,Pie crust,đời thật,Dough,Lard,Bột nhào mỡ lợn,[Giả định] đạt tự kiểm nghĩa
+2335,Canned fish,đời thật,Fish,Tin can,Cá trong hộp thiếc,[Giả định] đạt tự kiểm nghĩa
+2335,Canned fish,đời thật,Tuna,Cannery,Cá ngừ đóng hộp,[Giả định] đạt tự kiểm nghĩa
+2336,Rolling pin,đời thật,Wood,Cylinder,Khúc gỗ trụ tròn,[Giả định] đạt tự kiểm nghĩa
+2336,Rolling pin,đời thật,Dough,Wood,Cán gỗ để cán bột,[Giả định] đạt tự kiểm nghĩa
+2337,Mixer,đời thật,Motor,Bowl,Động cơ quay trong tô,[Giả định] đạt tự kiểm nghĩa
+2337,Mixer,đời thật,Motor,Whisk,Động cơ quay que đánh,[Giả định] đạt tự kiểm nghĩa
+2338,Ravioli,đời thật,Dough,Cheese,Vỏ bột bọc phô mai,[Giả định] đạt tự kiểm nghĩa
+2338,Ravioli,đời thật,Dough,Meat,Vỏ bột bọc thịt,[Giả định] đạt tự kiểm nghĩa
+2339,Focaccia,đời thật,Flatbread,Olive oil,Bánh dẹt tẩm dầu ô liu,[Giả định] đạt tự kiểm nghĩa
+2339,Focaccia,đời thật,Dough,Olive oil,Bột nhào dầu ô liu,[Giả định] đạt tự kiểm nghĩa
+2340,Churros,đời thật,Dough,Vegetable Oil,Bột chiên trong dầu,[Giả định] đạt tự kiểm nghĩa
+2340,Churros,đời thật,Dough,Sugar,Bột chiên rắc đường,[Giả định] đạt tự kiểm nghĩa
+2341,Strudel,đời thật,Apple,Dough,Bột cuộn nhân táo,[Giả định] đạt tự kiểm nghĩa
+2341,Strudel,đời thật,Dough,Cinnamon,Bột cuộn quế,[Giả định] đạt tự kiểm nghĩa
+2342,Baklava,đời thật,Dough,Honey,Bột nhiều lớp tẩm mật ong,[Giả định] đạt tự kiểm nghĩa
+2342,Baklava,đời thật,Walnut,Honey,Hạt óc chó tẩm mật ong,[Giả định] đạt tự kiểm nghĩa
+2343,Shawarma,đời thật,Meat,Cooking Spit,Thịt quay trên que xoay,[Giả định] đạt tự kiểm nghĩa
+2343,Shawarma,đời thật,Meat,Flatbread,Thịt cuốn bánh dẹt,[Giả định] đạt tự kiểm nghĩa
+2344,Samosa,đời thật,Potato tuber,Dough,Bột bọc khoai,[Giả định] đạt tự kiểm nghĩa
+2344,Samosa,đời thật,Curry,Dough,Bột bọc nhân cà ri,[Giả định] đạt tự kiểm nghĩa
+2345,Chapati,đời thật,Flatbread,India,Bánh dẹt Ấn Độ,[Giả định] đạt tự kiểm nghĩa
+2345,Chapati,đời thật,Flour,Clay Griddle,Bột nướng trên đĩa đất,[Giả định] đạt tự kiểm nghĩa
+2346,Moon cake,đời thật,Moon,Cake,Bánh tròn như trăng,[Giả định] đạt tự kiểm nghĩa
+2346,Moon cake,đời thật,Lotus,Cake,Bánh nhân hạt sen,[Giả định] đạt tự kiểm nghĩa
+2347,Empanada,đời thật,Pie crust,Meat,Vỏ bánh bọc thịt,[Giả định] đạt tự kiểm nghĩa
+2347,Empanada,đời thật,Pie crust,Onion,Vỏ bánh bọc hành,[Giả định] đạt tự kiểm nghĩa
+2348,Burrito,đời thật,Tortilla,Rice,Bánh bắp cuộn cơm,[Giả định] đạt tự kiểm nghĩa
+2348,Burrito,đời thật,Tortilla,Common bean,Bánh bắp cuộn đậu,[Giả định] đạt tự kiểm nghĩa
+2349,Nachos,đời thật,Tortilla,Cheese sauce,Bánh bắp rưới sốt phô mai,[Giả định] đạt tự kiểm nghĩa
+2349,Nachos,đời thật,Corn,Cheese sauce,Bắp chiên giòn với sốt phô mai,[Giả định] đạt tự kiểm nghĩa
+2350,Enchilada,đời thật,Tortilla,Chili sauce,Bánh bắp phủ sốt ớt,[Giả định] đạt tự kiểm nghĩa
+2350,Enchilada,đời thật,Tortilla,Cheese,Bánh bắp cuộn phô mai,[Giả định] đạt tự kiểm nghĩa

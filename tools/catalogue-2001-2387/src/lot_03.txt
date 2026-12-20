@@ -1,0 +1,105 @@
+2101|Racetrack|Race|Stadium|Cuộc đua diễn ra trong sân vận động
+2101|Racetrack|Race|Road|Đường chạy vòng cho cuộc đua
+2102|Gymnasium|Gym|School|Phòng tập thể chất của trường
+2102|Gymnasium|Gym|Roof|Phòng tập có mái che
+2103|Climbing wall|Climbing|Wall|Bức tường để leo
+2103|Climbing wall|Rope|Wall|Dây bảo hộ treo trên tường
+2104|Baroque|Church|Gold|Nhà thờ dát vàng lộng lẫy
+2104|Baroque|Rembrandt|Church|Họa sĩ Baroque và nhà thờ
+2105|Gothic|Church|Keyed Stone Arch|Nhà thờ với vòm đá nhọn
+2105|Gothic|Church|Glass|Nhà thờ với kính màu cao vút
+2106|Gallery|Museum building|Oil Paint|Phòng trưng bày tranh sơn dầu
+2106|Gallery|Museum|Paintbrush|Bảo tàng và cọ vẽ
+2107|Canvas|Cotton|Sail|Vải bạt dệt từ bông dùng làm buồm
+2107|Canvas|Hemp plant|Weaving|Sợi gai dệt thành vải bạt
+2107|Canvas|Linen|Tent|Vải lanh dệt dày làm lều
+2108|Fresco|Plaster|Paintbrush|Vẽ trên lớp vữa ướt
+2108|Fresco|Wall|Pigment Mixture|Màu pha vẽ lên tường
+2109|Mosaic|Tile|Glass|Ghép mảnh gạch và thủy tinh
+2109|Mosaic|Decorative Tile|Plaster|Gạch trang trí gắn vào vữa
+2110|Mural|Wall|Paintbrush|Cọ vẽ lên tường lớn
+2110|Mural|Wall|Fresco|Tranh fresco lớn trên tường
+2111|Momentum|Velocity|Stone|Hòn đá có vận tốc mang động lượng
+2111|Momentum|Force|Time|Lực tác dụng trong thời gian
+2112|Frequency|Wave|Time|Số sóng trong một đơn vị thời gian
+2112|Frequency|Tuning Fork|Note|Âm thoa phát nốt có tần số xác định
+2113|Amplitude|Wave|Energy|Năng lượng quyết định biên độ sóng
+2113|Amplitude|Wave|Loudspeaker|Loa phát sóng với độ lớn khác nhau
+2114|Resonance|Tuning Fork|Glass|Âm thoa làm ly thủy tinh rung theo
+2114|Resonance|Frequency|Bell|Chuông ngân theo đúng tần số
+2115|Sphere|Globe|Geometry|Quả địa cầu là hình cầu
+2115|Sphere|Football|Geometry|Quả bóng là hình cầu
+2116|Cylinder|Barrel|Geometry|Thùng là hình trụ
+2116|Cylinder|Pipe|Geometry|Ống là hình trụ
+2116|Cylinder|Tin can|Geometry|Lon là hình trụ
+2117|Kiwi|Fruit|New Zealand|Quả có gắn với New Zealand
+2117|Kiwi|Vineyard|New Zealand|Giàn leo trồng ở New Zealand
+2118|Date fruit|Palm|Fruit|Quả của cây cọ
+2118|Date fruit|Oasis|Palm|Cọ trong ốc đảo
+2118|Date fruit|Desert|Fruit|Quả ngọt vùng sa mạc
+2119|Rambutan|Lychee|Rainforest|Họ hàng vải mọc ở rừng mưa
+2119|Rambutan|Fruit|Jungle|Quả lông của rừng nhiệt đới
+2120|Mangosteen|Fruit|Tropics|Quả vùng nhiệt đới
+2120|Mangosteen|Lychee|Jungle|Quả trắng ngọt họ hàng vải
+2121|Passion fruit|Fruit|Flower|Quả từ hoa lạc tiên
+2121|Passion fruit|Love|Fruit|Tên gọi gắn với tình yêu
+2122|Starfruit|Star|Fruit|Quả cắt ngang hình ngôi sao
+2122|Starfruit|Star|Mango|Quả nhiệt đới hình sao
+2123|Blackberry|Raspberry|Night|Quả mâm xôi chín sẫm
+2123|Blackberry|Blueberry|Night|Quả mọng sẫm màu
+2124|Artichoke|Vegetable|Flower|Rau là nụ hoa
+2124|Artichoke|Sunflower|Vegetable|Họ hàng hoa hướng dương ăn được
+2125|Bean sprout|Mung bean|Water|Đỗ xanh ngâm nước nảy mầm
+2125|Bean sprout|Soybean|Water|Đậu nành ngâm nước nảy mầm
+2126|Lotus root|Lotus|Root|Rễ của cây sen
+2126|Lotus root|Lotus|Pond|Củ sen dưới ao
+2127|Bamboo shoot|Bamboo|Root|Mầm tre mọc từ rễ
+2127|Bamboo shoot|Bamboo|Soil|Măng nhú lên từ đất
+2128|Seaweed salad|Seaweed|Salad|Salad làm từ rong biển
+2128|Seaweed salad|Kelp|Vinegar|Tảo bẹ trộn giấm
+2128|Seaweed salad|Seaweed|Sesame|Rong biển rắc mè
+2129|Pickled cabbage|Cabbage|Brine|Cải muối trong nước muối
+2129|Pickled cabbage|Cabbage|Vinegar|Cải ngâm giấm
+2130|Sage|Sage herb|Garden|Cây xô thơm trồng trong vườn
+2130|Sage|Thyme|Rosemary|Họ cây gia vị cùng nhóm
+2131|Chive|Onion|Grass|Hành lá như lá cỏ
+2131|Chive|Garlic|Grass|Lá nhỏ mùi hành tỏi
+2132|Peppermint|Mint|Peppercorn|Bạc hà vị cay
+2132|Peppermint|Mint|Chili pepper|Bạc hà the cay
+2133|Cardamom|Ginger|Seed|Hạt họ gừng
+2133|Cardamom|Spice route|India|Gia vị Ấn Độ trên con đường hương liệu
+2134|Cumin|Coriander|Seed|Hạt thơm họ rau mùi
+2134|Cumin|Spice route|Egypt|Gia vị cổ Ai Cập
+2135|Paprika|Chili pepper|Quern-stone|Ớt xay bằng cối
+2135|Paprika|Bell pepper|Mill|Ớt chuông xay thành bột
+2136|Saffron spice|Flower|Gold|Nhụy hoa đắt như vàng
+2136|Saffron spice|Spice route|Flower|Nhụy hoa theo con đường hương liệu
+2137|Star anise|Star|Clove|Hương liệu hình sao
+2137|Star anise|Star|Spice route|Sao trên đường hương liệu
+2138|Poppy seed|Flower|Seed|Hạt của hoa anh túc
+2138|Poppy seed|Cake|Seed|Hạt rắc lên bánh
+2139|Quail egg|Quail|Egg|Trứng chim cút
+2139|Quail egg|Quail|Nest|Trứng trong ổ chim cút
+2140|Duck egg|Duck|Egg|Trứng vịt
+2140|Duck egg|Egg|Pond|Trứng của loài sống ở ao
+2141|Salted egg|Duck egg|Salt|Trứng vịt muối
+2141|Salted egg|Egg|Brine|Trứng ngâm nước muối
+2142|Egg yolk|Egg|Sun|Lòng đỏ vàng như mặt trời
+2142|Egg yolk|Egg|Bowl|Tách trứng vào bát lấy lòng đỏ
+2143|Egg white|Egg|Cloud|Lòng trắng đánh bông như mây
+2143|Egg white|Egg|Whisk|Dùng máy đánh trứng tách lòng trắng
+2144|Cheese wheel|Cheese|Wheel|Phô mai tròn như bánh xe
+2144|Cheese wheel|Cheese|Cellar Storage Room|Phô mai ủ trong hầm
+2145|Milk bottle|Milk|Bottle|Sữa đựng trong chai
+2145|Milk bottle|Cow|Bottle|Sữa bò đóng chai
+2146|Honeycomb|Honeybee|Beeswax|Ong xây tổ từ sáp
+2146|Honeycomb|Beehive|Honey|Tổ ong chứa mật
+2147|Beeswax candle|Beeswax|Thread|Sáp quanh bấc tạo nến
+2147|Beeswax candle|Beeswax|Candle|Nến làm từ sáp ong
+2148|Royal jelly|Honeybee|Queen|Ong thợ nuôi ong chúa
+2148|Royal jelly|Beehive|Queen|Tổ ong có ong chúa
+2149|Propolis|Beehive|Plant Resin|Ong trét nhựa cây vào tổ
+2149|Propolis|Honeybee|Plant Resin|Ong thu nhựa cây
+2150|Mead|Honey|Yeast|Mật ong lên men với men
+2150|Mead|Honey|Water|Mật ong pha nước rồi lên men
+2150|Mead|Honey|Wine|Rượu nền mật ong

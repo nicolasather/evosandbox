@@ -1,0 +1,102 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2151,Cider press,đời thật,Apple,Hand Screw Press,Ép táo bằng trục vít,[Giả định] đạt tự kiểm nghĩa
+2151,Cider press,đời thật,Cider,Screw,Máy ép làm ra cider,[Giả định] đạt tự kiểm nghĩa
+2152,Wine press,đời thật,Grape,Hand Screw Press,Ép nho bằng trục vít,[Giả định] đạt tự kiểm nghĩa
+2152,Wine press,đời thật,Wine,Screw,Máy ép làm ra rượu vang,[Giả định] đạt tự kiểm nghĩa
+2153,Telegram,đời thật,Telegraph,Paper,Bản tin điện báo in trên giấy,[Giả định] đạt tự kiểm nghĩa
+2153,Telegram,đời thật,Samuel Morse,Paper,Người phát minh điện báo và tờ giấy tin,[Giả định] đạt tự kiểm nghĩa
+2154,Telegraph key,đời thật,Telegraph,Electric switch,Công tắc gõ nhịp cho điện báo,[Giả định] đạt tự kiểm nghĩa
+2154,Telegraph key,đời thật,Samuel Morse,Electric switch,Công tắc của hệ thống Morse,[Giả định] đạt tự kiểm nghĩa
+2155,Semaphore,đời thật,Sailor,Cloth,Thủy thủ ra hiệu bằng cờ vải,[Giả định] đạt tự kiểm nghĩa
+2155,Semaphore,đời thật,Tower,Cloth,Tháp tín hiệu cờ,[Giả định] đạt tự kiểm nghĩa
+2156,Morse code,đời thật,Samuel Morse,Alphabet,Bảng ký hiệu chấm gạch thay chữ cái,[Giả định] đạt tự kiểm nghĩa
+2156,Morse code,đời thật,Telegraph,Alphabet,Điện báo truyền chữ cái dạng chấm gạch,[Giả định] đạt tự kiểm nghĩa
+2156,Morse code,đời thật,Samuel Morse,Telegraph,Mã do Morse tạo cho điện báo,[Giả định] đạt tự kiểm nghĩa
+2157,Smoke signal,đời thật,Smoke,Blanket,Đậy mở tấm chăn để ngắt khói thành tín hiệu,[Giả định] đạt tự kiểm nghĩa
+2157,Smoke signal,đời thật,Smoke,Mountain,Khói báo tin từ đỉnh núi,[Giả định] đạt tự kiểm nghĩa
+2158,Postcard,đời thật,Photo,Paper,Tấm ảnh in trên giấy cứng,[Giả định] đạt tự kiểm nghĩa
+2158,Postcard,đời thật,Paper,Post office,Giấy gửi qua bưu điện,[Giả định] đạt tự kiểm nghĩa
+2159,Stamp,đời thật,Post office,Ink,Dấu mực của bưu điện,[Giả định] đạt tự kiểm nghĩa
+2159,Stamp,đời thật,Paper,Pressure-Sensitive Adhesive,Mảnh giấy có keo dán lên thư,[Giả định] đạt tự kiểm nghĩa
+2160,Mailbox,đời thật,Post office,Drawer,Hộp đựng thư của bưu điện,[Giả định] đạt tự kiểm nghĩa
+2160,Mailbox,đời thật,Postcard,Key,Hộp khóa chứa thư từ,[Giả định] đạt tự kiểm nghĩa
+2161,Courier,đời thật,Motorcycle,Post office,Người chở thư bằng xe máy,[Giả định] đạt tự kiểm nghĩa
+2161,Courier,đời thật,Truck,Receipt,Chuyển hàng có biên nhận,[Giả định] đạt tự kiểm nghĩa
+2162,Messenger,đời thật,Horse,Post office,Người cưỡi ngựa đưa thư,[Giả định] đạt tự kiểm nghĩa
+2162,Messenger,đời thật,Carrier pigeon,Paper,Bồ câu mang giấy tin,[Giả định] đạt tự kiểm nghĩa
+2163,Intercom,đời thật,Speaker,Microphone,Loa và micro liên lạc hai chiều,[Giả định] đạt tự kiểm nghĩa
+2163,Intercom,đời thật,Telephone,Wall,Điện thoại gắn tường nội bộ,[Giả định] đạt tự kiểm nghĩa
+2164,Switchboard,đời thật,Telephone,Electric switch,Tổng đài nối cuộc gọi bằng công tắc,[Giả định] đạt tự kiểm nghĩa
+2164,Switchboard,đời thật,Telephone,Electric plug,Người trực cắm phích để nối máy,[Giả định] đạt tự kiểm nghĩa
+2165,Phone booth,đời thật,Telephone,Glass,Máy điện thoại trong buồng kính,[Giả định] đạt tự kiểm nghĩa
+2165,Phone booth,đời thật,Telephone,Sidewalk,Điện thoại công cộng ven đường,[Giả định] đạt tự kiểm nghĩa
+2166,Cloud storage,đời thật,Cloud,Server,Máy chủ lưu dữ liệu trên đám mây,[Giả định] đạt tự kiểm nghĩa
+2166,Cloud storage,đời thật,Data center,Network,Trung tâm dữ liệu nối mạng,[Giả định] đạt tự kiểm nghĩa
+2167,Hard drive,đời thật,Magnetic Storage Platter,Motor,Đĩa từ quay bằng động cơ,[Giả định] đạt tự kiểm nghĩa
+2167,Hard drive,đời thật,Magnetic Recording Tape,Computer,Lưu từ tính cho máy tính,[Giả định] đạt tự kiểm nghĩa
+2168,Memory card,đời thật,Memory chip,Camera,Thẻ nhớ ghi ảnh cho máy ảnh,[Giả định] đạt tự kiểm nghĩa
+2168,Memory card,đời thật,Memory chip,Plastic,Chip nhớ bọc nhựa,[Giả định] đạt tự kiểm nghĩa
+2169,Flash drive,đời thật,Memory chip,Key,Chip nhớ gọn như chiếc chìa khóa,[Giả định] đạt tự kiểm nghĩa
+2169,Flash drive,đời thật,Solid-state drive,Key,Ổ nhớ nhỏ cắm như chìa,[Giả định] đạt tự kiểm nghĩa
+2170,Processor,đời thật,Chip,Computer,Chip xử lý của máy tính,[Giả định] đạt tự kiểm nghĩa
+2170,Processor,đời thật,Silicon,Circuit,Mạch tích hợp trên silicon,[Giả định] đạt tự kiểm nghĩa
+2171,Power supply,đời thật,Electric plug,Transformer Core,Phích cắm qua biến áp hạ điện,[Giả định] đạt tự kiểm nghĩa
+2171,Power supply,đời thật,Computer,Electricity,Điện cấp cho máy tính,[Giả định] đạt tự kiểm nghĩa
+2172,Cooling fan,đời thật,Fan,Motor,Quạt chạy bằng động cơ,[Giả định] đạt tự kiểm nghĩa
+2172,Cooling fan,đời thật,Fan,Computer,Quạt làm mát máy tính,[Giả định] đạt tự kiểm nghĩa
+2173,Gamepad,đời thật,Game Console,Hand,Thiết bị cầm tay điều khiển máy chơi game,[Giả định] đạt tự kiểm nghĩa
+2173,Gamepad,đời thật,Video Game,Hand,Tay điều khiển trò chơi,[Giả định] đạt tự kiểm nghĩa
+2174,VR goggles,đời thật,Glasses,Screen,Kính có màn hình trước mắt,[Giả định] đạt tự kiểm nghĩa
+2174,VR goggles,đời thật,Mask,Screen,Mặt nạ gắn màn hình,[Giả định] đạt tự kiểm nghĩa
+2175,Drone camera,đời thật,Drone,Camera,Máy bay không người lái gắn máy ảnh,[Giả định] đạt tự kiểm nghĩa
+2175,Drone camera,đời thật,Drone,Photo,Chụp ảnh từ trên không,[Giả định] đạt tự kiểm nghĩa
+2176,Smart home,đời thật,House,Internet,Ngôi nhà nối mạng,[Giả định] đạt tự kiểm nghĩa
+2176,Smart home,đời thật,Smart speaker,House,Loa thông minh điều khiển ngôi nhà,[Giả định] đạt tự kiểm nghĩa
+2177,Knitting,đời thật,Yarn,Knitting needle,Dùng kim đan với len,[Giả định] đạt tự kiểm nghĩa
+2177,Knitting,đời thật,Wool,Needle,Len đan bằng kim,[Giả định] đạt tự kiểm nghĩa
+2178,Crochet,đời thật,Yarn,Hook,Móc len bằng kim móc,[Giả định] đạt tự kiểm nghĩa
+2178,Crochet,đời thật,Wool,Hook,Móc sợi len,[Giả định] đạt tự kiểm nghĩa
+2179,Gardening,đời thật,Garden,Shovel,Xới đất vườn,[Giả định] đạt tự kiểm nghĩa
+2179,Gardening,đời thật,Garden,Seed,Gieo hạt trong vườn,[Giả định] đạt tự kiểm nghĩa
+2180,Bird watching,đời thật,Bird,Binoculars,Quan sát chim bằng ống nhòm,[Giả định] đạt tự kiểm nghĩa
+2180,Bird watching,đời thật,Bird,Forest,Ngắm chim trong rừng,[Giả định] đạt tự kiểm nghĩa
+2181,Camping,đời thật,Tent,Campfire,Lều và lửa trại,[Giả định] đạt tự kiểm nghĩa
+2181,Camping,đời thật,Sleeping mat,Forest,Nằm nghỉ trong rừng,[Giả định] đạt tự kiểm nghĩa
+2182,Hiking,đời thật,Boots,Mountain,Giày leo núi đi đường dài,[Giả định] đạt tự kiểm nghĩa
+2182,Hiking,đời thật,Boots,Forest,Đi bộ xuyên rừng,[Giả định] đạt tự kiểm nghĩa
+2183,Baking,đời thật,Oven,Flour,Nướng bột trong lò,[Giả định] đạt tự kiểm nghĩa
+2183,Baking,đời thật,Oven,Bread dough,Nướng bột nhào,[Giả định] đạt tự kiểm nghĩa
+2184,Reading,đời thật,Book,Eye,Mắt đọc sách,[Giả định] đạt tự kiểm nghĩa
+2184,Reading,đời thật,Book,Library,Đọc sách ở thư viện,[Giả định] đạt tự kiểm nghĩa
+2185,Stamp collecting,đời thật,Stamp,Book,Cuốn album tem,[Giả định] đạt tự kiểm nghĩa
+2185,Stamp collecting,đời thật,Stamp,Postcard,Tem trên bưu thiếp,[Giả định] đạt tự kiểm nghĩa
+2186,Kite flying,đời thật,Wind,Thread,Gió kéo diều qua dây,[Giả định] đạt tự kiểm nghĩa
+2186,Kite flying,đời thật,Wind,Paper,Diều giấy bay trong gió,[Giả định] đạt tự kiểm nghĩa
+2187,Dancing,đời thật,Music,Foot,Chân bước theo nhạc,[Giả định] đạt tự kiểm nghĩa
+2187,Dancing,đời thật,Rhythm,Foot,Chân bước theo nhịp,[Giả định] đạt tự kiểm nghĩa
+2188,Singing,đời thật,Mouth,Melody,Miệng hát giai điệu,[Giả định] đạt tự kiểm nghĩa
+2188,Singing,đời thật,Lyrics,Melody,Lời bài hát và giai điệu,[Giả định] đạt tự kiểm nghĩa
+2189,Karaoke,đời thật,Singing,Microphone,Hát với micro,[Giả định] đạt tự kiểm nghĩa
+2189,Karaoke,đời thật,Lyrics,Screen,Lời bài hát hiện trên màn hình,[Giả định] đạt tự kiểm nghĩa
+2190,Woodworking,đời thật,Wood,Saw,Cưa gỗ,[Giả định] đạt tự kiểm nghĩa
+2190,Woodworking,đời thật,Wood,Plane,Bào gỗ,[Giả định] đạt tự kiểm nghĩa
+2191,Metalworking,đời thật,Metal,Furnace,Nung kim loại trong lò,[Giả định] đạt tự kiểm nghĩa
+2191,Metalworking,đời thật,Metal,Foundry,Đúc kim loại ở xưởng đúc,[Giả định] đạt tự kiểm nghĩa
+2192,Brewing,đời thật,Barley,Yeast,Mạch nha lên men,[Giả định] đạt tự kiểm nghĩa
+2192,Brewing,đời thật,Brewer,Brewery,Người nấu bia ở nhà máy bia,[Giả định] đạt tự kiểm nghĩa
+2193,Beekeeping,đời thật,Honeybee,Apiary,Nuôi ong ở trại ong,[Giả định] đạt tự kiểm nghĩa
+2193,Beekeeping,đời thật,Beehive,Farmer,Người nuôi tổ ong,[Giả định] đạt tự kiểm nghĩa
+2194,Stargazing,đời thật,Star,Telescope,Ngắm sao qua kính thiên văn,[Giả định] đạt tự kiểm nghĩa
+2194,Stargazing,đời thật,Night,Sky,Bầu trời đêm,[Giả định] đạt tự kiểm nghĩa
+2195,Yarn,đời thật,Wool,Drop Spindle,Xe len bằng suốt quay,[Giả định] đạt tự kiểm nghĩa
+2195,Yarn,đời thật,Cotton,Thread,Se bông thành sợi,[Giả định] đạt tự kiểm nghĩa
+2196,Knitting needle,đời thật,Bamboo,Needle,Kim đan bằng tre,[Giả định] đạt tự kiểm nghĩa
+2196,Knitting needle,đời thật,Metal,Needle,Kim đan bằng kim loại,[Giả định] đạt tự kiểm nghĩa
+2197,Spool,đời thật,Thread,Wood,Sợi chỉ quấn quanh lõi gỗ,[Giả định] đạt tự kiểm nghĩa
+2197,Spool,đời thật,Thread,Wheel,Ống chỉ quay như bánh xe,[Giả định] đạt tự kiểm nghĩa
+2198,Sketchbook,đời thật,Book,Pen,Sổ để vẽ bằng bút,[Giả định] đạt tự kiểm nghĩa
+2198,Sketchbook,đời thật,Paper,Graphite,Giấy với than chì,[Giả định] đạt tự kiểm nghĩa
+2199,Watercolor,đời thật,Water,Pigment Mixture,Màu pha với nước,[Giả định] đạt tự kiểm nghĩa
+2199,Watercolor,đời thật,Water,Paintbrush,Cọ nhúng nước,[Giả định] đạt tự kiểm nghĩa
+2200,Clay sculpture,đời thật,Clay,Hand,Nặn đất sét bằng tay,[Giả định] đạt tự kiểm nghĩa
+2200,Clay sculpture,đời thật,Clay,Art,Nghệ thuật tạo hình bằng đất,[Giả định] đạt tự kiểm nghĩa

@@ -1,0 +1,106 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+2101,Racetrack,đời thật,Race,Stadium,Cuộc đua diễn ra trong sân vận động,[Giả định] đạt tự kiểm nghĩa
+2101,Racetrack,đời thật,Race,Road,Đường chạy vòng cho cuộc đua,[Giả định] đạt tự kiểm nghĩa
+2102,Gymnasium,đời thật,Gym,School,Phòng tập thể chất của trường,[Giả định] đạt tự kiểm nghĩa
+2102,Gymnasium,đời thật,Gym,Roof,Phòng tập có mái che,[Giả định] đạt tự kiểm nghĩa
+2103,Climbing wall,đời thật,Climbing,Wall,Bức tường để leo,[Giả định] đạt tự kiểm nghĩa
+2103,Climbing wall,đời thật,Rope,Wall,Dây bảo hộ treo trên tường,[Giả định] đạt tự kiểm nghĩa
+2104,Baroque,đời thật,Church,Gold,Nhà thờ dát vàng lộng lẫy,[Giả định] đạt tự kiểm nghĩa
+2104,Baroque,đời thật,Rembrandt,Church,Họa sĩ Baroque và nhà thờ,[Giả định] đạt tự kiểm nghĩa
+2105,Gothic,đời thật,Church,Keyed Stone Arch,Nhà thờ với vòm đá nhọn,[Giả định] đạt tự kiểm nghĩa
+2105,Gothic,đời thật,Church,Glass,Nhà thờ với kính màu cao vút,[Giả định] đạt tự kiểm nghĩa
+2106,Gallery,đời thật,Museum building,Oil Paint,Phòng trưng bày tranh sơn dầu,[Giả định] đạt tự kiểm nghĩa
+2106,Gallery,đời thật,Museum,Paintbrush,Bảo tàng và cọ vẽ,[Giả định] đạt tự kiểm nghĩa
+2107,Canvas,đời thật,Cotton,Sail,Vải bạt dệt từ bông dùng làm buồm,[Giả định] đạt tự kiểm nghĩa
+2107,Canvas,đời thật,Hemp plant,Weaving,Sợi gai dệt thành vải bạt,[Giả định] đạt tự kiểm nghĩa
+2107,Canvas,đời thật,Linen,Tent,Vải lanh dệt dày làm lều,[Giả định] đạt tự kiểm nghĩa
+2108,Fresco,đời thật,Plaster,Paintbrush,Vẽ trên lớp vữa ướt,[Giả định] đạt tự kiểm nghĩa
+2108,Fresco,đời thật,Wall,Pigment Mixture,Màu pha vẽ lên tường,[Giả định] đạt tự kiểm nghĩa
+2109,Mosaic,đời thật,Tile,Glass,Ghép mảnh gạch và thủy tinh,[Giả định] đạt tự kiểm nghĩa
+2109,Mosaic,đời thật,Decorative Tile,Plaster,Gạch trang trí gắn vào vữa,[Giả định] đạt tự kiểm nghĩa
+2110,Mural,đời thật,Wall,Paintbrush,Cọ vẽ lên tường lớn,[Giả định] đạt tự kiểm nghĩa
+2110,Mural,đời thật,Wall,Fresco,Tranh fresco lớn trên tường,[Giả định] đạt tự kiểm nghĩa
+2111,Momentum,đời thật,Velocity,Stone,Hòn đá có vận tốc mang động lượng,[Giả định] đạt tự kiểm nghĩa
+2111,Momentum,đời thật,Force,Time,Lực tác dụng trong thời gian,[Giả định] đạt tự kiểm nghĩa
+2112,Frequency,đời thật,Wave,Time,Số sóng trong một đơn vị thời gian,[Giả định] đạt tự kiểm nghĩa
+2112,Frequency,đời thật,Tuning Fork,Note,Âm thoa phát nốt có tần số xác định,[Giả định] đạt tự kiểm nghĩa
+2113,Amplitude,đời thật,Wave,Energy,Năng lượng quyết định biên độ sóng,[Giả định] đạt tự kiểm nghĩa
+2113,Amplitude,đời thật,Wave,Loudspeaker,Loa phát sóng với độ lớn khác nhau,[Giả định] đạt tự kiểm nghĩa
+2114,Resonance,đời thật,Tuning Fork,Glass,Âm thoa làm ly thủy tinh rung theo,[Giả định] đạt tự kiểm nghĩa
+2114,Resonance,đời thật,Frequency,Bell,Chuông ngân theo đúng tần số,[Giả định] đạt tự kiểm nghĩa
+2115,Sphere,đời thật,Globe,Geometry,Quả địa cầu là hình cầu,[Giả định] đạt tự kiểm nghĩa
+2115,Sphere,đời thật,Football,Geometry,Quả bóng là hình cầu,[Giả định] đạt tự kiểm nghĩa
+2116,Cylinder,đời thật,Barrel,Geometry,Thùng là hình trụ,[Giả định] đạt tự kiểm nghĩa
+2116,Cylinder,đời thật,Pipe,Geometry,Ống là hình trụ,[Giả định] đạt tự kiểm nghĩa
+2116,Cylinder,đời thật,Tin can,Geometry,Lon là hình trụ,[Giả định] đạt tự kiểm nghĩa
+2117,Kiwi,đời thật,Fruit,New Zealand,Quả có gắn với New Zealand,[Giả định] đạt tự kiểm nghĩa
+2117,Kiwi,đời thật,Vineyard,New Zealand,Giàn leo trồng ở New Zealand,[Giả định] đạt tự kiểm nghĩa
+2118,Date fruit,đời thật,Palm,Fruit,Quả của cây cọ,[Giả định] đạt tự kiểm nghĩa
+2118,Date fruit,đời thật,Oasis,Palm,Cọ trong ốc đảo,[Giả định] đạt tự kiểm nghĩa
+2118,Date fruit,đời thật,Desert,Fruit,Quả ngọt vùng sa mạc,[Giả định] đạt tự kiểm nghĩa
+2119,Rambutan,đời thật,Lychee,Rainforest,Họ hàng vải mọc ở rừng mưa,[Giả định] đạt tự kiểm nghĩa
+2119,Rambutan,đời thật,Fruit,Jungle,Quả lông của rừng nhiệt đới,[Giả định] đạt tự kiểm nghĩa
+2120,Mangosteen,đời thật,Fruit,Tropics,Quả vùng nhiệt đới,[Giả định] đạt tự kiểm nghĩa
+2120,Mangosteen,đời thật,Lychee,Jungle,Quả trắng ngọt họ hàng vải,[Giả định] đạt tự kiểm nghĩa
+2121,Passion fruit,đời thật,Fruit,Flower,Quả từ hoa lạc tiên,[Giả định] đạt tự kiểm nghĩa
+2121,Passion fruit,đời thật,Love,Fruit,Tên gọi gắn với tình yêu,[Giả định] đạt tự kiểm nghĩa
+2122,Starfruit,đời thật,Star,Fruit,Quả cắt ngang hình ngôi sao,[Giả định] đạt tự kiểm nghĩa
+2122,Starfruit,đời thật,Star,Mango,Quả nhiệt đới hình sao,[Giả định] đạt tự kiểm nghĩa
+2123,Blackberry,đời thật,Raspberry,Night,Quả mâm xôi chín sẫm,[Giả định] đạt tự kiểm nghĩa
+2123,Blackberry,đời thật,Blueberry,Night,Quả mọng sẫm màu,[Giả định] đạt tự kiểm nghĩa
+2124,Artichoke,đời thật,Vegetable,Flower,Rau là nụ hoa,[Giả định] đạt tự kiểm nghĩa
+2124,Artichoke,đời thật,Sunflower,Vegetable,Họ hàng hoa hướng dương ăn được,[Giả định] đạt tự kiểm nghĩa
+2125,Bean sprout,đời thật,Mung bean,Water,Đỗ xanh ngâm nước nảy mầm,[Giả định] đạt tự kiểm nghĩa
+2125,Bean sprout,đời thật,Soybean,Water,Đậu nành ngâm nước nảy mầm,[Giả định] đạt tự kiểm nghĩa
+2126,Lotus root,đời thật,Lotus,Root,Rễ của cây sen,[Giả định] đạt tự kiểm nghĩa
+2126,Lotus root,đời thật,Lotus,Pond,Củ sen dưới ao,[Giả định] đạt tự kiểm nghĩa
+2127,Bamboo shoot,đời thật,Bamboo,Root,Mầm tre mọc từ rễ,[Giả định] đạt tự kiểm nghĩa
+2127,Bamboo shoot,đời thật,Bamboo,Soil,Măng nhú lên từ đất,[Giả định] đạt tự kiểm nghĩa
+2128,Seaweed salad,đời thật,Seaweed,Salad,Salad làm từ rong biển,[Giả định] đạt tự kiểm nghĩa
+2128,Seaweed salad,đời thật,Kelp,Vinegar,Tảo bẹ trộn giấm,[Giả định] đạt tự kiểm nghĩa
+2128,Seaweed salad,đời thật,Seaweed,Sesame,Rong biển rắc mè,[Giả định] đạt tự kiểm nghĩa
+2129,Pickled cabbage,đời thật,Cabbage,Brine,Cải muối trong nước muối,[Giả định] đạt tự kiểm nghĩa
+2129,Pickled cabbage,đời thật,Cabbage,Vinegar,Cải ngâm giấm,[Giả định] đạt tự kiểm nghĩa
+2130,Sage,đời thật,Sage herb,Garden,Cây xô thơm trồng trong vườn,[Giả định] đạt tự kiểm nghĩa
+2130,Sage,đời thật,Thyme,Rosemary,Họ cây gia vị cùng nhóm,[Giả định] đạt tự kiểm nghĩa
+2131,Chive,đời thật,Onion,Grass,Hành lá như lá cỏ,[Giả định] đạt tự kiểm nghĩa
+2131,Chive,đời thật,Garlic,Grass,Lá nhỏ mùi hành tỏi,[Giả định] đạt tự kiểm nghĩa
+2132,Peppermint,đời thật,Mint,Peppercorn,Bạc hà vị cay,[Giả định] đạt tự kiểm nghĩa
+2132,Peppermint,đời thật,Mint,Chili pepper,Bạc hà the cay,[Giả định] đạt tự kiểm nghĩa
+2133,Cardamom,đời thật,Ginger,Seed,Hạt họ gừng,[Giả định] đạt tự kiểm nghĩa
+2133,Cardamom,đời thật,Spice route,India,Gia vị Ấn Độ trên con đường hương liệu,[Giả định] đạt tự kiểm nghĩa
+2134,Cumin,đời thật,Coriander,Seed,Hạt thơm họ rau mùi,[Giả định] đạt tự kiểm nghĩa
+2134,Cumin,đời thật,Spice route,Egypt,Gia vị cổ Ai Cập,[Giả định] đạt tự kiểm nghĩa
+2135,Paprika,đời thật,Chili pepper,Quern-stone,Ớt xay bằng cối,[Giả định] đạt tự kiểm nghĩa
+2135,Paprika,đời thật,Bell pepper,Mill,Ớt chuông xay thành bột,[Giả định] đạt tự kiểm nghĩa
+2136,Saffron spice,đời thật,Flower,Gold,Nhụy hoa đắt như vàng,[Giả định] đạt tự kiểm nghĩa
+2136,Saffron spice,đời thật,Spice route,Flower,Nhụy hoa theo con đường hương liệu,[Giả định] đạt tự kiểm nghĩa
+2137,Star anise,đời thật,Star,Clove,Hương liệu hình sao,[Giả định] đạt tự kiểm nghĩa
+2137,Star anise,đời thật,Star,Spice route,Sao trên đường hương liệu,[Giả định] đạt tự kiểm nghĩa
+2138,Poppy seed,đời thật,Flower,Seed,Hạt của hoa anh túc,[Giả định] đạt tự kiểm nghĩa
+2138,Poppy seed,đời thật,Cake,Seed,Hạt rắc lên bánh,[Giả định] đạt tự kiểm nghĩa
+2139,Quail egg,đời thật,Quail,Egg,Trứng chim cút,[Giả định] đạt tự kiểm nghĩa
+2139,Quail egg,đời thật,Quail,Nest,Trứng trong ổ chim cút,[Giả định] đạt tự kiểm nghĩa
+2140,Duck egg,đời thật,Duck,Egg,Trứng vịt,[Giả định] đạt tự kiểm nghĩa
+2140,Duck egg,đời thật,Egg,Pond,Trứng của loài sống ở ao,[Giả định] đạt tự kiểm nghĩa
+2141,Salted egg,đời thật,Duck egg,Salt,Trứng vịt muối,[Giả định] đạt tự kiểm nghĩa
+2141,Salted egg,đời thật,Egg,Brine,Trứng ngâm nước muối,[Giả định] đạt tự kiểm nghĩa
+2142,Egg yolk,đời thật,Egg,Sun,Lòng đỏ vàng như mặt trời,[Giả định] đạt tự kiểm nghĩa
+2142,Egg yolk,đời thật,Egg,Bowl,Tách trứng vào bát lấy lòng đỏ,[Giả định] đạt tự kiểm nghĩa
+2143,Egg white,đời thật,Egg,Cloud,Lòng trắng đánh bông như mây,[Giả định] đạt tự kiểm nghĩa
+2143,Egg white,đời thật,Egg,Whisk,Dùng máy đánh trứng tách lòng trắng,[Giả định] đạt tự kiểm nghĩa
+2144,Cheese wheel,đời thật,Cheese,Wheel,Phô mai tròn như bánh xe,[Giả định] đạt tự kiểm nghĩa
+2144,Cheese wheel,đời thật,Cheese,Cellar Storage Room,Phô mai ủ trong hầm,[Giả định] đạt tự kiểm nghĩa
+2145,Milk bottle,đời thật,Milk,Bottle,Sữa đựng trong chai,[Giả định] đạt tự kiểm nghĩa
+2145,Milk bottle,đời thật,Cow,Bottle,Sữa bò đóng chai,[Giả định] đạt tự kiểm nghĩa
+2146,Honeycomb,đời thật,Honeybee,Beeswax,Ong xây tổ từ sáp,[Giả định] đạt tự kiểm nghĩa
+2146,Honeycomb,đời thật,Beehive,Honey,Tổ ong chứa mật,[Giả định] đạt tự kiểm nghĩa
+2147,Beeswax candle,đời thật,Beeswax,Thread,Sáp quanh bấc tạo nến,[Giả định] đạt tự kiểm nghĩa
+2147,Beeswax candle,đời thật,Beeswax,Candle,Nến làm từ sáp ong,[Giả định] đạt tự kiểm nghĩa
+2148,Royal jelly,đời thật,Honeybee,Queen,Ong thợ nuôi ong chúa,[Giả định] đạt tự kiểm nghĩa
+2148,Royal jelly,đời thật,Beehive,Queen,Tổ ong có ong chúa,[Giả định] đạt tự kiểm nghĩa
+2149,Propolis,đời thật,Beehive,Plant Resin,Ong trét nhựa cây vào tổ,[Giả định] đạt tự kiểm nghĩa
+2149,Propolis,đời thật,Honeybee,Plant Resin,Ong thu nhựa cây,[Giả định] đạt tự kiểm nghĩa
+2150,Mead,đời thật,Honey,Yeast,Mật ong lên men với men,[Giả định] đạt tự kiểm nghĩa
+2150,Mead,đời thật,Honey,Water,Mật ong pha nước rồi lên men,[Giả định] đạt tự kiểm nghĩa
+2150,Mead,đời thật,Honey,Wine,Rượu nền mật ong,[Giả định] đạt tự kiểm nghĩa

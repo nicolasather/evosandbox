@@ -1,0 +1,11 @@
+stt,item,loai,nguyen_lieu_A,nguyen_lieu_B,ly_do_logic,trang_thai
+base01,Number,đời thật,Language,Money,Nền của đếm: ngôn ngữ ký hiệu số và tiền,[Giả định] item nền đề xuất
+base02,Number,đời thật,Language,Clock,Ngôn ngữ thời gian và đếm,[Giả định] item nền đề xuất
+base03,Angle,đời thật,Compass,Circle,Góc đo trên vòng tròn bằng la bàn,[Giả định] item nền đề xuất
+base04,Angle,đời thật,Compass,Stone,Góc đo bằng la bàn và đá dựng,[Giả định] item nền đề xuất
+base05,Atom,đời thật,Light,Stone,Ánh sáng và đá tạo nguyên tử (tạm, yếu),,[Giả định] item nền đề xuất
+base06,Atom,đời thật,Light,Iron,Ánh sáng và sắt (tạm, yếu),,[Giả định] item nền đề xuất
+base07,Molecule,đời thật,Atom,Copper,Phân tử gồm nhiều nguyên tử liên kết,[Giả định] item nền đề xuất
+base08,Molecule,đời thật,Atom,Water,Nguyên tử kết hợp trong nước,[Giả định] item nền đề xuất
+base09,Space,đời thật,Number,Angle,Không gian mô tả bằng số và góc,[Giả định] item nền đề xuất
+base10,Space,đời thật,Light,Compass,Ánh sáng và phương hướng trong không gian,[Giả định] item nền đề xuất

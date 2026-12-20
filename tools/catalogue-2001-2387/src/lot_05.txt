@@ -1,0 +1,100 @@
+2201|Marker|Pen|Ink|Bút chứa mực
+2201|Marker|Felt Sheet|Ink|Đầu nỉ thấm mực
+2202|Banh chung|Rice|Leaf|Gạo gói trong lá
+2202|Banh chung|Mung bean|Rice|Nhân đỗ xanh trong gạo nếp
+2203|Banh tet|Rice|Banana|Gạo nếp gói trong lá chuối
+2203|Banh tet|Banh chung|Banana|Biến thể hình trụ của bánh chưng gói lá chuối
+2204|Pho bo|Pho|Steak|Phở với thịt bò
+2204|Pho bo|Pho|Cow|Phở nấu từ bò
+2205|Com tam|Rice|Grill|Cơm với thịt nướng
+2205|Com tam|Rice|Fish sauce|Cơm chan nước mắm
+2206|Banh cuon|Rice|Steam|Bột gạo hấp
+2206|Banh cuon|Flour|Steam|Tráng bột hấp mỏng
+2207|Canh chua|Fish soup|Pineapple|Canh cá nấu dứa
+2207|Canh chua|Tomato|Fish stew|Cà chua nấu canh cá
+2208|Ca kho|Fish|Caramel|Cá kho với nước hàng
+2208|Ca kho|Carp|Fish sauce|Cá chép kho nước mắm
+2209|Thit kho|Pig|Caramel|Thịt heo kho nước hàng
+2209|Thit kho|Pig|Fish sauce|Thịt heo kho nước mắm
+2210|Nuoc mam|Anchovy|Salt|Cá cơm ủ muối
+2210|Nuoc mam|Fish|Oak barrel|Cá ủ trong thùng gỗ
+2211|Ca phe sua da|Coffee|Ice|Cà phê pha đá
+2211|Ca phe sua da|Iced coffee|Milk|Cà phê đá thêm sữa
+2212|Sushi roll|Rice|Seaweed|Cơm cuộn rong biển
+2212|Sushi roll|Rice|Fresh Raw Fish|Cơm cuộn cá tươi
+2213|Sashimi|Fresh Raw Fish|Kitchen knife|Cá tươi thái lát
+2213|Sashimi|Tuna|Wasabi|Cá ngừ ăn kèm wasabi
+2214|Takoyaki|Octopus|Flour|Bạch tuộc trong bột
+2214|Takoyaki|Octopus|Egg|Bạch tuộc bọc bột trứng
+2215|Okonomiyaki|Cabbage|Flour|Bắp cải trộn bột nướng
+2215|Okonomiyaki|Cabbage|Egg|Bắp cải trộn trứng
+2216|Teriyaki chicken|Teriyaki|Roast chicken|Gà áp chảo sốt teriyaki
+2216|Teriyaki chicken|Teriyaki|Hen|Thịt gà sốt teriyaki
+2217|Natto|Soybean|Bacteria|Đậu nành lên men bằng vi khuẩn
+2217|Natto|Soybean|Straw|Đậu nành ủ trong rơm
+2218|Bulgogi beef|Steak|Garlic|Thịt bò ướp tỏi
+2218|Bulgogi beef|Steak|Sesame|Thịt bò ướp mè
+2219|Samgyeopsal|Pig|Grill|Thịt ba chỉ nướng
+2219|Samgyeopsal|Bacon|Lettuce|Thịt ba chỉ cuốn xà lách
+2220|Kimbap|Seaweed|Rice ball|Cơm cuộn rong biển kiểu Hàn
+2220|Kimbap|Rice|Sesame|Cơm trộn dầu mè
+2221|Som tam|Papaya|Chili pepper|Đu đủ trộn ớt
+2221|Som tam|Papaya|Lime fruit|Đu đủ trộn chanh
+2222|Massaman curry|Curry|Peanut|Cà ri với đậu phộng
+2222|Massaman curry|Curry|Coconut milk|Cà ri nấu nước cốt dừa
+2223|Toy car|Car|Plastic|Xe thu nhỏ bằng nhựa
+2223|Toy car|Wheel|Plastic|Bánh xe nhựa lắp thân xe
+2224|Toy train|Train|Plastic|Tàu thu nhỏ bằng nhựa
+2224|Toy train|Train|Wood|Tàu gỗ chạy trên ray đồ chơi
+2225|Building blocks|Wood|Cube|Khối gỗ vuông xếp chồng
+2225|Building blocks|Plastic|Brick|Gạch nhựa lắp ghép
+2226|Action figure|Plastic|Hero|Nhân vật anh hùng bằng nhựa
+2226|Action figure|Robot|Plastic|Rô-bốt nhựa có khớp
+2227|Stuffed animal|Cloth|Cotton|Vải nhồi bông
+2227|Stuffed animal|Fur|Cotton|Lông nhồi bông
+2228|Toy soldier|Soldier|Plastic|Người lính nhựa
+2228|Toy soldier|Soldier|Tin|Người lính thiếc
+2229|Toy boat|Boat|Plastic|Thuyền nhựa nhỏ
+2229|Toy boat|Sailboat|Wood|Thuyền buồm gỗ nhỏ
+2230|Water gun|Water|Plastic|Bình nhựa chứa nước
+2230|Water gun|Water|Pump|Bơm phun nước
+2231|Slingshot|Sling|Rubber|Dây chun bắn đá
+2231|Slingshot|Wood|Rubber|Cành chạc gắn dây cao su
+2232|Marbles game|Glass|Sphere|Viên thủy tinh tròn
+2232|Marbles game|Glass|Playground|Chơi bi ở sân chơi
+2233|Paper plane|Paper|Airplane|Gấp giấy thành máy bay
+2233|Paper plane|Paper|Flight|Tờ giấy bay lượn
+2234|Galen|Doctor|Ancient Rome|Thầy thuốc La Mã
+2234|Galen|Anatomy|Ancient Rome|Giải phẫu thời La Mã
+2235|Avicenna|Medicine|Encyclopedia|Bộ bách khoa y học
+2235|Avicenna|Doctor|Philosophy|Thầy thuốc kiêm triết gia
+2236|Paracelsus|Poison|Medicine|Liều lượng làm nên thuốc hay độc
+2236|Paracelsus|Doctor|Poison|Liều lượng làm nên độc hay thuốc
+2237|Vesalius|Anatomy|Book|Sách giải phẫu có tranh
+2237|Vesalius|Anatomy|Surgery|Mổ xẻ nghiên cứu cơ thể
+2238|Elizabeth Blackwell|Doctor|Diploma|Nữ bác sĩ có bằng đầu tiên
+2238|Elizabeth Blackwell|University|Medicine|Trường y nhận nữ sinh
+2239|Ignaz Semmelweis|Doctor|Soap|Bác sĩ khuyên rửa tay xà phòng
+2239|Ignaz Semmelweis|Hospital ward|Infection|Giảm nhiễm trùng ở khoa sản
+2240|Paul Ehrlich|Doctor|Antibody|Thầy thuốc nghiên cứu miễn dịch
+2240|Paul Ehrlich|Chemistry|Bacteria|Hóa chất diệt khuẩn
+2241|Frederick Banting|Diabetes|Doctor|Bác sĩ chữa tiểu đường
+2241|Frederick Banting|Pancreatic Extract|Diabetes|Chiết xuất tụy chữa tiểu đường
+2242|Karl Landsteiner|Blood|Doctor|Thầy thuốc phân loại nhóm máu
+2242|Karl Landsteiner|Blood|Experiment|Thí nghiệm trộn máu
+2243|Christiaan Barnard|Heart|Surgery|Phẫu thuật tim
+2243|Christiaan Barnard|Heart|Hospital|Ca ghép tim tại bệnh viện
+2244|Wilhelm Röntgen|X-ray film|Scientist|Nhà khoa học chụp tia X
+2244|Wilhelm Röntgen|Crookes Tube (X-ray Source)|Scientist|Ống tia âm cực phát tia X
+2245|Henri Becquerel|Radioactivity|Scientist|Nhà khoa học phát hiện phóng xạ
+2245|Henri Becquerel|Uranium|Scientist|Muối uranium làm đen phim
+2246|Max Born|Physics|Probability|Cơ học lượng tử và xác suất
+2246|Max Born|Wave|Probability|Biên độ sóng cho xác suất
+2247|Wolfgang Pauli|Physics|Radioactivity|Đề xuất hạt trong phân rã phóng xạ
+2247|Wolfgang Pauli|Physics|Electricity|Nguyên lý loại trừ cho electron
+2248|Murray Gell-Mann|Physics|Cosmic Ray|Hạt lạ phát hiện từ tia vũ trụ
+2248|Murray Gell-Mann|Physics|Uranium|Vật lý hạt nhân và hạt cấu tạo
+2249|Peter Higgs|Physics|Gravity|Cơ chế tạo khối lượng cho hạt
+2249|Peter Higgs|Physics|Energy|Trường năng lượng cho hạt khối lượng
+2250|Maryam Mirzakhani|Mathematics|Curve|Toán học về đường cong
+2250|Maryam Mirzakhani|Geometry|Scientist|Nhà khoa học hình học

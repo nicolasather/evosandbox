@@ -1,0 +1,100 @@
+2251|Donald Knuth|Programming|Algorithm|Người viết về thuật toán lập trình
+2251|Donald Knuth|Programmer|Book|Bộ sách kinh điển của lập trình viên
+2252|Dennis Ritchie|Programmer|Code|Lập trình viên tạo ngôn ngữ mã
+2252|Dennis Ritchie|Programming|Command Line Shell|Ngôn ngữ C và dòng lệnh Unix
+2253|Georgia O'Keeffe|Flower|Canvas|Tranh hoa phóng lớn trên vải
+2253|Georgia O'Keeffe|Desert|Paintbrush|Cọ vẽ cảnh sa mạc
+2254|Paul Cézanne|Apple|Paintbrush|Cọ vẽ tĩnh vật táo
+2254|Paul Cézanne|Fruit|Canvas|Tranh trái cây trên vải
+2255|Francisco Goya|War|Paintbrush|Cọ vẽ cảnh chiến tranh
+2255|Francisco Goya|Spain|Paintbrush|Họa sĩ cung đình Tây Ban Nha
+2256|Diego Velázquez|Spain|Oil Paint|Sơn dầu của họa sĩ Tây Ban Nha
+2256|Diego Velázquez|King|Canvas|Chân dung nhà vua
+2257|El Greco|Church|Paintbrush|Cọ vẽ tranh tôn giáo
+2257|El Greco|Spain|Church|Họa sĩ nhà thờ Tây Ban Nha
+2258|Caravaggio|Light|Oil Paint|Tương phản sáng tối bằng sơn dầu
+2258|Caravaggio|Shadow|Paintbrush|Cọ vẽ bóng tối đậm
+2259|Titian|Venice|Oil Paint|Họa sĩ sơn dầu Venice
+2259|Titian|Venice|Canvas|Tranh trên vải của Venice
+2260|Botticelli|Florence|Paintbrush|Họa sĩ Florence
+2260|Botticelli|Florence|Tempera Paint|Tranh sơn tempera ở Florence
+2261|Giotto|Church|Fresco|Tranh fresco trong nhà thờ
+2261|Giotto|Florence|Wall|Vẽ lên tường ở Florence
+2262|Hokusai|Wave|Paintbrush|Cọ vẽ cơn sóng lớn
+2262|Hokusai|Fuji|Paintbrush|Cọ vẽ núi Phú Sĩ
+2263|Napoleon III|France|Empire|Hoàng đế nước Pháp
+2263|Napoleon III|Napoleon Bonaparte|Paris|Cháu của Napoleon, cải tạo Paris
+2264|Otto von Bismarck|Germany|Iron|Chính sách thép và máu
+2264|Otto von Bismarck|Germany|Alliance|Hệ thống liên minh của Đức
+2265|Catherine de Medici|Florence|Queen|Hoàng hậu gốc Florence
+2265|Catherine de Medici|France|Queen|Hoàng hậu nước Pháp
+2266|Suleiman the Magnificent|Ottoman|Empire|Đế chế Ottoman hùng mạnh
+2266|Suleiman the Magnificent|Istanbul|King|Vua cai trị Istanbul
+2267|Qin Shi Huang|China|Empire|Hoàng đế thống nhất Trung Hoa
+2267|Qin Shi Huang|Great Wall|King|Vị vua nối các đoạn Vạn Lý Trường Thành
+2268|Kublai Khan|Mongol|Dynasty|Hoàng đế lập triều Nguyên
+2268|Kublai Khan|Mongol|China|Người Mông Cổ cai trị Trung Hoa
+2269|Ramses II|Egypt|Temple|Pharaoh xây đền lớn
+2269|Ramses II|Egypt|King|Pharaoh Ai Cập
+2270|Tutankhamun|Egypt|Gold|Mặt nạ vàng Ai Cập
+2270|Tutankhamun|King|Pyramid|Vua Ai Cập và lăng mộ
+2271|Nebuchadnezzar|Mesopotamia|Garden|Vườn treo Babylon
+2271|Nebuchadnezzar|Mesopotamia|King|Vua của Babylon
+2272|Xerxes|Army|Empire|Đế chế Ba Tư và đạo quân lớn
+2272|Xerxes|Bridge|Army|Cầu phao cho quân vượt eo biển Hellespont
+2273|Pericles|Athens|Temple|Xây đền Parthenon
+2273|Pericles|Athens|Justice|Nền dân chủ Athens
+2274|Hannibal|Alps|Army|Vượt dãy Alps với quân đội
+2274|Hannibal|Alps|Battle|Chiến dịch qua dãy Alps
+2275|Spartacus|Ancient Rome|Revolution|Cuộc nổi dậy chống La Mã
+2275|Spartacus|Sword|Freedom|Đấu sĩ cầm gươm giành tự do
+2276|Marcus Aurelius|Ancient Rome|Philosophy|Hoàng đế triết gia
+2276|Marcus Aurelius|Diary|Empire|Nhật ký của hoàng đế
+2277|Constantine|Ancient Rome|Church|Hoàng đế công nhận Kitô giáo
+2277|Constantine|Empire|Church|Đế chế và nhà thờ
+2278|Justinian|Law|Empire|Bộ luật của đế chế
+2278|Justinian|Istanbul|Church|Xây thánh đường lớn ở Constantinople
+2279|Lê Lợi|Vietnam|Sword|Thanh gươm khởi nghĩa Lam Sơn
+2279|Lê Lợi|Vietnam|Revolution|Cuộc khởi nghĩa giành độc lập
+2280|Ngô Quyền|Vietnam|Battle|Trận Bạch Đằng
+2280|Ngô Quyền|River|Battle|Trận thủy chiến trên sông
+2281|Hai Bà Trưng|Vietnam|Queen|Hai nữ vương nước Việt
+2281|Hai Bà Trưng|Queen|Army|Nữ vương chỉ huy quân
+2282|Bà Triệu|Vietnam|Army|Nữ tướng nước Việt
+2282|Bà Triệu|Queen|Battle|Người phụ nữ ra trận
+2283|Lý Thái Tổ|Vietnam|Dynasty|Vị vua lập triều Lý
+2283|Lý Thái Tổ|Pagoda|King|Vua sùng đạo Phật, xây chùa
+2284|Trần Nhân Tông|Vietnam|Monk|Vua xuất gia tu hành
+2284|Trần Nhân Tông|Monk|King|Vua Phật hoàng
+2285|Nguyễn Trãi|Vietnam|Poem|Nhà thơ của Việt Nam
+2285|Nguyễn Trãi|Poem|Battle|Bài văn trong cuộc kháng chiến
+2286|Lê Thánh Tông|Vietnam|King|Vua của Đại Việt
+2286|Lê Thánh Tông|Vietnam|Law|Bộ luật Hồng Đức
+2287|Gia Long|Huế|King|Vua đóng đô ở Huế
+2287|Gia Long|Vietnam|Empire|Vị hoàng đế đầu triều Nguyễn
+2288|Phan Bội Châu|Vietnam|Japan|Phong trào Đông Du
+2288|Phan Bội Châu|Japan|Revolution|Cách mạng sang Nhật cầu học
+2289|Võ Nguyên Giáp|Fortress|Battle|Chiến thắng Điện Biên Phủ
+2289|Võ Nguyên Giáp|Army|Fortress|Vị tướng đánh đồn Điện Biên
+2290|Nguyễn Du|Vietnam|Epic|Truyện Kiều
+2290|Nguyễn Du|Epic|Poem|Truyện thơ dài
+2291|Xuân Diệu|Vietnam|Love|Thi sĩ của tình yêu
+2291|Xuân Diệu|Love|Poem|Bài thơ tình
+2292|Trịnh Công Sơn|Vietnam|Song|Nhạc sĩ Việt Nam
+2292|Trịnh Công Sơn|Song|Love|Tình ca
+2293|Landslide|Mountain|Rain|Mưa lớn làm sạt núi
+2293|Landslide|Hill|Flood|Nước lũ làm trượt đồi
+2294|Heatwave|Summer|Heat|Nắng nóng mùa hè
+2294|Heatwave|Air|Heat|Không khí nóng kéo dài
+2295|Blizzard|Snow|Wind|Tuyết kèm gió mạnh
+2295|Blizzard|Snow|Storm|Bão tuyết
+2296|Hailstorm|Ice|Storm|Mưa đá trong cơn bão
+2296|Hailstorm|Ice|Cloud|Đá hình thành trong mây
+2297|Typhoon|Tropical Cyclone|Pacific Ocean|Bão nhiệt đới ở Thái Bình Dương
+2297|Typhoon|Storm|South China Sea|Bão trên Biển Đông
+2298|Levee|Flood|Wall|Tường ngăn nước lũ
+2298|Levee|Soil|River|Đất đắp bờ sông
+2299|Sandbag|Sand|Sack|Bao chứa cát
+2299|Sandbag|Flood|Sack|Bao cát chắn lũ
+2300|Siren|Fire truck|Loudspeaker|Còi hú trên xe cứu hỏa
+2300|Siren|Ambulance|Noise|Tiếng còi xe cứu thương

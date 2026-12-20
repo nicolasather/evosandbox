@@ -1,0 +1,125 @@
+2051|Morocco|Tagine|Desert|Món tagine và sa mạc Sahara đặc trưng Maroc
+2051|Morocco|Atlantic Ocean|Sahara|Bờ Đại Tây Dương phía tây, sa mạc Sahara phía nam
+2051|Morocco|Couscous|Spice route|Couscous và con đường hương liệu xuyên Sahara
+2052|Mongolia|Felt Nomad Tent|Steppe|Lều nỉ du mục trên thảo nguyên
+2052|Mongolia|Genghis Khan|Gobi|Thành Cát Tư Hãn và sa mạc Gobi
+2052|Mongolia|Horse|Steppe|Ngựa và thảo nguyên bao la
+2053|Nepal|Himalaya|Temple|Dãy Himalaya và đền chùa
+2053|Nepal|Himalaya|Kingdom|Vương quốc nằm trong dãy Himalaya
+2054|Philippines|Archipelago|Pacific Ocean|Quần đảo giữa Thái Bình Dương
+2054|Philippines|Coconut|Island|Dừa và đảo nhiệt đới
+2054|Philippines|Banana|South China Sea|Chuối và biển Đông bao quanh
+2055|Malaysia|Strait|Tin|Eo biển Malacca và nghề khai thác thiếc
+2055|Malaysia|Peninsula|Rubber|Bán đảo trồng cao su
+2055|Malaysia|Durian|Rainforest|Sầu riêng và rừng mưa nhiệt đới
+2056|Laos|Mekong|Mountain|Sông Mê Kông và núi non
+2056|Laos|Rice paddy|Plateau|Ruộng lúa và cao nguyên
+2056|Laos|Mekong|Kingdom|Vương quốc ven sông Mê Kông
+2057|Cambodia|Temple|Jungle|Đền đài giữa rừng rậm
+2057|Cambodia|Empire|Rice paddy|Đế chế Khmer dựa vào lúa nước
+2057|Cambodia|Mekong|Lake|Sông Mê Kông và hồ lớn
+2058|Myanmar|Pagoda|Teak|Chùa tháp và gỗ tếch
+2058|Myanmar|Jungle|Ruby|Rừng rậm và ngọc ruby
+2058|Myanmar|Pagoda|Rice paddy|Chùa tháp và đồng lúa
+2059|Ukraine|Wheat|Steppe|Lúa mì trên thảo nguyên
+2059|Ukraine|Sunflower|Borscht|Hoa hướng dương và món borscht
+2059|Ukraine|Wheat|Soil|Lúa mì trên đất đen màu mỡ
+2060|Iceland|Volcano|Iceberg|Núi lửa và băng
+2060|Iceland|Geyser|Island|Suối phun và hòn đảo
+2060|Iceland|Hot spring|Ice|Suối nước nóng giữa băng
+2061|New Zealand|Sheep|Island|Cừu và hòn đảo
+2061|New Zealand|Volcano|Pacific Ocean|Núi lửa giữa Thái Bình Dương
+2061|New Zealand|Wool|Mountain|Len cừu vùng núi
+2062|Madagascar|Lemur|Island|Vượn cáo chỉ sống trên đảo
+2062|Madagascar|Vanilla bean|Indian Ocean|Vani và Ấn Độ Dương
+2062|Madagascar|Lemur|Rainforest|Vượn cáo và rừng mưa
+2063|Tibet|Himalaya|Plateau|Cao nguyên cạnh dãy Himalaya
+2063|Tibet|Monk|Mountain|Nhà sư và núi cao
+2063|Tibet|Plateau|Temple|Cao nguyên và tu viện
+2064|Antibody|Blood|Virus|Protein trong máu chống virus
+2064|Antibody|Protein|Vaccine|Vắc xin kích thích tạo protein miễn dịch
+2064|Antibody|Blood|Bacteria|Máu tạo kháng thể chống vi khuẩn
+2065|DNA strand|James Watson|Francis Crick|Hai người khám phá cấu trúc xoắn kép
+2065|DNA strand|Gene|Cell|Gen nằm trong tế bào
+2065|DNA strand|Gene|Protein|Gen mã hóa protein
+2066|Chromosome|DNA strand|Protein|DNA quấn quanh protein tạo nhiễm sắc thể
+2066|Chromosome|DNA strand|Cell|DNA đóng gói trong nhân tế bào
+2067|Ecosystem|Ecology|Forest|Sinh thái học nghiên cứu rừng
+2067|Ecosystem|Coral Polyp|Reef|San hô tạo rạn là một hệ sinh thái
+2067|Ecosystem|Pond|Frog|Ao và ếch là hệ sinh thái nhỏ
+2068|Habitat|Cave|Bat|Hang là nơi sống của dơi
+2068|Habitat|Nest|Tree|Tổ chim trên cây
+2068|Habitat|Shell|Sea|Vỏ và biển, nơi ở của sinh vật biển
+2069|Predator|Wolf|Deer|Sói săn hươu
+2069|Predator|Lion|Gazelle|Sư tử săn linh dương
+2069|Predator|Eagle|Rabbit|Đại bàng bắt thỏ
+2070|Prey|Rabbit|Fox|Thỏ là con mồi của cáo
+2070|Prey|Cheetah|Gazelle|Linh dương bị báo săn
+2071|Parasite|Flea|Dog|Bọ chét sống nhờ chó
+2071|Parasite|Leech|Blood|Đỉa hút máu vật chủ
+2071|Parasite|Plasmodium|Mosquito|Ký sinh trùng sốt rét lây qua muỗi
+2072|Pollination|Bee|Flower|Ong chuyển phấn hoa
+2072|Pollination|Hummingbird|Hibiscus|Chim ruồi thụ phấn hoa dâm bụt
+2072|Pollination|Honeybee|Apple|Ong mật thụ phấn cho cây táo
+2073|Respiration|Lung|Oxygen|Phổi hấp thụ oxy
+2073|Respiration|Cell|Oxygen|Tế bào dùng oxy
+2073|Respiration|Glucose|Oxygen|Oxy phân giải glucose
+2074|Digestion|Stomach|Food|Dạ dày tiêu hóa thức ăn
+2074|Digestion|Enzyme|Starch|Enzyme phân giải tinh bột
+2075|Metabolism|Enzyme|Glucose|Enzyme chuyển hóa glucose
+2075|Metabolism|Cell|Energy|Tế bào tạo năng lượng
+2075|Metabolism|Vitamin|Enzyme|Vitamin hỗ trợ enzyme
+2076|Hibernation|Bear|Winter|Gấu ngủ suốt mùa đông
+2076|Hibernation|Bear|Cave|Gấu ngủ đông trong hang
+2077|Instinct|Bird|Migration|Chim di cư theo bản năng
+2077|Instinct|Brain|Fear|Não phản ứng với sợ hãi không cần học
+2078|Temperature|Heat|Mercury|Thủy ngân giãn nở đo nhiệt
+2078|Temperature|Heat|Thermostat|Nhiệt độ được điều chỉnh bằng bộ ổn nhiệt
+2079|Pressure|Air|Aneroid Barometer|Khí áp kế đo áp suất không khí
+2079|Pressure|Steam|Valve|Hơi nước nén sinh áp suất, van xả áp
+2079|Pressure|Air|Pump|Bơm nén không khí tạo áp suất
+2080|Velocity|Speed|Compass|Tốc độ cộng hướng đi
+2080|Velocity|Speed|Arrow|Tốc độ mũi tên có hướng
+2081|Acceleration|Velocity|Time|Vận tốc đổi theo thời gian
+2081|Acceleration|Gravity|Velocity|Rơi tự do tăng vận tốc
+2082|Force|Muscle|Lever|Cơ bắp tác dụng lên đòn bẩy
+2082|Force|Gravity|Stone|Trọng lực kéo đá xuống
+2082|Force|Magnet|Iron|Từ trường kéo sắt
+2083|Power|Force|Velocity|Công suất là lực nhân vận tốc
+2083|Power|Energy|Time|Công suất là năng lượng trên thời gian
+2084|Friction|Flint|Strike-a-Light|Đánh đá lửa: cọ xát tạo tia lửa
+2084|Friction|Sled|Snow|Xe trượt trên tuyết ít ma sát
+2085|Wave|Water|Wind|Gió tạo sóng nước
+2085|Wave|Lake|Storm|Bão tạo sóng trên hồ
+2086|Capacitance|Electricity|Leyden Jar|Bình Leyden tích điện
+2086|Capacitance|Aluminium foil|Glass|Hai lá nhôm kẹp thủy tinh tạo tụ điện
+2087|Circle|Wheel|Geometry|Bánh xe là vòng tròn hình học
+2087|Circle|Moon|Geometry|Trăng tròn và hình học
+2088|Cube|Dice|Geometry|Xúc xắc là hình lập phương
+2088|Cube|Brick|Geometry|Gạch khối vuông trong hình học
+2089|Curve|Rainbow|Geometry|Cầu vồng là đường cong
+2089|Curve|Bow|Geometry|Cung uốn cong
+2090|Spiral|Curve|Snail|Vỏ ốc xoắn
+2090|Spiral|Galaxy|Curve|Thiên hà xoắn ốc
+2091|Fraction|Number System|Cake|Cắt bánh thành các phần
+2091|Fraction|Number System|Measurement|Đo lường cần số lẻ
+2092|Percentage|Fraction|Money|Phần trăm của tiền
+2092|Percentage|Interest|Number System|Lãi suất tính theo phần trăm
+2093|Equation|Number System|Mathematics|Toán học cân bằng các số
+2093|Equation|Number System|Steelyard Balance|Cân hai vế bằng nhau
+2094|Kayaking|Kayak|River|Chèo kayak trên sông
+2094|Kayaking|Kayak|Oar|Kayak và mái chèo
+2095|Boxing glove|Gloves|Leather|Găng tay da độn
+2095|Boxing glove|Gloves|Foam|Găng tay độn mút xốp
+2096|Football pitch|Football|Field|Quả bóng và bãi cỏ
+2096|Football pitch|Association Football|Grass|Bóng đá trên sân cỏ
+2097|Tennis court|Tennis|Clay|Sân đất nện
+2097|Tennis court|Tennis|Grass|Sân cỏ Wimbledon
+2098|Swimming pool|Water|Tile|Bể nước lát gạch men
+2098|Swimming pool|Swimsuit|Water|Đồ bơi và nước
+2098|Swimming pool|Water|Plaster|Bể trát vữa chứa nước
+2099|Ski resort|Skis|Hotel|Ván trượt và khách sạn
+2099|Ski resort|Skis|Mountain|Trượt trên núi tuyết
+2099|Ski resort|Snow|Hotel|Khu nghỉ trong tuyết
+2100|Golf course|Golf|Grass|Golf chơi trên cỏ
+2100|Golf course|Golf|Pond|Sân golf có hồ nước
