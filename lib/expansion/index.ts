@@ -1,5 +1,7 @@
 import layerJson from '@/data/expansion/merge/layer.json';
 import artJson from '@/data/expansion/art_merged.json';
+import craftNodesJson from '@/data/expansion/merge/craft_nodes.json';
+import craftArtJson from '@/data/expansion/craft_art.json';
 import type { Db, Discovery } from '../types';
 
 /* ============================================================================
@@ -20,10 +22,16 @@ import type { Db, Discovery } from '../types';
 export const EXPANSION_ENABLED: boolean = process.env.NEXT_PUBLIC_EXPANSION_3255 === 'on'
   || (process.env.NEXT_PUBLIC_EXPANSION_3255 !== 'off' && process.env.NODE_ENV !== 'test');
 
-const layer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'no_recipe'> };
+const catalogueLayer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'no_recipe'> };
+/** Craft items (data/expansion/merge/craft_nodes.json, built by tools/expansion3255/import_crafts.py): every one has at least one authored recipe. */
+const craftNodes = (craftNodesJson as unknown as { nodes: Discovery[] }).nodes;
+const layer = {
+  nodes: [...catalogueLayer.nodes, ...craftNodes],
+  recipe_state: { ...catalogueLayer.recipe_state, ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])) },
+};
 
 /** Art for the expansion items, same grammar as data/art.json (merged by build_layer.py). */
-export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED ? (artJson as Record<string, string>) : {};
+export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED ? { ...(artJson as Record<string, string>), ...(craftArtJson as Record<string, string>) } : {};
 
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);

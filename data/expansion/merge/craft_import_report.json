@@ -1,0 +1,2427 @@
+{
+ "read": 2387,
+ "trung_ten_bo": 1,
+ "trung_ten_vi_du": [
+  "Strait"
+ ],
+ "unresolved_recipes": 134,
+ "cach_che_bo_vi_trung_khoa": 210,
+ "item_bo_khong_co_cach_che": [
+  "Mobile Testing Container",
+  "Miguel de Cervantes",
+  "William Shakespeare",
+  "Jane Austen",
+  "Totalitarianism",
+  "George Orwell",
+  "Chinua Achebe",
+  "Wu Cheng'en",
+  "Douglas Hofstadter",
+  "Neal Stephenson",
+  "Space Suit",
+  "Hot Chocolate",
+  "Chocolate Cake",
+  "Barbecue Sauce",
+  "Neon",
+  "Helium",
+  "Ginger Root",
+  "Thermos",
+  "Tray",
+  "Oven mitt",
+  "Earring",
+  "Lipstick",
+  "Gnocchi",
+  "Beef bourguignon",
+  "Schnitzel",
+  "Goulash",
+  "Pad thai",
+  "Laksa",
+  "Kung pao chicken",
+  "Chow mein"
+ ],
+ "item_bo_khong_co_cach_che_n": 141,
+ "item_bo_khong_toi_duoc_sau_khoa": null,
+ "imported": 2186,
+ "with_art": 2186,
+ "recipes": 4009,
+ "no_art": [],
+ "ly_do_bo": {
+  "Mobile Testing Container": "2 cách; 0 không resolve tên",
+  "Miguel de Cervantes": "2 cách; 0 không resolve tên",
+  "William Shakespeare": "2 cách; 0 không resolve tên",
+  "Jane Austen": "2 cách; 0 không resolve tên",
+  "Totalitarianism": "2 cách; 0 không resolve tên",
+  "George Orwell": "2 cách; 0 không resolve tên",
+  "Chinua Achebe": "2 cách; 0 không resolve tên",
+  "Wu Cheng'en": "2 cách; 0 không resolve tên",
+  "Douglas Hofstadter": "2 cách; 0 không resolve tên",
+  "Neal Stephenson": "2 cách; 0 không resolve tên",
+  "Space Suit": "2 cách; 0 không resolve tên",
+  "Hot Chocolate": "2 cách; 0 không resolve tên",
+  "Chocolate Cake": "2 cách; 0 không resolve tên",
+  "Barbecue Sauce": "2 cách; 0 không resolve tên",
+  "Neon": "2 cách; 0 không resolve tên",
+  "Helium": "2 cách; 0 không resolve tên",
+  "Ginger Root": "2 cách; 0 không resolve tên",
+  "Thermos": "2 cách; 0 không resolve tên",
+  "Tray": "2 cách; 0 không resolve tên",
+  "Oven mitt": "2 cách; 0 không resolve tên",
+  "Earring": "2 cách; 0 không resolve tên",
+  "Lipstick": "2 cách; 2 không resolve tên",
+  "Gnocchi": "3 cách; 3 không resolve tên",
+  "Beef bourguignon": "2 cách; 2 không resolve tên",
+  "Schnitzel": "2 cách; 2 không resolve tên",
+  "Goulash": "2 cách; 2 không resolve tên",
+  "Tom yum": "2 cách; 0 không resolve tên",
+  "Pad thai": "2 cách; 2 không resolve tên",
+  "Laksa": "2 cách; 2 không resolve tên",
+  "Dim sum": "2 cách; 1 không resolve tên",
+  "Kung pao chicken": "2 cách; 2 không resolve tên",
+  "Chow mein": "2 cách; 2 không resolve tên",
+  "Wonton": "3 cách; 1 không resolve tên",
+  "Udon": "2 cách; 2 không resolve tên",
+  "Yakitori": "2 cách; 2 không resolve tên",
+  "Teriyaki": "2 cách; 2 không resolve tên",
+  "Bulgogi": "3 cách; 3 không resolve tên",
+  "Pozole": "2 cách; 2 không resolve tên",
+  "Haggis": "2 cách; 1 không resolve tên",
+  "Shepherd's pie": "2 cách; 2 không resolve tên",
+  "Éclair": "2 cách; 2 không resolve tên",
+  "Meatball": "2 cách; 2 không resolve tên",
+  "Pot roast": "2 cách; 2 không resolve tên",
+  "Doorbell camera": "2 cách; 0 không resolve tên",
+  "Barcode scanner": "2 cách; 0 không resolve tên",
+  "Gas station": "2 cách; 2 không resolve tên",
+  "Shrimp": "2 cách; 0 không resolve tên",
+  "Oyster": "2 cách; 0 không resolve tên",
+  "Crab": "2 cách; 0 không resolve tên",
+  "Tank": "2 cách; 2 không resolve tên",
+  "Space rocket stage": "2 cách; 1 không resolve tên",
+  "Lunar lander": "2 cách; 2 không resolve tên",
+  "Space probe": "2 cách; 2 không resolve tên",
+  "Wright brothers": "2 cách; 2 không resolve tên",
+  "Gutenberg": "2 cách; 0 không resolve tên",
+  "Rembrandt": "2 cách; 2 không resolve tên",
+  "Claude Monet": "2 cách; 2 không resolve tên",
+  "Frida Kahlo": "2 cách; 2 không resolve tên",
+  "Charlie Chaplin": "2 cách; 2 không resolve tên",
+  "Walt Disney": "2 cách; 2 không resolve tên",
+  "Alfred Hitchcock": "2 cách; 2 không resolve tên",
+  "Marco Polo": "2 cách; 0 không resolve tên",
+  "Christopher Columbus": "2 cách; 1 không resolve tên",
+  "Pearl": "2 cách; 0 không resolve tên",
+  "Fiberboard": "2 cách; 0 không resolve tên",
+  "Airport": "2 cách; 2 không resolve tên",
+  "Well pump": "2 cách; 0 không resolve tên",
+  "Water tower": "2 cách; 0 không resolve tên",
+  "Insulin pen": "3 cách; 0 không resolve tên",
+  "Fusion power plant": "2 cách; 2 không resolve tên",
+  "Fusion rocket": "2 cách; 1 không resolve tên",
+  "Lunar base": "2 cách; 0 không resolve tên",
+  "Space suit smart": "2 cách; 0 không resolve tên",
+  "Bioprinter": "2 cách; 0 không resolve tên",
+  "Lab-grown organ": "2 cách; 0 không resolve tên",
+  "Space plane": "2 cách; 2 không resolve tên",
+  "Space elevator station": "2 cách; 0 không resolve tên",
+  "Quantum internet": "2 cách; 0 không resolve tên",
+  "Quantum sensor": "2 cách; 0 không resolve tên",
+  "Interstellar probe": "2 cách; 0 không resolve tên",
+  "Tractor beam": "2 cách; 0 không resolve tên",
+  "Antigravity platform": "2 cách; 0 không resolve tên",
+  "Paper pulp": "2 cách; 1 không resolve tên",
+  "Aluminium foil": "2 cách; 1 không resolve tên",
+  "Irrigation pump": "2 cách; 0 không resolve tên",
+  "Grain silo": "2 cách; 2 không resolve tên",
+  "Flour mill": "2 cách; 1 không resolve tên",
+  "Sugar mill": "2 cách; 1 không resolve tên",
+  "Brewery": "2 cách; 0 không resolve tên",
+  "Tannery": "2 cách; 2 không resolve tên",
+  "Aircraft factory": "2 cách; 2 không resolve tên",
+  "Oil well": "2 cách; 0 không resolve tên",
+  "Gas well": "2 cách; 0 không resolve tên",
+  "Geothermal plant": "2 cách; 2 không resolve tên",
+  "Electric aircraft": "2 cách; 2 không resolve tên",
+  "Krypton": "2 cách; 0 không resolve tên",
+  "Sea": "2 cách; 0 không resolve tên",
+  "Island": "2 cách; 0 không resolve tên",
+  "Shell": "2 cách; 0 không resolve tên",
+  "Lemur": "2 cách; 0 không resolve tên",
+  "Snail": "2 cách; 0 không resolve tên",
+  "Dodo": "2 cách; 0 không resolve tên",
+  "Ammonite": "2 cách; 0 không resolve tên",
+  "Ginger": "2 cách; 0 không resolve tên",
+  "Alfred Russel Wallace": "2 cách; 0 không resolve tên",
+  "Astronaut": "2 cách; 0 không resolve tên",
+  "Eclipse": "2 cách; 0 không resolve tên",
+  "Cliff": "2 cách; 0 không resolve tên",
+  "Lagoon": "2 cách; 0 không resolve tên",
+  "Protein": "2 cách; 0 không resolve tên",
+  "Meteorology": "2 cách; 0 không resolve tên",
+  "Dwarf": "2 cách; 0 không resolve tên",
+  "Goblin": "2 cách; 0 không resolve tên",
+  "Angel": "2 cách; 0 không resolve tên",
+  "Demon": "2 cách; 0 không resolve tên",
+  "Fairy": "2 cách; 0 không resolve tên",
+  "Hydra": "2 cách; 0 không resolve tên",
+  "Pegasus": "2 cách; 0 không resolve tên",
+  "Drum": "2 cách; 0 không resolve tên",
+  "Lute": "2 cách; 0 không resolve tên",
+  "Gong": "2 cách; 0 không resolve tên",
+  "Golf": "2 cách; 0 không resolve tên",
+  "Skiing": "2 cách; 0 không resolve tên",
+  "Climbing": "2 cách; 0 không resolve tên",
+  "Hand": "2 cách; 0 không resolve tên",
+  "Willow": "2 cách; 0 không resolve tên",
+  "Mangrove": "2 cách; 0 không resolve tên",
+  "Acacia": "2 cách; 0 không resolve tên",
+  "Chrysanthemum": "2 cách; 0 không resolve tên",
+  "Vulture": "2 cách; 0 không resolve tên",
+  "Barracuda": "2 cách; 0 không resolve tên",
+  "Sugar cane": "2 cách; 0 không resolve tên",
+  "South Pole": "2 cách; 0 không resolve tên",
+  "Week": "2 cách; 0 không resolve tên",
+  "Kung fu": "2 cách; 0 không resolve tên",
+  "Cavalry": "2 cách; 0 không resolve tên",
+  "Border": "2 cách; 0 không resolve tên",
+  "Fridge": "2 cách; 0 không resolve tên",
+  "Spatula": "2 cách; 0 không resolve tên",
+  "Ozone": "2 cách; 0 không resolve tên",
+  "Aluminum": "2 cách; 0 không resolve tên",
+  "Salt water": "2 cách; 0 không resolve tên",
+  "Board game": "2 cách; 0 không resolve tên",
+  "Card game": "2 cách; 0 không resolve tên",
+  "Seafood soup": "2 cách; 0 không resolve tên",
+  "Shrimp paste": "2 cách; 0 không resolve tên",
+  "Profiterole": "2 cách; 0 không resolve tên",
+  "Hose": "2 cách; 0 không resolve tên",
+  "Pipe": "2 cách; 0 không resolve tên",
+  "Wand": "2 cách; 0 không resolve tên",
+  "Tarot": "2 cách; 0 không resolve tên",
+  "Miracle": "2 cách; 0 không resolve tên",
+  "Villain": "2 cách; 0 không resolve tên",
+  "Pump": "2 cách; 0 không resolve tên",
+  "Valve": "2 cách; 0 không resolve tên",
+  "Istanbul": "2 cách; 0 không resolve tên",
+  "Phú Quốc": "2 cách; 0 không resolve tên",
+  "Mediterranean Sea": "2 cách; 0 không resolve tên",
+  "Red Sea": "2 cách; 0 không resolve tên",
+  "Caspian Sea": "2 cách; 0 không resolve tên",
+  "South China Sea": "2 cách; 0 không resolve tên",
+  "Baltic Sea": "2 cách; 0 không resolve tên",
+  "Caribbean": "2 cách; 0 không resolve tên",
+  "Strait": "2 cách; 0 không resolve tên",
+  "Archipelago": "2 cách; 0 không resolve tên",
+  "Atoll": "2 cách; 0 không resolve tên",
+  "Tongs": "2 cách; 0 không resolve tên",
+  "Guitar string": "2 cách; 0 không resolve tên",
+  "Forceps": "2 cách; 0 không resolve tên",
+  "Thailand": "2 cách; 0 không resolve tên",
+  "Indonesia": "2 cách; 0 không resolve tên",
+  "Ireland": "2 cách; 0 không resolve tên",
+  "Cuba": "2 cách; 0 không resolve tên",
+  "Philippines": "3 cách; 0 không resolve tên",
+  "Golf course": "2 cách; 0 không resolve tên",
+  "Gamepad": "2 cách; 0 không resolve tên",
+  "Woodworking": "2 cách; 0 không resolve tên",
+  "Brewing": "2 cách; 0 không resolve tên",
+  "Teriyaki chicken": "2 cách; 0 không resolve tên",
+  "Justinian": "2 cách; 0 không resolve tên",
+  "Acoustic Guitar": "2 cách; 0 không resolve tên",
+  "Dough": "2 cách; 0 không resolve tên",
+  "Rice wine": "2 cách; 0 không resolve tên",
+  "Apple pie": "2 cách; 0 không resolve tên",
+  "Quiche": "2 cách; 0 không resolve tên",
+  "Flatbread": "2 cách; 0 không resolve tên",
+  "Naan": "2 cách; 0 không resolve tên",
+  "Pie crust": "2 cách; 0 không resolve tên",
+  "Ravioli": "2 cách; 0 không resolve tên",
+  "Focaccia": "2 cách; 0 không resolve tên",
+  "Churros": "2 cách; 0 không resolve tên",
+  "Strudel": "2 cách; 0 không resolve tên",
+  "Samosa": "2 cách; 0 không resolve tên",
+  "Empanada": "2 cách; 0 không resolve tên",
+  "Injera": "2 cách; 0 không resolve tên",
+  "Cream puff": "2 cách; 0 không resolve tên",
+  "Nguyễn Huệ": "2 cách; 0 không resolve tên",
+  "Pie": "2 cách; 0 không resolve tên",
+  "Pecan pie": "2 cách; 0 không resolve tên",
+  "Beignet": "2 cách; 0 không resolve tên"
+ },
+ "chi_tiet_bo": {
+  "Mobile Testing Container": [
+   [
+    "lab_on_a_chip (không tới được)",
+    "cargo_container (không tới được)"
+   ],
+   [
+    "mobile_testing_laboratory (không tới được)",
+    "cargo_container (không tới được)"
+   ]
+  ],
+  "Miguel de Cervantes": [
+   [
+    "quill_pen (không tới được)",
+    "c_ship"
+   ],
+   [
+    "quill_pen (không tới được)",
+    "gunpowder_artillery"
+   ]
+  ],
+  "William Shakespeare": [
+   [
+    "quill_pen (không tới được)",
+    "c_open_air_amphitheatre"
+   ],
+   [
+    "theatre_masks (không tới được)",
+    "language"
+   ]
+  ],
+  "Jane Austen": [
+   [
+    "quill_pen (không tới được)",
+    "public_library"
+   ],
+   [
+    "quill_pen (không tới được)",
+    "c_chair"
+   ]
+  ],
+  "Totalitarianism": [
+   [
+    "police_force (không tới được)",
+    "radio"
+   ],
+   [
+    "government",
+    "police_force (không tới được)"
+   ]
+  ],
+  "George Orwell": [
+   [
+    "typewriter",
+    "c_totalitarianism (không tới được)"
+   ],
+   [
+    "paper",
+    "c_totalitarianism (không tới được)"
+   ]
+  ],
+  "Chinua Achebe": [
+   [
+    "typewriter",
+    "decolonization (không tới được)"
+   ],
+   [
+    "language",
+    "decolonization (không tới được)"
+   ]
+  ],
+  "Wu Cheng'en": [
+   [
+    "paper",
+    "movable_type (không tới được)"
+   ],
+   [
+    "movable_type (không tới được)",
+    "language"
+   ]
+  ],
+  "Douglas Hofstadter": [
+   [
+    "typewriter",
+    "godel_incompleteness_theorems (không tới được)"
+   ],
+   [
+    "music",
+    "godel_incompleteness_theorems (không tới được)"
+   ]
+  ],
+  "Neal Stephenson": [
+   [
+    "typewriter",
+    "computer_virus (không tới được)"
+   ],
+   [
+    "computer_virus (không tới được)",
+    "language"
+   ]
+  ],
+  "Space Suit": [
+   [
+    "cloth",
+    "vacuum_chamber (không tới được)"
+   ],
+   [
+    "c_water_repellent_fabric",
+    "vacuum_chamber (không tới được)"
+   ]
+  ],
+  "Hot Chocolate": [
+   [
+    "chocolate_bar (không tới được)",
+    "c_milk"
+   ],
+   [
+    "chocolate_bar (không tới được)",
+    "c_water"
+   ]
+  ],
+  "Chocolate Cake": [
+   [
+    "chocolate_bar (không tới được)",
+    "c_flour"
+   ],
+   [
+    "chocolate_bar (không tới được)",
+    "c_butter"
+   ]
+  ],
+  "Barbecue Sauce": [
+   [
+    "ketchup (không tới được)",
+    "c_molasses"
+   ],
+   [
+    "ketchup (không tới được)",
+    "exp26_filtered_vinegar"
+   ]
+  ],
+  "Neon": [
+   [
+    "c_air",
+    "refrigeration (không tới được)"
+   ],
+   [
+    "c_argon",
+    "cryostat (không tới được)"
+   ]
+  ],
+  "Helium": [
+   [
+    "c_natural_gas",
+    "cryostat (không tới được)"
+   ],
+   [
+    "c_natural_gas",
+    "refrigeration (không tới được)"
+   ]
+  ],
+  "Ginger Root": [
+   [
+    "sushi (không tới được)",
+    "anc27_fallow_field_regime"
+   ],
+   [
+    "spice_trade (không tới được)",
+    "anc27_fallow_field_regime"
+   ]
+  ],
+  "Thermos": [
+   [
+    "Stainless steel (không tới được)",
+    "Glass"
+   ],
+   [
+    "Metal",
+    "Silicone rubber (không tới được)"
+   ]
+  ],
+  "Tray": [
+   [
+    "Plywood (không tới được)",
+    "Metal"
+   ],
+   [
+    "Plywood (không tới được)",
+    "Plastic"
+   ]
+  ],
+  "Oven mitt": [
+   [
+    "Cotton",
+    "Silicone rubber (không tới được)"
+   ],
+   [
+    "Wool",
+    "Silicone rubber (không tới được)"
+   ]
+  ],
+  "Earring": [
+   [
+    "Silver",
+    "Pearl (không tới được)"
+   ],
+   [
+    "Brass",
+    "Pearl (không tới được)"
+   ]
+  ],
+  "Lipstick": [
+   [
+    "Wax ??",
+    "Oil"
+   ],
+   [
+    "Wax ??",
+    "Rose"
+   ]
+  ],
+  "Gnocchi": [
+   [
+    "Potato ??",
+    "Flour"
+   ],
+   [
+    "Potato ??",
+    "Egg"
+   ],
+   [
+    "Potato ??",
+    "Cheese"
+   ]
+  ],
+  "Beef bourguignon": [
+   [
+    "Beef ??",
+    "Wine"
+   ],
+   [
+    "Beef ??",
+    "Mushroom"
+   ]
+  ],
+  "Schnitzel": [
+   [
+    "Pork ??",
+    "Breadcrumbs"
+   ],
+   [
+    "Chicken ??",
+    "Breadcrumbs"
+   ]
+  ],
+  "Goulash": [
+   [
+    "Beef ??",
+    "Paprika"
+   ],
+   [
+    "Beef ??",
+    "Onion"
+   ]
+  ],
+  "Tom yum": [
+   [
+    "Shrimp",
+    "Lemongrass",
+    "TAKEN"
+   ],
+   [
+    "Shrimp",
+    "Broth",
+    "TAKEN"
+   ]
+  ],
+  "Pad thai": [
+   [
+    "Noodle ??",
+    "Peanut"
+   ],
+   [
+    "Noodle ??",
+    "Shrimp paste"
+   ]
+  ],
+  "Laksa": [
+   [
+    "Noodle ??",
+    "Shrimp"
+   ],
+   [
+    "Noodle ??",
+    "Coconut milk"
+   ]
+  ],
+  "Dim sum": [
+   [
+    "Flour",
+    "Shrimp",
+    "TAKEN"
+   ],
+   [
+    "Flour",
+    "Pork ??"
+   ]
+  ],
+  "Kung pao chicken": [
+   [
+    "Chicken ??",
+    "Soy sauce"
+   ],
+   [
+    "Chicken ??",
+    "Garlic"
+   ]
+  ],
+  "Chow mein": [
+   [
+    "Noodle ??",
+    "Egg"
+   ],
+   [
+    "Noodle ??",
+    "Vegetable"
+   ]
+  ],
+  "Wonton": [
+   [
+    "Dough",
+    "Pork ??"
+   ],
+   [
+    "Dough",
+    "Shrimp",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Vegetable",
+    "TAKEN"
+   ]
+  ],
+  "Udon": [
+   [
+    "Noodle ??",
+    "Broth"
+   ],
+   [
+    "Noodle ??",
+    "Soy sauce"
+   ]
+  ],
+  "Yakitori": [
+   [
+    "Chicken ??",
+    "Salt"
+   ],
+   [
+    "Chicken ??",
+    "Sugar"
+   ]
+  ],
+  "Teriyaki": [
+   [
+    "Beef ??",
+    "Soy sauce"
+   ],
+   [
+    "Pork ??",
+    "Soy sauce"
+   ]
+  ],
+  "Bulgogi": [
+   [
+    "Beef ??",
+    "Pear"
+   ],
+   [
+    "Beef ??",
+    "Sesame"
+   ],
+   [
+    "Beef ??",
+    "Garlic"
+   ]
+  ],
+  "Pozole": [
+   [
+    "Corn",
+    "Pork ??"
+   ],
+   [
+    "Corn",
+    "Chicken ??"
+   ]
+  ],
+  "Haggis": [
+   [
+    "Grain ??",
+    "Lamb ??"
+   ],
+   [
+    "Meat",
+    "Ginger (không tới được)"
+   ]
+  ],
+  "Shepherd's pie": [
+   [
+    "Lamb ??",
+    "Potato ??"
+   ],
+   [
+    "Lamb ??",
+    "Mashed potato"
+   ]
+  ],
+  "Éclair": [
+   [
+    "Noodle ??",
+    "Cream"
+   ],
+   [
+    "Grain ??",
+    "Cream"
+   ]
+  ],
+  "Meatball": [
+   [
+    "Beef ??",
+    "Breadcrumbs"
+   ],
+   [
+    "Pork ??",
+    "Egg"
+   ]
+  ],
+  "Pot roast": [
+   [
+    "Beef ??",
+    "Carrot"
+   ],
+   [
+    "Beef ??",
+    "Potato ??"
+   ]
+  ],
+  "Doorbell camera": [
+   [
+    "Camera",
+    "Doorbell (không tới được)"
+   ],
+   [
+    "Camera",
+    "Electricity",
+    "TAKEN"
+   ]
+  ],
+  "Barcode scanner": [
+   [
+    "Laser (không tới được)",
+    "Lens"
+   ],
+   [
+    "Laser (không tới được)",
+    "Printed circuit board"
+   ]
+  ],
+  "Gas station": [
+   [
+    "Fuel ??",
+    "Pump"
+   ],
+   [
+    "Fuel ??",
+    "Car"
+   ]
+  ],
+  "Shrimp": [
+   [
+    "Sea",
+    "Algae",
+    "TAKEN"
+   ],
+   [
+    "Ocean",
+    "Shell (không tới được)"
+   ]
+  ],
+  "Oyster": [
+   [
+    "Water",
+    "Pearl (không tới được)"
+   ],
+   [
+    "Sea",
+    "Pearl (không tới được)"
+   ]
+  ],
+  "Crab": [
+   [
+    "Water",
+    "Shell (không tới được)"
+   ],
+   [
+    "Shell (không tới được)",
+    "Claw"
+   ]
+  ],
+  "Tank": [
+   [
+    "Steel",
+    "Turbine ??"
+   ],
+   [
+    "Steel",
+    "Fuel ??"
+   ]
+  ],
+  "Space rocket stage": [
+   [
+    "Rocket",
+    "Fuel ??"
+   ],
+   [
+    "Rocket",
+    "Tank (không tới được)"
+   ]
+  ],
+  "Lunar lander": [
+   [
+    "Spacecraft ??",
+    "Engine"
+   ],
+   [
+    "Spacecraft ??",
+    "Moon"
+   ]
+  ],
+  "Space probe": [
+   [
+    "Spacecraft ??",
+    "Camera"
+   ],
+   [
+    "Spacecraft ??",
+    "Sensor"
+   ]
+  ],
+  "Wright brothers": [
+   [
+    "Aircraft ??",
+    "Glider"
+   ],
+   [
+    "Engineer",
+    "Aircraft ??"
+   ]
+  ],
+  "Gutenberg": [
+   [
+    "Printer (không tới được)",
+    "Metal"
+   ],
+   [
+    "Printer (không tới được)",
+    "Paper"
+   ]
+  ],
+  "Rembrandt": [
+   [
+    "Painter ??",
+    "Canvas"
+   ],
+   [
+    "Painter ??",
+    "Oil paint"
+   ]
+  ],
+  "Claude Monet": [
+   [
+    "Painter ??",
+    "Garden"
+   ],
+   [
+    "Painter ??",
+    "Lake"
+   ]
+  ],
+  "Frida Kahlo": [
+   [
+    "Painter ??",
+    "Mexico"
+   ],
+   [
+    "Painter ??",
+    "Flower"
+   ]
+  ],
+  "Charlie Chaplin": [
+   [
+    "Film ??",
+    "Actor"
+   ],
+   [
+    "Film ??",
+    "Glass"
+   ]
+  ],
+  "Walt Disney": [
+   [
+    "Animation",
+    "Film ??"
+   ],
+   [
+    "Film ??",
+    "Painter ??"
+   ]
+  ],
+  "Alfred Hitchcock": [
+   [
+    "Film ??",
+    "Camera"
+   ],
+   [
+    "Film ??",
+    "Writer"
+   ]
+  ],
+  "Marco Polo": [
+   [
+    "Silk Road (không tới được)",
+    "Ship"
+   ],
+   [
+    "Silk road (không tới được)",
+    "Camel"
+   ]
+  ],
+  "Christopher Columbus": [
+   [
+    "Ship",
+    "Map ??"
+   ],
+   [
+    "Ship",
+    "Sextant (không tới được)"
+   ]
+  ],
+  "Pearl": [
+   [
+    "Oyster (không tới được)",
+    "Sand"
+   ],
+   [
+    "Oyster (không tới được)",
+    "Shell (không tới được)"
+   ]
+  ],
+  "Fiberboard": [
+   [
+    "Wood",
+    "Paper",
+    "TAKEN"
+   ],
+   [
+    "Wood",
+    "Sand",
+    "TAKEN"
+   ]
+  ],
+  "Airport": [
+   [
+    "Aircraft ??",
+    "Runway"
+   ],
+   [
+    "Aircraft ??",
+    "Road"
+   ]
+  ],
+  "Well pump": [
+   [
+    "Metal",
+    "Pipe",
+    "TAKEN"
+   ],
+   [
+    "Pump",
+    "Stone",
+    "TAKEN"
+   ]
+  ],
+  "Water tower": [
+   [
+    "Steel",
+    "Pump",
+    "TAKEN"
+   ],
+   [
+    "Tank (không tới được)",
+    "Steel"
+   ]
+  ],
+  "Insulin pen": [
+   [
+    "Insulin (không tới được)",
+    "Plastic"
+   ],
+   [
+    "Insulin (không tới được)",
+    "Needle"
+   ],
+   [
+    "Insulin (không tới được)",
+    "Metal"
+   ]
+  ],
+  "Fusion power plant": [
+   [
+    "Fusion reactor (không tới được)",
+    "Turbine ??"
+   ],
+   [
+    "Reactor ??",
+    "Electricity"
+   ]
+  ],
+  "Fusion rocket": [
+   [
+    "Rocket",
+    "Helium (không tới được)"
+   ],
+   [
+    "Rocket",
+    "Reactor ??"
+   ]
+  ],
+  "Lunar base": [
+   [
+    "Lunar lander (không tới được)",
+    "Habitat"
+   ],
+   [
+    "Concrete",
+    "Lunar lander (không tới được)"
+   ]
+  ],
+  "Space suit smart": [
+   [
+    "Space suit (không tới được)",
+    "Sensor"
+   ],
+   [
+    "Space suit (không tới được)",
+    "Computer"
+   ]
+  ],
+  "Bioprinter": [
+   [
+    "Printer (không tới được)",
+    "Stem cell (không tới được)"
+   ],
+   [
+    "Printer (không tới được)",
+    "Hydrogel (không tới được)"
+   ]
+  ],
+  "Lab-grown organ": [
+   [
+    "Stem cell (không tới được)",
+    "Scaffold"
+   ],
+   [
+    "Stem cell (không tới được)",
+    "Hydrogel (không tới được)"
+   ]
+  ],
+  "Space plane": [
+   [
+    "Aircraft ??",
+    "Rocket"
+   ],
+   [
+    "Aircraft ??",
+    "Fuel ??"
+   ]
+  ],
+  "Space elevator station": [
+   [
+    "Carbon nanotube (không tới được)",
+    "Space habitat module"
+   ],
+   [
+    "Space elevator (không tới được)",
+    "Tower"
+   ]
+  ],
+  "Quantum internet": [
+   [
+    "Quantum computer (không tới được)",
+    "Antenna"
+   ],
+   [
+    "Computer",
+    "Laser (không tới được)",
+    "TAKEN"
+   ]
+  ],
+  "Quantum sensor": [
+   [
+    "Qubit (không tới được)",
+    "Laser (không tới được)"
+   ],
+   [
+    "Quantum computer (không tới được)",
+    "Sensor"
+   ]
+  ],
+  "Interstellar probe": [
+   [
+    "Space probe (không tới được)",
+    "Ion engine"
+   ],
+   [
+    "Space probe (không tới được)",
+    "Antimatter engine"
+   ]
+  ],
+  "Tractor beam": [
+   [
+    "Laser (không tới được)",
+    "Magnet"
+   ],
+   [
+    "Laser (không tới được)",
+    "Force field generator"
+   ]
+  ],
+  "Antigravity platform": [
+   [
+    "Magnet",
+    "Superconductor (không tới được)"
+   ],
+   [
+    "Superconductor (không tới được)",
+    "Force field generator"
+   ]
+  ],
+  "Paper pulp": [
+   [
+    "Wood",
+    "Acid ??"
+   ],
+   [
+    "Wood",
+    "Water",
+    "TAKEN"
+   ]
+  ],
+  "Aluminium foil": [
+   [
+    "Aluminium",
+    "Hammer (không tới được)"
+   ],
+   [
+    "Aluminium",
+    "Machine ??"
+   ]
+  ],
+  "Irrigation pump": [
+   [
+    "Pump",
+    "Pipe",
+    "TAKEN"
+   ],
+   [
+    "Pump",
+    "Canal",
+    "TAKEN"
+   ]
+  ],
+  "Grain silo": [
+   [
+    "Grain ??",
+    "Steel"
+   ],
+   [
+    "Grain ??",
+    "Concrete"
+   ]
+  ],
+  "Flour mill": [
+   [
+    "Wheat",
+    "Windmill (không tới được)"
+   ],
+   [
+    "Grain ??",
+    "Mill"
+   ]
+  ],
+  "Sugar mill": [
+   [
+    "Sugar cane",
+    "Mill",
+    "TAKEN"
+   ],
+   [
+    "Sugar cane",
+    "Machine ??"
+   ]
+  ],
+  "Brewery": [
+   [
+    "Beer",
+    "Tank (không tới được)"
+   ],
+   [
+    "Barley",
+    "Tank (không tới được)"
+   ]
+  ],
+  "Tannery": [
+   [
+    "Leather",
+    "Acid ??"
+   ],
+   [
+    "Hide",
+    "Acid ??"
+   ]
+  ],
+  "Aircraft factory": [
+   [
+    "Aircraft ??",
+    "Assembly line"
+   ],
+   [
+    "Aluminium",
+    "Aircraft ??"
+   ]
+  ],
+  "Oil well": [
+   [
+    "Crude oil",
+    "Drill (không tới được)"
+   ],
+   [
+    "Oil",
+    "Drill (không tới được)"
+   ]
+  ],
+  "Gas well": [
+   [
+    "Natural gas",
+    "Drill (không tới được)"
+   ],
+   [
+    "Natural gas",
+    "Pipe",
+    "TAKEN"
+   ]
+  ],
+  "Geothermal plant": [
+   [
+    "Hot spring",
+    "Turbine ??"
+   ],
+   [
+    "Mountain",
+    "Turbine ??"
+   ]
+  ],
+  "Electric aircraft": [
+   [
+    "Aircraft ??",
+    "Electric motor"
+   ],
+   [
+    "Aircraft ??",
+    "Motor"
+   ]
+  ],
+  "Krypton": [
+   [
+    "Air",
+    "Ice",
+    "TAKEN"
+   ],
+   [
+    "Argon",
+    "Neon (không tới được)"
+   ]
+  ],
+  "Sea": [
+   [
+    "Water",
+    "Salt",
+    "TAKEN"
+   ],
+   [
+    "Ocean",
+    "Wind",
+    "TAKEN"
+   ]
+  ],
+  "Island": [
+   [
+    "Sea",
+    "Earth",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Sand",
+    "TAKEN"
+   ]
+  ],
+  "Shell": [
+   [
+    "Oyster (không tới được)",
+    "Stone"
+   ],
+   [
+    "Crab (không tới được)",
+    "Sand"
+   ]
+  ],
+  "Lemur": [
+   [
+    "Island",
+    "Chimpanzee",
+    "TAKEN"
+   ],
+   [
+    "Fruit Bat",
+    "Island",
+    "TAKEN"
+   ]
+  ],
+  "Snail": [
+   [
+    "Shell (không tới được)",
+    "Leaf"
+   ],
+   [
+    "Shell (không tới được)",
+    "Rain"
+   ]
+  ],
+  "Dodo": [
+   [
+    "Bird",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Pigeon",
+    "Island",
+    "TAKEN"
+   ]
+  ],
+  "Ammonite": [
+   [
+    "Fossil",
+    "Shell (không tới được)"
+   ],
+   [
+    "Octopus",
+    "Shell (không tới được)"
+   ]
+  ],
+  "Ginger": [
+   [
+    "Ginger root (không tới được)",
+    "Soil"
+   ],
+   [
+    "Ginger root (không tới được)",
+    "Grater"
+   ]
+  ],
+  "Alfred Russel Wallace": [
+   [
+    "Biology",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Beetle",
+    "Island",
+    "TAKEN"
+   ]
+  ],
+  "Astronaut": [
+   [
+    "Space suit (không tới được)",
+    "Rocket"
+   ],
+   [
+    "Space suit (không tới được)",
+    "Moon"
+   ]
+  ],
+  "Eclipse": [
+   [
+    "Sun",
+    "Moon",
+    "TAKEN"
+   ],
+   [
+    "Moon",
+    "Earth",
+    "TAKEN"
+   ]
+  ],
+  "Cliff": [
+   [
+    "Mountain",
+    "Sea",
+    "TAKEN"
+   ],
+   [
+    "Hill",
+    "Sea",
+    "TAKEN"
+   ]
+  ],
+  "Lagoon": [
+   [
+    "Reef",
+    "Sea",
+    "TAKEN"
+   ],
+   [
+    "Reef",
+    "Island",
+    "TAKEN"
+   ]
+  ],
+  "Protein": [
+   [
+    "Egg",
+    "Milk",
+    "TAKEN"
+   ],
+   [
+    "Soybean",
+    "Water",
+    "TAKEN"
+   ]
+  ],
+  "Meteorology": [
+   [
+    "Physics",
+    "Lightning (không tới được)"
+   ],
+   [
+    "Astronomy",
+    "Aurora (không tới được)"
+   ]
+  ],
+  "Dwarf": [
+   [
+    "Stone",
+    "Anvil (không tới được)"
+   ],
+   [
+    "Iron",
+    "Anvil (không tới được)"
+   ]
+  ],
+  "Goblin": [
+   [
+    "Dragon (không tới được)",
+    "Ash"
+   ],
+   [
+    "Stone",
+    "Dragon (không tới được)"
+   ]
+  ],
+  "Angel": [
+   [
+    "Aurora (không tới được)",
+    "Music"
+   ],
+   [
+    "Aurora (không tới được)",
+    "Clothing"
+   ]
+  ],
+  "Demon": [
+   [
+    "Smoke",
+    "Dragon (không tới được)"
+   ],
+   [
+    "Fire",
+    "Dragon (không tới được)"
+   ]
+  ],
+  "Fairy": [
+   [
+    "Plant",
+    "Aurora (không tới được)"
+   ],
+   [
+    "Glass",
+    "Aurora (không tới được)"
+   ]
+  ],
+  "Hydra": [
+   [
+    "Biology",
+    "Dragon (không tới được)"
+   ],
+   [
+    "Dragon (không tới được)",
+    "Glacier (không tới được)"
+   ]
+  ],
+  "Pegasus": [
+   [
+    "Unicorn (không tới được)",
+    "Clothing"
+   ],
+   [
+    "Unicorn (không tới được)",
+    "Sail"
+   ]
+  ],
+  "Drum": [
+   [
+    "Wood",
+    "Cloth",
+    "TAKEN"
+   ],
+   [
+    "Bone",
+    "Cloth",
+    "TAKEN"
+   ]
+  ],
+  "Lute": [
+   [
+    "Wood",
+    "Ruler (không tới được)"
+   ],
+   [
+    "Bone",
+    "Ruler (không tới được)"
+   ]
+  ],
+  "Gong": [
+   [
+    "Bronze",
+    "Fire",
+    "TAKEN"
+   ],
+   [
+    "Copper",
+    "Anvil (không tới được)"
+   ]
+  ],
+  "Golf": [
+   [
+    "Hammer (không tới được)",
+    "Plant"
+   ],
+   [
+    "Road",
+    "Ruler (không tới được)"
+   ]
+  ],
+  "Skiing": [
+   [
+    "Glacier (không tới được)",
+    "Wood"
+   ],
+   [
+    "Glacier (không tới được)",
+    "Bone"
+   ]
+  ],
+  "Climbing": [
+   [
+    "Rope",
+    "Anvil (không tới được)"
+   ],
+   [
+    "Rope",
+    "Glacier (không tới được)"
+   ]
+  ],
+  "Hand": [
+   [
+    "Bone",
+    "Lever",
+    "TAKEN"
+   ],
+   [
+    "Bone",
+    "Pencil (không tới được)"
+   ]
+  ],
+  "Willow": [
+   [
+    "Wood",
+    "Glass",
+    "TAKEN"
+   ],
+   [
+    "Wood",
+    "Salt",
+    "TAKEN"
+   ]
+  ],
+  "Mangrove": [
+   [
+    "Plant",
+    "Glacier (không tới được)"
+   ],
+   [
+    "Plant",
+    "Ruler (không tới được)"
+   ]
+  ],
+  "Acacia": [
+   [
+    "Plant",
+    "Dragon (không tới được)"
+   ],
+   [
+    "Plant",
+    "Iron",
+    "TAKEN"
+   ]
+  ],
+  "Chrysanthemum": [
+   [
+    "Plant",
+    "Pencil (không tới được)"
+   ],
+   [
+    "Plant",
+    "Gear",
+    "TAKEN"
+   ]
+  ],
+  "Vulture": [
+   [
+    "Dragon (không tới được)",
+    "Wood"
+   ],
+   [
+    "Dragon (không tới được)",
+    "Pottery"
+   ]
+  ],
+  "Barracuda": [
+   [
+    "Biology",
+    "Anvil (không tới được)"
+   ],
+   [
+    "Biology",
+    "Lightning (không tới được)"
+   ]
+  ],
+  "Sugar cane": [
+   [
+    "Sugarcane",
+    "Sun",
+    "TAKEN"
+   ],
+   [
+    "Sugarcane",
+    "Rain",
+    "TAKEN"
+   ]
+  ],
+  "South Pole": [
+   [
+    "Ice",
+    "Sun",
+    "TAKEN"
+   ],
+   [
+    "Glacier (không tới được)",
+    "Sun"
+   ]
+  ],
+  "Week": [
+   [
+    "Time",
+    "Ruler (không tới được)"
+   ],
+   [
+    "Time",
+    "Writing",
+    "TAKEN"
+   ]
+  ],
+  "Kung fu": [
+   [
+    "Medicine",
+    "Hand",
+    "TAKEN"
+   ],
+   [
+    "Hand",
+    "Chess (không tới được)"
+   ]
+  ],
+  "Cavalry": [
+   [
+    "Horse",
+    "Anvil (không tới được)"
+   ],
+   [
+    "Horse",
+    "Iron",
+    "TAKEN"
+   ]
+  ],
+  "Border": [
+   [
+    "Stone",
+    "Law",
+    "TAKEN"
+   ],
+   [
+    "Law",
+    "Ruler (không tới được)"
+   ]
+  ],
+  "Fridge": [
+   [
+    "Electricity",
+    "Iron",
+    "TAKEN"
+   ],
+   [
+    "Electricity",
+    "Ice",
+    "TAKEN"
+   ]
+  ],
+  "Spatula": [
+   [
+    "Steel",
+    "Ruler (không tới được)"
+   ],
+   [
+    "Iron",
+    "Ruler (không tới được)"
+   ]
+  ],
+  "Ozone": [
+   [
+    "Oxygen",
+    "Lightning (không tới được)"
+   ],
+   [
+    "Oxygen",
+    "Aurora (không tới được)"
+   ]
+  ],
+  "Aluminum": [
+   [
+    "Bauxite",
+    "Electricity",
+    "TAKEN"
+   ],
+   [
+    "Bauxite",
+    "Fire",
+    "TAKEN"
+   ]
+  ],
+  "Salt water": [
+   [
+    "Salt",
+    "Glacier (không tới được)"
+   ],
+   [
+    "Salt",
+    "Glass",
+    "TAKEN"
+   ]
+  ],
+  "Board game": [
+   [
+    "Chess (không tới được)",
+    "Dice"
+   ],
+   [
+    "Chess (không tới được)",
+    "Paper"
+   ]
+  ],
+  "Card game": [
+   [
+    "Board game (không tới được)",
+    "Paper"
+   ],
+   [
+    "Board game (không tới được)",
+    "Ink"
+   ]
+  ],
+  "Seafood soup": [
+   [
+    "Shrimp",
+    "Soup",
+    "TAKEN"
+   ],
+   [
+    "Shrimp",
+    "Fish",
+    "TAKEN"
+   ]
+  ],
+  "Shrimp paste": [
+   [
+    "Shrimp",
+    "Salt",
+    "TAKEN"
+   ],
+   [
+    "Shrimp",
+    "Kiln",
+    "TAKEN"
+   ]
+  ],
+  "Profiterole": [
+   [
+    "Bread",
+    "Cream",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Ice Cream",
+    "TAKEN"
+   ]
+  ],
+  "Hose": [
+   [
+    "Rubber",
+    "Steel",
+    "TAKEN"
+   ],
+   [
+    "Rubber",
+    "Copper",
+    "TAKEN"
+   ]
+  ],
+  "Pipe": [
+   [
+    "Copper",
+    "Steel",
+    "TAKEN"
+   ],
+   [
+    "Copper",
+    "Water",
+    "TAKEN"
+   ]
+  ],
+  "Wand": [
+   [
+    "Wood",
+    "Magic",
+    "TAKEN"
+   ],
+   [
+    "Wood",
+    "Crystal",
+    "TAKEN"
+   ]
+  ],
+  "Tarot": [
+   [
+    "Card game (không tới được)",
+    "Writing"
+   ],
+   [
+    "Card game (không tới được)",
+    "Myth"
+   ]
+  ],
+  "Miracle": [
+   [
+    "Magic",
+    "Angel (không tới được)"
+   ],
+   [
+    "Myth",
+    "Angel (không tới được)"
+   ]
+  ],
+  "Villain": [
+   [
+    "Demon (không tới được)",
+    "Hero"
+   ],
+   [
+    "Demon (không tới được)",
+    "Dragon (không tới được)"
+   ]
+  ],
+  "Pump": [
+   [
+    "Pipe",
+    "Electricity",
+    "TAKEN"
+   ],
+   [
+    "Pipe",
+    "Engine",
+    "TAKEN"
+   ]
+  ],
+  "Valve": [
+   [
+    "Pipe",
+    "Lever",
+    "TAKEN"
+   ],
+   [
+    "Pipe",
+    "Gear",
+    "TAKEN"
+   ]
+  ],
+  "Istanbul": [
+   [
+    "City",
+    "Sea",
+    "TAKEN"
+   ],
+   [
+    "City",
+    "Strait",
+    "TAKEN"
+   ]
+  ],
+  "Phú Quốc": [
+   [
+    "Island",
+    "Fish",
+    "TAKEN"
+   ],
+   [
+    "Island",
+    "Sun",
+    "TAKEN"
+   ]
+  ],
+  "Mediterranean Sea": [
+   [
+    "Sea",
+    "Olive",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Trade",
+    "TAKEN"
+   ]
+  ],
+  "Red Sea": [
+   [
+    "Sea",
+    "Coral Reef (không tới được)"
+   ],
+   [
+    "Sea",
+    "Mosaic",
+    "TAKEN"
+   ]
+  ],
+  "Caspian Sea": [
+   [
+    "Sea",
+    "Oil",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Caviar",
+    "TAKEN"
+   ]
+  ],
+  "South China Sea": [
+   [
+    "Sea",
+    "China",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Typhoon",
+    "TAKEN"
+   ]
+  ],
+  "Baltic Sea": [
+   [
+    "Sea",
+    "Herring",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Cod",
+    "TAKEN"
+   ]
+  ],
+  "Caribbean": [
+   [
+    "Sea",
+    "Rum",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Sugar",
+    "TAKEN"
+   ]
+  ],
+  "Strait": [
+   [
+    "Sea",
+    "Bridge",
+    "TAKEN"
+   ],
+   [
+    "Sea",
+    "Lighthouse",
+    "TAKEN"
+   ]
+  ],
+  "Archipelago": [
+   [
+    "Island",
+    "Sea",
+    "TAKEN"
+   ],
+   [
+    "Island",
+    "Ocean",
+    "TAKEN"
+   ]
+  ],
+  "Atoll": [
+   [
+    "Coral Polyp",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Reef",
+    "Lagoon",
+    "TAKEN"
+   ]
+  ],
+  "Tongs": [
+   [
+    "Metal",
+    "Fire",
+    "TAKEN"
+   ],
+   [
+    "Steel",
+    "Wood",
+    "TAKEN"
+   ]
+  ],
+  "Guitar string": [
+   [
+    "Wire",
+    "Acoustic Guitar",
+    "TAKEN"
+   ],
+   [
+    "Steel",
+    "Acoustic Guitar",
+    "TAKEN"
+   ]
+  ],
+  "Forceps": [
+   [
+    "Tongs",
+    "Medicine",
+    "TAKEN"
+   ],
+   [
+    "Tongs",
+    "Steel",
+    "TAKEN"
+   ]
+  ],
+  "Thailand": [
+   [
+    "Pad thai (không tới được)",
+    "Temple"
+   ],
+   [
+    "Tom yum",
+    "Kingdom",
+    "TAKEN"
+   ]
+  ],
+  "Indonesia": [
+   [
+    "Archipelago",
+    "Nasi goreng",
+    "TAKEN"
+   ],
+   [
+    "Archipelago",
+    "Volcano",
+    "TAKEN"
+   ]
+  ],
+  "Ireland": [
+   [
+    "Clover",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Whisky",
+    "Island",
+    "TAKEN"
+   ]
+  ],
+  "Cuba": [
+   [
+    "Tobacco plant",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Sugarcane",
+    "Caribbean",
+    "TAKEN"
+   ]
+  ],
+  "Philippines": [
+   [
+    "Archipelago",
+    "Pacific Ocean",
+    "TAKEN"
+   ],
+   [
+    "Coconut",
+    "Island",
+    "TAKEN"
+   ],
+   [
+    "Banana",
+    "South China Sea",
+    "TAKEN"
+   ]
+  ],
+  "Golf course": [
+   [
+    "Golf (không tới được)",
+    "Grass"
+   ],
+   [
+    "Golf (không tới được)",
+    "Pond"
+   ]
+  ],
+  "Gamepad": [
+   [
+    "Game Console",
+    "Hand",
+    "TAKEN"
+   ],
+   [
+    "Video Game",
+    "Hand",
+    "TAKEN"
+   ]
+  ],
+  "Woodworking": [
+   [
+    "Wood",
+    "Saw",
+    "TAKEN"
+   ],
+   [
+    "Wood",
+    "Plane",
+    "TAKEN"
+   ]
+  ],
+  "Brewing": [
+   [
+    "Barley",
+    "Yeast",
+    "TAKEN"
+   ],
+   [
+    "Brewer",
+    "Brewery (không tới được)"
+   ]
+  ],
+  "Teriyaki chicken": [
+   [
+    "Teriyaki (không tới được)",
+    "Roast chicken"
+   ],
+   [
+    "Teriyaki (không tới được)",
+    "Hen"
+   ]
+  ],
+  "Justinian": [
+   [
+    "Law",
+    "Empire",
+    "TAKEN"
+   ],
+   [
+    "Istanbul",
+    "Church",
+    "TAKEN"
+   ]
+  ],
+  "Acoustic Guitar": [
+   [
+    "Lute (không tới được)",
+    "Wire"
+   ],
+   [
+    "Wood",
+    "Wire",
+    "TAKEN"
+   ]
+  ],
+  "Dough": [
+   [
+    "Flour",
+    "Water",
+    "TAKEN"
+   ],
+   [
+    "Flour",
+    "Egg",
+    "TAKEN"
+   ]
+  ],
+  "Rice wine": [
+   [
+    "Rice",
+    "Yeast",
+    "TAKEN"
+   ],
+   [
+    "Rice",
+    "Brewing",
+    "TAKEN"
+   ]
+  ],
+  "Apple pie": [
+   [
+    "Apple",
+    "Pie crust",
+    "TAKEN"
+   ],
+   [
+    "Apple",
+    "Pie",
+    "TAKEN"
+   ]
+  ],
+  "Quiche": [
+   [
+    "Egg",
+    "Pie crust",
+    "TAKEN"
+   ],
+   [
+    "Cheese",
+    "Pie crust",
+    "TAKEN"
+   ]
+  ],
+  "Flatbread": [
+   [
+    "Dough",
+    "Clay Griddle",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Flatbread Baking Stone",
+    "TAKEN"
+   ]
+  ],
+  "Naan": [
+   [
+    "Flatbread",
+    "Yogurt",
+    "TAKEN"
+   ],
+   [
+    "Flatbread",
+    "Oven",
+    "TAKEN"
+   ]
+  ],
+  "Pie crust": [
+   [
+    "Flour",
+    "Butter",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Lard",
+    "TAKEN"
+   ]
+  ],
+  "Ravioli": [
+   [
+    "Dough",
+    "Cheese",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Meat",
+    "TAKEN"
+   ]
+  ],
+  "Focaccia": [
+   [
+    "Flatbread",
+    "Olive oil",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Olive oil",
+    "TAKEN"
+   ]
+  ],
+  "Churros": [
+   [
+    "Dough",
+    "Vegetable Oil",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Sugar",
+    "TAKEN"
+   ]
+  ],
+  "Strudel": [
+   [
+    "Apple",
+    "Dough",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Cinnamon",
+    "TAKEN"
+   ]
+  ],
+  "Samosa": [
+   [
+    "Potato tuber",
+    "Dough",
+    "TAKEN"
+   ],
+   [
+    "Curry",
+    "Dough",
+    "TAKEN"
+   ]
+  ],
+  "Empanada": [
+   [
+    "Pie crust",
+    "Meat",
+    "TAKEN"
+   ],
+   [
+    "Pie crust",
+    "Onion",
+    "TAKEN"
+   ]
+  ],
+  "Injera": [
+   [
+    "Flatbread",
+    "Africa",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Yeast",
+    "TAKEN"
+   ]
+  ],
+  "Cream puff": [
+   [
+    "Cream",
+    "Pie crust",
+    "TAKEN"
+   ],
+   [
+    "Whipped cream",
+    "Dough",
+    "TAKEN"
+   ]
+  ],
+  "Nguyễn Huệ": [
+   [
+    "Vietnam",
+    "Cavalry",
+    "TAKEN"
+   ],
+   [
+    "Cavalry",
+    "Battle",
+    "TAKEN"
+   ]
+  ],
+  "Pie": [
+   [
+    "Pie crust",
+    "Fruit",
+    "TAKEN"
+   ],
+   [
+    "Pie crust",
+    "Pumpkin",
+    "TAKEN"
+   ]
+  ],
+  "Pecan pie": [
+   [
+    "Pie",
+    "Walnut",
+    "TAKEN"
+   ],
+   [
+    "Pie",
+    "Syrup",
+    "TAKEN"
+   ]
+  ],
+  "Beignet": [
+   [
+    "Dough",
+    "Oil",
+    "TAKEN"
+   ],
+   [
+    "Dough",
+    "Coffee",
+    "TAKEN"
+   ]
+  ]
+ }
+}

@@ -6,13 +6,15 @@ import { playDb } from '@/lib/processing';
 import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
 import { svg } from '@/lib/glyphs';
+import craftArt from '@/data/expansion/craft_art.json';
+import { validateArtMarkup } from '@/lib/families/art';
 
 const base = (rawDb as unknown as { nodes: { id: string; rec: string[][] }[] }).nodes;
 
 describe('expansion layer (on)', () => {
   it('adds exactly the 3,255 items to the 2,998 base, without touching any base node', async () => {
-    expect(EXPANSION_IDS.size).toBe(3255);
-    expect(playDb.nodes.length).toBe(base.length + 3255);
+    expect(EXPANSION_IDS.size).toBe(3255 + 2186);   // 3,255 catalogue + 2,186 craft items
+    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186);
     // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
     let off!: typeof import('@/lib/processing');
     process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';
@@ -82,5 +84,12 @@ describe('expansion layer (on)', () => {
   it('Minpath keeps playing the authored base graph', () => {
     const g = buildGraph(playDb);
     for (const id of g.nodeIds) expect(EXPANSION_IDS.has(id)).toBe(false);
+  });
+
+  it('every craft item has art that passes the markup validator', () => {
+    const ids = Object.keys(craftArt);
+    expect(ids.length).toBe(2186);
+    for (const i of ids) expect(EXPANSION_IDS.has(i)).toBe(true);
+    for (const i of ids) expect(validateArtMarkup((craftArt as Record<string, string>)[i])).toBeNull();
   });
 });
