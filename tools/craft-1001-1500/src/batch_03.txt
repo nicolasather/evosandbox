@@ -1,0 +1,50 @@
+1101|Pitchblende+Mining|Pitchblende+Sulfuric Acid|Khai thác quặng pitchblende lấy uran|Hòa tách quặng bằng axit sunfuric thu uran
+1102|Zircon Sand+Sulfuric Acid|Zircon Sand+Radioactivity|Cát khoáng chứa thori, xử lý bằng axit|Cát khoáng có phóng xạ chứa thori
+1103|Pitchblende+Hydrochloric acid|Uranium+Time|Tách radi từ quặng bằng axit HCl (Curie)|Radi sinh ra khi uran phân rã theo thời gian
+1104|Platinum+Nitric acid|Platinum+Silver|Tách palađi khỏi bạch kim bằng axit|Kim loại quý nhóm bạch kim đi cùng bạc
+1105|Sphalerite+Heat|Zinc+Sulfuric acid|Cadmi thu được khi nung quặng kẽm|Cadmi là tạp chất khi tinh luyện kẽm
+1106|Air+Ice|Argon+Neon|Krypton tách từ không khí hóa lỏng|Khí hiếm cùng họ với argon và neon
+1107|Brine+Chlorine|Salt flat+Chlorine|Clo đẩy brom ra khỏi nước muối|Brom thu từ muối cô đặc nhờ clo
+1108|Seaweed+Sulfuric acid|Seaweed+Ash|Courtois tìm ra iot khi xử lý tro rong biển|Tro rong biển chứa iot
+1109|Bone+Carbon|Apatite+Carbon|Khử xương nung ra phốt pho|Khử quặng apatit bằng than ra phốt pho
+1110|Copper+Sulfur|Chalcopyrite+Sulfuric acid|Selen đi cùng lưu huỳnh trong quặng đồng|Xử lý quặng đồng sunfua thu selen
+1111|Chalcopyrite+Sulfur|Mine+Heat|Asen đi cùng quặng đồng sunfua|Nung quặng khai thác được thì asen bay hơi, ngưng lại thành asen
+1112|Mathematics+Astronomy|Plato+Mathematics|Nữ học giả toán học và thiên văn Alexandria|Học trò trường phái Plato, giảng toán
+1113|Mathematics+Law|Pythagoras+Probability|Luật sư kiêm nhà toán học|Cùng Pascal đặt nền xác suất
+1114|Heat+Physics|Gutta-Percha Submarine Cable+Physics|Nhiệt động lực học, thang nhiệt độ tuyệt đối|Kelvin tính toán cáp điện báo dưới biển
+1115|Beer+Energy|Brewery+Heat|Joule là chủ xưởng bia, đo tương đương cơ nhiệt|Đo nhiệt tỏa ra từ khuấy nước
+1116|Wire+Electricity|Mathematics+Electricity|Định luật Ohm cho dây dẫn|Diễn đạt điện bằng toán học
+1117|Voltaic Pile+Frog|Voltaic Pile+Physics|Volta phản bác thí nghiệm ếch của Galvani|Chế tạo pin Volta
+1118|Electricity+Magnetism|Wire+Magnetism|Ampère mô tả điện từ|Dòng điện trong dây sinh từ trường
+1119|Nuclear bomb+Physics|Enriched Uranium+Physics|Cha đẻ dự án Manhattan|Dùng uran làm giàu cho bom hạt nhân
+1120|Vaccine+Virus Particle|Vaccine+Infectious Disease|Vắc-xin bại liệt|Chặn bệnh truyền nhiễm bằng vắc-xin
+1121|Plant+Biology|Biology+Plant Knowledge|Phân loại thực vật học|Hệ thống phân loại sinh vật
+1122|Davy Safety Lamp+Chemistry|Potassium+Electricity|Phát minh đèn an toàn cho thợ mỏ|Điện phân tách kali
+1123|Haber–Bosch Ammonia Reactor+Chemistry|Nitrogen+Hydrogen|Tổng hợp amoniac từ khí|Khí nitơ kết hợp hiđro
+1124|Internal Combustion Engine+Motorcycle|Karl Benz+Gasoline|Động cơ xăng nhanh lắp xe hai bánh|Đối thủ Benz chạy bằng xăng
+1125|Locomotive+Industrialisation|Steam Engine+Iron Rail Section|Cha đẻ đường sắt|Đầu máy hơi nước chạy trên ray sắt
+1126|Daguerreotype Plate+Photography|Camera Obscura+Silver|Phát minh nhiếp ảnh Daguerre|Buồng tối và bản bạc
+1127|Software+Personal Computer|Software+Money|Sáng lập Microsoft|Phần mềm sinh ra tiền
+1128|Air+Sun|Air+Light|Bầu trời xanh do ánh Mặt Trời tán xạ trong khí|Ánh sáng tán xạ trong không khí
+1129|Water+Air|Supersaturated Vapor+Air|Hơi nước ngưng trong không khí|Hơi bão hòa ngưng tụ thành mây
+1130|Ice+Wind|Rain+Ice|Tinh thể băng rơi qua khí lạnh|Mưa gặp băng đóng thành tuyết
+1131|Moon+Sky|Sun+Earth|Trời tối khi Mặt Trăng lên|Mặt Trời khuất sau Trái Đất
+1132|Sun+Sky|Earth+Light|Mặt Trời trên bầu trời|Trái Đất hướng về ánh sáng
+1133|Mining+Smelting|Hematite+Smelting|Khai thác rồi nấu chảy quặng|Nấu quặng ra kim loại
+1134|Pig+Heat|Cow+Fire|Mỡ lợn rán ra khi gia nhiệt|Mỡ bò đun chảy
+1135|Cow+Cutting|Pig+Cutting|Cắt thịt bò|Cắt thịt lợn
+1136|Cow+Scraping|Deer+Scraping|Nạo lấy da bò|Nạo lấy da nai
+1137|Fishing+Water|Fishing Net+Ocean|Đánh bắt cá dưới nước|Lưới bắt cá ngoài biển
+1138|Egg+Time|Eagle+Sky|Trứng nở ra chim|Đại bàng bay trên trời
+1139|Honeybee+Mosquito|Ant colony+Mosquito|Nhóm côn trùng ong và muỗi|Kiến và muỗi cùng nhóm côn trùng
+1140|Egg+Sun|Frog+Sand|Thằn lằn nằm phơi nắng|Bò sát sa mạc trên cát
+1141|Oak+Pine|Soil+Time|Họ cây thân gỗ sồi, thông|Đất nuôi cây lớn theo thời gian
+1142|Tree+Light|Plant+Sun|Lá cây hấp thụ ánh sáng|Cây quang hợp nhờ Mặt Trời
+1143|Plant+Honeybee|Plant+Rain|Hoa nhờ ong thụ phấn|Hoa nở sau mưa
+1144|Flower+Time|Plant+Winnowing Fork|Hoa kết hạt theo thời gian|Hạt tách khỏi cây khi sàng
+1145|Tree+Soil|Plant+Soil|Rễ cây trong đất|Cây bám đất bằng rễ
+1146|Water+Gravity|Rain+Soil|Nước chảy theo trọng lực|Mưa rút xuống đất thành dòng
+1147|River+Dam|Rain+Valley Area|Sông bị đập chắn thành hồ|Mưa đọng trong thung lũng
+1148|Water+Salt|Ocean+Wind|Nước mặn là biển|Gió làm biển nổi sóng
+1149|Sea+Earth|Sea+Sand|Đất nổi giữa biển|Bãi cát giữa biển
+1150|Stone+Earthquake|Earth+Gravity|Đá nâng lên thành núi|Vỏ đất chồng cao

@@ -1,0 +1,50 @@
+1351|Plank+Ladder|Stone Stair Tread+Wall|Ván đóng thành bậc thang|Bậc đá xếp cạnh tường
+1352|Field+Hoe|Wheat+Sickle|Người cuốc ruộng|Người gặt lúa mì
+1353|Fishing Net+Boat|Fishing rod+Sea|Người đi thuyền đánh cá|Người câu cá ngoài biển
+1354|Hunting+Bow|Arrow+Forest|Người săn bằng cung|Người bắn tên trong rừng
+1355|Sheep+Herding|Sheep+Herding Staff|Người chăn cừu|Người cầm gậy dẫn đàn
+1356|Wood+Saw|Plank+Nail|Người cưa gỗ|Người đóng ván bằng đinh
+1357|Rock Chisel+Stone|Brick+Mortar|Người đục đá|Người xây gạch bằng vữa
+1358|Clay+Pottery|Jar+Kiln|Người nặn đất sét|Người nung hũ gốm
+1359|Thread+Warp Weighted Loom|Wool+Ground Horizontal Loom|Người dệt sợi trên khung cửi|Người dệt len
+1360|Cloth+Thread|Robe+Needle|Người may vải|Người may áo choàng
+1361|Knife+Meat|Slaughterhouse+Cow|Người xẻ thịt|Người làm việc ở lò mổ
+1362|Beer+Brewery|Barley+Yeast|Người nấu bia|Người ủ mạch nha
+1363|Wheat+Mill|Flour+Mill|Người xay lúa|Người xay bột
+1364|Trade+Camel caravan|Money+Suitcase|Người buôn theo đoàn lạc đà|Người mang tiền đi buôn
+1365|Ship+Rope|Sail+Sea|Người làm việc trên tàu|Người giương buồm ra khơi
+1366|Sword+Shield|Rifle+Uniform|Người lính cầm gươm và khiên|Người lính mặc quân phục
+1367|Soldier+Horse|Plate armor+Horse|Kỵ sĩ trên lưng ngựa|Kỵ sĩ mặc giáp
+1368|Bow+Arrow|Soldier+Bow|Người bắn cung|Lính cung
+1369|Sailor+Gold|Ship+Sword|Thủy thủ cướp vàng|Tàu vũ trang
+1370|Medicine+Anatomy|Hospital+Wooden Stethoscope|Người chữa bệnh|Người khám bệnh bằng ống nghe
+1371|Hospital+Bandage|Doctor+Hospital ward|Người chăm sóc bệnh nhân|Người hỗ trợ bác sĩ
+1372|School+Book|Teaching+Book|Người dạy học|Người truyền đạt tri thức
+1373|Scientific Method+Experiment|Scientific Community+Experiment|Người làm thí nghiệm|Người nghiên cứu vật lý hóa học
+1374|Engineering+Mathematics|Bridge+Mathematics|Người ứng dụng toán thiết kế máy|Người tính toán cầu
+1375|Architecture+Geometry|Pyramid+Mathematics|Người thiết kế công trình|Người tính hình học kim tự tháp
+1376|Harp+Music|Song+Trumpet|Người chơi đàn|Người thổi kèn hát
+1377|Cinema+Language|Story+Public Ritual Procession Mask|Người diễn trên màn ảnh|Người đeo mặt nạ diễn truyện
+1378|Ink+Story|Story+Writing|Người viết trên giấy|Người ghi lại truyện
+1379|Temple+Ritual|Church+Book|Người chủ trì nghi lễ|Người đọc kinh trong nhà thờ
+1380|Priest+Pagoda|Temple+Robe|Người tu hành ở chùa|Người mặc áo tu trong đền
+1381|Law+City Magistrate Court|Law Code Stone Stele+Robe|Người xét xử theo luật|Người mặc áo thẩm phán
+1382|Law+Written Contract Tablet|Judge+Written Contract Tablet|Người soạn văn bản pháp lý|Người bào chữa trước thẩm phán
+1383|Fire truck+Water|Helmet+Fire|Người dập lửa bằng nước|Người đội mũ cứu hỏa
+1384|Airplane+Navigation|Helmet+Airplane|Người lái máy bay định hướng|Người đội mũ lái bay
+1385|Space suit+Rocket|Space suit+Moon|Người bay vào vũ trụ|Người mặc đồ du hành lên Mặt Trăng
+1386|Mine+Pick|Coal+Helmet|Người đào hầm bằng cuốc chim|Người đội mũ vào mỏ than
+1387|Kitchen+Cooking|Kitchen knife+Food|Người nấu ăn trong bếp|Người thái thức ăn
+1388|Camera+Story|Telephone+Writing|Người tường thuật bằng máy ảnh|Người ghi tin qua điện thoại
+1389|Computer+Algorithm|Software+Keyboard|Người viết mã máy tính|Người gõ phần mềm
+1390|Camera+Light|Photography+Sun|Người chụp ảnh bằng ánh sáng|Người chụp ảnh ngoài nắng
+1391|Book+House|Temple Archive Room+Book|Nhà chứa sách|Phòng lưu trữ có sách
+1392|Fossil+Library|Cave Art+House|Nơi trưng bày hóa thạch|Nhà giữ gìn tác phẩm nghệ thuật
+1393|Story+Open-Air Amphitheatre|Music+House|Nơi diễn truyện|Nhà có âm nhạc
+1394|Laboratory Glassware Batch+Table|Chemistry+Table|Bàn thí nghiệm với dụng cụ thủy tinh|Bàn hóa học
+1395|Telescope+Tower|Astronomy+House|Tháp đặt kính thiên văn|Nhà quan sát thiên văn
+1396|King+House|Queen+Garden|Nhà của vua|Cung điện có vườn của nữ hoàng
+1397|Wall+Iron|Judge+Tower|Tường và song sắt|Tháp giam người bị kết án
+1398|Locomotive+House|Railway+Town|Nơi tàu dừng|Đường sắt trong thị trấn
+1399|House+Writing|State Messenger Service+House|Nơi gửi thư|Trạm chuyển thư của nhà nước
+1400|Mountain+Mining|Mine+Railway|Đào xuyên núi|Hầm mỏ có đường ray

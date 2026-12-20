@@ -1,0 +1,50 @@
+1301|Magnet+Mining|Loudspeaker+Metal|Kim loại đất hiếm làm nam châm mạnh|Nam châm loa hiện đại chứa neodim
+1302|Radium+Air|Radioactivity+Cave|Radi phân rã thành khí radon|Khí phóng xạ tích tụ trong hang
+1303|Biology+Island|Beetle+Island|Nhà sinh học khảo sát quần đảo|Nhà sưu tầm bọ cánh cứng trên đảo
+1304|Paddle Steamer+Ship|Steam Engine+Ship|Người chạy tàu hơi nước thương mại|Máy hơi nước gắn vào tàu
+1305|Book+Government|Music+Book|Tác giả sách về khế ước xã hội|Nhà văn kiêm nhà soạn nhạc
+1306|King+Church|Crown+Land|Vua Frank đội vương miện do Giáo hội trao|Vua thống nhất nhiều vùng đất
+1307|Queen+Ship|Queen+William Shakespeare|Nữ hoàng thời hạm đội Armada|Nữ hoàng thời kịch Shakespeare
+1308|King+Sun|King+Mirror|Vua Mặt Trời|Vua xây cung điện gương Versailles
+1309|Book+Light|Story+Physics|Tác giả luận thuyết về màu sắc|Văn hào quan tâm khoa học tự nhiên
+1310|Story+River|Book+Boat|Truyện về dòng sông Mississippi|Sách viết trên tàu hơi nước
+1311|Book+Sea|Story+War|Tác giả Ông già và biển cả|Nhà văn từng ra chiến trường
+1312|Horse+River|Pig+Water|Thú to xác sống dưới sông|Thú ngâm nước như con lợn lớn
+1313|Octopus+Fish|Ink+Fish|Chân đầu thân dài như cá|Mực phun mực
+1314|Fossil+Horn|Lizard+Horn|Hóa thạch khủng long ba sừng|Bò sát có sừng
+1315|Fossil+Tree|Giraffe+Lizard|Khủng long cổ dài ăn ngọn cây|Bò sát cổ dài như hươu cao cổ
+1316|Shark+Fossil|Shark+Time|Cá mập cổ đại khổng lồ|Cá mập qua hàng triệu năm
+1317|Land+Wine|Land+Cheese|Đất nước rượu vang|Đất nước phô mai
+1318|Land+Tea|Land+Ship|Đất nước uống trà|Đất nước của hải quân
+1319|Land+Beer|Land+Bratwurst|Đất nước bia|Đất nước xúc xích
+1320|Land+Tomato sauce|Land+Colosseum|Đất nước sốt cà chua|Đất nước có đấu trường La Mã
+1321|Land+Paella|Land+Tapas|Đất nước cơm paella|Đất nước tapas
+1322|Land+Snow|Land+Vodka|Đất nước tuyết|Đất nước vodka
+1323|Land+Great Wall|Land+Silk|Đất nước Vạn Lý Trường Thành|Đất nước tơ lụa
+1324|Land+Curry|Land+Spice route|Đất nước cà ri|Đất nước đường gia vị
+1325|Land+Sake|Land+Island|Đất nước rượu sake|Đất nước quần đảo
+1326|Land+Pyramid|Land+Papyrus|Đất nước kim tự tháp|Đất nước giấy cói
+1327|Land+Olive|Land+Plato|Đất nước ô liu|Đất nước triết gia Plato
+1328|Land+Pho|Land+Rice|Đất nước phở|Đất nước lúa gạo
+1329|Land+Association Football|Land+Coffee|Đất nước bóng đá|Đất nước cà phê
+1330|Land+Tamale|Land+Maize|Đất nước bánh tamale|Đất nước ngô
+1331|Land+Maple|Land+Ice|Đất nước lá phong|Đất nước băng giá
+1332|Land+Whisky|Land+Haggis|Đất nước whisky|Đất nước món haggis
+1333|Land+Fondue|Land+Mountain|Đất nước fondue|Đất nước núi non
+1334|Land+Schnitzel|Land+Music|Đất nước món schnitzel|Đất nước âm nhạc cổ điển
+1335|Land+Gorilla|Land+Sun|Lục địa có khỉ đột|Lục địa nắng nóng
+1336|Sun+Rain|Sun+Coconut|Vùng nắng mưa quanh năm|Vùng nhiệt đới trồng dừa
+1337|Sand+Sun|Land+Drought|Cát dưới nắng|Đất khô hạn kéo dài
+1338|Grass+Lion|Grass+Giraffe|Đồng cỏ có sư tử|Đồng cỏ có hươu cao cổ
+1339|Tropics+Tree|Rain+Forest|Cây rậm vùng nhiệt đới|Rừng mưa dày đặc
+1340|Peat+Water|Frog+Lake|Than bùn ngập nước|Ếch sống ở đầm lầy
+1341|Water+Soil|Rain+Clay|Nước đọng trong hố đất|Mưa đọng trên lớp đất sét
+1342|Horse+Wind|Cheetah+Time|Ngựa phi như gió|Báo săn chạy nhanh nhất
+1343|Spider+Poison|Scorpion+Poison|Nọc độc của nhện|Nọc độc của bọ cạp
+1344|Mushroom+Wind|Fern+Air|Gió mang bào tử của nấm|Dương xỉ phát tán bằng không khí
+1345|House+Stove|Oven+Sink|Gian nhà có bếp|Gian có lò nướng và bồn rửa
+1346|Meat+Fire|Vegetable+Cooking|Thịt nướng chín trên lửa|Rau nấu chín
+1347|Plank+Chair|Wood+Plate|Ván đóng thành bàn đi cùng ghế|Gỗ bày đĩa thành bàn ăn
+1348|Plank+Sleeping mat|Wood+Cloth|Khung ván và chiếu thành giường|Khung gỗ trải vải
+1349|Straw Stack+Wood|Roof Tile Blank+Wood|Rơm lợp trên khung gỗ|Ngói đặt trên giàn gỗ
+1350|Glass+Wall|Glass+Wood|Kính lắp vào tường|Kính lắp khung gỗ
