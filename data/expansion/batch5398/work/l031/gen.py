@@ -1,9 +1,10 @@
-# Sinh công thức (5 cặp) và hình (SVG nét currentColor) cho lô 031. Đầu ra: work/out/out_lot_031.json
-import json, os, random, re, hashlib
+# Sinh công thức (5 cặp) và hình (SVG nét currentColor) cho lô 031. Đầu ra: work/out/out_lot_'+LOT+'.json
+import json, os, random, re, hashlib, sys
+LOT = sys.argv[1] if len(sys.argv) > 1 else '031'
 W = os.path.dirname(os.path.abspath(__file__))
 B = os.path.abspath(os.path.join(W, '..', '..'))
 ROOT = os.path.abspath(os.path.join(B, '..', '..', '..'))
-lot = json.load(open(os.path.join(B, 'work', 'lots', 'lot_031.json'), encoding='utf-8'))
+lot = json.load(open(os.path.join(B, 'work', 'lots', 'lot_'+LOT+'.json'), encoding='utf-8'))
 nodes = {n['id']: n for n in json.load(open(os.path.join(B, 'nodes_5398.json'), encoding='utf-8'))['nodes']}
 other = set()
 for p in [os.path.join(ROOT, 'data', 'db.json'), os.path.join(ROOT, 'data', 'expansion', 'merge', 'layer.json'),
@@ -22,7 +23,7 @@ PREFIX = {'tokamak', 'stellarator', 'aneutronic', 'solid', 'superconducting'}
 def toks(s):
     return [t for t in re.split(r'[^a-z0-9]+', s.lower()) if t and t not in STOP]
 used = set(); out = {}
-rng = random.Random(31)
+rng = random.Random(int(LOT))
 lot_sorted = sorted(lot, key=lambda x: x['ds'])
 earlier_used = set()
 for x in lot_sorted:
@@ -104,6 +105,10 @@ def svg_for(item):
         g4.append('<circle cx="50" cy="50" r="16"/>')
         g4.append('<circle cx="50" cy="50" r="6"/>')
     # lớp theo tiền tố (phân biệt biến thể)
+    if pref == 'solid':
+        g0.append('<rect x="8" y="8" width="84" height="84" rx="2" opacity="0.4"/>')
+    elif pref == 'superconducting':
+        g0.append('<path d="M8 92 L20 80 L32 92 L44 80 L56 92 L68 80 L80 92 L92 80" opacity="0.5"/>')
     if pref == 'tokamak':
         g0.append('<ellipse cx="50" cy="50" rx="44" ry="8" opacity="0.5"/>')
     elif pref == 'stellarator':
@@ -124,6 +129,6 @@ def svg_for(item):
     return svg
 for x in lot:
     out[x['id']]['svg'] = svg_for(x)
-json.dump({'items': out}, open(os.path.join(W, '..', 'out', 'out_lot_031.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump({'items': out}, open(os.path.join(W, '..', 'out', 'out_lot_'+LOT+'.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 bad = [k for k, v in out.items() if len(v['rec']) != 5]
 print('items', len(out), 'thiếu cặp', len(bad), 'pairs used', len(used))
