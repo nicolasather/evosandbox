@@ -105,6 +105,12 @@ def svg_for(item):
         g4.append('<circle cx="50" cy="50" r="16"/>')
         g4.append('<circle cx="50" cy="50" r="6"/>')
     # lớp theo tiền tố (phân biệt biến thể)
+    if pref == 'graphene':
+        g0.append('<path d="M10 90 L30 70 L50 90 L70 70 L90 90" opacity="0.5"/>')
+    elif pref == 'metamaterial':
+        g0.append('<rect x="10" y="10" width="80" height="80" rx="10" opacity="0.4"/>')
+    elif pref == 'zero':
+        g0.append('<circle cx="50" cy="50" r="46" opacity="0.4"/>')
     if pref == 'solid':
         g0.append('<rect x="8" y="8" width="84" height="84" rx="2" opacity="0.4"/>')
     elif pref == 'superconducting':

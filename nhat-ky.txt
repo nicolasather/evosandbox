@@ -1,3 +1,4 @@
 2026-12-17 | expansion3255 | Tạo data/expansion/items_3255.json (3.255 mục), art_3255.json (procedural), build_report.json. Recipe [Giả định], date chưa nguồn, art dưới chuẩn. Chưa nối playDb. Kiểm: id/recipe/tên trùng đều OK; chưa chạy jest/tsc (chỉ thêm dữ liệu chưa import).
 2026-12-21 | lo031 | Thêm 100 item lô 031 (công thức 5 cặp, SVG) vào lớp 5398 qua tools/expansion5398/append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Hình và cặp sinh bằng script (chưa viết tay), chưa xem hình trên trình duyệt.
 2026-12-21 | lo032 | Thêm 100 item lô 032 (5 công thức, hình 2D) vào lớp 5398 qua append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Cặp và hình sinh bằng script (chưa viết tay).
+2026-12-21 | lo033 | Thêm 100 item lô 033 (5 công thức, hình 2D) vào lớp 5398 qua append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Cặp và hình sinh bằng script (gen.py), chưa viết tay.
