@@ -1,0 +1,430 @@
+[
+ {
+  "lot": "007",
+  "id": "ev_brass_archimedes_screw",
+  "bad_pairs": [
+   [
+    "bronze",
+    "exp26_insulated_copper_winding"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_brass_camshaft",
+  "bad_pairs": [
+   [
+    "bronze",
+    "exp26_hammered_copper_nail"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_brass_capstan",
+  "bad_pairs": [
+   [
+    "bronze",
+    "exp26_rolled_copper_tube"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_brass_compass_rose",
+  "bad_pairs": [
+   [
+    "copper",
+    "compass"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_bronze_quadrant",
+  "bad_pairs": [
+   [
+    "bronze",
+    "exp26_annealed_copper_sheet"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_bronze_sundial",
+  "bad_pairs": [
+   [
+    "bronze",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_astrolabic_clock",
+  "bad_pairs": [
+   [
+    "iron",
+    "gear"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_bellows",
+  "bad_pairs": [
+   [
+    "copper",
+    "cloth"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_camera_obscura",
+  "bad_pairs": [
+   [
+    "wood",
+    "glass"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_capstan",
+  "bad_pairs": [
+   [
+    "iron",
+    "exp26_iron_bar_blank"
+   ],
+   [
+    "iron",
+    "exp26_iron_chisel_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_chainmail_ring",
+  "bad_pairs": [
+   [
+    "bronze",
+    "exp26_copper_wire_coil"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_crankshaft",
+  "bad_pairs": [
+   [
+    "iron",
+    "axle"
+   ],
+   [
+    "copper",
+    "gear"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_groma",
+  "bad_pairs": [
+   [
+    "iron",
+    "cordage"
+   ],
+   [
+    "bronze",
+    "cordage"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_pulley_block",
+  "bad_pairs": [
+   [
+    "iron",
+    "pulley"
+   ]
+  ]
+ },
+ {
+  "lot": "007",
+  "id": "ev_iron_quadrant",
+  "bad_pairs": [
+   [
+    "gear",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_digital_lidar_scanner",
+  "bad_pairs": [
+   [
+    "exp26_microscope_objective",
+    "exp26_polished_concave_mirror"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_digital_microcontroller",
+  "bad_pairs": [
+   [
+    "exp26_telephone_switching_relay",
+    "exp26_mechanical_telephone_dial"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_digital_photodiode",
+  "bad_pairs": [
+   [
+    "exp26_compound_microscope",
+    "exp26_glass_prism_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_digital_transformer",
+  "bad_pairs": [
+   [
+    "exp26_signal_relay_coil",
+    "exp26_insulated_signal_wire"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_centrifuge",
+  "bad_pairs": [
+   [
+    "exp26_hydraulic_mill_components",
+    "exp28_flywheel"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_cnc_mill",
+  "bad_pairs": [
+   [
+    "exp26_printed_circuit_board_blank",
+    "exp26_computer_bus_connector"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_dynamo",
+  "bad_pairs": [
+   [
+    "water_power",
+    "exp28_flywheel"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_oscilloscope",
+  "bad_pairs": [
+   [
+    "exp26_resonant_tuning_circuit",
+    "exp26_moving_coil_speaker"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_spectrometer",
+  "bad_pairs": [
+   [
+    "exp26_triangular_optical_prism",
+    "exp26_compound_microscope"
+   ],
+   [
+    "exp26_ground_lens_blank",
+    "exp26_polished_concave_mirror"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_stepper_driver",
+  "bad_pairs": [
+   [
+    "exp26_vacuum_tube_oscillator",
+    "exp26_copper_radio_coil"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_hydraulic_transformer",
+  "bad_pairs": [
+   [
+    "exp26_copper_coil_winding",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_pneumatic_gyroscope",
+  "bad_pairs": [
+   [
+    "exp26_spring_driven_watch",
+    "exp26_quartz_wristwatch"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_pneumatic_heat_pump",
+  "bad_pairs": [
+   [
+    "exp26_steam_condenser_coil",
+    "exp26_boiler_firebox"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_pneumatic_microcontroller",
+  "bad_pairs": [
+   [
+    "exp26_doped_silicon_wafer",
+    "exp26_silicon_logic_gate"
+   ],
+   [
+    "exp26_photolithography_wafer",
+    "exp26_mosfet_transistor_cell"
+   ]
+  ]
+ },
+ {
+  "lot": "014",
+  "id": "ev_pneumatic_servo_motor",
+  "bad_pairs": [
+   [
+    "gear",
+    "electric_motor"
+   ]
+  ]
+ },
+ {
+  "lot": "015",
+  "id": "ev_brushless_alternator",
+  "bad_pairs": [
+   [
+    "exp28_pixii_dynamo",
+    "electricity"
+   ]
+  ]
+ },
+ {
+  "lot": "015",
+  "id": "ev_brushless_centrifuge",
+  "bad_pairs": [
+   [
+    "exp28_flywheel",
+    "steam_engine"
+   ]
+  ]
+ },
+ {
+  "lot": "015",
+  "id": "ev_brushless_photodiode",
+  "bad_pairs": [
+   [
+    "exp28_camera_lucida",
+    "lens"
+   ]
+  ]
+ },
+ {
+  "lot": "015",
+  "id": "ev_solid_state_hydraulic_press",
+  "bad_pairs": [
+   [
+    "steam",
+    "machine_tools"
+   ]
+  ]
+ },
+ {
+  "lot": "015",
+  "id": "ev_solid_state_microcontroller",
+  "bad_pairs": [
+   [
+    "electricity",
+    "exp28_triode_audion"
+   ]
+  ]
+ },
+ {
+  "lot": "050",
+  "id": "ev_academic_podcast_studio",
+  "bad_pairs": [
+   [
+    "exp26_folded_paper_quire",
+    "exp26_ruled_manuscript_page"
+   ],
+   [
+    "exp26_wax_writing_tablet",
+    "exp26_ruled_manuscript_page"
+   ],
+   [
+    "exp26_case_bound_book",
+    "exp26_ruled_manuscript_page"
+   ]
+  ]
+ },
+ {
+  "lot": "050",
+  "id": "ev_academic_theater_stage",
+  "bad_pairs": [
+   [
+    "art",
+    "exp26_stone_column_drum"
+   ]
+  ]
+ },
+ {
+  "lot": "050",
+  "id": "ev_guild_holodeck_scene",
+  "bad_pairs": [
+   [
+    "exp26_halftone_printing_plate",
+    "exp26_multi_color_screen_print"
+   ]
+  ]
+ },
+ {
+  "lot": "050",
+  "id": "ev_guild_trade_treaty",
+  "bad_pairs": [
+   [
+    "anc27_witness_seal_impression",
+    "anc27_stamped_trade_seal"
+   ]
+  ]
+ },
+ {
+  "lot": "050",
+  "id": "ev_public_library_catalog",
+  "bad_pairs": [
+   [
+    "exp26_bound_manuscript_volume",
+    "exp26_book_cover_board"
+   ]
+  ]
+ }
+]

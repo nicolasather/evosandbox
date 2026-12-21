@@ -1,0 +1,472 @@
+[
+ {
+  "lot": "004",
+  "id": "ev_burnished_flax_fiber",
+  "bad_pairs": [
+   [
+    "scraping",
+    "grass"
+   ]
+  ]
+ },
+ {
+  "lot": "004",
+  "id": "ev_flaked_flax_fiber",
+  "bad_pairs": [
+   [
+    "hearth",
+    "plant"
+   ]
+  ]
+ },
+ {
+  "lot": "004",
+  "id": "ev_flaked_limestone_block",
+  "bad_pairs": [
+   [
+    "stone_tool",
+    "chalk_compound"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_armillary_sphere",
+  "bad_pairs": [
+   [
+    "copper",
+    "geometry"
+   ],
+   [
+    "copper",
+    "measurement"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_camera_obscura",
+  "bad_pairs": [
+   [
+    "iron",
+    "lens"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_chainmail_ring",
+  "bad_pairs": [
+   [
+    "copper",
+    "casting"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_compass_rose",
+  "bad_pairs": [
+   [
+    "bronze",
+    "mechanism"
+   ],
+   [
+    "copper",
+    "mathematics"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_crossbow_trigger",
+  "bad_pairs": [
+   [
+    "bronze",
+    "anc27_bronze_mirror_disc"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_dioptra",
+  "bad_pairs": [
+   [
+    "bronze",
+    "anc27_bronze_chisel_head"
+   ],
+   [
+    "iron",
+    "geometry"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_groma",
+  "bad_pairs": [
+   [
+    "iron",
+    "mathematics"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_movable_type",
+  "bad_pairs": [
+   [
+    "bronze",
+    "anc27_bronze_carpenter_adze"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_pendulum_mechanism",
+  "bad_pairs": [
+   [
+    "bronze",
+    "anc27_bronze_balance_weight"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_bronze_verge_escapement",
+  "bad_pairs": [
+   [
+    "iron",
+    "mechanism"
+   ],
+   [
+    "bronze",
+    "anc27_bronze_balance_scale"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_camshaft",
+  "bad_pairs": [
+   [
+    "axle",
+    "lever"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_drawbridge",
+  "bad_pairs": [
+   [
+    "brick",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_groma",
+  "bad_pairs": [
+   [
+    "cordage",
+    "geometry"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_pulley_block",
+  "bad_pairs": [
+   [
+    "cordage",
+    "pulley"
+   ],
+   [
+    "pulley",
+    "anc27_wooden_wedge_splitter"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_quadrant",
+  "bad_pairs": [
+   [
+    "mechanism",
+    "wood"
+   ],
+   [
+    "gear",
+    "mechanism"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_trebuchet",
+  "bad_pairs": [
+   [
+    "lever",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_verge_escapement",
+  "bad_pairs": [
+   [
+    "mechanism",
+    "pulley"
+   ],
+   [
+    "cloth",
+    "mechanism"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_guild_waterwheel",
+  "bad_pairs": [
+   [
+    "gear",
+    "water_power"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_weighted_capstan",
+  "bad_pairs": [
+   [
+    "stone",
+    "wheel"
+   ]
+  ]
+ },
+ {
+  "lot": "008",
+  "id": "ev_weighted_sextant",
+  "bad_pairs": [
+   [
+    "stone",
+    "measurement"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_accelerometer",
+  "bad_pairs": [
+   [
+    "exp26_balance_wheel_watch",
+    "exp26_quartz_wristwatch"
+   ],
+   [
+    "exp26_spring_driven_watch",
+    "exp26_quartz_oscillator_module"
+   ],
+   [
+    "exp26_escapement_clock",
+    "exp26_quartz_crystal_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_euv_lithography_lens",
+  "bad_pairs": [
+   [
+    "exp26_convex_lens_pair",
+    "exp26_etched_optical_reticle"
+   ],
+   [
+    "exp26_glass_prism_blank",
+    "exp26_compound_reflecting_telescope"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_gas_turbine",
+  "bad_pairs": [
+   [
+    "exp26_rolled_copper_tube",
+    "exp26_copper_rivet_set"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_gps_receiver",
+  "bad_pairs": [
+   [
+    "exp26_numbered_clock_face",
+    "exp26_quartz_oscillator_module"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_gyroscope",
+  "bad_pairs": [
+   [
+    "exp26_weight_driven_clock",
+    "exp26_quartz_wristwatch"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_hydraulic_press",
+  "bad_pairs": [
+   [
+    "exp26_iron_bar_blank",
+    "exp26_iron_hinge_strap"
+   ],
+   [
+    "exp26_forged_cold_chisel",
+    "exp26_iron_hook_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "017",
+  "id": "ev_optical_spectrometer",
+  "bad_pairs": [
+   [
+    "exp26_glass_prism_blank",
+    "exp26_convex_lens_pair"
+   ],
+   [
+    "exp26_triangular_optical_prism",
+    "exp26_etched_optical_reticle"
+   ],
+   [
+    "exp26_simple_refracting_telescope",
+    "exp26_single_magnifying_lens"
+   ]
+  ]
+ },
+ {
+  "lot": "019",
+  "id": "ev_cryo_pcr_thermocycler",
+  "bad_pairs": [
+   [
+    "exp26_copper_wire_coil",
+    "electricity"
+   ]
+  ]
+ },
+ {
+  "lot": "030",
+  "id": "ev_self_healing_memory_fabric",
+  "bad_pairs": [
+   [
+    "computer",
+    "memory"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_archival_deep_time_monument",
+  "bad_pairs": [
+   [
+    "exp26_stone_column_drum",
+    "anc27_terraced_monumental_platform"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_archival_neuro_cinema",
+  "bad_pairs": [
+   [
+    "communication",
+    "art"
+   ],
+   [
+    "ritual",
+    "teaching"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_archival_sensory_documentary",
+  "bad_pairs": [
+   [
+    "cave_art",
+    "anc27_dong_son_bronze_drum"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_multilingual_census_scroll",
+  "bad_pairs": [
+   [
+    "writing",
+    "anc27_temple_redistribution_office"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_multilingual_civic_voting_system",
+  "bad_pairs": [
+   [
+    "law",
+    "anc27_market_regulation_notice"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_multilingual_currency_standard",
+  "bad_pairs": [
+   [
+    "anc27_chinese_knife_money",
+    "money"
+   ],
+   [
+    "money",
+    "anc27_chinese_spade_money"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_multilingual_inter_species_lexicon",
+  "bad_pairs": [
+   [
+    "communication",
+    "teaching"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_multilingual_neuro_cinema",
+  "bad_pairs": [
+   [
+    "communication",
+    "ritual"
+   ]
+  ]
+ },
+ {
+  "lot": "054",
+  "id": "ev_universal_civic_charter",
+  "bad_pairs": [
+   [
+    "record_keeping",
+    "anc27_city_magistrate_court"
+   ]
+  ]
+ }
+]

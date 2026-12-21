@@ -7,14 +7,16 @@ import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
 import { svg } from '@/lib/glyphs';
 import craftArt from '@/data/expansion/craft_art.json';
+import batch5398 from '@/data/expansion/batch5398/layer_5398.json';
 import { validateArtMarkup } from '@/lib/families/art';
 
 const base = (rawDb as unknown as { nodes: { id: string; rec: string[][] }[] }).nodes;
+const NEW_5398 = (batch5398 as unknown as { count: number }).count;   // 3,487 batch-5398 items with authored recipes (tools/expansion5398/merge_layer.py)
 
 describe('expansion layer (on)', () => {
-  it('adds exactly the 3,255 items to the 2,998 base, without touching any base node', async () => {
-    expect(EXPANSION_IDS.size).toBe(3255 + 2186);   // 3,255 catalogue + 2,186 craft items
-    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186);
+  it('adds exactly the 3,255 items, 2,186 craft items and the batch-5398 items to the 2,998 base, without touching any base node', async () => {
+    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398);
+    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398);
     // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
     let off!: typeof import('@/lib/processing');
     process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';
@@ -71,7 +73,7 @@ describe('expansion layer (on)', () => {
   it('records, for every new item, whether its recipe was authored or auto-generated, and says so in its caution', () => {
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
       expect(['authored', 'no_recipe']).toContain(EXPANSION_RECIPE_STATE[n.id]);
-      expect(n.caution).toMatch(/\[Giả định\]/);
+      expect(n.caution).toMatch(/\[Giả định\]|\[Ước tính\]/);   // batch-5398 dates are bundle estimates, tagged [Ước tính]
       expect(n.src).toEqual(['source_required']);
     }
     expect(Object.values(EXPANSION_RECIPE_STATE).filter(s => s === 'authored').length).toBeGreaterThan(50);

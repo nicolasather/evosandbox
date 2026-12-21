@@ -28,3 +28,18 @@ Không hard-code đường dẫn. Script dừng (assert) nếu trùng ID.
 ## Kiểm tra
 - `validation.json`: số node 5.445, trùng 0, prompt đủ 5.445 (2D và 3D).
 - Chưa chạy jest/tsc vì chưa có thay đổi code trong `app/` hay `lib/`.
+
+## Hợp nhất vào game (lớp 5398)
+
+Phạm vi: chỉ các item có công thức và SVG đã duyệt trong `data/expansion/batch5398/work/out/out_lot_*.json` (3.598 item). Item chưa có công thức không được hợp nhất.
+
+Tiêu chí nghiệm thu (viết trước khi code):
+- AC1: số node hợp nhất = số item có `rec` trong out; id duy nhất; không trùng id với `data/db.json` hay `data/expansion/merge/layer.json`.
+- AC2: mọi nguyên liệu trong `rec` tồn tại trong db gốc ∪ layer 3255 ∪ lớp 5398.
+- AC3: không cặp nguyên liệu nào trùng với cặp đã có trong game (kiểm bằng `sync_global.py`: va chạm = 0).
+- AC4: mỗi item có SVG ≥ 600 ký tự, `check_lot2.py` lỗi 0 cho mọi lô.
+- AC5: `data/db.json` không đổi (sha256 trước và sau khớp).
+- AC6: `npx tsc --noEmit` không lỗi; `NEXT_PUBLIC_EXPANSION_3255=on npx jest lib/expansion` pass.
+- AC7: số node sau `withExpansion` = số node base + layer 3255 + 3598.
+
+Cách chạy: `python3 tools/expansion5398/merge_layer.py` (ghi `data/expansion/batch5398/layer_5398.json` và `art_5398.json`). Rồi `lib/expansion/index.ts` đọc hai file này, cùng cơ chế với lớp 3255.

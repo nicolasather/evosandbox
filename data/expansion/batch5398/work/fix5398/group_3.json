@@ -1,0 +1,492 @@
+[
+ {
+  "lot": "005",
+  "id": "ev_cured_ivory_comb",
+  "bad_pairs": [
+   [
+    "aurochs_tooth",
+    "scraping"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_cured_slate_tile",
+  "bad_pairs": [
+   [
+    "boiling_slate",
+    "hammerstone"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_raw_bronze_ingot",
+  "bad_pairs": [
+   [
+    "cooling_iron_ore",
+    "hammerstone"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_raw_cedar_plank",
+  "bad_pairs": [
+   [
+    "digging_wood",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_raw_linen_cloth",
+  "bad_pairs": [
+   [
+    "grass",
+    "pottery"
+   ],
+   [
+    "salting_plant_fiber",
+    "pottery"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_reinforced_beeswax_seal",
+  "bad_pairs": [
+   [
+    "honey_cache_1",
+    "stone"
+   ],
+   [
+    "honey_cache_1",
+    "shelter"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_reinforced_bone_needle",
+  "bad_pairs": [
+   [
+    "needle_blank",
+    "piercing_bone"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_reinforced_charcoal_kiln",
+  "bad_pairs": [
+   [
+    "fire",
+    "kiln"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_reinforced_horn_spoon",
+  "bad_pairs": [
+   [
+    "frog_horn",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "005",
+  "id": "ev_reinforced_ochre_pigment",
+  "bad_pairs": [
+   [
+    "digging_ochre",
+    "ochre_grinding_stone"
+   ]
+  ]
+ },
+ {
+  "lot": "012",
+  "id": "ev_counterweight_camshaft",
+  "bad_pairs": [
+   [
+    "exp28_cam_and_follower",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "012",
+  "id": "ev_precision_chainmail_ring",
+  "bad_pairs": [
+   [
+    "needle",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "012",
+  "id": "ev_precision_jacquard_loom",
+  "bad_pairs": [
+   [
+    "weaving_shuttle",
+    "cloth"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_automated_alternator",
+  "bad_pairs": [
+   [
+    "exp26_hammered_copper_sheet",
+    "exp26_insulated_copper_winding"
+   ],
+   [
+    "exp26_annealed_copper_sheet",
+    "exp26_copper_wire_coil"
+   ],
+   [
+    "exp26_rolled_copper_tube",
+    "exp26_insulated_copper_winding"
+   ],
+   [
+    "exp26_copper_tube_blank",
+    "exp26_copper_wire_coil"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_automated_euv_lithography_lens",
+  "bad_pairs": [
+   [
+    "exp26_drawn_glass_bead",
+    "exp26_glass_window_pane"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_automated_gpu_accelerator",
+  "bad_pairs": [
+   [
+    "exp26_copper_foil_sheet",
+    "exp26_annealed_copper_sheet"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_automated_rfid_tag",
+  "bad_pairs": [
+   [
+    "exp26_copper_bowl_blank",
+    "exp26_copper_wire_coil"
+   ],
+   [
+    "exp26_insulated_copper_winding",
+    "exp26_copper_tube_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_cryo_assay_kit",
+  "bad_pairs": [
+   [
+    "exp26_heat_resistant_glass_beaker",
+    "exp26_stoppered_glass_bottle"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_industrial_thermocouple",
+  "bad_pairs": [
+   [
+    "exp26_copper_rod_blank",
+    "exp26_copper_bowl_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_wireless_heat_pump",
+  "bad_pairs": [
+   [
+    "steam",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "018",
+  "id": "ev_wireless_rfid_tag",
+  "bad_pairs": [
+   [
+    "exp26_copper_wire_coil",
+    "exp26_copper_foil_sheet"
+   ],
+   [
+    "exp26_insulated_copper_winding",
+    "exp26_copper_foil_sheet"
+   ]
+  ]
+ },
+ {
+  "lot": "026",
+  "id": "ev_photonic_memory_fabric",
+  "bad_pairs": [
+   [
+    "memory",
+    "electronics"
+   ]
+  ]
+ },
+ {
+  "lot": "039",
+  "id": "ev_relativistic_sub_surface_probe",
+  "bad_pairs": [
+   [
+    "steam_engine",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_astronomical_almanac",
+  "bad_pairs": [
+   [
+    "clock",
+    "astronomy"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_botanical_herbarium",
+  "bad_pairs": [
+   [
+    "plant",
+    "brick"
+   ],
+   [
+    "plant",
+    "bronze"
+   ],
+   [
+    "plant",
+    "iron"
+   ],
+   [
+    "fiber",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_deep_time_monument",
+  "bad_pairs": [
+   [
+    "bone",
+    "brick"
+   ],
+   [
+    "bone",
+    "copper"
+   ],
+   [
+    "plant",
+    "boat"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_living_history_sim",
+  "bad_pairs": [
+   [
+    "clock",
+    "paper"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_maritime_law",
+  "bad_pairs": [
+   [
+    "bronze",
+    "rope"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_musical_score",
+  "bad_pairs": [
+   [
+    "music",
+    "flute"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_mythology_compendium",
+  "bad_pairs": [
+   [
+    "ritual",
+    "plant"
+   ],
+   [
+    "fiber",
+    "art"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_planetary_charter",
+  "bad_pairs": [
+   [
+    "astronomy",
+    "glass"
+   ],
+   [
+    "astronomy",
+    "copper"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_podcast_studio",
+  "bad_pairs": [
+   [
+    "flute",
+    "plant"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_immersive_radio_drama",
+  "bad_pairs": [
+   [
+    "stone",
+    "flute"
+   ],
+   [
+    "iron",
+    "music"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_interactive_astronomical_almanac",
+  "bad_pairs": [
+   [
+    "writing",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_interactive_botanical_herbarium",
+  "bad_pairs": [
+   [
+    "plant",
+    "copper"
+   ],
+   [
+    "plant",
+    "pottery"
+   ],
+   [
+    "plant",
+    "wheel"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_interactive_geological_survey",
+  "bad_pairs": [
+   [
+    "stone",
+    "boat"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_volumetric_botanical_herbarium",
+  "bad_pairs": [
+   [
+    "gear",
+    "plant"
+   ],
+   [
+    "geometry",
+    "cloth"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_volumetric_creative_commons_vault",
+  "bad_pairs": [
+   [
+    "bronze",
+    "fiber"
+   ],
+   [
+    "copper",
+    "fiber"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_volumetric_mythology_compendium",
+  "bad_pairs": [
+   [
+    "fiber",
+    "flute"
+   ],
+   [
+    "money",
+    "fiber"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_volumetric_reputation_token",
+  "bad_pairs": [
+   [
+    "exp26_simple_data_file",
+    "exp26_layered_image_editor"
+   ]
+  ]
+ },
+ {
+  "lot": "052",
+  "id": "ev_volumetric_virtual_gallery",
+  "bad_pairs": [
+   [
+    "lens",
+    "geometry"
+   ]
+  ]
+ }
+]

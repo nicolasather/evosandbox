@@ -1,0 +1,1714 @@
+{
+ "ev_polished_bronze_ingot": [
+  [
+   "cooling_iron_ore",
+   "charcoal"
+  ]
+ ],
+ "ev_polished_hemp_rope": [
+  [
+   "rope",
+   "binding"
+  ]
+ ],
+ "ev_polished_copper_awl": [
+  [
+   "boiling_iron_ore",
+   "hammering"
+  ]
+ ],
+ "ev_polished_bamboo_tube": [
+  [
+   "plant_processing",
+   "controlled_fire"
+  ]
+ ],
+ "ev_tempered_clay_vessel": [
+  [
+   "sediment_chunk",
+   "cooking"
+  ]
+ ],
+ "ev_tempered_sandstone_quern": [
+  [
+   "roasting_sand",
+   "hammering"
+  ]
+ ],
+ "ev_tempered_beeswax_seal": [
+  [
+   "honey_storage",
+   "smoke"
+  ],
+  [
+   "honey_storage",
+   "cooking"
+  ]
+ ],
+ "ev_tempered_pitch_torch": [
+  [
+   "charcoal_nodule",
+   "stone"
+  ]
+ ],
+ "ev_tempered_amber_pendant": [
+  [
+   "piercing_tar",
+   "hammering"
+  ]
+ ],
+ "ev_carved_reeds_basket": [
+  [
+   "wrapping_plant_fiber",
+   "cordage"
+  ]
+ ],
+ "ev_carved_charcoal_kiln": [
+  [
+   "charcoal_nodule",
+   "clay_core"
+  ]
+ ],
+ "ev_carved_cedar_plank": [
+  [
+   "shovel_handle",
+   "hammering"
+  ],
+  [
+   "digging_wood",
+   "scraping"
+  ]
+ ],
+ "ev_carved_flax_fiber": [
+  [
+   "cutting",
+   "scraping"
+  ]
+ ],
+ "ev_carved_rawhide_strap": [
+  [
+   "sewing",
+   "wood"
+  ]
+ ],
+ "ev_carved_slate_tile": [
+  [
+   "scraping",
+   "stone_tool"
+  ]
+ ],
+ "ev_knapped_clay_vessel": [
+  [
+   "binding_clay",
+   "hearth"
+  ]
+ ],
+ "ev_knapped_bronze_ingot": [
+  [
+   "cooling_iron_ore",
+   "hearth"
+  ]
+ ],
+ "ev_knapped_cedar_plank": [
+  [
+   "drying_wood",
+   "stone_flake"
+  ]
+ ],
+ "ev_knapped_rawhide_strap": [
+  [
+   "sewing",
+   "bone"
+  ],
+  [
+   "sewing",
+   "stone"
+  ]
+ ],
+ "ev_knapped_obsidian_mirror": [
+  [
+   "silica_nodule",
+   "stone"
+  ]
+ ],
+ "ev_knapped_horn_spoon": [
+  [
+   "elk_claw",
+   "wood"
+  ]
+ ],
+ "ev_knapped_bamboo_tube": [
+  [
+   "bark_preparation",
+   "carving_knife"
+  ],
+  [
+   "knapping_bark",
+   "carving_knife"
+  ]
+ ],
+ "ev_woven_birch_pitch": [
+  [
+   "tar_chunk",
+   "bark_storage"
+  ]
+ ],
+ "ev_woven_tin_ore": [
+  [
+   "cooling_iron_ore",
+   "campfire"
+  ]
+ ],
+ "ev_woven_arsenic_bronze": [
+  [
+   "cordage",
+   "iron_ore_fragment"
+  ]
+ ],
+ "ev_woven_slate_tile": [
+  [
+   "boiling_slate",
+   "binding"
+  ]
+ ],
+ "ev_woven_obsidian_mirror": [
+  [
+   "obsidian_core",
+   "flint"
+  ]
+ ],
+ "ev_woven_jade_chisel": [
+  [
+   "binding",
+   "flint"
+  ]
+ ],
+ "ev_woven_quartz_drill": [
+  [
+   "quartz_piece",
+   "stone"
+  ]
+ ],
+ "ev_fired_birch_pitch": [
+  [
+   "controlled_fire",
+   "wood"
+  ]
+ ],
+ "ev_fired_bone_needle": [
+  [
+   "bone",
+   "cooking"
+  ]
+ ],
+ "ev_fired_reeds_basket": [
+  [
+   "cooking",
+   "fiber"
+  ],
+  [
+   "grass",
+   "hearth"
+  ],
+  [
+   "cooking",
+   "grass"
+  ]
+ ],
+ "ev_fired_bronze_ingot": [
+  [
+   "charcoal",
+   "controlled_fire"
+  ]
+ ],
+ "ev_fired_linen_cloth": [
+  [
+   "controlled_fire",
+   "fiber"
+  ],
+  [
+   "grass",
+   "hammering"
+  ]
+ ],
+ "ev_fired_leather_sling": [
+  [
+   "stone",
+   "wood_piece"
+  ]
+ ],
+ "ev_fired_horn_spoon": [
+  [
+   "horse_horn",
+   "ash"
+  ]
+ ],
+ "ev_fired_bamboo_tube": [
+  [
+   "smoke",
+   "wood_piece"
+  ],
+  [
+   "clay_core",
+   "wood_piece"
+  ]
+ ],
+ "ev_fired_soapstone_bowl": [
+  [
+   "hearth",
+   "stone_core"
+  ],
+  [
+   "stone",
+   "cooking"
+  ]
+ ],
+ "ev_fired_terracotta_pipe": [
+  [
+   "ash",
+   "controlled_fire"
+  ]
+ ],
+ "ev_smelted_basalt_adze": [
+  [
+   "basalt_piece",
+   "charcoal_shard"
+  ]
+ ],
+ "ev_smelted_ochre_pigment": [
+  [
+   "cooking",
+   "ochre_shard"
+  ]
+ ],
+ "ev_smelted_reeds_basket": [
+  [
+   "controlled_fire",
+   "grass"
+  ]
+ ],
+ "ev_smelted_flax_fiber": [
+  [
+   "fiber",
+   "ochre_shard"
+  ]
+ ],
+ "ev_smelted_horn_spoon": [
+  [
+   "horse_horn",
+   "smoke"
+  ],
+  [
+   "charcoal",
+   "horse_horn"
+  ]
+ ],
+ "ev_smelted_terracotta_pipe": [
+  [
+   "ash",
+   "clay_nodule"
+  ]
+ ],
+ "ev_burnished_flax_fiber": [
+  [
+   "scraping",
+   "grass"
+  ]
+ ],
+ "ev_flaked_limestone_block": [
+  [
+   "stone_tool",
+   "chalk_compound"
+  ]
+ ],
+ "ev_flaked_flax_fiber": [
+  [
+   "hearth",
+   "plant"
+  ]
+ ],
+ "ev_cured_ivory_comb": [
+  [
+   "aurochs_tooth",
+   "scraping"
+  ]
+ ],
+ "ev_cured_slate_tile": [
+  [
+   "boiling_slate",
+   "hammerstone"
+  ]
+ ],
+ "ev_reinforced_bone_needle": [
+  [
+   "needle_blank",
+   "piercing_bone"
+  ]
+ ],
+ "ev_reinforced_ochre_pigment": [
+  [
+   "digging_ochre",
+   "ochre_grinding_stone"
+  ]
+ ],
+ "ev_reinforced_charcoal_kiln": [
+  [
+   "fire",
+   "kiln"
+  ]
+ ],
+ "ev_reinforced_beeswax_seal": [
+  [
+   "honey_cache_1",
+   "stone"
+  ],
+  [
+   "honey_cache_1",
+   "shelter"
+  ]
+ ],
+ "ev_reinforced_horn_spoon": [
+  [
+   "frog_horn",
+   "hammering"
+  ]
+ ],
+ "ev_raw_bronze_ingot": [
+  [
+   "cooling_iron_ore",
+   "hammerstone"
+  ]
+ ],
+ "ev_raw_cedar_plank": [
+  [
+   "digging_wood",
+   "hammering"
+  ]
+ ],
+ "ev_raw_linen_cloth": [
+  [
+   "grass",
+   "pottery"
+  ],
+  [
+   "salting_plant_fiber",
+   "pottery"
+  ]
+ ],
+ "ev_raw_sandstone_quern": [
+  [
+   "grinding_clay",
+   "shelter"
+  ]
+ ],
+ "ev_raw_leather_sling": [
+  [
+   "sewing",
+   "binding"
+  ],
+  [
+   "binding",
+   "clothing"
+  ]
+ ],
+ "ev_raw_jade_chisel": [
+  [
+   "hammering",
+   "binding"
+  ]
+ ],
+ "ev_refined_bone_needle": [
+  [
+   "awl_bit",
+   "bone"
+  ]
+ ],
+ "ev_refined_clay_vessel": [
+  [
+   "grinding_clay",
+   "fiber"
+  ]
+ ],
+ "ev_refined_cedar_plank": [
+  [
+   "drying_wood",
+   "stone"
+  ]
+ ],
+ "ev_refined_flax_fiber": [
+  [
+   "communication",
+   "fiber"
+  ]
+ ],
+ "ev_refined_rawhide_strap": [
+  [
+   "binding",
+   "shelter"
+  ]
+ ],
+ "ev_refined_beeswax_seal": [
+  [
+   "hammering",
+   "honey_storage"
+  ]
+ ],
+ "ev_refined_wicker_shield": [
+  [
+   "controlled_fire",
+   "hunting"
+  ],
+  [
+   "communication",
+   "wood"
+  ]
+ ],
+ "ev_refined_obsidian_mirror": [
+  [
+   "hammering",
+   "controlled_fire"
+  ]
+ ],
+ "ev_refined_jade_chisel": [
+  [
+   "clothing",
+   "hammering"
+  ]
+ ],
+ "ev_refined_amber_pendant": [
+  [
+   "chalk_compound",
+   "composite_tool"
+  ]
+ ],
+ "ev_refined_quartz_drill": [
+  [
+   "fire",
+   "food_processing"
+  ]
+ ],
+ "ev_braided_bone_needle": [
+  [
+   "awl_bit",
+   "stone"
+  ]
+ ],
+ "ev_braided_charcoal_kiln": [
+  [
+   "smoking_charcoal",
+   "stone"
+  ]
+ ],
+ "ev_braided_limestone_block": [
+  [
+   "roasting_calcium",
+   "scraping"
+  ]
+ ],
+ "ev_braided_cedar_plank": [
+  [
+   "drying_wood",
+   "stone_tool"
+  ]
+ ],
+ "ev_braided_rawhide_strap": [
+  [
+   "bone",
+   "composite_tool"
+  ]
+ ],
+ "ev_braided_wicker_shield": [
+  [
+   "food_processing",
+   "wood"
+  ]
+ ],
+ "ev_braided_amber_pendant": [
+  [
+   "needle",
+   "scraping"
+  ]
+ ],
+ "ev_braided_bamboo_tube": [
+  [
+   "art",
+   "wood"
+  ]
+ ],
+ "ev_iron_capstan": [
+  [
+   "iron",
+   "exp26_iron_bar_blank"
+  ],
+  [
+   "iron",
+   "exp26_iron_chisel_blank"
+  ]
+ ],
+ "ev_iron_quadrant": [
+  [
+   "gear",
+   "stone"
+  ]
+ ],
+ "ev_iron_pulley_block": [
+  [
+   "iron",
+   "pulley"
+  ]
+ ],
+ "ev_iron_crankshaft": [
+  [
+   "iron",
+   "axle"
+  ],
+  [
+   "copper",
+   "gear"
+  ]
+ ],
+ "ev_iron_bellows": [
+  [
+   "copper",
+   "cloth"
+  ]
+ ],
+ "ev_iron_astrolabic_clock": [
+  [
+   "iron",
+   "gear"
+  ]
+ ],
+ "ev_iron_groma": [
+  [
+   "iron",
+   "cordage"
+  ],
+  [
+   "bronze",
+   "cordage"
+  ]
+ ],
+ "ev_iron_chainmail_ring": [
+  [
+   "bronze",
+   "exp26_copper_wire_coil"
+  ]
+ ],
+ "ev_iron_camera_obscura": [
+  [
+   "wood",
+   "glass"
+  ]
+ ],
+ "ev_brass_capstan": [
+  [
+   "bronze",
+   "exp26_rolled_copper_tube"
+  ]
+ ],
+ "ev_brass_archimedes_screw": [
+  [
+   "bronze",
+   "exp26_insulated_copper_winding"
+  ]
+ ],
+ "ev_brass_camshaft": [
+  [
+   "bronze",
+   "exp26_hammered_copper_nail"
+  ]
+ ],
+ "ev_brass_compass_rose": [
+  [
+   "copper",
+   "compass"
+  ]
+ ],
+ "ev_bronze_sundial": [
+  [
+   "bronze",
+   "stone"
+  ]
+ ],
+ "ev_bronze_quadrant": [
+  [
+   "bronze",
+   "exp26_annealed_copper_sheet"
+  ]
+ ],
+ "ev_bronze_movable_type": [
+  [
+   "bronze",
+   "anc27_bronze_carpenter_adze"
+  ]
+ ],
+ "ev_bronze_verge_escapement": [
+  [
+   "iron",
+   "mechanism"
+  ],
+  [
+   "bronze",
+   "anc27_bronze_balance_scale"
+  ]
+ ],
+ "ev_bronze_pendulum_mechanism": [
+  [
+   "bronze",
+   "anc27_bronze_balance_weight"
+  ]
+ ],
+ "ev_bronze_armillary_sphere": [
+  [
+   "copper",
+   "geometry"
+  ],
+  [
+   "copper",
+   "measurement"
+  ]
+ ],
+ "ev_bronze_dioptra": [
+  [
+   "bronze",
+   "anc27_bronze_chisel_head"
+  ],
+  [
+   "iron",
+   "geometry"
+  ]
+ ],
+ "ev_bronze_groma": [
+  [
+   "iron",
+   "mathematics"
+  ]
+ ],
+ "ev_bronze_crossbow_trigger": [
+  [
+   "bronze",
+   "anc27_bronze_mirror_disc"
+  ]
+ ],
+ "ev_bronze_chainmail_ring": [
+  [
+   "copper",
+   "casting"
+  ]
+ ],
+ "ev_bronze_compass_rose": [
+  [
+   "bronze",
+   "mechanism"
+  ],
+  [
+   "copper",
+   "mathematics"
+  ]
+ ],
+ "ev_bronze_camera_obscura": [
+  [
+   "iron",
+   "lens"
+  ]
+ ],
+ "ev_guild_trebuchet": [
+  [
+   "lever",
+   "wood"
+  ]
+ ],
+ "ev_guild_quadrant": [
+  [
+   "mechanism",
+   "wood"
+  ],
+  [
+   "gear",
+   "mechanism"
+  ]
+ ],
+ "ev_guild_pulley_block": [
+  [
+   "cordage",
+   "pulley"
+  ],
+  [
+   "pulley",
+   "anc27_wooden_wedge_splitter"
+  ]
+ ],
+ "ev_guild_camshaft": [
+  [
+   "axle",
+   "lever"
+  ]
+ ],
+ "ev_guild_waterwheel": [
+  [
+   "gear",
+   "water_power"
+  ]
+ ],
+ "ev_guild_drawbridge": [
+  [
+   "brick",
+   "wood"
+  ]
+ ],
+ "ev_guild_verge_escapement": [
+  [
+   "mechanism",
+   "pulley"
+  ],
+  [
+   "cloth",
+   "mechanism"
+  ]
+ ],
+ "ev_guild_groma": [
+  [
+   "cordage",
+   "geometry"
+  ]
+ ],
+ "ev_weighted_capstan": [
+  [
+   "stone",
+   "wheel"
+  ]
+ ],
+ "ev_weighted_sextant": [
+  [
+   "stone",
+   "measurement"
+  ]
+ ],
+ "ev_geared_capstan": [
+  [
+   "anc27_capstan_hauling_device",
+   "gear"
+  ]
+ ],
+ "ev_geared_pulley_block": [
+  [
+   "anc27_compound_pulley_block",
+   "gear"
+  ]
+ ],
+ "ev_geared_camshaft": [
+  [
+   "axle",
+   "bone"
+  ]
+ ],
+ "ev_water_powered_bellows": [
+  [
+   "anc27_bucket_chain_lift",
+   "anc27_bellows_waterwheel_drive"
+  ]
+ ],
+ "ev_water_powered_waterwheel": [
+  [
+   "anc27_hand_operated_waterwheel",
+   "anc27_bucket_chain_lift"
+  ]
+ ],
+ "ev_water_powered_astrolabic_clock": [
+  [
+   "anc27_egyptian_decanal_star_clock",
+   "anc27_armillary_ring_sphere"
+  ]
+ ],
+ "ev_water_powered_dioptra": [
+  [
+   "anc27_stone_mason_measuring_square",
+   "anc27_bronze_astronomical_sight_tube"
+  ],
+  [
+   "anc27_water_level_measuring_trough",
+   "anc27_bronze_astronomical_sight_tube"
+  ]
+ ],
+ "ev_fortified_sextant": [
+  [
+   "compass",
+   "glass"
+  ]
+ ],
+ "ev_fortified_drawbridge": [
+  [
+   "exp26_timber_beam_footbridge",
+   "rope"
+  ]
+ ],
+ "ev_fortified_chainmail_ring": [
+  [
+   "exp26_iron_hook_blank",
+   "anc27_iron_clench_nail"
+  ]
+ ],
+ "ev_astronomical_archimedes_screw": [
+  [
+   "exp26_chain_water_lift",
+   "exp26_stone_check_weir"
+  ]
+ ],
+ "ev_astronomical_bellows": [
+  [
+   "exp26_leather_pouch",
+   "cordage"
+  ]
+ ],
+ "ev_astronomical_aqueduct_arch": [
+  [
+   "anc27_stone_water_basin",
+   "exp26_clay_drainage_tile"
+  ]
+ ],
+ "ev_astronomical_movable_type": [
+  [
+   "anc27_bronze_bell_casting",
+   "bronze"
+  ]
+ ],
+ "ev_precision_archimedes_screw": [
+  [
+   "exp26_water_lift_bucket",
+   "exp26_clay_drainage_tile"
+  ]
+ ],
+ "ev_precision_chainmail_ring": [
+  [
+   "needle",
+   "iron"
+  ]
+ ],
+ "ev_precision_jacquard_loom": [
+  [
+   "weaving_shuttle",
+   "cloth"
+  ]
+ ],
+ "ev_counterweight_camshaft": [
+  [
+   "exp28_cam_and_follower",
+   "iron"
+  ]
+ ],
+ "ev_steam_transformer": [
+  [
+   "exp26_copper_wire_coil",
+   "exp26_hammered_copper_sheet"
+  ]
+ ],
+ "ev_steam_spectrometer": [
+  [
+   "exp26_glass_prism_blank",
+   "exp26_single_magnifying_lens"
+  ]
+ ],
+ "ev_steam_lathe": [
+  [
+   "gear",
+   "forging"
+  ]
+ ],
+ "ev_steam_servo_motor": [
+  [
+   "exp26_copper_wire_coil",
+   "exp26_worked_copper_stock"
+  ]
+ ],
+ "ev_steam_strain_gauge": [
+  [
+   "exp26_copper_sheet_blank",
+   "exp26_copper_wire_coil"
+  ]
+ ],
+ "ev_steam_gyroscope": [
+  [
+   "exp26_balance_wheel_watch",
+   "exp26_quartz_crystal_blank"
+  ]
+ ],
+ "ev_steam_euv_lithography_lens": [
+  [
+   "exp26_polished_concave_mirror",
+   "exp26_polished_optical_glass"
+  ],
+  [
+   "exp26_etched_optical_reticle",
+   "exp26_polished_concave_mirror"
+  ]
+ ],
+ "ev_electric_cnc_mill": [
+  [
+   "engineering",
+   "iron"
+  ]
+ ],
+ "ev_electric_euv_lithography_lens": [
+  [
+   "exp26_etched_optical_reticle",
+   "exp26_ground_lens_blank"
+  ],
+  [
+   "exp26_convex_lens_pair",
+   "exp26_polished_concave_mirror"
+  ]
+ ],
+ "ev_pneumatic_piston_valve": [
+  [
+   "exp28_chain_pump",
+   "iron"
+  ]
+ ],
+ "ev_pneumatic_lathe": [
+  [
+   "exp26_forged_horseshoe",
+   "exp26_forged_s_hook"
+  ]
+ ],
+ "ev_pneumatic_turbocharger": [
+  [
+   "exp26_water_clock_bowl",
+   "exp26_quartz_crystal_blank"
+  ],
+  [
+   "exp26_clock_weight",
+   "exp26_quartz_crystal_blank"
+  ]
+ ],
+ "ev_pneumatic_sonar_transducer": [
+  [
+   "exp26_horizontal_sundial",
+   "exp26_quartz_crystal_blank"
+  ]
+ ],
+ "ev_pneumatic_microcontroller": [
+  [
+   "exp26_doped_silicon_wafer",
+   "exp26_silicon_logic_gate"
+  ],
+  [
+   "exp26_photolithography_wafer",
+   "exp26_mosfet_transistor_cell"
+  ]
+ ],
+ "ev_pneumatic_heat_pump": [
+  [
+   "exp26_steam_condenser_coil",
+   "exp26_boiler_firebox"
+  ]
+ ],
+ "ev_pneumatic_servo_motor": [
+  [
+   "gear",
+   "electric_motor"
+  ]
+ ],
+ "ev_pneumatic_gyroscope": [
+  [
+   "exp26_spring_driven_watch",
+   "exp26_quartz_wristwatch"
+  ]
+ ],
+ "ev_hydraulic_dynamo": [
+  [
+   "water_power",
+   "exp28_flywheel"
+  ]
+ ],
+ "ev_hydraulic_transformer": [
+  [
+   "exp26_copper_coil_winding",
+   "iron"
+  ]
+ ],
+ "ev_hydraulic_oscilloscope": [
+  [
+   "exp26_resonant_tuning_circuit",
+   "exp26_moving_coil_speaker"
+  ]
+ ],
+ "ev_hydraulic_spectrometer": [
+  [
+   "exp26_triangular_optical_prism",
+   "exp26_compound_microscope"
+  ],
+  [
+   "exp26_ground_lens_blank",
+   "exp26_polished_concave_mirror"
+  ]
+ ],
+ "ev_hydraulic_centrifuge": [
+  [
+   "exp26_hydraulic_mill_components",
+   "exp28_flywheel"
+  ]
+ ],
+ "ev_hydraulic_cnc_mill": [
+  [
+   "exp26_printed_circuit_board_blank",
+   "exp26_computer_bus_connector"
+  ]
+ ],
+ "ev_hydraulic_stepper_driver": [
+  [
+   "exp26_vacuum_tube_oscillator",
+   "exp26_copper_radio_coil"
+  ]
+ ],
+ "ev_digital_transformer": [
+  [
+   "exp26_signal_relay_coil",
+   "exp26_insulated_signal_wire"
+  ]
+ ],
+ "ev_digital_lidar_scanner": [
+  [
+   "exp26_microscope_objective",
+   "exp26_polished_concave_mirror"
+  ]
+ ],
+ "ev_digital_photodiode": [
+  [
+   "exp26_compound_microscope",
+   "exp26_glass_prism_blank"
+  ]
+ ],
+ "ev_digital_microcontroller": [
+  [
+   "exp26_telephone_switching_relay",
+   "exp26_mechanical_telephone_dial"
+  ]
+ ],
+ "ev_solid_state_hydraulic_press": [
+  [
+   "steam",
+   "machine_tools"
+  ]
+ ],
+ "ev_solid_state_microcontroller": [
+  [
+   "electricity",
+   "exp28_triode_audion"
+  ]
+ ],
+ "ev_brushless_alternator": [
+  [
+   "exp28_pixii_dynamo",
+   "electricity"
+  ]
+ ],
+ "ev_brushless_centrifuge": [
+  [
+   "exp28_flywheel",
+   "steam_engine"
+  ]
+ ],
+ "ev_brushless_photodiode": [
+  [
+   "exp28_camera_lucida",
+   "lens"
+  ]
+ ],
+ "ev_laser_gps_receiver": [
+  [
+   "exp26_triangular_optical_prism",
+   "exp26_concave_mirror_blank"
+  ]
+ ],
+ "ev_laser_wi_fi_transceiver": [
+  [
+   "optics",
+   "iron"
+  ]
+ ],
+ "ev_acoustic_piston_valve": [
+  [
+   "exp26_steam_whistle",
+   "exp26_slide_valve_gear"
+  ]
+ ],
+ "ev_acoustic_capacitor_bank": [
+  [
+   "exp28_natural_horn",
+   "copper"
+  ]
+ ],
+ "ev_acoustic_gpu_accelerator": [
+  [
+   "flute",
+   "copper"
+  ]
+ ],
+ "ev_optical_spectrometer": [
+  [
+   "exp26_glass_prism_blank",
+   "exp26_convex_lens_pair"
+  ],
+  [
+   "exp26_triangular_optical_prism",
+   "exp26_etched_optical_reticle"
+  ],
+  [
+   "exp26_simple_refracting_telescope",
+   "exp26_single_magnifying_lens"
+  ]
+ ],
+ "ev_optical_hydraulic_press": [
+  [
+   "exp26_iron_bar_blank",
+   "exp26_iron_hinge_strap"
+  ],
+  [
+   "exp26_forged_cold_chisel",
+   "exp26_iron_hook_blank"
+  ]
+ ],
+ "ev_optical_gas_turbine": [
+  [
+   "exp26_rolled_copper_tube",
+   "exp26_copper_rivet_set"
+  ]
+ ],
+ "ev_optical_accelerometer": [
+  [
+   "exp26_balance_wheel_watch",
+   "exp26_quartz_wristwatch"
+  ],
+  [
+   "exp26_spring_driven_watch",
+   "exp26_quartz_oscillator_module"
+  ],
+  [
+   "exp26_escapement_clock",
+   "exp26_quartz_crystal_blank"
+  ]
+ ],
+ "ev_optical_gyroscope": [
+  [
+   "exp26_weight_driven_clock",
+   "exp26_quartz_wristwatch"
+  ]
+ ],
+ "ev_optical_gps_receiver": [
+  [
+   "exp26_numbered_clock_face",
+   "exp26_quartz_oscillator_module"
+  ]
+ ],
+ "ev_optical_euv_lithography_lens": [
+  [
+   "exp26_convex_lens_pair",
+   "exp26_etched_optical_reticle"
+  ],
+  [
+   "exp26_glass_prism_blank",
+   "exp26_compound_reflecting_telescope"
+  ]
+ ],
+ "ev_wireless_heat_pump": [
+  [
+   "steam",
+   "iron"
+  ]
+ ],
+ "ev_wireless_rfid_tag": [
+  [
+   "exp26_copper_wire_coil",
+   "exp26_copper_foil_sheet"
+  ],
+  [
+   "exp26_insulated_copper_winding",
+   "exp26_copper_foil_sheet"
+  ]
+ ],
+ "ev_industrial_thermocouple": [
+  [
+   "exp26_copper_rod_blank",
+   "exp26_copper_bowl_blank"
+  ]
+ ],
+ "ev_automated_alternator": [
+  [
+   "exp26_hammered_copper_sheet",
+   "exp26_insulated_copper_winding"
+  ],
+  [
+   "exp26_annealed_copper_sheet",
+   "exp26_copper_wire_coil"
+  ],
+  [
+   "exp26_rolled_copper_tube",
+   "exp26_insulated_copper_winding"
+  ],
+  [
+   "exp26_copper_tube_blank",
+   "exp26_copper_wire_coil"
+  ]
+ ],
+ "ev_automated_gpu_accelerator": [
+  [
+   "exp26_copper_foil_sheet",
+   "exp26_annealed_copper_sheet"
+  ]
+ ],
+ "ev_automated_rfid_tag": [
+  [
+   "exp26_copper_bowl_blank",
+   "exp26_copper_wire_coil"
+  ],
+  [
+   "exp26_insulated_copper_winding",
+   "exp26_copper_tube_blank"
+  ]
+ ],
+ "ev_automated_euv_lithography_lens": [
+  [
+   "exp26_drawn_glass_bead",
+   "exp26_glass_window_pane"
+  ]
+ ],
+ "ev_cryo_assay_kit": [
+  [
+   "exp26_heat_resistant_glass_beaker",
+   "exp26_stoppered_glass_bottle"
+  ]
+ ],
+ "ev_cryo_pcr_thermocycler": [
+  [
+   "exp26_copper_wire_coil",
+   "electricity"
+  ]
+ ],
+ "ev_photonic_memory_fabric": [
+  [
+   "memory",
+   "electronics"
+  ]
+ ],
+ "ev_federated_cache_hierarchy": [
+  [
+   "exp26_memory_module",
+   "exp26_single_core_processor"
+  ]
+ ],
+ "ev_zero_knowledge_cache_hierarchy": [
+  [
+   "exp26_multicore_processor",
+   "exp26_memory_module"
+  ],
+  [
+   "exp26_system_on_chip_package",
+   "exp26_computer_memory_cell"
+  ]
+ ],
+ "ev_vector_biometric_vault": [
+  [
+   "photography",
+   "lens"
+  ]
+ ],
+ "ev_event_driven_compiler_pass": [
+  [
+   "software",
+   "exp26_simple_data_file"
+  ]
+ ],
+ "ev_self_healing_memory_fabric": [
+  [
+   "computer",
+   "memory"
+  ]
+ ],
+ "ev_relativistic_sub_surface_probe": [
+  [
+   "steam_engine",
+   "iron"
+  ]
+ ],
+ "ev_magnetic_seed_vault_pod": [
+  [
+   "exp26_electrical_busbar",
+   "exp26_sealed_limit_switch"
+  ]
+ ],
+ "ev_cuneiform_maritime_law": [
+  [
+   "exp26_reed_bundle",
+   "exp26_skin_boat"
+  ]
+ ],
+ "ev_cuneiform_astronomical_almanac": [
+  [
+   "binding_clay",
+   "exp26_plain_linen_cloth"
+  ]
+ ],
+ "ev_cuneiform_supply_chain_twin": [
+  [
+   "exp26_sun_dried_brick",
+   "exp26_refractory_brick"
+  ]
+ ],
+ "ev_cuneiform_podcast_studio": [
+  [
+   "exp26_carbon_microphone_capsule",
+   "exp26_shielded_data_cable"
+  ]
+ ],
+ "ev_scroll_civic_charter": [
+  [
+   "exp26_parchment_sheet",
+   "exp26_ground_red_ochre"
+  ]
+ ],
+ "ev_scroll_cartographic_atlas": [
+  [
+   "exp26_wrapped_lash",
+   "exp26_plant_yellow_dye"
+  ]
+ ],
+ "ev_scroll_mythology_compendium": [
+  [
+   "exp26_parchment_sheet",
+   "exp26_iron_tannin_ink"
+  ]
+ ],
+ "ev_guild_trade_treaty": [
+  [
+   "anc27_witness_seal_impression",
+   "anc27_stamped_trade_seal"
+  ]
+ ],
+ "ev_guild_holodeck_scene": [
+  [
+   "exp26_halftone_printing_plate",
+   "exp26_multi_color_screen_print"
+  ]
+ ],
+ "ev_academic_theater_stage": [
+  [
+   "art",
+   "exp26_stone_column_drum"
+  ]
+ ],
+ "ev_academic_podcast_studio": [
+  [
+   "exp26_folded_paper_quire",
+   "exp26_ruled_manuscript_page"
+  ],
+  [
+   "exp26_wax_writing_tablet",
+   "exp26_ruled_manuscript_page"
+  ],
+  [
+   "exp26_case_bound_book",
+   "exp26_ruled_manuscript_page"
+  ]
+ ],
+ "ev_public_library_catalog": [
+  [
+   "exp26_bound_manuscript_volume",
+   "exp26_book_cover_board"
+  ]
+ ],
+ "ev_public_museum_wing": [
+  [
+   "exp26_keyed_stone_arch",
+   "exp26_stone_column_drum"
+  ]
+ ],
+ "ev_public_deep_time_monument": [
+  [
+   "exp26_dressed_building_stone",
+   "sharp_stone"
+  ]
+ ],
+ "ev_broadcast_digital_twin_city": [
+  [
+   "exp26_dressed_building_stone",
+   "exp26_keyed_stone_arch"
+  ]
+ ],
+ "ev_interactive_astronomical_almanac": [
+  [
+   "writing",
+   "stone"
+  ]
+ ],
+ "ev_interactive_botanical_herbarium": [
+  [
+   "plant",
+   "copper"
+  ],
+  [
+   "plant",
+   "pottery"
+  ],
+  [
+   "plant",
+   "wheel"
+  ]
+ ],
+ "ev_interactive_geological_survey": [
+  [
+   "stone",
+   "boat"
+  ]
+ ],
+ "ev_immersive_maritime_law": [
+  [
+   "bronze",
+   "rope"
+  ]
+ ],
+ "ev_immersive_musical_score": [
+  [
+   "music",
+   "flute"
+  ]
+ ],
+ "ev_immersive_radio_drama": [
+  [
+   "stone",
+   "flute"
+  ],
+  [
+   "iron",
+   "music"
+  ]
+ ],
+ "ev_immersive_podcast_studio": [
+  [
+   "flute",
+   "plant"
+  ]
+ ],
+ "ev_immersive_mythology_compendium": [
+  [
+   "ritual",
+   "plant"
+  ],
+  [
+   "fiber",
+   "art"
+  ]
+ ],
+ "ev_immersive_astronomical_almanac": [
+  [
+   "clock",
+   "astronomy"
+  ]
+ ],
+ "ev_immersive_botanical_herbarium": [
+  [
+   "plant",
+   "brick"
+  ],
+  [
+   "plant",
+   "bronze"
+  ],
+  [
+   "plant",
+   "iron"
+  ],
+  [
+   "fiber",
+   "iron"
+  ]
+ ],
+ "ev_immersive_living_history_sim": [
+  [
+   "clock",
+   "paper"
+  ]
+ ],
+ "ev_immersive_planetary_charter": [
+  [
+   "astronomy",
+   "glass"
+  ],
+  [
+   "astronomy",
+   "copper"
+  ]
+ ],
+ "ev_immersive_deep_time_monument": [
+  [
+   "bone",
+   "brick"
+  ],
+  [
+   "bone",
+   "copper"
+  ],
+  [
+   "plant",
+   "boat"
+  ]
+ ],
+ "ev_volumetric_virtual_gallery": [
+  [
+   "lens",
+   "geometry"
+  ]
+ ],
+ "ev_volumetric_mythology_compendium": [
+  [
+   "fiber",
+   "flute"
+  ],
+  [
+   "money",
+   "fiber"
+  ]
+ ],
+ "ev_volumetric_botanical_herbarium": [
+  [
+   "gear",
+   "plant"
+  ],
+  [
+   "geometry",
+   "cloth"
+  ]
+ ],
+ "ev_volumetric_reputation_token": [
+  [
+   "exp26_simple_data_file",
+   "exp26_layered_image_editor"
+  ]
+ ],
+ "ev_volumetric_creative_commons_vault": [
+  [
+   "bronze",
+   "fiber"
+  ],
+  [
+   "copper",
+   "fiber"
+  ]
+ ],
+ "ev_holographic_documentary_reel": [
+  [
+   "language",
+   "calendar"
+  ]
+ ],
+ "ev_holographic_botanical_herbarium": [
+  [
+   "plant",
+   "writing"
+  ],
+  [
+   "plant",
+   "art"
+  ]
+ ],
+ "ev_holographic_living_history_sim": [
+  [
+   "calendar",
+   "art"
+  ]
+ ],
+ "ev_decentralized_currency_standard": [
+  [
+   "iron",
+   "metallurgy"
+  ],
+  [
+   "anc27_clay_accounting_token",
+   "bronze"
+  ],
+  [
+   "anc27_hollow_token_envelope",
+   "trade"
+  ]
+ ],
+ "ev_decentralized_economic_model": [
+  [
+   "accounting",
+   "taxation"
+  ]
+ ],
+ "ev_decentralized_civic_voting_system": [
+  [
+   "trade",
+   "anc27_market_regulation_notice"
+  ]
+ ],
+ "ev_archival_holodeck_scene": [
+  [
+   "optics",
+   "paper"
+  ]
+ ],
+ "ev_archival_sensory_documentary": [
+  [
+   "cave_art",
+   "anc27_dong_son_bronze_drum"
+  ]
+ ],
+ "ev_archival_neuro_cinema": [
+  [
+   "communication",
+   "art"
+  ],
+  [
+   "ritual",
+   "teaching"
+  ]
+ ],
+ "ev_archival_deep_time_monument": [
+  [
+   "exp26_stone_column_drum",
+   "anc27_terraced_monumental_platform"
+  ]
+ ],
+ "ev_multilingual_currency_standard": [
+  [
+   "anc27_chinese_knife_money",
+   "money"
+  ],
+  [
+   "money",
+   "anc27_chinese_spade_money"
+  ]
+ ],
+ "ev_multilingual_census_scroll": [
+  [
+   "writing",
+   "anc27_temple_redistribution_office"
+  ]
+ ],
+ "ev_multilingual_civic_voting_system": [
+  [
+   "law",
+   "anc27_market_regulation_notice"
+  ]
+ ],
+ "ev_multilingual_neuro_cinema": [
+  [
+   "communication",
+   "ritual"
+  ]
+ ],
+ "ev_multilingual_inter_species_lexicon": [
+  [
+   "communication",
+   "teaching"
+  ]
+ ],
+ "ev_universal_civic_charter": [
+  [
+   "record_keeping",
+   "anc27_city_magistrate_court"
+  ]
+ ]
+}

@@ -1,0 +1,458 @@
+[
+ {
+  "lot": "003",
+  "id": "ev_fired_bamboo_tube",
+  "bad_pairs": [
+   [
+    "smoke",
+    "wood_piece"
+   ],
+   [
+    "clay_core",
+    "wood_piece"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_birch_pitch",
+  "bad_pairs": [
+   [
+    "controlled_fire",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_bone_needle",
+  "bad_pairs": [
+   [
+    "bone",
+    "cooking"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_bronze_ingot",
+  "bad_pairs": [
+   [
+    "charcoal",
+    "controlled_fire"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_horn_spoon",
+  "bad_pairs": [
+   [
+    "horse_horn",
+    "ash"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_leather_sling",
+  "bad_pairs": [
+   [
+    "stone",
+    "wood_piece"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_linen_cloth",
+  "bad_pairs": [
+   [
+    "controlled_fire",
+    "fiber"
+   ],
+   [
+    "grass",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_reeds_basket",
+  "bad_pairs": [
+   [
+    "cooking",
+    "fiber"
+   ],
+   [
+    "grass",
+    "hearth"
+   ],
+   [
+    "cooking",
+    "grass"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_soapstone_bowl",
+  "bad_pairs": [
+   [
+    "hearth",
+    "stone_core"
+   ],
+   [
+    "stone",
+    "cooking"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_fired_terracotta_pipe",
+  "bad_pairs": [
+   [
+    "ash",
+    "controlled_fire"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_basalt_adze",
+  "bad_pairs": [
+   [
+    "basalt_piece",
+    "charcoal_shard"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_flax_fiber",
+  "bad_pairs": [
+   [
+    "fiber",
+    "ochre_shard"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_horn_spoon",
+  "bad_pairs": [
+   [
+    "horse_horn",
+    "smoke"
+   ],
+   [
+    "charcoal",
+    "horse_horn"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_ochre_pigment",
+  "bad_pairs": [
+   [
+    "cooking",
+    "ochre_shard"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_reeds_basket",
+  "bad_pairs": [
+   [
+    "controlled_fire",
+    "grass"
+   ]
+  ]
+ },
+ {
+  "lot": "003",
+  "id": "ev_smelted_terracotta_pipe",
+  "bad_pairs": [
+   [
+    "ash",
+    "clay_nodule"
+   ]
+  ]
+ },
+ {
+  "lot": "010",
+  "id": "ev_water_powered_astrolabic_clock",
+  "bad_pairs": [
+   [
+    "anc27_egyptian_decanal_star_clock",
+    "anc27_armillary_ring_sphere"
+   ]
+  ]
+ },
+ {
+  "lot": "010",
+  "id": "ev_water_powered_dioptra",
+  "bad_pairs": [
+   [
+    "anc27_stone_mason_measuring_square",
+    "anc27_bronze_astronomical_sight_tube"
+   ],
+   [
+    "anc27_water_level_measuring_trough",
+    "anc27_bronze_astronomical_sight_tube"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_electric_cnc_mill",
+  "bad_pairs": [
+   [
+    "engineering",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_electric_euv_lithography_lens",
+  "bad_pairs": [
+   [
+    "exp26_etched_optical_reticle",
+    "exp26_ground_lens_blank"
+   ],
+   [
+    "exp26_convex_lens_pair",
+    "exp26_polished_concave_mirror"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_pneumatic_lathe",
+  "bad_pairs": [
+   [
+    "exp26_forged_horseshoe",
+    "exp26_forged_s_hook"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_pneumatic_piston_valve",
+  "bad_pairs": [
+   [
+    "exp28_chain_pump",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_pneumatic_sonar_transducer",
+  "bad_pairs": [
+   [
+    "exp26_horizontal_sundial",
+    "exp26_quartz_crystal_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_pneumatic_turbocharger",
+  "bad_pairs": [
+   [
+    "exp26_water_clock_bowl",
+    "exp26_quartz_crystal_blank"
+   ],
+   [
+    "exp26_clock_weight",
+    "exp26_quartz_crystal_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_euv_lithography_lens",
+  "bad_pairs": [
+   [
+    "exp26_polished_concave_mirror",
+    "exp26_polished_optical_glass"
+   ],
+   [
+    "exp26_etched_optical_reticle",
+    "exp26_polished_concave_mirror"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_gyroscope",
+  "bad_pairs": [
+   [
+    "exp26_balance_wheel_watch",
+    "exp26_quartz_crystal_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_lathe",
+  "bad_pairs": [
+   [
+    "gear",
+    "forging"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_servo_motor",
+  "bad_pairs": [
+   [
+    "exp26_copper_wire_coil",
+    "exp26_worked_copper_stock"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_spectrometer",
+  "bad_pairs": [
+   [
+    "exp26_glass_prism_blank",
+    "exp26_single_magnifying_lens"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_strain_gauge",
+  "bad_pairs": [
+   [
+    "exp26_copper_sheet_blank",
+    "exp26_copper_wire_coil"
+   ]
+  ]
+ },
+ {
+  "lot": "013",
+  "id": "ev_steam_transformer",
+  "bad_pairs": [
+   [
+    "exp26_copper_wire_coil",
+    "exp26_hammered_copper_sheet"
+   ]
+  ]
+ },
+ {
+  "lot": "027",
+  "id": "ev_federated_cache_hierarchy",
+  "bad_pairs": [
+   [
+    "exp26_memory_module",
+    "exp26_single_core_processor"
+   ]
+  ]
+ },
+ {
+  "lot": "027",
+  "id": "ev_zero_knowledge_cache_hierarchy",
+  "bad_pairs": [
+   [
+    "exp26_multicore_processor",
+    "exp26_memory_module"
+   ],
+   [
+    "exp26_system_on_chip_package",
+    "exp26_computer_memory_cell"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_archival_holodeck_scene",
+  "bad_pairs": [
+   [
+    "optics",
+    "paper"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_decentralized_civic_voting_system",
+  "bad_pairs": [
+   [
+    "trade",
+    "anc27_market_regulation_notice"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_decentralized_currency_standard",
+  "bad_pairs": [
+   [
+    "iron",
+    "metallurgy"
+   ],
+   [
+    "anc27_clay_accounting_token",
+    "bronze"
+   ],
+   [
+    "anc27_hollow_token_envelope",
+    "trade"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_decentralized_economic_model",
+  "bad_pairs": [
+   [
+    "accounting",
+    "taxation"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_holographic_botanical_herbarium",
+  "bad_pairs": [
+   [
+    "plant",
+    "writing"
+   ],
+   [
+    "plant",
+    "art"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_holographic_documentary_reel",
+  "bad_pairs": [
+   [
+    "language",
+    "calendar"
+   ]
+  ]
+ },
+ {
+  "lot": "053",
+  "id": "ev_holographic_living_history_sim",
+  "bad_pairs": [
+   [
+    "calendar",
+    "art"
+   ]
+  ]
+ }
+]

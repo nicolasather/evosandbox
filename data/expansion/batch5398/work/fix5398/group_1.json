@@ -1,0 +1,420 @@
+[
+ {
+  "lot": "006",
+  "id": "ev_braided_amber_pendant",
+  "bad_pairs": [
+   [
+    "needle",
+    "scraping"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_bamboo_tube",
+  "bad_pairs": [
+   [
+    "art",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_bone_needle",
+  "bad_pairs": [
+   [
+    "awl_bit",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_cedar_plank",
+  "bad_pairs": [
+   [
+    "drying_wood",
+    "stone_tool"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_charcoal_kiln",
+  "bad_pairs": [
+   [
+    "smoking_charcoal",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_limestone_block",
+  "bad_pairs": [
+   [
+    "roasting_calcium",
+    "scraping"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_rawhide_strap",
+  "bad_pairs": [
+   [
+    "bone",
+    "composite_tool"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_braided_wicker_shield",
+  "bad_pairs": [
+   [
+    "food_processing",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_raw_jade_chisel",
+  "bad_pairs": [
+   [
+    "hammering",
+    "binding"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_raw_leather_sling",
+  "bad_pairs": [
+   [
+    "sewing",
+    "binding"
+   ],
+   [
+    "binding",
+    "clothing"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_raw_sandstone_quern",
+  "bad_pairs": [
+   [
+    "grinding_clay",
+    "shelter"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_amber_pendant",
+  "bad_pairs": [
+   [
+    "chalk_compound",
+    "composite_tool"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_beeswax_seal",
+  "bad_pairs": [
+   [
+    "hammering",
+    "honey_storage"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_bone_needle",
+  "bad_pairs": [
+   [
+    "awl_bit",
+    "bone"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_cedar_plank",
+  "bad_pairs": [
+   [
+    "drying_wood",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_clay_vessel",
+  "bad_pairs": [
+   [
+    "grinding_clay",
+    "fiber"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_flax_fiber",
+  "bad_pairs": [
+   [
+    "communication",
+    "fiber"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_jade_chisel",
+  "bad_pairs": [
+   [
+    "clothing",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_obsidian_mirror",
+  "bad_pairs": [
+   [
+    "hammering",
+    "controlled_fire"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_quartz_drill",
+  "bad_pairs": [
+   [
+    "fire",
+    "food_processing"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_rawhide_strap",
+  "bad_pairs": [
+   [
+    "binding",
+    "shelter"
+   ]
+  ]
+ },
+ {
+  "lot": "006",
+  "id": "ev_refined_wicker_shield",
+  "bad_pairs": [
+   [
+    "controlled_fire",
+    "hunting"
+   ],
+   [
+    "communication",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "009",
+  "id": "ev_geared_camshaft",
+  "bad_pairs": [
+   [
+    "axle",
+    "bone"
+   ]
+  ]
+ },
+ {
+  "lot": "009",
+  "id": "ev_geared_capstan",
+  "bad_pairs": [
+   [
+    "anc27_capstan_hauling_device",
+    "gear"
+   ]
+  ]
+ },
+ {
+  "lot": "009",
+  "id": "ev_geared_pulley_block",
+  "bad_pairs": [
+   [
+    "anc27_compound_pulley_block",
+    "gear"
+   ]
+  ]
+ },
+ {
+  "lot": "009",
+  "id": "ev_water_powered_bellows",
+  "bad_pairs": [
+   [
+    "anc27_bucket_chain_lift",
+    "anc27_bellows_waterwheel_drive"
+   ]
+  ]
+ },
+ {
+  "lot": "009",
+  "id": "ev_water_powered_waterwheel",
+  "bad_pairs": [
+   [
+    "anc27_hand_operated_waterwheel",
+    "anc27_bucket_chain_lift"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_astronomical_aqueduct_arch",
+  "bad_pairs": [
+   [
+    "anc27_stone_water_basin",
+    "exp26_clay_drainage_tile"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_astronomical_archimedes_screw",
+  "bad_pairs": [
+   [
+    "exp26_chain_water_lift",
+    "exp26_stone_check_weir"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_astronomical_bellows",
+  "bad_pairs": [
+   [
+    "exp26_leather_pouch",
+    "cordage"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_astronomical_movable_type",
+  "bad_pairs": [
+   [
+    "anc27_bronze_bell_casting",
+    "bronze"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_fortified_chainmail_ring",
+  "bad_pairs": [
+   [
+    "exp26_iron_hook_blank",
+    "anc27_iron_clench_nail"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_fortified_drawbridge",
+  "bad_pairs": [
+   [
+    "exp26_timber_beam_footbridge",
+    "rope"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_fortified_sextant",
+  "bad_pairs": [
+   [
+    "compass",
+    "glass"
+   ]
+  ]
+ },
+ {
+  "lot": "011",
+  "id": "ev_precision_archimedes_screw",
+  "bad_pairs": [
+   [
+    "exp26_water_lift_bucket",
+    "exp26_clay_drainage_tile"
+   ]
+  ]
+ },
+ {
+  "lot": "016",
+  "id": "ev_acoustic_capacitor_bank",
+  "bad_pairs": [
+   [
+    "exp28_natural_horn",
+    "copper"
+   ]
+  ]
+ },
+ {
+  "lot": "016",
+  "id": "ev_acoustic_gpu_accelerator",
+  "bad_pairs": [
+   [
+    "flute",
+    "copper"
+   ]
+  ]
+ },
+ {
+  "lot": "016",
+  "id": "ev_acoustic_piston_valve",
+  "bad_pairs": [
+   [
+    "exp26_steam_whistle",
+    "exp26_slide_valve_gear"
+   ]
+  ]
+ },
+ {
+  "lot": "016",
+  "id": "ev_laser_gps_receiver",
+  "bad_pairs": [
+   [
+    "exp26_triangular_optical_prism",
+    "exp26_concave_mirror_blank"
+   ]
+  ]
+ },
+ {
+  "lot": "016",
+  "id": "ev_laser_wi_fi_transceiver",
+  "bad_pairs": [
+   [
+    "optics",
+    "iron"
+   ]
+  ]
+ },
+ {
+  "lot": "029",
+  "id": "ev_event_driven_compiler_pass",
+  "bad_pairs": [
+   [
+    "software",
+    "exp26_simple_data_file"
+   ]
+  ]
+ }
+]

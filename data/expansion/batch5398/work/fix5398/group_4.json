@@ -1,0 +1,428 @@
+[
+ {
+  "lot": "001",
+  "id": "ev_carved_cedar_plank",
+  "bad_pairs": [
+   [
+    "shovel_handle",
+    "hammering"
+   ],
+   [
+    "digging_wood",
+    "scraping"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_carved_charcoal_kiln",
+  "bad_pairs": [
+   [
+    "charcoal_nodule",
+    "clay_core"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_carved_reeds_basket",
+  "bad_pairs": [
+   [
+    "wrapping_plant_fiber",
+    "cordage"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_polished_bamboo_tube",
+  "bad_pairs": [
+   [
+    "plant_processing",
+    "controlled_fire"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_polished_bronze_ingot",
+  "bad_pairs": [
+   [
+    "cooling_iron_ore",
+    "charcoal"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_polished_copper_awl",
+  "bad_pairs": [
+   [
+    "boiling_iron_ore",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_polished_hemp_rope",
+  "bad_pairs": [
+   [
+    "rope",
+    "binding"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_tempered_amber_pendant",
+  "bad_pairs": [
+   [
+    "piercing_tar",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_tempered_beeswax_seal",
+  "bad_pairs": [
+   [
+    "honey_storage",
+    "smoke"
+   ],
+   [
+    "honey_storage",
+    "cooking"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_tempered_clay_vessel",
+  "bad_pairs": [
+   [
+    "sediment_chunk",
+    "cooking"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_tempered_pitch_torch",
+  "bad_pairs": [
+   [
+    "charcoal_nodule",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "001",
+  "id": "ev_tempered_sandstone_quern",
+  "bad_pairs": [
+   [
+    "roasting_sand",
+    "hammering"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_carved_flax_fiber",
+  "bad_pairs": [
+   [
+    "cutting",
+    "scraping"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_carved_rawhide_strap",
+  "bad_pairs": [
+   [
+    "sewing",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_carved_slate_tile",
+  "bad_pairs": [
+   [
+    "scraping",
+    "stone_tool"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_bamboo_tube",
+  "bad_pairs": [
+   [
+    "bark_preparation",
+    "carving_knife"
+   ],
+   [
+    "knapping_bark",
+    "carving_knife"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_bronze_ingot",
+  "bad_pairs": [
+   [
+    "cooling_iron_ore",
+    "hearth"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_cedar_plank",
+  "bad_pairs": [
+   [
+    "drying_wood",
+    "stone_flake"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_clay_vessel",
+  "bad_pairs": [
+   [
+    "binding_clay",
+    "hearth"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_horn_spoon",
+  "bad_pairs": [
+   [
+    "elk_claw",
+    "wood"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_obsidian_mirror",
+  "bad_pairs": [
+   [
+    "silica_nodule",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_knapped_rawhide_strap",
+  "bad_pairs": [
+   [
+    "sewing",
+    "bone"
+   ],
+   [
+    "sewing",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_arsenic_bronze",
+  "bad_pairs": [
+   [
+    "cordage",
+    "iron_ore_fragment"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_birch_pitch",
+  "bad_pairs": [
+   [
+    "tar_chunk",
+    "bark_storage"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_jade_chisel",
+  "bad_pairs": [
+   [
+    "binding",
+    "flint"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_obsidian_mirror",
+  "bad_pairs": [
+   [
+    "obsidian_core",
+    "flint"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_quartz_drill",
+  "bad_pairs": [
+   [
+    "quartz_piece",
+    "stone"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_slate_tile",
+  "bad_pairs": [
+   [
+    "boiling_slate",
+    "binding"
+   ]
+  ]
+ },
+ {
+  "lot": "002",
+  "id": "ev_woven_tin_ore",
+  "bad_pairs": [
+   [
+    "cooling_iron_ore",
+    "campfire"
+   ]
+  ]
+ },
+ {
+  "lot": "028",
+  "id": "ev_vector_biometric_vault",
+  "bad_pairs": [
+   [
+    "photography",
+    "lens"
+   ]
+  ]
+ },
+ {
+  "lot": "041",
+  "id": "ev_magnetic_seed_vault_pod",
+  "bad_pairs": [
+   [
+    "exp26_electrical_busbar",
+    "exp26_sealed_limit_switch"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_cuneiform_astronomical_almanac",
+  "bad_pairs": [
+   [
+    "binding_clay",
+    "exp26_plain_linen_cloth"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_cuneiform_maritime_law",
+  "bad_pairs": [
+   [
+    "exp26_reed_bundle",
+    "exp26_skin_boat"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_cuneiform_podcast_studio",
+  "bad_pairs": [
+   [
+    "exp26_carbon_microphone_capsule",
+    "exp26_shielded_data_cable"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_cuneiform_supply_chain_twin",
+  "bad_pairs": [
+   [
+    "exp26_sun_dried_brick",
+    "exp26_refractory_brick"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_scroll_cartographic_atlas",
+  "bad_pairs": [
+   [
+    "exp26_wrapped_lash",
+    "exp26_plant_yellow_dye"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_scroll_civic_charter",
+  "bad_pairs": [
+   [
+    "exp26_parchment_sheet",
+    "exp26_ground_red_ochre"
+   ]
+  ]
+ },
+ {
+  "lot": "049",
+  "id": "ev_scroll_mythology_compendium",
+  "bad_pairs": [
+   [
+    "exp26_parchment_sheet",
+    "exp26_iron_tannin_ink"
+   ]
+  ]
+ },
+ {
+  "lot": "051",
+  "id": "ev_broadcast_digital_twin_city",
+  "bad_pairs": [
+   [
+    "exp26_dressed_building_stone",
+    "exp26_keyed_stone_arch"
+   ]
+  ]
+ },
+ {
+  "lot": "051",
+  "id": "ev_public_deep_time_monument",
+  "bad_pairs": [
+   [
+    "exp26_dressed_building_stone",
+    "sharp_stone"
+   ]
+  ]
+ },
+ {
+  "lot": "051",
+  "id": "ev_public_museum_wing",
+  "bad_pairs": [
+   [
+    "exp26_keyed_stone_arch",
+    "exp26_stone_column_drum"
+   ]
+  ]
+ }
+]
