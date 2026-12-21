@@ -1,0 +1,36 @@
+# Nhóm 4 (guild 32–41) — công thức viết tay + hình viết tay
+BASE = '<g data-z="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L46 26 L46 88 L12 82 Z"/><path d="M54 26 L88 20 L88 82 L54 88 Z"/><path d="M46 26 Q50 24 54 26 L54 88 Q50 90 46 88 Z"/><path d="M8 84 L12 82 M88 82 L92 84"/></g>'
+DET = '<g data-z="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"><path d="M18 14 L42 14"/><path d="M58 14 L82 14"/><path d="M18 92 L40 92"/><path d="M60 92 L82 92"/><circle cx="50" cy="60" r="2"/></g>'
+
+ITEMS = [
+ ("ev_guild_podcast_studio",
+  [["exp26_multi_color_screen_print","exp26_ink_transfer_matrix"],["exp26_numbered_clock_face","exp26_bound_paper_codex"],["exp26_convex_lens_pair","exp26_hand_cut_paper_sheet"],["exp26_chart_plotter_table","language"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="30" width="44" height="34" rx="6"/><circle cx="50" cy="47" r="10"/><circle cx="50" cy="47" r="3"/><path d="M50 30 L50 24"/><path d="M36 74 Q40 66 44 74 M56 74 Q60 66 64 74"/><path d="M30 80 L70 80"/></g>'),
+ ("ev_guild_virtual_gallery",
+  [["art","anc27_painted_geometric_pottery"],["anc27_painted_geometric_pottery","exp26_clay_lamp"],["anc27_rock_hewn_cistern","art"],["ritual","anc27_clay_sealed_grain_pit"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="28" width="56" height="50"/><rect x="30" y="36" width="18" height="16"/><rect x="54" y="48" width="16" height="22"/><path d="M22 78 L78 78"/><path d="M40 28 L40 20 M60 28 L60 20"/></g>'),
+ ("ev_guild_augmented_classroom",
+  [["teaching","anc27_egyptian_arched_harp"],["cultural_transmission","sundial"],["communication","anc27_herbal_grinding_mortar"],["symbolic_thought","clay_tablet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="34" width="52" height="34" rx="3"/><path d="M24 44 L76 44"/><path d="M34 54 L48 54 M34 60 L44 60"/><circle cx="64" cy="58" r="6"/><path d="M50 68 L50 80 M40 80 L60 80"/></g>'),
+ ("ev_guild_holodeck_scene",
+  [["exp26_glass_prism_blank","exp26_numbered_clock_face"],["exp26_four_color_printing_plate","exp26_ink_transfer_matrix"],["exp26_photographic_print_plate","exp26_ground_lens_blank"],["exp26_halftone_printing_plate","exp26_multi_color_screen_print"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36 L50 22 L82 36 L82 72 L50 86 L18 72 Z"/><path d="M18 36 L50 50 L82 36"/><path d="M50 50 L50 86"/><path d="M34 44 L34 66 M66 44 L66 66"/></g>'),
+ ("ev_guild_translation_matrix",
+  [["anc27_ugaritic_alphabet_tablet","anc27_akkadian_cuneiform_tablet"],["anc27_brahmi_rock_inscription","language"],["hieroglyphic_inscription","anc27_phoenician_alphabet_inscription"],["communication","exp26_bookmaking_materials"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="24" width="20" height="20"/><rect x="56" y="24" width="20" height="20"/><rect x="24" y="56" width="20" height="20"/><rect x="56" y="56" width="20" height="20"/><path d="M44 34 L56 34 M44 66 L56 66 M34 44 L34 56 M66 44 L66 56"/></g>'),
+ ("ev_guild_ethnography_archive",
+  [["collective_knowledge","anc27_household_ancestor_tablet"],["social_gathering","anc27_judicial_decision_archive"],["anc27_ancestor_memorial_stele","anc27_palace_royal_archive"],["ritual","exp26_handwritten_index_slip"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="40" r="7"/><circle cx="62" cy="40" r="7"/><path d="M24 70 Q34 56 44 70"/><path d="M52 70 Q62 56 72 70"/><path d="M44 40 L52 40"/><path d="M50 22 L50 30"/></g>'),
+ ("ev_guild_mythology_compendium",
+  [["epic_of_gilgamesh","clay_tablet"],["ritual","papyrus"],["anc27_household_ancestor_tablet","writing"],["symbolic_thought","anc27_ancient_star_catalogue"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22 L50 36"/><path d="M50 36 Q34 44 38 60 Q42 72 50 66"/><path d="M50 36 Q66 44 62 60 Q58 72 50 66"/><path d="M26 30 L36 36 M74 30 L64 36"/><circle cx="50" cy="80" r="3"/><path d="M40 84 L60 84"/></g>'),
+ ("ev_guild_philosophy_treatise",
+  [["written_knowledge","papyrus"],["law","papyrus_scroll"],["symbolic_thought","writing"],["written_knowledge","clay_tablet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="36" r="10"/><path d="M40 52 L60 52 L56 74 L44 74 Z"/><path d="M50 46 L50 52"/><path d="M26 62 L36 56 M74 62 L64 56"/><path d="M30 84 L70 84"/></g>'),
+ ("ev_guild_logic_manual",
+  [["prime_number","exp26_hand_cut_paper_sheet"],["fundamental_theorem_of_arithmetic","exp26_writing_quill"],["geometry","exp26_folded_paper_quire"],["mayan_numerals","exp26_bound_manuscript_volume"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22 L76 70 L24 70 Z"/><path d="M50 36 L62 60 L38 60 Z"/><path d="M50 30 L50 22"/><path d="M34 56 L40 60 M66 56 L60 60"/><path d="M30 80 L70 80"/></g>'),
+ ("ev_guild_mathematics_codex",
+  [["number_system","papyrus_scroll"],["abacus_bead","sundial"],["census","ruler"],["anc27_knotted_surveying_rope","cylinder_seal"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="30" width="16" height="16"/><rect x="58" y="30" width="16" height="16"/><rect x="26" y="54" width="16" height="16"/><rect x="58" y="54" width="16" height="16"/><path d="M48 38 L56 38 M50 34 L50 42"/><path d="M48 62 L56 70 M56 62 L48 70"/></g>'),
+]

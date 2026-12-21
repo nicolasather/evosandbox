@@ -1,0 +1,36 @@
+# Nhóm 6 (guild 52–58, academic 59–61) — công thức viết tay + hình viết tay
+BASE = '<g data-z="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L46 26 L46 88 L12 82 Z"/><path d="M54 26 L88 20 L88 82 L54 88 Z"/><path d="M46 26 Q50 24 54 26 L54 88 Q50 90 46 88 Z"/><path d="M8 84 L12 82 M88 82 L92 84"/></g>'
+DET = '<g data-z="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"><path d="M18 14 L42 14"/><path d="M58 14 L82 14"/><path d="M18 92 L40 92"/><path d="M60 92 L82 92"/><circle cx="50" cy="60" r="2"/></g>'
+
+ITEMS = [
+ ("ev_guild_digital_twin_city",
+  [["anc27_street_grid_survey","clay_tablet"],["anc27_boundary_inscription_marker","cylinder_seal"],["cuneiform_tablet","exp26_settlement_water_network"],["number_system","exp26_clay_drainage_tile"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 74 L82 74"/><rect x="24" y="44" width="12" height="30"/><rect x="42" y="30" width="14" height="44"/><rect x="62" y="50" width="12" height="24"/><path d="M30 36 L36 36 M46 40 L52 40"/><path d="M50 22 L50 30"/></g>'),
+ ("ev_guild_sensory_documentary",
+  [["music","papyrus"],["flute","cuneiform_tablet"],["art","anc27_ancient_drum_frame"],["c_harp","writing"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="34" width="34" height="26" rx="3"/><path d="M60 40 L74 32 L74 66 L60 58"/><circle cx="43" cy="47" r="6"/><path d="M28 70 Q50 62 72 70"/><path d="M34 26 L44 26"/></g>'),
+ ("ev_guild_neuro_cinema",
+  [["exp26_imaging_sensor_pixel","exp26_writing_quill"],["exp26_copper_radio_coil","exp26_bound_manuscript_volume"],["exp26_electronic_chart_display","exp26_clay_crucible"],["exp26_crystal_radio_receiver","exp26_handwritten_index_slip"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="20"/><path d="M40 42 Q46 36 50 44 Q54 36 60 42"/><path d="M38 58 Q46 64 50 56 Q54 64 62 58"/><path d="M50 30 L50 24 M50 70 L50 76"/><circle cx="50" cy="50" r="4"/></g>'),
+ ("ev_guild_living_history_sim",
+  [["exp26_relational_data_table","exp26_bound_paper_codex"],["exp26_transactional_data_store","exp26_bookmaking_materials"],["exp26_indexed_data_file","exp26_illuminated_manuscript_leaf"],["exp26_bitmap_drawing_routine","exp26_ruled_manuscript_page"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M40 22 L60 22 L56 40 L44 40 Z"/><path d="M42 40 L58 40 L58 60 L42 60 Z"/><path d="M40 60 L60 60 L56 78 L44 78 Z"/><path d="M30 30 L40 30 M60 30 L70 30"/><path d="M30 70 L40 70 M60 70 L70 70"/></g>'),
+ ("ev_guild_planetary_charter",
+  [["sundial","exp26_bookmaking_materials"],["anc27_star_rising_navigation","exp26_hand_cut_paper_sheet"],["anc27_scroll_wooden_rod","exp26_handwritten_index_slip"],["exp26_ruled_manuscript_page","mayan_calendar"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="24"/><path d="M26 50 Q50 34 74 50"/><path d="M34 40 Q50 60 66 40"/><path d="M50 26 L50 74"/><path d="M28 34 L36 34 M64 66 L72 66"/></g>'),
+ ("ev_guild_inter_species_lexicon",
+  [["communication","exp26_halftone_printing_plate"],["exp26_ink_transfer_matrix","symbolic_thought"],["language","exp26_relief_woodblock_print"],["cultural_transmission","exp26_numbered_clock_face"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 34 L68 34 L68 58 L42 58 L34 66 L34 58 L26 58 Z"/><path d="M34 44 L58 44"/><path d="M60 68 Q66 64 70 68 Q74 72 68 78 Q62 82 56 78"/><path d="M54 58 L60 60"/></g>'),
+ ("ev_guild_deep_time_monument",
+  [["anc27_carved_burial_sarcophagus","measurement"],["anc27_fire_setting_rock_fracture","papyrus"],["anc27_underground_mine_gallery","census"],["anc27_temple_dedication_inscription","exp26_stone_column_drum"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M42 24 L58 24 L62 80 L38 80 Z"/><path d="M36 80 L64 80 L64 88 L36 88 Z"/><path d="M46 36 L54 36 M45 46 L55 46 M44 58 L56 58 M43 68 L57 68"/><path d="M50 16 L50 24"/></g>'),
+ ("ev_academic_library_catalog",
+  [["writing","exp26_clay_cup"],["papyrus","exp26_clay_lid"],["roman_numerals","exp26_clay_lamp"],["clay_tablet","exp26_clay_bowl"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="30" width="40" height="8"/><rect x="30" y="44" width="40" height="8"/><rect x="30" y="58" width="40" height="8"/><path d="M36 30 L36 66 M64 30 L64 66"/><path d="M40 76 L60 76"/></g>'),
+ ("ev_academic_civic_charter",
+  [["law","anc27_coin_striking_die"],["treaty","papyrus"],["anc27_law_code_stone_stele","anc27_bronze_cash_coin"],["anc27_public_law_inscription","mayan_calendar"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 26 L70 26 L70 74 L30 74 Z"/><path d="M50 26 L50 74"/><path d="M36 36 L46 36 M36 46 L46 46 M36 56 L46 56"/><path d="M56 62 L66 52"/><path d="M50 16 L40 26 M50 16 L60 26"/></g>'),
+ ("ev_academic_trade_treaty",
+  [["trade","exp26_bookmaking_materials"],["treaty","exp26_bound_paper_codex"],["anc27_merchant_capacity_vessel","exp26_writing_quill"],["anc27_stamped_trade_seal","exp26_hand_cut_paper_sheet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 40 L74 40 L74 62 L26 62 Z"/><path d="M26 50 L74 50"/><path d="M40 62 L40 74 M60 62 L60 74"/><path d="M36 40 Q42 30 50 30 Q58 30 64 40"/><path d="M30 74 L70 74"/></g>'),
+]

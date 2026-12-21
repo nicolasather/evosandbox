@@ -1,0 +1,36 @@
+# Nhóm 7 (academic 62–71) — công thức viết tay + hình viết tay
+BASE = '<g data-z="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L46 26 L46 88 L12 82 Z"/><path d="M54 26 L88 20 L88 82 L54 88 Z"/><path d="M46 26 Q50 24 54 26 L54 88 Q50 90 46 88 Z"/><path d="M8 84 L12 82 M88 82 L92 84"/></g>'
+DET = '<g data-z="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"><path d="M18 14 L42 14"/><path d="M58 14 L82 14"/><path d="M18 92 L40 92"/><path d="M60 92 L82 92"/><circle cx="50" cy="60" r="2"/></g>'
+
+ITEMS = [
+ ("ev_academic_currency_standard",
+  [["coinage","exp26_bookmaking_materials"],["lydian_electrum_coin","exp26_writing_quill"],["anc27_coin_striking_die","exp26_bound_manuscript_volume"],["anc27_bronze_cash_coin","exp26_hand_cut_paper_sheet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="70" rx="18" ry="6"/><ellipse cx="50" cy="62" rx="18" ry="6"/><ellipse cx="50" cy="54" rx="18" ry="6"/><path d="M32 54 L32 70 M68 54 L68 70"/><circle cx="40" cy="34" r="9"/><circle cx="40" cy="34" r="4"/><path d="M58 28 L62 26 M60 36 L66 36"/></g>'),
+ ("ev_academic_maritime_law",
+  [["law","exp26_carvel_built_hull"],["anc27_red_sea_plank_boat","anc27_law_code_stone_stele"],["exp26_sealed_kayak_hull","treaty"],["anc27_public_law_inscription","exp26_carvel_built_hull"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 62 L80 62 L70 76 L30 76 Z"/><path d="M50 62 L50 28"/><path d="M50 30 L72 56 L50 56"/><path d="M50 36 L34 56 L50 56"/><path d="M30 84 Q40 80 50 84 T70 84"/></g>'),
+ ("ev_academic_patent_ledger",
+  [["accounting","cylinder_seal"],["record_keeping","cuneiform_tablet"],["trade","clay_tablet"],["anc27_street_grid_survey","record_keeping"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 24 L70 24 L70 80 L30 80 Z"/><path d="M36 34 L64 34 M36 44 L64 44 M36 54 L64 54"/><path d="M50 16 L50 24"/><circle cx="58" cy="70" r="5"/><path d="M36 70 L48 70"/></g>'),
+ ("ev_academic_census_scroll",
+  [["census","anc27_sumerian_cuneiform_tablet"],["anc27_census_registration_tablet","mayan_calendar"],["papyrus","census"],["anc27_census_registration_tablet","coinage"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 32 Q32 26 38 32 L38 72 Q32 78 26 72 Z"/><path d="M74 32 Q68 26 62 32 L62 72 Q68 78 74 72 Z"/><path d="M38 34 L62 34 M38 46 L62 46 M38 58 L62 58"/><path d="M42 26 L58 26"/></g>'),
+ ("ev_academic_cartographic_atlas",
+  [["anc27_street_grid_survey","ruler"],["anc27_boundary_inscription_marker","maps"],["anc27_surveying_groma_device","ruler"],["anc27_knotted_surveying_rope","maps"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 30 L46 24 L46 76 L22 82 Z"/><path d="M54 24 L78 30 L78 82 L54 76 Z"/><path d="M30 40 L38 42 M30 54 L38 56 M62 40 L70 38"/><circle cx="34" cy="66" r="3"/><path d="M60 62 L70 70 M70 62 L60 70"/></g>'),
+ ("ev_academic_musical_score",
+  [["tally_stick","writing"],["anc27_ceremonial_cloth_banner","papyrus_scroll"],["c_harp","clay_tablet"],["music","cuneiform_tablet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 36 L78 36 M22 46 L78 46 M22 56 L78 56 M22 66 L78 66"/><circle cx="34" cy="46" r="4"/><path d="M34 46 L34 28"/><circle cx="54" cy="56" r="4"/><path d="M58 56 L58 36"/><path d="M66 66 Q74 60 70 52"/></g>'),
+ ("ev_academic_theater_stage",
+  [["ritual","exp26_stone_column_drum"],["art","exp26_stone_column_drum"],["carving_knife","exp26_dressed_building_stone"],["exp26_dressed_building_stone","exp26_clay_bowl"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30 L82 30 L82 40 L18 40 Z"/><path d="M26 40 Q26 70 50 74 Q74 70 74 40"/><path d="M30 80 L70 80"/><path d="M50 30 L50 20"/><path d="M38 50 L38 58 M62 50 L62 58"/></g>'),
+ ("ev_academic_museum_wing",
+  [["linear_b_tablet","exp26_dressed_building_stone"],["cuneiform_tablet","exp26_stone_column_drum"],["sundial","exp26_clay_bowl"],["census","exp26_clay_lamp"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 84 L84 84"/><path d="M20 42 L50 24 L80 42 Z"/><path d="M26 46 L26 82 M40 46 L40 82 M60 46 L60 82 M74 46 L74 82"/><path d="M34 60 L46 60 L46 72 L34 72 Z"/><path d="M14 90 L86 90"/></g>'),
+ ("ev_academic_documentary_reel",
+  [["exp26_bookmaking_materials","mayan_calendar"],["exp26_folded_paper_quire","sundial"],["exp26_writing_quill","anc27_ancient_star_catalogue"],["exp26_handwritten_index_slip","anc27_star_rising_navigation"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="6"/><path d="M50 26 L50 30 M50 70 L50 74 M26 50 L30 50 M70 50 L74 50"/><path d="M50 50 L66 38"/><path d="M50 50 L70 58"/></g>'),
+ ("ev_academic_radio_drama",
+  [["music","theatre_masks"],["flute","communication"],["anc27_talking_drum_precursor","language"],["art","roman_numerals"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="34" width="40" height="34" rx="4"/><path d="M40 34 L60 22"/><circle cx="50" cy="51" r="9"/><path d="M36 60 L64 60"/><path d="M46 80 Q50 88 54 80"/></g>'),
+]

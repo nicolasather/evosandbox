@@ -1,0 +1,36 @@
+# Nhóm 1 (item 1–10) — công thức viết tay + hình viết tay
+BASE = '<g data-z="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L46 26 L46 88 L12 82 Z"/><path d="M54 26 L88 20 L88 82 L54 88 Z"/><path d="M46 26 Q50 24 54 26 L54 88 Q50 90 46 88 Z"/><path d="M8 84 L12 82 M88 82 L92 84"/></g>'
+DET = '<g data-z="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"><path d="M18 14 L42 14"/><path d="M58 14 L82 14"/><path d="M18 92 L40 92"/><path d="M60 92 L82 92"/><circle cx="50" cy="60" r="2"/></g>'
+
+ITEMS = [
+ ("ev_codex_mathematics_codex",
+  [["writing","anc27_sealed_cargo_hold"],["papyrus","abacus_bead"],["measurement","ruler"],["clay_tablet","measurement"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 34 L40 34 L40 58 L18 58 Z"/><path d="M18 46 L40 46 M29 34 L29 58"/><path d="M58 34 L70 34 M64 28 L64 40"/><path d="M58 52 L68 62 M68 52 L58 62"/><path d="M60 74 L76 74 L68 62 Z"/></g>'),
+ ("ev_codex_astronomical_almanac",
+  [["calendar","sundial"],["anc27_ancient_star_catalogue","papyrus"],["anc27_babylonian_planetary_almanac","writing"],["mayan_calendar","wax_tablet"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="48" cy="52" r="13"/><ellipse cx="48" cy="52" rx="26" ry="9"/><path d="M76 28 Q66 32 69 42 Q74 36 76 28 Z"/><path d="M48 34 L50 40 L56 40 L51 44 L53 50 L48 46 L43 50 L45 44 L40 40 L46 40 Z"/><path d="M24 72 L30 66 M70 80 L76 74"/></g>'),
+ ("ev_codex_botanical_herbarium",
+  [["anc27_medicinal_herb_garden","papyrus"],["exp26_air_dried_herbs","writing"],["anc27_herbal_grinding_mortar","linear_b_tablet"],["plant_processing","papyrus_scroll"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M50 28 Q76 40 72 66 Q58 78 50 74 Q42 78 28 66 Q24 40 50 28 Z"/><path d="M50 34 L50 74"/><path d="M50 46 L40 40 M50 56 L60 50 M50 58 L40 52"/><path d="M50 74 L50 86"/><path d="M50 86 L44 92 M50 86 L56 92"/></g>'),
+ ("ev_codex_geological_survey",
+  [["maps","br_mineral_sediment"],["anc27_surveying_groma_device","br_bedrock_outcrop"],["anc27_knotted_surveying_rope","stone_scriber"],["br_geological_pressure","writing"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 40 L36 24 L50 38 L62 28 L82 44"/><path d="M18 56 L82 56 M18 66 L82 66 M22 78 L78 78"/><circle cx="36" cy="30" r="3"/><path d="M60 62 L66 70 L56 72 Z"/><path d="M30 84 L36 90 L42 84"/></g>'),
+ ("ev_codex_climate_record",
+  [["exp26_digital_thermometer","exp26_relational_data_table"],["exp26_simple_data_file","calendar"],["exp26_computer_memory_cell","census"],["exp26_scriptable_command_shell","measurement"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="44" y="20" width="10" height="46" rx="5"/><circle cx="49" cy="72" r="7"/><path d="M49 34 L49 60"/><path d="M20 84 Q30 78 40 84 T60 84 T80 84"/><path d="M60 30 L72 30 M60 42 L68 42"/></g>'),
+ ("ev_codex_economic_model",
+  [["accounting","abacus_bead"],["trade","cylinder_seal"],["record_keeping","census"],["barter_economy","writing"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="34" cy="60" r="14"/><circle cx="34" cy="60" r="8"/><path d="M56 80 L56 56 M64 80 L64 44 M72 80 L72 62 M80 80 L80 36"/><path d="M52 82 L86 82"/><path d="M30 58 L36 62 M38 56 L32 64"/></g>'),
+ ("ev_codex_supply_chain_twin",
+  [["trade","anc27_covered_merchant_wagon"],["exp26_linked_iron_chain","anc27_merchant_grain_warehouse"],["anc27_merchant_capacity_vessel","accounting"],["anc27_market_stall_arcade","exp26_welded_link_chain"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="20" y="30" width="18" height="16"/><rect x="60" y="30" width="18" height="16"/><rect x="40" y="60" width="18" height="16"/><path d="M38 38 L60 38 M69 46 L69 60 M58 68 L40 68"/><path d="M24 54 L24 60"/></g>'),
+ ("ev_codex_civic_voting_system",
+  [["census","stone_flake"],["clay_tablet","anc27_boundary_inscription_marker"],["writing","cylinder_seal"],["trade","record_keeping"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 60 L70 60 L70 86 L30 86 Z"/><path d="M26 60 L74 60"/><path d="M40 60 L60 60"/><path d="M44 36 L56 36 L56 56 L44 56 Z"/><path d="M46 46 L50 50 L56 42"/></g>'),
+ ("ev_codex_reputation_token",
+  [["record_keeping","cylinder_seal"],["accounting","anc27_boundary_inscription_marker"],["census","clay_tablet"],["trade","exp26_clay_bowl"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="48" r="22"/><circle cx="50" cy="48" r="16"/><path d="M50 36 L53 44 L61 44 L55 49 L57 57 L50 52 L43 57 L45 49 L39 44 L47 44 Z"/><path d="M40 66 L34 88 L44 82 L50 90 L56 82 L66 88 L60 66"/></g>'),
+ ("ev_codex_open_source_license",
+  [["exp26_scriptable_command_shell","exp26_bound_paper_codex"],["exp26_indexed_data_file","exp26_case_bound_book"],["exp26_printed_circuit_board_blank","exp26_library_binding_book"],["exp26_bitmap_drawing_routine","exp26_writing_quill"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M38 36 L28 50 L38 64"/><path d="M62 36 L72 50 L62 64"/><path d="M54 32 L46 68"/><path d="M30 76 L70 76"/><path d="M34 82 L66 82"/></g>'),
+]

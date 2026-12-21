@@ -1,0 +1,60 @@
+@@ ev_lunar_beacon_buoy
+R lunar_gateway magnetometer
+R lunar_regolith fluxgate_magnetometer
+R lunar_commuter_shuttle neutron_scattering_instrument
+R lunar_regolith submarine_cable
+S <g data-z="0"><path d="M50 26 Q61 42 61 58 Q61 70 50 72 Q39 70 39 58 Q39 42 50 26 Z"/><path d="M39 58 H61"/><path d="M50 72 V84"/><path d="M42 84 H58"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 26 V12"/><path d="M44 16 H56"/><path d="M42 20 L40 14 M58 20 L60 14"/><circle cx="50" cy="10" r="2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M26 40 Q22 50 26 60"/><path d="M74 40 Q78 50 74 60"/><path d="M16 32 Q10 50 16 68"/><path d="M84 32 Q90 50 84 68"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q50 84 96 90"/><ellipse cx="18" cy="92" rx="6" ry="2"/><ellipse cx="82" cy="94" rx="5" ry="2"/><path d="M44 50 H56"/><circle cx="50" cy="50" r="3"/></g>
+@@ ev_lunar_sub_surface_probe
+R lunar_regolith tunnel_boring_machine
+R lunar_lava_tube_base neutron_scattering_instrument
+R lunar_industrial_complex cordless_drill
+R lunar_gateway cordless_drill
+S <g data-z="0"><rect x="42" y="8" width="16" height="30" rx="3"/><path d="M50 38 V76"/><path d="M42 76 L50 90 L58 76 Z"/><path d="M36 24 H42 M58 24 H64"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M46 52 L50 56 L54 52"/><path d="M46 62 L50 66 L54 62"/><path d="M50 8 V2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M14 90 Q50 82 86 90"/><ellipse cx="22" cy="92" rx="6" ry="2"/><ellipse cx="78" cy="92" rx="8" ry="2.5"/><path d="M4 96 H96"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M20 44 L30 40 M80 44 L70 40"/><path d="M26 66 Q32 62 38 66"/><path d="M62 66 Q68 62 74 66"/><circle cx="50" cy="6" r="1.5"/></g>
+@@ ev_lunar_europa_drill
+R lunar_water_ice_refinery cordless_drill
+R lunar_oxygen_factory tunnel_boring_machine
+R lunar_industrial_complex cryostat
+R lunar_oxygen_factory cordless_drill
+S <g data-z="0"><rect x="30" y="8" width="40" height="22" rx="4"/><path d="M50 30 V66"/><path d="M42 66 L50 92 L58 66 Z"/><path d="M36 14 H64"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M44 40 L50 44 L56 40"/><path d="M44 50 L50 54 L56 50"/><path d="M44 60 L50 64 L56 60"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 44 Q14 40 24 44 T44 44"/><path d="M56 44 Q66 40 76 44 T96 44"/><path d="M4 66 H28 M72 66 H96"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q50 84 96 92"/><ellipse cx="16" cy="94" rx="5" ry="2"/><ellipse cx="84" cy="94" rx="7" ry="2"/><path d="M18 84 L26 80 M82 84 L74 80"/><circle cx="50" cy="6" r="2"/></g>
+@@ ev_lunar_titan_submarine
+R lunar_gateway underwater_research_station
+R lunar_commuter_shuttle superalloy
+R lunar_lava_tube_base rov_underwater_robot
+R lunar_regolith submarine_warfare
+S <g data-z="0"><path d="M12 60 Q14 48 30 48 H70 Q86 48 88 60 Q86 72 70 72 H30 Q14 72 12 60 Z"/><path d="M40 48 V38 H60 V48"/><path d="M50 38 V28"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><circle cx="28" cy="60" r="4"/><circle cx="44" cy="60" r="4"/><circle cx="60" cy="60" r="4"/><circle cx="76" cy="60" r="3"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 52 L4 46 M8 68 L4 74"/><path d="M92 60 L96 54"/><path d="M36 72 V80 M64 72 V80"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q30 84 50 90 T96 90"/><ellipse cx="20" cy="92" rx="6" ry="2"/><ellipse cx="80" cy="94" rx="7" ry="2"/><path d="M46 24 H54"/></g>
+@@ ev_lunar_venus_aerostat
+R lunar_gateway aramid_fiber
+R lunar_regolith airship
+R lunar_commuter_shuttle airship
+R lunar_elevator aerogel
+S <g data-z="0"><path d="M36 24 Q50 14 64 24 V40 Q50 52 36 40 Z"/><rect x="42" y="50" width="16" height="10" rx="2"/><path d="M42 50 V42 M58 50 V42"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M36 32 H64"/><path d="M46 14 V8 M54 14 V8"/><path d="M44 60 H56"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 88 Q30 82 50 88 T96 88"/><ellipse cx="14" cy="92" rx="5" ry="2"/><ellipse cx="84" cy="92" rx="6" ry="2"/><path d="M30 60 L40 54 M70 60 L60 54"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M8 40 V58 M92 40 V58"/><path d="M8 40 H14 M92 40 H86"/><circle cx="50" cy="28" r="3"/><path d="M4 96 H96"/></g>
+@@ ev_lunar_asteroid_tether
+R lunar_elevator orbital_tether
+R lunar_gateway orbital_tether
+R lunar_mass_driver carbon_nanotube
+R lunar_regolith graphene
+S <g data-z="0"><path d="M4 72 L24 52 L30 68 L14 82 Z"/><path d="M72 30 L94 22 L90 44 L74 46 Z"/><path d="M28 62 Q50 42 72 38"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 58 L36 52 M44 50 L50 44 M58 42 L64 40"/><path d="M28 64 Q50 48 70 42" stroke-width="0.8"/><circle cx="50" cy="46" r="1.5"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q50 84 96 90"/><ellipse cx="18" cy="93" rx="5" ry="2"/><ellipse cx="82" cy="94" rx="6" ry="2"/><path d="M12 30 L18 24 M86 60 L92 66"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M40 84 L44 74 L50 84"/><circle cx="60" cy="80" r="2"/><path d="M20 40 L26 36 M78 54 L84 58"/><path d="M48 18 L50 12 L54 18"/></g>
+@@ ev_lunar_o_neill_cylinder
+R lunar_lava_tube_base o_neill_cylinder
+R lunar_industrial_complex self_growing_space_habitat
+R lunar_regolith space_manufacturing
+R lunar_gateway o_neill_cylinder
+S <g data-z="0"><rect x="22" y="30" width="56" height="40" rx="20"/><path d="M22 40 H78 M22 60 H78"/><path d="M22 30 V70 M78 30 V70"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 35 V65 M40 35 V65 M50 35 V65 M60 35 V65 M70 35 V65"/><path d="M30 50 H70"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q50 82 96 90"/><ellipse cx="16" cy="93" rx="5" ry="2"/><ellipse cx="84" cy="93" rx="6" ry="2"/><path d="M8 22 L14 28 M92 22 L86 28"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M50 30 V22"/><path d="M36 74 Q50 84 64 74"/><circle cx="50" cy="50" r="4"/><path d="M34 84 V88 M66 84 V88"/></g>
+@@ ev_lunar_bishop_ring
+R lunar_gateway bishop_ring
+R lunar_regolith bishop_ring
+R lunar_industrial_complex bishop_ring
+R bishop_ring lunar_mass_driver
+S <g data-z="0"><circle cx="50" cy="46" r="34"/><circle cx="50" cy="46" r="24"/><circle cx="50" cy="46" r="6"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 12 V22 M50 70 V80 M16 46 H26 M74 46 H84"/><path d="M30 26 L40 36 M70 66 L60 56"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><rect x="44" y="4" width="12" height="6" rx="1"/><path d="M8 46 H12 M88 46 H92"/><path d="M50 36 V40"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q50 84 96 92"/><ellipse cx="18" cy="94" rx="5" ry="2"/><ellipse cx="82" cy="94" rx="6" ry="2"/><circle cx="50" cy="46" r="2"/></g>
+@@ ev_lunar_stanford_torus
+R lunar_regolith stanford_torus
+R lunar_gateway stanford_torus
+R lunar_oxygen_factory stanford_torus
+R stanford_torus lunar_commuter_shuttle
+S <g data-z="0"><circle cx="50" cy="46" r="32"/><circle cx="50" cy="46" r="22"/><circle cx="50" cy="46" r="6"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 14 V24 M50 68 V78 M18 46 H28 M72 46 H82"/><path d="M28 24 L38 34 M72 68 L62 58"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><rect x="44" y="6" width="12" height="5" rx="1"/><path d="M6 46 H10 M90 46 H94"/><path d="M50 40 V44"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q50 84 96 92"/><ellipse cx="16" cy="94" rx="5" ry="2"/><ellipse cx="84" cy="94" rx="6" ry="2"/><circle cx="50" cy="46" r="2"/></g>
+@@ ev_lunar_matrioshka_shell
+R lunar_gateway solar_power_satellite
+R lunar_regolith solar_panel
+R lunar_industrial_complex solar_power_satellite
+R lunar_gateway orbital_solar_collector_swarm
+S <g data-z="0"><circle cx="50" cy="46" r="8"/><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="28"/><circle cx="50" cy="46" r="38"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 32 A24 24 0 0 1 38 24"/><path d="M66 24 A38 38 0 0 1 76 36"/><path d="M28 62 A26 26 0 0 0 40 70"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 2 V6 M50 86 V90"/><path d="M4 46 H8 M92 46 H96"/><path d="M50 38 V54 M42 46 H58"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 94 Q50 86 96 94"/><ellipse cx="16" cy="95" rx="5" ry="2"/><ellipse cx="84" cy="95" rx="6" ry="2"/><path d="M18 14 L24 18 M82 14 L76 18"/></g>

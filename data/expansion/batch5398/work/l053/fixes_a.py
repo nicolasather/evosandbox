@@ -1,0 +1,18 @@
+R = {
+'ev_holographic_cartographic_atlas': [['maps','writing'],['maps','anc27_bronze_mirror_disc'],['anc27_surveying_groma_device','anc27_knotted_surveying_rope'],['clay_tablet','anc27_surveying_groma_device']],
+'ev_holographic_census_scroll': [['papyrus_scroll','anc27_judicial_decision_archive'],['anc27_scroll_wooden_rod','census'],['writing','papyrus_scroll'],['democracy','census']],
+'ev_holographic_translation_matrix': [['c_dictionary','language'],['c_alphabet','anc27_ugaritic_alphabet_tablet'],['anc27_phoenician_alphabet_inscription','anc27_greek_alphabet_ostracon'],['anc27_brahmi_rock_inscription','c_alphabet']],
+'ev_holographic_trade_treaty': [['obsidian_mirror','law'],['trade','paper'],['law','paper'],['money','anc27_scroll_wooden_rod']],
+'ev_holographic_currency_standard': [['money','iron'],['coinage','anc27_bronze_cash_coin'],['anc27_coin_striking_die','metallurgy'],['obsidian_mirror','money']],
+'ev_holographic_patent_ledger': [['record_keeping','law'],['clay_tablet','writing'],['accounting','law'],['census','anc27_knotted_surveying_rope']],
+'ev_holographic_musical_score': [['music','bookkeeping'],['music','printing_press'],['printing','music'],['paper','printing_press']],
+'ev_holographic_museum_wing': [['anc27_rock_hewn_cistern','art'],['tapestry','wood'],['paper','art'],['exp28_camera_obscura','art']],
+'ev_holographic_documentary_reel': [['art','tapestry'],['obsidian_mirror','writing'],['anc27_patterned_wool_tapestry','record_keeping'],['language','calendar']],
+'ev_holographic_radio_drama': [['language','codex'],['music','codex'],['art','codex'],['art','music']],
+'ev_holographic_podcast_studio': [['language','anc27_lyre_sound_box'],['music','anc27_lyre_sound_box'],['anc27_plucked_kithara_instrument','language'],['astronomy','language']],
+'ev_holographic_virtual_gallery': [['art','obsidian_mirror'],['glass','anc27_patterned_wool_tapestry'],['art','glass'],['tapestry','paper']],
+'ev_holographic_augmented_classroom': [['writing','anc27_ancient_school_exercise_tablet'],['record_keeping','anc27_ancient_school_exercise_tablet'],['codex','law'],['record_keeping','anc27_palace_royal_archive']],
+'ev_holographic_holodeck_scene': [['optics','art'],['lens','art'],['optics','tapestry'],['compass','art']],
+'ev_holographic_philosophy_treatise': [['cryptography','writing'],['astronomy','law'],['law','cryptography'],['astronomy','clay_tablet']],
+'ev_holographic_logic_manual': [['writing','anc27_central_market_square'],['language','cryptography'],['art','cryptography'],['record_keeping','cryptography']],
+}

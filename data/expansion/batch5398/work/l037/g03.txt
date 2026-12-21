@@ -1,0 +1,60 @@
+@@ ev_orbital_laser_broom
+R free_electron_laser synchrotron_light_source
+R laser_interferometer steel
+R laser_power_beaming laser
+R laser stainless_steel
+S <g data-z="0"><rect x="8" y="60" width="26" height="20" rx="2"/><path d="M34 66 L70 58 L70 72 L34 74 Z"/><path d="M70 58 L92 52 M70 72 L92 78"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M14 60 V52 M22 60 V52"/><path d="M40 66 L86 62"/><path d="M40 70 L86 68"/><circle cx="92" cy="65" r="2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 88 L30 92 L52 88 L74 92 L92 88"/><path d="M12 14 L28 20 M40 10 L44 22"/><path d="M60 12 L62 24 M80 10 L76 20"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 42 H14 M4 50 H14"/><path d="M78 40 L92 36"/><path d="M48 44 L56 50 L48 56"/><circle cx="20" cy="40" r="1.5"/></g>
+@@ ev_orbital_beacon_buoy
+R submarine_cable magnetometer
+R rov_underwater_robot submarine_cable
+R auv_underwater_vehicle fluxgate_magnetometer
+R underwater_research_station steel
+S <g data-z="0"><path d="M50 22 Q62 40 62 58 Q62 72 50 74 Q38 72 38 58 Q38 40 50 22 Z"/><path d="M38 58 H62"/><path d="M50 74 V90"/><path d="M40 90 H60"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 22 V8"/><path d="M44 12 H56"/><path d="M42 16 L40 10 M58 16 L60 10"/><circle cx="50" cy="6" r="2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M26 38 Q22 50 26 62"/><path d="M74 38 Q78 50 74 62"/><path d="M14 30 Q8 50 14 70"/><path d="M86 30 Q92 50 86 70"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M6 84 Q14 80 22 84 T38 84"/><path d="M62 84 Q70 80 78 84 T94 84"/><path d="M44 50 H56"/><path d="M46 58 H54"/></g>
+@@ ev_orbital_sub_surface_probe
+R tunnel_boring_machine auv_underwater_vehicle
+R cordless_drill rov_underwater_robot
+R neutron_scattering_instrument magnetometer
+R rov_underwater_robot neutron_scattering_instrument
+S <g data-z="0"><rect x="42" y="10" width="16" height="30" rx="3"/><path d="M50 40 V78"/><path d="M42 78 L50 92 L58 78 Z"/><path d="M36 26 H42 M58 26 H64"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M46 54 L50 58 L54 54"/><path d="M46 64 L50 68 L54 64"/><path d="M46 72 L50 76 L54 72"/><path d="M50 10 V4"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 30 H22 M78 30 H96"/><path d="M10 60 Q18 56 26 60"/><path d="M74 60 Q82 56 90 60"/><path d="M4 92 H96"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M20 74 L30 84"/><path d="M80 74 L70 84"/><path d="M28 16 L32 24"/><path d="M72 16 L68 24"/><circle cx="50" cy="6" r="2"/></g>
+@@ ev_orbital_europa_drill
+R ice_core cordless_drill
+R tunnel_boring_machine cordless_drill
+R cryostat cordless_drill
+R ice_core cryostat
+S <g data-z="0"><rect x="30" y="8" width="40" height="22" rx="4"/><path d="M50 30 V66"/><path d="M42 66 L50 92 L58 66 Z"/><path d="M36 14 H64"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M44 40 L50 44 L56 40"/><path d="M44 50 L50 54 L56 50"/><path d="M44 60 L50 64 L56 60"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 44 Q14 40 24 44 T44 44"/><path d="M56 44 Q66 40 76 44 T96 44"/><path d="M4 66 H28 M72 66 H96"/><path d="M6 84 H94"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M18 88 L26 84 M82 88 L74 84"/><path d="M22 58 L28 60 M78 58 L72 60"/><circle cx="16" cy="20" r="2"/><circle cx="84" cy="20" r="2"/></g>
+@@ ev_orbital_titan_submarine
+R auv_underwater_vehicle steel
+R underwater_research_station high_entropy_alloy
+R rov_underwater_robot superalloy
+R submarine_warfare stainless_steel
+S <g data-z="0"><path d="M14 52 Q18 36 36 36 H66 Q84 36 88 52 Q84 68 66 68 H36 Q18 68 14 52 Z"/><path d="M40 36 V26 H56 V36"/><path d="M50 26 V16"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><circle cx="30" cy="52" r="5"/><circle cx="46" cy="52" r="5"/><circle cx="62" cy="52" r="5"/><circle cx="78" cy="52" r="3"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 76 Q14 70 24 76 T44 76 T64 76 T84 76 T96 76"/><path d="M8 88 H92"/><path d="M50 14 H56"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M14 52 L6 44 M14 52 L6 60"/><path d="M88 52 L94 46"/><path d="M36 68 V76 M64 68 V76"/><path d="M40 20 H46"/></g>
+@@ ev_orbital_venus_aerostat
+R airship kevlar
+R hot_air_balloon aramid_fiber
+R methane_capture_airship aerogel
+R airship graphene
+S <g data-z="0"><ellipse cx="50" cy="36" rx="30" ry="22"/><path d="M28 36 Q50 52 72 36"/><rect x="40" y="58" width="20" height="10" rx="2"/><path d="M44 58 V68 M56 58 V68"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M22 36 H78"/><path d="M36 22 Q50 16 64 22"/><path d="M36 50 Q50 58 64 50"/><path d="M50 14 V4"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 88 Q20 82 32 88 T56 88 T80 88 T96 88"/><path d="M30 78 L20 72 M70 78 L80 72"/><path d="M10 14 L16 20 M90 14 L84 20"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><circle cx="50" cy="36" r="8"/><path d="M36 74 V82 M64 74 V82"/><path d="M4 50 H10 M90 50 H96"/><path d="M48 64 H52"/></g>
+@@ ev_orbital_asteroid_tether
+R orbital_tether asteroid_deflection_tug
+R orbital_tether carbon_nanotube
+R carbon_nanotube autonomous_asteroid_tug
+R graphene orbital_tether
+S <g data-z="0"><path d="M4 70 L24 50 L30 66 L14 80 Z"/><path d="M72 30 L94 22 L90 44 L74 46 Z"/><path d="M28 60 Q50 40 72 36"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 56 L36 50 M44 48 L50 42 M58 40 L64 38"/><path d="M28 62 Q50 46 70 40" stroke-width="0.8"/><circle cx="50" cy="44" r="1.5"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 88 H92"/><path d="M12 30 L18 24 M86 60 L92 66"/><path d="M40 84 L44 74 L50 84"/><circle cx="60" cy="80" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M20 40 L26 36 M78 54 L84 58"/><path d="M48 18 L50 12 L54 18"/><path d="M8 8 H16"/></g>
+@@ ev_orbital_o_neill_cylinder
+R space_manufacturing o_neill_cylinder
+R o_neill_cylinder self_growing_space_habitat
+R space_based_foundry graphene
+R artificial_gravity_habitat graphene
+S <g data-z="0"><rect x="22" y="30" width="56" height="40" rx="20"/><path d="M22 40 H78 M22 60 H78"/><path d="M22 30 V70 M78 30 V70"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 35 V65 M40 35 V65 M50 35 V65 M60 35 V65 M70 35 V65"/><path d="M30 50 H70"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 22 L14 28 M92 22 L86 28"/><path d="M8 78 L14 72 M92 78 L86 72"/><path d="M4 90 H96"/><circle cx="50" cy="12" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M50 30 V20"/><path d="M50 80 V90"/><path d="M36 74 Q50 84 64 74"/><circle cx="50" cy="50" r="4"/></g>
+@@ ev_orbital_bishop_ring
+R bishop_ring laser_power_beaming
+R bishop_ring orbital_shipyard
+R solar_power_satellite bishop_ring
+R bishop_ring superalloy
+S <g data-z="0"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="26"/><path d="M50 14 V26 M50 74 V86 M14 50 H26 M74 50 H86"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 30 L70 70 M70 30 L30 70"/><circle cx="50" cy="50" r="8"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><rect x="44" y="4" width="12" height="6" rx="1"/><rect x="44" y="90" width="12" height="6" rx="1"/><path d="M8 50 H14 M86 50 H92"/><path d="M50 36 V42"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M22 22 Q36 14 50 14"/><path d="M78 78 Q64 86 50 86"/><path d="M4 96 H96"/><circle cx="50" cy="50" r="3"/></g>
+@@ ev_orbital_stanford_torus
+R stanford_torus steel
+R stanford_torus hydroponics
+R stanford_torus silicone_rubber
+R stanford_torus mars_orbital_habitat
+S <g data-z="0"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="6"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 16 V34 M50 66 V84 M16 50 H34 M66 50 H84"/><path d="M28 28 L40 40 M72 72 L60 60"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><rect x="44" y="6" width="12" height="6" rx="1"/><rect x="44" y="88" width="12" height="6" rx="1"/><path d="M6 50 H10 M90 50 H94"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M72 28 L60 40 M28 72 L40 60"/><circle cx="50" cy="50" r="2"/><path d="M6 94 H94"/><path d="M20 10 L26 14 M80 10 L74 14"/></g>

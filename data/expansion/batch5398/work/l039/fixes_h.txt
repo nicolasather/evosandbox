@@ -1,0 +1,3 @@
+ev_self_replicating_alcubierre_ring|nuclear_reactor chemical_vapor_deposition|nuclear_reactor glass
+ev_self_replicating_generation_ship_hull|stainless_steel lens|stainless_steel gyroscope
+ev_self_replicating_micrometeoroid_bumper|kevlar flow_battery|kevlar superconductor

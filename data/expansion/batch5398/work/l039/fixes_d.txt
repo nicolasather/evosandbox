@@ -1,0 +1,3 @@
+ev_relativistic_laser_broom|laser ion_thruster|laser sodium_ion_battery
+ev_relativistic_mass_driver|copper electric_motor|copper radar
+ev_relativistic_docking_collar|gear lens|gear superalloy

@@ -1,0 +1,2 @@
+ev_self_replicating_alcubierre_ring|nuclear_reactor glass|nuclear_reactor fiberglass
+ev_self_replicating_micrometeoroid_bumper|kevlar superconductor|kevlar copper

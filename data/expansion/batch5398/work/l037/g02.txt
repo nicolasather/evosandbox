@@ -1,0 +1,60 @@
+@@ ev_orbital_docking_collar
+R stainless_steel silicone_rubber
+R metal_matrix_composite steel
+R shape_memory_alloy stainless_steel
+R hydrogel steel
+S <g data-z="0"><rect x="8" y="36" width="20" height="28" rx="2"/><rect x="72" y="36" width="20" height="28" rx="2"/><path d="M28 40 H72 M28 60 H72"/><ellipse cx="50" cy="50" rx="10" ry="18"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M40 32 V68 M60 32 V68"/><rect x="44" y="26" width="12" height="6" rx="1"/><rect x="44" y="68" width="12" height="6" rx="1"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><circle cx="14" cy="50" r="2"/><circle cx="86" cy="50" r="2"/><path d="M8 24 H28 M72 24 H92"/><path d="M50 14 V22 M50 78 V86"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M12 36 V30 M88 36 V30"/><path d="M12 64 V70 M88 64 V70"/><path d="M32 46 H68"/><path d="M4 94 H96"/></g>
+@@ ev_orbital_heat_shield_tile
+R ceramic_matrix_composite aerogel
+R carbon_carbon_composite silica_gel
+R aerogel_blanket carbon_fiber
+R ceramic_matrix_composite carbon_fiber
+S <g data-z="0"><path d="M14 20 L30 12 L46 20 L46 36 L30 44 L14 36 Z"/><path d="M54 20 L70 12 L86 20 L86 36 L70 44 L54 36 Z"/><path d="M14 56 L30 48 L46 56 L46 72 L30 80 L14 72 Z"/><path d="M54 56 L70 48 L86 56 L86 72 L70 80 L54 72 Z"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 20 V36 M70 20 V36 M30 56 V72 M70 56 V72"/><circle cx="30" cy="28" r="1.5"/><circle cx="70" cy="64" r="1.5"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 92 H92"/><path d="M22 6 L28 10 M78 6 L72 10"/><path d="M50 40 V52"/><circle cx="50" cy="90" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M14 28 L46 28 M14 64 L46 64"/><path d="M54 28 L86 28 M54 64 L86 64"/><path d="M4 96 H96"/><path d="M40 8 L46 4 L54 8"/></g>
+@@ ev_orbital_sail_deployment_boom
+R solar_sail carbon_fiber
+R laser_sail carbon_nanotube
+R carbon_nanotube aramid_fiber
+R fiberglass solar_sail
+S <g data-z="0"><path d="M50 6 V94"/><path d="M14 30 L86 30 L86 70 L14 70 Z"/><path d="M14 50 H86"/><path d="M30 30 L30 70 M70 30 L70 70"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 20 L30 12 M50 40 L70 32"/><circle cx="50" cy="6" r="3"/><path d="M40 84 H60"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M10 90 L22 84 M90 90 L78 84"/><path d="M20 40 V60 M80 40 V60"/><path d="M42 50 H58"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M14 40 H30 M70 40 H86"/><path d="M14 60 H30 M70 60 H86"/><path d="M46 20 L50 16 L54 20"/><path d="M4 96 H96"/><path d="M84 8 H94"/></g>
+@@ ev_orbital_warp_field_coil
+R br_copper_winding superalloy
+R magnetic_confinement superconductor
+R superconductor fluxgate_magnetometer
+R quantum_dot br_copper_winding
+S <g data-z="0"><ellipse cx="50" cy="50" rx="34" ry="12"/><ellipse cx="50" cy="40" rx="34" ry="12"/><ellipse cx="50" cy="60" rx="34" ry="12"/><path d="M16 40 V60 M84 40 V60"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><ellipse cx="50" cy="50" rx="18" ry="6"/><path d="M32 46 L68 46 M32 54 L68 54"/><circle cx="50" cy="50" r="2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 4 V14 M50 86 V96"/><path d="M8 24 L14 30 M92 24 L86 30"/><path d="M8 76 L14 70 M92 76 L86 70"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M30 30 V22 M70 30 V22"/><path d="M30 70 V78 M70 70 V78"/><circle cx="50" cy="50" r="10"/><path d="M4 92 H96"/></g>
+@@ ev_orbital_alcubierre_ring
+R superconductor high_entropy_alloy
+R fusion_drive magnetic_confinement
+R fusion_torch_spacecraft fusion_reactor
+R antimatter_storage_ring superconductor
+S <g data-z="0"><circle cx="50" cy="50" r="38"/><ellipse cx="50" cy="50" rx="38" ry="14"/><circle cx="50" cy="50" r="22"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M12 50 Q50 20 88 50"/><path d="M12 50 Q50 80 88 50"/><circle cx="50" cy="50" r="8"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 8 V14 M50 86 V92"/><path d="M14 22 L20 26 M86 22 L80 26"/><path d="M16 78 L22 74 M84 78 L78 74"/><circle cx="50" cy="50" r="30"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 50 H10 M90 50 H96"/><path d="M30 14 L34 20 M70 14 L66 20"/><path d="M30 86 L34 80 M70 86 L66 80"/><circle cx="50" cy="50" r="4"/></g>
+@@ ev_orbital_bussard_scoop
+R fusion_reactor magnetic_confinement
+R solar_wind magnetic_confinement
+R magnetohydrodynamics plasma_physics
+R magnetic_confinement carbon_nanotube
+S <g data-z="0"><path d="M20 10 L80 10 L60 40 L40 40 Z"/><path d="M40 40 L40 56 M60 40 L60 56"/><path d="M36 56 H64 L58 66 H42 Z"/><path d="M50 66 V84"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M26 18 Q50 26 74 18"/><path d="M30 28 Q50 34 70 28"/><path d="M44 74 L40 90 M56 74 L60 90"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 50 Q18 40 28 50"/><path d="M72 50 Q82 40 92 50"/><path d="M4 90 H96"/><path d="M10 14 L18 18 M90 14 L82 18"/><circle cx="50" cy="94" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M8 64 Q18 58 28 64"/><path d="M72 64 Q82 58 92 64"/><path d="M46 46 H54"/><path d="M50 40 V48"/></g>
+@@ ev_orbital_generation_ship_hull
+R seed_ship steel
+R sleeper_ship superalloy
+R rotating_habitat_ship kevlar
+R nuclear_pulse_spacecraft steel
+S <g data-z="0"><path d="M6 50 Q14 34 30 34 H72 Q88 34 94 50 Q88 66 72 66 H30 Q14 66 6 50 Z"/><path d="M30 34 V66 M72 34 V66"/><circle cx="50" cy="50" r="10"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M40 40 H60 M40 60 H60"/><path d="M80 44 L86 50 L80 56"/><path d="M20 42 H26 M20 58 H26"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M46 26 V34 M54 26 V34"/><path d="M46 66 V74 M54 66 V74"/><path d="M4 84 H96"/><circle cx="82" cy="30" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M12 42 H18 M12 58 H18"/><path d="M38 50 H62"/><path d="M60 40 V60"/><path d="M92 40 L96 44"/></g>
+@@ ev_orbital_hibernation_pod
+R organ_preservation_pod cryostat
+R sleeper_ship cryostat
+R organ_preservation_pod silicone_rubber
+R closed_loop_sleep_environment aerogel
+S <g data-z="0"><path d="M24 26 Q24 14 50 14 Q76 14 76 26 V74 Q76 86 50 86 Q24 86 24 74 Z"/><path d="M30 34 Q50 30 70 34 V66 Q50 70 30 66 Z"/><path d="M50 14 V86"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M36 44 H64 M36 56 H64"/><circle cx="50" cy="50" r="4"/><path d="M40 80 H60"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M14 40 L24 42 M86 40 L76 42"/><path d="M14 60 L24 58 M86 60 L76 58"/><path d="M6 92 H94"/><circle cx="50" cy="6" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M36 22 Q50 18 64 22"/><path d="M40 92 V96 M60 92 V96"/><path d="M42 36 V64 M58 36 V64"/><path d="M4 72 H12 M88 72 H96"/></g>
+@@ ev_orbital_shield_generator
+R planetary_shield_network superconductor
+R planetary_shield_network high_entropy_alloy
+R kevlar superconductor
+R magnetohydrodynamics planetary_shield_network
+S <g data-z="0"><path d="M10 80 Q10 20 50 20 Q90 20 90 80 Z"/><path d="M26 80 Q26 36 50 36 Q74 36 74 80"/><rect x="40" y="80" width="20" height="10" rx="2"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 36 V20"/><circle cx="50" cy="50" r="6"/><path d="M18 62 H30 M70 62 H82"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 92 H96"/><path d="M30 14 L36 20 M70 14 L64 20"/><path d="M20 30 Q30 24 40 28"/><path d="M60 28 Q70 24 80 30"/><circle cx="50" cy="8" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M14 90 L14 84 M86 90 L86 84"/><path d="M34 90 V84 M66 90 V84"/><path d="M4 70 Q10 66 16 70"/><path d="M84 70 Q90 66 96 70"/></g>
+@@ ev_orbital_micrometeoroid_bumper
+R kevlar carbon_fiber
+R aerogel carbon_nanotube
+R high_entropy_alloy kevlar
+R laminated_glass carbon_fiber
+S <g data-z="0"><rect x="8" y="30" width="84" height="40" rx="3"/><path d="M8 50 H92"/><path d="M30 30 V70 M70 30 V70"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><circle cx="20" cy="40" r="3"/><circle cx="46" cy="60" r="4"/><circle cx="80" cy="42" r="2.5"/><path d="M14 80 H86"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 14 L46 22 M60 10 L56 20"/><path d="M38 6 L42 14 M76 12 L72 20"/><path d="M4 92 H96"/><path d="M22 22 L28 26"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M50 30 V20 M40 30 L36 22 M60 30 L64 22"/><path d="M14 60 H24 M76 60 H86"/><circle cx="60" cy="62" r="2"/><path d="M8 4 L14 10"/></g>

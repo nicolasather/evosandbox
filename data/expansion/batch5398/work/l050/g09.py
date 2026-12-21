@@ -1,0 +1,36 @@
+# Nhóm 9 (academic 82–91) — công thức viết tay + hình viết tay
+BASE = '<g data-z="0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L46 26 L46 88 L12 82 Z"/><path d="M54 26 L88 20 L88 82 L54 88 Z"/><path d="M46 26 Q50 24 54 26 L54 88 Q50 90 46 88 Z"/><path d="M8 84 L12 82 M88 82 L92 84"/></g>'
+DET = '<g data-z="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"><path d="M18 14 L42 14"/><path d="M58 14 L82 14"/><path d="M18 92 L40 92"/><path d="M60 92 L82 92"/><circle cx="50" cy="60" r="2"/></g>'
+
+ITEMS = [
+ ("ev_academic_astronomical_almanac",
+  [["calendar","anc27_bronze_mirror_disc"],["number_system","anc27_zapotec_inscribed_monument"],["anc27_brahmi_rock_inscription","measurement"],["writing","anc27_street_grid_survey"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="50" cy="52" r="20"/><circle cx="50" cy="52" r="12"/><path d="M50 32 L50 26 M70 52 L76 52 M50 72 L50 78 M30 52 L24 52"/><path d="M50 52 L58 44"/><circle cx="62" cy="40" r="3"/><path d="M36 40 L40 44 M64 62 L60 60"/></g>'),
+ ("ev_academic_botanical_herbarium",
+  [["exp26_powdered_dried_herbs","exp26_glass_test_tube"],["exp26_air_dried_herbs","exp26_glass_flask_blank"],["exp26_bundled_dry_herbs","exp26_laboratory_glassware_batch"],["anc27_medicinal_herb_garden","exp26_clay_crucible"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26 Q74 36 70 60 Q58 72 50 68 Q42 72 30 60 Q26 36 50 26 Z"/><path d="M50 32 L50 68"/><path d="M50 44 L60 38 M50 54 L40 48"/><path d="M50 68 L50 84"/><path d="M42 84 L58 84"/></g>'),
+ ("ev_academic_geological_survey",
+  [["br_mineral_sediment","ruler"],["anc27_street_grid_survey","br_geological_pressure"],["stone_flake","anc27_land_survey_alignment_stake"],["br_bedrock_outcrop","maps"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 40 L34 26 L48 40 L60 30 L84 46"/><path d="M16 56 L84 56 M16 66 L84 66 M20 78 L80 78"/><path d="M70 22 L70 36 M66 26 L74 26"/><path d="M40 84 L46 90 L52 84"/></g>'),
+ ("ev_academic_climate_record",
+  [["exp26_managed_network_switch","exp26_clay_crucible"],["exp26_bitmap_drawing_routine","exp26_bookmaking_materials"],["exp26_network_attached_storage_array","exp26_hand_cut_paper_sheet"],["exp26_photodiode_junction","exp26_handwritten_index_slip"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="18" width="9" height="48" rx="4"/><circle cx="50" cy="74" r="8"/><path d="M50 30 L50 60"/><path d="M20 86 Q30 80 40 86 T60 86 T80 86"/><path d="M62 28 L72 28 M62 40 L70 40 M62 52 L68 52"/></g>'),
+ ("ev_academic_economic_model",
+  [["coinage","accounting"],["lydian_electrum_coin","record_keeping"],["anc27_bronze_cash_coin","trade"],["anc27_coin_striking_die","barter_economy"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 80 L76 80"/><path d="M30 80 L30 60 L40 60 L40 80"/><path d="M46 80 L46 46 L56 46 L56 80"/><path d="M62 80 L62 34 L72 34 L72 80"/><circle cx="36" cy="40" r="10"/><path d="M34 40 L38 40"/></g>'),
+ ("ev_academic_supply_chain_twin",
+  [["accounting","anc27_sealed_cargo_hold"],["exp26_seamless_copper_tube","trade"],["anc27_covered_merchant_wagon","record_keeping"],["exp26_printed_circuit_copper_trace","anc27_sealed_cargo_hold"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="50" width="20" height="20"/><rect x="62" y="50" width="20" height="20"/><rect x="40" y="24" width="20" height="20"/><path d="M38 34 L40 34 M60 34 L62 34"/><path d="M28 50 L40 40 M72 50 L60 40"/><path d="M38 60 L62 60"/></g>'),
+ ("ev_academic_civic_voting_system",
+  [["anc27_public_assembly_plaza","exp26_monumental_stone_portal"],["anc27_judicial_decision_archive","exp26_clay_cup"],["anc27_market_stall_arcade","roman_numerals"],["mayan_numerals","cylinder_seal"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 60 L68 60 L68 84 L32 84 Z"/><path d="M28 60 L72 60"/><path d="M44 36 L56 36 L56 56 L44 56 Z"/><path d="M46 46 L50 50 L56 42"/><path d="M40 24 L60 24"/></g>'),
+ ("ev_academic_reputation_token",
+  [["cylinder_seal","exp26_bound_paper_codex"],["record_keeping","exp26_writing_quill"],["accounting","exp26_library_binding_book"],["exp26_handwritten_index_slip","census"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="46" r="20"/><path d="M50 32 L54 42 L64 42 L56 48 L59 58 L50 52 L41 58 L44 48 L36 42 L46 42 Z"/><path d="M40 62 L34 86 L44 80 L50 88 L56 80 L66 86 L60 62"/></g>'),
+ ("ev_academic_open_source_license",
+  [["treaty","exp26_clay_bowl"],["law","exp26_clay_cup"],["epic_of_gilgamesh","cylinder_seal"],["clay_tablet","treaty"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M38 34 L28 48 L38 62"/><path d="M62 34 L72 48 L62 62"/><path d="M54 30 L46 66"/><path d="M30 74 L70 74"/><path d="M34 80 L66 80"/></g>'),
+ ("ev_academic_creative_commons_vault",
+  [["exp26_fired_building_brick","exp26_clay_lid"],["exp26_perforated_building_brick","exp26_clay_lamp"],["anc27_sealed_grain_amphora","exp26_clay_bowl"],["exp26_monumental_stone_portal","anc27_judicial_decision_archive"]],
+  '<g data-z="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="10"/><path d="M50 34 L50 40 M50 60 L50 66 M34 50 L40 50 M60 50 L66 50"/><path d="M44 46 A6 6 0 1 1 56 46"/><path d="M30 80 L70 80"/></g>'),
+]

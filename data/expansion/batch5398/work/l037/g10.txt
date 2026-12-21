@@ -1,0 +1,60 @@
+@@ ev_martian_heat_shield_tile
+R mars_orbital_habitat ceramic_matrix_composite
+R mars_greenhouse_network aerogel_blanket
+R carbon_carbon_composite mars_orbital_habitat
+R mars_regolith_sintering_plant silica_gel
+S <g data-z="0"><path d="M14 20 L30 12 L46 20 L46 36 L30 44 L14 36 Z"/><path d="M54 20 L70 12 L86 20 L86 36 L70 44 L54 36 Z"/><path d="M14 56 L30 48 L46 56 L46 72 L30 80 L14 72 Z"/><path d="M54 56 L70 48 L86 56 L86 72 L70 80 L54 72 Z"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 20 V36 M70 20 V36 M30 56 V72 M70 56 V72"/><circle cx="30" cy="28" r="1.5"/><circle cx="70" cy="64" r="1.5"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M8 92 Q16 86 28 92 T52 92 T76 92 T96 92"/><path d="M50 40 V52"/><circle cx="50" cy="8" r="2"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M14 28 L46 28 M14 64 L46 64"/><path d="M54 28 L86 28 M54 64 L86 64"/><path d="M40 6 L46 2 L54 6"/></g>
+@@ ev_martian_sail_deployment_boom
+R mars_greenhouse_network carbon_fiber
+R mars_regolith_sintering_plant aramid_fiber
+R mars_orbital_habitat fiberglass
+R mars_greenhouse_network carbon_nanotube
+S <g data-z="0"><path d="M30 10 V90"/><path d="M70 14 V86"/><path d="M30 20 Q50 34 70 20 L70 80 Q50 92 30 80 Z"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M30 50 H70"/><path d="M40 30 V76 M60 26 V74"/><path d="M26 10 H34 M66 14 H74"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q16 86 28 92 T52 92 T76 92 T96 92"/><path d="M8 80 L18 74"/><path d="M82 80 L92 74"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><circle cx="50" cy="50" r="4"/><path d="M12 20 H18 M82 22 H88"/><path d="M4 96 H96"/><path d="M50 8 V14"/><path d="M84 60 L92 64"/><path d="M6 60 L14 56"/></g>
+@@ ev_martian_warp_field_coil
+R mars_orbital_habitat superconductor
+R mars_orbital_habitat br_copper_winding
+R mars_regolith_sintering_plant magnetic_confinement
+R mars_greenhouse_network superconductor
+S <g data-z="0"><ellipse cx="50" cy="44" rx="30" ry="14"/><ellipse cx="50" cy="56" rx="30" ry="14"/><path d="M20 44 V56 M80 44 V56"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><ellipse cx="50" cy="50" rx="14" ry="20"/><path d="M36 40 H64 M36 60 H64"/><circle cx="50" cy="50" r="3"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 8 V18 M50 82 V92"/><path d="M12 30 L18 34 M88 30 L82 34"/><path d="M12 70 L18 66 M88 70 L82 66"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q16 86 28 92 T52 92 T76 92 T96 92"/><circle cx="50" cy="50" r="30"/><path d="M28 22 H34 M66 22 H72"/></g>
+@@ ev_martian_alcubierre_ring
+R mars_orbital_habitat fusion_drive
+R mars_greenhouse_network fusion_torch_spacecraft
+R mars_regolith_sintering_plant antimatter_storage_ring
+R mars_regolith_sintering_plant high_entropy_alloy
+S <g data-z="0"><circle cx="50" cy="48" r="36"/><ellipse cx="50" cy="48" rx="36" ry="13"/><circle cx="50" cy="48" r="20"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M14 48 Q50 20 86 48"/><path d="M14 48 Q50 76 86 48"/><circle cx="50" cy="48" r="7"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M50 6 V12 M50 84 V90"/><path d="M12 20 L18 24 M88 20 L82 24"/><path d="M12 76 L18 72 M88 76 L82 72"/><circle cx="50" cy="48" r="28"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q16 86 28 92 T52 92 T76 92 T96 92"/><circle cx="14" cy="88" r="2"/><circle cx="84" cy="88" r="2"/><path d="M4 48 H8 M92 48 H96"/></g>
+@@ ev_martian_bussard_scoop
+R mars_orbital_habitat solar_wind
+R mars_regolith_sintering_plant plasma_physics
+R mars_greenhouse_network magnetohydrodynamics
+R solar_wind mars_regolith_sintering_plant
+S <g data-z="0"><path d="M10 20 H90 L70 50 H30 Z"/><path d="M30 50 L44 74 H56 L70 50"/><path d="M50 74 V88"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M22 30 H78"/><path d="M34 40 H66"/><path d="M42 80 L40 90 M58 80 L60 90"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 92 Q16 86 28 92 T52 92 T76 92 T96 92"/><path d="M8 40 Q14 34 20 40"/><path d="M80 40 Q86 34 92 40"/><path d="M14 8 H24 M76 8 H86"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M50 10 V18"/><path d="M8 60 H16 M84 60 H92"/><circle cx="50" cy="94" r="2"/><path d="M26 66 L30 72"/><path d="M74 66 L70 72"/></g>
+@@ ev_martian_generation_ship_hull
+R mars_greenhouse_network steel
+R mars_orbital_habitat kevlar
+R mars_regolith_sintering_plant nuclear_thermal_spacecraft
+R mars_orbital_habitat nuclear_pulse_spacecraft
+S <g data-z="0"><path d="M10 56 Q18 44 34 44 H64 Q80 44 90 56 Q80 68 64 68 H34 Q18 68 10 56 Z"/><path d="M34 44 V68"/><path d="M66 44 V68"/><path d="M44 56 H56"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M46 36 V44 M54 36 V44"/><path d="M80 52 L88 56 L80 60"/><path d="M18 50 H28 M18 62 H28"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q16 84 28 90 T52 90 T76 90 T96 90"/><path d="M30 68 L26 80 M66 68 L70 80"/><path d="M50 36 V22 M46 22 H54"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M40 60 H60"/><circle cx="72" cy="30" r="2"/><path d="M76 30 H88"/><path d="M8 26 L14 30"/></g>
+@@ ev_martian_hibernation_pod
+R mars_orbital_habitat organ_preservation_pod
+R mars_greenhouse_network cold_storage
+R mars_regolith_sintering_plant closed_loop_sleep_environment
+R mars_regolith_sintering_plant hydrogel
+S <g data-z="0"><path d="M26 30 Q26 18 50 18 Q74 18 74 30 V66 Q74 78 50 78 Q26 78 26 66 Z"/><path d="M32 40 Q50 36 68 40 V60 Q50 64 32 60 Z"/><path d="M26 48 H74"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M38 54 H62"/><circle cx="50" cy="48" r="3"/><path d="M42 70 H58"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M12 36 L26 40 M88 36 L74 40"/><path d="M12 58 L26 56 M88 58 L74 56"/><path d="M50 18 V10 M46 10 H54"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q16 84 28 90 T52 90 T76 90 T96 90"/><path d="M34 86 Q50 82 66 86"/><path d="M4 26 H10"/><circle cx="84" cy="84" r="2"/></g>
+@@ ev_martian_shield_generator
+R mars_orbital_habitat magnetohydrodynamics
+R mars_regolith_sintering_plant kevlar
+R mars_greenhouse_network high_entropy_alloy
+R mars_regolith_sintering_plant superalloy
+S <g data-z="0"><path d="M14 78 V52 Q14 34 50 34 Q86 34 86 52 V78 Z"/><path d="M26 78 V56 Q26 46 50 46 Q74 46 74 56 V78"/><path d="M8 78 H92"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 34 V22"/><path d="M42 22 H58"/><circle cx="50" cy="60" r="4"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q16 84 28 90 T52 90 T76 90 T96 90"/><path d="M24 84 H76"/><path d="M14 88 V92 M86 88 V92"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M22 20 L30 26 M78 20 L70 26"/><path d="M6 48 H10 M90 48 H94"/><circle cx="50" cy="12" r="2"/><path d="M36 70 H42 M58 70 H64"/></g>
+@@ ev_martian_micrometeoroid_bumper
+R mars_regolith_sintering_plant laminated_glass
+R aerogel mars_orbital_habitat
+R high_entropy_alloy mars_orbital_habitat
+R mars_greenhouse_network ceramic_matrix_composite
+S <g data-z="0"><path d="M14 26 H86 V74 H14 Z"/><path d="M14 40 H86 M14 60 H86"/><path d="M34 26 V74 M66 26 V74"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><circle cx="24" cy="33" r="2.5"/><circle cx="46" cy="50" r="3.5"/><circle cx="78" cy="68" r="2"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 90 Q16 84 28 90 T52 90 T76 90 T96 90"/><path d="M56 14 L52 22 M70 10 L66 18"/><path d="M20 84 L26 80"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M46 10 L50 16"/><path d="M4 96 H96"/><circle cx="60" cy="86" r="1.5"/><path d="M80 14 L84 20"/><path d="M18 16 L24 22"/></g>
+@@ ev_martian_laser_broom
+R mars_orbital_habitat free_electron_laser
+R mars_regolith_sintering_plant laser_power_beaming
+R mars_greenhouse_network laser
+R mars_regolith_sintering_plant laser_interferometer
+S <g data-z="0"><path d="M14 58 L86 58 L80 66 L20 66 Z"/><path d="M30 58 V44 M70 58 V44"/><path d="M30 44 H70"/><circle cx="50" cy="38" r="4"/></g><g data-z="4" opacity="0.5" stroke-width="1.2"><path d="M50 42 V20"/><path d="M50 20 L18 78 M50 20 L82 78"/><path d="M22 66 H78"/></g><g data-z="8" opacity="0.5" stroke-width="1.2"><path d="M4 88 Q16 82 28 88 T52 88 T76 88 T96 88"/><path d="M6 96 Q18 90 30 96 T54 96 T78 96"/><path d="M26 52 L34 58"/></g><g data-z="12" opacity="0.5" stroke-width="1.2"><path d="M84 40 V30 M90 40 V26"/><circle cx="84" cy="28" r="1.5"/><circle cx="20" cy="30" r="1.5"/><path d="M14 40 L20 44"/><path d="M6 12 H16"/></g>
