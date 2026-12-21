@@ -23,7 +23,7 @@ for x in lot:
     if not r: errs.append(f"{iid}: thiếu mục"); continue
     # --- công thức ---
     rs = r.get('rec', [])
-    if len(rs) != 4: errs.append(f"{iid}: rec có {len(rs)} cách, cần 4")
+    if len(rs) != 5: errs.append(f"{iid}: rec có {len(rs)} cách, cần 5")
     local = set()
     for a, b in rs:
         k = '|'.join(sorted((a, b)))
