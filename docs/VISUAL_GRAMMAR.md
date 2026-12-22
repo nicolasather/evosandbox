@@ -33,3 +33,13 @@ Trạng thái: [Đề xuất] đã ghi vào `data/visual-grammar.json` (300 họ
 - **Đo trên mẫu** (`grammar.test.ts`): 2.000 item → 2.000 SVG khác nhau; 600/600 họ được dùng.
 - **Database**: migration `20261222000001_grammar_family.sql` nới CHECK cho `family_id` sang `g001..g600`. Chưa áp dụng lên Supabase thật (chưa có project). Test PGlite đã áp dụng migration này.
 - **Còn lại**: 2.5D vẫn mượn archetype cũ theo `legacyFamilyOf`; chưa dựng từ các phần 2D.
+
+## Cập nhật 22/12/2026 (phiên bản 3)
+- **Nguyên thủy: 158**, mỗi cái 10 biến thể → **1.580 họ**. Nguồn:
+  - 1–30: hình học (ban đầu).
+  - 31–60: hữu cơ, cấu trúc, rút ra từ quét 2.998 item vẽ tay.
+  - 61–150: đề xuất, CHƯA đối chiếu với item vẽ tay.
+  - 151–158: từ mẫu 150 item vẽ tay (người, cá, áo, khiên, bong bóng thoại, cỏ, vạch gió, sóng nét đứt).
+- **Kiểm trùng**: không có nguyên thủy nào trùng hoàn toàn (hình học giống hệt trên cả 10 biến thể). 9 cặp có cấu trúc SVG giống nhau khi bỏ số: comb/bar_chart, blade/drop, cylinder/scroll, shard/mountain_range, net/diamond_lattice, cactus/column, staff_lines/ladder, nail/speech_bubble, comet/planet_ring. Các cặp này khác nhau về tỷ lệ, nên chưa xóa.
+- **Mô tả vào công thức**: `partsFor(name, ingredients, description)`. Thứ tự: tên → từ trong tên → 12 từ đầu của mô tả → nguyên liệu. Mô tả là tùy chọn; schema item chấp nhận mô tả thuần văn bản, tối đa 400 ký tự, không có thẻ.
+- Chưa làm: prompt Gemini chưa yêu cầu mô tả (prompt hiện ghi "No description"). Mock provider không tạo mô tả.

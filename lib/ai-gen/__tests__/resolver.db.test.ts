@@ -76,7 +76,7 @@ describe('resolver with ai_gen on PGlite', () => {
       'SELECT name, status, description, svg_2d, family_id FROM ai_gen.items');
     expect(stored.rows.map(r => ({ name: r.name, status: r.status, description: r.description }))).toEqual([{ name: 'Test Item 1', status: 'ready', description: null }]);
     expect(stored.rows[0].svg_2d.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-family="')).toBe(true);
-    expect(stored.rows[0].family_id).toMatch(/^(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-5][0-9][0-9]|600))$/);
+    expect(stored.rows[0].family_id).toMatch(/^(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}|1[0-4][0-9]{2}|15[0-6][0-9]|157[0-9]|1580))$/);
   });
 
   test('generation off: unknown pair is not_found and nothing is written', async () => {

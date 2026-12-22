@@ -35,9 +35,9 @@ export function generateItemArt(input: { familyId: string; colorHex: string; see
 }
 
 /** Grammar art (300 families): the item's parts come from its name and ingredient names (partsFor). */
-export function generateGrammarArt(input: { name: string; ingredients: readonly string[]; colorHex: string; seed: string }): ArtResult & { parts?: Part[] } {
+export function generateGrammarArt(input: { name: string; ingredients: readonly string[]; description?: string; colorHex: string; seed: string }): ArtResult & { parts?: Part[] } {
   if (!/^#[0-9A-Fa-f]{6}$/.test(input.colorHex)) return { ok: false, code: 'bad_colour', message: 'colour must be #RRGGBB' };
-  const parts = partsFor(input.name, input.ingredients);
+  const parts = partsFor(input.name, input.ingredients, input.description ?? '');
   const palette = paletteFor(input.colorHex, []);
   const inner = drawParts(parts, palette);
   const problem = validateArtMarkup(inner);

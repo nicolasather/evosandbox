@@ -9,7 +9,7 @@ import type { AiItemPayload, AiRecipePayload } from './types';
 
 export const AI_ID_RE = /^ai-[a-z0-9-]{3,80}$/;
 const NAME_RE = /^[\p{L}\p{N} '\-]{1,80}$/u;
-const FAMILY_RE = /^(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-5][0-9][0-9]|600))$/;
+const FAMILY_RE = /^(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}|1[0-4][0-9]{2}|15[0-6][0-9]|157[0-9]|1580))$/;
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
 const ANY_ID_RE = /^[a-z0-9][a-z0-9_-]{0,80}$/;
 

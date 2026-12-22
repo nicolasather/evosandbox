@@ -193,7 +193,7 @@ export function createResolver(deps: ResolverDeps): Resolver {
     if (!bodyColour) return fail('invalid_output');
     // Grammar art: the item's parts come from its name and its two ingredient names (a formula, see lib/ai-gen/art/grammar.ts).
     const ingredients = [describe(pair.itemA)?.name, describe(pair.itemB)?.name].filter((x): x is string => !!x);
-    const art = generateGrammarArt({ name, ingredients, colorHex: bodyColour, seed: pair.key });
+    const art = generateGrammarArt({ name, ingredients, description: checked.draft.description, colorHex: bodyColour, seed: pair.key });
     if (!art.ok) return fail('invalid_output');
     const model = buildModel25d({ itemId, familyId: art.familyId, tint: colorHex });
     if (!model.ok) return fail('invalid_output');

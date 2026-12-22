@@ -72,11 +72,14 @@ describe('validateDraft (metadata only)', () => {
     ['empty name', { ...ok, name: '   ' }],
     ['name with markup', { ...ok, name: '<b>x</b>' }],
     ['svg supplied by provider', { ...ok, svg2d: '<svg/>' }],
-    ['description supplied', { ...ok, description: 'text' }],
+    ['description with markup', { ...ok, description: '<b>text</b>' }],
     ['missing fields', { name: 'x' }],
     ['not an object', 'hello'],
   ])('rejects %s', (_label, raw) => {
     expect(validateDraft(raw).ok).toBe(false);
+  });
+  it('accepts a plain-text description (D3, changed 22/12/2026)', () => {
+    expect(validateDraft({ ...ok, description: 'Tấm thép có gân chịu lực.' }).ok).toBe(true);
   });
 });
 

@@ -24,6 +24,13 @@ describe('grammar: 600 families', () => {
     expect(partsFor('Lò xo Tokamak', ['Thép', 'Đồng'])).toEqual(a);
   });
 
+  it('the description takes part in the formula (same name, other description, other parts)', () => {
+    const a = partsFor('Tấm gân', ['Thép'], 'tấm thép có gân chịu lực');
+    const b = partsFor('Tấm gân', ['Thép'], 'bề mặt mềm, dệt từ sợi cây');
+    expect(a).not.toEqual(b);
+    expect(partsFor('Tấm gân', ['Thép'])).toEqual(partsFor('Tấm gân', ['Thép'], ''));
+  });
+
   it('generated items pass the same validator as stored items', () => {
     const r = generateGrammarArt({ name: 'Tấm thép gân', ingredients: ['Thép', 'Keo'], colorHex: '#7C8B5A', seed: 'x' });
     expect(r.ok).toBe(true);
