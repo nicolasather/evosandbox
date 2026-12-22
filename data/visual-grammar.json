@@ -1,0 +1,7061 @@
+{
+ "version": "grammar/1",
+ "status": "proposed",
+ "count": 300,
+ "primitives": 30,
+ "variants": 10,
+ "transforms": 8,
+ "families": [
+  {
+   "id": "001",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "002",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "003",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "004",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "005",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "006",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "007",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "008",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "009",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "010",
+   "primitive": "circle",
+   "primitive_note": "vòng tròn đặc",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "011",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "012",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "013",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "014",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "015",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "016",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "017",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "018",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "019",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "020",
+   "primitive": "ring",
+   "primitive_note": "vòng tròn rỗng nhiều lớp",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "021",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "022",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "023",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "024",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "025",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "026",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "027",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "028",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "029",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "030",
+   "primitive": "arc",
+   "primitive_note": "cung",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "031",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "032",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "033",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "034",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "035",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "036",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "037",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "038",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "039",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "040",
+   "primitive": "rect",
+   "primitive_note": "hình chữ nhật",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "041",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "042",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "043",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "044",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "045",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "046",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "047",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "048",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "049",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "050",
+   "primitive": "plate",
+   "primitive_note": "tấm phẳng có gân",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "051",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "052",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "053",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "054",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "055",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "056",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "057",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "058",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "059",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "060",
+   "primitive": "triangle",
+   "primitive_note": "tam giác",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "061",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "062",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "063",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "064",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "065",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "066",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "067",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "068",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "069",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "070",
+   "primitive": "star",
+   "primitive_note": "sao nhiều cánh",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "071",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "072",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "073",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "074",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "075",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "076",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "077",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "078",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "079",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "080",
+   "primitive": "cross",
+   "primitive_note": "chữ thập",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "081",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "082",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "083",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "084",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "085",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "086",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "087",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "088",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "089",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "090",
+   "primitive": "line_bundle",
+   "primitive_note": "bó đường song song",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "091",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "092",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "093",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "094",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "095",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "096",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "097",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "098",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "099",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "100",
+   "primitive": "spiral",
+   "primitive_note": "xoắn ốc",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "101",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "102",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "103",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "104",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "105",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "106",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "107",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "108",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "109",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "110",
+   "primitive": "helix",
+   "primitive_note": "lò xo",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "111",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "112",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "113",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "114",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "115",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "116",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "117",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "118",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "119",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "120",
+   "primitive": "wave",
+   "primitive_note": "sóng",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "121",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "122",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "123",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "124",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "125",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "126",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "127",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "128",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "129",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "130",
+   "primitive": "zigzag",
+   "primitive_note": "răng cưa",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "131",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "132",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "133",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "134",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "135",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "136",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "137",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "138",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "139",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "140",
+   "primitive": "lattice",
+   "primitive_note": "lưới vuông",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "141",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "142",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "143",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "144",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "145",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "146",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "147",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "148",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "149",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "150",
+   "primitive": "hex_grid",
+   "primitive_note": "lưới lục giác",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "151",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "152",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "153",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "154",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "155",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "156",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "157",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "158",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "159",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "160",
+   "primitive": "dot_cluster",
+   "primitive_note": "cụm chấm",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "161",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "162",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "163",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "164",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "165",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "166",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "167",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "168",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "169",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "170",
+   "primitive": "tube",
+   "primitive_note": "ống hai nét",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "171",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "172",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "173",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "174",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "175",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "176",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "177",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "178",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "179",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "180",
+   "primitive": "cone",
+   "primitive_note": "hình nón cụt",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "181",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "182",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "183",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "184",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "185",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "186",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "187",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "188",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "189",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "190",
+   "primitive": "funnel",
+   "primitive_note": "phễu",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "191",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "192",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "193",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "194",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "195",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "196",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "197",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "198",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "199",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "200",
+   "primitive": "comb",
+   "primitive_note": "lược gân",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "201",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "202",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "203",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "204",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "205",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "206",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "207",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "208",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "209",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "210",
+   "primitive": "blade",
+   "primitive_note": "lưỡi dài",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "211",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "212",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "213",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "214",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "215",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "216",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "217",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "218",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "219",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "220",
+   "primitive": "dome",
+   "primitive_note": "vòm",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "221",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "222",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "223",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "224",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "225",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "226",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "227",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "228",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "229",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "230",
+   "primitive": "cylinder",
+   "primitive_note": "trụ đứng",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "231",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "232",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "233",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "234",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "235",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "236",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "237",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "238",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "239",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "240",
+   "primitive": "gear",
+   "primitive_note": "bánh răng",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "241",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "242",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "243",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "244",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "245",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "246",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "247",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "248",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "249",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "250",
+   "primitive": "chevron",
+   "primitive_note": "mũi chevron",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "251",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "252",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "253",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "254",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "255",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "256",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "257",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "258",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "259",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "260",
+   "primitive": "arrow",
+   "primitive_note": "mũi tên",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "261",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "262",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "263",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "264",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "265",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "266",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "267",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "268",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "269",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "270",
+   "primitive": "hook",
+   "primitive_note": "móc",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "271",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "272",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "273",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "274",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "275",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "276",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "277",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "278",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "279",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "280",
+   "primitive": "bracket",
+   "primitive_note": "ngoặc góc",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "281",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "282",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "283",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "284",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "285",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "286",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "287",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "288",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "289",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "290",
+   "primitive": "rail",
+   "primitive_note": "đường ray đôi",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "291",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "đặc",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "292",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "rỗng",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "293",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "lệch",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "294",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "kép",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "295",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "ba lớp",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "296",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "cắt",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "297",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "kéo dài",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "298",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "thu nhỏ",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "299",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "nhiều phần tử",
+   "depth_layers": [
+    0,
+    4,
+    8
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  },
+  {
+   "id": "300",
+   "primitive": "mesh",
+   "primitive_note": "lưới cong",
+   "variant": "tối giản",
+   "depth_layers": [
+    -4,
+    0,
+    3,
+    6
+   ],
+   "transforms": [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "flipH",
+    "flipV",
+    "flipHV",
+    "rot90flipH"
+   ],
+   "min_parts": 1,
+   "max_parts": 10
+  }
+ ],
+ "note": "Họ = (nguyên thủy × biến thể). Mỗi item = 2–10 họ, mỗi họ có biến đổi hình học và vị trí/tỷ lệ/độ sâu riêng. Chỉ nét currentColor (D18)."
+}
