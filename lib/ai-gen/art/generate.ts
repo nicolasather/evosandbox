@@ -4,7 +4,7 @@ import { KERNELS } from './kernels';
 import { paletteFor } from './palette';
 import { rngFrom, seedOf } from './rng';
 import { validateSvgDocument } from './validateSvg';
-import { drawParts, partsFor, type Part } from './grammar';
+import { drawParts, partsFor, MONO, type Part } from './grammar';
 
 /* M3: procedural 2D art for a generated item. No image-generation service is used.
    Inputs are untrusted metadata; everything is checked before a drawing leaves this file. */
@@ -38,8 +38,7 @@ export function generateItemArt(input: { familyId: string; colorHex: string; see
 export function generateGrammarArt(input: { name: string; ingredients: readonly string[]; description?: string; colorHex: string; seed: string }): ArtResult & { parts?: Part[] } {
   if (!/^#[0-9A-Fa-f]{6}$/.test(input.colorHex)) return { ok: false, code: 'bad_colour', message: 'colour must be #RRGGBB' };
   const parts = partsFor(input.name, input.ingredients, input.description ?? '');
-  const palette = paletteFor(input.colorHex, []);
-  const inner = drawParts(parts, palette);
+  const inner = drawParts(parts, MONO);
   const problem = validateArtMarkup(inner);
   if (problem) return { ok: false, code: 'bad_markup', message: problem };
   const primary = `g${String(parts[0].f).padStart(3, '0')}`;

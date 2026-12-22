@@ -24,6 +24,10 @@ describe('grammar: 600 families', () => {
     expect(partsFor('Lò xo Tokamak', ['Thép', 'Đồng'])).toEqual(a);
   });
 
+  it('grammar art has no hex colour (D18): every line is currentColor', () => {
+    for (let f = 1; f <= FAMILY_COUNT; f++) expect(drawPart({ f, t: 0, cx: 50, cy: 50, s: 1, z: 0 }, pal)).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
+  });
+
   it('the description takes part in the formula (same name, other description, other parts)', () => {
     const a = partsFor('Tấm gân', ['Thép'], 'tấm thép có gân chịu lực');
     const b = partsFor('Tấm gân', ['Thép'], 'bề mặt mềm, dệt từ sợi cây');

@@ -2,7 +2,10 @@ import { createHash } from 'node:crypto';
 import grammar from '@/data/visual-grammar.json';
 import type { Palette } from './palette';
 import { rngFrom, seedOf, type Rng } from './rng';
-import { circle, ellipse, line, path, polygon, rect, smoothClosed, OUTLINE, type Style } from './shapes';
+import { circle, ellipse, line, path, polygon, rect, smoothClosed, type Style } from './shapes';
+
+/* D18: no colour in grammar art; the page colours currentColor. */
+const OUTLINE = 'currentColor';
 
 /* 300 composable families = 30 primitives x 10 variants (data/visual-grammar.json is the spec).
    An item = 2..10 parts. Each part: family, symmetry (8 transforms), position, size, depth.
@@ -219,6 +222,9 @@ const blobPts = (r: Rng, cx: number, cy: number, rad: number, k: number): [numbe
 const polyline = (v: Variant, p: Palette, pts: [number, number][]) =>
   path(`M${pts.map(([x, y]) => `${x} ${y}`).join(' L')}`, line2({ ...styleOf(v, p), width: v.w + 1 }));
 
+/** Monochrome palette (D18): every line uses currentColor, the page sets the colour. */
+export const MONO: Palette = { base: 'currentColor', light: 'currentColor', shade: 'currentColor', dark: 'currentColor', accent: 'currentColor', paper: 'none' };
+
 export const FAMILY_COUNT: number = (grammar as { count: number }).count;
 export const primitiveOf = (f: number) => PRIMS[Math.floor((f - 1) / 10)];
 export const slotOf = (f: number) => (f - 1) % 10;
@@ -233,7 +239,9 @@ export function drawPart(part: Part, p: Palette): string {
   const place: Mat = [part.s, 0, 0, part.s, 50 * (1 - part.s) + (part.cx - 50), 50 * (1 - part.s) + (part.cy - 50)];
   const m = mul(place, SYM[part.t]);
   const tf = `matrix(${m.map(x => (Math.round(x * 100) / 100).toString()).join(' ')})`;
-  return `<g transform="${tf}" data-z="${part.z}" data-f="${String(part.f).padStart(3, '0')}">${kids.join('')}</g>`;
+  // shapes.ts defaults a missing stroke to a hex outline; D18 allows no hex colour, so every colour becomes currentColor.
+  const body = kids.join('').replace(/#[0-9A-Fa-f]{3,8}\b/g, 'currentColor');
+  return `<g transform="${tf}" data-z="${part.z}" data-f="${String(part.f).padStart(3, '0')}">${body}</g>`;
 }
 
 const h = (s: string) => createHash('sha256').update(s).digest();
@@ -260,9 +268,10 @@ export function partsFor(name: string, ingredients: readonly string[], descripti
   return order.map((f, i) => ({
     f,
     t: Math.floor(rng.next() * 8),
-    cx: n === 1 ? 50 : 50 + rng.range(-16, 16),
-    cy: n === 1 ? 50 : 50 + rng.range(-16, 16),
-    s: i === 0 ? rng.range(0.85, 1) : rng.range(0.4, 0.7) * (n > 4 ? 0.8 : 1),
+    cx: n === 1 ? 50 : 50 + rng.range(-10, 10),
+    cy: n === 1 ? 50 : 50 + rng.range(-10, 10),
+    // Main part is large; extra parts shrink with the count so the drawing stays readable.
+    s: i === 0 ? rng.range(0.9, 1) : rng.range(0.45, 0.65) * Math.min(1, 4 / n),
     z: (i % 3) * 4,
   }));
 }

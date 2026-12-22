@@ -2,3 +2,4 @@
 2026-12-21 | lo031 | Thêm 100 item lô 031 (công thức 5 cặp, SVG) vào lớp 5398 qua tools/expansion5398/append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Hình và cặp sinh bằng script (chưa viết tay), chưa xem hình trên trình duyệt.
 2026-12-21 | lo032 | Thêm 100 item lô 032 (5 công thức, hình 2D) vào lớp 5398 qua append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Cặp và hình sinh bằng script (chưa viết tay).
 2026-12-21 | lo033 | Thêm 100 item lô 033 (5 công thức, hình 2D) vào lớp 5398 qua append_lot.py; check_lot2 lỗi 0; jest lib/expansion 8/8 đạt. Cặp và hình sinh bằng script (gen.py), chưa viết tay.
+2026-12-22 22:50 | expansion5398 | art grammar: thay 446 art trùng (142 nhóm, cùng hình khi bỏ số và màu) bằng art công thức từ tên + mô tả (l1) + nguyên liệu (rec[0]); 3.787 item còn lại giữ nguyên. Không dùng Gemini. Art không mã màu (D18). Sao lưu: art_5398.json trước đó nằm trong git (commit 2b26e3a). Công cụ: tools/expansion5398/regrammar.ts.
