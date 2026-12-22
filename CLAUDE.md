@@ -43,7 +43,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 
 ## Không được tự ý thay đổi
 - Dữ liệu gốc: `data/db.json` (2.998 nút), `data/art.json`, `data/nodes/`, `data/expansion/`. Không xóa, không đổi id, không đổi recipe.
-- Description của item cũ: không xóa, không sửa. Item mới: description luôn NULL (D3).
+- Description của item cũ: không xóa, không sửa. Item mới: được có description (D3, đổi 22/12/2026); ghi nguồn cho từng description.
 - Gameplay Merging, UI Merging và các test hiện có. Không đổi hành vi. Các chế độ khác đã chuyển sang other9modes (anh Tuấn duyệt 17/12/2026).
 - Hệ thống `creative` (`lib/server/creative/`, `app/api/creative/`): phần mode-packets đã chuyển sang other9modes (anh Tuấn duyệt); phần còn lại (item, asset, onboard) giữ, tích hợp thêm phải đề xuất riêng (D9).
 - Không merge vào main khi chưa được anh Tuấn cho phép. Không xóa hệ thống đang chạy. Quyết định kiến trúc lớn: hỏi anh trước (D7).

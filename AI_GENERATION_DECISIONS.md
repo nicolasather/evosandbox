@@ -6,7 +6,7 @@ Ngày: 16/12/2026. Người quyết định: Anh Tuấn (qua thread Evosandbox).
 |---|---|---|
 | D1 | Supabase: tạo project MỚI riêng cho hệ thống AI. Chưa có project ref; code làm trước, chưa có khóa thật. | Đã chốt |
 | D2 | Gemini: dùng Mock provider trước. Chuyển sang Gemini chỉ cần thay adapter, không đổi kiến trúc. | Đã chốt |
-| D3 | Không tạo description cho item mới. Không xóa hay sửa description của 2.998 item cũ. Trường description là optional/null với item mới. | Đã chốt |
+| D3 | Item mới được có description (đổi 22/12/2026 theo yêu cầu anh Tuấn). Nguồn: tra tay hoặc lấy từ website khi có, Claude chép từ file item. Ghi nguồn cho từng description. Không xóa hay sửa description của 2.998 item cũ. | Đã chốt (đổi 22/12/2026) |
 | D4 | Làm việc trên nhánh `claude/project-thread-e4l5dt`. Được commit và push lên nhánh này. Không merge vào main, không xóa hệ thống đang chạy. | Đã chốt |
 | D5 | Số gốc: 2.998 nút trong `data/db.json` (2.982 lõi + 16 ẩn), không dùng 2.959. | Đã chốt. Đã kiểm 16/12/2026 (`counts.total`=2998) |
 | D6 | Mọi item mới phải có: tên duy nhất, SVG 2D procedural, mô hình 2.5D, họ hình (1 trong 40), màu thực tế. Không dùng AI sinh ảnh. | Đã chốt (yêu cầu). Phần "SVG procedural do server vẽ", "mô hình 2.5D archetype" và "màu thực tế" bị D18 điều chỉnh (chờ duyệt). "Không dùng AI sinh ảnh" giữ nguyên |
@@ -38,7 +38,7 @@ Anh Tuấn duyệt yêu cầu M4–M5 trong thread. Phần làm theo yêu cầu,
 Anh Tuấn nêu hiệu chỉnh: Gemini không sinh ảnh hoàn chỉnh; sinh hình học dạng đường, không màu. Số D18+ để tránh trùng D12–D17 của nhánh sprint chuẩn bị Gemini (chưa merge).
 | # | Quyết định | Trạng thái |
 |---|---|---|
-| D18 | Hình của item AI là hình học dạng đường theo đúng ngữ pháp game (nét `currentColor`, hộp 100x100, lớp `data-z`, độ đậm bằng `opacity`), KHÔNG màu, KHÔNG ảnh raster, KHÔNG thay renderer bằng API sinh ảnh. Renderer hiện có (Glyph, Plate3D) dựng hình và 2.5D. Họ hình và item cũ giữ nguyên. Description để trống (D3). | Yêu cầu của anh 17/12/2026. Việc áp dụng vào M3/M4 chờ anh duyệt schema |
+| D18 | Hình của item AI là hình học dạng đường theo đúng ngữ pháp game (nét `currentColor`, hộp 100x100, lớp `data-z`, độ đậm bằng `opacity`), KHÔNG màu, KHÔNG ảnh raster, KHÔNG thay renderer bằng API sinh ảnh. Renderer hiện có (Glyph, Plate3D) dựng hình và 2.5D. Họ hình và item cũ giữ nguyên. Description theo D3 (đã đổi 22/12/2026). | Yêu cầu của anh 17/12/2026. Việc áp dụng vào M3/M4 chờ anh duyệt schema |
 | D19 | Hợp đồng dữ liệu: Gemini trả JSON hình học có schema `evo.linegeom/1` (ARCHITECTURE mục 8.4), server kiểm tra rồi biên dịch xác định sang markup SVG. Không nhận chuỗi SVG từ Gemini. | ĐỀ XUẤT, chờ anh duyệt |
 | D20 | Item AI dùng Plate3D dựng từ markup làm 2.5D; bỏ mesh archetype `lib/visual3d` + `tint` cho item AI. Plate3D nhận thêm `motes` (sửa file hiện có). | ĐỀ XUẤT, chờ anh duyệt |
 | D21 | Migration cộng thêm cột `line_geometry jsonb`; `color_hex` giữ (không dùng để vẽ) hoặc nới lỏng. | ĐỀ XUẤT, chờ anh duyệt |
