@@ -25,3 +25,11 @@ Trạng thái: [Đề xuất] đã ghi vào `data/visual-grammar.json` (300 họ
 - Kernel hiện có dùng màu (palette, fill). Đi ngược D18. Cần quyết định thay thế hay giữ.
 - Tích hợp vào `lib/ai-gen/art/generate.ts` và provider.
 - Cần thêm họ nếu bộ kiểm trùng lặp còn báo lỗi. Ước tính sơ bộ: 300 họ là điểm bắt đầu, không phải giới hạn. [Ước tính]
+
+## Cập nhật 22/12/2026 (phiên bản 2)
+- **Quét 2.998 item viết tay** (`data/art.json`): 2.998/2.998 item là nhiều phần tử. Nét cong chiếm đa số (path có C: 3.997, Q: 2.755). Phần lớn hình là hữu cơ, khép kín, có chi tiết nét. Nguyên thủy 1–30 chỉ hình học, nên bổ sung 30 nguyên thủy hữu cơ/cấu trúc (31–60): blob, pebble_pair, drop, crescent, leaf, bowl, shard, flame, coil, pinwheel, sprocket, wheel, knot, pod, bulb, sheet_holes, pillar, arch, bridge_span, hook_loop, ribbon, bead_string, flower, seedling, burst, cloud_blob, jar, ingot, ring_gap, net.
+- **600 họ** = 60 × 10 biến thể (`data/visual-grammar.json`, version `grammar/2`).
+- **Thuật toán**: `partsFor(name, ingredients)` tạo 2–10 phần. Phép biến đổi gồm xoay 90/180/270, lật ngang/dọc, chuyển vị, xoay rồi lật. Áp dụng cho cả 2D.
+- **Đo trên mẫu** (`grammar.test.ts`): 2.000 item → 2.000 SVG khác nhau; 600/600 họ được dùng.
+- **Database**: migration `20261222000001_grammar_family.sql` nới CHECK cho `family_id` sang `g001..g600`. Chưa áp dụng lên Supabase thật (chưa có project). Test PGlite đã áp dụng migration này.
+- **Còn lại**: 2.5D vẫn mượn archetype cũ theo `legacyFamilyOf`; chưa dựng từ các phần 2D.

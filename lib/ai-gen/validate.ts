@@ -16,7 +16,7 @@ export interface ProviderDraft {
 
 const draftSchema = z.object({
   name: z.string().trim().min(1).max(80).regex(/^[\p{L}\p{N} '\-]+$/u, 'name has unsupported characters'),
-  familyId: z.string().regex(/^(0[1-9]|[1-3][0-9]|40)$/, 'familyId must be 01..40'),
+  familyId: z.string().regex(/^(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-5][0-9][0-9]|600))$/, 'familyId must be 01..40 or g001..g600'),
   colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colorHex must be #RRGGBB').nullable(),
   itemClass: z.enum(ITEM_CLASSES).optional(),
 }).strict();

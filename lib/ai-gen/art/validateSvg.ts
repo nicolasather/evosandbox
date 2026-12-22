@@ -4,7 +4,7 @@ import { validateArtMarkup } from '@/lib/families/art';
    so the browser can run the same check before it shows an item it received from the API or from its local mirror. */
 
 export const MAX_ART_CHARS = 20_000;
-export const SVG_ROOT_RE = /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 100 100" data-family="(0[1-9]|[1-3][0-9]|40)">/;
+export const SVG_ROOT_RE = /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 100 100" data-family="(0[1-9]|[1-3][0-9]|40|g(?:00[1-9]|0[1-9][0-9]|[1-5][0-9][0-9]|600))">/;
 const FORBIDDEN = /<\s*(script|foreignobject|image|use|a|style)\b|[\s\"'/]on[a-z]+\s*=|javascript:|href\s*=|url\(/i;
 
 /** Returns a reason, or null when the document is safe. */

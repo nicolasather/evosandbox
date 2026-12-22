@@ -4,6 +4,7 @@ import { KERNELS } from './kernels';
 import { paletteFor } from './palette';
 import { rngFrom, seedOf } from './rng';
 import { validateSvgDocument } from './validateSvg';
+import { drawParts, partsFor, type Part } from './grammar';
 
 /* M3: procedural 2D art for a generated item. No image-generation service is used.
    Inputs are untrusted metadata; everything is checked before a drawing leaves this file. */
@@ -31,4 +32,19 @@ export function generateItemArt(input: { familyId: string; colorHex: string; see
   const check = validateSvgDocument(svg);
   if (check) return { ok: false, code: 'bad_markup', message: check };
   return { ok: true, svg, familyId: input.familyId, colorHex: input.colorHex.toUpperCase() };
+}
+
+/** Grammar art (300 families): the item's parts come from its name and ingredient names (partsFor). */
+export function generateGrammarArt(input: { name: string; ingredients: readonly string[]; colorHex: string; seed: string }): ArtResult & { parts?: Part[] } {
+  if (!/^#[0-9A-Fa-f]{6}$/.test(input.colorHex)) return { ok: false, code: 'bad_colour', message: 'colour must be #RRGGBB' };
+  const parts = partsFor(input.name, input.ingredients);
+  const palette = paletteFor(input.colorHex, []);
+  const inner = drawParts(parts, palette);
+  const problem = validateArtMarkup(inner);
+  if (problem) return { ok: false, code: 'bad_markup', message: problem };
+  const primary = `g${String(parts[0].f).padStart(3, '0')}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-family="${primary}">${inner}</svg>`;
+  const check = validateSvgDocument(svg);
+  if (check) return { ok: false, code: 'bad_markup', message: check };
+  return { ok: true, svg, familyId: primary, colorHex: input.colorHex.toUpperCase(), parts };
 }

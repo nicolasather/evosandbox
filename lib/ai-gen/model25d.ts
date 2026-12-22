@@ -74,11 +74,18 @@ export interface Model25D {
 
 export type ModelResult = { ok: true; model: Model25D; fallback: boolean } | { ok: false; reason: string };
 
+/** Grammar families (gNNN) borrow a legacy archetype by primitive until the 2.5D model is built from the parts (see docs/VISUAL_GRAMMAR.md). */
+export function legacyFamilyOf(familyId: string): string {
+  if (!/^g\d{3}$/.test(familyId)) return familyId;
+  const f = parseInt(familyId.slice(1), 10);
+  return String((((Math.floor((f - 1) / 10)) * 7) % 40) + 1).padStart(2, '0');
+}
+
 /** Deterministic: same item id + family + tint ⇒ same model. */
 export function buildModel25d(input: { itemId: string; familyId: string; tint: string | null }): ModelResult {
   if (input.tint !== null && !HEX.test(input.tint)) return { ok: false, reason: 'tint must be #RRGGBB or null' };
   const tint = input.tint === null ? null : input.tint.toUpperCase();
-  const wanted = FAMILY_TO_ARCHETYPE[input.familyId];
+  const wanted = FAMILY_TO_ARCHETYPE[legacyFamilyOf(input.familyId)];
   const first = wanted ? attempt(input.itemId, wanted, tint) : null;
   if (first) return { ok: true, model: first, fallback: false };
   const safe = attempt(input.itemId, FALLBACK_LOOK, tint);

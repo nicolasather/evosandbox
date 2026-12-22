@@ -1,7 +1,7 @@
 import { canonicalPair, multisetKey, PairError, type CanonicalPair } from './pair';
 import { validateDraft } from './validate';
 import { chooseFamily } from './family';
-import { generateItemArt } from './art/generate';
+import { generateGrammarArt } from './art/generate';
 import { buildModel25d } from './model25d';
 import { toAiItemPayload } from './payload';
 import { familyInfo } from '@/lib/families/classify';
@@ -191,7 +191,9 @@ export function createResolver(deps: ResolverDeps): Resolver {
     // No identifiable real-world colour: the 2D art follows the family palette, the 2.5D model keeps its material colours.
     const bodyColour = colorHex ?? familyInfo(familyId)?.palette[0]?.hex ?? null;
     if (!bodyColour) return fail('invalid_output');
-    const art = generateItemArt({ familyId, colorHex: bodyColour, seed: pair.key });
+    // Grammar art: the item's parts come from its name and its two ingredient names (a formula, see lib/ai-gen/art/grammar.ts).
+    const ingredients = [describe(pair.itemA)?.name, describe(pair.itemB)?.name].filter((x): x is string => !!x);
+    const art = generateGrammarArt({ name, ingredients, colorHex: bodyColour, seed: pair.key });
     if (!art.ok) return fail('invalid_output');
     const model = buildModel25d({ itemId, familyId: art.familyId, tint: colorHex });
     if (!model.ok) return fail('invalid_output');
