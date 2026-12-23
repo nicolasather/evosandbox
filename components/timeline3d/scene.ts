@@ -92,7 +92,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
       for (let i = 0; i < many && pn < PUFFS; i++) { pa.set([x + px * size, y + pz * size, z + py * size], pn * 3); pr.set(run ?? [0, 0, 0, 0], pn * 4); pw.set([kd, (i + hash3(Math.round(x), Math.round(z), i)) / many], pn * 2); pn++; }
     };
     const put = (t: Thing, x: number, y: number, z: number, rot: number, seed: number, tall = 1, run?: readonly number[]) => {
-      const k = kind(t).lots[t.zone === 'mark' || (t.zone === 'drive' ? run : z < z0 + 74) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
+      const k = kind(t).lots[t.zone === 'mark' || (level > 0 && (t.zone === 'drive' ? !!run && z < z0 + 400 : Math.hypot(x - roadX(z0), z - z0) < (t.zone === 'tall' ? 120 : 70))) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
       k.at.setXYZ(k.n, x, y, z); k.form.setXYZW(k.n, rot, size, tall, seed); if (run) k.run.setXYZW(k.n, run[0], run[1], run[2], run[3]); else k.run.setXYZW(k.n, 0, 0, 0, 0); k.n++; puff(t, x, y, z, size, run);
     };
     const stand = (t: Thing, x: number, z: number, rot: number, seed: number, tall = 1) => put(t, x, ground(x, z) - 0.15, z, t.face ? 0 : rot, seed, tall);

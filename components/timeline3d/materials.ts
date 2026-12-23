@@ -36,7 +36,7 @@ export const GROUND_VERT = /* glsl */ `out vec3 vW; out float vD; ${LAND} unifor
 export const GROUND_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vW; in float vD; uniform float uTime;
 ${NOISE} ${LAND} ${AIR} ${PBR}
 /* paving: cells of a size, their joints dark; x = shade of the stone, y = 1 on the stone */
-float gH=0.,gR=.9;
+float gH=0.,gR=.9;vec3 gleam=vec3(0.);float n2_(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h13(ivec3(ivec2(i),77)),b=h13(ivec3(ivec2(i)+ivec2(1,0),77)),c=h13(ivec3(ivec2(i)+ivec2(0,1),77)),d=h13(ivec3(ivec2(i)+ivec2(1,1),77));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
 vec2 pave(vec2 q,float gap,float px,int id){float row=floor(q.y);q.x+=mod(row,2.)*.5+h13(ivec3(int(row),id,3))*.3;vec2 c=floor(q),f=abs(fract(q)-.5);float e=.5-gap;float on=1.-smoothstep(e-px,e+px,max(f.x,f.y));gH=on*(1.-dot(f,f)*1.7);return vec2(h13(ivec3(ivec2(c),id)),on);}
 vec3 surface(int t,float x,float z,float d,float w,vec3 c,vec4 f,float px){
  gH=f.x*.08;gR=.92;if(t<=0)return mix(c,vec3(.2,.155,.1)*(1.+f.x*.5),.62);
@@ -63,41 +63,45 @@ void main(){vec3 p=vW;float px=length(fwidth(p.xz));vec4 A=age(p.z,0.),B=age(p.z
  float edge=kind<1.5?.5+f.x*.7:kind<3.5?.35+f.x*.35:.04;float on=1.-smoothstep(w-.12,w+edge+px,d);float t0=floor(kind+.02),bl=smoothstep(.2,.8,fract(kind+.02)-.0);vec3 road=surface(int(t0),dx,p.z,d,w,c,f,px);if(bl>.01)road=mix(road,surface(int(t0)+1,dx,p.z,d,w,c,f,px),bl);road=mix(road,snow*.72,sn*(kind<4.5?.7:.45));c=mix(c,road,on);
  /* water stands in the hollows of old roads */
  float wet=on*(1.-snowy)*smoothstep(.12,.3,-n.x*.8+n.y*.25-f.x*.22)*(kind<.5?0.:kind<3.5?.9:kind<7.5?.55:0.);c*=1.-wet*.55;float rough=mix(mix(.93,.78,walk),gR,on);rough=mix(mix(rough,.55,sn),.06,smoothstep(.35,.9,wet));float high=mix(f.x*.1*(1.-court*hard)+wH,gH,on)*(1.-smoothstep(.2,.9,wet))*(1.-smoothstep(.1,.5,px));
+ float night=1.-uDay,streak=on*night*lamps*smoothstep(5.2,6.,kind+.5);if(streak>.01){float q=n2_(vec2(p.x*9.,p.z*.22))*.6+n2_(vec2(p.x*23.,p.z*.5))*.4;float s1=exp(-pow((abs(dx)-w*.82)*1.5,2.)),s2=exp(-pow(dx*1.1,2.))*.35;float back=exp(-pow(fract(p.z/20.+.5)*20.-7.,2.)*.02);gleam=vec3(1.,.7,.4)*streak*(s1*back+s2*.25)*smoothstep(.4,.85,q)*.55;rough=mix(rough,.3,streak*.6);}
  /* rails on the left */
  if(rail>.02){float r=-dx-w-8.5;float bed=(1.-smoothstep(1.5,1.9+f.x*.4,abs(r)))*rail;vec3 bc=vec3(.12,.11,.1)*(1.+f.x*.9);bc=mix(bc,vec3(.09,.06,.04),step(abs(r),1.15)*step(.55,fract(p.z*1.1))*(1.-smoothstep(.25,.6,px)));bc=mix(bc,vec3(.42,.43,.45),1.-smoothstep(.06,.1+px,abs(abs(r)-.75)));c=mix(c,bc,bed);}
  vec3 N=normalize(cross(dFdx(vec3(p.x,p.y,-p.z)),dFdy(vec3(p.x,p.y,-p.z))));if(N.y<0.)N=-N;vec3 P=vec3(p.x,p.y-bend(p.z),-p.z),V=normalize(cameraPosition-P);float sh=shade(P,N);N=bump(P,N,high);c=lit(c,N,V,clamp(rough,.05,1.),0.,sh,1.);
- float night=1.-uDay;float gap=kind<5.5?15.:18.;float lz=abs(fract(p.z/gap+.5)-.5)*gap;float lamp=exp(-(pow(d-w-.3,2.)*.7+lz*lz)*.05)*lamps*night;c+=vec3(1.,.68,.36)*(vec3(.02)+dirt*.6+wet*.12)*lamp*4.6;
+ float gap=kind<5.5?15.:18.;float lz=abs(fract(p.z/gap+.5)-.5)*gap;float lamp=exp(-(pow(d-w-.3,2.)*.7+lz*lz)*.05)*lamps*night;c+=vec3(1.,.68,.36)*(vec3(.02)+dirt*.6+wet*.12)*lamp*4.6;
  float lite=smoothstep(7.2,8.,kind);c+=vec3(.55,.85,1.)*lite*on*(exp(-pow((d-w+.3)*7.,2.))*(.35+night)+exp(-d*d*90.)*step(.5,fract(p.z*.08-uTime*.35))*.8);
- c=air(c,vD,0.);gl_FragColor=vec4(c,1.);
+ c+=gleam;c=air(c,vD,0.);gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
-export const SKY_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vP; uniform float uTime,uCold,uRing; ${AIR} ${NOISE}
+export const SKY_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vP; uniform float uTime,uCold,uRing,uZ; ${AIR} ${NOISE}
 void main(){vec3 d=normalize(vP);float y=max(d.y,0.),night=1.-uDay;vec3 c=mix(uHaze,uTop,1.-exp(-y*4.6));float s=max(dot(d,uSunW),0.);vec3 warm=mix(vec3(1.,.45,.18),vec3(1.,.86,.62),smoothstep(.2,.6,uSunW.y));c+=warm*(pow(s,7.)*.26+pow(s,60.)*.35+smoothstep(.9994,.9998,s)*4.)*smoothstep(.02,.35,uDay);
  vec4 n=fbm(vec3(d.xz/(y+.13)*1.1+uTime*.006,2.),1.,5,.004);float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y);vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
  vec3 g=floor(d*230.);float st=h13(ivec3(g));c+=vec3(.85,.9,1.)*step(.9972,st)*smoothstep(.35,.9,night)*(1.-cl)*smoothstep(.05,.3,y)*(.35+.65*fract(st*911.))*(1.-uCity*.65)*(.75+.25*sin(uTime*2.+st*900.));
  /* the milky way on nights without lamps, and northern lights in the cold ages */
  float band=exp(-pow(dot(d,normalize(vec3(.5,.42,.75)))*4.2,2.));c+=vec3(.16,.17,.23)*band*(.35+.8*max(n.x+.25,0.))*night*(1.-uCity)*(1.-cl);
  float au=sin(d.x*7.+uTime*.12+n.y*.12)*.5+.5;c+=mix(vec3(.08,.5,.28),vec3(.3,.12,.5),smoothstep(.2,.55,y))*pow(au,3.)*smoothstep(.06,.2,y)*(1.-smoothstep(.3,.7,y))*uCold*night*.8;
+ /* four ranges of hills, each paler than the one before it: how far the land goes */
+ {float a=atan(d.x,-d.z)+uZ*.00006;for(int i=0;i<4;i++){float q=float(3-i),sc=3.2+q*1.6;vec4 m=fbm(vec3(a*sc,q*7.3,uZ*.0004+q),1.,4,.1);float hgt=.012+.03*q*.5+(.03+.028*q)*(m.x*.9+.5)*(.75+.25*sin(a*3.+q*2.));float on=smoothstep(.0016,-.0016,d.y-hgt);vec3 hill=mix(mix(uHaze*.42,uTop*.3+vec3(.012,.014,.02),.45)*(.8+m.y*.5),uHaze,.36+q*.16);hill=mix(hill,mix(uHaze,vec3(1.),.35*uDay),smoothstep(.055,.085,hgt)*smoothstep(-.02,.0,d.y-hgt+.018)*step(1.5,q)*(.35+.65*uCold)*.8);c=mix(c,hill,on*(1.-.35*uSmog));}}
  float r=dot(d,normalize(vec3(.35,-.62,.7)));c+=vec3(.75,.9,1.)*uRing*(smoothstep(.014,.008,abs(r))*.75+smoothstep(.006,.002,abs(r-.026))*.4)*smoothstep(0.,.08,d.y);gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
 const RUN = /* glsl */ `float along(float z,vec4 r){return r.x==0.?z:r.z+mod(z-r.z+r.x*uTime,max(r.w-r.z,1.));}`;
-export const THING = /* glsl */ `in vec3 tint; in vec3 mat; in vec3 at; in vec4 form; in vec4 run; out vec3 vN; out vec3 vC; out vec3 vB; out vec3 vP; out vec2 vR; flat out vec3 vS; flat out vec4 vL; out float vD; out float vUp; uniform float uTime; ${LAND} ${RUN}
-void main(){float s=form.y,H=form.y*form.z;vec3 l=position,m=normal;bool see=mat.x>10.5;
+export const THING = /* glsl */ `in vec3 tint; in vec3 mat; in vec3 at; in vec4 form; in vec4 run; out vec3 vN; out vec3 vC; out vec3 vB; out vec3 vP; out vec2 vR; flat out vec3 vS; flat out vec4 vL; flat out float vG; out float vD; out float vUp; uniform float uTime; ${LAND} ${RUN}
+void main(){float s=form.y,H=form.y*form.z;vec3 l=position,m=normal;bool see=mat.x>10.5&&mat.x<11.5;
 #ifdef GLASS
  if(!see){gl_Position=vec4(2.,2.,2.,1.);return;}
 #else
  if(see){gl_Position=vec4(2.,2.,2.,1.);return;}
 #endif
  if(mat.x>7.5&&mat.x<8.5){float a=uTime*(.55+form.w*.5)+form.w*6.;vec2 r=vec2(l.x,l.z-mat.y);float c=cos(a),q=sin(a);l.x=r.x*c-r.y*q;l.z=mat.y+r.x*q+r.y*c;}
- vec3 q=l*vec3(s,s,H);float z=along(at.z,run),x=at.x,y=at.y,rot=form.x;if(run.x!=0.){float g=(rx(z+1.)-rx(z-1.))*.5;x=rx(z)+run.y*sqrt(1.+g*g);y=ry(z)+at.y;rot-=atan(g);}
+ if(mat.x>12.5&&mat.x<13.5){float swing=sin(uTime*abs(run.x)*4.2+form.w*40.+(l.x>0.?3.1416:0.)+(l.y>.25?3.1416:0.));l.y+=swing*max(mat.y-l.z,0.)*.42*step(.01,abs(run.x));}
+ vG=s<1.6?s:1.;vec3 q=l*vec3(s,s,H);float z=along(at.z,run),x=at.x,y=at.y,rot=form.x;if(run.x!=0.){float g=(rx(z+1.)-rx(z-1.))*.5;x=rx(z)+run.y*sqrt(1.+g*g);y=ry(z)+at.y;rot-=atan(g);}
  float c=cos(rot),k=sin(rot);q.xy=vec2(q.x*c-q.y*k,q.x*k+q.y*c);m=normalize(m/vec3(1.,1.,form.z));m.xy=vec2(m.x*c-m.y*k,m.x*k+m.y*c);vN=vec3(m.x,m.z,-m.y);vC=tint;vB=l*vec3(s,s,H);vS=vec3(form.w,mat.x,mat.z);vec4 street=age(z,2.);vL=vec4(street.w,age(z,0.).w,street.z*6.,street.y*8.);
  if(mat.x>6.5&&mat.x<7.5){float w=smoothstep(0.,4.,q.z)*.09;q.x+=sin(uTime*1.3+at.x*.4+at.z*.23+q.z*.5)*w+sin(uTime*4.1+l.x*5.+l.y*7.+form.w*9.)*.018;q.y+=cos(uTime*1.1+at.z*.3)*w*.6;}
  vec3 p=vec3(x+q.x,y+q.z,z+q.y);vD=p.z-uZ;vUp=vB.z;vR=vec2(p.x-rx(p.z),p.z);p.y-=bend(p.z);p.z=-p.z;vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 export const SHADE_FRAG = 'void main(){gl_FragColor=vec4(1.);}';
-const THING_IN = /* glsl */ `precision highp float; in vec3 vN; in vec3 vC; in vec3 vB; in vec3 vP; in vec2 vR; flat in vec3 vS; flat in vec4 vL; in float vD; in float vUp; uniform float uTime; ${AIR} ${PBR}
+const THING_IN = /* glsl */ `precision highp float; in vec3 vN; in vec3 vC; in vec3 vB; in vec3 vP; in vec2 vR; flat in vec3 vS; flat in vec4 vL; flat in float vG; in float vD; in float vUp; uniform float uTime; ${AIR} ${PBR}
 float hs(float x){return fract(sin(x*127.1)*43758.5453);} float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
 float tiny(vec2 w){vec2 d=fwidth(w);return smoothstep(.3,.85,max(d.x,d.y));}`;
@@ -132,13 +136,17 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(!gl_FrontFaci
   else if(fin==11){float g=n2(vec2(s*30.,vB.z*2.+id));high=g*.03*near;c*=mix(1.,.62+.7*g,near);}
   else if(fin==12){e+=c*uDay*.12;high=broad*.05*near;}}
  if(fin==14){float k=hs(floor(id*97.));vec3 hue=k<.2?vec3(.42,.03,.025):k<.36?vec3(.03,.09,.26):k<.5?vec3(.02,.13,.1):k<.62?vec3(.55,.5,.4):k<.8?vec3(.03,.032,.036):vec3(.62,.63,.64);c=mix(c,hue,.8);}
+ /* since people could choose, every house has had a colour of its own */
+ if(m==1&&vL.w>3.4&&(fin==6||fin==0||fin==2)){float k=hs(floor(id*61.)+3.);vec3 hue=k<.13?vec3(.62,.36,.12):k<.25?vec3(.5,.16,.1):k<.37?vec3(.2,.31,.2):k<.5?vec3(.16,.27,.4):k<.62?vec3(.66,.58,.42):k<.73?vec3(.58,.27,.24):k<.84?vec3(.68,.5,.2):vec3(.62,.62,.58);float l=dot(c,vec3(.33));c=mix(c,hue*(.55+l*1.25),.8*up*(1.-.35*uSmog));}
+ if(m==1&&fin==3){float k=hs(floor(id*61.)+3.);c*=k<.3?vec3(1.12,1.,.86):k<.55?vec3(.82,.86,.95):k<.75?vec3(1.3,1.12,.9):vec3(1.);}
+ if(m==12){float k=hs(floor(id*37.)+1.);c*=k<.2?vec3(.62,.07,.05):k<.38?vec3(.05,.22,.13):k<.55?vec3(.05,.13,.36):k<.7?vec3(.72,.42,.06):k<.85?vec3(.3,.08,.22):vec3(.1,.28,.3);if(vS.y<12.5&&vUp<1.7&&vL.w<3.5)c=mix(vec3(dot(c,vec3(.33))),c,.6)*vec3(.95,.8,.62);}
  vec2 cell=vec2(0.),pane=vec2(0.);float share=0.;if(up>.5){if(m==1){cell=vec2(1.75,2.35);pane=vec2(.19,.24);share=.5;}else if(m==2){cell=vec2(1.25,1.75);pane=vec2(.27,.3);share=.46;}else if(m==3){cell=vec2(1.5,2.);pane=vec2(.46,.445);share=.42;}}
- if(share>0.){vec2 g=w/cell,i=floor(g),f=fract(g)-.5,a=abs(f);float far=tiny(g),win=mix(step(a.x,pane.x)*step(a.y,pane.y),pane.x*pane.y*4.,far),k=h2(i+floor(id*77.)),on=mix(step(1.-share,k),share,far)*vL.x*night;bool glazed=vL.w>3.5||vL.x>.2;
+ if(share>0.){vec2 g=w/(cell*vG),i=floor(g),f=fract(g)-.5,a=abs(f);float far=tiny(g),win=mix(step(a.x,pane.x)*step(a.y,pane.y),pane.x*pane.y*4.,far),k=h2(i+floor(id*77.)),on=mix(step(1.-share,k),share,far)*vL.x*night;bool glazed=vL.w>3.5||vL.x>.2;
   /* frame and glazing bars stand out, the pane lies back */
   float edge=max(a.x-pane.x,a.y-pane.y);if(near>.01&&m!=3){float fr=smoothstep(.055,.045,edge)*(1.-win);c=mix(c,vC*.45+vec3(.22,.2,.17),fr*near*.8);high+=fr*.05*near;if(m==1&&glazed)win*=1.-near*step(min(a.x,abs(f.y-.05)),.014);c*=1.-.35*near*smoothstep(0.,.06,-f.y-pane.y)*step(a.x,pane.x+.04)*step(-f.y-pane.y,.09);}
   if(m==3)c=vec3(.2,.21,.22);vec3 seen=vec3(.02,.025,.03)*(1.-far)+on*mix(vec3(1.,.7,.36),vec3(.8,.88,1.),step(.75,hs(id*31.)))*(m==1?1.1:.9);
-  if(near>.01&&win>.5){vec3 d=-V;vec3 r=vec3(dot(d,T)*way,d.y,max(-dot(d,N),.05));vec3 in_=room(f*cell,cell,r,k*91.+id*13.,on);if(hs(k*57.)<.34&&m==1){float fold=.7+.3*sin(f.x*cell.x*46.);in_=mix(in_,mix(vec3(.5,.42,.32),vec3(.42,.16,.13),step(.5,hs(k*9.)))*fold*(on*.9+uDay*.14),step(.35,a.x/pane.x));}seen=mix(seen,in_*1.25,near);}
-  clear=win;c=mix(c,vec3(0.),win);e+=seen*win;pbr=mix(pbr,vec2(glazed?.05:.95,0.),win);high*=1.-win;if(m==3){c=mix(c,vC*.5+.16,win);pbr.y=win*.62;e*=1.-.35*win;}}
+  if(near>.01&&win>.5){vec3 d=-V;vec3 r=vec3(dot(d,T)*way,d.y,max(-dot(d,N),.05));vec3 in_=room(f*cell*vG,cell*vG,r,k*91.+id*13.,on);if(hs(k*57.)<.34&&m==1){float fold=.7+.3*sin(f.x*cell.x*46.);in_=mix(in_,mix(vec3(.5,.42,.32),vec3(.42,.16,.13),step(.5,hs(k*9.)))*fold*(on*.9+uDay*.14),step(.35,a.x/pane.x));}seen=mix(seen,in_*1.25,near);}
+  clear=win;c=mix(c,vec3(0.),win);e+=seen*win;{float dipT=smoothstep(.16,.0,pane.y-f.y),dipS=smoothstep(.1,.0,pane.x-abs(f.x));e*=1.-win*near*(.55*dipT+.25*dipS);}pbr=mix(pbr,vec2(glazed?.05:.95,0.),win);high*=1.-win;if(m==3){c=mix(c,vC*.5+.16,win);pbr.y=win*.62;e*=1.-.35*win;}}
  else if(m==4){e=vC*(.2+night*3.8)*clamp(vL.x*1.5,.08,1.);} else if(m==5){float fl=.8+.25*sin(uTime*11.+id*40.)+.18*sin(uTime*17.+id*9.+vUp*4.);e=mix(vec3(3.4,.75,.1),vec3(5.,3.1,1.1),smoothstep(1.4,.1,vUp))*fl;c*=0.;} else if(m==6){e=vC*(.3+night*2.7);c*=.45;}
  else if(m==7){float k=hs(floor(vB.x*2.3)+floor(vB.y*2.1)*7.+floor(vB.z*2.6)*13.+id);c*=.78+.4*k*(1.-tiny(vB.xz*2.));c=mix(c,c*vec3(1.35,1.02,.6),.35*hs(id*17.));c*=.55+.45*smoothstep(-.6,.7,N.y);pbr=vec2(.6,0.);}
  else if(m==9){vec2 g=vec2(vB.x*1.1,vB.y*1.7),f=abs(fract(g)-.5);float line=step(.46,max(f.x,f.y))*(1.-tiny(g));c=mix(vec3(.012,.02,.05),vec3(.55,.6,.66),line);pbr=vec2(.12,0.);} else if(m==10){vec3 k=.5+.5*cos(6.283*(id+vec3(0.,.33,.67)));e=k*night*vL.x*3.6;c=mix(c,k*.4,.5);}
