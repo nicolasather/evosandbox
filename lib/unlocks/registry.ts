@@ -79,7 +79,7 @@ export const ALL_FEATURES: Feature[] = [
  * SWITCHED OFF (23/12/2026, asked for by the owner: they caused trouble in play). A feature listed here never opens, is never announced
  * and has no button, tab, signal or background work anywhere. Its code and its saved data are untouched: take the id out to bring it back.
  */
-export const SWITCHED_OFF: ReadonlySet<FeatureId> = new Set<FeatureId>(['museum', 'trade']);
+export const SWITCHED_OFF: ReadonlySet<FeatureId> = new Set<FeatureId>(['museum', 'trade', 'events', 'visitors']);
 
 /** The features the game has now, in the order they open. */
 export const FEATURES: Feature[] = ALL_FEATURES.filter(f => !SWITCHED_OFF.has(f.id));

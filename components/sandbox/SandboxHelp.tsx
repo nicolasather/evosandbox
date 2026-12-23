@@ -44,14 +44,14 @@ export function SandboxHelp({ open, onClose, onReplayGuide }: {
           </ul>
 
           <h3 className="mono">Combining</h3>
-          <p>Two items on the bench can make something new. Most pairs make nothing: that is normal. A hint appears if you are stuck.</p>
+          <p>Two items on the bench can make something new. Most pairs make nothing: that is normal. When you have been stuck for a while, the game shows you one next step.</p>
 
           <h3 className="mono">Places</h3>
           <ul className="sx-help-places">
             <li><SandboxIcon id="workspace" size={16} /> <b>Workspace</b>: where you experiment.</li>
             <li><SandboxIcon id="graph" size={16} /> <b>Graph</b>: how your discoveries connect.</li>
             <li><SandboxIcon id="archive" size={16} /> <b>Archive</b>: every discovery you have made, searchable.</li>
-            <li><SandboxIcon id="timeline" size={16} /> <b>Timeline</b>: your discoveries in the order of history.</li>
+            <li><SandboxIcon id="timeline" size={16} /> <b>Timeline</b>: a road through history, with your discoveries beside it.</li>
           </ul>
 
           <div className="sx-help-foot">

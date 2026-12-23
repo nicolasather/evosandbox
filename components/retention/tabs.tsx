@@ -1,20 +1,23 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { Engine } from '@/lib/engine';
-import { ACHIEVEMENTS, DAILY_BY_ID } from '@/lib/retention/catalog';
+import { ACHIEVEMENTS as ALL_ACHIEVEMENTS, DAILY_BY_ID } from '@/lib/retention/catalog';
 import { dailyLine, dailyName, todayKey } from '@/lib/retention/daily';
 import { achievementProgress, runtime, snapshot } from '@/lib/retention/runtime';
 import { EVENTS, activeEvent, eventEligible } from '@/lib/retention/events';
 import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
 import { nextSilhouettes } from '@/lib/retention/silhouettes';
-import { EGGS } from '@/lib/retention/eggs';
+import { EGGS as ALL_EGGS } from '@/lib/retention/eggs';
+import { offersAchievement, offersEgg } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
 import { Glyph } from '../Glyph';
 import { RArt } from './RArt';
 import { useRetention } from './hooks';
 import { forceEvent } from './eventBridge';
+
+const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter(offersAchievement), EGGS = ALL_EGGS.filter(offersEgg);
 
 const when = (at: number) => (at > 0 ? new Date(at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Before tracking began');
 

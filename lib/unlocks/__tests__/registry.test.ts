@@ -17,9 +17,9 @@ describe('unlock rules', () => {
     expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'quiz', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline']);
   });
 
-  it('the Museum and Trade are switched off: they never open and are nowhere listed', () => {
+  it('the Museum, Trade, Scenarios and Visitors are switched off: they never open and are nowhere listed', () => {
     const all = unlockedFor({ made: 9999, eraIndex: ERA_IDS.length - 1 });
-    for (const id of ['museum', 'trade'] as const) {
+    for (const id of ['museum', 'trade', 'events', 'visitors'] as const) {
       expect(SWITCHED_OFF.has(id)).toBe(true);
       expect(all.has(id)).toBe(false);
       expect(FEATURES.some(f => f.id === id)).toBe(false);
@@ -31,16 +31,10 @@ describe('unlock rules', () => {
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('trade') }).has('eggs')).toBe(true);
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('metallurgy') }).has('eggs')).toBe(true);
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('agriculture') }).has('eggs')).toBe(false);
-    expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('science') }).has('events')).toBe(false); // discoveries too
-    expect(unlockedFor({ made: 50, eraIndex: ERA_IDS.indexOf('science') }).has('events')).toBe(true);
-    expect(unlockedFor({ made: 50, eraIndex: ERA_IDS.indexOf('trade') }).has('events')).toBe(false);
-    expect(unlockedFor({ made: 7, eraIndex: ERA_IDS.indexOf('settlement') }).has('visitors')).toBe(true);
   });
 
   it('opens the rest era by era and never earlier', () => {
     const era = (id: string) => unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf(id as never) });
-    expect(era('settlement').has('visitors')).toBe(true);
-    expect(era('fire').has('visitors')).toBe(false);
     expect(era('agriculture').has('world')).toBe(true);
     expect(era('fire').has('world')).toBe(false);
     expect(era('science').has('lab')).toBe(true);

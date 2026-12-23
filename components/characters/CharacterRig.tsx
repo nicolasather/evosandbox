@@ -140,9 +140,9 @@ const StatusBack = ({ top }: { top: number }) => <>{status('burning', top, 54)}{
 const StatusFront = ({ top }: { top: number }) => <>{status('wet', 86, 38)}{status('stuck', 88, 40)}<g className="fx-orbit">{status('dizzy', top - 14, 46)}</g><g className="fx fx-dust">{mid('st_dusty', 20, 92, 20)}{mid('st_dusty', 80, 92, 18)}</g></>;
 
 /** a leg of its own: it swings about its hip, and lib/characters/physics steps it with the ground that really goes by */
-const Leg = ({ hip, phase, children }: { hip: [number, number]; phase: number; children: ReactNode }) => <g data-leg={phase} data-pivot={hip.join(' ')}>{children}</g>;
+const Leg = ({ hip, phase, span, children }: { hip: [number, number]; phase: number; /** an inner leg swings less, or it would leave the shell */ span?: number; children: ReactNode }) => <g data-leg={phase} data-span={span} data-pivot={hip.join(' ')}>{children}</g>;
 /** an arm: the inner group is the reach into the shell (lib/characters/hands) */
-const Arm = ({ side, tip, children }: { side: 'L' | 'R'; /** where the claw closes */ tip: [number, number]; children: ReactNode }) => <g data-joint={`arm${side}`}><g data-reach={side}>{children}<circle data-claw={side} cx={tip[0]} cy={tip[1]} r=".5" /></g></g>;
+const Arm = ({ side, tip, at, children }: { side: 'L' | 'R'; /** where the claw closes */ tip: [number, number]; /** the shoulder: it swings there with the steps (lib/characters/physics) */ at: [number, number]; children: ReactNode }) => <g data-joint={`arm${side}`}><g data-swing={side} data-pivot={at.join(' ')}><g data-reach={side}>{children}<circle data-claw={side} cx={tip[0]} cy={tip[1]} r=".5" /></g></g></g>;
 /** a little rotor for whoever has to fly; it unfolds from the feeler's tip */
 const Rotor = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><g className="rotor"><ellipse rx="19" ry="3" fill="#bff7ee" fillOpacity=".55" stroke="#2f8f8a" strokeWidth=".9" /><path d="M-19 0 H19" stroke="#2f8f8a" strokeWidth="1.3" /></g></g>;
 
@@ -153,20 +153,20 @@ function Kip() {
       <Back />
       <g data-joint="legs">
         <Leg hip={[33, 66]} phase={0}>{img('k_legUL', 5, 58, 30)}</Leg><Leg hip={[67, 66]} phase={0.5}>{img('k_legUR', 65, 58, 30)}</Leg>
-        <Leg hip={[42, 74]} phase={0.5}>{img('k_legLL', 24, 69, 20)}</Leg><Leg hip={[58, 74]} phase={0}>{img('k_legLR', 56, 69, 20)}</Leg>
+        <Leg hip={[42, 74]} phase={0.5} span={0.6}>{img('k_legLL', 24, 69, 20)}</Leg><Leg hip={[58, 74]} phase={0} span={0.6}>{img('k_legLR', 56, 69, 20)}</Leg>
       </g>
-      <g data-joint="body">
+      <g data-body=""><g data-joint="body">
         <g data-joint="tail"><Spring kind="antenna" pivot={[49, 39]}>{img('k_antenna', 47.5, 17, 29)}<Rotor x={61} y={16} /></Spring></g>
         <g className="skin">{img('k_shell', 18, 35, 64)}</g>
         <g className="sx sx-cold">{mid('st_cold', 50, 40, 36)}</g>
-        <Arm side="L" tip={[20, 74]}>{img('k_clawL', 9, 46, 18)}</Arm>
-        <Arm side="R" tip={[80, 74]}>{img('k_clawR', 73, 46, 18)}</Arm>
+        <Arm side="L" at={[24, 49]} tip={[20, 74]}>{img('k_clawL', 9, 46, 18)}</Arm>
+        <Arm side="R" at={[76, 49]} tip={[80, 74]}>{img('k_clawR', 73, 46, 18)}</Arm>
         <g data-joint="head">
           <Optic part="k_eye" x={50} y={60.5} w={21} r={7.7} lid="#c9853f" edge={INK} />
           <Feelings x={50} y={60.5} dx={17} r={8.6} />
           <Fx x={50} y={52} accent="#4de3d0" />
         </g>
-      </g>
+      </g></g>
       <Front />
       <StatusFront top={36} />
     </>
@@ -179,10 +179,10 @@ function Vex() {
       <StatusBack top={26} />
       <Back />
       <g data-joint="legs"><Leg hip={[42.6, 63]} phase={0}>{img('v_legL', 30, 61, 17)}</Leg><Leg hip={[57.4, 63]} phase={0.5}>{img('v_legR', 53, 61, 17)}</Leg></g>
-      <g data-joint="body">
+      <g data-body=""><g data-joint="body">
         <g data-joint="tail"><Spring kind="tail" pivot={[50, 68]}>{img('v_tail', 49, 38, 31)}</Spring></g>
-        <Arm side="L" tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm>
-        <Arm side="R" tip={[70, 71]}>{img('v_armR', 59, 42, 17)}</Arm>
+        <Arm side="L" at={[38, 44]} tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm>
+        <Arm side="R" at={[62, 44]} tip={[70, 71]}>{img('v_armR', 59, 42, 17)}</Arm>
         <g className="skin">{img('v_torso', 38, 37, 24)}</g>
         <g data-joint="head">
           <Spring kind="coil" pivot={[54, 14]}>{img('v_antenna', 52, -3, 12)}<Rotor x={60} y={-3} /></Spring>
@@ -192,7 +192,7 @@ function Vex() {
           <Feelings x={48.2} y={24} dx={10} r={7} />
           <Fx x={48} y={22} accent="#ffd24a" />
         </g>
-      </g>
+      </g></g>
       <Front />
       <StatusFront top={12} />
     </>
@@ -230,9 +230,9 @@ function Orra() {
       <g data-joint="legs">
         {tents.map(([p, x, w], i) => <Spring key={p} kind="tentacle" pivot={[x, 57]} phase={i}>{img(p, x - w / 2, 56, w)}</Spring>)}
       </g>
-      <g data-joint="body">
-        <Arm side="L" tip={[17, 72]}>{img('o_armL', 13, 47, 12)}</Arm>
-        <Arm side="R" tip={[83, 72]}>{img('o_armR', 75, 47, 12)}</Arm>
+      <g data-body=""><g data-joint="body">
+        <Arm side="L" at={[24, 48.5]} tip={[17, 72]}>{img('o_armL', 13, 47, 12)}</Arm>
+        <Arm side="R" at={[76, 48.5]} tip={[83, 72]}>{img('o_armR', 75, 47, 12)}</Arm>
         <g className="skin">{img('o_dome', 21, 21, 58)}</g>
         <g data-joint="head">
           <Spring kind="crown" pivot={[50, 24]}>{img('o_crown', 39, 9, 22)}</Spring>
@@ -245,7 +245,7 @@ function Orra() {
         {/* only the near half of the orbit is drawn, so it passes behind the dome instead of across the face */}
         <g data-joint="tail"><Spring kind="ring" pivot={[50, 54]}><svg x={12} y={56.9} width={76} height={12.9} viewBox="12 56.9 76 12.9" style={{ overflow: 'hidden' }}>{img('o_ring', 12, 44, 76)}</svg></Spring></g>
         <Spring kind="tablet" pivot={[78, 58]}>{img('o_tablet', 68, 50, 20)}</Spring>
-      </g>
+      </g></g>
       <Front />
       <StatusFront top={12} />
     </>

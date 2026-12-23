@@ -150,10 +150,9 @@ export default function MethodPage() {
           The game never lists recipes. An undiscovered entry shows no name, no description and
           no ingredients — only its era and how far away it is. When a combination fails, the
           game may say why — a piece that does not belong, a material that is not ready, a
-          recipe that needs more components — never what it makes. Hints come in five steps: the
-          idea, a direction, the kind of work, how many components, and finally the roles they
-          play. Each step opens only after a couple more tries of your own, and the last one
-          still never names an ingredient.
+          recipe that needs more components — never what it makes. When you have been stuck for a
+          while, it shows one next step by itself: the pieces, or the piece and the technique. What
+          comes of it is still yours to find out.
         </p>
         <p>
           Recipes are a game&rsquo;s shorthand for how ideas depend on each other. Many entries
