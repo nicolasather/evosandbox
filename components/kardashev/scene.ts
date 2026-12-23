@@ -269,7 +269,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (cost) {
       const msAt = (l: number) => cost * (l / LADDER[0]) ** 2, best = LADDER.findIndex(l => msAt(l) <= BUDGET);
       // never coarser than the window itself while the card manages that at 60 frames a second
-      const sharp = LADDER.findLastIndex(l => l >= Math.max(size.w, size.h)), last = LADDER.length - 1;
+      const sharp = LADDER.filter(l => l >= Math.max(size.w, size.h)).length - 1, last = LADDER.length - 1;
       const b = sharp >= 0 && msAt(LADDER[sharp]) < 14 ? Math.min(best < 0 ? last : best, sharp) : best < 0 ? last : best;
       if (b > level) next = b; else if (b < level && now - changed > 900 && (b <= level - 1 && msAt(LADDER[level - 1]) <= BUDGET * 0.8 || level > sharp)) next = level - 1;
     } else if (interval > 30 && now - changed > 600) next = Math.min(LADDER.length - 1, level + 1);
