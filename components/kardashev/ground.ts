@@ -99,7 +99,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   const make = (kind: number, g: THREE.InstancedBufferGeometry, max: number) => {
     keep(g); const at = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3), form = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4), look = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);
     for (const a of [at, form, look]) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('at', at); g.setAttribute('form', form); g.setAttribute('look', look); g.instanceCount = 0;
-    const m = new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: THING_VERT, fragmentShader: THING_FRAG, vertexColors: true, uniforms: { ...tu, uKind: { value: kind } } }))); m.frustumCulled = false; things.add(m);
+    const m = new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: THING_VERT, fragmentShader: THING_FRAG, vertexColors: true, uniforms: { ...tu, uKind: { value: kind } } }))); m.frustumCulled = false; m.renderOrder = -1; things.add(m); // first: the ground behind them need not be worked out
     return { g, at, form, look, n: 0, max, put(p: readonly [number, number, number], rot: number, wide: number, tall: number, seed: number, far: number): boolean { if (this.n >= max) return false; at.setXYZ(this.n, ...p); form.setXYZW(this.n, rot, wide, tall, 0); look.setXYZW(this.n, seed, 0, 0, far); this.n++; return true; }, done() { g.instanceCount = this.n; at.needsUpdate = form.needsUpdate = look.needsUpdate = true; } };
   };
   const tree = make(0, treeShape(), MAX.tree), wood = make(0, woodShape(), MAX.wood), house = make(1, houseShape(), MAX.house), tower = make(2, towerShape(), MAX.tower);

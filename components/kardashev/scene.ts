@@ -337,7 +337,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const { w, h: hh } = size, up = dist / here.r - 1, tilt = onEarth ? 0.62 * (1 - sstep(0.012, 0.32, up)) + 0.4 * (1 - sstep(0.0004, 0.008, up)) : 0.62 * (1 - sstep(0.012, 0.32, up));
     if (low) ground.update(rig.el, lon, up, up * Math.tan(tilt), uSun.value, { Fire: lv.Fire.value, Farm: lv.Farm.value, City: lv.City.value, Ind: lv.Ind.value, Elec: lv.Elec.value, Net: lv.Net.value, Fut: lv.Fut.value, Ice: lv.Ice.value });
     else { ground.near = false; ground.root.visible = false; }
-    earth.scale.setScalar(ground.near ? 0.9962 : 1); // the globe steps back under the patch
+    earth.visible = !ground.near; // the patch reaches past the horizon
     camera.setViewOffset(w, hh, 0, 0, w, hh); camera.aspect = w / hh;
     camera.fov = w < hh ? (2 * Math.atan(Math.tan((FOV * RAD) / 2) * Math.min(1.75, hh / w))) / RAD : FOV;
     camera.near = clamp(up * 0.2 * here.r, 0.00002, 4); camera.far = 9000;
@@ -403,7 +403,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const turn = sunAt() - v.sunLon * RAD;
     centre.copy(home.pos); dir(v.lat, v.lon, eye).multiplyScalar(v.dist).applyAxisAngle(YUP, turn);
     solar.update(orbitT, t, centre, eye, (size.h * solar.dpr.value) / (2 * Math.tan((v.fovDeg * RAD) / 2)));
-    ground.near = false; ground.root.visible = false; earth.scale.setScalar(1);
+    ground.near = false; ground.root.visible = false; earth.visible = true;
     dress(v.dist - 1, turn); uFade.value *= 0.62; originPts.visible = false;
     const { w, h: hh } = size;
     camera.setViewOffset(w, hh, 0, v.shift * hh, w, hh); camera.aspect = w / hh; camera.fov = v.fovDeg; camera.near = 0.05; camera.far = 9000;

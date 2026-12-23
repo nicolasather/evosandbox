@@ -3,8 +3,10 @@
 
 export const NOISE = /* glsl */ `
 float h13(ivec3 p){uvec3 q=uvec3(p)*uvec3(1597334673U,3812015801U,2798796415U);uint n=(q.x^q.y^q.z)*1597334673U;n^=n>>15;n*=2246822519U;n^=n>>13;return float(n)*(1./4294967295.);}
+vec4 h4(uvec4 n){n*=1597334673U;n^=n>>15;n*=2246822519U;n^=n>>13;return vec4(n)*(1./4294967295.);}
 vec4 nd(vec3 x){ivec3 i=ivec3(floor(x));vec3 w=fract(x);vec3 u=w*w*w*(w*(w*6.-15.)+10.);vec3 du=30.*w*w*(w*(w-2.)+1.);
- float a=h13(i),b=h13(i+ivec3(1,0,0)),c=h13(i+ivec3(0,1,0)),d=h13(i+ivec3(1,1,0)),e=h13(i+ivec3(0,0,1)),f=h13(i+ivec3(1,0,1)),g=h13(i+ivec3(0,1,1)),h=h13(i+ivec3(1,1,1));
+ /* h13 of the eight corners, sharing their multiplications: whole-number products are what costs a small graphics card most */
+ const uvec3 K=uvec3(1597334673U,3812015801U,2798796415U);uvec3 q=uvec3(i)*K,r=q+K;uvec4 m=uvec4(q.x^q.y,r.x^q.y,q.x^r.y,r.x^r.y);vec4 lo=h4(m^q.z),hi=h4(m^r.z);float a=lo.x,b=lo.y,c=lo.z,d=lo.w,e=hi.x,f=hi.y,g=hi.z,h=hi.w;
  float k0=a,k1=b-a,k2=c-a,k3=e-a,k4=a-b-c+d,k5=a-c-e+g,k6=a-b-e+f,k7=-a+b+c-d+e-f-g+h;
  return vec4(-1.+2.*(k0+k1*u.x+k2*u.y+k3*u.z+k4*u.x*u.y+k5*u.y*u.z+k6*u.z*u.x+k7*u.x*u.y*u.z),
   2.*du*vec3(k1+k4*u.y+k6*u.z+k7*u.y*u.z,k2+k5*u.z+k4*u.x+k7*u.z*u.x,k3+k6*u.x+k5*u.y+k7*u.x*u.y));}

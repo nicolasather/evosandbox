@@ -80,7 +80,7 @@ void main(){
  ground=mix(ground,ground*vec3(.62,.86,.5)+vec3(.0,.008,.0),L.wetland*det*.7);
 
  /* fields: sections of 16 cells cut into strips; ruler-straight in the Americas and Australia, following the land elsewhere */
- float square=max(step(lon,-.55),step(1.95,lon)*step(lat,-.17)); vec2 wv=(vec2(fbm(p+1.7,900.,3,px).x,fbm(p+6.1,900.,3,px).x)*13.)*(1.-square);
+ float square=max(step(lon,-.55),step(1.95,lon)*step(lat,-.17)); vec2 wv=vec2(0.); if(square<.5&&L.farm>0.)wv=vec2(fbm(p+1.7,900.,3,px).x,fbm(p+6.1,900.,3,px).x)*13.;
  vec2 fv=cf+wv; ivec2 FC=C+ivec2(floor(fv)); fv=fract(fv); ivec2 S=FC>>4; vec2 sf=(vec2(FC&15)+fv)/16.;
  float ha=hh(S,31); vec2 cut=ha<.3?vec2(1.,4.):ha<.55?vec2(4.,2.):ha<.8?vec2(2.,8.):vec2(3.,3.); vec2 pq=sf*cut; ivec2 pi=S*11+ivec2(floor(pq)); pq=fract(pq); vec2 pw=16./cut; /* cells across */
  float r1=hh(pi,7),r2=hh(pi,9); vec3 crop=mix(vec3(.055,.088,.022),vec3(.25,.195,.08),r1*r1); crop=mix(crop,vec3(.125,.082,.047),step(.74,r2)); crop=mix(crop,vec3(.2,.17,.03),step(.93,r2)); crop*=.8+.4*hh(pi,13);
@@ -124,7 +124,7 @@ void main(){
 
  /* sea */
  float shelf=smoothstep(.02,.2,day.g-day.r); vec3 sea=mix(vec3(.004,.013,.032),day*vec3(.30,.34,.34),.55)+vec3(.0,.014,.017)*edge*shelf;
- vec4 wvs=fbm(p+vec3(uTime*2e-6),5200.,7,px); vec3 nW=normalize(p-(wvs.yzw-p*dot(wvs.yzw,p))*.000035);
+ vec4 wvs=land<1.?fbm(p+vec3(uTime*2e-6),5200.,7,px):vec4(0.); vec3 nW=normalize(p-(wvs.yzw-p*dot(wvs.yzw,p))*.000035);
  float surf=edge*smoothstep(.36,.5,w)*smoothstep(.62,.5,w)*mag; sea+=vec3(.25,.27,.26)*surf*smoothstep(-.1,.4,wvs.x+sin(uTime*.5+w*60.)*.3)*.6;
  land*=1.-rv; sea=mix(sea,vec3(.016,.034,.036),rv);
 
