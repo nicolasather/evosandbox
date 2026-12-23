@@ -147,7 +147,7 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(!gl_FrontFaci
  vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
  if(m==7)o+=c*vec3(1.,.9,.4)*sunny()*pow(max(dot(-V,uSunW),0.),3.)*.5*sh; /* sun through the leaves */
  /* the street lamps light what stands beside the road */
- if(vL.x*night>.02){float gap=vL.w<5.5?15.:18.,lz=abs(fract(vR.y/gap+.5)-.5)*gap,dx=abs(vR.x)-vL.z-.3;float glow=exp(-(dx*dx*.35+lz*lz)*.045)*exp(-max(vUp-4.5,0.)*.4)*vL.x*night;o+=(c+.02)*vec3(1.,.68,.36)*glow*(.5+.5*clamp(-sign(vR.x)*G.x+.3,0.,1.))*3.2;}
+ if(vL.x*night>.02){float gap=vL.w<5.5?15.:18.,lz=abs(fract(vR.y/gap+.5)-.5)*gap,dx=abs(vR.x)-vL.z-.3;float glow=exp(-(dx*dx*.35+lz*lz)*.045)*exp(-max(vUp-4.5,0.)*.4)*vL.x*night;o+=(c+.02)*vec3(1.,.68,.36)*glow*(.5+.5*clamp(-sign(vR.x)*G.x+.3,0.,1.))*2.;}
  o+=e;o=air(o,vD,vUp);gl_FragColor=vec4(o,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -161,8 +161,8 @@ void main(){vec2 box=vec2(44.,48.);float a=h1(id),b=h1(id+.37),k=h1(id+.71);vec2
  float size=(.5+.9*h1(id+.9))*(1.-smoothstep(30.,44.,far))*smoothstep(1.,2.5,far)*mix(.7,1.25,patchy)*(1.-.5*smoothstep(.0,1.2,w+1.6-d)),r=k*6.283;vec3 p=position*vec3(size,size*(.75+.6*b),size);p.xz=mat2(cos(r),sin(r),-sin(r),cos(r))*p.xz;p.x+=(sin(uTime*1.7+q.x*.5+q.y*.3)*.09+sin(uTime*3.9+id*40.)*.03)*position.y*position.y*size*3.;
  vec3 P=vec3(q.x+p.x,hy(q.x,q.y)+p.y-.03,q.y+p.z);P.y-=bend(P.z);P.z=-P.z;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
  float sh=1.;if(uShade>.01){vec3 s=(uLight*vec4(P+vec3(0.,.25,0.),1.)).xyz*.5+.5;if(max(abs(s.x-.5),abs(s.y-.5))<.48)sh=mix(1.,step(s.z-.002,textureLod(tShade,s.xy,0.).r),uShade);}
- vec3 c=mix(B.rgb*B.rgb,A.rgb*A.rgb,.25+.75*h1(id+.5))*mix(.55,1.5,position.y*2.);float fl=step(.955,h1(id+.21))*smoothstep(.3,.45,position.y);c=mix(c,h1(id+.3)>.6?vec3(.75,.55,.08):h1(id+.3)>.3?vec3(.72,.7,.66):vec3(.42,.12,.35),fl);
- vec3 sun=mix(vec3(1.,.5,.26),vec3(1.,.95,.86),smoothstep(.12,.5,uSunW.y))*smoothstep(.02,.4,uDay);c*=sun*(.75+position.y*1.6)*sh*mix(.6,1.,uSunW.y)*1.5+mix(vec3(.05,.065,.12),vec3(.4,.45,.54),uDay)*.9;vC=air(c,far,0.);}`;
+ float gap=C.y*8.<5.5?15.:18.;vec3 c=mix(B.rgb*B.rgb,A.rgb*A.rgb,.25+.75*h1(id+.5))*mix(.55,1.5,position.y*2.);float fl=step(.955,h1(id+.21))*smoothstep(.3,.45,position.y);c=mix(c,h1(id+.3)>.6?vec3(.75,.55,.08):h1(id+.3)>.3?vec3(.72,.7,.66):vec3(.42,.12,.35),fl);
+ vec3 sun=mix(vec3(1.,.5,.26),vec3(1.,.95,.86),smoothstep(.12,.5,uSunW.y))*smoothstep(.02,.4,uDay);c*=sun*(.75+position.y*1.6)*sh*mix(.6,1.,uSunW.y)*1.5+mix(vec3(.05,.065,.12),vec3(.4,.45,.54),uDay)*.9+vec3(1.,.68,.36)*exp(-(pow(d-w-.3,2.)*.7+pow(abs(fract(q.y/gap+.5)-.5)*gap,2.))*.05)*C.w*(1.-uDay)*2.4;vC=air(c,far,0.);}`;
 export const TUFT_FRAG = /* glsl */ `precision highp float; in vec3 vC; void main(){gl_FragColor=vec4(vC,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>

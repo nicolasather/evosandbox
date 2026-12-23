@@ -61,7 +61,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const lot = (kit: Kit, max: number): Lot => {
     const a = (n: number) => { const x = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); x.setUsage(THREE.DynamicDrawUsage); return x; }, g = keep(kit.geometry()), o: Lot = { g, shown: [never(new THREE.Mesh(g, mat))], at: a(3), form: a(4), run: a(4), n: 0, max }; o.shown[0].layers.enable(1);
     if (kit.has(M.clear)) { const c = never(new THREE.Mesh(g, glass)); c.renderOrder = 2; o.shown.push(c); }
-    g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 0; for (const m of o.shown) m.visible = false; return o;
+    g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 0; for (const m of o.shown) { m.visible = false; m.matrixAutoUpdate = false; } return o;
   };
   const kind = (t: Thing): Kind => {
     let k = kinds.get(t); if (k) return k; const max = t.zone === 'mark' ? 1 : t.max ?? MANY[t.zone];
@@ -77,7 +77,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   // gates where an age begins
   const gates = lot(finely(() => { const k = new Kit(), stone = '#b9ae97'; for (const x of [-6.4, 6.4]) k.box(x, 0, -1, 1.9, 1.9, 1.7, stone).box(x, 0, 0.7, 1.3, 1.3, 6.9, stone).box(x, 0, 7.6, 1.7, 1.7, 0.45, stone).box(x, 0, 8.05, 1.4, 1.5, 0.5, stone); return k.box(0, 0, 8.55, 15.4, 1.6, 1.1, stone).box(0, 0, 9.65, 16, 1.9, 0.3, stone); }), 40);
 
-  const go = new Glide(0, 0.34), tilt = new Glide(0, 0.5), mx = new Glide(0, 0.5), my = new Glide(0, 0.5), eye = new THREE.Vector3(), v = new THREE.Vector3(), now = copy(looks[0]); let built = 1e9, seen = 0, cz = 0, fling = 0, ring = 0;
+  const go = new Glide(0, 0.34), tilt = new Glide(0, 0.5), mx = new Glide(0, 0.5), my = new Glide(0, 0.5), eye = new THREE.Vector3(), v = new THREE.Vector3(), now = copy(looks[0]); const later = [...SCENERY]; let built = 1e9, seen = 0, cz = 0, fling = 0, ring = 0;
   const lookAt = (s: number): Look => looks[clamp(Math.round(s * RES), 0, looks.length - 1)], yearHere = (s: number): number => dates[clamp(Math.round(s * RES), 0, dates.length - 1)];
   let rises: number[] = [1]; const ground = (x: number, z: number) => { const q = clamp((z / STEP) * RES, 0, rises.length - 1), i = Math.floor(q); return hillY(x, z, rises[i] + ((rises[i + 1] ?? rises[i]) - rises[i]) * (q - i)); };
   const inYears = (t: Thing, y: number) => y >= t.from && y < t.to, of = (z: Zone) => SCENERY.filter(t => t.zone === z), HOUSE = of('house'), TALL = of('tall'), TREE = of('tree'), OPEN = of('open'), VERGE = of('verge'), DRIVE = of('drive'), SKY = of('sky');
@@ -142,6 +142,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     const turn = (roadX(cz + 14) - roadX(cz)) / 14; tilt.to = still ? 0 : clamp(-turn * 0.22 - go.v * 0.002, -0.12, 0.12); tilt.step(dt); mx.step(dt); my.step(dt);
     eye.set(roadX(cz) + mx.x * 1.3, roadY(cz) + 3.6 - my.x * 0.7, -cz); camera.position.copy(eye); u.uEye.value.copy(eye); v.set(roadX(cz + 24), roadY(cz + 24) + 3.1, -(cz + 24)); camera.up.set(0, 1, 0); camera.lookAt(v); camera.rotateZ(tilt.x);
     camera.fov = (size.w < size.h ? 74 : 56) + (still ? 0 : clamp(Math.abs(go.v) * 0.8, 0, 16)); camera.aspect = size.w / size.h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(eye); u.uPx.value = (size.h * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    if (seen > 8 && later.length) kind(later.pop()!); // one thing in each frame, so that none is built in a hurry when its years come
     if (++seen > 4 && seen % 12 && document.querySelector('.cg:not([data-phase=leave])')) return; // behind the opening a picture now and then is enough
     // the sun is asked first; the frame it looks at moves in whole points, so that shadows do not crawl
     const sunlit = level > 1 ? sstep(0.12, 0.34, day) : 0; u.uShade.value = sunlit * (1 - 0.45 * now.smog) * 0.96;

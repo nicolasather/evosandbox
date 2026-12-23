@@ -13,3 +13,4 @@ Three lists make the Timeline. Add a line to any of them and the road grows by i
 - An item with a sourced date stands at that date. `year` counts only for items whose own date is still a placeholder.
 - A hidden item appears once it is found; until then the road does not hint at it.
 - `components/__tests__/TimelineView.test.tsx` checks the order, the years and that every shape can be built.
+- Shapes are built twice, plainly for the distance and finely for close by; a new shape needs nothing for that. What it is made of comes from its colour (`MADE` in `shapes.ts`) or from `.as('metal')`. `M.clear` is glass one can see through.
