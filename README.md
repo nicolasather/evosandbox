@@ -235,6 +235,12 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - How to add vital finds, backgrounds or buildings to the Timeline: `data/timeline/README.md`.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
+- `components/scene3d`: the living background of the bench. `places.ts` says what stands where, `marks.ts` what appears there because the
+  player made it (plots per place), `looks.ts` how each theme draws and lights it, `world.ts` and `glsl.ts` build and draw. To add a place:
+  an entry in `places.ts` with the id of a scene in `data/scenes.json`, and the id in `ids.ts`. It draws about 30 pictures a second, gets
+  less sharp when the machine is slow, and falls back to the flat drawing without WebGL 2.
+- `lib/sandbox/stages.ts`: after how many finds each part of the bench appears. `SWITCHED_OFF` in `lib/unlocks/registry.ts`: parts of the
+  game that are off for now (Museum, Trade, Scenarios, Visitors).
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.
 - New items need no change: the scale re-fits itself (`lib/kardashev/__tests__`).
 - Maps in `public/kardashev/`, credits in its README.

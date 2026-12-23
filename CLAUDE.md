@@ -23,6 +23,12 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Phụ thuộc dùng chung còn ở main: `lib/modes/types.ts` (`ModeId` vẫn liệt kê đủ id để save/packet không đổi cách viết), `lib/modes/registry.ts` (chỉ còn `main-evolution`), `lib/modeAdapters` (Minpath dùng; adapter các chế độ khác trả `none`), `lib/unlocks` (đã bỏ khóa `hub`, `puzzles`, `mode:*`), `lib/museum/archive` (rỗng, sảnh Records của Museum không còn nội dung), `lib/characters` (Crew vẫn có id chế độ trong catalogue; chưa dọn).
 - Việc còn dở [Chưa làm]: gỡ sảnh Records rỗng khỏi Museum; dọn id chế độ trong Crew; `lib/dev/bridge` còn trường `civChapterId` không dùng; README/tài liệu cũ vẫn nhắc các chế độ.
 
+## Bàn làm việc và nền 3D (24/12/2026)
+- Museum, Trade, Scenarios, Visitors đang TẮT theo yêu cầu của anh Tuấn: `SWITCHED_OFF` trong `lib/unlocks/registry.ts`. Mã nguồn và save giữ nguyên. Bật lại: bỏ tên khỏi danh sách; mục tiêu liên quan tự hiện lại (`lib/retention/offered.ts`).
+- Màn đầu trống, tính năng mở dần: `lib/sandbox/stages.ts`. Gợi ý tự hiện khi kẹt: `lib/sandbox/nextStep.ts`. Không thêm lại nút gợi ý hay thẻ giới thiệu khi chuyển tab.
+- Nền 3D: `components/scene3d/` (xem README mục Architecture). Mỗi mô hình phải trả lại WebGL context (`WEBGL_lose_context`), nếu không trình duyệt sẽ xóa nền.
+- Hai tầng đồ đá mở sau 10 và 30 món (`TIER_NEED_AT_MOST` trong `lib/engine.ts`), không còn theo 25%.
+
 ## Trạng thái (16/12/2026)
 - Nhánh nền: `claude/project-thread-e4l5dt` (M3 tại d8b4e2b). Nhánh M4–M5: `claude/project-thread-yj4ga9`. Chưa merge vào main.
 - M0 tài liệu: xong. M1 schema `ai_gen` (commit 2cc03a7): xong, test trên PGlite. M2 resolver + Mock provider (commit a86ad27): xong, test trên PGlite.
