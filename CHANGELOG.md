@@ -1,3 +1,8 @@
+## 2.5D models with real volume (2026-12-23)
+- One rule for every drawing, authored or made while playing (`lib/plate3d.ts`, `lib/form3d.ts`): every stroke has thickness, hairline drawings included; depth follows what the thing is (box, flat, round, other), read from its name, then its description, then its visual family; round things are turned about their axis, with hoops, meridians and their details on the surface; one-layer drawings have inner parts brought forward.
+- Checked on all 12,226 items in Chrome: every model builds. No item is without thickness any more (1,112 before). 572 of 637 round things are fully round; the other 65 have no usable outline and get ordinary thickness. Median depth to width: round 0.73, box 0.36, other 0.22, flat 0.13 (0.15 for all before).
+- 2D drawings are unchanged.
+
 ## Fixes found by playing on localhost (2026-12-23)
 - Totals count every item: progress and "N / total" said 2,982 / 2,998 and could reach 409%.
 - Inventory: long lists (a filter, an era, Show all) are drawn 240 at a time, name matches first. With almost everything found, filtering "Engineering" drew thousands of tiles and the next click took 8.7 s; now 0.6 s.
