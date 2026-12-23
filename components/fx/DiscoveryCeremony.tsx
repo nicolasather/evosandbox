@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { emitFieldPulse, setFieldQuiet } from './ReactiveField';
 import { CeremonyStage } from './CeremonyStage';
 import { discoveryTier } from '@/lib/discoveryTier';
+import { sound } from '@/lib/sound';
 import { playback } from '@/lib/world/prefs';
 import type { CombineResult } from '@/lib/types';
 
@@ -39,11 +40,14 @@ export function DiscoveryCeremony({
   const tag = n.hidden ? 'Hidden find' : n.rar === 'rare' ? 'Rare discovery' : result.firstOfEra ? 'A new era begins' : 'New discovery';
   const reducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   // a light find, once the full reveal has been seen, gets a quick card instead of a stage
-  const [tier] = useState(() => discoveryTier(result, typeof window !== 'undefined' && hasSeen()));
+  const [seen] = useState(() => typeof window !== 'undefined' && hasSeen());
+  const [tier] = useState(() => discoveryTier(result, seen));
   // a major invention is celebrated by the globe reveal, which takes the place of this stage
   // (with the globe turned off, the stage plays as it always did)
   const [globeCelebrates] = useState(() => !!result.major && playback().enabled);
-  const reduced = reducedMotion || tier === 'minor' || globeCelebrates;
+  // the stage takes the whole screen, so after the first find it is kept for the great ones: there are thousands of finds, and the player is working
+  const onBench = seen && tier !== 'major';
+  const reduced = reducedMotion || onBench || globeCelebrates;
 
   const [phase, setPhase] = useState<Phase>(reduced ? 'done' : 'pause');
   const [skipped, setSkipped] = useState(reduced);
@@ -51,6 +55,7 @@ export function DiscoveryCeremony({
   const finished = useRef(reduced);
 
   useEffect(() => {
+    if (onBench && !globeCelebrates) sound.sfx('discovery');
     if (reduced) return;
     // the field of dots goes still while the room is given over to the find
     setFieldQuiet(true);
@@ -79,7 +84,7 @@ export function DiscoveryCeremony({
     <motion.div
       key={result.key}
       ref={hostRef}
-      className={cn('oc oc-win is-new', n.hidden && 'is-hidden', n.rar === 'rare' && 'is-rare', tier === 'major' && 'is-major', tier === 'minor' && 'is-minor', 'dc-host')}
+      className={cn('oc oc-win is-new', n.hidden && 'is-hidden', n.rar === 'rare' && 'is-rare', tier === 'major' && 'is-major', tier === 'minor' && 'is-minor', onBench && tier === 'standard' && 'is-lit', 'dc-host')}
       role="status"
       tabIndex={-1}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}

@@ -267,7 +267,7 @@
 :root[data-theme="cartoon"] .nar-line{color:var(--ct-ink);font-weight:600;font-style:normal!important}
 :root[data-theme="cartoon"] .nar-note{color:var(--bone-3)}
 :root[data-theme="cartoon"] .nar-portrait{color:var(--ct-grape)}
-:root[data-theme="cartoon"] .nar-modes button,:root[data-theme="cartoon"] .nar-chip{background:var(--ct-paper);color:var(--ct-ink);
+:root[data-theme="cartoon"] .nar-modes button{background:var(--ct-paper);color:var(--ct-ink);
   border:2px solid var(--ct-ink)!important;border-radius:var(--ct-pill)!important;margin:0 2px}
 :root[data-theme="cartoon"] .nar-modes button[aria-pressed="true"]{background:var(--ct-sun)}
 :root[data-theme="cartoon"] .nar-x{color:var(--ct-pink-lo)}

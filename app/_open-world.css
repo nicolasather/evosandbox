@@ -279,3 +279,14 @@
 .scene-solid #bench-foot{background:linear-gradient(0deg,color-mix(in srgb,var(--ink-0) 90%,transparent) 30%,transparent)}
 .scene-solid #bench-foot :is(.reach,.trail-lbl,.sp-k){color:var(--bone-2)}
 :root[data-theme="cartoon"] .wb-lbl,:root[data-theme="cartoon"] .wb-empty > span{border-radius:999px!important}
+
+/* a find over the bench: the card swings in, light runs across it once, the picture lands */
+#outcome .oc-win.is-lit{position:relative;overflow:hidden;transform-origin:50% 0}
+#outcome .oc-win.is-lit::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:34%;pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ochre) 30%,transparent) 45%,color-mix(in srgb,#fff 46%,transparent) 55%,transparent);animation:oc-sweep .95s .22s cubic-bezier(.4,0,.2,1) both}
+#outcome .oc-win.is-lit .oc-art{animation:oc-land .62s .08s cubic-bezier(.2,1.5,.4,1) both}
+#outcome .oc-win.is-lit .oc-name{animation:oc-write .5s .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes oc-sweep{to{left:120%}}
+@keyframes oc-land{from{opacity:0;transform:translateY(-26px) rotate(-24deg) scale(1.5)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes oc-write{from{opacity:0;transform:translateY(10px);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:normal}}
+@media (prefers-reduced-motion:reduce){#outcome .oc-win.is-lit::after{display:none}#outcome .oc-win.is-lit :is(.oc-art,.oc-name){animation:none}}

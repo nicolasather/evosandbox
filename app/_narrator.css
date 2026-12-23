@@ -14,7 +14,7 @@
    the line reads as something said aloud rather than a UI toast.
    ========================================================================== */
 
-.nar,.nar-chip{position:fixed;z-index:33;left:calc(var(--rail,238px) + 16px);bottom:16px}
+.nar{position:fixed;z-index:33;left:calc(var(--rail,238px) + 16px);bottom:16px}
 /* clear of the guide line and the scene picker along the bottom of the bench */
 .nar{bottom:calc(var(--news-h,0px) + 96px)}
 .nar{display:flex;align-items:flex-start;gap:14px;max-width:min(400px,calc(100vw - var(--rail,238px) - 40px));
@@ -59,12 +59,9 @@
 .nar[data-mode="minimal"] .nar-modes{display:none}
 .nar[data-mode="minimal"]:hover .nar-modes,.nar[data-mode="minimal"]:focus-within .nar-modes{display:flex}
 
-.nar-chip{padding:3px 8px;background:transparent;color:var(--bone-3);border:1px solid var(--line);
-  font-size:8.5px;letter-spacing:.14em;cursor:pointer;opacity:.6}
-.nar-chip:hover{opacity:1;color:var(--bone);border-color:var(--ochre)}
 
 @media (max-width:900px){
-  .nar,.nar-chip{left:10px;bottom:calc(var(--nav-h,58px) + 10px)}
+  .nar{left:10px;bottom:calc(var(--nav-h,58px) + 10px)}
   .nar{max-width:calc(100vw - 20px)}
   .nar-portrait{width:44px;height:53px}
   .nar-line{font-size:15px}

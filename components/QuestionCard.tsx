@@ -20,7 +20,7 @@ const CONF: Record<string, string> = { high: 'Well documented', medium: 'Reasona
 const era = (n: number) => (n < 0 ? `${Math.abs(n).toLocaleString('en-GB')} BCE` : `${n} CE`);
 const span = (r: [number, number]) => (r[0] === r[1] ? era(r[0]) : `${era(r[0])} – ${era(r[1])}`);
 
-export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: Engine; busy: boolean }) {
+export function QuestionCard({ tutor, engine, busy, giveWay = false }: { tutor: Tutor; engine: Engine; busy: boolean; giveWay?: boolean }) {
   useSyncExternalStore(tutor.subscribe, tutor.getVersion, () => 0);
   const phase = tutor.phase;
   const shown = tutor.shown;
@@ -36,13 +36,13 @@ export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: En
       tutor.tick(Date.now(), {
         eraIndex: Math.max(0, ERA_ORDER.indexOf(engine.currentEra().id)),
         discoveries: engine.found.size,
-        busy,
+        busy, giveWay,
         knows: a => engine.knows(a),
         reachedDs: engine.reachedDs(),
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [tutor, engine, busy]);
+  }, [tutor, engine, busy, giveWay]);
 
   if (phase === 'idle' || !shown) return null;
   const q = shown.q;

@@ -306,7 +306,7 @@
   -webkit-font-smoothing:none}
 :root[data-theme="pixel"] .nar-note{color:var(--bone-3)}
 :root[data-theme="pixel"] .nar-portrait{color:var(--px-teal)}
-:root[data-theme="pixel"] .nar-modes button,:root[data-theme="pixel"] .nar-chip{border:0!important;background:var(--ink-3);color:var(--bone-2);
+:root[data-theme="pixel"] .nar-modes button{border:0!important;background:var(--ink-3);color:var(--bone-2);
   box-shadow:var(--px-notch-sm);margin:0 var(--px2)}
 :root[data-theme="pixel"] .nar-modes button[aria-pressed="true"]{background:var(--px-teal);color:var(--px-ol)}
 :root[data-theme="pixel"] .nar-x{color:var(--px-pink)}

@@ -5,7 +5,7 @@ import { ERA_LINES, ERA_VOICE, VOICES } from '../voices';
 
 const eras = (JSON.parse(readFileSync(join(__dirname, '../../../data/db.json'), 'utf8')).eras as { id: string }[]).map(e => e.id);
 let seed = 3; const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const mk = () => new Narrator(rng, 0);
+const mk = () => { const n = new Narrator(rng, 0); n.setMode('full'); return n; };
 
 describe('voices', () => {
   it('every era has a voice and welcome lines; every voice has lines for each occasion', () => {
@@ -28,6 +28,11 @@ describe('voices', () => {
 });
 
 describe('narrator', () => {
+  it('says nothing until it is asked to', () => {
+    const n = new Narrator(rng, 0);
+    expect(n.mode).toBe('off');
+    expect(n.notice({ kind: 'era', era: 'origins' }, 1000)).toBeNull();
+  });
   it('speaks each era once, in that era’s voice', () => {
     const n = mk();
     const a = n.notice({ kind: 'era', era: 'origins' }, 1000);

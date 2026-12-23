@@ -102,3 +102,5 @@
   #top #slot-search:focus-within .searchbox { position: static; flex: 1; }
   #top #slot-search:focus-within input { opacity: 1; }
 }
+.sx-help-voice{display:flex;gap:6px;margin:8px 0 4px}
+.sx-help-voice .chip[aria-pressed="true"]{border-color:var(--ochre);color:var(--bone)}

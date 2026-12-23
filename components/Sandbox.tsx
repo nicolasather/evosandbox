@@ -494,7 +494,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </div>
       )}
 
-      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} />
+      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} narrator={stages.has('voice') ? narrator : null} />
 
       {guiding && !attention && (
         <SandboxGuide onFinish={() => setGuideOn(false)} combineKey={s.result?.key ?? 0} lastResult={s.result} made={made} start={guideFrom} />
@@ -552,6 +552,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           tutor={tutor}
           engine={engine}
           busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen || view !== 'work'}
+          giveWay={!!next.step}
         />
       )}
 

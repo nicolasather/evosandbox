@@ -76,11 +76,15 @@ export const TRICKS: readonly TrickDef[] = [
   T('museum-heist', 'Comes down from the ceiling on a rope', ['museum'], [2.4, 4, 1.4], 'Nobody saw me, right?', 'In and out.', 'A quiet inspection.', 70_000),
   T('earth-comet', 'Rides a rock past the planet', ['kardashev'], [3, 3, 2], 'Hold on tight!', 'Make a wish.', 'Period: nine seconds.', 60_000),
 ];
+/** These take the whole picture with them: the lights go out, a heading loses its letters, the page leans. Good to look up at, bad to be
+    working under: only when the player has been sitting still for a while. */
+export const TAKES_THE_SCREEN: ReadonlySet<TrickId> = new Set<TrickId>(['spotlight', 'letter-kick', 'tilt-stomp', 'page-peel', 'lens-smack', 'grow-shrink', 'rewind', 'tab-swing', 'pointer-orbit']);
+export const STILL_MS = 25_000;
 export const trickOf = (id: string): TrickDef | undefined => TRICKS.find(t => t.id === id);
 
-/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). `ownOnly`: leave out what can happen anywhere. */
-export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random, ownOnly = false): TrickDef | null {
-  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
+/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). `ownOnly`: leave out what can happen anywhere. `still`: the player is doing nothing. */
+export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random, ownOnly = false, still = true): TrickDef | null {
+  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && (still || !TAKES_THE_SCREEN.has(t.id)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
   // what belongs to the tab comes up more often than what can happen anywhere
   const w = (t: TrickDef) => t.weight[c] * (t.tabs === 'any' ? 1 : 1.8);
   let r = rnd() * open.reduce((s, t) => s + w(t), 0);

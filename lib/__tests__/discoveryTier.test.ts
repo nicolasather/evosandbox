@@ -11,6 +11,9 @@ describe('discoveryTier', () => {
     expect(discoveryTier(mk({}, { firstOfEra: true }), true)).toBe('major');
     expect(discoveryTier(mk({}, { opened: ['middle'] } as unknown as Partial<R>), true)).toBe('major');
   });
+  it('does not stop the game for a filler entry that happens to be marked rare', () => {
+    expect(discoveryTier(mk({ rar: 'rare', caution: 'Placeholder entry.', depth: 9 }), true)).toBe('standard');
+  });
   it('is minor for a humble early find only after the reveal was seen', () => {
     expect(discoveryTier(mk({}), false)).toBe('standard');
     expect(discoveryTier(mk({}), true)).toBe('minor');

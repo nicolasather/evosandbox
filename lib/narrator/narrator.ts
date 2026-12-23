@@ -43,7 +43,8 @@ const fill = (s: string, e: Event) => s.replace('{name}', e.name ?? 'this').repl
 export class Narrator {
   private version = 0;
   private listeners = new Set<() => void>();
-  mode: NarratorMode = 'full';
+  /** silent until asked for (Help → Voice of the era): the crew already talks, and two talkers at once are one too many */
+  mode: NarratorMode = 'off';
   current: Line | null = null;
 
   private seq = 0;

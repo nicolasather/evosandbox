@@ -8,7 +8,7 @@ import { chooseAct, runAct, curve, LINES, type ActId, type ActPort, type Materia
 import { carryOn, cruise, flyPath, leapPath, middle, shadowAt } from '@/lib/characters/leap';
 import { clawAt, inClaw, lose } from '@/lib/characters/hands';
 import { seen, Stagecraft } from '@/lib/characters/stagecraft';
-import { chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
+import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
 import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
 import { startSprings } from '@/lib/characters/physics';
@@ -288,7 +288,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const scored: { s: number; score: number }[] = [];
     for (let s = 0; s < g.P; s += 24) {
       if (others.some(o => gap(s, o) < g.S + 14)) continue;
-      const p = pointAt(g, s); if (p.edge === 'top') continue; // the title bar comes down there: nobody settles in front of its buttons
+      const p = pointAt(g, s); if (p.edge === 'top' || p.y < 96 + g.S) continue; // the title bar comes down there: nobody settles in front of its buttons
       const b = boxAt(g, p.x, p.y, rotAt(g, s));
       const x0 = b.x - 12, x1 = b.x + g.S + 12, y0 = b.y - 12, y1 = b.y + g.S + 12;
       let score = 0;
@@ -670,7 +670,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const reading = lane.dataset.tucked === 'tab';
     const inspecting = () => !!document.querySelector('#panel.open .exh-art');
     const trick: TrickId | undefined = forced ? trickOf(forced)?.id
-      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now(), Math.random, reading)?.id : undefined;
+      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now(), Math.random, reading, dir().idleFor() >= STILL_MS)?.id : undefined;
     if (reading && !trick) return 'skipped';
     const id = trick ?? (forced as ActId | undefined) ?? chooseAct(c, things, others.length, actLast.current, Date.now(), Math.random, readEarth()?.scene ?? null)?.id;
     if (!id) return 'skipped';
@@ -679,7 +679,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     stopGlide(c);
     const my = epoch.current;
     // a trick is about what is on the screen: another tab, or a hand on the bench while the lights are out, ends it
-    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(trick === 'spotlight' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
+    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(!forced && TAKES_THE_SCREEN.has(trick) && trick !== 'pointer-orbit' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
     const chased: { el: HTMLElement | null } = { el: null };
     const here = (): Pt => { const s = place.current[c]; const p = s.free ?? pointAt(g, s.s); return { x: p.x, y: p.y, rot: 0 }; };
     const sNear = place.current[c].s;

@@ -1,15 +1,19 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import type { Narrator } from '@/lib/narrator/narrator';
+import { NARRATOR_MODES } from '../Narrator';
 import { SandboxIcon } from './SandboxIcons';
 import { TechniqueIcon } from '../TechniqueIcon';
 
 /* The Help panel: the basics, written once, opened whenever the player asks.
    It names the controls and the parts of the Sandbox; it never lists recipes. */
-export function SandboxHelp({ open, onClose, onReplayGuide }: {
+export function SandboxHelp({ open, onClose, onReplayGuide, narrator = null }: {
   open: boolean;
   onClose: () => void;
   onReplayGuide: () => void;
+  /** null until the voice has been earned */
+  narrator?: Narrator | null;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
@@ -55,6 +59,8 @@ export function SandboxHelp({ open, onClose, onReplayGuide }: {
             <li><SandboxIcon id="earth" size={16} /> <b>Earth</b>: your own planet. It grows with everything you make.</li>
           </ul>
 
+          {narrator && <VoiceChoice narrator={narrator} />}
+
           <div className="sx-help-foot">
             <button type="button" className="chip" onClick={() => { onClose(); onReplayGuide(); }}>
               <SandboxIcon id="replay" size={14} /> Replay the introduction
@@ -63,5 +69,21 @@ export function SandboxHelp({ open, onClose, onReplayGuide }: {
         </div>
       </section>
     </div>
+  );
+}
+
+/** The voice of the era is silent until it is asked for here. */
+function VoiceChoice({ narrator }: { narrator: Narrator }) {
+  useSyncExternalStore(narrator.subscribe, narrator.getVersion, () => 0);
+  return (
+    <>
+      <h3 className="mono">Voice of the era</h3>
+      <p>A short remark now and then, from somebody of the time you are in.</p>
+      <div className="sx-help-voice" role="group" aria-label="Voice of the era">
+        {NARRATOR_MODES.map(([m, label]) => (
+          <button key={m} type="button" className="chip" aria-pressed={narrator.mode === m} onClick={() => narrator.setMode(m)}>{label}</button>
+        ))}
+      </div>
+    </>
   );
 }

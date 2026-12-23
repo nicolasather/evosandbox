@@ -1,7 +1,7 @@
 import { stepBall, swingAt, swingTime, wrapAt, type Ball } from '../bounce';
 import { getClip } from '../clips';
 import { Stagecraft } from '../stagecraft';
-import { chooseTrick, runTrick, TRICKS, type Pose, type Tab, type TrickPort } from '../tricks';
+import { chooseTrick, runTrick, TRICKS, type Pose, type Tab, type TrickPort, TAKES_THE_SCREEN } from '../tricks';
 import { CHARACTER_IDS } from '../types';
 
 const W = 1200, H = 800, S = 84;
@@ -72,4 +72,16 @@ describe('the edges of the screen', () => {
     expect(hits).toBeGreaterThan(5);
   });
   it('a swing gets as far on the other side as it started', () => { expect(swingAt(0.9, 200, swingTime(200))).toBeCloseTo(-0.9); });
+});
+
+describe('what takes the whole screen', () => {
+  it('waits until the player is sitting still', () => {
+    let seen = 0;
+    for (let i = 0; i < 400; i++) {
+      const busy = chooseTrick('vex', 'work', new Map(), 1e9, () => i / 400, false, false);
+      expect(busy && TAKES_THE_SCREEN.has(busy.id)).toBe(false);
+      if (TAKES_THE_SCREEN.has(chooseTrick('vex', 'work', new Map(), 1e9, () => i / 400, false, true)!.id)) seen++;
+    }
+    expect(seen).toBeGreaterThan(20);
+  });
 });

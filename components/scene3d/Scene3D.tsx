@@ -16,7 +16,7 @@ export function Scene3D({ place, active, onReady }: { place: string; active: boo
   useEffect(() => {
     if (!active) return;
     const host = box.current; if (!host) return;
-    let raf = 0, gone = false, last = 0, slow = 0, quick = 0, scale = 1, px = 0, py = 0, tx = 0, ty = 0, fade = 0;
+    let raf = 0, gone = false, again = 0, tries = 0, last = 0, slow = 0, quick = 0, scale = 1, px = 0, py = 0, tx = 0, ty = 0, fade = 0;
     const calm = prefersReducedMotion(), q = getQuality();
     const fit = () => live.current?.size(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight, scale);
     const once = () => { const l = live.current; if (l && !gone) { fit(); l.frame(0.001); } };
@@ -34,15 +34,17 @@ export function Scene3D({ place, active, onReady }: { place: string; active: boo
     const theme = new MutationObserver(redress); theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const resize = () => { fit(); if (!raf) once(); };
     host.addEventListener('evo:place', change); window.addEventListener('pointermove', move, { passive: true }); const fits = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize); fits?.observe(host);
-    void (async () => {
+    /* a lost context (too many of them, a driver reset): the drawing takes over, and the place comes back when the card has room */
+    const start = async () => {
       try {
-        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { said.current(false); live.current = null; sceneState.touch = null; }); host.appendChild(l.canvas); l.show(want.current); l.dress(); }
+        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { if (live.current !== l) return; live.current = null; sceneState.touch = null; cancelAnimationFrame(raf); raf = 0; said.current(false); host.classList.remove('on'); l.canvas.remove(); if (tries++ < 2) again = window.setTimeout(() => { if (!gone) void start(); }, 2500); }); host.appendChild(l.canvas); l.show(want.current); l.dress(); }
         fit(); live.current.frame(0.016); requestAnimationFrame(() => { if (!gone) { host.classList.add('on'); said.current(true); } });
         sceneState.touch = (x, y) => { const l = live.current; if (!l) return null; const hit = l.touch(x, y); if (!raf) once(); return hit; };
         change(); go();
       } catch { said.current(false); } // no WebGL here: the drawing stays
-    })();
-    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); theme.disconnect(); host.removeEventListener('evo:place', change); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; };
+    };
+    void start();
+    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); window.clearTimeout(again); theme.disconnect(); host.removeEventListener('evo:place', change); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; };
   }, [active]);
 
   useEffect(() => { want.current = place; box.current?.dispatchEvent(new Event('evo:place')); }, [place]);

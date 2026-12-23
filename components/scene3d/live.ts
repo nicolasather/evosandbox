@@ -27,5 +27,5 @@ export class Live {
     if (at) { wet = p.land(at.x, at.y) < -0.4; const c = wet ? hex('#cfe6ee') : p.color(at.x, at.y, at.z); w.kick(at.x, at.y, at.z, c); }
     return hit ? 'alive' : at ? (wet ? 'water' : 'ground') : 'sky'; }
   get sharp() { return this.scale; }
-  dispose() { this.world?.dispose(); this.pen.dispose(); this.gl.dispose(); this.gl.forceContextLoss(); this.canvas.remove(); }
+  dispose() { if (this.gl.getContext().isContextLost()) { this.canvas.remove(); return; } this.world?.dispose(); this.pen.dispose(); this.gl.dispose(); this.gl.forceContextLoss(); this.canvas.remove(); }
 }
