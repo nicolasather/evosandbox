@@ -258,3 +258,24 @@
   #rail .item .g{transition:none}
   #rail .item.hinted .g{animation:none}
 }
+
+/* ── the 3D place (components/scene3d): it brings its own light and lets the page through where it should ── */
+.scene-3d{position:absolute;inset:0 0 var(--news-h,0px);   /* it ends where the news line begins: nothing opaque may lie on the picture */
+  opacity:0;transition:opacity .5s ease}
+.scene-3d.on{opacity:1}
+.scene-3d canvas{display:block;width:100%;height:100%}
+#scene.is3d{opacity:1;-webkit-mask-image:none;mask-image:none}
+#scene.is3d:not(.on){opacity:0}
+#scene.is3d .scene-layer{opacity:0;transition-duration:.6s}
+#scene.is3d .scene-layer *{animation-play-state:paused!important}
+.sp-3d{font-size:10px;width:auto;padding:0 6px;color:var(--bone-3)}
+.sp-3d[aria-pressed="true"]{color:var(--ochre)}
+/* on a full picture the drawings of the pieces need a ground of their own: a patch of the page, soft at its edge */
+.scene-solid #bench .wb-body:not(.wb-part) .wb-art::before{content:"";position:absolute;inset:-9%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ink-0) 88%,transparent) 52%,color-mix(in srgb,var(--ink-0) 55%,transparent) 76%,transparent)}
+.scene-solid #bench .wb-lbl{padding:1px 7px 2px;border-radius:3px;color:var(--bone);background:color-mix(in srgb,var(--ink-0) 78%,transparent);text-shadow:none}
+.scene-solid #bench .wb-empty{place-items:center;color:var(--bone-2);text-shadow:none}
+.scene-solid #bench .wb-empty > span{display:block;padding:10px 18px;border-radius:4px;background:color-mix(in srgb,var(--ink-0) 82%,transparent)}
+.scene-solid #bench-foot{background:linear-gradient(0deg,color-mix(in srgb,var(--ink-0) 90%,transparent) 30%,transparent)}
+.scene-solid #bench-foot :is(.reach,.trail-lbl,.sp-k){color:var(--bone-2)}
+:root[data-theme="cartoon"] .wb-lbl,:root[data-theme="cartoon"] .wb-empty > span{border-radius:999px!important}

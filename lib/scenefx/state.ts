@@ -11,6 +11,8 @@ export const sceneState = {
   /** Eased parallax, -1…1 on each axis (the same numbers that move the layers). */
   px: 0,
   py: 0,
+  /** Set while the 3D place is on screen (components/scene3d): what a touch of the scenery does there, and what was touched. */
+  touch: null as null | ((x: number, y: number) => 'alive' | 'ground' | 'water' | 'sky' | null),
 };
 
 /** The horizontal / vertical travel of a layer with data-depth 1, in scene units. Mirrors SceneBackdrop. */

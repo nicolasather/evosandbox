@@ -264,7 +264,7 @@
 /* the copies that walk have a shadow of their own */
 .crew-walker::before{content:"";position:absolute;left:50%;bottom:-3px;width:58px;height:11px;margin-left:-29px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.5),transparent 70%);translate:0 var(--lift,0)}
 .crew-cord{stroke:#8d6c3f;stroke-width:2.5}
-.crew-page{stroke:none}.crew-page .under{fill:#17120f}.crew-page .flap{fill:#efe6d2;stroke:#b9aa8a;stroke-width:1;filter:drop-shadow(-3px -2px 5px rgba(0,0,0,.35))}
+.crew-page{stroke:none}.crew-page .under{fill:var(--ink-0)}.crew-page .flap{fill:url(#crew-curl);stroke:var(--line-3);stroke-width:1;filter:drop-shadow(-4px -3px 7px rgba(0,0,0,.4))}
 .crew-comet circle{fill:#7d7068;stroke:#4c423c}.crew-comet path{stroke:#ffd37a}
 .crew-actor[data-hover] .crew-rig .rotor{opacity:1;transform:scaleX(1);animation:crew-rotor .11s linear infinite alternate}
 .crew-actor[data-hover] .crew-rot{animation:crew-hover 1.1s ease-in-out infinite alternate}

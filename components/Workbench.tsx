@@ -1807,7 +1807,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
       {empty && !guiding && (
         <p className="wb-empty mono" aria-hidden="true">
-          Put things on the ground.<br />{stages.has('hands') ? 'Bring two or more together — or take up a technique and work one.' : 'Bring two of them together.'}
+          <span>Put things on the ground.<br />{stages.has('hands') ? 'Bring two or more together — or take up a technique and work one.' : 'Bring two of them together.'}</span>
         </p>
       )}
 
