@@ -332,3 +332,6 @@
   #bench .wb-empty{font-size:13px}
   #top .tab,#top .mono{font-size:12.5px}
 }
+
+/* the page of a piece is open: the empty bench says nothing behind it */
+body:has(#panel.open) #bench .wb-empty{opacity:0}

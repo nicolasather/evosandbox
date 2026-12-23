@@ -44,7 +44,7 @@ export function CharacterSettings({ save, onClose }: { save: CrewSave; onClose: 
       <Toggle label="Screen tricks" hint="Out at one side and in at the other, holes in the floor, a heading kicked to pieces. Only for show: nothing is pressed or changed, and it all goes back." checked={s.tricks} disabled={off || !s.worldPlay} onChange={v => set({ tricks: v })} />
       <Toggle label="Wrong-answer pranks" hint="Vex may point at a clearly marked joke choice. It never selects or submits anything." checked={s.answerPranks} disabled={off} onChange={v => set({ answerPranks: v })} />
       <Toggle label="Play and skits" hint="They wander, joke around and put on little scenes between themselves." checked={s.ambientSkits} disabled={off} onChange={v => set({ ambientSkits: v })} />
-      <Toggle label="Item dimension dives" hint="While you inspect something, one may fly into its 3D space. Close it mid-flight and they shout until you inspect it again." checked={s.dives} disabled={off} onChange={v => set({ dives: v })} />
+      <Toggle label="Item dimension dives" hint="While you inspect something, one may fly into its 3D space. Close it mid-flight and they call for help for a moment." checked={s.dives} disabled={off} onChange={v => set({ dives: v })} />
       <Toggle label="Speech bubbles" hint="A few words, one at a time." checked={s.dialogue} disabled={off} onChange={v => set({ dialogue: v })} />
       <Toggle label="Reduce their motion" hint="Always follows your system setting; this only reduces it further." checked={s.reducedMotion} onChange={v => set({ reducedMotion: v })} />
       <button type="button" className="crew-link" onClick={() => crewStore.resetRelationships()}>Reset their history together</button>

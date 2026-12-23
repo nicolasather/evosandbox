@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { CharacterRig } from './CharacterRig';
-import { DIVE_CHANCE, DIVE_COOLDOWN_MS, DIVE_LANDS, diveStore, orbitMs, orbitPoint } from '@/lib/characters/dive';
+import { DIVE_CHANCE, DIVE_COOLDOWN_MS, DIVE_LANDS, SOS_MS, diveStore, orbitMs, orbitPoint } from '@/lib/characters/dive';
 import { carryOn, leapPath } from '@/lib/characters/leap';
 import { startSprings } from '@/lib/characters/physics';
 import { CHARACTERS } from '@/lib/characters/registry';
@@ -15,9 +15,9 @@ interface Run { char: CharacterId; id: string; name: string; rescue: boolean; ms
 const THANKS: Record<CharacterId, string> = { kip: 'You came back!', vex: 'Took you long enough.', orra: 'Retrieval appreciated.' };
 const WOW: Record<CharacterId, string> = { kip: 'It’s huge in here!', vex: 'Nobody touch it.', orra: 'Fascinating from inside.' };
 const SOS: Record<CharacterId, (n: string) => string> = {
-  kip: n => `HELP! I’m stuck inside the ${n}! Inspect it again!`,
-  vex: n => `HEEELP! Get me out of the ${n}! Inspect it. NOW!`,
-  orra: n => `HELP. Trapped within the ${n}. Please inspect it again.`,
+  kip: n => `HELP! I’m stuck inside the ${n}! Pull!`,
+  vex: n => `HEEELP! Get me out of the ${n}!`,
+  orra: n => `HELP. Trapped within the ${n}. Do pull.`,
 };
 
 const artBox = () => document.querySelector<HTMLElement>('#panel.open .exh-art');
@@ -150,13 +150,13 @@ export function DiveLayer({ roster, allowed, reduced, speak, onAway }: {
     return () => { stop(); window.clearTimeout(done); window.clearTimeout(hush); };
   }, [run, phase, host]);
 
-  // stranded and not on screen: scream from the side until the item is inspected again
+  // stranded and not on screen: it peeps in from the side and calls, then gets out by itself
   const sos = !!stranded && !run && allowed && inspect?.id !== stranded.id;
   const who = stranded?.char;
   useEffect(() => {
     if (!sos || !who) return;
-    const t = window.setInterval(() => shout(who), 20_000);
-    return () => window.clearInterval(t);
+    const t = window.setTimeout(() => diveStore.free(), SOS_MS);
+    return () => window.clearTimeout(t);
   }, [sos, who]);
 
   if (typeof document === 'undefined') return null;
@@ -172,7 +172,7 @@ export function DiveLayer({ roster, allowed, reduced, speak, onAway }: {
           {line && speak && <p className="dive-line">{CHARACTERS[run.char].name}: {line}</p>}
         </>, host)}
       {sos && stranded && (
-        <button type="button" className="dive-sos" data-char={stranded.char} onClick={() => shout(stranded.char)} aria-live="assertive">
+        <button type="button" className="dive-sos" data-char={stranded.char} onClick={() => diveStore.free()} aria-live="polite">
           <span className="dive-sos-bubble">{SOS[stranded.char](stranded.name)}</span>
           <span className="dive-sos-peek"><CharacterRig id={stranded.char} size={96} /></span>
         </button>
