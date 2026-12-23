@@ -79,14 +79,25 @@
 #bench-stage:has(.wb) #outcome{min-height:0}
 #outcome > *{pointer-events:auto;max-width:min(520px,92%)}
 #outcome .oc-msg,#outcome .oc-nudge,#outcome .oc-near{text-shadow:0 0 10px var(--ink-0),0 0 3px var(--ink-0)}
-#outcome .oc-win{border:0;background:none;padding:0;gap:14px;
-  text-shadow:0 0 12px var(--ink-0),0 0 3px var(--ink-0)}
+/* the title bar is down: the card moves out from under it */
+:root.immersive:is(.top-pin,.top-show) #outcome{translate:0 calc(var(--top) - 24px)}
+#outcome{transition:translate .34s cubic-bezier(.2,.8,.2,1)}
+/* what was just made: one compact card in the middle, gone again after a while (the thing itself stays on the ground) */
+#outcome .oc-win{grid-template-columns:auto auto auto;width:auto;max-width:min(560px,92%);gap:16px;padding:9px 16px 10px;border:1px solid var(--line-2);border-top:2px solid var(--ochre);
+  background:color-mix(in srgb,var(--ink-1) 92%,transparent);box-shadow:0 12px 32px var(--shadow,rgba(0,0,0,.35));animation:ocLeave .8s 9s ease-in forwards}
+#outcome .oc-win:hover,#outcome .oc-win:focus-within{animation-play-state:paused}
+@keyframes ocLeave{to{opacity:0;translate:0 -10px;visibility:hidden}}
+#outcome .oc-win .oc-tag{font-family:var(--fs-ui);font-size:13px;letter-spacing:0;text-transform:none}
+#outcome .oc-win .oc-name{font-size:30px}
+#outcome .oc-win .oc-route{font-family:var(--fs-ui);font-size:14px;letter-spacing:0;color:var(--bone-3)}
+#outcome .oc-win .chip{font-family:var(--fs-ui);font-size:13px;letter-spacing:0;text-transform:none}
 #outcome .oc-art{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 
 /* the foot strip: guidance, hints, the path — floating, no bars */
 #bench-foot{position:absolute;left:0;right:0;bottom:0;z-index:8;pointer-events:none;
   background:linear-gradient(0deg,color-mix(in srgb,var(--ink-0) 80%,transparent),transparent);
   padding-top:12px}
+#bench-foot[data-empty]{background:none;padding-top:0}
 #bench-foot > *{pointer-events:none}
 @media (min-width:901px){
   /* the foot starts where the inventory ends, so nothing dims it */
@@ -113,7 +124,8 @@
   transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
 #rail[data-open="false"]{transform:translateX(-102%);visibility:hidden;
   transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear .32s}
-#rail .rail-head{border-bottom:0;padding:14px 16px 6px}
+#rail .rail-head{border-bottom:0;padding:14px 16px 8px}
+#rail .rail-head .mono,#rail-tab{font-family:var(--fs-ui);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--bone-2)}
 .rail-hide{color:var(--bone-3);padding:2px 6px;border:1px solid transparent}
 .rail-hide:hover{color:var(--bone);border-color:var(--line-2)}
 #rail .rail-tools{border-bottom:0;padding:4px 14px 6px}
@@ -122,7 +134,7 @@
   border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
   backdrop-filter:blur(4px);transition:color .18s,border-color .18s}
 #rail-tab:hover{color:var(--bone);border-color:var(--ochre)}
-#rail #inv{padding:0 6px 90px}
+#rail #inv{padding:6px 6px 90px}
 #rail .inv-era{padding:12px 12px 3px;background:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .inv-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 0;padding:0 4px}
 
@@ -139,7 +151,7 @@
 #rail .item:hover .g{transform:translateY(-2px) scale(1.08);
   filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) drop-shadow(0 0 8px color-mix(in srgb,var(--ochre) 30%,transparent))}
 #rail .item .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;
-  max-width:100%;font-size:11.5px;line-height:1.2;transform:none;text-shadow:0 0 6px var(--ink-0)}
+  max-width:100%;font-size:13px;line-height:1.2;transform:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .item:hover .nm{transform:none;color:var(--bone)}
 #rail .item .dot{position:absolute;top:10px;right:14px}
 #rail .item.picked{background:none;border-left-color:transparent;transform:none}

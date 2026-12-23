@@ -50,7 +50,8 @@ export function RetentionLayer({ engine, version, entered, view, busy, unlocks }
       {unlocks.has('visitors') && <NpcEncounter engine={engine} visible={onBench && !busy} />}
       <div className="rhud">
         <div className="rnotes" aria-live="polite">
-          {notes.slice(-2).map(n => (
+          {/* achievements are told once there is a Collection to keep them in: before that they are riddles in a corner */}
+          {unlocks.has('collection') && notes.slice(-2).map(n => (
             <div key={n.key} className={`rnote-i rn-${n.kind}`}><b>{n.title}</b>{n.sub && <span>{n.sub}</span>}{n.coins ? <i className="mono">+{n.coins} ◈</i> : null}</div>
           ))}
         </div>

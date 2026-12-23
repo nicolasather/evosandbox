@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { MotionConfig } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { Landing } from './Landing';
@@ -13,9 +13,7 @@ import { Glyph } from './Glyph';
 import { ConfirmDialog } from './ConfirmDialog';
 import { JournalPanel } from './JournalPanel';
 import { MilestonesPanel } from './MilestonesPanel';
-import { MuseumSignal, useMuseumSync } from './museum/MuseumSignal';
 import { MinimumPathChallenge } from './minpath/MinimumPathChallenge';
-import { TradePanel } from './trade/TradePanel';
 import { ExperimentWorkspace } from './experiments/ExperimentWorkspace';
 import { WorldLayer } from './world/WorldLayer';
 import { WorldProgressPanel } from './world/WorldProgressPanel';
@@ -31,12 +29,14 @@ import { UnlockNotice } from './UnlockNotice';
 import { NewsTicker } from './news/NewsTicker';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
 import { useDevOverrides } from '@/lib/dev/overrides';
+import { SWITCHED_OFF } from '@/lib/unlocks/registry';
 import { unlockMemory } from '@/lib/unlocks/store';
+import { ALL_STAGES, stagesFor } from '@/lib/sandbox/stages';
+import { holdGlobe } from '@/lib/world/prefs';
+import { crewStore } from '@/lib/characters/store';
+import { useNextMove } from './sandbox/useNextMove';
 import { diveStore } from '@/lib/characters/dive';
 import type { FeatureId } from '@/lib/unlocks/registry';
-import { CinematicGate } from './cinematic/CinematicGate';
-import { useIntroVisit } from './cinematic/IntroVisit';
-import { VIEW_SCENE, type SceneId } from '@/lib/cinematic/scenes';
 import { Narrator } from '@/lib/narrator/narrator';
 import { Tutor } from '@/lib/learn/tutor';
 import { ContextMenu, type ContextMenuTarget } from './fx/ContextMenu';
@@ -44,6 +44,7 @@ import { ShortcutsOverlay } from './fx/ShortcutsOverlay';
 import { enterFullscreen, installImmersiveTop, installPressFx } from '@/lib/fx';
 import { benchElement, benchSpawn } from '@/lib/craft/bus';
 import { sound } from '@/lib/sound';
+import { isAttentionClaimed, subscribeAttention } from '@/lib/attention';
 import { retentionBus } from '@/lib/retention/bus';
 import { RetentionLayer } from './retention/RetentionLayer';
 import { BenchCrewLink } from './characters/BenchCrewLink';
@@ -63,21 +64,24 @@ const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.Time
 const ArchiveView = dynamic(() => import('./ArchiveView').then(mod => mod.ArchiveView), { ssr: false });
 /* The Earth tab: the player's progress as a world and a number (components/kardashev). */
 const EarthView = dynamic(() => import('./kardashev/EarthView').then(mod => mod.EarthView), { ssr: false });
-/* The Museum carries the whole Humanity exhibit database: loaded only when first opened. */
-const MuseumGallery = dynamic(() => import('./MuseumGallery').then(mod => mod.MuseumGallery), { ssr: false });
+/* The Museum and Trade are switched off (lib/unlocks/registry.ts, SWITCHED_OFF). Their windows are only loaded, and their background
+   work only runs, when they are switched on again. */
+const MuseumLayer = SWITCHED_OFF.has('museum') ? null : dynamic(() => import('./museum/MuseumLayer').then(mod => mod.MuseumLayer), { ssr: false });
+const TradePanel = SWITCHED_OFF.has('trade') ? null : dynamic(() => import('./trade/TradePanel').then(mod => mod.TradePanel), { ssr: false });
 
 /** The unlock that opens each view (the Workspace is always open). */
 const VIEW_FEATURE: Partial<Record<ViewId, FeatureId>> = {
   graph: 'graph', arch: 'archive', time: 'timeline', museum: 'museum', minpath: 'minpath', kardashev: 'earth',
 };
 
+/** Is something holding the centre of the screen (a reveal, an introduction, the globe)? */
+const useAttention = () => useSyncExternalStore(subscribeAttention, isAttentionClaimed, () => false);
+
 export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) {
   const [panelOpen, setPanelOpen] = useState(false);
   /* Material reactions (by-products for pairs with no recipe) are for the main bench. */
   const s = useSandbox({ reactions: true });
   const { engine, version, view, setView, open, clearSlots, setEnding, reset } = s;
-  // the Humanity Museum follows the canonical timeline even while the player is elsewhere
-  useMuseumSync(engine, version, s.entered);
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [fitSignal, setFitSignal] = useState(0);
@@ -88,26 +92,16 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // the saved flag lives in localStorage, so it can only be read on the client, after mount
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setGuideOn(!guideDone()); }, []);
-  const replayGuide = useCallback(() => { clearGuideDone(); setGuideOn(true); }, []);
+  /** Discoveries made when the guide was started: it teaches from there. */
+  const [guideFrom, setGuideFrom] = useState(0);
+  const replayGuide = useCallback(() => { clearGuideDone(); setGuideFrom(Math.max(0, engine.found.size - engine.db.primitives.length)); setGuideOn(true); }, [engine]);
   const [journalOpen, setJournalOpen] = useState(false);
   const [milestonesOpen, setMilestonesOpen] = useState(false);
   const [worldOpen, setWorldOpen] = useState(false);
   const [tradeOpen, setTradeOpen] = useState(false);
   const [labOpen, setLabOpen] = useState(false);
   const [replay, setReplay] = useState(0);
-  /** The cinematic opening currently playing over whatever the player just opened. */
-  const [gate, setGate] = useState<SceneId | null>(null);
-  /** True for ~1.6 s after a gate closes: the screen behind it plays its entrance (see .rv in _cinematic.css). */
-  const [rv, setRv] = useState(false);
-  const closeGate = useCallback(() => {
-    setGate(null);
-    setRv(true);
-    window.setTimeout(() => setRv(false), 1700);
-  }, []);
   const [ctxMenu, setCtxMenu] = useState<ContextMenuTarget | null>(null);
-  /** Once opened, the Museum stays mounted so returning to it is instant. */
-  const [museumMounted, setMuseumMounted] = useState(false);
-  if (view === 'museum' && !museumMounted) setMuseumMounted(true);
   const panelReturn = useRef<HTMLElement | null>(null);
   /** The corner questions: when one appears, which one, and what it opens. */
   const [tutor] = useState(() => new Tutor(Math.random, Date.now()));
@@ -129,7 +123,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
      corner button, the questions and every other mode open as history is reached (lib/unlocks). */
   const unlocks = useUnlocks(engine, version, s.entered && reveal >= 6);
   /** Developer Beta only (always false elsewhere): drop the landing film as soon as it starts. */
-  const skipFilm = useDevOverrides().skipIntros;
+  const dev = useDevOverrides();
+  const skipFilm = dev.skipIntros;
 
   // The world tint follows the furthest era reached — subtle, not a light show.
   // --era-glow is the second, slower half of the same idea: it only grows, so
@@ -137,6 +132,21 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // recolouring with each era shift the way --era-tint does. Independent of
   // the (now eight) player-chosen themes — it warms whichever accent the
   // active theme already uses, rather than adding a colour of its own.
+  /* Which parts of the workspace are on screen: an empty ground at first, then one new thing at a time (lib/sandbox/stages.ts). */
+  const made = Math.max(0, engine.found.size - engine.db.primitives.length);
+  const stages = useMemo(() => (dev.unlockAll ? ALL_STAGES : stagesFor(made)), [dev.unlockAll, made]);
+  // no Earth of one's own yet: finds are told on the discovery page, not on the globe
+  const globeOn = unlocks.has('earth');
+  useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
+  const oneTab = !unlocks.has('earth') && !unlocks.has('archive');
+  useEffect(() => {
+    const c = document.documentElement.classList;
+    c.toggle('stage-no-top', !stages.has('topbar'));
+    c.toggle('stage-no-nav', oneTab);
+    window.dispatchEvent(new Event('evo:layout'));
+    return () => { c.remove('stage-no-top', 'stage-no-nav'); };
+  }, [stages, oneTab]);
+
   const era = engine.currentEra();
   const eraProgress = engine.erasReached().length / Math.max(1, engine.db.eras.length);
   useEffect(() => {
@@ -155,21 +165,12 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     id: e.id, y: 100 - (i + 1) * (100 / eraTotal), h: 100 / eraTotal, op: 0.05 + (i / eraTotal) * 0.07,
   }));
 
-  /** Everything the player opens plays its ~10 s opening the FIRST time it is opened in a visit
-   *  (title, 1–3 cinematic lines, then Space). Not before the landing film has finished. */
-  const visit = useIntroVisit();
-  const playGate = useCallback((id: SceneId) => {
-    if (!(s.entered && reveal >= 6)) return;
-    // each opening plays once per website visit: reopening a view or panel goes straight in
-    if (visit.hasSeen(id)) return;
-    visit.markSeen(id);
-    setGate(id);
-  }, [s.entered, reveal, visit]);
+  /* A tab or a panel opens the moment it is pressed: no title cards in between. The only film is the landing one. */
   const openWorld = useCallback(() => {
     if (!unlocks.has('world')) return;
     unlocks.opened('world');
-    setWorldOpen(true); playGate('world');
-  }, [playGate, unlocks]);
+    setWorldOpen(true);
+  }, [unlocks]);
 
   /** Switching view closes any drawer: an exhibit never follows you between views. */
   const showView = useCallback((v: ViewId) => {
@@ -180,12 +181,10 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     }
     retentionBus.emit({ t: 'view', view: v });
     sound.sfx(v === 'graph' ? 'graph' : v === 'arch' || v === 'time' ? 'archive' : 'tab', 0.6);
-    const scene = VIEW_SCENE[v];
-    if (scene && v !== view) playGate(scene);
     setView(v);
     setPanelOpen(false);
     panelReturn.current = null;
-  }, [setView, view, playGate, unlocks]);
+  }, [setView, unlocks]);
 
   /** Inspect. The exhibit is closed until the player asks for it — pressing
    *  Inspect, the "i" on an inventory item, the I key, the context menu or a
@@ -234,21 +233,13 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     narrator.reset(Date.now());
     unlockMemory.reset(); // everything is locked again, so everything is new again
     diveStore.free(); // the item it was stuck in is locked again, so let it out
+    crewStore.update(c => ({ ...c, unlocked: {}, ceremonySeen: {} })); // they walk on again, and introduce themselves again
+    clearGuideDone(); setGuideFrom(0); setGuideOn(true);
     reset();
     tutor.reset(Date.now());
     setPanelOpen(false);
   }, [reset, tutor, narrator]);
   const cancelReset = useCallback(() => setConfirmOpen(false), []);
-
-  const { setHintError } = s;
-  const aimHint = useCallback((id: string): string | null => {
-    const r = engine.requestHint(id);
-    if ('error' in r) return r.error;
-    setHintError(null);
-    // take the player to the bench, where the hint line lives
-    showView('work');
-    return null;
-  }, [engine, setHintError, showView]);
 
   // one keyboard listener for the page; it reads the latest state through a ref
   const canMilestones = unlocks.has('archive');
@@ -324,8 +315,13 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     const t = window.setTimeout(() => setGreeted(true), 6500);
     return () => window.clearTimeout(t);
   }, [showRemember]);
-  const hint = engine.hintView();
-  const highlightId = engine.coached === 0 ? 'stone' : null;
+  /** Something has the screen, or is about to: the bench's own help waits. */
+  const covered = panelOpen || !!s.ending || confirmOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen;
+  const live = s.entered && reveal >= 6;
+  const attention = useAttention();
+  const guiding = guideOn === true && live && view === 'work' && !s.ending && !confirmOpen && !helpOpen;
+  const next = useNextMove(engine, { active: inputActive && live && guideOn !== null && view === 'work' && !covered && !attention, hands: stages.has('hands') });
+  const nextIds = useMemo(() => next.step?.items.map(n => n.id) ?? [], [next.step]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -342,9 +338,9 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </svg>
       </div>
       <WorldCamera active={s.entered} />
-      <ReactiveField active={s.entered} />
+      <ReactiveField active={s.entered && stages.has('scenery')} />
       <EraShift era={era} index={engine.db.eras.findIndex(e => e.id === era.id)} active={s.entered && reveal >= 6} />
-      <SceneBackdrop era={era.id} active={s.entered && view === 'work'} discovered={engine.found} />
+      <SceneBackdrop era={era.id} active={s.entered && view === 'work'} discovered={engine.found} shown={stages.has('scenery')} />
       <div id="grain" aria-hidden="true" />
       <div id="top-handle" aria-hidden="true"><i /></div>
 
@@ -397,38 +393,36 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           onReset={() => setConfirmOpen(true)}
           onShortcuts={() => setShortcutsOpen(true)}
           unlocks={unlocks}
-          onJournal={() => { setJournalOpen(true); playGate('journal'); }}
+          onJournal={() => setJournalOpen(true)}
           onWorld={openWorld}
-          onTrade={() => { setTradeOpen(true); playGate('trade'); }}
-          onLab={() => { setLabOpen(true); playGate('lab'); }}
+          onTrade={() => { if (unlocks.has('trade')) setTradeOpen(true); }}
+          onLab={() => setLabOpen(true)}
           onMuseum={() => showView('museum')}
           onMilestones={() => setMilestonesOpen(true)}
           onCollection={() => hubUi.open()}
         />
 
-        <div id="views" data-current={view} className={rv ? 'rv' : undefined}>
+        <div id="views" data-current={view}>
           <section className={'view' + (view === 'work' ? ' on' : '')} id="v-work" role="tabpanel" aria-label="Workspace">
             <Bench
               engine={engine}
               active={s.entered && view === 'work'}
               result={s.result}
-              hint={hint}
-              hintError={s.hintError}
               onCombine={s.combineOnBench}
               onProcess={s.processOnBench}
               onBegin={s.dismissResult}
               onOpen={openExhibit}
               onUse={id => s.place(id)}
-              onRequestHint={() => { s.requestHint(); }}
-              onDropHint={() => { engine.dropHint(); s.setHintError(null); }}
-              stuckHint={inputActive && reveal >= 6 && guideOn === false && gate === null
-                && !(panelOpen || s.ending || confirmOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen)}
+              next={{ ...next, visible: !covered && !attention && !guiding }}
+              stages={stages}
+              guiding={guiding}
             />
             <InventoryRail
               engine={engine}
               slotA={s.slotA}
               slotB={s.slotB}
-              highlightId={highlightId}
+              highlightIds={nextIds}
+              stages={stages}
               onPick={s.place}
               onDrop={s.drop}
               onBenchDrop={s.dropOnBench}
@@ -449,9 +443,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
           {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
-          {(view === 'museum' || museumMounted) && (
-            <MuseumGallery engine={engine} version={version} active={view === 'museum'} onOpen={openExhibit} blocked={gate !== null} />
-          )}
+          {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
           <MinimumPathChallenge engine={engine} active={view === 'minpath'} />
 
           {/* outside the three views: a column beside the bench, a drawer over the
@@ -462,7 +454,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
             open={panelOpen}
             onOpen={openExhibit}
             onClose={closePanel}
-            onHint={aimHint}
           />
         </div>
         <ViewVeil view={view} />
@@ -493,9 +484,9 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       </nav>
 
       {/* Help and expressions: small, out of the way, present whenever the workspace is */}
-      {s.entered && reveal >= 6 && view !== 'kardashev' && (
+      {live && stages.has('hands') && view !== 'kardashev' && (
         <div className="sx-tray" data-wb-avoid="off">
-          <EmoteTray />
+          {stages.has('emotes') && <EmoteTray />}
           <button type="button" className="sx-help-btn chip" onClick={() => setHelpOpen(true)} aria-haspopup="dialog"
             aria-label="Help" title="Help">
             <SandboxIcon id="help" size={16} />
@@ -505,12 +496,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
       <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} />
 
-      {guideOn && s.entered && reveal >= 6 && view === 'work' && !s.ending && !confirmOpen && !helpOpen && (
-        <SandboxGuide
-          onFinish={() => setGuideOn(false)}
-          combineKey={s.result?.key ?? 0}
-          lastResult={s.result}
-        />
+      {guiding && !attention && (
+        <SandboxGuide onFinish={() => setGuideOn(false)} combineKey={s.result?.key ?? 0} lastResult={s.result} made={made} start={guideFrom} />
       )}
 
       {s.ending && (
@@ -539,7 +526,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <JournalPanel open={journalOpen} engine={engine} onClose={() => setJournalOpen(false)} />
       <MilestonesPanel open={milestonesOpen} engine={engine} unlocks={unlocks} onClose={() => setMilestonesOpen(false)} />
       <WorldProgressPanel open={worldOpen} engine={engine} onClose={() => setWorldOpen(false)} />
-      <TradePanel open={tradeOpen} engine={engine} onClose={() => setTradeOpen(false)} />
+      {TradePanel && <TradePanel open={tradeOpen} engine={engine} onClose={() => setTradeOpen(false)} />}
       <ExperimentWorkspace open={labOpen} engine={engine} onClose={() => setLabOpen(false)} />
       <WorldLayer engine={engine} version={version} active={s.entered && reveal >= 6} />
 
@@ -552,13 +539,13 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         onClose={closeContextMenu}
       />
 
-      <NarratorView
+      {stages.has('voice') && <NarratorView
         narrator={narrator}
         engine={engine}
         entered={s.entered && reveal >= 6}
         active={s.entered && reveal >= 6 && view === 'work' && !s.ending && !confirmOpen}
         result={s.result}
-      />
+      />}
 
       {s.entered && reveal >= 6 && unlocks.has('quiz') && (
         <QuestionCard
@@ -568,32 +555,25 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         />
       )}
 
-      {/* the restrained in-game moment when history opens a new gallery */}
-      <MuseumSignal onVisit={() => showView('museum')}
-        suppressed={!s.entered || reveal < 6 || view === 'museum' || !!s.ending || gate !== null} />
-
       <RetentionLayer
         engine={engine}
         version={version}
         entered={s.entered && reveal >= 6}
         view={view}
         unlocks={unlocks}
-        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || gate !== null}
+        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen}
       />
       {/* The crew's link to this bench: real progress, readiness, what makes the player busy, and the narrow bench actions. */}
       <BenchCrewLink engine={engine} version={version} active={s.entered && reveal >= 6} mode="main-evolution"
-        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen || gate !== null} view={view} advanced={unlocks.has('companion')} />
+        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen} view={view} advanced={unlocks.has('companion')} />
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
-      <NewsTicker engine={engine} version={version} active={s.entered && reveal >= 6} />
+      <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news')} />
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} onReplay={replayJourney} />
 
       {/* the quiet moment when a new part of the game opens */}
-      <UnlockNotice feature={unlocks.notice} onDone={unlocks.dismissNotice} hidden={gate !== null || !!s.ending || confirmOpen} />
-
-      {/* the opening that plays over whatever was just opened: title, 1–3 lines, Space */}
-      <CinematicGate scene={gate} onClose={closeGate} />
+      <UnlockNotice feature={unlocks.notice} onDone={unlocks.dismissNotice} hidden={attention || !!s.ending || confirmOpen} />
 
       <div id="toasts" aria-live="polite">
         {s.toasts.map(t => (

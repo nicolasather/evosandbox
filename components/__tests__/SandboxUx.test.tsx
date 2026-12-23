@@ -13,9 +13,12 @@ const db = rawDb as unknown as Db;
 describe('Sandbox guide', () => {
   beforeEach(() => { window.localStorage.clear(); });
 
+  const guide = (made: number, over: Partial<Parameters<typeof SandboxGuide>[0]> = {}) => <SandboxGuide onFinish={() => {}} combineKey={0} lastResult={null} made={made} {...over} />;
+  const step = (c: HTMLElement) => c.querySelector('.sx-guide')?.getAttribute('data-step') ?? null;
+
   it('skip ends the guide and remembers it across visits', () => {
     const onFinish = jest.fn();
-    render(<SandboxGuide onFinish={onFinish} combineKey={0} lastResult={null} />);
+    render(guide(0, { onFinish }));
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(guideDone()).toBe(true);
@@ -27,18 +30,38 @@ describe('Sandbox guide', () => {
     expect(guideDone()).toBe(false);
   });
 
-  it('moves on from a picked material on the rail', () => {
-    const { container } = render(<SandboxGuide onFinish={() => {}} combineKey={0} lastResult={null} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' })); // step 1 → 2 is by pick, step 1 is a Continue step
-    const stepAfterIntro = container.querySelector('.sx-guide')!.getAttribute('data-step');
-    expect(stepAfterIntro).toBe('1');
+  it('shows one line at a time and moves on with what the player makes, never with a button', () => {
+    const { container, rerender } = render(guide(0));
+    expect(step(container)).toBe('pair');
+    expect(container.textContent).toMatch(/Wood.*Stone/);
+    rerender(guide(1));
+    expect(step(container)).toBe('own');
+    rerender(guide(2));
+    expect(step(container)).toBeNull();
+    rerender(guide(3));
+    expect(step(container)).toBe('hands');
+  });
+
+  it('is over once the hands have been used', () => {
+    jest.useFakeTimers();
+    const onFinish = jest.fn();
+    render(guide(3, { onFinish }));
     const rail = document.createElement('div');
-    rail.id = 'rail';
-    rail.innerHTML = '<button data-id="stone"></button>';
+    rail.className = 'wb-rail';
+    rail.innerHTML = '<button class="wb-act" data-a="smash"></button>';
     document.body.appendChild(rail);
-    fireEvent.click(rail.querySelector('[data-id="stone"]')!);
-    expect(container.querySelector('.sx-guide')!.getAttribute('data-step')).toBe('2');
+    fireEvent.click(rail.querySelector('button')!);
+    act(() => { jest.advanceTimersByTime(7000); });
+    expect(onFinish).toHaveBeenCalledTimes(1);
     rail.remove();
+    jest.useRealTimers();
+  });
+
+  it('a replay by an advanced player starts at the first line again', () => {
+    const { container, rerender } = render(guide(40, { start: 40 }));
+    expect(step(container)).toBe('pair');
+    rerender(guide(41, { start: 40 }));
+    expect(step(container)).toBe('hands');
   });
 });
 
@@ -73,7 +96,7 @@ describe('Inventory cap', () => {
     window.localStorage.clear();
     const e = new Engine(db);
     const { container } = render(
-      <InventoryRail engine={e} slotA={null} slotB={null} highlightId={null}
+      <InventoryRail engine={e} slotA={null} slotB={null}
         onPick={() => {}} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={() => {}} />,
     );
     expect(e.inventory().length).toBeLessThanOrEqual(12);

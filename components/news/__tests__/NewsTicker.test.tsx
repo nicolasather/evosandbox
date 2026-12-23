@@ -1,54 +1,56 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Engine } from '@/lib/engine';
 import { playDb } from '@/lib/processing';
-import { NewsTicker, NewsTickerView, ROTATE_MS } from '../NewsTicker';
+import { JUST_IN_MS, NewsTicker, NewsTickerView, ROTATE_MS, ROTATE_OVER } from '../NewsTicker';
 import type { NewsEvent } from '@/lib/news/types';
 
-jest.mock('next/link', () => ({ __esModule: true, default: ({ href, children, ...r }: { href: string; children: React.ReactNode }) => <a href={href} {...r}>{children}</a> }));
-
 const ev = (i: number, kind: NewsEvent['kind'] = 'discovery', extra: Partial<NewsEvent> = {}): NewsEvent => ({ id: `e${i}`, kind, seq: i, headline: `Headline ${i}`, source: 'template', ...extra });
+const realMatch = window.matchMedia;
+afterAll(() => { window.matchMedia = realMatch; });
 beforeEach(() => { window.localStorage.clear(); jest.useFakeTimers(); });
 afterEach(() => jest.useRealTimers());
 
+const still = (on: boolean) => { window.matchMedia = ((q: string) => ({ matches: on && /reduced-motion/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false, onchange: null })) as unknown as typeof window.matchMedia; };
+
 describe('NewsTickerView', () => {
+  beforeEach(() => still(false));
   it('shows nothing when inactive or when there is no news', () => {
     const { container, rerender } = render(<NewsTickerView events={[]} active />);
     expect(container).toBeEmptyDOMElement();
     rerender(<NewsTickerView events={[ev(1)]} active={false} />);
     expect(container).toBeEmptyDOMElement();
+    expect(document.documentElement.style.getPropertyValue('--news-h')).toBe('');
   });
-  it('shows the newest headline first with its kind, a milestone detail, and a link to the history', () => {
+  it('starts with the newest headline, its kind and its detail, and makes room for itself', () => {
     render(<NewsTickerView events={[ev(1), ev(2, 'milestone', { detail: 'A plain fact.' })]} active />);
     expect(screen.getByRole('region', { name: 'World news' })).toBeInTheDocument();
     expect(screen.getByText('Headline 2')).toBeInTheDocument();
     expect(screen.getByText('Milestone')).toBeInTheDocument();
     expect(screen.getByText('A plain fact.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /history/i })).toHaveAttribute('href', '/earth');
+    expect(document.documentElement.style.getPropertyValue('--news-h')).not.toBe('');
   });
-  it('rotates through the recent headlines, and pauses while the pointer is on it', () => {
-    render(<NewsTickerView events={[ev(1), ev(2), ev(3)]} active />);
-    expect(screen.getByText('Headline 3')).toBeInTheDocument();
-    act(() => { jest.advanceTimersByTime(ROTATE_MS); });
-    expect(screen.getByText('Headline 2')).toBeInTheDocument();
-    const strip = screen.getByTestId('news-ticker');
-    act(() => { strip.dispatchEvent(new MouseEvent('pointerover', { bubbles: true })); });
-    // React maps onPointerEnter from pointerover/pointerenter; use fireEvent-like dispatch of pointerenter as well
-    act(() => { strip.dispatchEvent(new Event('pointerenter')); });
-    act(() => { jest.advanceTimersByTime(ROTATE_MS * 3); });
-    expect(screen.getByText(/Headline [123]/)).toBeInTheDocument();
+  it('holds up what has just happened, then lets it join the line', () => {
+    const { rerender } = render(<NewsTickerView events={[ev(1)]} active />);
+    expect(screen.queryByText('Just in')).toBeNull();                      // known on arrival: not news
+    rerender(<NewsTickerView events={[ev(1), ev(2)]} active />);
+    expect(screen.getByText('Just in').parentElement).toHaveTextContent('Headline 2');
+    act(() => { jest.advanceTimersByTime(JUST_IN_MS); });
+    expect(screen.queryByText('Just in')).toBeNull();
   });
-  it('a new headline jumps to the front', () => {
-    const { rerender } = render(<NewsTickerView events={[ev(1), ev(2)]} active />);
-    act(() => { jest.advanceTimersByTime(ROTATE_MS); });
-    expect(screen.getByText('Headline 1')).toBeInTheDocument();
-    rerender(<NewsTickerView events={[ev(1), ev(2), ev(3)]} active />);
-    act(() => { jest.advanceTimersByTime(10); });
-    expect(screen.getByText('Headline 3')).toBeInTheDocument();
+  it('the label opens everything so far, newest first', () => {
+    render(<NewsTickerView events={Array.from({ length: 30 }, (_, i) => ev(i))} active />);
+    fireEvent.click(screen.getByRole('button', { name: 'World news' }));
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(30);
+    expect(items[0]).toHaveTextContent('Headline 29');
   });
-  it('only the newest few take part, a long feed does not make the rotation long', () => {
+  it('with reduced motion the headlines stand still and change in place, only the newest few', () => {
+    still(true);
     render(<NewsTickerView events={Array.from({ length: 50 }, (_, i) => ev(i))} active />);
     expect(screen.getByText('Headline 49')).toBeInTheDocument();
-    for (let i = 0; i < 5; i++) act(() => { jest.advanceTimersByTime(ROTATE_MS); });
+    act(() => { jest.advanceTimersByTime(ROTATE_MS); });
+    expect(screen.getByText('Headline 48')).toBeInTheDocument();
+    for (let i = 1; i < ROTATE_OVER; i++) act(() => { jest.advanceTimersByTime(ROTATE_MS); });
     expect(screen.getByText('Headline 49')).toBeInTheDocument();
   });
 });
@@ -70,6 +72,20 @@ describe('NewsTicker with the real engine', () => {
     rerender(<NewsTicker engine={engine} version={3} active />);
     act(() => { jest.advanceTimersByTime(20); });
     expect(screen.getByTestId('news-ticker')).toHaveTextContent(/Sharp Stone/);
-    expect(screen.getByText('Milestone')).toBeInTheDocument();
+    expect(screen.getAllByText('Milestone').length).toBeGreaterThan(0);
+  });
+  it('writes the news down for a new player before the band is on screen', () => {
+    save(RAW);
+    const engine = new Engine(playDb);
+    engine.load();
+    const { rerender } = render(<NewsTicker engine={engine} version={1} active shown={false} />);
+    act(() => { jest.advanceTimersByTime(20); });
+    save([...RAW, 'sharp_stone']);
+    engine.load();
+    rerender(<NewsTicker engine={engine} version={2} active shown={false} />);
+    act(() => { jest.advanceTimersByTime(20); });
+    expect(screen.queryByTestId('news-ticker')).toBeNull();
+    rerender(<NewsTicker engine={engine} version={2} active shown />);
+    expect(screen.getByTestId('news-ticker')).toHaveTextContent(/Sharp Stone/);
   });
 });

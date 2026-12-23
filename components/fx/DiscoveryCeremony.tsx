@@ -33,8 +33,8 @@ const hasSeen = (): boolean => { try { return window.localStorage.getItem(SEEN_K
 type Phase = 'pause' | 'form' | 'expand' | 'materialize' | 'name' | 'done';
 
 export function DiscoveryCeremony({
-  result, onUse, onOpen,
-}: { result: NewResult; onUse: (id: string) => void; onOpen: (id: string) => void }) {
+  result, onOpen,
+}: { result: NewResult; /** Read about it. Left out while the exhibits are not open yet. */ onOpen?: (id: string) => void }) {
   const n = result.node;
   const tag = n.hidden ? 'Hidden find' : n.rar === 'rare' ? 'Rare discovery' : result.firstOfEra ? 'A new era begins' : 'New discovery';
   const reducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -97,9 +97,8 @@ export function DiscoveryCeremony({
         <span className="oc-route mono">{result.a.n} + {result.b.n}</span>
       </div>
       {past('name') && (
-        <div className="oc-actions">
-          <button className="chip" onClick={() => onUse(n.id)} title="Put it on the bench">Use</button>
-          <button className="chip only-narrow" onClick={() => onOpen(n.id)}>Read</button>
+        onOpen && <div className="oc-actions">
+          <button className="chip" onClick={() => onOpen(n.id)}>Read about it</button>
         </div>
       )}
       {!reduced && phase !== 'done' && <CeremonyStage node={n} onDone={landed} />}

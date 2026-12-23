@@ -101,7 +101,12 @@ function stagger(root: Element, seed: string) {
   });
 }
 
-export function SceneBackdrop({ era, active, discovered }: { era: EraId; active: boolean; discovered?: ReadonlySet<string> }) {
+export function SceneBackdrop({ era, active: open, discovered, shown: visible = true }: {
+  era: EraId; active: boolean; discovered?: ReadonlySet<string>;
+  /** false: the ground is still bare (a new player before the first find). Turning true draws the land in. */
+  shown?: boolean;
+}) {
+  const active = open && visible;
   const [scenes, setScenes] = useState<Scene[] | null>(loadedAll);
   const pref = useScenePref();
   const hostRef = useRef<HTMLDivElement>(null);

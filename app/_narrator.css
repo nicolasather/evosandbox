@@ -16,7 +16,7 @@
 
 .nar,.nar-chip{position:fixed;z-index:33;left:calc(var(--rail,238px) + 16px);bottom:16px}
 /* clear of the guide line and the scene picker along the bottom of the bench */
-.nar{bottom:96px}
+.nar{bottom:calc(var(--news-h,0px) + 96px)}
 .nar{display:flex;align-items:flex-start;gap:14px;max-width:min(400px,calc(100vw - var(--rail,238px) - 40px));
   padding:14px 32px 14px 16px;color:var(--bone);
   background:linear-gradient(100deg,

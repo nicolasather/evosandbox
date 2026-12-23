@@ -1,15 +1,37 @@
-/* World news ticker: a thin strip along the bottom of the game, in the game's own tokens. It never blocks the bench: only the
-   strip itself takes clicks. */
-.ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 30px; display: flex; align-items: center; gap: 12px;
-  padding: 0 clamp(10px, 2vw, 24px); background: color-mix(in srgb, var(--ink-0) 88%, transparent); border-top: 1px solid var(--line);
-  color: var(--bone-2); font-family: var(--font-ui); font-size: 12.5px; backdrop-filter: blur(4px); }
-.label { flex: none; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
-.kind { flex: none; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-3); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; line-height: 16px; }
-.kind[data-kind='milestone'] { color: var(--ochre); border-color: var(--ochre); }
-.line { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: tickIn 420ms ease-out; }
-.detail { color: var(--bone-3); margin-left: 8px; }
-.more { flex: none; color: var(--bone-3); text-decoration: none; font-size: 11.5px; }
-.more:hover, .more:focus-visible { color: var(--bone); text-decoration: underline; }
-@keyframes tickIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 640px) { .detail { display: none; } .label { display: none; } }
-@media (prefers-reduced-motion: reduce) { .line { animation: none; } }
+/* World news: a band along the very bottom. Everything else stands on it (--news-h). Only the band itself takes clicks. */
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--news-h,40px);display:flex;align-items:stretch;color:var(--bone);
+  background:var(--ink-1);border-top:2px solid var(--ochre);font-family:var(--fs-ui,inherit);font-size:16px;animation:tkUp .6s cubic-bezier(.2,.8,.2,1) both}
+.label{flex:none;position:relative;z-index:3;display:flex;align-items:center;gap:9px;padding:0 16px 0 14px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;
+  color:var(--on-ochre,#fff);background:var(--ochre);border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:24px}
+.label i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:tkLive 2.2s ease-in-out infinite}
+.label[data-live] i{animation-duration:.55s}
+.label:focus-visible{outline:2px solid var(--bone);outline-offset:-4px}
+.view{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent)}
+.track{display:flex;align-items:center;width:max-content;height:100%;will-change:transform}
+.car{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding-right:34px}
+.track .car{padding-right:0}
+.track .car::after{content:"";width:7px;height:7px;margin:0 28px 0 18px;rotate:45deg;background:var(--ochre);opacity:.8}
+.kind{flex:none;font-size:12.5px;font-weight:700;line-height:1;padding:5px 8px;color:var(--bone);background:color-mix(in srgb,var(--bone) 12%,transparent)}
+.kind[data-kind='milestone'],.kind[data-kind='era_open'],.kind[data-kind='era_complete']{color:var(--ink-1);background:var(--bone)}
+.head{font-weight:600}
+.detail{color:var(--bone-2);font-size:15px}
+/* what has just happened, held up in front of the line */
+.just{position:absolute;z-index:2;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;gap:14px;padding-left:148px;overflow:hidden;
+  color:var(--ink-1);background:var(--bone);animation:tkJust 5.2s cubic-bezier(.2,.8,.2,1) both}
+.just b{flex:none;font-size:14px;color:var(--ochre);font-weight:800}
+.just .kind{color:var(--bone);background:var(--ink-1)}
+.just .detail{color:inherit;opacity:.72;overflow:hidden;text-overflow:ellipsis}
+.just .car{min-width:0;overflow:hidden}
+/* everything so far */
+.past{position:absolute;left:0;bottom:100%;width:min(620px,100vw);max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain;background:var(--ink-1);border:2px solid var(--ochre);border-left:0;
+  box-shadow:0 -20px 50px var(--shadow,rgba(0,0,0,.4));animation:tkUp .3s ease-out both}
+.past ol{margin:0;padding:6px 0;list-style:none}
+.past li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.past li:last-child{border-bottom:0}
+@keyframes tkUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes tkLive{0%,100%{opacity:1;scale:1}50%{opacity:.35;scale:.7}}
+@keyframes tkJust{0%{transform:translateY(100%)}9%{transform:none}91%{transform:none}100%{transform:translateY(100%)}}
+@media (max-width:900px){.ticker{bottom:var(--nav-h,0px)}}
+@media (max-width:640px){.ticker{font-size:14px}.label{font-size:12.5px;padding-left:10px}.detail{display:none}.just{padding-left:122px;gap:8px}.just b{display:none}}
+@media (prefers-reduced-motion:reduce){.ticker,.just,.past,.label i{animation:none}}

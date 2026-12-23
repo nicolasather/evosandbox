@@ -107,9 +107,8 @@ function SourceLink({ s }: { s: Source }) {
 }
 
 function Closed({
-  engine, node, onHint,
-}: { engine: Engine; node: Discovery; onHint: (id: string) => string | null }) {
-  const [msg, setMsg] = useState<string | null>(null);
+  engine, node,
+}: { engine: Engine; node: Discovery }) {
   const eraName = engine.db.eras.find(e => e.id === node.era)?.name ?? node.era;
   const d = engine.distance(node.id);
   const tier = node.stone_age_tier ? engine.gate(node.stone_age_tier) : null;
@@ -132,10 +131,6 @@ function Closed({
         <p className="lead">Somewhere in {eraName}. What it is — and how to make it — stays closed until you find it.</p>
         <p className="mono" style={{ color: 'var(--bone-3)' }}>{status}</p>
         {gate && <p className="mono" style={{ color: 'var(--bone-4)', marginTop: 6 }}>{LOCK_MESSAGE}</p>}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-          <button className="chip" onClick={() => setMsg(onHint(node.id))}>Aim my hints here</button>
-        </div>
-        {msg && <p className="mono" style={{ color: 'var(--ochre)', marginTop: 10 }}>{msg}</p>}
       </section>
       {!node.state && (
       <section className="sec">
@@ -155,7 +150,7 @@ function Closed({
 }
 
 export function ExhibitPanel({
-  engine, node, open, onOpen, onClose, onHint,
+  engine, node, open, onOpen, onClose,
 }: {
   engine: Engine;
   node: Discovery | null;
@@ -164,8 +159,6 @@ export function ExhibitPanel({
   open: boolean;
   onOpen: (id: string) => void;
   onClose: () => void;
-  /** Point the hint system at an undiscovered entry; returns an error line or null. */
-  onHint: (id: string) => string | null;
 }) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -268,7 +261,7 @@ export function ExhibitPanel({
         </div>
       </div>
 
-      {!known ? <Closed key={node.id} engine={engine} node={node} onHint={onHint} /> : (
+      {!known ? <Closed key={node.id} engine={engine} node={node} /> : (
 
       <div className="exh-body" key={node.id}>
         <section className="sec">

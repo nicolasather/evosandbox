@@ -1,10 +1,37 @@
-/* The quiet-spell hint: one line of text, centred at 50% of the viewport width and a third of the way down.
-   It never takes the pointer, so merging underneath it is never blocked. */
-.slot{position:fixed;left:50%;top:33.333vh;top:33.333dvh;transform:translate(-50%,-50%);z-index:55;
-  width:max-content;max-width:min(92vw,520px);pointer-events:none}
-.line{margin:0;text-align:center;font-size:15px;line-height:1.45;color:var(--bone);
-  background:var(--ink-2);border:1px solid var(--line-2);border-left:2px solid var(--ochre);
-  padding:10px 18px;animation:hintComeAndGo 8s ease both}
-@keyframes hintComeAndGo{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}100%{opacity:0}}
-@media (max-width:760px){.slot{max-width:90vw}.line{font-size:14px;padding:9px 14px}}
-@media (prefers-reduced-motion:reduce){.line{animation:none}}
+/* THE NEXT STEP: a recipe in the middle of the screen, a little above the centre. Only the card itself takes the pointer. */
+.slot{position:fixed;left:calc(50% + var(--next-shift,0px));top:31vh;top:31dvh;transform:translate(-50%,-50%);z-index:56;pointer-events:none;
+  width:max-content;max-width:min(94vw,640px)}
+.card{position:relative;pointer-events:auto;padding:14px 34px 13px;text-align:center;color:var(--bone);
+  background:color-mix(in srgb,var(--ink-2) 94%,transparent);border:2px solid var(--ochre);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--ochre) 14%,transparent),0 22px 60px var(--shadow,rgba(0,0,0,.45));
+  animation:nsIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.halo{position:absolute;inset:-2px;border:2px solid var(--ochre);pointer-events:none;animation:nsHalo 2.6s ease-out infinite}
+.kick{margin:0 0 6px;font-family:var(--fs-ui,inherit);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre)}
+.row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.cell{display:inline-flex;align-items:center;gap:6px}
+.piece{display:flex;flex-direction:column;align-items:center;gap:4px;width:112px;padding:6px 4px;color:inherit;background:none;border:1px solid transparent;cursor:pointer;
+  transition:border-color .18s,background .18s}
+.piece:hover,.piece:focus-visible{border-color:var(--line-3,var(--line-2));background:color-mix(in srgb,var(--bone) 6%,transparent)}
+.art,.tool{display:grid;place-items:center;width:74px;height:74px}
+.art :global(.glyph-host),.art svg{width:74px;height:74px;display:block}
+.tool{border:1px dashed var(--ochre);color:var(--bone)}
+.name{font-size:16px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
+.plus{font-size:28px;line-height:1;color:var(--ochre);font-weight:600;margin-bottom:22px}
+.how{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--bone-2)}
+.how b{color:var(--bone);font-weight:600}
+.x{position:absolute;top:2px;right:4px;width:32px;height:32px;font-size:20px;line-height:1;color:var(--bone-3);background:none;border:0;cursor:pointer}
+.x:hover,.x:focus-visible{color:var(--bone)}
+/* the two pieces lean in, touch, and part again */
+.piece[data-side='left'] .art{animation:nsLeft 1.9s ease-in-out infinite}
+.piece[data-side='right'] .art{animation:nsRight 1.9s ease-in-out infinite}
+.piece[data-side='mid'] .art,.piece[data-side='only'] .art{animation:nsBob 1.9s ease-in-out infinite}
+.piece[data-side='tool'] .tool{animation:nsTool 1.9s ease-in-out infinite}
+@keyframes nsIn{from{opacity:0;transform:translateY(-22px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes nsHalo{0%{opacity:.75;transform:none}70%,100%{opacity:0;transform:scale(1.07,1.16)}}
+@keyframes nsLeft{0%,18%,100%{transform:none}46%,58%{transform:translateX(13px) rotate(5deg)}}
+@keyframes nsRight{0%,18%,100%{transform:none}46%,58%{transform:translateX(-13px) rotate(-5deg)}}
+@keyframes nsBob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@keyframes nsTool{0%,20%,100%{transform:none}48%,56%{transform:translateX(12px) rotate(14deg)}}
+@media (max-width:760px){.slot{top:30vh;top:30dvh;max-width:94vw}.card{padding:12px 26px 11px}.piece{width:92px}.art,.tool,.art :global(.glyph-host),.art svg{width:60px;height:60px}.name{font-size:15px}}
+@media (max-height:620px){.slot{top:36vh;top:36dvh}}
+@media (prefers-reduced-motion:reduce){.card,.halo,.piece .art,.piece .tool{animation:none!important}.halo{display:none}}

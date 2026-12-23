@@ -76,6 +76,14 @@ export function Cursor() {
       setState('');
     };
 
+    /* What is under a pointer that is not moving can change by itself (the BEGIN button leaves, a panel opens). Look again now and
+       then, or the frame of a button that is gone stays hanging in the middle of the game. */
+    const recheck = window.setInterval(() => {
+      if (!state || dragging || document.hidden || !el.classList.contains('on')) return;
+      const t = document.elementFromPoint(x, y);
+      if (t) onMove({ clientX: x, clientY: y, target: t } as unknown as PointerEvent);
+    }, 250);
+
     const onLeave = () => el.classList.remove('on');
     const onDragStart = () => { dragging = true; setState('dragging'); };
     const onDragEnd = () => { dragging = false; setState(''); };
@@ -87,6 +95,7 @@ export function Cursor() {
     paint();
 
     return () => {
+      window.clearInterval(recheck);
       document.documentElement.classList.remove('has-cursor');
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerleave', onLeave);

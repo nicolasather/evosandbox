@@ -12,7 +12,7 @@ function setup() {
   const onInspect = jest.fn();
   const utils = render(
     <InventoryRail
-      engine={e} slotA={null} slotB={null} highlightId={null}
+      engine={e} slotA={null} slotB={null}
       onPick={onPick} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={onInspect}
     />,
   );
@@ -68,7 +68,7 @@ describe('InventoryRail (explanations only on request)', () => {
     const ids = db.nodes.map(n => n.id);
     window.localStorage.setItem('evo.sandbox.v1', JSON.stringify({ v: 5, order: ids, known: [], bag: ids, steps: [], failed: 0, failedPairs: [], seen: ids, lockedPairs: [], streak: 0, coached: 2, when: {} }));
     expect(e.load()).toBe(true);
-    const { container } = render(<InventoryRail engine={e} slotA={null} slotB={null} highlightId={null} onPick={() => {}} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={() => {}} />);
+    const { container } = render(<InventoryRail engine={e} slotA={null} slotB={null} onPick={() => {}} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /^Show all/ }));
     expect(container.querySelectorAll('.item')).toHaveLength(240);
     fireEvent.click(screen.getByRole('button', { name: /^Show 240 more/ }));

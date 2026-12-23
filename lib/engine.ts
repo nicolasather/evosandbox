@@ -218,6 +218,10 @@ export class Engine {
   /** For the personal journal (never shown as a live counter, only a recap): discoveries made, and how many were made while a hint past level 0 was open on them. */
   discoveredCount = 0;
   private hintedCount = 0;
+  /** The result of the recipe the interface is showing to a stuck player (lib/sandbox/nextStep.ts). Not saved. */
+  private shown: string | null = null;
+  /** A stuck player is being shown how to make this. If it is what they make next, the journal counts it as helped. */
+  noteShown(id: string | null): void { this.shown = id; }
 
   /** True once saved progress has been restored into this engine. */
   resumed = false;
@@ -868,7 +872,7 @@ export class Engine {
     } else if (this.hint.target && this.found.has(this.hint.target)) {
       this.hint = { ...NO_HINT };
     }
-    if (isNew) { this.discoveredCount++; if (solvedHint) this.hintedCount++; }
+    if (isNew) { this.discoveredCount++; if (solvedHint || this.shown === rid) this.hintedCount++; this.shown = null; }
 
     const unlocked = this.runUnlocks();
     const opened = this.getUnlockedTiers().filter(t => !opensBefore.includes(t));
@@ -1063,11 +1067,24 @@ export class Engine {
   hasRoute(id: string, a: string, b: string) { return this.routes.has(routeKey(id, a, b)); }
   hasRouteOf(id: string, ids: readonly string[]) { return this.routes.has(setKey(id, ids)); }
   hasViaRoute(id: string, v: ProcessRoute) { return this.routes.has(viaKey(id, v)); }
+  /** Every way in there is and how many are walked. The top bar asks on every change, so nothing here goes over the whole
+   *  catalogue twice: the total is counted once, and what is walked is read off the walked routes themselves. */
   routeTotals() {
-    let total = 0, found = 0;
-    this.db.nodes.forEach(n => { total += (n.rec?.length ?? 0) + (n.via?.length ?? 0); });
-    this.db.nodes.forEach(n => { found += this.routeCount(n.id).found; });
-    return { found, total };
+    if (!this.routesInDb || this.routesInDb.nodes !== this.db.nodes.length) {
+      let total = 0;
+      this.db.nodes.forEach(n => { total += (n.rec?.length ?? 0) + (n.via?.length ?? 0); });
+      this.routesInDb = { nodes: this.db.nodes.length, total };
+    }
+    const ids = this.catalogueIds();
+    let found = 0;
+    this.routes.forEach(k => { if (ids.has(k.slice(0, k.indexOf('|')))) found++; });
+    return { found, total: this.routesInDb.total };
+  }
+  private routesInDb: { nodes: number; total: number } | null = null;
+  private staticIds: Set<string> | null = null;
+  private catalogueIds(): Set<string> {
+    if (!this.staticIds || this.staticIds.size !== this.db.nodes.length) this.staticIds = new Set(this.db.nodes.map(n => n.id));
+    return this.staticIds;
   }
 
   /* ── what is within reach ───────────────────────────────────────────── */
@@ -1381,8 +1398,11 @@ export class Engine {
 
   stats(): Stats {
     let core = 0, hidden = 0, rare = 0;
-    this.db.nodes.forEach(n => {
-      if (!this.found.has(n.id)) return;
+    const ids = this.catalogueIds();
+    // what is held, not the whole catalogue (items made while playing are not part of the catalogue's counts)
+    this.found.forEach(id => {
+      if (!ids.has(id)) return;
+      const n = this.byId[id];
       if (n.hidden) hidden++; else core++;
       if (n.rar === 'rare') rare++;
     });

@@ -225,7 +225,7 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
 /* ═════════════ 5. THE BIG CORNER TILES ═════════════ */
 .top-actions{gap:16px;align-items:center}
 .dock{display:flex;align-items:center;gap:12px}
-.util{display:grid;grid-template-columns:repeat(3,34px);gap:6px;align-items:center}
+.util{display:flex;gap:6px;align-items:center}
 .util .icon-btn{width:34px;height:34px;border-radius:0;
   background:linear-gradient(160deg,color-mix(in srgb,var(--t2) 90%,transparent),color-mix(in srgb,var(--t1) 90%,transparent));
   border:1px solid color-mix(in srgb,var(--t3) 22%,transparent);

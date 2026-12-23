@@ -46,9 +46,14 @@ export interface Playback {
   shorten: boolean;
 }
 
+/* The first few finds are nearly all major inventions. Until the player has an Earth of their own (the Earth tab) the globe stays
+   away and the ordinary discovery page speaks for them, so a newcomer is not taken off the bench at every find. */
+let held = false;
+export function holdGlobe(on: boolean): void { held = on; }
+
 /** What to do right now, from the visitor's choice and the device. */
 export function playback(mode: WorldMode = worldModePref()): Playback {
-  if (mode === 'off') return { enabled: false, motion: 'reduced', shorten: true };
+  if (mode === 'off' || held) return { enabled: false, motion: 'reduced', shorten: true };
   if (prefersReducedMotion()) return { enabled: true, motion: 'reduced', shorten: false };
   return { enabled: true, motion: 'full', shorten: mode === 'quick' };
 }

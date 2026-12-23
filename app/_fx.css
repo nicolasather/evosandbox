@@ -9,12 +9,16 @@
 :root.immersive #app{grid-template-rows:minmax(0,1fr)}
 :root.immersive #top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;
   transform:translateY(-101%);transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s}
-:root.immersive.top-show #top{transform:none;box-shadow:0 16px 44px var(--shadow)}
+:root.immersive.top-pin #top,:root.immersive.top-show #top{transform:none;box-shadow:0 16px 44px var(--shadow)}
 :root.immersive body:has(#app.on) #top-handle{display:block;position:fixed;top:0;left:50%;z-index:59;
   width:140px;height:12px;transform:translateX(-50%);pointer-events:none}
 #top-handle i{display:block;width:46px;height:3px;margin:4px auto 0;background:var(--line-3);
   transition:opacity .3s,width .3s;animation:handleHint 3.2s ease-in-out 1.2s 3}
-:root.top-show #top-handle i{opacity:0}
+:root.top-show #top-handle i,:root.top-pin #top-handle i{opacity:0}
+/* the first finds: no title bar and no tab bar yet (lib/sandbox/stages.ts) */
+:root.stage-no-top :is(#top,#top-handle){display:none!important}
+:root.stage-no-nav #mtabs{display:none}
+@media (max-width:900px){:root.stage-no-top{--top:0px}:root.stage-no-nav{--nav-h:0px}}
 @keyframes handleHint{0%,100%{width:46px;background:var(--line-3)}50%{width:92px;background:var(--ochre)}}
 
 /* ── scene backdrops (components/SceneBackdrop.tsx) ───────────────────── */

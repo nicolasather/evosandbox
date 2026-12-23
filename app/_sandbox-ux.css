@@ -3,29 +3,34 @@
 
 .sx-iconlabel { display: inline-flex; align-items: center; gap: 6px; }
 
-/* ---- first-time guide: one card, bottom centre, above the views ---- */
+/* ---- first-time guide: one line in the empty upper part of the screen; no card, no buttons but Skip ---- */
 .sx-guide {
-  position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%);
-  z-index: 60; width: min(460px, calc(100vw - 32px));
-  padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--ink-2); color: var(--bone);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  position: fixed; left: calc(50% + var(--guide-shift, 0px)); top: 25vh; top: 25dvh; transform: translateX(-50%);
+  z-index: 50; width: max-content; max-width: min(720px, calc(100vw - 32px)); text-align: center; color: var(--bone); pointer-events: none;
 }
-.sx-guide-text { margin: 0 0 10px; line-height: 1.45; font-size: 14px; }
-.sx-guide-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.sx-guide-count { color: var(--bone-4); font-size: 11px; }
-.sx-guide-acts { display: flex; gap: 8px; }
+.sx-guide-text { margin: 0; font-family: var(--fs-display, inherit); font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; text-wrap: balance;
+  text-shadow: 0 0 22px var(--ink-0), 0 0 6px var(--ink-0); animation: sxGuideIn 700ms cubic-bezier(.2,.7,.2,1) both; }
+.sx-guide-text b { font-weight: inherit; color: var(--ochre); }
+.sx-guide-skip { pointer-events: auto; margin-top: 12px; padding: 6px 14px; font: inherit; font-size: 14px; color: var(--bone-3); background: none; border: 0; cursor: pointer; }
+.sx-guide-skip:hover, .sx-guide-skip:focus-visible { color: var(--bone); text-decoration: underline; }
+@keyframes sxGuideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (min-width: 901px) { .sx-guide { --guide-shift: calc(var(--rail-w, 280px) / 2); } }
+@media (max-width: 720px) { .sx-guide { top: 11vh; top: 11dvh; } }
 
-/* on a phone the materials sit at the bottom-left, so the card moves to the top and never covers them */
-@media (max-width: 720px) {
-  .sx-guide { top: 64px; bottom: auto; transform: translateX(-50%); }
-}
+/* the hand that shows the first move */
+.sx-hand { position: fixed; left: 0; top: 0; z-index: 61; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.sx-hand svg { position: absolute; left: -14px; top: -6px; fill: var(--ink-1); stroke: var(--bone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 6px 8px var(--shadow, rgba(0,0,0,.4))); }
+.sx-hand-wood { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ochre); opacity: .9; }
 
-/* the one element a step points at: a steady ring, no motion */
-.sx-guide-hl {
-  outline: 2px solid var(--bone); outline-offset: 3px; border-radius: 8px;
-  position: relative; z-index: 59;
-}
+/* the one element a line points at: a slow, warm pulse */
+.sx-guide-hl { position: relative; z-index: 59; border-radius: 8px; animation: sxGuideHl 1.7s ease-in-out infinite; }
+@keyframes sxGuideHl { 0%, 100% { box-shadow: 0 0 0 2px var(--ochre); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ochre) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .sx-guide-text, .sx-guide-hl { animation: none; } .sx-guide-hl { box-shadow: 0 0 0 3px var(--ochre); } }
+
+/* parts of the workspace arrive one at a time (lib/sandbox/stages.ts): each fades up once, when it is first there */
+.stage-in { animation: stageIn 900ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes stageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stage-in { animation: none; } }
 
 /* ---- Help panel ---- */
 .sx-help-scrim {
@@ -46,7 +51,7 @@
 .sx-help-foot { margin-top: 18px; }
 
 /* ---- expressions tray + help button, bottom-right, small ---- */
-.sx-tray { position: fixed; right: 12px; bottom: 70px; z-index: 55; display: flex; align-items: flex-end; gap: 8px; }
+.sx-tray { position: fixed; right: 12px; bottom: calc(var(--nav-h, 0px) + var(--news-h, 0px) + 14px); z-index: 55; display: flex; align-items: flex-end; gap: 8px; }
 .sx-help-btn { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; }
 .sx-emote { position: relative; }
 .sx-emote-toggle { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; }

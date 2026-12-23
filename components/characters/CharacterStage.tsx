@@ -16,7 +16,9 @@ import { TRAITS_OF } from '@/lib/characters/world/catalogue';
 import type { RClass } from '@/lib/processing/reactions';
 import { CharacterDisclosure, CharacterSettings } from './CharacterSettings';
 import { CharacterPrankTag, CharacterSpeechBubble } from './CharacterSpeechBubble';
-import { CharacterUnlockCeremony } from './CharacterUnlockCeremony';
+import { CrewIntro } from './CrewIntro';
+import { isAttentionClaimed } from '@/lib/attention';
+import { isWorldBusy } from '@/lib/world/bus';
 import { actionRegistry } from '@/lib/characters/actions';
 import { playClip, type Playing } from '@/lib/characters/animator';
 import { attachRetentionBridge } from '@/lib/characters/bridge';
@@ -145,8 +147,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const [ready, setReady] = useState(mode !== 'main-evolution');
   const [line, setLine] = useState<ShownLine | null>(null);
   const [prankFor, setPrankFor] = useState<CharacterId | null>(null);
-  const [appeared, setAppeared] = useState<Partial<Record<CharacterId, boolean>>>({ kip: true });
+  const [appeared, setAppeared] = useState<Partial<Record<CharacterId, boolean>>>({});
+  /** who is introducing itself right now, large, with everything else dark */
   const [ceremony, setCeremony] = useState<CharacterId | null>(null);
+  const intro = useRef<CharacterId | null>(null);
+  const quietSince = useRef(0);
   const [panel, setPanel] = useState(false);
   const [ask, setAsk] = useState(false);
   const [tucked, setTucked] = useState(false);
@@ -226,7 +231,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   const getGeo = useCallback((): Geo => {
     const de = document.documentElement;
-    return makeGeo(de.clientWidth, de.clientHeight, size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
+    // the world news line, once it is there, is the floor they walk on: they never stand in front of the headlines
+    return makeGeo(de.clientWidth, de.clientHeight - (parseFloat(de.style.getPropertyValue('--news-h')) || 0), size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
   }, []);
 
   /** the shadow on the ground under a creature (null: there is no ground there, it is on a wall) */
@@ -1086,7 +1092,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   useEffect(() => {
     const d = dir();
     d.setSettings(save.settings); d.disclosureSeen = save.disclosureSeen;
-    d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && (appeared[c] || c === 'kip')));
+    d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && appeared[c]));
     if (!save.settings.enabled) cancelAll();
   }, [save, appeared, away, dir, cancelAll]);
 
@@ -1137,14 +1143,16 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     guideActive: !!document.querySelector('.guide-glow, .sx-guide, [data-guide-step]'),
   })), []);
 
-  // real progress → roster. Kip is there from the start; the others arrive with a ceremony, once.
+  // real progress → roster. Each one arrives once, by introducing itself (CrewIntro).
   useEffect(() => {
     const apply = () => {
       for (const id of crewProgress.earned()) {
         const fresh = crewStore.unlock(id);
-        if ((fresh || !crewStore.get().ceremonySeen[id]) && id !== 'kip' && !pending.current.includes(id)) pending.current.push(id);
+        if ((fresh || !crewStore.get().ceremonySeen[id]) && !pending.current.includes(id) && intro.current !== id) pending.current.push(id);
       }
-      for (const c of CHARACTER_IDS) if (crewStore.get().ceremonySeen[c]) setAppeared(a => (a[c] ? a : { ...a, [c]: true }));
+      // on the floor: whoever is earned and has been met ("Start over" sends them all away again)
+      const seen = crewStore.get().ceremonySeen, here = crewProgress.earned().filter(c => seen[c]);
+      setAppeared(a => (CHARACTER_IDS.every(c => !!a[c] === here.includes(c)) ? a : Object.fromEntries(here.map(c => [c, true]))));
     };
     apply();
     return crewProgress.subscribe(apply);
@@ -1203,8 +1211,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     window.addEventListener('wheel', key, { passive: true });
     window.addEventListener('scroll', scroll, { passive: true, capture: true });
     document.addEventListener('visibilitychange', vis);
+    const floor = () => { for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c]) paint(c); };
+    window.addEventListener('evo:layout', floor);
     window.addEventListener('resize', resize);
     return () => {
+      window.removeEventListener('evo:layout', floor);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('evo:piece-drop', piece);
       window.removeEventListener('keydown', key); window.removeEventListener('wheel', key);
@@ -1212,7 +1223,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', resize);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [dir, cancelAll, startIdle, appeared, setS, homeS, play, giveAt, stopGlide]);
+  }, [dir, cancelAll, startIdle, appeared, setS, homeS, paint, play, giveAt, stopGlide]);
 
   // THE scheduler: one timer for the whole crew
   useEffect(() => {
@@ -1251,17 +1262,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         el.style.setProperty('--bshift', `${Math.round(shift)}px`);
       }
       // ceremony queue: only at a quiet moment
-      if (!ceremonyBusy.current && pending.current.length && d.calm() && !gateRef.current) {
+      // someone new walks on: when nothing else has the screen and the player's hands are empty, held for two ticks so it never cuts in
+      const still = !intro.current && pending.current.length > 0 && !gateRef.current && !document.hidden && !pointerDown.current && !isAttentionClaimed() && !isWorldBusy()
+        && !document.querySelector('[aria-modal="true"]:not([hidden]),#panel.open') && (modeRef.current !== 'main-evolution' || document.getElementById('views')?.dataset.current === 'work');
+      quietSince.current = still ? quietSince.current + 1 : 0;
+      if (quietSince.current >= 2) {
         const id = pending.current.shift()!;
-        ceremonyBusy.current = true;
-        setAppeared(a => ({ ...a, [id]: true }));
+        quietSince.current = 0; intro.current = id;
         setCeremony(id);
-        later(() => {
-          stopGlide(id); setS(id, homeS(id)); face(id, -1);
-          void play([id], 'transform-unlock-evolution', 'major');
-          emitCrew(modeRef.current, 'crew-arrive-together', { characterId: id }, 'crew');
-        }, 120);
-        later(() => { crewStore.markCeremony(id); setCeremony(null); ceremonyBusy.current = false; }, 4200);
       }
       // the one-time note about bench turns, asked at a natural idle moment
       const s = crewStore.get();
@@ -1270,7 +1278,6 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])');
       setTucked(x => (x === t ? x : t));
     };
-    const ceremonyBusy = { current: false };
     const id = window.setInterval(tick, 1000);
     const sub = d.speech.subscribe(setLine);
     return () => { window.clearInterval(id); sub(); };
@@ -1293,6 +1300,22 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (c) { const el = actors.current[c]; if (el) bodies.drop(el); stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
     if (prev) { roaming.current[prev] = false; later(() => { setS(prev, bottomS(getGeo(), window.innerWidth * DIVE_LANDS, 0)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
   }, [bodies, dir, getGeo, later, play, setS, startIdle, stopGlide, stopIdle]);
+
+  /** where on the floor the small one will be standing when the big one comes down */
+  const landingOf = useCallback(() => { const g = getGeo(), p = pointAt(g, homeS(intro.current ?? 'kip')); return { x: p.x, y: p.y, size: g.S }; }, [getGeo, homeS]);
+  const onIntroduced = useCallback(() => {
+    const id = intro.current; if (!id) return;
+    intro.current = null;
+    crewStore.markCeremony(id);
+    setAppeared(a => ({ ...a, [id]: true }));
+    setCeremony(null);
+    later(() => {
+      stopGlide(id); setS(id, homeS(id)); face(id, -1);
+      const p = pointAt(getGeo(), place.current[id].s); puff(p.x, p.y, 6);
+      void play([id], 'leap-land', 'major');
+      emitCrew(modeRef.current, 'crew-arrive-together', { characterId: id }, 'crew');
+    }, 60);
+  }, [face, getGeo, homeS, later, play, puff, setS, stopGlide]);
 
   /* ── the creature's own controls ──────────────────────────────── */
 
@@ -1318,7 +1341,18 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const pressEnd = () => window.clearTimeout(pressTimer.current);
   useEffect(() => () => { window.clearTimeout(pressTimer.current); window.clearTimeout(clickTimer.current); window.clearTimeout(prankTimer.current); }, []);
 
-  if (!mounted || !save.settings.enabled) return null;
+  if (!mounted) return null;
+  /* The way to the settings stays as long as anyone has been met, also with the whole crew switched off: it is the only way to call them back. */
+  const met = CHARACTER_IDS.some(c => appeared[c]);
+  const controls = (
+    <>
+      {met && <button ref={settingsBtn} type="button" className="crew-chip" aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>
+      </button>}
+      {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
+    </>
+  );
+  if (!save.settings.enabled) return controls;
   const visible = CREW.filter(c => save.unlocked[c.id] !== undefined && appeared[c.id] && save.settings.perCharacter[c.id]);
 
   return (
@@ -1347,12 +1381,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       </div>
       <DiveLayer roster={visible.map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
       <div className="crew-sr" aria-live="polite" role="status">{line && save.settings.dialogue ? `${CHARACTERS[line.speakerId].name}: ${line.text}` : ''}</div>
-      <button ref={settingsBtn} type="button" className="crew-chip" aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>
-      </button>
-      {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
+      {controls}
       {ask && !panel && <CharacterDisclosure onAnswer={a => { crewStore.acceptDisclosure(a); setAsk(false); }} />}
-      {ceremony && <CharacterUnlockCeremony id={ceremony} />}
+      {ceremony && <CrewIntro key={ceremony} id={ceremony} reduced={reduced} landing={landingOf} onDone={onIntroduced} />}
       {DEV && debugLog.length > 0 && <div className="crew-debug">{debugLog.join('\n')}</div>}
     </>
   );
