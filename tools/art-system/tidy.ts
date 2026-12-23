@@ -1,4 +1,4 @@
-/* Hai việc cho hình có sẵn: (1) 33 chân dung nhóm craft ghép ngẫu nhiên, 11 cặp trùng nhau → vẽ lại; (2) hình tràn khung được thu vừa khung.
+/* Ba việc cho hình có sẵn: (1) 33 chân dung nhóm craft ghép ngẫu nhiên, 11 cặp trùng nhau → vẽ lại; (2) hình tràn khung được thu vừa khung; (3) 7 vật tròn thiếu viền kín → vẽ lại.
    Chạy: npx tsx --tsconfig tsconfig.json tools/art-system/tidy.ts <danh-sach-id-tran-khung.json>. Chạy lại không đổi gì thêm. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fit } from '@/lib/ai-gen/art/system/compose';
@@ -36,15 +36,27 @@ const OBJ: Record<string, string> = {   // vẽ trong ô 62..98 x 50..96
 };
 const PORTRAIT: Record<string, string> = Object.fromEntries(Object.entries(WHO).map(([id, [h, f, o]]) => [id,
   g(0, c(42, 34, 13, 1.9) + p('M18 92 Q18 57 42 57 Q58 57 63 70', 1.9)) + g(5, HAIR[h]) + g(8, `<circle cx="37" cy="34" r="1.4" fill="currentColor" stroke="none"/><circle cx="47" cy="34" r="1.4" fill="currentColor" stroke="none"/>` + FACE[f]) + g(12, OBJ[o.slice(1)])]));
+// Vật tròn có hình cũ không đủ đường viền kín để tiện tròn 2.5D → vẽ lại, viền kín rõ
+const dot = (x: number, y: number, r = 1.3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`, ov = (x: number, y: number, a: number, b: number, w = 1.3) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" stroke-width="${w}"/>`;
+const ROUND: Record<string, string> = {
+  c_bacterium: g(0, p('M30 34 H66 Q82 34 82 50 Q82 66 66 66 H30 Q14 66 14 50 Q14 34 30 34 Z', 2)) + g(4, p('M32 50 Q38 42 44 50 T56 50 T67 48', 1.3) + dot(30, 58) + dot(52, 59) + dot(66, 57) + dot(38, 41)) + g(8, p('M82 50 Q87 42 91 50 T97 46', 1.3) + p('M24 34 L20 27 M38 33 L36 25 M54 33 L55 25 M68 34 L72 27 M24 66 L20 73 M38 67 L36 75 M54 67 L55 75 M68 66 L72 73', 1)),
+  c_vibrio_cholerae: g(0, p('M22 60 Q14 46 26 40 Q46 30 66 40 Q76 46 70 58 Q66 66 58 60 Q46 52 36 62 Q28 70 22 60 Z', 2)) + g(4, p('M32 50 Q44 42 58 49', 1.1) + dot(28, 54) + dot(63, 53) + dot(46, 44)) + g(8, p('M71 50 Q78 38 84 48 T96 40', 1.4)),
+  c_scrambled_eggs: g(0, p('M10 62 Q12 82 38 86 H62 Q88 82 90 62 Z', 2) + ov(50, 62, 40, 8, 1.6)) + g(4, p('M18 60 Q16 46 28 46 Q32 34 44 40 Q54 28 62 40 Q76 36 76 48 Q86 50 82 60', 1.7)) + g(8, p('M30 54 Q36 47 43 53 M50 48 Q57 43 62 50 M64 57 Q69 52 74 56', 1.2) + dot(38, 45) + dot(56, 56) + dot(70, 47)),
+  c_vanilla_bean: g(0, p('M36 10 Q30 30 32 52 Q34 76 40 92 Q46 76 47 52 Q48 28 44 10 Z', 2)) + g(4, p('M39 18 Q36 50 40 82', 1) + p('M36 10 Q40 4 46 6', 1.6)) + g(8, p('M66 58 Q56 52 58 42 Q66 44 66 58 Q66 44 76 42 Q78 52 66 58 Q58 62 60 72 Q68 68 66 58 Q74 64 74 72 Q66 70 66 58 M66 58 Q80 58 84 66', 1.3) + dot(66, 58, 1.8)),
+  ev_carved_clay_vessel: g(0, p('M32 22 Q36 32 26 40 Q12 54 20 72 Q28 90 40 92 H60 Q72 90 80 72 Q88 54 74 40 Q64 32 68 22 Z', 2) + ov(50, 22, 18, 5, 1.6)) + g(4, p('M18 56 L26 50 L34 58 L42 50 L50 58 L58 50 L66 58 L74 50 L82 56', 1.3) + p('M19 66 Q50 74 81 66 M27 40 Q50 47 73 40', 1.1)) + g(8, p('M32 78 L37 83 M42 80 L46 85 M54 85 L58 80 M63 83 L68 78', 1)),
+  near_earth_object: g(0, p('M52 22 Q66 18 74 28 Q86 34 82 48 Q84 62 72 66 Q62 76 50 68 Q36 68 36 54 Q28 42 38 34 Q42 22 52 22 Z', 2)) + g(4, c(52, 38, 5) + c(68, 50, 6) + c(50, 56, 3.4, 1.1) + dot(64, 34)) + g(-4, p('M34 40 L10 16 M32 52 L6 34 M44 26 L28 8', 1)) + g(8, c(18, 82, 9, 1.4) + p('M10 80 Q17 84 26 78', .9)),
+  toilet_plunger: g(0, p('M24 88 Q24 62 44 58 H56 Q76 62 76 88 Z', 2) + ov(50, 88, 26, 5, 1.6)) + g(4, p('M46 58 V14 Q46 8 50 8 Q54 8 54 14 V58', 1.6)) + g(8, p('M30 78 Q50 84 70 78 M34 69 Q50 74 66 69', 1.1)),
+};
 const over = new Set<string>(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : []);
-let a = 0, b = 0;
+let a = 0, b = 0, r = 0;
 for (const f of FILES) {
   const raw = readFileSync(f, 'utf8'), d = JSON.parse(raw) as Record<string, string>;
   let ch = false;
   for (const id of Object.keys(d)) {
     if (PORTRAIT[id] && d[id] !== PORTRAIT[id]) { d[id] = PORTRAIT[id]; a++; ch = true; }
+    if (ROUND[id] && d[id] !== ROUND[id]) { d[id] = ROUND[id]; r++; ch = true; }
     if (over.has(id)) { d[id] = fit(d[id], 4, 1); b++; ch = true; }
   }
   if (ch) writeFileSync(f, JSON.stringify(d, null, /^\{\r?\n/.test(raw) ? (/^\{\r?\n( +)/.exec(raw)?.[1].length ?? 0) : undefined) + (raw.endsWith('\n') ? '\n' : ''));
 }
-console.log(`chân dung vẽ lại: ${a} | thu vừa khung: ${b}`);
+console.log(`chân dung vẽ lại: ${a} | vật tròn vẽ lại: ${r} | thu vừa khung: ${b}`);

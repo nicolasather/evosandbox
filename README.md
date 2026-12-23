@@ -18,6 +18,16 @@ data, the Python tools and the design-system stylesheet — see
 
 > **17/12/2026: Merging-only.** The site opens straight into Merging. The other game modes live in https://github.com/nicolasather/other9modes (see `CLAUDE.md`). Docs below that mention Survival, Civilization, the Mode Hub, etc. describe the archived modes.
 
+> ### ĐÓNG BĂNG: Gemini và Supabase cho item mới (23/12/2026, anh Tuấn quyết định)
+> **Session sau: không bật, không cấu hình, không sửa, không nhắc lại phần này, trừ khi anh Tuấn yêu cầu trực tiếp.**
+>
+> - **Lý do:** web chủ yếu dành cho người dưới 18 tuổi. Điều khoản Gemini API không cho dùng ở website hướng tới người dưới 18 tuổi (https://ai.google.dev/gemini-api/terms).
+> - **Phạm vi:** `lib/ai-gen/` phần gọi Gemini và lưu kho (`gemini.ts`, `providerFactory.ts`, `server.ts`), `app/api/ai-gen/`, `supabase/migrations/`, `docs/GEMINI_ACTIVATION.md`. Giữ nguyên code, không xóa.
+> - **Không thuộc phạm vi:** hình 2D (`lib/ai-gen/art/`) và 2.5D (`lib/plate3d.ts`, `lib/form3d.ts`) không gọi AI, vẫn sửa bình thường.
+> - **Vercel, dự án `evosandbox`:** đã có 4 biến `AI_GEN_ENABLED=true`, `NEXT_PUBLIC_AI_GEN_ENABLED=true`, `AI_GEN_PROVIDER=gemini`, `AI_GEN_GEMINI_ENABLED=true`. Anh Tuấn chọn để nguyên. Cố ý KHÔNG có `AI_GEN_GEMINI_API_KEY`, `AI_GEN_GEMINI_MODEL`, `AI_GEN_DATABASE_URL`: không được thêm, vì thêm vào là Gemini chạy thật và có thể mất tiền.
+> - **Không phải lỗi:** `/api/ai-gen/catalog` và `/api/ai-gen/combine` trả 503 (`store_error` hoặc `unavailable`). Game vẫn chạy đủ bằng dữ liệu có sẵn.
+> - **Muốn mở lại:** anh Tuấn quyết định, xem lại điều kiện độ tuổi trước, rồi mới theo `docs/GEMINI_ACTIVATION.md`.
+
 ---
 
 ## Stack

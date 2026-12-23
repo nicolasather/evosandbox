@@ -33,6 +33,12 @@ describe('what kind of solid an item is', () => {
     expect(formOf({ id: 'f', n: 'Quorvex', l1: 'A small glazed vase for one flower.' })).toBe('round');
     expect(formOf({ id: 'lab' })).toBe('solid');
   });
+  it('is not fooled by a word that belongs to something else', () => {
+    expect(formOf({ id: 'g', n: 'Zorvexia', l1: 'A calm life game about running a small farm.' })).toBe('solid');
+    expect(formOf({ id: 'h', n: 'Alexander Graham Bell', l1: 'Scottish-born inventor of the telephone.' })).toBe('solid');
+    expect(formOf({ id: 'i', n: 'Tokamak Ammonia Fuel Cell' })).toBe('box');
+    expect(formOf({ id: 'j', n: 'Stem cell' })).toBe('round');
+  });
 });
 
 describe('the drawing made solid', () => {
@@ -53,5 +59,19 @@ describe('the drawing made solid', () => {
     const front = (r: number) => Math.max(...m.lines.filter(l => l.p.length > 6 && Math.max(...l.p.filter((_, i) => i % 3 === 0)) < r).map(l => l.p[2]));
     expect(front(10)).toBeGreaterThan(front(1000 - 1) - 0.01);
     expect(front(10)).toBeGreaterThan(m.lines[0].p[2] + 2);
+  });
+  const wide = (b: number, y = 50, a = 40) => Array.from({ length: 41 }, (_, i) => `${(50 + a * Math.cos((i * Math.PI) / 20)).toFixed(2)},${(y + b * Math.sin((i * Math.PI) / 20)).toFixed(2)}`).join(' ');
+  it('a long body lying down is turned about its long axis', () => {
+    const m = buildModel('t-torpedo', poly('20,40 80,40 86,43 88,50 86,57 80,60 20,60 14,57 12,50 14,43 20,40'), 'round')!;
+    expect(span(m)).toBeGreaterThan(17); expect(span(m)).toBeLessThan(24);
+  });
+  it('each bead of a string is a small ball', () => {
+    const m = buildModel('t-beads', poly(circle(9, 20)) + poly(circle(9, 50)) + poly(circle(9, 80)), 'round')!;
+    expect(span(m)).toBeGreaterThan(16); expect(m.lines.filter(l => l.p.length === 49 * 3).length).toBe(6);
+  });
+  it('the rim of a bowl is a level circle, as deep as it is wide', () => {
+    const m = buildModel('t-bowl', poly(wide(6, 30)) + poly('10,30 16,60 34,80 66,80 84,60 90,30'), 'round')!;
+    const rim = m.lines.find(l => { const y = l.p.filter((_, i) => i % 3 === 1); return Math.max(...y) - Math.min(...y) < 0.01 && Math.max(...l.p.filter((_, i) => i % 3 === 2)) > 35; });
+    expect(rim).toBeDefined();
   });
 });
