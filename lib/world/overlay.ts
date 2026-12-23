@@ -7,8 +7,8 @@ import type { Place, Precision } from './types';
 /* ============================================================================
    OVERLAY — the crisp layer over the globe: markers, pulses, the travel arc,
    small labels. Canvas 2D, drawn with the same camera maths as the shader so
-   everything sits exactly on the surface. Also holds the dotted globe used
-   when WebGL is not available.
+   everything sits exactly on the surface of the Earth model
+   (components/kardashev/scene.ts), whose reveal camera uses the same maths.
    ========================================================================== */
 
 export interface OverlayScene {
@@ -33,7 +33,7 @@ export interface OverlayStyle {
 }
 
 export const DEFAULT_STYLE: OverlayStyle = {
-  amber: '226,163,94', cool: '150,188,206', ink: '233,229,221',
+  amber: '226,163,94', cool: '206,226,236', ink: '233,229,221',
   font: "11px 'JetBrains Mono', ui-monospace, Menlo, monospace", quality: 'high',
 };
 
@@ -145,7 +145,8 @@ export function placeLabel(placed: LabelBox[], x: number, y: number, w: number, 
 function label(ctx: CanvasRenderingContext2D, placed: LabelBox[], vpW: number, text: string, x: number, y: number, color: string, font: string) {
   ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'alphabetic';
   const at = placeLabel(placed, x, y, ctx.measureText?.(text)?.width ?? text.length * 6.5, vpW);
-  ctx.fillText(text, at.x, at.y);
+  // the ground behind it can be bright desert or ice: a dark halo keeps the name readable
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 5; ctx.fillText(text, at.x, at.y); ctx.fillText(text, at.x, at.y); ctx.restore();
 }
 
 function drawTarget(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, f: Frame, to: NonNullable<OverlayScene['to']>, st: OverlayStyle) {
@@ -175,11 +176,12 @@ function drawTarget(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, f:
     ctx.strokeStyle = rgba(st.amber, (1 - k) * 0.7 * appear); ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke();
   }
-  // the marker: a bright core with a glow
+  // the marker: a bright core with a glow, on a dark ring so it stands out on bright ground
+  ctx.fillStyle = `rgba(8,8,10,${(0.6 * appear).toFixed(3)})`; ctx.beginPath(); ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2); ctx.fill();
   const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 16);
   g.addColorStop(0, rgba(st.amber, 0.95 * appear)); g.addColorStop(0.35, rgba(st.amber, 0.35 * appear)); g.addColorStop(1, rgba(st.amber, 0));
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = rgba('255,240,214', appear); ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = rgba('255,240,214', appear); ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, Math.PI * 2); ctx.fill();
 }
 
 /** A place with no single location: the whole limb breathes, no pin. */
@@ -223,34 +225,19 @@ function drawEra(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, f: Fr
   }
 }
 
-/* ── the dotted globe (no WebGL) ───────────────────────────────────── */
+/* ── no WebGL ───────────────────────────────────────────────────────── */
 
-/**
- * The fallback backdrop and globe on a plain canvas: a dark room, the atmosphere's glow, and the Earth
- * as drawn by SoftGlobe (lib/world/soft.ts). With no globe image it is a plain disc.
- */
-export function drawFallbackGlobe(
-  ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, veil: number, globe: HTMLCanvasElement | null,
-): void {
+/** The backdrop where the 3D Earth cannot be drawn (or is still loading): a dark room, a plain disc and its edge of light. */
+export function drawPlainGlobe(ctx: CanvasRenderingContext2D, vp: Viewport, cam: Camera, veil: number): void {
   const cx = vp.w / 2, cy = vp.h * (0.5 - (cam.shift ?? 0));
   const R = discRadiusPx(cam, vp);
   ctx.clearRect(0, 0, vp.w, vp.h);
   if (veil <= 0.01) return;
   ctx.globalAlpha = veil;
-  // backdrop
-  const bg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, Math.max(vp.w, vp.h) * 0.75);
-  bg.addColorStop(0, 'rgba(10,13,20,0.96)'); bg.addColorStop(1, 'rgba(2,3,6,0.98)');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, vp.w, vp.h);
-  // the glow beyond the limb
+  ctx.fillStyle = 'rgba(3,4,7,0.97)'; ctx.fillRect(0, 0, vp.w, vp.h);
   const glow = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.14);
   glow.addColorStop(0, 'rgba(90,150,240,0.34)'); glow.addColorStop(1, 'rgba(90,150,240,0)');
   ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fill();
-  if (globe) {
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(globe, 0, 0, vp.w, vp.h);
-  } else {
-    ctx.fillStyle = 'rgba(8,16,30,0.98)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-  }
+  ctx.fillStyle = 'rgba(8,16,30,0.98)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
 }

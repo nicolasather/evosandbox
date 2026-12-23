@@ -328,7 +328,7 @@ export interface TierProgress {
  *  challenge (components/minpath/MinimumPathChallenge.tsx). All three are
  *  peers of the other views, not children of 'work': switching to any of
  *  them never touches bench/slot state. */
-export type ViewId = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'minpath';
+export type ViewId = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'minpath' | 'kardashev';
 
 /** What the hint line shows. One hint: a direction (kind of find, kind of work), never a piece or a recipe. */
 export interface HintView {

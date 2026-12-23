@@ -12,14 +12,14 @@
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;color:#e9e5dd}
 .wg[data-on="true"]{display:block}
 .wg-scrim{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 38%,rgba(7,9,14,.58),rgba(2,3,6,.97))}
+  background:#050506}
 .wg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .wg-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(58% 52% at 50% 42%,rgba(226,163,94,.32),rgba(226,163,94,0) 72%)}
 
 .wg-card{position:absolute;left:0;right:0;bottom:clamp(20px,6vh,58px);margin:0 auto;width:min(468px,calc(100% - 32px));
   padding:18px 22px 14px;text-align:left;pointer-events:none;will-change:transform,opacity;
-  background:linear-gradient(180deg,rgba(15,17,23,.66),rgba(7,8,12,.86));
+  background:linear-gradient(180deg,rgba(12,13,17,.84),rgba(7,8,11,.93));
   border:1px solid rgba(233,229,221,.13);border-top:1px solid rgba(226,163,94,.7);
   max-height:calc(100% - 104px);overflow:hidden;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
@@ -31,6 +31,8 @@
 .wg-when{margin:3px 0 0;color:rgba(233,229,221,.55);letter-spacing:.1em;line-height:1.5}
 .wg-note{display:inline-block;margin:8px 0 0;padding:2px 7px;border:1px solid rgba(233,229,221,.22);color:rgba(233,229,221,.7);font-size:9px;letter-spacing:.14em}
 .wg-fact{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:rgba(233,229,221,.86);text-wrap:pretty}
+.wg-k{margin:12px 0 0;color:rgba(233,229,221,.86);letter-spacing:.06em}
+.wg-k b{font-weight:400;color:rgb(226,163,94)}
 .wg-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:10px;
   border-top:1px solid rgba(233,229,221,.1);color:rgba(233,229,221,.5);font-size:9.5px}
 .wg-next{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;color:rgb(226,163,94)}
@@ -46,7 +48,7 @@
   color:rgba(233,229,221,.78);background:rgba(8,9,13,.5);border:1px solid rgba(233,229,221,.22);letter-spacing:.16em}
 .wg-skip:hover,.wg-skip:focus-visible{color:#fff;border-color:rgba(226,163,94,.8)}
 .wg-hint{position:absolute;top:calc(20px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;
-  color:rgba(233,229,221,.5);font-size:9.5px;letter-spacing:.16em}
+  color:rgba(233,229,221,.8);font-size:9.5px;letter-spacing:.16em;text-shadow:0 0 6px #000,0 0 2px #000}
 
 @keyframes wgPip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.72)}}
 
@@ -65,6 +67,11 @@
   .wg-foot{margin-top:8px;padding-top:7px}
 }
 @media (prefers-reduced-motion:reduce){.wg-pip{animation:none}}
+
+/* the Earth tab carries the Kardashev number */
+.tab-k{margin-left:8px;font-size:11.5px;color:var(--bone-3)}
+.tab[aria-selected="true"] .tab-k{color:var(--ochre)}
+@media (max-width:1100px){.tab-k{display:none}}
 
 /* ══ THE TOP-BAR CHIP ═════════════════════════════════════════════════ */
 #slot-world{padding:0}

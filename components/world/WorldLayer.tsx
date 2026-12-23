@@ -8,7 +8,8 @@ import { eraMoment, inspectMoment, majorMoment, type MomentEnv, type WorldPayloa
 import { playback } from '@/lib/world/prefs';
 import { notifyWorldDrained, pingWorld, setReplayHandler, setWorldBusy } from '@/lib/world/bus';
 import { claimAttention } from '@/lib/attention';
-import { preloadLand } from '@/lib/world/land';
+import { earthModule, earthPossible, loadEarth, preloadEarth } from '@/components/kardashev/lazy';
+import { liveK } from '@/lib/kardashev/live';
 import { getQuality, isPhone } from '@/lib/perf';
 import { sound } from '@/lib/sound';
 import { GlobeSequence } from './GlobeSequence';
@@ -27,6 +28,8 @@ import { GlobeSequence } from './GlobeSequence';
    dropped or never played changes nothing.
    ========================================================================== */
 
+const EARTH_WAIT_MS = 2500;
+
 const ENV: MomentEnv = {
   playback: () => playback(),
   quality: () => getQuality(),
@@ -40,11 +43,19 @@ export function WorldLayer({ engine, version, active }: { engine: Engine; versio
   const attentionRelease = useRef<(() => void) | null>(null);
   const releaseAttention = () => { attentionRelease.current?.(); attentionRelease.current = null; };
 
+  const waitFrom = useRef(0);
+  const earthGaveUp = useRef(false);
+
   // eslint-disable-next-line react-hooks/refs -- the callbacks only run later from the director (never during render)
   const [director] = useState(() => new WorldDirector<WorldPayload>({
     delay: () => startDelay(getQuality(), playback().motion === 'reduced'),
     open: active,
+    // the first reveal waits a moment for the Earth to load, never longer than EARTH_WAIT_MS
+    canStart: () => !earthPossible() || earthModule() !== null || earthGaveUp.current || performance.now() - waitFrom.current > EARTH_WAIT_MS,
     onStart: m => {
+      // the world the discovery lands on already carries it: it grows in while the card is up
+      const mod = earthModule(); const scene = mod?.earthHost().scene;
+      if (scene) void import('@/components/kardashev/sync').then(x => x.syncEarth(scene, engine));
       if (m.payload.kind === 'major' && !m.payload.inspect) engine.markMajorSeen(m.payload.major.id);
       sound.sfx(m.payload.kind === 'era' ? 'era' : 'major', 0.6);
       releaseAttention();
@@ -72,6 +83,7 @@ export function WorldLayer({ engine, version, active }: { engine: Engine; versio
   }), [director]);
 
   const lastFound = useRef(-1);
+  const scaleOf = useCallback((id: string) => { const l = liveK(engine); const gain = l.model.gain.get(id); return gain === undefined ? null : { k: l.state.k, gain }; }, [engine]);
 
   /** Ask the engine what there is to show, and queue it. */
   const drain = useCallback(() => {
@@ -83,6 +95,7 @@ export function WorldLayer({ engine, version, active }: { engine: Engine; versio
     const events = engine.takeWorldEvents();
     const pb = playback();
     const now = performance.now();
+    if (events.length && !director.busy) { waitFrom.current = now; void loadEarth().then(ok => { earthGaveUp.current = !ok; }); }
     for (const ev of events) {
       if (ev.kind === 'major') {
         if (ev.tier === 'C') { pingWorld(); continue; }
@@ -111,12 +124,15 @@ export function WorldLayer({ engine, version, active }: { engine: Engine; versio
     return () => setReplayHandler(null);
   }, [engine, director]);
 
-  // warm the land texture when the browser is idle
-  useEffect(() => { preloadLand(); }, []);
+  // fetch the Earth when the browser is idle, so the first reveal does not wait for it
+  useEffect(() => {
+    if (!playback().enabled) return;
+    preloadEarth(() => { const scene = earthModule()?.earthHost().scene; if (scene) void import('@/components/kardashev/sync').then(x => x.syncEarth(scene, engine)); });
+  }, [engine]);
 
   // leaving the page while something plays must not leave the bus, or the
   // attention claim, stuck
   useEffect(() => () => { director.clear(); setWorldBusy(false); releaseAttention(); }, [director]);
 
-  return <GlobeSequence director={director} onSkip={() => { /* state was saved before the first frame: nothing to undo */ }} />;
+  return <GlobeSequence director={director} scaleOf={scaleOf} onSkip={() => { /* state was saved before the first frame: nothing to undo */ }} />;
 }

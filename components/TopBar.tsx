@@ -11,6 +11,7 @@ import { FullscreenButton } from './FullscreenButton';
 import { WorldChip } from './world/WorldChip';
 import { sound } from '@/lib/sound';
 import { museumStore } from '@/lib/museum/history/store';
+import { liveK } from '@/lib/kardashev/live';
 import type { Engine } from '@/lib/engine';
 import type { Discovery, ViewId } from '@/lib/types';
 import type { FeatureId } from '@/lib/unlocks/registry';
@@ -22,6 +23,7 @@ const VIEWS: { id: ViewId; label: string; feature?: FeatureId }[] = [
   { id: 'graph', label: 'Graph', feature: 'graph' },
   { id: 'arch', label: 'Archive', feature: 'archive' },
   { id: 'time', label: 'Timeline', feature: 'timeline' },
+  { id: 'kardashev', label: 'Earth', feature: 'earth' },
 ];
 
 /** SOUND ON / OFF — the one switch for every sound in the game. */
@@ -230,6 +232,7 @@ export function TopBar({
             aria-controls={`${v.id}-view`}
           >
             <ReactiveLabel text={v.label} />
+            {v.id === 'kardashev' && <span className="num tab-k" aria-hidden="true">{liveK(engine).state.k.toFixed(3)}</span>}
             {view === v.id && (
               <motion.span
                 layoutId="tab-ind"

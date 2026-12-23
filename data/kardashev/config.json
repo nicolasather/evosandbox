@@ -1,0 +1,29 @@
+{
+  "_note": "K = (log10(P) - 6) / 10, P in watts (Sagan's interpolation of Kardashev 1964). eras.k = K of the real world at the END of each era. ESTIMATES: before 1800, world population x energy use per person after Earl Cook, 'The flow of energy in an industrial society', Scientific American, 1971 (2,000 / 5,000 / 12,000 / 26,000 kcal per person per day); from 1800, world primary energy (Smil 2017 and the Energy Institute, as published by Our World in Data). Exact figures still to be checked against those tables (source_required). Change numbers here only; the code re-fits itself to any number of items.",
+  "startK": 0.1,
+  "todayK": 0.73,
+  "eras": {
+    "origins": { "k": 0.2, "year": -200000 },
+    "fire": { "k": 0.286, "year": -40000, "label": "Fire" },
+    "settlement": { "k": 0.33, "year": -8000 },
+    "agriculture": { "k": 0.391, "year": -3000, "label": "Farming" },
+    "civilization": { "k": 0.49, "year": -500, "label": "Cities" },
+    "trade": { "k": 0.548, "year": 1000 },
+    "metallurgy": { "k": 0.574, "year": 1500, "label": "Printing age" },
+    "science": { "k": 0.581, "year": 1800 },
+    "industry": { "k": 0.614, "year": 1900, "label": "Steam age" },
+    "electric": { "k": 0.652, "year": 1950, "label": "Electric age" },
+    "computing": { "k": 0.707, "year": 1990, "label": "Computers" },
+    "network": { "k": 0.723, "year": 2010 },
+    "games": { "k": 0.726, "year": 2015 },
+    "simulation": { "k": 0.73, "year": 2025 }
+  },
+  "frontier": {
+    "_note": "Room above todayK for future and speculative items. It grows with the catalogue: ceiling = todayK + (1 - todayK) * (W / typeOneAt) ^ exponent, W = total weight of those items. No upper limit.",
+    "typeOneAt": 18000,
+    "exponent": 0.75
+  },
+  "weights": {
+    "_note": "Optional: item id -> weight, when the automatic rule (lib/kardashev/weigh.ts) misjudges an item."
+  }
+}
