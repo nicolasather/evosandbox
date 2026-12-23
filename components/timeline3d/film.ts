@@ -7,7 +7,7 @@ import * as THREE from 'three';
      colour grading  film curve, cool shadows and highlights in the colour of the year's air, a little grain
    Three qualities: 3 everything, 2 without focus and shafts, 1 without shadows (scene.ts), 0 straight to the screen. */
 
-export interface Film { /** draw the scene through it */ render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, level: number): void; dispose(): void }
+export interface Film { /** draw the scene through it */ render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, level: number): void; /** have every program ready before the first picture */ warm(scene: THREE.Scene, camera: THREE.Camera): Promise<void>; dispose(): void }
 type Uniforms = Record<string, THREE.IUniform>;
 
 const VERT = 'out vec2 vUv; void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';
@@ -56,6 +56,11 @@ void main(){vec3 c=textureLod(tMap,vUv,0.).rgb;if(uFull>.5){vec4 s=textureLod(tS
       if (full) { blur.uniforms.uWide.value = Math.max(3, (6.5 * size.y) / 1000); run(blur, main.texture, focus, focus.width, focus.height); if (sunny > 0) run(shaft, main.texture, rays, rays.width, rays.height); }
       Object.assign(finish.uniforms.uFull, { value: full ? 1 : 0 }); finish.uniforms.uSunny.value = sunny; finish.uniforms.uGlow.value = 0.62 - 0.3 * day; finish.uniforms.tBloom.value = up[0].texture;
       run(finish, main.texture, null, size.x, size.y); renderer.autoClear = auto;
+    },
+    async warm(scene, camera) {
+      renderer.setRenderTarget(main); const world = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
+      const steps = [bright, shrink, grow, blur, shaft, finish].map(m => { sheet.material = m; renderer.setRenderTarget(m === finish ? null : main); return renderer.compileAsync(flat, eye); }); renderer.setRenderTarget(null);
+      await Promise.all([world, ...steps]).catch(() => undefined); // what is not ready is made on the way
     },
     dispose() { for (const t of all) t.dispose(); main.depthTexture?.dispose(); for (const m of [bright, shrink, grow, blur, shaft, finish]) m.dispose(); tri.dispose(); },
   };
