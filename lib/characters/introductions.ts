@@ -27,7 +27,7 @@ export const INTRODUCTIONS: Record<CharacterId, Introduction> = {
     lines: [
       { text: 'Nobody move. I was never here.', clip: 'emotion-curious' },
       { text: 'Fine. I’m Vex. If something goes missing, it was Kip.', clip: 'prank-innocent-whistle' },
-      { text: 'I do tricks. I press buttons. Sometimes I even say sorry.', clip: 'jump-spin' },
+      { text: 'I do tricks. I bump into buttons. Sometimes I even say sorry.', clip: 'jump-spin' },
       { text: 'Go on, make something. I’ll be watching. From everywhere.', clip: 'cheer-spin-burst' },
     ],
     done: 'Hi, Vex',

@@ -14,7 +14,7 @@ import { snapshotPose } from '@/lib/characters/animator';
 import { startSprings } from '@/lib/characters/physics';
 import { TRAITS_OF } from '@/lib/characters/world/catalogue';
 import type { RClass } from '@/lib/processing/reactions';
-import { CharacterDisclosure, CharacterSettings } from './CharacterSettings';
+import { CharacterSettings } from './CharacterSettings';
 import { CharacterPrankTag, CharacterSpeechBubble } from './CharacterSpeechBubble';
 import { CrewIntro } from './CrewIntro';
 import { isAttentionClaimed } from '@/lib/attention';
@@ -156,7 +156,6 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const quietSince = useRef(0);
   const introAt = useRef(-Infinity);
   const [panel, setPanel] = useState(false);
-  const [ask, setAsk] = useState(false);
   /** out of the way: '1' = a window is open, 'tab' = a page to read (Graph, Archive, …), where they come out only for that page's own tricks */
   const [tucked, setTucked] = useState<false | '1' | 'tab'>(false);
   const [emote, setEmote] = useState<{ id: CharacterId; mode: CharacterMode } | null>(null);
@@ -1286,10 +1285,6 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         quietSince.current = 0; intro.current = id; introAt.current = Date.now(); // one stranger at a time
         setCeremony(id);
       }
-      // the one-time note about bench turns, asked at a natural idle moment
-      const s = crewStore.get();
-      const want = s.settings.enabled && !s.disclosureSeen && actionRegistry.has(modeRef.current, 'bench.tryRandomMerge') && d.calm() && d.idleFor() > 20_000 && d.active().includes('kip');
-      setAsk(a => (a === want ? a : want));
       // the other tabs (Graph, Archive, Timeline, Earth) are for reading: nobody stands about on the pages there
       const elsewhere = modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') !== 'work';
       const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])') ? '1' as const : elsewhere && 'tab' as const;
@@ -1399,7 +1394,6 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       <DiveLayer roster={visible.map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
       <div className="crew-sr" aria-live="polite" role="status">{line && save.settings.dialogue ? `${CHARACTERS[line.speakerId].name}: ${line.text}` : ''}</div>
       {controls}
-      {ask && !panel && <CharacterDisclosure onAnswer={a => { crewStore.acceptDisclosure(a); setAsk(false); }} />}
       {ceremony && <CrewIntro key={ceremony} id={ceremony} reduced={reduced} landing={landingOf} onDone={onIntroduced} />}
       {DEV && debugLog.length > 0 && <div className="crew-debug">{debugLog.join('\n')}</div>}
     </>
