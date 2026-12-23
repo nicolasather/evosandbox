@@ -2,6 +2,8 @@
 
 # Evolution Sandbox: điểm vào cho Claude (đọc đầu tiên)
 
+> **ĐÓNG BĂNG (23/12/2026, anh Tuấn quyết định): Gemini và Supabase cho item mới.** Đọc mục "ĐÓNG BĂNG" ở đầu `README.md` trước. Không bật, không cấu hình, không làm tiếp M6/M7, trừ khi anh Tuấn yêu cầu trực tiếp. Mục này thay cho mọi dòng "Chưa làm: M6 (Gemini)" bên dưới.
+
 Đọc theo thứ tự này trước khi làm gì. Không cần lịch sử chat.
 1. `AI_GENERATION_STATUS.md`: đang ở đâu, đã kiểm chứng gì, còn thiếu gì.
 2. `AI_GENERATION_DECISIONS.md`: D1–D11, ai đã chốt, cái nào còn chờ.

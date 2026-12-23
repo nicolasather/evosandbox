@@ -167,7 +167,7 @@ def _(a): a.c(50, 50, 28, 2).c(44, 46, 10, 4).c(62, 60, 5, 4).c(60, 38, 3, 4); [
 @lib('base_dna', 'dna', 'gene', 'genome')
 def _(a): a.p('M28 4 Q28 28 50 50 T72 96', 4).p('M72 4 Q72 28 50 50 T28 96', 2).p('M30 14 H70 M36 28 H64 M36 72 H64 M30 86 H70', 1)
 @lib('base_pill', 'pill', 'medicine', 'drug', 'vaccine', 'remedy')
-def _(a): a.p('M18 82 Q6 68 18 54 L52 20 Q66 8 80 20 Q92 34 80 48 L46 82 Q32 94 18 82 Z', 3).p('M35 37 L63 65', 5).p('M58 24 Q66 18 74 26', 5, .7)
+def _(a): a.p('M27 30 H73 Q94 30 94 50 Q94 70 73 70 H27 Q6 70 6 50 Q6 30 27 30 Z', 3).p('M50 30 V70', 5).p('M18 40 Q24 36 34 36', 5, .7)
 @lib('base_sweet', 'honey', 'sugar', 'jam', 'spice')
 def _(a): a.p('M22 26 H78 V32 Q88 40 86 60 Q84 90 68 90 H32 Q16 90 14 60 Q12 40 22 32 Z', 2).p('M22 14 H78 V26 H22 Z', 4).p('M28 50 H72 V74 H28 Z', 4).p('M50 54 L58 58 V66 L50 70 L42 66 V58 Z', 5)
 @lib('base_wine', 'wine', 'beer', 'bottle', 'alcohol')

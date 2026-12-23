@@ -1,7 +1,13 @@
+## 2.5D: every round thing is round, fewer wrong kinds (2026-12-23)
+- Kind of thing (`lib/form3d.ts`): a description only counts up to its first "about / running / between ...", an activity ("Keeping the best seed") has no solid of its own, and two-word names win over their last word (fuel cell, dust bowl, Archimedes screw). Stardew Valley is no longer a box, Alexander Graham Bell no longer a bell.
+- Round things (`lib/plate3d.ts`): long bodies lying down turn about their long axis (torpedo, bacterium); each bead, can, cup or berry is turned on its own; ovals drawn as rims are level circles.
+- 2D: seven drawings without a usable outline redrawn (`tools/art-system/tidy.ts`): Bacterium, Vibrio Cholerae, Scrambled Eggs, Vanilla bean, Carved Clay Vessel, Near-Earth object, Toilet Plunger. The library's pill lies level, so new pills turn round too.
+- Measured on all 12,226 items in Chrome: 592 of 592 round things have a turned body (572 of 637 before), no model fails, all drawings valid and different.
+
 ## 2.5D models with real volume (2026-12-23)
 - One rule for every drawing, authored or made while playing (`lib/plate3d.ts`, `lib/form3d.ts`): every stroke has thickness, hairline drawings included; depth follows what the thing is (box, flat, round, other), read from its name, then its description, then its visual family; round things are turned about their axis, with hoops, meridians and their details on the surface; one-layer drawings have inner parts brought forward.
 - Checked on all 12,226 items in Chrome: every model builds. No item is without thickness any more (1,112 before). 572 of 637 round things are fully round; the other 65 have no usable outline and get ordinary thickness. Median depth to width: round 0.73, box 0.36, other 0.22, flat 0.13 (0.15 for all before).
-- 2D drawings are unchanged.
+- 2D drawings were unchanged in this step.
 
 ## Fixes found by playing on localhost (2026-12-23)
 - Totals count every item: progress and "N / total" said 2,982 / 2,998 and could reach 409%.

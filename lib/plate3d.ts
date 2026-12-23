@@ -95,7 +95,7 @@ function strutIndices(xs: number[], ys: number[], closed: boolean): number[] {
 interface Poly { xs: number[]; ys: number[]; z: number; a: number; w: number; closed: boolean; x0: number; x1: number; y0: number; y1: number }
 
 /** Middle and half-width of an outline by height: enough to turn it about its own upright (slightly bent, for a potato) axis. */
-interface Profile { y0: number; y1: number; z: number; a: number; w: number; mid: (y: number) => number; half: (y: number) => number; body: ReadonlySet<Poly> }
+interface Profile { /** lying on its side: x and y change places */ flip: boolean; y0: number; y1: number; z: number; a: number; w: number; mid: (y: number) => number; half: (y: number) => number; body: ReadonlySet<Poly> }
 const ROWS = 48;
 
 /** Strokes that together draw one outline: each stroke alone, then strokes whose ends meet, then a left and a right side. */
@@ -118,13 +118,17 @@ function outlines(polys: Poly[]): Poly[][] {
   return out;
 }
 
-function profileOf(polys: Poly[], W: number, H: number): Profile | null {
+const flipped = (q: Poly): Poly => ({ ...q, xs: q.ys, ys: q.xs, x0: q.y0, x1: q.y1, y0: q.x0, y1: q.x1 });
+
+/** `sets` are candidate outlines; `free` accepts one of any size (one bead of a string). */
+function profileOf(sets: Poly[][], W: number, H: number, flip = false, free = false): Profile | null {
   let best: Profile | null = null, bestArea = 0;
-  for (const set of outlines(polys)) {
+  for (const orig of sets) {
+    const set = flip ? orig.map(flipped) : orig;
     const x0 = Math.min(...set.map(q => q.x0)), x1 = Math.max(...set.map(q => q.x1)), y0 = Math.min(...set.map(q => q.y0)), y1 = Math.max(...set.map(q => q.y1));
     const w = x1 - x0, h = y1 - y0, area = w * h;
     // the body carries a good part of the drawing and is not a rim or a base seen from above
-    if (area <= bestArea * 1.02 || w < 0.25 * W || h < 0.25 * H || h < 0.36 * w) continue;
+    if (area <= bestArea * 1.02 || h < 0.12 * w || (!free && (w < 0.25 * W || h < 0.12 * H))) continue;
     const lo = new Array<number>(ROWS + 1).fill(Infinity), hi = new Array<number>(ROWS + 1).fill(-Infinity);
     for (const q of set) for (let i = 1; i < q.xs.length; i++) {
       const steps = Math.max(1, Math.ceil((Math.abs(q.ys[i] - q.ys[i - 1]) / h) * ROWS * 2));
@@ -139,6 +143,12 @@ function profileOf(polys: Poly[], W: number, H: number): Profile | null {
     for (let r = 0; r <= ROWS; r++) if (hi[r] >= lo[r]) { off += Math.abs((lo[r] + hi[r]) / 2 - axis); wide += hi[r] - lo[r]; seen++; }
     // both sides must be there (a single slanted stroke has no width), and the shape must stand roughly upright
     if (seen < ROWS * 0.8 || off / seen > 0.13 * w || wide / seen < 0.42 * w) continue;
+    const fill = wide / seen / w;
+    // a wide, low shape is a drum when its sides are upright; an oval that low is a rim or a plate seen from above
+    if ((h < 0.36 * w || (!free && h < 0.25 * H)) && fill < 0.85) continue;
+    // a long closed body with straight sides lies on its side (torpedo, pod)
+    if (!flip && set.length === 1 && set[0].closed && w > 1.6 * h && fill >= 0.82) continue;
+    if (flip && !(set.length === 1 && set[0].closed && h > 1.6 * w && fill >= 0.82)) continue;
     const mid = lo.map((l, r) => (hi[r] >= l ? (l + hi[r]) / 2 : NaN)), width = lo.map((l, r) => (hi[r] >= l ? (hi[r] - l) / 2 : NaN));
     for (const v of [mid, width]) {
       for (let r = 1; r <= ROWS; r++) if (Number.isNaN(v[r])) v[r] = v[r - 1];
@@ -146,7 +156,7 @@ function profileOf(polys: Poly[], W: number, H: number): Profile | null {
     }
     const at = (v: number[]) => (y: number) => { const t = Math.max(0, Math.min(ROWS, ((y - y0) / h) * ROWS)), i = Math.min(ROWS - 1, Math.floor(t)); return v[i] + (v[i + 1] - v[i]) * (t - i); };
     bestArea = area;
-    best = { y0, y1, z: set[0].z, a: Math.max(...set.map(q => q.a)), w: Math.max(...set.map(q => q.w)), mid: at(mid), half: at(width), body: new Set(set) };
+    best = { flip, y0, y1, z: set[0].z, a: Math.max(...set.map(q => q.a)), w: Math.max(...set.map(q => q.w)), mid: at(mid), half: at(width), body: new Set(orig) };
   }
   return best;
 }
@@ -260,36 +270,63 @@ export function buildModel(key: string, markup: string, form: Form = 'solid'): M
       && (q.x1 - q.x0) * (q.y1 - q.y0) < 0.9 * (o.x1 - o.x0) * (o.y1 - o.y0);
     const oneLayer = maxZ - minZ < 0.5;
     const d = DEPTH[form], half = Math.max(d.min, Math.min(d.max, d.k * Math.max(W, H))) / 2;
-    const turned = form === 'round' ? profileOf(polys.filter(solidStroke), W, H) : null;
+    /** A closed oval lying flat in the drawing is a level circle seen from above: a rim, a plate, a pool. */
+    const oval = (q: Poly) => {
+      const w = q.x1 - q.x0, h = q.y1 - q.y0;
+      if (!q.closed || h > 0.5 * w || w < 5) return false;
+      let area = 0;
+      for (let i = 1; i < q.xs.length; i++) area += q.xs[i - 1] * q.ys[i] - q.xs[i] * q.ys[i - 1];
+      return Math.abs(Math.abs(area) / 2 / (w * h) - Math.PI / 4) < 0.05;
+    };
+    const strong = form === 'round' ? polys.filter(solidStroke) : [], sets = outlines(strong);
+    const upright = profileOf(sets, W, H), lying = profileOf(sets, H, W, true);
+    const size = (p: Profile | null) => (p ? [...p.body].reduce((m, q) => Math.max(m, (q.x1 - q.x0) * (q.y1 - q.y0)), 0) : 0);
+    const turned = size(lying) > size(upright) ? lying : upright;
+    // a string of beads, a row of cans, a cluster of berries: every closed part is a small round body of its own
+    const parts = new Map<Poly, Profile>();
+    for (const q of strong) {
+      const w = q.x1 - q.x0, h = q.y1 - q.y0;
+      if (!q.closed || oval(q) || turned?.body.has(q) || Math.min(w, h) < 5 || (turned && inside(q, [...turned.body][0]))) continue;
+      if ([...parts.keys()].some(o => inside(q, o))) continue;
+      const f = profileOf([[q]], W, H, false, true) ?? profileOf([[q]], H, W, true, true);
+      if (f) parts.set(q, f);
+    }
 
     /** Rule 3: how far the turned surface stands in front of the axis at (x, y); 0 outside it. */
     const bulge = (x: number, y: number) => {
-      if (!turned || y < turned.y0 || y > turned.y1) return 0;
+      if (!turned) return 0;
+      if (turned.flip) [x, y] = [y, x];
+      if (y < turned.y0 || y > turned.y1) return 0;
       const h = turned.half(y), dx = x - turned.mid(y);
       return h > Math.abs(dx) ? Math.sqrt(h * h - dx * dx) : 0;
     };
-    if (turned) {
-      const { y0, y1, half: h, mid, z, a } = turned, tall = y1 - y0, w = turned.w / 2;
-      for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) {      // hoops
-        const y = y0 + tall * t, r = h(y), m = mid(y);
-        if (r > 1) { line(41, i => [m + r * Math.cos((i * Math.PI) / 20), y, z + r * Math.sin((i * Math.PI) / 20)], a * (t === 0.5 ? 0.42 : 0.26), w * 0.7); verts += 41; }
+    const turn = (t: Profile, hoops: readonly number[], sides: readonly number[]) => {
+      const { y0, y1, half: h, mid, z, a, flip } = t, tall = y1 - y0, w = t.w / 2;
+      const put = (x: number, y: number, dz: number): [number, number, number] => (flip ? [y, x, z + dz] : [x, y, z + dz]);
+      for (const k of hoops) {
+        const y = y0 + tall * k, r = h(y), m = mid(y);
+        if (r > 1) { line(41, i => put(m + r * Math.cos((i * Math.PI) / 20), y, r * Math.sin((i * Math.PI) / 20)), a * (k === 0.5 ? 0.42 : 0.26), w * 0.7); verts += 41; }
       }
-      for (const th of [Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4]) for (const side of [1, -1]) {      // meridians: the outline seen from other sides
-        line(ROWS + 1, i => { const y = y0 + (tall * i) / ROWS, r = h(y) * side; return [mid(y) + r * Math.cos(th), y, z + r * Math.sin(th)]; }, a * (th === Math.PI / 2 ? 0.6 : 0.32), w * 0.8);
+      for (const th of sides) for (const side of [1, -1]) {      // meridians: the outline seen from other sides
+        line(ROWS + 1, i => { const y = y0 + (tall * i) / ROWS, r = h(y) * side; return put(mid(y) + r * Math.cos(th), y, r * Math.sin(th)); }, a * (th === Math.PI / 2 ? 0.6 : 0.32), w * 0.8);
         verts += ROWS + 1;
       }
-    }
+    };
+    if (turned) turn(turned, [0.1, 0.3, 0.5, 0.7, 0.9], [Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4]);
+    for (const [q, t] of parts) { if (parts.size <= 24) turn(t, Math.max(q.x1 - q.x0, q.y1 - q.y0) > 16 ? [0.15, 0.5, 0.85] : [0.5], [Math.PI / 2]); }
 
     for (const q of polys) {
       const n = q.xs.length, w = q.w / 2;
       verts += n;
+      if (parts.has(q)) { line(n, i => [q.xs[i], q.ys[i], q.z], q.a, w); continue; }
+      if (form === 'round' && oval(q) && solidStroke(q) && !(turned?.body.has(q) && turned.flip)) {      // its lower half is the near side
+        const mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, r = (q.x1 - q.x0) / 2, z = turned ? turned.z : q.z;
+        line(n, i => { const dx = q.xs[i] - mx; return [q.xs[i], my, z + (q.ys[i] >= my ? 1 : -1) * Math.sqrt(Math.max(0, r * r - dx * dx))]; }, q.a, w);
+        continue;
+      }
       if (turned) {
         if (turned.body.has(q)) { line(n, i => [q.xs[i], q.ys[i], turned.z], q.a, w); continue; }
-        const mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, r = (q.x1 - q.x0) / 2, at = turned.half(my);
-        // a rim, a base or a band drawn as a flat oval is really a level hoop: its lower half is the near side
-        if (q.closed && q.y1 - q.y0 < 0.5 * (q.x1 - q.x0) && my > turned.y0 - 6 && my < turned.y1 + 6 && Math.abs(mx - turned.mid(my)) < 0.12 * r && r > 0.4 * at && r < 1.3 * at + 2) {
-          line(n, i => { const dx = q.xs[i] - mx; return [q.xs[i], my, turned.z + (q.ys[i] >= my ? 1 : -1) * Math.sqrt(Math.max(0, r * r - dx * dx))]; }, q.a, w); continue;
-        }
+        const o = turned.flip ? flipped(q) : q, mx = (o.x0 + o.x1) / 2, my = (o.y0 + o.y1) / 2, r = (o.x1 - o.x0) / 2, at = turned.half(my);
         if (Math.abs(mx - turned.mid(my)) < at && my > turned.y0 && my < turned.y1 && r <= at * 1.05) { line(n, i => [q.xs[i], q.ys[i], turned.z + bulge(q.xs[i], q.ys[i]) * 1.01], q.a, w); continue; }
       }
 
