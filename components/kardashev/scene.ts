@@ -259,7 +259,8 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (ms < 400) interval = interval * 0.9 + ms * 0.1;
     if (query && timer && gl.getQueryParameter(query.q, gl.QUERY_RESULT_AVAILABLE)) {
       const bad = gl.getParameter(timer.GPU_DISJOINT_EXT) as boolean, ns = gl.getQueryParameter(query.q, gl.QUERY_RESULT) as number;
-      if (!bad && ns > 0) { const at4k = (ns / 1e6) * (LADDER[0] / query.px) ** 2; cost = !cost ? at4k : at4k > cost ? cost * 0.4 + at4k * 0.6 : cost * 0.85 + at4k * 0.15; // quick to notice a heavier view, slow to trust a lighter one }
+      // quick to notice a heavier view, slow to trust a lighter one
+      if (!bad && ns > 0) { const at4k = (ns / 1e6) * (LADDER[0] / query.px) ** 2; cost = !cost ? at4k : at4k > cost ? cost * 0.4 + at4k * 0.6 : cost * 0.85 + at4k * 0.15; }
       gl.deleteQuery(query.q); query = null;
     }
     if (now - changed < 180) return;
