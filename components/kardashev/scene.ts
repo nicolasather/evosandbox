@@ -237,6 +237,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const LADDER = [3840, 3072, 2560, 2048, 1600, 1280, 960];
   const BUDGET = 7.5; // ms of graphics time a frame may take: enough for a 120 Hz screen
   let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, changed = 0, interval = 16, cost = 0;
+  const times: number[] = [];
   function fit(target: number) {
     const w = canvas.clientWidth || 1, hh = canvas.clientHeight || 1;
     if (target === long && w === size.w && hh === size.h) return;
@@ -259,15 +260,18 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (ms < 400) interval = interval * 0.9 + ms * 0.1;
     if (query && timer && gl.getQueryParameter(query.q, gl.QUERY_RESULT_AVAILABLE)) {
       const bad = gl.getParameter(timer.GPU_DISJOINT_EXT) as boolean, ns = gl.getQueryParameter(query.q, gl.QUERY_RESULT) as number;
-      // quick to notice a heavier view, slow to trust a lighter one
-      if (!bad && ns > 0) { const at4k = (ns / 1e6) * (LADDER[0] / query.px) ** 2; cost = !cost ? at4k : at4k > cost ? cost * 0.4 + at4k * 0.6 : cost * 0.85 + at4k * 0.15; }
+      // the middle of the last few: another program can make a single frame look ten times too heavy
+      if (!bad && ns > 0) { times.push((ns / 1e6) * (LADDER[0] / query.px) ** 2); if (times.length > 7) times.shift(); if (times.length > 2) cost = [...times].sort((a, b) => a - b)[times.length >> 1]; }
       gl.deleteQuery(query.q); query = null;
     }
     if (now - changed < 180) return;
     let next = level;
     if (cost) {
-      const best = LADDER.findIndex(l => cost * (l / LADDER[0]) ** 2 <= BUDGET), b = best < 0 ? LADDER.length - 1 : best;
-      if (b > level) next = b; else if (b < level && now - changed > 900 && cost * (LADDER[level - 1] / LADDER[0]) ** 2 <= BUDGET * 0.75) next = level - 1;
+      const msAt = (l: number) => cost * (l / LADDER[0]) ** 2, best = LADDER.findIndex(l => msAt(l) <= BUDGET);
+      // never coarser than the window itself while the card manages that at 60 frames a second
+      const sharp = LADDER.findLastIndex(l => l >= Math.max(size.w, size.h)), last = LADDER.length - 1;
+      const b = sharp >= 0 && msAt(LADDER[sharp]) < 14 ? Math.min(best < 0 ? last : best, sharp) : best < 0 ? last : best;
+      if (b > level) next = b; else if (b < level && now - changed > 900 && (b <= level - 1 && msAt(LADDER[level - 1]) <= BUDGET * 0.8 || level > sharp)) next = level - 1;
     } else if (interval > 30 && now - changed > 600) next = Math.min(LADDER.length - 1, level + 1);
     if (next !== level) { level = next; changed = now; interval = 16; }
   }
