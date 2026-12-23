@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import { markup, type GlyphNode } from '@/lib/glyphs';
 import { buildModel, type Model } from '@/lib/plate3d';
+import { formOf, type FormItem } from '@/lib/form3d';
 import { cssVar, isLightTheme, THEME_EVENT } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
@@ -97,7 +98,8 @@ function angleDelta(a: number, b: number): number {
 export function Plate3D({
   node, locked = false, variant = 'exhibit', label, svg,
 }: {
-  node: GlyphNode;
+  /** Name, first line and tags, when given, tell the model what kind of solid it is. */
+  node: GlyphNode & Partial<FormItem>;
   locked?: boolean;
   variant?: Variant;
   /** Accessible name; defaults to a generic description. */
@@ -113,6 +115,7 @@ export function Plate3D({
   const [dragging, setDragging] = useState(false);
   const key = node.id;
   const src = svg ?? markup(node);
+  const form = formOf(node);
 
   useEffect(() => {
     const wrap = wrapRef.current, canvas = canvasRef.current;
@@ -121,7 +124,7 @@ export function Plate3D({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const model: Model | null = buildModel(key, src);
+    const model: Model | null = buildModel(key, src, form);
     if (!model || !model.lines.length) return;
 
     const card = variant === 'card';
@@ -424,7 +427,7 @@ export function Plate3D({
       io?.disconnect();
       setLive(false);
     };
-  }, [key, src, locked, variant]);
+  }, [key, src, form, locked, variant]);
 
   const name = label ?? 'Discovery';
   return (
