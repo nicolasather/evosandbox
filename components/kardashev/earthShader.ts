@@ -138,7 +138,7 @@ void main(){
  dl*=1.-.4*smoothstep(.05,.5,fbm(p+vec3(uTime*4e-6,0.,uTime*2e-6),420.,4,px).x)*smoothstep(.7,.95,mag); /* shadows of passing clouds */
  vec3 sunC=mix(vec3(1.,.48,.22),vec3(1.,.97,.92),smoothstep(-.02,.32,sd));
  vec3 c=alb*(sunC*dl*2.35*dayA+mix(vec3(.05,.075,.12),vec3(.3,.34,.4),mag*.55)*dayA*.9*clamp(sd*2.+.3,.2,1.));
- vec3 H=normalize(V+uSun); float nh=max(dot(nW,H),0.); float sp=(pow(nh,60.)*.09+pow(nh,420.)*.2)*(1.+n0.x*.5)*(1.-land)*(1.-ice); c+=sunC*sp*dayA; c+=alb*vec3(.018,.024,.04)*(1.-dayA)*1.6*(1.+mag*5.);
+ vec3 H=normalize(V+uSun); float nh=max(dot(nW,H),0.); float sp=(pow(nh,60.)*.09+pow(nh,420.)*.2)*(1.+n0.x*.5)*(1.-land)*(1.-ice); c+=sunC*sp*dayA; c+=alb*vec3(.018,.024,.04)*(1.-dayA)*1.6*(1.+mag*12.)+vec3(.006,.011,.02)*(1.+wvs.x*.8)*(1.-land)*(1.-dayA)*mag; /* moonlight, stronger near the ground, so a night landing is never black */
 
  /* night side: hearths first, then lamps */
  float nightA=1.-smoothstep(-.12,.06,sd);
@@ -187,7 +187,7 @@ void main(){vec3 n=normalize(vN);float up=uSunL.z;float day=smoothstep(-.09,.13,
  else{float r=vC.x;float h=hs(vSeed*37.);vec3 glass=mix(vec3(.05,.075,.1),vec3(.14,.15,.16),h);vec3 stone=mix(vec3(.3,.27,.23),vec3(.2,.17,.15),h);a=r>.5?vec3(.13,.13,.13):mix(stone,glass,uElec*step(.35,h));
   if(r<.5){vec2 w=vec2(side(vB.xy)*max(5.,16.*uFine),vB.z*(10.+14.*h)*mix(.8,1.,uFine));vec2 f=abs(fract(w)-.5);float far=tiny(w);float win=mix(step(f.x,.32)*step(f.y,.3),.38,far);a=mix(a,mix(vec3(.05,.065,.085),vec3(.1,.14,.19),h),win*.75);glow=win*mix(step(.5,hs(floor(w.x)*3.+floor(w.y)*11.+vSeed*77.)),.5,far)*mix(vec3(1.,.72,.4),vec3(.8,.9,1.),step(.6,h)*.7+uFut*.3)*smoothstep(.03,.3,uElec);glow*=1.5;a+=pow(max(dot(reflect(-uSunL,n),vec3(0.,-.5,.86)),0.),12.)*.3*uElec;}
   a=mix(a,mix(a,vec3(.07,.12,.045),step(.5,r)),uFut);}
- vec3 sun=mix(vec3(1.,.48,.22),vec3(1.,.97,.92),smoothstep(-.02,.32,up));vec3 c=a*(sun*d*2.35*day+vec3(.3,.34,.42)*.75*day*clamp(up*2.+.3,.2,1.)*(.6+.4*n.z)+vec3(.02,.027,.045)*(1.-day)*2.);
+ vec3 sun=mix(vec3(1.,.48,.22),vec3(1.,.97,.92),smoothstep(-.02,.32,up));vec3 c=a*(sun*d*2.35*day+vec3(.3,.34,.42)*.75*day*clamp(up*2.+.3,.2,1.)*(.6+.4*n.z)+vec3(.02,.027,.045)*(1.-day)*(4.+4.*max(n.z,0.)));
  c+=glow*(1.-smoothstep(-.1,.1,up))*.95;gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
