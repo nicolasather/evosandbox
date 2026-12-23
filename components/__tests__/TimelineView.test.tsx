@@ -1,14 +1,13 @@
 import { render, screen } from '@testing-library/react';
-import rawDb from '@/data/db.json';
+import '@/lib/expansion/envOn';
+import { playDb as db } from '@/lib/processing';
 import { Engine } from '@/lib/engine';
 import { TimelineView } from '../TimelineView';
-import { buildRoad, LONG, sureDate, vitalIds, yearAtRoad } from '../timeline3d/model';
+import { buildRoad, LONG, VITAL, yearAtRoad } from '../timeline3d/model';
 import { periodAt, PERIODS } from '../timeline3d/periods';
 import { SCENERY } from '../timeline3d/scenery';
 import { fitStops } from '../space/TimeBar';
-import type { Db } from '@/lib/types';
 
-const db = rawDb as unknown as Db;
 
 /** Give a fresh engine every listed discovery in one shot, without playing for it. */
 function give(e: Engine, ...ids: string[]) {
@@ -18,7 +17,8 @@ function give(e: Engine, ...ids: string[]) {
   }
   (e as unknown as { emit(): void }).emit();
 }
-const roadOf = (e: Engine) => buildRoad(e.db.nodes, id => e.has(id), id => e.isMajor(id), e.db.eras);
+const roadOf = (e: Engine) => buildRoad(e.db.nodes, id => e.has(id), e.db.eras);
+const known = [...VITAL.keys()];
 
 // jsdom draws no 3D: this is also the plain page a browser without WebGL gets
 describe('TimelineView', () => {
@@ -38,12 +38,12 @@ describe('TimelineView', () => {
   it('lays out one global chronological sequence, never resetting order at an era boundary', () => {
     const e = new Engine(db);
     e.waiveEraLock();
-    // Find things from eras that interleave in real history, deliberately out of era-declaration order.
-    give(e, ...db.nodes.filter(n => !n.hidden && !n.primitive).slice(0, 40).map(n => n.id));
+    // Given deliberately out of the order of history.
+    give(e, ...[...known].reverse());
     const { container } = render(<TimelineView engine={e} version={1} active focusId={null} onOpen={() => {}} />);
-    const ds = Array.from(container.querySelectorAll<HTMLElement>('button[data-id]')).map(el => e.get(el.dataset.id!)!.ds);
-    expect(ds.length).toBeGreaterThan(20);
-    expect(ds).toEqual([...ds].sort((a, b) => a - b));
+    const years = new Map(roadOf(e).stops.map(p => [p.id, p.year])), seen = Array.from(container.querySelectorAll<HTMLElement>('button[data-id]')).map(el => years.get(el.dataset.id!)!);
+    expect(seen).toHaveLength(known.length);
+    expect(seen).toEqual([...seen].sort((a, b) => a - b));
   });
 
   it('says so when there is nothing to show yet', () => {
@@ -53,10 +53,11 @@ describe('TimelineView', () => {
   });
 });
 
+const ids = (r: ReturnType<typeof roadOf>) => [...r.stops, ...r.ahead].map(p => p.id);
 const all = (e: Engine) => give(e, ...db.nodes.filter(n => !n.hidden).map(n => n.id));
 describe('the road of time', () => {
   it('runs forward, and tells the year between two finds', () => {
-    const e = new Engine(db); give(e, ...db.nodes.filter(n => !n.hidden).slice(0, 900).map(n => n.id)); const r = roadOf(e), line = [...r.stops, ...r.ahead].sort((a, b) => a.s - b.s);
+    const e = new Engine(db); give(e, ...known.filter((_, i) => i % 3)); const r = roadOf(e), line = [...r.stops, ...r.ahead].sort((a, b) => a.s - b.s);
     line.slice(1).forEach((p, i) => { expect(p.s).toBeGreaterThan(line[i].s); expect(p.year).toBeGreaterThanOrEqual(line[i].year); });
     let last = -Infinity; for (let s = 0; s < r.length; s += r.length / 300) { const y = yearAtRoad(r, s); expect(y).toBeGreaterThanOrEqual(last); last = y; }
     for (const p of line) expect(Math.abs(yearAtRoad(r, p.s) - p.year)).toBeLessThanOrEqual(1);
@@ -65,23 +66,26 @@ describe('the road of time', () => {
     const e = new Engine(db); all(e); const ids = roadOf(e).gates.map(g => g.era);
     expect(new Set(ids).size).toBe(ids.length); expect(ids[0]).toBe('origins'); expect(ids).toEqual(db.eras.map(x => x.id).filter(x => ids.includes(x)));
   });
-  it('every vital find has a place, found or not, and an unfound one is only a year', () => {
-    const e = new Engine(db), r = roadOf(e), ids = new Set([...r.stops, ...r.ahead].filter(p => p.vital).map(p => p.id));
-    for (const id of vitalIds()) if (db.nodes.some(n => n.id === id)) expect(ids.has(id)).toBe(true);
-    for (const n of db.nodes) if (e.isMajor(n.id) && !n.hidden) expect(ids.has(n.id)).toBe(true);
+  it('every listed find is an item of the game, once, and has a place whether found or not', () => {
+    const e = new Engine(db), r = roadOf(e), ids = [...r.stops, ...r.ahead].map(p => p.id);
+    expect(known.filter(id => !db.nodes.some(n => n.id === id))).toEqual([]);
+    // a hidden find is not even hinted at until it is made
+    expect([...ids].sort()).toEqual(known.filter(id => !e.get(id)!.hidden).sort());
     expect(r.ahead.every(p => !e.has(p.id))).toBe(true);
   });
-  it('grows by itself with every vital find that is added', () => {
-    const e = new Engine(db), have = roadOf(e), more = buildRoad([...db.nodes, { ...e.get('fire')!, id: 'later', n: 'Later', ds: 1700 }], id => e.has(id), id => id === 'later' || e.isMajor(id), db.eras);
-    expect(more.length - have.length).toBeCloseTo(LONG.vital, 5);
+  it('keeps everything else off the road, however much the player has found', () => {
+    const e = new Engine(db); give(e, ...known); const before = roadOf(e); all(e); const r = roadOf(e);
+    expect(r.stops.map(p => p.id).sort()).toEqual([...known].sort());
+    expect(r.length).toBeCloseTo(before.length, 5);
+    for (const id of ['game_design', 'grand_theft_auto', 'exp28_leyden_jar', 'levallois_core', 'exp28_portolan_chart', 'toilet_brush']) expect(ids(r)).not.toContain(id);
+    for (const id of ['fire', 'wheel', 'writing', 'c_bread', 'printing', 'telephone', 'electric_light', 'automobile', 'internet', 'smartphone']) expect(ids(r)).toContain(id);
   });
-  it('leaves out what has no sure date, and says how many', () => {
-    const e = new Engine(db); all(e); const r = roadOf(e), vital = new Set(vitalIds());
-    for (const p of r.stops) expect(sureDate(p.node) || vital.has(p.id) || e.isMajor(p.id)).toBe(true);
-    expect(r.undated).toBeGreaterThan(0);
+  it('grows by itself with every find that is added to the list', () => {
+    const e = new Engine(db), more = buildRoad(db.nodes, id => e.has(id), db.eras, Infinity, new Map([...VITAL, ['toilet_brush', 1920]]));
+    expect(more.length - roadOf(e).length).toBeCloseTo(LONG.vital, 5);
   });
   it('is open only as far as the world can reach', () => {
-    const e = new Engine(db), r = buildRoad(db.nodes, id => e.has(id), id => e.isMajor(id), db.eras, -2000);
+    const e = new Engine(db), r = buildRoad(db.nodes, id => e.has(id), db.eras, -2000);
     expect(Math.max(...r.ahead.map(p => p.year))).toBeLessThanOrEqual(-2000); expect(yearAtRoad(r, r.length)).toBeLessThanOrEqual(-2000);
   });
 });

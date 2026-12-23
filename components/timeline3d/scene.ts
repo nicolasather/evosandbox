@@ -15,7 +15,7 @@ export interface Placed { x: number; y: number; scale: number; /** from the card
 export interface TimeScene {
   setRoad(r: Road): void;
   travel(s: number, instant?: boolean): void;
-  project(s: number, side: number, lane: number, up: number, vital: boolean, out: Placed): boolean;
+  project(s: number, side: number, out: Placed): boolean;
   gate(s: number, out: Placed): boolean;
   readonly at: number;
   start(): void; stop(): void; dispose(): void;
@@ -122,7 +122,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const { renderer, canvas, size, keep } = stage, still = reducedMotion();
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
-  let road: Road = { stops: [], ahead: [], posts: [], gates: [], marks: [], length: 10, end: 0, years: [], undated: 0 }, looks: Look[] = [lookOf(periodAt(-3e6))], dates: number[] = [-3e6];
+  let road: Road = { stops: [], ahead: [], gates: [], marks: [], length: 10, end: 0, years: [] }, looks: Look[] = [lookOf(periodAt(-3e6))], dates: number[] = [-3e6];
   const TW = 2048, tex = keep(new THREE.DataTexture(new Uint8Array(TW * 4 * 4), TW, 4)); tex.magFilter = tex.minFilter = THREE.LinearFilter;
   const u = { uZ: { value: 0 }, uAt: { value: new THREE.Vector2() }, tAge: { value: tex }, uLen: { value: 1 }, uTime: { value: 0 }, uSunW: { value: new THREE.Vector3(0.3, 0.3, -1).normalize() }, uHaze: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uDay: { value: 1 }, uSmog: { value: 0 }, uCold: { value: 0 }, uRing: { value: 0 }, uCity: { value: 0 }, uPx: { value: 500 }, uEye: { value: new THREE.Vector3() } };
   const never = <X extends THREE.Object3D>(x: X): X => { x.frustumCulled = false; scene.add(x); return x; };
@@ -143,9 +143,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PUFFS * 3), 3)); pg.setAttribute('at', new THREE.BufferAttribute(pa, 3)); pg.setAttribute('run', new THREE.BufferAttribute(pr, 4)); pg.setAttribute('what', new THREE.BufferAttribute(pw, 2)); pg.setDrawRange(0, 0);
   const smoke = never(new THREE.Points(pg, keep(new THREE.ShaderMaterial({ vertexShader: PUFF_VERT, fragmentShader: PUFF_FRAG, uniforms: u, transparent: true, depthWrite: false })))); smoke.renderOrder = 3;
   { const n = 700, p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) p[i] = hash3(i, 5, 9); const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const f = never(new THREE.Points(g, keep(new THREE.ShaderMaterial({ vertexShader: FLAKE_VERT, fragmentShader: 'precision highp float; in float vA; uniform float uDay; void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragColor=vec4(vec3(.35+.6*uDay),vA*(1.-r));}', uniforms: u, transparent: true, depthWrite: false })))); f.renderOrder = 4; }
-  // posts for the other things still to be found, and gates where an age begins
-  const postG = keep(new THREE.BufferGeometry()), POSTS = 1600; postG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(POSTS * 3), 3)); postG.setAttribute('big', new THREE.BufferAttribute(new Float32Array(POSTS), 1)); postG.setDrawRange(0, 0);
-  never(new THREE.Points(postG, keep(new THREE.ShaderMaterial({ uniforms: { ...u, uDpr: { value: 1 } }, transparent: true, depthWrite: false, vertexShader: `attribute float big; varying float vA; ${LAND} void main(){vec3 p=position;p.y-=bend(p.z);float d=p.z-uZ;p.z=-p.z;vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(70./-v.z,1.5,7.);vA=smoothstep(-2.,4.,d)*(1.-smoothstep(120.,230.,d))*(big>.5?.95:.5);}`, fragmentShader: 'varying float vA; void main(){vec2 q=abs(gl_PointCoord-.5)*2.;float m=max(q.x,q.y);if(m>.95||m<.45)discard;gl_FragColor=vec4(.93,.9,.84,vA);}' }))));
+  // gates where an age begins
   const gateMat = keep(new THREE.ShaderMaterial({ uniforms: u, vertexColors: false, vertexShader: `attribute vec3 at; varying vec3 vN; varying float vF; ${LAND} void main(){vec3 p=vec3(at.x+position.x,at.y+position.y-bend(at.z),at.z+position.z);vF=at.z-uZ;vN=normal;p.z=-p.z;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, fragmentShader: `varying vec3 vN; varying float vF; uniform vec3 uHaze,uSunW; uniform float uDay; void main(){float l=max(dot(normalize(vec3(vN.x,vN.y,-vN.z)),uSunW),0.);vec3 c=vec3(.5,.46,.39)*(l*1.7*uDay+.05+.17*uDay);c=mix(c,uHaze,smoothstep(60.,250.,vF)*.94);gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -205,9 +203,6 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     for (const t of SKY) { const e = t.every ?? 200; for (let n = Math.ceil((z0 - 30) / e - 1); n * e < z0 + 420; n++) { const seed = hash3(n, 7, Math.round(e)), z = (n + seed * 0.7) * e; if (z < 0 || !inYears(t, yearHere(z / STEP))) continue; const side = seed > 0.5 ? 1 : -1; put(t, roadX(z) + side * (16 + 42 * hash3(n, 9, 2)), roadY(z) + (t.height ?? 30) * (0.8 + 0.5 * hash3(n, 3, 8)), z, 0.5 * side, seed); } }
     for (const k of kinds.values()) { k.mesh.visible = k.n > 0; if (!k.n) continue; (k.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount = k.n; for (const x of [k.at, k.form, k.run]) { x.clearUpdateRanges(); x.addUpdateRange(0, k.n * x.itemSize); x.needsUpdate = true; } }
     for (const x of ['at', 'run', 'what']) pg.getAttribute(x).needsUpdate = true; pg.setDrawRange(0, pn);
-    const p = postG.getAttribute('position') as THREE.BufferAttribute; let n = 0;
-    for (const a of road.posts) { const z = a * STEP; if (z < z0 - 10 || z > z0 + 250 || n >= POSTS) continue; const x = roadX(z) + (n % 2 ? 1 : -1) * (6 + hash3(n, 1, Math.round(a * 50)) * 13); p.setXYZ(n, x, ground(x, z) + 1.1, z); n++; }
-    p.needsUpdate = true; postG.setDrawRange(0, n);
   }
   function frame(t: number, dt: number) {
     if (fling && !held) { go.to = clamp(go.to + fling * dt, 0, road.length); fling *= Math.exp(-dt * 2.6); if (Math.abs(fling) < 0.01) fling = 0; }
@@ -222,7 +217,8 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     camera.fov = (size.w < size.h ? 74 : 56) + (still ? 0 : clamp(Math.abs(go.v) * 0.8, 0, 16)); camera.aspect = size.w / size.h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(eye); u.uPx.value = (size.h * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
     renderer.render(scene, camera); on.frame();
   }
-  const project = (x: number, y: number, z: number, out: Placed): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; out.scale = px / depth / 62; out.stem = y * 62; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };
+  // `grow`: a sign further away shrinks more slowly than the land, so it can be read in good time
+  const project = (x: number, y: number, z: number, out: Placed, grow = false): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; const big = grow ? Math.max(1, depth / 9) ** 0.42 : 1; out.scale = (px / depth / 62) * big; out.stem = (y * 62) / big; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };
 
   /* the hand */
   let held = false, ly = 0, lx = 0, lt = 0;
@@ -254,7 +250,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
       const a = gateG.getAttribute('at') as THREE.InstancedBufferAttribute; r.gates.slice(0, 40).forEach((g, i) => { const z = g.s * STEP; a.setXYZ(i, roadX(z), roadY(z), z); }); a.needsUpdate = true; gateG.instanceCount = Math.min(40, r.gates.length); built = 1e9; go.to = clamp(go.to, 0, r.length);
     },
     travel(s, instant) { fling = 0; const far = Math.abs(s - go.x); go.time = clamp(0.3 + far * 0.008, 0.3, 1.1); go.to = clamp(s, 0, road.length); if (instant || still) go.set(go.to); },
-    project: (s, side, lane, up2, vital, out) => { const z = s * STEP, x = roadX(z) + side * (vital ? lookAt(s).w + 3.6 : lookAt(s).w + 3.4 + lane * 12); return project(x, vital ? 4.4 : 1.6 + up2 * 5.6, z, out); },
+    project: (s, side, out) => { const z = s * STEP; return project(roadX(z) + side * (lookAt(s).w + 3.6), 4.4, z, out, true); },
     gate: (s, out) => { const z = s * STEP; const ok = project(roadX(z), 10.6, z, out); return ok; },
     get at() { return go.x; },
     start: stage.start, stop: stage.stop,

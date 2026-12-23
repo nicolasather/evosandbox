@@ -15,17 +15,16 @@ import css from './timeline3d/Timeline.module.css';
 /* ============================================================================
    TIMELINE — a road through time. The land, the road under the feet, the light
    and every building belong to the year reached (timeline3d/periods.ts and
-   scenery.ts). The vital finds of humanity stand close beside it, whether the
-   player has them or not; what is not found yet is a veiled frame with a year
-   and never a name. Other finds stand further out at their recorded date, by
-   the central comparator (lib/chronology.ts). The road is open as far as the
-   player's world can reach.
+   scenery.ts). Only the great finds everybody knows stand beside it
+   (data/timeline/vital.json), whether the player has them or not; what is not
+   found yet is a veiled frame with a year and never a name. The road is open
+   as far as the player's world can reach.
 
    The cards are ordinary buttons, so they can be read and reached without the
    3D picture; without it they simply stand in order.
    ========================================================================== */
 
-const BEHIND = 0.4, SEEN = 21.6, MOST = 46;
+const BEHIND = 0.4, SEEN = 21.6;
 /** The year on the road: exact where history is, rounder the further back. */
 const yearOn = (y: number) => (y >= 1400 ? String(Math.floor(y)) : y >= -1000 ? yearText(Math.round(y / 10) * 10 || 1) : yearText(y));
 /** The recorded date when it is a real one and fits on a card, else the year it stands at. */
@@ -39,7 +38,7 @@ type Keep = (id: string, el: HTMLElement | null) => void;
 /* memo: while travelling the page redraws many times a second, but a card in sight stays the same card */
 const Card = memo(function Card({ p, major, sel, keep, onOpen }: { p: Stop; major: boolean; sel: boolean; keep: Keep; onOpen: (id: string) => void }) {
   return (
-    <button type="button" data-id={p.id} className={css.card} data-vital={p.vital || undefined} data-sel={sel || undefined} onClick={() => onOpen(p.id)} ref={el => keep(p.id, el)} aria-label={`${p.node.n}, ${dateOf(p)}${major ? ', major world invention' : ''}`}>
+    <button type="button" data-id={p.id} className={css.card} data-vital="true" data-sel={sel || undefined} onClick={() => onOpen(p.id)} ref={el => keep(p.id, el)} aria-label={`${p.node.n}, ${dateOf(p)}${major ? ', major world invention' : ''}`}>
       <span className={css.face}><Glyph node={p.node} /><b>{p.node.n}</b><i>{dateOf(p)}</i></span>
     </button>
   );
@@ -54,7 +53,7 @@ export function TimelineView({
   engine: Engine; version: number; active: boolean; focusId: string | null; onOpen: (id: string) => void;
 }) {
   const reach = useMemo(() => horizonAt(liveK(engine).state.k), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const road = useMemo(() => buildRoad(engine.db.nodes, id => engine.has(id), id => engine.isMajor(id), engine.db.eras, reach),
+  const road = useMemo(() => buildRoad(engine.db.nodes, id => engine.has(id), engine.db.eras, reach),
     // version: the road fills in as the player finds more
     [engine, version, reach]); // eslint-disable-line react-hooks/exhaustive-deps
   const box = useRef<HTMLDivElement>(null), scene = useRef<TimeScene | null>(null), cards = useRef(new Map<string, HTMLElement>()), gates = useRef(new Map<string, HTMLElement>()), roadNow = useRef(road), head = useRef<HTMLElement>(null), /* cards passing behind the heading step back */ quiet = useRef({ x: 0, y: 0 }), first = useRef(true);
@@ -63,12 +62,7 @@ export function TimelineView({
   const [take, setTake] = useState(0);
   const [touched, setTouched] = useState(false);
 
-  /* the cards in sight: great inventions first when there are too many */
-  const shown = useMemo(() => {
-    if (flat) return road.stops;
-    const near = road.stops.filter(p => p.s > at - BEHIND && p.s < at + SEEN);
-    return near.length <= MOST ? near : near.filter((p, i) => p.vital || i < MOST);
-  }, [road, at, flat]);
+  const shown = useMemo(() => (flat ? road.stops : road.stops.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
   const veiled = useMemo(() => (flat ? [] : road.ahead.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
   const gatesShown = road.gates.filter(g => flat || (g.s > at && g.s < at + SEEN + 3));
   const byId = useMemo(() => new Map<string, Stop>([...road.stops, ...road.ahead].map(p => [p.id, p])), [road]);
@@ -79,8 +73,8 @@ export function TimelineView({
   const place = useCallback(() => {
     const s = scene.current; if (!s) return; const o: Placed = { x: 0, y: 0, scale: 1, stem: 0, alpha: 1, near: 1 };
     for (const [id, el] of cards.current) {
-      const p = byId.get(id); if (!p || !s.project(p.s, p.side, p.lane, p.up, p.vital, o)) { put(el, 'visibility', 'hidden'); continue; }
-      put(el, 'visibility', ''); move(el, o); const half = (p.vital ? 112 : 74) * o.scale, tall = (p.vital ? 210 : 150) * o.scale;
+      const p = byId.get(id); if (!p || !s.project(p.s, p.side, o)) { put(el, 'visibility', 'hidden'); continue; }
+      put(el, 'visibility', ''); move(el, o); const half = 112 * o.scale, tall = 210 * o.scale;
       put(el, 'opacity', String(Math.round((o.x - half < quiet.current.x && o.y - tall < quiet.current.y ? o.alpha * 0.12 : o.alpha) * 50) / 50)); put(el, 'zIndex', String(2000 - Math.round(o.near * 2))); stem(el, o.stem);
     }
     for (const g of roadNow.current.gates) { const el = gates.current.get(g.era); if (!el) continue; if (!s.gate(g.s, o)) { put(el, 'visibility', 'hidden'); continue; } put(el, 'visibility', ''); move(el, o); const half = g.name.length * 27 * o.scale; el.style.opacity = (o.x - half < quiet.current.x && o.y - 118 * o.scale < quiet.current.y ? o.alpha * 0.1 : o.alpha).toFixed(2); el.style.zIndex = String(2000 - Math.round(o.near * 10)); }
@@ -108,7 +102,7 @@ export function TimelineView({
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
   const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = periodAt(date).says;
-  const found = road.stops.length, held = road.stops.filter(p => p.vital).length, all = held + road.ahead.length, over = !flat && Number.isFinite(reach) && at > road.length - 7;
+  const found = road.stops.length, all = found + road.ahead.length, over = !flat && Number.isFinite(reach) && at > road.length - 7;
   const gate = [...road.gates].reverse().find(g => g.s <= here) ?? road.gates[0];
   useLayoutEffect(() => { const el = head.current; if (!el) return; const read = () => { const t = el.querySelector('h2')!, r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect?.().width ?? 0; quiet.current = { x: el.offsetLeft + Math.max(w, Math.min(330, el.offsetWidth)) + 8, y: el.offsetTop + el.offsetHeight + 4 }; }; read(); window.addEventListener('resize', read); return () => window.removeEventListener('resize', read); }, [gate?.era, says, active, found]);
   const stops = useMemo(() => fitStops(road.gates.map(g => ({ at: Math.min(1, Math.max(0, g.s - 2.4) / span), text: g.name, era: g.era })), 'The beginning', 'Latest'), [road, span]);
@@ -125,7 +119,7 @@ export function TimelineView({
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{over ? 'The road goes on as your world grows.' : says}</p>}
-        <p>{found <= 4 ? 'Make something, and it will take its place beside the road.' : `${held} of ${all} vital finds on the road so far${found > held ? `, and ${(found - held).toLocaleString('en-US')} others` : ''}.${road.undated ? ` ${road.undated.toLocaleString('en-US')} finds without a sure date wait in the Archive.` : ''}`}</p>
+        <p>{found ? `${found} of ${all} great finds of humanity on the road so far.` : 'Make something great, and it will take its place beside the road.'}</p>
       </header>
       {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
       {!flat && <p className={css.hint} data-off={touched || undefined}>Scroll to travel through time. Click a card to open it.</p>}
