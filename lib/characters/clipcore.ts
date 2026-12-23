@@ -9,6 +9,7 @@ export interface Opt { loop?: boolean; hold?: boolean; fx?: FxKind[]; travel?: n
 const CATEGORY_OF: [string, ClipCategory][] = [
   ['idle-', 'idle'], ['walk-', 'walk'], ['jump-', 'jump'], ['fall-', 'jump'], ['recover-', 'jump'], ['emotion-', 'emotion'],
   ['cheer-', 'cheer'], ['guide-', 'guide'], ['object-', 'object'], ['prank-', 'prank'], ['mode-', 'mode'], ['fight-', 'fight'],
+  ['leap-', 'jump'], ['hang-', 'jump'], ['throw-', 'object'], ['lasso-', 'object'], ['rope-', 'object'], ['stuck-', 'emotion'], ['ceiling-', 'jump'], ['push-', 'object'], ['shell-', 'emotion'], ['belly-', 'jump'], ['bubble-', 'idle'], ['snap-', 'cheer'], ['pinch-', 'prank'], ['globe-', 'jump'], ['space-', 'jump'], ['giant-', 'emotion'],
   ['duet-', 'social'], ['trio-', 'social'], ['pal-', 'social'], ['act-', 'mode'], ['sv-', 'mode'], ['cv-', 'mode'], ['ar-', 'mode'], ['er-', 'mode'], ['dc-', 'mode'], ['al-', 'mode'], ['re-', 'mode'], ['mp-', 'mode'], ['me-', 'mode'], ['move-', 'walk'], ['emote-', 'emotion'], ['silly-', 'jump'], ['adv-', 'jump'], ['item-', 'object'], ['craft-', 'object'], ['screen-', 'entrance'], ['entrance-', 'entrance'], ['exit-', 'entrance'], ['transform-', 'entrance'],
 ];
 

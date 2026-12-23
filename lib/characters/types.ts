@@ -54,7 +54,7 @@ export type Joint = 'root' | 'body' | 'head' | 'eye' | 'armL' | 'armR' | 'legs' 
 export const JOINTS: readonly Joint[] = ['root', 'body', 'head', 'eye', 'armL', 'armR', 'legs', 'tail', 'prop', 'fx'] as const;
 
 /** Small line-drawn effect marks around the head (stars, tears, zzz, thought bubble…), switched on by a clip while it plays. */
-export type FxKind = 'smile' | 'laugh' | 'frown' | 'tears' | 'stars' | 'zzz' | 'bubble' | 'sweat' | 'anger' | 'hearts' | 'question' | 'exclaim' | 'sparkle' | 'swirl' | 'note' | 'blush' | 'dust';
+export type FxKind = 'smile' | 'laugh' | 'frown' | 'tears' | 'stars' | 'zzz' | 'bubble' | 'sweat' | 'anger' | 'hearts' | 'question' | 'exclaim' | 'sparkle' | 'swirl' | 'note' | 'blush' | 'dust' | 'bubbles';
 
 /** x/y in hundredths of the creature's size, r in degrees, sx/sy scale, o opacity. Missing = identity. */
 export interface Xf { x?: number; y?: number; r?: number; sx?: number; sy?: number; o?: number }
@@ -119,6 +119,8 @@ export interface CrewSettings {
   worldPlay: boolean;
   /** They may press the marked, harmless buttons (answers and panel toggles; never reset/delete). */
   pressButtons: boolean;
+  /** Tricks with the screen itself: out at one side and in at the other, holes, flying letters. Only pictures; everything goes back. */
+  tricks: boolean;
   ambientSkits: boolean;
   /** now and then one flies into the 3D space of the item being inspected */
   dives: boolean;

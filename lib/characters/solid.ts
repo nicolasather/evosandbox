@@ -7,18 +7,21 @@
 import { benchCarry, benchFetch, type Grip } from '../craft/bus';
 import { steer, type Circle, type Pt2 } from './avoid';
 
-export type HoldPose = 'front' | 'up';
+export type HoldPose = 'front' | 'up' | 'back';
 
 /** clips in which a creature has the thing in its claws */
 export const HOLD_CLIP = /^(object-(squat-pickup|one-hand-lift|two-hand-lift|carry-walk|overhead-lift|turn-over|catch|shake-test|polish)|item-(toss-up|hug|pull|drag|present)|prank-pocket-item)$/;
 export const holdPose = (clips: readonly string[]): HoldPose => (clips.some(c => /overhead|toss|two-hand/.test(c)) ? 'up' : 'front');
 
 const BODY_R = 0.38, BODY_Y = 0.55; // of the creature's box: how big its solid middle is, and how far down it sits
-const SPEED = 1.4;                  // px per ms, when catching up with where it wants to be
+const SPEED = 0.65;                 // px per ms, when it is moved aside or catches up with where it wants to be (a quick scuttle, not a jump)
 const RAISE_MS = 260, LOWER_MS = 300;
 
 interface Held { grip: Grip; el: Element; pose: HoldPose; home: Pt2; pos: Pt2; t: number; lower?: { from: Pt2; t: number; done: () => void } }
-interface Mem { pos: Pt2; want: Pt2; off: Pt2 }
+interface Mem { pos: Pt2; want: Pt2; off: Pt2; air: boolean; /** just landed: the pieces under it are given a moment to roll away */ soft: number; bumped: number }
+
+/** it walked into this piece (or came down on it), heading `dir`; true = it shoved the piece, so it need not go round */
+export type Bump = (actor: HTMLElement, el: Element, dir: Pt2, landing: boolean) => boolean;
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: Pt2, b: Pt2, t: number): Pt2 => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
@@ -38,6 +41,9 @@ function pieces(): { el: Element; c: Circle }[] {
 export class CrewBodies {
   private mem = new Map<HTMLElement, Mem>();
   private held = new Map<HTMLElement, Held>();
+  private bump: Bump | null = null;
+  /** what to do when one of them walks into a piece */
+  onBump(fn: Bump | null) { this.bump = fn; }
 
   carrying(actor: HTMLElement): boolean { return this.held.has(actor); }
 
@@ -113,26 +119,45 @@ export class CrewBodies {
       const mem = this.mem.get(actor);
       const want = { x: box.left + box.width / 2 - (mem?.off.x ?? 0), y: box.top + box.height / 2 + size * (BODY_Y - 0.5) - (mem?.off.y ?? 0) };
       const mine = this.held.get(actor);
-      const solids = all.filter(p => p.el !== mine?.el).map(p => p.c);
+      // in the air it goes over things, and on top of a piece it stands on it
+      const air = actor.hasAttribute('data-air') || actor.hasAttribute('data-through');
       // a jump of the wanted spot (a resize, a first appearance) is not a journey
       const jumped = !mem || Math.hypot(want.x - mem.want.x, want.y - mem.want.y) > 240;
+      let soft = Math.max(0, (mem?.soft ?? 0) - dt), bumped = Math.max(0, (mem?.bumped ?? 0) - dt);
+      const near = all.filter(p => p.el !== mine?.el);
+      if (mem && !air && !jumped) {
+        const vx = want.x - mem.want.x, vy = want.y - mem.want.y, v = Math.hypot(vx, vy);
+        for (const p of near) {
+          const dx = p.c.x - mem.pos.x, dy = p.c.y - mem.pos.y, d = Math.hypot(dx, dy) || 1;
+          if (mem.air && d < r + p.c.r) { this.bump?.(actor, p.el, { x: dx / d || 1, y: dy / d }, true); soft = 520; } // came down on it
+          else if (!bumped && !soft && v > 0.35 && d < r + p.c.r + 7 && (dx * vx + dy * vy) / (d * v) > 0.45) {
+            bumped = 1400;
+            if (this.bump?.(actor, p.el, { x: vx / v, y: vy / v }, false)) soft = 420;
+          }
+        }
+      }
+      const solids = air || soft > 0 ? [] : near.map(p => p.c);
       let pos = steer(jumped ? want : mem.pos, want, r, solids, max, view);
-      if (!jumped && !solids.length) {
-        const d = Math.hypot(want.x - mem.pos.x, want.y - mem.pos.y);
-        if (mem.off.x || mem.off.y) pos = d > max ? mix(mem.pos, want, max / d) : want;
+      if (!jumped) {
+        // never further in one frame than it could run: being moved aside is a step, not a jump
+        const goal = pos, step = max + Math.hypot(want.x - mem.want.x, want.y - mem.want.y);
+        const d = Math.hypot(goal.x - mem.pos.x, goal.y - mem.pos.y);
+        if (d > step) pos = mix(mem.pos, goal, step / d);
       }
       const off = { x: pos.x - want.x, y: pos.y - want.y };
       if (Math.hypot(off.x, off.y) < 0.5) { off.x = 0; off.y = 0; }
       this.shift(actor, off.x, off.y);
-      this.mem.set(actor, { pos, want, off });
-      if (mine) this.carry(actor, mine, pos, size, solids, dt, view);
+      this.mem.set(actor, { pos, want, off, air, soft, bumped });
+      if (mine) this.carry(actor, mine, pos, size, near.map(p => p.c), dt, view);
     }
   }
 
   private carry(actor: HTMLElement, h: Held, pos: Pt2, size: number, solids: Circle[], dt: number, view: { w: number; h: number }) {
     const dir = actor.querySelector('.crew-flip')?.getAttribute('data-facing') === 'left' ? -1 : 1;
     const r = size * BODY_R, g = h.grip.r;
-    const hand = h.pose === 'up'
+    const hand = h.pose === 'back'
+      ? { x: pos.x - dir * 2, y: pos.y - size * 0.24 - g * 0.62 } // sitting on the shell
+      : h.pose === 'up'
       ? { x: pos.x, y: pos.y - r - g * 0.6 }
       : { x: pos.x + dir * (r + g * 0.6), y: pos.y - size * 0.16 };
     let target: Pt2;
@@ -144,7 +169,7 @@ export class CrewBodies {
       target = mix(h.home, hand, ease(h.t));
     }
     // the piece in the claws goes round the other pieces too
-    h.pos = steer(h.pos, target, g * 0.92, solids, SPEED * 2 * Math.min(64, dt), view);
+    h.pos = steer(h.pos, target, g * 0.92, solids, SPEED * 4 * Math.min(64, dt), view);
     if (!h.grip.move(h.pos.x, h.pos.y)) { const gone = this.take(actor); gone?.lower?.done(); return; }
     if (h.lower && h.lower.t >= 1) this.drop(actor);
   }

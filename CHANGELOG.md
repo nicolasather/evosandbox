@@ -4,6 +4,22 @@
 - 2D: seven drawings without a usable outline redrawn (`tools/art-system/tidy.ts`): Bacterium, Vibrio Cholerae, Scrambled Eggs, Vanilla bean, Carved Clay Vessel, Near-Earth object, Toilet Plunger. The library's pill lies level, so new pills turn round too.
 - Measured on all 12,226 items in Chrome: 592 of 592 round things have a turned body (572 of 637 before), no model fails, all drawings valid and different.
 
+## Crew: 53 screen tricks, and nothing out of thin air (2026-12-23)
+- Tricks (`lib/characters/tricks.ts`, drawn by `stagecraft.ts`): 53 of them. 26 work on any tab (out at one side and in at the other, through the floor, zip line, skipping rope, bowling the others over, a corner of the screen peeled back), the rest belong to a tab or to the Inspect panel. They only draw: no craft is made, no button is pressed, no layout is changed. None starts behind a tab's title card. Off switch: Crew settings, "Screen tricks".
+- Really stuck: in nine of them the creature stays stuck (floor, bubble, edge of the screen, a piece, a card, threads, stone, a painting, the Earth) until the player has clicked it free. After about 15 s it gets out by itself.
+- Jumps: a jump out of a flight or a swing carries on with the speed it had, instead of stopping in the air to crouch. A creature that turns over turns about its middle. The jump into and out of the Inspect model follows the same rule, and it comes down where it is seen to land.
+- Shakes and leans of the screen are swings that die away, without corners.
+- Ropes, threads and the pocket hole come from the claw. Hazards (fire, water, spikes ...) are thrown on the floor by one of the crew; they used to appear in the middle of the page.
+- Small, big and copied creatures stand with their feet on the ground. A shape changed for a trick is given back at its end. One that stops or walks in the air keeps itself up with its rotor, on the bench too. Speech goes over the head, no longer over the legs.
+
+## Crew: one skeleton, real jumps, things from the shell, twelve new acts (2026-12-23)
+- Faces: the two-eyed and red-lidded pictures laid over a one-eyed crab are gone. Kip and Vex have lids in their own eye, Orra her own eyes and mouth (`CharacterRig`, `_characters.css`). Painted hands and tools beside the body are gone too.
+- Things in the claw come out from behind the shell and go back there (`lib/characters/hands.ts`), also when a clip is cut short. A creature that holds a real bench piece never holds a drawn one as well.
+- Skeleton: head, arms and feeler hang from the body, so nothing is left behind in a squash or a lean. A blink is a lid. Each leg steps on its own, only as fast as the ground goes by. Somersaults are exactly 360° (Kip turned 414°, Vex 504°, and snapped back).
+- Off the ground: one gravity for every jump and fall, with a crouch, a landing, dust and a shadow (`lib/characters/leap.ts`). No more sliding through the air or standing above an item. Flying needs the rotor on the feeler.
+- New acts (`lib/characters/acts.ts`): bulldoze an item, carry it on the back, run into a button (it shakes, it is not pressed), fall off the ceiling, hide in the shell, end up belly up, bubbles, claw dance, pinch the pointer. Walking into a piece now shoves it aside, never into another piece (that would be a craft).
+- Earth tab (branch `feature/kardashev-earth`): walk on the globe and get carried when the player turns it, drift among the planets, stomp over the land. It only reads that tab (`lib/characters/world/earth.ts`); without it these acts never run.
+
 ## 2.5D models with real volume (2026-12-23)
 - One rule for every drawing, authored or made while playing (`lib/plate3d.ts`, `lib/form3d.ts`): every stroke has thickness, hairline drawings included; depth follows what the thing is (box, flat, round, other), read from its name, then its description, then its visual family; round things are turned about their axis, with hoops, meridians and their details on the surface; one-layer drawings have inner parts brought forward.
 - Checked on all 12,226 items in Chrome: every model builds. No item is without thickness any more (1,112 before). 572 of 637 round things are fully round; the other 65 have no usable outline and get ordinary thickness. Median depth to width: round 0.73, box 0.36, other 0.22, flat 0.13 (0.15 for all before).

@@ -6,29 +6,33 @@ import { CHARACTER_IDS } from '../types';
 
 const THINGS: Thing[] = (['hard', 'soft', 'wet'] as const).map((material, i) => ({ x: 300 + i * 200, y: 400, w: 90, h: 40, material, id: material }));
 
-function fakePort(clips: string[], rnd = () => 0.3): ActPort {
+function fakePort(clips: string[], rnd = () => 0.3, scene: 'globe' | 'space' | 'ground' | null = null): ActPort {
   let at = { x: 100, y: 700 };
   return {
     c: 'kip', W: 1200, H: 800, S: 84, things: THINGS, rnd,
     here: () => at,
     move: async pts => { for (const p of pts) { expect(Number.isFinite(p.x + p.y)).toBe(true); } at = pts[pts.length - 1]; return true; },
-    play: async c => { clips.push(c); return true; },
+    fly: async pts => { at = { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y }; return true; }, play: async c => { clips.push(c); return true; },
     face: () => {}, say: () => {}, status: () => {}, shove: () => {}, shadow: () => {},
+    walk: async to => { at = { x: to.x, y: to.y }; return true; }, leap: async to => { expect(Number.isFinite(to.x + to.y)).toBe(true); at = { x: to.x, y: to.y }; return true; }, go: async to => { at = { x: to.x, y: to.y }; return true; },
+    through: () => {}, push: async () => true, carry: async () => true, wall: () => ({ x: 600, y: 300, w: 90, h: 30, hit: () => {} }), climbTo: async () => true, pointer: () => ({ x: 640, y: 420 }),
+    earth: () => scene && ({ canvas: document.body, cx: 600, cy: 400, r: 250, km: 40_000, focus: 'Earth', scene }), ride: async () => true, quake: () => {},
     zoom: async () => {}, lookAt: () => ({ x: 500, y: 300 }), wait: async () => true,
     everyone: async c => { clips.push(c); },
   };
 }
 
-describe('the fifteen new actions', () => {
-  it('there are fifteen, each with its own id', () => {
-    expect(ACTS).toHaveLength(15);
-    expect(new Set(ACTS.map(a => a.id)).size).toBe(15);
+describe('the shared actions', () => {
+  it('there are twenty-seven, each with its own id', () => {
+    expect(ACTS).toHaveLength(27);
+    expect(new Set(ACTS.map(a => a.id)).size).toBe(27);
   });
   it('every routine runs to the end and only asks for clips that exist', async () => {
     for (const a of ACTS) {
       for (const roll of [0.05, 0.3, 0.9]) {
         const clips: string[] = [];
-        await runAct(a.id, fakePort(clips, () => roll));
+        const scene = a.needs === 'globe' || a.needs === 'space' || a.needs === 'ground' ? a.needs : null;
+        await runAct(a.id, fakePort(clips, () => roll, scene));
         if (a.id !== 'dimension-dive') expect(clips.length).toBeGreaterThan(0);
         for (const c of clips) expect({ act: a.id, clip: c, found: !!getClip(c) }).toEqual({ act: a.id, clip: c, found: true });
       }
@@ -45,6 +49,13 @@ describe('the fifteen new actions', () => {
     }
     const used = new Map<ActId, number>(ACTS.map(a => [a.id, now]));
     expect(chooseAct('kip', THINGS, 3, used, now + 1000)).toBeNull();
+  });
+  it('the Earth ones only happen on the Earth, each on its own view of it', () => {
+    const only = (scene: 'globe' | 'space' | 'ground' | null) => ACTS.filter(a => a.id.startsWith('earth-') && fits(a, THINGS, 3, scene)).map(a => a.id);
+    expect(only(null)).toEqual([]);
+    expect(only('globe')).toEqual(['earth-walk']);
+    expect(only('space')).toEqual(['earth-float']);
+    expect(only('ground')).toEqual(['earth-giant']);
   });
   it('curves start and end exactly where asked', () => {
     const k = curve([{ x: 0, y: 0 }, { x: 50, y: -80 }, { x: 100, y: 10 }]);

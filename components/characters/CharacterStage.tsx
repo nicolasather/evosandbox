@@ -3,7 +3,13 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { useHasMounted } from '@/lib/useHasMounted';
 import { CharacterRig } from './CharacterRig';
 import { DiveLayer } from './DiveLayer';
-import { chooseAct, runAct, curve, type ActId, type ActPort, type Material, type Thing, type Pt } from '@/lib/characters/acts';
+import { DIVE_LANDS } from '@/lib/characters/dive';
+import { chooseAct, runAct, curve, LINES, type ActId, type ActPort, type Material, type Thing, type Pt } from '@/lib/characters/acts';
+import { carryOn, cruise, flyPath, leapPath, middle, shadowAt } from '@/lib/characters/leap';
+import { clawAt, inClaw, lose } from '@/lib/characters/hands';
+import { seen, Stagecraft } from '@/lib/characters/stagecraft';
+import { chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
+import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
 import { startSprings } from '@/lib/characters/physics';
 import { TRAITS_OF } from '@/lib/characters/world/catalogue';
@@ -17,13 +23,13 @@ import { attachRetentionBridge } from '@/lib/characters/bridge';
 import { characterBus, emitCrew, provideCrewContext, setCrewMode } from '@/lib/characters/bus';
 import { getClip } from '@/lib/characters/clips';
 import { CrewDirector, type Performance } from '@/lib/characters/director';
-import { bottomS, boxAt, freePath, glidePath, makeGeo, nearestS, normalise, pointAt, rotAt, type Edge, type Geo, type Key } from '@/lib/characters/perimeter';
+import { bottomS, boxAt, freePath, glidePath, makeGeo, normalise, pointAt, rotAt, type Edge, type Geo, type Key } from '@/lib/characters/perimeter';
 import { crewProgress } from '@/lib/characters/progress';
 import { CHARACTERS, CREW } from '@/lib/characters/registry';
 import type { ShownLine } from '@/lib/characters/speech';
 import { crewStore } from '@/lib/characters/store';
 import { CHARACTER_IDS, PRIORITY_RANK, type CharacterId, type CharacterMode, type Priority } from '@/lib/characters/types';
-import { benchElement } from '@/lib/craft/bus';
+import { benchCarry, benchElement } from '@/lib/craft/bus';
 import { forTarget, hazardStatus, pick, STATUS_FX } from '@/lib/characters/world/catalogue';
 import { applyEffect, pressSafe, SHOVE } from '@/lib/characters/world/effects';
 import { CrewBodies, HOLD_CLIP, holdPose } from '@/lib/characters/solid';
@@ -48,6 +54,8 @@ const EMOTES: { label: string; clip: string }[] = [
 
 /** Clips that make a creature disappear or pop up somewhere else: the crew never does that, it walks. */
 const POP = /vanish|portal|teleport|disappear|swap-places|fall-off|climb-back|exit-/;
+/** Poses that are meant to be held until the next one (a crouch before a jump, tucked in the shell, on its back) */
+const HELD_POSE = /^(leap|shell|belly)-/;
 /** Clips that flip, spin or fall: fine on the floor, but on a wall they would carry the body off the screen */
 const WALL_UNSAFE = /spin|flip|fall|slip|trip|upside|somersault|roll|tumble|backflip|dive|sideflip/;
 
@@ -69,10 +77,13 @@ interface Slot { play: Playing; prio: Priority; solid: boolean }
 /** where a creature is: on the border at `s`, or (free) out in the room with its feet at `free` */
 interface State { s: number; rot: number; free?: { x: number; y: number } }
 /** one continuous glide: keys of feet and tilt over time, and where it ends up */
-interface Mover { id: number; keys: Key[]; dur: number; done: Promise<'done' | 'cancelled'>; finish: (v: 'done' | 'cancelled') => void; after: (k: Key) => State; raf: number; elapsed: number; last: number }
+interface Mover { /** frames drawn */ id0: number; id: number; keys: Key[]; dur: number; done: Promise<'done' | 'cancelled'>; finish: (v: 'done' | 'cancelled') => void; after: (k: Key) => State; raf: number; elapsed: number; last: number; ease: (t: number) => number; /** thrown into the air: nothing but the landing ends it */ air?: { from: Pt; to: Pt } }
 
 /** what a creature does in the middle of the screen, for a little while */
-const ROOM_ACTS = ['move-float', 'jump-big', 'jump-small', 'cheer-two-arm', 'emotion-delighted'];
+const ROOM_ACTS = ['move-float', 'jump-big', 'jump-small', 'cheer-two-arm', 'emotion-delighted', 'jump-spin', 'snap-rave', 'bubble-blow'];
+/** how fast they walk across the bench, px/s */
+const PACE = 210;
+const LINEAR = (t: number) => t;
 
 /** the on-screen event log is opt-in even in dev builds (add ?crewdebug to the address): it covers the game's own controls */
 const DEV = process.env.NEXT_PUBLIC_ENABLE_DEV_TOOLS === 'true' && process.env.NEXT_PUBLIC_DEPLOY_ENV !== 'production' && typeof window !== 'undefined' && window.location.search.includes('crewdebug');
@@ -94,6 +105,18 @@ function contentBoxes(): DOMRect[] {
   return out;
 }
 
+/** Would this piece, pushed `reach` px towards (dx, dy), run into another one? Two pieces that meet are a craft, and crafting is the
+ *  player's: a creature that wants to pass never knocks one piece into another. */
+function wouldHit(el: Element, dx: number, dy: number, reach: number): boolean {
+  const a = el.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, n = Math.hypot(dx, dy) || 1;
+  return Array.from(document.getElementsByClassName('wb-body')).some(o => {
+    if (o === el) return false;
+    const b = o.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay;
+    const along = Math.max(0, Math.min(reach, (x * dx + y * dy) / n));
+    return Math.hypot(x - (dx / n) * along, y - (dy / n) * along) < (a.width + b.width) / 2 + 8;
+  });
+}
+
 /** where a glide is part-way through, given how far it has got (0..1): feet, tilt and (on the border) the place along it */
 function sampleKeys(keys: Key[], t: number): Key {
   if (t <= keys[0].offset) return keys[0];
@@ -109,6 +132,12 @@ function sampleKeys(keys: Key[], t: number): Key {
   }
   return keys[keys.length - 1];
 }
+
+/** Is there something under these feet: the top edge of a thing on the page, or a piece on the bench? */
+const bodyUnder = (x: number, y: number): boolean => {
+  if ((document.elementsFromPoint?.(x, y + 6) ?? []).some(e => e.matches('button, h1, h2, .card, .panel') && Math.abs(e.getBoundingClientRect().top - y) < 14)) return true;
+  return Array.from(document.querySelectorAll('.wb-body')).some(e => { const r = e.getBoundingClientRect(); return x > r.left + 4 && x < r.right - 4 && y > r.top - 12 && y < r.top + r.height * 0.6; });
+};
 
 export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: boolean }) {
   const save = useSyncExternalStore(crewStore.subscribe, crewStore.get, crewStore.getServer);
@@ -131,6 +160,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   const director = useRef<CrewDirector | null>(null);
     const actors = useRef<Partial<Record<CharacterId, HTMLElement | null>>>({});
+  const grounds = useRef<Partial<Record<CharacterId, HTMLElement | null>>>({});
   const place = useRef<Record<CharacterId, State>>({ kip: { s: 0, rot: 0 }, vex: { s: 0, rot: 0 }, orra: { s: 0, rot: 0 } });
   const movers = useRef<Partial<Record<CharacterId, Mover>>>({});
   const moverSeq = useRef(0);
@@ -163,6 +193,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const awayRef = useRef<CharacterId | null>(null);
   const [away, setAway] = useState<CharacterId | null>(null);
   const actLast = useRef(new Map<ActId, number>());
+  const trickLast = useRef(new Map<string, number>());
+  /** one trick with the whole screen at a time: whose it is */
+  const onStage = useRef<CharacterId | null>(null);
+  /** how fast it is going, for as long as it is in the air: a jump out of a flight carries on from there */
+  const speed = useRef<Partial<Record<CharacterId, { x: number; y: number; at: number }>>>({});
+  /** stuck in something until the player has clicked it free */
+  const trap = useRef<{ c: CharacterId; left: number; hit: () => void } | null>(null);
   /* keeps them solid against the pieces on the bench, and carries what they pick up */
   const [bodies] = useState(() => new CrewBodies());
 
@@ -192,6 +229,21 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return makeGeo(de.clientWidth, de.clientHeight, size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
   }, []);
 
+  /** the shadow on the ground under a creature (null: there is no ground there, it is on a wall) */
+  const shade = useCallback((c: CharacterId, at: { x: number; y: number; size?: number } | null) => {
+    const el = grounds.current[c]; if (!el) return;
+    el.style.opacity = at ? String(0.35 + 0.65 * (at.size ?? 1)) : '0';
+    if (at) el.style.transform = `translate3d(${at.x.toFixed(1)}px, ${(at.y - 3).toFixed(1)}px, 0) scale(${(at.size ?? 1).toFixed(3)})`;
+  }, []);
+
+  /** Out on the page with nothing under its feet, it keeps itself up with its rotor: nobody stands or walks on thin air. */
+  const floats = (c: CharacterId, g: Geo, p: { x: number; y: number }, rot: number, free: boolean): boolean => {
+    const el = actors.current[c]; if (!el) return false;
+    const up = free && !el.dataset.trick && Math.abs(rot % 360) < 12 && p.y < g.H - 60 && !bodyUnder(p.x, p.y);
+    if (up) el.dataset.hover = ''; else delete el.dataset.hover;
+    return up;
+  };
+
   /** put a creature where its state says, with no animation */
   const paint = useCallback((c: CharacterId, g: Geo = getGeo()) => {
     const el = actors.current[c]; if (!el) return;
@@ -202,7 +254,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
     el.dataset.edge = st.free ? 'bottom' : pointAt(g, st.s).edge; el.dataset.placed = '1';
     const t = tiltOf(c); if (t) t.style.transform = `rotate(${rot.toFixed(1)}deg)`;
-  }, [getGeo]);
+    const up = floats(c, g, p, rot, !!st.free);
+    shade(c, !up && Math.abs(rot % 360) < 12 ? p : null);
+  }, [getGeo, shade]);
 
   /** jump straight to a place (only used when nobody can see it happen: first appearance, a resize) */
   const setS = useCallback((c: CharacterId, s: number) => {
@@ -262,32 +316,38 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (!m || (only !== undefined && m.id !== only)) return;
     delete movers.current[c];
     cancelAnimationFrame(m.raf);
-    place.current[c] = m.after(sampleKeys(m.keys, m.dur > 0 ? m.elapsed / m.dur : 1));
+    if (m.air) actors.current[c]?.removeAttribute('data-air');
+    place.current[c] = m.after(sampleKeys(m.keys, m.ease(m.dur > 0 ? m.elapsed / m.dur : 1)));
     paint(c);
     m.finish('cancelled');
   }, [paint]);
 
-  /** Glide along keys of feet and tilt (linear in time, so the speed never pulses). `after` says where it ends up. */
-  const runKeys = useCallback((c: CharacterId, keys: Key[], dur: number, after: (k: Key) => State): Mover | null => {
+  /** Glide along keys of feet and tilt. `after` says where it ends up; `ease` turns the share of time into the share of the way. */
+  const runKeys = useCallback((c: CharacterId, keys: Key[], dur: number, after: (k: Key) => State, ease: (t: number) => number = LINEAR, air?: Mover['air']): Mover | null => {
     const el = actors.current[c], tilt = tiltOf(c);
     if (!el || !tilt) return null;
     stopGlide(c);
     const g = getGeo();
     let finish: (v: 'done' | 'cancelled') => void = () => {};
     const done = new Promise<'done' | 'cancelled'>(r => { finish = r; });
-    const m: Mover = { id: ++moverSeq.current, keys, dur, done, finish, after, raf: 0, elapsed: 0, last: performance.now() };
+    const m: Mover = { id0: 0, id: ++moverSeq.current, keys, dur, done, finish, after, raf: 0, elapsed: 0, last: performance.now(), ease, air };
+    if (air) el.dataset.air = ''; else el.removeAttribute('data-air');
     // Driven by the frame clock, not a browser animation: each frame advances the glide by at most 100 ms, so a
     // stall (the page busy, a tab in the background) slows the crew down instead of letting it jump ahead.
     const frame = (now: number) => {
       if (movers.current[c] !== m) return;
       m.elapsed = Math.min(m.dur, m.elapsed + Math.min(100, Math.max(0, now - m.last)));
       m.last = now;
-      const k = sampleKeys(keys, m.dur > 0 ? m.elapsed / m.dur : 1);
+      const f = m.dur > 0 ? m.elapsed / m.dur : 1, k = sampleKeys(keys, ease(f));
+      if (air && m.dur > 0) { const q0 = middle(sampleKeys(keys, ease(Math.max(0, f - 12 / m.dur))), g.S / 2), q1 = middle(k, g.S / 2), h = Math.min(m.elapsed, 12) / 1000; if (h > 0.004) speed.current[c] = { x: (q1.x - q0.x) / h, y: (q1.y - q0.y) / h, at: now }; }
       const b = boxAt(g, k.x, k.y, k.rot);
       el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
       tilt.style.transform = `rotate(${k.rot.toFixed(1)}deg)`;
+      const up = air ? (delete el.dataset.hover, false) : ++m.id0 % 5 === 0 ? floats(c, g, k, k.rot, k.s === undefined) : 'hover' in el.dataset;
+      shade(c, up ? null : air ? shadowAt(air.from, air.to, k, f) : Math.abs(k.rot % 360) < 12 ? k : null);
       if (m.elapsed >= m.dur) {
         delete movers.current[c];
+        if (air) el.removeAttribute('data-air');
         place.current[c] = after(keys[keys.length - 1]);
         paint(c, g);
         finish('done');
@@ -298,14 +358,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     movers.current[c] = m;
     m.raf = requestAnimationFrame(frame);
     return m;
-  }, [getGeo, paint, stopGlide]);
+  }, [getGeo, paint, shade, stopGlide]);
 
   /** One continuous glide along the border from where it is to s1. */
   const glide = useCallback((c: CharacterId, s1: number, dur: number): Mover | null => {
     const g = getGeo(); const st = place.current[c];
     if (st.free) return null;
     if (!tiltOf(c) || !actors.current[c]) { setS(c, s1); return null; }
-    return runKeys(c, glidePath(g, st.s, s1), dur, k => ({ s: k.s ?? s1, rot: rotAt(g, k.s ?? s1) }));
+    return runKeys(c, glidePath(g, st.s, s1), dur, k => ({ s: k.s ?? s1, rot: rotAt(g, k.s ?? s1) }), cruise(Math.min(0.5, 200 / Math.max(1, dur))));
   }, [getGeo, runKeys, setS]);
 
   /* ── playback ─────────────────────────────────────────────────── */
@@ -329,9 +389,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** Play one clip for one or more creatures on one shared timeline. Resolves when the lead's clip ends (or is cancelled). */
   const play = useCallback((cast: CharacterId[], clipId: string, prio: Priority, travelDir?: 1 | -1, hint?: 'toward-cursor' | 'away-cursor', quiet = false, keepGlide = false): Promise<'done' | 'cancelled' | 'skipped'> => {
     let clip = getClip(clipId);
-    if (clip && (clip.holdEnd || POP.test(clip.id))) clip = getClip('emotion-curious'); // nobody pops out and back in; they walk
-    // on the border a flip, spin or fall would swing the body off the screen (under the floor, off a wall): they do a calm pose there
-    if (clip && WALL_UNSAFE.test(clip.id) && cast.some(c => !place.current[c].free)) clip = getClip('emotion-delighted') ?? clip;
+    if (clip && ((clip.holdEnd && !HELD_POSE.test(clip.id)) || POP.test(clip.id))) clip = getClip('emotion-curious'); // nobody pops out and back in; they walk
+    // on a wall or the ceiling a flip, spin or fall has no ground to land on: they do a calm pose there
+    if (clip && WALL_UNSAFE.test(clip.id) && cast.some(c => !place.current[c].free && Math.abs(place.current[c].rot % 360) > 12)) clip = getClip('emotion-delighted') ?? clip;
     if (!clip || !readyRef.current || cast.includes(awayRef.current as CharacterId)) return Promise.resolve('skipped');
     const cl = clip;
     // someone in the middle of one of the new actions is only interrupted by something important
@@ -346,12 +406,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const from = reducedRef.current ? undefined : snapshotPose(el); // read before cancelling, so the new pose melts out of it
       slots.current[c]?.play.cancel(); stopIdle(c);
       held.current[c]?.release(); delete held.current[c];
-      if (!keepGlide) stopGlide(c); // whatever it was doing, it stops where it stands
+      const flying = !!movers.current[c]?.air;
+      if (!keepGlide && !flying) stopGlide(c); // whatever it was doing, it stops where it stands (in the air there is nothing to stand on)
       const toCursor: 1 | -1 = dirToward(c, ptr.current);
       const d: 1 | -1 = travelDir ?? (hint === 'toward-cursor' ? toCursor : hint === 'away-cursor' ? (toCursor === 1 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1));
       // a travelling clip never moves faster than a run (about 420 px a second), however short the clip is
       const total = Math.max(250, cl.durationMs * CHARACTERS[c].retarget.speed, (Math.abs(cl.travel ?? 0) * size() * amp()) / 0.42);
-      if (cl.travel && !reducedRef.current && !keepGlide && !place.current[c].free) {
+      if (cl.travel && !reducedRef.current && !keepGlide && !flying && !place.current[c].free) {
         face(c, cl.travel * d >= 0 ? 1 : -1);
         glide(c, place.current[c].s + cl.travel * size() * amp() * d, total);
       }
@@ -365,20 +426,94 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return lead;
   }, [dir, dirToward, face, glide, startIdle, stopGlide, stopIdle]);
 
-  /** Back from the room to the nearest place on the border, turning to face the wall as it lands. */
+  /** where its feet are now, and how it is tilted */
+  const footing = useCallback((c: CharacterId): Pt & { rot: number } => {
+    const g = getGeo(), st = place.current[c], p = st.free ?? pointAt(g, st.s);
+    return { x: p.x, y: p.y, rot: normalise(g, 0, st.free ? st.rot : rotAt(g, st.s)).rot };
+  }, [getGeo]);
+
+  /** a little dust where something came down */
+  const puff = useCallback((x: number, y: number, n: number) => {
+    const lane = laneRef.current; if (!lane || reducedRef.current) return;
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('i'), d = i % 2 ? 1 : -1;
+      e.className = 'crew-puff'; e.style.transform = `translate3d(${(x + d * 14).toFixed(0)}px, ${y.toFixed(0)}px, 0)`;
+      e.style.setProperty('--dx', `${d * (12 + Math.random() * 26)}px`); e.style.setProperty('--dy', `${-4 - Math.random() * 16}px`);
+      lane.appendChild(e); window.setTimeout(() => e.remove(), 600);
+    }
+  }, []);
+
+  /** One jump: crouch, up and over, land. Nothing but the landing ends it once the feet have left the ground. */
+  const leap = useCallback(async (c: CharacterId, to: Pt, o: { clear?: number; splat?: boolean; quick?: boolean; hang?: boolean; after?: (k: Key) => State } = {}): Promise<'done' | 'cancelled'> => {
+    const g = getGeo(), my = epoch.current;
+    stopGlide(c);
+    const from = footing(c), sNear = place.current[c].s;
+    if (Math.abs(to.x - from.x) > 8) face(c, to.x > from.x ? 1 : -1);
+    // off a wall or the ceiling it simply lets go
+    // still in the air: there is nothing to push off from, so it carries on with the speed it has
+    const v = speed.current[c], aloft = !!v && performance.now() - v.at < 160 && from.y < g.H - 14 ? v : null, upright = Math.abs(from.rot) < 12;
+    if (!aloft && upright && o.clear !== 0) {
+      if (o.quick) await new Promise<void>(r => window.setTimeout(r, 70));
+      else if (await play([c], 'leap-crouch', 'ambient', undefined, undefined, true, true) === 'cancelled') return 'cancelled';
+    }
+    if (my !== epoch.current) return 'cancelled';
+    const target = { x: to.x, y: to.y, rot: to.rot ?? 0 }, f = aloft ? carryOn(from, target, aloft, g.S / 2) : leapPath(from, target, upright ? o.clear ?? 46 : 0, g.S + 8, g.S / 2);
+    void play([c], 'leap-air', 'ambient', undefined, undefined, true, true);
+    const m = runKeys(c, f.keys, f.ms, o.after ?? (k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } })), LINEAR, { from, to });
+    if (!m) return 'done';
+    if (await m.done !== 'done' || my !== epoch.current) return 'cancelled';
+    if (o.hang) return 'done'; // it has caught hold of something: no ground, no landing
+    delete speed.current[c];
+    const hard = o.splat || f.drop > g.H * 0.62;
+    if (!('hover' in (actors.current[c]?.dataset ?? {}))) puff(to.x, to.y, hard ? 8 : f.drop > 90 ? 4 : 2);
+    if (o.quick && !hard) return 'done';
+    return await play([c], hard ? 'leap-splat' : 'leap-land', 'ambient', undefined, undefined, true, true) === 'cancelled' ? 'cancelled' : 'done';
+  }, [face, footing, getGeo, play, puff, runKeys, stopGlide]);
+
+  /** Walk across the bench to a place, the legs keeping step with the ground. */
+  const walkFree = useCallback(async (c: CharacterId, to: Pt, speed = PACE): Promise<'done' | 'cancelled'> => {
+    stopGlide(c);
+    const from = footing(c), sNear = place.current[c].s, dist = Math.hypot(to.x - from.x, to.y - from.y);
+    if (dist < 4) return 'done';
+    if (Math.abs(to.x - from.x) > 6) face(c, to.x > from.x ? 1 : -1);
+    const ms = Math.max(220, (dist / speed) * 1000);
+    const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: from.rot }, { x: to.x, y: to.y, rot: 0 }), ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }), cruise(Math.min(0.5, 180 / ms)));
+    if (!m) return 'done';
+    const pool = speed > 300 ? RUN_FAST : RUN_EASY;
+    void (async () => { while (movers.current[c] === m) { if (await play([c], pool[Math.floor(Math.random() * pool.length)], 'ambient', undefined, undefined, true, true) !== 'done') return; } })();
+    return m.done;
+  }, [face, footing, play, runKeys, stopGlide]);
+
+  /** Get to a place the way a small animal would: along the floor until it is near, then a jump up; a walk when it is level. */
+  const goTo = useCallback(async (c: CharacterId, to: Pt, speed = PACE): Promise<'done' | 'cancelled'> => {
+    const g = getGeo(), st = place.current[c];
+    let at = footing(c);
+    if (!st.free && Math.abs(at.rot) < 12 && Math.abs(to.x - at.x) > 260) {
+      // walk along the floor until the jump is a short one
+      const near = to.x - Math.sign(to.x - at.x) * (120 + Math.random() * 80), s1 = bottomS(g, near, st.s);
+      const m = glide(c, s1, (Math.abs(s1 - st.s) / Math.max(speed, 260)) * 1000);
+      face(c, s1 > st.s ? 1 : -1);
+      if (m) {
+        void (async () => { while (movers.current[c] === m) { if (await play([c], RUN_FAST[0], 'ambient', undefined, undefined, true, true) !== 'done') return; } })();
+        if (await m.done !== 'done') return 'cancelled';
+      }
+      at = footing(c);
+    }
+    if (place.current[c].free && Math.abs(to.y - at.y) < Math.max(g.S * 0.7, Math.abs(to.x - at.x) * 0.45)) return walkFree(c, to, speed);
+    return leap(c, to);
+  }, [face, footing, getGeo, glide, leap, play, walkFree]);
+
+  /** Back from the room: a jump down to the floor. Things fall down, so it is always the floor. */
   const returnToLoop = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled'> => {
     stopGlide(c); // settle wherever it has got to before reading where that is
     const g = getGeo(); const st = place.current[c];
     if (!st.free) return 'done';
-    const from = st.free;
-    const b = nearestS(g, from.x, from.y, st.s);
-    const p = pointAt(g, b);
-    const rotB = normalise(g, 0, rotAt(g, b)).rot;
-    const dist = Math.hypot(p.x - from.x, p.y - from.y);
-    const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: st.rot }, { x: p.x, y: p.y, rot: rotB }), Math.max(500, (dist / 170) * 1000), () => ({ s: b, rot: rotAt(g, b) }));
-    if (!m) { place.current[c] = { s: b, rot: rotAt(g, b) }; paint(c, g); return 'done'; }
-    return m.done;
-  }, [getGeo, paint, runKeys, stopGlide]);
+    const down = st.free.y > g.H - 16; // already on the floor: it only has to be told so
+    const b = bottomS(g, st.free.x + (down ? 0 : (Math.random() - 0.5) * g.S * 2.4), st.s), p = pointAt(g, b);
+    if (down) { place.current[c] = { s: b, rot: rotAt(g, b) }; paint(c, g); return 'done'; }
+    if (!actors.current[c] || !tiltOf(c)) { place.current[c] = { s: b, rot: rotAt(g, b) }; paint(c, g); return 'done'; }
+    return leap(c, { x: p.x, y: p.y }, { clear: 24, after: k => (k.offset >= 1 ? { s: b, rot: rotAt(g, b) } : { s: b, rot: k.rot, free: { x: k.x, y: k.y } }) });
+  }, [getGeo, leap, paint, stopGlide]);
 
   /** A place in the quiet middle of the screen for a visit: the one with the least content under it, clear of the others. */
   const pickRoomSpot = useCallback((c: CharacterId): { x: number; y: number } | null => {
@@ -409,16 +544,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** A visit into the room: they leave the border, float or hop in the quiet middle of the screen, then go back to the border. */
   const excursion = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled'> => {
     stopGlide(c); // a glide still running must be settled first, or the visit would start from where it began
-    const g = getGeo(); const st = place.current[c];
     const spot = pickRoomSpot(c);
     if (!spot) return 'done';
-    const from = pointAt(g, st.s);
-    const rot0 = normalise(g, 0, rotAt(g, st.s)).rot;
-    const sNear = st.s;
-    const dist = Math.hypot(spot.x - from.x, spot.y - from.y);
-    const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: rot0 }, { x: spot.x, y: spot.y, rot: 0 }), Math.max(900, (dist / 170) * 1000), k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
-    if (!m) return 'done';
-    if (await m.done !== 'done') return 'cancelled';
+    if (await goTo(c, spot) !== 'done') return 'cancelled';
     const acts = [...ROOM_ACTS].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2));
     for (const clip of acts) {
       if (!place.current[c].free) return 'cancelled';
@@ -426,7 +554,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     }
     await new Promise<void>(res => window.setTimeout(res, 800));
     return returnToLoop(c);
-  }, [getGeo, pickRoomSpot, play, returnToLoop, runKeys, stopGlide]);
+  }, [goTo, pickRoomSpot, play, returnToLoop, stopGlide]);
 
   /** A visit to something on the screen: walk up to a piece, a button or a hazard, play one of the catalogue's interactions on
    *  it (a pat, a shove, a press, a scorched tail), maybe say sorry, then go back to the border. Never in Civilization. */
@@ -448,20 +576,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (recentWorld.current.size > 40) recentWorld.current.delete(recentWorld.current.values().next().value as string);
     stopGlide(c);
     const my = epoch.current;
-    const g = getGeo(); const cur = place.current[c];
+    const g = getGeo();
     const hz = t.kind.startsWith('hazard:');
     const side: 1 | -1 = t.x < g.W / 2 ? 1 : -1;
     const to = {
       x: Math.min(g.W - g.h - 8, Math.max(g.h + 8, hz ? t.x : t.x - side * (t.rect.width / 2 + g.h * 0.9))),
       y: Math.min(g.H - 8, Math.max(g.S + 8, t.rect.bottom + 4)),
     };
-    const from = cur.free ?? pointAt(g, cur.s);
-    const rot0 = cur.free ? cur.rot : normalise(g, 0, rotAt(g, cur.s)).rot;
-    const sNear = cur.s;
-    const dist = Math.hypot(to.x - from.x, to.y - from.y);
-    const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: rot0 }, { x: to.x, y: to.y, rot: 0 }), Math.max(900, (dist / 190) * 1000), k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
-    if (!m) return 'skipped';
-    if (await m.done !== 'done' || my !== epoch.current) return 'cancelled';
+    if (await goTo(c, to) !== 'done' || my !== epoch.current) return 'cancelled';
     const facing: 1 | -1 = hz ? (Math.random() < 0.5 ? 1 : -1) : (side > 0 ? 1 : -1);
     face(c, facing);
     const el = actors.current[c];
@@ -478,8 +600,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const stroll = async (dx: number) => {
       const at = place.current[c].free; if (!at) return;
       const x = Math.min(g.W - g.h - 8, Math.max(g.h + 8, at.x + dx));
-      face(c, x >= at.x ? 1 : -1);
-      await runKeys(c, freePath({ x: at.x, y: at.y, rot: 0 }, { x, y: at.y, rot: 0 }), 800, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }))?.done;
+      const m = runKeys(c, freePath({ x: at.x, y: at.y, rot: 0 }, { x, y: at.y, rot: 0 }), 1100, k => ({ s: place.current[c].s, rot: k.rot, free: { x: k.x, y: k.y } }), cruise(0.2));
+      face(c, x >= at.x ? 1 : -1); await m?.done;
     };
     try {
     for (let i = 0; i < it.clips.length; i++) {
@@ -509,8 +631,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       }
       if (flee) {
         const away = Math.min(g.W - g.h - 8, Math.max(g.h + 8, to.x + (to.x < g.W / 2 ? 1 : -1) * (g.W * 0.35)));
-        const run = runKeys(c, freePath({ x: to.x, y: to.y, rot: 0 }, { x: away, y: to.y, rot: 0 }), Math.max(500, (Math.abs(away - to.x) / 430) * 1000), k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
-        if (run && await run.done !== 'done') return 'cancelled';
+        if (await walkFree(c, { x: away, y: to.y }, 430) !== 'done') return 'cancelled';
       }
     }
     if (it.mood === 'annoy' && (applied || hz) && it.sorry && Math.random() < 0.55) {
@@ -520,12 +641,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     await new Promise<void>(res => window.setTimeout(res, 500));
     if (el) delete el.dataset.world;
     return place.current[c].free ? returnToLoop(c) : 'done';
-  }, [bodies, dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
+  }, [bodies, dir, face, getGeo, goTo, later, play, returnToLoop, runKeys, stopGlide, walkFree]);
 
   /** One of the new actions (lib/characters/acts): the stage gives it a small port onto the screen. */
-  const performAct = useCallback(async (c: CharacterId, forced?: ActId): Promise<'done' | 'cancelled' | 'skipped'> => {
+  const performAct = useCallback(async (c: CharacterId, forced?: ActId | TrickId): Promise<'done' | 'cancelled' | 'skipped'> => {
     const lane = laneRef.current, actor = actors.current[c];
-    if (!lane || !actor || actor.dataset.act || reducedRef.current || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
+    if (!lane || !actor || actor.dataset.act || reducedRef.current || gateRef.current || lane.dataset.tucked || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
     const st = crewStore.get().settings;
     const g = getGeo();
     const material = (kind: string): Material => {
@@ -533,16 +654,23 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       return t.includes('wet') ? 'wet' : t.includes('hot') ? 'hot' : t.includes('fragile') ? 'fragile' : t.includes('soft') ? 'soft' : t.includes('hard') ? 'hard' : 'other';
     };
     const targets = st.worldPlay ? scanTargets().filter(t => t.kind.startsWith('item:')) : [];
-    const things: Thing[] = targets.map(t => ({ x: t.x, y: t.rect.top + t.rect.height / 2, w: t.rect.width, h: t.rect.height, material: material(t.kind), id: t.itemId }));
+    const things: Thing[] = targets.map(t => ({ x: t.x, y: t.rect.top + t.rect.height / 2, w: t.rect.width, h: t.rect.height, material: material(t.kind), id: t.key }));
+    const hitOf = (t: Thing) => targets.find(x => x.key === t.id);
     const others = dir().active().filter(o => actors.current[o] && o !== awayRef.current);
-    const id = forced ?? chooseAct(c, things, others.length, actLast.current, Date.now())?.id;
+    let scaling: Animation | null = null;
+    const tabNow = (): Tab => (document.getElementById('views')?.dataset.current as Tab | undefined) ?? 'other', tab = tabNow();
+    const inspecting = () => !!document.querySelector('#panel.open .exh-art');
+    const trick: TrickId | undefined = forced ? trickOf(forced)?.id
+      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now())?.id : undefined;
+    const id = trick ?? (forced as ActId | undefined) ?? chooseAct(c, things, others.length, actLast.current, Date.now(), Math.random, readEarth()?.scene ?? null)?.id;
     if (!id) return 'skipped';
-    actLast.current.set(id, Date.now());
-    actor.dataset.act = id;
+    if (trick) { if (onStage.current) return 'skipped'; onStage.current = c; trickLast.current.set(trick, Date.now()); } else actLast.current.set(id as ActId, Date.now());
+    actor.dataset.act = id; if (trick) actor.dataset.trick = '';
     stopGlide(c);
     const my = epoch.current;
-    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c;
-    const shade: { el: HTMLElement | null } = { el: null };
+    // a trick is about what is on the screen: another tab, or a hand on the bench while the lights are out, ends it
+    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(trick === 'spotlight' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
+    const chased: { el: HTMLElement | null } = { el: null };
     const here = (): Pt => { const s = place.current[c]; const p = s.free ?? pointAt(g, s.s); return { x: p.x, y: p.y, rot: 0 }; };
     const sNear = place.current[c].s;
     const wait = (ms: number) => new Promise<boolean>(res => { later(() => res(alive()), ms); });
@@ -550,7 +678,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       c, W: g.W, H: g.H, S: g.S, things, rnd: Math.random, here, wait,
       move: async (points, ms, ease) => {
         if (!alive()) return false;
-        const m = runKeys(c, curve(points, ease), ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }));
+        const m = runKeys(c, curve(points, ease), ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }), LINEAR, { from: { x: points[0].x, y: g.H - 8 }, to: { x: points[points.length - 1].x, y: g.H - 8 } });
         return !!m && await m.done === 'done' && alive();
       },
       play: async clip => alive() && await play([c], clip, 'ambient', undefined, undefined, true, true) === 'done',
@@ -561,12 +689,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         actor.dataset.status = status;
         later(() => { if (actor.dataset.status === status) delete actor.dataset.status; }, ms);
       },
-      shove: (t, d, effect) => { const hit = targets.find(x => x.itemId === t.id); if (hit) applyEffect(hit, effect, d); },
+      shove: (t, d, effect) => { const hit = hitOf(t); if (hit) applyEffect(hit, effect, d); },
       shadow: (p, ms = 700) => {
-        if (!p) { shade.el?.remove(); shade.el = null; return; }
+        if (!p) { chased.el?.remove(); chased.el = null; return; }
         const at = (q: Pt) => `translate3d(${(q.x - 31).toFixed(0)}px, ${(q.y - 9).toFixed(0)}px, 0)`;
-        let el = shade.el;
-        if (!el) { el = shade.el = document.createElement('div'); el.className = 'crew-shadow'; el.style.transform = at(here()); lane.appendChild(el); void el.offsetWidth; }
+        let el = chased.el;
+        if (!el) { el = chased.el = document.createElement('div'); el.className = 'crew-shadow'; el.style.transform = at(here()); lane.appendChild(el); void el.offsetWidth; }
         el.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.2,1)`;
         el.style.transform = at(p);
       },
@@ -583,18 +711,182 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const r = boxes[Math.floor(Math.random() * boxes.length)];
         return r ? { x: r.left - g.S * 0.4, y: r.bottom + 6 } : null;
       },
+      fly: async (points, pace) => {
+        if (!alive()) return false;
+        const p = flyPath(points, pace), m = runKeys(c, p.keys, p.ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }), LINEAR, { from: { x: points[0].x, y: g.H - 8 }, to: { x: points[points.length - 1].x, y: g.H - 8 } });
+        return !!m && await m.done === 'done' && alive();
+      },
+      walk: async (to, speed) => alive() && await walkFree(c, to, speed) === 'done' && alive(),
+      leap: async (to, o) => alive() && await leap(c, to, o) === 'done' && alive(),
+      go: async to => alive() && await goTo(c, to) === 'done' && alive(),
+      through: on => { if (on) actor.dataset.through = ''; else delete actor.dataset.through; },
+      push: async (t, d, by, ms) => {
+        const hit = hitOf(t);
+        if (!hit || !alive() || wouldHit(hit.el, d, 0, by + 30)) return false; // another piece is in the way
+        const grip = benchCarry(hit.el);
+        if (!grip) return false;
+        const from = here(), at0 = grip.at(), side = g.S * 0.36 + grip.r;
+        actor.dataset.through = ''; // its claws are on the piece: they move as one
+        const x1 = Math.max(g.h + 8, Math.min(g.W - g.h - 8 - grip.r, from.x + d * by));
+        const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: 0 }, { x: x1, y: from.y, rot: 0 }), ms, k => ({ s: sNear, rot: 0, free: { x: k.x, y: k.y } }), cruise(0.25));
+        if (!m) { grip.drop(); return false; }
+        void (async () => { while (movers.current[c] === m && await play([c], 'push-heave', 'ambient', undefined, undefined, true, true) === 'done'); })();
+        let raf = 0, lost = false;
+        const follow = () => {
+          const k = sampleKeys(m.keys, m.ease(m.dur ? m.elapsed / m.dur : 1));
+          // the piece starts to move only when the shoulder is against it
+          const x = d > 0 ? Math.max(at0.x, k.x + side) : Math.min(at0.x, k.x - side);
+          if (!grip.move(x, at0.y)) { lost = true; stopGlide(c, m.id); return; }
+          raf = requestAnimationFrame(follow);
+        };
+        raf = requestAnimationFrame(follow);
+        const r = await m.done;
+        cancelAnimationFrame(raf); if (!lost) grip.toss(d * 60, 0, d * 0.4);
+        delete actor.dataset.through;
+        return r === 'done' && !lost && alive();
+      },
+      carry: async t => {
+        if (!t) { await bodies.putBack(actor); return alive(); }
+        const hit = hitOf(t); if (!hit || !alive() || !bodies.pickUp(actor, hit.el, 'back')) return false;
+        return await port.play('object-overhead-lift');
+      },
+      wall: () => {
+        const all = Array.from(document.querySelectorAll<HTMLElement>('button, .panel, [role="status"]')).filter(e => {
+          if (e.closest('.crew-lane,.crew-chip,.crew-panel,.crew-ask,.wb-body,[aria-modal="true"]')) return false;
+          const r = e.getBoundingClientRect();
+          return r.width > 26 && r.width < g.W * 0.3 && r.height > 16 && r.height < 160 && r.top > g.S && r.bottom < g.H - 4 && r.left > 0 && r.right < g.W && (e.checkVisibility?.({ opacityProperty: true }) ?? true);
+        });
+        const e = all[Math.floor(Math.random() * all.length)]; if (!e) return null;
+        const r = e.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, hit: d => {
+          // a shake that ends exactly where it began; the button is not pressed and nothing about it changes
+          new Stagecraft(lane, () => rootOf(c), g.S).wobble(e, 'side', d);
+        } };
+      },
+      climbTo: async edge => {
+        if (!alive()) return false;
+        if (place.current[c].free && await returnToLoop(c) !== 'done') return false;
+        const s = place.current[c].s, u = edge === 'top' ? g.starts[4] + g.A * (0.15 + Math.random() * 0.7) : edge === 'right' ? g.starts[2] + g.V * 0.5 : edge === 'left' ? g.starts[6] + g.V * 0.5 : g.A * 0.5;
+        const s1 = u + g.P * Math.round((s - u) / g.P), m = glide(c, s1, Math.max(350, (Math.abs(s1 - s) / 340) * 1000));
+        face(c, s1 > s ? 1 : -1);
+        if (!m) return false;
+        void (async () => { while (movers.current[c] === m && await play([c], 'walk-hurry', 'ambient', undefined, undefined, true, true) === 'done'); })();
+        return await m.done === 'done' && alive();
+      },
+      pointer: () => (ptr.current.x >= 0 && ptr.current.y > g.S && ptr.current.y < g.H - 10 ? { ...ptr.current } : null),
+      earth: () => readEarth(),
+      quake: px => { new Stagecraft(lane, () => rootOf(c), g.S).quake(px); puff(here().x, here().y, 6); },
+      ride: ms => new Promise<boolean>(res => {
+        const e0 = readEarth(), at0 = here();
+        let raf = 0, last = performance.now(), t = 0, seen = 0, th = e0 ? Math.atan2(at0.x - e0.cx, e0.cy - at0.y) : 0, v = 0, dirn: 1 | -1 = Math.random() < 0.5 ? 1 : -1, turnAt = 2600, e = e0, hand = ptr.current.x, carriedAt = -9999;
+        const end = (ok: boolean) => { cancelAnimationFrame(raf); actor.removeAttribute('data-treadmill'); slots.current[c]?.play.cancel(); res(ok && alive()); };
+        let pose = '';
+        const act = (clip: string) => { if (pose === clip) return; pose = clip; void play([c], clip, 'ambient', undefined, undefined, true, true).then(() => { if (pose === clip) pose = ''; }); };
+        const frame = (now: number) => {
+          const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt * 1000;
+          if (!alive() || movers.current[c]) { end(false); return; }
+          if (now - seen > 120) { seen = now; e = readEarth(); }
+          // zoomed away under its feet, or the tab was closed: down it goes
+          if (!e || e.scene !== 'globe' || headroom(e, g.S) > 1.1) { end(false); return; }
+          // the player turns the world: it is carried along
+          const dx = pointerDown.current ? ptr.current.x - hand : 0; hand = ptr.current.x;
+          if (Math.abs(dx) > 1.5) { v += (dx * 0.55) / e.r; if (now - carriedAt > 6000) port.say(LINES.carried[c]); carriedAt = now; }
+          v *= Math.exp(-dt * 5);
+          const swept = now - carriedAt < 450;
+          // it keeps to the part of the ball where all of it is on the screen, and turns round at either end
+          const lo = headroom(e, g.S), hi = lo + 0.5, a = Math.abs(th), out: 1 | -1 = th < 0 ? -1 : 1;
+          if (!swept) {
+            if (a > hi) dirn = -out as 1 | -1;
+            else if (lo > 0.05 && a < lo) dirn = out;
+            else if (t > turnAt) { dirn = -dirn as 1 | -1; turnAt = t + 1800 + Math.random() * 2200; }
+          }
+          const walk = swept ? (th > 0 ? -1 : 1) * 60 : dirn * 78; // it runs against the turn
+          face(c, walk > 0 ? 1 : -1);
+          th += (walk / e.r) * dt + v;
+          act(swept ? 'globe-scramble' : 'walk-short');
+          const deg = (th * 180) / Math.PI;
+          place.current[c] = { s: place.current[c].s, rot: deg, free: { x: e.cx + e.r * Math.sin(th), y: e.cy - e.r * Math.cos(th) } };
+          paint(c, g); shade(c, null);
+          if (Math.abs(th) > Math.max(1.05, headroom(e, g.S) + 0.75)) { end(false); return; } // too far round: it slides off
+          if (t > ms && !swept) { end(true); return; }
+          raf = requestAnimationFrame(frame);
+        };
+        raf = requestAnimationFrame(frame);
+      }),
       everyone: async clip => { await Promise.all(others.map(o => play([o], clip, 'normal', undefined, undefined, true, true))); },
     };
-    try { await runAct(id, port); }
-    finally { shade.el?.remove(); actor.querySelector<HTMLElement>('.crew-flip')?.style.removeProperty('scale'); delete actor.dataset.act; }
+    const art = new Stagecraft(lane, () => rootOf(c), g.S);
+    const flip = actor.querySelector<HTMLElement>('.crew-flip'), turn = tiltOf(c);
+    const tools: TrickPort = {
+      ...port, art,
+      seen: (sel, limit, partly) => seen(sel, g.W, g.H, limit, partly),
+      mates: () => dir().active().filter(m => m !== c && actors.current[m] && !actors.current[m]!.dataset.act && !place.current[m].free && !slots.current[m] && !held.current[m] && pointAt(g, place.current[m].s).edge === 'bottom').map(m => ({ c: m, x: () => (place.current[m].free ?? pointAt(g, place.current[m].s)).x, act: (clip: string) => { stopGlide(m); void play([m], clip, 'ambient', undefined, undefined, true, true); } })),
+      live: () => { const q = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(actor.style.transform); return q ? { x: +q[1] + g.S / 2, y: +q[2] + g.S } : here(); },
+      claw: side => { const r = rootOf(c), q = r && clawAt(r, side); return q ?? { x: here().x, y: here().y - g.S / 2 }; },
+      take: async kind => {
+        const r = rootOf(c); if (!r || !alive()) return false;
+        if (kind === null) { delete r.dataset.keep; return true; }
+        r.dataset.keep = kind;
+        for (let i = 0; i < 14 && !inClaw(r); i++) if (!await wait(60)) return false;
+        return alive();
+      },
+      letGo: () => { const r = rootOf(c); if (r) { delete r.dataset.keep; lose(r); } },
+      trap: (clicks, hit) => { trap.current = clicks ? { c, left: clicks, hit } : null; if (clicks) actor.dataset.trapped = ''; else delete actor.dataset.trapped; },
+      trapped: () => (trap.current?.c === c ? trap.current.left : 0),
+      pose: clip => { if (alive()) void play([c], clip, 'ambient', undefined, undefined, true, true); },
+      spin: v => { if (v) actor.dataset.treadmill = String(v); else actor.removeAttribute('data-treadmill'); },
+      filter: css => { const r = rootOf(c); if (r) r.style.filter = css; },
+      grab: t => {
+        const hit = hitOf(t);
+        const grip = hit && alive() ? benchCarry(hit.el) : null; if (!grip) return null;
+        return { at: () => grip.at(), move: (x, y) => grip.move(x, y), drop: () => grip.drop() };
+      },
+      drive: (f, o) => new Promise<boolean>(res => {
+        if (!alive() || !flip || !turn) { res(false); return; }
+        stopGlide(c);
+        if (o?.legs) { actor.dataset.through = ''; actor.removeAttribute('data-air'); } else actor.dataset.air = '';
+        scaling?.cancel(); scaling = null; flip.style.transformOrigin = o?.legs ? '50% 100%' : '';
+        let t = 0, last = performance.now();
+        const frame = (now: number) => {
+          const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
+          const q = alive() && !movers.current[c] ? f(t, dt) : undefined;
+          if (!q) {
+            actor.removeAttribute('data-air'); actor.style.clipPath = '';
+            // it gets its own shape back by itself, softly, unless the next move has another one for it
+            const was = flip.style.scale; flip.style.removeProperty('scale'); if (was && q === null) { scaling = flip.animate?.([{ scale: was }, { scale: '1 1' }], { duration: 190, easing: 'ease-out' }) ?? null; }
+            if (q === undefined) turn.style.opacity = '';
+            res(q === null); return;
+          }
+          const st0 = place.current[c], lim = (v: number) => Math.max(-1500, Math.min(1500, v)); if (st0.free && dt > 0.002 && !o?.legs) { const q0 = middle({ ...st0.free, rot: st0.rot }, g.S / 2), q1 = middle(q, g.S / 2); speed.current[c] = { x: lim((q1.x - q0.x) / dt), y: lim((q1.y - q0.y) / dt), at: now }; } else delete speed.current[c];
+          place.current[c] = { s: place.current[c].s, rot: q.rot ?? 0, free: { x: q.x, y: q.y - (q.lift ?? 0) } };
+          paint(c, g);
+          const down = o?.legs && q.y < g.H + 4 ? { x: q.x, y: q.y, size: Math.min(1.6, q.sx ?? 1) * (1 - Math.min(0.5, (q.lift ?? 0) / 160)) } : null; shade(c, down);
+          if (q.sx !== undefined || q.sy !== undefined) flip.style.scale = `${(q.sx ?? 1).toFixed(3)} ${(q.sy ?? q.sx ?? 1).toFixed(3)}`; else flip.style.removeProperty('scale');
+          const tallBy = (q.sy ?? q.sx ?? 1) - 1; if (tallBy > 0.02) actor.style.setProperty('--grow', `${(g.S * tallBy * (o?.legs ? 1 : 0.5)).toFixed(0)}px`); else actor.style.removeProperty('--grow');
+          turn.style.opacity = q.o === undefined ? '' : q.o.toFixed(2);
+          // only what is above this height can be seen (the rest is down a hole, or behind a card)
+          actor.style.clipPath = q.cut === undefined ? '' : `inset(-60px -60px ${Math.max(0, q.y - q.cut).toFixed(1)}px -60px)`;
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }),
+    };
+    try { if (trick) await runTrick(trick, tools); else await runAct(id as ActId, port); }
+    finally {
+      if (trick) {
+        // whatever cut it short, the screen is left as it was and its owner is on it
+        onStage.current = null; tools.trap(0, () => {}); const held_ = rootOf(c); if (held_) delete held_.dataset.keep; art.clear(); actor.removeAttribute('data-treadmill'); actor.removeAttribute('data-air'); actor.style.clipPath = '';
+        if (turn) turn.style.opacity = ''; const r = rootOf(c); if (r) r.style.filter = '';
+        const f = place.current[c].free; if (f && !movers.current[c]) { place.current[c].free = { x: Math.max(g.h, Math.min(g.W - g.h, f.x)), y: Math.max(g.S, Math.min(g.H - 8, f.y)) }; paint(c, g); }
+      } chased.el?.remove(); actor.style.removeProperty('--grow'); if (flip) flip.style.transformOrigin = ''; actor.querySelector<HTMLElement>('.crew-flip')?.style.removeProperty('scale'); delete actor.dataset.act; delete actor.dataset.trick; delete actor.dataset.through; bodies.drop(actor); }
     if (!alive()) return 'cancelled';
     return place.current[c].free ? returnToLoop(c) : 'done';
-  }, [dir, face, getGeo, later, play, returnToLoop, runKeys, stopGlide]);
+  }, [bodies, dir, face, getGeo, glide, goTo, later, leap, paint, play, puff, returnToLoop, runKeys, shade, stopGlide, walkFree]);
 
   // for testing by hand and by script, never in a production build
   useEffect(() => {
     if (process.env.NODE_ENV === 'production') return;
-    (window as unknown as { __crewAct?: unknown }).__crewAct = (c: CharacterId, id: ActId) => performAct(c, id);
+    (window as unknown as { __crewAct?: unknown }).__crewAct = (c: CharacterId, id: ActId | TrickId) => performAct(c, id);
   }, [performAct]);
 
   // antennae, tails, tentacles and squash: one frame loop for every creature in the lane
@@ -605,6 +897,22 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   // one frame loop keeps every creature out of the pieces (and moves what they are holding)
   useEffect(() => {
+    const said = { at: 0 };
+    bodies.onBump((actor, el, d, landing) => {
+      const st = crewStore.get().settings, c = actor.dataset.char as CharacterId;
+      if (!st.worldPlay || modeRef.current === 'civilization' || reducedRef.current || (!landing && Math.random() < 0.2)) return false;
+      // it puts its shoulder to the piece and shoves it out of the way (the way it is going, else the other way, else it walks round)
+      const ahead = d.x || (Math.random() < 0.5 ? 1 : -1);
+      const side = !wouldHit(el, ahead, d.y * 0.6, 170) ? ahead : landing && !wouldHit(el, -ahead, 0, 170) ? -ahead : 0;
+      const grip = side ? benchCarry(el) : null; if (!grip) return false;
+      grip.toss(side * (landing ? 320 : 270), d.y * 170, Math.sign(side) * 2.4);
+      actor.dataset.brace = ''; window.setTimeout(() => { delete actor.dataset.brace; }, 420);
+      if (st.dialogue && Date.now() - said.at > 14_000) {
+        said.at = Date.now();
+        dir().speech.offer({ speakerId: c, lineId: 'act.bump', text: LINES.bump[c], priority: 'normal', expiresAt: Date.now() + 2200, voiceCueId: `vc.${c}.act.bump` });
+      }
+      return true;
+    });
     let raf = 0, last = performance.now();
     const frame = (now: number) => {
       bodies.frame(CHARACTER_IDS.map(c => actors.current[c]).filter((e): e is HTMLElement => !!e), Math.max(0, now - last));
@@ -612,8 +920,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); bodies.stop(); };
-  }, [bodies]);
+    return () => { cancelAnimationFrame(raf); bodies.stop(); bodies.onBump(null); };
+  }, [bodies, dir]);
 
   /** Go to s1 along the border in one continuous glide, running the given walk poses in place on top. */
   const travelTo = useCallback(async (c: CharacterId, s1: number, clips: string[], prio: Priority, quiet: boolean, speed: number): Promise<'done' | 'cancelled' | 'skipped'> => {
@@ -655,7 +963,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       for (let trip = 0; trip < 60 && free(); trip++) {
         // out in the room (an interrupted visit) they come back first; now and then a visit starts
         if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return; }
-        else if (Math.random() < 0.22) {
+        else if (Math.random() < (readEarth() ? 0.7 : 0.5)) {
           const a = await performAct(c);
           if (a === 'cancelled') return;
           if (a === 'done') continue;
@@ -922,8 +1230,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       // now and then something hazardous is left lying about for them to find (never in Civilization, never with reduced motion)
       const stw = crewStore.get().settings;
       if (laneRef.current && stw.worldPlay && !reducedRef.current && modeRef.current !== 'civilization' && !document.querySelector('#ws-tab-civ[aria-selected="true"]') && d.safe() && d.active().length && Math.random() < 0.05) {
-        const gg = getGeo();
-        spawnHazardProp(laneRef.current, gg.W * (0.2 + Math.random() * 0.6), gg.H * (0.55 + Math.random() * 0.3));
+        // one of them takes it from behind its back and throws it on the floor beside it
+        const gg = getGeo(), lane = laneRef.current, by = d.active().find(c => { const a = actors.current[c], st = place.current[c]; return !!a && !a.dataset.act && !a.dataset.air && !slots.current[c] && !held.current[c] && !roaming.current[c] && !st.free && pointAt(gg, st.s).edge === 'bottom'; });
+        if (by && !lane.querySelector('.crew-prop')) {
+          const x0 = pointAt(gg, place.current[by].s).x, d1 = x0 < gg.W / 2 ? 1 : -1; face(by, d1); void play([by], 'throw-over', 'ambient', undefined, undefined, true, true);
+          later(() => { const r = rootOf(by), q = r && clawAt(r); if (q && lane.isConnected) spawnHazardProp(lane, Math.max(60, Math.min(gg.W - 60, x0 + d1 * (120 + Math.random() * 130))), gg.H - 8, undefined, Math.random, q); }, 340);
+        }
       } else if (laneRef.current && (!stw.worldPlay || modeRef.current === 'civilization')) clearHazardProps(laneRef.current);
       // keep each speech bubble on the screen side of its creature, whichever edge it is on
       const g = getGeo();
@@ -932,7 +1244,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const r = el.getBoundingClientRect();
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const near: [Edge, number][] = [['left', cx - g.S / 2], ['right', g.W - cx - g.S / 2], ['top', cy - g.S / 2], ['bottom', g.H - cy - g.S / 2]];
-        const edge = near.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+        // out on the page it stands upright, so the words go over its head, unless there is no room there
+        const st = place.current[c], edge = st.free && Math.abs(st.rot % 360) < 60 ? (cy - g.S / 2 < 34 ? 'top' : 'bottom') : near.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
         if (el.dataset.edge !== edge) el.dataset.edge = edge;
         const shift = (cx < 100 ? 100 - cx : cx > g.W - 100 ? g.W - 100 - cx : 0);
         el.style.setProperty('--bshift', `${Math.round(shift)}px`);
@@ -978,13 +1291,16 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (prev === c) return;
     awayRef.current = c; setAway(c);
     if (c) { const el = actors.current[c]; if (el) bodies.drop(el); stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
-    if (prev) { roaming.current[prev] = false; later(() => { setS(prev, homeS(prev)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
-  }, [bodies, dir, homeS, later, play, setS, startIdle, stopGlide, stopIdle]);
+    if (prev) { roaming.current[prev] = false; later(() => { setS(prev, bottomS(getGeo(), window.innerWidth * DIVE_LANDS, 0)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
+  }, [bodies, dir, getGeo, later, play, setS, startIdle, stopGlide, stopIdle]);
 
   /* ── the creature's own controls ──────────────────────────────── */
 
   const poke = (c: CharacterId, id: string) => emitCrew(modeRef.current, id, { characterId: c }, 'ui');
+  /** the player lends a hand to one that is stuck */
+  const pull = (c: CharacterId): boolean => { const t = trap.current; if (t?.c !== c || t.left <= 0) return false; t.left--; t.hit(); return true; };
   const onClick = (c: CharacterId, now: number) => {
+    if (pull(c)) return;
     if (pressed.current) { pressed.current = false; return; }
     const recent = [...(clicks.current[c] ?? []).filter(t => now - t < 2600), now];
     clicks.current[c] = recent;
@@ -994,7 +1310,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     clickTimer.current = window.setTimeout(() => { clickTimer.current = 0; poke(c, 'character-click'); }, 260);
   };
   const onKey = (c: CharacterId, e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(c, 'character-keyboard-activate'); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!pull(c)) poke(c, 'character-keyboard-activate'); }
     else if (e.key === 'Escape') setEmoteFor(null);
     else if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) { e.preventDefault(); setEmoteFor(c); }
   };
@@ -1008,6 +1324,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   return (
     <>
       <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
+        {visible.map(c => <div key={`${c.id}-ground`} className="crew-ground" aria-hidden="true" ref={el => { grounds.current[c.id] = el; }} />)}
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
             <div className="crew-rot">

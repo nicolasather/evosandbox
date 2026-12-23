@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { CharacterRig } from './CharacterRig';
-import { DIVE_CHANCE, DIVE_COOLDOWN_MS, diveStore, orbitMs, orbitPoint } from '@/lib/characters/dive';
-import { easeInOutCubic } from '@/lib/characters/acts';
+import { DIVE_CHANCE, DIVE_COOLDOWN_MS, DIVE_LANDS, diveStore, orbitMs, orbitPoint } from '@/lib/characters/dive';
+import { carryOn, leapPath } from '@/lib/characters/leap';
 import { startSprings } from '@/lib/characters/physics';
 import { CHARACTERS } from '@/lib/characters/registry';
 import { sound } from '@/lib/sound';
@@ -99,18 +99,21 @@ export function DiveLayer({ roster, allowed, reduced, speak, onAway }: {
   useEffect(() => {
     if (!run || (phase !== 'in' && phase !== 'out')) return;
     const el = flyer.current; if (!el) return;
-    const home = phase === 'out' ? { x: window.innerWidth * 0.55, y: window.innerHeight - 60 } : run.from;
+    const home = phase === 'out' ? { x: window.innerWidth * DIVE_LANDS, y: window.innerHeight - 8 - 42 } : run.from;
     let raf = 0, start = 0;
-    const dur = phase === 'in' ? 1100 : 900;
+    // in: one real jump that ends in the middle of the model, growing small as it goes into the distance. Out: thrown clear, and a fall.
+    let flight: { keys: { offset: number; x: number; y: number }[]; ms: number } | null = null, to = { x: 0, y: 0 };
     const step = (now: number) => {
       start ||= now;
       const box = artBox()?.getBoundingClientRect();
       const door = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: window.innerWidth - 180, y: 180 };
-      const u = Math.min(1, (now - start) / dur), e = easeInOutCubic(u);
       const [a, b] = phase === 'in' ? [home, door] : [door, home];
-      const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e - Math.sin(u * Math.PI) * 150;
-      const scale = phase === 'in' ? 1 - 0.3 * e : 0.7 + 0.3 * e;
-      const tilt = (phase === 'in' ? 1 : -1) * Math.sin(u * Math.PI) * (b.x >= a.x ? 32 : -32);
+      if (!flight) { to = b; flight = phase === 'in' ? leapPath(a, b, 70, 60) : carryOn(a, b, { x: (b.x - a.x) * 0.9, y: -520 }); }
+      const u = Math.min(1, (now - start) / flight.ms), i = u * (flight.keys.length - 1), k0 = flight.keys[Math.floor(i)], k1 = flight.keys[Math.min(flight.keys.length - 1, Math.floor(i) + 1)], q = i - Math.floor(i);
+      const drift = u * u; // the panel may still be sliding: it ends where the model is now
+      const x = k0.x + (k1.x - k0.x) * q + (b.x - to.x) * drift, y = k0.y + (k1.y - k0.y) * q + (b.y - to.y) * drift;
+      const scale = phase === 'in' ? 1 - 0.55 * u ** 3 : 0.45 + 0.55 * Math.min(1, u * 2.2);
+      const tilt = phase === 'in' ? 360 * (u * u * (3 - 2 * u)) * (b.x >= a.x ? 1 : -1) : -360 * Math.min(1, u * 1.15) * (b.x >= a.x ? -1 : 1);
       el.style.transform = `translate3d(${(x - 42).toFixed(1)}px, ${(y - 42).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       if (u < 1) { raf = requestAnimationFrame(step); return; }
       if (phase === 'in') {

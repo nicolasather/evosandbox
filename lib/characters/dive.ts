@@ -5,6 +5,8 @@ import type { CharacterId } from './types';
 
 export const DIVE_KEY = 'evo.crew.dive.v1';
 export const DIVE_CHANCE = 0.45;
+/** where it comes down when it leaves the model, as a share of the screen's width: the flight and the creature itself meet there */
+export const DIVE_LANDS = 0.55;
 export const DIVE_COOLDOWN_MS = 12_000;
 export const ORBIT_MIN_MS = 5_000;
 export const ORBIT_MAX_MS = 10_000;

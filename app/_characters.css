@@ -18,17 +18,44 @@
 .crew-flip[data-facing="left"]{transform:scaleX(-1)}
 .crew-rig{position:relative;transform-origin:50% 100%;color:var(--bone,#e8dfc8)}
 .crew-rig svg{display:block;overflow:visible}
-.crew-rig [data-joint]{transform-box:fill-box;transform-origin:50% 50%}
-.crew-rig [data-joint="body"],.crew-rig [data-joint="head"]{transform-origin:50% 100%}
-.crew-rig [data-joint="legs"]{transform-origin:50% 0%}
-.crew-rig [data-joint="armL"]{transform-origin:100% 0%}
-.crew-rig [data-joint="armR"]{transform-origin:0% 0%}
-.crew-rig [data-joint="tail"]{transform-origin:50% 100%}
-.crew-rig[data-char="orra"] [data-joint="tail"]{transform-origin:50% 50%}
-.crew-rig[data-char="kip"] [data-joint="tail"]{transform-origin:0% 100%}
-.crew-rig [data-joint="prop"]{opacity:0}
-.crew-rig [data-joint="fx"]{transform-origin:50% 50%}
-.crew-rig .fx{opacity:0;transition:opacity .12s}
+/* pivots, in the rig's own 100 x 100 box: a part turns where it is attached (the shell on the hips, a claw at its shoulder) */
+.crew-rig svg [data-joint],.crew-rig .lid,.crew-rig .iris,.crew-rig .skin{transform-box:view-box}
+.crew-rig [data-joint="body"]{transform-origin:50px 78px}
+.crew-rig [data-joint="legs"]{transform-origin:50px 70px}
+.crew-rig[data-char="kip"] [data-joint="head"]{transform-origin:50px 62px}
+.crew-rig[data-char="kip"] [data-joint="eye"]{transform-origin:50px 60.5px}
+.crew-rig[data-char="kip"] [data-joint="armL"]{transform-origin:24px 49px}
+.crew-rig[data-char="kip"] [data-joint="armR"]{transform-origin:76px 49px}
+.crew-rig[data-char="kip"] [data-joint="tail"]{transform-origin:49px 39px}
+.crew-rig[data-char="vex"] [data-joint="head"]{transform-origin:50px 40px}
+.crew-rig[data-char="vex"] [data-joint="eye"]{transform-origin:48.2px 24px}
+.crew-rig[data-char="vex"] [data-joint="armL"]{transform-origin:38px 44px}
+.crew-rig[data-char="vex"] [data-joint="armR"]{transform-origin:62px 44px}
+.crew-rig[data-char="vex"] [data-joint="tail"]{transform-origin:50px 68px}
+.crew-rig[data-char="orra"] [data-joint="head"]{transform-origin:50px 50px}
+.crew-rig[data-char="orra"] [data-joint="eye"]{transform-origin:50px 43px}
+.crew-rig[data-char="orra"] [data-joint="armL"]{transform-origin:24px 48.5px}
+.crew-rig[data-char="orra"] [data-joint="armR"]{transform-origin:76px 48.5px}
+.crew-rig[data-char="orra"] [data-joint="tail"]{transform-origin:50px 54px}
+.crew-rig [data-joint="prop"],.crew-rig [data-joint="fx"]{transform-origin:0 0}
+/* the thing in the claw: drawn only while a hand has it (lib/characters/hands) */
+.crew-rig [data-hand],.crew-rig .pr{display:none}
+.crew-rig [data-hand][data-kind]{display:inline}
+.crew-rig [data-kind="item"] .pr-item,.crew-rig [data-kind="brush"] .pr-brush,.crew-rig [data-kind="marker"] .pr-marker,.crew-rig [data-kind="slate"] .pr-slate,.crew-rig [data-kind="blueprint"] .pr-blueprint,.crew-rig [data-kind="map"] .pr-map,.crew-rig [data-kind="pillow"] .pr-pillow,.crew-rig [data-kind="sticker"] .pr-sticker,.crew-rig [data-kind="confetti"] .pr-confetti,.crew-rig [data-kind="cosmetic"] .pr-cosmetic,.crew-rig [data-kind="magnify"] .pr-magnify,.crew-rig [data-kind="tools"] .pr-tools,.crew-rig [data-kind="scan"] .pr-scan,.crew-rig [data-kind="rope"] .pr-rope,.crew-rig [data-kind="spool"] .pr-spool,.crew-rig [data-kind="hole"] .pr-hole,.crew-rig [data-kind="hammer"] .pr-hammer{display:inline}
+.crew-rig [data-claw]{fill:none;stroke:none}
+.crew-rig .beam{animation:crew-status .3s ease-in-out infinite alternate}
+.crew-rig .burst{animation:crew-burst .7s ease-out infinite;transform-origin:0 -8px}
+@keyframes crew-burst{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+/* the rotor on the feeler: folded flat until it has to fly */
+.crew-rig .rotor{opacity:0;transform:scaleX(0);transition:transform .22s ease-out,opacity .12s}
+.crew-rig[data-fly] .rotor{opacity:1;transform:scaleX(1);animation:crew-rotor .11s linear infinite alternate .22s}
+@keyframes crew-rotor{from{transform:scaleX(1)}to{transform:scaleX(-.55)}}
+.crew-rig[data-char="orra"] .rotor{display:none}
+.crew-rig .fx{opacity:0;transform:scale(.2);transition:opacity .16s,transform .32s cubic-bezier(.34,1.56,.64,1)}
+.crew-rig .fx-orbit{animation:crew-orbit .9s linear infinite alternate}
+@keyframes crew-orbit{from{transform:translateX(-2px) scaleX(.94)}to{transform:translateX(2px) scaleX(1.06)}}
+.crew-rig .bub{animation:crew-bub 1.5s ease-out infinite}.crew-rig .bub-2{animation-delay:.45s}.crew-rig .bub-3{animation-delay:.9s}
+@keyframes crew-bub{0%{transform:translate(0,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(9px,-46px) scale(1.25);opacity:0}}
 .crew-rig[data-fx~="smile"] .fx-smile,
 .crew-rig[data-fx~="laugh"] .fx-laugh,
 .crew-rig[data-fx~="frown"] .fx-frown,
@@ -45,13 +72,14 @@
 .crew-rig[data-fx~="swirl"] .fx-swirl,
 .crew-rig[data-fx~="note"] .fx-note,
 .crew-rig[data-fx~="blush"] .fx-blush,
-.crew-rig[data-fx~="dust"] .fx-dust{opacity:1}
+.crew-rig[data-fx~="bubbles"] .fx-bubbles,
+.crew-rig[data-fx~="dust"] .fx-dust{opacity:1;transform:none}
 .crew-actor[data-char="orra"] .crew-flip{translate:0 -4%}
 
 .crew-hit{position:absolute;left:14%;right:14%;top:18%;bottom:0;border:0;padding:0;border-radius:40% 40% 18% 18%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .crew-hit:focus-visible{outline:2px solid var(--ochre,#c9974a);outline-offset:2px}
 
-.crew-bubble{position:absolute;bottom:calc(100% - 6px);left:50%;translate:calc(-50% + var(--bshift,0px)) 0;max-width:190px;width:max-content;padding:4px 9px;border:1px solid var(--line-2,#4a4640);background:var(--ink-1,#14120f);color:var(--bone,#e8dfc8);font:500 11px/1.35 var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;white-space:nowrap;pointer-events:none;animation:crewBubble .22s ease-out both}
+.crew-bubble{position:absolute;bottom:calc(100% - 6px + var(--grow,0px));left:50%;translate:calc(-50% + var(--bshift,0px)) 0;max-width:190px;width:max-content;padding:4px 9px;border:1px solid var(--line-2,#4a4640);background:var(--ink-1,#14120f);color:var(--bone,#e8dfc8);font:500 11px/1.35 var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;white-space:nowrap;pointer-events:none;animation:crewBubble .22s ease-out both}
 .crew-bubble[data-who="vex"]{border-color:#b8683a}
 .crew-bubble[data-who="orra"]{border-color:#9fb0b4}
 .crew-bubble[data-who="kip"]{border-color:var(--ochre,#c9974a)}
@@ -105,22 +133,63 @@
 @media print{.crew-lane,.crew-chip,.crew-panel,.crew-ask{display:none}}
 
 /* ── status from the world: a creature that touched something hot, wet, cold, shocking… (opacity only) ── */
-/* hazard states: the painted overlay for the state the creature is in */
-.crew-rig .sx,.crew-rig .gx,.crew-rig .xp{opacity:0;transition:opacity .14s ease-out}
-.crew-actor[data-status="burning"] .sx-burning,.crew-actor[data-status="wet"] .sx-wet,.crew-actor[data-status="cold"] .sx-cold,.crew-actor[data-status="shocked"] .sx-shocked,
-.crew-actor[data-status="stuck"] .sx-stuck,.crew-actor[data-status="dizzy"] .sx-dizzy,.crew-actor[data-status="dusty"] .sx-dusty,.crew-actor[data-status="sooty"] .sx-sooty{opacity:.92;animation:crew-status .5s ease-in-out infinite alternate}
+/* hazard states: painted behind the body or at the feet (never over the face), and the shell itself changes colour */
+.crew-rig .sx{opacity:0;transform:scale(.4);transform-origin:50px 84px;transition:opacity .2s ease-out,transform .3s cubic-bezier(.34,1.4,.64,1)}
+.crew-actor[data-status="burning"] .sx-burning,.crew-actor[data-status="wet"] .sx-wet,.crew-actor[data-status="cold"] .sx-cold,.crew-actor[data-status="shocked"] .sx-shocked,.crew-actor[data-status="stuck"] .sx-stuck,.crew-actor[data-status="dizzy"] .sx-dizzy,.crew-actor[data-status="dusty"] .sx-dusty,.crew-actor[data-status="sooty"] .sx-sooty{opacity:.95;transform:none}
+.crew-actor[data-status="burning"] .sx-burning,.crew-actor[data-status="shocked"] .sx-shocked,.crew-actor[data-status="sooty"] .sx-sooty{animation:crew-lick .17s ease-in-out .3s infinite alternate}
+@keyframes crew-lick{from{transform:scale(.97,.93)}to{transform:scale(1.03,1.07)}}
+.crew-rig .skin{transition:filter .4s}
+.crew-actor[data-status="sooty"] .skin{filter:brightness(.45) saturate(.5)}
+.crew-actor[data-status="burning"] .skin{filter:brightness(1.1) saturate(1.5) hue-rotate(-12deg)}
+.crew-actor[data-status="cold"] .skin{filter:saturate(.35) brightness(1.18)}
+.crew-actor[data-status="wet"] .skin{filter:brightness(.85) saturate(1.25)}
+.crew-actor[data-status="dusty"] .skin{filter:sepia(.5) brightness(1.05)}
+.crew-actor[data-status="shocked"] .skin{animation:crew-zap .12s steps(2) infinite}
+@keyframes crew-zap{from{filter:none}to{filter:invert(.85) hue-rotate(180deg)}}
 @keyframes crew-status{from{opacity:.6}to{opacity:.95}}
-.crew-rig .optic{transition:opacity .12s}
-.crew-rig[data-face="happy"] .xp-happy,.crew-rig[data-face="angry"] .xp-angry,.crew-rig[data-face="shocked"] .xp-shocked,.crew-rig[data-face="dizzy"] .xp-dizzy,
-.crew-rig[data-face="sleepy"] .xp-sleepy,.crew-rig[data-face="blush"] .xp-blush,.crew-rig[data-face="hearts"] .xp-hearts,.crew-rig[data-face="cry"] .xp-cry{opacity:1}
-.crew-rig[data-face] .optic{opacity:0}
-.crew-rig[data-gesture="point"] .gx-point,.crew-rig[data-gesture="thumbs"] .gx-thumbs,.crew-rig[data-gesture="magnify"] .gx-magnify,.crew-rig[data-gesture="clipboard"] .gx-clipboard,
-.crew-rig[data-gesture="tools"] .gx-tools,.crew-rig[data-gesture="scan"] .gx-scan,.crew-rig[data-gesture="grab"] .gx-grab,.crew-rig[data-gesture="highfive"] .gx-highfive{opacity:1}
+
+/* ── faces. One eye, one set of lids: a mood is only where they stand, so every face melts into the next ── */
+.crew-rig .lid,.crew-rig .iris{transition:transform .2s cubic-bezier(.3,.7,.3,1)}
+.crew-rig .iris{transform-origin:50px 60.5px}
+.crew-rig{--r:7.7px}.crew-rig[data-char="vex"]{--r:6.3px}
+.crew-rig[data-char="vex"] .iris{transform-origin:48.2px 24px}
+.crew-rig .lid{transform-origin:0 0}
+.crew-rig [data-lid]{transition:none}
+.crew-rig .eye-dizzy,.crew-rig .eye-heart{opacity:0;transform:scale(0);transition:transform .22s cubic-bezier(.34,1.4,.64,1),opacity .1s}
+.crew-rig .spiral{animation:crew-spin 1.1s linear infinite}
+@keyframes crew-spin{to{transform:rotate(360deg)}}
+.crew-rig[data-face="happy"] .lid-b,.crew-rig[data-face="blush"] .lid-b{transform:translateY(calc(var(--r) * -1.32))}
+.crew-rig[data-face="hearts"] .lid-b{transform:translateY(calc(var(--r) * -.35))}
+.crew-rig[data-face="angry"] .lid-t{transform:translateY(calc(var(--r) * .8)) rotate(17deg)}
+.crew-rig[data-face="angry"] .lid-b{transform:translateY(calc(var(--r) * -.75))}
+.crew-rig[data-face="sleepy"] .lid-t{transform:translateY(calc(var(--r) * 1.42))}
+.crew-rig[data-face="cry"] .lid-t{transform:translateY(calc(var(--r) * .72)) rotate(-15deg)}
+.crew-rig[data-face="cry"] .lid-b{transform:translateY(calc(var(--r) * -.6))}
+.crew-rig[data-face="shocked"] .iris{transform:scale(.66)}
+.crew-rig[data-face="dizzy"] .eye-dizzy,.crew-rig[data-face="hearts"] .eye-heart{opacity:1;transform:none}
+.crew-rig[data-face="hearts"] .eye-heart{animation:crew-beat .5s ease-in-out .25s infinite alternate}
+@keyframes crew-beat{from{transform:none}to{transform:scale(1.16)}}
+.crew-rig .cheeks{opacity:0;transition:opacity .3s}
+.crew-rig:is([data-face="blush"],[data-face="hearts"],[data-fx~="blush"]) .cheeks{opacity:.75}
+.crew-rig .weep{opacity:0;transition:opacity .2s}
+.crew-rig:is([data-face="cry"],[data-fx~="tears"]) .weep{opacity:1}
+.crew-rig .tear{animation:crew-tear .9s ease-in infinite}.crew-rig .tear-2{animation-delay:.45s}
+@keyframes crew-tear{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(15px);opacity:0}}
+/* Orra: two eyes and a mouth of her own */
+.crew-rig .of-in{transform:scaleY(0);opacity:0;transition:transform .16s ease-out,opacity .1s}
+.crew-rig .of-open .of-in{transform:none;opacity:1}
+.crew-rig .om{opacity:0;transition:opacity .14s}.crew-rig .om-calm{opacity:1}
+.crew-rig:is([data-face="happy"],[data-face="blush"],[data-face="sleepy"],[data-face="dizzy"],[data-face="hearts"]) .of-open .of-in{transform:scaleY(0);opacity:0}
+.crew-rig[data-face="happy"] .of-arc .of-in,.crew-rig[data-face="blush"] .of-arc .of-in,.crew-rig[data-face="sleepy"] .of-shut .of-in,.crew-rig[data-face="dizzy"] .of-dizzy .of-in,
+.crew-rig[data-face="hearts"] .of-heart .of-in,.crew-rig[data-face="angry"] .of-brow .of-in{transform:none;opacity:1}
+.crew-rig[data-face="shocked"] .of-open .of-in{transform:scale(1.35)}
+.crew-rig:is([data-face="happy"],[data-face="hearts"]) .om-happy,.crew-rig:is([data-face="angry"],[data-face="cry"]) .om-sad,.crew-rig:is([data-face="shocked"],[data-face="dizzy"]) .om-oh{opacity:1}
+.crew-rig:is([data-face="happy"],[data-face="hearts"],[data-face="angry"],[data-face="cry"],[data-face="shocked"],[data-face="dizzy"]) .om-calm{opacity:0}
 .crew-rig [data-spring]{will-change:transform}
-@media (prefers-reduced-motion:reduce){.crew-actor[data-status] .sx{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.crew-rig *{animation:none !important}.crew-ground,.crew-puff,.crew-copy,.crew-sheet,.crew-bit{display:none}}
 
 /* ── hazards the crew leaves about (decor only; never takes the pointer) ── */
-.crew-prop{position:absolute;left:0;top:0;width:48px;height:40px;pointer-events:none;transition:opacity .5s;animation:crew-prop-in .35s ease-out}
+.crew-prop{position:absolute;left:0;top:0;width:48px;height:40px;pointer-events:none;transition:opacity .5s}
 .crew-prop-out{opacity:0}
 .crew-prop::before,.crew-prop::after{content:"";position:absolute;left:50%;bottom:0}
 .crew-prop[data-crew-hazard="fire"]::before{width:26px;height:34px;margin-left:-13px;background:radial-gradient(ellipse at 50% 80%,#ffd24a 0%,#ff7a1a 55%,transparent 72%);border-radius:50% 50% 45% 45%/70% 70% 30% 30%;animation:crew-flame .45s ease-in-out infinite alternate;transform-origin:50% 100%}
@@ -133,7 +202,6 @@
 .crew-prop[data-crew-hazard="wind"]::before{width:40px;height:20px;margin-left:-20px;border-top:3px solid #cfe6f2;border-bottom:3px solid #cfe6f2;border-radius:50%;animation:crew-flame .6s ease-in-out infinite alternate}
 .crew-prop[data-crew-hazard="smoke"]::before{width:30px;height:30px;margin-left:-15px;background:radial-gradient(circle,#8a8a8a,transparent 70%);animation:crew-flame .8s ease-in-out infinite alternate}
 @keyframes crew-flame{from{transform:scale(.9)}to{transform:scale(1.1)}}
-@keyframes crew-prop-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){.crew-prop,.crew-prop::before{animation:none}}
 
 /* ── the dimension dive ─────────────────────────────────────────── */
@@ -154,5 +222,62 @@
 @keyframes dive-yell{0%,100%{scale:1}12%{scale:1.1}24%{scale:.98}36%{scale:1.06}}
 .crew-actor[data-away]{visibility:hidden;pointer-events:none}
 .crew-actor[data-away] .crew-hit{pointer-events:none}
+/* the shadow on the ground: it stays down when its owner jumps, and shrinks with the height */
+.crew-ground{position:absolute;left:0;top:0;width:58px;height:11px;margin:-6px 0 0 -29px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.5),transparent 70%);pointer-events:none;opacity:0;will-change:transform}
+.crew-lane[data-tucked="1"] .crew-ground{opacity:0 !important}
+/* leaning into something heavy */
+.crew-rig{transition:rotate .16s ease-out}
+.crew-actor[data-brace] .crew-rig{rotate:9deg}
+/* ── tricks (lib/characters/stagecraft): pictures over the page, never in the way of the pointer ── */
+.crew-lane[data-tucked="1"] :is(.crew-copy,.crew-sheet,.crew-dark,.crew-tape,.crew-letter,.crew-plinth,.crew-frame,.crew-bit){visibility:hidden}
+.crew-copy{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transform-origin:50% 58%}
+.crew-copy .crew-rig *{animation:none !important}
+.crew-shade{filter:brightness(0) opacity(.62)}
+.crew-sheet{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;overflow:visible;fill:none;stroke:#cfe9e6;stroke-width:2;stroke-linecap:round}
+.crew-sheet .hole{fill:#07060a;stroke:#3a3038;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.crew-band .band{stroke:#c98b3f;stroke-width:5}
+.crew-rope{stroke:#a9804a;stroke-width:3}
+.crew-thread{stroke:#f3f6fa;stroke-width:1.6}.crew-thread circle{fill:#f3f6fa;stroke:none}
+.crew-crack{stroke:#eef6f8;stroke-width:1.6;filter:drop-shadow(1px 1px 0 rgba(20,24,28,.55))}
+.crew-stars{stroke:#ffe9b0;stroke-width:1.6;stroke-dasharray:1 6}.crew-stars circle{fill:#fff6d8;stroke:none}
+.crew-stars.on{stroke-dasharray:none;filter:drop-shadow(0 0 7px #ffdf94);transition:filter .5s}
+.crew-laser{stroke:#ff3b30;stroke-width:2.4;filter:drop-shadow(0 0 5px rgba(255,59,48,.85))}
+.crew-laser.caught{stroke:#ffb300;filter:drop-shadow(0 0 9px rgba(255,179,0,.9));transition:stroke .25s}
+.crew-slit{position:fixed;pointer-events:none;background:#bff7ee;border-radius:50%}
+.crew-slit-left,.crew-slit-right{width:9px;height:140px}.crew-slit-top,.crew-slit-bottom{height:9px;width:140px}
+.crew-ring{position:fixed;width:100px;height:100px;border:7px solid #e9dfc6;border-radius:50%;pointer-events:none}
+.crew-bit{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#cbbd9f;pointer-events:none}
+.crew-bit-star{border-radius:0;background:#ffd24a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.crew-bit-paper{border-radius:0;height:13px;background:color-mix(in srgb,#c0452e calc(100% - var(--h)*30%),#e8b04a)}
+.crew-dark{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 82%,rgba(8,6,10,.78) 100%)}
+.crew-dark~.crew-actor{z-index:1}
+.crew-tape{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(230,240,245,.07) 0 2px,transparent 2px 5px)}
+.crew-tape::after{content:"";position:absolute;left:28px;top:28px;width:46px;height:26px;background:#eef4f6;clip-path:polygon(0 50%,50% 0,50% 50%,100% 0,100% 100%,50% 50%,50% 100%);filter:drop-shadow(0 1px 2px #000)}
+.crew-letter{position:fixed;white-space:pre;pointer-events:none;will-change:transform}
+.crew-plinth{position:fixed;width:96px;height:56px;pointer-events:none;background:linear-gradient(90deg,#8d8a84,#c9c5bb 40%,#7d7a74);clip-path:polygon(4% 0,96% 0,96% 14%,90% 20%,90% 86%,100% 92%,100% 100%,0 100%,0 92%,10% 86%,10% 20%,4% 14%)}
+.crew-plate{position:absolute;left:15px;right:15px;top:16px;padding:3px 2px;background:#3a332a;color:#f0e4c6;font:600 7.5px/1.25 var(--font-ui,system-ui,sans-serif);text-align:center}
+.crew-frame{position:fixed;pointer-events:none;border:13px solid #b8863b;outline:3px solid #6d4a17;outline-offset:-3px;box-shadow:inset 0 0 0 4px #7d571f,0 10px 22px rgba(0,0,0,.35);transform-origin:50% -20px}
+/* a canvas to climb into */
+.crew-canvas{background:linear-gradient(#a9c4c9 0 46%,#7d8f55 46% 62%,#5f6f3d);background-clip:padding-box}
+/* the copies that walk have a shadow of their own */
+.crew-walker::before{content:"";position:absolute;left:50%;bottom:-3px;width:58px;height:11px;margin-left:-29px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.5),transparent 70%);translate:0 var(--lift,0)}
+.crew-cord{stroke:#8d6c3f;stroke-width:2.5}
+.crew-page{stroke:none}.crew-page .under{fill:#17120f}.crew-page .flap{fill:#efe6d2;stroke:#b9aa8a;stroke-width:1;filter:drop-shadow(-3px -2px 5px rgba(0,0,0,.35))}
+.crew-comet circle{fill:#7d7068;stroke:#4c423c}.crew-comet path{stroke:#ffd37a}
+.crew-actor[data-hover] .crew-rig .rotor{opacity:1;transform:scaleX(1);animation:crew-rotor .11s linear infinite alternate}
+.crew-actor[data-hover] .crew-rot{animation:crew-hover 1.1s ease-in-out infinite alternate}
+@keyframes crew-hover{to{translate:0 -6px}}
+/* whoever is performing is in front of the others */
+.crew-actor[data-act]{z-index:2}
+.crew-floor path{stroke:#1d1613;stroke-width:2;fill:none;opacity:.8}
+/* stuck: the player can click it free */
+.crew-actor[data-trapped] .crew-hit{left:-12%;right:-12%;top:-12%;bottom:-12%;cursor:grab;border-radius:50%}
+.crew-bubble-ball{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;border:2px solid rgba(47,134,173,.75);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 7%,transparent 9%),radial-gradient(circle at 50% 50%,rgba(191,234,255,.12) 55%,rgba(127,205,240,.42) 100%);will-change:transform}
+.crew-paper .crew-rig{filter:grayscale(1) contrast(1.35) brightness(1.18)}
+.crew-slab{position:fixed;left:0;top:0;width:128px;height:112px;margin:-104px 0 0 -64px;pointer-events:none;background:linear-gradient(160deg,#b7a88d,#8f7f64);clip-path:polygon(8% 12%,30% 0,62% 6%,92% 3%,100% 40%,94% 82%,70% 100%,34% 94%,6% 98%,0 52%)}
+.crew-pit{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#120d0b 45%,rgba(60,38,24,.85) 70%,transparent 74%)}
+/* what a landing kicks up */
+.crew-puff{position:absolute;left:0;top:0;width:12px;height:12px;margin:-9px 0 0 -6px;border-radius:50%;background:#cbbd9f;opacity:.75;pointer-events:none;animation:crew-puff .55s ease-out forwards}
+@keyframes crew-puff{to{translate:var(--dx) var(--dy);scale:2.1;opacity:0}}
 .crew-shadow{position:absolute;left:0;top:0;width:62px;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.55),transparent 70%);pointer-events:none;will-change:transform}
 @media (prefers-reduced-motion:reduce){.dive-sos,.dive-sos-peek,.dive-sos-bubble{animation:none}}
