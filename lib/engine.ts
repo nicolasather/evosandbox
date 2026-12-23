@@ -140,6 +140,9 @@ export interface ScaleRules {
 }
 export interface ScaleGift { k: number; name: string; ids: string[] }
 
+/** Finds of the stage before that are always enough to open the next one, however large its catalogue grows. */
+export const TIER_NEED_AT_MOST: Record<Exclude<StoneAgeTier, 'olduvai'>, number> = { middle: 10, late: 30 };
+
 export class Engine {
   readonly db: Db;
   readonly byId: Record<string, Discovery> = Object.create(null);
@@ -473,7 +476,8 @@ export class Engine {
     const prevTier: StoneAgeTier = tier === 'middle' ? 'olduvai' : 'middle';
     const pct = this.db.stone_age_tiers?.[tier]?.unlock_percentage ?? 25;
     const ids = this.tierMembers[prevTier];
-    const need = Math.ceil(ids.length * (pct / 100));
+    // a share of thousands of filler entries is no measure of a beginner's progress: early on, most right ideas were refused as 'too early'
+    const need = Math.min(Math.ceil(ids.length * (pct / 100)), TIER_NEED_AT_MOST[tier]);
     const have = ids.filter(id => this.found.has(id)).length;
     const prevOpen = this.gate(prevTier).open;
     return { tier, name, open: prevOpen && have >= need, have, need, prevTier, prevName: this.tierName(prevTier) };

@@ -13,15 +13,16 @@
 .loading { position: absolute; z-index: 3; left: 50%; top: 48%; transform: translate(-50%, -50%); margin: 0; max-width: 42ch; text-align: center; color: #a6a199; line-height: 1.6; }
 
 .read { position: absolute; z-index: 3; left: clamp(16px, 3vw, 44px); top: clamp(18px, 5vh, 48px); width: min(300px, 60vw); pointer-events: none; text-shadow: 0 0 4px rgba(0, 0, 0, .8), 0 1px 14px #000; }
+.read::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px -40px -60px; background: radial-gradient(closest-side, rgba(5, 5, 6, .62), rgba(5, 5, 6, .34) 60%, transparent); }
 .read p { margin: 0; }
-.read h2 { margin: 0; font: 400 15px var(--fs-ui); color: #b5b0a7; }
+.read h2 { margin: 0; font: 400 15px var(--fs-ui); color: #d9d4c9; }
 .read .k { margin: 4px 0 14px; font: 400 clamp(52px, 7.4vw, 96px)/.95 var(--fs-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .root[data-past] .k, .root[data-past] .year { color: #f3cf9d; }
 .gone { padding-top: 14px; font-size: 17px; line-height: 1.55; }
 .gone span { display: block; }
 .year { font-size: 15px; line-height: 1.45; }
-.read .sub { margin-top: 4px; color: #b5b0a7; }
-.last span, .next span { display: block; color: #b5b0a7; }
+.read .sub { margin-top: 4px; color: #d9d4c9; }
+.last span, .next span { display: block; color: #d9d4c9; }
 .next { padding-top: 16px; line-height: 1.5; }
 .next span + span { margin-top: 6px; }
 .last { padding-top: 16px; line-height: 1.5; }
