@@ -15,30 +15,35 @@ import css from './graph3d/Graph.module.css';
    lines around you light up. Open a find and only its own story is left:
    what it came from, and what it led to.
 
-   Entries that are not found are never named. The engine is only read.
+   A button lights up everything still to be found, as nameless points and
+   without lines. Entries that are not found are never named. The engine is only read.
    ========================================================================== */
 
 const RAR = { common: 0, uncommon: 1, rare: 2, hidden: 3 } as const;
 const names = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
+const STARS = 'evo.graph.stars';
+
 export function GraphView({
-  engine, version, active, onlyPath, onOnlyPathChange, fitSignal, focusId, onOpen,
+  engine, version, active, fitSignal, focusId, onTrace, onOpen,
 }: {
   engine: Engine;
   /** The engine's change counter. */
   version: number;
   active: boolean;
-  onlyPath: boolean;
-  onOnlyPathChange: (next: boolean) => void;
   /** Bumped by the parent to ask for "frame the current selection" (the ending does this). */
   fitSignal: number;
   /** The open exhibit: its origins and descendants are traced on the graph. */
   focusId: string | null;
+  /** A find was chosen here, and its routes are lit. */
+  onTrace?: () => void;
   onOpen: (id: string) => void;
 }) {
   const box = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), scene = useRef<GraphScene | null>(null), fresh = useRef(true);
   const [state, setState] = useState<'ready' | 'none'>('ready');
   const [take, setTake] = useState(0);
+  /** Whether the unfound show as points of light. */
+  const [stars, setStars] = useState(() => { try { return localStorage.getItem(STARS) === '1'; } catch { return false; } });
   const space = useMemo(() => buildSpace(engine.db.nodes.filter(n => !n.hidden || engine.has(n.id)), engine.db.eras, id => engine.isMajor(id)), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const routes = useMemo(() => usedRoutes(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const uses = useMemo(() => usesOf(routes), [routes]);
@@ -48,7 +53,7 @@ export function GraphView({
   if (seenFocus !== focusId) { setSeenFocus(focusId); if (focusId) setPicked(focusId); }
   const chosen = picked && engine.has(picked) && space.at.has(picked) ? picked : null;
   const trace = useMemo(() => (chosen ? traceOf(chosen, routes, uses) : null), [chosen, routes, uses]);
-  const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
+  const open = useRef((id: string) => { onTrace?.(); onOpen(id); }); useEffect(() => { open.current = id => { onTrace?.(); onOpen(id); }; }, [onOpen, onTrace]);
 
   // the place itself
   useEffect(() => {
@@ -89,14 +94,14 @@ export function GraphView({
     s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true); } // first look: what the player has
   }, [engine, version, routes, space, take]);
   useEffect(() => { scene.current?.setTrace(chosen, trace); if (chosen) scene.current?.flyTo(chosen); }, [chosen, trace, space, take]);
-  useEffect(() => { scene.current?.setOnlyFound(onlyPath); }, [onlyPath, space, take]);
+  useEffect(() => { scene.current?.setStars(stars); try { localStorage.setItem(STARS, stars ? '1' : '0'); } catch { /* private window: it simply is not remembered */ } }, [stars, active, space, take]);
   useEffect(() => { if (fitSignal) scene.current?.fit(); }, [fitSignal]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicked(null); };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const n = chosen ? engine.get(chosen) : null;
+  const n = chosen ? engine.get(chosen) : null, hidden = space.nodes.length - space.nodes.filter(x => engine.has(x.id)).length;
   const from = trace ? trace.from.map(id => engine.get(id)?.n ?? '').filter(Boolean) : [];
   return (
     <section className={`view${active ? ' on' : ''} ${css.root}`} id="v-graph" role="tabpanel" aria-label="Discovery graph">
@@ -117,8 +122,8 @@ export function GraphView({
         )}
       </div>
       <div className={css.ctrl}>
-        <button type="button" id="g-onlypath" aria-pressed={onlyPath} onClick={() => onOnlyPathChange(!onlyPath)}>Only my finds</button>
-        <button type="button" id="g-fit" onClick={() => { setPicked(null); scene.current?.fit(); }}>Show all</button>
+        <button type="button" id="g-stars" aria-pressed={stars} onClick={() => setStars(!stars)}>{stars ? 'Hide' : 'Show'} the {hidden.toLocaleString('en-US')} still to be found</button>
+        <button type="button" id="g-fit" onClick={() => { setPicked(null); scene.current?.fit(); }}>Whole graph</button>
       </div>
     </section>
   );

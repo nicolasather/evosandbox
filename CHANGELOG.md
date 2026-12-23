@@ -1,3 +1,10 @@
+## A longer road of time that matches its years, and a graph with every point of light (2026-12-23)
+- Timeline: only the great finds everybody knows stand beside the road, found or not: 186 of them, chosen by hand in `data/timeline/vital.json`. Everything else is in the Graph and the Archive. What is not found yet is a veiled frame with a year and no name. The road is about 6 to 7 km long and grows with every line in that file. Signs further away are drawn larger.
+- Timeline: new picture. Bevelled edges and rounder shapes close by, leaves on the trees, grass and flowers; physically based materials (brick, stone, tiles, wood, plaster, metal, car paint) with relief; rooms behind the windows; glass one can see through (cars, glass hall, domes); soft shadows of the sun; lamps that light what stands by them; seeds, leaves, fireflies, snow, smoke; bloom, sun shafts, depth of field and colour grading that follows the year (`materials.ts`, `film.ts`). It steps down by itself on slow machines and comes back when there is time.
+- Timeline: 56 backgrounds and about 100 kinds of buildings, trees, lamps and vehicles, each with its own first and last year (`periods.ts`, `scenery.ts`). Climate, ground, road surface, light and smoke change with the year. The years after 2030 are guesses and say so.
+- Graph: a button shows everything still to be found as nameless points, without lines. Every age has its own colour; finds are small lit solids on stems over a slowly turning disc of dust.
+- Graph, Timeline, Earth: the headings make room when the top bar slides in.
+
 ## Earth down to the streets, a bar of time, Graph and Timeline in 3D (2026-12-23)
 - Earth: zoom goes on to about 1.4 km above the ground. Forests, fields, rivers, roads, farms, towns and towers appear where the land allows and as the player's scale brings them. No people or animals are drawn.
 - Earth: a bar at the bottom travels back through the player's own history (never forward) with the year in large letters and a list of what did not exist yet. Before electricity every lamp is out.

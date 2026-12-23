@@ -4,7 +4,7 @@ import { damp, clamp } from '@/components/kardashev/rig';
 /* What the 3D views share: a canvas that fits its box, a picture that gives up sharpness before smoothness, a clock, and a clean end. */
 export interface Stage { renderer: THREE.WebGLRenderer; canvas: HTMLCanvasElement; size: { w: number; h: number }; keep<X extends { dispose(): void }>(x: X): X; start(): void; stop(): void; dispose(): void }
 
-export function createStage(box: HTMLElement, frame: (t: number, dt: number) => void, opts: { onLost?: () => void; clear?: string; label: string }): Stage | null {
+export function createStage(box: HTMLElement, frame: (t: number, dt: number) => void, opts: { onLost?: () => void; clear?: string; label: string; /** asked first when the picture is too slow: drop something costly and say true, or false to have it drawn less sharply */ ease?: (sharp: number) => boolean; /** asked after a long quiet time at full sharpness: take something back and say true */ more?: () => boolean }): Stage | null {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
   let gl: WebGL2RenderingContext | null = null;
@@ -15,7 +15,7 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   renderer.setClearColor(opts.clear ?? '#050506');
   box.prepend(canvas);
   const trash: { dispose(): void }[] = [], size = { w: 1, h: 1 };
-  let scale = 1, slow = 0, quick = 0, raf = 0, last = 0;
+  let scale = 1, slow = 0, quick = 0, calm = 0, wait = 420, raf = 0, last = 0;
   const fit = () => { size.w = box.clientWidth || 1; size.h = box.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * scale); renderer.setSize(size.w, size.h, false); };
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
   const lost = (e: Event) => { e.preventDefault(); api.stop(); opts.onLost?.(); };
@@ -23,7 +23,7 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; }
     const ms = now - last; last = now;
-    if (ms > 26 && ms < 300) { if (++slow > 24 && scale > 0.5) { scale *= 0.82; slow = 0; fit(); } } else { slow = Math.max(0, slow - 0.5); if (ms < 12 && scale < 1 && ++quick > 400) { scale = Math.min(1, scale / 0.82); quick = 0; fit(); } }
+    if (ms > (opts.ease ? 22 : 26) && ms < 300) { calm = 0; if (++slow > (opts.ease ? 36 : 24)) { slow = 0; if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; fit(); } } } else { slow = Math.max(0, slow - 0.5); if (ms < 12 && scale < 1 && ++quick > 400) { scale = Math.min(1, scale / 0.82); quick = 0; fit(); } if (scale === 1 && opts.more && ++calm > wait) { calm = 0; if (opts.more()) wait *= 3; } } // each time it waits longer, so that it does not go to and fro
     frame(now / 1000, Math.min(0.1, ms / 1000));
   };
   const api: Stage = {

@@ -1,0 +1,123 @@
+import * as THREE from 'three';
+
+/* A small kit for building things out of solids. x = across the road, y = along it, z = up, 1 unit is a bit more than a metre.
+   `m` says what a surface is: see M; `as` says what it is made of: see FINISH (else its colour tells).
+   Everything is built twice: plainly for the distance, and `finely` for close by, with bevelled edges, round things rounder and leaves
+   on the trees. scenery.ts does not have to know. */
+export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, cool: 6, leaf: 7, blade: 8, solar: 9, sign: 10, /** glass one can see through */ clear: 11 } as const;
+/** the same numbers are in materials.ts, with roughness, metal and pattern */
+export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14 } as const;
+const MADE: Record<string, readonly string[]> = {
+  wood: ['#6f5238', '#46362a', '#77543c', '#7c6242', '#6b4a3c', '#6b4a34', '#54483d', '#33241a', '#2c2017'], stone: ['#a9a294', '#8c867a', '#d2bd94', '#c4b184', '#b9ae97', '#d2bb88', '#d5c39c'], marble: ['#d8d2c2', '#e6e2d6', '#e6e4da', '#dedcd4'],
+  brick: ['#8d4a35', '#74402f'], tile: ['#a5512f'], slate: ['#4d5158'], plaster: ['#cfc3a4', '#b08c5c', '#9a784c', '#a47c4e', '#8f7046'], concrete: ['#9d9a93', '#c9c6bd', '#d9d7cf', '#4a4d50', '#30353a'], metal: ['#3e4146', '#8d949b', '#a0442f', '#8d9194', '#22252a', '#c9cdce', '#33373b'], gold: ['#b99a4d'], straw: ['#a88d4e', '#7d6a3c', '#a98860', '#7d7440', '#6a6a38'], ice: ['#cfe4f2', '#b4d3e8', '#eef6fb'], paint: ['#e8e6df', '#e4e6e6', '#e4e6e4', '#e8eeee'],
+};
+const OF = new Map(Object.entries(MADE).flatMap(([k, v]) => v.map(c => [c, FINISH[k as keyof typeof FINISH]] as const)));
+export const finishOf = (col: string, mat: number): number => OF.get(col) ?? (mat === M.house || mat === M.office ? FINISH.plaster : FINISH.plain);
+
+type V = readonly [number, number, number];
+const cache = new Map<string, readonly number[]>();
+const rgb = (hex: string) => { let c = cache.get(hex); if (!c) { const k = new THREE.Color(hex); cache.set(hex, c = [k.r, k.g, k.b]); } return c; };
+const unit = (x: number, y: number, z: number): V => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+
+let fine = false;
+/** what is built inside is built for a close look */
+export function finely<X>(build: () => X): X { const was = fine; fine = true; try { return build(); } finally { fine = was; } }
+
+export class Kit {
+  p: number[] = []; n: number[] = []; c: number[] = []; /** three for each corner: surface, height of the hub (blades), finish */ m: number[] = [];
+  hub = 0; private said: number | null = null;
+  /** what the following parts are made of; without a name their colour tells */
+  as(name?: keyof typeof FINISH) { this.said = name ? FINISH[name] : null; return this; }
+  tri(a: V, b: V, c: V, col: string, mat = 0, na?: V, nb?: V, nc?: V) {
+    const k = rgb(col), f = this.said ?? finishOf(col, mat); let q = na;
+    if (!q) { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; q = unit(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); }
+    this.p.push(...a, ...b, ...c); this.n.push(...q, ...(nb ?? q), ...(nc ?? q)); for (let i = 0; i < 3; i++) { this.c.push(...k); this.m.push(mat, this.hub, f); }
+    return this;
+  }
+  quad(a: V, b: V, c: V, d: V, col: string, mat = 0, na?: V, nb?: V, nc?: V, nd?: V) { return this.tri(a, b, c, col, mat, na, nb, nc).tri(a, c, d, col, mat, na, nc, nd); }
+  /** a block; `top` narrows its upper face */
+  box(x: number, y: number, z: number, w: number, d: number, h: number, col: string, mat = 0, top = 1, roof = col) {
+    const a = w / 2, b = d / 2, edge = Math.min(0.14, Math.min(w, d, h) * 0.13);
+    if (fine && edge > 0.018 && top > 0.45 && mat !== M.fire) return this.block(x, y, z, a, b, h, edge, col, mat, top, roof);
+    const A = a * top, B = b * top, q: V[] = [[x - a, y - b, z], [x + a, y - b, z], [x + a, y + b, z], [x - a, y + b, z], [x - A, y - B, z + h], [x + A, y - B, z + h], [x + A, y + B, z + h], [x - A, y + B, z + h]];
+    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) this.quad(q[i], q[j], q[j + 4], q[i + 4], col, mat);
+    return top > 0.02 ? this.quad(q[4], q[5], q[6], q[7], roof, mat === M.clear ? mat : 0) : this;
+  }
+  /** the same block with its upright and upper edges rounded: narrow faces whose light runs from one side to the next */
+  private block(x: number, y: number, z: number, a: number, b: number, h: number, e: number, col: string, mat: number, top: number, roof: string) {
+    const S = [[-1, -1], [1, -1], [1, 1], [-1, 1]], D = [[1, 0], [0, 1], [-1, 0], [0, -1]], up: V = [0, 0, 1], body = mat === M.house || mat === M.office ? M.plain : mat;
+    const N = D.map(([u, v]) => unit(v, -u, ((1 - top) * (v ? a : b)) / h));
+    const P = (corner: number, side: number, way: number, t: number, zz: number): V => [x + S[corner][0] * a * t + D[side][0] * e * way, y + S[corner][1] * b * t + D[side][1] * e * way, zz], t1 = 1 + ((top - 1) * (h - e)) / h, z1 = z + h - e;
+    const T = S.map(([u, v]): V => [x + u * (a * top - e), y + v * (b * top - e), z + h]);
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4, s0 = P(i, i, 1, 1, z), e0 = P(j, i, -1, 1, z), e1 = P(j, i, -1, t1, z1), s1 = P(i, i, 1, t1, z1), n0 = P(j, j, 1, 1, z), n1 = P(j, j, 1, t1, z1);
+      this.quad(s0, e0, e1, s1, col, mat).quad(e0, n0, n1, e1, col, body, N[i], N[j], N[j], N[i]).quad(s1, e1, T[j], T[i], col, body, N[i], N[i], up, up).tri(e1, n1, T[j], col, body, N[i], N[j], up);
+    }
+    return this.quad(T[0], T[1], T[2], T[3], roof, mat === M.clear ? mat : 0);
+  }
+  /** a round drum or cone */
+  cyl(x: number, y: number, z: number, r: number, R: number, h: number, col: string, mat = 0, k = 9, cap = true) {
+    const leaf = mat === M.leaf; if (fine && k > 4) k = Math.min(30, k * 2); // needles and leaves stay jagged
+    const jag = (i: number) => (leaf && fine ? (i % 2 ? 0.74 : 1.08) : 1), P = (i: number, q: number, zz: number): V => [x + q * jag(i) * Math.cos((i / k) * 6.2832), y + q * jag(i) * Math.sin((i / k) * 6.2832), zz - (leaf && fine && zz === z && !(i % 2) ? h * 0.12 : 0)];
+    const round = !leaf && k > 6, up = (r - R) / (h || 1), N = (i: number): V | undefined => (round ? unit(Math.cos((i / k) * 6.2832), Math.sin((i / k) * 6.2832), up) : undefined);
+    for (let i = 0; i < k; i++) { const a = N(i), b = N(i + 1); if (R > 0.01) this.quad(P(i, r, z), P(i + 1, r, z), P(i + 1, R, z + h), P(i, R, z + h), col, mat, a, b, b, a); else this.tri(P(i, r, z), P(i + 1, r, z), [x, y, z + h], col, mat, a, b, a); if (cap && R > 0.01) this.tri(P(i, R, z + h), P(i + 1, R, z + h), [x, y, z + h], col, 0); }
+    return this;
+  }
+  /** a ridge roof, ridge along y (or along x) */
+  gable(x: number, y: number, z: number, w: number, d: number, h: number, col: string, wall = col, turn = false) {
+    const a = w / 2, b = d / 2, f = (u: number, v: number, t: number): V => (turn ? [x + v, y - u, z + t] : [x + u, y + v, z + t]);
+    this.quad(f(-a, -b, 0), f(-a, b, 0), f(0, b, h), f(0, -b, h), col); this.quad(f(a, b, 0), f(a, -b, 0), f(0, -b, h), f(0, b, h), col);
+    if (fine && w > 1.5) { const o = 0.07; this.bar(f(0, -b - o, h), f(0, b + o, h), 0.2, col); for (const s of [-1, 1]) { this.bar(f(s * a, -b, -0.03), f(s * a, b, -0.03), 0.13, '#46362a'); for (const v of [-b, b]) this.bar(f(s * a, v, 0), f(0, v, h), 0.13, '#46362a'); } } // ridge, gutters and barge boards
+    return this.tri(f(-a, -b, 0), f(a, -b, 0), f(0, -b, h), wall).tri(f(a, b, 0), f(-a, b, 0), f(0, b, h), wall);
+  }
+  dome(x: number, y: number, z: number, r: number, h: number, col: string, mat = 0, k = 10, s = 4) {
+    if (fine) { k = Math.min(32, Math.round(k * 1.7)); s = Math.round(s * 1.7); }
+    const P = (i: number, j: number): V => { const t = (j / s) * 1.5708, q = r * Math.cos(t); return [x + q * Math.cos((i / k) * 6.2832), y + q * Math.sin((i / k) * 6.2832), z + h * Math.sin(t)]; }, N = (i: number, j: number): V => { const t = (j / s) * 1.5708; return unit((Math.cos(t) * Math.cos((i / k) * 6.2832)) / r, (Math.cos(t) * Math.sin((i / k) * 6.2832)) / r, Math.sin(t) / h); };
+    for (let j = 0; j < s; j++) for (let i = 0; i < k; i++) if (j === s - 1) this.tri(P(i, j), P(i + 1, j), [x, y, z + h], col, mat, N(i, j), N(i + 1, j), [0, 0, 1]); else this.quad(P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1), col, mat, N(i, j), N(i + 1, j), N(i + 1, j + 1), N(i, j + 1));
+    return this;
+  }
+  /** a rough ball: leaves, stones */
+  ball(x: number, y: number, z: number, r: number, col: string, mat = 0, flat = 1, rough = 0.16, lod = 0) {
+    const more = fine && r > 0.3 ? 1 : 0, g = new THREE.IcosahedronGeometry(r, lod + more), q = g.getAttribute('position');
+    const v = (i: number): V => { const a = q.getX(i), b = q.getY(i), c = q.getZ(i), w = 1 + rough * Math.sin(a * 7.1 / r + b * 3.7 / r + c * 5.3 / r + x * 3 + y * 5) + (more ? rough * 0.45 * Math.sin((a * 13.3) / r + (c * 17.1) / r + (b * 11.7) / r + y * 7) : 0); return [x + a * w, y + b * w, z + c * w * flat]; };
+    for (let i = 0; i < q.count; i += 3) this.tri(v(i), v(i + 1), v(i + 2), col, mat); g.dispose();
+    if (more && mat === M.leaf) for (let i = 0; i < 64; i++) { // sprays of leaves standing out of the crown
+      const u = 1 - (2 * (i + 0.5)) / 64, t = i * 2.39996 + x, e = Math.sqrt(1 - u * u), d: V = [e * Math.cos(t), e * Math.sin(t), u], o = r * (0.93 + 0.22 * rnd(i, x + z)), s = Math.min(0.4, r * 0.3) * (0.7 + 0.7 * rnd(i, y)), tw = rnd(i, r) * 6.28;
+      const A = unit(-d[1] + 0.01, d[0], 0.2 * Math.sin(tw)), B: V = [d[1] * A[2] - d[2] * A[1], d[2] * A[0] - d[0] * A[2], d[0] * A[1] - d[1] * A[0]], c = Math.cos(tw), n = Math.sin(tw), C: V = [x + d[0] * o, y + d[1] * o, z + d[2] * o * flat], at = (h: number, k: number, l: number): V => [C[0] + (A[0] * c + B[0] * n) * h * s + (B[0] * c - A[0] * n) * k * s + d[0] * l * s, C[1] + (A[1] * c + B[1] * n) * h * s + (B[1] * c - A[1] * n) * k * s + d[1] * l * s, C[2] + (A[2] * c + B[2] * n) * h * s + (B[2] * c - A[2] * n) * k * s + d[2] * l * s];
+      this.quad(at(-1, 0, -0.35), at(0, -0.55, 0), at(1, 0, 0.45), at(0, 0.55, 0), col, mat, d, d, d, d);
+    }
+    return this;
+  }
+  /** a beam between two points */
+  bar(a: V, b: V, t: number, col: string, mat = 0, T = t) {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), u = new THREE.Vector3(0, 0, 1); if (Math.abs(d.z) > 0.9) u.set(1, 0, 0); const s = new THREE.Vector3().crossVectors(d, u).normalize(), e = new THREE.Vector3().crossVectors(d, s);
+    const P = (o: V, i: number, j: number, k: number): V => [o[0] + (s.x * i + e.x * j) * k, o[1] + (s.y * i + e.y * j) * k, o[2] + (s.z * i + e.z * j) * k];
+    if (fine && t >= 0.16 && T !== t) { // something grown or cast: round, and it tapers
+      const k = 9, C = (i: number) => Math.cos((i / k) * 6.2832), S = (i: number) => Math.sin((i / k) * 6.2832), N = (i: number): V => [s.x * C(i) + e.x * S(i), s.y * C(i) + e.y * S(i), s.z * C(i) + e.z * S(i)];
+      for (let i = 0; i < k; i++) this.quad(P(a, C(i), S(i), t * 0.6), P(a, C(i + 1), S(i + 1), t * 0.6), P(b, C(i + 1), S(i + 1), T * 0.6), P(b, C(i), S(i), T * 0.6), col, mat, N(i), N(i + 1), N(i + 1), N(i)); return this;
+    }
+    const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    for (let i = 0; i < 4; i++) { const [p, q] = c[i], [r, w] = c[(i + 1) % 4]; this.quad(P(a, p, q, t / 2), P(a, r, w, t / 2), P(b, r, w, T / 2), P(b, p, q, T / 2), col, mat); }
+    return this;
+  }
+  /** turning blades about the axis y, hub at (x=0, y, z) */
+  blades(y: number, z: number, r: number, k: number, wide: number, col: string) {
+    const h = this.hub; this.hub = z; for (let i = 0; i < k; i++) { const a = (i / k) * 6.2832, c = Math.cos(a), s = Math.sin(a), P = (t: number, w: number): V => [c * t - s * w, y, z + s * t + c * w]; this.quad(P(r * 0.06, -wide / 2), P(r * 0.3, -wide * 0.7), P(r, -wide * 0.12), P(r * 0.06, wide / 2), col, M.blade); }
+    this.hub = h; return this;
+  }
+  /** a wall pierced by round arches, along x or y */
+  arcade(x: number, y: number, z: number, len: number, d: number, h: number, bays: number, col: string, along: 'x' | 'y' = 'y') {
+    const w = len / bays, R = w * 0.36, put = (u: number, zz: number, a: number, hh: number) => (along === 'y' ? this.box(x, y + u, zz, d, a, hh, col) : this.box(x + u, y, zz, a, d, hh, col)), spring = h - R - w * 0.16, many = fine ? 9 : 6;
+    for (let i = 0; i <= bays; i++) put(-len / 2 + i * w, z, w * 0.28, spring);
+    put(0, z + h - w * 0.16, len + w * 0.28, w * 0.16); const was = fine; fine = false; // the stones of an arch lie close, without edges
+    for (let i = 0; i < bays; i++) for (let k = 0; k < many; k++) { const a = ((k + 0.5) / many) * Math.PI, cx = -len / 2 + (i + 0.5) * w + Math.cos(a) * R, t = Math.sin(a) * R; put(cx, z + spring + t, (R * 2.3) / many, R - t + 0.02); }
+    fine = was; return this;
+  }
+  /** all of another kit, moved */
+  add(k: Kit, x = 0, y = 0, z = 0) { for (let i = 0; i < k.p.length; i += 3) this.p.push(k.p[i] + x, k.p[i + 1] + y, k.p[i + 2] + z); for (const q of ['n', 'c', 'm'] as const) for (const v of k[q]) this[q].push(v); return this; }
+  has(mat: number): boolean { for (let i = 0; i < this.m.length; i += 3) if (this.m[i] === mat) return true; return false; }
+  geometry(): THREE.InstancedBufferGeometry {
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('mat', new THREE.Float32BufferAttribute(this.m, 3)); return g;
+  }
+}

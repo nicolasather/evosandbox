@@ -37,3 +37,4 @@
   .scale { bottom: 170px; } .credit { bottom: 62px; max-width: 80vw; } .hint { bottom: 206px; font-size: 12.5px; }
 }
 @media (max-height: 560px) { .scale, .hint { display: none; } }
+:global(:root.immersive.top-show) .read { transform: translateY(var(--top)); } .read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
