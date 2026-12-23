@@ -58,7 +58,7 @@ void main(){float k=vS.x;vec3 N=normalize(vN),c=vC,V=normalize(uEye-vP);float d=
 
 export const PAGE_VERT = /* glsl */ `out vec2 vU; void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
 export const PAGE_FRAG = /* glsl */ `precision highp float; precision highp int; in vec2 vU; out vec4 o;
-uniform sampler2D tCol,tNor; uniform vec2 uRes; uniform float uTime,uNight,uPx; uniform mat4 uInv; uniform vec3 uEye,uSun,uSkyTop,uSkyLow,uSunTint,uPaper,uInk,uAcc; uniform vec4 uCloud; /* amount, speed, stars, northern lights */
+uniform sampler2D tCol,tNor; uniform vec2 uRes; uniform float uTime,uNight,uPx; uniform mat4 uInv; uniform vec3 uEye,uSun,uSkyTop,uSkyLow,uSunTint,uPaper,uInk,uAcc; uniform vec4 uCloud; uniform vec3 uTone[5]; uniform float uGrade; /* amount, speed, stars, northern lights */
 /* the look: own colour that is kept, light of the picture, strength of the lines, strokes in the shade | grain, steps of colour, size of a pixel, wobble of the line | thickness, glow, veil, contrast */
 uniform vec4 uA,uB,uC; uniform float uDuo; /* lines in two colours of light */ uniform float uSunSize;
 ${HASH}
@@ -80,6 +80,8 @@ void main(){vec2 px=1./uRes;vec2 u=vU;if(uB.z>1.5){vec2 g=uB.z*uPx/uRes;u=(floor
   float dc=texture(tNor,v).w,ic=dc==0.?0.:1./abs(dc),ia=a.w==0.?0.:1./abs(a.w),ib=b.w==0.?0.:1./abs(b.w),ie=e.w==0.?0.:1./abs(e.w),jf=f.w==0.?0.:1./abs(f.w),m=1./max(max(max(ia,ib),max(ie,jf)),.0012);
   float jump=(abs(ia+ib-2.*ic)+abs(ie+jf-2.*ic))*m;float turn=(1.-dot(a.xyz,b.xyz))+(1.-dot(e.xyz,f.xyz));float quiet=min(min(a.w,b.w),min(min(e.w,f.w),dc))<0.?0.:1.;float thin=1.-smoothstep(35.,150.,m)*.75;ln=max(smoothstep(.05,.16,jump),smoothstep(.32,.8,turn)*.72*quiet*step(m,120.))*thin*quiet;}
  vec3 s=toS(c);float lum=dot(s,vec3(.3,.59,.11));s=mix(vec3(lum),s,uA.x>1.?uA.x:1.);s=(s-.5)*uC.w+.5;
+ if(uGrade>0.){ // the theme's own light: five colours from the deepest shade to the brightest place; what is blue (sky, water) leans to the accent; what glows keeps its colour
+  float q=clamp(lum*lum*(1.6-.6*lum),0.,1.);vec3 n=mix(uTone[0],uTone[1],smoothstep(0.,.22,q));n=mix(n,uTone[2],smoothstep(.16,.5,q));n=mix(n,uTone[3],smoothstep(.46,.78,q));n=mix(n,uTone[4],smoothstep(.76,1.,q));float blue=clamp((s.b-max(s.r,s.g)*.9)*3.,0.,1.);n=mix(n,uAcc*(.12+q*1.1),blue*.6);s=mix(s,n,uGrade*(1.-A.a*.85));lum=dot(s,vec3(.3,.59,.11));}
  if(uB.y>1.5){float b=uB.y;vec2 cell=floor(gl_FragCoord.xy/max(uB.z*uPx,1.));float di=uB.z>1.5?(mod(cell.x,2.)*2.+mod(cell.x+cell.y,2.))/4.-.375:0.;s=floor(s*b+.5+di*.5)/b;lum=dot(s,vec3(.3,.59,.11));}
  /* the page takes the colour: on light paper a wash, on dark paper a night view */
  float pl=dot(uPaper,vec3(.333));vec3 wash=pl>.5?uPaper*mix(vec3(lum*.6+.4),s*.92+.17,min(uA.x,1.)):uPaper+mix(vec3(lum)*mix(vec3(1.),uInk,.6),s,min(uA.x,1.))*uA.y;if(pl<.5){vec3 q=pow(s,vec3(1.32));wash=uPaper+mix(vec3(dot(q,vec3(.3,.59,.11)))*mix(vec3(1.),uInk,.6),q,min(uA.x,1.))*uA.y;}vec3 pic=mix(uPaper,wash,pl>.5?uA.y:1.);
