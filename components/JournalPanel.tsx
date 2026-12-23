@@ -58,14 +58,10 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
           <span className="jr-v mono">{tech ? tech.label : '—'}</span>
         </div>
         <div className="jr-row">
-          <span className="jr-k mono">DISCOVERED WITHOUT A HINT</span>
-          <span className="jr-v mono">{j.noHintPercent === null ? '—' : `${j.noHintPercent}%`}</span>
-        </div>
-        <div className="jr-row">
           <span className="jr-k mono">ROUTES WALKED</span>
           <span className="jr-v mono">{s.routesFound} / {s.routesTotal}</span>
         </div>
-        <div className="confirm-row">
+        <div className="confirm-row" style={{ marginTop: 18 }}>
           <button ref={closeRef} type="button" className="chip" onClick={onClose}>Close</button>
         </div>
       </div>

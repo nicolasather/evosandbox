@@ -52,6 +52,7 @@ export function SandboxHelp({ open, onClose, onReplayGuide }: {
             <li><SandboxIcon id="graph" size={16} /> <b>Graph</b>: how your discoveries connect.</li>
             <li><SandboxIcon id="archive" size={16} /> <b>Archive</b>: every discovery you have made, searchable.</li>
             <li><SandboxIcon id="timeline" size={16} /> <b>Timeline</b>: a road through history, with your discoveries beside it.</li>
+            <li><SandboxIcon id="earth" size={16} /> <b>Earth</b>: your own planet. It grows with everything you make.</li>
           </ul>
 
           <div className="sx-help-foot">

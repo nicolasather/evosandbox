@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Engine } from '@/lib/engine';
 import { runHeatTreatment, type HeatTreatmentOutcome } from '@/lib/experiments/heatTreatment';
+import { HeatStone } from './HeatStone';
 import { notebook } from '@/lib/notebook/store';
 
 /* ============================================================================
@@ -25,6 +26,7 @@ export function ExperimentWorkspace({ open, engine, onClose }: { open: boolean; 
   const [intensity, setIntensity] = useState(50);
   const [duration, setDuration] = useState(50);
   const [lastOutcome, setLastOutcome] = useState<{ outcome: HeatTreatmentOutcome; description: string; insight: string } | null>(null);
+  const [runs, setRuns] = useState(0), [busy, setBusy] = useState(false);
   const version = useSyncExternalStore(notebook.subscribe, notebook.getVersion, () => 0);
   void version;
 
@@ -51,7 +53,7 @@ export function ExperimentWorkspace({ open, engine, onClose }: { open: boolean; 
 
   const run = () => {
     const result = runHeatTreatment({ intensity, duration });
-    setLastOutcome(result);
+    setLastOutcome(result); setRuns(n => n + 1); setBusy(true);
     notebook.ensureInvestigation(INVESTIGATION_ID, 'Heat Treatment experiments', 'main-evolution');
     notebook.logEvidence(
       INVESTIGATION_ID, 'experiment',
@@ -85,41 +87,43 @@ export function ExperimentWorkspace({ open, engine, onClose }: { open: boolean; 
               for how long, matters. Try a few combinations and watch what actually happens.
             </p>
 
+            <HeatStone intensity={intensity} duration={duration} run={runs} outcome={lastOutcome?.outcome ?? null} onDone={() => setBusy(false)} />
+
             <div className="ew-controls">
               <label className="ew-slider">
-                <span className="mono">Intensity — {intensity}</span>
-                <input type="range" min={0} max={100} value={intensity}
+                <span className="mono">How hot — {intensity}</span>
+                <input type="range" min={0} max={100} value={intensity} disabled={busy}
                   onChange={e => setIntensity(Number(e.target.value))} />
               </label>
               <label className="ew-slider">
-                <span className="mono">Duration — {duration}</span>
-                <input type="range" min={0} max={100} value={duration}
+                <span className="mono">How long — {duration}</span>
+                <input type="range" min={0} max={100} value={duration} disabled={busy}
                   onChange={e => setDuration(Number(e.target.value))} />
               </label>
             </div>
 
-            <div className="confirm-row" style={{ marginBottom: lastOutcome ? 14 : 0 }}>
-              <button className="chip" onClick={run}>Run experiment</button>
+            <div className="ew-acts">
+              <button className="chip" onClick={onClose}>Close</button>
+              <button className="chip ew-go" ref={closeRef} onClick={run} disabled={busy}>{busy ? 'In the fire…' : runs ? 'Heat it again' : 'Put it in the fire'}</button>
             </div>
 
-            {lastOutcome && (
-              <div className="ew-outcome" data-outcome={lastOutcome.outcome}>
+            <div className="ew-after">
+            {lastOutcome && !busy && (
+              <div className="ew-outcome" role="status" data-outcome={lastOutcome.outcome}>
                 <p className="mono ew-outcome-tag">{OUTCOME_LABEL[lastOutcome.outcome]}</p>
                 <p>{lastOutcome.description}</p>
               </div>
             )}
 
-            {log.length > 0 && (
+            {log.length > 0 && !busy && (
               <section className="ew-log">
                 <p className="mono wp-h">Logged in your notebook</p>
                 <ul className="ew-log-list">
-                  {log.slice(-6).reverse().map(e => <li key={e.id}>{e.summary}</li>)}
+                  {log.slice(-3).reverse().map(e => <li key={e.id}>{e.summary}</li>)}
                 </ul>
               </section>
             )}
 
-            <div className="confirm-row">
-              <button className="chip" ref={closeRef} onClick={onClose}>Close</button>
             </div>
           </>
         )}

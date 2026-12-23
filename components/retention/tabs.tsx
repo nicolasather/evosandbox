@@ -9,6 +9,7 @@ import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
 import { nextSilhouettes } from '@/lib/retention/silhouettes';
 import { EGGS as ALL_EGGS } from '@/lib/retention/eggs';
+import { SWITCHED_OFF } from '@/lib/unlocks/registry';
 import { offersAchievement, offersEgg } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
@@ -178,7 +179,7 @@ export function SettingsTab() {
     <div>
       <p className="rnote mono">All of this is optional and cosmetic. Reduced-motion and mute settings are always respected. {EGGS.length} secrets exist; {Object.keys(r.eggs).length} found.</p>
       <ul className="rprefs">
-        {PREF_ROWS.map(p => (
+        {PREF_ROWS.filter(p => !(p.k === 'npc' && SWITCHED_OFF.has('visitors')) && !(p.k === 'events' && SWITCHED_OFF.has('events'))).map(p => (
           <li key={p.k}>
             <label className="rtoggle"><input type="checkbox" checked={!!r.prefs[p.k]} onChange={e => retention.setPref(p.k, e.target.checked as never)} /> <b>{p.label}</b></label>
             <span className="mono rdim">{p.hint}</span>

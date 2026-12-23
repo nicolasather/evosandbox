@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
    ========================================================================== */
 
 export type SandboxIconId =
-  | 'workspace' | 'graph' | 'archive' | 'timeline'
+  | 'workspace' | 'graph' | 'archive' | 'timeline' | 'earth'
   | 'help' | 'replay' | 'success' | 'fail' | 'hint' | 'locked'
   | 'curious' | 'eureka' | 'confused' | 'excited' | 'surprised';
 
@@ -19,6 +19,7 @@ const PATHS: Record<SandboxIconId, string> = {
   graph:     'M5 7 A2 2 0 1 0 5.01 7 Z M19 5 A2 2 0 1 0 19.01 5 Z M19 17 A2 2 0 1 0 19.01 17 Z M6.6 6.1 L17.3 4.9 M6.6 8.1 L17.3 16 M19 7 V15',
   archive:   'M4 5 H20 V9 H4 Z M5.5 9 V19 H18.5 V9 M10 13 H14',
   timeline:  'M3 12 H21 M6 12 A1.5 1.5 0 1 0 6.01 12 Z M12 12 A1.5 1.5 0 1 0 12.01 12 Z M18 12 A1.5 1.5 0 1 0 18.01 12 Z M6 9 V7 M12 15 V17 M18 9 V7',
+  earth:     'M12 21 A9 9 0 1 0 12 3 A9 9 0 0 0 12 21 Z M3 12 H21 M12 3 C7.5 7.5 7.5 16.5 12 21 M12 3 C16.5 7.5 16.5 16.5 12 21',
   /* help and states */
   help:      'M12 21 A9 9 0 1 0 12 3 A9 9 0 0 0 12 21 Z M9.5 9.5 C9.5 7.5 14.5 7.5 14.5 9.8 C14.5 11.8 12 11.6 12 14 M12 17 V17.4',
   replay:    'M4.5 12 A7.5 7.5 0 1 0 7 6.4 M4.5 4.5 V8.5 H8.5',
