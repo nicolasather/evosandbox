@@ -1,8 +1,8 @@
 import '@/lib/expansion/envOn';
 import cfg from '@/data/kardashev/config.json';
-import { buildKardashev, kardashev, kOfWatts, wattsOf, worldAt, yearAt, yearText, type KItem } from '../index';
+import { buildKardashev, kardashev, kOfWatts, wattsOf, yearAt, yearText, type KItem } from '../index';
 import { kardashevModel } from '../static';
-import { landmarksAt, landmarksOf, LANDMARKS, levelsOf } from '../features';
+import { landmarksOf, LANDMARKS, levelsOf, missingFrom } from '../features';
 import { roleOf, weigh, reason } from '../weigh';
 import { liveK, madeBy } from '../live';
 import { Engine } from '@/lib/engine';
@@ -58,11 +58,6 @@ describe('the scale', () => {
     const sum = (f: (i: KItem) => boolean) => era.filter(f).reduce((s, i) => s + m.gain.get(i.id)!, 0);
     expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(0.7, 2);
   });
-  test('looking ahead: eras fill in order and the future opens after today', () => {
-    expect(worldAt(m, 0.4).share.simulation).toBe(0);
-    expect(worldAt(m, 0.73).share.simulation).toBeCloseTo(1, 9);
-    expect(worldAt(m, 0.73).frontier).toBe(0); expect(worldAt(m, 1).frontier).toBe(1);
-  });
 });
 
 describe('what an item is worth', () => {
@@ -97,11 +92,13 @@ describe('landmarks', () => {
     expect(landmarksOf(has, 0.8).get('sphere')).toBeLessThan(0.1);
     expect(landmarksOf(has, 2).get('sphere')).toBe(1);
   });
-  test('looking ahead shows them in their time', () => {
-    expect(landmarksAt(0.5).size).toBe(0); expect([...landmarksAt(0.72).keys()]).toEqual(['station']);
-    expect(landmarksAt(1).get('ring')).toBe(1); expect(landmarksAt(1).has('sphere')).toBe(false);
-    expect([...landmarksAt(2).values()].every(x => x === 1)).toBe(true); expect(landmarksAt(2).size).toBe(LANDMARKS.length);
-    expect(levelsOf(worldAt(m, 1.5)).system).toBeCloseTo(0.5, 9);
+  test('sliding back takes things away in their order, and never adds a light', () => {
+    const e = new Engine(playDb); for (const n of [...playDb.nodes].sort((a, b) => a.ds - b.ds)) if (m.items.get(n.id)?.itemClass === 'real_world' && !e.found.has(n.id)) { e.found.add(n.id); e.order.push(n.id); }
+    const l = liveK(e), then = (k: number) => kardashev(l.model, madeBy(l, k));
+    expect(levelsOf(then(0.3)).electric).toBeLessThan(0.01); expect(levelsOf(then(0.3)).network).toBeLessThan(0.01);
+    expect(missingFrom(then(0.3), l.state).slice(0, 3)).toEqual(['No satellites', 'No electric light', 'No factories']);
+    expect(missingFrom(l.state, l.state)).toEqual([]);
+    let last = -1; for (let k = 0; k <= l.state.k; k += l.state.k / 40) { const x = levelsOf(then(k)).electric; expect(x).toBeGreaterThanOrEqual(last - 1e-9); last = x; }
   });
 });
 

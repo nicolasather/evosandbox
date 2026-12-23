@@ -1,26 +1,26 @@
 'use client';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { kardashev, wattsOf, yearAt, yearText } from '@/lib/kardashev';
 import { reason } from '@/lib/kardashev/weigh';
 import { liveK, madeBy } from '@/lib/kardashev/live';
-import { giftsOf, horizonAt, nextMilestone, reachable } from '@/lib/kardashev/rules';
+import { giftsOf, horizonAt, nextMilestone } from '@/lib/kardashev/rules';
 import { earthHost, hideEarth, onEarthLost, showEarth } from './host';
-import { fromRuler, rulerTop, toRuler } from './ruler';
+import { missingFrom } from '@/lib/kardashev/features';
 import type { FrameInfo } from './scene';
 import { syncEarth } from './sync';
 import { BY_ID, spanText } from './worlds';
+import { fitStops, TimeBar } from '@/components/space/TimeBar';
 import css from './Kardashev.module.css';
 
-/* THE EARTH TAB: the player's progress as a world, a number and a year. No buttons: drag to turn, scroll from the ground to the
-   edge of the solar system, click a world to fly there. The ruler on the right is the scale itself; hold it to see the world as it
-   was or as it will be. It only READS the engine. */
+/* THE EARTH TAB: the player's progress as a world, a number and a year. No buttons: drag to turn, scroll from the solar system down to the
+   streets, click a world to fly there. The bar at the bottom is the player's own past: slide it back and the Earth becomes what it was
+   then. There is nothing to slide to beyond the present. It only READS the engine. */
 
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const power = (w: number) => { const e = Math.floor(Math.log10(w)); return `${(w / 10 ** e).toFixed(1)} × 10${String(e).replace(/\d/g, d => SUP[Number(d)])} watts`; };
 /** A gain with enough places to be seen: the smallest item still moves the scale. */
 export const gainText = (g: number) => `+${g >= 0.00005 ? g.toFixed(5) : g.toFixed(7).replace(/0$/, '')}`;
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 /** What the number said when the tab was last on screen: it counts up from there. */
 let lastShown: number | null = null;
 
@@ -28,20 +28,21 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
   const live = useMemo(() => liveK(engine), [engine, version]);
   const { model } = live;
-  const box = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), view = useRef<HTMLParagraphElement>(null), credit = useRef<HTMLParagraphElement>(null), num = useRef<HTMLSpanElement>(null), rule = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), view = useRef<HTMLParagraphElement>(null), credit = useRef<HTMLParagraphElement>(null), num = useRef<HTMLSpanElement>(null);
   const [load, setLoad] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [maps, setMaps] = useState(0);
   /** goes up when the graphics driver dropped the Earth and a new one has to be made */
   const [take, setTake] = useState(0);
   const [touched, setTouched] = useState(false);
-  /** the point of the scale being looked at; null = where the player is */
+  /** how far back the player is looking; null = the present */
   const [at, setAt] = useState<number | null>(null);
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
 
-  const now = live.state.k, mode = at === null ? 'now' : at < now ? 'back' : 'ahead';
-  const past = useMemo(() => (mode === 'back' ? madeBy(live, at!) : null), [mode, at, live]);
-  const k = useMemo(() => (mode === 'ahead' ? at! : past ? kardashev(model, past).k : live.state.k), [mode, at, past, model, live]);
-  const lastId = mode === 'ahead' ? undefined : past ? live.order[live.order.findIndex(id => !past.has(id)) - 1] ?? (past.size === live.found.size ? live.order[live.order.length - 1] : undefined) : live.order[live.order.length - 1];
+  const now = live.state.k;
+  const past = useMemo(() => (at === null || at >= now ? null : madeBy(live, at)), [at, now, live]);
+  const state = useMemo(() => (past ? kardashev(model, past) : live.state), [past, model, live]);
+  const k = past ? Math.max(state.k, 0) : now;
+  const lastId = past ? live.order[live.order.findIndex(id => !past.has(id)) - 1] : live.order[live.order.length - 1];
   const why = lastId ? model.why.get(lastId) : undefined;
   const year = yearAt(model, k);
 
@@ -86,63 +87,46 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   useEffect(() => {
     if (load !== 'ready') return;
-    const s = earthHost().scene; if (s) syncEarth(s, engine, { made: past ?? undefined, ahead: mode === 'ahead' ? k : undefined });
-  }, [engine, version, past, mode, k, load]);
+    const s = earthHost().scene; if (s) syncEarth(s, engine, { made: past ?? undefined });
+  }, [engine, version, past, load]);
 
   /* the number counts to where the world stands */
   useEffect(() => {
     const el = num.current; if (!el) return;
-    const to = k, from = at !== null || lastShown === null ? to : lastShown;
-    if (at === null) lastShown = to;
+    const to = k, from = past || lastShown === null ? to : lastShown;
+    if (!past) lastShown = to;
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (from === to || still) { el.textContent = to.toFixed(4); return; }
     let raf = 0; const t0 = performance.now(); const ms = 1400;
     const step = (t: number) => { const p = Math.min(1, (t - t0) / ms), e = 1 - (1 - p) ** 3; el.textContent = (from + (to - from) * e).toFixed(4); if (p < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
-  }, [k, at]);
+  }, [k, past]);
 
-  /* the ruler */
-  const ceiling = useMemo(() => reachable(model), [model]);
-  const top = rulerTop(ceiling);
-  const y = useCallback((v: number) => toRuler(v, top), [top]);
-  const marks = useMemo(() => {
-    const out = [{ k: model.todayK, text: 'Real world today', main: true }, ...Array.from({ length: top }, (_, i) => ({ k: i + 1, text: `Type ${ROMAN[i + 1] ?? i + 1}`, main: true }))];
-    for (const h of model.history) if (h.label && out.every(o => Math.abs(y(o.k) - y(h.k)) > 3.2)) out.push({ k: h.k, text: h.label, main: false });
-    return out;
-  }, [model, top, y]);
-  const ticks = useMemo(() => Array.from({ length: Math.round(top * 10) + 1 }, (_, i) => i / 10), [top]);
-  const pick = (e: React.PointerEvent) => { const r = rule.current!.getBoundingClientRect(); const v = fromRuler((1 - (e.clientY - r.top) / r.height) * 100, top); setAt(Math.abs(y(v) - y(now)) < 0.8 ? null : v); };
-  const held = useRef(false);
-  const release = () => { held.current = false; setAt(null); };
-  const onKey = (e: React.KeyboardEvent) => {
-    const cur = at ?? now, to = (v: number) => setAt(Math.abs(v - now) < 0.005 ? null : Math.min(top, Math.max(0, v)));
-    if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') to(cur - 0.01);
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') to(cur + 0.01);
-    else if (e.key === 'Escape' && at !== null) setAt(null);
-    else return;
-    e.preventDefault(); e.stopPropagation();
-  };
+  /* the bar: from the first people to where the player stands now */
+  const stops = useMemo(() => fitStops(now > 0 ? model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })) : []), [model, now]);
+  const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */
   const next = useMemo(() => { const m = nextMilestone(now); return { ...m, count: giftsOf(m, model, new Map(Object.entries(engine.byId)), live.found).length }; }, [now, model, engine, live]);
   const limit = horizonAt(now);
   const name = lastId ? engine.get(lastId)?.n : undefined;
-  const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : mode === 'now' && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
+  const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-at={mode}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past ? '' : undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
       {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth could not start. Turn on hardware acceleration in your browser settings, then reload the page. Your progress is safe.</p>}
 
       <div className={css.read}>
-        <h2>{mode === 'back' ? 'Looking back' : mode === 'ahead' ? 'Looking ahead' : 'Kardashev scale'}</h2>
+        <h2>{past ? 'Your world, back then' : 'Kardashev scale'}</h2>
         <p className={css.k}><span ref={num} data-testid="k-value">{k.toFixed(4)}</span></p>
         <p className={css.year} data-testid="k-year">{yearLine}</p>
         <p className={css.sub}>{power(wattsOf(k))}</p>
         {name && lastId && <p className={css.last}>{name} <b>{gainText(model.gain.get(lastId) ?? 0)}</b>{why && <span>{reason(why)}</span>}</p>}
-        {mode === 'now' && (
+        {gone.length > 0 && <p className={css.gone} data-testid="k-gone">{gone.slice(0, 4).map(g => <span key={g}>{g}</span>)}</p>}
+        {!past && (
           <p className={css.next} data-testid="k-next">
             {Number.isFinite(limit) && <span>Your world can make things from up to {yearText(limit)}.</span>}
             <span>At {next.k.toFixed(1)}: {next.name}.{next.count === 1 ? ' One essential comes by itself.' : next.count > 1 ? ` ${next.count} essentials come by themselves.` : ''}</span>
@@ -150,20 +134,12 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         )}
       </div>
 
-      <div ref={rule} className={css.rule} role="slider" tabIndex={0} aria-orientation="vertical" aria-label="Kardashev scale. Move down to look back at earlier worlds, up to look ahead." aria-valuemin={0} aria-valuemax={top}
-        aria-valuenow={Number(k.toFixed(4))} aria-valuetext={`${k.toFixed(3)}. ${yearLine}`}
-        onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; setTouched(true); pick(e); }} onPointerMove={e => { if (held.current) pick(e); }}
-        onPointerUp={release} onPointerCancel={release} onKeyDown={onKey} onBlur={release}>
-        {ticks.map(v => <u key={v} style={{ bottom: `${y(v)}%` }} data-done={now >= v - 1e-9 || undefined} data-whole={v % 1 === 0 || undefined} />)}
-        <i className={css.room} style={{ bottom: 0, height: `${y(ceiling)}%` }} />
-        <i className={css.fill} style={{ height: `${y(now)}%` }} />
-        {marks.map(m => <span key={m.text} style={{ bottom: `${y(m.k)}%` }} data-main={m.main || undefined} data-done={now >= m.k - 1e-9 || undefined}>{m.text}</span>)}
-        <em style={{ bottom: `${y(at ?? now)}%` }} />
-      </div>
+      <TimeBar value={at === null || now <= 0 ? 1 : at / now} stops={stops} first="First people" last="Now" away={!!past} bubble={past ? yearText(year.year) : 'Slide back in time'}
+        label="Look back in time. Slide left to see the Earth as it was." valueText={`${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { setTouched(true); setAt(v > 0.985 ? null : v * now); }} />
 
       <p ref={view} className={css.scale} />
       <p ref={credit} className={css.credit}>Sizes and distances are squeezed to fit. Planet maps: Solar System Scope, CC BY 4.0</p>
-      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>Drag to turn, scroll to travel, click a world to fly there. Hold the ruler to see the past and the future.</p>
+      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>Drag to turn. Scroll in as far as the streets, or out to the planets.</p>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { LandmarkId, Levels } from '@/lib/kardashev/features';
-import { AIR_FRAG, CLOUD_FRAG, EARTH_FRAG, SPHERE_VERT } from './shaders';
+import { AIR_FRAG, CLOUD_FRAG, SPHERE_VERT } from './shaders';
+import { earthFrag } from './earthShader';
+import { createGround } from './ground';
 import { clamp, ease, Rig, sstep, wrap, type Focus } from './rig';
 import { buildSolar, ECLIPTIC, rng } from './solar';
 import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
@@ -18,8 +20,8 @@ export interface RevealView { lat: number; lon: number; dist: number; fovDeg: nu
 
 const FOV = 40;
 const RAD = Math.PI / 180;
-/** height above the ground at rest, in Earth radii; and the closest: x500 */
-export const HOME = 2.3, GROUND = HOME / 500;
+/** height above the ground at rest, in Earth radii; and the closest: 1.4 km, x10,000 */
+export const HOME = 2.3, GROUND = HOME / 10000;
 const dir = (lat: number, lon: number, out = new THREE.Vector3()) => out.set(Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.sin(lat * RAD), -Math.cos(lat * RAD) * Math.sin(lon * RAD));
 const focusOf = (id: string): Focus => { const w = BY_ID.get(id)!; return { id, r: w.r, min: id === 'earth' ? GROUND : w.kind === 'star' ? 0.5 : 0.03, max: EDGE / w.r }; };
 /** Where to stop when flying to a world: rings and moons in view where it has them. */
@@ -30,12 +32,12 @@ const CITIES: [number, number][] = [[40.7, -74], [34, -118.2], [41.9, -87.6], [1
 
 
 export interface EarthScene {
-  setState(levels: Levels, landmarks: ReadonlyMap<LandmarkId, number>, instant?: boolean, /** put names on what stands there; off when looking ahead, where the player has not found them */ named?: boolean): void;
+  setState(levels: Levels, landmarks: ReadonlyMap<LandmarkId, number>, instant?: boolean): void;
   setOrigins(list: readonly Origin[], latest: string | null): void;
   /** a ripple from a place */
   pulse(lat: number, lon: number): void;
   /** turn the Earth so that this place faces the eye; height in Earth radii */
-  lookAt(lat: number, lon: number, height?: number, instant?: boolean): void;
+  lookAt(lat: number, lon: number, height?: number, instant?: boolean, /** with the Sun on the other side */ night?: boolean): void;
   /** fly to a world; the Earth when nothing is named */
   goTo(id?: string, height?: number): void;
   zoomBy(factor: number): void;
@@ -98,11 +100,15 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   /* Earth, clouds, air */
   const ball = keep(new THREE.SphereGeometry(1, 512, 256));
   const ballLo = keep(new THREE.SphereGeometry(1, 96, 64));
+  const surface = { uSun, uCam, uTime: time, uPulse, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
   const earth = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({
-    vertexShader: SPHERE_VERT, fragmentShader: EARTH_FRAG,
-    uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, uSun, uCam, uTime: time, uPulse, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) },
+    vertexShader: SPHERE_VERT, fragmentShader: earthFrag(false),
+    uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, ...surface },
   })));
   turning.add(earth);
+  const ground = createGround(renderer, T, surface, keep); turning.add(ground.root);
+  /** the hills under the eye, smoothed: it rides over them */
+  let lift = 0;
   const uFade = { value: 1 };
   const clouds = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: CLOUD_FRAG, transparent: true, depthWrite: false, uniforms: { tClouds: { value: T.clouds }, uSun, uFade, uTime: time } })));
   clouds.scale.setScalar(1.0035);
@@ -223,7 +229,6 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   // these stand around the Sun or on other worlds: solar.ts draws them
   const AWAY = ['moon', 'mars', 'swarm', 'sphere', 'ringworld'] as const;
   const want = new Map<LandmarkId, number>();
-  let naming = true;
 
   /* ── time and place ── */
   const rig = new Rig(focusOf('earth'));
@@ -323,19 +328,24 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     rig.step(Math.min(dt, 9)); world(t, dt);
     const dist = rig.seen, body = solar.bodies.get(here.id)!;
     solar.move(orbitT, t, dist);
-    fly(dist, dt); settle(body.pos, dist, here.id);
+    const low = onEarth && rig.flight >= 1 && dist < 1.06, lon = wrap(rig.az - spin), hills = low ? ground.heightAt(rig.el, lon) * sstep(0.045, 0.02, dist - 1) : 0;
+    lift += (hills - lift) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * 5));
+    fly(dist + lift, dt); settle(body.pos, dist, here.id);
     solar.update(orbitT, t, centre, eye, (size.h * solar.dpr.value) / (2 * Math.tan((FOV * RAD) / 2)));
     const h = eye.clone().sub(home.group.position).length() / solar.grow - 1;
     dress(h, spin);
-    const { w, h: hh } = size, ground = dist / here.r - 1;
+    const { w, h: hh } = size, up = dist / here.r - 1, tilt = onEarth ? 0.62 * (1 - sstep(0.012, 0.32, up)) + 0.4 * (1 - sstep(0.0004, 0.008, up)) : 0.62 * (1 - sstep(0.012, 0.32, up));
+    if (low) ground.update(rig.el, lon, up, up * Math.tan(tilt), uSun.value, { Fire: lv.Fire.value, Farm: lv.Farm.value, City: lv.City.value, Ind: lv.Ind.value, Elec: lv.Elec.value, Net: lv.Net.value, Fut: lv.Fut.value, Ice: lv.Ice.value });
+    else { ground.near = false; ground.root.visible = false; }
+    earth.scale.setScalar(ground.near ? 0.9962 : 1); // the globe steps back under the patch
     camera.setViewOffset(w, hh, 0, 0, w, hh); camera.aspect = w / hh;
     camera.fov = w < hh ? (2 * Math.atan(Math.tan((FOV * RAD) / 2) * Math.min(1.75, hh / w))) / RAD : FOV;
-    camera.near = clamp(ground * 0.2 * here.r, 0.0004, 4); camera.far = 9000;
-    camera.position.copy(eye); camera.up.copy(YUP).applyQuaternion(Q); camera.lookAt(0, 0, 0); camera.rotateX((1 - sstep(0.012, 0.32, ground)) * 0.62);
+    camera.near = clamp(up * 0.2 * here.r, 0.00002, 4); camera.far = 9000;
+    camera.position.copy(eye); camera.up.copy(YUP).applyQuaternion(Q); camera.lookAt(0, 0, 0); camera.rotateX(tilt);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     uShow.value = 1 - sstep(5, 9, h); originPts.visible = uShow.value > 0.01;
     draw();
-    if (opts.onFrame) opts.onFrame({ focus: here.id, height: ground, wide, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (ground + sstep(0.5, 6, ground))), labels: labels(h) });
+    if (opts.onFrame) opts.onFrame({ focus: here.id, height: up, wide, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (up / Math.cos(tilt) + sstep(0.5, 6, up))), labels: labels(h) });
   }
   /** Beside the Earth its axis is up; everywhere else the plane of the planets lies flat. */
   function fly(dist: number, dt: number) {
@@ -369,16 +379,16 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const near = on.id === 'earth' && h > 0.35 && h < 9;
     const pct = (id: LandmarkId, name: string) => { const g = want.get(id) ?? 0; return g > 0 && g < 0.995 ? `${name} ${Math.max(1, Math.round(g * 100))}%` : name; };
     for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); const up = B.copy(A).sub(home.group.position).normalize(); put(`o:${o.id}`, o.name, A, on.id === 'earth' && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
-    if (naming && want.get('elevator')) put('elevator', pct('elevator', 'Space elevator'), turning.localToWorld(dir(0, -60, A).multiplyScalar(1.5)), near && !behindEarth(A));
-    for (const [id, name, r] of [['ring', 'Orbital ring', 1.16], ['solar', 'Orbital solar power', 2.5]] as const) if (naming && want.get(id)) { marks.get(id)!.obj.localToWorld(A.set(r, 0, 0)); put(id, pct(id, name), A, near && !behindEarth(A)); }
-    const works = (['sphere', 'swarm', 'ringworld'] as const).filter(id => naming && want.get(id)).map(id => pct(id, { swarm: 'Dyson swarm', sphere: 'Dyson sphere', ringworld: 'Ringworld' }[id]));
+    if (want.get('elevator')) put('elevator', pct('elevator', 'Space elevator'), turning.localToWorld(dir(0, -60, A).multiplyScalar(1.5)), near && !behindEarth(A));
+    for (const [id, name, r] of [['ring', 'Orbital ring', 1.16], ['solar', 'Orbital solar power', 2.5]] as const) if (want.get(id)) { marks.get(id)!.obj.localToWorld(A.set(r, 0, 0)); put(id, pct(id, name), A, near && !behindEarth(A)); }
+    const works = (['sphere', 'swarm', 'ringworld'] as const).filter(id => want.get(id)).map(id => pct(id, { swarm: 'Dyson swarm', sphere: 'Dyson sphere', ringworld: 'Ringworld' }[id]));
     const spread = Math.max(1, w / 1000);
     for (const q of ORDER) {
       const b = solar.bodies.get(q.id)!, at = A.copy(b.group.position), far = B.copy(at).sub(eye).length(), r = ((q.r * (q.kind === 'star' ? 1 : solar.grow)) / far) * px;
       let ok = r < 46 * spread && !behind(at, q.id);
       if (q.parent && q.parent !== 'sun') { const par = q.parent === on.id || (BY_ID.get(on.id)!.parent === q.parent); ok = ok && par && ((q.d * solar.grow) / far) * px > 34 && wide < 0.2; }
       else ok = ok && (wide > 0.02 || on.id !== 'earth' || h > 9) && (rig.focus.id !== q.id || wide > 0.02);
-      const text = q.id === 'sun' && works.length ? works.join(', ') : naming && q.id === 'mars' && want.get('mars') ? pct('mars', 'Living Mars') : naming && q.id === 'moon' && want.get('moon') ? pct('moon', 'Lunar industry') : q.name;
+      const text = q.id === 'sun' && works.length ? works.join(', ') : q.id === 'mars' && want.get('mars') ? pct('mars', 'Living Mars') : q.id === 'moon' && want.get('moon') ? pct('moon', 'Lunar industry') : q.name;
       put(q.id, text, b.group.position, ok, r);
     }
     return out;
@@ -393,6 +403,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const turn = sunAt() - v.sunLon * RAD;
     centre.copy(home.pos); dir(v.lat, v.lon, eye).multiplyScalar(v.dist).applyAxisAngle(YUP, turn);
     solar.update(orbitT, t, centre, eye, (size.h * solar.dpr.value) / (2 * Math.tan((v.fovDeg * RAD) / 2)));
+    ground.near = false; ground.root.visible = false; earth.scale.setScalar(1);
     dress(v.dist - 1, turn); uFade.value *= 0.62; originPts.visible = false;
     const { w, h: hh } = size;
     camera.setViewOffset(w, hh, 0, v.shift * hh, w, hh); camera.aspect = w / hh; camera.fov = v.fovDeg; camera.near = 0.05; camera.far = 9000;
@@ -405,7 +416,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (document.hidden) { last = now; return; }
     const real = now - last; last = now;
     // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
-    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && pulseT === 0 && now > dirtyUntil) {
+    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && now > dirtyUntil) {
       if (rested) return;
       fit(LADDER[0]); frame(now / 1000, 0); rested = true; return;
     }
@@ -420,7 +431,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const local = (e: { clientX: number; clientY: number }) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const ray = new THREE.Raycaster(), globe = new THREE.Sphere(new THREE.Vector3(), 1), ndc = new THREE.Vector2();
   /** the angles, around the focus, of the ground at a point of the screen */
-  const groundAt = (x: number, y: number): [number, number] | null => { ndc.set((x / size.w) * 2 - 1, 1 - (y / size.h) * 2); ray.setFromCamera(ndc, camera); globe.radius = rig.focus.r * (rig.focus.id === 'sun' ? 1 : solar.grow); const p = ray.ray.intersectSphere(globe, P); if (!p) return null; p.applyQuaternion(Qi.copy(Q).invert()).normalize(); return [Math.atan2(-p.z, p.x), Math.asin(clamp(p.y, -1, 1))]; };
+  const groundAt = (x: number, y: number): [number, number] | null => { ndc.set((x / size.w) * 2 - 1, 1 - (y / size.h) * 2); ray.setFromCamera(ndc, camera); globe.radius = rig.focus.r * (rig.focus.id === 'sun' ? 1 : solar.grow) + lift; const p = ray.ray.intersectSphere(globe, P); if (!p) return null; p.applyQuaternion(Qi.copy(Q).invert()).normalize(); return [Math.atan2(-p.z, p.x), Math.asin(clamp(p.y, -1, 1))]; };
   function zoomAt(f: number, x: number, y: number) {
     touch();
     if (f > 1 && wide > 0.12 && rig.flight >= 1) { // far out: come in on whatever is under the hand
@@ -488,8 +499,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   let maps = false;
 
   const api: EarthScene = {
-    setState(l, on, instant, named = true) {
-      naming = named;
+    setState(l, on, instant) {
       Object.assign(goal, { Ice: l.ice, Fire: l.fire, Farm: l.farm, City: l.city, Ind: l.industry, Elec: l.electric, Net: l.network, Fut: l.future, Sys: l.system });
       want.clear(); for (const [id, g] of on) want.set(id, g);
       if (instant) { for (const k of Object.keys(goal)) lv[k].value = goal[k]; for (const id of [...marks.keys(), ...AWAY]) grown.set(id, want.get(id) ?? 0); }
@@ -502,11 +512,11 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       pos.needsUpdate = true; big.needsUpdate = true; oGeo.setDrawRange(0, origins.length); dirtyUntil = performance.now() + 200;
     },
     pulse(a, o) { if (opts.reducedMotion) return; dir(a, o, A); uPulse.value.set(A.x, A.y, A.z, 0.001); pulseT = 0.001; },
-    lookAt(a, o, height, instant) {
+    lookAt(a, o, height, instant, night) {
       if (instant) {
         if (rig.focus.id !== 'earth') { rig.go(focusOf('earth'), HOME, 1); rig.snap(); jumping = false; }
         solar.move(orbitT, time.value, 3); upright = 0;
-        const az = sunAt() - 52 * RAD; spin = az - o * RAD; rig.aim(az, a * RAD, height ?? HOME); rig.snap();
+        const az = sunAt() - (night ? 165 : 52) * RAD; spin = az - o * RAD; rig.aim(az, a * RAD, height ?? HOME); rig.snap();
       } else { if (rig.focus.id !== 'earth') goTo(); rig.aim(spin + o * RAD, a * RAD, height); }
       touch();
     },

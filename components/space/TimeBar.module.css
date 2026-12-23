@@ -1,0 +1,22 @@
+/* the bar of time: big enough to be found, plain enough not to compete with the picture */
+.time { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 76px 96px 26px clamp(20px, 3vw, 44px); background: linear-gradient(0deg, rgba(5, 5, 6, .92) 22%, rgba(5, 5, 6, .55) 62%, transparent); pointer-events: none; }
+.bar { position: relative; height: 62px; cursor: ew-resize; touch-action: none; outline: none; pointer-events: auto; }
+.bar i { position: absolute; left: 0; top: 14px; width: 100%; height: 8px; background: rgba(233, 229, 221, .24); }
+.bar .fill { background: #e9e5dd; }
+.time[data-away] .bar .fill { background: #f3cf9d; }
+.bar span { position: absolute; top: 34px; transform: translateX(-50%); font: 500 16px/1.2 var(--fs-ui); color: #a9a49b; white-space: nowrap; }
+.bar span::before { content: ''; position: absolute; left: 50%; top: -12px; width: 2px; height: 8px; background: currentColor; }
+.bar span[data-on] { color: #f4f0e8; }
+.bar .first { left: 0; transform: none; } .bar .first::before { left: 0; }
+.bar .last { left: 100%; transform: translateX(-100%); font-weight: 700; } .bar .last::before { left: auto; right: 0; }
+.bar em { position: absolute; top: 2px; width: 14px; height: 32px; transform: translateX(-50%); background: #f4f0e8; border: 3px solid #0b0b0c; outline: 2px solid #f4f0e8; font-style: normal; }
+.time[data-away] .bar em { background: #f3cf9d; outline-color: #f3cf9d; }
+.bar b { position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%); font: 400 30px/1 var(--fs-display); color: #f4f0e8; white-space: nowrap; text-shadow: 0 0 6px #000, 0 0 18px #000; }
+.time[data-away] .bar b { font-size: 38px; color: #f3cf9d; }
+.bar b[data-side='end'] { left: auto; right: -4px; transform: none; } .bar b[data-side='start'] { left: -4px; transform: none; }
+.bar:focus-visible em { outline-width: 4px; }
+
+@media (max-width: 720px) {
+  .time { padding: 60px 24px 76px 20px; }
+  .bar span:not(.first):not(.last) { display: none; } .bar b { font-size: 24px; } .time[data-away] .bar b { font-size: 30px; }
+}

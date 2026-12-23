@@ -47,9 +47,13 @@ export function landmarksOf(found: ReadonlySet<string>, k: number): Map<Landmark
   return out;
 }
 
-/** Looking ahead of the player: what would stand in a civilization at `k`, whoever made it. */
-export function landmarksAt(k: number): Map<LandmarkId, number> {
-  if (k < 0.7) return new Map();
-  if (k < FROM) return new Map([['station', 1]]);
-  return landmarksOf(new Set(LANDMARKS.filter(l => l.id !== 'sphere' || k >= 1.6).map(l => l.items[0])), k);
+const SIGNS: [keyof Levels, number, string][] = [
+  ['network', 0.12, 'No satellites'], ['electric', 0.06, 'No electric light'], ['industry', 0.08, 'No factories'], ['city', 0.12, 'No cities'], ['farm', 0.12, 'No farms'], ['fire', 0.3, 'No fire'],
+];
+/** What the world of `then` does not have yet, seen from `now`: the newest things first. */
+export function missingFrom(then: KState, now: KState): string[] {
+  const a = levelsOf(then), b = levelsOf(now);
+  const out = SIGNS.filter(([l, at]) => a[l] < at && b[l] >= at).map(s => s[2]);
+  if (a.ice > 0.45 && b.ice < 0.2) out.push('Ice covers the north');
+  return out;
 }

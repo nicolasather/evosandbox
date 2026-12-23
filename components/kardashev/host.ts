@@ -44,7 +44,7 @@ export function earthHost(): EarthHost {
     reducedMotion: prefersReducedMotion(),
     onPick: id => h.onPick?.(id),
     solarMaps: '/kardashev/solar/',
-  }).then(s => { if (host !== h) { s.dispose(); return null; } h.scene = s; return s; }).catch(() => { host = null; return null; }); // a later visit may try again
+  }).then(s => { if (host !== h) { s.dispose(); return null; } h.scene = s; if (process.env.NODE_ENV !== 'production') (window as unknown as { __earth?: unknown }).__earth = s; return s; }).catch(() => { host = null; return null; }); // a later visit may try again
   host = h;
   return h;
 }

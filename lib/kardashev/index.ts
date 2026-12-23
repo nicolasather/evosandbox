@@ -157,14 +157,6 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
   return { k, watts: wattsOf(k), share, frontier: room ? Math.min(1, (got.get(FRONTIER) ?? 0) / room) : 0, held, total: model.items.size };
 }
 
-/** What a world at `k` would be like, for looking ahead of the player: every era the real world had finished by then, and the
- *  future opening up in step with the scale. */
-export function worldAt(model: KModel, k: number): KState {
-  const share: Record<string, number> = {};
-  model.eraIds.forEach((e, i) => { const a = i ? model.eraEnd[i - 1] : model.startK, b = model.eraEnd[i]; share[e] = b > a ? Math.max(0, Math.min(1, (k - a) / (b - a))) : k >= b ? 1 : 0; });
-  return { k, watts: wattsOf(k), share, frontier: Math.max(0, Math.min(1, (k - model.todayK) / (1 - model.todayK))), held: 0, total: model.items.size };
-}
-
 /** The year a civilization at this level belongs to: read off history up to today, and a FORECAST beyond it (world energy use
  *  growing at a steady rate, config `forecast`). */
 export function yearAt(model: KModel, k: number): { year: number; forecast: boolean } {

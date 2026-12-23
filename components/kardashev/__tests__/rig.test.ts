@@ -1,5 +1,4 @@
 import { damp, Rig, wrap } from '../rig';
-import { fromRuler, rulerTop, toRuler } from '../ruler';
 import { BY_ID, orbitAt, realKm, spanText, viewKm, WORLDS } from '../worlds';
 
 const earth = { id: 'earth', r: 1, min: 0.0046, max: 1500 }, jupiter = { id: 'jupiter', r: 6, min: 0.03, max: 250 };
@@ -26,13 +25,6 @@ describe('the camera', () => {
   });
   test('coming in on something else keeps the distance', () => { const r = new Rig(earth); r.zoomTo(400); r.snap(); const d = r.seen; r.swap(jupiter); expect(r.seen).toBeCloseTo(d, 6); run(r, 3); expect(r.seen).toBeCloseTo(d, 3); });
   test('angles wrap the short way', () => { expect(wrap(Math.PI * 1.5)).toBeCloseTo(-Math.PI / 2, 9); });
-});
-
-describe('the ruler', () => {
-  test('always reaches Type II, grows with the game, and can be read both ways', () => {
-    expect(rulerTop(0.96)).toBe(2); expect(rulerTop(2.4)).toBe(3);
-    for (const top of [2, 3]) for (const k of [0, 0.3, 0.73, 1, 1.5, top]) expect(fromRuler(toRuler(k, top), top)).toBeCloseTo(k, 9);
-  });
 });
 
 describe('the solar system', () => {
