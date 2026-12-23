@@ -312,3 +312,6 @@
 }
 /* a remark of the bench waits under the card of a new find, not across it */
 #v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}
+
+/* behind the inventory the picture is only a hint, right up to the last column; then it opens */
+@media (min-width:901px){.scene-solid #rail:not([data-hidden]){background:linear-gradient(90deg,color-mix(in srgb,var(--ink-0) 93%,transparent),color-mix(in srgb,var(--ink-0) 84%,transparent) 78%,color-mix(in srgb,var(--ink-0) 52%,transparent) 93%,transparent)}}
