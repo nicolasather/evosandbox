@@ -6,6 +6,7 @@ import { svg } from '@/lib/glyphs';
 import { createGraphScene, type GraphScene, type GraphTag } from './graph3d/scene';
 import { buildSpace, traceOf, usedRoutes, usesOf } from './graph3d/model';
 import css from './graph3d/Graph.module.css';
+import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* ============================================================================
    GRAPH — every discovery as a place in space. The first materials stand in
@@ -40,6 +41,7 @@ export function GraphView({
   onOpen: (id: string) => void;
 }) {
   const box = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), scene = useRef<GraphScene | null>(null), fresh = useRef(true);
+  const touch = useCoarsePointer();
   const [state, setState] = useState<'ready' | 'none'>('ready');
   const [take, setTake] = useState(0);
   /** Whether the unfound show as points of light. */
@@ -118,7 +120,7 @@ export function GraphView({
             <p>{trace.into.length ? <>Used directly in <strong>{trace.into.length} {trace.into.length === 1 ? 'find' : 'finds'}</strong>{trace.down.size > trace.into.length && `, and behind ${trace.down.size.toLocaleString('en-US')} in all`}</> : 'Nothing has been made from it yet'}</p>
           </>
         ) : (
-          <p>The first materials stand in the middle and time runs outwards. Scroll to fly in and the crafting lines light up. Click a find to see its story.</p>
+          <p>The first materials stand in the middle and time runs outwards. {touch ? 'Pinch to fly in and the crafting lines light up. Tap a find to see its story.' : 'Scroll to fly in and the crafting lines light up. Click a find to see its story.'}</p>
         )}
       </div>
       <div className={css.ctrl}>

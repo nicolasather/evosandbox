@@ -294,6 +294,17 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
   .util .icon-btn{width:40px;height:40px}
   .dock{gap:6px}
 }
+/* on a phone the tiles are the part that gives way: they scroll sideways, everything else keeps its place */
+@media (max-width:560px){
+  #top>span:has(>.world-chip,>*>.world-chip){display:flex;align-self:stretch;flex:none}
+  #top:has(.dock .tile:nth-child(2)) #slot-search{flex:0 0 40px}
+  #top .top-actions{min-width:0;flex:1 1 auto;justify-content:flex-end}
+  .dock{flex:0 1 auto;min-width:46px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:5px;padding:2px 0}
+  .dock::-webkit-scrollbar{display:none}
+  .dock .tile{flex:none;width:36px;height:36px}
+  .util{flex:none;gap:3px}
+  .util .icon-btn{width:36px;height:36px}
+}
 
 /* ═════════════ 6. SLIDES (Minimum Path) ═════════════
    One idea per screen. Space steps forward, the caption speaks once, and the

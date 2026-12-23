@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { ERA_ORDER } from '@/lib/learn/knowledge';
 import type { Tutor } from '@/lib/learn/tutor';
 import type { Engine } from '@/lib/engine';
@@ -26,6 +26,14 @@ export function QuestionCard({ tutor, engine, busy, giveWay = false }: { tutor: 
   const shown = tutor.shown;
 
   useEffect(() => { if (phase === 'open' && shown) emitHere('question-open', { id: shown.q.id }, 'game'); }, [phase, shown]);
+
+  // on a phone the card would cover the whole bench: it waits as its "?" until it is touched
+  const asked = useRef<string | null>(null);
+  useEffect(() => {
+    if (phase !== 'open' || !shown || asked.current === shown.q.id) return;
+    asked.current = shown.q.id;
+    if (window.matchMedia?.('(max-width: 560px)').matches) tutor.fold(Date.now());
+  }, [phase, shown, tutor]);
 
   // what was answered before is not asked again
   useEffect(() => { tutor.load(); }, [tutor]);

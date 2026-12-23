@@ -96,7 +96,7 @@
   #top .icon-btn { width: 36px; height: 40px; }
   /* search is one button here; pressed, it takes the whole bar */
   #top #slot-search { flex: 1 1 40px; justify-content: center; }
-  #top #slot-search .searchbox { position: absolute; inset: 0; }
+  #top #slot-search .searchbox { position: absolute; inset: 0; background: none !important; border: 0 !important; box-shadow: none !important; }
   #top #slot-search input { height: 100%; opacity: 0; cursor: pointer; }
   #top #slot-search:focus-within { position: absolute !important; inset: 0; z-index: 3; justify-content: flex-start; padding: 0 16px; gap: 12px; border: 0; background: var(--ink-1); }
   #top #slot-search:focus-within .searchbox { position: static; flex: 1; }

@@ -516,7 +516,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <ConfirmDialog
         open={confirmOpen}
         title="Start over"
-        body="Start again from four raw materials? Your discoveries, routes and hints will be cleared."
+        body="Start again from four raw materials? Your discoveries and routes will be cleared."
         cancelLabel="Keep playing"
         confirmLabel="Clear my path"
         onCancel={cancelReset}

@@ -53,7 +53,8 @@ const firecamp: Place = {
 };
 
 /* ---------- 3 the river village ---------- */
-const riverX = (y: number) => -3 + 7 * Math.sin(y * 0.045 + 0.4) + 0.02 * y * y * 0.12;
+/* it comes down from the middle and swings away to the right: the bank in front, where the pieces lie, is dry */
+const riverX = (y: number) => -3 + 7 * Math.sin(y * 0.045 + 0.4) + 0.02 * y * y * 0.12 + 17 * smooth(33, 13, y);
 const rivervillage: Place = {
   id: 'rivervillage', air: { top: '#5aa3c9', low: '#e6f0dc', haze: '#cfe0d2', sun: '#fff0c8', at: [34, 34], power: 1.65, fog: 160, cloud: 0.8, wind: 0.8 },
   land: (x, y) => { const d = Math.abs(x - riverX(y)), w = 5.5 + 0.03 * y; return -1.5 + 1.75 * smooth(w - 1.5, w + 2.2, d) + bumps(x, y, 0.3, 7) * smooth(w, w + 6, d) + 2.2 * smooth(w + 10, w + 40, d) * fbm(x / 26, y / 26) + range(x, y, 170, 40, 70, 8.3) + smooth(80, 150, y) * 5 * fbm(x / 34 + 5, y / 60); },
