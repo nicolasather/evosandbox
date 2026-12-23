@@ -113,6 +113,12 @@ export class World {
     this.steps.push(t => { for (let i = 0; i < n; i++) { const off = i / n + hash(i, 5) * 0.09, q = ((t / life + off) % 1 + 1) % 1, k = hash(i, Math.floor(t / life + off)), w = (Math.sin(q * 7 + k * 2) * 0.3 + (k - 0.5) * 1.5 * q) * (o.r ?? 0.6) * 2.2, r = (o.r ?? 0.6) * (0.55 + 0.75 * hash(i, 8)) * (0.3 + q * 1.9) * smooth(0, 0.08, q) * (1 - smooth(0.72, 1, q)); m.set(i, x + (o.drift ?? 2.2) * q * q * 1.6 * (this.air.wind ?? 1) + w, y + (k - 0.5) * (o.r ?? 0.6), z + (o.rise ?? 5) * q ** 0.85, Math.max(0.001, r), k * 6, 0, 0.86, k); } m.touch(); });
     return this;
   }
+  /** fireflies: small lights that wander over the grass and go on and off */
+  sparks(n: number, area: [x0: number, x1: number, y0: number, y1: number], col: string) {
+    const m = this.many(model(new Kit().ball(0, 0, 0, 0.05, col, OWN.glow, 1, 0.02, 1)).geometry(), n).live(), B = Array.from({ length: n }, () => ({ x: this.between(area[0], area[1]), y: area[2] + (area[3] - area[2]) * this.rnd() ** 1.6, z: this.between(0.4, 2.1), k: this.rnd() * 60, w: this.between(0.25, 0.6) }));
+    this.steps.push(t => { B.forEach((b, i) => { const q = t * b.w + b.k, x = b.x + Math.sin(q) * 1.5 + Math.sin(q * 2.3) * 0.5, y = b.y + Math.cos(q * 0.8) * 1.1, on = Math.max(0, Math.sin(t * (0.7 + b.w) + b.k * 3)); m.set(i, x, y, this.land(x, y) + b.z + Math.sin(q * 1.7) * 0.35, 0.05 + on * 1.1); }); m.touch(); });
+    return this;
+  }
   /** a fire gives light to what stands about it. At most three are felt by everything else. */
   fire(x: number, y: number, z: number, power = 3, col = '#ff8a3a') { const c = hex(col), f = { at: new THREE.Vector4(x, y, z, 9 * power), col: new THREE.Vector3(...c), power }; this.fires.push(f); return this; }
   /** a little dust, or spray, where the player touched the ground */

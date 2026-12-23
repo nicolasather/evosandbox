@@ -67,7 +67,9 @@ vec3 sky(vec2 u){vec4 q=uInv*vec4(u*2.-1.,1.,1.);vec3 d=normalize(q.xyz/q.w-uEye
  float disc=smoothstep(cos(uSunSize),cos(uSunSize)+.00012,s);c+=uSunTint*(pow(max(s,0.),14.)*.32+pow(max(s,0.),180.)*.35);
  float L=d.x/(y+.16),D=d.y/(y+.16);float n=fb(vec2(L*.9+uTime*uCloud.y,D*1.7)),e=fb(vec2(L*2.1+uTime*uCloud.y*1.6,D*3.6+4.));float cl=smoothstep(.56-uCloud.x*.22,.7,n*.75+e*.3)*smoothstep(.015,.12,y);float under=smoothstep(.5,.72,fb(vec2(L*.9+uTime*uCloud.y+.06,D*1.7+.12)));
  vec3 cc=mix(uSkyLow*1.1+.1,vec3(1.)*(1.-uNight*.72)*mix(vec3(1.),uSunTint+.35,.45),.62);c=mix(c,mix(cc,uSkyTop*.8+uSkyLow*.2,under*.42),cl*.85*min(1.,uCloud.x*1.6));
- vec3 g=floor(d*170.);float st=h1(dot(g,vec3(1.,57.,113.)));c+=vec3(.95,.97,1.)*step(.9955,st)*uCloud.z*(1.-cl)*smoothstep(.02,.2,y)*(.45+.55*sin(uTime*(1.+st*3.)+st*900.));
+ for(int k=0;k<2;k++){ // stars: many small ones, a few large; each is a point of light in its own place, not a square of the grid
+  float z=k==0?150.:62.;vec3 q=d*z,g=floor(q);float st=h1(dot(g,vec3(1.,57.,113.))+float(k)*7.3);if(st>(k==0?.93:.975)){vec3 at=vec3(h1(st*91.),h1(st*37.),h1(st*53.))*.5-.25;float e=length(fract(q)-.5-at),r=(k==0?.13:.085)+.12*h1(st*17.);
+   c+=mix(vec3(.8,.88,1.),vec3(1.,.9,.74),h1(st*29.))*(smoothstep(r,r*.25,e)+(k==0?0.:.22*exp(-e*9.)))*uCloud.z*(1.-cl)*smoothstep(.02,.2,y)*(.5+.5*sin(uTime*(.8+st*2.6)+st*900.));}}
  float mw=exp(-pow(dot(d,normalize(vec3(.62,.1,-.5)))*4.,2.));c+=vec3(.3,.32,.44)*mw*uCloud.z*.35*(.4+n)*(1.-cl);
  float a=sin(d.x*6.+uTime*.1+n*4.)*.5+.5;c+=mix(vec3(.12,.75,.45),vec3(.45,.2,.75),smoothstep(.1,.42,y))*pow(a,2.5)*smoothstep(.03,.12,y)*(1.-smoothstep(.22,.55,y))*(.55+.45*sin(d.x*60.+uTime*.7))*uCloud.w*.7;
  c=mix(c,uSunTint*1.15+vec3(.12),disc*(1.-cl*.7)*(1.-uNight));if(uNight>.5){float m=disc*(.82+.18*n2(d.xz*90.));c=mix(c,vec3(.98,.96,.88)*m,disc*(1.-cl*.75));}

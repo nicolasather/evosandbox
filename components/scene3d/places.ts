@@ -136,7 +136,7 @@ const brookX = (y: number) => -10 + 5 * Math.sin(y * 0.07);
 const forge: Place = {
   id: 'forge', air: { top: '#5b7fae', low: '#ffcfa0', haze: '#d8bfae', sun: '#ffb878', at: [-24, 15], power: 1.6, night: 0.25, fog: 170, cloud: 0.85, wind: 0.9 },
   land: (x, y) => { const d = Math.abs(x - brookX(y)); return -0.75 + 0.95 * smooth(1.8, 4, d) + bumps(x, y, 0.3, 8) * smooth(3, 8, d) + 12 * smooth(14, 62, Math.abs(x - 4)) * fbm(x / 30, y / 40 + 2) * smooth(16, 40, y) + 21 * Math.exp(-(((x - 36) / 17) ** 2) - ((y - 96) / 18) ** 2) + range(x, y, 150, 62, 56, 9.4); },
-  color: (x, y, h) => (h > 40 ? mix(hex('#7d7a86'), hex('#f4f1f0'), smooth(42, 58, h + 8 * noise(x / 5, y / 5))) : h > 20 ? pick(x, y, hex('#5f6b48'), hex('#7d7a78')) : Math.abs(x - 6 - 0.03 * y) < 1.6 ? pick(x, y, hex('#a08358'), hex('#8a6f4a'), 3) : h < -0.2 ? hex('#7a6a4c') : pick(x, y, hex('#64823c'), hex('#839248'))),
+  color: (x, y, h) => (h > 40 ? mix(hex('#7d7a86'), hex('#f4f1f0'), smooth(42, 58, h + 8 * noise(x / 5, y / 5))) : h > 20 ? pick(x, y, hex('#5f6b48'), hex('#7d7a78')) : h < -0.2 ? hex('#7a6a4c') : mix(pick(x, y, hex('#64823c'), hex('#839248')), pick(x, y, hex('#a08358'), hex('#8a6f4a'), 3), smooth(2.3, 1.1, Math.abs(x - 6 - 0.03 * y)))),
   build: w => {
     w.water(-0.42, '#3a6f7f', [-40, 7, 40, 150]);
     // the forge: open to the front, a hearth inside, a wide chimney; the hammer is driven by the wheel
@@ -156,8 +156,9 @@ const forge: Place = {
 const observatory: Place = {
   id: 'observatory', air: { top: '#0f1c4a', low: '#6a5a9a', haze: '#463f78', sun: '#d9d2ff', at: [-22, 24], disc: 0.045, power: 0.8, night: 0.9, fog: 180, cloud: 0.3, stars: 1.6, wind: 0.6 },
   land: (x, y) => bumps(x, y, 0.3, 9) + 7.4 * Math.exp(-(((x - 13) / 14) ** 2) - ((y - 46) / 12) ** 2) + 5 * smooth(60, 120, y) * fbm(x / 40, y / 60) + range(x, y, 200, 34, 74, 3.9),
-  color: (x, y) => { const path = Math.abs(x - 9 - 3 * Math.sin(y * 0.16)) < 1 && y < 44; return path ? hex('#a99b80') : pick(x, y, hex('#4f6f4a'), hex('#6f8658')); },
+  color: (x, y) => { const path = smooth(1.7, 0.6, Math.abs(x - 9 - 3 * Math.sin(y * 0.16))) * smooth(48, 42, y); return mix(pick(x, y, hex('#4f6f4a'), hex('#6f8658')), hex('#a99b80'), path); },
   build: w => {
+    w.sparks(38, [-16, 18, 12.5, 40], '#e9f29a');
     const D = new K.Model().add(k().cyl(0, 0, 0, 4.4, 4.4, 3.6, '#d8cfb8', M.house, 20, false).cyl(0, 0, 3.6, 4.7, 4.7, 0.4, '#b9ae97', 0, 20).box(0, -4.4, 0, 1.6, 0.5, 2.4, '#4a3a30').box(0, -4.6, 2.4, 2, 0.6, 0.3, '#b9ae97')).add(k().dome(0, 0, 4, 4.3, 4.1, '#4f8f8f', 0, 22, 7).box(-0.62, -1.7, 4.3, 0.16, 5.6, 3.9, '#3d6f70', 0, 0.55).box(0.62, -1.7, 4.3, 0.16, 5.6, 3.9, '#3d6f70', 0, 0.55).bar([0, -0.6, 5.4], [0, -5.6, 8.6], 0.85, '#c9a24a', 0, 0.62).bar([0, -5.5, 8.54], [0, -5.9, 8.8], 0.78, '#e2c478', 0, 0.78).box(0, -2.9, 4.8, 1, 3.2, 2.4, '#15121d'));
     w.put(D, [{ x: 13, y: 46, s: 1.3, yaw: 0.35, z: w.land(13, 46) - 0.5 }]).put(from('brickdome'), [{ x: -34, y: 104, s: 1.5, yaw: 0.2 }]).put(from('townhouse'), [{ x: -14, y: 74, s: 1.1, yaw: 0.2 }, { x: -20, y: 78, s: 1.1, yaw: 0.1 }, { x: -8, y: 80, s: 1.1 }, { x: -26, y: 72, s: 1.15, yaw: 0.3 }, { x: 0, y: 84, s: 1.1, yaw: -0.2 }]).scatter(from('gabled'), 44, [-90, 40, 88, 140], { s: [1.05, 1.4] }).put(from('cathedral'), [{ x: 4, y: 122, s: 1.4, yaw: 0.4 }]);
     const C = from('cypress'); w.put(C, [{ x: 7.6, y: 27, s: 1.7 }, { x: 11.4, y: 29, s: 1.9 }, { x: 8, y: 34, s: 1.7 }, { x: 13, y: 36, s: 1.8 }, { x: 27, y: 42, s: 2 }, { x: 25, y: 37, s: 1.8 }, { x: -13, y: 27, s: 2 }, { x: -16, y: 31, s: 2.2 }, { x: -19, y: 29, s: 2 }]).scatter(from('oak3'), 60, [-120, 120, 56, 180], { s: [1.6, 2.4], ok: x => x < -30 || x > 34 });
@@ -218,6 +219,7 @@ const digital: Place = {
   land: (x, y) => { const bay = smooth(28, 32, y) * smooth(74, 66, y) * smooth(20, 12, Math.abs(x + 1) - 0.1 * y); return 0.3 + bumps(x, y, 0.3, 12) - 2.4 * bay + 3 * smooth(70, 110, y) * fbm(x / 30, y / 40) + range(x, y, 220, 30, 76, 2.9); },
   color: (x, y, h) => (h < -0.1 ? hex('#8fa0a8') : Math.abs(x - 15 - 0.15 * (y - 20)) < 1.3 && y < 60 ? hex('#cfd3dc') : y > 200 ? pick(x, y, hex('#6f86a8'), hex('#8f9ac0')) : pick(x, y, hex('#5fa06a'), hex('#7fb878'))),
   build: w => {
+    w.sparks(22, [-14, 16, 12.5, 30], '#bfe8ff');
     w.water(-0.45, '#4a8fc0', [-200, 24, 200, 80]);
     w.put(from('greentower'), [{ x: 19, y: 56, s: 1.25, tall: 1.1 }, { x: -20, y: 62, s: 1.25, tall: 1.2 }, { x: 33, y: 64, s: 1.3, tall: 1.4 }]).put(from('spiral'), [{ x: 9, y: 84, s: 1.5, tall: 1.5 }, { x: -34, y: 80, s: 1.6, tall: 1.4 }]).put(from('supertall'), [{ x: -8, y: 90, s: 1.4, tall: 1.4 }, { x: 24, y: 88, s: 1.5, tall: 1.7 }, { x: 44, y: 92, s: 1.5, tall: 1.3 }, { x: -22, y: 98, s: 1.5, tall: 1.6 }]).scatter(from('supertall'), 26, [-120, 120, 108, 180], { s: [1.3, 1.9], tall: [0.8, 1.6] }).put(from('elevator'), [{ x: -62, y: 190, s: 1.8 }]);
     w.put(from('podhouse'), [{ x: 22, y: 30, s: 1.1, yaw: -0.6 }, { x: 28, y: 37, s: 1.1, yaw: -0.8 }, { x: -19, y: 29, s: 1.15, yaw: 0.7 }, { x: -25, y: 37, s: 1.1, yaw: 0.8 }]).put(from('greenhouse'), [{ x: 24, y: 46, s: 1.05, yaw: -0.5 }]).put(from('windfarm'), [{ x: -44, y: 120, s: 1.4 }, { x: -58, y: 132, s: 1.5, yaw: 0.2 }, { x: 62, y: 126, s: 1.5, yaw: -0.2 }, { x: 76, y: 140, s: 1.5 }, { x: 52, y: 142, s: 1.4 }]).put(from('solarfield'), [{ x: -14, y: 25.6, s: 0.85, yaw: 0.2 }, { x: -20, y: 24, s: 0.85, yaw: 0.2 }]).put(from('bigdome'), [{ x: 52, y: 62, s: 1.1 }]);
