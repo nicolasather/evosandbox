@@ -624,9 +624,6 @@
 
 /* ==== MUSEUM + READING SCREENS ==== */
 /* reading screens (Archive, Timeline, Graph): a plain backdrop so nothing sits behind cards and text */
-:root[data-theme="pixel"]:has(#v-arch.on,#v-time.on,#v-graph.on) #ground{background:
-  url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' shape-rendering='crispEdges'%3E%3Cg fill='%23fff3d6' opacity='.7'%3E%3Crect x='24' y='28' width='4' height='4'/%3E%3Crect x='212' y='64' width='4' height='4'/%3E%3Crect x='300' y='160' width='4' height='4'/%3E%3Crect x='76' y='190' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/360px 240px,
-  #1c1640}
 /* the Museum: its own --m-* tokens; each architecture era keeps a distinct material colour */
 :root[data-theme="pixel"] .mu{--m-ink:#1c1640;--m-ink-2:#241d4f;--m-ink-3:#2d255f;--m-text:#fff3d6;--m-text-2:#e2d3ff;--m-text-3:#b9a8e6;--m-text-4:#9483c4;
   --m-line:#3a2f74;--m-line-2:#4b3d8f;--m-line-3:#6a5bb8;--m-acc:#ffb13b;--m-serif:var(--font-silkscreen),sans-serif;--m-mono:var(--font-silkscreen),monospace}

@@ -1,5 +1,6 @@
 /** Shapes of the discovery database. Mirrors data/sources.json + data/nodes/*.json. */
 import type { EraGate, GeoId } from './world/types';
+import type { TimeLock } from './kardashev/rules';
 import type { ReactionFx } from './processing/reactions';
 
 export type EraId =
@@ -265,6 +266,8 @@ export type CombineResult =
    *  appeared — only ever produced when a regionGate was passed to the Engine
    *  (lib/trade/, off by default). See RegionLockInfo. */
   | { status: 'region_locked'; message: string; a: Discovery; b: Discovery; items: Discovery[]; region: RegionLockInfo }
+  /** the scale has not reached this item yet (lib/kardashev/rules.ts) */
+  | { status: 'time_locked'; message: string; a: Discovery; b: Discovery; items: Discovery[]; lock: TimeLock }
   /** No recipe, but the pieces did something physical: a by-product (a worked state) came out. Never a discovery. */
   | { status: 'react'; message: string; a: Discovery; b: Discovery; items: Discovery[]; product: Discovery; fresh: boolean; fx: ReactionFx; info: FailInfo; nudge: string | null }
   | { status: 'error' };
@@ -304,6 +307,7 @@ export type ProcessResult =
   | { status: 'tier_locked'; action: ActionId; from: Discovery; message: string; gate: TierGate }
   | { status: 'era_locked'; action: ActionId; from: Discovery; message: string; gate: EraGate }
   | { status: 'region_locked'; action: ActionId; from: Discovery; message: string; region: RegionLockInfo }
+  | { status: 'time_locked'; action: ActionId; from: Discovery; message: string; lock: TimeLock }
   | { status: 'error' };
 
 export interface Stats {
@@ -328,7 +332,7 @@ export interface TierProgress {
  *  challenge (components/minpath/MinimumPathChallenge.tsx). All three are
  *  peers of the other views, not children of 'work': switching to any of
  *  them never touches bench/slot state. */
-export type ViewId = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'minpath';
+export type ViewId = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'minpath' | 'kardashev';
 
 /** What the hint line shows. One hint: a direction (kind of find, kind of work), never a piece or a recipe. */
 export interface HintView {

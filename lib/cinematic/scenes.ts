@@ -44,7 +44,7 @@ export const SCENES: Record<SceneId, Scene> = {
   },
   time: {
     id: 'time', title: 'Timeline', hue: 268, shape: 'prism',
-    lines: ['Ten thousand years, drawn as one line.', 'Walk it slowly.'],
+    lines: ['Three million years, laid out as one road.', 'Walk it slowly.'],
   },
   hub: {
     id: 'hub', title: 'Modes', hue: 322, shape: 'orbit',

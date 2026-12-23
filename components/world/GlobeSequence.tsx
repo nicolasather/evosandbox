@@ -5,11 +5,9 @@ import { createPortal } from 'react-dom';
 import { useHasMounted } from '@/lib/useHasMounted';
 import type { WorldDirector, Sample } from '@/lib/world/director';
 import type { WorldPayload, MajorPayload, EraPayload } from '@/lib/world/moments';
-import { GlobeGL } from '@/lib/world/gl';
-import { loadLand } from '@/lib/world/land';
-import { drawFallbackGlobe, drawOverlay, DEFAULT_STYLE, type OverlayScene, type OverlayStyle } from '@/lib/world/overlay';
-import { SoftGlobe, sdfFromImage } from '@/lib/world/soft';
-import { clamp } from '@/lib/world/geo';
+import { drawPlainGlobe, drawOverlay, DEFAULT_STYLE, type OverlayScene, type OverlayStyle } from '@/lib/world/overlay';
+import { clamp, distFor, FOV } from '@/lib/world/geo';
+import { earthModule, loadEarth } from '@/components/kardashev/lazy';
 import { getQuality } from '@/lib/perf';
 import type { Certainty } from '@/lib/world/types';
 
@@ -19,9 +17,10 @@ import type { Certainty } from '@/lib/world/types';
    is playing and where in it we are; this draws that, every frame, and lets
    the visitor skip it.
 
-   Layers, back to front:  scrim · globe (WebGL)  · overlay (2D: markers,
-   arc, labels) · card. If WebGL is not available, or its context is lost, the
-   overlay canvas draws a dotted globe instead, so the moment still lands.
+   Layers, back to front:  scrim · the player's own Earth (the same 3D model as
+   the Earth tab, components/kardashev) · overlay (2D: markers, arc, labels) ·
+   card. While the model loads, or where it cannot be drawn, the overlay draws
+   a plain disc instead, so the moment still lands.
 
    The card's opacity and position are written straight to the DOM each frame;
    React only re-renders when a moment starts or ends.
@@ -35,15 +34,6 @@ const CERTAINTY_NOTE: Record<Certainty, string | null> = {
   unknown: 'Origin unknown',
 };
 
-/** The warm light an era leaves when it is finished (RGB 0–1), by era. */
-const ERA_GLOW: Record<string, [number, number, number]> = {
-  origins: [0.89, 0.64, 0.37], fire: [0.93, 0.55, 0.30], settlement: [0.84, 0.70, 0.42], agriculture: [0.62, 0.78, 0.42],
-  civilization: [0.90, 0.72, 0.38], trade: [0.88, 0.62, 0.36], metallurgy: [0.92, 0.50, 0.28], science: [0.72, 0.78, 0.90],
-  industry: [0.80, 0.62, 0.50], electric: [0.50, 0.75, 0.95], computing: [0.42, 0.82, 0.86], network: [0.45, 0.68, 0.98],
-  games: [0.72, 0.55, 0.95], simulation: [0.90, 0.48, 0.55],
-};
-const DEFAULT_GLOW: [number, number, number] = [0.89, 0.64, 0.37];
-
 /** How many device pixels per CSS pixel each quality tier may spend. */
 const MAX_SCALE = { high: 2, medium: 1.5, low: 1 } as const;
 
@@ -51,6 +41,8 @@ export interface GlobeSequenceProps {
   director: WorldDirector<WorldPayload>;
   /** Called after a skip; `all` is true for Escape (the whole queue was dropped). */
   onSkip?: (all: boolean) => void;
+  /** What a discovery did to the Kardashev scale, for its card. */
+  scaleOf?: (id: string) => { k: number; gain: number } | null;
 }
 
 function announcement(p: WorldPayload | null): string {
@@ -60,14 +52,14 @@ function announcement(p: WorldPayload | null): string {
   return `Major invention: ${m.name}. ${m.region}. ${m.period}. ${m.fact}`;
 }
 
-export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
+export function GlobeSequence({ director, onSkip, scaleOf }: GlobeSequenceProps) {
   useSyncExternalStore(director.subscribe, director.getVersion, () => 0);
   const current = director.current;
   const payload = current?.payload ?? null;
   const mounted = useHasMounted();
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const glCanvas = useRef<HTMLCanvasElement>(null);
+  const earthBox = useRef<HTMLDivElement>(null);
   const ovCanvas = useRef<HTMLCanvasElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -75,36 +67,12 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
   const skipRef = useRef<HTMLButtonElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
-  const gl = useRef<GlobeGL | null>(null);
-  const glFailed = useRef(false);
-  const landAsked = useRef(false);
-  const land = useRef<HTMLImageElement | null>(null);
-  const soft = useRef<SoftGlobe | null>(null);
   const scene = useRef<{ id: number; scene: OverlayScene } | null>(null);
   const size = useRef({ w: 0, h: 0, scale: 1, cap: 0, quality: getQuality() });
-  const perf = useRef({ last: 0, avg: 16, frames: 0 });
+  const perf = useRef({ last: 0, avg: 16, frames: 0, dt: 16 });
   const fly = useRef({ lon: NaN, lat: NaN, t: 0, roll: 0, pitch: 0 });
 
-  /**
-   * Make the WebGL globe once, when the first moment is queued, so shader compilation hides in the pause
-   * before the first frame. The land texture is asked for either way: the dotted fallback needs it too.
-   */
-  const ensureGlobe = useCallback(() => {
-    if (!landAsked.current) {
-      landAsked.current = true;
-      void loadLand().then(img => {
-        land.current = img;
-        gl.current?.setLand(img);
-      });
-    }
-    if (gl.current || glFailed.current || !glCanvas.current) return;
-    const g = GlobeGL.create(glCanvas.current);
-    if (!g) { glFailed.current = true; return; }
-    gl.current = g;
-    if (land.current) g.setLand(land.current);
-  }, []);
-
-  /** Size the overlay canvas to the screen. (The globe canvas is sized by the renderer each frame.) */
+  /** Size the overlay canvas to the screen. (The Earth sizes itself.) */
   const fit = useCallback(() => {
     const root = rootRef.current, c = ovCanvas.current;
     if (!root || !c) return;
@@ -144,7 +112,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
   const draw = useCallback((now: number, s: Sample<WorldPayload> | null) => {
     const root = rootRef.current;
     if (!root) return;
-    if (!s) { root.dataset.on = 'false'; return; }
+    if (!s) { root.dataset.on = 'false'; earthModule()?.hideEarth('reveal'); return; }
     root.dataset.on = 'true';
     if (size.current.w === 0) fit();
     const { w, h } = size.current;
@@ -160,10 +128,11 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
       pf.avg = pf.avg * 0.9 + Math.min(dt, 100) * 0.1;
       if (++pf.frames % 24 === 0 && pf.avg > 30 && size.current.scale > 0.65) { size.current.scale = Math.max(0.65, size.current.scale * 0.8); fit(); }
     }
+    pf.dt = pf.last ? now - pf.last : 16;
     pf.last = now;
 
     // the scrim and the card
-    if (scrimRef.current) scrimRef.current.style.opacity = String((flat ? 0.94 : 0.5) * f.veil);
+    if (scrimRef.current) scrimRef.current.style.opacity = String(f.veil);
     const card = cardRef.current;
     if (card) {
       const a = p.kind === 'era' ? f.title : f.card;
@@ -180,33 +149,32 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
       return;
     }
 
-    const glow = ERA_GLOW[p.kind === 'era' ? p.era : p.major.era] ?? DEFAULT_GLOW;
     const n = p.kind === 'era' ? Math.max(1, p.points.length) : 1;
     const lift = p.kind === 'era' ? clamp(f.light / n, 0, 1) * (0.5 + 0.5 * f.title) * f.veil : 0;
     const vp = { w, h };
     const sc = sceneFor(s.moment.id, p);
-    const g = gl.current;
+    const earth = earthModule();
+    const model = earth?.earthHost().scene ?? null;
     const ctx = ovCanvas.current?.getContext('2d') ?? null;
     if (ctx) ctx.setTransform(size.current.scale, 0, 0, size.current.scale, 0, 0);
     const style: OverlayStyle = { ...DEFAULT_STYLE, quality: size.current.quality };
 
-    if (g && !g.lost) {
-      g.resize(w, h, size.current.scale);
-      g.draw({ cam: f.cam, vp, veil: f.veil, time: now / 1000, lift, tint: glow, detail: size.current.quality === 'low' ? 0.3 : size.current.quality === 'medium' ? 0.65 : 1 });
+    if (earth && model && earthBox.current) {
+      earth.showEarth('reveal', earthBox.current);
+      earthBox.current.style.opacity = String(f.veil);
+      // the Sun stands a little to the east of the place, so it is in daylight and the relief shows
+      const noon = p.kind === 'major' && p.major.precision !== 'unlocated' ? p.major.lon : s.plan.camEnd.lon;
+      model.reveal(now / 1000, Math.min(0.5, pf.dt / 1000), { lat: f.cam.lat, lon: f.cam.lon, dist: distFor(f.cam.zoom, vp), fovDeg: (FOV * 180) / Math.PI, shift: f.cam.shift ?? 0, sunLon: noon + 38 });
       if (ctx) drawOverlay(ctx, vp, f.cam, f, sc, style);
     } else if (ctx) {
-      // no WebGL (or it was lost): the same globe drawn on the CPU at a fraction of the size, and the same markers
-      if (!soft.current) soft.current = new SoftGlobe();
-      const cell = size.current.quality === 'high' ? 3 : size.current.quality === 'medium' ? 4 : 6;
-      const globe = soft.current.render(vp, f.cam, sdfFromImage(land.current), cell, lift, glow);
-      drawFallbackGlobe(ctx, vp, f.cam, f.veil, globe);
+      drawPlainGlobe(ctx, vp, f.cam, f.veil);
       drawOverlay(ctx, vp, f.cam, f, sc, style, false);
     }
 
     if (glowRef.current) glowRef.current.style.opacity = String(p.kind === 'era' ? lift * 0.55 : 0);
 
     // fly-through: bank into the turn, push in as the veil lifts, drift with the pointer.
-    // Both canvases share one transform so the markers stay locked to the globe.
+    // The Earth and the overlay share one transform so the markers stay locked to the globe.
     const fl = fly.current;
     const dtS = Math.max(0.001, Math.min(0.1, (now - fl.t) / 1000));
     let vLon = 0, vLat = 0;
@@ -220,12 +188,12 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
     fl.roll += (Math.max(-1, Math.min(1, vLon / 60)) * 4.5 - fl.roll) * k;
     fl.pitch += (Math.max(-1, Math.min(1, vLat / 40)) * 1.6 - fl.pitch) * k;
     const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const cs = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+    const cs = typeof document !== 'undefined' ? document.getElementById('ground')?.style ?? null : null; // written by components/fx/Cursor
     const mx = still || !cs ? 0 : parseFloat(cs.getPropertyValue('--mx')) || 0;
     const my = still || !cs ? 0 : parseFloat(cs.getPropertyValue('--my')) || 0;
     const dolly = still ? 1 : 1 + (1 - f.veil) * 0.22;
     const tf = still ? '' : `translate3d(${(mx * -10).toFixed(1)}px, ${(my * -7 + fl.pitch * 3).toFixed(1)}px, 0) rotate(${fl.roll.toFixed(2)}deg) scale(${dolly.toFixed(4)})`;
-    if (glCanvas.current) glCanvas.current.style.transform = tf;
+    if (earthBox.current) earthBox.current.style.transform = tf;
     if (ovCanvas.current) ovCanvas.current.style.transform = tf;
   }, [fit]);
 
@@ -240,13 +208,13 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
       else draw(t, null);
     };
     const kick = () => {
-      if (director.busy) ensureGlobe();
+      if (director.busy) void loadEarth();
       if (!raf && director.busy) raf = requestAnimationFrame(loop);
     };
     const un = director.subscribe(kick);
     kick();
     return () => { un(); if (raf) cancelAnimationFrame(raf); };
-  }, [director, draw, ensureGlobe, mounted]);
+  }, [director, draw, mounted]);
 
   // keep the canvases the size of the screen
   useEffect(() => {
@@ -259,8 +227,8 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
     return () => ro.disconnect();
   }, [fit, mounted]);
 
-  // free the GPU when the page goes
-  useEffect(() => () => { gl.current?.dispose(); gl.current = null; }, []);
+  // give the Earth back when the page goes
+  useEffect(() => () => { earthModule()?.hideEarth('reveal'); }, []);
 
   // skipping: Space or Enter (this moment), Escape (this moment and everything queued)
   useEffect(() => {
@@ -301,11 +269,11 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
       {mounted && createPortal(
       <div ref={rootRef} className="wg" data-on="false" data-kind={payload?.kind ?? 'none'} onClick={onClick} aria-hidden={payload ? undefined : true}>
         <div ref={scrimRef} className="wg-scrim" style={{ opacity: 0 }} />
-        <canvas ref={glCanvas} className="wg-canvas" aria-hidden="true" />
+        <div ref={earthBox} className="wg-canvas" aria-hidden="true" />
         <canvas ref={ovCanvas} className="wg-canvas" aria-hidden="true" />
         <div ref={glowRef} className="wg-glow" style={{ opacity: 0 }} aria-hidden="true" />
 
-        {major && <MajorCard key={current!.id} innerRef={cardRef} p={major} />}
+        {major && <MajorCard key={current!.id} innerRef={cardRef} p={major} scale={major.inspect ? null : scaleOf?.(major.major.id) ?? null} />}
         {era && <EraCard key={current!.id} innerRef={cardRef} p={era} />}
 
         <button ref={skipRef} type="button" className="wg-skip mono" style={{ opacity: 0 }}
@@ -318,7 +286,7 @@ export function GlobeSequence({ director, onSkip }: GlobeSequenceProps) {
   );
 }
 
-function MajorCard({ p, innerRef }: { p: MajorPayload; innerRef: React.RefObject<HTMLDivElement | null> }) {
+function MajorCard({ p, innerRef, scale }: { p: MajorPayload; innerRef: React.RefObject<HTMLDivElement | null>; scale: { k: number; gain: number } | null }) {
   const m = p.major;
   const note = CERTAINTY_NOTE[m.certainty];
   const kicker = p.inspect ? 'World origins' : p.first ? 'First major invention' : 'Major invention';
@@ -331,6 +299,7 @@ function MajorCard({ p, innerRef }: { p: MajorPayload; innerRef: React.RefObject
       <p className="wg-when mono">{who}</p>
       {note && <p className="wg-note mono">{note}</p>}
       <p className="wg-fact">{m.fact}</p>
+      {scale && <p className="wg-k mono">Kardashev {scale.k.toFixed(4)} <b>+{scale.gain.toFixed(5)}</b></p>}
       <div className="wg-foot mono">
         <span>{p.eraRequired ? `${p.eraRequired.done} / ${p.eraRequired.required} required · ${p.eraRequired.eraName}` : m.hidden ? 'Hidden major' : 'Optional major'}</span>
         <span>{p.inspect ? 'From your archive' : `Registered · ${p.registered} / ${p.total}`}</span>

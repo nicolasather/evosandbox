@@ -430,57 +430,12 @@
 /* ============================================================================
    8. TIMELINE — one rail, era after era.
    ========================================================================== */
-#v-time{overflow:hidden}
-.tl-head{position:absolute;left:24px;top:52px;z-index:2;max-width:min(520px,calc(100vw - 48px));pointer-events:none}
-.tl-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;display:flex;align-items:stretch;
-  padding:0 80px 0 40px;gap:0;scroll-behavior:auto;outline:none}
-.tl-rail{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-3);
-  min-width:100%;width:max-content;pointer-events:none;z-index:0}
-.tl-era{position:relative;flex:none;display:flex;flex-direction:column;justify-content:center;padding:0 44px 0 0;min-width:120px;z-index:1}
-.tl-era::before{content:"";position:absolute;left:-14px;top:14%;bottom:14%;width:1px;background:var(--line)}
-.tl-era-h{position:absolute;left:0;top:118px;display:flex;flex-direction:column;gap:3px;
-  color:var(--bone-4);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
-.tl-era-h b{font-weight:500;color:var(--bone-2);font-size:10.5px;letter-spacing:.2em}
-.tl-era.empty .tl-era-h b{color:var(--bone-4)}
-.tl-pts{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0;height:100%}
-.tl-pt{position:relative;width:104px;height:100%;flex:none}
-.tl-pt.ahead{width:26px}
-.tl-tick{position:absolute;left:50%;top:50%;width:1px;height:8px;background:var(--line-3);transform:translate(-50%,-50%)}
-.tl-pt button{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer;color:var(--bone-2);text-align:center}
-.tl-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);
-  background:var(--bone);border:2px solid var(--ink-0);box-shadow:0 0 0 1px var(--line-3);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.tl-dot.r-rare{background:var(--r-rare)}.tl-dot.r-hidden{background:var(--r-hidden)}
-.tl-dot.r-uncommon{background:var(--r-uncommon)}.tl-dot.r-common{background:var(--r-common)}
-.tl-stem{position:absolute;left:50%;width:1px;background:var(--line-3);transform-origin:50% 0;transition:background .2s}
-.tl-pt.up .tl-stem{bottom:calc(50% + 5px);height:34px}
-.tl-pt.dn .tl-stem{top:calc(50% + 5px);height:34px}
-.tl-card{position:absolute;left:50%;width:132px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 8px 7px;border:1px solid var(--line-2);background:var(--slot-bg);
-  backdrop-filter:blur(2px);transition:border-color .2s,background .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
-.tl-pt.up .tl-card{bottom:calc(50% + 39px)}
-.tl-pt.dn .tl-card{top:calc(50% + 39px)}
-.tl-card .g{width:34px;height:34px;color:var(--bone)}
-.tl-name{font-family:var(--fs-display);font-size:16px;line-height:1.05;color:var(--bone);text-wrap:balance}
-.tl-date{font-size:9px;letter-spacing:.08em;color:var(--bone-4);text-transform:none;line-height:1.3}
-.tl-pt:hover .tl-card,.tl-pt.sel .tl-card,.tl-pt button:focus-visible .tl-card{border-color:var(--ochre);background:var(--ochre-lo)}
-.tl-pt:hover .tl-dot,.tl-pt.sel .tl-dot{transform:translate(-50%,-50%) scale(1.5);box-shadow:0 0 0 1px var(--ochre)}
-.tl-pt:hover .tl-stem,.tl-pt.sel .tl-stem{background:var(--ochre)}
 /* 60fps: short, opacity-only entrance; the stagger window is capped by --i (max 24)
    so only a bounded number of layers are ever promoted. translateZ(0) is kept on
    the card (one composited surface per point) rather than on every li, to avoid
    burning GPU memory on long rails. */
-.tl-pt:not(.ahead){animation:tlIn .15s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 4ms)}
-.tl-card{transform:translateX(-50%) translateZ(0);backface-visibility:hidden;will-change:transform,opacity;contain:layout style paint}
 @keyframes tlIn{from{opacity:0}to{opacity:1}}
-#v-time.on .tl-pt:not(.ahead) .tl-stem{animation:tlStem .25s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 8ms + .05s)}
 @keyframes tlStem{from{transform:scaleY(0)}to{transform:none}}
-@media (max-width:900px){
-  .tl-head{top:44px;left:16px}
-  .tl-scroll{padding:0 40px 0 22px}
-  .tl-pt{width:92px}
-  .tl-card{width:112px}
-}
-@media (prefers-reduced-motion:reduce){.tl-pt:not(.ahead),#v-time.on .tl-pt:not(.ahead) .tl-stem{animation:none}}
 
 /* ============================================================================
    5. HUD — a small ring beside the counter, quiet numbers, one sound switch.

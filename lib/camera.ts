@@ -47,8 +47,12 @@ let unsubFrame: (() => void) | null = null;
 let unsubAttention: (() => void) | null = null;
 let bootAt = 0;
 
+/* Written on the two layers that read them, not on <html>: a custom property on the root makes the browser work out the style of
+   every element on the page again, each frame (measured 23/12/2026: 13 ms a frame, 40 and more on a busy PC). */
+let layers: HTMLElement[] = [];
 const set = (name: string, v: string) => {
-  document.documentElement.style.setProperty(name, v);
+  if (!layers.length || layers.some(l => !l.isConnected)) layers = [...document.querySelectorAll<HTMLElement>('#ground, #strata')];
+  for (const l of layers) l.style.setProperty(name, v);
 };
 
 function applyAttention() {

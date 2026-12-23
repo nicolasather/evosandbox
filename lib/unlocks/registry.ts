@@ -12,7 +12,7 @@
    ========================================================================== */
 
 export type FeatureId =
-  | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
+  | 'earth' | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
   | 'museum' | 'world' | 'trade' | 'lab' | 'minpath'
   | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'goals';
 
@@ -56,6 +56,7 @@ const eraRank = (id: string) => ERA_IDS.indexOf(id as (typeof ERA_IDS)[number]);
  * journal), then each door opens with an era of history.
  */
 export const FEATURES: Feature[] = [
+  { id: 'earth',    label: 'Earth',    line: 'Your world, and how far it has come on the Kardashev scale.', where: 'the Earth tab, top bar', rule: { made: 3 } },
   { id: 'archive',  label: 'Archive',  line: 'Everything you have kept, in one place.',                where: 'the Archive tab, top bar',   rule: { made: 8 } },
   { id: 'companion', label: 'Companion', line: 'A small companion who keeps you company on the bench.', where: 'the bench', rule: { made: 8 } },
   { id: 'graph',    label: 'Graph',    line: 'See how every idea leans on another.',                   where: 'the Graph tab, top bar',     rule: { made: 8 } },

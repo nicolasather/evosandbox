@@ -1,5 +1,5 @@
 /* ============================================================================
-   LAND — the globe's land texture, and the dotted version of it.
+   LAND — the land texture of the flat maps and the Museum's dotted globe.
 
    /world/land-sdf.png is a signed distance to the coastline (see
    scripts/world/build_land_mask.py): 128 on the coast, brighter inland,
@@ -26,14 +26,6 @@ export function loadLand(): Promise<HTMLImageElement | null> {
     });
   }
   return pending;
-}
-
-/** Warm the cache when the browser is idle, so the first reveal does not wait for the file. */
-export function preloadLand(): void {
-  if (typeof window === 'undefined') return;
-  const go = () => { void loadLand(); };
-  const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-  if (ric) ric(go, { timeout: 4000 }); else window.setTimeout(go, 1500);
 }
 
 export interface LandDots {

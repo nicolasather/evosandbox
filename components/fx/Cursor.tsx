@@ -15,9 +15,9 @@ import { useEffect, useRef } from 'react';
    ========================================================================== */
 
 const TEXT_SEL = 'a, button, input, textarea, [role="tab"], [role="button"], .tab, .chip, .LineHoverLink, summary';
-const DRAG_SEL = '[draggable="true"], .item, .p3d, #gcanvas, .wb';
+const DRAG_SEL = '[draggable="true"], .item, .p3d, .wb';
 // a thing to look at rather than pick up: archive cards, timeline points, route pills
-const LOOK_SEL = '.card, .tl-pt button, .pill, .path-chain li button';
+const LOOK_SEL = '.card, #v-time button, .pill, .path-chain li button';
 const BEGIN_SEL = '#begin, .begin, .begin-alt';
 
 export function Cursor() {
@@ -35,13 +35,15 @@ export function Cursor() {
     let x = window.innerWidth / 2, y = window.innerHeight / 2;
     let raf = 0;
 
-    // pointer position for CSS parallax (−1…1), written once per frame
-    const root = document.documentElement;
+    // pointer position for CSS parallax (−1…1), written once per frame, on the one layer that reads it (on <html> it would make
+    // the browser restyle the whole page at every move)
+    let ground: HTMLElement | null = null;
     let pRaf = 0;
     const setP = () => {
       pRaf = 0;
-      root.style.setProperty('--mx', ((x / window.innerWidth) * 2 - 1).toFixed(3));
-      root.style.setProperty('--my', ((y / window.innerHeight) * 2 - 1).toFixed(3));
+      if (!ground?.isConnected) ground = document.getElementById('ground');
+      ground?.style.setProperty('--mx', ((x / window.innerWidth) * 2 - 1).toFixed(3));
+      ground?.style.setProperty('--my', ((y / window.innerHeight) * 2 - 1).toFixed(3));
     };
     let state = '';
     let dragging = false;
