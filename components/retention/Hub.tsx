@@ -5,17 +5,17 @@ import { hubUi, type HubTab } from '@/lib/retention/ui';
 import { retention } from '@/lib/retention/store';
 import { retentionBus } from '@/lib/retention/bus';
 import { Shop } from './Shop';
-import { CameosTab, EventsTab, GoalsTab, JourneyTab, SettingsTab, WhispersTab } from './tabs';
+import { CameosTab, EventsTab, GoalsTab, JourneyTab, SettingsTab } from './tabs';
 import { useHubUi, useRetention } from './hooks';
 import { ERA_IDS, type FeatureId } from '@/lib/unlocks/registry';
 
 const TABS: [HubTab, string][] = [
-  ['shop', 'Collection'], ['goals', 'Goals'], ['events', 'Scenarios'], ['cameos', 'Visitors'], ['journey', 'Journey'], ['whispers', 'Whispers'], ['settings', 'Settings'],
+  ['shop', 'Collection'], ['goals', 'Goals'], ['events', 'Scenarios'], ['cameos', 'Visitors'], ['journey', 'Journey'], ['settings', 'Settings'],
 ];
 const sig = () => { const s = retention.get(); return JSON.stringify([s.owned, s.equipped]); };
 
 /** The one drawer for the optional layer. Esc or the backdrop closes it. */
-export function Hub({ engine, version, unlocks = { has: () => true } }: { engine: Engine; version: number; unlocks?: { has: (id: FeatureId) => boolean } }) {
+export function Hub({ engine, unlocks = { has: () => true } }: { engine: Engine; unlocks?: { has: (id: FeatureId) => boolean } }) {
   const eraIdx = ERA_IDS.indexOf(engine.currentEra().id as (typeof ERA_IDS)[number]);
   // a tab appears only when its feature is open: Goals, Scenarios and Visitors are discovered later, not on first open
   const tabOpen = (id: HubTab) =>
@@ -68,7 +68,6 @@ export function Hub({ engine, version, unlocks = { has: () => true } }: { engine
           {ui.tab === 'events' && <EventsTab engine={engine} />}
           {ui.tab === 'cameos' && <CameosTab engine={engine} />}
           {ui.tab === 'journey' && <JourneyTab engine={engine} />}
-          {ui.tab === 'whispers' && <WhispersTab engine={engine} version={version} />}
           {ui.tab === 'settings' && <SettingsTab />}
         </div>
       </div>

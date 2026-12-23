@@ -17,7 +17,7 @@ import { SHOP_BY_ID } from '@/lib/retention/catalog';
 /** The optional layer on top of the game. Each part mounts ONLY once its unlock holds (conditional mounting, so no timers,
  *  polls or listeners run for locked features). Coins, stickers and the reaction wheel are not drawn on the bench any more:
  *  they live in the Collection drawer, opened from the top bar. Transient reward notes stay. */
-export function RetentionLayer({ engine, version, entered, view, busy, unlocks }: {
+export function RetentionLayer({ engine, entered, view, busy, unlocks }: {
   engine: Engine; version: number; entered: boolean; view: string; busy: boolean;
   unlocks: Pick<Unlocks, 'has'>;
 }) {
@@ -56,7 +56,7 @@ export function RetentionLayer({ engine, version, entered, view, busy, unlocks }
           ))}
         </div>
       </div>
-      <Hub engine={engine} version={version} unlocks={unlocks} />
+      <Hub engine={engine} unlocks={unlocks} />
       <ShareCard engine={engine} />
     </>
   );

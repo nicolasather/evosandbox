@@ -24,7 +24,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Việc còn dở [Chưa làm]: gỡ sảnh Records rỗng khỏi Museum; dọn id chế độ trong Crew; `lib/dev/bridge` còn trường `civChapterId` không dùng; README/tài liệu cũ vẫn nhắc các chế độ.
 
 ## Bàn làm việc và nền 3D (24/12/2026)
-- Museum, Trade, Scenarios, Visitors đang TẮT theo yêu cầu của anh Tuấn: `SWITCHED_OFF` trong `lib/unlocks/registry.ts`. Mã nguồn và save giữ nguyên. Bật lại: bỏ tên khỏi danh sách; mục tiêu liên quan tự hiện lại (`lib/retention/offered.ts`).
+- Museum, Trade, Scenarios, Visitors đang TẮT theo yêu cầu của anh Tuấn (và Minimum Path vì không còn nút nào mở nó): `SWITCHED_OFF` trong `lib/unlocks/registry.ts`. Mã nguồn và save giữ nguyên. Bật lại: bỏ tên khỏi danh sách; mục tiêu liên quan tự hiện lại (`lib/retention/offered.ts`).
 - Màn đầu trống, tính năng mở dần: `lib/sandbox/stages.ts`. Gợi ý tự hiện khi kẹt: `lib/sandbox/nextStep.ts`. Không thêm lại nút gợi ý hay thẻ giới thiệu khi chuyển tab.
 - Nền 3D: `components/scene3d/` (xem README mục Architecture). Mỗi mô hình phải trả lại WebGL context (`WEBGL_lose_context`), nếu không trình duyệt sẽ xóa nền.
 - Hai tầng đồ đá mở sau 10 và 30 món (`TIER_NEED_AT_MOST` trong `lib/engine.ts`), không còn theo 25%.

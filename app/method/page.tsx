@@ -145,7 +145,7 @@ export default function MethodPage() {
       </section>
 
       <section>
-        <h2>Hints, routes and what stays closed</h2>
+        <h2>The next step, routes and what stays closed</h2>
         <p>
           The game never lists recipes. An undiscovered entry shows no name, no description and
           no ingredients — only its era and how far away it is. When a combination fails, the

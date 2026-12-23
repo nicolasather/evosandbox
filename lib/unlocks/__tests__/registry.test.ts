@@ -19,7 +19,7 @@ describe('unlock rules', () => {
 
   it('the Museum, Trade, Scenarios and Visitors are switched off: they never open and are nowhere listed', () => {
     const all = unlockedFor({ made: 9999, eraIndex: ERA_IDS.length - 1 });
-    for (const id of ['museum', 'trade', 'events', 'visitors'] as const) {
+    for (const id of ['museum', 'trade', 'events', 'visitors', 'minpath'] as const) {
       expect(SWITCHED_OFF.has(id)).toBe(true);
       expect(all.has(id)).toBe(false);
       expect(FEATURES.some(f => f.id === id)).toBe(false);
@@ -38,7 +38,6 @@ describe('unlock rules', () => {
     expect(era('agriculture').has('world')).toBe(true);
     expect(era('fire').has('world')).toBe(false);
     expect(era('science').has('lab')).toBe(true);
-    expect(era('electric').has('minpath')).toBe(true);
   });
 
   it('is chronological: the feature list never asks for an earlier era than the one before it', () => {

@@ -1,6 +1,6 @@
 /* Tiny UI state for the optional layer: whether the Collection drawer is open and on which tab, plus a theme preview
    that is undone when the drawer closes. Not persisted. */
-export type HubTab = 'shop' | 'goals' | 'events' | 'cameos' | 'journey' | 'whispers' | 'settings';
+export type HubTab = 'shop' | 'goals' | 'events' | 'cameos' | 'journey' | 'settings';
 interface S { open: boolean; tab: HubTab; previewTheme: string | null; share: string | null }
 let s: S = { open: false, tab: 'shop', previewTheme: null, share: null };
 const subs = new Set<() => void>();

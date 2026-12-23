@@ -7,13 +7,11 @@ import { achievementProgress, runtime, snapshot } from '@/lib/retention/runtime'
 import { EVENTS, activeEvent, eventEligible } from '@/lib/retention/events';
 import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
-import { nextSilhouettes } from '@/lib/retention/silhouettes';
 import { EGGS as ALL_EGGS } from '@/lib/retention/eggs';
 import { SWITCHED_OFF } from '@/lib/unlocks/registry';
 import { offersAchievement, offersEgg } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
-import { Glyph } from '../Glyph';
 import { RArt } from './RArt';
 import { useRetention } from './hooks';
 import { forceEvent } from './eventBridge';
@@ -136,26 +134,6 @@ export function JourneyTab({ engine }: { engine: Engine }) {
           <h3>{g.label} <span className="mono rdim">{g.items.length}</span></h3>
           <ul>{g.items.map(e => <li key={e.key} data-kind={e.kind}><b>{e.title}</b><span className="mono rdim">{e.sub}</span></li>)}</ul>
         </section>
-      ))}
-    </div>
-  );
-}
-
-/* ── whispers: opt-in silhouettes ─────────────────────────────────────── */
-export function WhispersTab({ engine, version }: { engine: Engine; version: number }) {
-  const r = useRetention();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const shadows = useMemo(() => (r.prefs.hints ? nextSilhouettes(engine, 3) : []), [engine, version, r.prefs.hints]);
-  return (
-    <div>
-      <p className="rnote mono">Off by default. When on, up to three shadows show what you could make right now: only the outline, its era and field — never a name, a recipe or an ingredient.</p>
-      <label className="rtoggle"><input type="checkbox" checked={r.prefs.hints} onChange={e => retention.setPref('hints', e.target.checked)} /> Show whispers</label>
-      {r.prefs.hints && (shadows.length === 0 ? <p className="mono rdim">Nothing is within reach right now — keep exploring.</p> : (
-        <ul className="rshadows">
-          {shadows.map(s => (
-            <li key={s.id}><span className="rshadow"><Glyph node={s.node} locked /></span><span className="mono rdim">{s.era} · {s.field}</span></li>
-          ))}
-        </ul>
       ))}
     </div>
   );
