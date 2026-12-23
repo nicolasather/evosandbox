@@ -9,9 +9,10 @@ import type { Live } from './live';
    over its own drawing of the same place, which stays there for machines without WebGL, for players who prefer it, and while this loads.
    It keeps out of the way: about 30 pictures a second, none while another tab or window is in front, less sharp when the machine is
    slow, and a single still picture when that is not enough or the player asked for less motion. */
-export function Scene3D({ place, active, onReady }: { place: string; active: boolean; onReady: (ready: boolean) => void }) {
-  const box = useRef<HTMLDivElement>(null), live = useRef<Live | null>(null), said = useRef(onReady), want = useRef(place), still = useRef(false);
+export function Scene3D({ place, active, found, onReady }: { place: string; active: boolean; /** what the player has made */ found?: ReadonlySet<string>; onReady: (ready: boolean) => void }) {
+  const box = useRef<HTMLDivElement>(null), live = useRef<Live | null>(null), said = useRef(onReady), want = useRef(place), made = useRef(found), still = useRef(false);
   useEffect(() => { said.current = onReady; });
+  const count = found?.size; // the set itself is the engine's own and stays the same object
 
   useEffect(() => {
     if (!active) return;
@@ -33,21 +34,23 @@ export function Scene3D({ place, active, onReady }: { place: string; active: boo
     const redress = () => { live.current?.dress(); if (!raf) once(); };
     const theme = new MutationObserver(redress); theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const resize = () => { fit(); if (!raf) once(); };
-    host.addEventListener('evo:place', change); window.addEventListener('pointermove', move, { passive: true }); const fits = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize); fits?.observe(host);
+    const grown = () => { if (!raf) { const l = live.current; if (l) { fit(); l.frame(2); l.frame(0.001); } } }; // a still picture shows it finished
+    host.addEventListener('evo:grown', grown); host.addEventListener('evo:place', change); window.addEventListener('pointermove', move, { passive: true }); const fits = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize); fits?.observe(host);
     /* a lost context (too many of them, a driver reset): the drawing takes over, and the place comes back when the card has room */
     const start = async () => {
       try {
-        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { if (live.current !== l) return; live.current = null; sceneState.touch = null; cancelAnimationFrame(raf); raf = 0; said.current(false); host.classList.remove('on'); l.canvas.remove(); if (tries++ < 2) again = window.setTimeout(() => { if (!gone) void start(); }, 2500); }); host.appendChild(l.canvas); l.show(want.current); l.dress(); }
+        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { if (live.current !== l) return; live.current = null; sceneState.touch = null; cancelAnimationFrame(raf); raf = 0; said.current(false); host.classList.remove('on'); l.canvas.remove(); if (tries++ < 2) again = window.setTimeout(() => { if (!gone) void start(); }, 2500); }); host.appendChild(l.canvas); if (made.current) l.grow(made.current); l.show(want.current); l.dress(); }
         fit(); live.current.frame(0.016); requestAnimationFrame(() => { if (!gone) { host.classList.add('on'); said.current(true); } });
         sceneState.touch = (x, y) => { const l = live.current; if (!l) return null; const hit = l.touch(x, y); if (!raf) once(); return hit; };
         change(); go();
       } catch { said.current(false); } // no WebGL here: the drawing stays
     };
     void start();
-    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); window.clearTimeout(again); theme.disconnect(); host.removeEventListener('evo:place', change); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; };
+    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); window.clearTimeout(again); theme.disconnect(); host.removeEventListener('evo:place', change); host.removeEventListener('evo:grown', grown); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; };
   }, [active]);
 
   useEffect(() => { want.current = place; box.current?.dispatchEvent(new Event('evo:place')); }, [place]);
+  useEffect(() => { made.current = found; if (found && live.current?.grow(found)) box.current?.dispatchEvent(new Event('evo:grown')); }, [found, count]);
   // the graphics card gets its memory back when the workspace is left for good
   useEffect(() => () => { live.current?.dispose(); live.current = null; }, []);
   return <div ref={box} className="scene-3d" />;

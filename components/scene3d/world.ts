@@ -15,7 +15,7 @@ const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.
 export const noise = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(0, 1, x - i), v = smooth(0, 1, y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
 export const fbm = (x: number, y: number, n = 4) => { let s = 0, a = 0.5; for (let i = 0; i < n; i++) { s += a * noise(x, y); x = x * 2.03 + 11; y = y * 2.03 + 7; a *= 0.5; } return s; };
 
-export interface Air { top: string; low: string; haze: string; sun: string; /** where the sun (or the moon) stands: degrees to the right, degrees up */ at: [number, number]; /** where the light on things comes from, if not from there (a sun low behind everything would leave only outlines) */ key?: [number, number]; /** how big it looks, radians */ disc?: number; power?: number; night?: number; fog?: number; cloud?: number; wind?: number; stars?: number; aurora?: number }
+export interface Air { top: string; low: string; haze: string; sun: string; /** where the sun (or the moon) stands: degrees to the right, degrees up */ at: [number, number]; /** where the light on things comes from, if not from there (a sun low behind everything would leave only outlines) */ key?: [number, number]; /** how big it looks, radians */ disc?: number; power?: number; night?: number; fog?: number; cloud?: number; wind?: number; /** laid stones: how big, the middle of the way, half its width (negative: everywhere but there), how far it goes */ pave?: [size: number, x: number, half: number, far: number]; stars?: number; aurora?: number }
 export interface Put { x: number; y: number; z?: number; s?: number; yaw?: number; tall?: number; gait?: number; tint?: RGB }
 
 /** many of one thing, drawn in one go */
@@ -61,6 +61,13 @@ export class World {
   put(what: Kit | Model, at: readonly Put[]) {
     if (!at.length) return this; const m = this.many((what instanceof Model ? what : model(what)).geometry(), at.length);
     at.forEach((p, i) => { m.set(i, p.x, p.y, p.z ?? this.land(p.x, p.y), p.s ?? 1, p.yaw ?? 0, p.gait ?? 0, p.tall ?? 1, hash(p.x * 3.1, p.y)); if (p.tint) m.color(i, p.tint); }); return this;
+  }
+  /** like `put`, but if it is `fresh` it is built before the player's eyes: it comes up out of the ground, a little too high, and settles */
+  set(what: Kit | Model, at: readonly Put[], fresh: boolean) {
+    if (!fresh || !at.length) return this.put(what, at); const m = this.many((what instanceof Model ? what : model(what)).geometry(), at.length).live(), t0 = this.clock; let done = false;
+    at.forEach((p, i) => { if (p.tint) m.color(i, p.tint); const c: RGB = [0.72, 0.6, 0.44]; if (i < 2) this.kick(p.x, p.y, this.land(p.x, p.y), c); });
+    this.steps.push(t => { if (done) return; let busy = false; at.forEach((p, i) => { const q = clamp((t - t0 - i * 0.14) / 1.15), u = 1 - q, e = q <= 0 ? 0 : 1 - Math.exp(-5.2 * q) * Math.cos(9.5 * q) * (1 - q * q); if (u > 0) busy = true; m.set(i, p.x, p.y, p.z ?? this.land(p.x, p.y), Math.max(0.001, (p.s ?? 1) * (u > 0 ? e : 1)), (p.yaw ?? 0) + u * u * 0.9, p.gait ?? 0, p.tall ?? 1, hash(p.x * 3.1, p.y)); }); m.touch(); done = !busy; });
+    return this;
   }
   /** strew things about; `ok` says where */
   scatter(what: Kit | Model, n: number, area: [x0: number, x1: number, y0: number, y1: number], o: { ok?: (x: number, y: number) => boolean; s?: [number, number]; near?: number; tall?: [number, number]; sink?: number } = {}) {
@@ -126,7 +133,7 @@ export class Drawer {
     const v3 = () => ({ value: new THREE.Vector3() });
     const S = lite ? 1024 : 2048; this.shade = new THREE.WebGLRenderTarget(S, S, { depthTexture: new THREE.DepthTexture(S, S, THREE.UnsignedIntType), minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.rt = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: lite ? 0 : 4 }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter;
-    this.U = { uTime: { value: 0 }, uWind: { value: 1 }, uSunM: { value: new THREE.Matrix4() }, uNight: { value: 0 }, uFog: { value: 120 }, uSun: v3(), uKey: v3(), uSunCol: v3(), uUp: v3(), uLow: v3(), uHaze: v3(), uEye: { value: this.eye }, uFire: { value: [0, 1, 2].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uFireCol: { value: [0, 1, 2].map(() => new THREE.Vector3()) }, tShade: { value: this.shade.depthTexture } };
+    this.U = { uTime: { value: 0 }, uWind: { value: 1 }, uSunM: { value: new THREE.Matrix4() }, uNight: { value: 0 }, uPave: { value: new THREE.Vector4() }, uFog: { value: 120 }, uSun: v3(), uKey: v3(), uSunCol: v3(), uUp: v3(), uLow: v3(), uHaze: v3(), uEye: { value: this.eye }, uFire: { value: [0, 1, 2].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uFireCol: { value: [0, 1, 2].map(() => new THREE.Vector3()) }, tShade: { value: this.shade.depthTexture } };
     const make = (frag: string, side: THREE.Side) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: frag, uniforms: this.U, side });
     this.form = make(FORM_FRAG, THREE.DoubleSide); this.shadeMat = make(SHADE_FRAG, THREE.DoubleSide); this.shadeMat.uniforms = { uTime: this.U.uTime, uWind: this.U.uWind, uSunM: this.U.uSunM };
     this.P = { tCol: { value: this.rt.textures[0] }, tNor: { value: this.rt.textures[1] }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: this.U.uTime, uNight: this.U.uNight, uPx: { value: 1 }, uInv: { value: new THREE.Matrix4() }, uEye: this.U.uEye, uSun: this.U.uSun, uSkyTop: v3(), uSkyLow: v3(), uSunTint: v3(), uPaper: v3(), uInk: v3(), uAcc: v3(), uCloud: { value: new THREE.Vector4() }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4() }, uC: { value: new THREE.Vector4() }, uSunSize: { value: 0.05 }, uDuo: { value: 0 } };
@@ -136,7 +143,7 @@ export class Drawer {
   air(a: Air) {
     const [az, el] = a.at, A = (az * Math.PI) / 180, E = (el * Math.PI) / 180, sun = new THREE.Vector3(Math.sin(A) * Math.cos(E), Math.cos(A) * Math.cos(E), Math.sin(E)), night = a.night ?? 0, set = (u: THREE.IUniform, c: RGB, k = 1) => u.value.set(c[0] * k, c[1] * k, c[2] * k);
     this.U.uSun.value.copy(sun); const s = hex(a.sun), pw = (a.power ?? 1.5); set(this.U.uSunCol, s, pw); set(this.U.uUp, mix(mix(hex(a.top), s, 0.3), [1, 1, 1], 0.35), night > 0.5 ? 0.5 : 0.72); set(this.U.uLow, mix(hex(a.haze), hex('#a98a64'), 0.5), night > 0.5 ? 0.3 : 0.5); set(this.U.uHaze, hex(a.haze)); set(this.P.uSkyTop, hex(a.top)); set(this.P.uSkyLow, hex(a.low)); set(this.P.uSunTint, s);
-    this.U.uNight.value = night; this.U.uFog.value = a.fog ?? 150; this.U.uWind.value = a.wind ?? 1; this.P.uCloud.value.set(a.cloud ?? 0.6, 0.006 * (a.wind ?? 1), a.stars ?? night, a.aurora ?? 0); this.P.uSunSize.value = a.disc ?? 0.045;
+    this.U.uNight.value = night; this.U.uFog.value = a.fog ?? 150; this.U.uPave.value.set(...(a.pave ?? [0, 0, 0, 0])); this.U.uWind.value = a.wind ?? 1; this.P.uCloud.value.set(a.cloud ?? 0.6, 0.006 * (a.wind ?? 1), a.stars ?? night, a.aurora ?? 0); this.P.uSunSize.value = a.disc ?? 0.045;
     // things are lit from the side of the sun, a little from the front, so that every form shows a bright and a dark face; shadows fall the same way
     const [ka, ke] = (a.key ?? [az < 0 ? -112 : 112, Math.max(26, el * 0.6 + 22)]).map(v => (v * Math.PI) / 180), low = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.cos(ka) * Math.cos(ke), Math.sin(ke)); this.U.uKey.value.copy(low); const c = new THREE.Vector3(2, 44, 0); this.sunCam.position.copy(c).addScaledVector(low, 120); this.sunCam.up.set(0, 0, 1); this.sunCam.lookAt(c); this.sunCam.updateMatrixWorld(); this.sunCam.updateProjectionMatrix(); this.U.uSunM.value.multiplyMatrices(this.sunCam.projectionMatrix, this.sunCam.matrixWorldInverse); this.n = 0;
   }

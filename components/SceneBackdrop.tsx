@@ -205,7 +205,7 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
     <div id="scene" ref={hostRef} className={(active ? 'on' : '') + (solid && ready ? ' is3d' : '')} aria-hidden="true">
       {layer(shown.a, 'a')}
       {layer(shown.b, 'b')}
-      {(solid || ready) && target && <Scene3D place={solid ? target.id : 'savanna'} active={active && solid} onReady={setReady} />}
+      {(solid || ready) && target && <Scene3D place={solid ? target.id : 'savanna'} active={active && solid} found={discovered} onReady={setReady} />}
     </div>
   );
 }

@@ -98,9 +98,9 @@ const fields: Place = {
 
 /* ---------- 5 the ancient city ---------- */
 const ancientcity: Place = {
-  id: 'ancientcity', air: { top: '#4a93c4', low: '#f8dcae', haze: '#ecd2a6', sun: '#ffd795', at: [42, 26], power: 1.95, fog: 210, cloud: 0.4, wind: 0.7 },
+  id: 'ancientcity', air: { top: '#4a93c4', low: '#f8dcae', haze: '#ecd2a6', sun: '#ffd795', at: [42, 26], power: 1.95, fog: 210, pave: [1.05, 1.6, 4.6, 90], cloud: 0.4, wind: 0.7 },
   land: (x, y) => bumps(x, y, 0.16, 12) + smooth(20, 34, y) * 0.4 + 7 * Math.exp(-(((x + 24) / 20) ** 2) - ((y - 92) / 22) ** 2) + range(x, y, 220, 26, 70, 4.4),
-  color: (x, y, h) => { const s = pick(x, y, hex('#d9b57c'), hex('#c49c62')); if (y > 200) return mix(hex('#b58a62'), hex('#a98a80'), smooth(4, 24, h)); const road = Math.abs(x - 1 - 0.02 * y) < 3.4 + 0.02 * y; if (!road) return mix(s, hex('#8f9a4e'), 0.5 * smooth(0.58, 0.72, fbm(x / 12, y / 12 + 8))); const row = Math.floor(y * 0.9), c = noise(Math.floor(x * 0.9 + (row % 2) * 0.5) * 3.3, row * 2.7); return mix(hex('#cbb58c'), hex('#a08a66'), c); },
+  color: (x, y, h) => { const s = pick(x, y, hex('#d9b57c'), hex('#c49c62')); if (y > 200) return mix(hex('#b58a62'), hex('#a98a80'), smooth(4, 24, h)); const road = Math.abs(x - 1 - 0.02 * y) < 3.4 + 0.02 * y; if (!road) return mix(s, hex('#8f9a4e'), 0.5 * smooth(0.58, 0.72, fbm(x / 12, y / 12 + 8))); return pick(x, y, hex('#d0bc94'), hex('#b09a74'), 7); },
   build: w => {
     w.put(from('ziggurat'), [{ x: -24, y: 92, s: 2.4, yaw: 0.25 }]).put(from('columns'), [{ x: 19, y: 58, s: 1.25, yaw: 1.15 }]).put(from('greatpyramid'), [{ x: 78, y: 250, s: 1.2, yaw: 0.5 }]).put(from('aqueduct'), [{ x: 30, y: 116, s: 1.15, yaw: 1.5708 + 0.2 }]);
     const V = from('villa'), B = from('mudblock'), In = from('insula'), P = from('palm');
@@ -117,11 +117,11 @@ const ancientcity: Place = {
 /* ---------- 6 the trading harbour ---------- */
 const quayY = (x: number) => 27 + 0.12 * x; // the shore runs across; the sea lies beyond
 const harbor: Place = {
-  id: 'harbor', air: { top: '#3f86bd', low: '#ffe3b8', haze: '#f0d8b8', sun: '#ffdca0', at: [12, 14], disc: 0.05, power: 1.8, fog: 260, cloud: 0.75, wind: 1.2 },
+  id: 'harbor', air: { top: '#1f74bd', low: '#bfe0ee', haze: '#a9cfe0', sun: '#fff0cc', at: [36, 30], power: 1.9, fog: 300, pave: [1.35, 0, 200, 40], cloud: 0.75, wind: 1.2 },
   land: (x, y) => { const sea = smooth(quayY(x), quayY(x) + 0.7, y), cape = 9 * Math.exp(-(((x + 62) / 26) ** 2) - ((y - 96) / 20) ** 2) + 16 * Math.exp(-(((x - 88) / 42) ** 2) - ((y - 150) / 26) ** 2) * (0.7 + 0.5 * fbm(x / 14, y / 14)), arm = 2.6 * smooth(20, 27, x) * smooth(66, 58, y); return 0.5 + bumps(x, y, 0.1, 8) - 3.4 * sea + Math.max(0, cape) * sea + arm * sea + range(x, y, 270, 22, 80, 6.6) * sea; },
-  color: (x, y, h) => (y < quayY(x) + 0.6 ? mix(hex('#c2b08c'), hex('#8f8066'), noise(Math.floor(x * 0.8 + (Math.floor(y * 0.8) % 2) * 0.5) * 3.1, Math.floor(y * 0.8) * 2.3)) : h < 0.4 ? hex('#d6bd88') : pick(x, y, hex('#8f9a58'), hex('#a88f5c'))),
+  color: (x, y, h) => (y < quayY(x) + 0.6 ? pick(x, y, hex('#c6b592'), hex('#ab9a78'), 9) : h < 0.4 ? hex('#d6bd88') : pick(x, y, hex('#8f9a58'), hex('#a88f5c'))),
   build: w => {
-    w.water(-0.55, '#2c6f8f', [-500, 20, 500, 480]); const quay = k(); for (let i = 0; i < 40; i++) quay.box(-60 + i * 3, (-60 + i * 3) * 0.12 + 27.4, -2.4, 2.9, 1, 3.05, i % 2 ? '#a3957a' : '#b3a588'); w.put(quay, [{ x: 0, y: 0, z: 0 }]);
+    w.water(-0.55, '#1f6f9c', [-500, 20, 500, 480]); const quay = k(); for (let i = 0; i < 40; i++) quay.box(-60 + i * 3, (-60 + i * 3) * 0.12 + 27.4, -2.4, 2.9, 1, 3.05, i % 2 ? '#a3957a' : '#b3a588'); w.put(quay, [{ x: 0, y: 0, z: 0 }]);
     const pier = k(); for (let i = 0; i < 16; i++) pier.box(0, i * 1.1, 0.35, 2.6, 1, 0.16, i % 2 ? '#8a6640' : '#7a5636'); for (let i = 0; i < 6; i++) for (const s of [-1.2, 1.2]) pier.bar([s, i * 3.2 + 0.4, -3], [s, i * 3.2 + 0.4, 1.05], 0.24, '#54402c'); w.put(pier, [{ x: 10, y: 28.4, z: 0, yaw: 0.05 }, { x: -13, y: 25.6, z: 0, yaw: 0.02 }]);
     w.put(K.sailer(), [{ x: 14.6, y: 37, z: -0.75, s: 1.2, yaw: 0.2 }]).put(K.sailer('#d9c79a', '#3f6f8f'), [{ x: -17.5, y: 36, z: -0.75, s: 1.1, yaw: -0.25 }]).line(K.sailer('#efe4c8', '#b0432e'), 3, { from: -90, to: 90, y: 74, z: -0.75, speed: 1.5, s: 1.25, bob: 0.14 }).line(K.sailer('#e8dcbf', '#c98a2c'), 3, { from: -150, to: 150, y: 132, z: -0.75, speed: -1.7, s: 1.5, bob: 0.14 }).line(K.dugout(), 3, { from: -40, to: 40, y: 48, z: -0.52, speed: 0.8, s: 1.2, bob: 0.08 });
     w.put(from('firelight'), [{ x: -58, y: 96, s: 0.95, yaw: 0.3 }]).put(from('villa'), [{ x: 22, y: 24, s: 1.05, yaw: 1.2 }, { x: 29, y: 31, s: 1.1, yaw: 1.3 }, { x: 34, y: 42, s: 1.1, yaw: 1.4 }, { x: 31, y: 54, s: 1.1, yaw: 1.5 }]).put(from('flatmud'), [{ x: 27, y: 45, s: 1, yaw: 1.3 }, { x: -24, y: 22.4, s: 1.1, yaw: -0.8 }]).put(from('palm'), [{ x: 18.4, y: 22.5, s: 1.6 }, { x: -18.6, y: 21, s: 1.7, yaw: 2 }, { x: 24, y: 38, s: 1.5, yaw: 1 }]).scatter(from('villa'), 26, [50, 130, 128, 172], { s: [1.1, 1.5], ok: (x, y) => w.land(x, y) > 2 }).scatter(from('cypress'), 40, [44, 130, 126, 176], { s: [1.6, 2.4], ok: (x, y) => w.land(x, y) > 1 });
@@ -173,10 +173,12 @@ const observatory: Place = {
 /* ---------- 9 the industrial age ---------- */
 const canal = (x: number) => 31 + 1.5 * Math.sin(x * 0.05);
 const industry: Place = {
-  id: 'industry', air: { top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, cloud: 1.05, wind: 1.4 },
+  id: 'industry', air: { top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, pave: [0.7, 0, 200, 27], cloud: 1.05, wind: 1.4 },
   land: (x, y) => { const d = Math.abs(y - canal(x)); return -1.3 + 1.6 * smooth(2.6, 3.3, d) + bumps(x, y, 0.14, 9) * smooth(4, 9, d) + 9 * smooth(80, 150, y) * fbm(x / 40, y / 70) + range(x, y, 210, 18, 80, 7.7); },
   color: (x, y, h) => (h < 0.1 ? hex('#6b5f52') : Math.abs(y - canal(x)) < 5 ? mix(hex('#8d7f70'), hex('#6f6358'), noise(Math.floor(x * 1.2) * 2.1, Math.floor(y * 1.4) * 3.7)) : y < 28 ? pick(x, y, hex('#7d7460'), hex('#8f8462'), 6) : pick(x, y, hex('#77744e'), hex('#6b5f4c'))),
   build: w => {
+    // the works' own siding, let into the stones
+    const siding = k(); for (let i = 0; i < 34; i++) siding.box(-25.5 + i * 1.55, 0, 0.02, 0.34, 2.3, 0.05, i % 2 ? '#4d3a2c' : '#594433'); for (const y of [-0.72, 0.72]) siding.box(0, y, 0.07, 54, 0.11, 0.11, '#8d8f96'); w.put(siding, [{ x: 0, y: 19.6, z: Math.max(w.land(-12, 19.6), w.land(0, 19.6), w.land(12, 19.6)) + 0.02 }]);
     w.water(-0.75, '#4a5f63', [-200, 24, 200, 40]);
     const Fa = from('chimney'); w.put(Fa, [{ x: 17, y: 50, s: 1.1, yaw: 0.12 }, { x: 37, y: 58, s: 1.2, yaw: -0.1 }, { x: -20, y: 62, s: 1.15, yaw: 0.2 }, { x: 4, y: 84, s: 1.2 }, { x: -42, y: 78, s: 1.2, yaw: 0.3 }, { x: 60, y: 90, s: 1.3 }]);
     for (const [x, y, s] of [[17, 50, 1.1], [37, 58, 1.2], [-20, 62, 1.15], [4, 84, 1.2], [-42, 78, 1.2]]) w.smoke(x + 6.2 * s, y + 4 * s, 17.2 * s, { n: 12, r: 1.1, rise: 13, col: '#6b625e', life: 9, drift: 10 });
@@ -194,10 +196,12 @@ const industry: Place = {
 
 /* ---------- 10 the electric city ---------- */
 const nightcity: Place = {
-  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, cloud: 0.6, stars: 0.5, wind: 0.8 },
+  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, pave: [1.25, 1, -4.9, 24.6], cloud: 0.6, stars: 0.5, wind: 0.8 },
   land: (x, y) => 0.1 * bumps(x, y, 1, 14),
   color: (x, y) => { const street = Math.max(smooth(4.9, 4.5, Math.abs(y - 30)), smooth(4.8, 4.2, Math.abs(x - 1) - 0.01 * y)); if (street > 0.9) { const lane = Math.abs(y - 30) < 0.14 && Math.abs(x - 1) > 5 && ((x % 4) + 4) % 4 < 2; return lane ? hex('#e8c050') : pick(x, y, hex('#3a3942'), hex('#46444e'), 4); } return mix(mix(hex('#8a8088'), hex('#6f6672'), noise(Math.floor(x * 0.8) * 3.3, Math.floor(y * 0.8) * 1.9)), hex('#3a3942'), street); },
   build: w => {
+    // a crossing, and kerbs
+    const cross = k(); for (let i = 0; i < 8; i++) cross.box(-3.3 + i * 1.18, 0, 0.12, 0.66, 2.5, 0.03, '#cfc9d6'); w.put(cross, [{ x: 0.3, y: 23.1, z: 0 }]); const kerb = k(); for (const x of [-3.95, 5.95]) kerb.box(x, 17, 0, 0.3, 15.4, 0.22, '#8f8794'); w.put(kerb, [{ x: 0, y: 0, z: 0 }]);
     const D = from('deco'), T = from('steelstone'), S = from('shops'), F = from('flats'), G = from('glassbox');
     w.put(S, [{ x: 10.5, y: 41, s: 1.15, yaw: 1.5708 }, { x: 17.4, y: 41, s: 1.15, yaw: 1.5708 }, { x: -8.8, y: 41, s: 1.15, yaw: 1.5708 }, { x: -15.7, y: 41, s: 1.15, yaw: 1.5708 }, { x: 24.4, y: 41.5, s: 1.2, yaw: 1.5708 }, { x: -23, y: 41.5, s: 1.2, yaw: 1.5708 }, { x: 31.6, y: 42, s: 1.2, yaw: 1.5708 }]).put(D, [{ x: 13, y: 56, s: 1.15, tall: 1.15 }, { x: -14, y: 62, s: 1.2, tall: 1.35 }, { x: 32, y: 70, s: 1.3, tall: 1.5 }]).put(T, [{ x: 23, y: 58, s: 1.2, tall: 1.2 }, { x: -24, y: 56, s: 1.2, tall: 1 }, { x: -34, y: 66, s: 1.3, tall: 1.3 }]).put(F, [{ x: -11, y: 52, s: 1.1, yaw: 1.57 }]).put(G, [{ x: 12, y: 76, s: 1.2, tall: 1.4 }, { x: -12, y: 82, s: 1.3, tall: 1.2 }]).put(from('tallestdeco'), [{ x: 30, y: 112, s: 2.1, tall: 1.2 }]);
     w.scatter(D, 26, [-100, 100, 84, 180], { s: [1.1, 1.7], tall: [0.9, 1.7], ok: x => Math.abs(x - 1) > 10 }).scatter(T, 26, [-110, 110, 84, 180], { s: [1.1, 1.8], tall: [0.9, 1.6], ok: x => Math.abs(x - 1) > 10 });
