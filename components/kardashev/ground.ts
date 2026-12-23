@@ -9,7 +9,7 @@ import { clamp, sstep } from './rig';
    turned into instances here. Everything is placed relative to the point below the eye, so nothing trembles. */
 
 const N = 256, HALF = N / 2;
-const MAX = { tree: 24000, house: 14000, tower: 6000 } as const;
+const MAX = { tree: 4000, wood: 20000, house: 14000, tower: 6000 } as const;
 
 /** The same hash as h13 in the shaders. */
 export function hash3(x: number, y: number, z: number): number {
@@ -47,6 +47,11 @@ const gable = (x: number, y: number, z: number, w: number, d: number, h: number)
 export const treeShape = (round = 0) => shape(([[-0.27, -0.25, 0.3, 0.95], [0.25, -0.3, 0.26, 0.8], [0.02, 0.05, 0.34, 1], [-0.3, 0.28, 0.27, 0.78], [0.3, 0.24, 0.31, 0.9]] as const).flatMap(([x, y, r, h], i) => {
   const crown = new THREE.IcosahedronGeometry(1, round).scale(r * 0.62, r * 0.62, h * 0.42).rotateZ(i).translate(x, y, h * 0.56); return [{ g: crown, tag: [i / 5, 0, 0] as [number, number, number] }];
 }));
+/** the same clump far away: a fifth of the triangles, and none underneath */
+const woodShape = () => shape(([[-0.27, -0.25, 0.3, 0.95], [0.25, -0.3, 0.26, 0.8], [0.02, 0.05, 0.34, 1], [-0.3, 0.28, 0.27, 0.78], [0.3, 0.24, 0.31, 0.9]] as const).map(([x, y, r, h], i) => {
+  const a = r * 0.7, q = [0, 1, 2, 3].map(k => [x + a * Math.cos(k * 1.5708 + i), y + a * Math.sin(k * 1.5708 + i), h * 0.36]), top = [x, y, h * 0.99];
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap((c, k) => [...c, ...q[(k + 1) % 4], ...top]), 3)); return { g, tag: [i / 5, 0, 0] as [number, number, number] };
+}));
 export const houseShape = () => shape(([[-0.22, -0.2, 0.34, 0.26, 0.55], [0.22, -0.16, 0.26, 0.36, 0.48], [0.02, 0.24, 0.46, 0.24, 0.6]] as const).flatMap(([x, y, w, d, h], i) => [
   { g: box(x, y, -0.4, w, d, h + 0.4), tag: [0, i / 3, 0] as [number, number, number] }, { g: gable(x, y, h, w * 1.12, d * 1.16, 0.38), tag: [1, i / 3, 0] as [number, number, number] }]));
 export const towerShape = () => shape([
@@ -66,6 +71,8 @@ export interface Ground {
   root: THREE.Group;
   /** build the plan's program before it is needed, off the main thread where the browser can */
   warm(): Promise<unknown>;
+  /** run `draw` once with one of everything: a graphics driver finishes a program only when it is first used */
+  once(draw: () => void): void;
 }
 
 export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Texture; water: THREE.Texture; elevation: THREE.Texture; lights: THREE.Texture }, shared: Record<string, THREE.IUniform>, keep: <X extends { dispose(): void }>(x: X) => X): Ground {
@@ -95,7 +102,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
     const m = new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: THING_VERT, fragmentShader: THING_FRAG, vertexColors: true, uniforms: { ...tu, uKind: { value: kind } } }))); m.frustumCulled = false; things.add(m);
     return { g, at, form, look, n: 0, max, put(p: readonly [number, number, number], rot: number, wide: number, tall: number, seed: number, far: number): boolean { if (this.n >= max) return false; at.setXYZ(this.n, ...p); form.setXYZW(this.n, rot, wide, tall, 0); look.setXYZW(this.n, seed, 0, 0, far); this.n++; return true; }, done() { g.instanceCount = this.n; at.needsUpdate = form.needsUpdate = look.needsUpdate = true; } };
   };
-  const tree = make(0, treeShape(), MAX.tree), house = make(1, houseShape(), MAX.house), tower = make(2, towerShape(), MAX.tower);
+  const tree = make(0, treeShape(), MAX.tree), wood = make(0, woodShape(), MAX.wood), house = make(1, houseShape(), MAX.house), tower = make(2, towerShape(), MAX.tower);
 
   /* the plan */
   const canPlan = !!renderer.extensions.get('EXT_color_buffer_float');
@@ -121,34 +128,35 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
     renderer.readRenderTargetPixelsAsync(rt, 0, 0, N, N, buf).then(() => { if (!dead) build(lat, lon, g, row0, col, lv, k); }).catch(() => undefined).finally(() => { api.busy = false; });
   }
   function build(lat: number, lon: number, g: ReturnType<typeof gridAt>, row0: number, col: number[], lv: GroundLevels, k: string) {
-    const plan = planTex.image.data as Uint8Array; plan.fill(0); tree.n = house.n = tower.n = 0;
+    const plan = planTex.image.data as Uint8Array; plan.fill(0); tree.n = wood.n = house.n = tower.n = 0;
     const s0 = Math.sin(lat), c0 = Math.cos(lat), modern = clamp(lv.Ind * 0.5 + lv.Elec * 0.5, 0, 1);
     for (const at0 of order) {
       const i = at0 % N, j = (at0 - i) / N, cv = row0 + j, b = clamp((cv >> 7) - g.band0, 0, 3), la = (cv + 0.5) * G;
       const o = at0 * 4, free = buf[o + 2] >= 0; if (!free) continue;
-      const cu = col[b] + i, town = buf[o], wood = buf[o + 1], farm = buf[o + 2], r = hash3(cu, cv, 51), bl = hash3(cu, cv, 3);
+      const cu = col[b] + i, town = buf[o], woods = buf[o + 1], farm = buf[o + 2], r = hash3(cu, cv, 51), bl = hash3(cu, cv, 3);
       let kind = 0;
       if (town > 0.03) { if (bl > 0.3) kind = town > 0.62 && r < (town - 0.55) * 0.55 * modern ? 3 : 2; else if (r < 0.55) kind = 1; }
-      else if (farm > 0.3) kind = r < 0.006 + 0.01 * lv.Farm ? 2 : r < 0.035 + wood * 0.9 ? 1 : 0;
-      else if (r < wood * 0.97 + 0.012) kind = 1;
+      else if (farm > 0.3) kind = r < 0.006 + 0.01 * lv.Farm ? 2 : r < 0.035 + woods * 0.9 ? 1 : 0;
+      else if (r < woods * 0.97 + 0.012) kind = 1;
       if (!kind) continue;
       const jx = kind === 1 ? hash3(cu, cv, 61) - 0.5 : 0, jy = kind === 1 ? hash3(cu, cv, 63) - 0.5 : 0;
       const dn = ((cu + 0.5 + jx * 0.5) * G) / g.cos[b] - lon, dl = la + jy * 0.5 * G - lat, cl = Math.cos(lat + dl), h = buf[o + 3];
       const cd = 2 * Math.sin(dn / 2) ** 2, east = cl * Math.sin(dn), north = Math.sin(dl) + cl * s0 * cd, up = -2 * Math.sin(dl / 2) ** 2 - cl * c0 * cd, far = Math.min(1, Math.hypot(i - HALF, j - HALF) / HALF);
       const at = [east * (1 + h), north * (1 + h), up * (1 + h) + h] as const, seed = hash3(cu, cv, 71), rot = kind === 1 ? seed * 6.28 : Math.floor(seed * 4) * (Math.PI / 2);
       let tall = 0, wide = 0.9, ok = false;
-      if (kind === 1) { tall = 0.24 + 0.16 * hash3(cu, cv, 73); wide = 0.95 + 0.35 * wood; ok = tree.put(at, rot, wide * G, tall * G, seed, far); }
+      if (kind === 1) { tall = 0.24 + 0.16 * hash3(cu, cv, 73); wide = 0.95 + 0.35 * woods; ok = (tree.n < tree.max ? tree : wood).put(at, rot, wide * G, tall * G, seed, far); }
       else if (kind === 2) { tall = (lv.City < 0.16 ? 0.15 : 0.2) + 0.12 * Math.min(1, town) * modern; wide = lv.City < 0.16 ? 0.55 : 0.84; ok = house.put(at, rot, wide * G, tall * G, seed, far); }
       else { tall = 0.5 + (0.6 + 3 * clamp(lv.Elec + lv.Fut, 0, 1.6)) * hash3(cu, cv, 75) ** 2 * clamp(town - 0.45, 0.2, 1.2); ok = tower.put(at, rot, 0.86 * G, tall * G, seed, far); }
       if (!ok) continue;
       plan[o] = kind * 80; plan[o + 1] = clamp((tall / 16) * 255, 1, 255); plan[o + 2] = wide * (kind === 1 ? 180 : 175); plan[o + 3] = kind === 1 ? 190 : 235;
     }
-    tree.done(); house.done(); tower.done(); planTex.needsUpdate = true; api.counts = { tree: tree.n, house: house.n, tower: tower.n };
+    tree.done(); wood.done(); house.done(); tower.done(); planTex.needsUpdate = true; api.counts = { tree: tree.n + wood.n, house: house.n, tower: tower.n };
     pu.uPlanCol.value = col; pu.uPlanRow.value = row0; pu.uPlanBand.value = g.band0; frameAt(lat, lon, things.matrix); things.matrixWorldNeedsUpdate = true; made = { lat, lon, key: k };
   }
 
   const api: Ground = {
     root, warm: () => { const was = renderer.getRenderTarget(); renderer.setRenderTarget(rt); const p = renderer.compileAsync(flat, cam); renderer.setRenderTarget(was); return p; },
+    once(draw) { const all = [tree, wood, house, tower]; for (const k of all) k.g.instanceCount = 1; draw(); for (const k of all) k.g.instanceCount = k.n; },
     near: false, busy: false, counts: { tree: 0, house: 0, tower: 0 },
     heightAt: (lat, lon) => { const e = elev(lat, lon)[0]; return e * 0.0022 + sstep(0.12, 0.55, e) * 0.0003 + 0.000015; },
     update(lat, lon, h, ahead, sun, lv) {

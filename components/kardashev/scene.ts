@@ -241,7 +241,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
      graphics card, and close to the ground the picture is drawn again in full 4K the moment it rests. */
   const LADDER = [3840, 3072, 2560, 2048, 1600, 1280, 960];
   const BUDGET = 7.5; // ms of graphics time a frame may take: enough for a 120 Hz screen
-  let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, changed = 0, interval = 16, cost = 0;
+  let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, stillAt = 0, changed = 0, interval = 16, cost = 0;
   const times: number[] = [];
   function fit(target: number) {
     const w = canvas.clientWidth || 1, hh = canvas.clientHeight || 1;
@@ -418,9 +418,11 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
     if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && now > dirtyUntil) {
       if (rested) return;
-      fit(LADDER[0]); frame(now / 1000, 0); rested = true; return;
+      // a heavy one waits until the hand has really stopped, and stays below what would hold up the whole screen
+      if (cost > 40) { stillAt ||= now; if (now - stillAt < 500) return; }
+      fit(LADDER.find(l => cost * (l / LADDER[0]) ** 2 < 120) ?? LADDER[level]); frame(now / 1000, 0); rested = true; return;
     }
-    if (rested) rested = false; else pace(real, now);
+    stillAt = 0; if (rested) rested = false; else pace(real, now);
     fit(LADDER[level]); frame(now / 1000, Math.min(0.1, real / 1000));
   };
 
@@ -494,7 +496,8 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   // build the shaders off the main thread where the browser can, so the page never freezes for them
   solar.bake(renderer);
   const shown: [THREE.Object3D, boolean][] = []; scene.traverse(o => { shown.push([o, o.visible]); o.visible = true; });
-  await Promise.race([Promise.all([renderer.compileAsync(scene, camera), ground.warm()]).catch(() => undefined), new Promise(r => setTimeout(r, 15000))]);
+  const built = await Promise.race([Promise.all([renderer.compileAsync(scene, camera), ground.warm()]).then(() => true, () => false), new Promise<boolean>(r => setTimeout(() => r(false), 15000))]);
+  if (built) { renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); ground.once(() => renderer.render(scene, camera)); renderer.setScissorTest(false); }
   for (const [o, v] of shown) o.visible = v;
   let maps = false;
 
