@@ -593,7 +593,9 @@ input{font:inherit;color:inherit}
 
 @media (max-width:900px){
   :root{--top:48px;--nav-h:calc(58px + env(safe-area-inset-bottom,0px))}
-  #app{grid-template-rows:var(--top) 1fr var(--nav-h)}
+  #app{grid-template-rows:var(--top) minmax(0,1fr) var(--nav-h)}
+  #top{grid-row:1}
+  #views{grid-row:2}   /* the title bar may not be there yet: the bench keeps its row */
   #v-work{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
     grid-template-areas:"bench" "rail";right:0}
   #bench{overflow:visible;border-bottom:1px solid var(--line-2)}

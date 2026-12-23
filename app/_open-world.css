@@ -137,7 +137,7 @@
   backdrop-filter:blur(4px);transition:color .18s,border-color .18s}
 #rail-tab:hover{color:var(--bone);border-color:var(--ochre)}
 #rail #inv{padding:6px 6px 90px}
-#rail .inv-era{padding:12px 12px 3px;background:none;text-shadow:0 0 6px var(--ink-0)}
+#rail .inv-era{padding:12px 12px 3px;position:static;background:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .inv-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 0;padding:0 4px}
 
 .item-wrap{position:relative;min-width:0;display:flex}
@@ -174,7 +174,8 @@
   opacity:0;transition:opacity .18s,color .18s,border-color .18s}
 /* with a mouse it comes with the pointer; it never sits on a drawing nobody asked about */
 .item-wrap:hover .item-i,.item-i:focus-visible{opacity:1;color:var(--bone);border-color:var(--ochre)}
-@media (hover:none){.item-i{opacity:.8;width:24px;height:24px}}
+/* a finger has no hover: the letter shows on the piece that was touched last (a long press opens the same page) */
+@media (hover:none){.item-i{opacity:0;pointer-events:none;width:26px;height:26px}.item-wrap:focus-within .item-i{opacity:1;pointer-events:auto}}
 
 /* the world arrives layer by layer: the item stagger targets the wrappers now */
 #app[data-reveal="2"] #inv .item-wrap:nth-child(n+2) .item{animation:itemIn .7s cubic-bezier(.2,.7,.2,1) both}
@@ -290,3 +291,24 @@
 @keyframes oc-land{from{opacity:0;transform:translateY(-26px) rotate(-24deg) scale(1.5)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes oc-write{from{opacity:0;transform:translateY(10px);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:normal}}
 @media (prefers-reduced-motion:reduce){#outcome .oc-win.is-lit::after{display:none}#outcome .oc-win.is-lit :is(.oc-art,.oc-name){animation:none}}
+
+/* on a phone the card of a new find is one line: the bench under it is small */
+@media (max-width:720px){
+  #outcome .oc-win{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:7px 10px 8px;max-width:calc(100vw - 76px)}
+  #outcome .oc-win .oc-art{width:40px;height:40px}
+  #outcome .oc-win .oc-name{font-size:21px;line-height:1.1}
+  #outcome .oc-win :is(.oc-tag,.oc-route){font-size:12px}
+  #outcome .oc-win .oc-actions{grid-column:auto;margin:0}
+  #outcome .oc-win .oc-actions .chip{flex:none;width:34px;height:34px;min-height:0;padding:0;font-size:0}
+  #outcome .oc-win .oc-actions .chip::after{content:"i";font:italic 600 17px/1 var(--fs-display)}
+  /* the guide speaks again once the card has gone */
+  #v-work:has(#outcome .oc-win) .sx-guide,body:has(#outcome .oc-win) .sx-guide{top:calc(var(--top,0px) + 128px)}
+  .sx-guide-text{font-size:24px}
+}
+@media (max-width:720px){
+  #outcome .oc-win .oc-name{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  #v-work:has(#outcome .oc-win) .sx-guide,body:has(#outcome .oc-win) .sx-guide{top:calc(var(--top,0px) + 150px)}
+  .wb-rail .wb-rail-left{display:none}
+}
+/* a remark of the bench waits under the card of a new find, not across it */
+#v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}

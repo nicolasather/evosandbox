@@ -152,6 +152,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const [ceremony, setCeremony] = useState<CharacterId | null>(null);
   const intro = useRef<CharacterId | null>(null);
   const quietSince = useRef(0);
+  const introAt = useRef(-Infinity);
   const [panel, setPanel] = useState(false);
   const [ask, setAsk] = useState(false);
   /** out of the way: '1' = a window is open, 'tab' = a page to read (Graph, Archive, …), where they come out only for that page's own tricks */
@@ -1275,12 +1276,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       }
       // ceremony queue: only at a quiet moment
       // someone new walks on: when nothing else has the screen and the player's hands are empty, held for two ticks so it never cuts in
-      const still = !intro.current && pending.current.length > 0 && !gateRef.current && !document.hidden && !pointerDown.current && !isAttentionClaimed() && !isWorldBusy()
+      const still = !intro.current && pending.current.length > 0 && Date.now() - introAt.current > 90_000 && !gateRef.current && !document.hidden && !pointerDown.current && !isAttentionClaimed() && !isWorldBusy()
         && !document.querySelector('[aria-modal="true"]:not([hidden]),#panel.open') && (modeRef.current !== 'main-evolution' || document.getElementById('views')?.dataset.current === 'work');
       quietSince.current = still ? quietSince.current + 1 : 0;
       if (quietSince.current >= 2) {
         const id = pending.current.shift()!;
-        quietSince.current = 0; intro.current = id;
+        quietSince.current = 0; intro.current = id; introAt.current = Date.now(); // one stranger at a time
         setCeremony(id);
       }
       // the one-time note about bench turns, asked at a natural idle moment

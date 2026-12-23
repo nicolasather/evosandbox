@@ -473,7 +473,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
       <nav id="mtabs" aria-label="Views">
         {([
-          ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'], ['kardashev', 'Earth', 'graph'],
+          ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'], ['kardashev', 'Earth', 'earth'],
         ] as [ViewId, string, SandboxIconId][]).filter(([id]) => !VIEW_FEATURE[id] || unlocks.has(VIEW_FEATURE[id] as FeatureId)).map(([id, label, icon]) => (
           <button key={id} aria-pressed={view === id} onClick={() => showView(id)}
             className={VIEW_FEATURE[id] && unlocks.fresh(VIEW_FEATURE[id] as FeatureId) ? 'unlock-fresh' : undefined}>
