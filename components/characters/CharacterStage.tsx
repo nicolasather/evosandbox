@@ -92,8 +92,9 @@ const DEV = process.env.NEXT_PUBLIC_ENABLE_DEV_TOOLS === 'true' && process.env.N
 const EDGE_DIR: Record<Edge, number> = { bottom: 0, right: -90, top: 180, left: 90 };
 
 /** Where words, buttons and pictures sit on screen right now (leaf elements only; the crew's own parts are ignored). */
-function contentBoxes(): DOMRect[] {
-  const out: DOMRect[] = [];
+/** what is on the screen, and how bad it is to stand in front of it: worst before something one can press */
+function contentBoxes(): { r: DOMRect; bad: number }[] {
+  const out: { r: DOMRect; bad: number }[] = [];
   const vw = window.innerWidth, vh = window.innerHeight;
   const media = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO)$/;
   document.querySelectorAll<HTMLElement>('body *').forEach(el => {
@@ -102,7 +103,8 @@ function contentBoxes(): DOMRect[] {
     if (!media.test(el.tagName) && !el.textContent?.trim()) return;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.right < 0 || r.top > vh || r.left > vw) return;
-    out.push(r);
+    if (r.width > vw * 0.9 && r.height > vh * 0.5) return; // the background is everywhere
+    out.push({ r, bad: el.closest('button,a,input,select,textarea') ? 5 : 1 });
   });
   return out;
 }
@@ -293,9 +295,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const b = boxAt(g, p.x, p.y, rotAt(g, s));
       const x0 = b.x - 12, x1 = b.x + g.S + 12, y0 = b.y - 12, y1 = b.y + g.S + 12;
       let score = 0;
-      for (const r of boxes) {
+      for (const { r, bad } of boxes) {
         const ix = Math.min(r.right, x1) - Math.max(r.left, x0), iy = Math.min(r.bottom, y1) - Math.max(r.top, y0);
-        if (ix > 0 && iy > 0) score += ix * iy;
+        if (ix > 0 && iy > 0) score += ix * iy * bad;
       }
       scored.push({ s, score });
     }
@@ -527,7 +529,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** A place in the quiet middle of the screen for a visit: the one with the least content under it, clear of the others. */
   const pickRoomSpot = useCallback((c: CharacterId): { x: number; y: number } | null => {
     const g = getGeo();
-    const boxes = contentBoxes();
+    const boxes = contentBoxes().map(b => b.r);
     const others = CHARACTER_IDS.filter(o => o !== c && actors.current[o]).map(o => {
       const st = place.current[o]; return st.free ?? pointAt(g, st.s);
     });
@@ -718,7 +720,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       },
       lookAt: kind => {
         if (kind === 'scenery') return { x: g.W * (0.3 + Math.random() * 0.4), y: g.H * (0.35 + Math.random() * 0.2) };
-        const boxes = contentBoxes().filter(r => r.width > 40 && r.top > g.S && r.bottom < g.H - 20);
+        const boxes = contentBoxes().map(b => b.r).filter(r => r.width > 40 && r.top > g.S && r.bottom < g.H - 20);
         const r = boxes[Math.floor(Math.random() * boxes.length)];
         return r ? { x: r.left - g.S * 0.4, y: r.bottom + 6 } : null;
       },

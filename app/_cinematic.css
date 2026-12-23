@@ -279,12 +279,12 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
 @media (max-width:1500px) and (min-width:901px){
   .tile{width:62px;height:62px;border-radius:0}
   .dock{gap:9px}
-  /* late in the game there are four tiles, six tabs and a world to count: they close ranks */
-  .dock:has(.tile:nth-child(4)) .tile{width:42px;height:42px}
-  .dock:has(.tile:nth-child(4)){gap:6px}
-  .dock:has(.tile:nth-child(4)) .tile-art{inset:8px}
-  #top:has(.dock .tile:nth-child(4)) :is(.tab-k,.kbd,.tick-row){display:none}
-  #top:has(.dock .tile:nth-child(4)) .tab{padding:0 11px}
+  /* once there are three tiles, the row also holds five tabs, a long era name and a world to count: they close ranks */
+  .dock:has(.tile:nth-child(3)) .tile{width:42px;height:42px}
+  .dock:has(.tile:nth-child(3)){gap:6px}
+  .dock:has(.tile:nth-child(3)) .tile-art{inset:8px}
+  #top:has(.dock .tile:nth-child(3)) :is(.tab-k,.kbd,.tick-row){display:none}
+  #top:has(.dock .tile:nth-child(3)) .tab{padding:0 11px}
 }
 @media (max-width:900px){
   .tile{width:40px;height:40px;border-radius:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
@@ -639,7 +639,7 @@ html.mode-enter body>:not(script):not(.cg):not(#toasts){animation:modeIn 1.4s cu
 /* the corner tiles breathe, one after another */
 .dock .tile{animation:tileIdle 5s ease-in-out infinite}
 .dock .tile:nth-child(2){animation-delay:-.8s}.dock .tile:nth-child(3){animation-delay:-1.6s}
-.dock .tile:nth-child(4){animation-delay:-2.4s}.dock .tile:nth-child(5){animation-delay:-3.2s}.dock .tile:nth-child(6){animation-delay:-4s}
+.dock .tile:nth-child(3){animation-delay:-2.4s}.dock .tile:nth-child(5){animation-delay:-3.2s}.dock .tile:nth-child(6){animation-delay:-4s}
 @keyframes tileIdle{0%,100%{translate:0 0}50%{translate:0 -3px}}
 .dock .tile:hover{animation-play-state:paused}
 
