@@ -315,3 +315,20 @@
 
 /* behind the inventory the picture is only a hint, right up to the last column; then it opens */
 @media (min-width:901px){.scene-solid #rail:not([data-hidden]){background:linear-gradient(90deg,color-mix(in srgb,var(--ink-0) 93%,transparent),color-mix(in srgb,var(--ink-0) 84%,transparent) 78%,color-mix(in srgb,var(--ink-0) 52%,transparent) 93%,transparent)}}
+
+/* on a large screen everything one reads or presses grows with it */
+@media (min-width:1700px){
+  :root{--rail-w:362px}
+  #rail .item .g{width:56px;height:56px}
+  #rail .item .nm{font-size:15px}
+  #rail .inv-era,#rail .rail-filters .chip,#rail .inv-more{font-size:12px}
+  .wb-rail-row{grid-template-columns:repeat(2,74px)}
+  .wb-rail .wb-act{width:74px;height:62px}
+  .wb-rail .wb-act svg{scale:1.15}
+  .wb-rail .wb-act span.mono,.wb-rail-h,.wb-rail-left{font-size:13.5px}
+  .wb-rail-tab{font-size:14.5px}
+  #bench .wb-lbl{font-size:13px}
+  #bench-foot .trail-item,#bench-foot .trail-lbl,#bench-foot .reach,#bench-foot .sp-v{font-size:12.5px}
+  #bench .wb-empty{font-size:13px}
+  #top .tab,#top .mono{font-size:12.5px}
+}
