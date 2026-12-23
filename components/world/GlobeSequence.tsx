@@ -188,7 +188,7 @@ export function GlobeSequence({ director, onSkip, scaleOf }: GlobeSequenceProps)
     fl.roll += (Math.max(-1, Math.min(1, vLon / 60)) * 4.5 - fl.roll) * k;
     fl.pitch += (Math.max(-1, Math.min(1, vLat / 40)) * 1.6 - fl.pitch) * k;
     const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const cs = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+    const cs = typeof document !== 'undefined' ? document.getElementById('ground')?.style ?? null : null; // written by components/fx/Cursor
     const mx = still || !cs ? 0 : parseFloat(cs.getPropertyValue('--mx')) || 0;
     const my = still || !cs ? 0 : parseFloat(cs.getPropertyValue('--my')) || 0;
     const dolly = still ? 1 : 1 + (1 - f.veil) * 0.22;

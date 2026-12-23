@@ -267,8 +267,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (cost) {
       const best = LADDER.findIndex(l => cost * (l / LADDER[0]) ** 2 <= BUDGET), b = best < 0 ? LADDER.length - 1 : best;
       if (b > level) next = b; else if (b < level && cost * (LADDER[level - 1] / LADDER[0]) ** 2 <= BUDGET * 0.75) next = level - 1;
-    }
-    if (interval > 30 && next <= level) next = Math.min(LADDER.length - 1, level + 1);
+    } else if (interval > 30) next = Math.min(LADDER.length - 1, level + 1);
     if (next !== level) { level = next; changed = now; interval = 16; }
   }
 

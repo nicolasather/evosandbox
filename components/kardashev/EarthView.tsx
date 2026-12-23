@@ -45,6 +45,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const why = lastId ? model.why.get(lastId) : undefined;
   const year = yearAt(model, k);
 
+  /* the backdrop pictures lie hidden under this tab: stop them, or they keep animating for nobody (app/_camera.css) */
+  useEffect(() => { const de = document.documentElement; de.dataset.earth = 'on'; return () => { delete de.dataset.earth; }; }, []);
+
   /* the one shared Earth moves in while the tab is open */
   useEffect(() => {
     let dead = false; const host = earthHost(); const el = box.current!; const cv = host.canvas;

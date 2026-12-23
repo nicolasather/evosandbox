@@ -32,6 +32,9 @@
 /* strata reads as a step further back: three fifths of the ground's own drift */
 #strata { translate: calc(var(--cam-x) * 0.6) calc(var(--cam-y) * 0.6); }
 
+/* the Earth tab covers them completely (components/kardashev/EarthView.tsx) */
+[data-earth] :is(#ground, #strata, #scene) { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   #ground, #strata { transition: none; }
 }
