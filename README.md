@@ -232,6 +232,7 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - `components/kardashev`: `scene.ts` (Earth, camera, input), `earthShader.ts` + `land.ts` + `ground.ts` (the ground down to streets:
   fields, roads, trees, houses, towers, all computed from one grid of 140 m cells, no picture files), `solar.ts` + `worlds.ts`
   (solar system), `rig.ts` (camera maths). The bar at the bottom shows the Earth at any earlier scale, never a later one.
+- How to add vital finds, backgrounds or buildings to the Timeline: `data/timeline/README.md`.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.

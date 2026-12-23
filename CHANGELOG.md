@@ -1,3 +1,10 @@
+## A longer road of time that matches its years, and a graph with every point of light (2026-12-23)
+- Timeline: 126 vital finds of humanity were added to the 111 major inventions, found or not; what is not found yet is a veiled frame with a year and no name. The road is about 7 to 9 km long and grows with every line in `data/timeline/vital.json`.
+- Timeline: 56 backgrounds and 99 kinds of buildings, trees, lamps and vehicles, each with its own first and last year (`periods.ts`, `scenery.ts`). Climate, ground, road surface, light and smoke change with the year. The years after 2030 are guesses and say so.
+- Timeline: finds without a sure date no longer stand on the road; they are counted in the heading. The road is open as far as the player's world can reach.
+- Graph: a button shows everything still to be found as nameless points, without lines. Every age has its own colour; finds are small lit solids on stems over a slowly turning disc of dust.
+- Graph, Timeline, Earth: the headings make room when the top bar slides in.
+
 ## Earth down to the streets, a bar of time, Graph and Timeline in 3D (2026-12-23)
 - Earth: zoom goes on to about 1.4 km above the ground. Forests, fields, rivers, roads, farms, towns and towers appear where the land allows and as the player's scale brings them. No people or animals are drawn.
 - Earth: a bar at the bottom travels back through the player's own history (never forward) with the year in large letters and a list of what did not exist yet. Before electricity every lamp is out.

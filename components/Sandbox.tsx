@@ -80,7 +80,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   useMuseumSync(engine, version, s.entered);
 
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [onlyPath, setOnlyPath] = useState(false);
   const [fitSignal, setFitSignal] = useState(0);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -238,7 +237,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     reset();
     tutor.reset(Date.now());
     setPanelOpen(false);
-    setOnlyPath(false);
   }, [reset, tutor, narrator]);
   const cancelReset = useCallback(() => setConfirmOpen(false), []);
 
@@ -443,10 +441,9 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
             engine={engine}
             version={version}
             active
-            onlyPath={onlyPath}
-            onOnlyPathChange={v => { emitHere('graph-route-follow', { on: v }, 'ui'); setOnlyPath(v); }}
             fitSignal={fitSignal}
             focusId={s.focus?.id ?? null}
+            onTrace={() => emitHere('graph-route-follow', { on: true }, 'ui')}
             onOpen={openExhibit}
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
@@ -524,7 +521,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           onSeePath={() => {
             setEnding(null);
             showView('graph');
-            setOnlyPath(true);
             setFitSignal(n => n + 1);
           }}
         />

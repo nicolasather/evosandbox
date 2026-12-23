@@ -14,6 +14,8 @@
 .tags span[data-tone='focus'] { color: #fff; z-index: 2; } .tags span[data-tone='focus'] svg { border: 2px solid #fff; } .tags span[data-tone='focus'] b { font-size: 16px; font-weight: 700; }
 .tags span[data-kind='era'] b { left: 0; top: -10px; transform: translateX(-50%); font: 400 18px/1.1 var(--fs-display); color: #b5b0a7; }
 .tip { position: absolute; z-index: 3; left: 0; top: 0; display: none; pointer-events: none; padding: 6px 10px; font-size: 13px; background: #0b0b0c; border: 1px solid rgba(233, 229, 221, .3); }
+/* a darker corner under the words */
+.root::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 480px 300px at 0 0, rgba(5, 5, 6, .9), rgba(5, 5, 6, .55) 55%, transparent), radial-gradient(ellipse 520px 150px at 0 100%, rgba(5, 5, 6, .8), transparent); }
 .none { position: absolute; z-index: 3; left: 50%; top: 45%; transform: translate(-50%, -50%); max-width: 44ch; text-align: center; line-height: 1.6; color: #cfcac0; }
 .read { position: absolute; z-index: 3; left: clamp(16px, 3vw, 44px); top: clamp(18px, 5vh, 44px); width: min(330px, 64vw); pointer-events: none; text-shadow: 0 0 4px #000, 0 0 14px #000; }
 .read h2 { margin: 0 0 10px; font: 400 clamp(30px, 3.6vw, 50px)/1.02 var(--fs-display); letter-spacing: -.01em; }
@@ -24,3 +26,5 @@
 .ctrl button:hover { border-color: #e9e5dd; } .ctrl button[aria-pressed='true'] { background: #e9e5dd; color: #0b0b0c; }
 .ctrl button:focus-visible { outline: 2px solid #f3cf9d; outline-offset: 2px; }
 @media (max-width: 720px) { .read p { font-size: 13.5px; } .ctrl { bottom: 96px; } }
+/* the top bar slides over the page: the words make room for it */
+.read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); } :global(:root.immersive.top-show) .read { transform: translateY(var(--top)); }
