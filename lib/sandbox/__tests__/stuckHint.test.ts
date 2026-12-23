@@ -1,4 +1,5 @@
 import { Engine } from '@/lib/engine';
+import { gameScale } from '@/lib/kardashev/engine';
 import { playDb } from '@/lib/processing';
 import { pickNextStep } from '@/lib/sandbox/nextStep';
 import { ALL_STAGES, STAGE_AT, STAGE_ORDER, stagesFor } from '@/lib/sandbox/stages';
@@ -43,6 +44,13 @@ describe('the next step', () => {
     for (; i < 90 && e.currentEra().id === 'origins'; i++) expect(follow(e)!.grew).toBe(true);
     expect(e.currentEra().id).toBe('fire');
   });
+
+  it('carries a player who follows every step to the last era without one wrong word', () => {
+    const e = new Engine(playDb, { scale: gameScale() });
+    let i = 0;
+    for (; i < 240 && e.currentEra().id !== 'simulation'; i++) { const f = follow(e, e.found.size > 7); expect([f?.step.result.id, f?.grew]).toEqual([f?.step.result.id, true]); }
+    expect(e.currentEra().id).toBe('simulation');
+  }, 120_000);
 
   it('offers something else after one was sent away', () => {
     const e = new Engine(playDb);
