@@ -33,6 +33,8 @@ const dateOf = (p: Stop) => (sureDate(p.node) && p.node.date.length <= 44 ? p.no
 
 /** A style is written only when it changes: with forty cards in sight every needless write is paid for in every frame. */
 const put = (el: HTMLElement, k: 'opacity' | 'zIndex' | 'visibility', v: string) => { if (el.style[k] !== v) el.style[k] = v; };
+const move = (el: HTMLElement, o: Placed) => { el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; };
+const stem = (el: HTMLElement, px: number) => { const v = `${px.toFixed(0)}px`; if (el.dataset.stem !== v) { el.dataset.stem = v; el.style.setProperty('--stem', v); } };
 type Keep = (id: string, el: HTMLElement | null) => void;
 /* memo: while travelling the page redraws many times a second, but a card in sight stays the same card */
 const Card = memo(function Card({ p, major, sel, keep, onOpen }: { p: Stop; major: boolean; sel: boolean; keep: Keep; onOpen: (id: string) => void }) {
@@ -78,10 +80,10 @@ export function TimelineView({
     const s = scene.current; if (!s) return; const o: Placed = { x: 0, y: 0, scale: 1, stem: 0, alpha: 1, near: 1 };
     for (const [id, el] of cards.current) {
       const p = byId.get(id); if (!p || !s.project(p.s, p.side, p.lane, p.up, p.vital, o)) { put(el, 'visibility', 'hidden'); continue; }
-      put(el, 'visibility', ''); el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; const half = (p.vital ? 112 : 74) * o.scale, tall = (p.vital ? 210 : 150) * o.scale;
-      put(el, 'opacity', String(Math.round((o.x - half < quiet.current.x && o.y - tall < quiet.current.y ? o.alpha * 0.12 : o.alpha) * 50) / 50)); put(el, 'zIndex', String(2000 - Math.round(o.near * 2))); const stem = `${o.stem.toFixed(0)}px`; if (el.dataset.stem !== stem) { el.dataset.stem = stem; el.style.setProperty('--stem', stem); }
+      put(el, 'visibility', ''); move(el, o); const half = (p.vital ? 112 : 74) * o.scale, tall = (p.vital ? 210 : 150) * o.scale;
+      put(el, 'opacity', String(Math.round((o.x - half < quiet.current.x && o.y - tall < quiet.current.y ? o.alpha * 0.12 : o.alpha) * 50) / 50)); put(el, 'zIndex', String(2000 - Math.round(o.near * 2))); stem(el, o.stem);
     }
-    for (const g of roadNow.current.gates) { const el = gates.current.get(g.era); if (!el) continue; if (!s.gate(g.s, o)) { el.style.visibility = 'hidden'; continue; } el.style.visibility = ''; el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; const half = g.name.length * 27 * o.scale; el.style.opacity = (o.x - half < quiet.current.x && o.y - 118 * o.scale < quiet.current.y ? o.alpha * 0.1 : o.alpha).toFixed(2); el.style.zIndex = String(2000 - Math.round(o.near * 10)); }
+    for (const g of roadNow.current.gates) { const el = gates.current.get(g.era); if (!el) continue; if (!s.gate(g.s, o)) { put(el, 'visibility', 'hidden'); continue; } put(el, 'visibility', ''); move(el, o); const half = g.name.length * 27 * o.scale; el.style.opacity = (o.x - half < quiet.current.x && o.y - 118 * o.scale < quiet.current.y ? o.alpha * 0.1 : o.alpha).toFixed(2); el.style.zIndex = String(2000 - Math.round(o.near * 10)); }
   }, [byId]);
   const placeRef = useRef(place); useEffect(() => { placeRef.current = place; }, [place]);
   useLayoutEffect(() => { place(); }, [shown, veiled, place]);
