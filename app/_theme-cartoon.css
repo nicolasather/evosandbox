@@ -117,9 +117,6 @@
   linear-gradient(180deg,#ffd9ad 0 30%,#ffe6c4 30% 56%,#fff3da 56% 100%)}}
 :root[data-theme="cartoon"] #grain{display:none}
 /* on the reading screens (hub, archive, timeline, graph) the sky drawing steps back so nothing sits behind text */
-:root[data-theme="cartoon"]:has(#v-hub.on,#v-arch.on,#v-time.on,#v-graph.on) #ground{background:
-  url("/themes/cartoon-hills.svg") 50% 100%/cover no-repeat,
-  linear-gradient(180deg,#ffe6c4 0 56%,#fff3da 56% 100%)}
 /* the point field behind the scene: drawn the way the light theme draws it */
 :root[data-theme="cartoon"] #rfield,:root[data-theme="cartoon"] #rfield.on{opacity:.3;mix-blend-mode:multiply}
 :root[data-theme="cartoon"] #scene{color:#6b4a6e}
@@ -587,7 +584,6 @@
 
 /* ==== MUSEUM + READING SCREENS ==== */
 /* reading screens (Archive, Timeline, Graph): a plain backdrop so nothing sits behind cards and text */
-:root[data-theme="cartoon"]:has(#v-arch.on,#v-time.on,#v-graph.on) #ground{background:linear-gradient(180deg,#ffe6c4 0 24%,#fff3da 24%)}
 /* the Museum: its own --m-* tokens; each architecture era keeps a distinct material colour */
 :root[data-theme="cartoon"] .mu{--m-ink:#fff3da;--m-ink-2:#ffecc8;--m-ink-3:#ffe3b3;--m-text:#3b2142;--m-text-2:#5f4063;--m-text-3:#7d5f7f;--m-text-4:#9a7f96;
   --m-line:rgba(59,33,66,.18);--m-line-2:rgba(59,33,66,.3);--m-line-3:rgba(59,33,66,.5);--m-acc:#ff7a2f;color-scheme:light;

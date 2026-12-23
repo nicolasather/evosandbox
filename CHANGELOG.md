@@ -1,3 +1,10 @@
+## Earth down to the streets, a bar of time, Graph and Timeline in 3D (2026-12-23)
+- Earth: zoom goes on to about 1.4 km above the ground. Forests, fields, rivers, roads, farms, towns and towers appear where the land allows and as the player's scale brings them. No people or animals are drawn.
+- Earth: a bar at the bottom travels back through the player's own history (never forward) with the year in large letters and a list of what did not exist yet. Before electricity every lamp is out.
+- Graph: a disc in space, oldest finds in the middle. From afar only the finds; crafting lines appear near the eye. A click traces what a find is made of (orange) and what it leads to (pale).
+- Timeline: a road through time, from ice to fields, towns, lamps and towers. Finds stand beside it at their recorded date; unfound items are unnamed posts. Without WebGL the cards stand in order as a plain page.
+- Removed: the old flat graph and rail with their styles, and the vertical ruler of the Earth tab.
+
 ## 2.5D: every round thing is round, fewer wrong kinds (2026-12-23)
 - Kind of thing (`lib/form3d.ts`): a description only counts up to its first "about / running / between ...", an activity ("Keeping the best seed") has no solid of its own, and two-word names win over their last word (fuel cell, dust bowl, Archimedes screw). Stardew Valley is no longer a box, Alexander Graham Bell no longer a bell.
 - Round things (`lib/plate3d.ts`): long bodies lying down turn about their long axis (torpedo, bacterium); each bead, can, cup or berry is turned on its own; ovals drawn as rims are level circles.
@@ -28,6 +35,26 @@
 - New items: about 20,000 ordinary words are known through their nearest kind (`data/art-thesaurus.json`, from WordNet 3.1); a material in the name shows as a motif (masonry, icicles, rivets, paper ribs); another thing in the name appears small and faint behind; an unknown name is drawn as the kind of thing its description states. Gemini is now asked for that one-sentence description, used for the drawing only and not stored.
 - Fix: `lib/plate3d.ts` dropped strokes from the 2.5D model when a drawing was enlarged by its transform.
 - Fix: grammar ids g1000 to g1580 had no 2.5D archetype (`legacyFamilyOf`).
+## The scale runs the game, and a whole solar system (2026-12-23)
+- **Milestones**: at every 0.1 of the scale the game gives a few essentials the player does not hold yet (`data/kardashev/rules.json`; a step without a list chooses three by itself, so it never runs out).
+- **Year lock**: a civilization cannot make things from too far ahead of it. At 0.1, nothing made after 2000 BCE. The refusal says when it opens; the pair is remembered. Checked with the real engine: 12,223 of 12,225 items can still be made, only the two reserved ones stay closed, and a player who goes straight for the major inventions is never stopped by the date.
+- **Type II**: the Dyson sphere and the Type II civilization cannot be made by hand; they come by themselves at 2.0. With today's items the ceiling is 0.96. Nothing in the formula stops at 1 or 2: more future items raise it.
+- The item "Kardashev Type III civilization" is removed (`data/expansion/removed.json`; the catalogue files are untouched, nothing was made from it). The game now has 12,225 items.
+- K starts at 0 (was 0.1), and in each era the major inventions carry 70% of its slice, so the number follows the eras even for a player who skips most items.
+- **Year**: every point of the scale has a year. Up to today it is read off history; past it, it is a forecast from energy use growing 0.95% a year (worked out from Zhang et al., Scientific Reports 13:11305, 2023): about 2700 for Type I, about 5100 for Type II. [Estimate]
+- **Solar system** (`components/kardashev/solar.ts`, `worlds.ts`): the Sun with a moving corona, eight planets, Ceres and Pluto, 19 moons, Saturn's and Uranus' rings with their shadows, 4,800 rocks and 26,000 grains in two belts and Jupiter's Trojans, dust mist, a comet, the Milky Way. All of it turns and orbits. Sizes and distances are squeezed; order, tilts and directions are real. From 1 to 2 it fills with city lights, ships, a Dyson swarm, a shell built panel by panel and a ringworld.
+- **Moving through it** (`rig.ts`): one smooth zoom from 40 km across to 26 billion, towards whatever is under the hand; a flick keeps turning; click a world to fly there, double-click or 0 to come home; click a mark on the Earth to open that item. The picture's resolution follows the graphics card's own clock, up to 4K.
+- **The whole game is lighter**: the drifting backdrop wrote its position on `<html>` every frame, so the browser restyled every element on the page each time. It is now written on the two layers that use it (`lib/camera.ts`, `components/fx/Cursor.tsx`): 13.6 ms of style work per frame down to 1.0, same picture. The backdrop also stops while the Earth tab covers it.
+- The ruler reaches Type II and can be held in both directions: the past as it was, the future as it may be. Names of things not yet found are never shown.
+- Planet and Moon photographs: Solar System Scope, CC BY 4.0, credited in the tab, on the Method page and in `public/kardashev/README.md`.
+
+## Earth tab: the Kardashev scale, and one Earth for the whole game (2026-12-23)
+- New **Earth** tab (opens after 3 discoveries; the tab itself shows the number). The player's progress as a world and a number, with no buttons: drag to turn, scroll to zoom from the solar system to the ground (x0.0016 to x500), hold the ruler on the right to look back at earlier worlds. Drawn at 3840 px on the long side; a slow computer drops while the picture moves and is redrawn in 4K when it rests.
+- The scale (`lib/kardashev`): K = (log10 P - 6) / 10. Each era owns the slice of the scale the real world climbed in it; inside an era the slice is shared by weight = energy role x key technology x reach (`weigh.ts`), so fire is worth about 290 times a pair of socks. All real-world items = 0.73. Future items go past it: 0.96 with today's 1,287, and the ceiling rises by itself as items are added. No code change is needed for new items; `data/kardashev/config.json` holds every number and per-item overrides. The era values are estimates (sources named in the file, exact figures still to be checked).
+- The world follows the items: ice sheets, camp fires, farms, cities, night lights, air routes and satellites come from the eras; nine structures (space elevator, orbital ring, Dyson sphere...) appear when their item is made and are then built up by the scale (a Dyson sphere is finished at Type II).
+- **The old globe is gone** (`lib/world/gl.ts`, `lib/world/soft.ts`). A major invention is now revealed on the player's own Earth, with what it added to the scale on its card. Timing, markers, the queue, skipping and the Full/Quick/Off setting are unchanged. Without WebGL a plain disc stands in.
+- The Museum's dotted globe and the flat origin maps are not touched. `/earth` (the older asset framework) is not touched.
+- Below about 10 km the ground is procedural: plausible, not real geography. Planet sizes and distances are compressed.
 
 ## Stuck hint on the bench (2026-12-08)
 - Merging: after 15 s with nothing new, a line of text in the bench foot (no box, fades after 5 s) suggests pieces to put together ("How about trying Wood and Stone?"), from the era the player has reached (else the nearest earlier one). 36 phrasings, no immediate repeats; a new suggestion every 15 s while still stuck; gone at once on anything new. The result is never named.

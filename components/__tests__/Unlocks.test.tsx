@@ -6,7 +6,8 @@ import { FEATURES, unlockedFor } from '@/lib/unlocks/registry';
 
 const engine = {
   stats: () => ({ core: 5, coreTotal: 200, hidden: 2, hiddenTotal: 10, combos: 10, failed: 3, eras: 2, routesFound: 1 }),
-  db: { eras: [{ id: 'e1', name: 'Era1' }], nodes: [] },
+  db: { eras: [{ id: 'e1', name: 'Era1' }], nodes: [], primitives: [] },
+  order: [], version: 0,
   erasReached: () => [{ id: 'e1', name: 'Era1' }],
   currentEra: () => ({ name: 'Era1', id: 'e1' }),
   has: () => true,

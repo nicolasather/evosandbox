@@ -1,0 +1,29 @@
+{
+  "_note": "What the scale opens and closes in the game. Change numbers and ids here only.",
+  "horizon": {
+    "_note": "How far ahead a civilization can invent: an item is closed while its date is later than the year read here for the scale reached (straight lines between the points). At 0.1 nothing made after 2000 BCE can be made (owner, 23/12/2026). Past the last point nothing is closed by date.",
+    "points": [[0, -8000], [0.1, -2000], [0.3, -1000], [0.32, 1500], [0.36, 1560], [0.365, 1720], [0.369, 1810], [0.374, 1870], [0.392, 1915], [0.42, 1950], [0.44, 1980], [0.455, 2010], [0.47, 2026], [0.5, 2060], [0.55, 2160], [0.6, 2400], [0.67, 3000], [0.75, 4000]]
+  },
+  "reserved": {
+    "_note": "Items nobody can craft: the scale itself brings them.",
+    "dyson_sphere": 2,
+    "kardashev_type_ii_civilization": 2
+  },
+  "step": 0.1,
+  "automatic": 3,
+  "_milestones": "Essentials that come by themselves when the scale reaches k, if the player does not hold them yet. Every `step` without a list here gives `automatic` items chosen by the game: the ones the most other items are made from, among those the world is ready for. So the list never runs out, however high the scale goes.",
+  "milestones": [
+    { "k": 0.1, "name": "First camps", "items": ["stone_tool", "rope", "shelter", "clothing"] },
+    { "k": 0.2, "name": "First villages", "items": ["kiln", "lime", "thatch", "fishing"] },
+    { "k": 0.3, "name": "First cities", "items": ["salt", "brick", "road", "clay_tablet"] },
+    { "k": 0.4, "name": "The age of science", "items": ["mathematics", "astronomy", "concrete", "microscope"] },
+    { "k": 0.5, "name": "The electronic age", "items": ["electronics", "software", "laser", "solar_panel"] },
+    { "k": 0.6, "name": "Off the planet", "items": ["lunar_gateway", "space_manufacturing", "laser_power_beaming"] },
+    { "k": 0.7, "name": "Power of a star, made at home", "items": ["fusion_reactor", "lunar_industrial_complex", "orbital_shipyard"] },
+    { "k": 0.8, "name": "Industry in space", "items": ["orbital_solar_collector_swarm", "lunar_mass_driver", "planetary_climate_regulator"] },
+    { "k": 0.9, "name": "The way up", "items": ["space_elevator", "terraforming_system", "antimatter_storage_ring"] },
+    { "k": 1, "name": "Type I, a whole planet", "items": ["orbital_ring", "planetary_shield_network", "artificial_star"] },
+    { "k": 1.5, "name": "Builders of worlds", "items": ["dyson_swarm_collector", "star_lifting_industry", "ringworld"] },
+    { "k": 2, "name": "Type II, a whole star", "items": ["dyson_sphere", "kardashev_type_ii_civilization"] }
+  ]
+}

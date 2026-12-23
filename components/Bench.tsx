@@ -25,7 +25,7 @@ function OutcomeCard({
   if (result.status === 'error') return null;
   // The workbench answers a refusal where it happens (a quiet note by the things themselves);
   // only finds get a card. The old boxed cards stay below for callers without a workbench.
-  if (SPEAK_IN_PLACE && (result.status === 'fail' || result.status === 'react' || result.status === 'tier_locked' || result.status === 'era_locked' || result.status === 'region_locked')) return null;
+  if (SPEAK_IN_PLACE && (result.status === 'fail' || result.status === 'react' || result.status === 'tier_locked' || result.status === 'era_locked' || result.status === 'region_locked' || result.status === 'time_locked')) return null;
 
   if (result.status === 'react') {
     return (
@@ -88,6 +88,25 @@ function OutcomeCard({
         <div className="gate" aria-label={`${g.have} of ${g.need} ${g.prevName} discoveries`}>
           <span className="gate-bar"><i style={{ width: `${pct}%` }} /></span>
           <span className="mono">{g.have}/{g.need}</span>
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (result.status === 'time_locked') {
+    const { now, opensAt } = result.lock;
+    return (
+      <motion.div
+        key={result.key}
+        className="oc oc-locked"
+        role="status"
+        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+      >
+        <p className="oc-msg">{result.message}</p>
+        <div className="gate" aria-label={`Kardashev scale ${now.toFixed(3)}, opens at ${opensAt.toFixed(3)}`}>
+          <span className="gate-bar"><i style={{ width: `${Math.min(100, (now / opensAt) * 100)}%` }} /></span>
+          <span className="mono">{now.toFixed(3)} / {opensAt.toFixed(3)}</span>
         </div>
       </motion.div>
     );

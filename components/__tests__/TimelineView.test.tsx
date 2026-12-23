@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import rawDb from '@/data/db.json';
 import { Engine } from '@/lib/engine';
 import { TimelineView } from '../TimelineView';
+import { buildRoad, landIn, yearAtRoad } from '../timeline3d/model';
+import { fitStops } from '../space/TimeBar';
 import type { Db } from '@/lib/types';
 
 const db = rawDb as unknown as Db;
@@ -14,16 +16,18 @@ function give(e: Engine, ...ids: string[]) {
   }
   (e as unknown as { emit(): void }).emit();
 }
+const roadOf = (e: Engine) => buildRoad(e.db.nodes, id => e.has(id), id => e.isMajor(id), e.db.eras);
 
+// jsdom draws no 3D: this is also the plain page a browser without WebGL gets
 describe('TimelineView', () => {
   it('names only what has been found, with its recorded date, and never a hidden find', () => {
     const e = new Engine(db);
-    e.waiveEraLock();            // this test is about the rail, not the era lock
+    e.waiveEraLock();            // this test is about the road, not the era lock
     e.combine('wood', 'wood');   // fire
     render(<TimelineView engine={e} version={1} active focusId={null} onOpen={() => {}} />);
     const fire = e.get('fire')!;
     expect(screen.getByRole('button', { name: new RegExp(`^${fire.n}, ${fire.date.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(, major world invention)?$`) })).toBeInTheDocument();
-    // nothing undiscovered is named on the rail
+    // nothing undiscovered is named beside the road
     const unfound = db.nodes.find(n => !e.has(n.id) && !n.hidden)!;
     expect(screen.queryByText(unfound.n)).toBeNull();
     for (const h of db.nodes.filter(n => n.hidden)) expect(screen.queryByText(h.n)).toBeNull();
@@ -33,24 +37,37 @@ describe('TimelineView', () => {
     const e = new Engine(db);
     e.waiveEraLock();
     // Find things from eras that interleave in real history, deliberately out of era-declaration order.
-    const picks = db.nodes.filter(n => !n.hidden && !n.primitive).slice(0, 40).map(n => n.id);
-    give(e, ...picks);
+    give(e, ...db.nodes.filter(n => !n.hidden && !n.primitive).slice(0, 40).map(n => n.id));
     const { container } = render(<TimelineView engine={e} version={1} active focusId={null} onOpen={() => {}} />);
-    const found = Array.from(container.querySelectorAll<HTMLElement>('.tl-pt[data-id]'));
-    expect(found.length).toBeGreaterThan(0);
-    const dsInDomOrder = found.map(el => e.get(el.dataset.id!)!.ds);
-    const sorted = [...dsInDomOrder].sort((a, b) => a - b);
-    expect(dsInDomOrder).toEqual(sorted); // strictly non-decreasing left to right — never per-era
-    // the same era id may legitimately appear as more than one separate run (overlap, not a bug)
-    const eraDivs = Array.from(container.querySelectorAll<HTMLElement>('.tl-era'));
-    const eraSequence = eraDivs.map(d => d.dataset.era);
-    expect(eraDivs.length).toBeGreaterThanOrEqual(new Set(eraSequence).size);
+    const ds = Array.from(container.querySelectorAll<HTMLElement>('button[data-id]')).map(el => e.get(el.dataset.id!)!.ds);
+    expect(ds.length).toBeGreaterThan(40);
+    expect(ds).toEqual([...ds].sort((a, b) => a - b));
   });
 
   it('says so when there is nothing to show yet', () => {
-    const e = new Engine(db);
-    render(<TimelineView engine={e} version={0} active focusId={null} onOpen={() => {}} />);
-    // the four raw materials are always held, so the rail is never empty; the header still reads as a timeline
+    render(<TimelineView engine={new Engine(db)} version={0} active focusId={null} onOpen={() => {}} />);
     expect(screen.getByRole('tabpanel', { name: 'Timeline' })).toBeInTheDocument();
+    expect(screen.getByText(/Make something/)).toBeInTheDocument();
+  });
+});
+
+describe('the road of time', () => {
+  it('runs forward, counts everything once, and tells the year', () => {
+    const e = new Engine(db); give(e, ...db.nodes.filter(n => !n.hidden).slice(0, 900).map(n => n.id)); const r = roadOf(e);
+    r.stops.slice(1).forEach((p, i) => { expect(p.s).toBeGreaterThan(r.stops[i].s); expect(p.node.ds).toBeGreaterThanOrEqual(r.stops[i].node.ds); });
+    expect(r.stops.length + r.ahead.length).toBe(db.nodes.filter(n => !n.hidden || e.has(n.id)).length);
+    let last = -Infinity; for (let s = 0; s < r.length; s += r.length / 200) { const y = yearAtRoad(r, s); expect(y).toBeGreaterThanOrEqual(last); last = y; }
+  });
+  it('the ages come in the order of real history, each once', () => {
+    const e = new Engine(db); give(e, ...db.nodes.filter(n => !n.hidden).map(n => n.id)); const r = roadOf(e), ids = r.gates.map(g => g.era);
+    expect(new Set(ids).size).toBe(ids.length); expect(ids[0]).toBe('origins'); expect(ids).toEqual(db.eras.map(x => x.id).filter(x => ids.includes(x)));
+  });
+  it('the land is the land of its time', () => {
+    expect(landIn(-2500000).ice).toBeGreaterThan(0.8); expect(landIn(-2500000).city).toBeLessThan(0.05);
+    expect(landIn(-3000).farm).toBeGreaterThan(0.9); expect(landIn(1700).electric).toBeLessThan(0.05); expect(landIn(1990).electric).toBeGreaterThan(0.7); expect(landIn(2300).future).toBeGreaterThan(0.5);
+  });
+  it('names on the bar never lie on top of each other', () => {
+    const out = fitStops([0.1, 0.3, 0.33, 0.6, 0.97].map((at, i) => ({ at, text: `Long name ${i}` })), 'The beginning', 'Latest');
+    expect(out.map(s => s.at)).toEqual([0.3, 0.6]);
   });
 });

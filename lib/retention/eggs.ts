@@ -284,7 +284,7 @@ export class EggEngine {
     window.clearTimeout(this.dateHoverTimer);
     const meta = el?.closest('.exh-meta');
     if (meta) this.dateHoverTimer = window.setTimeout(() => this.env.fire('e24'), 700);
-    const era = el?.closest('.tl-era[data-era]');
+    const era = el?.closest('[data-era]');
     if (era) {
       this.eraHover.set(era.getAttribute('data-era') ?? '', now);
       if ([...this.eraHover.values()].filter(t => now - t < 7000).length >= 3) this.env.fire('e48');

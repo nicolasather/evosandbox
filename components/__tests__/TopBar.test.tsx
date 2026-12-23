@@ -5,7 +5,8 @@ import { TopBar } from '@/components/TopBar';
 describe('TopBar', () => {
   const mockEngine = {
     stats: () => ({ core: 5, coreTotal: 200, hidden: 2, hiddenTotal: 10, combos: 10, failed: 3, eras: 2 }),
-    db: { eras: [{ id: 'e1', name: 'Era1' }, { id: 'e2', name: 'Era2' }], nodes: [] },
+    db: { eras: [{ id: 'e1', name: 'Era1' }, { id: 'e2', name: 'Era2' }], nodes: [], primitives: [] },
+    order: [], version: 0,
     erasReached: () => [{ id: 'e1', name: 'Era1' }],
     currentEra: () => ({ name: 'Era1', id: 'e1' }),
     has: () => true,

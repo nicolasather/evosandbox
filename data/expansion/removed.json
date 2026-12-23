@@ -1,0 +1,4 @@
+{
+  "_note": "Items taken out of the game by the owner. The item and every recipe that uses it are left out when the game loads; the catalogue files are not edited. A save that holds one simply loses it.",
+  "ids": ["kardashev_type_iii_civilization"]
+}

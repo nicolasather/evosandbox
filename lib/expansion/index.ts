@@ -6,6 +6,7 @@ import layer5398Json from '@/data/expansion/batch5398/layer_5398.json';
 import art5398Json from '@/data/expansion/batch5398/art_5398.json';
 import itemTextJson from '@/data/expansion/item_text.json';
 import fillRoutesJson from '@/data/expansion/routes.fill.json';
+import removedJson from '@/data/expansion/removed.json';
 import type { Db, Discovery } from '../types';
 
 /* ============================================================================
@@ -26,6 +27,10 @@ import type { Db, Discovery } from '../types';
 export const EXPANSION_ENABLED: boolean = process.env.NEXT_PUBLIC_EXPANSION_3255 === 'on'
   || (process.env.NEXT_PUBLIC_EXPANSION_3255 !== 'off' && process.env.NODE_ENV !== 'test');
 
+/** Items the owner took out of the game (data/expansion/removed.json): left out here, with every recipe that uses them. */
+export const REMOVED_IDS: ReadonlySet<string> = new Set((removedJson as { ids: string[] }).ids);
+const kept = (nodes: Discovery[]): Discovery[] => nodes.filter(n => !REMOVED_IDS.has(n.id)).map(n => (n.rec.some(r => r.some(i => REMOVED_IDS.has(i))) ? { ...n, rec: n.rec.filter(r => !r.some(i => REMOVED_IDS.has(i))) } : n));
+
 const catalogueLayer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'no_recipe'> };
 /** Craft items (data/expansion/merge/craft_nodes.json, built by tools/expansion3255/import_crafts.py): every one has at least one authored recipe. */
 const craftNodes = (craftNodesJson as unknown as { nodes: Discovery[] }).nodes;
@@ -34,9 +39,10 @@ const batch5398Nodes = (layer5398Json as unknown as { nodes: Discovery[] }).node
 /** Written item text (tools/item-text): k 'desc' = what the thing is, 'pred' = it does not exist yet, `b` is a prediction. Replaces the template sentences. */
 export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a: string; b: string; g?: 1 }>;
 /** [Giả định] Extra ways to craft (tools/item-recipes): every craftable item has at least four. Data only adds; no authored recipe is changed. */
-export const EXPANSION_FILL_ROUTES = (fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes;
+export const EXPANSION_FILL_ROUTES = (fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes
+  .filter(r => !REMOVED_IDS.has(r.targetId) && !r.ingredientIds.some(i => REMOVED_IDS.has(i)));
 const layer = {
-  nodes: [...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes],
+  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes]),
   recipe_state: {
     ...catalogueLayer.recipe_state,
     ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])),

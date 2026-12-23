@@ -61,12 +61,14 @@ import type { ViewId } from '@/lib/types';
 const GraphView = dynamic(() => import('./GraphView').then(mod => mod.GraphView), { ssr: false });
 const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.TimelineView), { ssr: false });
 const ArchiveView = dynamic(() => import('./ArchiveView').then(mod => mod.ArchiveView), { ssr: false });
+/* The Earth tab: the player's progress as a world and a number (components/kardashev). */
+const EarthView = dynamic(() => import('./kardashev/EarthView').then(mod => mod.EarthView), { ssr: false });
 /* The Museum carries the whole Humanity exhibit database: loaded only when first opened. */
 const MuseumGallery = dynamic(() => import('./MuseumGallery').then(mod => mod.MuseumGallery), { ssr: false });
 
 /** The unlock that opens each view (the Workspace is always open). */
 const VIEW_FEATURE: Partial<Record<ViewId, FeatureId>> = {
-  graph: 'graph', arch: 'archive', time: 'timeline', museum: 'museum', minpath: 'minpath',
+  graph: 'graph', arch: 'archive', time: 'timeline', museum: 'museum', minpath: 'minpath', kardashev: 'earth',
 };
 
 export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) {
@@ -449,6 +451,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
+          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
           {(view === 'museum' || museumMounted) && (
             <MuseumGallery engine={engine} version={version} active={view === 'museum'} onOpen={openExhibit} blocked={gate !== null} />
           )}
@@ -482,7 +485,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
       <nav id="mtabs" aria-label="Views">
         {([
-          ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'],
+          ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'], ['kardashev', 'Earth', 'graph'],
         ] as [ViewId, string, SandboxIconId][]).filter(([id]) => !VIEW_FEATURE[id] || unlocks.has(VIEW_FEATURE[id] as FeatureId)).map(([id, label, icon]) => (
           <button key={id} aria-pressed={view === id} onClick={() => showView(id)}
             className={VIEW_FEATURE[id] && unlocks.fresh(VIEW_FEATURE[id] as FeatureId) ? 'unlock-fresh' : undefined}>
@@ -493,7 +496,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       </nav>
 
       {/* Help and expressions: small, out of the way, present whenever the workspace is */}
-      {s.entered && reveal >= 6 && (
+      {s.entered && reveal >= 6 && view !== 'kardashev' && (
         <div className="sx-tray" data-wb-avoid="off">
           <EmoteTray />
           <button type="button" className="sx-help-btn chip" onClick={() => setHelpOpen(true)} aria-haspopup="dialog"

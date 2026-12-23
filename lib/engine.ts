@@ -26,6 +26,7 @@ import { tagsOf } from './processing/tags';
 import { TECHNIQUES, TECH_BY_ID, ruleHolds, type Family } from './processing/techniques';
 import type { Capability, Processing, TransformDef } from './processing/types';
 import { buildWorldModel, type WorldModel } from './world/registry';
+import type { TimeLock } from './kardashev/rules';
 import type { EraGate, EraProgress, Major, WorldEvent, WorldSave, WorldSummary } from './world/types';
 import type {
   ActionId, CombineResult, Db, Discovery, Era, EraId, FailInfo, HintView, Potential, ProcessResult,
@@ -83,6 +84,8 @@ interface Saved {
   /** v5: techniques a question has already taught the idea behind, but whose
    *  material/chronological gate was not open yet — see teach()/pendingKnowledge. */
   pending?: ActionId[];
+  /** Milestones of the Kardashev scale already given (additive; an older save gets the ones it has passed). */
+  scale?: { given: number[] };
 }
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a} ${b}` : `${b} ${a}`);
@@ -129,6 +132,14 @@ export interface EngineDevHooks {
   chronology(): boolean;
 }
 
+/** What the Kardashev scale opens and closes (lib/kardashev/engine.ts). An engine without it plays exactly as before. */
+export interface ScaleRules {
+  lock(node: Discovery, held: ReadonlySet<string>): TimeLock | null;
+  /** Milestones reached and not given yet, with what each brings. */
+  due(held: ReadonlySet<string>, given: ReadonlySet<number>): ScaleGift[];
+}
+export interface ScaleGift { k: number; name: string; ids: string[] }
+
 export class Engine {
   readonly db: Db;
   readonly byId: Record<string, Discovery> = Object.create(null);
@@ -159,6 +170,10 @@ export class Engine {
    *  "never blocked": this Engine behaves exactly as it did before this
    *  hook existed. Only lib/useSandbox.ts ever passes a real one, and only
    *  when the 'trade-routes' flag is on (lib/modes/flags.ts). */
+  private readonly scale: ScaleRules | undefined;
+  /** Milestones of the scale already given, and the ones the interface has not announced yet. */
+  private scaleGiven = new Set<number>();
+  private scaleGifts: ScaleGift[] = [];
   private readonly regionGate: (node: Discovery) => RegionLockInfo | null;
   /** Developer Beta only — see EngineDevHooks. Undefined everywhere else. */
   private readonly dev: EngineDevHooks | undefined;
@@ -228,11 +243,12 @@ export class Engine {
   setReactions(on: boolean) { this.reactions = on; }
   reactionsEnabled(): boolean { return this.reactions; }
 
-  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean }) {
+  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean; scale?: ScaleRules }) {
     this.reactions = opts?.reactions ?? true;
     this.db = db;
     this.regionGate = opts?.regionGate ?? (() => null);
     this.dev = opts?.dev;
+    this.scale = opts?.scale;
     this.allErasOpen = db.eras.map(() => true);
     this.proc = db.proc;
     this.reactor = makeReactor({ get: id => this.byId[id], eraIndex: e => this.eraIndex[e] ?? 0, proc: db.proc });
@@ -462,9 +478,38 @@ export class Engine {
   isRecipeUnlocked(resultId: string): boolean {
     const n = this.byId[resultId];
     if (n && !n.state && !this.isEraOpen(n.era)) return false;
+    if (n && this.timeLock(n)) return false;
     const t = n?.stone_age_tier;
     return !t || this.gate(t).open;
   }
+
+  /** Why the scale keeps this item closed, or null. Never closes what is already held. */
+  timeLock(node: Discovery): TimeLock | null {
+    if (!this.scale || this.found.has(node.id) || this.devChronology()) return null;
+    return this.scale.lock(node, this.found);
+  }
+
+  /** Give what the scale has brought: a milestone can carry the scale over the next one, so ask until it is quiet. */
+  private takeMilestones(): void {
+    if (!this.scale) return;
+    for (let guard = 0; guard < 60; guard++) {
+      const due = this.scale.due(this.found, this.scaleGiven);
+      if (!due.length) return;
+      for (const g of due) {
+        this.scaleGiven.add(g.k);
+        const ids = g.ids.filter(id => this.byId[id] && !this.found.has(id));
+        for (const id of ids) {
+          this.found.add(id); this.order.push(id);
+          if (!this.bag.includes(id)) this.bag.push(id);
+          this.fresh.add(id); this.when[id] = Date.now();
+          if (this.world.isMajor(id)) this.worldSeen.add(id);
+        }
+        if (ids.length) { this.scaleGifts.push({ ...g, ids }); this.runUnlocks(); this.syncTechniques(true); }
+      }
+    }
+  }
+  /** Milestones reached since the last call, for the interface to announce. */
+  takeScaleGifts(): ScaleGift[] { const g = this.scaleGifts; this.scaleGifts = []; return g; }
 
   /* ── Developer Beta (inert unless the hooks say the beta is active) ──────── */
   private devChronology(): boolean { const d = this.dev; return !!d && d.enabled() && d.chronology(); }
@@ -755,6 +800,13 @@ export class Engine {
         this.save(); this.emit();
         return { status: 'era_locked', a: A, b: B, items, gate: eg, message: `${eg.message} Remember this pair.` };
       }
+      const tl = this.timeLock(node);
+      if (tl) {
+        this.lockedPairs.add(pk);
+        this.streak = 0; // a right answer, just early: never counts as being stuck
+        this.save(); this.emit();
+        return { status: 'time_locked', a: A, b: B, items, lock: tl, message: `${tl.message}${tl.reserved ? '' : ' Remember this pair.'}` };
+      }
       const g = this.gate(node.stone_age_tier ?? 'olduvai');
       this.lockedPairs.add(pk);
       this.streak = 0; // a right answer, just early: never counts as being stuck
@@ -822,9 +874,10 @@ export class Engine {
     const opened = this.getUnlockedTiers().filter(t => !opensBefore.includes(t));
     const eraOpened = this.openEras().some((o, i) => o && !erasBefore[i]);
     const major = this.noteMajor(rid, isNew, newRoute);
+    if (isNew) this.takeMilestones();
     // pairs the player got right too early, which work now
     const reopened: string[][] = [];
-    if (opened.length || eraOpened) {
+    if (opened.length || eraOpened || (isNew && this.scale)) {
       for (const k of this.lockedPairs) {
         const r = this.pairIndex.get(k);
         if (r && !this.found.has(r) && this.isRecipeUnlocked(r)) reopened.push(k.split(' '));
@@ -922,6 +975,12 @@ export class Engine {
         this.streak = 0;
         this.save(); this.emit();
         return { status: 'era_locked', action, from, gate: eg, message: eg.message };
+      }
+      const tl = outs.map(o => this.timeLock(o)).find((x): x is TimeLock => !!x);
+      if (tl) {
+        this.streak = 0;
+        this.save(); this.emit();
+        return { status: 'time_locked', action, from, lock: tl, message: tl.message };
       }
       const rg = outs.filter(o => this.isRecipeUnlocked(o.id)).map(o => this.regionGate(o))
         .find((x): x is RegionLockInfo => !!x);
@@ -1367,6 +1426,7 @@ export class Engine {
         discoveredCount: this.discoveredCount, hintedCount: this.hintedCount,
         world: { seen: [...this.worldSeen], celebrated: [...this.celebrated], floor: this.eraFloor },
         pending: [...this.pendingKnowledge],
+        ...(this.scale ? { scale: { given: [...this.scaleGiven] } } : {}),
       };
       window.localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
     } catch { /* private mode or blocked storage — play continues in memory */ }
@@ -1427,6 +1487,9 @@ export class Engine {
       this.tried = new Map();
       this.syncTechniques(true);
       this.fresh = new Set();
+      this.scaleGiven = new Set((d.scale?.given ?? []).filter(k => typeof k === 'number'));
+      this.scaleGifts = [];
+      this.takeMilestones();
       this.resumed = valid.length > this.db.primitives.length;
       this.emit();
       return true;
@@ -1469,6 +1532,7 @@ export class Engine {
     this.knownSet = new Set(); this.known = []; this.reveals = []; this.newTech = new Set(); this.insights = new Set(); this.tried = new Map();
     this.pendingKnowledge = new Set();
     this.discoveredCount = 0; this.hintedCount = 0;
+    this.scaleGiven = new Set(); this.scaleGifts = [];
     this.syncTechniques(true);
     this.resumed = false;
     this.emit();

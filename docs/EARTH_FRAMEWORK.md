@@ -1,5 +1,7 @@
 # Earth visualization framework
 
+> 23/12/2026: tab Earth trong game và màn khám phá lớn dùng mô hình 3D mới ở `components/kardashev` + `lib/kardashev` (theo yêu cầu của anh Tuấn). Tài liệu này chỉ nói về trang ẩn `/earth`, không đổi.
+
 Separate from the existing globe (`lib/world`, `components/world`): this one only **shows pictures and videos that someone supplied**. Page: `/earth` (hidden from search engines until assets exist). Code: `lib/earth/`, `components/earth/`, `app/earth/`.
 
 ## Hard rule
