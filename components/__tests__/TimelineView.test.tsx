@@ -110,5 +110,7 @@ describe('the land beside the road', () => {
   it('names on the bar never lie on top of each other', () => {
     const out = fitStops([0.1, 0.3, 0.33, 0.6, 0.97].map((at, i) => ({ at, text: `Long name ${i}` })), 'The beginning', 'Latest');
     expect(out.map(s => s.at)).toEqual([0.3, 0.6]);
+    const two = [{ at: 0.42, text: 'Metal & Machine' }, { at: 0.55, text: 'Industry' }]; // a narrow window has room for fewer
+    expect(fitStops(two, 'The beginning', 'Latest')).toHaveLength(2); expect(fitStops(two, 'The beginning', 'Latest', 670)).toHaveLength(1);
   });
 });

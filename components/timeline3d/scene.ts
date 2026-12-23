@@ -33,11 +33,11 @@ const copy = (l: Look): Look => ({ ...l, a: [...l.a], b: [...l.b], haze: [...l.h
 const RES = 4; // samples per unit of road
 
 export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle(): void }): TimeScene | null {
-  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; return true; } });
+  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; return true; }, more: () => { if (pinned || level >= best) return false; level++; return true; } });
   if (!stage) return null;
   /* 3 everything, 2 without focus and sun shafts and with simpler shadows, 1 without shadows, 0 the plain picture. It steps down by itself
      when the machine is slow: first to 2, then somewhat less sharp, only then further */
-  let level = window.matchMedia?.('(pointer: coarse)').matches ? 2 : 3, pinned = false;
+  const best = window.matchMedia?.('(pointer: coarse)').matches ? 2 : 3; let level = best, pinned = false;
   const { renderer, canvas, size, keep } = stage, still = reducedMotion();
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
