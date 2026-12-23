@@ -110,6 +110,8 @@
 #bench-foot .guide{color:var(--bone-2)}
 #bench-bar{border-top:0;padding:4px 16px 2px;min-height:0}
 #trail{border-top:0;background:none;padding:2px 16px 10px;min-height:0}
+/* the round buttons in the corner have their own ground: the foot ends before them */
+@media (min-width:901px){#bench-foot{padding-right:142px}#bench-foot #trail,#bench-foot #bench-bar{padding-right:0}}
 .scene-pick{position:static;opacity:.8}
 .scene-pick .sp-name{min-width:96px}
 .sp-btn{background:none;border-color:transparent}
@@ -138,7 +140,7 @@
 #rail .inv-era{padding:12px 12px 3px;background:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .inv-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 0;padding:0 4px}
 
-.item-wrap{position:relative;min-width:0}
+.item-wrap{position:relative;min-width:0;display:flex}
 #rail .item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   gap:3px;width:100%;min-height:0;padding:8px 2px 6px;text-align:center;overflow:visible;
   border:0;border-left:0;background:none;box-shadow:none;
@@ -167,9 +169,10 @@
 
 /* Inspect: a small, deliberate button — never implied by choosing or dragging */
 .item-i{position:absolute;top:8px;left:12px;width:20px;height:20px;border-radius:50%;
-  display:grid;place-items:center;font-size:10px;line-height:1;color:var(--bone-4);
-  border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
-  opacity:.55;transition:opacity .18s,color .18s,border-color .18s}
+  display:grid;place-items:center;font-size:12px;line-height:1;text-transform:none!important;letter-spacing:0;color:var(--bone-3);
+  border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
+  opacity:0;transition:opacity .18s,color .18s,border-color .18s}
+/* with a mouse it comes with the pointer; it never sits on a drawing nobody asked about */
 .item-wrap:hover .item-i,.item-i:focus-visible{opacity:1;color:var(--bone);border-color:var(--ochre)}
 @media (hover:none){.item-i{opacity:.8;width:24px;height:24px}}
 

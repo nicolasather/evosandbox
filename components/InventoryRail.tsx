@@ -97,7 +97,7 @@ export function InventoryRail({
   if (capped) {
     const rank = new Map<string, number>();
     engine.path().slice(-RAIL_RECENT).reverse().forEach((n, i) => { if (!rank.has(n.id)) rank.set(n.id, i + 1); });
-    const score = (n: Discovery) => (highlightIds.includes(n.id) ? -1 : engine.isFresh(n.id) ? 0 : (rank.get(n.id) ?? RAIL_RECENT + 1));
+    const score = (n: Discovery) => (highlightIds.includes(n.id) ? -1 : engine.isFresh(n.id) ? 0 : (rank.get(n.id) ?? RAIL_RECENT + 1) + (potential.get(n.id) === 'done' ? 1e6 : 0));
     list = [...list].sort((a, b) => score(a) - score(b)).slice(0, RAIL_LIMIT);
   }
   const hiddenCount = all.length - list.length;

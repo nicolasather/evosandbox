@@ -621,3 +621,4 @@
 :root[data-theme="cartoon"] .arch-light .hh-wall{background:#fff1c9!important;border-bottom:var(--ct-w) solid var(--ct-ink)}
 :root[data-theme="cartoon"] .arch-light .hh-ceiling{background:#ffe39a!important}
 /* ==== END MUSEUM + READING SCREENS ==== */
+:root[data-theme="cartoon"] :is(#v-arch,#v-end){background:var(--ink-0)}

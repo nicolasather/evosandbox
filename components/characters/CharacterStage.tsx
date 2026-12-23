@@ -154,7 +154,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const quietSince = useRef(0);
   const [panel, setPanel] = useState(false);
   const [ask, setAsk] = useState(false);
-  const [tucked, setTucked] = useState(false);
+  /** out of the way: '1' = a window is open, 'tab' = a page to read (Graph, Archive, …), where they come out only for that page's own tricks */
+  const [tucked, setTucked] = useState<false | '1' | 'tab'>(false);
   const [emote, setEmote] = useState<{ id: CharacterId; mode: CharacterMode } | null>(null);
   const emoteFor = emote && emote.mode === mode ? emote.id : null;
   const setEmoteFor = (id: CharacterId | null) => setEmote(id ? { id, mode } : null);
@@ -652,7 +653,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** One of the new actions (lib/characters/acts): the stage gives it a small port onto the screen. */
   const performAct = useCallback(async (c: CharacterId, forced?: ActId | TrickId): Promise<'done' | 'cancelled' | 'skipped'> => {
     const lane = laneRef.current, actor = actors.current[c];
-    if (!lane || !actor || actor.dataset.act || reducedRef.current || gateRef.current || lane.dataset.tucked || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
+    if (!lane || !actor || actor.dataset.act || reducedRef.current || gateRef.current || lane.dataset.tucked === '1' || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
     const st = crewStore.get().settings;
     const g = getGeo();
     const material = (kind: string): Material => {
@@ -665,9 +666,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const others = dir().active().filter(o => actors.current[o] && o !== awayRef.current);
     let scaling: Animation | null = null;
     const tabNow = (): Tab => (document.getElementById('views')?.dataset.current as Tab | undefined) ?? 'other', tab = tabNow();
+    const reading = lane.dataset.tucked === 'tab';
     const inspecting = () => !!document.querySelector('#panel.open .exh-art');
     const trick: TrickId | undefined = forced ? trickOf(forced)?.id
-      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now())?.id : undefined;
+      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now(), Math.random, reading)?.id : undefined;
+    if (reading && !trick) return 'skipped';
     const id = trick ?? (forced as ActId | undefined) ?? chooseAct(c, things, others.length, actLast.current, Date.now(), Math.random, readEarth()?.scene ?? null)?.id;
     if (!id) return 'skipped';
     if (trick) { if (onStage.current) return 'skipped'; onStage.current = c; trickLast.current.set(trick, Date.now()); } else actLast.current.set(id as ActId, Date.now());
@@ -969,6 +972,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       for (let trip = 0; trip < 60 && free(); trip++) {
         // out in the room (an interrupted visit) they come back first; now and then a visit starts
         if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return; }
+        else if (laneRef.current?.dataset.tucked === 'tab') {
+          // a page to read: nobody is there, and once in a while one of them comes out for a trick of that page
+          await new Promise<void>(res2 => window.setTimeout(res2, 9000 + Math.random() * 9000));
+          if (free() && laneRef.current?.dataset.tucked === 'tab' && Math.random() < 0.3 && await performAct(c) === 'cancelled') return;
+          continue;
+        }
         else if (Math.random() < (readEarth() ? 0.7 : 0.5)) {
           const a = await performAct(c);
           if (a === 'cancelled') return;
@@ -1152,7 +1161,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       }
       // on the floor: whoever is earned and has been met ("Start over" sends them all away again)
       const seen = crewStore.get().ceremonySeen, here = crewProgress.earned().filter(c => seen[c]);
-      setAppeared(a => (CHARACTER_IDS.every(c => !!a[c] === here.includes(c)) ? a : Object.fromEntries(here.map(c => [c, true]))));
+      // made once, out here: React may run the updater again and again, and a new object each time would restart every effect that reads it
+      const next: Partial<Record<CharacterId, boolean>> = Object.fromEntries(here.map(c => [c, true]));
+      setAppeared(a => (CHARACTER_IDS.every(c => !!a[c] === !!next[c]) ? a : next));
     };
     apply();
     return crewProgress.subscribe(apply);
@@ -1275,7 +1286,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const s = crewStore.get();
       const want = s.settings.enabled && !s.disclosureSeen && actionRegistry.has(modeRef.current, 'bench.tryRandomMerge') && d.calm() && d.idleFor() > 20_000 && d.active().includes('kip');
       setAsk(a => (a === want ? a : want));
-      const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])');
+      // the other tabs (Graph, Archive, Timeline, Earth) are for reading: nobody stands about on the pages there
+      const elsewhere = modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') !== 'work';
+      const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])') ? '1' as const : elsewhere && 'tab' as const;
       setTucked(x => (x === t ? x : t));
     };
     const id = window.setInterval(tick, 1000);
@@ -1346,7 +1359,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const met = CHARACTER_IDS.some(c => appeared[c]);
   const controls = (
     <>
-      {met && <button ref={settingsBtn} type="button" className="crew-chip" aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
+      {met && <button ref={settingsBtn} type="button" className="crew-chip" data-tucked={tucked || undefined} aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>
       </button>}
       {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
@@ -1357,7 +1370,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   return (
     <>
-      <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
+      <div className="crew-lane" ref={laneRef} data-tucked={!ready ? '1' : tucked || undefined} data-mode={mode}>
         {visible.map(c => <div key={`${c.id}-ground`} className="crew-ground" aria-hidden="true" ref={el => { grounds.current[c.id] = el; }} />)}
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
@@ -1368,7 +1381,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
                 onPointerDown={() => pressStart(c.id)} onPointerUp={pressEnd} onPointerLeave={() => { pressEnd(); poke(c.id, 'pointer-leaves-character'); }}
                 onPointerEnter={() => poke(c.id, 'pointer-near-character')} />
             </div>
-            {line?.speakerId === c.id && !tucked && <CharacterSpeechBubble line={line} />}
+            {line?.speakerId === c.id && tucked !== '1' && <CharacterSpeechBubble line={line} />}
             {prankFor === c.id && <CharacterPrankTag />}
             {emoteFor === c.id && (
               <div className="crew-emotes" role="group" aria-label={`${c.name} emotes`}>

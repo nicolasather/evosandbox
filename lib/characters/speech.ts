@@ -62,6 +62,8 @@ export class SpeechArbiter {
     return true;
   }
 
-  clear(): void { this.current = null; this.pending = null; this.publish(); }
+  /** Silence. Says so only if someone was speaking: with the crew switched off this runs from an effect, and a needless notice there
+   *  kept the screen drawing itself for ever. */
+  clear(): void { const spoke = this.current !== null; this.current = null; this.pending = null; if (spoke) this.publish(); }
   hasPending(): boolean { return !!this.pending; }
 }

@@ -200,7 +200,7 @@ export function Bench({
     <div id="bench">
       <div id="bench-stage">
         <SceneFx ref={sceneFx} active={active} />
-        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={step?.action ?? null} stages={stages} guiding={guiding}
+        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={step?.action ?? null} stages={stages} guiding={guiding || !!step}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />
 

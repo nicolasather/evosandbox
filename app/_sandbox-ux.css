@@ -81,3 +81,24 @@
   font-size: 11px; text-align: left; cursor: pointer;
 }
 .inv-more:hover, .inv-more:focus-visible { color: var(--bone); }
+
+/* ---- phones: the round buttons stand down the right side of the ground, never on top of the inventory ---- */
+@media (max-width: 900px) {
+  .sx-tray { top: calc(var(--top) + 52px); bottom: auto; right: 8px; flex-direction: column; gap: 6px; }
+  .sx-emote-pop { right: 42px; bottom: auto; top: 0; }
+  .crew-chip { top: calc(var(--top) + 132px); bottom: auto; right: 8px; }
+  .crew-chip, .sx-help-btn, .sx-emote-toggle { width: 38px; height: 38px; min-height: 0; }
+  #fullscreen { display: none; }
+}
+@media (max-width: 520px) {
+  #top .counter .of { display: none; }
+  #top .top-slot { padding: 0 8px; }
+  #top .icon-btn { width: 36px; height: 40px; }
+  /* search is one button here; pressed, it takes the whole bar */
+  #top #slot-search { flex: 1 1 40px; justify-content: center; }
+  #top #slot-search .searchbox { position: absolute; inset: 0; }
+  #top #slot-search input { height: 100%; opacity: 0; cursor: pointer; }
+  #top #slot-search:focus-within { position: absolute !important; inset: 0; z-index: 3; justify-content: flex-start; padding: 0 16px; gap: 12px; border: 0; background: var(--ink-1); }
+  #top #slot-search:focus-within .searchbox { position: static; flex: 1; }
+  #top #slot-search:focus-within input { opacity: 1; }
+}

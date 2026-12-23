@@ -271,6 +271,8 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
   #slot-search{flex:0 1 170px;min-width:0}
   .searchbox{min-width:0}
 }
+/* the bar tells one thing: how far you are, and in which era. Routes and hidden finds are counted in the Archive; here only with room to spare */
+@media (max-width:1760px){#slot-routes,#slot-hidden{display:none}}
 @media (max-width:1300px) and (min-width:901px){
   #slot-era,#slot-hidden,.tick-row{display:none}
 }

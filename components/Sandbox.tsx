@@ -484,7 +484,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       </nav>
 
       {/* Help and expressions: small, out of the way, present whenever the workspace is */}
-      {live && stages.has('hands') && view !== 'kardashev' && (
+      {live && stages.has('hands') && view === 'work' && (
         <div className="sx-tray" data-wb-avoid="off">
           {stages.has('emotes') && <EmoteTray />}
           <button type="button" className="sx-help-btn chip" onClick={() => setHelpOpen(true)} aria-haspopup="dialog"

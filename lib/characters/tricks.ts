@@ -78,9 +78,9 @@ export const TRICKS: readonly TrickDef[] = [
 ];
 export const trickOf = (id: string): TrickDef | undefined => TRICKS.find(t => t.id === id);
 
-/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). */
-export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random): TrickDef | null {
-  const open = TRICKS.filter(t => (t.tabs === 'any' || t.tabs.includes(tab)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
+/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). `ownOnly`: leave out what can happen anywhere. */
+export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random, ownOnly = false): TrickDef | null {
+  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
   // what belongs to the tab comes up more often than what can happen anywhere
   const w = (t: TrickDef) => t.weight[c] * (t.tabs === 'any' ? 1 : 1.8);
   let r = rnd() * open.reduce((s, t) => s + w(t), 0);

@@ -13,7 +13,8 @@
 
 
 
-.crew-lane[data-tucked="1"] .crew-actor{opacity:0;translate:0 30%}
+.crew-lane[data-tucked="1"] .crew-actor,.crew-lane[data-tucked="tab"] .crew-actor:not([data-trick]){opacity:0;translate:0 30%}
+.crew-lane[data-tucked="tab"] .crew-actor:not([data-trick]) .crew-hit{pointer-events:none}
 .crew-flip{width:100%;height:100%}
 .crew-flip[data-facing="left"]{transform:scaleX(-1)}
 .crew-rig{position:relative;transform-origin:50% 100%;color:var(--bone,#e8dfc8)}
@@ -98,6 +99,7 @@
 .crew-chip{position:fixed;right:98px;bottom:calc(var(--nav-h,0px) + var(--news-h,0px) + 14px);z-index:55;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-2,#4a4640);background:var(--ink-1,#14120f);color:var(--bone-3,#9b937f);border-radius:50%;cursor:pointer;opacity:.75;transition:opacity .2s}
 .crew-chip:hover,.crew-chip:focus-visible,.crew-chip[aria-expanded="true"]{opacity:1;color:var(--ochre,#c9974a)}
 .crew-chip:focus-visible{outline:2px solid var(--ochre,#c9974a);outline-offset:2px}
+.crew-chip[data-tucked]:not([aria-expanded="true"]){visibility:hidden}
 .crew-chip svg{width:16px;height:16px}
 
 .crew-panel{position:fixed;right:10px;bottom:calc(var(--crew-lift) + 36px);z-index:60;width:min(290px,calc(100vw - 20px));max-height:min(70vh,520px);overflow:auto;padding:12px 12px 10px;border:1px solid var(--line-2,#4a4640);border-left:2px solid var(--ochre,#c9974a);background:var(--ink-1,#14120f);color:var(--bone,#e8dfc8);font-size:12px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.5)}
@@ -224,7 +226,7 @@
 .crew-actor[data-away] .crew-hit{pointer-events:none}
 /* the shadow on the ground: it stays down when its owner jumps, and shrinks with the height */
 .crew-ground{position:absolute;left:0;top:0;width:58px;height:11px;margin:-6px 0 0 -29px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.5),transparent 70%);pointer-events:none;opacity:0;will-change:transform}
-.crew-lane[data-tucked="1"] .crew-ground{opacity:0 !important}
+.crew-lane[data-tucked] .crew-ground{opacity:0 !important}
 /* leaning into something heavy */
 .crew-rig{transition:rotate .16s ease-out}
 .crew-actor[data-brace] .crew-rig{rotate:9deg}

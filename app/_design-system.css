@@ -212,7 +212,7 @@ input{font:inherit;color:inherit}
 
 .counter{display:flex;align-items:baseline;gap:7px}
 .counter .big{font-family:var(--fs-mono);font-size:17px;color:var(--bone);letter-spacing:-.01em}
-.counter .of{font-family:var(--fs-mono);font-size:11px;color:var(--bone-3)}
+.counter .of{font-family:var(--fs-mono);font-size:11px;color:var(--bone-3);white-space:nowrap}
 .era-now{color:var(--bone-2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .tick-row{display:flex;gap:2px;align-items:flex-end;height:17px}
@@ -295,8 +295,8 @@ input{font:inherit;color:inherit}
 .item .nm{font-size:12.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .no{font-family:var(--fs-mono);font-size:9px;color:var(--bone-4)}
 .item.is-done{color:var(--bone-4)}
-.item.is-done .g{opacity:.45}
-.item.is-done .nm{text-decoration:line-through;text-decoration-color:var(--line-3);text-decoration-thickness:1px}
+.item.is-done .g{opacity:.45}   /* used up: quieter, not crossed out (a line through a name reads as a mistake) */
+.item.is-done .nm{text-decoration:none}
 .item.hinted{border-left-color:var(--ochre);color:var(--bone);animation:hintPulse 1.6s ease-in-out infinite}
 @keyframes hintPulse{0%,100%{background:transparent}50%{background:var(--ochre-lo)}}
 .item.is-new .nm::after{content:"NEW";font-family:var(--fs-mono);font-size:8px;
