@@ -7,7 +7,7 @@ import type { KState } from './index';
        (a Dyson sphere at Type II, by definition).
    To make a new item visible, add its id to a landmark here (and, for a new shape, a builder in components/kardashev/scene.ts). */
 
-export interface Levels { ice: number; fire: number; farm: number; city: number; industry: number; electric: number; network: number; future: number }
+export interface Levels { ice: number; fire: number; farm: number; city: number; industry: number; electric: number; network: number; future: number; /** Type I to Type II: how far the civilization has spread over the solar system */ system: number }
 
 const c01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 export function levelsOf(s: KState): Levels {
@@ -21,6 +21,7 @@ export function levelsOf(s: KState): Levels {
     electric: c01(e('industry') * 0.12 + e('electric') * 0.58 + e('computing') * 0.2 + e('network') * 0.1),
     network: c01(e('computing') * 0.35 + e('network') * 0.65),
     future: c01(s.frontier),
+    system: c01(s.k - 1),
   };
 }
 
@@ -44,4 +45,11 @@ export function landmarksOf(found: ReadonlySet<string>, k: number): Map<Landmark
   const out = new Map<LandmarkId, number>();
   for (const l of LANDMARKS) if (l.items.some(i => found.has(i))) out.set(l.id, l.doneAt <= FROM ? 1 : Math.max(0.04, c01((k - FROM) / (l.doneAt - FROM))));
   return out;
+}
+
+/** Looking ahead of the player: what would stand in a civilization at `k`, whoever made it. */
+export function landmarksAt(k: number): Map<LandmarkId, number> {
+  if (k < 0.7) return new Map();
+  if (k < FROM) return new Map([['station', 1]]);
+  return landmarksOf(new Set(LANDMARKS.filter(l => l.id !== 'sphere' || k >= 1.6).map(l => l.items[0])), k);
 }

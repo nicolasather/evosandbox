@@ -216,6 +216,11 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   `frontier` is the room for future items, `weights` overrides one item by id.
 - `weigh.ts`: how much an item is worth (energy role x key technology x reach). `features.ts`: what each stage and each
   structure looks like; to make a new item visible, add its id to a landmark there.
+- `data/kardashev/rules.json`: what the scale does to the game: `horizon` (the latest year a civilization can make things from),
+  `milestones` (essentials given at each 0.1), `reserved` (items only the scale brings). `lib/kardashev/rules.ts` reads it and
+  `lib/kardashev/engine.ts` hands it to the engine; an engine made without it plays as before.
+- `components/kardashev`: `scene.ts` (Earth, camera, input), `solar.ts` + `worlds.ts` (solar system), `rig.ts` (camera maths), `ruler.ts`.
+- `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.
 - New items need no change: the scale re-fits itself (`lib/kardashev/__tests__`).
 - Maps in `public/kardashev/`, credits in its README.
 

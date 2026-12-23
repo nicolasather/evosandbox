@@ -1,7 +1,7 @@
 /** The 3,255-item expansion layer, switched ON (the other suites pin the 2,998 base and run with it off). */
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
 import rawDb from '@/data/db.json';
-import { EXPANSION_IDS, EXPANSION_RECIPE_STATE } from '..';
+import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE } from '..';
 import { playDb } from '@/lib/processing';
 import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
@@ -14,9 +14,9 @@ const base = (rawDb as unknown as { nodes: { id: string; rec: string[][] }[] }).
 const NEW_5398 = (batch5398 as unknown as { count: number }).count;   // 3,487 batch-5398 items with authored recipes (tools/expansion5398/merge_layer.py)
 
 describe('expansion layer (on)', () => {
-  it('adds exactly the 3,255 items, 2,186 craft items and the batch-5398 items to the 2,998 base, without touching any base node', async () => {
-    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398);
-    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398);
+  it('adds exactly the 3,255 items, 2,186 craft items and the batch-5398 items to the 2,998 base, less the removed ones, without touching any base node', async () => {
+    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398 - REMOVED_IDS.size);
+    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398 - REMOVED_IDS.size);
     // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
     let off!: typeof import('@/lib/processing');
     process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';

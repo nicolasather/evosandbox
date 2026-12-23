@@ -1,49 +1,44 @@
 import * as THREE from 'three';
 import type { LandmarkId, Levels } from '@/lib/kardashev/features';
-import { AIR_FRAG, CLOUD_FRAG, EARTH_FRAG, PLANET_FRAG, PLANET_VERT, SPHERE_VERT, SUN_FRAG } from './shaders';
+import { AIR_FRAG, CLOUD_FRAG, EARTH_FRAG, SPHERE_VERT } from './shaders';
+import { clamp, ease, Rig, sstep, wrap, type Focus } from './rig';
+import { buildSolar, ECLIPTIC, rng } from './solar';
+import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
 
-/* The 3D model, with no React in it: Earth at the origin (radius 1), the rest of the solar system around the Sun.
-   Distances and planet sizes are COMPRESSED so that everything can be seen; the order and the look are right, the scale is not. */
+/* The 3D model, with no React in it: the Earth, and around it the whole solar system (solar.ts). The eye always orbits one world
+   (rig.ts) and everything is placed relative to it, so the picture stays steady from the ground to the edge of the system.
+   Axes: the Earth's equator. The Earth turns; near it the eye turns with the ground. */
 
 export interface TextureUrls { day: string; water: string; elevation: string; lights: string; clouds: string }
-export interface Label { id: string; text: string; x: number; y: number; show: boolean }
-export interface FrameInfo { zoom: number; /** width of the view at the ground, km; null once the whole Earth fits */ viewKm: number | null; labels: Label[] }
+export interface Label { id: string; text: string; /** pixels */ x: number; y: number; show: boolean }
+export interface FrameInfo { /** what the eye is looking at */ focus: string; /** height above it, in its own radii */ height: number; /** real width of the view, km */ km: number; /** 0 = one world … 1 = the solar system */ wide: number; labels: Label[] }
 export interface Origin { id: string; name: string; lat: number; lon: number }
 /** The globe reveal's camera (lib/world/geo.ts): the disc's size on screen, and how far the picture is lifted. */
 export interface RevealView { lat: number; lon: number; dist: number; fovDeg: number; shift: number; sunLon: number }
 
-export const MAX_ZOOM = 500;
-export const MIN_ZOOM = 0.0016;
-const H1 = 2.3; // height above the ground at zoom x1, in Earth radii
 const FOV = 40;
-const SUN_DIST = 130;
 const RAD = Math.PI / 180;
-const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
-const sstep = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+/** height above the ground at rest, in Earth radii; and the closest: x500 */
+export const HOME = 2.3, GROUND = HOME / 500;
 const dir = (lat: number, lon: number, out = new THREE.Vector3()) => out.set(Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.sin(lat * RAD), -Math.cos(lat * RAD) * Math.sin(lon * RAD));
-function rng(seed: number) { let s = seed; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const focusOf = (id: string): Focus => { const w = BY_ID.get(id)!; return { id, r: w.r, min: id === 'earth' ? GROUND : w.kind === 'star' ? 0.5 : 0.03, max: EDGE / w.r }; };
+/** Where to stop when flying to a world: rings and moons in view where it has them. */
+const STOP: Record<string, number> = { earth: HOME, sun: 5.5, saturn: 4.6, jupiter: 3.4, uranus: 3.8, pluto: 6, mars: 2.6 };
 
 /** lat, lon of big cities: where routes start and end, and where a discovery ripples from. */
 const CITIES: [number, number][] = [[40.7, -74], [34, -118.2], [41.9, -87.6], [19.4, -99.1], [-23.5, -46.6], [-34.6, -58.4], [4.7, -74.1], [51.5, -0.1], [48.9, 2.3], [52.5, 13.4], [40.4, -3.7], [41.9, 12.5], [55.8, 37.6], [41, 29], [30, 31.2], [6.5, 3.4], [-1.3, 36.8], [-26.2, 28], [25.2, 55.3], [24.9, 67], [28.6, 77.2], [19, 72.9], [23.8, 90.4], [13.8, 100.5], [21, 105.8], [10.8, 106.7], [1.35, 103.8], [-6.2, 106.8], [22.3, 114.2], [31.2, 121.5], [39.9, 116.4], [37.6, 127], [35.7, 139.7], [14.6, 121], [-33.9, 151.2], [-36.8, 174.8], [49.3, -123.1], [64.1, -21.9], [21.3, -157.9], [-12, -77]];
 
-const PLANETS = [
-  { id: 'Mercury', r: 0.5, d: 40, a: 210, A: '#6f655b', B: '#a39788', C: '#4b443d', bands: 0, kind: 1 },
-  { id: 'Venus', r: 0.95, d: 82, a: 300, A: '#b88a4e', B: '#e6cd9a', C: '#cda868', bands: 5, kind: 0 },
-  { id: 'Mars', r: 0.7, d: 190, a: 58, A: '#7b371d', B: '#bb6a3c', C: '#dba679', bands: 0, kind: 2 },
-  { id: 'Jupiter', r: 6, d: 290, a: 128, A: '#8e6345', B: '#d9c5a5', C: '#b9835b', bands: 19, kind: 0 },
-  { id: 'Saturn', r: 5, d: 390, a: 330, A: '#b49a6c', B: '#e3d3a8', C: '#caa978', bands: 15, kind: 0 },
-  { id: 'Uranus', r: 3, d: 480, a: 20, A: '#8fc0c6', B: '#b4dade', C: '#a1ced3', bands: 3, kind: 0 },
-  { id: 'Neptune', r: 2.9, d: 565, a: 240, A: '#31559e', B: '#5b86cc', C: '#87a9de', bands: 6, kind: 0 },
-] as const;
 
 export interface EarthScene {
-  setState(levels: Levels, landmarks: ReadonlyMap<LandmarkId, number>, instant?: boolean): void;
+  setState(levels: Levels, landmarks: ReadonlyMap<LandmarkId, number>, instant?: boolean, /** put names on what stands there; off when looking ahead, where the player has not found them */ named?: boolean): void;
   setOrigins(list: readonly Origin[], latest: string | null): void;
-  /** a ripple from a place (or from a city in view) */
-  pulse(lat?: number, lon?: number): void;
-  zoomTo(zoom: number): void;
+  /** a ripple from a place */
+  pulse(lat: number, lon: number): void;
+  /** turn the Earth so that this place faces the eye; height in Earth radii */
+  lookAt(lat: number, lon: number, height?: number, instant?: boolean): void;
+  /** fly to a world; the Earth when nothing is named */
+  goTo(id?: string, height?: number): void;
   zoomBy(factor: number): void;
-  lookAt(lat: number, lon: number, zoom?: number, instant?: boolean): void;
   resize(): void;
   /** draw one frame of the free view at a given time, in seconds */
   frame(t: number, dt?: number): void;
@@ -53,8 +48,19 @@ export interface EarthScene {
   stop(): void;
   dispose(): void;
 }
+export interface SceneOptions {
+  onFrame?: (f: FrameInfo) => void;
+  onLoad?: (done: number, total: number) => void;
+  /** a mark on the ground was clicked */
+  onPick?: (origin: string) => void;
+  /** the graphics driver took the picture away */
+  onLost?: () => void;
+  reducedMotion?: boolean;
+  /** where the planets' photographs are */
+  solarMaps: string;
+}
 
-export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureUrls, opts: { onFrame?: (f: FrameInfo) => void; onLoad?: (done: number, total: number) => void; reducedMotion?: boolean; /** the graphics driver took the picture away */ onLost?: () => void; /** 0 = fast graphics … 3 = slow: where to start on the resolution ladder */ tier?: number } = {}): Promise<EarthScene> {
+export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureUrls, opts: SceneOptions): Promise<EarthScene> {
   if (!canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' })) throw new Error('no WebGL 2');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -74,20 +80,20 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     return [n, t] as const;
   }))) as Record<keyof TextureUrls, THREE.Texture>;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 4000);
-  const sunDir = new THREE.Vector3(1, 0, 0);
-  const sunPos = new THREE.Vector3();
-  const camPos = new THREE.Vector3();
-  const time = { value: 0 };
-  const uSun = { value: sunDir };
-  const uCam = { value: camPos };
-  const uSunPos = { value: sunPos };
-  const lv: Record<string, { value: number }> = Object.fromEntries(['Ice', 'Fire', 'Farm', 'City', 'Ind', 'Elec', 'Net', 'Fut'].map(k => [k, { value: k === 'Ice' ? 1 : 0 }]));
-  const goal: Record<string, number> = { Ice: 1, Fire: 0, Farm: 0, City: 0, Ind: 0, Elec: 0, Net: 0, Fut: 0 };
-  const uPulse = { value: new THREE.Vector4(0, 1, 0, 0) };
   const trash: { dispose(): void }[] = [];
   const keep = <X extends { dispose(): void }>(x: X): X => { trash.push(x); return x; };
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 9000);
+  const solar = buildSolar(keep); scene.add(solar.root);
+  const home = solar.bodies.get('earth')!;
+  /* `turning` goes round with the ground, `still` does not: orbits, air */
+  const turning = new THREE.Group(), still = new THREE.Group(); home.group.add(turning, still);
+  const time = { value: 0 };
+  const uSun = { value: new THREE.Vector3(1, 0, 0) }, uCam = { value: new THREE.Vector3(0, 0, 3) }; // in the turning frame
+  const uSunStill = { value: new THREE.Vector3(1, 0, 0) }, uCamStill = { value: new THREE.Vector3(0, 0, 3) };
+  const lv: Record<string, { value: number }> = Object.fromEntries(['Ice', 'Fire', 'Farm', 'City', 'Ind', 'Elec', 'Net', 'Fut', 'Sys'].map(k => [k, { value: k === 'Ice' ? 1 : 0 }]));
+  const goal: Record<string, number> = { Ice: 1, Fire: 0, Farm: 0, City: 0, Ind: 0, Elec: 0, Net: 0, Fut: 0, Sys: 0 };
+  const uPulse = { value: new THREE.Vector4(0, 1, 0, 0) };
 
   /* Earth, clouds, air */
   const ball = keep(new THREE.SphereGeometry(1, 512, 256));
@@ -96,16 +102,17 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     vertexShader: SPHERE_VERT, fragmentShader: EARTH_FRAG,
     uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, uSun, uCam, uTime: time, uPulse, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) },
   })));
-  scene.add(earth);
+  turning.add(earth);
   const uFade = { value: 1 };
   const clouds = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: CLOUD_FRAG, transparent: true, depthWrite: false, uniforms: { tClouds: { value: T.clouds }, uSun, uFade, uTime: time } })));
   clouds.scale.setScalar(1.0035);
   clouds.renderOrder = 2;
-  scene.add(clouds);
-  const air = new THREE.Mesh(ballLo, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: AIR_FRAG, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uSun, uCam } })));
-  air.scale.setScalar(1.07);
+  turning.add(clouds);
+  const SHELL = 1.07;
+  const air = new THREE.Mesh(ballLo, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: AIR_FRAG, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uSun: uSunStill, uCam: uCamStill, uSky: { value: new THREE.Color().setRGB(0.27, 0.52, 1) }, uDusk: { value: new THREE.Color().setRGB(1, 0.42, 0.16) }, uShell: { value: SHELL }, uH: { value: 0.0075 }, uGain: { value: 0.95 } } })));
+  air.scale.setScalar(SHELL);
   air.renderOrder = 3;
-  scene.add(air);
+  still.add(air);
 
   /* satellites: a real mix of shells; how many show follows the network era */
   const R = rng(7);
@@ -120,16 +127,16 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const satGeo = keep(new THREE.BufferGeometry());
   satGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SATS * 3), 3));
   satGeo.setAttribute('orb', new THREE.BufferAttribute(orb, 4)); satGeo.setAttribute('orb2', new THREE.BufferAttribute(orb2, 2));
-  const uAmt = { value: 0 }; const uDpr = { value: 1 };
+  const uAmt = { value: 0 }; const uDpr = solar.dpr;
   const sats = new THREE.Points(satGeo, keep(new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { uTime: time, uAmt, uDpr, uSun },
+    transparent: true, depthWrite: false, uniforms: { uTime: time, uAmt, uDpr, uSun: uSunStill },
     vertexShader: `attribute vec4 orb; attribute vec2 orb2; uniform float uTime,uAmt,uDpr; uniform vec3 uSun; varying float vA;
       void main(){ float a=orb.w+uTime*orb2.y; vec3 q=vec3(cos(a),0.,sin(a))*orb.x; float ci=cos(orb.y),si=sin(orb.y); q=vec3(q.x,-q.z*si,q.z*ci); float c=cos(orb.z),s=sin(orb.z); q=vec3(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);
-      float sh=dot(q,uSun); float lit=sh>0.||length(q-uSun*sh)>1.?1.:.22; vA=step(orb2.x,uAmt)*lit; vec4 v=modelViewMatrix*vec4(q,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uDpr*4.2/-v.z,uDpr*1.1,uDpr*3.2); }`,
+      float sh=dot(q,uSun); float lit=sh>0.||length(q-uSun*sh)>1.?1.:.22; vA=step(orb2.x,uAmt)*lit; vec4 v=modelViewMatrix*vec4(q,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uDpr*4.2/-v.z,uDpr*.9,uDpr*2.2); }`,
     fragmentShader: `varying float vA; void main(){ if(vA<.01)discard; gl_FragColor=vec4(.93,.91,.86,vA*.85); }`,
   })));
   sats.frustumCulled = false;
-  scene.add(sats);
+  still.add(sats);
 
   /* routes between cities: air traffic (electric era) and data links (network era) */
   const seg: number[] = []; const at: number[] = [];
@@ -154,7 +161,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     fragmentShader: `varying vec3 vI; uniform float uTime; uniform vec3 uArc; void main(){ float net=step(.5,vI.y); float f=fract(vI.x*(net>.5?1.:2.)-uTime*(net>.5?.35:.05)); float d=net>.5?.10+smoothstep(.75,1.,f)*.9:smoothstep(.9,1.,f)*.55+.035; float a=d*mix(uArc.x,uArc.y,net)*uArc.z; if(a<.004)discard; gl_FragColor=vec4(.93,.9,.84,a); }`,
   })));
   arcs.renderOrder = 4;
-  scene.add(arcs);
+  turning.add(arcs);
 
   /* where each major invention was made: small open squares on the ground */
   const ORIGINS = 256;
@@ -167,7 +174,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     fragmentShader: 'uniform float uShow; varying float vB; void main(){ vec2 q=abs(gl_PointCoord-.5)*2.; float m=max(q.x,q.y); float e=smoothstep(.62,.7,m); float c=vB>.5?1.-smoothstep(.22,.3,m):0.; float a=max(e,c); if(a<.05)discard; gl_FragColor=vec4(.96,.76,.5,a*uShow*(vB>.5?1.:.72)); }',
   })));
   originPts.frustumCulled = false; originPts.renderOrder = 5;
-  scene.add(originPts);
+  turning.add(originPts);
   let origins: Origin[] = [], latestOrigin: string | null = null, hoverOrigin: string | null = null;
 
   /* structures; each grows in when its item is crafted */
@@ -175,10 +182,10 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const dark = keep(new THREE.MeshStandardMaterial({ color: '#1b2238', roughness: 0.35, metalness: 0.6 }));
   const lamp = keep(new THREE.MeshBasicMaterial({ color: '#efe7d6' }));
   const sunLight = new THREE.DirectionalLight('#fff4e4', 3.4);
-  scene.add(sunLight, new THREE.AmbientLight('#8fa3c4', 0.32));
+  still.add(sunLight, sunLight.target); scene.add(new THREE.AmbientLight('#8fa3c4', 0.32));
   const box = keep(new THREE.BoxGeometry(1, 1, 1));
   const marks = new Map<LandmarkId, { obj: THREE.Object3D; want: number }>();
-  const mark = (id: LandmarkId, obj: THREE.Object3D, parent: THREE.Object3D = scene) => { obj.visible = false; parent.add(obj); marks.set(id, { obj, want: 0 }); };
+  const mark = (id: LandmarkId, obj: THREE.Object3D, parent: THREE.Object3D = still) => { obj.visible = false; parent.add(obj); marks.set(id, { obj, want: 0 }); };
   const grown = new Map<LandmarkId, number>();
   /** a ring made of segments that can be built up along its length */
   const hoop = (radius: number, tube: number, m: THREE.Material, seg = 720) => { const c = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI * 2); const g = keep(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.getPoints(180).slice(0, 180).map(p => new THREE.Vector3(p.x, p.y, 0)), true), seg, tube, 6, true)); const o = new THREE.Mesh(g, m); o.userData.full = g.index!.count; o.userData.unit = 36; return o; };
@@ -197,7 +204,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     c.position.copy(d).multiplyScalar(2.125); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); g.add(c);
     const base = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.006, 0.011, 0.006, 6)), steel); base.position.copy(d).multiplyScalar(1.002); base.quaternion.copy(c.quaternion); g.add(base);
     const top = new THREE.Mesh(keep(new THREE.TorusGeometry(0.045, 0.006, 8, 40)), steel); top.position.copy(d).multiplyScalar(3.2); top.lookAt(O); g.add(top);
-    const cars = new THREE.Group(); cars.name = 'cars'; for (let i = 0; i < 7; i++) { const k = new THREE.Mesh(box, lamp); k.scale.setScalar(0.0052); cars.add(k); } g.add(cars); mark('elevator', g);
+    const cars = new THREE.Group(); cars.name = 'cars'; for (let i = 0; i < 7; i++) { const k = new THREE.Mesh(box, lamp); k.scale.setScalar(0.0052); cars.add(k); } g.add(cars); mark('elevator', g, turning);
   }
   { // orbital ring: two rails, deck modules and tethers
     const g = new THREE.Group(); for (const z of [-0.011, 0.011]) { const m = hoop(1.16, 0.0014, steel); m.position.z = z; g.add(m); }
@@ -213,80 +220,66 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const g = new THREE.Group(); g.add(pan, hub); g.rotation.z = 0.35; mark('solar', g);
   }
 
-  /* solar system */
-  const sky = new THREE.Group(); // turns so that the Sun is where the light says
-  scene.add(sky);
-  const uOrbit = { value: 0 };
-  const planetMat = (a: string, b: string, c: string, bands: number, kind: number) => keep(new THREE.ShaderMaterial({ vertexShader: PLANET_VERT, fragmentShader: PLANET_FRAG, uniforms: { uA: { value: new THREE.Color(a) }, uB: { value: new THREE.Color(b) }, uC: { value: new THREE.Color(c) }, uSunPos, uBands: { value: bands }, uAmt: { value: 0 }, uKind: { value: kind } } }));
-  const sun = new THREE.Group(); sun.position.set(SUN_DIST, 0, 0); sky.add(sun);
-  const sunBall = new THREE.Mesh(ballLo, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: SUN_FRAG, uniforms: { uTime: time, uCam } }))); sunBall.scale.setScalar(9); sun.add(sunBall);
-  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d')!; const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,240,214,1)'); g.addColorStop(0.16, 'rgba(255,214,158,.55)'); g.addColorStop(0.4, 'rgba(255,170,100,.12)'); g.addColorStop(1, 'rgba(255,150,80,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return keep(new THREE.CanvasTexture(c)); })();
-  const glow = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }))); glow.scale.setScalar(52); sun.add(glow);
-  const lineMat = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uOrbit }, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uOrbit; void main(){gl_FragColor=vec4(.91,.9,.87,.34*uOrbit);}' }));
-  const orbit = (r: number, parent: THREE.Object3D) => { const p: number[] = []; for (let i = 0; i <= 256; i++) { const a = (i / 256) * Math.PI * 2; p.push(Math.cos(a) * r, 0, Math.sin(a) * r); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); const l = new THREE.Line(g, lineMat); l.frustumCulled = false; parent.add(l); };
-  orbit(SUN_DIST, sun);
-  const places: { id: string; obj: THREE.Object3D }[] = [{ id: 'Sun', obj: sun }, { id: 'Earth', obj: earth }];
-  let marsMat: THREE.ShaderMaterial | null = null;
-  const balls: { m: THREE.Object3D; r: number }[] = [];
-  for (const q of PLANETS) {
-    orbit(q.d, sun);
-    const m = planetMat(q.A, q.B, q.C, q.bands, q.kind); if (q.id === 'Mars') marsMat = m;
-    const b = new THREE.Mesh(ballLo, m); b.scale.setScalar(q.r); b.position.set(Math.cos(q.a * RAD) * q.d, 0, Math.sin(q.a * RAD) * q.d); b.rotation.z = 0.35; sun.add(b); balls.push({ m: b, r: q.r }); places.push({ id: q.id, obj: b });
-    if (q.id === 'Saturn') {
-      const rg = keep(new THREE.RingGeometry(1.25, 2.3, 160, 1));
-      const rm = keep(new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, vertexShader: 'varying float r; void main(){r=length(position.xy);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float r; void main(){float t=(r-1.25)/1.05;float a=(.55+.35*sin(t*60.)*sin(t*23.))*smoothstep(0.,.08,t)*smoothstep(1.,.94,t);a*=1.-.9*smoothstep(.03,.0,abs(t-.68));gl_FragColor=vec4(vec3(.82,.74,.58)*.85,a*.85);}' }));
-      const ring = new THREE.Mesh(rg, rm); ring.rotation.x = 1.25; b.add(ring);
-    }
-  }
-  const moonMat = planetMat('#5d5b58', '#a09d97', '#3b3a39', 0, 1);
-  const moon = new THREE.Mesh(ballLo, moonMat); moon.scale.setScalar(0.273); scene.add(moon); places.push({ id: 'Moon', obj: moon });
+  // these stand around the Sun or on other worlds: solar.ts draws them
+  const AWAY = ['moon', 'mars', 'swarm', 'sphere', 'ringworld'] as const;
+  const want = new Map<LandmarkId, number>();
+  let naming = true;
 
-  { // Dyson swarm and sphere, ringworld: around the Sun
-    const N = 5200; const inst = new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({ color: '#8a7a5c' })), N);
-    for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, a = i * 2.39996, s = Math.sqrt(1 - y * y), r = 15 + (i % 5) * 0.7; place(inst, i, new THREE.Vector3(Math.cos(a) * s * r, y * r, Math.sin(a) * s * r), O, [0.34, 0.34, 0.03]); }
-    inst.userData.full = N; mark('swarm', inst, sun);
-    const shell = new THREE.LineSegments(keep(new THREE.EdgesGeometry(keep(new THREE.IcosahedronGeometry(22, 6)), 0.1)), keep(new THREE.LineBasicMaterial({ color: '#cbbd9f', transparent: true, opacity: 0.5 }))); shell.userData.full = shell.geometry.getAttribute('position').count; shell.userData.unit = 2; mark('sphere', shell, sun);
-    const rw = new THREE.Group(); const band = new THREE.Mesh(keep(new THREE.CylinderGeometry(29, 29, 2.2, 240, 1, true)), keep(new THREE.MeshBasicMaterial({ color: '#6f7a63', side: THREE.DoubleSide }))); band.userData.full = band.geometry.index!.count; band.userData.unit = 6; rw.add(band); for (const y of [-1.1, 1.1]) { const e = hoop(29, 0.1, lamp, 240); e.rotation.x = Math.PI / 2; e.position.y = y; rw.add(e); } rw.rotation.z = 0.2; mark('ringworld', rw, sun);
-  }
+  /* ── time and place ── */
+  const rig = new Rig(focusOf('earth'));
+  let spin = 0, orbitT = 0, pulseT = 0, raf = 0, last = 0, dirtyUntil = 0, idleAt = 0;
+  const centre = new THREE.Vector3(), eye = new THREE.Vector3(), jump = new THREE.Vector3(), Q = new THREE.Quaternion(), Qi = new THREE.Quaternion(), W = new THREE.Vector3();
+  const YUP = new THREE.Vector3(0, 1, 0), ID = new THREE.Quaternion();
+  let wide = 0, jumping = false, upright = 0;
 
-  { // stars
-    const N = 7000; const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) { let y = R() * 2 - 1; const a = R() * 6.2832; if (i % 3 === 0) y *= 0.16; const s = Math.sqrt(1 - y * y); const v = new THREE.Vector3(Math.cos(a) * s, y, Math.sin(a) * s).applyAxisAngle(new THREE.Vector3(1, 0, 0.3).normalize(), 1.05).multiplyScalar(2600); pos.set([v.x, v.y, v.z], i * 3); const b = 0.16 + Math.pow(R(), 7) * 0.84, t = R(); col.set([b * (0.86 + t * 0.14), b * 0.93, b * (1.02 - t * 0.2)], i * 3); }
-    const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const st = new THREE.Points(g, keep(new THREE.PointsMaterial({ size: 1.15, sizeAttenuation: false, vertexColors: true, depthWrite: false }))); st.frustumCulled = false; sky.add(st);
-  }
-
-  /* camera */
-  let lat = 22, lon = 20, h = H1, wLat = 22, wLon = 20, wH = H1;
-  let sunLon = 78, dragging = false, idleAt = 0, raf = 0, last = 0, pulseT = 0, dirtyUntil = 0;
-  const moonAmt = { on: 0, want: 0 }, marsAmt = { on: 0, want: 0 };
-  const heightOf = (z: number) => H1 / clamp(z, MIN_ZOOM, MAX_ZOOM);
-  const V = new THREE.Vector3(), W = new THREE.Vector3();
-
-  /* Resolution. 4K is the rule. On a computer that cannot move 4K smoothly the picture drops while it moves and is drawn again
-     in full 4K the moment it rests. */
-  const LADDER = [3840, 2560, 1600, 1100];
-  let level = clamp(Math.round(opts.tier ?? 0), 0, 3), long = 0, size = { w: 0, h: 0 }, avg = 16, rested = false;
+  /* Resolution. 4K is the rule; a computer that cannot move 4K smoothly gets the most it can move smoothly, measured on its own
+     graphics card, and close to the ground the picture is drawn again in full 4K the moment it rests. */
+  const LADDER = [3840, 3072, 2560, 2048, 1600, 1280, 960];
+  const BUDGET = 10.5; // ms of graphics time a frame may take
+  let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, changed = 0, interval = 16, cost = 0;
   function fit(target: number) {
     const w = canvas.clientWidth || 1, hh = canvas.clientHeight || 1;
     if (target === long && w === size.w && hh === size.h) return;
     long = target; size = { w, h: hh };
     const ratio = target / Math.max(w, hh);
     renderer.setPixelRatio(ratio); renderer.setSize(w, hh, false);
-    uDpr.value = ratio;
+    solar.dpr.value = ratio;
   }
   const resize = () => { rested = false; dirtyUntil = performance.now() + 400; fit(LADDER[level]); };
-  /** Frames slower than about 28 a second step down the ladder, never back up while the page is open. */
-  const measure = (ms: number) => { if (ms > 400) return; avg = avg * 0.92 + ms * 0.08; if (avg > 36 && level < LADDER.length - 1) { level++; avg = 20; } };
+  // the card's own clock where the browser offers it, else the time between frames
+  const gl = renderer.getContext() as WebGL2RenderingContext;
+  const timer = gl.getExtension('EXT_disjoint_timer_query_webgl2') as { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null;
+  let query: { q: WebGLQuery; px: number } | null = null, asking = false;
+  function draw() {
+    const ask = timer && !query; if (ask) { const q = gl.createQuery(); if (q) { gl.beginQuery(timer.TIME_ELAPSED_EXT, q); query = { q, px: long }; asking = true; } }
+    renderer.render(scene, camera);
+    if (asking && timer) { gl.endQuery(timer.TIME_ELAPSED_EXT); asking = false; }
+  }
+  function pace(ms: number, now: number) {
+    if (ms < 400) interval = interval * 0.9 + ms * 0.1;
+    if (query && timer && gl.getQueryParameter(query.q, gl.QUERY_RESULT_AVAILABLE)) {
+      const bad = gl.getParameter(timer.GPU_DISJOINT_EXT) as boolean, ns = gl.getQueryParameter(query.q, gl.QUERY_RESULT) as number;
+      if (!bad && ns > 0) { const at4k = (ns / 1e6) * (LADDER[0] / query.px) ** 2; cost = cost ? cost * 0.75 + at4k * 0.25 : at4k; }
+      gl.deleteQuery(query.q); query = null;
+    }
+    if (now - changed < 600) return;
+    let next = level;
+    if (cost) {
+      const best = LADDER.findIndex(l => cost * (l / LADDER[0]) ** 2 <= BUDGET), b = best < 0 ? LADDER.length - 1 : best;
+      if (b > level) next = b; else if (b < level && cost * (LADDER[level - 1] / LADDER[0]) ** 2 <= BUDGET * 0.75) next = level - 1;
+    }
+    if (interval > 30 && next <= level) next = Math.min(LADDER.length - 1, level + 1);
+    if (next !== level) { level = next; changed = now; interval = 16; }
+  }
 
+  /** Everything that changes with time but not with the eye. */
   function world(t: number, dt: number) {
     time.value = t;
-    const ease = dt >= 1 ? 1 : 1 - Math.exp(-dt * 2.4);
-    for (const k of Object.keys(goal)) lv[k].value += (goal[k] - lv[k].value) * ease;
-    const ma = t * 0.012 + 2.4; moon.position.set(Math.cos(ma) * 7.4, 0.5 * Math.sin(ma), Math.sin(ma) * 7.4);
+    const go = dt >= 1 ? 1 : 1 - Math.exp(-dt * 2.4);
+    for (const k of Object.keys(goal)) lv[k].value += (goal[k] - lv[k].value) * go;
+    for (const id of new Set<LandmarkId>([...marks.keys(), ...AWAY])) { const g0 = grown.get(id) ?? 0, g = g0 + ((want.get(id) ?? 0) - g0) * go; grown.set(id, g < 0.002 ? 0 : g); }
     for (const [id, m] of marks) {
-      const g = (grown.get(id) ?? 0) + (m.want - (grown.get(id) ?? 0)) * ease; grown.set(id, g < 0.002 ? 0 : g);
-      m.obj.visible = g >= 0.002; if (!m.obj.visible) continue;
+      const g = grown.get(id)!; m.obj.visible = g > 0; if (!g) continue;
       m.obj.traverse(o => {
         const full = o.userData.full as number | undefined; if (!full) return;
         if (o instanceof THREE.InstancedMesh) o.count = Math.max(1, Math.round(full * g));
@@ -294,133 +287,208 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       });
       if (id === 'elevator' || id === 'station') m.obj.scale.setScalar(Math.min(1, 0.3 + g));
     }
-    for (const [a, mat] of [[moonAmt, moonMat], [marsAmt, marsMat]] as const) { a.on += (a.want - a.on) * ease; if (mat) mat.uniforms.uAmt.value = a.on; }
+    solar.setAmounts(lv.Sys.value, grown);
     marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008;
     marks.get('elevator')!.obj.getObjectByName('cars')!.children.forEach((c, i) => c.position.copy(dir(0, -60, P)).multiplyScalar(1.01 + ((t * 0.02 + i / 7) % 1) * 2.15));
     if (pulseT > 0) { pulseT += dt / 2.6; if (pulseT >= 1) pulseT = 0; uPulse.value.w = pulseT; }
   }
 
-  /** Everything that depends on where the eye is. `height` is above the ground, in Earth radii. */
-  function look(height: number, sun: number, sunLat: number, near: number) {
-    dir(sunLat, sun, sunDir);
-    if (height > 12) sunDir.lerp(V.copy(sunDir).setY(0).normalize(), sstep(12, 45, height)).normalize();
-    sky.quaternion.setFromUnitVectors(V.set(1, 0, 0), sunDir); sunPos.copy(sunDir).multiplyScalar(SUN_DIST); sunLight.position.copy(sunDir).multiplyScalar(50);
-    camera.near = near; camera.far = 5200;
-    uFade.value = sstep(0.022, 0.11, height) * (1 - 0.12 * lv.Ind.value); clouds.visible = uFade.value > 0.01;
-    uOrbit.value = sstep(9, 60, height);
-    for (const b of balls) b.m.scale.setScalar(b.r * (1 + 1.6 * sstep(60, 400, height))); // enlarged in the wide view, or they would be dots
-    uAmt.value = clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1); sats.visible = uAmt.value > 0.001 && height < 60;
-    uArc.value.set(lv.Elec.value * 0.9, lv.Net.value * 0.7, sstep(0.05, 0.5, height) * (1 - sstep(6, 14, height))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
+  /** The Earth's own frames, once the eye is placed. `h` = height above the ground, in Earth radii. */
+  function dress(h: number, turn: number) {
+    turning.rotation.y = turn;
+    uSunStill.value.copy(home.pos).negate().normalize(); uSun.value.copy(uSunStill.value).applyAxisAngle(YUP, -turn);
+    uCamStill.value.copy(eye).sub(home.group.position).divideScalar(solar.grow); uCam.value.copy(uCamStill.value).applyAxisAngle(YUP, -turn);
+    sunLight.position.copy(uSunStill.value).multiplyScalar(50);
+    earth.geometry = h > 14 ? ballLo : ball; clouds.geometry = earth.geometry;
+    uFade.value = sstep(0.022, 0.11, h) * (1 - 0.12 * lv.Ind.value); clouds.visible = uFade.value > 0.01;
+    uAmt.value = clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1) * (1 - sstep(9, 24, h)); sats.visible = uAmt.value > 0.001;
+    uArc.value.set(lv.Elec.value * 0.9, lv.Net.value * 0.7, sstep(0.05, 0.5, h) * (1 - sstep(6, 14, h))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
+    home.group.visible = h < 900;
   }
 
+  const sunAt = () => Math.atan2(home.pos.z, -home.pos.x); // the angle round the Earth's axis at which the Sun stands
   function frame(t: number, dt = 0.016) {
-    const ease = dt >= 1 ? 1 : 1 - Math.exp(-dt * 7);
-    if (!opts.reducedMotion && level === 0 && !dragging && t > idleAt) wLon += dt * 1.1 * Math.min(1, wH / 1.2);
-    h = Math.exp(Math.log(h) + (Math.log(wH) - Math.log(h)) * ease); lat += (wLat - lat) * ease; lon += (wLon - lon) * ease;
-    if (!opts.reducedMotion && dt < 1) sunLon -= dt * 0.5; // a day in twelve minutes: turn the globe to cross into the night
-    world(t, dt);
-    look(h, sunLon, 9, clamp(h * 0.2, 0.0004, 4));
-    const centre = V.copy(sunPos).multiplyScalar(sstep(20, 260, h));
-    dir(lat, lon, camPos).multiplyScalar(1 + h).add(centre);
-    const { w, h: hh } = size;
+    const here = rig.focus, onEarth = here.id === 'earth', d0 = rig.seen;
+    const near = onEarth ? rig.height : 9;
+    // time runs calmly beside the Earth and faster from far away, where a year should be seen to pass
+    const calm = opts.reducedMotion ? 0 : 1;
+    const turnBy = calm * Math.min(dt, 0.5) * RAD * (0.12 + 1.5 * sstep(0.1, 2.4, near));
+    spin += turnBy; orbitT += calm * Math.min(dt, 0.5) * (0.015 + 0.985 * sstep(8, 90, d0));
+    if (onEarth && rig.flight >= 1) rig.carry(turnBy * (1 - 0.55 * sstep(0.6, 2.2, near)) * (1 - sstep(6, 30, near)));
+    if (calm && !onEarth && !rig.dragging && t > idleAt) rig.turn(dt * 0.012, 0); // a slow drift, so moons and rings show their depth
+    rig.step(Math.min(dt, 9)); world(t, dt);
+    const dist = rig.seen, body = solar.bodies.get(here.id)!;
+    solar.move(orbitT, t, dist);
+    fly(dist, dt); settle(body.pos, dist, here.id);
+    solar.update(orbitT, t, centre, eye, (size.h * solar.dpr.value) / (2 * Math.tan((FOV * RAD) / 2)));
+    const h = eye.clone().sub(home.group.position).length() / solar.grow - 1;
+    dress(h, spin);
+    const { w, h: hh } = size, ground = dist / here.r - 1;
     camera.setViewOffset(w, hh, 0, 0, w, hh); camera.aspect = w / hh;
     camera.fov = w < hh ? (2 * Math.atan(Math.tan((FOV * RAD) / 2) * Math.min(1.75, hh / w))) / RAD : FOV;
-    camera.position.copy(camPos); camera.up.set(0, 1, 0); camera.lookAt(centre); camera.rotateX((1 - sstep(0.012, 0.32, h)) * 0.62);
+    camera.near = clamp(ground * 0.2 * here.r, 0.0004, 4); camera.far = 9000;
+    camera.position.copy(eye); camera.up.copy(YUP).applyQuaternion(Q); camera.lookAt(0, 0, 0); camera.rotateX((1 - sstep(0.012, 0.32, ground)) * 0.62);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     uShow.value = 1 - sstep(5, 9, h); originPts.visible = uShow.value > 0.01;
-    renderer.render(scene, camera);
-    if (opts.onFrame) opts.onFrame({ zoom: H1 / h, viewKm: h < 1.6 ? 2 * h * Math.tan((camera.fov * RAD) / 2) * camera.aspect * 6371 : null, labels: labels() });
+    draw();
+    if (opts.onFrame) opts.onFrame({ focus: here.id, height: ground, wide, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (ground + sstep(0.5, 6, ground))), labels: labels(h) });
+  }
+  /** Beside the Earth its axis is up; everywhere else the plane of the planets lies flat. */
+  function fly(dist: number, dt: number) {
+    const to = rig.focus.id === 'earth' ? sstep(12, 60, dist) : 1; upright += (to - upright) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * (rig.flight < 1 ? 2.2 : 7)));
+    Q.slerpQuaternions(ID, ECLIPTIC, upright); eye.set(Math.cos(rig.el) * Math.cos(rig.az), Math.sin(rig.el), -Math.cos(rig.el) * Math.sin(rig.az)).multiplyScalar(dist).applyQuaternion(Q);
+  }
+  /** Where the eye is centred: on its world; from far away on the Sun; on the way, in between. */
+  function settle(at: THREE.Vector3, dist: number, id: string) {
+    const r = BY_ID.get(id)!.r; wide = sstep(Math.max(20, r * 7), Math.max(260, r * 30), dist);
+    A.copy(at).multiplyScalar(1 - wide);
+    if (rig.flight < 1) { if (jumping) { jump.copy(centre).sub(A); jumping = false; } A.addScaledVector(jump, 1 - ease(rig.flight)); }
+    centre.copy(A);
   }
 
-  function labels(): Label[] {
-    const out: Label[] = [];
-    const put = (id: string, text: string, at: THREE.Vector3, on: boolean, ground = false) => {
-      // a point on the ground is hidden by the Earth's own edge
-      if (on && ground && W.copy(camPos).sub(at).normalize().dot(P.copy(at).normalize()) < 0.05) on = false;
-      const v = W.copy(at).project(camera); out.push({ id, text, x: (v.x * 0.5 + 0.5) * 100, y: (0.5 - v.y * 0.5) * 100, show: on && v.z < 1 && Math.abs(v.x) < 0.99 && Math.abs(v.y) < 0.99 });
+  /* ── names on the picture ── */
+  const boxes: { id: string; x: number; y: number; w: number; r: number }[] = [];
+  function labels(h: number): Label[] {
+    const out: Label[] = [], taken: [number, number, number, number][] = []; boxes.length = 0;
+    const { w, h: hh } = size, px = hh / (2 * Math.tan((camera.fov * RAD) / 2));
+    const on = rig.focus, onR = on.r * (on.id === 'sun' ? 1 : solar.grow);
+    const focusAt = solar.bodies.get(on.id)!.group.position;
+    /** hidden behind the world in front? */
+    const behind = (at: THREE.Vector3, id: string) => { if (id === on.id) return false; W.copy(at).sub(eye); const L = W.length(); W.divideScalar(L); P.copy(focusAt).sub(eye); const s = P.dot(W); return s > 0 && s < L && P.addScaledVector(W, -s).length() < onR; };
+    const put = (id: string, text: string, at: THREE.Vector3, ok: boolean, r = 0) => {
+      const v = B.copy(at).project(camera), x = (v.x * 0.5 + 0.5) * w, y = (0.5 - v.y * 0.5) * hh, tw = text.length * 7.3 + 22;
+      ok = ok && v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.96;
+      if (ok) for (const b of taken) if (x < b[2] && x + tw > b[0] && y - 9 < b[3] && y + 9 > b[1]) { ok = false; break; }
+      if (ok) taken.push([x - 6, y - 9, x + tw, y + 9]);
+      out.push({ id, text, x, y, show: ok }); if (ok || r > 2) boxes.push({ id, x, y, w: ok ? tw : 0, r });
     };
-    const A1 = new THREE.Vector3();
-    const wide = h > 14, near = h > 0.35 && h < 9;
-    const pct = (id: LandmarkId, name: string) => { const g = marks.get(id)?.want ?? (id === 'moon' ? moonAmt.want : marsAmt.want); return g > 0 && g < 0.995 ? `${name} ${Math.max(1, Math.round(g * 100))}%` : name; };
-    const starWork = (['swarm', 'sphere', 'ringworld'] as const).filter(id => marks.get(id)!.want > 0).map(id => pct(id, { swarm: 'Dyson swarm', sphere: 'Dyson sphere', ringworld: 'Ringworld' }[id]));
-    for (const p of places) {
-      p.obj.getWorldPosition(A1);
-      const text = p.id === 'Sun' && starWork.length ? starWork.join(', ') : p.id === 'Mars' && marsAmt.want > 0 ? pct('mars', 'Living Mars') : p.id === 'Moon' && moonAmt.want > 0 ? pct('moon', 'Lunar industry') : p.id;
-      put(p.id, text, A1, p.id === 'Moon' ? h > 2 && h < 60 : wide);
+    const near = on.id === 'earth' && h > 0.35 && h < 9;
+    const pct = (id: LandmarkId, name: string) => { const g = want.get(id) ?? 0; return g > 0 && g < 0.995 ? `${name} ${Math.max(1, Math.round(g * 100))}%` : name; };
+    for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); const up = B.copy(A).sub(home.group.position).normalize(); put(`o:${o.id}`, o.name, A, on.id === 'earth' && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
+    if (naming && want.get('elevator')) put('elevator', pct('elevator', 'Space elevator'), turning.localToWorld(dir(0, -60, A).multiplyScalar(1.5)), near && !behindEarth(A));
+    for (const [id, name, r] of [['ring', 'Orbital ring', 1.16], ['solar', 'Orbital solar power', 2.5]] as const) if (naming && want.get(id)) { marks.get(id)!.obj.localToWorld(A.set(r, 0, 0)); put(id, pct(id, name), A, near && !behindEarth(A)); }
+    const works = (['sphere', 'swarm', 'ringworld'] as const).filter(id => naming && want.get(id)).map(id => pct(id, { swarm: 'Dyson swarm', sphere: 'Dyson sphere', ringworld: 'Ringworld' }[id]));
+    const spread = Math.max(1, w / 1000);
+    for (const q of ORDER) {
+      const b = solar.bodies.get(q.id)!, at = A.copy(b.group.position), far = B.copy(at).sub(eye).length(), r = ((q.r * (q.kind === 'star' ? 1 : solar.grow)) / far) * px;
+      let ok = r < 46 * spread && !behind(at, q.id);
+      if (q.parent && q.parent !== 'sun') { const par = q.parent === on.id || (BY_ID.get(on.id)!.parent === q.parent); ok = ok && par && ((q.d * solar.grow) / far) * px > 34 && wide < 0.2; }
+      else ok = ok && (wide > 0.02 || on.id !== 'earth' || h > 9) && (rig.focus.id !== q.id || wide > 0.02);
+      const text = q.id === 'sun' && works.length ? works.join(', ') : naming && q.id === 'mars' && want.get('mars') ? pct('mars', 'Living Mars') : naming && q.id === 'moon' && want.get('moon') ? pct('moon', 'Lunar industry') : q.name;
+      put(q.id, text, b.group.position, ok, r);
     }
-    if (marks.get('elevator')!.want > 0) put('elevator', pct('elevator', 'Space elevator'), dir(0, -60, A1).multiplyScalar(1.5), near);
-    if (marks.get('ring')!.want > 0) { marks.get('ring')!.obj.localToWorld(A1.set(1.16, 0, 0)); put('ring', pct('ring', 'Orbital ring'), A1, near && A1.dot(W.copy(camPos).normalize()) > 0); }
-    if (marks.get('solar')!.want > 0) { marks.get('solar')!.obj.localToWorld(A1.set(2.5, 0, 0)); put('solar', pct('solar', 'Orbital solar power'), A1, near && A1.dot(W.copy(camPos).normalize()) > 0); }
-    for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) put(`o:${o.id}`, o.name, dir(o.lat, o.lon, A1).multiplyScalar(1.003), h < 6, true);
     return out;
   }
+  const ORDER = [...WORLDS].sort((a, b) => Number(a.parent !== 'sun' && a.parent !== null) - Number(b.parent !== 'sun' && b.parent !== null) || b.r - a.r);
+  const behindEarth = (at: THREE.Vector3) => { W.copy(at).sub(eye); const L = W.length(); W.divideScalar(L); P.copy(home.group.position).sub(eye); const s = P.dot(W); return s < L && P.addScaledVector(W, -s).length() < 1; };
 
   function reveal(t: number, dt: number, v: RevealView) {
-    fit(LADDER[Math.max(1, level)]); measure(dt * 1000); rested = false;
-    world(t, dt); look(v.dist - 1, v.sunLon, 12, 0.05); uFade.value *= 0.62; originPts.visible = false;
-    dir(v.lat, v.lon, camPos).multiplyScalar(v.dist);
+    fit(LADDER[level]); pace(dt * 1000, performance.now()); rested = false;
+    world(t, dt);
+    solar.move(orbitT, t, v.dist);
+    const turn = sunAt() - v.sunLon * RAD;
+    centre.copy(home.pos); dir(v.lat, v.lon, eye).multiplyScalar(v.dist).applyAxisAngle(YUP, turn);
+    solar.update(orbitT, t, centre, eye, (size.h * solar.dpr.value) / (2 * Math.tan((v.fovDeg * RAD) / 2)));
+    dress(v.dist - 1, turn); uFade.value *= 0.62; originPts.visible = false;
     const { w, h: hh } = size;
-    camera.setViewOffset(w, hh, 0, v.shift * hh, w, hh); camera.aspect = w / hh; camera.fov = v.fovDeg;
-    camera.position.copy(camPos); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    renderer.render(scene, camera);
+    camera.setViewOffset(w, hh, 0, v.shift * hh, w, hh); camera.aspect = w / hh; camera.fov = v.fovDeg; camera.near = 0.05; camera.far = 9000;
+    camera.position.copy(eye); camera.up.copy(YUP); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    draw();
   }
 
-  const settled = () => Math.abs(Math.log(h / wH)) < 0.002 && Math.abs(lat - wLat) + Math.abs(lon - wLon) < 0.004 * Math.min(1, h * 4) && !dragging && pulseT === 0;
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (document.hidden) { last = now; return; }
     const real = now - last; last = now;
-    if (level > 0 && settled() && now > dirtyUntil) {
+    // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
+    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && pulseT === 0 && now > dirtyUntil) {
       if (rested) return;
-      fit(LADDER[0]); frame(now / 1000, 0.0001); rested = true; return;
+      fit(LADDER[0]); frame(now / 1000, 0); rested = true; return;
     }
-    if (rested) { rested = false; avg = 20; } else measure(real);
-    fit(LADDER[level]); frame(now / 1000, Math.min(0.5, real / 1000));
+    if (rested) rested = false; else pace(real, now);
+    fit(LADDER[level]); frame(now / 1000, Math.min(0.1, real / 1000));
   };
 
-  /* input */
-  const pts = new Map<number, { x: number; y: number }>(); let pinch = 0;
-  const touchIdle = () => { idleAt = time.value + 8; dirtyUntil = performance.now() + 250; };
-  const zoomBy = (f: number) => { wH = heightOf((H1 / wH) * f); touchIdle(); };
-  const hover = (e: PointerEvent) => {
-    const r = canvas.getBoundingClientRect(); let best: string | null = null, bd = 16;
-    if (h < 6) for (const o of origins) {
-      dir(o.lat, o.lon, P); if (P.dot(W.copy(camPos).sub(P).normalize()) < 0.05) continue;
-      const v = P.multiplyScalar(1.003).project(camera); const d = Math.hypot((v.x * 0.5 + 0.5) * r.width - (e.clientX - r.left), (0.5 - v.y * 0.5) * r.height - (e.clientY - r.top)); if (d < bd) { bd = d; best = o.id; }
+  /* ── the hand ── */
+  const pts = new Map<number, { x: number; y: number }>(); let pinch = 0, downAt = { x: 0, y: 0, t: 0 }, moved = false;
+  let trail: { t: number; az: number; el: number }[] = [];
+  const touch = () => { idleAt = time.value + 8; dirtyUntil = performance.now() + 300; };
+  const local = (e: { clientX: number; clientY: number }) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const ray = new THREE.Raycaster(), globe = new THREE.Sphere(new THREE.Vector3(), 1), ndc = new THREE.Vector2();
+  /** the angles, around the focus, of the ground at a point of the screen */
+  const groundAt = (x: number, y: number): [number, number] | null => { ndc.set((x / size.w) * 2 - 1, 1 - (y / size.h) * 2); ray.setFromCamera(ndc, camera); globe.radius = rig.focus.r * (rig.focus.id === 'sun' ? 1 : solar.grow); const p = ray.ray.intersectSphere(globe, P); if (!p) return null; p.applyQuaternion(Qi.copy(Q).invert()).normalize(); return [Math.atan2(-p.z, p.x), Math.asin(clamp(p.y, -1, 1))]; };
+  function zoomAt(f: number, x: number, y: number) {
+    touch();
+    if (f > 1 && wide > 0.12 && rig.flight >= 1) { // far out: come in on whatever is under the hand
+      let best: string | null = null, bd = 150;
+      for (const b of boxes) { const q = BY_ID.get(b.id); if (!q || (q.parent !== 'sun' && q.parent !== null)) continue; const dd = Math.hypot(b.x - x, b.y - y); if (dd < bd) { bd = dd; best = b.id; } }
+      if (best && best !== rig.focus.id) { rig.swap(focusOf(best)); jumping = true; }
     }
-    if (best !== hoverOrigin) { hoverOrigin = best; dirtyUntil = performance.now() + 120; }
+    const h0 = rig.targetHeight; rig.zoom(f); const h1 = rig.targetHeight;
+    if (wide < 0.02 && rig.flight >= 1 && (f > 1 || h0 < 0.5)) { const g = groundAt(x, y), c = groundAt(size.w / 2, size.h / 2); if (g && c) { const k = clamp(1 - h1 / h0, -0.5, 0.5) * sstep(3.2, 1.2, h0); rig.turn(wrap(g[0] - c[0]) * k, (g[1] - c[1]) * k); } }
+  }
+  const pick = (x: number, y: number): { origin?: string; body?: string } | null => {
+    if (rig.focus.id === 'earth' && rig.height < 6) { let best: string | null = null, bd = 16; for (const o of origins) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); if (behindEarth(A)) continue; const v = B.copy(A).project(camera), dd = Math.hypot((v.x * 0.5 + 0.5) * size.w - x, (0.5 - v.y * 0.5) * size.h - y); if (dd < bd) { bd = dd; best = o.id; } } if (best) return { origin: best }; }
+    let best: string | null = null, bd = Infinity;
+    for (const b of boxes) { if (!BY_ID.has(b.id)) continue; const inText = b.w > 0 && x > b.x - 8 && x < b.x + b.w && Math.abs(y - b.y) < 13; const dd = Math.hypot(b.x - x, b.y - y) - b.r; if (inText || dd < 14) { const s = inText ? 0 : Math.max(0, dd); if (s < bd) { bd = s; best = b.id; } } }
+    return best && (best !== rig.focus.id || wide > 0.02) ? { body: best } : null;
   };
-  const home = () => { wH = H1; touchIdle(); };
-  const down = (e: PointerEvent) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); dragging = true; canvas.setPointerCapture?.(e.pointerId); };
+  const hover = (e: PointerEvent) => { const p = local(e), hit = pick(p.x, p.y); canvas.style.cursor = hit ? 'pointer' : ''; const o = hit?.origin ?? null; if (o !== hoverOrigin) { hoverOrigin = o; dirtyUntil = performance.now() + 150; } };
+  const goTo = (id = 'earth', height = STOP[id] ?? 2.6) => {
+    if (!BY_ID.has(id)) return; touch();
+    if (id === rig.focus.id) { rig.zoomTo(height); return; }
+    rig.go(focusOf(id), height, solar.bodies.get(id)!.pos.distanceTo(centre)); jumping = true;
+    // arrive on the sunny side
+    const s = W.copy(solar.bodies.get(id)!.pos).negate(); if (id !== 'earth') s.applyQuaternion(Qi.copy(ECLIPTIC).invert());
+    if (id !== 'sun') rig.aim(Math.atan2(-s.z, s.x) - 0.75, 0.28);
+    else rig.aim(rig.az, 0.42);
+    if (opts.reducedMotion) { rig.snap(); jumping = false; jump.set(0, 0, 0); }
+  };
+  const down = (e: PointerEvent) => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture?.(e.pointerId); rig.grab(); trail = [];
+    if (pts.size === 1) { downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = false; } else moved = true;
+  };
   const move = (e: PointerEvent) => {
     const p = pts.get(e.pointerId); if (!p) { hover(e); return; }
-    if (pts.size === 2) { const o = [...pts.entries()].find(([k]) => k !== e.pointerId)![1]; const d = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (pinch) zoomBy(d / pinch); pinch = d; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); return; }
-    const k = (Math.min(h, 1.6) * 62) / canvas.clientHeight; wLon -= ((e.clientX - p.x) * k) / Math.max(0.25, Math.cos(lat * RAD)); wLat = clamp(wLat + (e.clientY - p.y) * k, -86, 86);
-    p.x = e.clientX; p.y = e.clientY; touchIdle();
+    if (pts.size === 2) { const o = [...pts.entries()].find(([k]) => k !== e.pointerId)![1]; const d = Math.hypot(e.clientX - o.x, e.clientY - o.y), m = local({ clientX: (e.clientX + o.x) / 2, clientY: (e.clientY + o.y) / 2 }); if (pinch) zoomAt(d / pinch, m.x, m.y); pinch = d; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); return; }
+    if (!moved && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 4) return;
+    moved = true;
+    // the ground stays under the hand
+    const k = Math.min(rig.height * 2 * Math.tan((camera.fov * RAD) / 2), 2.4) / size.h, dAz = (-(e.clientX - p.x) * k) / Math.max(0.25, Math.cos(rig.el)), dEl = (e.clientY - p.y) * k;
+    rig.turn(dAz, dEl); trail.push({ t: performance.now(), az: dAz, el: dEl }); if (trail.length > 24) trail.shift();
+    p.x = e.clientX; p.y = e.clientY; touch();
   };
-  const up = (e: PointerEvent) => { pts.delete(e.pointerId); pinch = 0; dragging = pts.size > 0; };
-  const wheel = (e: WheelEvent) => { e.preventDefault(); zoomBy(Math.exp(-clamp(e.deltaY, -120, 120) * 0.0022)); };
+  const up = (e: PointerEvent) => {
+    const was = pts.delete(e.pointerId); pinch = 0; if (pts.size || !was) return;
+    const now = performance.now(), recent = trail.filter(q => now - q.t < 90), span = Math.max(16, now - (recent[0]?.t ?? now));
+    if (!opts.reducedMotion && recent.length > 1) rig.release((recent.reduce((s, q) => s + q.az, 0) / span) * 1000, (recent.reduce((s, q) => s + q.el, 0) / span) * 1000); else rig.release(0, 0);
+    if (!moved && e.type === 'pointerup' && now - downAt.t < 500) { const p = local(e), hit = pick(p.x, p.y); if (hit?.origin) opts.onPick?.(hit.origin); else if (hit?.body) goTo(hit.body); }
+  };
+  const wheel = (e: WheelEvent) => { e.preventDefault(); const p = local(e), unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1; zoomAt(Math.exp(-clamp(e.deltaY * unit, -160, 160) * (e.ctrlKey ? 0.009 : 0.0026)), p.x, p.y); };
+  const twice = (e: MouseEvent) => { const p = local(e); if (!pick(p.x, p.y)) goTo(); };
   const key = (e: KeyboardEvent) => {
-    const s = Math.min(h, 1.6) * 6;
-    if (e.key === 'ArrowLeft') wLon -= s; else if (e.key === 'ArrowRight') wLon += s; else if (e.key === 'ArrowUp') wLat = clamp(wLat + s, -86, 86); else if (e.key === 'ArrowDown') wLat = clamp(wLat - s, -86, 86);
-    else if (e.key === '+' || e.key === '=') zoomBy(1.35); else if (e.key === '-') zoomBy(1 / 1.35); else if (e.key === '0') home(); else return;
-    e.preventDefault(); e.stopPropagation(); touchIdle();
+    const s = Math.min(rig.height, 1.6) * 0.16;
+    if (e.key === 'ArrowLeft') rig.turn(-s, 0); else if (e.key === 'ArrowRight') rig.turn(s, 0); else if (e.key === 'ArrowUp') rig.turn(0, s); else if (e.key === 'ArrowDown') rig.turn(0, -s);
+    else if (e.key === '+' || e.key === '=') rig.zoom(1.5); else if (e.key === '-') rig.zoom(1 / 1.5); else if (e.key === '0') goTo(); else return;
+    e.preventDefault(); e.stopPropagation(); touch();
   };
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', key); canvas.addEventListener('dblclick', home);
+  canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', key); canvas.addEventListener('dblclick', twice);
   const ro = new ResizeObserver(() => resize()); ro.observe(canvas);
   resize();
   // build the shaders off the main thread where the browser can, so the page never freezes for them
-  for (const m of marks.values()) m.obj.visible = true;
-  await Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise(r => setTimeout(r, 12000))]);
-  for (const m of marks.values()) m.obj.visible = false;
+  solar.bake(renderer);
+  const shown: [THREE.Object3D, boolean][] = []; scene.traverse(o => { shown.push([o, o.visible]); o.visible = true; });
+  await Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise(r => setTimeout(r, 15000))]);
+  for (const [o, v] of shown) o.visible = v;
+  let maps = false;
 
   const api: EarthScene = {
-    setState(l, on, instant) {
-      Object.assign(goal, { Ice: l.ice, Fire: l.fire, Farm: l.farm, City: l.city, Ind: l.industry, Elec: l.electric, Net: l.network, Fut: l.future });
-      for (const [id, m] of marks) m.want = on.get(id) ?? 0;
-      moonAmt.want = on.get('moon') ?? 0; marsAmt.want = on.get('mars') ?? 0;
-      if (instant) { for (const k of Object.keys(goal)) lv[k].value = goal[k]; for (const [id, m] of marks) grown.set(id, m.want); moonAmt.on = moonAmt.want; marsAmt.on = marsAmt.want; }
+    setState(l, on, instant, named = true) {
+      naming = named;
+      Object.assign(goal, { Ice: l.ice, Fire: l.fire, Farm: l.farm, City: l.city, Ind: l.industry, Elec: l.electric, Net: l.network, Fut: l.future, Sys: l.system });
+      want.clear(); for (const [id, g] of on) want.set(id, g);
+      if (instant) { for (const k of Object.keys(goal)) lv[k].value = goal[k]; for (const id of [...marks.keys(), ...AWAY]) grown.set(id, want.get(id) ?? 0); }
       dirtyUntil = performance.now() + (instant ? 300 : 3000);
     },
     setOrigins(list, latest) {
@@ -429,26 +497,26 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       origins.forEach((o, i) => { dir(o.lat, o.lon, P).multiplyScalar(1.003); pos.setXYZ(i, P.x, P.y, P.z); big.setX(i, o.id === latest ? 1 : 0); });
       pos.needsUpdate = true; big.needsUpdate = true; oGeo.setDrawRange(0, origins.length); dirtyUntil = performance.now() + 200;
     },
-    pulse(a, o) {
-      if (opts.reducedMotion) return;
-      let at: [number, number] | null = a !== undefined && o !== undefined ? [a, o] : null;
-      if (!at) { let bd = 9; for (let i = 0; i < 8; i++) { const c = CITIES[Math.floor(Math.random() * CITIES.length)]; const g = dir(...c, A).angleTo(dir(lat, lon, B)); if (g < bd) { bd = g; at = c; } } }
-      dir(...at!, A); uPulse.value.set(A.x, A.y, A.z, 0.001); pulseT = 0.001;
+    pulse(a, o) { if (opts.reducedMotion) return; dir(a, o, A); uPulse.value.set(A.x, A.y, A.z, 0.001); pulseT = 0.001; },
+    lookAt(a, o, height, instant) {
+      if (instant) {
+        if (rig.focus.id !== 'earth') { rig.go(focusOf('earth'), HOME, 1); rig.snap(); jumping = false; }
+        solar.move(orbitT, time.value, 3); upright = 0;
+        const az = sunAt() - 52 * RAD; spin = az - o * RAD; rig.aim(az, a * RAD, height ?? HOME); rig.snap();
+      } else { if (rig.focus.id !== 'earth') goTo(); rig.aim(spin + o * RAD, a * RAD, height); }
+      touch();
     },
-    zoomTo(z) { wH = heightOf(z); touchIdle(); },
-    zoomBy,
-    lookAt(a, o, z, instant) {
-      wLat = clamp(a, -86, 86); wLon = lon + (((o - lon + 540) % 360 + 360) % 360 - 180); if (z) wH = heightOf(z);
-      if (instant) { lat = wLat; lon = wLon; h = wH; sunLon = lon + 52; }
-      idleAt = time.value + 8; dirtyUntil = performance.now() + 600;
-    },
+    goTo, zoomBy(f) { rig.zoom(f); touch(); },
     resize, frame, reveal,
-    start() { if (!raf) { rested = false; dirtyUntil = performance.now() + 400; last = performance.now(); raf = requestAnimationFrame(loop); } },
+    start() {
+      if (!maps) { maps = true; const go = () => solar.loadMaps(opts.solarMaps); const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback; if (ric) ric(go, { timeout: 2500 }); else setTimeout(go, 800); }
+      if (!raf) { rested = false; dirtyUntil = performance.now() + 400; last = performance.now(); raf = requestAnimationFrame(loop); }
+    },
     stop() { cancelAnimationFrame(raf); raf = 0; },
     dispose() {
       api.stop(); ro.disconnect(); canvas.removeEventListener('webglcontextlost', lost);
-      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('keydown', key); canvas.removeEventListener('dblclick', home);
-      for (const x of trash) x.dispose(); for (const t of Object.values(T)) t.dispose(); renderer.dispose();
+      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('keydown', key); canvas.removeEventListener('dblclick', twice);
+      solar.dispose(); for (const x of trash) x.dispose(); for (const t of Object.values(T)) t.dispose(); renderer.dispose();
     },
   };
   return api;

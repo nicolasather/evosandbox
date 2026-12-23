@@ -1,4 +1,4 @@
-import { detectQuality, prefersReducedMotion } from '@/lib/perf';
+import { prefersReducedMotion } from '@/lib/perf';
 import { createEarthScene, type EarthScene, type FrameInfo, type TextureUrls } from './scene';
 
 /* ONE Earth for the whole game: one canvas, one GPU context, one set of maps. The Earth tab and the globe reveal take turns showing
@@ -17,6 +17,7 @@ export interface EarthHost {
   loaded: { n: number; of: number };
   onFrame: ((f: FrameInfo) => void) | null;
   onLoad: ((n: number, of: number) => void) | null;
+  onPick: ((origin: string) => void) | null;
 }
 
 let host: EarthHost | null = null;
@@ -35,13 +36,14 @@ export function earthHost(): EarthHost {
   if (host) return host;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
-  const h: EarthHost = { canvas, scene: null, ready: Promise.resolve(null), loaded: { n: 0, of: 5 }, onFrame: null, onLoad: null };
+  const h: EarthHost = { canvas, scene: null, ready: Promise.resolve(null), loaded: { n: 0, of: 5 }, onFrame: null, onLoad: null, onPick: null };
   h.ready = createEarthScene(canvas, EARTH_TEXTURES, {
     onFrame: f => h.onFrame?.(f),
     onLoad: (n, of) => { h.loaded = { n, of }; h.onLoad?.(n, of); },
     onLost: () => dropHost(h),
     reducedMotion: prefersReducedMotion(),
-    tier: { high: 0, medium: 1, low: 2 }[detectQuality()],
+    onPick: id => h.onPick?.(id),
+    solarMaps: '/kardashev/solar/',
   }).then(s => { if (host !== h) { s.dispose(); return null; } h.scene = s; return s; }).catch(() => { host = null; return null; }); // a later visit may try again
   host = h;
   return h;

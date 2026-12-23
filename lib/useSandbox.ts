@@ -12,6 +12,7 @@ import { regionGateFor } from './trade/gate';
 import { tradeStore } from './trade/store';
 import type { ActionId, CombineResult, Db, Discovery, ProcessResult, RegionLockInfo, ViewId } from './types';
 import { afterWorld } from './world/bus';
+import { gameScale } from './kardashev/engine';
 import { retentionBus } from './retention/bus';
 import { emitHere } from './characters/bus';
 import { aiGenEnabled, createAiRuntime, type AiOutcome } from './ai-gen/client/runtime';
@@ -56,7 +57,7 @@ const SETTLE_MS = 520;
  * useSyncExternalStore, which is also what keeps hydration honest.
  */
 export function useSandbox(opts: { reactions?: boolean } = {}) {
-  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions }));
+  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale() }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
 
   // Developer Beta only: a changed override re-derives the era/tier gates, and the console can reach this engine.
@@ -100,6 +101,20 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
     setToasts(list => [...list.slice(-2), { ...t, key }]);
     later(() => setToasts(list => list.filter(x => x.key !== key)), ms);
   }, [later]);
+
+  /* what the Kardashev scale brought by itself (lib/kardashev/rules.ts): told once, after any globe reveal */
+  useEffect(() => {
+    const gifts = engine.takeScaleGifts();
+    if (!gifts.length) return;
+    const names = (ids: string[]) => ids.map(i => engine.get(i)?.n ?? i).join(', ');
+    // an old save passing several at once gets one line, not a queue
+    const last = gifts[gifts.length - 1];
+    const all = gifts.flatMap(g => g.ids);
+    afterWorld(() => pushToast({
+      kind: 'world', title: gifts.length > 1 ? `The scale reached ${last.k.toFixed(1)}` : `${last.k.toFixed(1)}: ${last.name}`,
+      sub: gifts.length > 1 ? `${all.length} essentials came to you, up to ${names(last.ids)}.` : `${names(last.ids)} came to you.`, node: engine.get(last.ids[0]),
+    }, 7500), engine.peekWorldEvents() > 0);
+  }, [engine, version, pushToast]);
 
   const clearSlots = useCallback(() => { setSlotA(null); setSlotB(null); }, []);
 

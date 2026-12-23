@@ -1,8 +1,8 @@
 import '@/lib/expansion/envOn';
 import cfg from '@/data/kardashev/config.json';
-import { buildKardashev, kardashev, kOfWatts, wattsOf, whenInHistory, type KItem } from '../index';
+import { buildKardashev, kardashev, kOfWatts, wattsOf, worldAt, yearAt, yearText, type KItem } from '../index';
 import { kardashevModel } from '../static';
-import { landmarksOf, LANDMARKS } from '../features';
+import { landmarksAt, landmarksOf, LANDMARKS, levelsOf } from '../features';
 import { roleOf, weigh, reason } from '../weigh';
 import { liveK, madeBy } from '../live';
 import { Engine } from '@/lib/engine';
@@ -42,12 +42,26 @@ describe('the scale', () => {
     expect(kardashev(buildKardashev([], [], cfg), []).k).toBe(cfg.startK);
   });
   test('watts and K are inverse', () => { expect(kOfWatts(wattsOf(0.73))).toBeCloseTo(0.73, 12); });
-  test('says when the real world passed a level', () => {
-    expect(whenInHistory(m, 0.1)).toBe('Before people used fire');
-    expect(whenInHistory(m, 0.614)).toBe('The real world passed this around 1900');
-    expect(whenInHistory(m, 0.73)).toBe('Level with the world of today');
-    expect(whenInHistory(m, 0.8)).toBe('Beyond the world of today');
-    expect(whenInHistory(m, 0.391)).toMatch(/BCE/);
+  test('gives the year of a level: read off history, then a forecast from the growth of energy use', () => {
+    expect(yearAt(m, 0)).toEqual({ year: -3300000, forecast: false });
+    expect(yearAt(m, 0.391).year).toBeLessThan(0);
+    expect(Math.round(yearAt(m, 0.614).year)).toBe(1900);
+    expect(yearAt(m, 0.73).forecast).toBe(false);
+    const one = yearAt(m, 1), two = yearAt(m, 2);
+    expect(one.forecast).toBe(true); expect(one.year).toBeGreaterThan(2600); expect(one.year).toBeLessThan(2800);
+    expect(two.year - one.year).toBeCloseTo((10 * Math.LN10) / Math.log(1 + cfg.forecast.growthPerYear), 6);
+    let last = -Infinity; for (let k = 0; k <= 2; k += 0.01) { const y = yearAt(m, k).year; expect(y).toBeGreaterThanOrEqual(last); last = y; }
+    expect([yearText(-3300000), yearText(-12034), yearText(-2000), yearText(1903), yearText(2712)]).toEqual(['3.3 million BCE', '12,000 BCE', '2,000 BCE', '1900', '2700']);
+  });
+  test('key inventions carry most of an era', () => {
+    const era = [...m.items.values()].filter(i => i.era === 'electric' && i.itemClass === 'real_world');
+    const sum = (f: (i: KItem) => boolean) => era.filter(f).reduce((s, i) => s + m.gain.get(i.id)!, 0);
+    expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(0.7, 2);
+  });
+  test('looking ahead: eras fill in order and the future opens after today', () => {
+    expect(worldAt(m, 0.4).share.simulation).toBe(0);
+    expect(worldAt(m, 0.73).share.simulation).toBeCloseTo(1, 9);
+    expect(worldAt(m, 0.73).frontier).toBe(0); expect(worldAt(m, 1).frontier).toBe(1);
   });
 });
 
@@ -82,6 +96,12 @@ describe('landmarks', () => {
     const has = new Set(['dyson_sphere']);
     expect(landmarksOf(has, 0.8).get('sphere')).toBeLessThan(0.1);
     expect(landmarksOf(has, 2).get('sphere')).toBe(1);
+  });
+  test('looking ahead shows them in their time', () => {
+    expect(landmarksAt(0.5).size).toBe(0); expect([...landmarksAt(0.72).keys()]).toEqual(['station']);
+    expect(landmarksAt(1).get('ring')).toBe(1); expect(landmarksAt(1).has('sphere')).toBe(false);
+    expect([...landmarksAt(2).values()].every(x => x === 1)).toBe(true); expect(landmarksAt(2).size).toBe(LANDMARKS.length);
+    expect(levelsOf(worldAt(m, 1.5)).system).toBeCloseTo(0.5, 9);
   });
 });
 

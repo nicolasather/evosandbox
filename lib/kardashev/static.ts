@@ -19,7 +19,7 @@ function shipped() {
   for (const n of d.nodes.values()) {
     const w = weigh({ id: n.id, name: names.get(n.id) ?? n.id, cat: n.cat, itemClass: n.itemClass, key: n.weight, opens: opens.get(n.id) ?? 0 }, cfg.weights);
     why.set(n.id, w);
-    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight });
+    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key });
   }
   base = { items, why, eras: d.eras.map(e => e.id) };
   return base;

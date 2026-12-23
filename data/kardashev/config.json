@@ -1,8 +1,9 @@
 {
-  "_note": "K = (log10(P) - 6) / 10, P in watts (Sagan's interpolation of Kardashev 1964). eras.k = K of the real world at the END of each era. ESTIMATES: before 1800, world population x energy use per person after Earl Cook, 'The flow of energy in an industrial society', Scientific American, 1971 (2,000 / 5,000 / 12,000 / 26,000 kcal per person per day); from 1800, world primary energy (Smil 2017 and the Energy Institute, as published by Our World in Data). Exact figures still to be checked against those tables (source_required). Change numbers here only; the code re-fits itself to any number of items.",
-  "startK": 0.1,
+  "_note": "K = (log10(P) - 6) / 10, P in watts (Sagan's interpolation of Kardashev 1964). eras.k = K of the real world at the END of each era. k 0 = 1 MW, about 10,000 people living on food alone. ESTIMATES: before 1800, world population x energy use per person after Earl Cook, 'The flow of energy in an industrial society', Scientific American, 1971 (2,000 / 5,000 / 12,000 / 26,000 kcal per person per day); from 1800, world primary energy (Smil 2017 and the Energy Institute, as published by Our World in Data). Exact figures still to be checked against those tables (source_required). Change numbers here only; the code re-fits itself to any number of items.",
+  "startK": 0,
   "todayK": 0.73,
   "eras": {
+    "_start": { "k": 0, "year": -3300000 },
     "origins": { "k": 0.2, "year": -200000 },
     "fire": { "k": 0.286, "year": -40000, "label": "Fire" },
     "settlement": { "k": 0.33, "year": -8000 },
@@ -22,6 +23,11 @@
     "_note": "Room above todayK for future and speculative items. It grows with the catalogue: ceiling = todayK + (1 - todayK) * (W / typeOneAt) ^ exponent, W = total weight of those items. No upper limit.",
     "typeOneAt": 18000,
     "exponent": 0.75
+  },
+  "forecast": {
+    "_note": "Years beyond today. Growth of world energy use per year, worked out from Zhang et al., Scientific Reports 13, 11305 (2023), doi 10.1038/s41598-023-38351-y: K 0.7276 now, 0.7449 in 2060, which is about 0.95% a year. A forecast, not a fact.",
+    "fromYear": 2025,
+    "growthPerYear": 0.0095
   },
   "weights": {
     "_note": "Optional: item id -> weight, when the automatic rule (lib/kardashev/weigh.ts) misjudges an item."

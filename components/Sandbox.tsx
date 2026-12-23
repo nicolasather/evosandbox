@@ -451,7 +451,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
-          {view === 'kardashev' && <EarthView engine={engine} version={version} />}
+          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
           {(view === 'museum' || museumMounted) && (
             <MuseumGallery engine={engine} version={version} active={view === 'museum'} onOpen={openExhibit} blocked={gate !== null} />
           )}

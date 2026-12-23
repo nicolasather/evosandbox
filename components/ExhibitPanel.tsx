@@ -114,8 +114,11 @@ function Closed({
   const d = engine.distance(node.id);
   const tier = node.stone_age_tier ? engine.gate(node.stone_age_tier) : null;
   const gate = engine.eraGate(node.era);
+  const early = engine.timeLock(node);
   const status = gate
     ? `${gate.eraName} is still closed — ${gate.blockerName} has ${gate.required - gate.requiredDone} major ${gate.required - gate.requiredDone === 1 ? 'invention' : 'inventions'} to find (${gate.requiredDone} / ${gate.required}).`
+    : early
+    ? early.reserved ? early.message : `Its time has not come: it opens when your world reaches ${early.opensAt.toFixed(3)} on the Kardashev scale (now ${early.now.toFixed(3)}).`
     : tier && !tier.open
     ? `Opens with the ${tier.name} stage.`
     : d === 0 ? 'Within reach — you already hold what it takes.'

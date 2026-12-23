@@ -1,7 +1,7 @@
 /* GLSL for the Kardashev Earth. Everything is computed from the unit position on the sphere, so detail keeps appearing as the camera
    comes closer: the photographs give the real shapes down to ~10 km, noise gives plausible (NOT real) ground below that. */
 
-const NOISE = /* glsl */ `
+export const NOISE = /* glsl */ `
 float h13(ivec3 p){uvec3 q=uvec3(p)*uvec3(1597334673U,3812015801U,2798796415U);uint n=(q.x^q.y^q.z)*1597334673U;n^=n>>15;n*=2246822519U;n^=n>>13;return float(n)*(1./4294967295.);}
 vec4 nd(vec3 x){ivec3 i=ivec3(floor(x));vec3 w=fract(x);vec3 u=w*w*w*(w*(w*6.-15.)+10.);vec3 du=30.*w*w*(w*(w-2.)+1.);
  float a=h13(i),b=h13(i+ivec3(1,0,0)),c=h13(i+ivec3(0,1,0)),d=h13(i+ivec3(1,1,0)),e=h13(i+ivec3(0,0,1)),f=h13(i+ivec3(1,0,1)),g=h13(i+ivec3(0,1,1)),h=h13(i+ivec3(1,1,1));
@@ -70,12 +70,12 @@ void main(){
  vec2 fq=rot(ra)*pl*2300.; float fpx=px*2300.; vec2 id=floor(fq); if(h13(ivec3(id,2))>.45){fq.x*=2.;id=vec2(floor(fq.x)+.0,id.y+7000.);}else if(h13(ivec3(id,4))>.5){fq.y*=3.;id=vec2(id.x+9000.,floor(fq.y));}
  float r1=h13(ivec3(id,7)),r2=h13(ivec3(id,9)); vec3 crop=mix(vec3(.07,.1,.026),vec3(.21,.165,.072),r1*r1); crop=mix(crop,vec3(.12,.085,.05),step(.76,r2)); crop*=.86+.28*h13(ivec3(id,13));
  float fw=clamp(fpx,0.,.5); float hedge=max(line(fq.x,.02,fw*1.5),line(fq.y,.02,fw*1.5))*(1.-smoothstep(.1,.5,fpx));
- crop*=1.-.45*hedge; crop=mix(crop,vec3(.115,.118,.04),smoothstep(.25,1.,fpx));
+ crop*=1.-.3*hedge; crop=mix(crop,vec3(.115,.118,.04),smoothstep(.25,1.,fpx));
  ground=mix(ground,crop*(1.+n1.x*.25),reach*.62*uFarm*(1.-dry*.5));
 
  float bf=17000.; vec2 bq=rot(ra*.6)*pl*bf; float bpx=px*bf; float near=1.-smoothstep(.16,.5,bpx); vec2 bid=floor(bq); float br=h13(ivec3(bid,3));
  float st=max(line(bq.x,.055,bpx*1.2+.01),line(bq.y,.055,bpx*1.2+.01)); float ave=max(line(bq.x*.125,.022,bpx*.2+.004),line(bq.y*.125,.022,bpx*.2+.004))*(1.-smoothstep(1.2,3.6,bpx)); float mid=1.-smoothstep(1.4,4.,bpx);
- float cth=1.02-uCity*.86; float ur=nl+n1.x*.42*mag+(h13(ivec3(floor(bq*.125),17))-.5)*.2*mid; float urban=smoothstep(cth,cth+.3,ur)*step(.01,uCity);
+ float cth=1.02-uCity*.78; float ur=nl+n1.x*(.42+.5*mag)*mag+(h13(ivec3(floor(bq*.125),17))-.5)*.2*mid; float urban=smoothstep(cth,cth+.3,ur)*step(.01,uCity);
  vec3 block=mix(vec3(.075,.072,.07),vec3(.2,.188,.176),br*br); block=mix(block,vec3(.07,.1,.035),step(.86,h13(ivec3(bid,5))));
  vec3 cityC=mix(vec3(.125,.12,.114)*(1.+n1.x*.5),mix(block,vec3(.04),st),near); cityC=mix(cityC,vec3(.05),ave*.7);
  ground=mix(ground,cityC,urban*.82);
@@ -83,6 +83,7 @@ void main(){
  /* future: solar fields in the deserts */
  vec2 sq=vec2(lon*cl,lat)*150.; vec2 sid=floor(sq); vec2 sf=fract(sq); float son=step(h13(ivec3(sid,21)),uFut*.75)*step(.45,dry)*step(.02,uFut);
  float pan=son*step(.12,sf.x)*step(.12,sf.y); float pf=line(sq.x*16.,.05,px*2400.*1.3)*.5+line(sq.y*16.,.05,px*2400.*1.3)*.5;
+ {float k=smoothstep(.12,.5,px*150.);pan=mix(pan,uFut*.42*smoothstep(.4,.6,dry)*smoothstep(-.3,.3,n0.x+.1),k);}
  ground=mix(ground,vec3(.018,.026,.055)+pf*.1*(1.-smoothstep(.2,.8,px*2400.)),pan*.9);
 
  /* sea */
@@ -141,40 +142,12 @@ void main(){ vec3 p=normalize(vP); float px=max(length(dFdx(p)),length(dFdy(p)))
  #include <colorspace_fragment>
 }`;
 
+/* A shell of air around any world: densest at the limb, warm where the Sun sets. uH = how quickly it thins, uSky = its colour. */
 export const AIR_FRAG = /* glsl */ `
-precision highp float; in vec3 vP; in vec3 vW;  uniform vec3 uSun,uCam;
-void main(){ vec3 d=normalize(vW-uCam); float t=max(-dot(uCam,d),0.); vec3 c=uCam+d*t; float b=length(c); vec3 n=c/b; float sd=dot(n,uSun);
- float dens=exp(-max(b-1.,0.)/.0075); float lit=smoothstep(-.28,.22,sd);
- vec3 col=mix(vec3(1.,.42,.16),vec3(.27,.52,1.),smoothstep(-.12,.2,sd)); float fwd=pow(max(dot(d,uSun),0.),18.);
- gl_FragColor=vec4(col*(1.+fwd*2.5),dens*lit*.95);
+precision highp float; in vec3 vP; in vec3 vW; uniform vec3 uSun,uCam,uSky,uDusk; uniform float uShell,uH,uGain;
+void main(){ vec3 d=normalize(vP*uShell-uCam); float t=max(-dot(uCam,d),0.); vec3 c=uCam+d*t; float b=length(c); vec3 n=c/b; float sd=dot(n,uSun);
+ float dens=exp(-max(b-1.,0.)/uH); float lit=smoothstep(-.28,.22,sd);
+ vec3 col=mix(uDusk,uSky,smoothstep(-.12,.2,sd)); float fwd=pow(max(dot(d,uSun),0.),18.);
+ gl_FragColor=vec4(col*(1.+fwd*2.5),dens*lit*uGain);
  #include <colorspace_fragment>
 }`;
-
-export const PLANET_FRAG = /* glsl */ `
-precision highp float; precision highp int; in vec3 vP; in vec3 vL;
-uniform vec3 uA,uB,uC; uniform float uBands,uAmt; uniform int uKind;
-${NOISE}
-void main(){ vec3 p=normalize(vP); float px=max(length(dFdx(p)),length(dFdy(p))); vec4 n=fbm(p*vec3(1.,uBands>0.?3.:1.,1.),uBands>0.?3.:4.,8,px); vec3 c;
- if(uBands>0.){float b=sin((p.y+n.x*.05)*uBands+n.x*1.4);c=mix(uA,uB,b*.5+.5);c=mix(c,uC,smoothstep(.35,.8,n.x));}
- else c=mix(uA,uB,smoothstep(-.35,.45,n.x));
- vec3 N=normalize(p-(n.yzw-p*dot(n.yzw,p))*(uBands>0.?0.:.035)); vec3 L=normalize(vL);
- if(uKind==1){for(int i=0;i<3;i++){float f=5.*pow(2.3,float(i));vec3 q=p*f;ivec3 cc=ivec3(floor(q));for(int k=0;k<8;k++){ivec3 z=cc+ivec3(k&1,(k>>1)&1,(k>>2)&1)-ivec3(step(fract(q),vec3(.5)));vec3 ctr=(vec3(z)+.2+.6*vec3(h13(z),h13(z+9),h13(z+31)));float r=.18+.3*h13(z+50);float dd=distance(q,ctr)/r;float w=step(h13(z+70),.55);c*=1.+w*(smoothstep(1.,.86,dd)*-.16+exp(-pow((dd-1.)/.12,2.))*.24);}}
-  c=mix(c,uC,smoothstep(.12,.5,n.x)*.7);}
- if(uKind==2){float w=smoothstep(.02,.1,-n.x+uAmt*.32-.22)*uAmt; vec3 gr=mix(vec3(.09,.16,.05),vec3(.34,.24,.12),smoothstep(-.1,.4,n.x)); c=mix(c,gr,uAmt*.85); c=mix(c,vec3(.015,.05,.11),w); c=mix(c,vec3(.85),smoothstep(.86,.93,abs(p.y)+n.x*.05));}
- float d=max(dot(N,L),0.); vec3 col=c*(d*2.6+.012);
- if(uKind==1&&uAmt>0.){vec3 q=p*34.;ivec3 z=ivec3(floor(q));vec3 ctr=normalize((vec3(z)+.5)/34.);float on=step(h13(z+3),.13*uAmt);col+=vec3(1.,.85,.62)*on*exp(-pow(distance(p,ctr)/max(px*1.3,.0035),2.))*(1.-smoothstep(-.05,.15,dot(p,L)))*1.6;}
- gl_FragColor=vec4(col,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
-}`;
-
-export const SUN_FRAG = /* glsl */ `
-precision highp float; precision highp int; in vec3 vP; in vec3 vW;  uniform float uTime; uniform vec3 uCam;
-${NOISE}
-void main(){vec3 p=normalize(vP);float px=max(length(dFdx(p)),length(dFdy(p)));vec4 n=fbm(p+uTime*.004,7.,7,px);float m=max(dot(p,normalize(uCam-vW)),0.);vec3 c=mix(vec3(1.,.42,.09),vec3(1.,.9,.66),clamp(m*.9+n.x*.35,0.,1.));gl_FragColor=vec4(c*(.55+.6*m),1.);
- #include <colorspace_fragment>
-}`;
-
-export const PLANET_VERT = /* glsl */ `
-out vec3 vP; out vec3 vL; uniform vec3 uSunPos;
-void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vL=transpose(mat3(modelMatrix))*(uSunPos-w.xyz); gl_Position=projectionMatrix*viewMatrix*w; }`;

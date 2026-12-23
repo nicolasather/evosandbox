@@ -64,6 +64,22 @@ export default function MethodPage() {
       </section>
 
       <section>
+        <h2>The Earth and the scale</h2>
+        <p>
+          The Kardashev value and its years are estimates. Up to today they follow history; after that
+          they assume that energy use keeps growing 0.95% a year, worked out from Zhang and others,{' '}
+          <a href="https://doi.org/10.1038/s41598-023-38351-y">Scientific Reports, 2023</a>. The same authors warn
+          that on today&rsquo;s course Type I could take far longer.
+        </p>
+        <p>
+          The Earth is made from NASA imagery. Planet and Moon maps are by{' '}
+          <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, licensed{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, re-encoded. Sizes and distances in the
+          solar system are squeezed so that everything fits in one view.
+        </p>
+      </section>
+
+      <section>
         <h2>What the numbers are</h2>
         <table className="w-full border-collapse text-[13.5px]">
           <tbody>

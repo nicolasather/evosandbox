@@ -7,7 +7,8 @@
    How it works, and how it re-fits itself:
      - Each era owns a fixed slice of the scale: from where the real world stood when the era began to where it stood when it ended
        (config `eras`). Finishing every item of an era earns its whole slice.
-     - Inside an era the slice is shared by weight (weigh.ts: energy role x key technology x reach). Add 100 items to an era and the
+     - Inside an era, KEY_SHARE of the slice belongs to its major inventions and the rest to everything else (Model C, 17/12/2026:
+       quantity cannot replace the key technologies). Each part is shared by weight (weigh.ts: energy role x key technology x reach). Add 100 items to an era and the
        same slice is shared by more items; the end of the era stays where history puts it.
      - An era with very few items would make each of them far too heavy, so it pools its slice with the era after it until it has
        enough of its own (THIN).
@@ -16,12 +17,13 @@
      - An era the config does not know gets a slice of its own between its neighbours. */
 
 export type KClass = 'real_world' | 'future' | 'speculative' | 'non_civilization';
-export interface KItem { id: string; era: string; itemClass: KClass; weight: number }
+export interface KItem { id: string; era: string; itemClass: KClass; weight: number; /** one of the world's major inventions */ key?: boolean }
 export interface KConfig {
   startK: number;
   todayK: number;
   eras: Readonly<Record<string, { k: number; year: number; label?: string }>>;
   frontier: { typeOneAt: number; exponent: number };
+  forecast: { fromYear: number; growthPerYear: number };
 }
 
 export interface KModel {
@@ -32,6 +34,8 @@ export interface KModel {
   /** K at the end of each era, same order as eraIds */
   eraEnd: readonly number[];
   eraWeight: ReadonlyMap<string, number>;
+  /** K earned by each whole era, and by all future items ('frontier') */
+  eraGain: ReadonlyMap<string, number>;
   frontierWeight: number;
   startK: number;
   todayK: number;
@@ -39,6 +43,7 @@ export interface KModel {
   maxK: number;
   /** real-world years at known values of K, rising */
   history: readonly { k: number; year: number; label?: string }[];
+  forecast: { fromYear: number; growthPerYear: number };
 }
 
 export interface KState {
@@ -56,6 +61,8 @@ export interface KState {
 const FRONTIER = 'frontier';
 /** An era whose items weigh less than this share of the average era pools its slice with a neighbour. */
 export const THIN = 0.15;
+/** Part of an era's slice that its major inventions share. Same value as the Civilization Index (lib/civprog). */
+export const KEY_SHARE = 0.7;
 export const isFrontier = (c: KClass): boolean => c === 'future' || c === 'speculative';
 export const wattsOf = (k: number): number => 10 ** (10 * k + 6);
 export const kOfWatts = (w: number): number => (Math.log10(w) - 6) / 10;
@@ -102,25 +109,33 @@ export function buildKardashev(eraIds: readonly string[], list: Iterable<KItem>,
   // K per unit of weight, era by era, thin eras pooled with the next one (the last one with the one before)
   const w = (e: string) => eraWeight.get(e) ?? 0;
   const average = eras.reduce((s, e) => s + w(e), 0) / (eras.length || 1);
-  const pools: { eras: string[]; weight: number; slice: number }[] = [];
-  let open: (typeof pools)[number] | null = null;
+  interface Pool { eras: string[]; weight: number; slice: number }
+  const pools: Pool[] = [];
+  let open: Pool | null = null;
   eras.forEach((e, i) => {
     open ??= { eras: [], weight: 0, slice: 0 };
     open.eras.push(e); open.weight += w(e); open.slice += eraEnd[i] - (i ? eraEnd[i - 1] : cfg.startK);
     if (open.weight >= average * THIN) { pools.push(open); open = null; }
   });
-  if (open) { const o: (typeof pools)[number] = open; const p = pools[pools.length - 1]; if (p) { p.eras.push(...o.eras); p.weight += o.weight; p.slice += o.slice; } else pools.push(o); }
-  const rate = new Map(pools.flatMap(p => p.eras.map(e => [e, p.weight ? p.slice / p.weight : 0] as const)));
+  if (open) { const o: Pool = open; const p = pools[pools.length - 1]; if (p) { p.eras.push(...o.eras); p.weight += o.weight; p.slice += o.slice; } else pools.push(o); }
+  const poolOf = new Map(pools.flatMap(p => p.eras.map(e => [e, p] as const)));
+  const keyWeight = new Map<Pool, number>();
+  for (const it of items.values()) if (it.key && !isFrontier(it.itemClass)) { const p = poolOf.get(it.era)!; keyWeight.set(p, (keyWeight.get(p) ?? 0) + it.weight); }
+  /** K per unit of weight, for the major inventions and for everything else */
+  const rate = new Map(pools.map(p => { const kw = keyWeight.get(p) ?? 0, ow = p.weight - kw; const ks = kw > 0 ? (ow > 0 ? KEY_SHARE : 1) : 0; return [p, { key: kw > 0 ? (p.slice * ks) / kw : 0, rest: ow > 0 ? (p.slice * (1 - ks)) / ow : 0 }] as const; }));
   const room = frontierRoom(frontierWeight, cfg);
   const gain = new Map<string, number>();
+  const eraGain = new Map<string, number>();
   let maxK = cfg.startK;
   for (const it of items.values()) {
-    const g = isFrontier(it.itemClass) ? (room * it.weight) / frontierWeight : (rate.get(it.era) ?? 0) * it.weight;
+    const g = isFrontier(it.itemClass) ? (room * it.weight) / frontierWeight : rate.get(poolOf.get(it.era)!)![it.key ? 'key' : 'rest'] * it.weight;
     gain.set(it.id, g);
     maxK += g;
+    const group = isFrontier(it.itemClass) ? FRONTIER : it.era;
+    eraGain.set(group, (eraGain.get(group) ?? 0) + g);
   }
   const history = Object.values(cfg.eras).map(e => ({ ...e })).sort((a, b) => a.k - b.k);
-  return { gain, items, eraIds: eras, eraEnd, eraWeight, frontierWeight, startK: cfg.startK, todayK: cfg.todayK, maxK, history };
+  return { gain, items, eraIds: eras, eraEnd, eraWeight, eraGain, frontierWeight, startK: cfg.startK, todayK: cfg.todayK, maxK, history, forecast: cfg.forecast };
 }
 
 export function kardashev(model: KModel, found: Iterable<string>): KState {
@@ -131,24 +146,46 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
     const it = model.items.get(id);
     if (!it) continue;
     held++;
-    k += model.gain.get(id) ?? 0;
+    const g = model.gain.get(id) ?? 0;
+    k += g;
     const key = isFrontier(it.itemClass) ? FRONTIER : it.era;
-    got.set(key, (got.get(key) ?? 0) + it.weight);
+    got.set(key, (got.get(key) ?? 0) + g);
   }
   const share: Record<string, number> = {};
-  for (const e of model.eraIds) { const w = model.eraWeight.get(e) ?? 0; share[e] = w ? (got.get(e) ?? 0) / w : 0; }
-  return { k, watts: wattsOf(k), share, frontier: model.frontierWeight ? (got.get(FRONTIER) ?? 0) / model.frontierWeight : 0, held, total: model.items.size };
+  for (const e of model.eraIds) { const all = model.eraGain.get(e) ?? 0; share[e] = all ? Math.min(1, (got.get(e) ?? 0) / all) : 0; }
+  const room = model.eraGain.get(FRONTIER) ?? 0;
+  return { k, watts: wattsOf(k), share, frontier: room ? Math.min(1, (got.get(FRONTIER) ?? 0) / room) : 0, held, total: model.items.size };
 }
 
-/** When the real world passed this level, in plain words. */
-export function whenInHistory(model: KModel, k: number): string {
+/** What a world at `k` would be like, for looking ahead of the player: every era the real world had finished by then, and the
+ *  future opening up in step with the scale. */
+export function worldAt(model: KModel, k: number): KState {
+  const share: Record<string, number> = {};
+  model.eraIds.forEach((e, i) => { const a = i ? model.eraEnd[i - 1] : model.startK, b = model.eraEnd[i]; share[e] = b > a ? Math.max(0, Math.min(1, (k - a) / (b - a))) : k >= b ? 1 : 0; });
+  return { k, watts: wattsOf(k), share, frontier: Math.max(0, Math.min(1, (k - model.todayK) / (1 - model.todayK))), held: 0, total: model.items.size };
+}
+
+/** The year a civilization at this level belongs to: read off history up to today, and a FORECAST beyond it (world energy use
+ *  growing at a steady rate, config `forecast`). */
+export function yearAt(model: KModel, k: number): { year: number; forecast: boolean } {
   const h = model.history;
-  if (k >= model.todayK - 1e-9) return k > model.todayK + 1e-9 ? 'Beyond the world of today' : 'Level with the world of today';
-  if (!h.length || k < h[0].k) return 'Before people used fire';
+  if (k >= model.todayK - 1e-9) {
+    const { fromYear, growthPerYear } = model.forecast;
+    return { year: fromYear + (Math.max(0, k - model.todayK) * 10 * Math.LN10) / Math.log(1 + growthPerYear), forecast: k > model.todayK + 1e-9 };
+  }
+  if (!h.length || k <= h[0].k) return { year: h[0]?.year ?? model.forecast.fromYear, forecast: false };
   const i = Math.max(1, h.findIndex(x => x.k > k));
   const a = h[i - 1], b = h[i], t = (k - a.k) / (b.k - a.k || 1);
-  const y = a.year < -5000 ? -Math.exp(Math.log(-a.year) + (Math.log(Math.max(1, -Math.min(b.year, -1))) - Math.log(-a.year)) * t) : a.year + (b.year - a.year) * t;
-  const step = y < -10000 ? 5000 : y < -3000 ? 500 : y < 1500 ? 100 : 10;
+  // deep time is read on a log scale of years ago, the recent past on a plain one
+  const now = model.forecast.fromYear + 1;
+  return { year: b.year < 1000 ? now - Math.exp(Math.log(now - a.year) + (Math.log(now - b.year) - Math.log(now - a.year)) * t) : a.year + (b.year - a.year) * t, forecast: false };
+}
+
+/** "12,000 BCE", "1 CE", "1950": rounded to what the estimate can bear. */
+export function yearText(y: number): string {
+  const ago = Math.abs(y - 2025);
+  const step = ago > 1e6 ? 1e5 : ago > 1e5 ? 1e4 : ago > 12000 ? 1000 : ago > 3000 ? 100 : ago > 400 ? 50 : ago > 60 ? 10 : 1;
   const r = Math.round(y / step) * step;
-  return `The real world passed this around ${r < 0 ? `${(-r).toLocaleString('en-US')} BCE` : r === 0 ? '1 CE' : r < 1000 ? `${r} CE` : r}`;
+  if (r < 0) return r <= -1e6 ? `${(-r / 1e6).toFixed(1)} million BCE` : `${(-r).toLocaleString('en-US')} BCE`;
+  return r < 1000 ? `${Math.max(1, r)} CE` : r >= 10000 ? r.toLocaleString('en-US') : String(r);
 }

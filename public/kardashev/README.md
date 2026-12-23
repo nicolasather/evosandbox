@@ -1,6 +1,6 @@
-# Maps for the 3D Earth
+# Maps for the 3D Earth and the solar system
 
-All 4096 x 2048, equirectangular. Real photographs and measurements, none generated.
+The Earth: all 4096 x 2048, equirectangular. Real photographs and measurements, none generated.
 
 | File | What | Taken from |
 |---|---|---|
@@ -12,3 +12,11 @@ All 4096 x 2048, equirectangular. Real photographs and measurements, none genera
 
 Re-encoded here, not redrawn. [đợi xác minh] The exact licence of each original file: NASA imagery is generally free to use with
 credit, but the pages of the two projects above should be checked before a commercial release.
+
+## solar/
+
+Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, the Moon: textures by **Solar System Scope**
+(https://www.solarsystemscope.com/textures/), licence **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/), made from NASA
+data. Taken from copies on GitHub (N3rson/Solar-System-3D and qt/qt3d). Changes: re-encoded as JPEG; Mars slightly less saturated.
+The credit must stay visible: it is shown in the Earth tab and on the Method page.
+The Sun, the other moons, Ceres, Pluto, rings, rocks, mist and the Milky Way are drawn by code, not photographs.
