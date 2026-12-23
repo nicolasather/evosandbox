@@ -166,7 +166,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const key = (e: KeyboardEvent) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 8, PageDown: -8 }[e.key]; if (d) go.to = clamp(go.to + d, 0, road.length); else if (e.key === 'Home') go.to = 0; else if (e.key === 'End') go.to = road.end; else return; fling = 0; e.preventDefault(); e.stopPropagation(); on.idle(); };
   box.addEventListener('wheel', wheel, { passive: false }); box.addEventListener('pointerdown', down); box.addEventListener('pointermove', move); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
 
-  let ready = false, over = false; for (const m of [glass, dark]) never(new THREE.Mesh(tufts.geometry, m)).visible = false; // so that `warm` finds them
+  let ready = false, over = false, warming: Promise<void> | null = null; for (const m of [glass, dark]) never(new THREE.Mesh(tufts.geometry, m)).visible = false; // so that `warm` finds them
   const api: TimeScene = {
     setRoad(r) {
       road = r; u.uLen.value = r.length * STEP; const n = Math.ceil(r.length * RES) + 1, raw: Look[] = []; dates = []; for (let i = 0; i < n; i++) { const y = yearAtRoad(r, i / RES); dates.push(y); raw.push(lookOf(periodAt(y))); }
@@ -191,8 +191,8 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     gate: (s, out) => { const z = s * STEP; const ok = project(roadX(z), 10.6, z, out); return ok; },
     get at() { return go.x; },
     // the programs are made ready first, beside the page where the browser can do that, so that nothing freezes on the first look
-    start() { if (ready) stage.start(); else void film.warm(scene, camera).then(() => { ready = true; if (!over) stage.start(); }); }, stop: stage.stop,
-    dispose() { over = true; box.removeEventListener('wheel', wheel); box.removeEventListener('pointerdown', down); box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); stage.dispose(); },
+    start() { if (ready) stage.start(); else warming ??= film.warm(scene, camera).then(() => { ready = true; if (over) stage.dispose(); else stage.start(); }); }, stop: stage.stop,
+    dispose() { over = true; box.removeEventListener('wheel', wheel); box.removeEventListener('pointerdown', down); box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); if (warming && !ready) canvas.remove(); /* programs under way cannot be thrown away; it ends when they are done */ else stage.dispose(); },
   };
   if (process.env.NODE_ENV !== 'production') (window as unknown as { __time?: unknown }).__time = Object.assign(api, { toYear: (y: number) => api.travel(Math.max(0, dates.findIndex(x => x >= y) / RES - 2), true), info: () => renderer.info.render, /** hold one quality, for looking at it */ level: (n: number) => { level = n; pinned = true; }, quality: () => level });
   return api;
