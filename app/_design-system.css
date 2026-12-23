@@ -481,24 +481,8 @@ input{font:inherit;color:inherit}
    which is what gives this section its height — overriding it collapsed the
    section to 0px and left the canvas blank. It already establishes a
    containing block for the absolutely-positioned canvas and overlays. */
-#gcanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-#gcanvas.grabbing{cursor:grabbing}
-.g-overlay{position:absolute;left:16px;top:52px;pointer-events:none;max-width:min(420px,46vw)}
-.g-title{font-family:var(--fs-display);font-size:26px;line-height:1.05;margin:0 0 5px}
-.g-sub{color:var(--bone-3);font-size:12.5px;line-height:1.55}
-.g-ctrl{position:absolute;right:16px;top:52px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.g-zoom{display:flex;gap:6px}
-.g-zoom .chip{width:34px;height:30px;display:grid;place-items:center;font-size:14px;padding:0}
 .swatch{display:inline-block;width:14px;height:2px;margin:0 3px 3px 5px;vertical-align:middle;background:var(--ochre)}
 .swatch.down{background:var(--bone-2)}
-.g-legend{position:absolute;left:16px;bottom:16px;display:flex;gap:14px;flex-wrap:wrap;
-  color:var(--bone-4);pointer-events:none}
-.g-legend span{display:inline-flex;align-items:center;gap:5px}
-.g-tip{position:absolute;pointer-events:none;background:var(--ink-2);border:1px solid var(--line-2);
-  padding:8px 11px;max-width:250px;transform:translate(-50%,-115%);opacity:0;transition:opacity .14s;z-index:5}
-.g-tip.on{opacity:1}
-.g-tip .t{font-size:13px;margin-bottom:3px}
-.g-tip .d{color:var(--bone-3);font-size:11.5px;line-height:1.45}
 
 /* ══ ARCHIVE ═══════════════════════════════════════════════════════════ */
 #v-arch{overflow-y:auto;padding:0 0 70px}   /* display is set only by .view / .view.on */
@@ -688,12 +672,6 @@ input{font:inherit;color:inherit}
   .toast{max-width:none}
   #s-results{position:fixed;top:var(--top);left:8px;right:8px;width:auto;max-height:60dvh}
   #v-arch{padding-bottom:40px}
-  #v-graph .g-overlay{max-width:calc(100vw - 32px);top:44px}
-  .g-sub{display:none}
-  .g-ctrl{top:auto;bottom:12px;right:12px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
-  .g-ctrl .chip{min-height:40px}
-  .g-zoom .chip{width:44px;height:40px}
-  .g-legend{display:none}
   .landing-inner{grid-template-columns:1fr;text-align:left}
   .landing-stone{display:none}
   .arch-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}

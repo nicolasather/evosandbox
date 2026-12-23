@@ -158,13 +158,5 @@
 @media (max-width:900px){.wo-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
 
 /* ══ THE TIMELINE AND THE GRAPH ═══════════════════════════════════════ */
-.tl-world{color:var(--bone-4)}
-.tl-world.done{color:var(--ochre)}
-.tl-pt.major .tl-dot{width:12px;height:12px;border-radius:0;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 1px var(--ochre)}
-.tl-pt.major:hover .tl-dot,.tl-pt.major.sel .tl-dot{transform:translate(-50%,-50%) rotate(45deg) scale(1.4)}
-.tl-pt.major .tl-card{border-color:color-mix(in srgb,var(--ochre) 55%,var(--line-2))}
-.tl-flag{color:var(--ochre);font-size:8px;letter-spacing:.14em}
-.tl-pt.ahead.major .tl-tick{height:14px;background:color-mix(in srgb,var(--ochre) 55%,var(--line-3))}
-.g-legend .dot.major{width:6px;height:6px;background:var(--ochre);transform:rotate(45deg)}
 
 .sec-world .lead{color:var(--bone)}

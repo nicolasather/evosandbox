@@ -44,12 +44,12 @@ function shape(parts: { g: THREE.BufferGeometry; tag: [number, number, number] }
 const box = (x: number, y: number, z: number, w: number, d: number, h: number) => new THREE.BoxGeometry(w, d, h).translate(x, y, z + h / 2);
 /** a roof with a ridge along x */
 const gable = (x: number, y: number, z: number, w: number, d: number, h: number) => { const a = [x - w / 2, y - d / 2, z], b = [x + w / 2, y - d / 2, z], c = [x + w / 2, y + d / 2, z], e = [x - w / 2, y + d / 2, z], r = [x - w / 2, y, z + h], s = [x + w / 2, y, z + h]; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([a, b, s, a, s, r, c, e, r, c, r, s, b, c, s, e, a, r].flat(), 3)); return g; };
-const treeShape = () => shape(([[-0.27, -0.25, 0.3, 0.95], [0.25, -0.3, 0.26, 0.8], [0.02, 0.05, 0.34, 1], [-0.3, 0.28, 0.27, 0.78], [0.3, 0.24, 0.31, 0.9]] as const).flatMap(([x, y, r, h], i) => {
-  const crown = new THREE.IcosahedronGeometry(1, 0).scale(r * 0.62, r * 0.62, h * 0.42).rotateZ(i).translate(x, y, h * 0.56); return [{ g: crown, tag: [i / 5, 0, 0] as [number, number, number] }];
+export const treeShape = (round = 0) => shape(([[-0.27, -0.25, 0.3, 0.95], [0.25, -0.3, 0.26, 0.8], [0.02, 0.05, 0.34, 1], [-0.3, 0.28, 0.27, 0.78], [0.3, 0.24, 0.31, 0.9]] as const).flatMap(([x, y, r, h], i) => {
+  const crown = new THREE.IcosahedronGeometry(1, round).scale(r * 0.62, r * 0.62, h * 0.42).rotateZ(i).translate(x, y, h * 0.56); return [{ g: crown, tag: [i / 5, 0, 0] as [number, number, number] }];
 }));
-const houseShape = () => shape(([[-0.22, -0.2, 0.34, 0.26, 0.55], [0.22, -0.16, 0.26, 0.36, 0.48], [0.02, 0.24, 0.46, 0.24, 0.6]] as const).flatMap(([x, y, w, d, h], i) => [
+export const houseShape = () => shape(([[-0.22, -0.2, 0.34, 0.26, 0.55], [0.22, -0.16, 0.26, 0.36, 0.48], [0.02, 0.24, 0.46, 0.24, 0.6]] as const).flatMap(([x, y, w, d, h], i) => [
   { g: box(x, y, -0.4, w, d, h + 0.4), tag: [0, i / 3, 0] as [number, number, number] }, { g: gable(x, y, h, w * 1.12, d * 1.16, 0.38), tag: [1, i / 3, 0] as [number, number, number] }]));
-const towerShape = () => shape([
+export const towerShape = () => shape([
   { g: box(0, 0, -0.2, 0.66, 0.6, 0.55), tag: [0, 0, 0] }, { g: box(0.04, 0.02, 0.35, 0.5, 0.44, 0.45), tag: [0, 0.5, 0] }, { g: box(0.06, 0.04, 0.8, 0.3, 0.28, 0.17), tag: [0, 1, 0] }, { g: box(0.06, 0.04, 0.97, 0.035, 0.035, 0.16), tag: [1, 1, 0] }]);
 
 export interface GroundLevels { Fire: number; Farm: number; City: number; Ind: number; Elec: number; Net: number; Fut: number; Ice: number }
@@ -85,7 +85,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   const patch = new THREE.Mesh(pg, keep(new THREE.ShaderMaterial({ vertexShader: PATCH_VERT, fragmentShader: earthFrag(true), uniforms: pu, side: THREE.DoubleSide }))); patch.frustumCulled = false; patch.matrixAutoUpdate = false; root.add(patch);
 
   /* what stands on it */
-  const tu = { uRise: { value: 0 }, uSunL: { value: new THREE.Vector3(0, 0, 1) }, uTint: { value: new THREE.Vector3() }, uDry: { value: 0 }, uCold: { value: 0 }, ...Object.fromEntries(['uElec', 'uInd', 'uCity', 'uFut', 'uNet'].map(k => [k, shared[k]])) };
+  const tu = { uRise: { value: 0 }, uSunL: { value: new THREE.Vector3(0, 0, 1) }, uTint: { value: new THREE.Vector3() }, uDry: { value: 0 }, uCold: { value: 0 }, uFine: { value: 1 }, ...Object.fromEntries(['uElec', 'uInd', 'uCity', 'uFut', 'uNet'].map(k => [k, shared[k]])) };
   const things = new THREE.Group(); things.matrixAutoUpdate = false; root.add(things);
   const make = (kind: number, g: THREE.InstancedBufferGeometry, max: number) => {
     keep(g); const at = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3), form = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4), look = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);

@@ -172,18 +172,20 @@ void main(){
 
 /* What stands on the ground: trees, houses, towers. Built from the plan; positions are measured from the middle of the plan. */
 export const THING_VERT = /* glsl */ `
-in vec3 at; in vec4 form; in vec4 look; out vec3 vN; out vec3 vC; out vec3 vB; out float vSeed; out float vKind; uniform float uRise; uniform int uKind; uniform vec3 uTint;
+in vec3 at; in vec4 form; in vec4 look; out vec3 vN; out vec3 vC; out vec3 vB; flat out float vSeed; flat out float vKind; uniform float uRise; uniform int uKind; uniform vec3 uTint;
 void main(){float c=cos(form.x),s=sin(form.x);float rise=clamp(uRise*1.4-look.w*.4,0.,1.);vec3 q=position*vec3(form.y,form.y,form.z*rise);if(uKind==0){float t=color.x;q.xy*=.8+.5*fract(look.x*7.+t*3.);q.z*=.7+.6*fract(look.x*13.+t*5.);}
  q.xy=vec2(q.x*c-q.y*s,q.x*s+q.y*c);vec3 n=normal/vec3(form.y,form.y,max(form.z,1e-7))*form.y;vN=normalize(vec3(n.x*c-n.y*s,n.x*s+n.y*c,n.z));vC=color;vB=position;vSeed=look.x;vKind=look.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(at+q,1.);}`;
 export const THING_FRAG = /* glsl */ `
-precision highp float; precision highp int; in vec3 vN; in vec3 vC; in vec3 vB; in float vSeed; in float vKind; uniform int uKind; uniform vec3 uSunL,uTint; uniform float uElec,uInd,uCity,uFut,uNet,uDry,uCold;
+precision highp float; precision highp int; in vec3 vN; in vec3 vC; in vec3 vB; flat in float vSeed; flat in float vKind; uniform int uKind; uniform vec3 uSunL,uTint; uniform float uElec,uInd,uCity,uFut,uNet,uDry,uCold,uFine;
 float hs(float x){return fract(sin(x*127.1)*43758.5453);}
+/* along a wall, whichever way it was turned; and how far its windows have shrunk below a pixel */
+float side(vec2 b){vec2 w=fwidth(b);return w.x>w.y?b.x:b.y;} float tiny(vec2 w){vec2 d=fwidth(w);return smoothstep(.3,.8,max(d.x,d.y));}
 void main(){vec3 n=normalize(vN);float up=uSunL.z;float day=smoothstep(-.09,.13,up);float d=max(dot(n,uSunL),0.);vec3 a;vec3 glow=vec3(0.);float modern=clamp(uInd*.5+uElec*.5,0.,1.);
  if(uKind==0){float t=fract(vSeed*17.+vC.x*3.7);a=mix(vec3(.03,.055,.016),vec3(.075,.1,.028),t);a=mix(a,vec3(.022,.042,.026),uCold);a=mix(a,vec3(.11,.105,.045),uDry*.7);a*=.55+.6*vB.z;d=d*.75+.25*max(up,0.);}
  else if(uKind==1){float r=vC.x;float h=hs(vSeed*91.+vC.y*7.);bool top=r>.5;if(uCity<.16)a=top?vec3(.2,.155,.085)*(.8+.4*h):vec3(.17,.13,.09);else{vec3 tile=mix(vec3(.24,.105,.06),vec3(.16,.09,.06),h);vec3 mod2=mix(vec3(.11,.11,.12),vec3(.2,.13,.1),h);a=top?mix(tile,mod2,modern*.75):mix(vec3(.4,.35,.27),mix(vec3(.45,.43,.4),vec3(.3,.18,.13),step(.7,h)),modern);}
-  if(!top&&abs(n.z)<.4){vec2 w=vec2((abs(n.x)>.7?vB.y:vB.x)*26.,vB.z*3.);vec2 f=abs(fract(w)-.5);float win=step(f.x,.2)*step(f.y,.26);a=mix(a,vec3(.05,.06,.075),win*.7*step(.16,uCity));glow=win*step(.45,hs(floor(w.x)+floor(w.y)*7.+vSeed*50.))*mix(vec3(1.,.42,.13)*.55,vec3(1.,.7,.36),uElec);}}
+  if(!top&&abs(n.z)<.4){vec2 w=vec2(side(vB.xy)*max(4.,26.*uFine),vB.z*3.);vec2 f=abs(fract(w)-.5);float far=tiny(w);float win=mix(step(f.x,.2)*step(f.y,.26),.2,far);a=mix(a,vec3(.05,.06,.075),win*.7*step(.16,uCity));glow=win*mix(step(.45,hs(floor(w.x)+floor(w.y)*7.+vSeed*50.)),.55,far)*mix(vec3(1.,.42,.13)*.55,vec3(1.,.7,.36),uElec);}}
  else{float r=vC.x;float h=hs(vSeed*37.);vec3 glass=mix(vec3(.05,.075,.1),vec3(.14,.15,.16),h);vec3 stone=mix(vec3(.3,.27,.23),vec3(.2,.17,.15),h);a=r>.5?vec3(.13,.13,.13):mix(stone,glass,uElec*step(.35,h));
-  if(r<.5){vec2 w=vec2((abs(n.x)>.7?vB.y:vB.x)*16.,vB.z*(10.+14.*h));vec2 f=abs(fract(w)-.5);float win=step(f.x,.32)*step(f.y,.3);a=mix(a,mix(vec3(.05,.065,.085),vec3(.1,.14,.19),h),win*.75);glow=win*step(.5,hs(floor(w.x)*3.+floor(w.y)*11.+vSeed*77.))*mix(vec3(1.,.72,.4),vec3(.8,.9,1.),step(.6,h)*.7+uFut*.3)*smoothstep(.03,.3,uElec);glow*=1.5;a+=pow(max(dot(reflect(-uSunL,n),vec3(0.,-.5,.86)),0.),12.)*.3*uElec;}
+  if(r<.5){vec2 w=vec2(side(vB.xy)*max(5.,16.*uFine),vB.z*(10.+14.*h)*mix(.8,1.,uFine));vec2 f=abs(fract(w)-.5);float far=tiny(w);float win=mix(step(f.x,.32)*step(f.y,.3),.38,far);a=mix(a,mix(vec3(.05,.065,.085),vec3(.1,.14,.19),h),win*.75);glow=win*mix(step(.5,hs(floor(w.x)*3.+floor(w.y)*11.+vSeed*77.)),.5,far)*mix(vec3(1.,.72,.4),vec3(.8,.9,1.),step(.6,h)*.7+uFut*.3)*smoothstep(.03,.3,uElec);glow*=1.5;a+=pow(max(dot(reflect(-uSunL,n),vec3(0.,-.5,.86)),0.),12.)*.3*uElec;}
   a=mix(a,mix(a,vec3(.07,.12,.045),step(.5,r)),uFut);}
  vec3 sun=mix(vec3(1.,.48,.22),vec3(1.,.97,.92),smoothstep(-.02,.32,up));vec3 c=a*(sun*d*2.35*day+vec3(.3,.34,.42)*.75*day*clamp(up*2.+.3,.2,1.)*(.6+.4*n.z)+vec3(.02,.027,.045)*(1.-day)*2.);
  c+=glow*(1.-smoothstep(-.1,.1,up))*.95;gl_FragColor=vec4(c,1.);

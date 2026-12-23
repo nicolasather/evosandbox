@@ -5,7 +5,7 @@ import css from './TimeBar.module.css';
 /* The bar of time, shared by the Earth and the Timeline: one long track, names big enough to read, and the moment itself in large
    letters above the handle. Values run from 0 (the beginning) to 1 (the present). */
 
-export interface TimeStop { at: number; text: string }
+export interface TimeStop { at: number; text: string; /** the age it marks */ era?: string }
 export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange }: {
   value: number; stops: readonly TimeStop[]; first: string; last: string;
   /** the large letters over the handle */
@@ -28,16 +28,16 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
         onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }} onKeyDown={onKey}>
         <i /><i className={css.fill} style={{ width: x }} />
         <span className={css.first} data-on={value < 0.004 || undefined}>{first}</span>
-        {stops.map(m => <span key={m.text} style={{ left: `${m.at * 100}%` }} data-on={value >= m.at - 1e-9 || undefined}>{m.text}</span>)}
+        {stops.map(m => <span key={m.text} data-era={m.era} style={{ left: `${m.at * 100}%` }} data-on={value >= m.at - 1e-9 || undefined}>{m.text}</span>)}
         <span className={css.last} data-on={!away || undefined}>{last}</span>
         <em style={{ left: x }}><b data-side={value > 0.86 ? 'end' : value < 0.12 ? 'start' : undefined}>{bubble}</b></em>
       </div>
     </div>
   );
 }
-/** Names that fit: each at least `gap` away from the ones already placed and from both ends. */
-export function fitStops(all: readonly TimeStop[], gap = 0.09): TimeStop[] {
-  const out: TimeStop[] = [];
-  for (const s of all) if (s.at > gap * 0.9 && s.at < 1 - gap * 0.8 && out.every(o => Math.abs(o.at - s.at) > gap)) out.push(s);
+/** Names that fit side by side: judged by their length on a bar about 1,050 px long, clear of the words at both ends. */
+export function fitStops(all: readonly TimeStop[], first: string, last: string): TimeStop[] {
+  const wide = (t: string) => t.length * 0.0084 + 0.012, out: TimeStop[] = [];
+  for (const s of all) if (s.at - wide(s.text) / 2 > wide(first) && s.at + wide(s.text) / 2 < 1 - wide(last) && out.every(o => Math.abs(o.at - s.at) > (wide(o.text) + wide(s.text)) / 2)) out.push(s);
   return out;
 }

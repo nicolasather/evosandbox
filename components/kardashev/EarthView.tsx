@@ -103,7 +103,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [k, past]);
 
   /* the bar: from the first people to where the player stands now */
-  const stops = useMemo(() => fitStops(now > 0 ? model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })) : []), [model, now]);
+  const stops = useMemo(() => fitStops(now > 0 ? model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })) : [], 'First people', 'Now'), [model, now]);
   const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */

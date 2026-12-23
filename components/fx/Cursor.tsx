@@ -15,9 +15,9 @@ import { useEffect, useRef } from 'react';
    ========================================================================== */
 
 const TEXT_SEL = 'a, button, input, textarea, [role="tab"], [role="button"], .tab, .chip, .LineHoverLink, summary';
-const DRAG_SEL = '[draggable="true"], .item, .p3d, #gcanvas, .wb';
+const DRAG_SEL = '[draggable="true"], .item, .p3d, .wb';
 // a thing to look at rather than pick up: archive cards, timeline points, route pills
-const LOOK_SEL = '.card, .tl-pt button, .pill, .path-chain li button';
+const LOOK_SEL = '.card, #v-time button, .pill, .path-chain li button';
 const BEGIN_SEL = '#begin, .begin, .begin-alt';
 
 export function Cursor() {

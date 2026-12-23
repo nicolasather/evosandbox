@@ -100,7 +100,7 @@ components/             view layer — presentational, no game rules
   Landing.tsx           the cinematic opening; drives lib/intro (canvas time tunnel) and the stone's fall
   Workbench.tsx         the physical bench: pieces with weight, five hands, clusters of 2-5, knock-out, put-away
   HandIcon.tsx          the small line-art hand on each action button
-  TimelineView.tsx      one horizontal rail, real recorded dates only
+  TimelineView.tsx      a road through time in 3D (scene in timeline3d/), real recorded dates only
   fx/CeremonyStage.tsx  the full-screen discovery ceremony; fx/EraShift.tsx marks a new era
   world/                the global invention map: the globe reveal, the world-progress panel, the archive's World Origins
   vengeance/            Vengeance UI components, copied from the registry (MIT)
@@ -229,7 +229,11 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - `data/kardashev/rules.json`: what the scale does to the game: `horizon` (the latest year a civilization can make things from),
   `milestones` (essentials given at each 0.1), `reserved` (items only the scale brings). `lib/kardashev/rules.ts` reads it and
   `lib/kardashev/engine.ts` hands it to the engine; an engine made without it plays as before.
-- `components/kardashev`: `scene.ts` (Earth, camera, input), `solar.ts` + `worlds.ts` (solar system), `rig.ts` (camera maths), `ruler.ts`.
+- `components/kardashev`: `scene.ts` (Earth, camera, input), `earthShader.ts` + `land.ts` + `ground.ts` (the ground down to streets:
+  fields, roads, trees, houses, towers, all computed from one grid of 140 m cells, no picture files), `solar.ts` + `worlds.ts`
+  (solar system), `rig.ts` (camera maths). The bar at the bottom shows the Earth at any earlier scale, never a later one.
+- `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
+  holds what they share: the WebGL stage, the easing and the bar of time.
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.
 - New items need no change: the scale re-fits itself (`lib/kardashev/__tests__`).
 - Maps in `public/kardashev/`, credits in its README.

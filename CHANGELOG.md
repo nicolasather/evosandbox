@@ -1,3 +1,10 @@
+## Earth down to the streets, a bar of time, Graph and Timeline in 3D (2026-12-23)
+- Earth: zoom goes on to about 1.4 km above the ground. Forests, fields, rivers, roads, farms, towns and towers appear where the land allows and as the player's scale brings them. No people or animals are drawn.
+- Earth: a bar at the bottom travels back through the player's own history (never forward) with the year in large letters and a list of what did not exist yet. Before electricity every lamp is out.
+- Graph: a disc in space, oldest finds in the middle. From afar only the finds; crafting lines appear near the eye. A click traces what a find is made of (orange) and what it leads to (pale).
+- Timeline: a road through time, from ice to fields, towns, lamps and towers. Finds stand beside it at their recorded date; unfound items are unnamed posts. Without WebGL the cards stand in order as a plain page.
+- Removed: the old flat graph and rail with their styles, and the vertical ruler of the Earth tab.
+
 ## 2.5D: every round thing is round, fewer wrong kinds (2026-12-23)
 - Kind of thing (`lib/form3d.ts`): a description only counts up to its first "about / running / between ...", an activity ("Keeping the best seed") has no solid of its own, and two-word names win over their last word (fuel cell, dust bowl, Archimedes screw). Stardew Valley is no longer a box, Alexander Graham Bell no longer a bell.
 - Round things (`lib/plate3d.ts`): long bodies lying down turn about their long axis (torpedo, bacterium); each bead, can, cup or berry is turned on its own; ovals drawn as rims are level circles.
