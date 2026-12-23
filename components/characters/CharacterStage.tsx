@@ -288,7 +288,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const scored: { s: number; score: number }[] = [];
     for (let s = 0; s < g.P; s += 24) {
       if (others.some(o => gap(s, o) < g.S + 14)) continue;
-      const p = pointAt(g, s), b = boxAt(g, p.x, p.y, rotAt(g, s));
+      const p = pointAt(g, s); if (p.edge === 'top') continue; // the title bar comes down there: nobody settles in front of its buttons
+      const b = boxAt(g, p.x, p.y, rotAt(g, s));
       const x0 = b.x - 12, x1 = b.x + g.S + 12, y0 = b.y - 12, y1 = b.y + g.S + 12;
       let score = 0;
       for (const r of boxes) {

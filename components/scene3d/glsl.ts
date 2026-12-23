@@ -76,7 +76,7 @@ void main(){vec2 px=1./uRes;vec2 u=vU;if(uB.z>1.5){vec2 g=uB.z*uPx/uRes;u=(floor
  /* lines: where the distance jumps, or a surface turns */
  vec2 w=px*uC.x*uPx,v=u+hand;float ln=0.;if(uB.z>1.5)w=uB.z*uPx/uRes;{vec4 a=texture(tNor,v+w*vec2(-.5,-.5)),b=texture(tNor,v+w*vec2(.5,.5)),e=texture(tNor,v+w*vec2(.5,-.5)),f=texture(tNor,v+w*vec2(-.5,.5));/* one over the distance runs straight across any flat thing, however slanted: what bends or jumps is an edge */
   float dc=texture(tNor,v).w,ic=dc==0.?0.:1./abs(dc),ia=a.w==0.?0.:1./abs(a.w),ib=b.w==0.?0.:1./abs(b.w),ie=e.w==0.?0.:1./abs(e.w),jf=f.w==0.?0.:1./abs(f.w),m=1./max(max(max(ia,ib),max(ie,jf)),.0012);
-  float jump=(abs(ia+ib-2.*ic)+abs(ie+jf-2.*ic))*m;float turn=(1.-dot(a.xyz,b.xyz))+(1.-dot(e.xyz,f.xyz));float quiet=min(min(a.w,b.w),min(e.w,f.w))<0.?0.:1.;float thin=1.-smoothstep(35.,150.,m)*.75;ln=max(smoothstep(.05,.16,jump),smoothstep(.32,.8,turn)*.72*quiet*step(m,120.))*thin*quiet;}
+  float jump=(abs(ia+ib-2.*ic)+abs(ie+jf-2.*ic))*m;float turn=(1.-dot(a.xyz,b.xyz))+(1.-dot(e.xyz,f.xyz));float quiet=min(min(a.w,b.w),min(min(e.w,f.w),dc))<0.?0.:1.;float thin=1.-smoothstep(35.,150.,m)*.75;ln=max(smoothstep(.05,.16,jump),smoothstep(.32,.8,turn)*.72*quiet*step(m,120.))*thin*quiet;}
  vec3 s=toS(c);float lum=dot(s,vec3(.3,.59,.11));s=mix(vec3(lum),s,uA.x>1.?uA.x:1.);s=(s-.5)*uC.w+.5;
  if(uB.y>1.5){float b=uB.y;vec2 cell=floor(gl_FragCoord.xy/max(uB.z*uPx,1.));float di=uB.z>1.5?(mod(cell.x,2.)*2.+mod(cell.x+cell.y,2.))/4.-.375:0.;s=floor(s*b+.5+di*.5)/b;lum=dot(s,vec3(.3,.59,.11));}
  /* the page takes the colour: on light paper a wash, on dark paper a night view */

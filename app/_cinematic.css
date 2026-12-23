@@ -279,6 +279,12 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
 @media (max-width:1500px) and (min-width:901px){
   .tile{width:62px;height:62px;border-radius:0}
   .dock{gap:9px}
+  /* late in the game there are four tiles, six tabs and a world to count: they close ranks */
+  .dock:has(.tile:nth-child(4)) .tile{width:42px;height:42px}
+  .dock:has(.tile:nth-child(4)){gap:6px}
+  .dock:has(.tile:nth-child(4)) .tile-art{inset:8px}
+  #top:has(.dock .tile:nth-child(4)) :is(.tab-k,.kbd,.tick-row){display:none}
+  #top:has(.dock .tile:nth-child(4)) .tab{padding:0 11px}
 }
 @media (max-width:900px){
   .tile{width:40px;height:40px;border-radius:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
