@@ -1,0 +1,94 @@
+Autonomous|it runs without a person steering it
+Hydraulic|it is driven by liquid under pressure
+Modular|it is built from units that can be swapped
+Solid-State|it has no moving parts
+Guild|it is made to the standards of a craft guild
+Acoustic|it works with sound
+Archival|it is made to last and be kept
+Articulated|its parts are joined so that they can bend
+Asteroid|it is made for, or from, an asteroid
+Astronomical|it is tied to the movements of the sky
+Automated|routine steps happen by themselves
+Biospheric|it is part of a closed system of living things
+Brass|it is made of brass, which resists rust
+Broadcast|it reaches many people at once
+Bronze|it is made of bronze, harder than copper
+Brushless|its motor has no brushes to wear out
+Carved|it is shaped by cutting material away
+Cryo|it works at very low temperature
+Decentralized|no single owner or place controls it
+Digital|it works with numbers instead of a continuous signal
+Edge|the work happens close to the user, not in a distant data centre
+Electric|it runs on electricity
+Event-Driven|it acts only when something happens
+Federated|separate groups share it and keep their own data
+Fortified|it is strengthened against attack
+Geared|gears carry its motion
+Hardware-Accelerated|special chips do its heavy work
+Hierarchical|it is arranged in levels
+Holographic|it uses or shows three-dimensional images made of light
+Immersive|it surrounds the user
+Industrial|it is built for factory use
+Interactive|it answers what the user does
+Interstellar|it is meant for travel between stars
+Iron|it is made of iron, cheap and strong
+Knapped|it is shaped by striking off flakes
+Laser|it uses a narrow beam of light
+Magnetic|it uses magnetic force
+Multi-Agent|several programs work on it together
+Multilingual|it works in many languages
+Neuromorphic|its circuits copy the way nerves work
+Optical|it works with light
+Photonic|light, not electricity, carries its signals
+Pneumatic|it is driven by compressed air
+Polished|it is ground smooth
+Precision|it is made to very fine tolerances
+Pressurized|it holds or uses pressure
+Public|it is open to everyone
+Quantum-Safe|it is designed to resist attack by quantum computers
+Recombinant|it uses DNA joined from different sources
+Relativistic|it is meant for speeds close to that of light
+Scroll|it is written on a roll instead of bound pages
+Self-Healing|it finds and repairs its own faults
+Self-Replicating|it can build copies of itself
+Sparse|it skips the parts that are zero or unused
+Spring-Loaded|a spring stores its force
+Steam|it is driven by steam
+Tempered|it is heated and cooled to make it tougher
+Thermal|it works with heat
+Tokamak|it belongs to a doughnut-shaped fusion reactor
+Universal|it is meant to fit every case
+Vector|it stores direction as well as size
+Volumetric|it fills a space instead of a flat surface
+Water-Powered|flowing water drives it
+Weighted|weights drive or balance it
+Wind-Driven|the wind drives it
+Wireless|it needs no cable
+Woven|it is made by weaving
+Zero-Knowledge|it can prove a fact without revealing it
+Aneutronic|it belongs to a fusion process that gives off few neutrons
+Stellarator|it belongs to a fusion reactor with twisted magnets
+Graphene|it uses sheets of carbon one atom thick
+Superconducting|it carries current without loss when cold
+Metamaterial|its fine structure gives it properties no natural material has
+Academic|it is made for schools and scholars
+Codex|it is bound as a book
+Counterweight|a balancing weight does part of the work
+Distributed|its work is spread over many places
+Martian|it is made for Mars
+Braided|its strands are braided for strength
+Cuneiform|it is written in wedge-shaped signs on clay
+Lunar|it is made for the Moon
+Orbital|it works in orbit
+Refined|impurities have been removed from it
+Fired|it is hardened by fire
+Smelted|its metal was melted out of ore
+Raw|it is used as found, with little work
+Reinforced|it is strengthened with a second material
+Cured|it is dried or treated so that it lasts
+Cryogenic|it is kept extremely cold
+Burnished|it is rubbed until it shines
+Monoclonal|it comes from identical copies of one cell
+Zero-Point|it is linked to the energy that remains in empty space
+Flaked|it is shaped by striking off thin flakes
+Composite|it joins two materials to use the best of both

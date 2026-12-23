@@ -1,0 +1,320 @@
+API Gateway|a single entry point that checks and routes requests to many software services|It keeps outside callers away from the services behind it
+Accelerometer|a sensor that measures changes in speed or tilt|Phones use one to rotate the screen and cars use one to fire airbags
+Aerogel Shield|a shield made of an ultra-light, porous solid that blocks heat|Aerogel already insulates spacecraft; a full shield would protect crews from heat and fine dust at very little weight
+Agent Orchestrator|software that assigns tasks to several AI agents and combines their results|It decides which agent works on what, and when to stop
+Alcubierre Ring|a ring meant to stretch space behind a ship and squeeze it in front|It rests on a 1994 solution of general relativity, but needs a kind of negative energy nobody knows how to make
+Algae Photobioreactor|a clear tank where algae grow in light and turn carbon dioxide into biomass|Small ones exist; large ones could make food, fuel and oxygen beside cities or on other worlds
+Alternator|a machine that turns rotation into alternating current|One in every car keeps the battery charged
+Amber Pendant|a hanging ornament cut from fossil tree resin|Amber is soft enough to drill with stone tools and was traded over long distances
+Ammonia Fuel Cell|a cell that makes electricity from ammonia without burning it|Ammonia is easier to store than hydrogen, so ships could run on it if the cells last long enough
+Antibody Conjugate|an antibody with a drug or marker attached to it|The antibody finds the target cell and delivers its load there
+Antler Harpoon|a barbed spear point carved from antler|The barbs hold fish and seals that would slip off a plain point
+Aqueduct Arch|an arch that carries a water channel over low ground|Arches keep the channel at a steady slope while using little stone
+Archimedes Screw|a spiral inside a tube that lifts water when turned|It still moves water, grain and sewage today
+Armillary Sphere|a model of the sky made of nested rings|It shows how the Sun and stars appear to circle the Earth
+Arsenic Bronze|copper hardened with a little arsenic|It came before tin bronze and is harder than pure copper, though its fumes are poisonous
+Artificial Leaf|a device that uses sunlight to split water or make fuel, as a leaf does|Laboratory versions work; cheap, durable ones could make fuel from air, water and light
+Assay Kit|a set of prepared chemicals for testing a sample|It tells whether a substance is present and how much
+Asteroid Tether|a long cable fixed to an asteroid|It could slow a passing ship, move cargo or swing payloads away without rocket fuel
+Astrolabe|a flat metal instrument for measuring the height of the Sun and stars|It gives the time, the direction and the positions of the stars
+Astrolabic Clock|a clock whose dial also shows the Sun, Moon and stars|It joins timekeeping with a moving map of the sky
+Astronomical Almanac|a table of where the Sun, Moon and planets will be|Sailors and farmers used one to plan by the sky
+Atmosphere Processor|a plant that would change the air of another planet|It would release or remove gases on a huge scale, over centuries
+Atmospheric Carbon Capture|a machine that takes carbon dioxide out of ordinary air|Small plants run today; a large network could slowly lower the level in the atmosphere
+Attention Layer|the part of a neural network that decides which inputs matter to each other|It lets a language model link a word to others far away in the text
+Augmented Classroom|a classroom where digital images are laid over real objects|Pupils can walk around a model that is not physically there
+Autoclave|a sealed vessel that sterilises with hot steam under pressure|It makes surgical tools safe to use again
+Axion Sensor|a detector that searches for axions, a proposed dark-matter particle|Experiments run today have not found one; a more sensitive sensor might settle the question
+Bamboo Tube|a hollow length of bamboo used as a pipe or container|It is light, strong and ready-made by the plant
+Basalt Adze|a basalt blade set across its handle|It shapes wood by chopping toward the user
+Battery Pack|several battery cells joined into one unit|Together they give more voltage or run longer than one cell
+Beacon Buoy|a floating or drifting marker that sends out a signal|In space it could mark safe routes and hazards the way sea buoys do
+Beeswax Seal|a lump of beeswax pressed with a stamp|A broken seal shows that someone opened the container or letter
+Bellows|a flexible bag that pumps air|Extra air makes a fire hot enough to melt metal
+Bio-Sensor|a sensor that uses a biological part to detect a substance|A blood-sugar meter is the best known example
+Biometric Vault|a store that opens to a fingerprint, face or iris|It checks who you are instead of what you know
+Bioreactor|a vessel where living cells grow under control|Many vaccines and medicines are made in one
+Biosignature Sniffer|an instrument that tests air or soil for traces of life|Rovers carry simple ones; a better one could look for gases that only living things keep renewing
+Birch Pitch|a sticky black glue made by heating birch bark|It fixed stone points to wooden handles
+Bishop Ring|an open ring thousands of kilometres wide, spun to give gravity|Its walls would hold air in without a roof, but it needs materials stronger than any made today
+Black Hole Battery|a power store that would draw energy from a tiny black hole|Physics allows the idea in principle; nobody knows how to make or hold such a black hole
+Blast Furnace|a tall furnace that melts iron out of ore with a blast of air|It made cast iron plentiful
+Bone Needle|a needle with an eye, cut from bone|Fitted, sewn clothing let people live in cold places
+Bose-Einstein Trap|a device that holds atoms so cold that they act as one|Laboratories do this today; compact traps could make extremely fine gravity and motion sensors
+Botanical Herbarium|a collection of pressed and labelled plants|It keeps a record that others can check later
+Breeding Blanket|the layer around a fusion reactor that makes new tritium fuel|No reactor has yet proved it can make as much tritium as it burns
+Bronze Ingot|a cast bar of bronze ready for trade or melting|A standard shape made metal easy to carry and count
+Buffer Solution|a liquid that keeps its acidity steady|Most tests on living material need one
+Bussard Scoop|a magnetic funnel that would gather hydrogen from space as fuel|Studies suggest its drag may exceed its thrust, so it may work better as a brake
+CNC Mill|a cutting machine steered by a computer|It repeats the same precise part again and again
+CRISPR Guide|a short RNA that leads a cutting enzyme to one place in DNA|Changing the guide changes the target
+Cache Hierarchy|layers of small, fast memory between a processor and its main memory|Data used often stays close, so the processor waits less
+Camera Obscura|a dark room or box with a small hole that projects an outside view|Painters traced its image long before photography
+Camshaft|a turning shaft with bumps that push other parts in rhythm|In an engine it opens the valves at the right moment
+Canal Lock|a chamber with gates that raises or lowers boats|It lets canals cross hills
+Capacitor Bank|a group of capacitors that store charge together|It can release a large burst of power at once
+Capstan|an upright drum turned by hand to pull a rope|Many people pushing bars can haul an anchor or a stone
+Carbon Nanotube Cable|a cable spun from tubes of carbon atoms|Single tubes are extremely strong; long cables with that strength have not been made
+Cartographic Atlas|a bound set of maps|It lets readers compare places at the same scale
+Casimir Cavity|two surfaces so close that empty space pushes them together|The force is measured; using it to do useful work remains an open question
+Cedar Plank|a board split or sawn from cedar|Cedar resists rot and insects, so it suits boats and chests
+Cell Culture|living cells kept growing in a dish|It lets people test drugs without a whole animal
+Census Scroll|a written count of people and property|Rulers used one to set taxes and call up soldiers
+Centrifuge|a machine that spins samples to separate them by weight|It parts blood into cells and plasma
+Chainmail Ring|one of the many linked rings that make mail armour|Linked rings stop cuts and still bend
+Charcoal Kiln|a covered pit or oven that turns wood into charcoal|Charcoal burns hotter than wood, hot enough for metalwork
+Civic Charter|a document that sets out the rights and duties of a town|It fixes in writing what a ruler or council may do
+Civic Voting System|a method for collecting and counting votes|It must keep each vote secret and the total checkable
+Clay Vessel|a container shaped from clay and hardened|It stores grain and liquids and can stand on a fire
+Cleanroom Wafer|a silicon disc processed in dust-free air|One speck can ruin a chip
+Climate Record|a long series of weather or ice measurements|It separates a lasting change from a bad year
+Clock Synchronizer|a system that keeps many clocks in step|Networks and satellites fail when their clocks disagree
+Cochlear Implant|a device that turns sound into signals for the hearing nerve|It can give a sense of hearing when the inner ear is damaged
+Code Verifier|a tool that checks a program against its rules|It finds mistakes that testing can miss
+Compass Rose|the star-shaped figure of directions on a map or compass|It lets a navigator read a course at a glance
+Compiler Pass|one step in turning source code into machine code|Each pass checks or improves the program a little
+Consensus Ledger|a shared record that many computers must agree on|No single computer can change it alone
+Containment Ring|a ring of magnets that holds hot plasma away from the walls|Test reactors use such rings; one that yields steady net power is still to come
+Copper Awl|a pointed copper tool for making holes|It pierces leather and wood more neatly than bone
+Crankshaft|a shaft with offset parts that turns back-and-forth motion into rotation|Piston engines depend on it
+Creative Commons Vault|an archive of works that anyone may reuse under stated terms|It tells people what they may copy without asking
+Crossbow Trigger|the catch that holds and releases a crossbow string|It lets the archer aim without holding the pull
+Cryostat|a vessel that keeps things extremely cold|Superconducting magnets and quantum chips sit inside one
+Currency Standard|a rule that fixes what a unit of money is worth|It lets strangers trade without weighing metal each time
+DNA Sequencer|a machine that reads the order of letters in DNA|It can identify a disease, a species or a relative
+Dark Matter Shield|a barrier that would block or shape dark matter|Dark matter passes through everything we know, so this is pure speculation
+Deep-Time Monument|a marker built to be understood thousands of years from now|Nuclear waste sites raise the same question: how do you warn people who share no language with you
+Dialysis Membrane|a thin filter that cleans blood when kidneys fail|Waste passes through; blood cells do not
+Diffusion Sampler|a method that turns random noise into an image step by step|Many image generators work this way
+Digital Passport|proof of identity held in electronic form|It can be checked without a paper book
+Digital Twin City|a live computer model of a city|Planners can test a new road before building it
+Dioptra|a sighting instrument for measuring angles|Surveyors and astronomers used it before the telescope
+Direct Air Sorbent|a material that grabs carbon dioxide from air and releases it when heated|Such materials exist; the challenge is making them cheap and long-lasting
+Divertor Plate|the part of a fusion reactor that takes the exhaust heat|It must survive heat like that on a returning spacecraft, for years
+Docking Collar|a ring that joins two spacecraft and seals the gap|Stations use them today; a universal one would let any ship dock with any other
+Documentary Reel|a film that records real events|It lets later viewers see a time they never lived in
+Drawbridge|a bridge that can be raised to close an entrance|It guards a gate or lets ships pass
+Dynamo|a machine that turns motion into direct current|Early power stations and bicycle lamps ran on it
+Dyson Collector|a solar collector orbiting a star as one of a vast swarm|A full swarm would catch most of a star's light; even one per cent is far beyond us
+Dyson Mirror|a huge mirror that sends starlight to a collector|Thin mirrors would need less material than solid panels
+EUV Lithography Lens|the optics that print the finest patterns on computer chips|They are really mirrors, since glass absorbs this light
+Economic Model|a simplified picture of how people make, trade and spend|It helps compare policies, within the limits of its assumptions
+Electrophoresis Gel|a gel that sorts molecules by size when current flows|Small pieces travel farther than large ones
+Encryption Enclave|a protected area of a chip where secrets are handled|Even the main system cannot read what is inside
+Endoscope Tip|the camera and light at the end of a flexible medical tube|Doctors can look inside the body without a large cut
+Energy Capacitor|a store that takes in and gives out energy very quickly|Today's hold little; a dense one could charge a vehicle in minutes
+Enzyme Catalyst|a protein that speeds up a chemical reaction|Bread, cheese and washing powder all rely on enzymes
+Error Decoder|a program that finds and repairs mistakes in data|It keeps a scratched disc or a weak signal readable
+Ethnography Archive|a collection of notes, recordings and objects about how people live|It keeps customs and voices that might be lost
+Europa Drill|a drill that would melt through the ice of Jupiter's moon Europa|An ocean probably lies below; reaching it means crossing kilometres of ice
+Exoplanet Telescope|a telescope made to study planets around other stars|Several work today; larger ones could read the air of an Earth-sized world
+Exosome Vector|a tiny natural bubble from a cell used to carry medicine|Cells already use them to send messages
+Fiber Optic Cable|a glass thread that carries light signals|Most internet traffic between continents travels this way
+Firewall Core|the part of a network guard that decides what may pass|It blocks traffic that breaks the rules
+Flax Fiber|a long fibre taken from the stem of flax|Spun and woven it becomes linen
+Flint Blade|a long, sharp flake struck from flint|One good stone gives many cutting edges
+Flywheel|a heavy wheel that stores energy by spinning|It smooths out the jerks of an engine
+Flywheel Vault|a sealed chamber where heavy wheels spin in a vacuum to store power|Small ones steady power grids; large vaults could store a night's worth of solar energy
+Formal Prover|software that checks a proof line by line|It accepts nothing that does not follow from the rules
+Fuel Injector|a valve that sprays fuel into an engine as a fine mist|Fine drops burn more completely
+Fusion Core|the heart of a reactor that joins light atoms to release energy|The reaction works in tests; a plant that sells power has not been built
+GPS Receiver|a device that finds its position from satellite signals|It compares the arrival times from at least four satellites
+GPU Accelerator|a chip that does many simple sums at the same time|Made for graphics, it now trains most AI models
+Gas Turbine|an engine that burns fuel in a stream of air to spin blades|It drives power stations, ships and aircraft
+Generation Ship Hull|the body of a ship whose crew would live and die on the way|It must keep air, water and soil working for centuries
+Geological Survey|a study that maps the rocks of an area|It shows where to find water, metal and firm ground
+Glass Lens|a curved piece of glass that bends light|Lenses gave us spectacles, microscopes and telescopes
+Granite Mortar|a heavy stone bowl for crushing with a pestle|Granite wears slowly and leaves little grit in food
+Graph Scheduler|software that orders tasks by what depends on what|Work that can run together does, and the rest waits its turn
+Gravity Ring|a turning ring that would give a ship artificial gravity|Spinning pushes people against the floor and could protect bones and muscles on long trips
+Groma|a cross-shaped surveying tool with hanging weights|Roman surveyors laid out straight roads and square corners with it
+Gyroscope|a spinning wheel that resists being tilted|It keeps ships, aircraft and phones aware of their direction
+Habitat Dome|a sealed dome where people could live on another world|It must hold air against near-vacuum and keep out radiation
+Hall Effect Nozzle|the outlet of an engine that throws out charged gas with electric and magnetic fields|Small ones already steer satellites; larger ones could move cargo between planets
+Haptic Driver|a circuit that makes a device vibrate or push back|It lets you feel a button that is only drawn on glass
+Heat Exchanger|a device that passes heat from one fluid to another without mixing them|In future power plants it must work at far higher temperatures than today's
+Heat Pump|a machine that moves heat from a cooler place to a warmer one|It warms a home using less electricity than a plain heater
+Heat Shield Tile|a tile that protects a spacecraft from the heat of re-entry|Future tiles should fly many times without repair
+Hemp Rope|a strong rope twisted from hemp|Sailing ships used kilometres of it
+Hibernation Pod|a pod that would keep a traveller in a sleep-like state|Doctors can cool patients for hours or days, not for years
+Holodeck Scene|a room-sized virtual world you can walk through|Headsets give part of this today
+Horn Spoon|a spoon shaped from softened horn|Horn bends when heated and keeps its shape when cool
+Hydraulic Press|a press that multiplies force through a liquid|A small push on a narrow piston becomes a great push on a wide one
+Hydrogel Matrix|a soft, water-filled material that supports living cells|Contact lenses and wound dressings use similar gels
+Hydrogen Electrolyzer|a machine that splits water into hydrogen and oxygen|It exists today; far cheaper ones could store surplus wind and solar power
+Hydroponic Tower|a stack of plants grown in water without soil|Greenhouses use them; a space crew could grow fresh food in one
+Hypervisor|software that runs several virtual computers on one machine|Cloud services depend on it
+Ice Extractor|a machine that would mine ice on the Moon, Mars or an asteroid|Ice gives water, oxygen and rocket fuel without lifting them from Earth
+Inference Engine|the program that runs a trained model to get answers|Training happens once; inference happens at every question
+Inter-Species Lexicon|a list of animal signals and what they seem to mean|Researchers can link some calls to danger or food, but full translation does not exist
+Ion Thruster Grid|charged grids that pull ions out of an engine at high speed|Probes fly with them; tougher grids could run for decades
+Ivory Comb|a comb carved from tusk|Fine teeth could be cut because ivory is dense and even
+Jacquard Loom|a loom that weaves patterns by reading punched cards|Its cards inspired early computing machines
+Jade Chisel|a cutting tool ground from jade|Jade is so tough that it had to be shaped by slow grinding
+Jet Nozzle|the outlet that speeds up hot gas to give thrust|Its shape decides how much push the engine gives
+Knowledge Graph|facts stored as things and the links between them|It lets a search engine answer a question directly
+Lagrange Relay|a radio relay parked where the pull of two bodies balances|It could keep constant contact with the far side of the Moon or with Mars
+Laser Broom|a laser that would nudge space junk out of orbit|Heating one side of an object makes a tiny jet that slows it down
+Laser Interferometer|an instrument that measures tiny distances by comparing two beams of light|Large ones have detected gravitational waves
+Laser Pellet|a small fuel capsule crushed by lasers to start fusion|One laboratory has got more energy out than the lasers put in; a power plant would need many shots a second
+Lathe|a machine that turns a piece against a cutting edge|It makes round things: bowls, legs, screws and shafts
+Leather Sling|a strap for throwing stones|The swing gives a stone far more speed than the arm alone
+LiDAR Scanner|a scanner that measures distance with laser pulses|It maps terrain and helps vehicles see
+Library Catalog|a list of the books in a library and where to find them|Without it a large library is only a pile of books
+Limestone Block|a squared block of limestone for building|It is soft to cut and hardens a little in air
+Linen Cloth|cloth woven from flax|It is cool, strong and dries fast
+Living History Sim|a simulation that lets people take part in a past time|It shows daily life, though it can only be as right as its sources
+Logic Manual|a book of rules for sound reasoning|It teaches which conclusions really follow
+MRI Gradient Coil|a coil that varies the magnetic field in a scanner|It lets the machine know where in the body a signal came from
+Maglev Track|a track that lifts and drives a train with magnets|A few lines run today; cheaper superconductors could spread them
+Magnet Coil|a coil of superconducting wire that makes a very strong magnetic field|Better coils would allow smaller fusion reactors
+Maritime Law|the rules for ships, cargo and people at sea|Traders needed rules that held in every port
+Mass Analyzer|the part of an instrument that sorts particles by mass|It reveals what a sample is made of
+Mass Driver|an electric launcher that throws cargo along a track|On the airless Moon it could send material into space without rocket fuel
+Mathematics Codex|a bound book of mathematical methods|It keeps solved problems for the next student
+Matrioshka Shell|one of several shells around a star that would power a giant computer|Each shell would run on the waste heat of the one inside
+Memory Fabric|a network that lets many computers share one pool of memory|It avoids copying the same data again and again
+Mercator Chart|a sea chart on which a straight line is a constant compass course|It suits sailors but makes lands near the poles look too large
+Mesh Node|one device in a network where every device can pass messages on|The network keeps working when one node fails
+Microcontroller|a small computer on one chip that controls a device|Washing machines, toys and cars contain them
+Microkernel|the smallest core of an operating system|A fault in one service does not bring down the rest
+Micrometeoroid Bumper|a thin outer layer that breaks up tiny fast particles before they hit the hull|Stations carry such layers; self-repairing ones would suit long voyages
+Movable Type|separate letters that can be arranged, printed and used again|It made books far quicker to produce
+Museum Wing|a part of a museum given to one subject|It lets visitors follow one story from room to room
+Musical Score|music written down in signs|A tune can be played by someone who has never heard it
+Mythology Compendium|a collection of the traditional stories of a people|It shows how they explained the world
+NMR Coil|a coil that sends and receives radio signals in a magnetic field|Chemists use it to work out the shape of molecules
+NVMe Drive|a very fast storage drive with no moving parts|It lets a computer start and load in seconds
+Nanoparticle Carrier|a tiny particle that carries a drug through the body|It can protect the drug until it reaches its target
+Neural Electrode|a fine wire that reads or stimulates nerve cells|It can ease some symptoms of Parkinson's disease
+Neural Kernel|the small set of weights that a network slides over its input|It learns to notice edges, sounds or patterns
+Neuro-Cinema|film that responds to, or is studied through, the viewer's brain signals|Researchers have compared how viewers' brains react to the same scene
+Neutrino Detector|a huge detector for particles that pass through almost everything|Working ones fill caves and ice; larger ones could look inside exploding stars
+OLED Panel|a screen whose dots make their own light|Black areas are simply switched off
+Obsidian Mirror|a mirror polished from volcanic glass|It gave people a clear reflection before metal mirrors
+Obsidian Spearhead|a spear point made of volcanic glass|Its edge can be sharper than steel, but it breaks easily
+Ochre Pigment|a red or yellow colour ground from iron-rich earth|People painted caves, bodies and tools with it
+Open-Source License|terms that let anyone use, study and change a program|It lets strangers improve the same work
+Optical Interconnect|a link that sends data between chips as light|Light loses less energy than copper wires at high speed
+Optical Trap|a focused laser that holds a tiny object|It can hold and pull a single cell or molecule
+Orbital Tug|a craft that would move satellites from one orbit to another|A few have docked with old satellites; a fleet could repair, refuel and clear orbits
+Organoid Chip|a chip with tiny pieces of living tissue grown from cells|It lets a drug be tested on something close to a human organ
+Orrery|a clockwork model of the planets moving around the Sun|It shows at a glance how the planets move
+Oscilloscope|an instrument that draws an electric signal as a moving line|Engineers use it to see what a circuit is doing
+O’Neill Cylinder|a pair of giant turning cylinders with land on the inside|Each could hold cities and farms under artificial gravity, built from Moon or asteroid material
+PCR Thermocycler|a machine that heats and cools a sample to copy DNA|One strand becomes millions in a few hours
+PET Scintillator|a crystal that flashes when radiation from a tracer hits it|The flashes show doctors where the body is using energy
+Packet Router|a device that passes data toward its destination|Each router only needs to know the next step
+Particle Target|the material that a particle beam strikes|The debris shows what matter is made of
+Patent Ledger|a register of inventions and who may use them|It trades a public description for a limited period of protection
+Pendulum Mechanism|a swinging weight that keeps steady time|It made clocks accurate to within seconds a day
+Penrose Harvester|a machine that would take energy from a spinning black hole|The physics is sound on paper; the nearest known black hole is over a thousand light years away
+Peptide Library|a large set of short protein pieces for testing|It helps find one that sticks to a chosen target
+Petri Dish|a shallow dish with a lid for growing microbes|Penicillin was noticed in one
+Phase-Change Wall|a wall with material that melts and sets to even out heat|Test buildings use it; ordinary homes could stay cool by day and warm at night without machines
+Philosophy Treatise|a long written argument about a basic question|It gives reasons that others can examine and answer
+Photodiode|a part that turns light into electric current|Remote controls and light meters use it
+Photonic Switch|a switch that steers light signals directly|Data need not be turned into electricity and back
+Piezoelectric Actuator|a crystal that changes size slightly when voltage is applied|It moves things by less than the width of a hair
+Piezoelectric Road|a road that would make electricity when vehicles press on it|Trials give little power, and that power comes from the vehicles' own fuel
+Piston Valve|a sliding valve that lets steam or air in and out of a cylinder|It times each stroke of the engine
+Pitch Torch|a stick wrapped in fibre and soaked in pitch|It burns bright for a long time, even in wind
+Planetary Charter|an agreement meant to cover the whole planet or another world|The Outer Space Treaty is a first step of this kind
+Plate Cuirass|solid armour for the chest and back|It spreads a blow over a wide area
+Podcast Studio|a quiet room for recording talk|Anyone can publish to the world from it
+Polymerase Mix|enzymes and building blocks for copying DNA|It is the working part of a PCR test
+Portcullis|a heavy grating that drops to close a gate|It can fall in seconds when enemies rush in
+Power Beamer|a station that would send power through space as microwaves or light|Short tests have worked; a large one could power bases that sunlight does not reach
+Printing Press|a machine that presses inked type onto paper|It made books cheap enough to spread ideas widely
+Prosthetic Joint|an artificial knee, hip or other joint|It lets many people walk again without pain
+Protein Scaffold|a protein that holds other molecules in place|It helps reactions happen in the right order
+Pulley Block|a wheel in a frame that guides a rope|Several together let one person lift a heavy load
+Pumice Scraper|a rough volcanic stone for rubbing surfaces smooth|It cleans hides and skin
+Quadrant|a quarter-circle instrument for measuring height angles|Sailors found their latitude with it
+Quantum Comm Array|a set of stations that would share quantum signals across space|Short satellite links work; an array could detect any attempt to listen in
+Quark-Gluon Plasma Cell|a device that would hold matter as it was just after the Big Bang|Colliders make a drop for a tiny instant; nobody knows how to keep it
+Quartz Drill|a pointed quartz bit for boring holes|Spun with a stick or bow, it pierces stone and shell
+Qubit Controller|electronics that set and read quantum bits|It must be exact, because qubits lose their state quickly
+RFID Tag|a tag that answers a radio signal with its number|Shops, libraries and passports use it
+Radar Array|a group of antennas that find objects by radio echoes|It can steer its beam without moving
+Radiator Fin|a thin panel that sheds waste heat|Space has no air to cool a ship, so a fusion ship would need very large, very hot fins
+Radio Drama|a story performed with voices and sounds only|Listeners supply the pictures
+Rawhide Strap|a strip of untanned hide|It is tied on wet and shrinks tight as it dries
+Rectenna Farm|a field of antennas that would turn beamed microwaves into electricity|It is the ground half of solar power from space
+Reeds Basket|a basket woven from reeds|It carries food and goods and costs only time
+Refueling Depot|a fuel station that would orbit a planet|Ships could launch light and fill their tanks in space
+Regolith Printer|a machine that would print buildings from Moon or Mars dust|Trials use imitation soil on Earth; local material would save huge launch costs
+Reputation Token|a record of how trustworthy someone has been online|It helps strangers decide whom to deal with
+Respirator Filter|a filter that cleans the air a person breathes|It catches dust, smoke or germs
+Retinal Array|a grid of electrodes placed in the eye|It can give some blind people simple patterns of light
+Reward Model|a model that scores how good an answer is|AI systems are trained to raise that score
+Room-Temp Superconductor|a material that would carry current without loss at everyday temperature|Claims so far have not held up; a real one would change power lines, magnets and trains
+Sail Deployment Boom|a light arm that would unfold a solar sail|Small ones have flown; sails hundreds of metres wide need longer, stiffer booms
+Sailing Keel|the ridge under a boat that stops it slipping sideways|It lets a boat sail across the wind
+Sandstone Quern|a stone for grinding grain by hand|Its rough surface cuts the grain well
+Seed Vault Pod|a sealed store that would carry seeds to another world|Seed vaults exist on Earth; a pod would have to protect seeds from radiation for decades
+Semantic Index|an index that finds text by meaning, not exact words|A search for "car" also finds "automobile"
+Sensory Documentary|a film that shows a place through sound and image with little comment|It lets the viewer notice things alone
+Servo Motor|a motor that moves to an exact position and holds it|Robot arms rely on it
+Sextant|an instrument that measures the angle between the horizon and a star|With a good clock it gives a ship's position
+Shell Bead|a small shell with a hole for stringing|Beads are among the oldest known ornaments
+Shield Generator|a machine that would guard a ship with a magnetic field|A strong field could turn away some radiation, though not solid objects
+Shkadov Thruster|a giant mirror that would push a whole star|Reflected light would move the star, very slowly, over millions of years
+Simulation Twin|a computer copy of a real machine or place that runs beside it|Problems show up in the copy first
+Sinew Cord|cord twisted from animal tendon|It is strong and shrinks tight when it dries
+Slate Tile|a thin sheet of slate for roofs|Slate splits into flat pieces and keeps out rain for generations
+Smart Contract|a program that carries out an agreement by itself|It pays or refuses exactly as written, mistakes included
+Soapstone Bowl|a bowl carved from soft soapstone|It holds heat well and does not crack on the fire
+Solar Inverter|a device that turns the direct current of solar panels into household current|Without it, home appliances could not use the panels
+Solar Sail Foil|a thin reflecting film pushed by sunlight|Test sails have flown; larger, thinner ones could travel without fuel
+Solar Shade|a shield in space that would block a little sunlight|It could cool a planet, but would need millions of tonnes in orbit and wide agreement
+Sonar Transducer|a part that sends and hears sound under water|Ships use it to find depth, fish and wrecks
+Space Elevator Tether|a cable from the ground to beyond geostationary orbit|Vehicles would climb it instead of using rockets; no material is strong enough yet
+Spectrometer|an instrument that splits light to show what something is made of|It tells us the composition of stars
+Speech Codec|a method that packs voice into little data|Every phone call uses one
+Spinning Wheel|a wheel that twists fibre into yarn|It is many times faster than a hand spindle
+Stanford Torus|a turning ring that would house about ten thousand people in space|It comes from a 1975 design study
+State Machine|a system that is always in one of a few states and follows fixed rules to change|Traffic lights and vending machines work this way
+Stellar Engine|a structure that would use a star's output to move or power it|It belongs to a far future, if ever
+Stem Cell Line|stem cells that keep dividing in the laboratory|They can turn into many kinds of tissue
+Stent Mesh|a small mesh tube that keeps a blood vessel open|It is put in through a thin tube, without open surgery
+Stepper Driver|a circuit that turns a motor in small exact steps|Printers use it to move the head and paper
+Storage Array|many drives that work as one|If one drive fails, the data survives
+Strain Gauge|a thin strip whose resistance changes when it is stretched|Scales and bridges use it to measure load
+Sub-Surface Probe|a probe that would travel below the surface of another world|The most promising places for life are underground or under ice
+Sundial|a dial that tells time by a shadow|It needs no moving parts, only sun
+Supply Chain Twin|a live model of how goods move from maker to buyer|It shows where a delay will hurt first
+Synthetic Dataset|made-up data that behaves like real data|It allows training and testing without private records
+Tallow Candle|a candle made from animal fat|It is cheap but smoky
+Telemetry Bus|the channel that carries measurements from a machine|Engineers can watch a satellite they cannot touch
+Tensor Core|the part of a chip that multiplies grids of numbers|AI models spend most of their time on this
+Terracotta Pipe|a pipe of fired clay|Sections joined together carried water through early cities
+Theater Stage|a raised place for performers|Everyone in the crowd can see and hear
+Thermal Battery|a store that keeps energy as heat|Hot sand, salt or brick can hold it; better designs could heat factories with stored sunlight
+Thermocouple|two joined metals that give a small voltage when heated|It measures temperatures that would destroy a glass thermometer
+Time Crystal Cell|a device based on matter that repeats a pattern in time|Laboratories have made such states; practical uses are still guesses
+Tin Ore|rock that contains tin|Mixed with copper, tin makes bronze
+Titan Submarine|a submarine for the methane seas of Saturn's moon Titan|It would explore liquid at about minus 180 degrees Celsius
+Torsion Ballista|a large bolt thrower powered by twisted cords|Twisted sinew stores more energy than a bent bow
+Trade Treaty|an agreement about buying and selling between states|It sets tariffs, routes and how disputes are settled
+Transformer|a device that raises or lowers voltage with two coils|High voltage carries power far with little loss
+Translation Matrix|a grid of numbers that shifts points, or links words between languages|One multiplication moves a whole picture
+Trebuchet|a siege engine that throws stones with a falling weight|It could break walls that arrows could not
+Trip Hammer|a heavy hammer lifted by a turning cam|A water wheel can keep it striking all day
+Turbocharger|a turbine in the exhaust that pumps more air into an engine|A smaller engine gives the power of a larger one
+Ultrasound Probe|a hand-held part that sends sound into the body and hears the echoes|It shows an unborn baby without X-rays
+Vaccine Vial|a small sealed bottle of vaccine|It must stay cold and clean until it is used
+Vector Database|a store that finds items by likeness|It answers "what is similar to this?"
+Venus Aerostat|a balloon station that would float in the clouds of Venus|About fifty kilometres up, pressure and warmth are close to Earth's, though the clouds are acid
+Verge Escapement|the part that lets a clock's gears move one tooth at a time|It made the first mechanical clocks possible
+Virtual Gallery|an exhibition you visit on a screen or headset|Works from distant museums can hang side by side
+Vision Encoder|the part of an AI model that turns a picture into numbers|Other parts can then describe or compare the picture
+Warp Field Coil|a coil that would bend space around a ship|No known coil can do this; it stands for an idea that physics has not ruled in
+Waterwheel|a wheel turned by flowing or falling water|It ground grain and drove hammers long before steam
+Wi-Fi Transceiver|a chip that sends and receives data by radio|It links devices without cables
+Wicker Shield|a light shield woven from twigs|It stops arrows and sticks better than its weight suggests
+Windmill Sails|the arms that catch the wind and turn a mill|The miller spread or furled cloth to suit the wind
+Wireless Power Node|a station that would power devices nearby without wires|Charging pads work at a few millimetres; room-scale power is weak so far
+Wormhole Stabilizer|a machine that would hold open a shortcut through space|Wormholes are allowed by some equations, but none has been seen
+X-Ray Detector|a device that records X-rays as an image or signal|Hospitals, airports and telescopes use it
+mRNA Lipid|a fatty coat that carries messenger RNA into cells|Without it, the RNA would break down before it could work

@@ -43,3 +43,6 @@ Trạng thái: [Đề xuất] đã ghi vào `data/visual-grammar.json` (300 họ
 - **Kiểm trùng**: không có nguyên thủy nào trùng hoàn toàn (hình học giống hệt trên cả 10 biến thể). 9 cặp có cấu trúc SVG giống nhau khi bỏ số: comb/bar_chart, blade/drop, cylinder/scroll, shard/mountain_range, net/diamond_lattice, cactus/column, staff_lines/ladder, nail/speech_bubble, comet/planet_ring. Các cặp này khác nhau về tỷ lệ, nên chưa xóa.
 - **Mô tả vào công thức**: `partsFor(name, ingredients, description)`. Thứ tự: tên → từ trong tên → 12 từ đầu của mô tả → nguyên liệu. Mô tả là tùy chọn; schema item chấp nhận mô tả thuần văn bản, tối đa 400 ký tự, không có thẻ.
 - Chưa làm: prompt Gemini chưa yêu cầu mô tả (prompt hiện ghi "No description"). Mock provider không tạo mô tả.
+
+## NGỪNG DÙNG 23/12/2026
+Ngữ pháp băm từ (158 nguyên thủy, 1.580 họ) không còn vẽ item mới: hình không liên quan đến nghĩa của tên. Thay bằng `lib/ai-gen/art/system`, xem `tools/art-system/README.md`. `grammar.ts` giữ lại cho test cũ và `tools/expansion5398/regrammar.ts`; không chạy lại regrammar vì sẽ ghi đè hình mới.

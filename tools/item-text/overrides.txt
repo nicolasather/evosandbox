@@ -1,0 +1,516 @@
+Abacus|A frame with sliding beads for counting.
+Cargo Container|A large steel box for moving goods.
+Pacemaker|A small device that keeps the heart beating at a steady rate.
+Chess|A board game for two players that ends with the capture of the king.
+Tetris|A puzzle game about fitting falling blocks together.
+Earplugs|Small soft plugs that keep noise out of the ears.
+Eye mask|A soft cover that keeps light from the eyes during sleep.
+Highlighter|A pen with bright, see-through ink for marking text.
+Rudder|A flat blade at the back of a boat that steers it.
+Hang glider|A light wing that carries a hanging pilot.
+Diode|A part that lets current flow in one direction only.
+Top quark|The heaviest known elementary particle.
+Nebula|A cloud of gas and dust in space.
+Plate tectonics|The theory that Earth's surface is made of slowly moving plates.
+Sleeping sickness|A disease spread by tsetse flies in Africa.
+Cardiac pacemaker|A device that keeps the heart beating at a steady rate.
+Mutation|A change in the DNA of a living thing.
+Lichen|A partnership of fungus and algae that grows on rock and bark.
+Galvanization|Coating steel with zinc to stop rust.
+Titration|Finding the strength of a solution by adding another drop by drop.
+Topology|The study of shapes that can be stretched but not torn.
+Calculus|The mathematics of change and of adding up tiny parts.
+Caldera|A wide hollow left when a volcano collapses.
+Aurora|Coloured light in the polar sky, caused by particles from the Sun.
+Watershed|An area of land that drains into one river.
+Git|A tool that records every change to a project's code.
+Docker|Software that runs programs in light, separate containers.
+Firewall|A barrier that blocks unwanted network traffic.
+Generator|A machine that turns motion into electricity.
+Photolithography|Printing circuit patterns onto silicon with light.
+MEMS|Machines so small that they are made like computer chips.
+Codex|A handwritten book with bound pages.
+Quadrant|A quarter-circle instrument for measuring height angles.
+Coinage|Coins made as standard money.
+Mortgage|A loan for a home that the home itself secures.
+Externality|A cost or benefit that falls on people outside a deal.
+Democracy|Government by the people, usually through elections.
+Republicanism|The idea that a state belongs to its citizens, not to a monarch.
+Abolitionism|The movement to end slavery.
+Enlightenment|An 18th-century movement that trusted reason and evidence.
+Reformation|The 16th-century split that created Protestant churches.
+Odyssey|A Greek epic about Odysseus's long journey home.
+Hamlet|Shakespeare's tragedy about a Danish prince.
+Macbeth|Shakespeare's tragedy about ambition and murder.
+Bauhaus|A German school that joined art, craft and design.
+Fugue|Music in which one theme enters in several voices.
+Jazz|Music with swing and improvisation, born among African Americans.
+Samba|A lively Brazilian music and dance.
+Synthesizer|An electronic instrument that builds sounds.
+MIDI|A standard that lets instruments and computers exchange notes.
+Sampling|Reusing a piece of recorded sound in new music.
+Graffiti|Writing or pictures on public walls.
+Casablanca|A 1942 film about love and duty in wartime.
+Psycho|Alfred Hitchcock's 1960 thriller.
+Inception|Christopher Nolan's 2010 film about dreams within dreams.
+Fantasia|Disney's 1940 film that joins animation and classical music.
+Poker|A card game of betting and bluffing.
+Monopoly|A board game about buying property.
+Scrabble|A board game about making words from letter tiles.
+Half-Life|A 1998 science-fiction shooting game.
+Joystick|A lever that controls a game or machine.
+Fencing|A sport of duelling with light swords.
+Dehydration|Keeping food by removing its water.
+Fermentation|Microbes changing food, such as sugar into alcohol or acid.
+Thimble|A small cap that protects a finger while sewing.
+Ruler|A straight strip for measuring and drawing lines.
+Binder|A cover that holds loose papers together.
+Printer|A machine that puts text and pictures on paper.
+Scanner|A machine that turns a page into a digital image.
+Blinds|Slats that control the light at a window.
+Toaster|A machine that browns slices of bread.
+Hammer|A tool with a heavy head for driving nails.
+Dustpan|A flat pan for collecting swept dirt.
+Plunger|A rubber cup on a stick that clears blocked drains.
+Keel|The ridge under a boat that keeps it steady.
+Horseshoe|A curved metal plate that protects a horse's hoof.
+Pallet|A flat wooden platform for moving goods.
+Autopilot|A system that keeps an aircraft on course.
+Forklift|A small vehicle that lifts and moves loads on two forks.
+Extrusion|Pushing material through a shaped opening.
+Arcadia|A peaceful country paradise in old stories.
+Phoenix|A mythical bird that is reborn from its own ashes.
+Leviathan|A giant sea monster in the Bible.
+Homunculus|A tiny artificial person in old alchemy tales.
+Wormhole|A possible shortcut through space, never yet observed.
+Panopticon|A prison plan in which one guard could watch everyone.
+Archetype|A pattern or character that appears again and again in stories.
+Triskelion|A symbol of three spirals or bent legs.
+Utopia|An imagined perfect society.
+El Dorado|A legendary city or land of gold in South America.
+Midas touch|The power of a mythical king to turn everything to gold.
+Water|The clear liquid that all known life needs.
+Ice|Water frozen solid.
+Wind|Moving air.
+Time|The passing of moments, measured by clocks.
+Bacterium|A single-celled living thing without a nucleus.
+Light|The energy that lets us see.
+Earth|The planet we live on, third from the Sun.
+Hologram|A picture made with laser light that shows depth.
+Gelatin|A clear protein from bones and skin that sets into jelly.
+Graphite|A soft, dark form of carbon used in pencils.
+Pig|A farm animal kept for meat.
+Plasmodium|The parasite that causes malaria.
+Filovirus|A family of thread-like viruses that includes Ebola.
+Bank|A business that keeps, lends and moves money.
+Homer|The poet named as author of the Iliad and the Odyssey.
+Cricket|A bat-and-ball game between two teams of eleven.
+Planet|A large round body that orbits a star.
+Mercury|A silvery metal that is liquid at room temperature.
+Venus|The second planet from the Sun, hidden by thick clouds.
+Ceres|The largest object in the asteroid belt, a dwarf planet.
+Cheesecake|A rich cake made with soft cheese.
+Congee|A soft rice porridge.
+Sausage|Minced meat in a casing.
+Lollipop|A hard sweet on a stick.
+Mustard|A sharp yellow sauce made from mustard seeds.
+Air|The mixture of gases we breathe.
+Carbon|The element at the heart of all living things.
+Diamond|The hardest natural mineral, made of carbon.
+Tin|A soft white metal that makes bronze when mixed with copper.
+Brass|A yellow alloy of copper and zinc.
+Silver|A white precious metal that conducts electricity very well.
+Cinnabar|A red mineral from which mercury is made.
+Ammonia|A sharp-smelling gas used to make fertiliser.
+Chlorine|A poisonous green gas used to clean water.
+Quicklime|Lime made by heating limestone, used in mortar.
+Cherry|A small, round red fruit with a stone.
+Walnut|A nut with a hard, wrinkled shell.
+Chestnut|A sweet brown nut that is often roasted.
+Lemon|A sour yellow fruit.
+Apple|A round, crisp fruit that grows on trees.
+Pear|A sweet, juicy fruit that narrows at the top.
+Peach|A soft, juicy fruit with a furry skin.
+Plum|A smooth, juicy fruit with a stone.
+Apricot|A small orange fruit with a stone.
+Fig|A soft, sweet fruit full of tiny seeds.
+Almond|An oval nut from a tree related to the peach.
+Hazelnut|A small round nut from the hazel.
+Pomegranate|A red fruit packed with juicy seeds.
+Mango|A sweet tropical fruit with a large flat stone.
+Banana|A long yellow tropical fruit.
+Coconut|A large hard nut with white flesh and sweet water.
+Papaya|A soft orange tropical fruit with black seeds.
+Pineapple|A sweet tropical fruit with a spiky skin.
+Avocado|A green fruit with rich, buttery flesh.
+Orange|A round, sweet citrus fruit.
+Radish|A small, crisp root with a sharp taste.
+Cucumber|A long green fruit eaten raw or pickled.
+Pumpkin|A large orange fruit with a hard skin.
+Eggplant|A glossy purple fruit cooked as a vegetable.
+Tomato|A juicy red fruit used as a vegetable.
+Mint|A herb with a fresh, cool taste.
+Lotus|A water plant with large flowers, a symbol of purity in Asia.
+Plate|A flat dish for food.
+Kettle|A pot with a spout for boiling water.
+Grill|A rack over heat for cooking food.
+Juicer|A machine that presses juice from fruit.
+Pitcher|A jug for pouring drinks.
+Teacup|A small cup for tea.
+Lighter|A pocket device that makes a flame.
+Ring|A band worn on a finger.
+Crown|A royal head ornament.
+Belt|A strap worn round the waist.
+Gloves|Covers that protect the hands.
+Helmet|A hard hat that protects the head.
+Perfume|A liquid with a pleasant smell.
+Football|The ball used in the game of football.
+Tapas|Small Spanish dishes eaten with drinks.
+Dal|A South Asian dish of cooked lentils.
+Smoothie|A thick drink of blended fruit.
+Gumbo|A thick stew from Louisiana.
+Wire|A thin metal thread that carries current.
+Router|A device that passes data between networks.
+Server|A computer that provides data to others.
+Keyboard|A set of keys for typing.
+ATM|A machine that gives cash from a bank account.
+Donkey|A strong, long-eared relative of the horse.
+Tuna|A large, fast sea fish.
+Carp|A freshwater fish often raised in ponds.
+Buffalo|A large, horned animal used for work and milk.
+Tiger|A large striped cat from Asia.
+Arrow|A pointed stick shot from a bow.
+Catapult|A machine that throws heavy stones.
+Torpedo|An underwater missile that drives itself.
+Bunker|A strong shelter, often underground.
+Castle|A fortified home of a lord or king.
+Mace|A heavy club with a metal head.
+Flare|A bright light used as a signal.
+Plate armor|Armour made of shaped steel plates.
+Amber|Fossil tree resin, often golden.
+Canal|A waterway dug by people.
+Church|A building for Christian worship.
+Pyramid|A large building with a square base and sloping sides.
+University|A place of higher study and research.
+Pharmacy|A shop that prepares and sells medicines.
+Marketplace|An open place where goods are bought and sold.
+Excavator|A machine with a bucket arm for digging.
+Crane|A tall machine that lifts heavy loads.
+Oak|A strong tree that bears acorns.
+Brickworks|A place where bricks are made.
+Sawmill|A mill that cuts logs into boards.
+Carousel|A turning ride with seats shaped like animals.
+Roller coaster|A ride on steep, winding tracks.
+Drone|A flying machine without a pilot on board.
+Force field|An invisible barrier in science fiction.
+Exoskeleton|A frame worn outside the body for support.
+Sphinx|A figure with a lion's body and a human head.
+Seal|A stamp or the wax mark it leaves.
+Lobster|A large sea animal with two strong claws.
+Seahorse|A small upright fish with a horse-like head.
+Goldfish|A small golden fish often kept as a pet.
+Albatross|A large seabird with very long wings.
+Cake|A sweet baked food.
+Arsenic|A poisonous element used in some old alloys and pigments.
+Iodine|An element the body needs in tiny amounts, used to clean wounds.
+Hide|The skin of a large animal.
+Bird|A feathered animal that lays eggs.
+Leaf|The flat green part of a plant that catches light.
+Lake|A large body of water surrounded by land.
+Hill|A rise in the land, smaller than a mountain.
+Land|The solid part of Earth's surface.
+Snow|Soft white flakes of frozen water.
+Meat|The flesh of animals eaten as food.
+Field|An open area of land for crops or grazing.
+Market|A place where goods are bought and sold.
+Story|An account of real or imagined events.
+Fur|The thick hair of an animal.
+Claw|A sharp, curved nail of an animal.
+Tooth|A hard part of the mouth used for biting.
+Horn|A hard, pointed growth on an animal's head.
+Nest|A home built by a bird or other animal.
+Oil|A thick liquid that does not mix with water.
+Gem|A stone cut and polished for its beauty.
+Fruit|The part of a plant that holds its seeds.
+Wing|The limb a bird or insect flies with.
+Web|The sticky net of a spider.
+Queen|A female ruler, or the wife of a king.
+King|A male ruler of a kingdom.
+Magic|The power in stories to do impossible things.
+Cheese|A food made from the curd of milk.
+Tea|A drink made by steeping tea leaves in hot water.
+Vegetable|A plant part eaten as food.
+Cloud|A mass of tiny water drops in the sky.
+Forest|A large area covered with trees.
+Dolphin|A clever sea mammal that breathes air.
+Spider|An eight-legged animal that often spins webs.
+Beetle|An insect with hard wing covers.
+Bamboo|A tall, fast-growing grass with hollow stems.
+Maple|A tree known for its leaves and sweet sap.
+Coffee|A drink made from roasted coffee beans.
+Pollution|Harmful matter in air, water or soil.
+China|A large country in East Asia.
+Japan|An island country in East Asia.
+Brazil|The largest country in South America.
+Russia|The largest country in the world by area.
+Vietnam|A country on the eastern side of mainland Southeast Asia.
+Jungle|A thick tropical forest.
+Swamp|Wet land with trees and standing water.
+Speed|How fast something moves.
+Hunter|A person who hunts animals.
+Shepherd|A person who looks after sheep.
+Mason|A worker who builds with stone or brick.
+Weaver|A person who weaves cloth.
+Miller|A person who runs a grain mill.
+Sailor|A person who works on a ship.
+Soldier|A person who serves in an army.
+Knight|An armoured mounted soldier of the Middle Ages.
+Pirate|A person who robs ships at sea.
+Nurse|A person trained to care for the sick.
+Pilot|A person who flies an aircraft.
+Writer|A person who writes books or articles.
+Barrel|A round wooden container with bulging sides.
+Hook|A curved piece that catches or holds.
+Tablet|A flat computer with a touch screen.
+Carriage|A vehicle pulled by horses.
+Thunder|The loud sound that follows lightning.
+Storm|Violent weather with strong wind and rain.
+Flood|Water covering land that is usually dry.
+Bay|A curved part of a coast with water inside.
+Iceberg|A large piece of ice floating in the sea.
+Oasis|A green place with water in a desert.
+Reef|A ridge of rock or coral near the sea's surface.
+Dawn|The first light of day.
+Foot|The part of the leg we stand on.
+Brain|The organ that thinks and controls the body.
+Eye|The organ we see with.
+Mouth|The opening we eat and speak with.
+Liver|A large organ that cleans the blood.
+Cell|The smallest living unit of the body.
+Skin|The outer covering of the body.
+Honor|Respect earned by good conduct.
+Ambition|A strong wish to succeed.
+Hope|The feeling that something good may happen.
+Philosophy|The study of basic questions about life and knowledge.
+Ecology|The study of how living things and their surroundings interact.
+Pants|Clothing that covers each leg separately.
+Party|A social gathering for fun.
+Ghost|The spirit of a dead person in stories.
+Alien|A being from another world.
+Wizard|A man with magic powers in stories.
+Cream|The rich, fatty part of milk.
+Organ|A keyboard instrument that sounds pipes with air.
+Choir|A group of people who sing together.
+Marathon|A running race of 42.195 km.
+Sailing|Travelling by boat with the wind.
+Curiosity|The wish to know or learn.
+Zombie|A walking dead person in stories.
+Banyan|A fig tree whose hanging roots become new trunks.
+Teak|A tropical tree with hard, durable wood.
+Eucalyptus|A tall Australian tree with scented leaves.
+Magnolia|A tree with large, fragrant flowers.
+Cedar|An evergreen tree with scented wood.
+Seagull|A white and grey bird of the coast.
+Catfish|A fish with feelers like whiskers.
+Caterpillar|The young stage of a butterfly or moth.
+Worm|A long, soft animal without legs.
+Slug|A soft land animal like a snail without a shell.
+Mule|The offspring of a donkey and a horse.
+Skunk|A black and white animal that sprays a strong smell.
+Mole|A small animal that digs tunnels.
+Cement|A powder that hardens with water and binds concrete.
+Plaster|A paste that hardens on walls.
+Rubber|A stretchy material from tree sap or oil.
+Chip|A small piece of silicon that holds a circuit.
+Screen|The surface that shows a picture.
+Solder|A metal that melts easily and joins wires.
+Beehive|A home for bees.
+Swarm|A large group of insects moving together.
+Empire|A group of lands under one ruler.
+Kingdom|A country ruled by a king or queen.
+Passport|A document that proves identity for travel abroad.
+Customs|The office that checks goods crossing a border.
+Interest|Money paid for borrowing money.
+Bond|A loan to a government or company that pays interest.
+Auction|A sale in which the highest offer wins.
+Receipt|A paper that proves payment.
+Trench|A long, narrow ditch.
+Race|A contest of speed.
+Lecture|A talk given to teach a subject.
+Harmony|Notes that sound good together.
+Chord|Several notes played at once.
+Note|A single musical sound or its sign.
+Straw|Dry stalks left after grain is threshed.
+Yoke|A wooden bar that joins two working animals.
+Trough|A long, open container for animal food or water.
+Bankruptcy|The legal state of being unable to pay debts.
+Pluto|A dwarf planet beyond Neptune.
+Galaxy|A vast group of stars held together by gravity.
+Orbit|The path of one body around another in space.
+Cancer|A disease in which cells grow out of control.
+Headache|Pain in the head.
+Surgery|Treating the body by operating on it.
+Stitch|A loop of thread that joins cloth or skin.
+Cast|A hard shell that holds a broken bone in place.
+Stretcher|A light bed for carrying an injured person.
+Hardware|The physical parts of a computer.
+Network|Computers linked so that they can share data.
+Bug|A mistake in a computer program.
+Code|Instructions written for a computer.
+Website|A set of linked pages on the internet.
+Browser|A program for viewing websites.
+Chat|A quick exchange of messages.
+Photo|A picture taken with a camera.
+Ottoman|A member of the empire that ruled from Istanbul.
+Inca|A people who ruled a large empire in the Andes.
+Arcade|A place with coin-operated games.
+Slide|A smooth slope that children ride down.
+Bubble|A thin ball of liquid filled with air.
+Outlet|A socket that supplies electricity.
+Hieroglyph|A picture sign in ancient Egyptian writing.
+Fable|A short story, often with animals, that teaches a lesson.
+Riddle|A puzzling question to solve.
+Crosswalk|A marked place to cross a road.
+Overpass|A bridge that carries one road over another.
+Printing Press|A machine that presses inked type onto paper.
+Astrolabe|A flat metal instrument for measuring the height of stars.
+Heat|Energy that moves from warm things to cool things.
+Butter|A solid yellow food made by churning cream.
+Moon|The natural satellite that orbits the Earth.
+Plank|A long, flat piece of wood.
+Pagoda|An Asian tower with several roofs.
+Bridge|A structure that carries a path over a gap.
+Mill|A building where grain is ground.
+Coral|A tiny sea animal whose skeletons build reefs.
+Star|A huge ball of glowing gas.
+Late Blight|A disease that destroys potatoes and tomatoes.
+Infectious Disease|An illness caused by germs that can spread.
+Horizon|The line where earth and sky seem to meet.
+Tet|The Vietnamese New Year, the most important festival of the year.
+Christmas|A Christian festival on 25 December.
+Pig iron|Raw iron from a blast furnace.
+Actuarial table|A table of risks used by insurers.
+Cold storage|Keeping food at a low temperature.
+Freedom of the press|The right to publish without state control.
+Atomic theory|The idea that matter is made of atoms.
+Michelson-Morley experiment|An 1887 experiment that found no sign of an ether carrying light.
+Fire brigade|People trained to fight fires.
+Virtual reality|A computer-made world that seems to surround you.
+Hospital ward|A room or section for patients in a hospital.
+Coriander|A herb with fresh leaves and spicy seeds.
+Dill|A feathery herb often used with fish.
+Grapefruit|A large, slightly bitter citrus fruit.
+Persimmon|A sweet orange fruit eaten when soft.
+Guava|A sweet tropical fruit with many small seeds.
+Lychee|A small, juicy white fruit in a rough red shell.
+Durian|A large spiky fruit with a very strong smell.
+Jackfruit|The largest fruit that grows on trees.
+Cranberry|A small, sour red berry.
+Blueberry|A small, sweet blue berry.
+Strawberry|A soft red fruit with seeds on the outside.
+Raspberry|A soft red berry made of tiny drops.
+Blackberry|A dark, juicy berry that grows on thorny stems.
+Watermelon|A large, very juicy melon with red flesh.
+Taro|A starchy root eaten cooked.
+Lavender|A purple, sweet-smelling herb.
+Chamomile|A daisy-like flower used for tea.
+Trifle|A cold dessert of cake, fruit, custard and cream.
+Horse|A strong, fast animal that people ride and work with.
+Duck|A water bird with a broad beak and webbed feet.
+Dog|The first animal to live with people, descended from wolves.
+Cat|A small hunting animal that lives with people.
+Frog|A small jumping animal that lives near water.
+Bat|The only mammal that can truly fly.
+Harbor|A sheltered place where ships can stay.
+Circus|A travelling show of acrobats and clowns.
+Salamander|A small, lizard-like amphibian with moist skin.
+Hawk|A bird of prey with sharp eyes.
+Runway|A long paved strip where aircraft take off and land.
+Dock|A place where ships load and unload.
+Fracture|A break in a bone.
+Cereal|A grass grown for its grain, or a breakfast food made from it.
+Scaffold|A temporary frame that supports builders.
+Plane|A vehicle with wings that flies.
+Jack|A tool that lifts heavy things a little at a time.
+Popsicle|Frozen juice on a stick.
+Mocha|Coffee mixed with chocolate.
+Spell|Words of magic in stories.
+Crystal|A solid whose atoms are arranged in a regular pattern.
+Curse|Words in stories meant to bring harm.
+Blessing|Words that wish someone well.
+Prophecy|A statement about what will happen.
+Paris|The capital of France.
+Cairo|The capital of Egypt.
+Berlin|The capital of Germany.
+Florence|An Italian city famous for Renaissance art.
+Venice|An Italian city built on islands and canals.
+Saigon|The former name of Ho Chi Minh City in Vietnam.
+Fuji|The highest mountain in Japan, a volcano.
+Etna|A very active volcano in Sicily.
+Amazon|The South American river that carries the most water in the world.
+Tissue|Cells of one kind that work together.
+Reed|A tall grass that grows in wet places.
+Vinyl|A plastic used for records and flooring.
+Argentina|A large country in southern South America.
+Morocco|A country in north-west Africa.
+Mongolia|A large country of grassland between Russia and China.
+Laos|A mountainous country in Southeast Asia.
+Israel|A country on the eastern Mediterranean coast.
+Iran|A country in Western Asia, once the heart of Persia.
+Iraq|A country in Western Asia, around the Tigris and Euphrates.
+Tibet|A high plateau region north of the Himalayas.
+Italy|A country in southern Europe shaped like a boot.
+Germany|A large country in central Europe.
+Acceleration|How quickly speed changes.
+Wave|A movement that carries energy without carrying matter along.
+Capacitance|The ability to store electric charge.
+Circle|A round shape whose edge is always the same distance from its centre.
+Cube|A solid shape with six equal square faces.
+Curve|A line that bends smoothly.
+Spiral|A curve that winds out from a centre.
+Fraction|A number that shows part of a whole.
+Percentage|A part expressed out of one hundred.
+Baroque|A dramatic, richly decorated style of the 17th century.
+Gothic|A medieval style of pointed arches and tall windows.
+Gallery|A place where art is shown.
+Canvas|Strong cloth that painters paint on.
+Momentum|The amount of motion a moving object has.
+Resonance|A strong vibration caused by pushing at just the right rate.
+Sphere|A perfectly round solid shape.
+Cylinder|A solid shape like a tin can.
+Kiwi|A small brown fruit with bright green flesh.
+Paprika|A red spice made from dried peppers.
+Stamp|A small paper label that pays for posting a letter.
+Sage|A grey-green herb with a strong taste.
+Marker|A thick felt-tip pen.
+Titian|A great painter of Renaissance Venice.
+Nebuchadnezzar|A king of Babylon in the 6th century BCE.
+Landslide|A sudden fall of earth and rock down a slope.
+Levee|A bank built to hold back a river.
+Sandbag|A bag of sand used to hold back floodwater.
+Siren|A device that gives a loud warning.
+Mixer|A machine that beats or blends ingredients.
+Peacock|A bird with a huge, colourful tail.
+Orchid|A plant with showy, complex flowers.
+Concert|A performance of music for an audience.
+Semaphore|Sending messages with flags or arms held in set positions.
+Switchboard|A panel where telephone calls were connected by hand.
+Habitat|The place where a living thing naturally lives.
+Predator|An animal that hunts others.
+Metabolism|All the chemical reactions that keep a body alive.
+Velocity|Speed in a given direction.
+Barbecue|Food cooked over hot coals outdoors.
+Sun|The star at the centre of our solar system.
+Moss|A small, soft green plant of damp places.
+Buoy|A bright float anchored in water to guide ships.
+Horse cart|A cart pulled by a horse.
+Toothbrush|A small brush for cleaning teeth.
+Weaving|Crossing threads on a loom to make cloth.
+Wind|Air moving from high pressure to low pressure.
+Adobe brick|A building brick of clay and straw dried in the sun.
+Soybean|A bean rich in protein and oil.
+Breadcrumbs|Tiny pieces of dry bread used in cooking.
+Pond|A small body of still water.
+Sprint|A short race at full speed.
+Jacket|A short coat worn over other clothes.
+Beehive|A home for bees, built by nature or by people.

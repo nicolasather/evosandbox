@@ -62,4 +62,19 @@ describe('InventoryRail (explanations only on request)', () => {
     expect(again.container.querySelector('#rail')!.getAttribute('data-open')).toBe('true');
     expect(window.localStorage.getItem('evo.inv.open')).toBe('1');
   });
+
+  it('draws a long list a page at a time, name matches first', () => {
+    const e = new Engine(db);
+    const ids = db.nodes.map(n => n.id);
+    window.localStorage.setItem('evo.sandbox.v1', JSON.stringify({ v: 5, order: ids, known: [], bag: ids, steps: [], failed: 0, failedPairs: [], seen: ids, lockedPairs: [], streak: 0, coached: 2, when: {} }));
+    expect(e.load()).toBe(true);
+    const { container } = render(<InventoryRail engine={e} slotA={null} slotB={null} highlightId={null} onPick={() => {}} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Show all/ }));
+    expect(container.querySelectorAll('.item')).toHaveLength(240);
+    fireEvent.click(screen.getByRole('button', { name: /^Show 240 more/ }));
+    expect(container.querySelectorAll('.item')).toHaveLength(480);
+    fireEvent.change(screen.getByLabelText('Filter inventory'), { target: { value: 'engineering' } });
+    expect(container.querySelector('.item[data-id="engineering"]')).toBeInTheDocument();
+    expect(container.querySelectorAll('.item').length).toBeLessThanOrEqual(240);
+  });
 });

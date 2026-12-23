@@ -57,7 +57,9 @@
   background-color:color-mix(in srgb, var(--ochre) calc(var(--reveal) * 55%), var(--bone));
   background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .03  0 0 0 -.75 .5'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  opacity:0;animation:qTwo 1.5s .8s cubic-bezier(.2,.7,.2,1) forwards;
+  /* backwards, not forwards: while a fill-forwards animation stays active, Chrome also paints the animated
+     "?" into this element's text clip, as a ghost over the G */
+  animation:qTwo 1.5s .8s cubic-bezier(.2,.7,.2,1) backwards;
   transition:background-color .45s ease,transform .95s cubic-bezier(.55,0,.85,.3);
 }
 .landing-q .q-mark{font-style:italic;-webkit-text-fill-color:var(--ochre);color:var(--ochre);

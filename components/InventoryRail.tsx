@@ -16,6 +16,8 @@ const RARITY_LABEL: Record<string, string> = {
 const RAIL_LIMIT = 12;
 /** How far back in the path counts as "recently used" for that choice. */
 const RAIL_RECENT = 24;
+/** A long list (a filter, an era, "Show all") is drawn this many at a time: thousands of tiles at once freeze the page. */
+const RAIL_PAGE = 240;
 const HIDE_DONE_KEY = 'evo.inv.hideDone';
 const HIDE_DONE_EVENT = 'evo:hide-done';
 
@@ -67,6 +69,7 @@ export function InventoryRail({
   const [showAll, setShowAll] = useState(false);
   const slots = useRef({ a: slotA, b: slotB });
   useEffect(() => { slots.current = { a: slotA, b: slotB }; }, [slotA, slotB]);
+  const [paged, setPaged] = useState({ key: '', pages: 1 });
   const hideDone = useSyncExternalStore(subscribeHideDone, readHideDone, () => false);
   const toggleDone = () => { emitHere('inventory-hide-used-toggle', { on: !hideDone }, 'ui'); setHideDoneStored(!hideDone); };
   const open = useSyncExternalStore(subscribeOpen, readOpen, () => true);
@@ -93,6 +96,17 @@ export function InventoryRail({
     list = [...list].sort((a, b) => score(a) - score(b)).slice(0, RAIL_LIMIT);
   }
   const hiddenCount = all.length - list.length;
+  const listKey = `${era ?? ''}|${q}|${hideDone}|${showAll}`;
+  const shown = RAIL_PAGE * (paged.key === listKey ? paged.pages : 1);
+  const waiting = Math.max(0, list.length - shown);
+  const inEra = new Map<string, number>();
+  for (const n of list) inEra.set(n.era, (inEra.get(n.era) ?? 0) + 1);
+  if (waiting) {
+    // names that match come before items that only match by tag
+    const needle = q.trim().toLowerCase();
+    if (needle) list = [...list.filter(n => n.n.toLowerCase().includes(needle)), ...list.filter(n => !n.n.toLowerCase().includes(needle))];
+    list = list.slice(0, shown);
+  }
 
   // era still groups the rail (a useful chapter heading), but within each
   // group items now read oldest to newest instead of the order they were
@@ -158,7 +172,7 @@ export function InventoryRail({
           if (!g?.length) return null;
           return (
             <div key={e.id} className="inv-group">
-              <div className="inv-era mono">{e.name} · {g.length}</div>
+              <div className="inv-era mono">{e.name} · {inEra.get(e.id)}</div>
               <div className="inv-items">
                 {g.map(n => {
                   const p = potential.get(n.id);
@@ -200,6 +214,11 @@ export function InventoryRail({
             </div>
           );
         })}
+        {waiting > 0 && (
+          <button type="button" className="inv-more mono" onClick={() => setPaged({ key: listKey, pages: shown / RAIL_PAGE + 1 })}>
+            {`Show ${Math.min(RAIL_PAGE, waiting)} more · ${waiting} left`}
+          </button>
+        )}
       </div>
     </aside>
     </>

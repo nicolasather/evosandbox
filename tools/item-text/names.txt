@@ -1,0 +1,2730 @@
+Film Camera|A camera that records images on light-sensitive film.
+Electrical Transformer|A device that raises or lowers voltage using two coils.
+Semiconductor Wafer|A thin disc of silicon on which chips are made.
+Industrial Robot|A programmable machine that does factory work.
+Bolster Pillow|A long, firm pillow that supports the body.
+Toilet Flush|The rush of water that empties a toilet bowl.
+Toilet Plunger|A rubber cup on a stick that clears blocked drains.
+Soap Bar|A solid block of soap for washing.
+Electric Kettle|A kettle that boils water with an electric element.
+Instant Noodles|Dried noodles that are ready after a few minutes in hot water.
+Bubble Tea|A Taiwanese tea drink with chewy tapioca pearls.
+Ice Cream Cone|A crisp cone that holds ice cream and can be eaten.
+Rice Cooker|A pot that cooks rice and switches itself off.
+Coffee Machine|A machine that brews coffee.
+Hot Air Balloon|A balloon that rises because hot air is lighter than cold air.
+Tunnel Boring Machine|A huge rotating cutter that digs round tunnels.
+Airport Runway|A long paved strip where aircraft take off and land.
+Shipping Port Crane|A tall crane that moves containers between ship and shore.
+High-Speed Rail|A railway on which trains run at about 250 km/h or more.
+Prosthetic Hand|An artificial hand that replaces a missing one.
+DNA Model|A model that shows the twisted-ladder shape of DNA.
+MRI Scanner|A scanner that images the inside of the body with magnets and radio waves.
+Moonlight Sonata|A piano sonata by Beethoven, published in 1802.
+Vinyl Record|A plastic disc that stores sound in a spiral groove.
+Minecraft|A video game about digging and building with blocks.
+Video Game Controller|A hand-held device for controlling a video game.
+Theatre Masks|Masks worn by actors, later the sign of comedy and tragedy.
+Analytical Engine|Charles Babbage's design for a general-purpose mechanical computer.
+The Starry Night|Vincent van Gogh's 1889 painting of a swirling night sky.
+Mona Lisa|Leonardo da Vinci's portrait of a woman with a faint smile.
+The Great Wave off Kanagawa|Hokusai's woodblock print of a towering wave.
+Rubik's Cube|A cube puzzle whose coloured faces turn.
+Super Mario Bros.|A 1985 platform game that made Mario famous.
+Pokémon|A Japanese series about catching and training creatures.
+Pac-Man|A 1980 maze game about eating dots and avoiding ghosts.
+PlayStation|A games console first released by Sony in 1994.
+Nintendo Switch|A games console that works both on a TV and in the hand.
+VHS Cassette|A tape cassette for recording and playing video at home.
+Hydroelectric Dam|A dam that makes electricity from falling water.
+Underground Metro System|A city railway that runs mostly under the ground.
+Desalination Plant|A plant that turns seawater into fresh water.
+Vertical Farm|A farm that grows crops in stacked indoor layers.
+Space Telescope|A telescope placed above the air for a clearer view.
+Underwater Research Station|A base where people live and work under the sea.
+Floating City|A city built to float on the sea.|Small floating districts are being tested. Whole cities would need safe mooring, fresh water and shared rules.
+Orbital Ring|A ring around a planet that carries loads into space.|It could replace rockets for heavy cargo, but no material or budget for it exists today.
+Interstellar Colony|A settlement around another star.|The trip would take far longer than a human life with any engine we can build now.
+Industrial Conveyor Belt|A moving belt that carries goods through a factory.
+3D Printer|A machine that builds objects layer by layer.
+CNC Machine|A cutting machine controlled by a computer program.
+Data Center Server Rack|A frame that holds many servers in a data centre.
+Nuclear Fusion Tokamak|A doughnut-shaped magnetic chamber for fusion experiments.
+Quantum Computer|A computer that calculates with quantum states.
+Space Elevator|A cable to orbit that vehicles could climb.|It could make space cheap to reach. No cable strong enough can be made yet.
+Dyson Sphere|A shell or swarm of collectors around a star.|It would give a civilization almost all its star's power, using the matter of whole planets.
+Generation Ship|A starship on which generations live during the journey.|Its closed air, water and food systems would have to work for centuries.
+O'Neill Cylinder|A pair of giant spinning cylinders with land inside.|It could give people Earth-like gravity in space, built from lunar or asteroid material.
+Space-Based Solar Power Station|A power station in orbit that beams energy down.|Sunlight there is almost constant. Launch cost is the main barrier.
+Molecular Assembler|A machine that would build objects atom by atom.|Chemists can place single atoms, but fast, reliable assembly remains an idea.
+Terraforming System|A system for making another planet liveable.|It would take centuries and more gas than Mars is known to have in reach.
+Fusion Drive|A rocket engine powered by nuclear fusion.|It could cut trips to Mars to weeks once fusion itself works well.
+Von Neumann Probe|A probe that copies itself from local material.|A few could explore a galaxy, but no machine can yet build itself from raw rock.
+Matrioshka Brain|A star-sized computer made of nested shells.|It would use all of a star's light for calculation.
+Antimatter Containment|A magnetic trap that keeps antimatter from touching normal matter.
+Wave Energy Converter|A machine that makes electricity from sea waves.
+Ringworld|A ribbon-shaped world circling a star.|It would hold millions of Earths of land, but would need impossible strength and active steering.
+Self-Cleaning Clothes|Clothes that shed dirt by themselves.|Coatings that repel water exist. Cloth that never needs washing is still ahead.
+Instant Food Printer|A machine that prints ready meals.|Printers can already shape paste. Real cooking, taste and speed are the hard parts.
+Universal Translator Earbud|An earbud that translates speech as you hear it.|Early versions work for common languages. The aim is every language with no delay.
+Smart Contact Lens|A contact lens with a tiny display.|Prototypes exist. Power, heat and eye safety must be solved first.
+Automatic Room Organizer|A robot that tidies a room by itself.|It would need to recognise and handle thousands of different objects gently.
+Self-Charging Smartphone|A phone that charges from light, heat or motion.|These sources give little power today, so phones would have to use far less.
+Personal Weather Controller|A device that controls the weather around one person.|Local heating and shade are possible. Control of rain or wind is not.
+Holographic Keyboard|A keyboard made of light in the air.|It would save space, but fingers need something to push against.
+Programmable Furniture|Furniture that changes shape on command.|One room could serve as bedroom, office and hall.
+Instant Portable Shelter|A shelter that unfolds in seconds.|It could help after disasters if it becomes light, strong and cheap.
+Full-Dive VR|Virtual reality that feeds all the senses directly.|It would need safe two-way contact with the brain, far beyond today's implants.
+Neural Gaming Interface|A game controller that reads brain signals.|Simple headsets detect calm or focus. Fast, exact control is still to come.
+Holographic Cinema|A cinema where the film stands in the air.|Viewers could walk around the scene.
+AI-Generated Living Game World|A game world that AI writes and changes as you play.|Pieces of this exist. Keeping a long story consistent is the challenge.
+Interactive Dream Recorder|A device that records dreams.|Scanners can guess rough images seen by a person awake. Dreams are far harder.
+Digital Immortality|A copy of a person's mind that lives on in a computer.|Nobody knows how to read a whole mind, or whether the copy would be that person.
+Programmable Music Instrument|An instrument that plays from stored instructions.
+Interstellar Wormhole Gate|A gateway that links two distant places through a wormhole.|Equations allow such shortcuts, but none has been seen and holding one open may be impossible.
+Artificial Star|A small star made and held by people.|Fusion reactors are the first step toward this idea.
+Galactic Civilization Network|A network joining civilizations across the galaxy.|Messages would take thousands of years to cross it.
+Antikythera Mechanism|An ancient Greek geared device that predicted the positions of Sun and Moon.
+DNA Double Helix|The twisted-ladder shape of the DNA molecule.
+Heated blanket|A blanket warmed by electric wires.
+Electric heating pad|A pad that warms sore muscles with electricity.
+Bean bag chair|A soft chair filled with small beads.
+Bath sponge|A soft, absorbent pad for washing the body.
+Bidet attachment|A washing spray fitted to a toilet.
+Wet wipes|Damp disposable cloths for cleaning skin.
+Potato masher|A tool for crushing cooked potatoes.
+Mandoline slicer|A board with a blade for cutting even slices.
+Cheese grater|A rough metal tool that shreds cheese.
+Kitchen scale|A small scale for weighing ingredients.
+Tea infuser|A small strainer that holds tea leaves in water.
+French press|A jug with a plunger that presses coffee grounds down.
+Moka pot|A stove-top pot that makes strong coffee with steam pressure.
+Ramen|Japanese wheat noodles in a rich broth.
+Kimchi|Korean fermented vegetables, usually cabbage with chilli.
+Sticky notes|Small notes with a weak glue that peels off cleanly.
+Whiteboard|A smooth white board for writing that wipes clean.
+Whiteboard marker|A pen whose ink wipes off a whiteboard.
+Correction fluid|White fluid that covers writing mistakes.
+Correction tape|A dry white tape that covers writing mistakes.
+Hole puncher|A tool that makes holes in paper for filing.
+Paper shredder|A machine that cuts paper into strips.
+Binder clip|A strong spring clip that holds many sheets.
+Ring binder|A cover with metal rings that hold punched paper.
+Mechanical pencil|A pencil that pushes out thin leads.
+Safety helmet|A hard hat that protects the head at work.
+Zippered boot|A boot that closes with a zip.
+High heel|A shoe with a tall heel.
+Mahjong set|A set of tiles for the Chinese game of mahjong.
+LEGO brick|A plastic brick that locks onto others.
+Etch A Sketch|A drawing toy that marks a screen by turning two knobs.
+Slinky|A spring toy that walks down stairs.
+Rubik's Snake|A twisting toy made of joined wedges.
+Tamagotchi|A tiny electronic pet that needs care.
+Cuneiform tablet|A clay tablet written with wedge-shaped signs.
+Papyrus scroll|A roll of writing material made from papyrus reed.
+Wax tablet|A board coated with wax for notes that can be erased.
+Abacus bead|A bead that slides on an abacus to count.
+Counting rod|A small stick used for calculating in ancient China.
+Roman concrete block|A block of Roman concrete, made with lime and volcanic ash.
+Gothic rose window|A large round window with stained glass and stone tracery.
+Keystone arch|An arch locked by a wedge-shaped stone at the top.
+Roman aqueduct|A Roman channel that carried water to a city.
+Roman road milestone|A stone that marked distances along a Roman road.
+Moat bridge|A bridge across the water around a castle.
+Watermill|A mill driven by a water wheel.
+Canal lock|A chamber with gates that lifts boats between water levels.
+Prefabricated house|A house made in parts at a factory and joined on site.
+Modular housing unit|A complete room or home built as a movable unit.
+Sewer manhole|A covered opening that leads down to a sewer.
+Storm drain|A drain that carries rainwater off streets.
+Ship's anchor|A heavy hook that holds a ship in place.
+Caravel|A small, fast sailing ship used by Portuguese explorers.
+Monorail train|A train that runs on a single rail.
+Jet ski|A small craft ridden like a motorbike on water.
+Rotary telephone|A telephone dialled by turning a wheel.
+Payphone|A public telephone that takes coins or cards.
+Fax machine|A machine that sends copies of pages by telephone.
+CB radio|A short-range two-way radio, popular with lorry drivers.
+Boombox|A large portable radio and cassette player.
+Portable cassette player|A pocket player for cassette tapes.
+Discman|Sony's portable CD player.
+MP3 player|A small player for digital music files.
+E-reader|A tablet made for reading books.
+CRT television|A television that draws its picture with an electron beam.
+Plasma display|A screen of tiny gas cells that glow.
+RAM module|A board of fast memory chips for a computer.
+Optical mouse|A mouse that tracks movement with light.
+Mechanical keyboard|A keyboard with a separate switch under each key.
+Graphics card|A computer card that draws images.
+CPU cooler|A fan or block that keeps a processor cool.
+Motherboard|The main circuit board that links a computer's parts.
+Retort stand|A stand that holds laboratory glassware.
+Laboratory pipette|A tube for measuring and moving small amounts of liquid.
+Volumetric flask|A flask that holds one exact volume.
+Vulcanized rubber|Rubber made tough and stable by heating with sulfur.
+Kevlar|A very strong synthetic fibre used in body armour.
+Carbon fiber|A light, stiff material made of carbon threads.
+Lithium-ion battery|A rechargeable battery that moves lithium ions.
+Alkaline battery|A common throwaway battery with an alkaline electrolyte.
+Electroplating|Coating an object with metal using electric current.
+Smallpox vaccine|The first vaccine, which led to the end of smallpox.
+Blood pressure cuff|An inflatable band for measuring blood pressure.
+Surgical scalpel|A very sharp knife for operations.
+Surgical mask|A mask that keeps droplets from spreading.
+Microsurgical forceps|Tiny pincers for surgery under a microscope.
+Dental drill|A fast drill for removing tooth decay.
+Cochlear implant|A device that sends sound signals to the hearing nerve.
+DNA sequencing|Reading the order of the letters in DNA.
+Pythagorean theorem|In a right triangle, the squares on the short sides add up to the square on the long side.
+Euclid's algorithm|An ancient method for finding the greatest common divisor.
+Fundamental theorem of arithmetic|Every whole number above 1 is a product of primes in only one way.
+Infinitude of primes|The proof that the list of primes never ends.
+Golden ratio|A ratio of about 1.618, found in some shapes and spirals.
+Pascal's triangle|A triangle of numbers where each is the sum of the two above.
+Pigeonhole principle|If there are more pigeons than holes, some hole holds two.
+Chinese remainder theorem|A rule for finding a number from its remainders.
+Fermat's Last Theorem|No whole numbers satisfy aⁿ + bⁿ = cⁿ when n is above 2. It was proved in 1994.
+Euler's identity|The equation e^(iπ) + 1 = 0, which joins five basic numbers.
+Euler's formula|A formula that links exponentials with sine and cosine.
+Four color theorem|Any flat map can be coloured with four colours.
+Central limit theorem|Sums of many random values tend toward a bell curve.
+Möbius strip|A strip with a half twist that has only one side.
+Hypercube|A cube extended to four or more dimensions.
+Julia set|A fractal made by repeating a simple formula.
+Sierpiński triangle|A triangle with ever smaller triangles removed.
+Koch snowflake|A fractal curve with infinite length around a finite area.
+Penrose tiling|A tiling that never repeats exactly.
+Voronoi diagram|A map divided by which point is nearest.
+Delaunay triangulation|A net of triangles joining points as evenly as possible.
+Fibonacci spiral|A spiral drawn through squares of Fibonacci sizes.
+Lorenz attractor|A butterfly-shaped pattern from a simple weather model.
+Trefoil knot|The simplest true knot, with three crossings.
+Borromean rings|Three rings linked so that cutting one frees all.
+Projective plane|A surface where parallel lines meet at infinity.
+Riemann hypothesis|An unproved claim about the zeros of the zeta function and the primes.
+Goldbach conjecture|The unproved claim that every even number above 2 is the sum of two primes.
+Twin prime conjecture|The unproved claim that infinitely many primes differ by 2.
+Collatz conjecture|An unproved claim that halving evens and tripling odds plus one always reaches 1.
+P versus NP|The question of whether every answer easy to check is also easy to find.
+Navier–Stokes existence problem|The question of whether fluid equations always have smooth solutions.
+Birch and Swinnerton-Dyer conjecture|An unproved link between curves and their rational points.
+Hodge conjecture|An unproved claim about which shapes come from algebraic equations.
+Yang–Mills existence and mass gap|An unsolved problem about the mathematics behind the strong force.
+abc conjecture|A deep claim relating the primes of a, b and a + b.
+Kepler conjecture|The claim, now proved, that a grocer's stack is the densest way to pack balls.
+Syracuse problem|Another name for the Collatz conjecture.
+Happy number problem|Repeatedly adding the squares of digits to see if 1 appears.
+Traveling salesperson problem|Finding the shortest round trip through many cities.
+Halting problem|The proof that no program can always tell whether another program will stop.
+Entscheidungsproblem|The question of whether a machine can decide every logical statement. The answer is no.
+Continuum problem|The question of whether a size of infinity lies between the counting and the real numbers.
+Newton's laws of motion|Three laws that describe how forces change motion.
+Law of universal gravitation|Every mass attracts every other mass.
+Equivalence principle|Gravity and acceleration feel the same in a small closed room.
+Thermodynamics first law|Energy can change form but is never created or destroyed.
+Thermodynamics second law|Disorder in a closed system does not decrease.
+Thermodynamics third law|Absolute zero cannot be reached in a finite number of steps.
+Bernoulli principle|Faster-moving fluid has lower pressure.
+Faraday's law|A changing magnetic field creates a voltage.
+Lenz's law|An induced current opposes the change that made it.
+Tau lepton|A heavy, short-lived relative of the electron.
+W boson|A particle that carries the weak force and has charge.
+Z boson|A neutral particle that carries the weak force.
+Higgs boson|A particle linked to the field that gives others mass, found in 2012.
+Exoplanet|A planet that orbits another star.
+Rogue planet|A planet that drifts without a star.
+Brown dwarf|An object too heavy for a planet and too light for a star.
+Globular cluster|A tight ball of very old stars.
+Open cluster|A loose group of young stars born together.
+Galaxy cluster|Hundreds or thousands of galaxies held together by gravity.
+Earth's magnetic field|The field from Earth's core that guides compasses and deflects solar wind.
+El Niño|A periodic warming of the tropical Pacific that shifts weather worldwide.
+La Niña|A periodic cooling of the tropical Pacific, the opposite of El Niño.
+Thermohaline circulation|Deep ocean flow driven by heat and salt.
+Supervolcano|A volcano able to erupt more than 1,000 cubic kilometres.
+Ice core|A cylinder of old ice that keeps a record of past air.
+Hydrothermal vent|A crack in the sea floor that pours out hot, mineral-rich water.
+Ada Lovelace|A mathematician who wrote an early program for the Analytical Engine.
+Rosalind Franklin|A chemist whose X-ray images helped reveal the structure of DNA.
+Chien-Shiung Wu|A physicist whose experiment showed that nature can tell left from right.
+Erwin Schrödinger|A physicist who wrote the wave equation of quantum mechanics.
+Werner Heisenberg|A physicist known for the uncertainty principle.
+Self-folding laundry system|A machine that folds clothes by itself.|Robots can fold slowly today. Speed and price are the barriers.
+Autonomous dish-unloading robot|A robot that empties the dishwasher.|It must grip wet, fragile things of many shapes without breaking them.
+Self-repairing furniture|Furniture that mends its own scratches and cracks.|Self-healing plastics exist. Strong versions for wood and metal are still ahead.
+Instant stain eraser|A product that removes any stain at once.|Each stain needs different chemistry, so one answer for all is unlikely.
+Universal household robot|One robot that does all housework.|Hands, balance and common sense are the hardest parts.
+Self-refilling water bottle|A bottle that fills itself from the air.|It works in humid places; dry air holds too little water for a small device.
+Adaptive privacy window|A window that turns clear or cloudy when needed.|Switchable glass is sold now. Cheap, automatic versions could be normal in homes.
+Personal air-quality bubble|A pocket of clean air around one person.|Moving air drifts away quickly, so it would need constant gentle flow.
+Automatic wardrobe curator|A wardrobe that chooses and prepares outfits.|Choosing is easy for software; handling cloth is not.
+Smart reusable packaging|Packaging that is tracked, returned and used again.|It works if returning a box becomes as easy as throwing it away.
+Self-sorting recycling bin|A bin that separates waste by itself.|Cameras and small arms could raise recycling rates in public places.
+Portable clean-air canopy|A shade that cleans the air beneath it.|It could help in smoky cities, though wind limits it.
+Instant shoe fitting device|A device that shapes a shoe to your foot in the shop.|Foot scans exist. Instant shaping needs new materials.
+Self-adjusting mattress|A mattress that adjusts firmness as you move.|Air beds do part of this; a quiet, simple one could ease back pain.
+Universal remote assistant|A helper at a distance that can do almost any task.|It would join human experts, robots and AI.
+Robotic grocery unpacker|A robot that puts shopping away.|It must know what is cold, fragile or heavy.
+Personal AI twin|An AI copy that knows your habits and speaks for you.|Trust, privacy and consent matter more than the technology.
+Ambient intelligence room|A room that senses people and adjusts itself.|Light and heat already do this. The question is how much a room should know.
+Brain-to-brain communication link|A link that sends thoughts from one brain to another.|Tests have sent single yes-or-no signals. Real thoughts are far more complex.
+Direct neural text interface|A way to write text by thinking.|Implants already let some paralysed people do it. A safe version for all is still far.
+Self-programming computer|A computer that improves its own programs.|AI writes code today. People still check it, and should.
+Photonic computer|A computer that calculates with light.|It could save energy on some tasks, while memory made of light remains hard.
+Optical neural processor|A chip that runs neural networks with light.|Early chips are fast but not yet exact enough.
+Reconfigurable matter interface|A surface that changes shape so you can feel data.|Pin tables do a rough version today.
+Volumetric display|A screen that shows images with real depth.|Small ones exist. Large, bright, full-colour ones do not.
+Room-scale holographic workspace|An office of three-dimensional images.|Colleagues far away could stand at the same table.
+AI memory archive|A store of everything an AI has learned from you.|It would need a clear way to look, correct and forget.
+Personal knowledge graph engine|Software that links all your notes and facts.|It could find ideas you forgot you had.
+Autonomous research lab|A laboratory that plans and runs its own experiments.|Some test materials without rest now. Choosing good questions still needs people.
+Universal simulation engine|A program that could simulate anything.|Full detail would need more computing power than exists.
+Emotion-responsive interface|A device that reacts to feelings.|Faces do not show feelings reliably, so it can easily be wrong.
+Gesture-only operating system|A computer controlled only by gestures.|Arms tire quickly, so it suits short tasks.
+Whole-organ bioprinter|A printer that makes working organs.|Thin tissue can be printed. Blood vessels inside thick organs are the obstacle.
+Regenerative limb chamber|A chamber that regrows a lost limb.|Some animals can do this. People would need the right signals at the right time.
+Personalized vaccine printer|A machine that makes a vaccine for one patient.|mRNA methods make it plausible, especially against cancers.
+Cellular repair capsule|A capsule that repairs damaged cells.|It would have to find the right cells and leave the others alone.
+Artificial placenta|An organ outside the body that feeds an unborn baby.|Fluid-filled bags have kept lamb fetuses alive for weeks. The aim is very premature babies.
+Universal blood substitute|Artificial blood that suits every patient.|It would help in emergencies if it lasts long and has few side effects.
+Nanorobotic diagnostic swarm|Tiny robots that search the body for disease.|Steering and powering them inside blood is unsolved.
+Programmable immune cell|An immune cell given new instructions.|Edited cells already treat some blood cancers. Solid tumours are next.
+Synthetic organ factory|A factory for replacement organs.|It could end waiting lists if organs can be grown from the patient's own cells.
+Senescence-reversal therapy|A treatment that reverses cell ageing.|It shows effects in mice. Safety in people is unknown.
+Neural tissue regenerator|A treatment that regrows nerve tissue.|It could help after spinal injuries. Nerves must reconnect correctly.
+On-demand bone printer|A printer that makes bone to fit an injury.|Printed bone scaffolds are used in some operations now. Living bone is the goal.
+Smart wound patch|A dressing that watches a wound and treats it.|It could warn of infection before a person notices.
+Artificial pancreas implant|An implant that senses sugar and releases insulin.|External versions exist. A small, long-lasting implant is the next step.
+Portable gene sequencer|A pocket-sized machine that reads DNA.
+Organ preservation pod|A box that keeps donor organs alive for days.|Warm pumping systems already add hours.
+Antimatter power plant|A power plant running on antimatter.|Making antimatter takes far more energy than it returns.
+Stellar engine|A machine that moves or taps a star.|It would act over millions of years.
+Shkadov thruster|A giant mirror that slowly pushes a star.|It would use the pressure of the star's own light.
+Nicoll-Dyson beam|A beam powered by a whole star.|It could push ships between stars, or destroy worlds.
+Birch planet|An artificial world built around a black hole.|Its surface could be larger than all planets of a galaxy together.
+Alderson disk|A disc-shaped world wider than Earth's orbit.|No known matter could hold it together.
+Topopolis|A tube-shaped habitat wound around a star.|It could hold trillions of people, one section at a time.
+Orbital solar collector swarm|Many solar collectors orbiting the Sun.|It could start small and grow, unlike a solid shell.
+Lunar mass driver|An electric launcher on the Moon.|Low gravity and no air make it more practical there than on Earth.
+Space-based foundry|A metal works in orbit.|Weightlessness allows alloys that separate on Earth.
+Asteroid processing station|A plant that turns asteroids into metal and water.|Only grams have been brought back so far.
+Comet water refinery|A plant that makes water and fuel from a comet.|Landing on such a small, crumbling body is hard.
+Self-growing space habitat|A habitat that grows its own walls.|Fungus and algae materials are being tested for this.
+Magnetic launch loop|A moving magnetic loop that lifts loads to space.|It needs constant power and careful control.
+Launch-assist skyhook|A spinning cable that catches and throws spacecraft.|The timing would have to be right to a fraction of a second.
+Planetary shield network|A network that protects a planet from impacts.|Finding objects early matters more than force.
+Reusable single-stage-to-orbit craft|A craft that reaches orbit and returns in one piece.|Fuel leaves almost no room for cargo with today's engines.
+Nuclear thermal spacecraft|A spacecraft driven by gas heated in a reactor.|Engines were tested on the ground in the 1960s. It could shorten trips to Mars.
+Nuclear pulse spacecraft|A spacecraft pushed by small nuclear explosions.|It would be powerful, but treaties ban nuclear explosions in space.
+Laser sail probe|A tiny probe pushed by a laser.|It might reach the nearest star in decades.
+Bussard ramjet|A ship that collects hydrogen as it flies.|Drag may make it a better brake than engine.
+Antimatter starship|A starship powered by antimatter.|Nothing holds more energy per gram, or is harder to make.
+Sleeper ship|A ship whose crew sleeps during the journey.|Long human hibernation is not possible yet.
+Rotating habitat ship|A ship that spins to make gravity.|It could keep crews healthy on long trips.
+Autonomous asteroid tug|A robot ship that moves asteroids.|A slow, steady push over years could be enough.
+Lunar commuter shuttle|A regular passenger craft to the Moon.|It depends on cheap launches and a reason to go often.
+Mars cycler|A ship that loops between Earth and Mars.|Crews would board as it passes, like a train that never stops.
+Interplanetary railway|A regular transport line between planets.|Planets move, so timetables would change every trip.
+Suborbital passenger capsule|A capsule that carries passengers to the edge of space.|Short tourist flights have begun.
+Hypersonic passenger craft|An aircraft faster than five times the speed of sound.|Heat, noise and fuel use are the barriers.
+Undersea maglev tunnel|A magnetic train in a tunnel under the sea.|It could rival aircraft, at enormous building cost.
+Autonomous flying taxi|A flying taxi without a pilot.|Test craft fly today. Noise, safety and air traffic rules decide the rest.
+Persistent shared dreamworld|A dream world that many people share.|It would need to read and write dreams, which nobody can do.
+Fully embodied virtual theme park|A theme park you enter with your whole body, virtually.|Touch and smell are the hardest senses to fake.
+AI-directed live cinema|A film that AI directs live for each audience.|No two showings would be the same.
+Infinite procedural open world|A game world without edges.|Endless worlds exist. Making every place worth visiting is harder.
+Holographic tabletop RPG|A tabletop game with holograms on the board.|Headsets give a taste of it now.
+Real-time worldbuilding game|A game where players build the world as it runs.|AI could turn a spoken idea into a place.
+Neural rhythm game|A music game played with brain signals.|It needs faster and cleaner signals than headsets give.
+Mixed-reality city quest|A quest played across a real city with digital characters.|Location games show the idea works.
+Adaptive storybook|A book that changes to suit its reader.|It could help children learn to read at their own level.
+Audience-controlled film|A film whose audience decides what happens.|Every choice multiplies the scenes to be filmed.
+Persistent virtual civilization|A virtual society that keeps running without its players.|Its history could be studied like a real one.
+Emotion-driven soundtrack engine|Software that composes music to match your mood.|It would need permission to watch how you feel.
+Volumetric concert hall|A hall where performers appear as three-dimensional images.|A singer could appear in many cities at once.
+Immersive memory theatre|A theatre that rebuilds remembered places around you.|It might comfort people with memory loss.
+Multi-sensory simulation pod|A pod with sight, sound, smell, wind and motion.|Training for danger could be made safe.
+AI improvisational opera|An opera that AI and singers invent together on stage.|The skill will be in listening to each other.
+Ocean plastic harvester network|Machines that collect plastic from the ocean.|Most plastic is small or deep, so stopping it at rivers works better.
+Atmospheric carbon mineralizer|A plant that turns carbon dioxide into stone.|A pilot in Iceland does this with basalt. Scale is the question.
+Artificial glacier stabilizer|A structure that slows a melting glacier.|Curtains and pumps are proposed. None has been tried at full size.
+Desert greening megasystem|A huge project to grow plants in deserts.|Water, soil and effects on distant weather must be weighed.
+Coral reef builder swarm|Robots that build frames for coral.|They help only if the sea stops warming.
+Autonomous forest restoration fleet|Drones and robots that replant forests.|Choosing the right trees matters more than the number planted.
+Synthetic pollinator network|Tiny machines that pollinate flowers.|They could support bees but not replace them.
+Planetary climate regulator|A system that adjusts a planet's climate.|Who decides the temperature may be the hardest problem.
+Floating desalination city|A floating city that makes its own fresh water.|Sun and waves could supply the power.
+Global biodiversity archive|A store of samples from every known species.|Most species have not even been described yet.
+Self-repairing ecosystem|An ecosystem designed to recover by itself.|Nature does this when enough species remain.
+Methane capture airship|An airship that gathers methane.|Methane in the air is very thin, so sources on the ground come first.
+Orbital climate shade|A sunshade in orbit that cools the Earth.|It would treat the symptom, not the cause.
+Arctic sea-ice restoration system|A system that thickens Arctic ice.|Small tests pump seawater onto the ice in winter.
+Ocean alkalinity platform|Ships or platforms that make seawater less acidic.|Adding minerals could store carbon. Effects on sea life need study.
+Artificial soil factory|A plant that makes fertile soil.|Living soil needs years, fungi and worms, not only ingredients.
+Justinianic Plague|A plague that struck the Byzantine Empire from 541.
+Antonine Plague|An epidemic in the Roman Empire from about 165 to 180, possibly smallpox.
+Plague of Cyprian|An epidemic that weakened the Roman Empire in the 3rd century.
+Great Plague of London|The last major plague outbreak in London, in 1665–1666.
+Third Plague Pandemic|A plague pandemic that began in China in 1855 and spread by ship.
+Spanish flu|The influenza pandemic of 1918–1920.
+Asian flu|The influenza pandemic of 1957–1958.
+Hong Kong flu|The influenza pandemic of 1968–1969.
+Swine flu pandemic|The H1N1 influenza pandemic of 2009–2010.
+COVID-19 pandemic|The coronavirus pandemic that began at the end of 2019.
+SARS outbreak|A coronavirus outbreak in 2002–2004.
+MERS outbreak|Outbreaks of a coronavirus carried by camels, first found in 2012.
+Ebola epidemic|An outbreak of a severe fever caused by the Ebola virus.
+West African Ebola epidemic|The largest Ebola epidemic, in 2014–2016.
+Zika epidemic|The 2015–2016 spread of a mosquito-borne virus that can harm unborn babies.
+Yellow fever epidemic|An outbreak of a viral fever carried by mosquitoes.
+Cholera pandemics|Repeated worldwide waves of cholera since 1817.
+Seventh cholera pandemic|The cholera pandemic that began in 1961 and still continues.
+1918 influenza pandemic|An influenza pandemic that killed tens of millions.
+HIV/AIDS pandemic|The worldwide spread of HIV since the 20th century.
+Polio epidemic|An outbreak of a virus that can paralyse children.
+Measles outbreak|An outbreak of one of the most infectious diseases known.
+Dengue epidemic|An outbreak of a painful fever carried by mosquitoes.
+Malaria burden|The total harm malaria causes, most of it to young children in Africa.
+Tuberculosis epidemic|The long spread of a bacterial lung disease.
+Typhus epidemic|An outbreak of a fever spread by lice, common in war and prisons.
+Great Smog respiratory crisis|The illness caused by London's thick smog in December 1952.
+Mpox outbreak|The international spread of mpox in 2022.
+H1N1 influenza|A subtype of influenza behind the 1918 and 2009 pandemics.
+H5N1 avian influenza|A bird influenza that sometimes infects people.
+H7N9 influenza|A bird influenza found in people in China in 2013.
+Nipah virus outbreak|Outbreaks of a deadly virus carried by fruit bats.
+Marburg virus disease|A severe fever related to Ebola.
+Chikungunya epidemic|An outbreak of a mosquito-borne disease that causes strong joint pain.
+hantavirus outbreak|An outbreak of a virus spread by rodents.
+Legionnaires' disease outbreak|An outbreak of pneumonia caused by bacteria in water systems.
+SARS-CoV-2|The coronavirus that causes COVID-19.
+Influenza A|The influenza type that can cause pandemics.
+Influenza B|An influenza type that circulates mainly among people.
+Norovirus outbreak|An outbreak of a very infectious stomach virus.
+Pertussis epidemic|An outbreak of whooping cough.
+Diphtheria epidemic|An outbreak of a throat infection now prevented by vaccine.
+Scarlet fever epidemic|An outbreak of a streptococcal illness with a red rash.
+Plague doctor|A doctor who treated plague patients, sometimes in a beaked mask.
+Quarantine station|A place where travellers were kept apart until shown to be healthy.
+Contact tracing|Finding people who met an infected person.
+Vaccination campaign|An organised effort to vaccinate many people.
+Herd immunity|Protection of a group when enough members are immune.
+Epidemiological curve|A graph of new cases over time.
+Patient zero concept|The idea of the first person infected in an outbreak.
+Pathogen surveillance|Watching for dangerous germs before they spread.
+Wastewater epidemiology|Tracking disease by testing sewage.
+One Health surveillance|Watching human, animal and environmental health together.
+Pandemic preparedness|Plans and supplies made ready before a pandemic.
+Mobile testing laboratory|A laboratory in a vehicle that tests people on the spot.
+Vaccine cold chain|The chain of refrigerators that keeps vaccines cold.
+Public health emergency|A health threat that needs an urgent joint response.
+International health regulations|Rules that oblige countries to report health threats.
+Long Depression|A long economic slump that began in 1873.
+Panic of 1873|A financial crisis that started a long depression.
+Panic of 1893|A financial crisis in the United States in 1893.
+Panic of 1907|A US banking crisis that led to the Federal Reserve.
+Wall Street Crash of 1929|The collapse of US share prices in October 1929.
+Global financial crisis of 2008|A worldwide banking crisis that followed the US housing collapse.
+Asian financial crisis|A currency crisis that spread through Asia in 1997.
+Latin American debt crisis|A crisis of the 1980s when Latin American states could not repay loans.
+Dot-com crash|The fall of internet company shares from 2000.
+Oil crisis of 1973|A sharp rise in oil prices after an embargo in 1973.
+Oil crisis of 1979|A second oil shock after the Iranian Revolution.
+European sovereign debt crisis|A crisis from 2009 when some euro states struggled to borrow.
+Tulip mania|A Dutch craze for tulip bulbs that collapsed in 1637.
+South Sea Bubble|A British share craze that collapsed in 1720.
+Mississippi Bubble|A French share craze that collapsed in 1720.
+Hyperinflation in Weimar Germany|The collapse of the German mark in 1921–1923.
+German hyperinflation of 1923|The peak of German inflation, when prices doubled within days.
+Zimbabwe hyperinflation|Extreme inflation in Zimbabwe that peaked in 2008.
+Venezuelan economic crisis|A long collapse of Venezuela's economy from the 2010s.
+Great Recession|The worldwide recession of 2007–2009.
+COVID-19 recession|The sudden recession of 2020.
+Irish Great Famine|The Irish famine of 1845–1852 after potato blight.
+Bengal famine of 1943|A famine in Bengal in 1943 that killed millions.
+Great Chinese Famine|The famine in China in 1959–1961.
+Ethiopian famine of 1983–1985|A famine in Ethiopia made worse by war.
+Holodomor|The famine in Soviet Ukraine in 1932–1933.
+Sahel drought|Long droughts in the Sahel from the late 1960s.
+Chernobyl disaster|The 1986 nuclear reactor explosion in Soviet Ukraine.
+Fukushima Daiichi nuclear disaster|The 2011 nuclear accident in Japan after a tsunami.
+Bhopal disaster|A gas leak in India in 1984 that killed thousands.
+Deepwater Horizon oil spill|The 2010 oil well blowout in the Gulf of Mexico.
+Exxon Valdez oil spill|The 1989 oil tanker spill in Alaska.
+Minamata disease disaster|Mercury poisoning in Japan caused by factory waste.
+Seveso disaster|A 1976 dioxin release in Italy.
+Three Mile Island accident|A partial reactor meltdown in the United States in 1979.
+Tunguska event|A 1908 airburst that flattened forest in Siberia.
+Chelyabinsk meteor event|A 2013 meteor airburst over Russia that broke thousands of windows.
+1906 San Francisco earthquake|An earthquake and fire that destroyed much of San Francisco.
+2011 Tōhoku earthquake|A magnitude 9 earthquake off Japan with a huge tsunami.
+2004 Indian Ocean tsunami|A tsunami that killed more than 200,000 people around the Indian Ocean.
+Lisbon earthquake of 1755|An earthquake, tsunami and fire that destroyed Lisbon.
+Mount Tambora eruption|The 1815 eruption that caused a year without a summer.
+Krakatoa eruption|The 1883 eruption heard thousands of kilometres away.
+Mount St. Helens eruption|The 1980 eruption in Washington State.
+Yellowstone supereruption hypothesis|The idea that Yellowstone could one day erupt on a huge scale again.
+Hindenburg disaster|The 1937 fire that destroyed a hydrogen airship.
+Titanic sinking|The loss of the liner Titanic after it hit an iceberg in 1912.
+Challenger disaster|The loss of the space shuttle Challenger in 1986.
+Columbia shuttle disaster|The loss of the space shuttle Columbia in 2003.
+Rana Plaza collapse|The 2013 collapse of a garment factory building in Bangladesh.
+Sampoong Department Store collapse|The 1995 collapse of a department store in Seoul.
+Great Molasses Flood|A 1919 flood of molasses in Boston after a tank burst.
+Johnstown Flood|An 1889 flood in Pennsylvania after a dam failed.
+Galveston hurricane of 1900|The deadliest hurricane in US history.
+Hurricane Katrina|A 2005 hurricane that flooded New Orleans.
+Cyclone Nargis|A 2008 cyclone that devastated Myanmar's delta.
+Typhoon Haiyan|A very strong typhoon that struck the Philippines in 2013.
+European heatwave of 2003|A heatwave that killed tens of thousands in Europe.
+2021 Pacific Northwest heat dome|A record heatwave in western North America.
+Great Smog of 1952|Five days of deadly smog in London.
+London Beer Flood|An 1814 flood of beer after a brewery vat burst.
+Great Fire of London|The fire that burned most of the old City of London in 1666.
+Chicago Fire of 1871|The fire that destroyed much of Chicago.
+Triangle Shirtwaist Factory fire|A 1911 New York factory fire that led to safety laws.
+Grenfell Tower fire|The 2017 fire in a London tower block.
+Station nightclub fire|A 2003 US nightclub fire started by stage fireworks.
+Centralia mine fire|An underground coal fire in Pennsylvania burning since 1962.
+Sichuan earthquake|The 2008 earthquake in Sichuan, China.
+Tangshan earthquake|The 1976 earthquake that destroyed Tangshan, China.
+Bhola cyclone|The 1970 cyclone in what is now Bangladesh, the deadliest on record.
+Banqiao Dam failure|The 1975 failure of a dam in China during a typhoon.
+Aral Sea ecological disaster|The drying of the Aral Sea after its rivers were diverted.
+Love Canal environmental crisis|A US neighbourhood built on buried chemical waste.
+Great Barrier Reef bleaching event|Mass loss of colour in reef corals during hot years.
+Amazon rainforest fires|Fires in the Amazon, most of them started by people.
+Exxon Valdez ecological impact|The long harm to sea life after the Alaska oil spill.
+Germ theory of disease|The idea that germs cause many diseases.
+Miasma theory|The old idea that bad air causes disease.
+Humoral theory|The old idea that health depends on four body fluids.
+Antiseptic surgery|Surgery using chemicals that kill germs.
+Aseptic technique|Working so that no germs reach the wound.
+Germ-free surgery|Surgery with sterile tools, clothes and rooms.
+Organ transplantation|Moving a healthy organ into a patient.
+Kidney dialysis|Cleaning the blood with a machine when kidneys fail.
+Insulin therapy|Treating diabetes with the hormone insulin.
+Sulfonamide drugs|The first widely used antibacterial drugs.
+Antibiotic resistance|The ability of bacteria to survive drugs that once killed them.
+Antiviral therapy|Medicine that stops viruses from multiplying.
+Antiretroviral therapy|Medicines that keep HIV under control.
+CAR T-cell therapy|Treating cancer with a patient's own edited immune cells.
+mRNA vaccine|A vaccine that carries instructions for making a viral protein.
+Attenuated vaccine|A vaccine made from a weakened germ.
+Inactivated vaccine|A vaccine made from a killed germ.
+Toxoid vaccine|A vaccine made from a harmless form of a toxin.
+Viral vector vaccine|A vaccine carried by a harmless virus.
+Smallpox vaccination|Giving cowpox or vaccinia material to prevent smallpox.
+BCG vaccine|A vaccine against tuberculosis.
+Polio vaccine|A vaccine that has nearly ended polio.
+Rabies vaccine|A vaccine that can prevent rabies even after a bite.
+Tetanus vaccine|A vaccine against tetanus toxin.
+HPV vaccine|A vaccine that prevents most cervical cancers.
+Malaria vaccine|A vaccine that lowers the risk of severe malaria in children.
+CRISPR gene therapy|Treating disease by cutting or changing a gene with CRISPR.
+Gene editing therapy|Treating disease by rewriting DNA inside cells.
+Stem cell therapy|Treatment that uses cells able to become other cells.
+Regenerative medicine|Medicine that helps the body rebuild tissue.
+Tissue engineering|Growing tissue on a support for repair.
+Organoid|A tiny, simplified organ grown from cells.
+Bioprinting|Printing living cells in layers.
+Prosthetic limb|An artificial arm or leg.
+Bionic eye|An implant that gives some sight to blind people.
+Insulin pump|A device that gives insulin all day through a thin tube.
+Continuous glucose monitor|A sensor that measures sugar levels day and night.
+Pulse oximeter|A finger clip that measures oxygen in the blood.
+CT scanner|A scanner that builds slices of the body from X-rays.
+Ultrasound imaging|Making pictures of the body with sound.
+X-ray radiography|Making shadow pictures of bones with X-rays.
+Robotic surgery system|Robot arms guided by a surgeon.
+Incubator for newborns|A warm, protected bed for babies born early.
+Biobank|A store of samples for medical research.
+Double-blind trial|A test where neither patient nor doctor knows who gets the drug.
+Evidence-based medicine|Choosing treatment by the best available studies.
+Epidemiological transition|The shift from infections to long-term diseases as countries develop.
+Reproductive health|Health in all matters of having, or not having, children.
+Microbiome|All the microbes that live in or on the body.
+Personalized medicine|Treatment chosen for one person's body and genes.
+Pharmacogenomics|The study of how genes change the effect of drugs.
+Neuroprosthetics|Devices that replace or support nerve functions.
+Artificial pancreas|A system that measures sugar and gives insulin by itself.
+Vaccine adjuvant|A substance that makes a vaccine work better.
+Anatomical atlas|A book of pictures of the human body.
+Gray's Anatomy|A famous anatomy textbook, first published in 1858.
+Genetic drift|Random change in how common genes are.
+Gene flow|Movement of genes between populations.
+Convergent evolution|Unrelated species becoming alike in similar conditions.
+Coevolution|Two species shaping each other's evolution.
+Sexual selection|Evolution driven by who gets chosen as a mate.
+Kin selection|Evolution that favours helping relatives.
+Inclusive fitness|Success counted through one's own young and those of relatives.
+Phylogenetic tree|A branching diagram of how species are related.
+Linnaean taxonomy|Sorting living things into nested groups.
+Binomial nomenclature|Naming each species with two Latin words.
+Mendelian inheritance|The pattern by which single genes pass to offspring.
+Chromosome theory of inheritance|The finding that genes sit on chromosomes.
+RNA world hypothesis|The idea that RNA came before DNA in early life.
+Central dogma of molecular biology|Information flows from DNA to RNA to protein.
+Epigenetics|Changes in how genes are read, without changing the DNA letters.
+CRISPR-Cas9|A bacterial defence turned into a tool for editing genes.
+Polymerase chain reaction|A method that copies DNA millions of times.
+Gel electrophoresis|Sorting DNA by size in a gel.
+Sanger sequencing|The first widely used method for reading DNA.
+Next-generation sequencing|Methods that read millions of DNA pieces at once.
+Metagenomics|Reading all the DNA in a sample of soil, water or gut.
+Synthetic biology|Designing new biological parts and systems.
+Directed evolution|Improving proteins by repeated change and selection.
+Gene drive|A genetic change made to spread through a whole population.
+GFP|A jellyfish protein that glows green and marks cells.
+Calvin cycle|The steps by which plants build sugar from carbon dioxide.
+Electron transport chain|The chain of proteins that powers most of a cell's energy.
+Endoplasmic reticulum|A folded membrane where cells make proteins and fats.
+Embryogenesis|The growth of an embryo from a fertilised egg.
+Neural network in brain|Nerve cells linked so that they process signals together.
+Mycorrhiza|A partnership between fungi and plant roots.
+Trophic cascade|Effects that run through a food web when a predator changes.
+Keystone species|A species with a much larger effect than its numbers suggest.
+Island biogeography|The study of why islands have the species they have.
+Metapopulation|Separate groups of a species linked by movement.
+Biodiversity hotspot|A place rich in species found nowhere else and under threat.
+Coral bleaching|Corals losing their colour and algae when stressed.
+Mangrove ecosystem|Coastal forest that grows in salt water.
+Peatland|Wet land where dead plants build up as peat.
+Permafrost thaw|Melting of ground that was frozen for years.
+Invasive species|A species that spreads and harms its new home.
+Ecological restoration|Helping damaged nature recover.
+Rewilding|Letting nature run large areas, often with missing species returned.
+Seed bank|A cold store of seeds for the future.
+Gene bank|A store of genetic material from many species.
+Wildlife corridor|A strip of habitat that links separated areas.
+Pollinator decline|The fall in numbers of bees and other pollinators.
+Colony collapse disorder|The sudden loss of worker bees from a hive.
+Algal bloom|A sudden mass growth of algae in water.
+Ocean acidification|Seawater becoming less alkaline as it absorbs carbon dioxide.
+Biomagnification|Poisons becoming stronger at each step up a food chain.
+Bioaccumulation|Poisons building up in one living thing.
+Microplastic pollution|Tiny pieces of plastic in water, soil and air.
+Extremophile|A living thing that thrives in extreme conditions.
+Deep-sea vent ecosystem|Life around hot vents that does not depend on sunlight.
+Hydrothermal vent worm|A giant tube worm fed by bacteria inside it.
+Synthetic organism|A living thing with largely designed DNA.
+Dalton's atomic model|The model of atoms as tiny solid balls.
+Thomson plum pudding model|The early model of electrons set in positive matter.
+Rutherford atomic model|The model of an atom with a small, heavy nucleus.
+Bohr atomic model|The model of electrons on fixed orbits.
+Quantum atomic model|The model of electrons as clouds of probability.
+Van der Waals force|Weak attraction between nearby molecules.
+Reaction kinetics|The study of how fast reactions go.
+Contact process|The main industrial method for making sulfuric acid.
+Ostwald process|The main industrial method for making nitric acid.
+Polycarbonate|A clear, tough plastic.
+Aerogel|An extremely light solid that is mostly air.
+Graphene|A sheet of carbon one atom thick.
+Quantum dot|A crystal so small that its size sets its colour.
+Perovskite crystal|A crystal type used in new solar cells.
+Metal-organic framework|A porous material of metal points and organic links.
+Shape-memory alloy|A metal that returns to a set shape when warmed.
+Superalloy|A metal that stays strong when very hot.
+Self-healing concrete|Concrete that fills its own small cracks.
+Transparent aluminum concept|The idea of clear metal; a clear aluminium ceramic does exist.
+Bioplastic|Plastic made from plants or able to break down.
+Conductive polymer|A plastic that conducts electricity.
+Phase-change material|A material that stores heat when it melts.
+Photonic crystal|A structure that blocks certain colours of light.
+Metamaterial|A material whose fine pattern gives it unusual properties.
+Superconductor|A material that carries current with no loss when cold enough.
+High-entropy alloy|An alloy of five or more metals in similar amounts.
+Lithium-ion battery chemistry|The reactions that move lithium between two electrodes.
+Solid-state electrolyte|A solid that lets ions pass, for safer batteries.
+Sodium-ion battery|A battery that uses cheap sodium instead of lithium.
+Flow battery|A battery that stores energy in tanks of liquid.
+Hydrogen storage alloy|A metal that soaks up hydrogen.
+Carbon capture solvent|A liquid that absorbs carbon dioxide from smoke.
+Direct air capture sorbent|A material that takes carbon dioxide out of air.
+Green ammonia|Ammonia made with renewable power.
+Synthetic fuel|Fuel made from hydrogen and carbon instead of oil.
+Photocatalysis|Using light to drive a chemical reaction.
+Artificial photosynthesis|Making fuel from light, water and carbon dioxide.
+Electrochemical synthesis|Making chemicals with electricity.
+Microfluidic chip|A chip with channels for tiny amounts of liquid.
+Lab-on-a-chip|A chip that does several laboratory tests.
+Chemical vapor deposition|Growing a thin film from a gas.
+Atomic layer deposition|Building a film one atomic layer at a time.
+3D printing resin|A liquid that hardens in light inside a 3D printer.
+Nanoparticle|A particle between about 1 and 100 billionths of a metre.
+Glass transition|The change of a glassy solid into a soft one on heating.
+Mass spectrometry|Weighing molecules to identify them.
+Nuclear magnetic resonance spectroscopy|Reading molecule structure from atoms in a magnetic field.
+pH indicator|A dye that changes colour with acidity.
+Supercritical fluid|A state between liquid and gas at high heat and pressure.
+Universal gravitation|The rule that all masses attract each other.
+Lagrangian mechanics|Mechanics written with energy instead of forces.
+Hamiltonian mechanics|Mechanics written with total energy and momentum.
+Noether's theorem|Each symmetry of nature gives a conserved quantity.
+Spacetime curvature|The bending of space and time by mass.
+Lorentz transformation|The rule for changing between moving viewpoints.
+Schrödinger equation|The basic equation for how quantum waves change.
+Heisenberg uncertainty principle|Position and speed cannot both be known exactly.
+Born rule|The rule that turns a quantum wave into probabilities.
+Quantum entanglement|A link that makes separated particles share one state.
+Quantum tunneling|A particle passing through a barrier it could not climb.
+Quantum superposition|A quantum system being in several states at once.
+Quantum decoherence|The loss of quantum behaviour through contact with surroundings.
+Standard Model of particle physics|The theory of known particles and three of the four forces.
+Higgs mechanism|The way particles get mass from a field.
+Electroweak theory|The theory that joins electromagnetism and the weak force.
+Loop quantum gravity|An attempt to describe space itself as made of tiny loops.
+Inflationary cosmology|The idea that the early universe expanded extremely fast.
+Dark matter hypothesis|The idea that unseen matter holds galaxies together.
+Dark energy hypothesis|The idea that something makes the universe expand faster.
+MOND theory|The idea that gravity itself changes at very weak pull.
+Fluid dynamics|The study of how liquids and gases move.
+Navier-Stokes equations|Equations for the flow of real fluids.
+Chaos theory|The study of systems where tiny changes grow large.
+Knot theory|The mathematics of closed loops.
+Gödel incompleteness theorems|Proofs that rich logical systems contain truths they cannot prove.
+Church-Turing thesis|The idea that anything computable can be done by a Turing machine.
+P versus NP problem|A famous unsolved question about the limits of fast calculation.
+Prime number theorem|A rule for how primes thin out among large numbers.
+Euler identity|The equation that links e, i, pi, 1 and 0.
+Fourier transform|Splitting a signal into pure waves.
+Laplace transform|A tool that turns differential equations into algebra.
+Complex analysis|Calculus with complex numbers.
+Tensor calculus|Calculus for quantities on curved spaces.
+Graph theory|The study of points joined by lines.
+Shannon entropy|A measure of the information in a message.
+Bayesian inference|Updating a belief as evidence arrives.
+Monte Carlo method|Finding answers by many random trials.
+Finite element method|Solving a hard shape by dividing it into small pieces.
+Cellular automaton|A grid of cells that change by simple rules.
+Conway's Game of Life|A cellular automaton whose simple rules make lifelike patterns.
+Percolation theory|The study of when paths connect through a random network.
+Optimal control theory|Finding the best way to steer a system.
+Public-key cryptography|Secret writing with one public key and one private key.
+RSA algorithm|A public-key method based on large primes.
+Elliptic-curve cryptography|Public-key secrecy with short keys from curves.
+Error-correcting code|Extra data that lets mistakes be repaired.
+Hamming code|An early code that finds and fixes single errors.
+Reed-Solomon code|The code that keeps scratched discs and QR codes readable.
+Category theory|The study of structure through maps between things.
+Computational fluid dynamics|Simulating the flow of air and liquid.
+Finite difference method|Solving equations on a grid of steps.
+Photoelectric effect|Light knocking electrons out of metal.
+Compton scattering|Light losing energy when it bounces off electrons.
+Casimir effect|A tiny push between plates in empty space.
+Cherenkov radiation|A blue glow from particles moving faster than light does in water.
+Meissner effect|A superconductor pushing out magnetic fields.
+Josephson effect|Current flowing between two superconductors through a thin gap.
+Hall effect|A sideways voltage made by a magnetic field.
+Quantum Hall effect|A Hall effect that rises in exact steps.
+Superfluidity|Flow without any friction near absolute zero.
+Bose-Einstein condensate|A state in which very cold atoms act as one.
+Fermi gas|A gas of particles that cannot share the same state.
+Acoustic levitation|Holding small objects in the air with sound.
+Sonoluminescence|Tiny flashes from bubbles crushed by sound.
+Seafloor spreading|New ocean floor forming and moving apart.
+Wilson cycle|The opening and closing of oceans over hundreds of millions of years.
+Rock cycle|The slow change of rock from one type to another.
+Water cycle|Water moving between sea, air and land.
+Milankovitch cycles|Slow changes in Earth's orbit that pace the ice ages.
+Enhanced greenhouse effect|Extra warming caused by added greenhouse gases.
+Climate sensitivity|How much warming follows a doubling of carbon dioxide.
+Younger Dryas|A sudden cold period about 12,900 years ago.
+Snowball Earth|Times when ice may have covered almost the whole Earth.
+Great Oxidation Event|The rise of oxygen in the air about 2.4 billion years ago.
+Cambrian explosion|A rapid appearance of many animal groups about 540 million years ago.
+Permian-Triassic extinction|The largest known extinction, 252 million years ago.
+Cretaceous-Paleogene extinction|The extinction that ended most dinosaurs 66 million years ago.
+Anthropocene concept|The idea of a geological age shaped by people.
+Paleocene-Eocene Thermal Maximum|A rapid warming about 56 million years ago.
+North Atlantic Oscillation|A shifting pressure pattern that shapes European winters.
+Indian Ocean Dipole|A shifting temperature pattern across the Indian Ocean.
+Atmospheric river|A long band of moist air that brings heavy rain.
+Polar vortex|Cold winds that circle the pole.
+Hadley cell|A loop of rising and sinking air in the tropics.
+Ocean conveyor belt|A slow worldwide loop of ocean currents.
+Upwelling|Cold, rich water rising from the deep.
+Storm surge|Sea level pushed up by a storm.
+Ocean gyre|A huge circle of ocean currents.
+Subduction zone|A place where one plate sinks beneath another.
+Mid-ocean ridge|An underwater mountain chain where plates part.
+Hotspot volcano|A volcano fed by a hot spot below a plate.
+Karst landscape|Land of caves and sinkholes formed in soluble rock.
+Tree-ring climate record|Past climate read from tree rings.
+Sediment core|A tube of layered mud that records the past.
+Paleomagnetism|The record of old magnetic fields in rock.
+Geomagnetic reversal|A swap of Earth's magnetic north and south.
+Soil salinization|Salt building up in farmland.
+Groundwater depletion|Taking water from the ground faster than it returns.
+River delta|Land built by a river at its mouth.
+Abyssal plain|The flat floor of the deep ocean.
+Ocean trench|A long, very deep valley in the sea floor.
+Methane hydrate|Ice that holds methane under pressure.
+Permafrost carbon feedback|Thawing ground releasing gas that causes more thaw.
+Sea-level rise|The rise of the oceans as ice melts and water warms.
+Coastal erosion|The wearing away of a coast by waves.
+Managed retreat|Moving homes away from a rising sea.
+Geoengineering|Large-scale action to change the climate on purpose.
+Stratospheric aerosol injection|The proposal to cool Earth with particles high in the air.
+Marine cloud brightening|The proposal to brighten sea clouds with salt spray.
+Carbon budget|The carbon dioxide we can still release for a given warming limit.
+Planetary boundaries|Limits within which the planet stays stable.
+Earth system model|A computer model of air, sea, ice and life together.
+Doppler weather radar|Radar that shows how rain and wind move.
+Numerical weather prediction|Forecasting weather by calculating the air.
+Hurricane eye|The calm centre of a hurricane.
+Tornado vortex|A violently spinning column of air.
+Supercell thunderstorm|A long-lived storm with a rotating core.
+Ball lightning|A rare glowing ball reported in storms, not fully explained.
+Volcanic lightning|Lightning made by ash in an eruption.
+Hubble-Lemaître law|Distant galaxies move away faster the farther they are.
+Observable universe|The part of the universe whose light has reached us.
+Cosmic inflation|A very fast early expansion of space.
+Cosmic web|The vast net of galaxies and dark matter.
+Galaxy formation|How gas and dark matter gathered into galaxies.
+Local Group|The small group of galaxies that includes ours.
+Virgo Supercluster|The large group of galaxy clusters around us.
+Supermassive black hole|A black hole of millions of suns or more at a galaxy's centre.
+Stellar black hole|A black hole left by a collapsed star.
+Event horizon|The boundary from which nothing can escape.
+Accretion disk|Hot matter spiralling into a massive object.
+Hawking radiation|The predicted faint glow of black holes.
+Magnetar|A neutron star with an extreme magnetic field.
+Red supergiant|A huge, cool star near the end of its life.
+Blue supergiant|A huge, very hot and bright star.
+Wolf-Rayet star|A massive star blowing off its outer layers.
+Hot Jupiter|A giant planet very close to its star.
+Super-Earth|A planet heavier than Earth but lighter than Neptune.
+Ocean world|A world with an ocean, often under ice.
+Protoplanetary disk|A disc of gas and dust in which planets form.
+Scattered disc|A far, sparse region of icy bodies beyond Neptune.
+Trojan asteroid|An asteroid that shares a planet's orbit.
+Near-Earth object|An asteroid or comet that comes close to Earth.
+Comet nucleus|The solid, icy core of a comet.
+Interstellar object|An object from outside the solar system.
+Oumuamua|The first interstellar object seen, in 2017.
+Bennu asteroid|A small asteroid sampled by the OSIRIS-REx mission.
+Chicxulub impactor|The body that struck Mexico 66 million years ago.
+Perseid meteor shower|A meteor shower seen each August.
+Coronal mass ejection|A burst of gas and magnetic field from the Sun.
+Solar cycle|The Sun's activity cycle of about 11 years.
+Solar sail|A thin mirror that lets sunlight push a spacecraft.
+Ion thruster|A weak but very efficient engine that throws out ions.
+Hall-effect thruster|An ion engine that uses a ring-shaped electric field.
+Nuclear thermal rocket|A rocket that heats hydrogen in a reactor.
+Nuclear electric propulsion|An electric engine powered by a reactor.
+Chemical rocket|A rocket that burns fuel with an oxidiser.
+Reusable launch vehicle|A rocket that lands and flies again.
+International Space Station|A laboratory in orbit shared by many nations since 1998.
+Lunar Gateway|A planned small station near the Moon.|It would serve as a stop for lunar crews; plans and dates have changed several times.
+Artemis program|A US-led programme to return people to the Moon.
+Voyager probes|Two probes launched in 1977, now in interstellar space.
+Pioneer probes|The first probes to pass Jupiter and Saturn.
+New Horizons probe|The probe that flew past Pluto in 2015.
+Cassini-Huygens mission|A mission that studied Saturn from 2004 to 2017.
+Juno mission|A probe orbiting Jupiter since 2016.
+Europa Clipper|A probe launched in 2024 to study Jupiter's moon Europa.
+Dragon spacecraft|A reusable capsule that carries crew and cargo to orbit.
+Mars rover|A vehicle that drives on Mars.
+Curiosity rover|A car-sized rover on Mars since 2012.
+Perseverance rover|A rover that collects rock samples on Mars since 2021.
+Ingenuity helicopter|The first aircraft to fly on another planet.
+Viking lander|The first US landers on Mars, in 1976.
+Venera lander|Soviet landers that survived for a short time on Venus.
+Huygens probe|The probe that landed on Saturn's moon Titan in 2005.
+Hayabusa sample return|Japanese missions that brought asteroid dust to Earth.
+OSIRIS-REx|The mission that brought samples of Bennu to Earth in 2023.
+James Webb Space Telescope|A large infrared space telescope launched in 2021.
+Hubble Space Telescope|A space telescope working since 1990.
+Chandra X-ray Observatory|A space telescope for X-rays, launched in 1999.
+Event Horizon Telescope|Linked radio dishes that imaged a black hole.
+Very Large Telescope|Four 8-metre telescopes in Chile.
+Square Kilometre Array|A giant radio telescope being built in two countries.|When complete it should be the most sensitive of its kind.
+Lagrange point|A place where the pull of two bodies balances with motion.
+Lunar regolith|The loose dust and rock covering the Moon.
+Mars terraforming concept|The idea of making Mars warm enough for life.|Mars probably lacks enough carbon dioxide, so gas would have to come from elsewhere.
+Bernal sphere|A spherical space habitat design.|It would spin to give gravity along its equator.
+Stanford torus|A ring-shaped space habitat design.|A 1975 study planned homes for ten thousand people.
+Bishop ring|A giant open spinning habitat.|It needs materials far stronger than any made in bulk today.
+Dyson swarm|Many separate collectors around a star.|It could be built piece by piece, unlike a solid shell.
+Interstellar ark|A ship that carries life to another star.|The journey could last many generations.
+Laser sail|A sail pushed by a laser.|It could reach very high speed because it carries no fuel.
+Breakthrough Starshot|A project to send gram-sized probes to Alpha Centauri.|The laser it needs has not been built.
+Rotating habitat|A habitat that spins to give gravity.|How much spin people can live with comfortably is still being studied.
+Lunar lava tube base|A base inside a lunar cave.|Rock overhead would shield crews from radiation and heat.
+Mars orbital habitat|A crewed base circling Mars.|It could guide robots on the surface without a costly landing.
+Asteroid mining|Taking metal or water from asteroids.|Samples have been returned, but no one has mined for profit.
+In-situ resource utilization|Making supplies from local material in space.|A test on Mars has already made a little oxygen.
+Space debris removal|Removing old satellites and fragments from orbit.
+Kessler syndrome|A chain of collisions that could fill orbits with debris.
+Planetary defense|Finding and deflecting dangerous asteroids.
+DART mission|The 2022 test that changed an asteroid's orbit by hitting it.
+Gravity assist|Using a planet's motion to change a spacecraft's speed.
+Oberth effect|Rockets gain more energy when they fire at high speed.
+Panspermia|The idea that life can travel between worlds.
+Fermi paradox|If life is common, why have we seen no sign of others?
+Drake equation|A formula for estimating how many civilizations might signal us.
+Great Filter hypothesis|The idea that some step stops most life from spreading.
+Kardashev scale|A scale that ranks civilizations by the energy they use.
+Technosignature|A sign of technology that could be seen from far away.
+Difference Engine|Babbage's machine for calculating number tables.
+ENIAC|An early electronic general-purpose computer, finished in 1945.
+UNIVAC I|The first commercial computer made in the United States.
+Transistor computer|A computer built with transistors instead of tubes.
+Intel 4004|The first commercial microprocessor, from 1971.
+Linux kernel|The open-source core of many operating systems.
+Windows operating system|Microsoft's operating system for personal computers.
+Macintosh computer|Apple's 1984 computer with a mouse and windows.
+DNS|The system that turns website names into numbers.
+Wi-Fi|Radio links that connect devices to a network.
+Bluetooth|A short-range radio link between devices.
+USB|A standard plug for data and power.
+Edge computing|Processing data near where it is made.
+Distributed computing|Many computers working on one task.
+Grid computing|Sharing computing power across institutions.
+Qubit|The basic unit of quantum information.
+Quantum error correction|Protecting quantum data by spreading it over many qubits.
+Perceptron|An early artificial neuron that learns.
+Backpropagation|The method that trains neural networks from their errors.
+Convolutional neural network|A neural network suited to images.
+Transformer architecture|The neural network design behind modern language models.
+Attention mechanism|A way for a model to weigh which words matter.
+Large language model|A model trained on huge amounts of text.
+Diffusion model|A model that makes images by removing noise.
+Generative adversarial network|Two networks that improve by competing.
+Reinforcement learning|Learning by trial, error and reward.
+Expert system|A program that follows rules taken from experts.
+Decision tree algorithm|A model that decides by a chain of questions.
+Random forest|Many decision trees that vote together.
+Support vector machine|A method that separates groups with the widest gap.
+K-means clustering|Grouping data around a chosen number of centres.
+Gradient descent|Improving a model by small steps downhill.
+Artificial general intelligence concept|The idea of a machine able to do any mental task.|Experts disagree on when, or whether, it will arrive.
+AI alignment|Making AI systems do what people really want.
+Explainable AI|AI that can show why it gave an answer.
+Federated learning|Training one model without collecting everyone's data.
+Homomorphic encryption|Calculating with data while it stays encrypted.
+Blockchain|A shared record made of linked blocks.
+Smart contract|A program that carries out an agreement by itself.
+Cryptocurrency|Digital money secured by cryptography.
+Bitcoin|The first widely used cryptocurrency, from 2009.
+Ethereum|A blockchain that also runs programs.
+Zero-knowledge proof|Proving something is true without revealing why.
+Digital signature|A code that proves who signed a file.
+Public-key infrastructure|The system that links public keys to owners.
+Social network|A service where people connect and share.
+Wikipedia|A free encyclopedia that anyone can edit.
+Open-source software|Software whose code anyone may study and change.
+Version control|A record of every change to a project.
+Containerization|Packing a program with all it needs to run.
+Kubernetes|Software that manages containers across many machines.
+API|A set of rules that lets programs talk to each other.
+SQL|A language for asking questions of databases.
+NoSQL database|A database that does not rely on fixed tables.
+Data warehouse|A store of data arranged for analysis.
+Data lake|A store that keeps raw data of every kind.
+Computer vision|Teaching computers to understand images.
+Optical character recognition|Turning pictures of text into editable text.
+Speech recognition|Turning speech into text.
+Text-to-speech|Turning text into speech.
+Recommendation system|Software that suggests what you may like.
+Autonomous agent|A program that acts toward a goal by itself.
+Robotics operating system|Common software for building robots.
+Internet of Things|Everyday objects connected to the internet.
+Digital twin|A live digital copy of a real object.
+Augmented reality|Digital images laid over the real world.
+Mixed reality|Real and digital objects that affect each other.
+Haptic interface|A device that lets you feel digital things.
+Brain-computer interface|A link that reads brain signals to control devices.
+Neuromorphic chip|A chip whose circuits work like nerves.
+DNA data storage|Storing data in the letters of DNA.
+Memristor|A part whose resistance remembers past current.
+Optical computing|Calculating with light.
+Cloud gaming|Playing games that run on a distant server.
+Metaverse concept|The idea of one shared virtual world.
+Satellite internet|Internet delivered from satellites.
+Mesh network|A network where devices pass messages for each other.
+Content delivery network|Servers around the world that keep copies close to users.
+Cybersecurity|Protecting computers and data from attack.
+Ransomware|Harmful software that locks files and demands money.
+Intrusion detection system|Software that watches for break-ins.
+Password manager|A safe store for all your passwords.
+Captcha|A test meant to tell people from robots.
+Open data|Data that anyone may use.
+Algorithmic bias|Unfair results built into a computer system.
+Watt steam engine|James Watt's improved steam engine with a separate condenser.
+Induction motor|An electric motor that works without touching contacts.
+Brushless DC motor|A motor switched by electronics instead of brushes.
+Alternating current grid|A power network whose current changes direction many times a second.
+Direct current transmission|Sending power as steady current, useful over long distances.
+Three-phase power|Power carried by three currents in step.
+Tidal power station|A plant that makes electricity from the tides.
+Offshore wind farm|A group of wind turbines at sea.
+Floating wind turbine|A wind turbine on a floating base.
+Solar photovoltaic cell|A cell that turns light into electricity.
+Concentrated solar power|Mirrors that focus sunlight to make heat and power.
+Perovskite solar cell|A cheap, thin solar cell that still wears out too fast.
+Solar thermal collector|A panel that heats water with sunlight.
+Geothermal power plant|A plant powered by heat from the ground.
+Nuclear fission reactor|A reactor that splits heavy atoms for heat.
+CANDU reactor|A Canadian reactor cooled by heavy water.
+Fast breeder reactor|A reactor that makes more fuel than it uses.
+Molten salt reactor|A reactor cooled by liquid salt.
+Small modular reactor|A small reactor built in a factory.
+Nuclear fusion reactor|A plant that would produce power from fusion.|Test machines work for seconds or minutes; steady net power is the goal.
+Stellarator|A fusion device with twisted magnets.
+Inertial confinement fusion|Fusion started by crushing tiny pellets.
+ITER|A large international fusion experiment being built in France.
+Magnetic confinement|Holding hot plasma with magnetic fields.
+Laser ignition fusion|Starting fusion with powerful lasers.
+Thorium fuel cycle|Making reactor fuel from thorium.
+Radioisotope thermoelectric generator|A power source that turns decay heat into electricity.
+Battery electric vehicle|A car powered only by batteries.
+Hybrid vehicle|A car with both an engine and an electric motor.
+Hydrogen fuel-cell vehicle|A car that makes its electricity from hydrogen.
+Regenerative braking|Braking that returns energy to the battery.
+Maglev train|A train that floats on magnets.
+Hyperloop concept|The idea of pods travelling in a near-empty tube.
+Industrial robot arm|A jointed machine arm for factory work.
+Stereolithography|3D printing with light and liquid resin.
+Selective laser sintering|3D printing by melting powder with a laser.
+Additive manufacturing|Making things by adding material in layers.
+Finite element analysis|Testing a design in a computer, piece by small piece.
+Supersonic aircraft|An aircraft that flies faster than sound.
+Concorde|A supersonic airliner that flew from 1976 to 2003.
+Boeing 747|The first wide-body jumbo jet, from 1970.
+Quadcopter drone|A small aircraft with four rotors.
+Autonomous vehicle|A vehicle that drives itself.
+Self-driving car|A car that needs no driver.
+Submarine cable|A cable on the sea floor that carries data.
+Semiconductor fabrication|The long process of making chips.
+EUV lithography|Printing chip patterns with extreme ultraviolet light.
+Wafer fabrication|Turning a silicon disc into finished circuits.
+Nanofabrication|Making structures only nanometres wide.
+Water treatment plant|A plant that makes water safe to drink.
+Wastewater treatment|Cleaning used water before it returns to nature.
+Anaerobic digester|A tank where microbes turn waste into gas.
+District heating|Heating many buildings from one source.
+Carbon capture plant|A plant that keeps carbon dioxide out of the air.
+Direct air capture plant|A plant that removes carbon dioxide from air.
+Green steel|Steel made with hydrogen or clean power.
+Electric arc furnace|A furnace that melts steel with an electric arc.
+Cement kiln|A long rotating oven that makes cement.
+Industrial ammonia plant|A plant that makes ammonia, mostly for fertiliser.
+Synthetic biology factory|A plant where designed microbes make products.
+Automated warehouse|A warehouse run mostly by machines.
+Container port|A port for ships that carry containers.
+Floating nuclear power plant|A nuclear power plant on a barge.
+Space manufacturing|Making products in orbit.|Weightless conditions suit some crystals, fibres and tissues.
+Orbital foundry|A metal works in orbit.|It could use asteroid metal and mix alloys that separate on Earth.
+Moon-based observatory|A telescope on the Moon.|The far side is shielded from Earth's radio noise.
+Oldowan stone tools|The oldest widespread stone tool type, about 2.6 million years old.
+Acheulean hand axe|A pear-shaped stone tool made for over a million years.
+Mousterian tool|A stone tool type linked with Neanderthals.
+Clovis point|A fluted spear point from North America, about 13,000 years old.
+Composite bow|A bow of wood, horn and sinew.
+Boats of reed|Boats made of bundled reeds.
+Viking longship|A fast, shallow ship used by the Vikings.
+Junk ship|A Chinese sailing ship with stiffened sails.
+Counting rods|Small sticks used for calculating in China.
+Phaistos Disc|A clay disc from Crete with undeciphered signs.
+Indus script|The undeciphered signs of the Indus civilization.
+Linear B tablet|A clay tablet in the earliest known Greek writing.
+Bamboo slips|Strips of bamboo used for writing before paper.
+Clay tablet|A piece of clay used for writing.
+Oracle bone script|The earliest known Chinese writing, cut in bone and shell.
+Hieroglyphic inscription|A text in Egyptian picture signs.
+Candle clock|A candle marked to show the hours.
+Incense clock|A clock that burns incense at a steady rate.
+Mechanical clock|A clock driven by weights or springs.
+Tower clock|A large clock in a tower for a whole town.
+Mayan calendar|The linked calendars used by the Maya.
+Mesoamerican ballgame|A ball game played on stone courts for over 3,000 years.
+Roman concrete|Concrete made with volcanic ash that even sets in seawater.
+Wootz steel|A high-carbon steel first made in southern India.
+Lost-wax casting|Casting metal in a mould left by melted wax.
+Blast furnace ancient China|Early Chinese furnaces that produced liquid iron.
+Roman road|A paved, layered road built by the Romans.
+Arch bridge|A bridge that rests on an arch.
+Corbel vault|A roof made of stones that step inward.
+Gothic cathedral|A tall church with pointed arches and large windows.
+Pyramid construction ramp|A slope used to move blocks up a pyramid.
+Noria water wheel|A water wheel that lifts water for fields.
+qanat irrigation|Gently sloping tunnels that bring groundwater to dry land.
+Terrace farming|Farming on steps cut into a slope.
+Chinampa agriculture|Farming on raised fields in shallow lakes.
+Three-field system|A medieval system that rested one field in three.
+Crop rotation|Changing crops each season to keep soil healthy.
+Silk production|Making silk thread from cocoons.
+Paper making|Making sheets from beaten plant fibres.
+Woodblock printing|Printing pages from carved wood.
+Movable type|Separate reusable letters for printing.
+Compass navigation|Finding a course with a magnetic compass.
+Ptolemaic model|The old model with Earth at the centre.
+Copernican heliocentric model|The model with the Sun at the centre.
+Antikythera eclipse prediction|Predicting eclipses with an ancient geared device.
+Megalithic observatory|An arrangement of large stones linked to sky events.
+Göbekli Tepe|A site in Turkey with carved pillars over 11,000 years old.
+Çatalhöyük|A large Neolithic settlement in Turkey.
+Mohenjo-daro|A planned city of the Indus civilization.
+Petra water system|Channels and cisterns that supplied a desert city.
+Machu Picchu terraces|Farm steps built by the Inca high in the Andes.
+Nazca Lines|Huge figures drawn on the desert in Peru.
+Great Zimbabwe|A stone city in southern Africa.
+Angkor hydraulic system|The canals and reservoirs of Angkor.
+Grand Canal of China|The longest canal in the world.
+Barter economy|Trading goods without money.
+Lydian electrum coin|One of the earliest coins, made of gold and silver alloy.
+Fractional reserve banking|Banks lending most of the money they hold.
+Bond market|A market where governments and firms borrow.
+Insurance contract|A promise to pay if a stated loss happens.
+Limited liability corporation|A company whose owners risk only what they invested.
+Industrial capitalism|An economy driven by factories and private capital.
+Physiocracy|The view that wealth comes from land and farming.
+Laissez-faire economics|The view that states should leave markets alone.
+Keynesian economics|The view that states should spend in a slump.
+Austrian school of economics|A school that stresses individual choice and free prices.
+Marxian economics|Economics that centres on class and labour.
+Game theory in economics|The study of choices that depend on others' choices.
+Behavioral economics|The study of how people really make money decisions.
+Development economics|The study of how poor countries grow richer.
+Circular economy|An economy that reuses materials instead of throwing them away.
+Sharing economy|Using things together instead of owning them.
+Platform economy|Business built around online marketplaces.
+Gig economy|Work done as separate short tasks.
+Universal basic income|A regular payment to everyone without conditions.
+Progressive taxation|Taxes with higher rates on higher income.
+Carbon tax|A charge on carbon dioxide emissions.
+Cap-and-trade system|A limit on emissions with tradable permits.
+Microfinance|Small financial services for poor people.
+Credit score|A number that estimates how likely someone is to repay.
+Credit default swap|A contract that pays if a borrower fails.
+Quantitative easing|A central bank buying bonds to lower interest rates.
+Inflation targeting|Setting interest rates to reach a chosen inflation level.
+Bretton Woods system|The post-war system that tied currencies to the dollar.
+Petrodollar system|The habit of pricing oil in dollars.
+European single market|Free movement of goods, services, money and people in Europe.
+Euro currency|The currency shared by many European states.
+Special economic zone|An area with special rules to attract business.
+Silicon Valley startup ecosystem|The network of firms, investors and universities in California.
+Dow Jones Industrial Average|An index of 30 large US companies.
+S&P 500|An index of about 500 large US companies.
+Nikkei 225|An index of 225 large Japanese companies.
+FTSE 100|An index of 100 large companies listed in London.
+Purchasing power parity|Comparing currencies by what they can buy.
+Human Development Index|A score based on health, education and income.
+Gini coefficient|A number that shows how unequal incomes are.
+Lorenz curve|A curve that shows how income is shared.
+Phillips curve|A suggested trade-off between unemployment and inflation.
+Supply and demand|How buyers and sellers together set a price.
+Comparative advantage|Gaining from trade by doing what costs you least to give up.
+Prisoner's dilemma|A game where self-interest leaves both sides worse off.
+Tragedy of the commons|The overuse of something everyone shares.
+Public goods|Things everyone can use and nobody can easily be kept from.
+Market failure|A case where a market gives a poor result.
+Creative destruction|New ideas replacing old businesses.
+Economies of scale|Lower cost per item when making more.
+Network effect|A service becoming more useful as more people join.
+Eight-hour workday|The limit of eight working hours a day.
+Social safety net|Public help for people in need.
+Pension system|A system that pays people after they retire.
+Cooperative movement|Businesses owned by their members.
+Microcredit|Very small loans for people without a bank.
+Digital payment|Paying by electronic means.
+Mobile money|Money kept and sent by mobile phone.
+Contactless payment|Paying by holding a card near a reader.
+Central bank digital currency|Digital cash issued by a central bank.
+Stablecoin|A digital coin tied to a stable value.
+Algorithmic trading|Trading by computer rules.
+High-frequency trading|Trading in tiny fractions of a second.
+Commodity futures|Contracts to buy goods later at a price fixed now.
+Tulip speculation|Buying tulip bulbs in the hope of a higher price.
+Debt spiral|Borrowing to repay debt until it cannot be stopped.
+Sovereign default|A state failing to repay its debts.
+Austerity policy|Cutting public spending to reduce debt.
+Athenian democracy|Direct rule by the male citizens of ancient Athens.
+English Bill of Rights|A 1689 law that limited the English crown.
+Declaration of the Rights of Man|A 1789 French statement of civil rights.
+Universal Declaration of Human Rights|The 1948 UN statement of rights for all people.
+African Union|A union of 55 African states.
+International Space Treaty|The 1967 treaty that keeps space open to all nations.
+Non-Proliferation Treaty|A 1968 treaty to stop the spread of nuclear weapons.
+Paris Agreement|A 2015 agreement to limit global warming.
+Montreal Protocol|A 1987 agreement that phased out ozone-damaging gases.
+Kyoto Protocol|A 1997 agreement on cutting greenhouse gases.
+Convention on Biological Diversity|A 1992 treaty to protect living variety.
+Public school system|Schools paid for by the public.
+Representative government|Government by elected people.
+Separation of powers|Dividing power between separate branches.
+Checks and balances|Powers that let each branch limit the others.
+Constitutional monarchy|A monarchy bound by law.
+Parliamentary system|Government that depends on parliament's support.
+Presidential system|Government led by a separately elected president.
+Jury trial|A trial decided by ordinary citizens.
+Civil law code|A written code of private law.
+Napoleonic Code|The French civil code of 1804.
+Freedom of information law|A law that lets citizens see public records.
+Public pension|A pension paid by the state.
+National park system|Protected natural areas open to visitors.
+Public health department|A public office that guards community health.
+Emergency services|Police, fire and medical help on call.
+Disaster relief agency|An office that organises help after disasters.
+Ombudsman institution|An official who examines complaints against the state.
+Truth and reconciliation commission|A body that records past abuses openly.
+Diplomatic passport|A passport for official representatives.
+Ceasefire agreement|An agreement to stop fighting.
+International arbitration|Settling disputes between states or firms by a neutral judge.
+Bronze Age warfare|War fought with bronze weapons and chariots.
+Chariot warfare|Fighting from fast horse-drawn chariots.
+Phalanx formation|A tight block of soldiers with long spears.
+Castle siege|Surrounding a castle to force its surrender.
+Longbow warfare|War using long, powerful bows, famous in medieval England.
+Pike square|A block of soldiers with very long spears.
+Gunpowder artillery|Guns large enough to break walls.
+Fortification star fort|A fort with angled points that leave no blind spots.
+Total war|War that involves a whole society.
+Blitzkrieg doctrine|A fast attack with tanks and aircraft.
+Dreadnought battleship|A 1906 battleship that made older ones outdated.
+Submarine warfare|War fought by and against submarines.
+Radar in wartime|Radar used to detect aircraft and ships in war.
+Codebreaking at Bletchley Park|British work to read enemy codes in the Second World War.
+Enigma machine|A German cipher machine with rotating wheels.
+Atomic age|The period since the first nuclear explosion in 1945.
+Mutually assured destruction|The idea that nuclear war would destroy both sides.
+Space Race|The US–Soviet contest in space exploration.
+Nuclear test ban|Agreements to stop testing nuclear weapons.
+Land mine ban treaty|The 1997 treaty against anti-personnel mines.
+Humanitarian corridor|A safe route for people and aid in war.
+Marshall Plan reconstruction|US aid to rebuild Western Europe from 1948.
+Berlin Wall|The wall that divided Berlin from 1961 to 1989.
+Fall of the Berlin Wall|The opening of the Berlin Wall on 9 November 1989.
+Gandhian satyagraha|Gandhi's method of non-violent resistance.
+Anti-apartheid movement|The movement against racial segregation in South Africa.
+Women's suffrage movement|The struggle for women's right to vote.
+Velvet Revolution|The peaceful end of one-party rule in Czechoslovakia in 1989.
+Solidarity movement|A Polish trade union that became a national movement.
+Arab Spring|Protests across Arab countries from late 2010.
+Partition of India|The 1947 division of British India into India and Pakistan.
+Unification of Germany|The joining of German states into an empire in 1871.
+Unification of Italy|The joining of Italian states into one country by 1871.
+Meiji Restoration|The 1868 return of imperial rule that began Japan's modernisation.
+Scientific Revolution|The change in methods that created modern science.
+Haitian Revolution|The uprising of enslaved people that founded Haiti.
+Iranian Revolution|The 1979 revolution that made Iran an Islamic republic.
+May Fourth Movement|A Chinese student and cultural movement of 1919.
+Fall of Constantinople|The Ottoman capture of Constantinople in 1453.
+Voyages of Zheng He|Large Chinese voyages across the Indian Ocean, 1405–1433.
+Age of Discovery|The period when Europeans sailed and mapped much of the world.
+Trans-Saharan trade|Trade by camel caravan across the Sahara.
+Indian Ocean trade network|Trade linking Africa, Arabia, India and East Asia by sea.
+Epic of Gilgamesh|A Mesopotamian poem about a king who seeks endless life.
+One Thousand and One Nights|A collection of Middle Eastern and Asian folk tales.
+Pride and Prejudice|Jane Austen's 1813 novel about love and class.
+Frankenstein novel|Mary Shelley's 1818 novel about a man-made being.
+Les Misérables|Victor Hugo's 1862 novel about justice and mercy.
+War and Peace|Leo Tolstoy's novel of Russia in the Napoleonic wars.
+The Great Gatsby|F. Scott Fitzgerald's 1925 novel of wealth and longing.
+Nineteen Eighty-Four|George Orwell's 1949 novel about a surveillance state.
+Brave New World|Aldous Huxley's 1932 novel about a controlled, contented society.
+One Hundred Years of Solitude|Gabriel García Márquez's 1967 novel of one family and town.
+Things Fall Apart|Chinua Achebe's 1958 novel about an Igbo community facing colonial rule.
+The Tale of Genji|An early Japanese novel by Murasaki Shikibu.
+Journey to the West|A Chinese novel about a monk and the Monkey King.
+Dream of the Red Chamber|A great Chinese novel about a declining family.
+The Art of War|An ancient Chinese book on strategy.
+The Republic by Plato|Plato's dialogue on justice and the ideal city.
+Principia Mathematica by Newton|Newton's 1687 book on motion and gravity.
+On the Origin of Species|Charles Darwin's 1859 book on natural selection.
+Silent Spring|Rachel Carson's 1962 book on the harm of pesticides.
+The Structure of Scientific Revolutions|Thomas Kuhn's 1962 book on how science changes.
+The Wealth of Nations|Adam Smith's 1776 book on markets and labour.
+Capital by Marx|Karl Marx's study of capitalism.
+The Communist Manifesto|An 1848 pamphlet by Marx and Engels.
+The Interpretation of Dreams|Sigmund Freud's 1899 book on dreams.
+The Selfish Gene|Richard Dawkins's 1976 book on gene-centred evolution.
+Gödel, Escher, Bach|Douglas Hofstadter's 1979 book on patterns and minds.
+The Little Prince|Antoine de Saint-Exupéry's 1943 tale of a boy from a tiny planet.
+Alice's Adventures in Wonderland|Lewis Carroll's 1865 tale of a dreamlike world.
+The Hobbit|J. R. R. Tolkien's 1937 adventure of Bilbo Baggins.
+The Lord of the Rings|J. R. R. Tolkien's long fantasy about a dangerous ring.
+Dune novel|Frank Herbert's 1965 novel about a desert planet.
+Foundation novel|Isaac Asimov's novel about saving knowledge as an empire falls.
+Neuromancer|William Gibson's 1984 novel that shaped cyberpunk.
+Snow Crash|Neal Stephenson's 1992 novel that used the word metaverse.
+The Three-Body Problem|Liu Cixin's novel about first contact with an alien world.
+The Last Supper|Leonardo da Vinci's wall painting of Jesus and his disciples.
+Guernica|Pablo Picasso's 1937 painting against war.
+The Persistence of Memory|Salvador Dalí's 1931 painting of melting clocks.
+Girl with a Pearl Earring|Johannes Vermeer's painting of a girl looking over her shoulder.
+The Birth of Venus|Sandro Botticelli's painting of Venus arriving on a shell.
+The Thinker sculpture|Auguste Rodin's sculpture of a man deep in thought.
+Venus de Milo|An ancient Greek marble statue without arms.
+Terracotta Army|Thousands of clay soldiers buried with China's first emperor.
+David by Michelangelo|Michelangelo's large marble statue of David.
+The Kiss by Klimt|Gustav Klimt's golden painting of an embracing couple.
+The Scream|Edvard Munch's painting of a figure in anguish.
+Campbell's Soup Cans|Andy Warhol's 1962 paintings of soup cans.
+Fountain by Duchamp|Marcel Duchamp's 1917 urinal shown as art.
+Renaissance perspective|A method for drawing depth on a flat surface.
+Electronic dance music|Music made with electronics for dancing.
+Qawwali|Sufi devotional singing from South Asia.
+K-pop|Popular music from South Korea.
+Afrobeats|Popular music from West Africa.
+Film score|Music written for a film.
+Drum kit|A set of drums and cymbals for one player.
+Gramophone record|A disc that stores sound in a groove.
+Digital audio workstation|Software for recording and editing music.
+Auto-Tune|Software that corrects the pitch of a voice.
+Stop-motion animation|Animation made by moving objects between photos.
+Shadow theatre|Plays performed with shadows on a screen.
+Kabuki|A Japanese theatre with bold make-up and movement.
+Noh theatre|A slow, masked Japanese theatre.
+Wayang kulit|Indonesian shadow plays with leather puppets.
+Peking opera|Chinese theatre with song, acrobatics and painted faces.
+Broadway musical|A musical play performed in New York's theatre district.
+Stand-up comedy|One performer making an audience laugh.
+Circus arts|Skills such as acrobatics, juggling and clowning.
+Street art|Art made in public places.
+The Cabinet of Dr. Caligari|A 1920 German film with twisted painted sets.
+Metropolis film|Fritz Lang's 1927 film about a divided future city.
+Modern Times film|Charlie Chaplin's 1936 comedy about factory life.
+Citizen Kane|Orson Welles's 1941 film about a newspaper owner.
+Seven Samurai|Akira Kurosawa's 1954 film about defending a village.
+2001: A Space Odyssey|Stanley Kubrick's 1968 film about space and intelligence.
+The Godfather|Francis Ford Coppola's 1972 film about a crime family.
+Star Wars|A space adventure series begun in 1977.
+Alien film|Ridley Scott's 1979 horror film set on a spaceship.
+Blade Runner|Ridley Scott's 1982 film about artificial humans.
+E.T. the Extra-Terrestrial|Steven Spielberg's 1982 film about a boy and an alien.
+Jurassic Park|Steven Spielberg's 1993 film about living dinosaurs.
+Toy Story|The first full-length computer-animated film, from 1995.
+The Matrix|A 1999 film about a simulated world.
+Spirited Away|Hayao Miyazaki's 2001 film about a girl in a spirit world.
+The Lord of the Rings film trilogy|Peter Jackson's three films of Tolkien's story.
+Avatar film|James Cameron's 2009 film set on an alien moon.
+Interstellar|Christopher Nolan's 2014 film about a journey through a wormhole.
+Parasite film|Bong Joon-ho's 2019 film about two families.
+Everything Everywhere All at Once|A 2022 film about a mother and many universes.
+Oppenheimer film|Christopher Nolan's 2023 film about the physicist.
+Barbie film|Greta Gerwig's 2023 film about the doll.
+The Wizard of Oz|A 1939 musical film about a girl carried to a magic land.
+Snow White and the Seven Dwarfs|Disney's first full-length animated film, from 1937.
+Akira anime film|A 1988 Japanese animated film set in a future Tokyo.
+Ghost in the Shell|A Japanese story about minds, bodies and networks.
+Neon Genesis Evangelion|A 1995 Japanese animated series about pilots of giant machines.
+SpongeBob SquarePants|An animated series about a sponge living under the sea.
+The Simpsons|A US animated series about a family, since 1989.
+Doctor Who|A British series about a traveller in time, since 1963.
+Star Trek|A US science-fiction series begun in 1966.
+The Twilight Zone|A US series of strange tales begun in 1959.
+Sesame Street|A US children's learning programme since 1969.
+Planet Earth documentary|A 2006 BBC nature series.
+Blue Planet documentary|A 2001 BBC series about the oceans.
+The Beatles on television|The Beatles' 1964 US broadcast watched by about 73 million people.
+MTV|A music television channel launched in 1981.
+Music video|A short film made for a song.
+Reality television|Television that follows ordinary people or contests.
+News broadcast|A programme that reports current events.
+Teletext|Pages of text sent with a television signal.
+Streaming service|A service that plays films or music over the internet.
+Video-on-demand|Choosing what to watch and when.
+Podcast|A spoken programme you can download.
+Web series|A series made for the internet.
+YouTube culture|The habits and styles that grew around online video.
+Livestream|Video sent out as it happens.
+Internet meme|An idea or joke that spreads online by copying.
+Viral challenge|A dare or dance that many people repeat online.
+Fan fiction|Stories by fans about existing characters.
+Cosplay|Dressing as a character.
+Motion picture camera|A camera that takes many pictures a second.
+CinemaScope|A very wide film picture made with special lenses.
+IMAX|A film system with very large, sharp pictures.
+Digital cinema|Films shot and shown as digital data.
+Computer-generated imagery|Pictures made by computer for film and games.
+Ray tracing|Making realistic images by following rays of light.
+Virtual production|Filming with live digital scenery.
+Green screen|A plain background replaced by another picture.
+Rototoscoping|Tracing over filmed movement frame by frame.
+Cel animation|Animation painted on clear sheets.
+Anime production|The making of Japanese animation.
+Motion graphics|Moving graphics and text.
+Visual effects compositing|Joining many picture layers into one.
+Volumetric capture|Recording people as three-dimensional video.
+LED volume stage|A stage surrounded by bright digital screens.
+3D animation pipeline|The steps from model to finished animated film.
+Nonlinear editing system|Editing that jumps to any point in the footage.
+Television remote control|A hand device that controls a TV from a distance.
+Cathode-ray television|A television with a glass picture tube.
+LCD television|A flat television with liquid crystals.
+OLED display|A screen whose pixels glow by themselves.
+E-ink reader|A reader with a paper-like screen.
+Smartphone camera|The camera built into a phone.
+Instant camera|A camera that gives a finished print in minutes.
+Polaroid photography|Photography on self-developing film.
+35mm film photography|Photography on the standard 35 mm film.
+Go board game|An ancient board game of surrounding territory.
+Xiangqi|Chinese chess.
+Bridge card game|A card game for two pairs of partners.
+Mancala|A family of games of moving seeds between pits.
+Senet|An ancient Egyptian board game.
+Royal Game of Ur|A Mesopotamian race game about 4,500 years old.
+Dungeons & Dragons|A 1974 role-playing game of fantasy adventure.
+Role-playing game|A game in which players act as characters.
+Trading card game|A game played with collectable cards.
+Magic: The Gathering|The first modern trading card game, from 1993.
+Pokémon Trading Card Game|A card game based on the Pokémon series.
+Yu-Gi-Oh!|A Japanese story and card game about duels.
+Warhammer 40,000|A tabletop war game set in a dark future.
+Wordle|A daily word-guessing game.
+Space Invaders|A 1978 arcade game of shooting descending aliens.
+The Legend of Zelda|A Nintendo adventure series begun in 1986.
+Sonic the Hedgehog|A Sega series about a fast blue hero.
+Street Fighter II|A 1991 fighting game that shaped its genre.
+Mortal Kombat|A fighting game series begun in 1992.
+Doom video game|A 1993 first-person shooting game.
+Counter-Strike|A team shooting game, first a mod in 1999.
+World of Warcraft|An online role-playing game from 2004.
+League of Legends|An online team battle game from 2009.
+Dota 2|A team battle game from 2013.
+Fortnite|An online survival and building game from 2017.
+Roblox|A platform where players make and share games.
+The Sims|A game about running the lives of small characters.
+Red Dead Redemption|A 2010 game set in the fading American West.
+Elden Ring|A 2022 open-world fantasy game.
+Portal video game|A 2007 puzzle game about linked doorways.
+Celeste video game|A 2018 game about climbing a mountain.
+Stardew Valley|A 2016 game about running a small farm.
+Pokémon video game|A game about catching and training creatures.
+Final Fantasy series|A Japanese role-playing series begun in 1987.
+Animal Crossing|A calm game about living in a village of animals.
+Among Us|A party game about finding the impostor in a crew.
+Rocket League|A 2015 game of football played with cars.
+FIFA video game series|A long-running series of football video games.
+Chess engine|A program that plays chess.
+Deep Blue|The computer that beat world chess champion Kasparov in 1997.
+AlphaGo|The program that beat Go champion Lee Sedol in 2016.
+Speedrunning|Finishing a game as fast as possible.
+Esports|Organised competitive video gaming.
+Arcade cabinet|A coin-operated video game machine.
+Game controller|A device for controlling a video game.
+Game Boy|Nintendo's 1989 hand-held console.
+Nintendo Entertainment System|Nintendo's home console of the 1980s.
+Xbox|Microsoft's games console, first sold in 2001.
+Virtual Boy|Nintendo's 1995 red 3D console.
+Wii Remote|A motion-sensing game controller.
+VR headset|A headset that shows a virtual world.
+Board game cafe|A café where guests play board games.
+Ancient Olympic Games|Games held at Olympia in Greece, by tradition from 776 BCE.
+Paralympic Games|International games for athletes with disabilities.
+FIFA World Cup|The world football championship for national teams.
+Wimbledon Championships|The oldest tennis tournament, held in London.
+Cricket Test match|A cricket match lasting up to five days.
+Formula One|The top class of single-seat motor racing.
+Marathon race|A running race of 42.195 km.
+Parkour|Moving through a city by running, jumping and climbing.
+Bouldering|Climbing low rocks without a rope.
+Sailing regatta|A series of sailing races.
+Muay Thai|Thai boxing with fists, elbows, knees and shins.
+Sport climbing|Climbing on fixed routes as a sport.
+Agricultural Revolution|The shift from gathering food to farming, starting about 12,000 years ago.
+Domestication of wheat|Turning wild wheat into a crop in the Near East.
+Domestication of rice|Turning wild rice into a crop in China.
+Domestication of maize|Turning a wild grass into maize in Mexico.
+Potato domestication|Turning wild potatoes into a crop in the Andes.
+Selective breeding|Choosing the best plants or animals as parents.
+Hybrid corn|Maize grown from two different parent lines.
+Norman Borlaug wheat|Short, high-yield wheat bred by Norman Borlaug.
+Aeroponics|Growing plants with roots in mist.
+Aquaponics|Raising fish and plants in one system.
+Vertical farming|Growing crops in stacked indoor layers.
+Precision agriculture|Farming guided by sensors and maps.
+Agricultural drone|A drone that watches or sprays crops.
+Combine harvester|A machine that cuts and threshes grain.
+Mechanical reaper|A machine that cuts grain, from the 19th century.
+Irrigation canal|A channel that brings water to fields.
+Drip irrigation|Watering plants drop by drop at the root.
+Center-pivot irrigation|Watering a circle of land with a turning arm.
+Terrace agriculture|Farming on steps cut into a hillside.
+Canning|Keeping food by heating it in sealed tins.
+Sourdough starter|Flour and water full of wild yeast and bacteria.
+Cheese aging|Leaving cheese to develop flavour.
+Yogurt culture|Bacteria that turn milk into yogurt.
+Tempeh fermentation|Binding soybeans into a cake with mould.
+Soy sauce fermentation|Making soy sauce with mould, salt and time.
+Kimchi fermentation|Preserving vegetables with salt and bacteria.
+Kombucha|A lightly fizzy fermented tea.
+Vinegar fermentation|Bacteria turning alcohol into vinegar.
+Chocolate processing|Turning cocoa beans into chocolate.
+Coffee roasting|Heating coffee beans to bring out flavour.
+Tea oxidation|Letting tea leaves darken in air.
+Sugar refining|Cleaning and crystallising sugar.
+Salt production|Getting salt from seawater or rock.
+Spice trade|Trade in pepper, cinnamon, cloves and other spices.
+Silk Road spice routes|Land routes that carried spices across Asia.
+Cocoa domestication|Turning the wild cocoa tree into a crop.
+Vanilla cultivation|Growing vanilla orchids, usually pollinated by hand.
+Citrus grafting|Joining a citrus shoot to another root.
+Apple grafting|Joining an apple shoot to another root.
+Fish farming|Raising fish in ponds or cages.
+Oyster farming|Raising oysters in coastal water.
+Seaweed farming|Growing seaweed for food and materials.
+Cell-cultured meat|Meat grown from animal cells without slaughter.
+Precision fermentation food|Food proteins made by designed microbes.
+Mycoprotein|A protein food made from fungi.
+Plant-based meat|A meat-like food made from plants.
+Fortified flour|Flour with added vitamins and minerals.
+Iodized salt|Salt with added iodine to prevent goitre.
+Fortification of milk|Adding vitamins such as D to milk.
+Food irradiation|Killing germs in food with radiation.
+Modified atmosphere packaging|Packing food in a chosen gas mix.
+Vacuum packing|Packing food with the air removed.
+Food safety inspection|Checking that food is safe to eat.
+HACCP system|A method for controlling risks at each step of food making.
+Nutrition science|The study of how food affects health.
+Calorie concept|The idea of measuring food by its energy.
+Vitamin discovery|The finding that tiny amounts of some substances are essential.
+Scurvy prevention|Stopping scurvy with vitamin C.
+Sailor's lime ration|Lime juice given to sailors against scurvy.
+Dietary reference intake|Advice on how much of each nutrient to eat.
+Molecular gastronomy|Cooking that uses physics and chemistry.
+Sous-vide cooking|Cooking sealed food slowly in warm water.
+Induction cooktop|A hob that heats the pan with magnetism.
+Air fryer|A small oven that blows very hot air.
+Espresso machine|A machine that forces hot water through coffee.
+Breakfast cereal|Grain food eaten with milk in the morning.
+Sliced bread|Bread sold already cut, from 1928.
+Seitan|A meat-like food made from wheat gluten.
+Energy drink|A sweet drink with caffeine.
+Sports drink|A drink with sugar and salts for athletes.
+Plant milk|A milk-like drink made from plants.
+Meat analogue|A food made to resemble meat.
+Göbekli Tepe architecture|Carved stone pillars arranged in rings, over 11,000 years old.
+Step pyramid|A pyramid built in large steps.
+Egyptian pyramid|A royal tomb with four smooth sides.
+Greek temple|A columned building for a Greek god.
+Roman dome|A round roof made of concrete.
+Pantheon dome|A Roman dome with an open eye at the top.
+Hagia Sophia dome|A huge dome in Istanbul finished in 537.
+Gothic flying buttress|An outer arch that supports a high wall.
+Romanesque arch|A heavy round arch of medieval Europe.
+Islamic muqarnas|Honeycomb-like decoration in Islamic buildings.
+Chinese pagoda|A Chinese tower with many roofs.
+Japanese pagoda|A Japanese wooden tower with many roofs.
+Machu Picchu urban plan|The layout of an Inca town on a mountain ridge.
+Angkor Wat|A vast temple in Cambodia from the 12th century.
+Versailles gardens|Large formal gardens near Paris.
+Baroque urban plan|A city plan with long straight views.
+Haussmann renovation of Paris|The 19th-century rebuilding of Paris with wide streets.
+Garden city movement|A plan for small towns with much green space.
+Modernist architecture|Buildings that favour function and simple forms.
+Bauhaus building|A 1926 school building in Dessau, Germany.
+International Style|A style of glass, steel and plain surfaces.
+Brutalist architecture|A style of bold, bare concrete.
+Postmodern architecture|A style that brought back colour and play.
+Parametric architecture|Buildings shaped by computer rules.
+Metabolism movement|A Japanese movement for buildings that grow and change.
+High-tech architecture|A style that shows pipes, steel and structure.
+Passive house|A house that needs very little heating.
+Net-zero building|A building that makes as much energy as it uses.
+Earthship|A house built from earth and used tyres.
+Green roof|A roof covered with plants.
+Living building|A building designed to make its own energy and clean its water.
+Steel-frame construction|Building with a skeleton of steel.
+Elevator skyscraper|A tall building made practical by lifts.
+Cable-stayed bridge|A bridge held by straight cables from towers.
+Aqueduct bridge|A bridge that carries water.
+London Underground|The world's first underground railway, opened in 1863.
+New York City Subway|A subway system with more than 400 stations.
+Paris Métro|The Paris underground, opened in 1900.
+Tokyo Metro|One of the busiest underground railways.
+High Line park|A New York park on an old raised railway.
+Urban greenway|A green path through a city.
+Bicycle lane network|Linked lanes for cycling.
+Bus rapid transit|Fast buses in their own lanes.
+Light rail transit|Electric trains for city streets.
+Tram network|Street railways that cross a city.
+Pedestrian plaza|A square for people on foot.
+Smart city|A city that uses sensors and data.
+15-minute city|A city where daily needs are a short walk away.
+Transit-oriented development|Homes and shops built around stations.
+Garden suburb|A suburb planned with gardens.
+Megacity|A city of more than ten million people.
+Arcology|A whole city in one building.|It could save land, but nobody has shown that a large community would thrive in one.
+Underground city|A city built under the ground.
+Seastead|A home on the open sea.|Storms, supply and law are the main problems.
+Desalination city|A city that lives on fresh water made from the sea.|Cheap solar power would make it practical.
+Sponge city|A city that soaks up rain with parks and porous ground.
+Flood barrier|A barrier that closes against high water.
+Thames Barrier|Movable gates that protect London from tides.
+Delta Works|Dams and barriers that protect the Netherlands.
+Kiel Canal|A canal that links the North Sea and the Baltic.
+Gotthard Base Tunnel|The world's longest railway tunnel, under the Alps.
+Three Gorges Dam|The world's largest hydroelectric dam, in China.
+Itaipu Dam|A huge dam between Brazil and Paraguay.
+Danyang-Kunshan Grand Bridge|A railway bridge about 165 km long in China.
+Millau Viaduct|A very tall road bridge in France.
+Akashi Kaikyo Bridge|A long suspension bridge in Japan.
+Burj Khalifa|The world's tallest building, in Dubai.
+Shanghai Tower|A twisted 632-metre tower in Shanghai.
+One World Trade Center|The main tower rebuilt at the World Trade Center site.
+Marina Bay Sands|Three towers in Singapore joined by a roof park.
+Palm Jumeirah|A palm-shaped artificial island in Dubai.
+International Space Station architecture|The joined modules and solar wings of the space station.
+Staple remover|A small claw that pulls out staples.
+Hole punch|A tool that makes holes in paper.
+Measuring tape|A flexible ruler that rolls up.
+Compass drafting tool|A two-legged tool for drawing circles.
+Felt-tip marker|A pen with a soft fibre tip.
+Highlighter pen|A pen with bright see-through ink.
+Spiral notebook|A notebook bound with a wire coil.
+Index card|A small card for notes.
+Barcode|Lines that a scanner reads as a number.
+QR code|A square pattern that stores text or a link.
+Reusable shopping bag|A strong bag used many times.
+LED bulb|A bulb that makes light with semiconductors.
+Incandescent bulb|A bulb that glows because a wire gets hot.
+Desk lamp|A small lamp for a desk.
+Battery flashlight|A hand lamp that runs on batteries.
+Smoke detector|An alarm that senses smoke.
+Carbon monoxide detector|An alarm for a poisonous gas nobody can smell.
+Smart lock|A lock opened by a phone or code.
+Door hinge|A joint that lets a door swing.
+Window latch|A catch that keeps a window shut.
+Curtain rod|A bar that holds curtains.
+Ceiling fan|A slow fan fixed to a ceiling.
+Robot vacuum|A robot that cleans floors.
+Tumble dryer|A machine that dries clothes with warm air.
+Slow cooker|A pot that cooks gently for hours.
+Cordless drill|A drill that runs on a battery.
+Snow shovel|A wide shovel for snow.
+Disposable razor|A cheap razor thrown away after use.
+Hair clipper|An electric tool for cutting hair.
+Liquid soap dispenser|A pump bottle for liquid soap.
+Shampoo bottle|A bottle that holds shampoo.
+Toilet brush|A brush for cleaning a toilet.
+Sanitary pad|An absorbent pad worn during a period.
+Menstrual cup|A reusable cup worn during a period.
+Wet wipe|A damp cloth for cleaning skin.
+Tissue box|A box that gives out paper tissues.
+Paper towel dispenser|A holder that gives out paper towels.
+Toilet roll holder|A holder for a roll of toilet paper.
+Composting toilet|A toilet that turns waste into compost.
+Public urinal|A urinal in a public place.
+Public restroom|A toilet open to everyone.
+Hand dryer|A machine that dries hands with air.
+Handwashing station|A place with water and soap for clean hands.
+Reusable bottle|A bottle made to be refilled.
+Lunchbox|A box for carrying a meal.
+Travel mug|A cup with a lid that keeps drinks hot.
+Mattress spring|A steel coil inside a mattress.
+Memory foam mattress|A mattress that slowly takes the body's shape.
+Bed frame|A frame that supports a mattress.
+Office chair|A chair with wheels for desk work.
+Ergonomic keyboard|A keyboard shaped to ease the wrists.
+Standing desk|A desk high enough for standing.
+Drawer slide|A rail that lets a drawer glide.
+Flat-pack furniture|Furniture sold in parts to be assembled.
+Modular shelving|Shelves made from units that fit together.
+Horse collar|A padded collar that lets a horse pull hard.
+Penny-farthing|An early bicycle with a very large front wheel.
+Ford Model T|The first widely affordable car, from 1908.
+Assembly-line automobile|A car built step by step on a moving line.
+Electric starter|A motor that starts an engine.
+Airbag|A bag that inflates in a crash.
+Anti-lock braking system|Brakes that stop wheels from locking.
+GPS navigation|Finding the way with satellite signals.
+Sextant navigation|Finding a ship's position by Sun and stars.
+Shipping container|A standard steel box moved by ship, train and lorry.
+Railway signal|A sign that tells train drivers to stop or go.
+Shinkansen|Japan's high-speed trains, running since 1964.
+TGV|France's high-speed trains, running since 1981.
+Eurostar|The train that runs through the Channel Tunnel.
+Air traffic control|Guiding aircraft so that they stay apart.
+Black box flight recorder|A strong recorder that helps explain crashes.
+Jet airliner|A passenger aircraft with jet engines.
+Supersonic transport|A passenger aircraft faster than sound.
+Montgolfier balloon|The hot-air balloon that carried people in 1783.
+Paramotor|A paraglider with a motor on the pilot's back.
+Tiltrotor aircraft|An aircraft whose rotors tilt forward.
+Air traffic radar|Radar that tracks aircraft.
+Runway instrument landing system|Radio beams that guide aircraft to a runway.
+Baggage carousel|A moving belt that returns bags at an airport.
+Auto rickshaw|A small three-wheeled taxi.
+Tuk-tuk|The Thai name for a three-wheeled taxi.
+Electric scooter|A small scooter with an electric motor.
+Shared bicycle|A bicycle rented for short trips.
+Ride-hailing platform|An app that links riders with drivers.
+Autonomous delivery robot|A small robot that carries goods on pavements.
+Last-mile delivery drone|A drone that brings parcels to a door.
+Hyperloop pod|A capsule for travel in a low-pressure tube.
+Vacuum train concept|The idea of trains running in a tube without air.
+Maglev freight|Freight carried on magnetic tracks.|It would be fast and quiet, but the track costs more than rail.
+Underground freight pipeline|A pipe that carries goods under the ground.|It could take lorries off the road where ground is easy to dig.
+Automated container terminal|A port where machines move the containers.
+Warehouse robot|A robot that carries shelves or boxes.
+Parcel locker|A locked box where parcels wait.
+Pneumatic tube|A tube that moves capsules with air.
+Address system|Names and numbers that locate every building.
+Cold-chain logistics|Moving goods while keeping them cold.
+Supply chain tracking|Following goods from maker to buyer.
+RFID tag|A tag read by radio.
+NFC payment tag|A chip that pays when held near a reader.
+Electronic toll collection|Paying a road toll without stopping.
+Smart traffic light|A traffic light that adapts to traffic.
+Cloverleaf interchange|A road junction with four looping ramps.
+Road marking|Painted lines that guide traffic.
+Bicycle highway|A wide, direct route for cycling.
+Underground parking|A car park under the ground.
+Car-sharing system|Cars shared by many members.
+Vehicle-to-grid|Electric cars giving power back to the grid.
+Vehicle-to-everything communication|Cars exchanging data with roads and other cars.
+Mudbrick|A brick of mud and straw dried in the sun.
+Rammed earth|Walls made by packing earth in a frame.
+Lime mortar|Mortar made from lime and sand.
+Prestressed concrete|Concrete squeezed by stretched steel, so it resists cracking.
+Roofing slate|A flat stone tile for roofs.
+Terracotta|Brown-red baked clay.
+Ceramic glaze|A glassy coating on pottery.
+Tempered glass|Glass that breaks into small blunt pieces.
+Bullet-resistant glass|Layers of glass and plastic that stop bullets.
+Float glass|Flat glass made on liquid tin.
+Fiberglass insulation|Insulation made of glass fibres.
+Cork insulation|Insulation made of cork.
+Cellulose insulation|Insulation made mostly of recycled paper.
+Cross-laminated timber|Large wooden panels glued in crossed layers.
+Medium-density fiberboard|A smooth board made of wood fibre.
+Engineered bamboo|Bamboo strips glued into strong boards.
+Bamboo composite|Bamboo combined with resin.
+Papercrete|A light building material of paper and cement.
+Hempcrete|A light building material of hemp and lime.
+Rattan weaving|Weaving furniture from climbing palm.
+Basket weaving|Weaving containers from flexible stems.
+Pottery wheel|A turning wheel for shaping clay.
+Blacksmith forge|A fire where a smith heats metal.
+Basic oxygen steelmaking|Making steel by blowing oxygen through iron.
+Electric arc furnace steelmaking|Making steel from scrap with an electric arc.
+Coke oven|An oven that bakes coal into coke.
+Charcoal production|Heating wood with little air to make charcoal.
+Bloomery furnace|A small furnace that makes solid, spongy iron.
+Damascus pattern welding|Folding and welding steel to form patterns.
+Lost-wax bronze casting|Casting bronze in a mould left by melted wax.
+Sand casting|Casting metal in packed sand.
+Die casting|Forcing molten metal into a steel mould.
+Injection molding|Forcing melted plastic into a mould.
+Blow molding|Blowing plastic into a hollow shape.
+Rotational molding|Turning a mould so plastic coats the inside.
+Pultrusion|Pulling fibres through resin to make strong bars.
+Laminated composite|Material built from bonded layers.
+Carbon-carbon composite|A heat-proof material of carbon fibres in carbon.
+Aramid fiber|A strong, heat-resistant synthetic fibre.
+Ultra-high-molecular-weight polyethylene|A slippery, very tough plastic.
+Synthetic leather|A leather-like material made without hide.
+Plant-based leather|A leather-like material made from plants.
+Smart textile|Cloth with sensors or circuits.
+Phase-change textile|Cloth that stores and releases heat.
+Waterproof breathable membrane|A layer that stops rain but lets out sweat.
+Gore-Tex membrane|A well-known waterproof, breathable film.
+Reflective insulation|Insulation that reflects heat.
+Aerogel blanket|A flexible blanket filled with aerogel.
+Photovoltaic glass|Glass that makes electricity.
+Electrochromic glass|Glass that darkens when voltage is applied.
+Self-cleaning coating|A coating that sheds dirt.
+Anti-corrosion coating|A coating that stops rust.
+Thermal barrier coating|A layer that protects metal from heat.
+Superhydrophobic surface|A surface so water-repellent that drops roll off.
+Oleophobic coating|A coating that repels oil.
+Graphite electrode|A carbon rod that carries current into a furnace.
+Zeolite catalyst|A porous mineral that speeds up reactions.
+Ceramic matrix composite|A tough ceramic reinforced with fibres.
+Metal matrix composite|Metal strengthened with fibres or particles.
+Shape-memory polymer|A plastic that returns to a set shape.
+Lunar elevator|A cable from the Moon to a high balance point.|The Moon's low gravity means materials sold today might be strong enough.
+Mars elevator|A cable from Mars to orbit.|It would be easier than on Earth, though a moon crosses its path.
+Orbital tether|A long cable between two objects in orbit.
+Rotating space station|A station that spins to give gravity.
+Artificial-gravity habitat|A home in space that spins to give weight.|It could protect bones and muscles on long stays.
+Lunar industrial complex|Mines and factories on the Moon.|Oxygen and metal from lunar soil would be the first products.
+Mars industrial settlement|A working town on Mars.|It would have to make its own air, water, food and spare parts.
+Venus cloud city|A city floating in the clouds of Venus.|Warmth and pressure there are mild, but the clouds hold sulfuric acid.
+Mercury polar habitat|A base in the shaded craters of Mercury.|Ice lies there, close to endless sunlight.
+Ceres mining settlement|A mining town on the dwarf planet Ceres.|Its water ice could supply ships in the asteroid belt.
+Callisto ocean habitat|A home in the ocean of Jupiter's moon Callisto.|It lies outside Jupiter's worst radiation.
+Europa research station|A science base on Jupiter's moon Europa.|Strong radiation means crews would live under the ice.
+Titan floating habitat|A floating home on Titan's methane seas.|Thick air protects from radiation, but it is about minus 180 °C.
+Enceladus plume laboratory|A laboratory that samples the jets of Enceladus.|The jets bring ocean water into space, so no drilling is needed.
+Asteroid hollow habitat|A home inside a hollow asteroid.|Rock gives free shielding; many asteroids may be too loose to spin.
+Comet resource station|A supply station on a comet.|It could sell water and fuel to passing ships.
+Solar power satellite|A satellite that sends solar power to Earth.|Small tests have beamed power; cost decides the rest.
+Space-based solar power|Solar power collected in orbit.|It would work day and night, in any weather.
+Microwave power beaming|Sending power as microwaves.|It works over short distances today; large antennas are needed for more.
+Laser power beaming|Sending power as laser light.|It suits drones and Moon bases, with great care for eyes and aircraft.
+Orbital shipyard|A yard that builds ships in orbit.|Ships built there would never need to survive a launch.
+Space-based data center|A data centre in orbit.|Sunlight is free there, but getting rid of heat is hard.
+Interplanetary internet|A network that links planets.|Messages must wait and hop, since Mars is up to 20 light-minutes away.
+Solar system-wide transport network|Regular transport across the solar system.|It would need fuel depots, standards and many customers.
+Interplanetary cycler|A ship that loops for ever between planets.|Passengers board as it passes, saving fuel for the heavy ship.
+Electromagnetic launch track|A long magnetic track that launches spacecraft.|It works best where there is no air, as on the Moon.
+Orbital launch loop|A moving loop that lifts loads to orbit.|It is held up by its own motion, so it must never stop.
+Space fountain|A tower held up by a stream of pellets.|If the power fails, it falls.
+Rotating tether launcher|A spinning cable that throws loads onward.|It needs exact timing and strong fibres.
+Momentum-exchange tether|A cable that trades its own motion for a payload's speed.|Returning cargo could restore its energy.
+Lunar railgun concept|An electric gun that launches cargo from the Moon.|It suits rock and metal, not people.
+Asteroid deflection tug|A craft that slowly pulls an asteroid aside.|With enough warning, its own tiny gravity could do the work.
+Comet capture system|A system for catching a comet.|A comet is large, fragile and gives off gas as it warms.
+Planetary sunshade|A shade that cools a whole planet.|It would need upkeep for as long as it is used.
+Venus atmospheric processor|A machine that changes the air of Venus.|There is 90 times more air than on Earth to deal with.
+Mars greenhouse network|Linked greenhouses on Mars.|They would supply food and oxygen, under pressure and lamps.
+Mars regolith sintering plant|A plant that bakes Martian soil into bricks.|Heat alone can bond it, so little must come from Earth.
+Lunar oxygen factory|A plant that takes oxygen from Moon rock.|Lunar soil is about 40 per cent oxygen by weight.
+Lunar water ice refinery|A plant that turns lunar ice into water and fuel.|Nobody has yet touched the ice at the Moon's poles.
+Helium-3 mining outpost|A mine for a rare helium isotope.|It is useful only if a fusion reactor that burns it is built.
+Asteroid metal refinery|A plant that refines metal from asteroids.|It makes most sense for things used in space.
+Phobos space elevator|A cable from Mars's moon Phobos.|Phobos is close and low in gravity, which makes the design easier.
+Deimos logistics hub|A supply base on Mars's small moon Deimos.|Ships could stop there without landing on Mars.
+Jovian radiation-shielded habitat|A shelter from Jupiter's radiation.|Metres of ice or water would do the job.
+Saturn ring research station|A science station near Saturn's rings.|It must avoid countless pieces of ice.
+Kuiper belt outpost|A base beyond Neptune.|Sunlight is a thousand times weaker, so it needs nuclear power.
+Oort cloud observatory|A telescope among the most distant comets.|Reaching it would take centuries with today's rockets.
+Interstellar communication array|A giant transmitter for talking to the stars.|A reply from the nearest star would take over eight years.
+Laser communication relay|A relay that sends data by laser.|Tests have already sent video from deep space.
+Neutrino communication concept|Messages sent with neutrinos.|They pass through planets, and through almost every detector too.
+Antimatter production facility|A plant that makes antimatter.|All antimatter ever made would not heat a cup of tea.
+Antimatter storage ring|A ring that stores antimatter particles.|It must hold them for years without one touch.
+Fusion torch spacecraft|A fast ship with a fusion engine.|It could cross the solar system in weeks.
+Project Orion spacecraft|A 1950s design for a ship pushed by nuclear explosions.
+Daedalus starship|A 1970s design for a fusion probe to another star.
+Icarus starship|A study of a modern fusion starship.
+World ship|A ship large enough to be a world.|People might stay on board even after arriving.
+Generation ark|A ship that carries generations of people and living things.|Keeping its society stable may be harder than building it.
+Seed ship|A ship that carries seeds and cells.|Machines would have to start life at the other end.
+Embryo space colony|A colony started from frozen embryos.|Machines would have to raise the first children, which raises deep moral questions.
+Self-replicating factory|A factory that builds copies of itself.|Growth could be very fast, so it needs firm limits.
+Stellar lifting|Taking matter from a star.|It could extend the star's life and supply material.
+Star-lifting industry|An industry that mines a star.|It assumes control of energy on a star's scale.
+Black hole power plant|A power plant that uses a black hole.|Falling matter can release far more energy than fusion.
+Black hole starship|A ship driven by a tiny black hole.|Its radiation would push the ship, if one could be made and controlled.
+Penrose process power station|A plant that draws energy from a black hole's spin.|It could run for billions of years.
+Dyson bubble|Light sails that hover around a star.|Light would hold them up, so they need no orbit.
+Dyson cloud|A loose cloud of collectors around a star.|It is the easiest Dyson design to start.
+Dyson swarm collector|One collector in a Dyson swarm.|Millions of simple copies would be needed.
+Matrioshka shell|One layer of a star-powered computer.|It would run on heat from the layer inside.
+Jupiter brain|A computer the size of Jupiter.|Signals would need a large fraction of a second to cross it.
+Discworld megastructure concept|A flat, disc-shaped world.|Gravity would crush it into a ball unless something impossible held it flat.
+Shellworld|A world built in layers.|Each layer could have its own land and sky.
+Artificial planet|A planet made by design.|It would need the mass of many moons.
+Planetary ring habitat|A home shaped like a ring around a planet.|It would need constant control to stay in place.
+Interstellar laser highway|A chain of lasers that pushes ships between stars.|Ships could travel without carrying fuel.
+Kardashev Type II civilization|A civilization that uses all its star's energy.|We use far less than one billionth of the Sun's output.
+Kardashev Type III civilization|A civilization that uses a whole galaxy's energy.|Searches for their waste heat have found none.
+Post-scarcity replicator|A machine that makes any object.|Goods would become cheap; energy and designs would become precious.
+Universal constructor|A machine that can build anything, including itself.|Living cells show that it is possible in principle.
+Self-sustaining ecumenopolis|A planet-wide city that feeds itself.|Food, heat and waste would be its limits.
+Planet-sized computer|A computer as large as a planet.|Cooling its centre would be the main problem.
+Matrioshka brain computer|A nested, star-powered computer.|It is a thought experiment about the limits of calculation.
+Self-cleaning clothing|Clothing that cleans itself in light or air.|Coated cloth can break down some stains already.
+Self-repairing shoe|A shoe that closes its own cuts.|Soft self-healing rubber exists in laboratories.
+Adaptive eyeglasses|Glasses that change focus as you look around.|They could replace bifocals.
+Autofocusing contact lens|A contact lens that focuses by itself.|It must fit power and a sensor onto an eye.
+Personal air purifier collar|A collar that blows clean air to the face.|Filters and fans must become quieter and smaller.
+Pocket water recycler|A pocket device that cleans used water.|Filters do much of this now; salt is harder.
+Instant food synthesizer|A machine that makes food from basic ingredients.|Nutrition is easier to copy than taste.
+Countertop fermentation printer|A kitchen machine that brews and prints food.|Microbes could make protein at home.
+Programmable matter furniture|Furniture made of tiny moving units.|Each unit would need power, strength and a very low price.
+Shape-shifting suitcase|A suitcase that changes size.|Folding frames do part of this already.
+Autonomous ironing cabinet|A cabinet that irons clothes by itself.|Steam cabinets smooth cloth now; crisp folds need robot hands.
+Robotic wardrobe organizer|A robot that sorts a wardrobe.|Soft cloth is still hard for machines to handle.
+On-demand shoe printer|A machine that prints shoes in a shop.|It could end wasted stock and wrong sizes.
+Personal climate bubble|A small zone of comfortable air around you.|It would save energy by heating people, not rooms.
+Portable soundproof field|A field that blocks noise in the open.|Sound can be cancelled near an ear, not in open space.
+Adaptive noise-canceling room|A room that cancels outside noise.|It works for low hums before voices.
+Window that stores sunlight|A window that stores the day's sunlight for night.|Heat-storing layers could do this first.
+Transparent solar curtain|A see-through curtain that makes electricity.|Clear cells give less power than dark ones.
+Home microgrid battery wall|A wall of batteries for a home.|It could carry a house through a power cut.
+Household carbon scrubber|A home device that removes carbon dioxide.|One house can catch little; many might matter.
+Atmospheric water backpack|A backpack that gathers water from air.|It suits humid places and needs power.
+Self-cleaning public toilet|A public toilet that cleans itself.|Some cities have early ones.
+Universal composting station|A machine that composts all kinds of waste.|It must handle bones, paper and plastic labels.
+Smart public drinking fountain|A public fountain that checks its own water.|It could warn people before the water is unsafe.
+Automated street-cleaning swarm|Small robots that clean streets together.|Night work could keep them out of the way.
+Pothole-repair robot|A robot that fills holes in roads.|Early repair of small cracks saves the most.
+Modular emergency shelter|A shelter made from joinable units.|It could be stored flat and built without tools.
+Deployable flood barrier|A barrier set up quickly before a flood.|Water itself could hold it in place.
+Personal emergency beacon mesh|A personal alarm that works without a network.|Devices would pass the call from one to another.
+Wearable translation lens|A lens that shows translations of signs.|It needs a display small enough for the eye.
+Real-time sign-language glasses|Glasses that turn sign language into text.|Signs use face and space, not only hands.
+Universal tactile translator|A device that turns speech into touch.|It could help people who are deaf and blind.
+Holographic notebook|A notebook that shows three-dimensional drawings.|Sketches could stand up from the page.
+Volumetric telepresence booth|A booth that shows a distant person in 3D.|Early ones exist in a few offices.
+Portable 3D telepresence projector|A small projector that shows a person in 3D.|Light needs something to shine on, so true mid-air images are hard.
+Gesture-only computer|A computer without keys or mouse.|Gestures need clear rules that people can remember.
+Thought-controlled cursor|A pointer moved by thought.|Some patients with implants use one now.
+Non-invasive neural remote|A remote control that reads brain signals from outside.|The skull blurs signals, so commands stay simple.
+Personal AI archivist|An AI that keeps your records in order.|You should decide what it may keep.
+Context-aware memory assistant|A helper that reminds you at the right moment.|It could support people with memory loss.
+Universal offline translator|A translator that works without the internet.|Small models already do this for many languages.
+Privacy-preserving personal cloud|Online storage that even its owner cannot read.|Encryption makes it possible; ease of use is the task.
+Personal data vault|A safe place for all your personal data.|You could lend data and take it back.
+Digital legacy capsule|A capsule of memories for the future.|File formats may die before the capsule does.
+Adaptive learning desk|A desk that adapts to each learner.|It could notice when a pupil is stuck.
+Instant skill simulator|A simulator that teaches a skill quickly.|Practice can be faster, but hands still need time.
+Portable mixed-reality classroom|A classroom kit of mixed reality.|One box could bring a museum to a village school.
+Haptic language tutor|A device that teaches sounds by touch.|It could guide lips and tongue in a new language.
+Personal science lab|A small laboratory for one person.|Safety rules must come with it.
+Pocket DNA analyzer|A pocket device that reads DNA.|It could check food, soil or illness on the spot.
+Home microbiome monitor|A device that tracks the microbes in your body.|We still know little about what a healthy mix is.
+Portable pathogen detector|A hand-held germ detector.|It could stop outbreaks at the first case.
+Smart wound dressing|A dressing that reports on a wound.|It could avoid needless changes.
+Self-fitting prosthetic|A limb that adjusts its own fit.|Bodies change during the day; the socket could too.
+Regenerative dental patch|A patch that regrows tooth enamel.|Enamel has no living cells, so the body cannot do it alone.
+At-home organoid kit|A home kit for growing tiny tissue models.|It would need strict rules on use and safety.
+Non-invasive glucose patch|A patch that measures sugar without a needle.|Many have tried; accuracy is the obstacle.
+Closed-loop sleep environment|A bedroom that adjusts itself to your sleep.|Light, sound and heat could follow your sleep stages.
+Circadian lighting ceiling|A ceiling whose light follows the day.|It could help night workers and patients.
+Adaptive mattress climate grid|A mattress that warms and cools by zone.|Two sleepers could each have their own climate.
+Self-cleaning kitchen surface|A kitchen surface that kills germs and sheds dirt.|Coatings wear off, so lasting ones are needed.
+Food freshness scanner|A scanner that tells if food is fresh.|It could cut waste by replacing printed dates.
+Allergen detector fork|A fork that warns of allergens.|It must never miss, which is very hard.
+Reusable edible packaging|Packaging you can use again or eat.|Seaweed films are an early example.
+Personal food fermenter|A small home fermenter.|It could make yogurt, kimchi or new proteins safely.
+Home-grown protein reactor|A home machine that grows protein.|Clean conditions are the main difficulty.
+Portable desalination bottle|A bottle that makes seawater drinkable.|Hand pumps exist; low effort is the goal.
+Smart leak-stopping pipe|A pipe that seals its own leaks.|It could save water lost from old networks.
+Self-healing road surface|A road that heals its own cracks.|Bacteria or warmed asphalt can close small ones.
+Modular floating neighborhood|A neighbourhood of floating homes.|It rises with the water instead of flooding.
+Quiet delivery tunnel|A tunnel for silent deliveries.|Streets above could belong to people.
+Automated recycling wall|A wall that takes and sorts waste.|Sorting at once keeps materials clean.
+Household material sorter|A home machine that sorts materials.|Clean, sorted waste is worth far more.
+Universal repair kiosk|A place that can repair any device.|It needs open designs and spare parts.
+Self-charging bicycle|A bicycle that charges as it rolls.|The energy still comes from the rider or the hill.
+Kinetic pavement tile|A floor tile that makes power from steps.|Each step gives a tiny amount, enough for a sign or lamp.
+Personal solar canopy|A wearable shade that makes solar power.|It could charge a phone on the way.
+Foldable micro wind turbine|A small folding wind turbine.|It suits camps and emergencies more than cities.
+Portable fusion battery concept|A battery-sized fusion source.|Fusion needs shielding and size, so this is unlikely.
+Ambient wireless power room|A room that powers devices without wires.|Safety limits keep the power low.
+Long-life solid-state battery|A battery with a solid core that lasts for decades.|It would be safer and hold more; making it cheaply is the task.
+Room-scale battery fabric|Cloth that stores power across a room.|Curtains and carpets could hold energy.
+Autonomous parcel drone dock|A dock where parcel drones land.|Buildings would need landing places like letterboxes.
+Sidewalk delivery capsule|A capsule that delivers along pavements.|It must share space politely with people.
+Underground neighborhood freight|Underground freight for a neighbourhood.|It could remove vans from small streets.
+Smart pedestrian canopy|A shelter that shades and guides walkers.|It could open only when rain or heat comes.
+Climate-adaptive public bench|A bench that warms or cools.|It could help older people stay outdoors.
+Universal modular connector|A plug that fits every device.|Agreement between makers is harder than the design.
+Instant privacy glass|Glass that turns cloudy at a touch.|It is sold for offices; homes may follow.
+Programmable light wall|A wall that is also a lamp and a picture.|Thin light panels could replace paint.
+Acoustic privacy curtain|A curtain that blocks sound.|Light cloth stops little sound today.
+Adaptive indoor garden|An indoor garden that cares for itself.|Sensors can water and light it already.
+Automated pollinator greenhouse|A greenhouse where machines pollinate.|Vibrating robots are being tested on tomatoes.
+Personal vertical farm cabinet|A home cabinet that grows food.|Leafy greens work; grain does not.
+Robotic companion pet|A robot that acts as a pet.|It may comfort people who cannot keep animals.
+Low-cost household robot|A cheap robot for the home.|Price must fall as it did for computers.
+Elder-care assistive exosuit|A suit that helps older people move.|It must be light, safe and easy to put on.
+Mobility-support smart garment|Clothing that supports weak muscles.|Soft motors sewn into cloth could help on stairs.
+Personal rescue drone|A drone that comes to help you.|It could bring light, a phone or a defibrillator.
+Wearable fall-prevention airbag|A belt that inflates during a fall.|It could prevent many broken hips.
+Self-deploying bicycle helmet|A helmet that opens only in a crash.|An airbag collar for cyclists already works this way.
+Universal charging surface|A surface that charges anything placed on it.|One shared standard is needed.
+Self-sanitizing public handrail|A handrail that kills germs.|Copper and ultraviolet light are two ways.
+Automatic shoe-cleaning entryway|An entrance that cleans shoes.|It could keep dust and germs out of hospitals.
+Reusable sterile medical patch|A sterile patch used many times.|It must be cleaned fully each time.
+Instant household leak sealant|A product that seals a leak at once.|It would have to stick to wet surfaces.
+Galileo telescope|The small telescope Galileo used from 1609.
+Optical interferometer|An instrument that combines light from several telescopes.
+Michelson interferometer|An instrument that splits and rejoins a beam of light.
+Laser interferometer|An instrument that measures tiny changes with laser light.
+LIGO detector|Two huge detectors that found gravitational waves in 2015.
+Large Hadron Collider|A 27 km ring that collides protons near Geneva.
+Scintillation detector|A detector that turns radiation into flashes.
+Photomultiplier tube|A tube that makes one speck of light measurable.
+Semiconductor detector|A detector that reads radiation as electric pulses.
+Atomic force microscope|A microscope that feels a surface with a fine tip.
+Scanning tunneling microscope|A microscope that shows atoms with a tiny current.
+Transmission electron microscope|A microscope that sends electrons through a thin sample.
+Scanning electron microscope|A microscope that scans a surface with electrons.
+Optical microscope|A microscope that uses light and lenses.
+Confocal microscope|A microscope that takes sharp slices with laser light.
+Fluorescence microscope|A microscope that shows glowing labels.
+Cryo-electron microscope|A microscope for frozen molecules.
+Super-resolution microscope|A light microscope that beats the usual limit of detail.
+Cesium clock|A clock that counts the vibration of caesium atoms.
+Optical lattice clock|A clock that uses atoms held in light.
+Pendulum clock experiment|An experiment on how a pendulum keeps time.
+Cavendish experiment|The 1798 experiment that weighed the Earth.
+Millikan oil-drop experiment|The experiment that measured the electron's charge.
+Rutherford gold foil experiment|The experiment that revealed the atomic nucleus.
+Franck-Hertz experiment|The experiment that showed fixed energy levels in atoms.
+Stern-Gerlach experiment|The experiment that revealed the spin of atoms.
+Double-slit experiment|The experiment that shows particles acting as waves.
+Davisson-Germer experiment|The experiment that showed electrons behave as waves.
+LHC ATLAS detector|A large detector at the Large Hadron Collider.
+LHC CMS detector|A compact, heavy detector at the Large Hadron Collider.
+Neutrino observatory|A place that watches for neutrinos.
+IceCube detector|A neutrino detector buried in Antarctic ice.
+Super-Kamiokande|A neutrino detector in a Japanese mine.
+Gravitational wave detector|A detector for ripples in space.
+Dark matter detector|A quiet underground detector waiting for dark matter.
+Neutron scattering instrument|A tool that studies matter with neutrons.
+X-ray crystallography diffractometer|A machine that finds crystal structure with X-rays.
+Synchrotron light source|A ring that makes very bright X-rays.
+Free-electron laser|A laser made by wiggling fast electrons.
+Glovebox laboratory|A sealed box worked through fixed gloves.
+Cleanroom laboratory|A laboratory with almost no dust.
+Fluorimeter|An instrument that measures glowing light from a sample.
+pH meter|An instrument that measures acidity.
+Conductivity meter|An instrument that measures how well a liquid conducts.
+Differential scanning calorimeter|An instrument that measures heat taken in on warming.
+Thermogravimetric analyzer|An instrument that weighs a sample as it is heated.
+Tensile testing machine|A machine that pulls a sample until it breaks.
+Hardness tester|A device that measures hardness by pressing.
+Universal testing machine|A machine that pulls, presses and bends samples.
+Wind tunnel balance|A scale that measures forces on a model in moving air.
+Seismometer|An instrument that records ground shaking.
+Fluxgate magnetometer|A sensitive meter for magnetic fields.
+Cloud seeding generator|A burner that sends particles into clouds to bring rain.
+Weather balloon|A balloon that carries instruments high into the air.
+Radiosonde|A small weather station carried by a balloon.
+Lidar instrument|An instrument that measures distance with laser light.
+Sonar array|A set of underwater sound sensors.
+Hydrophone|A microphone for use under water.
+Ocean glider|A robot that glides slowly through the sea.
+Argo float|A drifting robot that measures the ocean.
+Deep-sea submersible|A vessel that carries people to great depth.
+ROV underwater robot|An underwater robot steered by cable.
+AUV underwater vehicle|An underwater robot that works alone.
+Ice-penetrating radar|Radar that sees through ice.
+Ground-penetrating radar|Radar that looks into the ground.
+Satellite altimeter|A satellite that measures sea height.
+Interferometric radar|Radar that detects ground movement of millimetres.
+Hyperspectral camera|A camera that records hundreds of colours.
+Spectral imaging system|A system that links each point to its spectrum.
+Penrose triangle|A drawn triangle that could not exist.
+Impossible cube|A drawn cube that could not exist.
+Necker cube|A line cube that seems to flip.
+Sierpiński carpet|A square with ever smaller holes.
+Dragon curve|A folding fractal curve.
+Hilbert curve|A curve that visits every small square of a larger one.
+Peano curve|The first curve found that fills a square.
+Cantor set|A line with its middle thirds removed for ever.
+Mandelbrot fractal|A famous fractal from a very short formula.
+Apollonian gasket|Circles packed between circles without end.
+Pascal triangle|A triangle of numbers built by adding neighbours.
+Sudoku grid|A number puzzle on a nine-by-nine grid.
+Knight's tour|A path of a chess knight that visits every square once.
+Hamiltonian path|A path that visits every point once.
+Eulerian circuit|A route that uses every line once and returns.
+Seven Bridges of Königsberg|The 1736 puzzle that began graph theory.
+Traveling salesman problem|Finding the shortest trip through many places.
+Knapsack problem|Choosing the best things to carry within a weight limit.
+Busy Beaver function|A function that grows faster than any program can calculate.
+P vs NP|An open question about hard problems and easy checks.
+SAT problem|Deciding if a logical formula can be true.
+Truth table|A table of all results of a logical statement.
+Mayan numerals|A Maya number system with a sign for zero.
+Babylonian base-60 system|A number system based on 60, still used for time.
+Abacus algorithm|A method for calculating with beads.
+Euclidean algorithm|A quick way to find the greatest common divisor.
+Sieve of Eratosthenes|Finding primes by crossing out multiples.
+Pythagorean triples|Whole numbers that form right triangles, such as 3, 4, 5.
+Fermat spiral|A spiral like the seeds of a sunflower.
+Archimedean spiral|A spiral with even spacing.
+Logarithmic spiral|A spiral that keeps its shape as it grows.
+Catenary curve|The shape of a hanging chain.
+Involute curve|The curve drawn by unwinding a string.
+Bezier curve|A smooth curve guided by a few points.
+B-spline|A smooth curve made of joined pieces.
+Voronoi tessellation|A division of space by nearest point.
+Graph coloring|Colouring points so that linked ones differ.
+Network flow|Finding how much can pass through a network.
+Minimum spanning tree|The cheapest way to link every point.
+Shortest path algorithm|A method for finding the shortest route.
+A* search|A route search that uses a good guess.
+Dijkstra's algorithm|A classic method for shortest paths.
+PageRank|Ranking web pages by the links to them.
+Kalman filter|A method for good estimates from noisy measurements.
+Fast Fourier transform|A fast way to split a signal into frequencies.
+Wavelet transform|Splitting a signal into short waves.
+Discrete cosine transform|The calculation behind JPEG pictures.
+Compression algorithm|A method that makes files smaller.
+Lempel-Ziv compression|Compression that points back to repeated text.
+Huffman coding|Compression that gives short codes to common symbols.
+RSA encryption|Encryption based on multiplying large primes.
+Diffie-Hellman key exchange|A way to agree on a secret in public.
+Elliptic curve|A curve used in number theory and encryption.
+Modular arithmetic|Arithmetic that wraps round like a clock.
+Finite field|A number system with finitely many members.
+Hamming distance|The number of places where two codes differ.
+Reed-Muller code|An error-correcting code used by early space probes.
+Langton's ant|A simple walking rule with a surprising result.
+Rule 30 cellular automaton|A simple rule that makes random-looking patterns.
+Rule 110 cellular automaton|A simple rule able to compute anything.
+Game of Life glider|A small pattern that moves across the Game of Life.
+Game of Life spaceship|A pattern that travels across the Game of Life.
+Discovery of fire|The first use of fire by early humans.
+Control of fire|Keeping and making fire at will.
+Out-of-Africa migration|The spread of modern humans from Africa.
+Peopling of the Americas|The arrival of people in the Americas.
+Polynesian navigation|Crossing the Pacific by stars, swells and birds.
+Settlement of Australia|The arrival of people in Australia over 50,000 years ago.
+Silk Road opening|The opening of trade between China and the west.
+Circumnavigation of Earth|A journey around the whole Earth.
+Columbus exchange|The movement of plants, animals and disease between continents after 1492.
+Magellan-Elcano circumnavigation|The first voyage around the world, 1519–1522.
+Cook's Pacific voyages|James Cook's three Pacific journeys.
+Discovery of Antarctica|The first sighting of Antarctica, in 1820.
+Mapping of the ocean floor|Charting the shape of the sea floor.
+Discovery of penicillin|Alexander Fleming's 1928 observation of a germ-killing mould.
+Discovery of X-rays|Wilhelm Röntgen's 1895 discovery.
+Discovery of radioactivity|Henri Becquerel's 1896 discovery of rays from uranium.
+Discovery of electron|J. J. Thomson's 1897 discovery.
+Discovery of nucleus|Ernest Rutherford's finding of 1911.
+Discovery of neutron|James Chadwick's 1932 discovery.
+Discovery of positron|Carl Anderson's 1932 discovery of an antiparticle.
+Discovery of cosmic rays|Victor Hess's 1912 discovery during balloon flights.
+Discovery of Pluto|Clyde Tombaugh's 1930 discovery.
+Discovery of pulsars|Jocelyn Bell Burnell's 1967 discovery of regular radio pulses.
+Discovery of quasars|The 1963 recognition of extremely bright, distant objects.
+Discovery of cosmic microwave background|The 1965 detection of radiation left from the hot early universe.
+Discovery of exoplanets|The first confirmed planets around other stars, in the 1990s.
+First powered flight|The Wright brothers' flight of 17 December 1903.
+First human in space|Yuri Gagarin's flight of 12 April 1961.
+First Moon landing|The Apollo 11 landing of 20 July 1969.
+First spacewalk|Alexei Leonov's walk in space in 1965.
+First reusable spacecraft|The Space Shuttle, first flown to orbit in 1981.
+First image of a black hole|The 2019 picture of the black hole in galaxy M87.
+First detection of gravitational waves|The signal detected by LIGO in 2015.
+First image of an exoplanet|The 2004 picture of a planet beside a brown dwarf.
+First complete human genome|The gap-free human DNA sequence published in 2022.
+First CRISPR-edited crop|An early crop changed with CRISPR.
+First synthetic bacterial cell|The 2010 cell controlled by laboratory-made DNA.
+First cloned mammal|Dolly the sheep, born in 1996.
+First mRNA vaccine|The first mRNA vaccines approved for wide use, in 2020.
+First controlled nuclear chain reaction|The Chicago reactor test of 2 December 1942.
+First artificial satellite|Sputnik 1, launched on 4 October 1957.
+First interplanetary probe|The first probe to reach another planet, Mariner 2 in 1962.
+First Mars landing|The first soft landing on Mars, by Mars 3 in 1971.
+First comet landing|The Philae landing of 2014.
+First asteroid sample return|The Hayabusa mission, which returned dust in 2010.
+First landing on Titan|The Huygens landing of 2005.
+First landing on Venus|The Venera 7 landing of 1970.
+First landing on a comet|The first landing on a comet, by Philae in 2014.
+First detection of neutrino oscillation|The 1998 evidence that neutrinos change type.
+First observation of Higgs boson|The CERN announcement of 2012.
+First observation of Bose-Einstein condensate|The 1995 creation of a new state of matter.
+First laser|Theodore Maiman's ruby laser of 1960.
+First transistor|The Bell Labs transistor of 1947.
+First integrated circuit|Jack Kilby's circuit of 1958.
+First microprocessor|The Intel 4004 of 1971.
+First web browser|Tim Berners-Lee's browser of 1990.
+First website|The first web page, put online at CERN.
+First email|Ray Tomlinson's network message of 1971.
+First mobile phone call|Martin Cooper's call of 1973.
+First commercial smartphone|The IBM Simon, sold from 1994.
+First quantum supremacy claim|A 2019 claim that a quantum chip beat classical computers at one task.
+First AI chatbot|ELIZA, a conversation program from the 1960s.
+First neural network perceptron|Frank Rosenblatt's learning machine of the late 1950s.
+Imhotep|An Egyptian official linked with the first step pyramid.
+Al-Biruni|A scholar who measured the size of the Earth.
+Ibn Sina|A physician whose book taught medicine for centuries.
+Ibn al-Nafis|A physician who described blood flow through the lungs.
+Al-Khwarizmi|A mathematician whose name gave us the word algorithm.
+Al-Jazari|An engineer who built ingenious water clocks and machines.
+Shen Kuo|A Chinese scholar who wrote about the magnetic compass.
+Zhang Heng|A Chinese scholar who built an early earthquake detector.
+Aryabhata|An Indian mathematician who explained eclipses.
+Brahmagupta|An Indian mathematician who set rules for zero.
+Bhaskara II|An Indian mathematician of the 12th century.
+Liu Hui|A Chinese mathematician who explained the Nine Chapters.
+Zu Chongzhi|A Chinese mathematician who found pi to seven digits.
+Fibonacci|The mathematician who spread Hindu-Arabic numerals in Europe.
+Antonie van Leeuwenhoek|A Dutch cloth merchant who first saw bacteria.
+Carl Friedrich Gauss|A German mathematician who worked in almost every field.
+Mary Anning|An English fossil hunter who found early marine reptiles.
+Henrietta Leavitt|An astronomer who found how to measure distances to stars.
+Paul Dirac|A physicist whose equation predicted antimatter.
+C. V. Raman|A physicist who studied how light scatters in matter.
+Katherine Johnson|A mathematician who calculated paths for early US space flights.
+Dorothy Vaughan|A mathematician who led a computing group at NASA.
+Mary Jackson|NASA's first Black woman engineer.
+Grace Hopper|A computer scientist who built an early compiler.
+Kurt Gödel|A logician who proved limits of proof.
+Barbara McClintock|A geneticist who found genes that move.
+Vera Rubin|An astronomer whose work gave evidence for dark matter.
+Jocelyn Bell Burnell|The astronomer who discovered pulsars.
+Subrahmanyan Chandrasekhar|A physicist who found the mass limit of white dwarfs.
+Abdus Salam|A physicist who helped unite two forces.
+Tu Youyou|A chemist who found a malaria drug in an old remedy.
+Jennifer Doudna|A biochemist who helped develop CRISPR editing.
+Emmanuelle Charpentier|A microbiologist who helped develop CRISPR editing.
+Katalin Karikó|A biochemist whose RNA work made mRNA vaccines possible.
+Drew Weissman|An immunologist who made RNA safe to use in vaccines.
+Tim Berners-Lee|The inventor of the World Wide Web.
+Geoffrey Hinton|A computer scientist known for neural networks.
+Yoshua Bengio|A computer scientist known for deep learning.
+Fei-Fei Li|A computer scientist who led the ImageNet project.
+Katherine Freese|A physicist who studies dark matter.
+Sara Seager|An astronomer who studies planets around other stars.
+Mae Jemison|The first Black woman to travel in space.
+Neil deGrasse Tyson|An astrophysicist who explains science to the public.
+Carl Sagan|An astronomer who shared the cosmos with millions.
+Jacques Cousteau|An explorer who helped invent modern scuba diving.
+Sylvia Earle|A marine biologist and deep-sea explorer.
+Lynn Margulis|A biologist who showed that cells arose from partnerships.
+James Lovelock|A scientist who proposed the Gaia idea.
+Vint Cerf|An engineer who helped design the internet's basic rules.
+Radia Perlman|An engineer who made large networks reliable.
+Margaret Hamilton|A programmer who led Apollo flight software.
+Frances Arnold|An engineer who improves enzymes by evolution.
+May-Britt Moser|A neuroscientist who helped find the brain's grid cells.
+Edvard Moser|A neuroscientist who helped find the brain's grid cells with May-Britt Moser.
+Demis Hassabis|A co-founder of the AI laboratory DeepMind.
+Andrew Ng|A computer scientist and online teacher of machine learning.
+Yann LeCun|A computer scientist known for networks that read images.
+Judea Pearl|A computer scientist who studied cause and probability.
+Leslie Lamport|A computer scientist who studied time in networks.
+Barbara Liskov|A computer scientist who shaped modern programming.
+Avalon|The legendary island of King Arthur.
+Labyrinth of Crete|The maze that held the Minotaur in Greek myth.
+Icarus wings|Wings of feathers and wax in Greek myth.
+Kraken|A giant sea monster of northern legend.
+Automaton of Talos|A bronze giant that guarded Crete in Greek myth.
+Genie lamp|A magic lamp from Middle Eastern folk tales.
+Magic mirror|A mirror in stories that speaks or shows the truth.
+Invisible cloak|A cloak in stories that hides its wearer.
+Teleportation device|A device in stories that moves people in an instant.
+Universal translator|A device in stories that understands every language.
+Holodeck|A fictional room that creates lifelike scenes.
+Replicator from science fiction|A fictional machine that makes any object.
+Warp drive|A fictional engine faster than light.
+Hyperspace|A fictional space used for faster travel.
+Stargate|A fictional gate between worlds.
+Parallel universe|The idea of another universe beside ours.
+Multiverse|The idea that many universes exist.
+Simulation hypothesis|The idea that our world is a simulation.
+Time loop|A story pattern in which time repeats.
+Bootstrap paradox|A puzzle about something that causes itself.
+Grandfather paradox|A puzzle about changing your own past.
+Ship of Theseus|Is a ship still the same when every plank is replaced?
+Infinite library|The idea of a library without end.
+Library of Babel|Borges's story of a library with every possible book.
+Monolith from 2001|The black slab in the film 2001.
+One Ring|The ring of power in Tolkien's story.
+TARDIS|The time machine in Doctor Who.
+Sonic screwdriver|A tool carried by the hero of Doctor Who.
+Lightsaber|A sword of light from Star Wars.
+Batcomputer|The computer used by Batman.
+Iron Man armor|The flying armour worn by Iron Man.
+Batsuit|The suit worn by Batman.
+Web-shooter|A device Spider-Man uses to throw webs.
+Poké Ball|The ball that holds creatures in Pokémon.
+Master Sword|The hero's sword in The Legend of Zelda.
+Triforce|Three golden triangles from The Legend of Zelda.
+Infinity Gauntlet|A glove holding six gems in Marvel stories.
+Portal gun|A tool that makes linked doorways in the game Portal.
+Companion cube|A box the player grows fond of in the game Portal.
+Omnitrix|A watch-like device from the series Ben 10.
+Pip-Boy|A wrist computer from the Fallout games.
+Power armor|Fictional armour that gives its wearer great strength.
+Dune stillsuit|A fictional suit that saves body water in Dune.
+Spice melange|A fictional spice from Dune.
+Vibranium|A fictional metal in Marvel stories.
+Unobtainium|A joking name for a perfect, unavailable material.
+Adamantium|A fictional metal that cannot be broken.
+Kryptonite|A fictional mineral that weakens Superman.
+Beskar|A fictional armour metal from Star Wars.
+Dilithium crystal|A fictional crystal that controls starship engines.
+Cosmic cube|A fictional object of vast power in Marvel stories.
+Infinity Stones|Six fictional gems of power in Marvel stories.
+SCP Foundation concept|A shared online fiction about containing strange things.
+Backrooms concept|An online tale of endless empty rooms.
+Liminal space|A place of passage that feels strange when empty.
+Dream logic|The odd way events connect in dreams.
+Collective unconscious|Carl Jung's idea of images shared by all people.
+Hero's journey|A common story pattern of leaving, struggle and return.
+Monomyth|The idea that many myths share one pattern.
+World tree|A tree that joins heaven, earth and underworld in many myths.
+Axis mundi|The centre of the world in many traditions.
+Yin-yang|A Chinese symbol of opposites that need each other.
+Ouroboros|A snake that eats its own tail, a sign of endless return.
+Labyrinth symbol|An old symbol with one winding path.
+Ankh|The Egyptian sign for life.
+Eye of Horus|An Egyptian symbol of protection.
+Möbius infinity symbol|The infinity sign drawn as a twisted strip.
+Alchemical transmutation|The old hope of turning base metal into gold.
+Cotton Boll|The fluffy seed case of the cotton plant.
+Raw Cotton Fabric|Cotton cloth before bleaching or dyeing.
+Sheep Fleece|The wool cut from one sheep.
+Silk Cocoon|The silk case spun by a silkworm.
+Raw Silk Thread|Silk thread before it is dyed or finished.
+Latex Sap|Milky sap from the rubber tree.
+Natural Rubber Sheet|A sheet of dried rubber sap.
+Battery Cell|One unit that makes or stores electricity.
+Virus Particle|A single virus outside a cell.
+Cell Biology|The study of cells.
+Enriched Uranium|Uranium with more of the form that splits easily.
+Zircon Sand|Sand rich in zirconium.
+Zirconium Sponge|Porous zirconium metal before melting.
+Zircaloy Cladding Tube|A metal tube that holds reactor fuel.
+Nuclear Fuel Rod|A sealed rod of nuclear fuel.
+Wheat Noodle|A noodle made from wheat flour.
+Cassava Root|A starchy root that needs careful preparation.
+Tapioca Pearl|A chewy ball of cassava starch.
+Brewed Tea|Tea leaves steeped in hot water.
+Milk Tea|Tea mixed with milk.
+Laminated Dough|Dough folded with butter into many layers.
+Sweet Cream|Cream with sugar.
+Wafer Cone|A crisp cone for ice cream.
+Potato Tuber|The swollen stem we eat as a potato.
+Superconducting Magnet|A magnet with coils that carry current without loss.
+Radiofrequency Coil|A coil that sends and receives radio waves.
+Game Piece Set|A set of pieces for a board game.
+Square Game Board|A square board marked for play.
+Open-Air Amphitheatre|An open round theatre with rising seats.
+Stretched Canvas|Cloth stretched on a frame for painting.
+Offshore Platform Jacket|The steel legs of a sea platform.
+Rotational Artificial Gravity|Weight felt inside something that spins.
+Water Repellent Fabric|Cloth that sheds water.
+Einstein-Rosen Bridge|A theoretical link between two places in space.
+Polystyrene Bead|A tiny ball of light plastic foam.
+Curved Wooden Rocker|The curved foot of a rocking chair.
+Industrial Noise|Music built from harsh machine sounds.
+Sea Sponge|A simple sea animal with a soft skeleton.
+Luffa Gourd|A gourd whose dried fibres are used for washing.
+Cork Stopper|A cork plug for bottles.
+Brewed Coffee|Coffee made with hot water.
+Fresh Raw Fish|Fresh fish that has not been cooked.
+Water-Based White Paint|White paint thinned with water.
+Pressure-Sensitive Adhesive|Glue that sticks when pressed.
+Round Game Disc|A flat round piece for games.
+Rubber Track|A rubber belt that carries heavy vehicles.
+Water Jet Pump|A pump that drives a boat with a jet of water.
+Air Cushion Skirt|The flexible skirt that holds air under a hovercraft.
+Optical Scanner Head|The part that reads a page or code with light.
+Magnetic Recording Tape|Tape that stores sound or data magnetically.
+Supersaturated Vapor|Vapour ready to turn into drops.
+Chromite Ore|Rock from which chromium is made.
+Lithium Brine|Salty water that contains lithium.
+Cowpox Material|Matter from cowpox sores, used in the first vaccine.
+Pancreatic Extract|Extract of the pancreas that led to insulin.
+Stellar Spectral Classification|Sorting stars by the lines in their light.
+Coral Polyp|A tiny animal that builds coral.
+Sensor Array|A group of sensors working together.
+Machine Learning|Computers learning patterns from data.
+Voice Assistant|A program that answers spoken requests.
+Self-Healing Polymer|A plastic that closes its own cuts.
+Atmospheric Water Generator|A machine that makes water from air.
+Electrochromic Film|A film that changes shade with voltage.
+HEPA Filter|A filter that catches very fine particles.
+Electromagnetic Railgun|An electric gun that fires metal at great speed.
+Rat Flea|A flea that can spread plague.
+Dromedary Camel|A camel with one hump.
+Wet Market|A market that sells fresh meat, fish and vegetables.
+Coronavirus|A family of viruses with crown-like spikes.
+Vibrio Cholerae|The bacterium that causes cholera.
+Simian Immunodeficiency Virus|A monkey virus from which HIV descended.
+Speculative Mania|Buying only because prices are rising.
+Currency Peg|Fixing one currency's value to another.
+Oil Embargo|A refusal to sell oil to certain countries.
+Tulip Bulb|The bulb from which a tulip grows.
+Collectivized Agriculture|Farms joined under group or state control.
+Tropical Cyclone|A large rotating storm over warm sea.
+Nitrogen Fertilizer|Fertiliser that helps leaves grow.
+Space Debris|Broken or unused objects in orbit.
+Gabriel García Márquez|A Colombian novelist who mixed magic with daily life.
+Murasaki Shikibu|A Japanese court lady who wrote The Tale of Genji.
+Cao Xueqin|The Chinese author of Dream of the Red Chamber.
+Sun Tzu|The Chinese author linked with The Art of War.
+Richard Dawkins|A British biologist and science writer.
+Antoine de Saint-Exupéry|A French pilot who wrote The Little Prince.
+J. R. R. Tolkien|The English author of The Lord of the Rings.
+Frank Herbert|The American author of Dune.
+William Gibson|The author whose Neuromancer shaped cyberpunk.
+Liu Cixin|The Chinese author of The Three-Body Problem.
+Johannes Vermeer|A Dutch painter of quiet, light-filled rooms.
+Enceladus|A small icy moon of Saturn with an ocean.
+Cheese Sandwich|Bread filled with cheese.
+Fruit Jam|Fruit boiled with sugar.
+Soy Milk|A drink made from soybeans.
+Tempeh|An Indonesian cake of fermented soybeans.
+Pho|A Vietnamese noodle soup with herbs and beef or chicken.
+Kefir|A sour drink of fermented milk.
+Roast Chicken|Chicken cooked in an oven.
+Fried Chicken|Chicken coated and cooked in hot oil.
+Fish Soup|Soup made with fish.
+Smoked Fish|Fish dried and flavoured with smoke.
+Cornflakes|Crisp flakes of maize eaten with milk.
+Energy Bar|A dense snack for quick energy.
+Gummy Candy|A chewy sweet made with gelatine or starch.
+Jelly Dessert|A soft, wobbly sweet dish.
+Ice Pop|Frozen juice on a stick.
+Ice Cream Sandwich|Ice cream between two biscuits.
+Noodle Soup|Soup with noodles.
+Fish Sauce|A salty sauce of fermented fish.
+Butter Sauce|A sauce made with butter.
+Date Palm Fruit|The sweet fruit of the date palm.
+Quinoa|An Andean seed eaten like a grain.
+Flax Seed|The small oily seed of flax.
+Hemp Plant|A plant grown for strong fibre and seed.
+Tea Plant|The shrub whose leaves make tea.
+Coffee Plant|The shrub whose seeds make coffee.
+Cocoa Tree|The tropical tree whose seeds make chocolate.
+Lime Fruit|A small, sour green fruit.
+Sage Herb|A grey-green herb with a strong taste.
+Cinnamon Tree|The tree whose bark gives cinnamon.
+Cooking pot|A pot for heating food.
+Electric stove|A stove that cooks with electricity.
+Kitchen knife|A sharp knife for preparing food.
+Measuring spoon|A spoon that holds a fixed amount.
+Wine glass|A glass with a stem for wine.
+Tea strainer|A small sieve for tea leaves.
+Band-aid|A small sticky dressing for cuts.
+Basketball ball|The bouncing ball used in basketball.
+Fishing hook|A bent, barbed hook for catching fish.
+Sleeping mat|A thin mat for sleeping on.
+Compass rose|The star of directions on a map.
+Bruschetta|Toasted bread with garlic and tomato.
+Caprese salad|A salad of tomato, mozzarella and basil.
+Tortilla española|A thick Spanish potato omelette.
+Croque monsieur|A French hot ham and cheese sandwich.
+Crêpe|A very thin French pancake.
+Onion soup|Soup made from slowly cooked onions.
+Pierogi|Polish filled dumplings.
+Shashlik|Meat grilled on a skewer.
+Tagine|A North African stew cooked in a cone-lidded pot.
+Shakshuka|Eggs cooked in spiced tomato sauce.
+Paneer|A fresh Indian cheese.
+Tikka masala|Grilled pieces of meat in a spiced creamy sauce.
+Lassi|An Indian yogurt drink.
+Chai tea|Tea boiled with milk and spices.
+Green curry|A Thai curry with green chillies and coconut milk.
+Satay|Skewered grilled meat with peanut sauce.
+Nasi goreng|Indonesian fried rice.
+Banh mi|A Vietnamese sandwich in a crisp baguette.
+Goi cuon|A fresh Vietnamese roll in rice paper.
+Fish sauce dip|A Vietnamese dip of fish sauce, lime, sugar and chilli.
+Century egg|An egg preserved until dark and creamy.
+Miso soup|Japanese soup flavoured with fermented soy paste.
+Onigiri|A Japanese rice ball, often with a filling.
+Bibimbap|Korean rice with vegetables, egg and chilli paste.
+Tteokbokki|Korean rice cakes in spicy sauce.
+Ceviche|Raw fish cured in citrus juice.
+Arepa|A flat maize cake from Colombia and Venezuela.
+Feijoada|A Brazilian stew of black beans and meat.
+Jollof rice|A West African rice dish with tomato and pepper.
+Fufu|A soft West African dough of pounded roots.
+Macaron|A small almond biscuit with a filling.
+Panna cotta|An Italian cream dessert.
+Grilled cheese|A sandwich of melted cheese.
+Electric plug|The part that connects a device to the mains.
+Printed circuit board|A board with printed copper paths.
+Fluorescent tube|A tube that glows when gas is excited.
+Solid-state drive|A storage drive without moving parts.
+USB flash drive|A small stick that stores files.
+Tablet computer|A flat computer with a touch screen.
+Electric generator|A machine that turns motion into electricity.
+Solar water heater|A roof unit that heats water with sun.
+Hair straightener|A hot tool that flattens hair.
+Security camera|A camera that watches a place.
+Smart speaker|A speaker that answers spoken requests.
+Smartwatch|A watch with apps and sensors.
+Fitness tracker|A band that counts steps and heartbeats.
+Elevator button panel|The buttons that choose a floor.
+Traffic cone|A bright cone that warns drivers.
+Utility pole|A pole that carries wires.
+Solar farm|A field of solar panels.
+Charging station|A place to charge electric vehicles.
+Falconry bird|A bird of prey trained to hunt with people.
+Oxen team|A pair of oxen that work together.
+Camel caravan|A line of camels carrying goods.
+Ant colony|A group of ants living as one society.
+Landmine|A hidden explosive that endangers people long after war.
+Destroyer ship|A fast warship that protects larger ships.
+Fighter jet|A fast military aircraft for air combat.
+Bomber aircraft|A military aircraft made to drop bombs.
+Nuclear bomb|A weapon that uses nuclear energy.
+Military drone|A military aircraft without a pilot on board.
+Radar station|A station that watches the sky by radio echo.
+Chainmail|Armour made of linked metal rings.
+Military radio|A tough radio used by soldiers.
+Satellite navigation receiver|A device that finds position by satellite.
+Karl Benz|The German engineer who built an early practical car.
+Charles Babbage|The English inventor of mechanical computers.
+Steve Jobs|A co-founder of Apple.
+Linus Torvalds|The programmer who started Linux.
+Marvin Minsky|A pioneer of artificial intelligence.
+John McCarthy|The computer scientist who named artificial intelligence.
+Pelé|A Brazilian footballer who won three World Cups.
+Vasco da Gama|The Portuguese sailor who reached India by sea.
+Sergei Korolev|The chief designer of the early Soviet space programme.
+Elon Musk|A businessman known for Tesla and SpaceX.
+Cement powder|A grey powder that hardens with water.
+Steel beam|A long steel bar that supports buildings.
+Rebar|A steel rod that strengthens concrete.
+Museum building|A building that keeps and shows objects.
+Sewage plant|A plant that cleans waste water.
+Power bank|A portable battery for phones.
+Solar charger|A charger powered by sunlight.
+Crutches|Supports that help an injured person walk.
+Blood pressure monitor|A device that measures blood pressure.
+Helicopter pad|A marked place for helicopters to land.
+Antimatter engine|An engine powered by antimatter.|A few grams could drive a ship far; making even a gram is out of reach.
+Space habitat module|A living unit for use in space.
+Space greenhouse|A greenhouse for growing food in space.|Astronauts have grown salad; full meals need far more light and room.
+Mars colony|A lasting human settlement on Mars.|It would need to survive years without supplies from Earth.
+Terraformed Mars|Mars made liveable for people.|Thin air, cold and lack of a magnetic field all stand in the way.
+Cyborg limb|A machine limb joined to the body.|Links to nerves and bone already give some users touch and control.
+Neural implant|A device placed in the brain to read or send signals.
+Artificial womb|A device that carries a pregnancy outside the body.|Today's work aims only at saving very premature babies.
+Nanomedicine robot|A tiny robot that treats disease inside the body.|Simple magnetic ones have been steered in animals.
+Universal vaccine|One vaccine against every form of a virus.|Teams aim at the parts of a virus that never change.
+Personal medical AI|An AI that watches over one person's health.|It could catch illness early, with a doctor checking its advice.
+Telemedicine robot|A robot that lets a doctor visit from afar.
+Flying car|A car that can also fly.|Prototypes exist; noise, cost and pilot skill limit them.
+Self-driving truck|A truck that drives itself.|Trials run on some motorways; city streets are harder.
+Autonomous ship|A ship that sails without a crew.|Short routes are being tested; repairs at sea are the problem.
+Delivery drone swarm|Many drones that deliver together.|They need rules of the air as clear as those for roads.
+Smart city grid|A power grid that balances itself with data.
+Vertical city|A city stacked in tall towers.|It saves land, but lifts, light and water become vital.
+Underwater city|A city under the sea.|Pressure, corrosion and rescue make it costly.
+Carbon-negative factory|A factory that removes more carbon than it emits.|It would need clean power and a safe place for the carbon.
+Green hydrogen plant|A plant that makes hydrogen with clean power.
+Brain upload|A mind copied into a computer.|No one can record all the links in a human brain, or say what the copy would feel.
+Virtual world platform|A service where people meet in virtual places.
+Metaverse city|A city that exists only in virtual worlds.|People will come only if it offers something real life does not.
+Robot chef|A robot that cooks.|Some make burgers or noodles; tasting and improvising are harder.
+Robot farmer|A robot that farms.|Weeding and picking robots already work in some fields.
+Robot nurse|A robot that helps with nursing.|It could lift and fetch, leaving care to people.
+Robot teacher|A robot that teaches.|It may help with practice; children still learn best from people.
+Humanoid robot|A robot shaped like a person.
+Swarm robot|A small robot that works in a large group.
+Vertical aquaponics farm|A tower farm that raises fish and plants.
+Weather control station|A station that steers the weather.|Cloud seeding can nudge rain, not command it.
+Planetary defense system|A system that guards Earth from asteroids.|Telescopes search now, and one deflection test has worked.
+Cryosleep pod|A pod that freezes a traveller for years.|Ice damages cells, and nobody has been revived from freezing.
+Force field generator|A machine that makes an invisible wall.|Physics offers no simple way to stop all matter with a field.
+Plasma shield|A shield of hot charged gas.|It might deflect some particles, but it would also glow and use great power.
+Dyson ring|A single ring of collectors around a star.|It could be the first step toward a full swarm.
+Sentient AI|An AI that feels and is aware.|There is no agreed test for this, so we might not know if it happened.
+Hoverboard|A board that floats above the ground.|Magnetic ones work only over special tracks.
+Jetpack|A pack that lets a person fly.|It works for a few minutes; fuel and safety are the limits.
+Invisibility cloak device|A device that hides an object from sight.|Laboratory cloaks hide small things from some waves.
+Magic wand|A stick used for magic in stories.
+Oak barrel|A barrel of oak for wine or spirits.
+Pesticide spray|A spray that kills pests on crops.
+Greenhouse film|A clear film that covers crops.
+Rice mill|A machine that removes the husk from rice.
+Oil press|A press that squeezes oil from seeds or olives.
+Pharmaceutical plant|A factory that makes medicines.
+Semiconductor fab|A factory that makes chips.
+Data center|A building full of servers.
+Tidal power plant|A plant that makes power from tides.
+Electric bus|A bus that runs on batteries.
+Electric truck|A truck that runs on batteries.
+Electric bicycle|A bicycle with a motor that helps the rider.
+Hybrid bus|A bus with an engine and an electric motor.
+Hydrogen truck|A truck powered by hydrogen.
+Electric ferry|A ferry that runs on batteries.
+Solar car|A car powered by its own solar panels.
+Bulk carrier|A ship for loose cargo such as grain or ore.
+Scuba tank|A metal bottle of air for divers.
+Triangle instrument|A bent steel bar that rings when struck.
+Erhu|A two-stringed Chinese fiddle.
+Didgeridoo|A long wooden wind instrument of Aboriginal Australians.
+Pan flute|A row of pipes of different lengths.
+Olympic torch|The flame carried before the Olympic Games.
+Bicycle helmet|A light hat that protects a cyclist's head.
+Indigo dye|A blue dye from plants.
+Spice route|A route along which spices were traded.
+Gene therapy|Treating disease by adding or changing genes.
+Sydney Opera House|A concert hall with sail-like roofs in Sydney.
+Mariana Trench|The deepest known part of the ocean.
+Video call|A call with sound and live pictures.
+Virtual reality headset|A headset that shows a virtual world.
+Exoskeleton suit|A powered frame that supports the body.
+Nanobot|A robot too small to see.|Molecules that walk or grip exist; useful machines do not yet.
+Food replicator|A machine that makes any meal.|Printing food is possible, building it from atoms is not.
+Teleporter|A machine that moves matter in an instant.|Quantum teleportation moves information, never objects.
+Sabre-toothed cat|An extinct cat with very long upper teeth.
+Gelato|A dense Italian ice cream.
+Peking duck|Roast duck with thin, crisp skin.
+Mapo tofu|A spicy Sichuan dish of tofu and minced meat.
+Banh xeo|A crisp Vietnamese pancake filled with pork, prawns and bean sprouts.
+Tandoori chicken|Spiced chicken roasted in a clay oven.
+Feta|A salty Greek cheese kept in brine.
+Matcha|Finely ground green tea.
+Hypatia of Alexandria|A philosopher and mathematician of late antiquity.
+Lord Kelvin|A physicist who gave his name to a temperature scale.
+Georg Ohm|The physicist who linked voltage, current and resistance.
+Alessandro Volta|The inventor of the first battery.
+André-Marie Ampère|A physicist who linked electricity and magnetism.
+J. Robert Oppenheimer|The physicist who led the Los Alamos laboratory.
+Carl Linnaeus|The botanist who gave species two-part names.
+Humphry Davy|A chemist who discovered several elements.
+Louis Daguerre|The inventor of an early kind of photograph.
+Leaf litter|Fallen leaves on the forest floor.
+Venus flytrap|A plant that snaps shut on insects.
+Dragon fruit|The bright, seeded fruit of a cactus.
+Masala chai|Indian tea boiled with milk and spices.
+Raclette|A Swiss cheese melted and scraped onto food.
+Sriracha|A hot chilli sauce.
+Brachiosaurus|A very tall, long-necked dinosaur.
+Megalodon|A giant extinct shark.
+Lantern festival|A festival of lights that ends the Chinese New Year.
+Rice ball|A ball of pressed cooked rice.
+Cherry blossom|The spring flower of the cherry tree.
+Clownfish|A striped fish that lives among sea anemones.
+Tea plantation|A farm that grows tea.
+Coffee plantation|A farm that grows coffee.
+Salt pan|A shallow pond where seawater dries to salt.
+Termite mound|A tall nest built by termites.
+Gold coin|A coin made of gold.
+Silver coin|A coin made of silver.
+Mercury planet|The smallest planet and the closest to the Sun.
+App|A program for a phone or computer.
+Ancient Rome|The city and empire that ruled the Mediterranean world.
+Ancient Greece|The Greek city-states that shaped philosophy and theatre.
+Ancient Egypt|The civilization of pharaohs along the Nile.
+Hydropower|Power taken from moving water.
+Geothermal|Power and heat taken from inside the Earth.
+Coal power|Electricity made by burning coal.
+Biofuel|Fuel made from plants or waste.
+Road sign|A sign that guides or warns drivers.
+Car wash|A place or machine for washing cars.
+Grilled fish|Fish cooked over direct heat.
+Tomato soup|Soup made from tomatoes.
+Pumpkin soup|Smooth soup made from pumpkin.
+Mushroom soup|Soup made from mushrooms.
+Vegetable stew|Vegetables cooked slowly in liquid.
+Bean stew|Beans cooked slowly with seasoning.
+Almond milk|A milk-like drink made from almonds.
+Rice vinegar|A mild vinegar made from rice.
+Fish paste|A thick, salty paste of fermented fish.
+Guacamole dip|A dip of mashed avocado.
+Greek salad|A salad of tomato, cucumber, olives and feta.
+Gummy|A soft, chewy sweet.
+Lemon tart|A pastry filled with lemon cream.
+Apple strudel|Thin pastry rolled around apples.
+Black forest cake|A chocolate cake with cherries and cream.
+Carrot cake|A moist cake made with grated carrot.
+Dango|Japanese rice-flour dumplings on a stick.
+Nautical chart|A map of the sea for sailors.
+Rune stone|A stone carved with runes.
+Huế|The former imperial capital of Vietnam.
+Đà Nẵng|A coastal city in central Vietnam.
+Hội An|An old trading port in Vietnam with lantern-lit streets.
+Sapa|A mountain town in northern Vietnam known for rice terraces.
+Đà Lạt|A cool highland city in Vietnam.
+Nha Trang|A seaside city in southern Vietnam.
+Cần Thơ|The largest city of Vietnam's Mekong Delta.
+Hải Phòng|A major port city in northern Vietnam.
+Hạ Long|A Vietnamese city beside a bay of limestone islands.
+Piano key|One of the 88 keys of a piano.
+DNA strand|One long chain of the DNA molecule.
+Kayaking|Travelling on water in a small, narrow boat.
+Football pitch|The grass field where football is played.
+Climbing wall|An artificial wall for climbing.
+Date fruit|The sweet fruit of the date palm.
+Starfruit|A yellow fruit whose slices look like stars.
+Lotus root|The crisp, hollow stem of the lotus.
+Seaweed salad|A salad made from seaweed.
+Pickled cabbage|Cabbage kept in salt or vinegar.
+Saffron spice|A costly red spice from crocus flowers.
+Quail egg|A small speckled egg.
+Duck egg|An egg larger and richer than a hen's.
+Salted egg|An egg preserved in salt.
+Cheese wheel|A large round block of cheese.
+Milk bottle|A bottle for milk.
+Beeswax candle|A candle made from beeswax.
+Propolis|A sticky resin bees use to seal the hive.
+Cider press|A press that squeezes juice from apples.
+Wine press|A press that squeezes juice from grapes.
+Smoke signal|A message sent with puffs of smoke.
+Cloud storage|Keeping files on distant servers.
+Memory card|A small card that stores data.
+Flash drive|A small stick that stores files.
+Power supply|The part that gives a device the right voltage.
+Cooling fan|A fan that keeps electronics cool.
+VR goggles|Goggles that show a virtual world.
+Drone camera|A camera carried by a drone.
+Smart home|A home whose devices work together.
+Bird watching|Watching wild birds for pleasure.
+Kite flying|Keeping a kite in the air with a string.
+Banh chung|A square Vietnamese rice cake for Tet.
+Banh tet|A long, round rice cake from southern Vietnam.
+Pho bo|Vietnamese noodle soup with beef.
+Com tam|Vietnamese broken rice, often with grilled pork.
+Banh cuon|Thin steamed Vietnamese rice rolls.
+Canh chua|A sour Vietnamese soup, often with fish.
+Ca kho|Fish slowly cooked in a salty-sweet Vietnamese sauce.
+Thit kho|Pork slowly cooked in a salty-sweet Vietnamese sauce.
+Nuoc mam|Vietnamese fish sauce.
+Ca phe sua da|Vietnamese iced coffee with condensed milk.
+Sushi roll|Rice and filling rolled in seaweed.
+Takoyaki|Japanese balls of batter filled with octopus.
+Okonomiyaki|A savoury Japanese pancake.
+Natto|Sticky fermented soybeans from Japan.
+Bulgogi beef|Thin Korean marinated beef.
+Samgyeopsal|Korean grilled pork belly.
+Kimbap|Korean rice rolls in seaweed.
+Som tam|A spicy Thai salad of green papaya.
+Massaman curry|A mild Thai curry with peanuts and potatoes.
+Toy car|A small model car for play.
+Toy train|A small model train for play.
+Action figure|A small figure with movable joints.
+Stuffed animal|A soft toy animal.
+Toy boat|A small boat for play.
+Marbles game|A game played by rolling small glass balls.
+Paper plane|A folded paper glider.
+Elizabeth Blackwell|The first woman to earn a medical degree in the United States.
+Ignaz Semmelweis|The doctor who showed that washing hands saves lives.
+Frederick Banting|A doctor who helped discover insulin treatment.
+Christiaan Barnard|The surgeon who did the first human heart transplant.
+Wilhelm Röntgen|The physicist who discovered X-rays.
+Peter Higgs|A physicist who predicted a particle later named after him.
+Maryam Mirzakhani|The first woman to win the Fields Medal in mathematics.
+Donald Knuth|A computer scientist who wrote The Art of Computer Programming.
+Dennis Ritchie|The creator of the C programming language.
+Georgia O'Keeffe|An American painter of flowers and deserts.
+Paul Cézanne|A French painter who prepared the way for modern art.
+Diego Velázquez|A Spanish court painter of the 17th century.
+Catherine de Medici|A 16th-century queen of France.
+Suleiman the Magnificent|The Ottoman sultan who ruled at the empire's height.
+Qin Shi Huang|The first emperor of a united China.
+Tutankhamun|A young pharaoh whose tomb was found almost complete in 1922.
+Xerxes|A Persian king who invaded Greece in 480 BCE.
+Spartacus|A gladiator who led a slave revolt against Rome.
+Lê Lợi|The leader who drove out the Ming and founded Vietnam's Later Lê dynasty.
+Ngô Quyền|The leader whose victory of 938 restored Vietnam's independence.
+Hai Bà Trưng|Two sisters who led a Vietnamese revolt in the year 40.
+Bà Triệu|A Vietnamese woman who led a revolt in the 3rd century.
+Lý Thái Tổ|The founder of Vietnam's Lý dynasty, who moved the capital to Thăng Long.
+Trần Nhân Tông|A Trần emperor who defeated Mongol invasions and founded a Zen school.
+Nguyễn Trãi|A Vietnamese statesman, strategist and poet of the 15th century.
+Lê Thánh Tông|A Vietnamese emperor known for law and learning.
+Gia Long|The founder of Vietnam's Nguyễn dynasty.
+Phan Bội Châu|A Vietnamese patriot of the early 20th century.
+Võ Nguyên Giáp|The Vietnamese general who commanded at Điện Biên Phủ.
+Nguyễn Du|The poet who wrote The Tale of Kiều.
+Xuân Diệu|A Vietnamese poet famous for love poems.
+Trịnh Công Sơn|A Vietnamese songwriter of love and peace.
+Heatwave|A long period of unusually hot weather.
+Wax seal|A disc of wax that closes a letter.
+Rotary phone|A telephone dialled by turning a wheel.
+Smart glasses|Glasses with a camera, speakers or a small display.
+Thomas Kuhn|A thinker who described how science changes by revolutions.
+Salvador Dalí|A Spanish painter of dreamlike pictures.
+Canned fish|Fish kept in a sealed tin.
+Shawarma|Spiced meat sliced from a turning spit.
+Moon cake|A filled pastry eaten at the Mid-Autumn Festival.
+Bagel and lox|A bagel with cured salmon.
+Gottfried Leibniz|A philosopher and mathematician who developed calculus.
+René Descartes|A philosopher who joined algebra and geometry.
+Srinivasa Ramanujan|A largely self-taught Indian mathematician of great insight.
+Jean-Baptiste Lamarck|A naturalist with an early theory of evolution.
+John Logie Baird|An inventor who gave an early public show of television.
+Konrad Zuse|A German engineer who built an early programmable computer.
+Niccolò Machiavelli|An Italian writer on power and politics.
+Friedrich Nietzsche|A German philosopher who questioned accepted morals.
+Antoni Gaudí|The architect of the Sagrada Família in Barcelona.
+Trần Hưng Đạo|The Vietnamese general who defeated Mongol invasions.
+Lý Thường Kiệt|A Vietnamese general of the Lý dynasty who resisted Song China.
+Mille-feuille|A French pastry of thin layers and cream.
+Mochi|A soft Japanese cake of pounded rice.

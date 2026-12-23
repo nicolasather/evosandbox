@@ -1,0 +1,2725 @@
+# Từ khóa ghép viết tay, dùng khi tên và mô tả chưa đủ để thuật toán chọn nguyên liệu hợp lý.
+# "Tên item: A, B, C, D" — mọi cặp trong danh sách là ứng viên công thức (cặp đứng cạnh nhau được ưu tiên).
+Floor Paver: Clay, Kiln, Stone Slab, Brick
+Timber Pile Support: Wood, Maul, Rope, Stone Axe
+Water Ram Chamber: Water Power, Iron, Siphon, Engineering
+Camera Film Spool: Photography, Plastic, Wheel, Axle
+Minoan Flush Toilet: Water, Clay, Terracotta Drain, Pottery
+Siphon: Water, Bronze, Terracotta Drain, Pottery
+Lamellar Armour: Leather, Iron, Cordage, Shield
+Chain Pump: Gear, Wood, Bucket, Wheel, Chain
+Cam and Follower: Wheel, Axle, Lever, Mechanism
+Sheng Mouth Organ: Music, Bronze, Flute, Reed Panpipes
+Camera Obscura: Optics, Glass, Lens, Mathematics
+Rotary Lathe: Axle, Iron, Wheel, Pulley
+Aqua Appia: Aqueduct, Stone Block, Engineering, Civilisation, Concrete
+Archimedes' Screw: Mathematics, Wood, Engineering, Axle
+Dioptra: Geometry, Bronze, Astronomy, Gear
+Hydraulis Water Organ: Music, Siphon, Bronze, Engineering
+Riveted Mail Armour: Iron, Ironworking, Metallurgy, Shield
+Steelyard Balance: Lever, Iron, Measurement, Trade
+Roman Groma: Geometry, Iron, Measurement, Rope
+Chorobates: Water, Wood, Measurement, Geometry
+Bagpipes: Leather, Flute, Music, Reed Panpipes
+Crosscut Saw: Iron, Steel, Wood, Ironworking
+Zhang Heng Seismoscope: Bronze, Mechanism, Lever, Astronomy
+Alembic Still: Glass, Alchemy, Copper, Pottery
+Planispheric Astrolabe: Astronomy, Bronze, Geometry, Mathematics
+Nocturnal: Astronomy, Calendar, Bronze, Measurement
+Kamal: Astronomy, Cordage, Navigation, Wood
+Pound Lock: Canal, Engineering, Wood, Water
+Flywheel: Wheel, Iron, Axle, Mechanism
+Bi Sheng's Clay Movable Type: Clay, Writing, Kiln, Paper
+Post Windmill: Millstone Runner, Sail, Gear, Wood
+Shawm: Music, Wood, Flute, Reed Panpipes
+Portolan Chart: Maps, Compass, Cartography, Parchment Sheet
+Hourglass: Glass, Sand, Measurement, Wood
+Pavise Shield: Shield, Wood, Leather, Iron
+Fusee: Gear, Steel, Mechanical Clock, Mechanism
+Brace and Bit: Iron, Wood, Lever, Steel
+Cheugugi Rain Gauge: Measurement, Iron, Water, Agriculture
+Sackbut: Music, Bronze, Copper, Metallurgy
+Mariner's Astrolabe: Planispheric Astrolabe, Navigation, Bronze, Ship
+Arrastra: Stone, Mining, Wheel, Domestication
+Plane Table: Geometry, Paper, Maps, Wood
+Chip Log: Rope, Wood, Ship, Navigation
+Davis Quadrant: Navigation, Geometry, Astronomy, Wood
+Pantograph: Lever, Geometry, Paper, Wood
+Napier's Bones: Mathematics, Bone, Number System, Counting
+Slide Rule: Mathematics, Wood, Measurement, Number System
+Pascaline: Gear, Mathematics, Bronze, Number System
+Torricelli Mercury Barometer: Glass, Experiment, Physics, Measurement
+Tuned-Bell Carillon: Bronze, Music, Casting, Mechanical Clock
+Magic Lantern: Lens, Clay Lamp, Glass, Optics
+Thévenot Spirit Level: Glass, Water, Measurement, Geometry
+Wren's Tipping-Bucket Rain Gauge: Measurement, Lever, Water, Mechanical Clock
+Chamberlen Obstetric Forceps: Iron, Medicine, Lever, Metallurgy
+Leibniz Stepped Reckoner: Pascaline, Gear, Mathematics, Mechanical Clock
+Diving Bell: Bronze, Rope, Ship, Glass
+Trocar and Cannula: Medicine, Steel, Bronze, Awl
+Clarinet: Flute, Music, Wood, Shawm
+Meridian Circle: Telescope, Astronomy, Gear, Measurement
+Orrery: Astronomy, Gear, Mechanical Clock, Heliocentrism
+Tuning Fork: Steel, Music, Physics, Metallurgy
+Hadley Octant: Optics, Navigation, Glass, Astronomy
+Marine Sextant: Hadley Octant, Navigation, Telescope, Bronze
+Marine Chronometer: Mechanical Clock, Navigation, Steel, Ship
+Lewis Paul's Carding Machine: Textile, Iron, Gear, Water Power
+Pitch Pipe: Music, Wood, Flute, Measurement
+Mayer Reflecting Circle: Optics, Astronomy, Hadley Octant, Navigation
+Cullen Refrigerating Machine: Experiment, Physics, Chemistry, Glass
+Electrophorus: Electricity, Experiment, Bronze, Leyden Jar
+Cumming's S-Trap: Siphon, Copper, Water, Minoan Flush Toilet
+Six's Maximum–Minimum Thermometer: Glass, Measurement, Physics, Iron
+Cort's Grooved Rolling Mill: Iron, Steam Engine, Puddling Furnace, Ironworking
+Saussure Hair Hygrometer: Measurement, Lever, Physics, Bronze
+Montgolfier Hot-Air Balloon: Fire, Textile, Paper, Control of Fire
+Centrifugal Governor: Steam Engine, Mechanism, Gear, Iron
+Chappe Optical Telegraph: Telescope, Lever, Writing, Pulley
+Whitney Cotton Gin: Textile, Wheel, Iron, Agriculture
+Garnerin Parachute: Textile, Rope, Montgolfier Hot-Air Balloon, Physics
+Voltaic Pile: Copper, Electricity, Chemistry, Experiment
+Jacquard Punched Card Chain: Paper, Loom, Mechanism, Power Loom
+Blanken Fan Gate: Pound Lock, Canal, Engineering, Iron
+Tin Can (Durand's Preserving Can): Iron, Food Preservation, Metallurgy, Agriculture
+Davy Safety Lamp: Iron, Mining, Chemistry, Copper
+Kaleidoscope: Optics, Glass, Geometry, Physics
+Thomas de Colmar's Arithmometer: Leibniz Stepped Reckoner, Mathematics, Gear, Industry
+Schweigger Multiplier Galvanometer: Electricity, Copper, Compass, Voltaic Pile
+Babbage Difference Engine: Mathematics, Gear, Pascaline, Mechanism
+Telescopic Gas Holder: Iron, Water, Engineering, Industry
+Thaumatrope: Paper, Cordage, Optics, Art
+Walker's Friction Match: Wood, Chemistry, Fire, Paper
+Bell's Mechanical Reaper: Agriculture, Gear, Iron, Wheel
+Phenakistiscope: Paper, Optics, Wheel, Art
+Pixii Dynamo: Electromagnetism, Copper, Iron, Electricity
+Zoetrope: Phenakistiscope, Paper, Wheel, Optics
+Stereoscope: Lens, Optics, Photography, Glass
+Vulcanised Rubber: Chemistry, Fire, Industry, Experiment
+Wheatstone Rheostat: Electricity, Copper, Voltaic Pile, Physics
+Aneroid Barometer: Torricelli Mercury Barometer, Metallurgy, Lever, Physics
+Stacked-Aneroid Barograph: Aneroid Barometer, Paper, Mechanical Clock, Writing
+Cup Anemometer: Axle, Copper, Measurement, Physics
+Ether Anaesthesia Inhaler: Medicine, Glass, Chemistry, Leather
+Gutta-Percha Submarine Cable: Copper, Telegraph, Ship, Electricity
+Cayley Glider: Physics, Textile, Wood, Engineering
+Hunt's Safety Pin: Steel, Metallurgy, Sewing Needle, Iron
+Helmholtz Ophthalmoscope: Optics, Medicine, Lens, Glass
+Otis Safety Elevator: Pulley, Steel, Rope, Steam Engine
+Campbell–Stokes Sunshine Recorder: Glass, Paper, Optics, Astronomy
+Amsler Polar Planimeter: Geometry, Lever, Wheel, Mathematics
+Bessemer Converter: Iron, Steel, Chemistry, Industry
+Ironclad Warship: Steam Engine, Iron, Ship, Steel
+Marshallese Stick Chart: Maps, Navigation, Fibre, Wood
+Pasteurisation Vat: Microbiology, Copper, Fire, Food Preservation
+Stevenson Screen: Wood, Measurement, Physics, Glass
+Whitehead Torpedo: Steel, Engineering, Ship, Screw Propeller
+Lister's Carbolic Spray: Medicine, Chemistry, Microbiology, Copper
+Sholes and Glidden Typewriter: Printing Press, Lever, Writing, Paper
+Mance Heliograph: Optics, Telegraph, Glass, Silver
+Mendeleev's Periodic Table: Chemistry, Printing Press, Physics, Paper
+Edison Tinfoil Phonograph: Physics, Metallurgy, Music, Industry
+Carbon-Filament Light Bulb: Electricity, Glass, Chemistry, Copper
+Wimshurst Machine: Electricity, Glass, Wheel, Leyden Jar
+Hall–Héroult Electrolytic Cell: Electricity, Chemistry, Metallurgy, Voltaic Pile
+Magnesium Flash Powder: Photography, Chemistry, Metallurgy, Fire
+Hollerith Tabulating Machine: Electricity, Jacquard Punched Card Chain, Number System, Paper
+Transparent Nitrate Roll Film: Photography, Chemistry, Industry, Paper
+Welsbach Gas Mantle: Textile, Chemistry, Fire, Industry
+Crookes Tube (X-ray Source): Glass, Electricity, Physics, Experiment
+Braun Cathode-Ray Tube: Crookes Tube (X-ray Source), Electromagnetism, Glass, Electricity
+Dirigible Airship: Montgolfier Hot-Air Balloon, Engine, Screw Propeller, Textile
+Einthoven String Galvanometer ECG: Medicine, Electricity, Schweigger Multiplier Galvanometer, Electromagnetism
+High-Voltage Spark Plug: Electricity, Porcelain Crucible, Steel, Engine
+Mercury-Arc Rectifier: Electricity, Glass, Vacuum Tube, Electronics
+Haber–Bosch Ammonia Reactor: Chemistry, Steel, Industry, Engineering
+Active Sonar: Electricity, Ship, Physics, Radio
+Sundback Zipper: Metallurgy, Textile, Gear, Hunt's Safety Pin
+Screen-Grid Tetrode: Vacuum Tube, Electricity, Radio, Electronics
+Floppy Disk: Computer, Plastic, Electronics, Electromagnetism
+Grand Theft Auto VI: Video Game, Artificial Intelligence, Automobile, Internet
+Virtual World: Internet, Video Game, Computer, Computer Graphics
+Digging Stick: Wood, Stone Flake, Maul, Stone Axe
+Sewing Needle: Bone, Awl, Stone Flake, Fibre
+Divje Babe Flute: Bone, Awl, Stone Flake, Burin
+Tally Stick: Bone, Burin, Stone Flake, Wood
+Venus Figurine: Stone, Burin, Red Ochre, Stone Flake
+Mortar and Pestle: Stone, Maul, Hammerstone, Red Ochre
+Spoon: Wood, Bone, Stone Flake, Burin
+Spindle Whorl: Stone, Awl, Wood, Fibre
+Boomerang: Wood, Stone Flake, Stone Axe, Spear
+Lapis Lazuli: Stone, Maul, Hammerstone, Pigment
+Oar: Wood, Boat, Stone Axe, Adze
+Sail: Textile, Boat, Cordage, Weaving
+Ard Plough: Wood, Agriculture, Domestication, Digging Stick
+Comb: Bone, Stone Flake, Wood, Burin
+Dolmen: Stone, Rope, Lever, Megalith
+Cylinder Seal: Stone, Clay, Burin, Trade
+Papyrus: Writing, Fibre, Water, Agriculture
+Sundial: Stone, Astronomy, Geometry, Calendar
+Levallois Core: Stone, Hammerstone, Stone Flake, Bone
+Chopsticks: Wood, Food, Bamboo, Cooking
+Pocket Watch: Clock, Metal, Spring, Chain
+Microscope: Lens, Glass, Light, Optics
+Public Toilet: City, Water, Plumbing, House
+Toothbrush: Tooth, Brush, Bone, Hair
+Zipper: Metal, Cloth, Tooth, Clothes
+Stapler: Paper, Metal, Spring, Office
+Umbrella: Rain, Cloth, Metal, Tent
+Alarm Clock: Clock, Bell, Sleep, Time
+Electric Kettle: Electricity, Water, Tea, Heat
+Skateboard: Wheel, Wood, Surfboard, Road
+Segway: Wheel, Gyroscope, Electric motor, Battery
+Escalator: Stairs, Electric motor, Chain, Electricity
+Tunnel Boring Machine: Tunnel, Machine, Drill, Rock
+Stethoscope: Doctor, Heart, Sound, Tube
+Prosthetic Hand: Hand, Robot, Metal, Doctor
+Syringe: Needle, Glass, Medicine, Doctor
+Chess: King, Game, War, Wood
+Minecraft: Video Game, Pickaxe, Cube, Computer
+Mona Lisa: Leonardo da Vinci, Painting, Renaissance, Smile
+Tetris: Video Game, Computer, Brick, Puzzle
+Super Mario Bros.: Video Game, Mushroom, Princess, Computer
+Pokémon: Video Game, Monster, Animal, Ball
+Pac-Man: Video Game, Ghost, Maze, Food
+Skyscraper: Steel, City, Elevator, Building
+Nuclear Fusion Tokamak: Plasma, Magnet, Hydrogen, Nuclear power
+Terraforming System: Planet, Atmosphere, Machine, Plant
+Matrioshka Brain: Star, Computer, Dyson Sphere, Brain
+Antimatter Containment: Antimatter, Magnet, Vacuum, Electricity
+Ringworld: Star, Ring, Planet, Engineering
+Universal Translator Earbud: Language, Artificial Intelligence, Headphones, Translation
+Automatic Room Organizer: Robot, House, Box, Artificial Intelligence
+Programmable Furniture: Chair, Computer, Robot, Software
+Programmable Music Instrument: Music, Computer, Piano, Software
+Folding chair: Chair, Door hinge, Metal, Wood
+Recliner: Chair, Sofa, Lever, Sleep
+Can opener: Knife, Metal, Lever, Food
+Corkscrew: Wine, Screw, Metal, Bottle
+Measuring cup: Cup, Measurement, Cooking, Glass
+French press: Coffee, Glass, Filter, Metal
+Sticky notes: Paper, Glue, Office, Writing
+Whiteboard: Blackboard, Plastic, School, Ink
+Correction fluid: Paint, Ink, Mistake, Typewriter
+Correction tape: Tape, Paper, Ink, Correction fluid
+Hole puncher: Paper, Metal, Lever, Office
+Mechanical pencil: Pencil, Metal, Spring, Plastic
+Protractor: Geometry, Plastic, Circle, Ruler
+Wristband: Cloth, Rubber, Hand, Sport
+Belt buckle: Leather, Metal, Clothes, Belt
+Snap fastener: Metal, Cloth, Button, Clothes
+Baseball cap: Baseball, Hat, Cloth, Sun
+Beanie: Hat, Wool, Winter, Knitting
+Yo-yo: String, Wheel, Toy, Wood
+Spinning top: Toy, Wood, Wheel, String
+Marbles: Glass, Toy, Ball, Game
+Kite: Paper, Wind, String, Bird
+Jigsaw puzzle: Puzzle, Wood, Painting, Saw
+Dominoes: Game, Bone, Number, Wood
+Mahjong set: Game, China, Bamboo, Bone
+Checkers: Chess, Game, Wood, Circle
+Backgammon board: Backgammon, Wood, Dice, Game
+Etch A Sketch: Drawing, Toy, Aluminium, Glass
+Slinky: Spring, Toy, Stairs, Steel
+Tamagotchi: Egg, Pet, Toy, Electronics
+Water clock: Water, Clock, Time, Bowl
+Clepsydra: Water clock, Greece, Clay, Time
+Counting rod: Bamboo, Number, China, Counting
+Plumb bob: Lead, String, Gravity, Wall
+Flying buttress: Arch, Cathedral, Stone, Wall
+Caravel: Ship, Sail, Portugal, Ocean
+Payphone: Telephone, Coin, Street, City
+Fax machine: Telephone, Paper, Printer, Office
+Pager: Radio, Telephone, Message, Doctor
+CB radio: Radio, Truck, Antenna, Voice
+MP3 player: Music, Computer, Headphones, Battery
+Diode: Semiconductor, Electricity, Silicon, Vacuum Tube
+Trackball: Ball, Computer mouse, Computer, Plastic
+Barometer: Air, Pressure, Mercury, Glass
+Thermometer: Mercury, Glass, Temperature, Heat
+Hygrometer: Humidity, Hair, Air, Water
+Seismograph: Earthquake, Pendulum, Paper, Pen
+Calorimeter: Heat, Thermometer, Water, Chemistry
+Geiger counter: Radioactivity, Electricity, Tube, Gas
+Chromatography column: Chromatography, Glass, Sand, Chemistry
+Retort stand: Metal, Laboratory, Chemistry, Glass
+Bakelite: Plastic, Chemistry, Heat, Coal
+Teflon: Plastic, Fluorine, Chemistry, Frying pan
+Blood transfusion: Blood, Doctor, Needle, Hospital
+Defibrillator: Heart, Electricity, Hospital, Doctor
+Incubator: Baby, Heat, Hospital, Egg
+Dialysis machine: Kidney, Blood, Filter, Machine
+Ventilator: Lung, Air, Hospital, Machine
+Hearing aid: Ear, Sound, Battery, Microphone
+Pythagorean theorem: Triangle, Mathematics, Greece, Geometry
+Prime number: Number, Mathematics, Division, Counting
+Infinitude of primes: Prime number, Infinity, Euclid, Mathematics
+Golden ratio: Geometry, Number, Beauty, Art
+Fibonacci sequence: Number, Rabbit, Mathematics, Sunflower
+Binomial theorem: Algebra, Mathematics, Number, Equation
+Pigeonhole principle: Pigeon, Mathematics, Counting, Box
+Chinese remainder theorem: China, Number, Mathematics, Division
+Möbius strip: Paper, Geometry, Topology, Mathematics
+Klein bottle: Bottle, Topology, Möbius strip, Mathematics
+Tesseract: Cube, Geometry, Dimension, Mathematics
+Mandelbrot set: Fractal, Computer, Mathematics, Number
+Julia set: Fractal, Mathematics, Computer, Mandelbrot set
+Koch snowflake: Snowflake, Triangle, Fractal, Geometry
+Penrose tiling: Tile, Geometry, Mosaic, Mathematics
+Voronoi diagram: Geometry, Map, Mathematics, Honeycomb
+Delaunay triangulation: Triangle, Geometry, Voronoi diagram, Computer
+Lorenz attractor: Chaos, Butterfly, Weather, Computer
+Trefoil knot: Knot, Geometry, Rope, Topology
+Torus: Donut, Geometry, Circle, Ring
+Projective plane: Geometry, Perspective, Mathematics, Line
+Riemann hypothesis: Prime number, Mathematics, Complex analysis, Infinity
+Twin prime conjecture: Prime number, Twins, Infinity, Mathematics
+Collatz conjecture: Number, Mathematics, Algorithm, Division
+P versus NP: Algorithm, Computer, Mathematics, Puzzle
+Birch and Swinnerton-Dyer conjecture: Mathematics, Equation, Number, Computer
+Yang–Mills existence and mass gap: Quantum mechanics, Mathematics, Gluon, Mass
+Kepler conjecture: Sphere, Orange, Geometry, Mathematics
+Syracuse problem: Number, Mathematics, Algorithm, Counting
+Happy number problem: Number, Happiness, Mathematics, Counting
+Traveling salesperson problem: Map, Algorithm, City, Merchant
+Halting problem: Turing machine, Algorithm, Computer, Infinity
+Entscheidungsproblem: Logic, Mathematics, Algorithm, Truth
+Continuum problem: Infinity, Mathematics, Number, Set theory
+Newton's laws of motion: Isaac Newton, Speed, Physics, Mathematics
+Law of universal gravitation: Isaac Newton, Apple, Gravity, Moon
+Carnot cycle: Heat, Steam Engine, Physics, Temperature
+Bernoulli principle: Air, Wing, Speed, Pressure
+Archimedes' principle: Water, Bath, Greece, Ship
+Pascal's law: Pressure, Water, Physics, Hydraulic press
+Hooke's law: Spring, Physics, Robert Hooke, Weight
+Ohm's law: Electricity, Physics, Wire, Measurement
+Faraday's law: Magnet, Michael Faraday, Electricity, Wire
+Lenz's law: Faraday's law, Magnet, Electricity, Physics
+Electron: Atom, Electricity, Physics, Vacuum Tube
+Proton: Atom, Hydrogen, Physics, Atomic nucleus
+Tau lepton: Electron, Particle accelerator, Physics, Muon
+Down quark: Quark, Proton, Physics, Neutron
+Strange quark: Quark, Particle accelerator, Cosmic Ray, Physics
+Gluon: Quark, Glue, Physics, Particle accelerator
+W boson: Particle accelerator, Radioactivity, Physics, Neutrino
+Z boson: Particle accelerator, W boson, Physics, Neutrino
+Black hole: Star, Gravity, Darkness, General relativity
+Quasar: Black hole, Galaxy, Light, Radio telescope
+Supernova: Star, Explosion, Death, Light
+White dwarf: Star, Sun, Death, Gravity
+Red dwarf: Star, Hydrogen, Cold, Red
+Binary star: Star, Twins, Orbit, Gravity
+Globular cluster: Star, Galaxy, Sphere, Gravity
+Open cluster: Star, Nebula, Gravity, Galaxy
+Jet stream: Wind, Atmosphere, Airplane, Earth
+El Niño: Pacific Ocean, Heat, Climate, Rain
+Thermohaline circulation: Ocean, Salt, Temperature, Climate
+Aurora borealis: Solar wind, Atmosphere, Night, North Pole
+Marie Curie: Radioactivity, Scientist, Chemistry, Poland
+Nikola Tesla: Electricity, Inventor, Lightning, Electric motor
+Michael Faraday: Magnet, Electricity, Scientist, Chemistry
+James Clerk Maxwell: Electromagnetism, Light, Mathematics, Scientist
+Ada Lovelace: Mathematics, Algorithm, Computer, Poetry
+Johannes Kepler: Planet, Ellipse, Astronomer, Mathematics
+Nicolaus Copernicus: Sun, Planet, Astronomer, Poland
+Euclid: Geometry, Greece, Book, Mathematician
+Ibn al-Haytham: Optics, Light, Eye, Scientist
+Thomas Edison: Light bulb, Inventor, Electricity, Phonograph
+Louis Pasteur: Bacteria, Milk, Scientist, Vaccine
+Gregor Mendel: Pea, Monk, Gene, Garden
+Rosalind Franklin: DNA, X-ray, Scientist, Crystal
+Dorothy Hodgkin: Crystal, X-ray, Insulin, Scientist
+Lise Meitner: Uranium, Nuclear fission, Physicist, Atom
+Niels Bohr: Atom, Physicist, Quantum mechanics, Denmark
+Max Planck: Quantum mechanics, Heat, Physicist, Light
+Erwin Schrödinger: Cat, Quantum mechanics, Physicist, Wave
+Werner Heisenberg: Quantum mechanics, Physicist, Uncertainty principle, Atom
+Self-repairing furniture: Chair, Self-Healing Polymer, Wood, Robot
+Instant stain eraser: Soap, Clothes, Chemistry, Eraser
+Adaptive privacy window: Window, Electrochromic Film, Curtain, Sensor
+Automatic wardrobe curator: Clothes, Artificial Intelligence, Closet, Fashion
+Self-sorting recycling bin: Recycling, Robot, Garbage, Artificial Intelligence
+Portable clean-air canopy: Air, Filter, Tent, HEPA Filter
+Instant shoe fitting device: Shoe, Laser, Foot, 3D printer
+Self-adjusting mattress: Mattress, Sensor, Sleep, Artificial Intelligence
+Universal remote assistant: Remote control, Artificial Intelligence, Voice assistant, House
+Ambient intelligence room: House, Artificial Intelligence, Sensor, Light
+Reconfigurable matter interface: Nanotechnology, Robot, Computer, Touchscreen
+Gesture-only operating system: Hand, Operating system, Camera, Sensor
+Regenerative limb chamber: Salamander, Hand, Stem cell, Hospital
+Cellular repair capsule: Cell, Nanotechnology, Pill, Medicine
+Senescence-reversal therapy: Old age, Gene therapy, Cell, Time
+Shkadov thruster: Star, Mirror, Engine, Light
+Nicoll-Dyson beam: Dyson Sphere, Laser, Star, Weapon
+Topopolis: Space habitat, Tube, Star, City
+Launch-assist skyhook: Orbit, Hook, Cable, Rocket
+Bussard ramjet: Hydrogen, Spaceship, Nuclear fusion, Interstellar
+Persistent shared dreamworld: Dream, Virtual reality, Internet, Sleep
+Infinite procedural open world: Video Game, Algorithm, Infinity, Map
+Adaptive storybook: Book, Artificial Intelligence, Story, Child
+Audience-controlled film: Film, Remote control, Audience, Internet
+Multi-sensory simulation pod: Virtual reality, Smell, Touch, Simulation
+Ocean plastic harvester network: Ocean, Plastic, Ship, Fishing net
+Artificial glacier stabilizer: Glacier, Ice, Engineering, Climate change
+Synthetic pollinator network: Bee, Robot, Flower, Drone
+Planetary climate regulator: Climate, Satellite, Planet, Artificial Intelligence
+Variola major: Virus, Smallpox, Death, Skin
+Quarantine station: Ship, Disease, Port, Hospital
+Lazaretto: Quarantine, Hospital, Island, Plague
+Contact tracing: Disease, Telephone, List, Hospital
+Herd immunity: Vaccine, Crowd, Immune system, Sheep
+Long Depression: Panic of 1873, Bank, Poverty, Economy
+German hyperinflation of 1923: Germany, Money, Printing Press, Inflation
+Irish Great Famine: Potato, Ireland, Hunger, Fungus
+Holodomor: Ukraine, Hunger, Wheat, Soviet Union
+Sahel drought: Africa, Drought, Desert, Hunger
+Three Mile Island accident: Nuclear reactor, Accident, Island, Water
+Tunguska event: Asteroid, Explosion, Forest, Russia
+Yellowstone supereruption hypothesis: Volcano, Caldera, America, Magma
+Rana Plaza collapse: Factory, Clothes, Building, Bangladesh
+Sampoong Department Store collapse: Shopping mall, Building, Korea, Concrete
+Great Smog of 1952: Smog, London, Coal, Winter
+Miasma theory: Smell, Disease, Swamp, Air
+Humoral theory: Blood, Hippocrates, Medicine, Four elements
+Anesthesia: Sleep, Surgery, Pain, Chemistry
+Aseptic technique: Surgery, Soap, Bacteria, Glove
+Blood typing: Blood, Laboratory, Blood transfusion, Protein
+Rh factor: Blood, Protein, Monkey, Blood typing
+Sulfonamide drugs: Bacteria, Dye, Medicine, Sulfur
+Pulse oximeter: Blood, Light, Oxygen, Finger
+Electrocardiogram: Heart, Electricity, Paper, Hospital
+Electroencephalogram: Brain, Electricity, Sleep, Hospital
+CT scanner: X-ray, Computer, Hospital, Body
+X-ray radiography: X-ray, Bone, Photography, Hospital
+Biobank: Blood, Refrigerator, DNA, Bank
+Placebo effect: Pill, Sugar, Belief, Doctor
+Microbiome: Bacteria, Stomach, Human, Skin
+Neuroprosthetics: Brain, Robot, Hand, Electrode
+Anatomical atlas: Book, Body, Drawing, Map
+Natural selection: Evolution, Finch, Survival, Charles Darwin
+Speciation: Evolution, Species, Island, Mountain
+Adaptive radiation: Evolution, Finch, Island, Species
+Convergent evolution: Evolution, Shark, Dolphin, Species
+Coevolution: Bee, Flower, Evolution, Natural selection
+Sexual selection: Peacock, Feather, Natural selection, Evolution
+Kin selection: Ant, Family, Evolution, Gene
+Inclusive fitness: Kin selection, Gene, Family, Mathematics
+Punctuated equilibrium: Fossil, Evolution, Time, Species
+Phylogenetic tree: Tree, Evolution, DNA, Species
+Linnaean taxonomy: Species, Latin, Plant, Animal
+Mendelian inheritance: Pea, Gene, Gregor Mendel, Family
+Transposon: DNA, Corn, Gene, Jump rope
+CRISPR-Cas9: DNA, Scissors, Bacteria, Gene
+Restriction enzyme: Enzyme, DNA, Scissors, Bacteria
+Polymerase chain reaction: DNA, Enzyme, Heat, Machine
+GFP: Jellyfish, Protein, Light, Gene
+Bioluminescence: Firefly, Light, Jellyfish, Chemistry
+Chloroplast: Leaf, Cell, Sunlight, Bacteria
+Golgi apparatus: Cell, Protein, Microscope, Post office
+Cytoskeleton: Cell, Skeleton, Protein, Microscope
+Meiosis: Cell, Chromosome, Egg, Mitosis
+Morphogenesis: Embryo, Cell, Gene, Pattern
+Circadian rhythm: Sleep, Sun, Clock, Brain
+Synapse: Neuron, Brain, Chemistry, Electricity
+Action potential: Neuron, Electricity, Sodium, Potassium
+Mycorrhiza: Fungus, Root, Tree, Soil
+Trophic cascade: Wolf, Deer, Forest, Ecosystem
+Keystone species: Starfish, Ecosystem, Wolf, Keystone arch
+Island biogeography: Island, Species, Map, Ecosystem
+Metapopulation: Butterfly, Population, Meadow, Species
+Biodiversity hotspot: Rainforest, Species, Map, Biodiversity
+Invasive species: Species, Ship, Rabbit, Island
+Ecological restoration: Forest, Seed, River, Ecosystem
+Rewilding: Wolf, Forest, Wilderness, Animal
+Pollinator decline: Bee, Pesticide, Flower, Death
+Algal bloom: Algae, Fertilizer, Lake, Summer
+Biomagnification: Mercury, Fish, Poison, Food chain
+Bioaccumulation: Poison, Fish, Body, Time
+Mycelium: Mushroom, Soil, Network, Fungus
+Extremophile: Bacteria, Hot spring, Salt, Ice
+Tardigrade: Moss, Water, Microscope, Bear
+Periodic table: Chemistry, Element, Dmitri Mendeleev, Atom
+Atomic theory: Atom, Chemistry, Science, Greece
+Dalton's atomic model: Atom, Sphere, Chemistry, Atomic theory
+Van der Waals force: Molecule, Gecko, Force, Physics
+Chemical equilibrium: Chemistry, Balance, Chemical reaction, Molecule
+Le Chatelier's principle: Chemical equilibrium, Pressure, Temperature, Chemistry
+Reaction kinetics: Chemical reaction, Speed, Temperature, Stopwatch
+Ostwald process: Ammonia, Platinum, Oxygen, Acid
+Polymerization: Molecule, Chain, Plastic, Chemistry
+Aerogel: Gel, Air, Glass, Silica
+Fullerene: Carbon, Football, Molecule, Sphere
+Quantum dot: Semiconductor, Nanoparticle, Light, Quantum mechanics
+Metal-organic framework: Metal, Molecule, Sponge, Crystal
+Shape-memory alloy: Metal, Memory, Heat, Alloy
+Superalloy: Alloy, Nickel, Jet engine, Heat
+Bioplastic: Corn, Plastic, Bacteria, Plant
+Conductive polymer: Plastic, Electricity, Polymer, Metal
+Phase-change material: Wax, Heat, Ice, Temperature
+Metamaterial: Metal, Light, Nanotechnology, Invisibility cloak
+Superconductor: Metal, Cold, Electricity, Helium
+Solid-state electrolyte: Battery, Ceramic, Lithium, Crystal
+Chemical vapor deposition: Gas, Diamond, Vacuum, Silicon
+Nanoparticle: Gold, Nanotechnology, Atom, Dust
+Colloid: Milk, Water, Particle, Chemistry
+Emulsion: Oil, Water, Egg, Mayonnaise
+Surfactant: Soap, Water, Oil, Molecule
+Glass transition: Glass, Temperature, Plastic, Rubber
+Crystallography: Crystal, X-ray, Geometry, Atom
+Mass spectrometry: Mass, Magnet, Molecule, Atom
+Chromatography: Paper, Ink, Chemistry, Leaf
+Titration: Acid, Laboratory, Glass, pH indicator
+pH indicator: Acid, Cabbage, Paper, Dye
+Buffer solution: Acid, Salt, Chemistry, Blood
+Classical mechanics: Newton's laws of motion, Mathematics, Physics, Planet
+Universal gravitation: Gravity, Moon, Mathematics, Isaac Newton
+Lagrangian mechanics: Classical mechanics, Calculus, Energy, Physics
+Spacetime curvature: Gravity, Geometry, General relativity, Star
+Lorentz transformation: Special relativity, Light, Time, Mathematics
+Electroweak theory: Electromagnetism, W boson, Physics, Big Bang
+MOND theory: Gravity, Galaxy, Dark matter, Mathematics
+Brownian motion: Pollen, Water, Microscope, Atom
+Fluid dynamics: Water, Physics, River, Mathematics
+Butterfly effect: Butterfly, Chaos, Tornado, Weather
+Topology: Donut, Cup, Geometry, Mathematics
+Gödel incompleteness theorems: Kurt Gödel, Logic, Mathematics, Truth
+Turing machine: Alan Turing, Tape, Algorithm, Mathematics
+Church-Turing thesis: Turing machine, Algorithm, Logic, Computer
+Fourier transform: Wave, Sound, Mathematics, Music
+Complex analysis: Calculus, Number, Mathematics, Function
+Graph theory: Bridge, Network, Mathematics, Map
+Shannon entropy: Information, Probability, Telephone, Mathematics
+Bayesian inference: Probability, Evidence, Mathematics, Belief
+Monte Carlo method: Casino, Computer, Probability, Dice
+Conway's Game of Life: Cell, Computer, Grid, Game
+Percolation theory: Coffee, Water, Probability, Mathematics
+Optimal control theory: Rocket, Mathematics, Steering wheel, Calculus
+Cryptography: Secret, Mathematics, Message, Key
+Error-correcting code: Mistake, Computer, Mathematics, Message
+Photoelectric effect: Light, Metal, Electron, Albert Einstein
+Compton scattering: X-ray, Electron, Photon, Physics
+Casimir effect: Vacuum, Metal, Quantum mechanics, Mirror
+Meissner effect: Superconductor, Magnet, Cold, Levitation
+Josephson effect: Superconductor, Electron, Quantum mechanics, Electricity
+Hall effect: Magnet, Electricity, Semiconductor, Metal
+Superfluidity: Helium, Cold, Quantum mechanics, Friction
+Fermi gas: Electron, Metal, Gas, Quantum mechanics
+Acoustic levitation: Sound, Levitation, Speaker, Water
+Sonoluminescence: Sound, Bubble, Light, Water
+Continental drift: Continent, Map, Fossil, Ocean
+Seafloor spreading: Ocean, Magma, Plate tectonics, Volcano
+Rock cycle: Rock, Magma, Sediment, Time
+Milankovitch cycles: Orbit, Ice age, Earth, Sun
+Younger Dryas: Ice age, Cold, Flower, Climate
+Cambrian explosion: Trilobite, Ocean, Evolution, Fossil
+Cretaceous-Paleogene extinction: Dinosaur, Asteroid, Extinction, Death
+Anthropocene concept: Human, Earth, Plastic, City
+Holocene: Ice age, Agriculture, Climate, Human
+Hadley cell: Wind, Equator, Desert, Atmosphere
+Coriolis effect: Earth, Rotation, Wind, Hurricane
+Upwelling: Ocean, Wind, Fish, Cold
+Seiche: Lake, Wave, Wind, Water
+Caldera: Volcano, Lake, Magma, Crater
+Paleomagnetism: Rock, Magnet, Compass, Fossil
+Geomagnetic reversal: Magnet, Earth, North Pole, Compass
+Aurora: Solar wind, Sky, Magnet, Night
+Desertification: Desert, Goat, Soil, Drought
+Groundwater depletion: Well, Pump, Agriculture, Drought
+Permafrost: Ice, Soil, Tundra, Mammoth
+Geoengineering: Climate, Engineering, Cloud, Earth
+Stratospheric aerosol injection: Volcano, Airplane, Sulfur, Sunlight
+Marine cloud brightening: Cloud, Salt, Ship, Ocean
+Earth system model: Earth, Computer, Climate, Ocean
+Tornado vortex: Tornado, Wind, Rotation, Storm
+Supercell thunderstorm: Storm, Lightning, Cloud, Hail
+Big Bang theory: Universe, Explosion, Time, Galaxy
+Hubble-Lemaître law: Galaxy, Speed, Telescope, Universe
+Observable universe: Universe, Light, Telescope, Sphere
+Local Group: Galaxy, Milky Way, Andromeda Galaxy, Gravity
+Accretion disk: Black hole, Gas, Rotation, Heat
+Hawking radiation: Black hole, Quantum mechanics, Stephen Hawking, Heat
+Blue supergiant: Star, Heat, Blue, Mass
+Protoplanetary disk: Star, Dust, Rotation, Planet
+Scattered disc: Pluto, Comet, Ice, Neptune
+Chicxulub impactor: Asteroid, Mexico, Dinosaur, Crater
+Coronal mass ejection: Sun, Plasma, Magnet, Explosion
+Sunspot: Sun, Magnet, Telescope, Shadow
+Artemis program: Moon, NASA, Rocket, Astronaut
+OSIRIS-REx: Asteroid, Spacecraft, NASA, Dust
+Lagrange point: Orbit, Gravity, Moon, Satellite
+Lunar regolith: Moon, Dust, Meteorite, Rock
+Bernal sphere: Space habitat, Sphere, City, Rotation
+Stanford torus: Space habitat, Ring, Rotation, Garden
+Interstellar ark: Spaceship, Family, Star, Seed
+Breakthrough Starshot: Laser, Solar sail, Star, Microchip
+Rotating habitat: Space station, Rotation, Gravity, House
+In-situ resource utilization: Moon, Mining, Oxygen, Robot
+Space debris removal: Satellite, Net, Robot, Garbage
+Kessler syndrome: Satellite, Collision, Orbit, Garbage
+Oberth effect: Rocket, Orbit, Speed, Planet
+Panspermia: Comet, Bacteria, Life, Planet
+Fermi paradox: Alien, Silence, Galaxy, Question
+Great Filter hypothesis: Fermi paradox, Civilisation, Extinction, Filter
+Kardashev scale: Civilisation, Star, Energy, Measurement
+ENIAC: Computer, Vacuum Tube, War, Mathematics
+UNIVAC I: Computer, Magnetic tape, Election, Vacuum Tube
+Unix: Operating system, Computer, Programming language, Telephone
+Linux kernel: Penguin, Unix, Software, Internet
+HTML: Website, Programming language, Text, Internet
+Mainframe computer: Computer, Bank, Transistor, Magnetic tape
+Perceptron: Neuron, Computer, Mathematics, Eye
+Backpropagation: Neural Network, Calculus, Mistake, Algorithm
+Diffusion model: Neural Network, Noise, Painting, Artificial Intelligence
+Reinforcement learning: Artificial Intelligence, Reward, Game, Dog
+Random forest: Tree, Machine learning, Forest, Algorithm
+Support vector machine: Machine learning, Line, Mathematics, Algorithm
+K-means clustering: Machine learning, Data, Algorithm, Circle
+Gradient descent: Mountain, Calculus, Machine learning, Algorithm
+AI alignment: Artificial Intelligence, Ethics, Human, Robot
+Bitcoin: Money, Cryptography, Internet, Gold
+Ethereum: Blockchain, Contract, Computer, Bitcoin
+Version control: Software, Time, Library, Computer
+Git: Version control, Linux kernel, Tree, Software
+Containerization: Software, Shipping container, Computer, Box
+Docker: Containerization, Whale, Software, Cloud computing
+API: Software, Contract, Internet, Programming language
+Optical character recognition: Camera, Alphabet, Computer, Book
+Augmented reality: Smartphone, Camera, Virtual reality, Glasses
+Memristor: Memory, Resistor, Electricity, Semiconductor
+Optical computing: Light, Computer, Laser, Optical fiber
+Cybersecurity: Computer, Lock, Internet, Police
+Ransomware: Computer virus, Money, Hacker, Lock
+Firewall: Computer, Wall, Fire, Internet
+Intrusion detection system: Computer, Alarm, Hacker, Network
+Password manager: Password, Safe, Software, Key
+Captcha: Robot, Website, Puzzle, Alphabet
+Three-phase power: Electricity, Generator, Three, Electric motor
+Tokamak: Plasma, Magnet, Donut, Russia
+Stellarator: Plasma, Magnet, Star, Topology
+Inertial confinement fusion: Laser, Hydrogen, Explosion, Nuclear fusion
+ITER: Tokamak, France, Nuclear fusion, Engineering
+Magnetic confinement: Magnet, Plasma, Bottle, Nuclear fusion
+Regenerative braking: Brake, Battery, Electric car, Electric motor
+Hyperloop concept: Train, Vacuum, Tube, Magnet
+Lathe: Wood, Rotation, Metal, Chisel
+Additive manufacturing: 3D printer, Factory, Plastic, Metal
+Airship: Balloon, Engine, Hydrogen, Sky
+Clean room: Microchip, Dust, Filter, Laboratory
+Nanofabrication: Nanotechnology, Silicon, Laser, Clean room
+Reverse osmosis: Membrane, Salt, Pressure, Water
+Clovis point: Stone, Spear, Mammoth, America
+Trireme: Ship, Oar, Greece, War
+Counting rods: Bamboo, Number, China, Mathematics
+Quipu: Knot, String, Inca, Number
+Phaistos Disc: Clay, Crete, Writing, Spiral
+Indus script: Writing, India, Seal, River
+Hieroglyphic inscription: Egypt, Writing, Stone, Bird
+Mayan calendar: Calendar, Maya, Stone, Astronomy
+Mesoamerican ballgame: Ball, Rubber, Maya, Stone
+Damascus steel: Steel, Sword, Damascus, Pattern
+Corbel vault: Stone, Arch, Tomb, Ceiling
+Woodblock printing: Wood, Ink, Paper, Knife
+Ptolemaic model: Earth, Planet, Circle, Greece
+Copernican heliocentric model: Sun, Planet, Nicolaus Copernicus, Mathematics
+Antikythera eclipse prediction: Eclipse, Gear, Greece, Moon
+Göbekli Tepe: Temple, Stone, Hunter, Animal
+Mohenjo-daro: City, Brick, River, Bath
+Petra water system: Desert, Canal, Water, Rock
+Angkor hydraulic system: Canal, Temple, Rice, Water
+Barter economy: Trade, Cow, Wheat, Market
+Joint-stock company: Company, Ship, Stock market, Merchant
+Actuarial table: Death, Insurance, Mathematics, Table
+Mercantilism: Gold, Trade, Ship, King
+Monetarism: Money, Bank, Economics, Inflation
+Circular economy: Recycling, Economy, Circle, Factory
+Gig economy: Smartphone, Economy, Bicycle, Work
+Bretton Woods system: Gold, Dollar, Bank, Treaty
+Petrodollar system: Petroleum, Dollar, Trade, Desert
+Purchasing power parity: Money, Hamburger, Market, Country
+Gini coefficient: Poverty, Money, Mathematics, Country
+Comparative advantage: Trade, Wine, Cloth, Economics
+Prisoner's dilemma: Prison, Game theory, Trust, Police
+Tragedy of the commons: Sheep, Grass, Economics, Village
+Public goods: Lighthouse, Economics, Tax, City
+Externality: Factory, Smoke, Economics, River
+Creative destruction: Economics, Inventor, Factory, Fire
+Network effect: Telephone, Network, Friend, Economics
+Microcredit: Loan, Village, Poverty, Bank
+High-frequency trading: Stock market, Computer, Speed, Algorithm
+Magna Carta: King, Law, England, Parchment
+Geneva Conventions: War, Law, Switzerland, Treaty
+Universal suffrage: Vote, Democracy, Woman, Law
+Separation of powers: Government, Law, Three, Constitution
+Federalism: Government, Country, Constitution, Map
+Republicanism: Government, Citizen, Vote, Rome
+Ombudsman: Government, Complaint, Law, Sweden
+Habeas corpus: Law, Prison, Judge, Body
+Patent system: Inventor, Law, Government, Paper
+Trademark: Company, Law, Logo, Product
+Public domain: Book, Law, Time, Library
+Census: Government, Counting, Population, Paper
+Treaty: Peace, War, Paper, King
+Phalanx formation: Spear, Shield, Soldier, Greece
+Trebuchet: Lever, Stone, Castle, War
+Longbow warfare: Bow, Soldier, England, Arrow
+Pike square: Spear, Soldier, Square, War
+Fortification star fort: Castle, Cannon, Star, Geometry
+Blitzkrieg doctrine: Tank, Airplane, War, Radio
+Dreadnought battleship: Battleship, Steel, Cannon, Steam turbine
+Codebreaking at Bletchley Park: Enigma machine, Alan Turing, War, Computer
+Enigma machine: Typewriter, Cryptography, Germany, War
+Demilitarized zone: Border, Treaty, Barbed Wire, Peace
+Nonviolent resistance: Peace, Crowd, Protest, Freedom
+Civil disobedience: Law, Protest, Prison, Freedom
+Gandhian satyagraha: Mahatma Gandhi, Salt, Peace, India
+Abolitionism: Slavery, Freedom, Law, Newspaper
+Decolonization: Colony, Freedom, Map, Country
+Meiji Restoration: Japan, Emperor, Factory, Samurai
+Reformation: Church, Printing Press, Bible, Protest
+Age of Discovery: Ship, Compass, Ocean, Map
+Hanseatic League: Merchant, Ship, City, Germany
+Canterbury Tales: Pilgrimage, Story, England, Geoffrey Chaucer
+Don Quixote: Windmill, Knight, Spain, Novel
+Macbeth: Witch, King, William Shakespeare, Scotland
+Les Misérables: Bread, Prison, France, Novel
+The Great Gatsby: Party, Jazz, Novel, New York City
+Nineteen Eighty-Four: Dictator, Camera, Novel, Television
+Brave New World: Pill, Baby, Novel, Laboratory
+One Hundred Years of Solitude: Family, Novel, Magic, Colombia
+Things Fall Apart: Nigeria, Novel, Village, Colony
+The Tale of Genji: Japan, Prince, Novel, Love
+Principia Mathematica by Newton: Isaac Newton, Book, Mathematics, Gravity
+Silent Spring: Pesticide, Bird, Book, Rachel Carson
+The Communist Manifesto: Karl Marx, Factory, Book, Revolution
+Gödel, Escher, Bach: Music, Mathematics, Book, Drawing
+The Hobbit: Dragon, Ring, Novel, Dwarf
+Neuromancer: Hacker, Novel, Computer, Cyberspace
+The Last Supper: Leonardo da Vinci, Bread, Painting, Wine
+Guernica: Pablo Picasso, War, Painting, Bomb
+The Persistence of Memory: Salvador Dalí, Clock, Painting, Dream
+Girl with a Pearl Earring: Pearl, Painting, Woman, Johannes Vermeer
+The Kiss by Klimt: Kiss, Gold, Painting, Love
+The Scream: Fear, Painting, Bridge, Edvard Munch
+Fountain by Duchamp: Toilet, Art, Museum, Sculpture
+Impressionism: Painting, Light, Garden, France
+Cubism: Painting, Cube, Geometry, Pablo Picasso
+Fugue: Music, Organ, Voice, Johann Sebastian Bach
+Sonata form: Piano, Music, Symphony, Theme
+Blues: Guitar, Sadness, Song, Slavery
+Gamelan: Bronze, Gong, Music, Indonesia
+Qawwali: Song, Islam, Drum, Poetry
+Fado: Song, Portugal, Guitar, Sadness
+Theremin: Music, Antenna, Hand, Electronics
+Sampling: Music, Computer, Vinyl Record, Song
+Auto-Tune: Voice, Computer, Song, Software
+Puppetry: Puppet, Theatre, String, Story
+Wayang kulit: Shadow, Puppet, Leather, Indonesia
+Graffiti: Paint, Wall, City, Art
+The Cabinet of Dr. Caligari: Film, Sleep, Fear, Germany
+Metropolis film: Robot, Film, City, Germany
+Citizen Kane: Newspaper, Film, Sled, Money
+Casablanca: Film, Love, Morocco, War
+Seven Samurai: Samurai, Film, Japan, Village
+Psycho: Film, Knife, Shower, Fear
+The Godfather: Film, Family, Crime, Italy
+Blade Runner: Film, Robot, Detective, City
+Jurassic Park: Dinosaur, DNA, Film, Island
+The Matrix: Film, Computer, Simulation, Pill
+Spirited Away: Film, Japan, Ghost, Bath
+Inception: Dream, Film, Thief, Sleep
+Oppenheimer film: Film, Nuclear weapon, Scientist, Desert
+Barbie film: Doll, Film, Pink, Toy
+Ghost in the Shell: Cyborg, Ghost, Film, Japan
+Neon Genesis Evangelion: Robot, Japan, Angel, Animation
+Sesame Street: Puppet, Television, Child, Alphabet
+Teletext: Television, Text, News, Weather
+Internet meme: Internet, Joke, Cat, Photography
+Viral challenge: Internet, Video, Dance, Smartphone
+Cosplay: Costume, Comic book, Anime, Sewing
+Kinetoscope: Film, Lens, Thomas Edison, Box
+Technicolor: Film, Color, Camera, Dye
+CinemaScope: Film, Lens, Screen, Theatre
+Ray tracing: Light, Computer, Computer graphics, Mirror
+Rototoscoping: Film, Drawing, Animation, Dance
+Cel animation: Drawing, Plastic, Animation, Film
+Motion graphics: Animation, Graphic design, Computer, Television
+Visual effects compositing: Film, Computer, Green screen, Software
+3D animation pipeline: Computer, Animation, Film, Computer graphics
+35mm film photography: Camera, Film, Photography, Silver
+Shogi: Chess, Japan, Wood, War
+Backgammon: Dice, Game, Race, Wood
+Poker: Playing cards, Money, Casino, Lie
+Tarot cards: Playing cards, Fortune teller, Moon, Death
+Mancala: Seed, Game, Africa, Bowl
+Senet: Egypt, Game, Tomb, Wood
+Royal Game of Ur: Mesopotamia, Game, King, Dice
+Snakes and Ladders: Snake, Ladder, Dice, Game
+Monopoly: Money, House, Dice, Game
+Scrabble: Alphabet, Game, Dictionary, Wood
+Dungeons & Dragons: Dragon, Dice, Story, Friend
+Yu-Gi-Oh!: Playing cards, Monster, Japan, Anime
+Warhammer 40,000: War, Toy, Space, Paint
+Sudoku: Number, Puzzle, Square, Newspaper
+Crossword puzzle: Puzzle, Dictionary, Newspaper, Alphabet
+Wordle: Alphabet, Puzzle, Website, Dictionary
+Space Invaders: Alien, Video Game, Laser, Space
+Mortal Kombat: Video Game, Martial arts, Blood, Ninja
+Counter-Strike: Video Game, Gun, Bomb, Team
+Dota 2: Video Game, Team, Magic, Map
+Fortnite: Video Game, Island, Gun, Dance
+Roblox: Video Game, Building blocks, Child, Internet
+The Sims: Video Game, House, Family, Simulation
+Red Dead Redemption: Video Game, Cowboy, Horse, Gun
+Among Us: Video Game, Astronaut, Lie, Spaceship
+Deep Blue: Chess, Computer, Algorithm, King
+Speedrunning: Video Game, Stopwatch, Speed, Internet
+Esports: Video Game, Stadium, Trophy, Team
+Joystick: Video Game, Airplane, Lever, Hand
+Gymnastics: Sport, Balance, Body, Ring
+Karate: Japan, Hand, Martial arts, Sport
+Wrestling: Sport, Strength, Greece, Body
+Muay Thai: Thailand, Boxing, Knee, Sport
+Sumo: Japan, Wrestling, Rice, Ring
+Billiards: Ball, Table, Stick, Game
+Darts: Arrow, Pub, Game, Circle
+Selective breeding: Dog, Farmer, Wheat, Gene
+Norman Borlaug wheat: Wheat, Scientist, Mexico, Hunger
+Hydroponics: Plant, Water, Greenhouse, Fertilizer
+Aeroponics: Plant, Fog, Root, Hydroponics
+Combine harvester: Wheat, Tractor, Machine, Farmer
+Mechanical reaper: Wheat, Horse, Scythe, Machine
+Refrigeration: Cold, Food, Gas, Machine
+Pasteurization: Milk, Heat, Louis Pasteur, Bacteria
+Canning: Food, Metal, Heat, Glass
+Dehydration: Food, Sun, Water, Salt
+Modified atmosphere packaging: Food, Gas, Plastic, Nitrogen
+Vacuum packing: Vacuum, Plastic, Food, Machine
+HACCP system: Food, List, Thermometer, Factory
+Calorie concept: Food, Heat, Energy, Measurement
+Induction cooktop: Magnet, Electricity, Frying pan, Cooking
+Göbekli Tepe architecture: Göbekli Tepe, Stone, Column, Animal
+Ziggurat: Mesopotamia, Temple, Brick, Stairs
+Step pyramid: Pyramid, Stairs, Egypt, Stone
+Pantheon dome: Rome, Dome, Concrete, Temple
+Islamic muqarnas: Mosque, Geometry, Honeycomb, Ceiling
+Forbidden City: China, Emperor, Palace, Wall
+Taj Mahal: Marble, India, Love, Tomb
+Haussmann renovation of Paris: Paris, Road, City, Emperor
+Bauhaus building: School, Glass, Architecture, Germany
+Metabolism movement: Architecture, Japan, Cell, City
+Passive house: House, Insulation, Window, Sun
+Earthship: House, Tire, Bottle, Desert
+Urban greenway: City, Tree, Path, Park
+Megacity: City, Skyscraper, Population, Road
+Arcology: Skyscraper, City, Garden, Ecosystem
+Flood barrier: Flood, Dam, River, Steel
+Staple remover: Stapler, Metal, Spring, Paper
+Thimble: Finger, Needle, Metal, Sewing
+Measuring tape: Ribbon, Measurement, Number, Tailor
+Ruler: Wood, Measurement, Number, Line
+Compass drafting tool: Circle, Pencil, Metal, Geometry
+Pencil: Graphite, Wood, Writing, Drawing
+Felt-tip marker: Ink, Pen, Felt, Color
+Eraser: Rubber, Pencil, Mistake, Paper
+Crayon: Wax, Color, Child, Drawing
+Notebook: Paper, Book, Writing, School
+Binder: Paper, Ring, Office, Metal
+Envelope: Paper, Letter, Glue, Post office
+Barcode: Laser, Number, Supermarket, Line
+Eyeglasses: Lens, Eye, Glass, Old age
+Fire extinguisher: Fire, Foam, Metal, Firefighter
+Padlock: Lock, Key, Metal, Chain
+Combination lock: Lock, Number, Safe, Metal
+Keycard: Key, Plastic, Hotel, Door
+Door hinge: Door, Metal, Screw, House
+Doorknob: Door, Hand, Metal, House
+Curtain rod: Curtain, Metal, Window, Wood
+Blinds: Window, Curtain, Wood, String
+Ceiling fan: Fan, Ceiling, Electric motor, Summer
+Dehumidifier: Humidity, Air conditioner, Machine, Water
+Humidifier: Water, Air, Steam, Winter
+Vacuum cleaner: Dust, Vacuum, Carpet, Electric motor
+Toolbox: Box, Hammer, Tool, Metal
+Adjustable wrench: Screw, Tool, Metal, Bolt
+Pliers: Metal, Tool, Hand, Wire
+Hammer: Metal, Wood, Nail, Stone
+Handsaw: Saw, Wood, Hand, Steel
+Spirit level: Bubble, Glass, Carpenter, Wall
+Drill: Metal, Rotation, Electric motor, Hole
+Tape measure: Measuring tape, Metal, Spring, Carpenter
+Mop: Water, Floor, Cloth, Stick
+Dustpan: Broom, Dust, Metal, Plastic
+Dental floss: Tooth, String, Dentist, Silk
+Safety razor: Razor, Steel, Beard, Soap
+Hair dryer: Hair, Electricity, Wind, Heat
+Hair clipper: Hair, Scissors, Barber, Electric motor
+Hairbrush: Hair, Brush, Comb, Wood
+Plunger: Toilet, Rubber, Stick, Pipe
+Sanitary pad: Cotton, Woman, Hygiene, Blood
+Tampon: Cotton, Woman, Hygiene, String
+Menstrual cup: Silicone, Cup, Woman, Hygiene
+Bidet: Toilet, Water, Hygiene, Soap
+Public urinal: Toilet, City, Street, Water
+Hand dryer: Hand, Wind, Electricity, Toilet
+Handwashing station: Hand, Soap, Water, Hospital
+Lunchbox: Lunch, Box, School, Food
+Travel mug: Coffee, Cup, Travel, Metal
+Duvet: Feather, Blanket, Bed, Duck
+Bookshelf: Book, Wood, Shelf, Library
+Flat-pack furniture: Box, Furniture, Screw, Sweden
+Modular shelving: Shelf, Metal, Screw, Warehouse
+Stirrup: Horse, Metal, Foot, Leather
+Penny-farthing: Wheel, Bicycle, Iron, Rubber
+Airbag: Car, Balloon, Crash, Sensor
+Buoy: Ocean, Bell, Ship, Metal
+Pallet: Wood, Forklift, Warehouse, Nail
+Black box flight recorder: Airplane, Magnetic tape, Crash, Box
+Autopilot: Airplane, Computer, Gyroscope, Pilot
+Altimeter: Airplane, Barometer, Mountain, Measurement
+Parachute: Airplane, Silk, Rope, Wind
+Autogyro: Airplane, Helicopter, Propeller, Wind
+Baggage carousel: Airport, Suitcase, Conveyor belt, Circle
+Hyperloop pod: Hyperloop concept, Magnet, Passenger, Aluminium
+Vacuum train concept: Train, Vacuum, Tunnel, Magnetic levitation
+Parcel locker: Box, Lock, Post office, Smartphone
+Cold-chain logistics: Refrigerator, Truck, Food, Vaccine
+Car-sharing system: Car, Smartphone, City, Key
+Rammed earth: Soil, Wall, Hammer, House
+Wattle and daub: Clay, Straw, Stick, House
+Cork insulation: Cork, Wall, Heat, Tree
+Medium-density fiberboard: Wood, Glue, Pressure, Heat
+Blacksmith forge: Fire, Iron, Anvil, Hammer
+Damascus pattern welding: Steel, Fire, Sword, Hammer
+Injection molding: Plastic, Pressure, Machine, Heat
+Blow molding: Plastic, Bottle, Air, Heat
+Extrusion: Metal, Pressure, Machine, Pasta
+Gutta-percha: Tree, Latex, Malaysia, Rubber
+Celluloid: Plastic, Cotton, Film, Chemistry
+Phase-change textile: Phase-change material, Cloth, Temperature, Wax
+Gore-Tex membrane: Teflon, Cloth, Rain, Membrane
+Anti-corrosion coating: Paint, Rust, Metal, Ship
+Superhydrophobic surface: Lotus, Water, Nanotechnology, Leaf
+Rotating space station: Space station, Wheel, Gravity, Rotation
+Rotating tether launcher: Rope, Rotation, Orbit, Rocket
+Daedalus starship: Spaceship, Nuclear fusion, Star, Rocket
+Icarus starship: Spaceship, Daedalus starship, Star, Engineer
+Generation ark: Spaceship, Family, Farm, Time
+Self-replicating factory: Factory, Robot, Moon, 3D printer
+Stellar lifting: Star, Magnet, Hydrogen, Mining
+Penrose process power station: Black hole, Rotation, Power station, Energy
+Matrioshka shell: Dyson Sphere, Computer, Doll, Star
+Discworld megastructure concept: Planet, Circle, Engineering, Star
+Shellworld: Planet, Sphere, Engineering, Egg
+Kardashev Type II civilization: Civilisation, Star, Dyson Sphere, Energy
+Post-scarcity replicator: 3D printer, Atom, Food, Nanotechnology
+Universal constructor: Robot, John von Neumann, Factory, Computer
+Self-sustaining ecumenopolis: City, Planet, Farm, Megacity
+Self-repairing shoe: Shoe, Self-Healing Polymer, Rubber, Nanotechnology
+Personal air purifier collar: Air, Filter, Collar, Battery
+Pocket water recycler: Water, Filter, Pocket, Recycling
+Shape-shifting suitcase: Suitcase, Shape-memory alloy, Travel, Robot
+Autonomous ironing cabinet: Clothes iron, Robot, Closet, Steam
+Portable soundproof field: Silence, Sound, Noise-canceling headphones, Battery
+Adaptive noise-canceling room: Noise-canceling headphones, House, Silence, Microphone
+Window that stores sunlight: Window, Sunlight, Battery, Glass
+Volumetric telepresence booth: Hologram, Telephone, Camera, Internet
+Thought-controlled cursor: Brain, Computer mouse, Electrode, Computer
+Digital legacy capsule: Memory, Death, Computer, Family
+Instant skill simulator: Simulation, School, Virtual reality, Brain
+Home microbiome monitor: Bacteria, Toilet, Sensor, House
+Closed-loop sleep environment: Sleep, Bed, Sensor, Temperature
+Circadian lighting ceiling: Circadian rhythm, LED, Ceiling, Sun
+Adaptive mattress climate grid: Mattress, Temperature, Sensor, Sleep
+Allergen detector fork: Fork, Peanut, Sensor, Food
+Personal food fermenter: Yeast, Food, Cabbage, House
+Home-grown protein reactor: Protein, Algae, House, Bacteria
+Smart leak-stopping pipe: Pipe, Sensor, Water, Self-Healing Polymer
+Self-healing road surface: Road, Asphalt, Bacteria, Self-Healing Polymer
+Modular floating neighborhood: House, Ocean, City, Boat
+Automated recycling wall: Recycling, Wall, Robot, Garbage
+Household material sorter: Garbage, House, Sensor, Recycling
+Universal repair kiosk: Robot, 3D printer, Tool, City
+Ambient wireless power room: Electricity, Magnet, House, Radio wave
+Long-life solid-state battery: Battery, Lithium, Ceramic, Time
+Smart pedestrian canopy: Umbrella, City, Sensor, Solar Panel
+Climate-adaptive public bench: Bench, Park, Temperature, Solar Panel
+Elder-care assistive exosuit: Exoskeleton, Old age, Robot, Nurse
+Mobility-support smart garment: Clothes, Sensor, Muscle, Artificial muscle
+Wearable fall-prevention airbag: Airbag, Belt, Old age, Sensor
+Universal charging surface: Battery, Table, Electricity, Magnet
+Self-sanitizing public handrail: Stairs, Copper, Ultraviolet, Hand
+Reusable sterile medical patch: Bandage, Silicone, Bacteria, Skin
+Instant household leak sealant: Glue, Pipe, Water, Silicone
+Michelson interferometer: Light, Mirror, Laser, Measurement
+Linear accelerator: Particle, Electricity, Tunnel, Electron
+Large Hadron Collider: Proton, Tunnel, Magnet, Switzerland
+Scintillation detector: Crystal, Light, Radioactivity, Photon
+Maser: Microwave, Laser, Atom, Ammonia
+Cavendish experiment: Gravity, Lead, Balance, Laboratory
+Michelson-Morley experiment: Light, Michelson interferometer, Earth, Speed of light
+Rutherford gold foil experiment: Gold, Atom, Radioactivity, Atomic nucleus
+Franck-Hertz experiment: Electron, Mercury, Atom, Vacuum Tube
+Stern-Gerlach experiment: Silver, Magnet, Atom, Quantum mechanics
+Double-slit experiment: Light, Wave, Electron, Quantum mechanics
+Davisson-Germer experiment: Electron, Crystal, Nickel, Wave
+Super-Kamiokande: Neutrino, Water, Mine, Japan
+Dark matter detector: Dark matter, Mine, Xenon, Sensor
+Vacuum chamber: Vacuum, Pump, Metal, Glass
+Fluorimeter: Light, Ultraviolet, Dye, Laboratory
+Conductivity meter: Water, Electricity, Salt, Measurement
+Differential scanning calorimeter: Calorimeter, Temperature, Computer, Laboratory
+Thermogravimetric analyzer: Balance, Heat, Laboratory, Temperature
+Rheometer: Honey, Rotation, Laboratory, Measurement
+Tensile testing machine: Metal, Force, Machine, Measurement
+Hardness tester: Diamond, Metal, Pressure, Measurement
+Universal testing machine: Machine, Force, Concrete, Laboratory
+Seismometer: Earthquake, Pendulum, Sensor, Electricity
+Magnetometer: Magnet, Compass, Measurement, Satellite
+Fluxgate magnetometer: Magnetometer, Iron, Electricity, Wire
+Hydrophone: Microphone, Ocean, Whale, Submarine
+Argo float: Ocean, Robot, Temperature, Satellite
+Ground-penetrating radar: Radar, Soil, Archaeology, Radio wave
+Spectral imaging system: Camera, Rainbow, Satellite, Prism
+Necker cube: Cube, Optical illusion, Drawing, Brain
+Strange attractor: Chaos, Fractal, Mathematics, Computer
+Cantor set: Line, Infinity, Fractal, Mathematics
+Mandelbrot fractal: Fractal, Computer, Mandelbrot set, Infinity
+Apollonian gasket: Circle, Fractal, Geometry, Bubble
+Latin square: Square, Alphabet, Mathematics, Sudoku
+Hamiltonian path: Graph theory, Path, City, Mathematics
+Eulerian circuit: Bridge, Leonhard Euler, Path, Graph theory
+Traveling salesman problem: Merchant, Map, Mathematics, City
+Knapsack problem: Backpack, Weight, Algorithm, Gold
+Busy Beaver function: Beaver, Turing machine, Mathematics, Infinity
+Hexadecimal system: Number, Computer, Alphabet, Binary code
+Roman numerals: Rome, Number, Stone, Alphabet
+Babylonian base-60 system: Number, Mesopotamia, Clay, Clock
+Logarithm: Mathematics, Number, Table, Book
+Pythagorean triples: Triangle, Number, Rope, Pythagorean theorem
+Archimedean spiral: Spiral, Rope, Geometry, Archimedes
+Conic sections: Cone, Geometry, Knife, Circle
+Ellipse: Circle, Orbit, Geometry, String
+Hyperbola: Conic sections, Geometry, Mathematics, Lamp
+Catenary curve: Chain, Arch, Geometry, Gravity
+Cycloid: Wheel, Geometry, Bicycle, Circle
+B-spline: Computer, Line, Mathematics, Ship
+Voronoi tessellation: Honeycomb, Geometry, Tile, Giraffe
+Graph coloring: Map, Color, Graph theory, Mathematics
+Minimum spanning tree: Tree, Algorithm, Network, Graph theory
+A* search: Star, Algorithm, Map, Maze
+PageRank: Website, Algorithm, Search engine, Vote
+Discrete cosine transform: Wave, Photography, Mathematics, Computer
+Lempel-Ziv compression: Algorithm, Dictionary, Computer, Text
+Diffie-Hellman key exchange: Key, Cryptography, Internet, Prime number
+Modular arithmetic: Clock, Number, Mathematics, Division
+Finite field: Number, Mathematics, Prime number, Algebra
+Hamming distance: Binary code, Mistake, Measurement, Message
+Langton's ant: Ant, Computer, Grid, Chaos
+Game of Life spaceship: Conway's Game of Life, Spaceship, Grid, Cell
+Discovery of fire: Fire, Human, Lightning, Wood
+Peopling of the Americas: Human, Ice, America, Mammoth
+Columbus exchange: Potato, Ship, America, Horse
+Mapping of the ocean floor: Ocean, Map, Sonar, Ship
+Discovery of X-rays: X-ray, Vacuum Tube, Hand, Physicist
+Discovery of electron: Electron, Vacuum Tube, Magnet, Physicist
+Discovery of nucleus: Atomic nucleus, Gold, Radioactivity, Physicist
+Discovery of positron: Cosmic Ray, Antimatter, Magnet, Electron
+Discovery of pulsars: Pulsar, Radio telescope, Student, Alien
+Discovery of quasars: Quasar, Radio telescope, Astronomer, Galaxy
+First spacewalk: Astronaut, Spacesuit, Orbit, Rope
+First interplanetary probe: Venus, Spacecraft, Rocket, Planet
+Eratosthenes: Shadow, Earth, Library, Egypt
+Hipparchus: Star, Greece, Astronomer, Map
+Al-Biruni: Astronomer, India, Mountain, Measurement
+Al-Khwarizmi: Algebra, Mathematician, Number, Baghdad
+Omar Khayyam: Poetry, Algebra, Calendar, Wine
+Al-Jazari: Gear, Engineer, Elephant, Water clock
+Zhang Heng: Earthquake, China, Astronomer, Bronze
+Aryabhata: India, Astronomer, Mathematics, Zero
+Brahmagupta: Zero, India, Mathematician, Astronomy
+Bhaskara II: India, Mathematician, Calculus, Astronomy
+Zu Chongzhi: Pi, China, Mathematician, Calendar
+Fibonacci: Rabbit, Italy, Number, Mathematician
+Tycho Brahe: Star, Nose, Astronomer, Denmark
+Robert Boyle: Gas, Chemist, Pressure, Air
+Antonie van Leeuwenhoek: Microscope, Bacteria, Lens, Netherlands
+Robert Hooke: Cell, Microscope, Spring, Scientist
+Edmond Halley: Comet, Astronomer, England, Orbit
+Leonhard Euler: Mathematician, Bridge, Switzerland, Number
+Mary Anning: Fossil, Beach, Dinosaur, Dog
+Robert Koch: Bacteria, Doctor, Germany, Microscope
+Dmitri Mendeleev: Chemist, Russia, Playing cards, Element
+Emmy Noether: Symmetry, Mathematician, Algebra, Germany
+Henrietta Leavitt: Star, Photography, Astronomer, Distance
+Satyendra Nath Bose: Photon, India, Physicist, Quantum mechanics
+C. V. Raman: Light, India, Physicist, Molecule
+Katherine Johnson: Mathematician, Rocket, Orbit, NASA
+Dorothy Vaughan: Computer, NASA, Mathematician, Programming language
+Grace Hopper: Programming language, Navy, Computer, Bug
+John von Neumann: Computer, Mathematician, Game theory, Memory
+Kurt Gödel: Logic, Mathematician, Austria, Truth
+Barbara McClintock: Corn, Gene, Scientist, Chromosome
+Rachel Carson: Ocean, Writer, Pesticide, Bird
+Jane Goodall: Chimpanzee, Scientist, Forest, Tanzania
+Vera Rubin: Galaxy, Dark matter, Astronomer, Telescope
+Subrahmanyan Chandrasekhar: White dwarf, India, Physicist, Star
+Stephen Hawking: Black hole, Wheelchair, Physicist, Time
+Abdus Salam: Pakistan, Physicist, Electromagnetism, Nobel Prize
+Tu Youyou: Malaria, China, Herb, Scientist
+Jennifer Doudna: Gene, Chemist, RNA, Nobel Prize
+Emmanuelle Charpentier: Bacteria, Gene, Scientist, France
+Katalin Karikó: RNA, Vaccine, Scientist, Hungary
+Drew Weissman: RNA, Vaccine, Doctor, Immune system
+Tim Berners-Lee: Internet, Website, Computer scientist, England
+Geoffrey Hinton: Neural Network, Computer scientist, Brain, Canada
+Katherine Freese: Dark matter, Physicist, Star, Universe
+Sara Seager: Exoplanet, Astronomer, Atmosphere, Light
+Mae Jemison: Astronaut, Doctor, Space Shuttle, Dance
+Neil deGrasse Tyson: Astronomer, Television, Museum, Star
+Carl Sagan: Astronomer, Television, Planet, Book
+Jacques Cousteau: Ocean, Scuba diving, Film, Ship
+Sylvia Earle: Ocean, Scientist, Submarine, Algae
+E. O. Wilson: Ant, Scientist, Biodiversity, Book
+Lynn Margulis: Bacteria, Cell, Scientist, Evolution
+James Lovelock: Earth, Scientist, Atmosphere, Gaia
+Vint Cerf: Internet, Computer scientist, Network, Computer
+Radia Perlman: Network, Tree, Computer scientist, Algorithm
+Frances Arnold: Enzyme, Evolution, Chemist, Nobel Prize
+May-Britt Moser: Brain, Map, Rat, Scientist
+Edvard Moser: Brain, Map, Rat, Norway
+Demis Hassabis: Artificial Intelligence, Chess, Computer scientist, Protein
+Yann LeCun: Neural Network, Computer scientist, Eye, France
+Judea Pearl: Probability, Computer scientist, Artificial Intelligence, Philosophy
+Barbara Liskov: Programming language, Computer scientist, Software, Woman
+El Dorado: Gold, City, Legend, Jungle
+Shangri-La: Mountain, Legend, Paradise, Monastery
+Avalon: Island, Apple, Legend, King
+Utopia: Island, Book, Perfection, Government
+Arcadia: Shepherd, Greece, Paradise, Meadow
+Eden: Garden, Apple, Snake, Paradise
+Tower of Babel: Tower, Language, Bible, Brick
+Labyrinth of Crete: Maze, Bull, Crete, Monster
+Pandora's box: Box, Legend, Woman, Hope
+Icarus wings: Wing, Wax, Sun, Feather
+Holy Grail: Cup, Legend, Knight, Blood
+Philosopher's stone: Alchemy, Stone, Gold, Philosopher
+Fountain of youth: Water, Fountain, Legend, Old age
+Midas touch: Gold, King, Hand, Legend
+Phoenix: Bird, Fire, Legend, Ash
+Kraken: Squid, Ship, Legend, Ocean
+Leviathan: Whale, Monster, Bible, Ocean
+Golem: Clay, Magic, Legend, Life
+Automaton of Talos: Bronze, Robot, Crete, Legend
+Homunculus: Alchemy, Human, Bottle, Life
+Teleportation device: Teleporter, Quantum entanglement, Machine, Travel
+Replicator from science fiction: Food, Machine, Atom, Spaceship
+Warp drive: Spaceship, Spacetime, Engine, Speed of light
+Hyperspace: Space, Spaceship, Dimension, Speed of light
+Wormhole: Black hole, Worm, Spacetime, Tunnel
+Stargate: Star, Gate, Wormhole, Ring
+Multiverse: Universe, Infinity, Quantum mechanics, Bubble
+Time loop: Time, Circle, Time machine, Clock
+Bootstrap paradox: Time machine, Paradox, Book, Circle
+Grandfather paradox: Time machine, Paradox, Family, Death
+Panopticon: Prison, Eye, Tower, Architecture
+Big Brother: Camera, Dictator, Television, Eye
+Sonic screwdriver: Screwdriver, Sound, Doctor, Tool
+Batcomputer: Bat, Computer, Cave, Detective
+Batsuit: Bat, Costume, Armor, Night
+Poké Ball: Ball, Pokémon, Monster, Cage
+Triforce: Triangle, Gold, Magic, Legend
+Infinity Gauntlet: Glove, Infinity, Gemstone, Gold
+Companion cube: Cube, Heart, Video Game, Friend
+Omnitrix: Watch, Alien, DNA, Monster
+Pip-Boy: Computer, Hand, Video Game, Radioactivity
+Dune stillsuit: Desert, Water, Clothes, Filter
+Vibranium: Metal, Meteorite, Africa, Vibration
+Unobtainium: Metal, Mining, Planet, Legend
+Adamantium: Metal, Alloy, Claw, Steel
+Kryptonite: Crystal, Radioactivity, Superhero, Planet
+Backrooms concept: Office, Maze, Fear, Internet
+Liminal space: Door, Corridor, Silence, Dream
+Collective unconscious: Dream, Carl Jung, Human, Psychology
+Archetype: Story, Psychology, Hero, Pattern
+Monomyth: Hero, Story, Travel, Legend
+Axis mundi: Tree, Sky, Earth, Religion
+Mandala: Circle, Buddhism, Sand, Geometry
+Yin-yang: China, Circle, Day, Night
+Ouroboros: Snake, Circle, Alchemy, Infinity
+Labyrinth symbol: Maze, Stone, Spiral, Circle
+Caduceus: Snake, Stick, Wing, Greece
+Ankh: Egypt, Life, Cross, Gold
+Eye of Horus: Eye, Egypt, Falcon, Moon
+Triskelion: Spiral, Three, Stone, Leg
+Möbius infinity symbol: Infinity, Möbius strip, Mathematics, Ribbon
+Alchemical transmutation: Lead, Gold, Alchemy, Fire
+Ice: Water, Cold, Winter, Snow
+Magnetism: Iron, Magnet, Force, Compass
+Bacterium: Cell, Microscope, Life, Yogurt
+Light: Sun, Fire, Lamp, Star
+Ocean: Water, Salt, Earth, River
+Rotor Blade: Helicopter, Wing, Metal, Rotation
+Radiofrequency Coil: Copper, Radio wave, Wire, Magnet
+Game Piece Set: Game, Bone, Dice, Wood
+Semipermeable Membrane: Membrane, Water, Filter, Cell
+Antimatter: Particle accelerator, Matter, Mirror, Positron
+Hologram: Laser, Photography, Light, Mirror
+Einstein-Rosen Bridge: Wormhole, Bridge, Albert Einstein, Black hole
+Cork Stopper: Cork, Bottle, Knife, Tree
+Peppercorn: Pepper, Vine, India, Spice
+Pressure-Sensitive Adhesive: Glue, Rubber, Pressure, Tape
+Round Game Disc: Game, Circle, Stone, Bone
+Air Cushion Skirt: Hovercraft, Rubber, Air, Skirt
+Supersaturated Vapor: Steam, Cold, Cloud, Alcohol
+Lead: Galena, Fire, Metal, Weight
+Probability: Dice, Mathematics, Luck, Number
+Cosmic Ray: Supernova, Space, Atmosphere, Proton
+Stellar Spectral Classification: Star, Prism, Rainbow, Alphabet
+Coral Polyp: Coral, Animal, Ocean, Jellyfish
+Nanotechnology: Atom, Technology, Microscope, Machine
+Self-Healing Polymer: Plastic, Wound, Polymer, Time
+Electrochromic Film: Glass, Electricity, Color, Window
+HEPA Filter: Filter, Dust, Air, Glass
+Electromagnetic Railgun: Electricity, Magnet, Gun, Railway
+Black Rat: Rat, Ship, Plague, Night
+Tsetse Fly: Fly, Africa, Sleep, Blood
+Coronavirus: Virus, Bat, Crown, Lung
+Meteoroid: Asteroid, Rock, Space, Comet
+Earthquake: Earth, Wave, Plate tectonics, Energy
+Space Debris: Satellite, Garbage, Orbit, Explosion
+Geoffrey Chaucer: Poet, England, Story, Horse
+Karl Marx: Philosopher, Factory, Money, Beard
+Sigmund Freud: Dream, Psychology, Doctor, Austria
+Frank Herbert: Desert, Writer, Spaceship, Worm
+Johannes Vermeer: Painter, Pearl, Netherlands, Milk
+Edvard Munch: Painter, Fear, Norway, Sunset
+Soil: Earth, Plant, Worm, Leaf
+Maze: Hedge, Wall, Puzzle, Path
+Energy Bar: Energy, Oat, Chocolate, Honey
+Lollipop: Candy, Stick, Sugar, Child
+Air: Wind, Sky, Oxygen, Planet
+Bleach: Chlorine, Water, Salt, Laundry
+Galena: Lead, Sulfur, Crystal, Mine
+Lupin: Flower, Bean, Wolf, Garden
+Buckwheat: Seed, Flower, Noodle, Field
+Aloe Vera: Cactus, Medicine, Desert, Skin
+Cutting board: Knife, Wood, Vegetable, Kitchen
+Juicer: Fruit, Machine, Orange, Kitchen
+Match: Fire, Stick, Phosphorus, Sulfur
+Lighter: Fire, Gas, Metal, Spark
+Crown: King, Gold, Queen, Gemstone
+Sink: Water, Kitchen, Pipe, Ceramic
+Faucet: Pipe, Water, Metal, Sink
+Band-aid: Wound, Glue, Cotton, Skin
+Pierogi: Dumpling, Potato, Poland, Dough
+Goi cuon: Rice, Shrimp, Vietnam, Vegetable
+Fufu: Cassava, Africa, Water, Dough
+Fuse: Wire, Electricity, Fire, Metal
+Amplifier: Transistor, Sound, Guitar, Electricity
+Remote control: Television, Battery, Button, Radio
+Hair straightener: Hair, Heat, Electricity, Metal
+Fitness tracker: Watch, Heart, Running, Sensor
+Cash register: Money, Shop, Machine, Coin
+Traffic cone: Road, Cone, Plastic, Car
+Catapult: Lever, Rope, Rock, Castle
+Landmine: Bomb, Soil, War, Metal
+Whip: Leather, Horse, Rope, Stick
+Guglielmo Marconi: Radio, Inventor, Italy, Antenna
+Edward Jenner: Cow, Doctor, Vaccine, Smallpox
+Joseph Lister: Surgery, Doctor, Soap, Bacteria
+Francis Crick: DNA, Scientist, England, Spiral
+Ivan Pavlov: Dog, Bell, Scientist, Food
+Ferdinand Magellan: Ship, Explorer, Portugal, Earth
+Roald Amundsen: South Pole, Explorer, Dog, Norway
+Yuri Gagarin: Astronaut, Rocket, Russia, Orbit
+Sergei Korolev: Rocket, Engineer, Russia, Satellite
+Elon Musk: Rocket, Electric car, Money, Mars
+Abraham Lincoln: President, Hat, Slavery, America
+Winston Churchill: War, England, Cigar, Speech
+John Maynard Keynes: Economics, Money, England, Government
+Ruby: Gemstone, Red, Crystal, Blood
+Stadium: Football, Building, Crowd, Sport
+Crutches: Stick, Leg, Hospital, Wood
+Crane: Pulley, Steel, Building, Machine
+Helicopter pad: Helicopter, Roof, Concrete, Hospital
+Artificial womb: Baby, Machine, Embryo, Hospital
+Virtual world platform: Virtual reality, Internet, City, Computer
+Metaverse city: Virtual reality, City, Internet, Avatar
+Weather control station: Weather, Cloud, Machine, Tower
+Cryosleep pod: Sleep, Ice, Spaceship, Astronaut
+Hoverboard: Skateboard, Magnet, Levitation, Superconductor
+Jetpack: Jet engine, Backpack, Human, Rocket
+Invisibility cloak device: Cloak, Light, Metamaterial, Magic
+Lotus: Flower, Pond, Water, Buddhism
+Snorkel: Tube, Swimming, Air, Ocean
+Didgeridoo: Australia, Wood, Music, Termite
+Ocarina: Clay, Flute, Music, Bird
+Kazoo: Voice, Toy, Music, Plastic
+Surfboard: Wave, Wood, Ocean, Foam
+Dice: Bone, Cube, Number, Luck
+Frisbee: Plastic, Plate, Dog, Toy
+Carousel: Horse, Rotation, Music, Child
+Circus: Clown, Elephant, Tent, Acrobat
+Spice route: Spice, Ship, Trade, India
+Teleporter: Travel, Machine, Light, Magic
+Trilobite: Fossil, Ocean, Insect, Time
+Moss: Rock, Plant, Rain, Forest
+Iodine: Seaweed, Chemistry, Salt, Purple
+Pierre de Fermat: Mathematician, Lawyer, Number, France
+Alessandro Volta: Battery, Frog, Physicist, Italy
+André-Marie Ampère: Electricity, Magnet, Physicist, France
+Carl Linnaeus: Flower, Latin, Scientist, Sweden
+Humphry Davy: Chemist, Lamp, Mine, Electricity
+Louis Daguerre: Photography, Silver, Inventor, France
+Bill Gates: Software, Window, Money, Computer
+Metal: Fire, Rock, Ore, Mine
+Land: Earth, Soil, Island, Ocean
+House: Wall, Brick, Wood, Family
+Magnet: Iron, Lightning, Metal, Rock
+Feather: Bird, Wing, Pillow, Duck
+Coral: Ocean, Limestone, Animal, Skeleton
+Star: Sky, Night, Sun, Hydrogen
+Wing: Bird, Feather, Airplane, Fly
+Fox: Dog, Forest, Chicken, Red
+Giraffe: Horse, Neck, Savanna, Leopard
+Octopus: Ocean, Arm, Ink, Squid
+Starfish: Star, Ocean, Fish, Beach
+Flamingo: Bird, Pink, Shrimp, Lake
+Pterodactyl: Dinosaur, Wing, Sky, Fossil
+Neanderthal: Human, Cave, Ice age, Monkey
+Rose: Flower, Love, Thorn, Red
+Robert Fulton: Steamboat, Inventor, River, America
+Tropics: Sun, Jungle, Island, Rain
+Speed: Distance, Time, Car, Cheetah
+Stairs: Ladder, Wood, House, Tower
+Carpenter: Wood, Human, Hammer, Saw
+Tailor: Cloth, Human, Scissors, Needle
+Brewer: Beer, Human, Barley, Yeast
+Prison: Wall, Thief, Police, Lock
+Bucket: Water, Wood, Metal, Well
+Bell: Metal, Sound, Church, Bronze
+Paintbrush: Paint, Hair, Stick, Artist
+Fan: Wind, Paper, Hand, Electric motor
+Delta: River, Ocean, Triangle, Mud
+Iceberg: Ice, Ocean, Mountain, Glacier
+Tundra: Ice, Moss, Plain, Reindeer
+Mouth: Face, Tooth, Tongue, Food
+Beauty: Flower, Mirror, Art, Woman
+Truth: Philosophy, Lie, Light, Science
+Ao dai: Silk, Vietnam, Dress, Woman
+Alien: Planet, Life, Space, UFO
+Elf: Fairy, Forest, Magic, Bow
+Lullaby: Song, Baby, Sleep, Night
+Cyborg: Human, Robot, Machine, Metal
+Swallow: Bird, Spring, Barn, Mud
+Seagull: Bird, Ocean, Beach, Fish
+Kingfisher: Bird, Fish, King, River
+Canary: Bird, Yellow, Mine, Song
+Stingray: Fish, Electricity, Ocean, Sand
+Wasp: Bee, Paper, Insect, Sting
+Centipede: Insect, Leg, Worm, Soil
+Leech: Worm, Blood, Swamp, Water
+Slug: Snail, Garden, Rain, Lettuce
+Mole: Mouse, Tunnel, Garden, Soil
+Foam: Soap, Air, Water, Bubble
+Solder: Tin, Metal, Heat, Lead
+Speaker: Sound, Magnet, Electricity, Music
+Apiary: Bee, Farm, Beehive, Honey
+Beehive: Bee, House, Wood, Wax
+Calligraphy: Ink, Brush, Writing, Art
+Origami: Paper, Japan, Crane, Bird
+Alliance: Country, Treaty, Friend, War
+Dynasty: King, Family, Crown, Emperor
+Passport: Country, Book, Travel, Photography
+Auction: Money, Hammer, Painting, Merchant
+Invoice: Paper, Money, Merchant, Accounting
+Exam: School, Paper, Student, Teacher
+Trophy: Gold, Cup, Sport, Victory
+Sprint: Running, Speed, Sport, Race
+Shelf: Wood, Wall, Book, Nail
+Shadow: Light, Tree, Sun, Wall
+Echo: Sound, Cave, Mountain, Voice
+Scarecrow: Straw, Crow, Field, Clothes
+Silo: Wheat, Tower, Farm, Barn
+Universe: Galaxy, Space, Time, Big Bang
+Cough: Cold, Lung, Smoke, Disease
+Password: Secret, Computer, Lock, Alphabet
+Bug: Insect, Computer, Software, Mistake
+Samurai: Japan, Sword, Warrior, Armor
+Mesopotamia: River, City, Clay, Wheat
+Slide: Child, Playground, Metal, Stairs
+Swing: Rope, Tree, Child, Playground
+Seesaw: Lever, Child, Playground, Wood
+Bubble: Soap, Air, Water, Child
+Confetti: Paper, Party, Color, Scissors
+Proverb: Story, Wisdom, Old age, Language
+Riddle: Question, Puzzle, Language, Sphinx
+Crosswalk: Road, Zebra, Paint, City
+Scaffold: Building, Metal, Bamboo, Worker
+Wrench: Metal, Bolt, Tool, Hand
+Vise: Metal, Screw, Workshop, Tool
+Jack: Car, Lever, Metal, Screw
+Logbook: Ship, Book, Captain, Writing
+Figurehead: Ship, Sculpture, Wood, Mermaid
+Potion: Magic, Bottle, Witch, Herb
+Grimoire: Magic, Book, Witch, Wizard
+Crystal: Salt, Rock, Water, Time
+Horoscope: Star, Zodiac, Newspaper, Fortune teller
+Prophecy: Future, Oracle, Dream, Religion
+Hội An: Lantern, Vietnam, Port, River
+Sapa: Mountain, Rice, Vietnam, Fog
+Đà Lạt: Flower, Vietnam, Pine, Mountain
+Kilimanjaro: Mountain, Africa, Volcano, Snow
+Peninsula: Land, Ocean, Island, Bridge
+Razor: Metal, Beard, Knife, Barber
+Nail polish: Nail, Paint, Hand, Beauty
+Pollination: Bee, Flower, Pollen, Wind
+Hibernation: Bear, Winter, Sleep, Cave
+Instinct: Animal, Brain, Baby, Bird
+Temperature: Heat, Thermometer, Cold, Energy
+Friction: Hand, Force, Wood, Heat
+Wave: Ocean, Wind, Energy, Water
+Capacitance: Electricity, Metal, Capacitor, Physics
+Cube: Square, Geometry, Dice, Box
+Climbing wall: Wall, Mountain, Rope, Sport
+Momentum: Mass, Speed, Physics, Ball
+Resonance: Sound, Wave, Bridge, Glass
+Sphere: Circle, Ball, Geometry, Planet
+Honeycomb: Bee, Wax, Beehive, Honey
+Courier: Message, Bicycle, Human, Letter
+Reading: Book, Eye, Alphabet, Human
+Metalworking: Metal, Hammer, Fire, Blacksmith
+Spool: Thread, Wood, Sewing, String
+Sketchbook: Drawing, Book, Pencil, Artist
+Building blocks: Wood, Toy, Child, Cube
+Action figure: Toy, Superhero, Plastic, Soldier
+Slingshot: Rubber, Stick, Stone, Child
+Galen: Doctor, Rome, Body, Gladiator
+Avicenna: Doctor, Book, Philosopher, Persia
+Ignaz Semmelweis: Doctor, Hand, Soap, Baby
+Paul Ehrlich: Doctor, Dye, Immune system, Germany
+Henri Becquerel: Uranium, Photography, Physicist, France
+Murray Gell-Mann: Quark, Physicist, America, Particle
+Peter Higgs: Mass, Physicist, Particle, Scotland
+Maryam Mirzakhani: Mathematician, Geometry, Iran, Donut
+Georgia O'Keeffe: Painter, Flower, Desert, Skull
+Diego Velázquez: Painter, Spain, King, Mirror
+El Greco: Painter, Spain, Greece, Church
+Hokusai: Wave, Japan, Painter, Mountain
+Tutankhamun: Egypt, Gold, Mask, Child
+Hannibal: Elephant, Mountain, War, Rome
+Spartacus: Gladiator, Slavery, Rome, Freedom
+Bà Triệu: Vietnam, Elephant, Woman, War
+Nguyễn Trãi: Vietnam, Poet, King, Book
+Phan Bội Châu: Vietnam, Japan, Book, Revolution
+Võ Nguyên Giáp: Vietnam, General, War, Mountain
+Trịnh Công Sơn: Vietnam, Song, Guitar, Peace
+Landslide: Mountain, Rain, Mud, Earthquake
+Sandbag: Sand, Bag, Flood, River
+Siren: Alarm, Ambulance, Sound, Police
+Gramophone: Music, Vinyl Record, Horn, Needle
+Jukebox: Music, Coin, Restaurant, Vinyl Record
+Virgil: Poet, Rome, Latin, Hero
+Thomas Kuhn: Science, Revolution, Philosopher, Book
+Donut: Dough, Oil, Sugar, Ring
+Srinivasa Ramanujan: Mathematician, India, Infinity, Notebook
+Jean-Baptiste Lamarck: Giraffe, Evolution, Scientist, France
+John Logie Baird: Television, Inventor, Scotland, Radio
+Konrad Zuse: Computer, Engineer, Germany, Relay
+Carl Jung: Psychology, Dream, Switzerland, Mask
+Fyodor Dostoevsky: Writer, Russia, Prison, Crime
+Antoni Gaudí: Architect, Spain, Mosaic, Church
+Lý Thường Kiệt: Vietnam, General, River, Poetry
+Baker: Bread, Human, Oven, Flour
+Mille-feuille: Pastry, Cream, France, Butter
+# đợt 2: item còn cặp yếu sau đợt 1
+Flax Fibre: Fibre, Agriculture, Plant Thread, Digging Stick
+Granary: Agriculture, Wood, Stone, Pottery
+Sandal: Fibre, Cordage, Leather Lace, Weaving
+Tent: Wood, Cordage, Bone, Leather Lace
+Salt: Fire, Stone, Pottery, Digging Stick
+Obsidian Mirror: Stone, Hammerstone, Red Ochre, Stone Flake
+Grape: Agriculture, Digging Stick, Wood, Domestication
+Malachite: Stone, Hammerstone, Red Ochre, Maul
+Sand Filter Bed: Water Power, Engineering, Stone, Covered Cistern
+Road: Stone, Cart, Engineering, Trade
+Cairn: Stone, Wood, Maps, Rope
+Shaduf: Lever, Rope, Wood, Water Lift Bucket
+Cupola Furnace: Iron, Refractory Brick, Fire, Metallurgy
+Torsion Ballista: Rope, Bronze, Wood, Lever
+Hypocaust: Fire, Refractory Brick, Engineering, Stone
+Roman Screw Press: Archimedes' Screw, Wood, Lever, Agriculture
+Roman Hand Plane: Iron, Wood, Steel, Bronze
+Padded Horse Collar: Leather Lace, Domestication, Textile, Cart
+Water-Powered Stamp Mill: Water Power, Iron, Cam and Follower, Paddle Waterwheel
+Verge Escapement: Gear, Iron, Clock Weight, Lever
+Cranequin Rack and Pinion: Gear, Bronze-Lock Crossbow, Steel, Lever
+Harington's Water Closet: Siphon, Covered Cistern, Terracotta Drain, Pipe Culvert
+Gunter's Chain: Linked Iron Chain, Measurement, Geometry, Iron
+Geneva Drive: Gear, Mechanism, Escapement Clock, Wheel
+Grasshopper Escapement: Escapement Clock, Anchor Escapement, Wood, Mechanism
+Kay's Flying Shuttle: Weaving, Wood, Rope, Wheel
+Spinning Jenny: Plant Thread, Wheel, Spindle Whorl, Wood
+Water Frame: Spinning Jenny, Paddle Waterwheel, Iron, Gear
+Power Loom: Steam Engine, Weaving, Gear, Iron
+Great Theodolite: Telescope, Geometry, Bronze, Maps
+Ballcock Float Valve: Lever, Copper, Covered Cistern, Siphon
+Camera Lucida: Optics, Triangular Optical Prism, Glass, Art
+Périnet Piston Valve: Music, Copper, Steam Piston, Bronze
+Deere's Steel Plough: Steel, Iron Ploughshare, Agriculture, Domestication
+Daguerreotype Plate: Camera Obscura, Copper, Chemistry, Optics
+Wet Collodion Plate: Daguerreotype Plate, Glass, Chemistry, Photography
+Aluminium Electrolytic Capacitor: Leyden Jar, Electricity, Chemistry, Metallurgy
+Electrical Contact Blank: Copper, Electricity, Metallurgy, Casting
+Gyrocompass: Flywheel, Electricity, Compass, Navigation
+Triode Audion Tube: Vacuum Tube, Electricity, Glass, Radio
+Bush Differential Analyser: Gear, Mathematics, Electricity, Babbage Difference Engine
+Nylon 66: Chemistry, Textile, Factory, Plastic
+Engelbart's Computer Mouse: Computer, Wheel, Wood, Electronics
+Processor Package: Semiconductor, Computer, Electronics, Plastic
+Out-of-Africa migration: Africa, Migration, Foot, Desert
+Archery: Bow, Arrow, Hunter, Feather
+Basket weaving: Reed Panpipes, Basket, Straw, Plant Thread
+Çatalhöyük: Adobe brick, City, Wheat, Mural
+Adobe brick: Clay, Straw, Sun, Water
+Bitumen: Oil, Sand, Heat, Lake
+Broom: Straw, Wood, Witch, House
+Drinking straw: Straw, Water, Paper, Cup
+Keel: Ship, Wood, Ocean, Boat
+Imhotep: Pyramid, Architecture, Medicine, Doctor
+Activated carbon: Coal, Water, Heat, Steam
+Anvil: Iron, Hammer, Blacksmith forge, Steel
+Bloomery furnace: Iron, Coal, Clay, Fire
+Chalk: Limestone, Ocean, School, Stone
+Polynesian navigation: Star, Ocean, Canoe, Bird
+World tree: Tree, Legend, Sky, Earth
+Earplugs: Foam, Music, Beeswax, Noise
+Golden Fleece: Sheep, Gold, Legend, Ship
+Boxing: Boxing glove, Sword, Leather, Sport
+Magic square: Number System, Mathematics, Magic, China
+Coinage: Gold, Silver, Hammer, King
+Leprosy: Bacteria, Skin, Medicine, Foot
+Senate: Law, King, Democracy, Rome
+Go board game: Stone, China, Wood, War
+Ramayana: India, Story, Poem, Legend
+Embryogenesis: Egg, Cell, Microscope, Heart
+Water cycle: Rain, Ocean, Cloud, River
+Tidal bore: Moon, River, Wave, Ocean
+Euclidean algorithm: Euclid, Algorithm, Number System, Geometry
+Theophrastus: Plant, Greece, Writing, Philosophy
+Civil service: Government, Writing, Law, Examination
+Wheelbarrow: Wheel, Wood, Garden, Cart
+Venus de Milo: Greece, Stone, Museum, Clay sculpture
+Public restroom: Public Toilet, City, Soap, Sink
+Ship of Theseus: Ship, Philosophy, Wood, Time
+Codex: Book, Parchment, Writing, Leather
+Paper making: Paper, Water, Tree, Plant Thread
+Ptolemy: Earth, Maps, Astronomy, Greece
+Plague of Cyprian: Virus, Rome, Infectious Disease, Medicine
+Liu Hui: China, Geometry, Mathematics, Circle
+Crop rotation: Wheat, Bean, Soil, Field
+Incense clock: Smoke bomb, Clock, China, Fire
+Three-field system: Field, Wheat, Village, Farmer
+Knight's tour: Chess, Knight, Horse, Mathematics
+One Thousand and One Nights: Story, King, Night, Magic
+Nebula: Gas, Star, Hydrogen, Telescope
+Surfing: Wave, Surfboard, Beach, Ocean
+Ibn Sina: Medicine, Doctor, Book, Philosophy
+Movable type: Metal, Ink, Printing, Alphabet
+Shen Kuo: China, Compass, Mathematics, Mountain
+Excalibur: Sword, Lake, King, Magic
+Jury trial: Law, Judge, Democracy, Truth
+Camelot: Castle, King, Knight, Legend
+Mortgage: House, Bank, Money, Contract
+Ibn al-Nafis: Lung, Heart, Blood, Doctor
+Sovereign default: Bank, Government, Money, War
+Noh theatre: Mask, Japan, Theatre, Song
+Harpsichord: Piano, Feather, Wood, Music
+Fencing: Sword, Mask, Knight, Sport
+Tea oxidation: Tea, Oxygen, Leaf, Heat
+Voyages of Zheng He: China, Ship, Africa, Compass
+Fall of Constantinople: Cannon, Wall, Castle, Gunpowder
+The Birth of Venus: Painting, Ocean, Shell, Italy
+Dry dock: Ship, Water, Concrete, Shipyard
+Loofah: Luffa Gourd, Sun, Skin, Soap
+David by Michelangelo: Stone, Renaissance, Italy, Clay sculpture
+Prosthetic limb: Foot, Wood, Metal, Doctor
+Circumnavigation of Earth: Ship, Earth, Maps, Compass
+Magellan-Elcano circumnavigation: Ferdinand Magellan, Ship, Earth, Ocean
+Curling: Ice, Stone, Broom, Scotland
+Andreas Vesalius: Anatomy, Doctor, Book, Muscle
+Screwdriver: Screw, Metal, Wood, Hammer
+Optical microscope: Lens, Light, Glass, Cell
+Wheelchair: Chair, Wheel, Hospital, Foot
+Estuary: River, Ocean, Salt, Bird
+Hamlet: King, Theatre, Ghost, Poison
+Kabuki: Japan, Theatre, Dancing, Mask
+William Harvey: Blood, Heart, Doctor, Experiment
+Fermat's Last Theorem: Pierre de Fermat, Mathematics, Equation, Book
+Tulip mania: Tulip, Money, Market, Netherlands
+Tulip speculation: Tulip mania, Contract, Merchant, Flower
+Ball lightning: Lightning, Sphere, Storm, Glass
+Logarithmic spiral: Logarithm, Spiral, Shell, Geometry
+Pascal triangle: Geometry, Number System, Probability, Mathematics
+Involute curve: Circle, Geometry, Gear, Rope
+Gottfried Wilhelm Leibniz: Calculus, Mathematics, Philosophy, Germany
+Constitutional monarchy: King, Law, Democracy, Government
+Binary number system: Number System, Mathematics, Computer, Electricity
+Enlightenment: Philosophy, Book, Light, Newspaper
+Rocking chair: Chair, Curved Wooden Rocker, Wood, House
+Seven Bridges of Königsberg: Bridge, River, Leonhard Euler, Island
+Symphony: Music, Orchestra, Violin, Composer
+Galvanization: Zinc, Steel, Iron, Rust
+Goldbach conjecture: Prime number, Mathematics, Number System, Equation
+Capacitor: Electricity, Metal, Paper, Glass
+Clinical trial: Medicine, Hospital, Scientist, Doctor
+Scurvy prevention: Orange, Ship, Lemon, Doctor
+Euler identity: Leonhard Euler, Equation, Circle, Mathematics
+Laissez-faire economics: Market, Government, Trade, Freedom
+Binomial nomenclature: Carl Linnaeus, Plant, Writing, Book
+Cook's Pacific voyages: Pacific Ocean, Ship, Maps, New Zealand
+Address system: Post office, House, Number System, Road
+Flamenco: Dancing, Spain, Electric Guitar, Song
+Economies of scale: Factory, Market, Money, Assembly line
+Photosynthesis: Sun, Leaf, Water, Plant
+Checks and balances: Law, Senate, Government, King
+Universal basic income: Money, Government, City, Bank
+Carl Friedrich Gauss: Mathematics, Prime number, Germany, Magnet
+Ombudsman institution: Ombudsman, Government, Law, Democracy
+Mount Tambora eruption: Volcano, Rain, Mountain, Snow
+Contact process: Sulfur, Platinum, Oxygen, Factory
+Doorbell: Bell, House, Electricity, Window
+Electrochemical synthesis: Electricity, Chemistry, Electrolysis, Salt
+Catalysis: Chemistry, Platinum, Enzyme, Energy
+Croissant: Butter, Bread, France, Moon
+Perovskite crystal: Crystal, Oxygen, Chemistry, Titanium
+Vulcanization: Rubber, Sulfur, Heat, Chemistry
+Express mail: Post office, Horse, Plane, Telegraph
+Glacier: Snow, Mountain, Ice, River
+Doppler effect: Sound, Wave, Train, Star
+Cooperative movement: Farmer, Market, Democracy, Bread
+Deadbolt: Padlock, Steel, Key, Window
+Women's suffrage movement: Democracy, Newspaper, Law, Universal suffrage
+Safety Pin: Needle, Wire, Clothing, Steel
+Hurricane eye: Storm, Ocean, Eye, Wind
+Laboratory pipette: Glass, Laboratory, Water, Chemistry
+Sewer manhole: Road, Iron, City, Water
+Foucault pendulum: Pendulum clock experiment, Earth, Iron, Wire
+Pneumatic tube: Post office, Wind, Metal, Pipe Culvert
+Polar vortex: North Pole, Wind, Winter, Ice
+Aquifer: Rain, Sand, Stone, Water
+Anaerobic digester: Bacteria, Methane, Cow, Heat
+Charles Darwin: Natural selection, Ship, Bird, Scientist
+Red Cross: Hospital, War, Nurse, Switzerland
+Mattress spring: Bed, Steel, Wire, Mattress
+Capital by Marx: Karl Marx, Money, Book, Factory
+Marxian economics: Karl Marx, Economy, Factory, Money
+Wolf-Rayet star: Star, Wind, Heat, Helium
+Sprinkler: Water, Garden, Metal, Fire
+National park system: Forest, Government, Mountain, Bear
+Abyssal plain: Ocean, Clay, Darkness, Deep-sea submersible
+Snooker: Billiards, Table, England, Sphere
+Autoclave: Steam, Hospital, Bacteria, Metal
+Incubator for newborns: Incubator, Hospital, Heat, Nurse
+Direct current transmission: Electricity, Wire, Copper, Power line
+Judo: Japan, Wrestling, Clothing, Karate
+Mitosis: Cell, Chromosome, DNA Double Helix, Microscope
+Dishwasher: Water, Plate, Electricity, Soap
+Hole punch: Paper, Metal, Hammer, Lever
+Gramophone record: Music, Gramophone, Vinyl, Circle
+Liquid crystal: Crystal, Water, Heat, Light
+Activation energy: Energy, Chemistry, Heat, Match
+Pension system: Money, Government, Bank, Germany
+The Starry Night: Star, Oil Paint, Night, Vincent van Gogh
+Peano curve: Curve, Geometry, Mathematics, Mandelbrot fractal
+Supply and demand: Market, Money, Merchant, Curve
+Wastewater treatment: Water, Bacteria, City, Sand
+Hilbert curve: David Hilbert, Curve, Geometry, Mandelbrot fractal
+Immunotherapy: Cancer, Antibody, Medicine, Cell
+Toilet roll holder: Toilet paper, Metal, Wall, Wood
+Cryostat: Liquid nitrogen, Ice, Steel, Vacuum Tube
+Toaster: Bread, Electricity, Heat, Metal
+Minimum wage: Money, Law, Factory, Government
+Projector: Light, Lens, Cinema, Wall
+Time machine: Time, Clock, Mechanism, Story
+Radiotherapy: Radioactivity, Cancer, Hospital, Doctor
+Filing cabinet: Paper, Metal, Drawer, Secretary
+Ecological succession: Forest, Grass, Time, Moss
+Dream logic: Dream, Philosophy, Night, Sigmund Freud
+Drum kit: Music, Wood, Leather, Metal
+Metallic bond: Metal, Electron, Copper, Chemistry
+Peatland: Peat, Moss, Water, Swamp
+Remittance: Money, Migration, Bank, Post office
+Tensor calculus: Calculus, Geometry, Mathematics, Physics
+Air conditioner: Ice, Wind, Electricity, House
+Film editing: Cinema, Scissors, Tape, Story
+First powered flight: Plane, Engine, Wind, Bicycle
+The Thinker sculpture: Auguste Rodin, Bronze, Philosophy, Museum
+Albert Einstein: Special relativity, Physics, Light, Gravity
+Freeze-drying: Ice, Coffee, Vacuum Tube, Food
+Roundabout: Road, Circle, Car, City
+Film score: Music, Cinema, Orchestra, Violin
+Ford Model T: Henry Ford, Car, Assembly line, Steel
+Seaplane: Plane, Water, Boat, Lake
+Decathlon: Marathon, Spear, Greece, Olympic Games
+Vitamin discovery: Rice, Medicine, Scientist, Orange
+Concentrated solar power: Sun, Mirror, Steam, Salt
+Ozone layer: Oxygen, Sun, Sky, Earth
+Red giant: Star, Sun, Helium, Heat
+Tree-ring climate record: Tree, Rain, Time, Scientist
+Total war: War, Factory, City, Bomb
+Trench warfare: War, Clay, Soldier, Barbed Wire
+Sonar: Sound, Submarine, Ocean, Dolphin
+Cloverleaf interchange: Road, Clover, Bridge, Car
+Anime production: Animation, Japan, Television, Pencil
+Armistice: War, Treaty, Paper, Soldier
+Noether's theorem: Emmy Noether, Physics, Energy, Mathematics
+Bauhaus: Architecture, Germany, School, Chair
+May Fourth Movement: China, School, Newspaper, Revolution
+Baguette: Bread, France, Oven, Flour
+Diplomatic passport: Passport, Government, Treaty, Plane
+North Atlantic Oscillation: Ocean, Wind, Winter, Pressure
+Tissue box: Paper, Cough, Tree, Table
+Pauli exclusion principle: Wolfgang Pauli, Electron, Quantum mechanics, Physics
+Born rule: Max Born, Probability, Quantum mechanics, Wave
+Egg timer: Egg, Clock, Sand, Water
+Quantum superposition: Quantum mechanics, Cat, Wave, Electron
+Ultracentrifuge: Centrifuge, Laboratory, Blood, Electric Motor
+Quantum tunneling: Quantum mechanics, Tunnel, Electron, Wall
+Paul Dirac: Antimatter, Electron, Physics, Equation
+Great Depression: Bank, Wall Street Crash of 1929, Factory, Money
+Wall Street Crash of 1929: Stock exchange, Money, Bank, Newspaper
+Cellulose insulation: Newspaper, House, Heat, Wall
+Deep-sea submersible: Submarine, Ocean, Titanium, Scientist
+Dust Bowl: Wind, Soil, Drought, Farm
+Gravimeter: Gravity, Mass, Measurement, Earth
+Cyclotron: Magnet, Proton, Electricity, Spiral
+Genetic drift: Gene, Probability, Island, Natural selection
+Pinball machine: Metal, Electricity, Arcade, Sphere
+Discovery of neutron: Neutron, Physics, Radioactivity, Scientist
+Electronegativity: Electron, Chemistry, Periodic table, Fluorine
+International Style: Architecture, Glass, Steel, Concrete
+Dark matter hypothesis: Galaxy, Gravity, Telescope, Darkness
+New Deal: Great Depression, Government, Dam, Bank
+Cherenkov radiation: Light, Water, Nuclear fission reactor, Electron
+Gross domestic product: Economy, Factory, Money, Market
+Penrose triangle: Geometry, Penrose tiling, Eye, Art
+pH meter: Sulfuric Acid, Electricity, Measurement, Glass
+Laminated composite: Glass, Plastic, Wood, Carbon
+Quantum entanglement: Quantum mechanics, Photon, Electron, Twins
+Muon: Cosmic Ray, Electron, Physics, Mountain
+Hindenburg disaster: Airship, Hydrogen, Fire, Germany
+Operations research: Mathematics, War, Radar, Factory
+Photocopier: Paper, Light, Electricity, Ink
+Fantasia: Animation, Music, Orchestra, Cinema
+Green screen: Cinema, Screen, Computer, Wall
+Rotational molding: Plastic, Heat, Wheel, Mold
+Duct tape: Fabric, Plastic, Rubber, War
+Epigenetics: Gene, Chemistry, DNA Double Helix, Cell
+First controlled nuclear chain reaction: Uranium, Graphite, Neutron, Physics
+Nuclear fission reactor: Uranium, Neutron, Water, Steam
+Bengal famine of 1943: India, Rice, War, Drought
+The Little Prince: Fox, Rose, Desert, Planet
+Category theory: Mathematics, Arrow, Topology, Set theory
+Diaper: Cotton, Plastic, Milk, Nurse
+Neutron scattering instrument: Neutron, Crystal, Nuclear fission reactor, Laboratory
+Seamount: Mountain, Ocean, Volcano, Coral
+Venture capital: Money, Computer, Merchant, Bank
+Cold War: Nuclear bomb, Berlin Wall, War, Ice
+Partition of India: India, Pakistan, Train, Maps
+Sediment core: Ocean, Drill, Clay, Time
+Sitcom: Television, Joy, Sofa, Love
+Supersonic aircraft: Plane, Sound, Jet engine, Speed
+Anti-apartheid movement: South Africa, Freedom, Nelson Mandela, Law
+Berlin Airlift: Plane, Germany, Coal, Cold War
+Cellular automaton: Computer, Mathematics, Cell, Algorithm
+Claude Shannon: Electricity, Mathematics, Telephone, Computer
+Double-blind trial: Medicine, Eye, Doctor, Experiment
+Marshall Plan: Money, Europe, Factory, Ship
+Marshall Plan reconstruction: Marshall Plan, Brick, City, Steel
+Richard Feynman: Physics, Quantum mechanics, Drum kit, Photon
+Vinyl Record: Vinyl, Music, Needle, Circle
+Von Neumann machine: John von Neumann, Computer, Memory, Programming
+Arms race: Nuclear bomb, Missile, Cold War, Race
+Center-pivot irrigation: Water, Wheel, Field, Circle
+Nuclear deterrence: Nuclear bomb, Fear, Submarine, Treaty
+Calvin cycle: Leaf, Carbon dioxide, Sugar, Photosynthesis
+Cladistics: Tree, Fossil, Gene, Natural selection
+Comet nucleus: Ice, Comet, Dust, Orbit
+Reflective insulation: Aluminium foil, House, Heat, Mirror
+Fast breeder reactor: Plutonium, Neutron, Sodium, Nuclear fission reactor
+Pultrusion: Glass, Plastic, Heat, Rope
+Basic oxygen steelmaking: Oxygen, Iron, Steel, Factory
+Bubble chamber: Bubble, Hydrogen, Electron, Magnet
+Plasmid: Bacteria, DNA Double Helix, Circle, Gene
+Food irradiation: Food, Radioactivity, Bacteria, Strawberry
+Polycarbonate: Plastic, Glass, Chemistry, Glasses
+Printer: Ink, Paper, Computer, Printing
+Machine translation: Computer, Language, Dictionary, Book
+Cesium clock: Clock, Electron, Microwave, Time
+Gel electrophoresis: DNA Double Helix, Electricity, Jelly, Laboratory
+Hovercraft: Boat, Wind, Fan, Rubber
+Tiltrotor aircraft: Helicopter, Plane, Screw Propeller, Engine
+Finite element method: Geometry, Computer, Mathematics, Bridge
+Minamata disease disaster: Mercury, Fish, Factory, Japan
+Neutrino: Sun, Physics, Neutron, Ghost
+Chien-Shiung Wu: Physics, Experiment, China, Radioactivity
+Parallel universe: Universe, Quantum mechanics, Mirror, Story
+Ultra-high-molecular-weight polyethylene: Polyethylene, Rope, Chemistry, Helmet
+Market failure: Market, Government, Money, Poison
+Project Orion spacecraft: Nuclear bomb, Rocket, Mars, Steel
+Gravity assist: Planet, Rocket, Gravity, Orbit
+Power armor: Armor, Robot, Battery, Soldier
+Special economic zone: Factory, Port, Trade, China
+Technosignature: Alien, Radio telescope, City, Star
+The Twilight Zone: Television, Alien, Story, Night
+Aral Sea ecological disaster: Lake, Cotton, Ship, Desert
+Dyson swarm: Solar Panel, Star, Satellite, Mercury planet
+First laser: Ruby, Light, Mirror, Laboratory
+Hydrogel: Water, Plastic, Jelly, Contact lens
+Metal matrix composite: Metal, Pottery, Aluminium, Carbon
+Oleophobic coating: Oil, Glass, Smartphone, Teflon
+Paralympic Games: Olympic Games, Wheelchair, Marathon, Medal
+Tuk-tuk: Bicycle, Engine, Taxi, India
+Heliosphere: Sun, Wind, Magnet, Bubble
+Impossible cube: Cube, Eye, Geometry, Art
+Radioisotope thermoelectric generator: Plutonium, Heat, Electricity, Rocket
+Mutually assured destruction: Nuclear bomb, Missile, Fear, Cold War
+Web-shooter: Spider, Web, Glue, Superhero
+Zeolite catalyst: Crystal, Oil, Chemistry, Clay
+Decision tree algorithm: Tree, Algorithm, Computer, Data
+Doctor Who: Time machine, Television, Doctor, England
+Nuclear test ban: Treaty, Nuclear bomb, Desert, Government
+Pathogen surveillance: Virus, Laboratory, Maps, Computer
+Discovery of cosmic microwave background: Radio telescope, Pigeon, Big Bang theory, Microwave
+Higgs mechanism: Peter Higgs, Physics, Mass, Quantum mechanics
+The Beatles on television: Television, Electric Guitar, Song, England
+First AI chatbot: Computer, Language, Doctor, Programming
+Ice core: Ice, Drill, Bubble, Antarctica
+Star Trek: Spaceship, Television, Alien, Star
+Dilithium crystal: Crystal, Star Trek, Lithium, Warp drive
+Jocelyn Bell Burnell: Pulsar, Radio telescope, Astronomy, Scientist
+Vaccination campaign: Vaccine, Nurse, City, Syringe
+2001: A Space Odyssey: Cinema, Computer, Moon, Space station
+Monolith from 2001: Stone, Moon, Alien, 2001: A Space Odyssey
+Reggae: Electric Guitar, Song, Island, Drum kit
+String theory: Physics, Violin, Quantum mechanics, Gravity
+Boeing 747: Plane, Jet engine, Airport terminal, Ocean
+Margaret Hamilton: Programming, Moon, Rocket, Computer
+Waterproof breathable membrane: Teflon, Clothing, Rain, Semipermeable Membrane
+Aquaponics: Fish, Plant, Water, Hydroponics
+Game of Life glider: Conway's Game of Life, Glider, Computer, Cell
+Haptic interface: Computer, Skin, Electric Motor, Robot
+IMAX: Cinema, Screen, Projector, Mountain
+Epidemiological transition: Medicine, Virus, Heart, City
+First email: Computer, Post office, Telegraph, Internet
+P versus NP problem: Algorithm, Computer, Mathematics, Time
+P vs NP: Algorithm, Mathematics, Computer, Sudoku
+Stellar black hole: Star, Black hole, Supernova, Gravity
+Wildlife corridor: Forest, Road, Bridge, Deer
+Photocatalysis: Light, Chemistry, Titanium, Water
+Pioneer probes: Rocket, Jupiter, Radio, Gold
+First mobile phone call: Telephone, Radio, Battery, City
+Hip-hop: Vinyl Record, Dancing, Poem, City
+Rotavirus: Virus, Water, Stomach, Wheel
+Atomic layer deposition: Semiconductor, Gas, Electron, Vacuum Tube
+Holodeck: Hologram, Star Trek, Virtual reality, House
+Sous-vide cooking: Meat, Water, Plastic bag, Thermometer
+Wave Energy Converter: Wave, Electricity, Ocean, Electric Motor
+Orbital tether: Orbit, Rope, Satellite, Moon
+Four color theorem: Maps, Computer, Mathematics, Oil Paint
+Microfinance: Microcredit, Money, Village, Farmer
+Seveso disaster: Factory, Poison, Chlorine, Italy
+Tangshan earthquake: Earthquake, China, Coal, City
+Deep-sea vent ecosystem: Hydrothermal vent, Crab, Bacteria, Ocean
+Hydrothermal vent: Ocean, Volcano, Hot spring, Sulfur
+Leslie Lamport: Computer, Clock, Mathematics, Algorithm
+Love Canal environmental crisis: Poison, School, Canal, Factory
+Disaster relief agency: Earthquake, Helicopter, Hospital, Government
+Inflationary cosmology: Universe, Balloon, Big Bang theory, Physics
+Paramotor: Parachute, Engine, Wind, Fan
+Sea-level rise: Ocean, Glacier, Heat, City
+Rubik's Snake: Rubik's Cube, Lizard, Geometry, Plastic
+TGV: Train, France, Electricity, Speed
+E.T. the Extra-Terrestrial: Alien, Cinema, Bicycle, Moon
+MEMS: Semiconductor, Mechanism, Microscope, Sensor
+Permian-Triassic extinction: Volcano, Ocean, Fossil, Trilobite
+Prion: Enzyme, Cow, Brain, Infectious Disease
+DNS: Internet, Telephone, Number System, Computer
+Nintendo Entertainment System: Video Game, Japan, Television, Mushroom
+Rule 110 cellular automaton: Cellular automaton, Turing machine, Computer, Mathematics
+Bhopal disaster: Factory, Poison, India, Night
+FTSE 100: Stock exchange, England, Merchant, Number System
+Patient zero concept: Virus, Doctor, Hospital, Contact tracing
+Shape-memory polymer: Plastic, Heat, Memory, Shape-memory alloy
+La Niña: Pacific Ocean, Ice, Wind, El Niño
+Mycoprotein: Mushroom, Meat, Fermentation, Factory
+Zero-knowledge proof: Cryptography, Mathematics, Cave, Computer
+Challenger disaster: Space shuttle, Ice, Rubber, Explosion
+The Legend of Zelda: Video Game, Sword, Triforce, Castle
+Transparent aluminum concept: Aluminium, Glass, Star Trek, Light
+Electronic toll collection: Toll, Car, Radio, Road
+Montreal Protocol: Ozone layer, Treaty, Refrigerator, Canada
+OLED display: Screen, Carbon, Light, Electricity
+Photonic crystal: Crystal, Light, Butterfly, Photon
+Parkour: City, Wall, Gymnastics, France
+Exxon Valdez ecological impact: Oil, Ship, Seagull, Ocean
+The Simpsons: Animation, Television, Donut, Sofa
+Engineered bamboo: Bamboo, Glue, Heat, Architecture
+Managed retreat: Ocean, House, Storm, Government
+Humanitarian corridor: War, Road, Red Cross, Bread
+Infinity Stones: Ruby, Universe, Infinity Gauntlet, Magic
+Paleocene-Eocene Thermal Maximum: Heat, Fossil, Carbon dioxide, Ocean
+Sonic the Hedgehog: Video Game, Hedgehog, Ring, Speed
+Street Fighter II: Video Game, Boxing, Karate, Arcade
+Convention on Biological Diversity: Treaty, Forest, Ecosystem, Government
+Food pyramid: Food, Pyramid, Bread, Doctor
+Magnetar: Neutron star, Magnet, X-Ray Machine, Star
+Planetary defense: Asteroid, Rocket, Earth, Telescope
+Snow Crash: Internet, Virus, Book, Virtual reality
+Snowball Earth: Ice, Earth, Glacier, Volcano
+Directed evolution: Enzyme, Bacteria, Laboratory, Natural selection
+Transit-oriented development: Train, City, House, Bicycle
+First commercial smartphone: Telephone, Computer, Screen, Battery
+Great Oxidation Event: Oxygen, Bacteria, Iron, Ocean
+Reproductive health: Medicine, Hospital, Egg, Nurse
+Super-resolution microscope: Microscope, Laser, Cell, Computer
+Autonomous agent: Robot, Artificial Intelligence, Computer, Algorithm
+First observation of Bose-Einstein condensate: Laser, Ice, Satyendra Nath Bose, Physics
+Self-cleaning coating: Lotus, Window, Rain, Nanotechnology
+Algorithmic bias: Algorithm, Data, Judge, Artificial Intelligence
+First cloned mammal: Sheep, Egg, DNA Double Helix, Scotland
+Smart textile: Fabric, Sensor, Clothing, Computer
+Bishop ring: Space station, Ring, Carbon, Ocean
+Cassini-Huygens mission: Saturn, Rocket, Radio, Titan
+Dietary reference intake: Food, Medicine, Number System, Milk
+Pharmacogenomics: Medicine, Gene, DNA Double Helix, Laboratory
+Half-Life: Video Game, Scientist, Alien, Laboratory
+Metagenomics: DNA Double Helix, Soil, Bacteria, Computer
+Personalized medicine: Medicine, Gene, Doctor, Computer
+Board game cafe: Coffee, Dice, Table, Chess
+Internet of Things: Internet, Sensor, Refrigerator, Lamp
+SpongeBob SquarePants: Sponge, Animation, Ocean, Television
+Dot-com crash: Internet, Stock exchange, Money, Browser
+Navier–Stokes existence problem: Fluid dynamics, Mathematics, Equation, Water
+Supervolcano: Volcano, Caldera, Ash, Heat
+Blue Planet documentary: Ocean, Television, Camera, Dolphin
+Columbia shuttle disaster: Space shuttle, Foam, Wing, Heat
+European heatwave of 2003: Sun, Europe, Heatwave, Drought
+Optical lattice clock: Laser, Clock, Electron, Crystal
+Simulation hypothesis: Computer, Universe, Philosophy, Virtual World
+Graphene: Graphite, Adhesive tape, Carbon, Electron
+Microplastic pollution: Plastic, Ocean, Fish, Clothing
+Millau Viaduct: Bridge, France, Steel, Fog
+World of Warcraft: Internet, Dragon, Sword, Video Game
+Contactless payment: Money, Radio, Smartphone, Bank
+Hayabusa sample return: Asteroid, Japan, Rocket, Falcon
+Living building: Architecture, Garden, Solar Panel, Rain
+Net-zero building: Solar Panel, House, Window, Architecture
+Self-healing concrete: Concrete, Bacteria, Limestone, Water
+Livestream: Camera, Internet, Video, Smartphone
+Portal gun: Wormhole, Video Game, Laser, Wall
+SCP Foundation concept: Internet, Fear, Story, Laboratory
+LHC ATLAS detector: Large Hadron Collider, Magnet, Computer, Muon
+Parametric architecture: Computer, Architecture, Curve, Algorithm
+The Three-Body Problem: Star, Alien, Book, China
+Fei-Fei Li: Artificial Intelligence, Camera, Computer, Cat
+Lunar lava tube base: Moon, Cave, Volcano, House
+Perovskite solar cell: Perovskite crystal, Solar Panel, Ink, Sun
+Planetary boundaries: Earth, Climate, Circle, Scientist
+Ride-hailing platform: Taxi, Smartphone, Maps, Car
+Arab Spring: Revolution, Smartphone, City, Freedom
+Synthetic organism: Bacteria, DNA Double Helix, Computer, Laboratory
+Volumetric capture: Camera, Hologram, Computer, Dancing
+Andrew Ng: Artificial Intelligence, School, Computer, Teacher
+Rogue planet: Planet, Darkness, Night, Gravity
+First observation of Higgs boson: Large Hadron Collider, Peter Higgs, Computer, Proton
+Interstellar: Cinema, Black hole, Corn, Spaceship
+Explainable AI: Artificial Intelligence, Neural network in brain, Light, Law
+First CRISPR-edited crop: CRISPR-Cas9, Mushroom, Corn, Field
+Celeste video game: Video Game, Mountain, Snow, Fear
+Parasite film: Cinema, Korea, House, Rain
+DART mission: Asteroid, Rocket, Darts, Moon
+Elden Ring: Video Game, Ring, Knight, Tree
+Everything Everywhere All at Once: Cinema, Multiverse, Bagel, Washing machine
+Home microgrid battery wall: Battery, House, Solar Panel, Wall
+Lunar Gateway: Moon, Space station, Orbit, Rocket
+Personal data vault: Data, Key, Bank, Computer
+Pocket DNA analyzer: DNA Double Helix, Smartphone, Sensor, Laboratory
+Adaptive learning desk: Desk, School, Artificial Intelligence, Screen
+Global biodiversity archive: DNA Double Helix, Library, Seed, Ice
+Instant privacy glass: Glass, Electrochromic Film, Curtain, Electricity
+Non-invasive glucose patch: Glucose, Skin, Sensor, Glue
+Personal emergency beacon mesh: Radio, Satellite, Mountain, Battery
+Programmable light wall: LED, Wall, Programming, Screen
+Regenerative dental patch: Tooth, Stem cell, Enzyme, Hydrogel
+Self-cleaning kitchen surface: Table, Titanium, Light, Bacteria
+Smart reusable packaging: Paper, Sensor, Bottle, Recycling plant
+Atmospheric water backpack: Backpack, Fog, Water, Desert
+Automatic shoe-cleaning entryway: Shoe, Water, House, Robot
+Context-aware memory assistant: Memory, Artificial Intelligence, Glasses, Diary
+Food freshness scanner: Food, Laser, Bacteria, Smartphone
+Low-cost household robot: Robot, House, 3D printer, Artificial Intelligence
+Portable fusion battery concept: Fusion Reactor, Battery, Hydrogen, Backpack
+Pothole-repair robot: Road, Robot, Asphalt, Camera
+Self-folding laundry system: Clothing, Washing machine, Robot, Camera
+Acoustic privacy curtain: Curtain, Sound, Fabric, Headphones
+At-home organoid kit: Organoid, Stem cell, Petri Dish, House
+Emotion-driven soundtrack engine: Music, Joy, Sensor, Artificial Intelligence
+Emotion-responsive interface: Joy, Computer, Camera, Artificial Intelligence
+Quiet delivery tunnel: Tunnel, Robot, Road, Magnet
+Room-scale battery fabric: Fabric, Battery, House, Carbon
+Sidewalk delivery capsule: Robot, Sidewalk, Wheel, Post office
+Suborbital passenger capsule: Rocket, Window, Space capsule, Pilot
+Universal composting station: Compost, Worm, Food, City
+Automated pollinator greenhouse: Greenhouse, Robot, Bee, Flower
+Ocean alkalinity platform: Ocean, Limestone, Ship, Carbon dioxide
+Portable 3D telepresence projector: Projector, Hologram, Telephone, Laser
+Reusable edible packaging: Seaweed, Food, Rice, Plastic
+Underground freight pipeline: Tunnel, Train, Pipe Culvert, City
+Universal modular connector: Screw, Magnet, Robot, LEGO brick
+Holographic notebook: Hologram, Notebook, Pen, Laser
+Holographic tabletop RPG: Hologram, Table, Dice, Dragon
+Organ preservation pod: Heart, Ice, Hospital, Blood
+Room-scale holographic workspace: Hologram, House, Computer, Desk
+Universal blood substitute: Blood, Oxygen, Iron, Laboratory
+Universal household robot: Robot, House, Broom, Artificial Intelligence
+Microwave power beaming: Microwave, Satellite, Solar Panel, Electricity
+Personal air-quality bubble: Bubble, Wind, HEPA Filter, Mask
+Personal climate bubble: Bubble, Air conditioner, Heat, Clothing
+Self-fitting prosthetic: Prosthetic limb, Sensor, 3D printer, Plastic
+Universal tactile translator: Braille, Skin, Language, Computer
+Fully embodied virtual theme park: Virtual reality, Roller coaster, Brain, Castle
+Interactive Dream Recorder: Dream, Brain, Camera, Bed
+Programmable matter furniture: Chair, Nanotechnology, Robot, Programming
+Universal simulation engine: Universe, Computer, Quantum mechanics, Mathematics
+Persistent virtual civilization: Virtual World, Civilisation, Artificial Intelligence, Internet
+Nuclear pulse spacecraft: Nuclear bomb, Spaceship, Steel, Project Orion spacecraft
+O'Neill Cylinder: Space station, City, Forest, Steel
+Personal solar canopy: Solar Panel, Umbrella, Battery, Sun
+Lunar industrial complex: Moon, Factory, Robot, Metal
+Momentum-exchange tether: Momentum, Rope, Orbit, Satellite
+Orbital climate shade: Orbit, Sun, Umbrella, Heat
+Lunar mass driver: Moon, Magnet, Electricity, Metal
+Lunar railgun concept: Moon, Electromagnetic Railgun, Metal, Electricity
+Artificial Star: Hydrogen, Fusion Reactor, Star, Light
+Deimos logistics hub: Deimos, Mars, Rocket, Container port
+Planetary sunshade: Sun, Planet, Mirror, Satellite
+Self-growing space habitat: Space station, Mushroom, Seed, Asteroid
+Space fountain: Tower, Magnet, Water fountain, Orbit
+Venus atmospheric processor: Venus, Cloud, Carbon dioxide, Robot
+Embryo space colony: Egg, Spaceship, Robot, Planet
+Dyson bubble: Star, Bubble, Solar sail, Mirror
+Stellar engine: Star, Mirror, Engine, Dyson Sphere
+Star-lifting industry: Star, Metal, Factory, Magnet
+Alderson disk: Star, Circle, Planet, Steel
+Kardashev Type III civilization: Galaxy, Civilisation, Dyson Sphere, Black hole
+Bonsai: Tree, Japan, Scissors, Pottery
+Parakeet: Bird, Grass, Seed, Song
+Weasel: Snake, Rabbit, Forest, Egg
+Erhu: Violin, China, Snake, Wood
+Daisy: Flower, Sun, Grass, White
+Christmas: Snow, Tree, Winter, Candle
+Sparrow: Bird, Seed, City, House
+Homo erectus: Fire, Africa, Stone, Foot
+Cactus: Desert, Plant, Needle, Sun
+Chick: Egg, Hen, Yellow, Farm
+Mussel: Ocean, Shell, Stone, Clam
+Choir: Song, Church, Singer, Music
+Tet: Vietnam, Flower, Fireworks, Moon
+Pillow: Feather, Fabric, Bed, Cotton
+Jute: Plant, Rope, India, River
+Albatross: Bird, Ocean, Wind, Wing
+Palm: Tree, Beach, Desert, Date fruit
+Auguste Rodin: Bronze, Clay sculpture, France, Philosophy
+Shoelace: Shoe, Rope, Cotton, Foot
+Antelope: Savanna, Deer, Africa, Grass
+Papyrus scroll: Papyrus, Ink, Egypt, Library
+Stonehenge: Stone, Sun, England, Circle
+Customs: Ship, Law, Trade, Passport
+Funeral: Church, Flower, Black, Priest
+Grammar: Language, Writing, School, Law
+Raven: Bird, Night, Black, Wolf
+Button: Clothing, Shell, Thread, Coat
+Yoga: India, Lotus, Muscle, Philosophy
+Anchor: Ship, Iron, Rope, Ocean
+Duel: Sword, Knight, Honor, Pistol
+Saw: Steel, Tooth, Tree, Metal
+Teak: Tree, Ship, India, Rain
+Hammock: Rope, Tree, Bed, Net
+Kelp: Ocean, Seaweed, Forest, Sun
+Aqueduct: Water, Bridge, Rome, Stone
+Budget: Money, Paper, Government, Number System
+Democracy: Government, Greece, Law, City
+Gazelle: Savanna, Grass, Speed, Deer
+Postal service: Post office, Horse, Stamp, Road
+David Hilbert: Mathematics, Geometry, Germany, Set theory
+Harmony: Music, Choir, Piano, Song
+Hypatia of Alexandria: Mathematics, Egypt, Library, Astronomy
+Plato: Philosophy, Greece, Cave, School
+Pipe organ: Church, Music, Wind, Metal
+Astrolabe: Star, Bronze, Circle, Compass
+Dumpling: Meat, Flour, Steam, China
+Hagia Sophia dome: Church, Brick, Constantine, Gold
+Pretzel: Bread, Salt, Germany, Knot
+Viking longship: Ship, Dragon, Norway, Oar
+Bok Choy: Cabbage, China, Leaf, Garden
+Waffle: Egg, Flour, Iron, Honey
+Hibiscus: Flower, Tea, Tropics, Bee
+Rooster: Hen, Sun, Farm, Song
+Gunpowder artillery: Gunpowder, Metal, War, Stone
+Borromean rings: Ring, Topology, Italy, Knotted Cord
+Renaissance perspective: Renaissance, Geometry, Oil Paint, Architecture
+Anemometer: Wind, Cup, Measurement, Metal
+Jump rope: Rope, Foot, Playground, Boxing
+Speculative Mania: Money, Market, Fear, Merchant
+Binoculars: Lens, Telescope, Bird, Glass
+Falcon: Bird, Claw, Speed, Mouse
+Kepler's laws: Johannes Kepler, Ellipse, Planet, Mathematics
+Adam Smith: Market, Philosophy, Scotland, Money
+Freedom of the press: Newspaper, Freedom, Law, Printing
+Pascal's triangle: Number System, Geometry, Mathematics, Probability
+Pythagoras: Mathematics, Greece, Music, Geometry
+Banknote: Paper, Money, Ink, Bank
+Inflation: Money, Bread, Bank, Banknote
+Calculus: Mathematics, Speed, Curve, Isaac Newton
+Curiosity: Cat, Book, Story, Philosophy
+Poem: Writing, Love, Song, Language
+Tai chi: China, Karate, Wind, Philosophy
+Isaac Newton: Apple, Gravity, Mathematics, Light
+Differential equations: Calculus, Equation, Physics, Mathematics
+Copyright: Book, Law, Writer, Printing
+Kinetic theory of gases: Gas, Heat, Speed, Physics
+Euler's formula: Leonhard Euler, Equation, Circle, Mathematics
+Skunk: Weasel, Forest, Poison, Garlic
+Witch: Magic, Broom, Cat, Night
+Mary Shelley: Writer, Lightning, Book, Ghost
+Sun: Fire, Sky, Star, Hydrogen
+Electrolysis: Electricity, Water, Salt, Copper
+Electroplating: Electricity, Gold, Copper, Spoon
+Endoscope: Camera, Doctor, Stomach, Fiber optic cable
+Milling machine: Metal, Drill, Factory, Gear
+Thermodynamics: Heat, Steam Engine, Energy, Physics
+Victor Hugo: Writer, France, Book, Gothic cathedral
+Resistor: Electricity, Carbon, Heat, Wire
+Refrigerator: Ice, Electricity, Food, Metal
+Boolean algebra: Truth, Mathematics, Equation, Philosophy
+Salt shaker: Salt, Glass, Table, Metal
+Submarine cable: Telegraph, Ocean, Copper, Ship
+Elevator: Rope, Tower, Electric Motor, Pulley
+Glider: Wing, Wind, Wood, Pilot
+Amalgam: Mercury, Silver, Tooth, Gold
+Amazon: River, Jungle, Rain, Forest
+Antoine Lavoisier: Oxygen, Chemistry, France, Steelyard Balance
+Arepa: Corn, Bread, Cheese, Oven
+Argon: Gas, Light bulb, Sky, Chemistry
+Barrel: Wood, Wine, Iron, Beer
+Battleship: Ship, Steel, Cannon, War
+Bay: Ocean, Coast, Boat, Land
+Beeswax: Bee, Honey, Beehive, Candle
+Blackberry: Fruit, Black, Thorn, Forest
+Bowl: Clay, Soup, Wood, Food
+Brachiosaurus: Fossil, Tree, Giraffe, Lizard
+Bulk carrier: Ship, Coal, Wheat, Steel
+Candle: Beeswax, Fire, Cotton, Light
+Canh chua: Fish, Pineapple, Soup, Vietnam
+Cao Xueqin: Writer, China, Book, Stone
+Carbon: Coal, Diamond, Life, Chemistry
+Cellulose: Tree, Sugar, Paper, Cotton
+Chair: Wood, House, Table, Carpenter
+Chicago: Skyscraper, Wind, Lake, City
+Church: Bell, Priest, Stone, Religion
+Circle: Wheel, Geometry, Moon, Curve
+Clover: Grass, Field, Honeybee, Ireland
+Colony: Ship, King, Ant, Land
+Com tam: Rice, Pork, Vietnam, Fish sauce
+Constellation: Star, Legend, Night, Maps
+Continent: Land, Ocean, Earth, Maps
+Coop: Hen, Wood, House, Fence
+Crocodile: River, Lizard, Tooth, Swamp
+Cup: Clay, Water, Pottery, Tea
+Curve: Geometry, River, Circle, Mathematics
+Dancing: Music, Foot, Party, Love
+Dango: Rice, Japan, Sugar, Wood
+Deck: Ship, Wood, House, Nail
+Desk: Table, Writing, School, Drawer
+Diamond: Carbon, Pressure, Volcano, Mine
+Dolphin: Ocean, Fish, Sound, Wave
+Drawer: Wood, Desk, Carpenter, Clothing
+Earthworm: Soil, Rain, Garden, Worm
+Eel: Fish, River, Snake, Electricity
+Energy: Sun, Heat, Wind, Food
+Firefly: Light, Night, Insect, Summer
+Fireworks: Gunpowder, Sky, China, Fire
+Fluorine: Gas, Chemistry, Tooth, Crystal
+Flying carpet: Carpet, Magic, Wind, Sky
+Fog: Cloud, Land, Water, Coast
+Food: Fire, Wheat, Meat, Farm
+Foot: Bone, Shoe, Muscle, Skin
+Force: Muscle, Physics, Gravity, Wind
+Fossil: Bone, Stone, Time, Shell
+Fraction: Number System, Pie, Mathematics, Pizza
+Francisco Goya: Oil Paint, Spain, War, King
+Galaxy: Star, Gravity, Night, Telescope
+Ginseng: Root, Medicine, Korea, Forest
+Glasses: Glass, Eye, Lens, Book
+Glucose: Sugar, Fruit, Blood, Photosynthesis
+Glycerin: Soap, Oil, Chemistry, Fat
+Graphite: Carbon, Pencil, Coal, Pressure
+Great Wall: Wall, China, Mongol, Brick
+Gym: Muscle, Metal, Boxing, School
+Hạ Long: Limestone, Ocean, Vietnam, Dragon
+Heat: Fire, Sun, Energy, Summer
+Heatwave: Sun, Summer, Heat, Drought
+Helmet: Metal, Bicycle, Knight, Soldier
+Hen: Egg, Bird, Farm, Corn
+Henna: Leaf, Skin, Indigo dye, India
+Homer: Poem, Greece, War, Ship
+Honeybee: Honey, Flower, Insect, Wax
+Iraq: Mesopotamia, Desert, Oil, River
+J. Robert Oppenheimer: Nuclear bomb, Physics, Desert, Scientist
+James Prescott Joule: Heat, Energy, Beer, Physics
+John Dalton: Atomic theory, Chemistry, Scientist, Rain
+Kayak: Boat, River, Oar, Canoe
+Kefir: Milk, Yeast, Bacteria, Yogurt
+Key: Metal, Padlock, House, Iron
+Komodo dragon: Lizard, Island, Dragon, Poison
+Lantern: Candle, Paper, Night, Glass
+Latex Sap: Tree, Rubber, Knife, Milk
+Lemongrass: Lemon, Grass, Tea, Thailand
+Lizard: Desert, Egg, Sun, Stone
+Lord Kelvin: Temperature, Physics, Scotland, Ice
+Luffa Gourd: Pumpkin, Vegetable, Garden, Vine
+Lynx: Cat, Snow, Forest, Rabbit
+Mace: Metal, Wood, Knight, Hammer
+Madagascar: Island, Africa, Forest, Ocean
+Magnetic Recording Tape: Magnet, Plastic, Sound, Iron
+Merchant: Money, Market, Gold, Trade
+Mongol: Horse, Bow, Desert, Tent
+Muscle: Meat, Bone, Blood, Gym
+Mushroom: Forest, Rain, Soil, Tree
+Music box: Music, Gear, Metal, Clock
+Musket: Gunpowder, Metal, Wood, Soldier
+Nasi goreng: Rice, Egg, Wok, Chili Pepper
+Natto: Soybean, Bacteria, Rice, Japan
+Nha Trang: Beach, Vietnam, Coral, City
+North Pole: Ice, Compass, Bear, Magnet
+Nuclear Fuel Rod: Uranium, Metal, Nuclear fission reactor, Physics
+Oat: Grass, Horse, Field, Scotland
+Observatory: Telescope, Mountain, Star, Night
+Open-Air Amphitheatre: Theatre, Stone, Greece, Mountain
+Outlet: Electricity, Wall, Electric plug, House
+Pablo Picasso: Oil Paint, Spain, Cube, Geometry
+Parchment: Sheep, Skin, Writing, Goat
+Peat: Moss, Swamp, Time, Coal
+Peeler: Knife, Potato, Apple, Metal
+Penguin: Bird, Ice, Fish, Antarctica
+Percentage: Number System, Fraction, Bank, Mathematics
+Perfume: Flower, Oil, Glass, Lavender
+Pesticide spray: Poison, Insect, Water, Farm
+Pirate: Ship, Gold, Sword, Rum
+Pitcher: Clay, Water, Cup, Baseball
+Platinum: Gold, Metal, River, Chemistry
+Plow: Metal, Field, Farmer, Ox
+Popsicle: Ice, Sugar, Wood, Summer
+Potash: Ash, Salt, Pottery, Soap
+Prairie: Grass, Wind, Bison, Field
+Prey: Wolf, Deer, Rabbit, Hunter
+Propolis: Bee, Tree, Beehive, Resin
+Radioactivity: Uranium, Physics, Energy, Photography
+Rainbow: Rain, Sun, Light, Triangular Optical Prism
+Rebar: Steel, Concrete, Iron, Bridge
+Rio de Janeiro: Beach, City, Brazil, Samba
+Rolling pin: Wood, Flour, Bread, Wheel
+Root: Tree, Soil, Water, Seed
+Runway: Plane, Road, Asphalt, Airport terminal
+Sake: Rice, Japan, Yeast, Fermentation
+Sandro Botticelli: Oil Paint, Italy, Renaissance, Shell
+Saucepan: Metal, Sauce, Fire, Soup
+Savanna: Grass, Africa, Sun, Lion
+Scuba tank: Metal, Diving, Oxygen, Ocean
+Scythe: Metal, Wheat, Grass, Wood
+Seahorse: Horse, Ocean, Fish, Seaweed
+Semaphore: Flag, Tower, Railway, Alphabet
+Shipyard: Ship, Port, Steel, Crane
+Skin: Leather, Blood, Sun, Cell
+Skis: Snow, Wood, Foot, Mountain
+Slaughterhouse: Cow, Knife, Meat, Factory
+Snow: Rain, Winter, Ice, Cloud
+Sofa: Chair, Bed, Fabric, House
+Specimen: Museum, Insect, Laboratory, Scientist
+Spore: Mushroom, Fern, Wind, Mold
+Stable: Horse, Barn, Hay, House
+Steel beam: Steel, Bridge, Skyscraper, Factory
+Stretcher: Bed, Hospital, Wood, Fabric
+Suitcase: Leather, Clothing, Train, Plane
+Sunflower: Sun, Flower, Seed, Field
+Sunrise: Sun, Rooster, Sky, Morning
+Swarm: Bee, Locust, Cloud, Insect
+Table: Wood, Chair, Food, Carpenter
+Tapas: Spain, Olive, Cheese, Bread
+Taro: Root, Water, Field, Tropics
+Teacup: Tea, Cup, Porcelain, Clay
+Teapot: Tea, Pottery, Water, Clay
+Thermostat: Temperature, Electricity, House, Heat
+Thorium: Metal, Radioactivity, Sand, Uranium
+Tidal power plant: Moon, Ocean, Electricity, Dam
+Time: Clock, Sun, Hour, Calendar
+Tree: Seed, Rain, Soil, Forest
+Triangle instrument: Metal, Music, Orchestra, Geometry
+Triceratops: Fossil, Horn, Lizard, Rhinoceros
+Trough: Wood, Pig, Water, Horse
+Tungsten: Metal, Light bulb, Heat, Mine
+Turkey: Bird, Farm, Feather, Hen
+Underwater city: City, Ocean, Glass, Submarine
+Vasco da Gama: Ship, India, Spice trade, Compass
+Wall: Brick, Stone, House, Clay
+Walrus: Ice, Ocean, Tooth, Seal
+Watercolor: Water, Oil Paint, Paper, Paintbrush
+Weaver: Fabric, Thread, Loom, Wool
+Web: Spider, Silk, Insect, Internet
+Wok: Metal, Fire, China, Rice
+Wolfgang Pauli: Physics, Electron, Quantum mechanics, Neutrino
+Yam: Root, Africa, Field, Soil
+Yeast: Bread, Sugar, Beer, Fermentation
+Yoke: Ox, Wood, Plow, Cart
+Secret ballot: Democracy, Paper, Curtain, Law
+Karl Landsteiner: Blood, Doctor, Laboratory, Scientist
+Cicada: Insect, Tree, Summer, Song
+Clownfish: Fish, Coral, Orange, Ocean
+Hamster: Wheel, Seed, House, Rabbit
+Handbag: Leather, Money, Clothing, Zipper
+Locust: Insect, Wheat, Wind, Desert
+Mantis: Insect, Leaf, Grass, Hunter
+Marathon: Greece, Foot, Road, Speed
+Oceanography: Ocean, Maps, Ship, Scientist
+Prawn: Ocean, Crab, Fish, Net
+Pufferfish: Fish, Poison, Balloon, Needle
+Worm: Soil, Rain, Apple, Snake
+Zombie: Grave, Virus, Night, Brain
+Roller coaster: Railway, Fear, Speed, Steel
+Centrifuge: Electric Motor, Laboratory, Blood, Speed
+Entropy: Heat, Time, Physics, Ice
+Antiseptic surgery: Joseph Lister, Surgery, Alcohol, Hospital
+Knot theory: Knotted Cord, Mathematics, Topology, DNA Double Helix
+Gabriel García Márquez: Writer, Butterfly, Book, Rain
+J. R. R. Tolkien: Writer, Ring, Dragon, Language
+Typewriter: Paper, Alphabet, Metal, Ink
+Toilet Plunger: Rubber, Wood, Public Toilet, Water
+Vending Machine: Gold coin, Chocolate bar, Electricity, Metal
+Alternating current grid: Electricity, Transformer, Nikola Tesla, Copper
+Firefighter: Fire, Water, Hero, Ladder
+Garage: Car, House, Hammer, Concrete
+Henry Ford: Car, Assembly line, Factory, Engineering
+Sidewalk: Road, Concrete, City, Foot
+Petri Dish: Glass, Bacteria, Laboratory, Plate
+Hypercube: Cube, Geometry, Mathematics, Tesseract
+Mitochondrion: Cell, Energy, Bacteria, Oxygen
+Elvis Presley: Electric Guitar, Singer, Rock and roll, Dancing
+X-Ray Machine: X-ray radiography, Bone, Hospital, Vacuum Tube
+Blood pressure cuff: Blood, Doctor, Rubber, Mercury
+Ernest Rutherford: Atomic theory, Radioactivity, Physics, New Zealand
+Oscilloscope: Electricity, Wave, Screen, Vacuum Tube
+Stop-motion animation: Animation, Clay, Camera, Teddy bear
+Algorithm: Mathematics, Al-Khwarizmi, Equation, Programming
+Arcade: Video Game, Gold coin, Television, Joystick
+Chickpea: Bean, Desert, Field, Soup
+Chive: Onion, Grass, Garden, Egg
+Cowpox Material: Cow, Virus, Milk, Skin
+Dal: Bean, India, Soup, Curry
+Frederick Banting: Insulin, Dog, Doctor, Canada
+Gene: DNA Double Helix, Cell, Chromosome, Gregor Mendel
+James Watson: DNA Double Helix, Scientist, Francis Crick, Spiral
+Jonas Salk: Vaccine, Virus, Doctor, Laboratory
+Mailbox: Post office, Metal, House, Paper
+Max Born: Quantum mechanics, Physics, Probability, Germany
+Pancreatic Extract: Insulin, Dog, Laboratory, Chemistry
+Richard Dawkins: Gene, Natural selection, Book, Scientist
+Screen: Light, Television, Glass, Cinema
+Sesame: Seed, Oil, Flower, Bread
+Sriracha: Chili Pepper, Garlic, Bottle, Sauce
+Television: Radio, Screen, Electricity, Cinema
+Voice Assistant: Speaker, Artificial Intelligence, Smartphone, Language
+X-ray film: X-ray radiography, Photography, Bone, Silver
+Photojournalism: Camera, Newspaper, War, Journalist
+Thomson plum pudding model: Electron, Pudding, Physics, Atomic theory
+Lorenz curve: Curve, Money, Economy, Mathematics
+Mass-energy equivalence: Albert Einstein, Energy, Equation, Nuclear bomb
+Charging station: Battery, Electric Motor, Car, Electricity
+Georg Ohm: Electricity, Physics, Wire, Germany
+Gloves: Winter, Leather, Wool, Clothing
+Heater: Electricity, Heat, Winter, House
+Hotel: Bed, City, Key, House
+Intercom: Telephone, House, Speaker, Wire
+Keyboard: Computer, Typewriter, Alphabet, Plastic
+Microphone: Sound, Electricity, Song, Magnet
+Mixer: Electric Motor, Egg, Flour, Bowl
+Pelé: Football pitch, Brazil, Sport, King
+Power supply: Electricity, Computer, Transformer, Wire
+Strainer: Pasta, Metal, Net, Water
+Swimming pool: Water, Concrete, Summer, Chlorine
+Swimsuit: Beach, Clothing, Summer, Nylon
+Vinyl: Plastic, Music, Chlorine, Oil
+Water gun: Water, Plastic, Summer, Pistol
+Dynamite: Nitroglycerin, Clay, Alfred Nobel, Mine
+Nitroglycerin: Glycerin, Nitric acid, Chemistry, Heart
+Haber process: Nitrogen, Hydrogen, Iron, Fritz Haber
+Rutherford atomic model: Ernest Rutherford, Gold, Electron, Planet
+Electric heating pad: Heat, Electricity, Fabric, Muscle
+Assembly line: Factory, Car, Conveyor belt, Time
+Aldous Huxley: Writer, Brave New World, Book, England
+Sierpiński triangle: Geometry, Mandelbrot fractal, Mathematics, Pyramid
+Sierpiński carpet: Carpet, Geometry, Mandelbrot fractal, Mathematics
+Neurotransmitter: Brain, Chemistry, Synapse, Nerve
+Forklift: Truck, Warehouse, Lever, Battery
+Ballistic missile: Rocket, Bomb, War, Gravity
+Spaceship: Rocket, Star, Space station, Metal
+Heisenberg uncertainty principle: Werner Heisenberg, Quantum mechanics, Speed, Electron
+Alexander Fleming: Penicillin, Mold, Scotland, Bacteria
+Discovery of Pluto: Pluto, Telescope, Photography, Astronomy
+Polyethylene: Plastic, Gas, Chemistry, Pressure
+Photomultiplier tube: Vacuum Tube, Light, Electron, Glass
+Alan Turing: Computer, Mathematics, Cryptography, Apple
+Magnetohydrodynamics: Magnet, Lightning, Fluid dynamics, Sun
+Manhattan Project: J. Robert Oppenheimer, Uranium, War, Desert
+Streptomycin: Soil, Bacteria, Medicine, Tuberculosis
+Game theory: Mathematics, Chess, Economy, John von Neumann
+ATM: Bank, Money, Computer, Wall
+Browser: Internet, Computer, Window, Website
+Charles Babbage: Babbage Difference Engine, Mathematics, England, Gear
+Chat: Internet, Smartphone, Language, Coffee
+Chip: Semiconductor, Computer, Electricity, Sand
+Food replicator: Food, 3D printer, Star Trek, Energy
+Hardware: Computer, Metal, Chip, Screw
+Robotics: Robot, Engineering, Programming, Electric Motor
+Space Age: Rocket, Satellite, Moon, Radio
+Virtual reality headset: Screen, Virtual reality, Glasses, Lens
+Amulet: Magic, Gold, Rope, Stone
+Blessing: Priest, Water, Temple, Bread
+Christiaan Barnard: Heart, Doctor, South Africa, Surgery
+Curse: Witch, Magic, Grave, Black
+Diary: Book, Pen, Love, Night
+Dream: Night, Bed, Cloud, Brain
+Emerald: Crystal, Green, Mine, Diamond
+Ernest Hemingway: Writer, Fish, War, Book
+Fable: Story, Fox, Crow, Wisdom
+Frequency: Wave, Time, Radio, Sound
+Gottfried Leibniz: Calculus, Philosophy, Mathematics, Leibniz Stepped Reckoner
+Headache: Brain, Noise, Wine, Virus
+History: Time, Book, War, Museum
+Italy: Pizza, Rome, Pasta, Volcano
+Johann Wolfgang von Goethe: Writer, Germany, Poem, Theatre
+Legend: Story, Hero, Dragon, Time
+Mahatma Gandhi: India, Salt, Freedom, Cotton
+Mark Twain: Writer, River, Boat, Book
+Monk: Temple, Mountain, Book, Beer
+Nerve: Brain, Cell, Skin, Electricity
+Newspaper: Paper, Printing, City, Ink
+Note: Paper, Pencil, Music, Post office
+Pericles: Greece, Democracy, Temple, War
+René Descartes: Philosophy, Geometry, France, Mathematics
+Ring: Gold, Love, Diamond, Circle
+Salvador Dalí: Oil Paint, Clock, Dream, Spain
+Spell: Magic, Book, Witch, Language
+Spider: Web, Insect, Silk, House
+Stage: Theatre, Wood, Singer, Light
+Story: Fire, Night, Language, Hero
+Talisman: Magic, Stone, Gold, Moon
+Wisdom: Owl, Time, Book, Philosophy
+Compression algorithm: Algorithm, Computer, Data, Zipper
+Numerical weather prediction: Rain, Supercomputer, Equation, Satellite
+Rock and roll: Electric Guitar, Drum kit, Dancing, Song
+Huffman coding: Tree, Algorithm, Alphabet, Computer
+Speech recognition: Microphone, Computer, Language, Artificial Intelligence
+DNA Model: DNA Double Helix, Metal, Wire, Rosalind Franklin
+Amplitude: Wave, Sound, Physics, Measurement
+Flash drive: Memory, Computer, Plastic, Chip
+Headphones: Music, Speaker, Foam, Wire
+Loudspeaker: Magnet, Sound, Electricity, Paper
+Neodymium: Metal, Magnet, Headphones, Mine
+Parking meter: Car, Gold coin, Clock, City
+Solid-state drive: Computer, Chip, Memory, Speed
+Walkman: Cassette tape, Headphones, Battery, Japan
+Geodesic dome: Geometry, Sphere, Steel, Greenhouse
+Solar Panel: Sun, Silicon, Electricity, Glass
+Donald Knuth: Algorithm, Book, Computer, Mathematics
+Linus Torvalds: Linux kernel, Finland, Computer, Penguin
+Ribosome: Cell, Enzyme, Gene, Microscope
+Marvin Minsky: Artificial Intelligence, Robot, Computer, Brain
+Personal medical AI: Artificial Intelligence, Doctor, Smartphone, Medicine
+Sentient AI: Artificial Intelligence, Philosophy, Brain, Robot
+Finite element analysis: Computer, Bridge, Engineering, Mathematics
+Shortest path algorithm: Algorithm, Road, Maps, Edsger Dijkstra
+Ultrasound imaging: Sound, Hospital, Bat, Screen
+Planetary defense system: Asteroid, Rocket, Laser, Radar
+Event horizon: Black hole, Light, Gravity, Darkness
+Pacemaker: Heart, Battery, Electricity, Titanium
+Photolithography: Light, Semiconductor, Silicon, Printing
+Alkaline battery: Zinc, Potassium, Metal, Electricity
+Ion thruster: Electricity, Rocket, Xenon, Satellite
+Database: Computer, Library, Data, Bank
+Kalman filter: Mathematics, Radar, Rocket, Probability
+Modular housing unit: House, Factory, Crane, Steel
+Antibody: Blood, Virus, Vaccine, Enzyme
+Cell: Life, Water, Microscope, Bacteria
+Cordless drill: Drill, Battery, Electric Motor, Carpenter
+Electron transport chain: Electron, Mitochondrion, Oxygen, Energy
+Space capsule: Rocket, Metal, Parachute, Orbit
+Ambition: King, Mountain, Gold, Dream
+Architect: House, Pencil, Architecture, Engineer
+Bat: Night, Cave, Mouse, Wing
+Crow: Bird, Corn, Black, Field
+Diploma: School, Paper, Wisdom, Student
+Eagle: Bird, Mountain, Claw, Snake
+Fuji: Volcano, Japan, Snow, Mountain
+Geology: Stone, Mountain, Time, Volcano
+George Washington: Freedom, War, Horse, Government
+Gia Long: Vietnam, King, Huế, War
+Gorilla: Jungle, Africa, Banana, Muscle
+Habitat: Forest, House, Animal, River
+Hai Bà Trưng: Vietnam, Sword, War, River
+Hieroglyph: Egypt, Bird, Writing, Stone
+Hiking: Mountain, Foot, Shoe, Forest
+Honor: Knight, Samurai, Sword, Medal
+Huế: Vietnam, King, River, Castle
+Hummingbird: Bird, Flower, Bee, Speed
+Joan of Arc: France, Sword, Knight, Fire
+Julius Caesar: Rome, War, Knife, Senate
+Kiwi: Fruit, Bird, New Zealand, Green
+Knight: Horse, Sword, Armor, King
+Koala: Bear, Tree, Leaf, Eucalyptus
+Kublai Khan: Mongol, China, Horse, King
+Lê Lợi: Vietnam, Sword, Lake, King
+Lê Thánh Tông: Vietnam, King, Law, Poem
+Lý Thái Tổ: Vietnam, King, Dragon, River
+Marcel Duchamp: Art, Public Toilet, France, Bicycle
+Ngô Quyền: Vietnam, River, Wood, War
+Nguyễn Du: Vietnam, Poem, Book, Moon
+Niccolò Machiavelli: Italy, Book, King, Philosophy
+Orangutan: Jungle, Fruit, Tree, Orange
+Otto von Bismarck: Germany, Iron, King, War
+Paracelsus: Medicine, Chemistry, Mercury, Doctor
+Parrot: Bird, Jungle, Language, Pirate
+Peacock: Bird, Feather, Eye, India
+Pelican: Bird, Fish, Bag, Beach
+Plateau: Mountain, Grass, Wind, Field
+Poison: Snake, Mushroom, Bottle, Mercury
+Pyramid: Egypt, Stone, Desert, Geometry
+Receipt: Paper, Money, Cash register, Ink
+Royal jelly: Honeybee, Queen, Beehive, Honey
+Scorpion: Desert, Poison, Crab, Spider
+Soldier: War, Sword, Armor, Helmet
+Space habitat module: Space station, House, Rocket, Aluminium
+Toll: Road, Money, Bridge, Gate
+Velociraptor: Fossil, Claw, Feather, Speed
+Venom: Snake, Spider, Poison, Scorpion
+Volcano: Mountain, Fire, Earth, Stone
+Xerxes: King, Ship, Greece, War
+Plate tectonics: Continental drift, Earthquake, Volcano, Earth
+Virtual reality: Computer, Screen, Glasses, Video Game
+Chaos theory: Mathematics, Butterfly effect, Rain, Computer
+Hotspot volcano: Volcano, Island, Ocean, Heat
+Plasma display: Television, Gas, Glass, Light
+Supercomputer: Computer, Mathematics, Speed, Liquid nitrogen
+Synthesizer: Piano, Electricity, Wave, Music
+Artificial general intelligence concept: Artificial Intelligence, Brain, Computer, Philosophy
+Bidet attachment: Bidet, Plastic, Water, Pipe Culvert
+Distributed computing: Computer, Internet, Algorithm, Supercomputer
+Expert system: Computer, Doctor, Wisdom, Programming
+Text-to-speech: Computer, Alphabet, Speaker, Book
+Algorithmic trading: Algorithm, Stock exchange, Computer, Money
+SAT problem: Algorithm, Mathematics, Truth, Computer
+Game controller: Video Game, Plastic, Joystick, Battery
+Ethernet: Computer, Copper, Wire, Printer
+TCP/IP: Internet, Computer, Telephone, Post office
+Fractal geometry: Geometry, Coast, Mandelbrot fractal, Computer
+Digital signature: Cryptography, Pen, Contract, Computer
+Cosmic inflation: Big Bang theory, Universe, Time, Physics
+Optical mouse: Computer mouse, Light, Camera, LED
+Quantum Hall effect: Hall effect, Quantum mechanics, Ice, Semiconductor
+Supply chain tracking: Barcode, Ship, Satellite, Warehouse
+Smart home: House, Internet, Lamp, Smartphone
+William Gibson: Writer, Computer, Internet, Book
+MIDI: Music, Computer, Piano, Wire
+Discman: Compact disc, Headphones, Battery, Music
+Stereolithography: Laser, Resin, 3D printer, Light
+Ozone hole: Ozone layer, Antarctica, Refrigerator, Chlorine
+LCD television: Liquid crystal, Television, Glass, Light
+Nonlinear editing system: Film editing, Computer, Cinema, Hard drive
+Human genome project: DNA Double Helix, Computer, Gene, Laboratory
+Microfluidic chip: Water, Chip, Glass, Blood
+Hard drive: Computer, Magnet, Metal, Memory
+Exoplanet: Planet, Star, Telescope, Alien
+Metaverse concept: Virtual reality, Internet, City, Snow Crash
+Mixed reality: Virtual reality, Glasses, Camera, Hologram
+Recommendation system: Algorithm, Cinema, Data, Internet
+Bose-Einstein condensate: Satyendra Nath Bose, Ice, Albert Einstein, Laser
+Bioprinting: Cell, 3D printer, Hydrogel, Heart
+NFC payment tag: Radio, Money, Smartphone, Chip
+Steve Jobs: Apple, Computer, Smartphone, Merchant
+Blockchain: Cryptography, Computer, Money, Internet
+Organoid: Stem cell, Brain, Petri Dish, Laboratory
+Burj Khalifa: Skyscraper, Desert, Elevator, Concrete
+Dennis Ritchie: Programming, Unix, Computer, Alphabet
+Attention mechanism: Neural Network, Language, Eye, Artificial Intelligence
+Generative adversarial network: Neural Network, Oil Paint, Game theory, Artificial Intelligence
+Kubernetes: Docker, Computer, Ship, Internet
+Stablecoin: Bitcoin, Money, Bank, Blockchain
+AlphaGo: Go board game, Artificial Intelligence, Neural Network, Korea
+Federated learning: Artificial Intelligence, Smartphone, Hospital, Data
+EUV lithography: Photolithography, Ultraviolet, Tin, Mirror
+Portable gene sequencer: DNA Double Helix, Smartphone, Electricity, Laboratory
+Smart wound patch: Skin, Sensor, Hydrogel, Medicine
+Android: Robot, Skin, Smartphone, Artificial Intelligence
+Photonic computer: Computer, Light, Laser, Fiber optic cable
+Space manufacturing: Space station, Factory, Crystal, 3D printer
+Full-Dive VR: Virtual reality, Brain, Dream, Nerve
+Molecular Assembler: Nanotechnology, Robot, Chemistry, 3D printer
+Digital Immortality: Brain, Computer, Memory, Grave
+Von Neumann Probe: John von Neumann, Robot, Star, 3D printer
+# đợt 3: thêm từ cho item đã hết cặp (dấu + là nối vào danh sách có sẵn)
++Discovery of fire: Forest, Tree, Stone, Night, Lightning
++Peopling of the Americas: Bow, Snow, Foot, Hunter, Spear, Continent
++Clovis point: Bone, Hammerstone, Hunter, Ice
++Drill: Stone, Wood, Bow, Fire
++Envelope: Stamp, Writing, Ink, Post office
++Corbel vault: Brick, House, Temple, Limestone
++Census: City, Tax, King, House
++Handsaw: Metal, Tooth, Tree, Bronze
++Wrestling: Greece, Sand, Muscle, Oil
++Ruler: Bone, Bronze, Knotted Cord, Architecture
++Padlock: Wood, Bronze, House, Iron
++Mesoamerican ballgame: Rubber, Temple, Aztec, Stone, Priest
++Ouroboros: Egypt, Ring, Gold, Tomb
++Arcadia: Sheep, Flute, Forest, Mountain, Greece
++Labyrinth of Crete: Wall, King, Ox, Island, Palace
++Pandora's box: Greece, Curse, Fire, Clay, Curiosity
++Mandala: Temple, Lotus, Oil Paint, Flower, India
++Fountain of youth: Water, Magic, Forest, Spring, Story
++Sunspot: Heat, Iron, Astronomy, Dark matter hypothesis, Star
++Damascus pattern welding: Iron, Blacksmith forge, Anvil, Heat
++Seismometer: Pendulum clock experiment, Paper, Wire, Spring, Magnet
++Chinese remainder theorem: Equation, Soldier, Prime number, Abacus
++Damascus steel: Iron, Coal, Blacksmith forge, India, Hammer
++Brahmagupta: Equation, Number System, Astronomy, Book, India
++Al-Khwarizmi: Equation, Number System, Astronomy, Book, Iraq
++Islamic muqarnas: Temple, Stone, Architecture, Honey, Star
++Bhaskara II: Equation, Number System, Astronomy, Book, India
++Trademark: Bread, Stamp, Merchant, Beer, Metal
++Harpsichord: String theory, Violin, Metal, Key, Bird
++Tarot cards: Paper, Oil Paint, Magic, Star, Sun, Italy
++Hygrometer: Wool, Steelyard Balance, Rain, Glass, Cloud
++Muay Thai: Boxing, Elephant, Sword, King, Foot
++Mona Lisa: Italy, Love, Museum, Wood, Dress
++Utopia: Philosophy, Democracy, Ship, City, Writer
++Homunculus: Glass, Magic, Chemistry, Egg, Laboratory
++Vacuum chamber: Air, Steel, Laboratory, Wind, Sphere
++Girl with a Pearl Earring: Oil Paint, Netherlands, Light, Shell, Dress
++Linnaean taxonomy: Book, Sweden, Flower, Writing, Bird
++Toolbox: Nail, Screwdriver, Wrench, Wood, Carpenter
++Measuring tape: Cloth, Fabric, Steel, Clothing
++Necker cube: Crystal, Geometry, Eye, Art, Illusion
++Pigeonhole principle: Bird, Number System, Drawer, Post office
++Irish Great Famine: Potato, Scotland, Ship, Farmer, Bread
++Möbius infinity symbol: Number System, Ring, Mathematics, Ink
++Speciation: Bird, Time, Gene, River, Ocean
++Lunchbox: Bread, Apple, Sandwich, Metal, Teacher
++Long Depression: Railway, Factory, Money, Gold, Stock exchange
++Cantor set: Mathematics, Set theory, Number System, Geometry, Scissors
++Sanitary pad: Fabric, Paper, Plastic, Hospital, Clothing
++Adaptive radiation: Bird, Land, Gene, Fish, Lake
++Chromatography column: Leaf, Ink, Gravity, Laboratory, Paper
++Koch snowflake: Snow, Mathematics, Curve, Winter
++Nonviolent resistance: Mahatma Gandhi, Newspaper, City, Law, Salt
++Liminal space: Night, Hotel, Airport terminal, Photography, Window
++Julia set: Mathematics, Number System, Geometry, France, Equation
++Polymerization: Rubber, Heat, Pressure, Oil, Nylon
++Hair clipper: Scissors, Razor, Metal, Electricity, Gear
++Tampon: Cotton, Fabric, Medicine, Knotted Cord, Hospital
++Aerogel: Jelly, Silica gel, Wind, Pressure, Sand, Cloud
++Holodomor: Wheat, Farm, Government, Winter, Bread
++Menstrual cup: Rubber, Medicine, Bell, Water, Silicone rubber
++Shangri-La: Himalayas, Temple, Monk, Snow, Book
++Halting problem: Mathematics, Time, Alan Turing, Programming
++Grandfather paradox: Time, Philosophy, Clock, Story
++Big Brother: Nineteen Eighty-Four, Government, Fear, Poster, Screen
++Fermi paradox: Alien, Radio telescope, Star, Physics, Lunch
++Megacity: Railway, House, Airport terminal, Light, Factory
++Demilitarized zone: Korea, War, Fence, Bird, Soldier
++Flat-pack furniture: Wood, Table, Paper, Wrench, Desk
++AI alignment: Artificial Intelligence, Philosophy, Law, Neural Network, Computer
++Busy Beaver function: Algorithm, Computer, Mathematics, Number System, Time
++Coevolution: Orchid, Bee, Moth, Gene, Flower
++Medium-density fiberboard: Paper, Tree, Resin, Table, Steam
++Monolith from 2001: Black, Star, Jupiter, Cinema, Sun
++Metapopulation: Land, Forest, Lake, Frog, Flower
++Black hole: Light, Time, Physics, Sun, Night
++Kessler syndrome: Metal, Rocket, Earth, Space station, Bullet
++Gödel, Escher, Bach: Philosophy, Computer, Piano, Art, Brain
++Mandelbrot fractal: Mathematics, Geometry, Curve, Spiral, Programming
++Passive house: Wool, Glass, Heat, Wood, Germany
++Infinity Gauntlet: Hero, Gold, Diamond, Ruby, Metal
++Rewilding: Bison, River, Tree, Grass, Farm
++Counter-Strike: Internet, Computer, War, Police force, Rifle
++Drew Weissman: Laboratory, DNA Double Helix, Medicine, Virus, Scientist
++Katalin Karikó: Laboratory, DNA Double Helix, Medicine, Virus, Cell
++Red Dead Redemption: Desert, America, Train, Rifle, Sunset
++Docker: Computer, Container port, Ship, Internet, Programming
++Among Us: Rocket, Smartphone, Internet, Knife, Truth
++Barbie film: Cinema, Dress, House, Shoe, Beach
++Instant household leak sealant: Rubber, House, Epoxy resin, Tape, Rain
++Pocket water recycler: Battery Cell, HEPA Filter, River, Bottle, Carbon
++Multi-sensory simulation pod: Virtual reality, Perfume, Chair, Computer, Music, Wind
++Spoon: Clay, Fire, Stone, Shell
++Basket: Reed Panpipes, Fibre, Wood, Digging Stick, Weaving
++Comb: Antler, Fire, Leather Lace, Awl
++Dolmen: Wood, Fire, Maul, Digging Stick
++Siphon: Clay, Copper, Rope, Wood, Bronze
++Sundial: Observation, Wood, Number System, Writing
++Chain Pump: Water Power, Iron, Rope, Agriculture, Bronze
++Cam and Follower: Bronze, Wood, Cart, Pulley, Gear
++Camera Obscura: Observation, Astronomy, Wood, Geometry, Art
++Dioptra: Bronze, Wood, Observation, Optics, Measurement
++Hydraulis Water Organ: Water Power, Reed Panpipes, Copper, Geometry
++Saqiya Water Wheel: Paddle Waterwheel, Wood, Domestication, Gear, Rope
++Steelyard Balance: Bronze, Mechanical Advantage, Number System, Wood, Clock Weight
++Roman Groma: Bronze, Wood, Engineering, Road, Maps
++Chorobates: Engineering, Bronze, Observation, Rope, Road
++Crosscut Saw: Bronze Tools, Metallurgy, Lever, Engineering
++Alembic Still: Chemistry, Fire, Experiment, Bronze
++Pound Lock: Canal Barge, Iron, Lever, Stone, Gear
++Hourglass: Observation, Stone, Ship, Bronze, Calendar
++Pavise Shield: Textile, Steel, Bronze, Lever, Rope
++Fusee: Clock Weight, Iron, Escapement Clock, Wheel, Metallurgy
++Thévenot Spirit Level: Optics, Bronze, Observation, Experiment, Wood
++Cullen Refrigerating Machine: Vacuum Tube, Water Power, Copper, Steam Engine, Mechanism
++Bell's Mechanical Reaper: Steel, Wood, Domestication, Mechanism, Bronze
++Pasteurisation Vat: Chemistry, Glass, Experiment, Steel, Medicine
++Mance Heliograph: Astronomy, Sundial, Writing, Copper, Geometry
++Mercury-Arc Rectifier: Copper, Chemistry, Iron, Physics
++Triode Audion Tube: Electronics, Physics, Copper, Metallurgy
++Screen-Grid Tetrode: Triode Audion Tube, Physics, Glass, Copper
++Point-Contact Transistor: Semiconductor, Physics, Gold, Electronics, Experiment
++Cryptography: Writing, Alphabet, War, Number System, Book
++Mayan calendar: Astronomy, Aztec, Mathematics, Priest, Corn
++Toothbrush: Plastic, Bamboo, Mint, Water, Pig
++Pocket Watch: Gold, Spring, Clothing, Steel, Gear
++Joint-stock company: Law, Money, Paper, Trade, Spice
++Lagrange point: Joseph-Louis Lagrange, Earth, Sun, Mathematics, Space station
++Faraday's law: Copper, Physics, Experiment, Electromagnet
++Beeswax: Fire, Insect, Flower, Water
++Bucket: Rope, Iron, River, Plastic
++Fan: Feather, Summer, Wood, Heat
++Game Piece Set: Stone, Clay, Ivory, King
++Pressure-Sensitive Adhesive: Paper, Adhesive, Plastic, Skin
++Möbius strip: Circle, Mathematics, Scissors, Ring
++Natural selection: Bird, Time, Gene, Wolf, Rabbit
++Stapler: Steel, Wire, Desk, Book
++Hole puncher: Steel, Circle, Book, Desk
++Ignaz Semmelweis: Hospital, Water, Medicine, Chlorine
++Slingshot: Wood, Bird, Tree, Stone
++Horoscope: Moon, Planet, Magic, Calendar
++Abraham Lincoln: Freedom, War, Law, United States Constitution
++Spartacus: Sword, War, Hero, Colosseum
++Sticky notes: Yellow, Adhesive, Pencil, Desk
++Infinite procedural open world: Computer, Virtual World, Minecraft, Forest, Mathematics

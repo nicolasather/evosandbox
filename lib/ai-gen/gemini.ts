@@ -36,6 +36,7 @@ export const RESPONSE_SCHEMA = {
     familyId: { type: 'string' },
     colorHex: { type: 'string', nullable: true },
     itemClass: { type: 'string', enum: [...ITEM_CLASSES] },
+    description: { type: 'string' },
   },
   required: ['name', 'familyId', 'colorHex', 'itemClass'],
 } as const;
@@ -56,7 +57,8 @@ export function buildPrompt(pair: CanonicalPair, ctx?: ProviderContext): string 
     '"colorHex": the typical real-world colour of the result as #RRGGBB, or null if it has no identifiable colour.',
     `"itemClass": one of ${ITEM_CLASSES.join(', ')}. real_world = it exists or existed in history. future = plausible technology that does not exist yet. speculative = fiction or unproven. non_civilization = a natural thing nobody made.`,
     ctx?.concept ? `The concept is already decided: it is "${ctx.concept.name}". Use exactly that as "name". Choose only the family, colour and class for it.` : '',
-    'Prefer a real-world answer when one is reasonable. No description, no extra keys.',
+    '"description": one plain English sentence of at most 25 words. Start with what KIND of everyday object it is, in common words, then its material or where it is used. Example: "A narrow boat with a folding frame and a skin cover." No markup.',
+    'Prefer a real-world answer when one is reasonable. No extra keys.',
   ].filter(Boolean).join('\n');
 }
 
@@ -98,7 +100,9 @@ export class GeminiProvider implements ItemProvider {
     const text = (cand?.content?.parts ?? []).map(p => p.text ?? '').join('');
     if (!text.trim()) throw new GeminiError(cand?.finishReason === 'SAFETY' ? 'blocked' : 'empty', 'Gemini returned no text');
     const o = parseModelJson(text);
-    // keep only the four known keys: an extra key from the model must not turn a good answer into a rejected one
-    return { name: o.name, familyId: o.familyId, colorHex: o.colorHex ?? null, ...(o.itemClass !== undefined ? { itemClass: o.itemClass } : {}) };
+    // keep only the known keys: an extra key from the model must not turn a good answer into a rejected one
+    // the description only steers the drawing: an unusable one is dropped, never a reason to refuse the item
+    const about = typeof o.description === 'string' ? o.description.replace(/[<>]/g, '').trim().slice(0, 400) : '';
+    return { name: o.name, familyId: o.familyId, colorHex: o.colorHex ?? null, ...(o.itemClass !== undefined ? { itemClass: o.itemClass } : {}), ...(about ? { description: about } : {}) };
   }
 }

@@ -4,6 +4,8 @@ import craftNodesJson from '@/data/expansion/merge/craft_nodes.json';
 import craftArtJson from '@/data/expansion/craft_art.json';
 import layer5398Json from '@/data/expansion/batch5398/layer_5398.json';
 import art5398Json from '@/data/expansion/batch5398/art_5398.json';
+import itemTextJson from '@/data/expansion/item_text.json';
+import fillRoutesJson from '@/data/expansion/routes.fill.json';
 import type { Db, Discovery } from '../types';
 
 /* ============================================================================
@@ -11,7 +13,7 @@ import type { Db, Discovery } from '../types';
    database WITHOUT touching data/db.json. Built by tools/expansion3255/build_layer.py.
 
    [Giả định] Everything here is provisional: dates are Claude's estimates (no official source),
-   recipes are either Claude-authored (recipe_state 'authored') or missing ('no_recipe'),
+   recipes are Claude-authored (recipe_state 'authored') or matched by meaning ('generated', tools/item-recipes),
    drawings are procedural. Each node says so in its `caution`. When Gemini reasons about merges
    (lib/merge-engine), its decisions go through the same resolver and win over nothing here: a
    static recipe always resolves first.
@@ -29,6 +31,10 @@ const catalogueLayer = layerJson as unknown as { nodes: Discovery[]; recipe_stat
 const craftNodes = (craftNodesJson as unknown as { nodes: Discovery[] }).nodes;
 /** Batch 5398: items with an authored recipe and SVG (data/expansion/batch5398/layer_5398.json, built by tools/expansion5398/merge_layer.py). */
 const batch5398Nodes = (layer5398Json as unknown as { nodes: Discovery[] }).nodes;
+/** Written item text (tools/item-text): k 'desc' = what the thing is, 'pred' = it does not exist yet, `b` is a prediction. Replaces the template sentences. */
+export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a: string; b: string; g?: 1 }>;
+/** [Giả định] Extra ways to craft (tools/item-recipes): every craftable item has at least four. Data only adds; no authored recipe is changed. */
+export const EXPANSION_FILL_ROUTES = (fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes;
 const layer = {
   nodes: [...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes],
   recipe_state: {
@@ -46,12 +52,34 @@ export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);
 
-export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'no_recipe'>> = layer.recipe_state;
+export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'no_recipe' | 'generated'>> = (() => {
+  const filled = new Set(EXPANSION_FILL_ROUTES.map(r => r.targetId));
+  return Object.fromEntries(Object.entries(layer.recipe_state).map(([id, s]) => [id, s === 'no_recipe' && filled.has(id) ? 'generated' as const : s]));
+})();
 
 /** The base db plus the expansion nodes. An id that already exists in the base is never replaced. */
 export function withExpansion(base: Db): Db {
   if (!EXPANSION_ENABLED) return base;
   const have = new Set(base.nodes.map(n => n.id));
-  const extra = layer.nodes.filter(n => !have.has(n.id)).map(n => ({ ...n, rec: n.rec.map(r => r.slice()), tags: n.tags.slice(), src: n.src.slice() }));
-  return { ...base, nodes: [...base.nodes, ...extra] };
+  const fill = new Map<string, string[][]>();
+  for (const r of EXPANSION_FILL_ROUTES) fill.set(r.targetId, [...(fill.get(r.targetId) ?? []), r.ingredientIds.slice()]);
+  // items whose text has one line only: the second line is a game fact (a count, never the recipe itself)
+  const usedIn = new Map<string, Set<string>>();
+  const count = (id: string, rec: string[]) => { for (const i of rec) usedIn.set(i, (usedIn.get(i) ?? new Set()).add(id)); };
+  for (const n of [...base.nodes, ...layer.nodes]) for (const r of n.rec) count(n.id, r);
+  for (const r of EXPANSION_FILL_ROUTES) count(r.targetId, r.ingredientIds);
+  const second = (id: string) => {
+    const k = usedIn.get(id)?.size ?? 0;
+    return k ? `In this game it goes into ${k} other ${k === 1 ? 'thing' : 'things'}.` : 'In this game nothing else is made from it yet.';
+  };
+  const extra = layer.nodes.filter(n => !have.has(n.id)).map(n => {
+    const t = ITEM_TEXT[n.id];
+    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : {}), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: n.caution?.replace(/Chưa có công thức có nghĩa.*$/, 'Công thức do thuật toán ghép theo nghĩa của tên và mô tả, chưa thẩm định.') };
+  });
+  // base items that only carried a template sentence get their written text too; ids, dates and recipes are untouched
+  const nodes = base.nodes.map(n => { const t = ITEM_TEXT[n.id]; return t ? { ...n, l1: t.a, l2: t.b || second(n.id) } : n; });
+  // the totals the player sees ("N of M discoveries") count the added items too
+  const hidden = extra.filter(n => n.hidden).length;
+  const counts = { ...base.counts, total: base.counts.total + extra.length, core: base.counts.core + extra.length - hidden, hidden: base.counts.hidden + hidden };
+  return { ...base, counts, nodes: [...nodes, ...extra] };
 }

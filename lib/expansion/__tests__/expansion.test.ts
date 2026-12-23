@@ -72,7 +72,7 @@ describe('expansion layer (on)', () => {
 
   it('records, for every new item, whether its recipe was authored or auto-generated, and says so in its caution', () => {
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
-      expect(['authored', 'no_recipe']).toContain(EXPANSION_RECIPE_STATE[n.id]);
+      expect(['authored', 'no_recipe', 'generated']).toContain(EXPANSION_RECIPE_STATE[n.id]);
       expect(n.caution).toMatch(/\[Giả định\]|\[Ước tính\]/);   // batch-5398 dates are bundle estimates, tagged [Ước tính]
       expect(n.src).toEqual(['source_required']);
     }
@@ -93,5 +93,36 @@ describe('expansion layer (on)', () => {
     expect(ids.length).toBe(2186);
     for (const i of ids) expect(EXPANSION_IDS.has(i)).toBe(true);
     for (const i of ids) expect(validateArtMarkup((craftArt as Record<string, string>)[i])).toBeNull();
+  });
+
+  it('every item except the four starting resources has at least four different ways to craft it', () => {
+    const start = new Set(['stone', 'wood', 'bone', 'fiber']);
+    const few = playDb.nodes.filter(n => !start.has(n.id) && new Set(n.rec.map(multiKey)).size < 4).map(n => n.id);
+    expect(few).toEqual([]);
+  });
+
+  it('every item can be reached from the starting resources without needing itself', () => {
+    const states = new Set((playDb.states ?? []).map(s => s.id));
+    const ok = new Set<string>(['stone', 'wood', 'bone', 'fiber']);
+    for (let ch = true; ch;) {
+      ch = false;
+      for (const n of playDb.nodes) if (!ok.has(n.id) && n.rec.some(r => r.every(i => ok.has(i) || states.has(i)))) { ok.add(n.id); ch = true; }
+    }
+    expect(playDb.nodes.filter(n => !ok.has(n.id)).map(n => n.id)).toEqual([]);
+  });
+
+  it('things that exist have a written description, things that do not exist yet have a prediction', () => {
+    for (const n of playDb.nodes) {
+      expect(n.l1.length).toBeGreaterThan(8);
+      expect(n.l2.length).toBeGreaterThan(10);
+      expect(n.l1).not.toMatch(/not yet sourced|^A Stone Age artifact|ancient-world subject|a design or component/);
+    }
+    const later = playDb.nodes.filter(n => (n as { future?: boolean }).future || n.ds > 2026);
+    expect(later.length).toBeGreaterThan(1000);
+    expect(later.filter(n => !n.l2.startsWith('Prediction: ')).map(n => n.id)).toEqual([]);
+  });
+
+  it('the totals shown to the player count every item, so progress never passes 100%', () => {
+    expect(playDb.counts.core + playDb.counts.hidden).toBe(playDb.nodes.length);
   });
 });

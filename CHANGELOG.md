@@ -1,3 +1,23 @@
+## Fixes found by playing on localhost (2026-12-23)
+- Totals count every item: progress and "N / total" said 2,982 / 2,998 and could reach 409%.
+- Inventory: long lists (a filter, an era, Show all) are drawn 240 at a time, name matches first. With almost everything found, filtering "Engineering" drew thousands of tiles and the next click took 8.7 s; now 0.6 s.
+- First-time guide and Help panels: readable on the light theme (they used two colour variables that do not exist).
+- Title screen: no more white "?" painted over the G.
+- Known: Timeline takes about 11 s to open when all 12,000 items are found.
+
+## Every item: text, four ways to craft, art check (2026-12-23)
+- Text: 11,383 items that had a template or "not yet sourced" sentence now have a written one (`tools/item-text`, output `data/expansion/item_text.json`). The 1,301 items that do not exist yet carry a line starting with "Prediction:". Written by Claude and from WordNet 3.1, not checked against official sources.
+- Recipes: 17,351 added so that every item except the four starting resources (Stone, Wood, Bone, Fibre) has at least four ways in, and every item can be reached (3,090 could not before). Matched by meaning (`tools/item-recipes`), provisional. Existing recipes, ids and dates are unchanged; base items use base items only.
+- Art: 33 craft portraits redrawn (11 pairs were identical), and drawings that ran past the frame fitted (`tools/art-system/tidy.ts`). All 12,226 drawings are different and valid, and all build a 2.5D model.
+- Tests: three more checks in `lib/expansion/__tests__/expansion.test.ts` and `fillRoutes` in the sandbox fixture test.
+
+## New art system: the noun decides the drawing, with depth (2026-12-23)
+- 3,223 items that were not drawn individually are redrawn: 1,155 placeholder boxes, 300 word-hash drawings, 153 drawings overwritten on 22/12 (originals restored), 1,615 kit-assembled ones. Ids, recipes and texts unchanged. Undo: `tools/art-system/apply.ts --restore`.
+- Items created while playing use the same system (`lib/ai-gen/art/system/paint.ts`) instead of the word-hash grammar, which is retired. An optional AI artist (`AI_GEN_ARTIST_ENABLED`) is off and has never run against the live API.
+- New items: about 20,000 ordinary words are known through their nearest kind (`data/art-thesaurus.json`, from WordNet 3.1); a material in the name shows as a motif (masonry, icicles, rivets, paper ribs); another thing in the name appears small and faint behind; an unknown name is drawn as the kind of thing its description states. Gemini is now asked for that one-sentence description, used for the drawing only and not stored.
+- Fix: `lib/plate3d.ts` dropped strokes from the 2.5D model when a drawing was enlarged by its transform.
+- Fix: grammar ids g1000 to g1580 had no 2.5D archetype (`legacyFamilyOf`).
+
 ## Stuck hint on the bench (2026-12-08)
 - Merging: after 15 s with nothing new, a line of text in the bench foot (no box, fades after 5 s) suggests pieces to put together ("How about trying Wood and Stone?"), from the era the player has reached (else the nearest earlier one). 36 phrasings, no immediate repeats; a new suggestion every 15 s while still stuck; gone at once on anything new. The result is never named.
 - Silent during the first-time guide, panels, other views, a hidden browser tab and Civilization. Delay: `STUCK_HINT_MS` in `lib/sandbox/stuckHint.ts`.

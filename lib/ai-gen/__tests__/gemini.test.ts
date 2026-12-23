@@ -37,10 +37,10 @@ describe('GeminiProvider (no network: fetch is faked)', () => {
     await new GeminiProvider({ apiKey: 'k', model: 'm1', jsonMode: 'schema', fetchImpl: f.impl }).generate(pair, ctx);
     expect(String(f.calls[0].init.body)).toContain('responseFormat');
   });
-  it('accepts a fenced answer and drops extra keys (a description is never kept: D3)', async () => {
-    const f = fakeFetch(200, okBody('```json\n{"name":"Hand Axe","familyId":"21","colorHex":null,"description":"long text","itemClass":"real_world"}\n```'));
+  it('accepts a fenced answer and drops extra keys; the description is passed on for the drawing only (D3 as changed on 22/12/2026)', async () => {
+    const f = fakeFetch(200, okBody('```json\n{"name":"Hand Axe","familyId":"21","colorHex":null,"description":"A <b>stone</b> axe held in the hand.","price":5,"itemClass":"real_world"}\n```'));
     const out = await new GeminiProvider({ apiKey: 'k', model: 'm1', fetchImpl: f.impl }).generate(pair, ctx);
-    expect(out).toEqual({ name: 'Hand Axe', familyId: '21', colorHex: null, itemClass: 'real_world' });
+    expect(out).toEqual({ name: 'Hand Axe', familyId: '21', colorHex: null, itemClass: 'real_world', description: 'A bstone/b axe held in the hand.' });
   });
   it('turns every failure into an error, without leaking the key or the response body', async () => {
     const mk = (status: number, body: unknown) => new GeminiProvider({ apiKey: 'SECRET-KEY', model: 'm1', fetchImpl: fakeFetch(status, body).impl });

@@ -1,0 +1,791 @@
+Blank|A roughly shaped piece, ready to be finished into a tool or part.
+Tablet|A flat slab that carries writing or signs.
+Container|A vessel or bag that holds things.
+Piece|A single usable piece of a material.
+Bridge|A structure that carries a path across a gap.
+Horn|A hollow horn, or an instrument blown like one.
+Storage|A place or vessel for keeping things for later.
+Hide|The tough skin of an animal.
+Head|The working end of a tool.
+Blend|A mix of two or more ingredients.
+Tube|A long hollow cylinder.
+Core|The central piece that gives a thing its shape or strength.
+Frame|A rigid structure that holds the other parts.
+Wall|An upright barrier that encloses or supports.
+Basket|A container woven from flexible plant stems.
+Hull|The body of a boat that keeps the water out.
+Bit|The cutting tip that does the work of a tool.
+Bowl|A round, open vessel for food or liquid.
+Board|A flat, thin plank.
+Handle|The part of a tool that the hand holds.
+Mixture|Several materials stirred together.
+Pot|A deep, round vessel for cooking or storage.
+Jar|A vessel with a wide mouth for storage.
+Vessel|A hollow container for liquid or food.
+Stone|A stone chosen or shaped for one job.
+Bone|Hard animal tissue that can be carved into tools.
+Panel|A flat section fitted into a larger structure.
+Fragment|A small broken piece.
+Drain|A channel or pipe that carries water away.
+Cloth|Threads woven into a flat, flexible sheet.
+Sheet|A wide, thin, flat piece.
+Gate|A barrier that opens to let things through.
+Boat|A small craft for travelling on water.
+Plate|A flat, stiff piece of material.
+Field|A piece of land prepared for crops.
+Preform|A piece close to its final shape, waiting for the last work.
+Brick|A small block used to build walls.
+Yarn|Fibres twisted into a long thread.
+Blade|The flat, sharp part that cuts.
+Lift|A device that raises water or loads.
+Wheel|A round part that turns on an axle.
+Mill|A machine that grinds or crushes.
+Marker|A sign that shows a place or a limit.
+Pump|A device that moves water or air.
+Switch|A part that opens or closes a path.
+Tile|A thin, flat piece that covers a roof, floor or wall.
+Shaft|A long rod or a deep narrow hole.
+Joint|The place where two parts are fastened together.
+Assembly|Several parts put together to work as one.
+Cord|A thin rope of twisted fibres.
+Dressing|A covering that protects a wound or a surface.
+Channel|A long groove that guides water.
+Canoe|A narrow boat moved with paddles.
+Rod|A thin, straight bar.
+Table|A set of values arranged in rows, or a flat working surface.
+Bed|A flat, prepared layer that other things rest on.
+Road|A prepared way for people and carts.
+Clock|An instrument that shows the time.
+Drive|A mechanism that passes motion on, or a device that stores data.
+House|A building where people live or work.
+Wood|A piece of wood chosen for one job.
+Block|A solid piece with flat sides.
+Beam|A long, strong bar that carries weight.
+Pair|Two matching parts used together.
+Basin|A wide, shallow hollow that holds water.
+Set|A group of pieces used together.
+Footbridge|A narrow bridge for people on foot.
+Crossing|A place made safe for crossing.
+Weight|A heavy piece used to pull, balance or measure.
+Well|A hole dug down to reach water.
+Crucible|A pot that survives the heat of melting metal.
+Yoke|A wooden beam that joins two draft animals.
+Loom|A frame for weaving threads into cloth.
+Inscription|Words cut into a hard surface.
+Roof|The cover on top of a building.
+Ink|A coloured liquid for writing or printing.
+Ferment|Food changed on purpose by microbes.
+Stand|A support that holds something upright.
+Rig|The arrangement of ropes and sails on a craft.
+Gear|A toothed wheel that passes on turning force.
+Needle|A thin, pointed tool that carries thread.
+Stock|Material kept ready for making things.
+Coil|Rope, wire or clay wound in rings.
+Chain|A line of linked rings.
+Pen|A tool for writing with ink, or an enclosure for animals.
+Module|A unit that fits into a larger system.
+Waterwheel|A wheel turned by moving water.
+Chamber|An enclosed space.
+Cistern|A tank that stores rainwater.
+Ditch|A long trench cut in the ground.
+Circuit|A closed path for electric current.
+Exchange|A place or arrangement where things are swapped or connected.
+Interface|The part where two systems, or a person and a machine, meet.
+Trough|A long, open container for water or feed.
+Pit|A hole dug in the ground for one purpose.
+Mould|A hollow form that gives its shape to clay or metal.
+Granary|A building that keeps grain dry.
+Furnace|An enclosed fire that reaches very high heat.
+Kiln|An oven for firing clay.
+Pottery|Vessels made of fired clay.
+Shell|A hard outer cover.
+Cup|A small vessel for drinking.
+Lamp|A device that gives light.
+Lid|A cover that closes a vessel.
+Pipe|A tube that carries water, smoke or gas.
+Junction|A point where lines or materials meet.
+Paver|A flat piece laid to make a hard floor.
+Drum|A round, hollow body or column section.
+Strap|A flat strip that holds things in place.
+Linen|Cloth woven from flax.
+Seam|The line where two pieces are joined.
+Sail|A sheet of cloth that catches the wind.
+Mat|A flat woven covering.
+Blanket|A thick, warm covering of cloth.
+Vat|A large tub for liquids.
+Leather|Animal skin treated so that it does not rot.
+Pouch|A small bag for things carried on the body.
+Bag|A soft container that closes at the top.
+Trap|A device that catches animals, or holds back what should not pass.
+Tray|A flat, shallow carrier.
+Bin|A box for storing dry goods.
+Bar|A solid, narrow length of metal or wood.
+Weir|A low wall across a stream that raises the water.
+Bottle|A narrow-necked vessel for liquids.
+Hood|A cover that shields or gathers smoke.
+Components|The parts needed to build something.
+Barge|A flat boat for heavy loads.
+Sundial|A dial that tells time by a shadow.
+Chart|A map for navigators.
+Pier|A strong upright support, or a platform built over water.
+Materials|The supplies needed for one kind of work.
+Culvert|A covered channel that takes water under a road.
+Hook|A curved piece that catches and holds.
+Lens|A curved piece of glass that bends light.
+Watch|A small clock that is carried or worn.
+Dial|A marked face that is read with a pointer or shadow.
+Condenser|A device that cools vapour back into liquid.
+System|A group of parts that work together.
+Contact|A piece that touches another to pass current.
+Connector|A part that joins two lines.
+Antenna|A wire or rod that sends or catches radio waves.
+Stethoscope|A tool for hearing sounds inside the body.
+Forceps|A pincer tool for gripping small things.
+Station|A place set up for one kind of work.
+Syringe|A tube with a plunger that pushes or draws liquid.
+Burner|A device that makes a controlled flame.
+Wafer|A thin slice of crystal on which chips are made.
+Package|The case that protects an electronic part.
+Store|A place where goods are kept.
+Agent|A substance, or a program, that does a set job.
+Tool|An object made to help with work.
+Room|A space inside a building with its own use.
+Canal|A waterway dug by people.
+Platform|A raised, flat surface.
+Riverboat|A boat made for river travel.
+Precursor|A material that will be turned into something else.
+Casting|A piece made by pouring metal into a mould.
+Quarry|An open pit where stone is cut.
+Record|A lasting note of what happened or was owed.
+Resin|Sticky plant juice that hardens.
+Batch|An amount prepared in one go.
+Rope|Strong cord made of twisted strands.
+Line|A long cord or row.
+Strip|A long, narrow piece.
+Lash|A binding that ties parts together.
+Thread|A thin strand for sewing or weaving.
+Twill|Cloth woven with a slanting pattern.
+Paste|A soft, thick mixture.
+Shoe|A covering that protects a foot or hoof.
+Bundle|Things tied together.
+Float|A light object that stays on the water.
+Furrow|A long groove cut in the soil.
+Floor|The flat surface people walk on inside a building.
+Grain|The seeds of cereal plants.
+Sickle|A curved blade for cutting grain.
+Rack|A frame for hanging or drying things.
+Herbs|Plants used for taste or healing.
+Meat|Animal flesh prepared as food.
+Starter|A small live culture that begins fermentation.
+Hearth|A place for a fire, for warmth and cooking.
+Griddle|A flat plate for cooking over fire.
+Spit|A rod that holds meat over a fire.
+Cleat|A fitting to which ropes are tied.
+Mast|The tall pole that holds up a sail.
+Kit|A set of tools for one task.
+Compass|An instrument that points north.
+Staff|A long stick used for support or measuring.
+Almanac|A yearly book of sky and calendar data.
+Span|The part of a structure between two supports.
+Track|A path or rail that guides movement.
+Chisel|A sharp-ended tool struck to cut wood, stone or metal.
+Hinge|A joint that lets a door swing.
+Horseshoe|A curved plate that protects a horse's hoof.
+Bead|A small pierced piece for a string.
+Sphere|A perfectly round solid.
+Magnifier|A lens that makes small things look larger.
+Telescope|An instrument that makes far things look near.
+Case|A box that protects what is inside.
+Book|Written pages bound together.
+Catalogue|An ordered list of things.
+Print|An image or text pressed onto a surface.
+Type|Letter blocks used for printing.
+Press|A machine that squeezes hard.
+Turbine|A bladed wheel turned by water, steam or gas.
+Boiler|A closed vessel that turns water into steam.
+Engine|A machine that turns energy into motion.
+Sleeper|A beam that holds railway rails in place.
+Fastener|A piece that holds two things together.
+Signal|A sign that sends a message at a distance.
+Brake|A device that slows or stops motion.
+Tank|A large container for liquid or gas.
+Filter|A layer that lets water or signals through and holds the rest back.
+Fountain|A structure that gives flowing water.
+Relay|A switch worked by an electric current.
+Receiver|A device that picks up signals.
+Oscillator|A circuit that makes a steady wave.
+Camera|A device that records images with light.
+Shutter|A cover that opens to let light or air in.
+Thermometer|An instrument that measures temperature.
+Sink|A basin with a drain.
+Flask|A small bottle for liquids.
+Diode|A part that lets current flow one way.
+Cell|A small unit that stores data or makes current.
+Editor|A program for writing and changing text.
+Saddle|A seat or support placed on the back of an animal.
+Plough|A tool that turns the soil before sowing.
+Harrow|A toothed frame that breaks up clods.
+Quern|A pair of stones for grinding grain by hand.
+Oven|A closed space for baking.
+Fermenter|A vessel in which microbes change food.
+Crane|A machine that lifts heavy loads.
+Longhouse|A long building shared by several families.
+Courtyard|An open space enclosed by buildings.
+Beacon|A light or fire that guides travellers.
+Tower|A tall, narrow building.
+Cart|A two-wheeled vehicle for loads.
+Wagon|A four-wheeled vehicle for heavy loads.
+Caravan|A group of traders travelling together.
+Device|A tool made for one purpose.
+Office|A place where records are kept and orders are given.
+Ore|Rock that contains metal.
+Sinew|Tough animal tendon used as thread.
+Seal|A stamp or closure that shows ownership or keeps things tight.
+Ashlar|A stone block cut with straight faces.
+Course|One level row of bricks or stones.
+Lintel|A beam over a door or window.
+Portal|A grand entrance.
+Arch|A curved structure that carries weight over an opening.
+Vault|A ceiling built as a long arch.
+Foundation|The base that carries a building.
+Timber|Wood prepared for building.
+Truss|A frame of triangles that carries a roof or bridge.
+Plank|A long, flat piece of sawn wood.
+Loop|A closed ring of cord or wire.
+Sling|A strap that carries or throws.
+Mesh|A net of crossing threads or wires.
+Bandage|A strip of cloth that covers a wound.
+Sailcloth|Strong cloth for making sails.
+Wool|The soft hair of sheep.
+Pigment|A coloured powder used to make paint.
+Bath|A liquid in which things are soaked.
+Binding|Material that ties or holds parts together.
+Skin|The outer layer of an animal, used as material.
+Screen|A flat barrier or display surface.
+Row|Things set in a straight line.
+Stack|Things piled one on another.
+Bale|A large tied bundle.
+Irrigation|Bringing water to crops.
+Bucket|An open vessel with a handle for carrying water.
+Fish|Fish prepared as food.
+Meal|Coarsely ground grain.
+Vegetables|Plants prepared as food.
+Mash|Crushed grain soaked in hot water.
+Cheese|A solid food made from milk curds.
+Beverage|A prepared drink.
+Section|One part of a larger thing.
+Rudder|A flat blade that steers a boat.
+Gnomon|The part of a sundial that casts the shadow.
+Sounder|An instrument that measures depth or makes a signal sound.
+Display|A surface that shows information.
+Surface|The prepared top layer of a road or part.
+Post|An upright pole fixed in the ground.
+Slab|A thick, flat piece.
+Winding|Wire wrapped round a core.
+Nail|A metal spike hammered in to join wood.
+Foil|Metal beaten into a very thin sheet.
+Trace|A strap or line that carries pull or current.
+Pane|A flat sheet of glass for a window.
+Window|An opening that lets in light.
+Pipette|A thin tube for moving small amounts of liquid.
+Microscope|An instrument that shows very small things.
+Sight|A device for aiming or taking a bearing.
+Page|One side of a leaf in a book.
+Slip|A narrow strip, or a thin liquid clay.
+Matrix|A mould or pattern from which copies are made.
+Stencil|A cut-out sheet for repeating a design.
+Parts|The separate pieces of a machine.
+Face|The front or working surface.
+Runner|The moving part that slides or turns.
+Piston|A disc that slides inside a cylinder.
+Whistle|A pipe that makes a high, loud sound.
+Rail|A long bar that guides wheels or hands.
+Network|Many points joined by links.
+Stator|The still part of an electric machine.
+Segment|One piece of a divided ring.
+Cable|A thick rope or bundle of wires.
+Inductor|A coil that resists changes in current.
+Speaker|A device that turns current into sound.
+Negative|A photograph with light and dark reversed.
+Box|A container with flat sides.
+Enlarger|A projector that makes bigger photographic prints.
+Barrel|A round wooden container, or a tube.
+Toolkit|A set of tools kept together.
+Pad|A soft, flat cushion.
+Micropipette|A tool that measures tiny drops.
+Die|A shaped block for stamping, or one chip cut from a wafer.
+Array|Many equal parts set in order.
+Processor|The part of a computer that carries out instructions.
+Routine|A set of instructions that does one task.
+File|A named collection of stored data.
+Stool|A seat with no back.
+Stake|A pointed post driven into the ground.
+Harness|Straps that connect an animal to its load.
+Pole|A long, round stick.
+Plot|A small, marked piece of land.
+Stick|A thin piece of wood used by hand.
+Hitch|A fastening that joins an animal or vehicle to a load.
+Ploughshare|The blade of a plough.
+Shovel|A broad blade for lifting loose material.
+Sieve|A mesh that separates fine from coarse.
+Comb|A row of teeth for ordering hair or fibre.
+Mortar|A bowl for crushing, or the paste between bricks.
+Yard|An open working area.
+Barrier|Something that blocks the way.
+Warehouse|A large building for goods.
+Hut|A small, simple house.
+Reservoir|A large store of water.
+Curb|A raised edge that keeps things in or out.
+Tunnel|A passage dug through the ground.
+Hoist|A device for raising heavy loads.
+Bearing|A part that lets another turn with little friction.
+Latrine|A simple toilet used by many people.
+Complex|A group of connected buildings.
+Vent|An opening that lets air or smoke out.
+Shelf|A flat board for keeping things.
+Tomb|A built place for the dead.
+Temple|A building for worship.
+Order|A set of rules, or a style of column.
+Fortification|Works built to defend a place.
+Terrace|A flat step cut into a slope.
+Square|A tool or space with four right angles.
+Point|The sharp tip of a tool or weapon.
+Avenue|A wide, planned road.
+Causeway|A raised road across wet ground.
+Street|A road inside a town.
+Waystation|A resting place on a long route.
+Raft|Logs or reeds tied together to float.
+Coracle|A small, round boat covered with skin.
+Ship|A large vessel for the open sea.
+Navigation|Finding the way across water or land.
+Calendar|A system that orders the days of the year.
+Passage|A narrow way that leads through or between.
+Hammering|Shaping metal by striking it.
+Trade|The exchange of goods.
+Iron|A strong metal worked with heat and hammer.
+Pick|A pointed tool for breaking ground or rock.
+Mine|A place where ore is dug out.
+Spindle|A stick that twists fibres into thread.
+Tunic|A simple garment worn over the body.
+Weaving|Crossing threads to make cloth.
+Camp|A temporary living place.
+Ledger|A book of money and goods.
+Money|Something accepted in payment.
+Monument|A structure built to be remembered.
+Archive|A store of records.
+Council|A group that meets to decide.
+Stele|An upright stone with writing or pictures.
+Contract|An agreement that binds both sides.
+Probe|A thin tool for exploring a wound or opening.
+Splint|A stiff piece that holds a broken bone still.
+Drill|A turning tool that makes holes.
+Diagram|A drawing that explains.
+Mechanism|Parts that move together to do a job.
+Camshaft|A turning rod with bumps that move other parts.
+Trumpet|A tube blown to make a loud note.
+Slate|A dark rock that splits into flat sheets.
+Jug|A vessel with a handle and a lip for pouring.
+Elbow|A bent piece of pipe.
+Facade|The front of a building.
+Colonnade|A row of columns.
+Voussoir|A wedge-shaped stone in an arch.
+Tread|The flat part of a step.
+Flight|A run of steps between two floors.
+Staircase|Steps with their supporting frame.
+Stair|A set of steps between two levels.
+Peg|A small pin that holds parts together.
+Cut|A shaped notch in wood.
+Tenon|A tongue of wood that fits into a hole.
+Dowel|A round pin that joins two pieces.
+Rafter|A sloping beam that holds up a roof.
+Cladding|An outer layer that protects a wall.
+Bast|Strong fibre from the inner bark of plants.
+Strand|One of the threads twisted into a rope.
+Braid|Three or more strands crossed over each other.
+Leader|The thin line between a fishing line and its hook.
+Net|Knotted cord with open spaces, for catching things.
+Tow|Short, rough fibres left from combing flax.
+Sliver|A loose rope of combed fibre, ready for spinning.
+Garment|A piece of clothing.
+Roving|A long, lightly twisted bundle of fibre.
+Hat|A covering for the head.
+Nap|The soft, raised surface of cloth.
+Broadcloth|Dense woollen cloth woven wide and then shrunk.
+Knit|Cloth made of looped yarn.
+Sock|A knitted covering for the foot.
+Cuff|The end of a sleeve.
+Coat|A warm outer garment, or a layer of paint.
+Wash|A thin, watery layer of colour.
+Painting|Images made with pigment on a surface.
+Dye|A substance that colours cloth.
+Textile|Any woven or knitted cloth.
+Recipe|Written steps for making something.
+Medium|The liquid that carries pigment in paint.
+Paint|Pigment mixed with a liquid that dries hard.
+Lace|A thin cord that ties things shut.
+Cover|A layer that protects what is under it.
+Shield|A broad plate that stops blows or interference.
+Sole|The bottom of a shoe.
+Sandal|An open shoe held on with straps.
+Reeds|Tall, hollow marsh grasses used for weaving.
+Base|The bottom that supports the rest.
+Hamper|A large basket with a lid.
+Partition|A light wall that divides a space.
+Seed|The part of a plant that grows into a new one.
+Seeding|Sowing seed in prepared soil.
+Threshing|Beating grain loose from its stalks.
+Thresher|A machine that beats grain loose.
+Fan|A device that moves air.
+Lot|A quantity of goods treated as one.
+Dryer|A device that removes moisture.
+Scythe|A long, curved blade for mowing.
+Grid|A pattern of crossing lines.
+Dam|A wall that holds back water.
+Sluice|A gate that controls flowing water.
+Pond|A small body of still water.
+Outlet|The opening where water leaves.
+Fruit|The sweet part of a plant that holds its seeds.
+Sachet|A small sealed packet.
+Fillet|A boneless slice of fish or meat.
+Pack|Goods wrapped together.
+Strips|Long, narrow pieces.
+Mix|Ingredients combined.
+Flakes|Small, thin pieces.
+Pieces|Small parts of something larger.
+Curds|The solid part of soured milk.
+Cabbage|A leafy vegetable that keeps well when salted.
+Crock|A thick clay jar.
+Must|Freshly pressed grape juice with skins.
+Wort|The sweet liquid that becomes beer.
+Mother|The living film that turns wine into vinegar.
+Vinegar|A sour liquid made by fermenting alcohol.
+Cooktop|A flat surface with heat for cooking.
+Rotisserie|A turning spit for roasting meat.
+Trivet|A three-legged stand for a hot pot.
+Cooker|A device that heats food.
+Winch|A drum turned to pull in rope.
+Rigging|The ropes that hold and move the sails.
+Oar|A long pole with a flat blade for rowing.
+Skiff|A small, light boat.
+Watercraft|Any vessel that travels on water.
+Backstaff|An instrument that measures the Sun's height from its shadow.
+Sextant|An instrument that measures angles between sky and horizon.
+Support|A part that carries weight.
+Arm|A part that reaches out from the body of a machine.
+Kerb|The stone edge of a road.
+Gutter|A channel that carries rain away.
+Sign|A board or mark that gives information.
+Filling|Material that fills a gap.
+Crown|The raised middle of a road, or a ruler's headpiece.
+Curve|A bend in a road, a line or a surface.
+Rivet|A metal pin hammered flat at both ends.
+Chisels|Sharp-ended tools struck to cut hard material.
+Link|One ring of a chain, or a connection.
+Tankard|A tall drinking cup with a handle.
+Beaker|A straight-sided cup, or a laboratory glass.
+Ornament|A piece made to decorate.
+Glass|A clear, hard material made from melted sand.
+Refractor|A telescope that gathers light with lenses.
+Mirror|A smooth surface that reflects light.
+Reflector|A telescope or surface that gathers light by reflection.
+Objective|The lens nearest to the thing being viewed.
+Prism|A glass block that splits light into colours.
+Spectroscope|An instrument that shows the colours in light.
+Spectrometer|An instrument that measures the colours in light.
+Reticle|Fine lines in an eyepiece for aiming.
+Eyepiece|The lens nearest to the eye.
+Quire|A set of folded sheets in a book.
+Signatures|Folded groups of pages sewn into a book.
+Codex|A book of bound pages rather than a roll.
+Quill|A pen cut from a feather.
+Nib|The point of a pen.
+Diptych|Two panels joined by a hinge.
+Leaf|A single sheet in a book.
+Volume|One bound book, often part of a set.
+Index|A list that shows where things are found.
+Woodblock|A carved block for printing.
+Form|A frame of type locked together for printing.
+Screw|A spiral ridge round a shaft that pulls or lifts.
+Limestone|A pale rock formed from old shells.
+Lithograph|A print made from a flat stone.
+Mainspring|The coiled spring that drives a clock.
+Wristwatch|A watch worn on the arm.
+Millstone|A heavy round stone for grinding.
+Firebox|The part of a boiler where fuel burns.
+Cylinder|A round tube in which a piston moves.
+Valve|A part that opens and closes a flow.
+Wheelset|Two rail wheels fixed on one axle.
+Bogie|A turning frame with wheels under a rail vehicle.
+Wellhead|The structure that covers a well.
+Main|A large pipe that supplies many others.
+Transformer|A device that raises or lowers voltage.
+Commutator|The part that reverses current in a motor.
+Armature|The part of a motor that carries the current.
+Motor|A machine that turns electricity into motion.
+Rotor|The part of a machine that spins.
+Generator|A machine that turns motion into electricity.
+Alternator|A generator that makes alternating current.
+Busbar|A thick bar that shares out electric current.
+Switchgear|Equipment that controls and protects electric lines.
+Key|A lever pressed to send a signal, or a tool that opens a lock.
+Granule|A tiny grain of material.
+Capsule|A small sealed unit.
+Telephone|A device that carries speech over a wire.
+Wire|A thin thread of metal.
+Keypad|A small block of buttons.
+Capacitor|A part that stores electric charge.
+Cone|The paper part of a loudspeaker that moves the air.
+Loudspeaker|A device that makes sound loud enough for a room.
+Spool|A reel on which film or thread is wound.
+Cartridge|A closed container that fits into a machine.
+Cassette|A flat case that holds film or tape.
+Magazine|A holder that feeds film into a camera.
+Roll|A long sheet wound round itself.
+Hemostat|A clamp that stops bleeding.
+Transistor|A tiny part that switches or amplifies current.
+Oxide|A thin layer of metal or silicon joined with oxygen.
+Inverter|A circuit that turns one signal into its opposite.
+Phototransistor|A transistor that reacts to light.
+Pixel|One dot of a digital picture.
+Platter|A spinning disc that stores data.
+Bus|Shared lines that carry data between parts.
+Buffer|A small store that holds data for a moment.
+Card|A small board that adds a function to a computer.
+Interpreter|A program that runs instructions one by one.
+Terminal|A screen and keyboard for controlling a computer.
+Animation|Pictures that seem to move.
+Tent|A shelter of cloth or skin that can be moved.
+Noseband|The strap round an animal's nose.
+Halter|A rope or strap for leading an animal.
+Agriculture|Growing plants and raising animals.
+Boundary|The line where one area ends.
+Regime|A planned way of managing something.
+Ard|A simple plough that scratches the soil.
+Collar|A band round the neck that takes the pull.
+Roller|A heavy cylinder that flattens.
+Scraper|A tool that removes a surface layer.
+Knife|A hand tool with a cutting blade.
+Sledge|A vehicle that slides on runners.
+Fork|A tool with two or more prongs.
+Cradle|A frame that holds or catches gently.
+Sled|A flat vehicle dragged over the ground.
+Bundler|A tool that ties stalks together.
+Hopper|A funnel that feeds grain into a mill.
+Dome|A round roof or cover that stands without posts inside.
+Pan|A wide, shallow vessel for cooking.
+Bread|Food made from baked dough.
+Silo|A tall store for grain.
+Amphora|A tall jar with two handles for wine or oil.
+Cellar|A cool room below ground.
+Watchtower|A tower for keeping guard.
+Storehouse|A building for keeping goods.
+Slice|A thin, flat piece.
+Culture|Living microbes kept for making food.
+Tun|A very large barrel.
+Hole|An opening made on purpose.
+Funnel|A cone that guides liquid into a small opening.
+Collector|A device that gathers water or heat.
+Headgate|The gate where water enters a canal.
+Lining|An inner layer that protects or seals.
+Embankment|A raised bank of earth.
+Spillway|A channel that lets extra water pass a dam.
+Saqiya|An animal-driven wheel that lifts water.
+Noria|A water-driven wheel that lifts water in pots.
+Crusher|A machine that breaks hard material.
+Fulling|Beating wet wool cloth to make it thick.
+Trunk|The main line of a system.
+Apron|A paved area that protects the ground from water.
+Roundhouse|A house with a circular wall.
+Alcove|A small space set back into a wall.
+Loft|A space under the roof.
+Dwelling|A place where people live.
+Triliton|Two upright stones carrying a third.
+Masonry|Building with stone or brick.
+Hall|A large room for gatherings.
+Pyramid|A huge structure that narrows to a point.
+Archway|A passage under an arch.
+Gateway|An entrance with a gate.
+Capital|The carved top of a column.
+Finish|The last treatment of a surface.
+Plaster|A smooth coat for walls.
+Ceiling|The upper inside surface of a room.
+Adobe|Sun-dried mud brick.
+Insulation|A layer that keeps heat in or out.
+Construction|The way a structure is put together.
+Survey|A careful measuring of land.
+Perimeter|The outer edge of a place.
+Arcade|A row of arches.
+District|One part of a town with its own use.
+Plaza|An open public square.
+Switchback|A road that zigzags up a slope.
+Milestone|A stone that shows distance on a road.
+Shoulder|The strip along the edge of a road.
+Retainer|A wall or edge that holds earth back.
+Viaduct|A long bridge on many supports.
+Abutment|The end support of a bridge.
+Traverse|A crossing from side to side.
+Towboat|A boat that pulls others.
+Flatboat|A flat-bottomed boat for shallow rivers.
+Scow|A wide, square-ended boat.
+Ferry|A boat that carries people across water.
+Galley|A long ship moved by many oars.
+Hold|The space for cargo inside a ship.
+Freeboard|The height of a ship's side above the water.
+Stowage|The careful packing of cargo.
+Drainage|A system that takes water away.
+Anchor|A heavy hook that holds a ship in place.
+Paddle|A short pole with a flat blade for moving a boat.
+Sailboat|A boat moved by the wind.
+Route|A known way from one place to another.
+Guide|Something that shows the way.
+Reading|A value taken from an instrument or the sky.
+Reckoning|Working out a position by calculation.
+Sounding|Measuring the depth of water.
+Observation|A careful look that is written down.
+Log|A record of a journey.
+Axle|The rod on which wheels turn.
+Housing|The case that holds a moving part.
+Sideboard|The side wall of a cart.
+Spoke|A bar from the centre of a wheel to its rim.
+Pin|A thin piece that holds parts together.
+Trackway|An old path made firm with wood or stone.
+Handbarrow|A flat frame carried by two people.
+Cap|A cover that closes the end of something.
+Rim|The outer edge of a wheel or vessel.
+Breastband|A strap across a horse's chest that takes the pull.
+Reins|Long straps for guiding a horse.
+Bridle|The straps on a horse's head used to control it.
+Chariot|A fast two-wheeled vehicle pulled by horses.
+Team|Two or more animals pulling together.
+String|A line of animals tied one behind another.
+Burden|A load carried by an animal.
+Roasting|Heating ore or food in dry heat.
+Crushing|Breaking material into small pieces.
+Drawing|Pulling metal through a hole to make wire.
+Raising|Shaping a flat sheet into a vessel.
+Fastening|Joining two parts so that they hold.
+Awl|A pointed tool for making holes.
+Ingot|A bar of metal ready for use or trade.
+Cauldron|A large pot for boiling.
+Adze|A tool with its blade set across the handle.
+Disc|A flat, round piece.
+Extraction|Getting a material out of the ground or rock.
+Forge|A hearth where metal is heated and shaped.
+Anvil|The solid block on which metal is hammered.
+Tongs|A long gripping tool for hot things.
+Quench|Cooling hot metal quickly to harden it.
+Coulter|A blade that cuts the soil ahead of a plough.
+Hoe|A tool with a flat blade for weeding.
+Axe|A heavy blade on a handle for chopping.
+Lock|A device that closes until it is opened with a key.
+Fracture|A crack used to split stone.
+Hammer|A heavy head on a handle for striking.
+Gallery|A passage inside a mine.
+Prop|A post that holds up a roof.
+Grate|A frame of bars.
+Slipping|Coating clay with thin liquid clay.
+Metals|Several kinds of metal kept for work.
+Investment|The clay packed round a wax model for casting.
+Whorl|A weight that keeps a spindle turning.
+Setup|The way a tool is made ready for work.
+Heddle|The part of a loom that lifts the threads.
+Tapestry|Cloth with a picture woven into it.
+Fabric|Cloth used for making things.
+Stitch|One loop of thread in sewing.
+Cloak|A loose outer garment without sleeves.
+Padding|Soft material that protects.
+Market|A place for buying and selling.
+Caravanserai|An inn where caravans rest.
+Convoy|A group travelling together for safety.
+Wharf|A platform where ships load and unload.
+Cargo|Goods carried by a ship or vehicle.
+Fleet|A group of ships sailing together.
+Scale|An instrument for weighing, or a row of marks.
+Balance|An instrument that compares two weights.
+Measure|A fixed amount used to compare others.
+Gauge|A tool that checks a size.
+Bob|A weight on a string.
+Token|A small object that stands for goods or a right.
+Envelope|A closed cover for a message.
+Receipt|A note that proves something was paid.
+Obligation|A duty or debt that must be met.
+Inventory|A list of goods in store.
+Letter|A written message sent to someone.
+Abacus|A frame of beads for counting.
+Coin|A small piece of metal used as money.
+Stylus|A pointed tool for writing on clay or wax.
+Script|A system of written signs.
+Ostracon|A piece of broken pottery used for notes.
+Stela|An upright stone with writing or pictures.
+Desk|A table for writing.
+Bureau|An office that does one kind of public work.
+Administration|The work of running a place.
+Roster|A list of people and their duties.
+Allocation|The sharing out of goods or land.
+Court|A place where disputes are judged.
+Inspector|A person who checks that rules are kept.
+Service|Work done for the public.
+Committee|A small group chosen to decide.
+Registry|An official list.
+Witness|A person who saw something and can confirm it.
+Impression|The mark left by a pressed seal.
+Decree|An official order.
+Notice|A public message.
+Fort|A strong place built for defence.
+Battlement|The notched top of a defensive wall.
+Citadel|The strongest part of a city.
+Mantlet|A movable shield that protects workers or archers.
+Palisade|A fence of pointed posts.
+Garden|A plot for herbs, flowers or food.
+Infusion|A drink or medicine made by soaking plants.
+Formulation|A medicine mixed to a fixed recipe.
+Sanctuary|A sacred place kept apart from daily life.
+Medica|A collection of knowledge about medicines.
+Spatula|A flat tool for mixing or spreading.
+Scalpel|A small, very sharp knife for surgery.
+Pillar|A tall, upright support.
+Register|An official written list.
+Circle|Stones or posts set in a ring.
+Globe|A ball that shows the sky or the Earth.
+Dioptra|A sighting tool for measuring angles.
+Straightedge|A bar for drawing straight lines.
+Rods|Thin bars used for counting or measuring.
+Algorithm|A list of exact steps that solves a problem.
+Trigonometry|The study of angles and sides of triangles.
+Proof|A chain of reasoning that shows something is true.
+Numerals|Signs for numbers.
+Shears|Two crossing blades for cutting wool or cloth.
+Splitter|A tool that divides wood or stone.
+Ramp|A sloping surface for moving heavy things up.
+Escapement|The part that lets a clock tick at an even pace.
+Figurine|A small carved or moulded figure.
+Altar|A raised place for offerings.
+Urn|A vase, often for ashes.
+Sarcophagus|A stone coffin.
+Mask|A cover for the face used in rites or plays.
+Chest|A large box with a lid.
+Feast|A large shared meal.
+Banner|A flag carried as a sign.
+Fingerholes|Holes in a pipe that change its note.
+Aulos|A Greek double pipe with reeds.
+Flute|A pipe blown to make music.
+Panpipes|Pipes of different lengths tied in a row.
+Shofar|A ram's horn blown in Jewish worship.
+Body|The main part of an instrument or machine.
+Instrument|A tool for measuring or for making music.
+Bell|A hollow metal cup that rings when struck.
+Harp|An instrument with strings in an open frame.
+Zither|An instrument with strings stretched over a flat box.
+Puquio|An underground channel that brings water to dry land in Peru.
+Metate|A flat stone for grinding maize.
+Obelisk|A tall stone pillar with a pointed top.
+Calcium|A pale mineral found in bone, shell and chalk.
+Granite|A very hard, speckled rock.
+Culture|Living microbes kept for making food.
+Feature|A visible trace of human work in one place.
+Area|A place used for one kind of activity.
+Layer|A level in the ground left by one period.
+Context|The surroundings that explain a find.
+Preparation|A material made ready for use.
+Clay|Soft earth that hardens when it is fired.
+Ochre|Earth coloured red or yellow by iron.

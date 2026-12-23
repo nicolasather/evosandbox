@@ -34,7 +34,8 @@ export function generateItemArt(input: { familyId: string; colorHex: string; see
   return { ok: true, svg, familyId: input.familyId, colorHex: input.colorHex.toUpperCase() };
 }
 
-/** Grammar art (300 families): the item's parts come from its name and ingredient names (partsFor). */
+/** RETIRED 23/12/2026: the resolver now uses art/system/paint.ts. Kept for its tests and for tools/expansion5398/regrammar.ts.
+    Grammar art (300 families): the item's parts come from its name and ingredient names (partsFor). */
 export function generateGrammarArt(input: { name: string; ingredients: readonly string[]; description?: string; colorHex: string; seed: string }): ArtResult & { parts?: Part[] } {
   if (!/^#[0-9A-Fa-f]{6}$/.test(input.colorHex)) return { ok: false, code: 'bad_colour', message: 'colour must be #RRGGBB' };
   const parts = partsFor(input.name, input.ingredients, input.description ?? '');

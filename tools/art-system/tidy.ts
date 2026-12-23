@@ -1,0 +1,50 @@
+/* Hai việc cho hình có sẵn: (1) 33 chân dung nhóm craft ghép ngẫu nhiên, 11 cặp trùng nhau → vẽ lại; (2) hình tràn khung được thu vừa khung.
+   Chạy: npx tsx --tsconfig tsconfig.json tools/art-system/tidy.ts <danh-sach-id-tran-khung.json>. Chạy lại không đổi gì thêm. */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fit } from '@/lib/ai-gen/art/system/compose';
+const FILES = ['data/art.json', 'data/expansion/art_merged.json', 'data/expansion/craft_art.json', 'data/expansion/batch5398/art_5398.json'];
+const g = (z: number, b: string) => `<g data-z="${z}">${b}</g>`, p = (d: string, w = 1.4) => `<path d="${d}" stroke-width="${w}"/>`, c = (x: number, y: number, r: number, w = 1.3) => `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${w}"/>`;
+// 33 chân dung nhóm craft từng ghép ngẫu nhiên (vương miện, búi tóc cho bất kỳ ai) → vẽ lại: tóc/mũ đúng thời + một vật của người đó
+const HAIR: Record<string, string> = {
+  short: p('M29 32 Q28 15 42 15 Q57 15 55 32 Q52 24 46 23 Q36 26 29 32'), side: p('M29 33 Q27 14 44 15 Q57 16 55 33 Q53 24 34 22 Q30 26 29 33'), bald: p('M29 34 Q26 40 30 44 M55 34 Q58 40 54 44', 1.3),
+  curls: p('M29 36 Q23 33 27 28 Q23 22 30 20 Q31 13 38 15 Q42 10 47 15 Q54 13 55 20 Q61 22 57 28 Q61 33 55 36'), wig: p('M30 32 Q30 16 42 16 Q54 16 54 32 M30 28 Q23 31 26 36 Q22 40 27 44 M54 28 Q61 31 58 36 Q62 40 57 44') , bob: p('M27 46 Q23 14 42 15 Q61 14 57 46 M31 28 H53'),
+  quiff: p('M29 32 Q26 20 34 14 Q46 6 56 14 Q50 16 52 20 Q56 26 55 32 M29 32 V41 M55 32 V41'), nurse: p('M29 38 Q26 22 34 20 M55 38 Q58 22 50 20') + p('M31 22 L34 11 H50 L53 22 Q42 17 31 22 Z', 1.5),
+  tricorne: p('M22 25 Q30 21 33 12 Q42 7 51 12 Q54 21 62 25 Q42 17 22 25 Z', 1.6) + p('M29 27 V40 M55 27 V40', 1.2), flatcap: p('M27 24 Q30 11 44 12 Q58 12 57 22 L63 25 H28 Z', 1.6), tophat: p('M31 22 V6 H53 V22', 1.7) + p('M23 23 H61', 1.9) + p('M31 17 H53', 1),
+  helmet: `<ellipse cx="42" cy="34" rx="21" ry="22" stroke-width="1.8"/>` + p('M27 53 Q42 62 57 53', 1.5) + p('M29 24 Q33 17 40 15', 1), wrap: p('M28 40 Q22 14 42 13 Q62 14 56 40 Q58 50 64 56 M28 40 Q28 50 21 56') + p('M31 30 Q42 20 53 30', 1.1),
+};
+const FACE: Record<string, string> = { beard: p('M29 38 Q30 54 42 56 Q54 54 55 38 M36 43 Q42 40 48 43', 1.2), moustache: p('M35 42 Q39 38 42 41 Q45 38 49 42', 1.3), glasses: c(36.5, 34, 4.2, 1.1) + c(47.5, 34, 4.2, 1.1) + p('M40.7 34 H43.3', 1), long: p('M30 40 Q31 62 42 68 Q53 62 54 40 M35 43 Q42 40 49 43', 1.2), none: '' };
+const WHO: Record<string, [string, string, string]> = {   // tóc, mặt, vật ('=' + khóa trong OBJ)
+  c_ernest_rutherford: ['side', 'moustache', '=atom'], c_guglielmo_marconi: ['side', 'none', '=mast'], c_samuel_morse: ['curls', 'beard', '=morse'], c_karl_benz: ['short', 'moustache', '=benz'], c_rudolf_diesel: ['side', 'moustache', '=piston'], c_henry_ford: ['side', 'none', '=car'],
+  c_edward_jenner: ['wig', 'none', '=cow'], c_alexander_fleming: ['side', 'none', '=petri'], c_joseph_lister: ['curls', 'none', '=spray'], c_florence_nightingale: ['nurse', 'none', '=lamp'], c_james_watson: ['curls', 'none', '=helix'], c_francis_crick: ['side', 'none', '=helix2'],
+  c_ivan_pavlov: ['bald', 'beard', '=bell'], c_pythagoras: ['curls', 'long', '=triangle'], c_charles_babbage: ['side', 'none', '=gears'], c_steve_jobs: ['bald', 'glasses', '=phone'], c_linus_torvalds: ['short', 'glasses', '=penguin'], c_marvin_minsky: ['bald', 'glasses', '=robot'], c_john_mccarthy: ['curls', 'beard', '=lisp'],
+  c_elvis_presley: ['quiff', 'none', '=guitar'], c_pele: ['short', 'none', '=ball'], c_vasco_da_gama: ['flatcap', 'long', '=compass'], c_ferdinand_magellan: ['flatcap', 'beard', '=ship'], c_james_cook: ['tricorne', 'none', '=map'], c_yuri_gagarin: ['helmet', 'none', '=orbit'], c_sergei_korolev: ['side', 'none', '=rocket'], c_wernher_von_braun: ['short', 'none', '=saturn'],
+  c_elon_musk: ['short', 'none', '=mars'], c_mahatma_gandhi: ['bald', 'glasses', '=wheel'], c_winston_churchill: ['tophat', 'none', '=cigar'], c_martin_luther_king_jr: ['short', 'moustache', '=mic'], c_john_maynard_keynes: ['side', 'moustache', '=curve'], c_joan_of_arc: ['bob', 'none', '=sword'],
+};
+const OBJ: Record<string, string> = {   // vẽ trong ô 62..98 x 50..96
+  atom: c(80, 74, 2.2) + `<ellipse cx="80" cy="74" rx="16" ry="6" stroke-width="1.2"/><ellipse cx="80" cy="74" rx="16" ry="6" transform="rotate(60 80 74)" stroke-width="1.2"/><ellipse cx="80" cy="74" rx="16" ry="6" transform="rotate(120 80 74)" stroke-width="1.2"/>`,
+  mast: p('M80 92 V56 M72 92 L80 60 L88 92 M75 80 H85 M77 70 H83', 1.3) + p('M74 58 Q71 53 74 48 M86 58 Q89 53 86 48 M69 61 Q64 53 69 45 M91 61 Q96 53 91 45', 1.1), morse: p('M64 90 H97 M68 90 V84 H76 V90 M70 82 L92 76 M88 90 V78', 1.4) + c(93, 74, 3) + p('M66 66 H68 M72 66 H80 M84 66 H86 M90 66 H96', 1.8),
+  benz: c(70, 86, 6) + c(90, 84, 8) + p('M70 80 V70 M66 69 H74 M72 84 L84 78 H92 V70 H84', 1.4), piston: p('M71 58 H89 V78 H71 Z M73 64 H87 M73 67 H87', 1.4) + p('M80 70 L84 86', 1.6) + c(80, 88, 6), car: p('M63 86 V77 L70 75 V64 H88 V75 H96 V86 Z M70 75 H88 M79 64 V75', 1.4) + c(71, 88, 5) + c(89, 88, 5),
+  cow: p('M70 62 Q80 56 90 62 L88 78 Q88 88 80 88 Q72 88 72 78 Z M70 62 Q63 60 62 66 Q67 69 71 67 M90 62 Q97 60 98 66 Q93 69 89 67 M74 59 Q70 54 72 50 M86 59 Q90 54 88 50', 1.4) + p('M74 80 Q80 76 86 80', 1), petri: `<ellipse cx="80" cy="76" rx="16" ry="9" stroke-width="1.4"/>` + p('M64 76 V82 Q66 91 80 91 Q94 91 96 82 V76', 1.4) + c(76, 75, 3.4, 1) + c(86, 78, 1.4, 1) + c(85, 73, 1.2, 1), spray: p('M68 90 H86 V76 Q86 72 80 71 V66 H74 V71 Q68 72 68 76 Z M77 66 V61 H88', 1.4) + p('M91 61 H97 M91 57 L96 54 M91 65 L96 68', 1.1),
+  lamp: p('M64 80 Q68 90 80 90 Q92 90 96 78 Q88 80 84 76 H70 Q64 74 64 80 Z M64 78 Q58 74 63 70', 1.4) + p('M94 74 Q90 68 95 62 Q100 68 94 74', 1.2), helix: p('M72 52 Q90 62 72 72 T72 92 M88 52 Q70 62 88 72 T88 92', 1.4) + p('M75 56 H85 M75 68 H85 M75 76 H85 M75 88 H85', 1), helix2: p('M66 56 Q74 70 82 60 T98 66 M64 68 Q72 58 80 72 T96 54', 1.3) + p('M66 80 H94 M66 85 H88 M66 90 H92', 1.1),
+  bell: p('M68 84 Q72 80 72 70 Q72 60 80 60 Q88 60 88 70 Q88 80 92 84 Z M80 60 V55', 1.5) + c(80, 88, 2.6), triangle: p('M66 90 H94 L66 62 Z M66 85 H71 V90', 1.5) + p('M66 62 H58 V90 H66', .9), gears: c(74, 70, 8) + c(74, 70, 2.4) + p('M74 59 V62 M74 78 V81 M63 70 H66 M82 70 H85 M66 62 L68 64 M80 76 L82 78 M66 78 L68 76 M80 64 L82 62', 1.6) + c(89, 85, 6) + c(89, 85, 1.8),
+  phone: `<rect x="71" y="56" width="19" height="35" rx="3.4" stroke-width="1.5"/>` + p('M71 62 H90 M71 84 H90', 1) + c(80.5, 87.5, 1.4, 1), penguin: p('M80 54 Q90 54 90 66 Q96 78 90 90 H70 Q64 78 70 66 Q70 54 80 54 Z M80 68 Q87 72 86 86 H74 Q73 72 80 68', 1.4) + p('M77 63 H83 L80 67 Z M70 91 H78 M82 91 H90', 1.3), robot: `<rect x="70" y="60" width="20" height="14" rx="2" stroke-width="1.4"/><rect x="72" y="77" width="16" height="14" stroke-width="1.4"/>` + p('M80 60 V54 M72 80 L65 86 M88 80 L95 86', 1.2) + c(76, 67, 1.8, 1.1) + c(84, 67, 1.8, 1.1),
+  lisp: p('M72 56 Q62 74 72 92 M88 56 Q98 74 88 92 M79 63 Q73 74 79 85 M83 63 Q89 74 83 85', 1.5), guitar: p('M74 90 Q64 92 64 82 Q64 75 70 74 Q70 68 76 68 Q82 68 82 74 Q86 80 80 86 Q78 90 74 90 Z M79 71 L95 52 M92 50 L98 55', 1.5) + c(74, 80, 3, 1.1), ball: c(80, 76, 14, 1.5) + p('M80 69 L87 74 L84 82 H76 L73 74 Z M80 69 V62 M87 74 L93 71 M84 82 L88 88 M76 82 L72 88 M73 74 L67 71', 1.1),
+  compass: c(80, 76, 14) + p('M80 64 L83 76 L80 88 L77 76 Z', 1.2) + p('M68 76 H72 M88 76 H92', 1.1), ship: p('M64 82 H97 L91 91 H70 Z M80 82 V54', 1.4) + p('M80 57 Q94 66 80 77 Z M78 61 Q67 69 78 77 Z', 1.2) + p('M62 95 Q68 92 74 95 T86 95 T98 95', 1), map: p('M64 64 L75 60 L86 64 L97 60 V86 L86 90 L75 86 L64 90 Z', 1.4) + p('M75 60 V86 M86 64 V90', .9) + p('M67 80 Q75 70 81 76 T93 68 M90 64 L94 68 M94 64 L90 68', 1.1),
+  orbit: c(80, 78, 8) + `<ellipse cx="80" cy="78" rx="17" ry="6" transform="rotate(-24 80 78)" stroke-width="1.2"/>` + c(95, 71, 2.2), rocket: p('M80 86 Q88 72 88 60 Q88 50 80 43 Q72 50 72 60 Q72 72 80 86 Z M73 71 L65 85 L76 80 M87 71 L95 85 L84 80 M77 89 L80 97 L83 89', 1.4) + c(80, 58, 3, 1.1), saturn: p('M75 90 V60 L80 48 L85 60 V90 Z M75 66 H85 M75 77 H85 M75 80 L69 92 H91 L85 80 M80 48 V41', 1.4),
+  mars: c(78, 80, 12) + p('M68 76 Q76 80 88 74 M70 86 Q78 84 85 89', 1) + p('M92 62 L96 50 L85 55 L88 58 L80 66 M88 58 L92 62', 1.3), wheel: c(80, 76, 14) + p('M80 62 V90 M66 76 H94 M70 66 L90 86 M90 66 L70 86', 1) + c(80, 76, 2.4) + p('M62 93 H98', 1.4), cigar: p('M46 45 L60 49', 2.2) + p('M63 47 Q68 42 64 37 Q61 32 67 27', 1) + p('M72 60 L80 80 L88 60', 1.8) + p('M66 91 H94', 1.1),
+  mic: p('M80 92 V70 M70 92 H90 M80 70 L74 64', 1.5) + `<ellipse cx="72" cy="60" rx="4.4" ry="6" transform="rotate(-30 72 60)" stroke-width="1.4"/>` + p('M88 60 Q92 56 88 52 M92 64 Q98 56 92 48', 1), curve: p('M66 56 V90 H97', 1.5) + p('M69 86 Q82 83 93 60 M69 62 Q82 66 93 86', 1.4) + c(82.5, 75, 1.8), sword: p('M81 86 V48 L84 41 L87 48 V86 M75 80 H93', 1.4) + p('M84 86 V95', 1.8) + p('M84 52 V76', .8),
+};
+const PORTRAIT: Record<string, string> = Object.fromEntries(Object.entries(WHO).map(([id, [h, f, o]]) => [id,
+  g(0, c(42, 34, 13, 1.9) + p('M18 92 Q18 57 42 57 Q58 57 63 70', 1.9)) + g(5, HAIR[h]) + g(8, `<circle cx="37" cy="34" r="1.4" fill="currentColor" stroke="none"/><circle cx="47" cy="34" r="1.4" fill="currentColor" stroke="none"/>` + FACE[f]) + g(12, OBJ[o.slice(1)])]));
+const over = new Set<string>(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : []);
+let a = 0, b = 0;
+for (const f of FILES) {
+  const raw = readFileSync(f, 'utf8'), d = JSON.parse(raw) as Record<string, string>;
+  let ch = false;
+  for (const id of Object.keys(d)) {
+    if (PORTRAIT[id] && d[id] !== PORTRAIT[id]) { d[id] = PORTRAIT[id]; a++; ch = true; }
+    if (over.has(id)) { d[id] = fit(d[id], 4, 1); b++; ch = true; }
+  }
+  if (ch) writeFileSync(f, JSON.stringify(d, null, /^\{\r?\n/.test(raw) ? (/^\{\r?\n( +)/.exec(raw)?.[1].length ?? 0) : undefined) + (raw.endsWith('\n') ? '\n' : ''));
+}
+console.log(`chân dung vẽ lại: ${a} | thu vừa khung: ${b}`);

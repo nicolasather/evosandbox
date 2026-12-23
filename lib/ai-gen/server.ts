@@ -4,6 +4,9 @@ import { createGenStore, type GenStore, type SqlPort } from './store';
 import { createTtlCache } from './cache';
 import { buildMultisetSet, buildReservedNames, buildStaticIndex, type StaticNode } from './staticIndex';
 import { chooseProvider } from './providerFactory';
+import { chooseArtist } from './art/system/geminiArtist';
+import { corpusOf } from './art/system/compose';
+import staticArt from '@/data/art.json';
 import { playDb } from '@/lib/processing';
 import { staticClassTable } from '@/lib/classification/static';
 import { chooseMergeProvider, createMergeHook } from '@/lib/merge-engine/factory';
@@ -15,6 +18,7 @@ import { profileFromStatic, type StaticProfileNode } from '@/lib/merge-engine/pr
    AI_GEN_PROVIDER       'mock' (default) or 'gemini'. Gemini also needs AI_GEN_GEMINI_ENABLED=true, AI_GEN_GEMINI_API_KEY and
                          AI_GEN_GEMINI_MODEL (see providerFactory.ts); otherwise it refuses to start and the route answers 503.
    AI_GEN_MERGE_ENGINE   'true' puts the Universal Merge Engine in front of item generation (see lib/merge-engine/factory.ts). Default off.
+   AI_GEN_ARTIST_ENABLED 'true' lets Gemini draw objects the library does not know (see art/system/geminiArtist.ts). Default off.
    AI_GEN_DATABASE_URL   Postgres URL for the ai_gen schema (server only). Absent => static data only.
    The service-role key is never read here: the connection string is the only credential. */
 
@@ -73,6 +77,7 @@ export async function getResolver(): Promise<Resolver> {
       id => { const n = byIdAll.get(id); return n ? profileFromStatic(n as unknown as StaticProfileNode, staticClassTable().get(id)) : undefined; },
       process.env,
     ) : undefined,
+    art: { artist: chooseArtist(process.env, choice.mode), corpus: corpusOf(playDb.nodes, staticArt as Record<string, string>) },
     providerTimeoutMs: Number(process.env.AI_GEN_PROVIDER_TIMEOUT_MS ?? 12_000),
     leaseSeconds: 90,
     onError: (where, err) => console.error('[ai-gen]', where, (err as Error)?.message ?? 'error'),

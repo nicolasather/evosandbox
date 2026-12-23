@@ -1,8 +1,8 @@
 import { canonicalPair, multisetKey, PairError, type CanonicalPair } from './pair';
 import { validateDraft } from './validate';
 import { chooseFamily } from './family';
-import { generateGrammarArt } from './art/generate';
-import { buildModel25d } from './model25d';
+import { paintItem, type PaintDeps } from './art/system/paint';
+import { buildModel25d, legacyFamilyOf } from './model25d';
 import { toAiItemPayload } from './payload';
 import { familyInfo } from '@/lib/families/classify';
 import { isUniqueViolation, aiItemId, type GenStore } from './store';
@@ -42,6 +42,10 @@ export interface ResolverDeps {
   describeItem?: (id: string) => { name: string; itemClass?: string } | undefined;
   /** Universal Merge Engine (spec V2). Absent = the old behaviour: the item provider both picks the name and makes the item. */
   merge?: MergeHook;
+  /** how new items are drawn: the AI artist and the game's own drawings, both optional (art/system/paint.ts) */
+  art?: PaintDeps;
+  /** total time the AI artist may take for one item; after that the library draws it. Default 30 s, below the job lease. */
+  artistTimeoutMs?: number;
   providerTimeoutMs: number;
   leaseSeconds: number;
   onError?: (where: string, err: unknown) => void;
@@ -188,12 +192,17 @@ export function createResolver(deps: ResolverDeps): Resolver {
 
     const itemId = aiItemId(pair);
     const familyId = chooseFamily(name, itemId, hint);
+    const visual = legacyFamilyOf(familyId);   // a provider may still hint an old grammar id (g001..g1580)
     // No identifiable real-world colour: the 2D art follows the family palette, the 2.5D model keeps its material colours.
     const bodyColour = colorHex ?? familyInfo(familyId)?.palette[0]?.hex ?? null;
     if (!bodyColour) return fail('invalid_output');
-    // Grammar art: the item's parts come from its name and its two ingredient names (a formula, see lib/ai-gen/art/grammar.ts).
+    // The noun in the name decides the body, modifiers and description decide texture and scene (lib/ai-gen/art/system/paint.ts).
     const ingredients = [describe(pair.itemA)?.name, describe(pair.itemB)?.name].filter((x): x is string => !!x);
-    const art = generateGrammarArt({ name, ingredients, description: checked.draft.description, colorHex: bodyColour, seed: pair.key });
+    const brief = { name, ingredients, description: checked.draft.description, familyId: visual, colorHex: bodyColour };
+    const paint: PaintDeps = { ...deps.art, onError: err => deps.onError?.('artist', err) };
+    let art: Awaited<ReturnType<typeof paintItem>>;
+    try { art = await withTimeout(paintItem(brief, paint), deps.artistTimeoutMs ?? 30_000); }
+    catch (err) { deps.onError?.('artist', err); art = await paintItem(brief, { ...paint, artist: null }); }
     if (!art.ok) return fail('invalid_output');
     const model = buildModel25d({ itemId, familyId: art.familyId, tint: colorHex });
     if (!model.ok) return fail('invalid_output');

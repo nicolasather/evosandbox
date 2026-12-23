@@ -127,7 +127,9 @@ export function buildModel(key: string, markup: string): Model | null {
 
       const n = Math.max(2, Math.min(600, Math.ceil(L / step)));
       const seg = L / n;
-      const jump = seg * 1.08 + 0.35;
+      // points are compared after the transform, so an enlarged drawing has longer steps between them
+      const grow = m ? Math.max(1, Math.hypot(m.a, m.b), Math.hypot(m.c, m.d)) : 1;
+      const jump = seg * 1.08 * grow + 0.35;
       let cur: Poly = { xs: [], ys: [], z: inh.z, a: inh.a, w: inh.w, closed: false };
       for (let i = 0; i <= n; i++) {
         const p = el.getPointAtLength((L * i) / n);

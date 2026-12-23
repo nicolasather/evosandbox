@@ -76,7 +76,7 @@ export type ModelResult = { ok: true; model: Model25D; fallback: boolean } | { o
 
 /** Grammar families (gNNN) borrow a legacy archetype by primitive until the 2.5D model is built from the parts (see docs/VISUAL_GRAMMAR.md). */
 export function legacyFamilyOf(familyId: string): string {
-  if (!/^g\d{3}$/.test(familyId)) return familyId;
+  if (!/^g\d{3,4}$/.test(familyId)) return familyId;
   const f = parseInt(familyId.slice(1), 10);
   return String((((Math.floor((f - 1) / 10)) * 7) % 40) + 1).padStart(2, '0');
 }

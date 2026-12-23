@@ -217,6 +217,14 @@ language — 100×100 box, 2px stroke, `currentColor` — so the set reads as on
 engraved plate series. Anything without a spec falls back to a category-seeded
 procedural form, so no node ever renders blank.
 
+### The art system (library, depth, artist)
+
+New items are drawn from their **name and description** by `lib/ai-gen/art/system`: the noun picks a body from
+`data/art-library.json`, modifiers pick a material texture and a faint scene behind, and `depth.ts` adds line weight,
+tone, a shadow edge and hidden lines. Order: library, AI artist (off by default), last known noun, ingredient, family.
+Bodies are written in `tools/art-system/lib_*.py`. See [tools/art-system/README.md](tools/art-system/README.md).
+Item text comes from [tools/item-text](tools/item-text/README.md); the added recipes (at least four per item) from [tools/item-recipes](tools/item-recipes/README.md).
+
 ### Styling
 
 Two layers, one palette:

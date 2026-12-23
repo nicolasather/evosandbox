@@ -8,6 +8,7 @@ import { sound } from '@/lib/sound';
 import { PARTICLE_SCALE, getQuality, prefersReducedMotion } from '@/lib/perf';
 import { claimAttention } from '@/lib/attention';
 import rawDb from '@/data/db.json';
+import { playDb } from '@/lib/processing';
 import type { Discovery } from '@/lib/types';
 
 /* ============================================================================
@@ -26,7 +27,7 @@ import type { Discovery } from '@/lib/types';
 type Src = { scope?: string };
 const SOURCES = (rawDb as unknown as { sources: Record<string, Src> }).sources;
 const ERA_NAME = new Map((rawDb as unknown as { eras: { id: string; name: string }[] }).eras.map(e => [e.id, e.name]));
-const TOTAL = (rawDb as unknown as { counts: { total: number } }).counts.total;
+const TOTAL = playDb.counts.total;   // the db being played, so "no. / total" also holds for the expansion items
 
 /** What the record can honestly say about its evidence. */
 export function evidenceLine(n: Pick<Discovery, 'src'>): { text: string; verified: boolean } {
