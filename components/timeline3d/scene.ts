@@ -33,7 +33,7 @@ const copy = (l: Look): Look => ({ ...l, a: [...l.a], b: [...l.b], haze: [...l.h
 const RES = 4; // samples per unit of road
 
 export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle(): void }): TimeScene | null {
-  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned) return true; if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; return true; } });
+  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; return true; } });
   if (!stage) return null;
   /* 3 everything, 2 without focus and sun shafts and with simpler shadows, 1 without shadows, 0 the plain picture. It steps down by itself
      when the machine is slow: first to 2, then somewhat less sharp, only then further */
@@ -77,7 +77,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   // gates where an age begins
   const gates = lot(finely(() => { const k = new Kit(), stone = '#b9ae97'; for (const x of [-6.4, 6.4]) k.box(x, 0, -1, 1.9, 1.9, 1.7, stone).box(x, 0, 0.7, 1.3, 1.3, 6.9, stone).box(x, 0, 7.6, 1.7, 1.7, 0.45, stone).box(x, 0, 8.05, 1.4, 1.5, 0.5, stone); return k.box(0, 0, 8.55, 15.4, 1.6, 1.1, stone).box(0, 0, 9.65, 16, 1.9, 0.3, stone); }), 40);
 
-  const go = new Glide(0, 0.34), tilt = new Glide(0, 0.5), mx = new Glide(0, 0.5), my = new Glide(0, 0.5), eye = new THREE.Vector3(), v = new THREE.Vector3(), now = copy(looks[0]); let built = 1e9, cz = 0, fling = 0, ring = 0;
+  const go = new Glide(0, 0.34), tilt = new Glide(0, 0.5), mx = new Glide(0, 0.5), my = new Glide(0, 0.5), eye = new THREE.Vector3(), v = new THREE.Vector3(), now = copy(looks[0]); let built = 1e9, seen = 0, cz = 0, fling = 0, ring = 0;
   const lookAt = (s: number): Look => looks[clamp(Math.round(s * RES), 0, looks.length - 1)], yearHere = (s: number): number => dates[clamp(Math.round(s * RES), 0, dates.length - 1)];
   let rises: number[] = [1]; const ground = (x: number, z: number) => { const q = clamp((z / STEP) * RES, 0, rises.length - 1), i = Math.floor(q); return hillY(x, z, rises[i] + ((rises[i + 1] ?? rises[i]) - rises[i]) * (q - i)); };
   const inYears = (t: Thing, y: number) => y >= t.from && y < t.to, of = (z: Zone) => SCENERY.filter(t => t.zone === z), HOUSE = of('house'), TALL = of('tall'), TREE = of('tree'), OPEN = of('open'), VERGE = of('verge'), DRIVE = of('drive'), SKY = of('sky');
@@ -142,6 +142,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     const turn = (roadX(cz + 14) - roadX(cz)) / 14; tilt.to = still ? 0 : clamp(-turn * 0.22 - go.v * 0.002, -0.12, 0.12); tilt.step(dt); mx.step(dt); my.step(dt);
     eye.set(roadX(cz) + mx.x * 1.3, roadY(cz) + 3.6 - my.x * 0.7, -cz); camera.position.copy(eye); u.uEye.value.copy(eye); v.set(roadX(cz + 24), roadY(cz + 24) + 3.1, -(cz + 24)); camera.up.set(0, 1, 0); camera.lookAt(v); camera.rotateZ(tilt.x);
     camera.fov = (size.w < size.h ? 74 : 56) + (still ? 0 : clamp(Math.abs(go.v) * 0.8, 0, 16)); camera.aspect = size.w / size.h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(eye); u.uPx.value = (size.h * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    if (++seen > 4 && seen % 12 && document.querySelector('.cg:not([data-phase=leave])')) return; // behind the opening a picture now and then is enough
     // the sun is asked first; the frame it looks at moves in whole points, so that shadows do not crawl
     const sunlit = level > 1 ? sstep(0.12, 0.34, day) : 0; u.uShade.value = sunlit * (1 - 0.45 * now.smog) * 0.96;
     if (sunlit > 0) {
@@ -149,7 +150,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
       o.set(o.x + a[0] * dx + a[4] * dy, o.y + a[1] * dx + a[5] * dy, o.z + a[2] * dx + a[6] * dy); sunCam.updateMatrixWorld(); u.uLight.value.multiplyMatrices(sunCam.projectionMatrix, sunCam.matrixWorldInverse);
       u.tShade.value = null; scene.overrideMaterial = dark; renderer.setRenderTarget(shadow); renderer.render(scene, sunCam); scene.overrideMaterial = null; u.tShade.value = shadow.depthTexture;
     }
-    tufts.visible = level > 0; film.render(scene, camera, level); on.frame();
+    tufts.visible = level > 0; film.render(scene, camera, level); if (canvas.dataset.quality !== String(level)) canvas.dataset.quality = String(level); on.frame();
   }
   // `grow`: a sign further away shrinks more slowly than the land, so it can be read in good time
   const project = (x: number, y: number, z: number, out: Placed, grow = false): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; const big = grow ? Math.max(1, depth / 9) ** 0.42 : 1; out.scale = (px / depth / 62) * big; out.stem = (y * 62) / big; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };

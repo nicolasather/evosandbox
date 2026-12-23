@@ -23,6 +23,7 @@
 .read h2 { margin: 0 0 8px; font: 400 clamp(36px, 4.6vw, 64px)/1 var(--fs-display); letter-spacing: -.01em; }
 .read .says { font-size: 18px; line-height: 1.4; color: #fbf6ec; margin-bottom: 8px; }
 .read p { margin: 0; font-size: 15.5px; line-height: 1.5; color: #e4ddd0; }
+.wait { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; margin: 0; font: 400 clamp(24px, 3vw, 38px)/1.2 var(--fs-display); color: #d3cdc1; pointer-events: none; animation: wait 1.2s .5s both; } @keyframes wait { from { opacity: 0; } }
 .hint { position: absolute; z-index: 3; left: 50%; bottom: 172px; transform: translateX(-50%); margin: 0; font-size: 15px; white-space: nowrap; pointer-events: none; transition: opacity .8s; padding: 8px 14px; background: rgba(8, 8, 10, .72); } .hint[data-off] { opacity: 0; }
 /* no 3D: the same cards, simply in order */
 .root[data-flat] .stage { overflow: auto; cursor: auto; } .root[data-flat] .cards { position: static; display: flex; flex-wrap: wrap; gap: 14px; padding: 150px 24px 60px; pointer-events: auto; }

@@ -61,6 +61,7 @@ export function TimelineView({
   const [flat, setFlat] = useState(false);
   const [take, setTake] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [drawn, setDrawn] = useState(false);
 
   const shown = useMemo(() => (flat ? road.stops : road.stops.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
   const veiled = useMemo(() => (flat ? [] : road.ahead.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
@@ -84,9 +85,9 @@ export function TimelineView({
 
   useEffect(() => {
     if (!active || !box.current) return;
-    let last = -1e9;
+    let last = -1e9; setDrawn(false);
     const s = createTimeScene(box.current, {
-      frame: () => { placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
+      frame: () => { if (last < -1e8) setDrawn(true); placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
       lost: () => window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 600),
       idle: () => setTouched(true),
     });
@@ -116,6 +117,7 @@ export function TimelineView({
           {shown.map(p => <Card key={p.id} p={p} major={engine.isMajor(p.id)} sel={p.id === focusId} keep={keep} onOpen={open} />)}
         </div>
       </div>
+      {!flat && !drawn && <p className={css.wait} role="status">Laying out three million years…</p>}
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{over ? 'The road goes on as your world grows.' : says}</p>}
