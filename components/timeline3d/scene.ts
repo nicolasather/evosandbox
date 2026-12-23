@@ -46,7 +46,7 @@ vec3 surface(int t,float x,float z,float d,float w,vec3 c,vec4 f,float px){
  return vec3(.075,.085,.095)*(1.+f.x*.1);
 }
 void main(){vec3 p=vW;float px=length(fwidth(p.xz));vec4 A=age(p.z,0.),B=age(p.z,1.),C=age(p.z,2.),D=age(p.z,3.);float snowy=A.w,field=B.w,yard=C.x,kind=C.y*8.,w=C.z*6.,lamps=C.w,rail=D.x;
- float dx=p.x-rx(p.z),d=abs(dx);vec4 n=fbm(vec3(p.x,0.,p.z),.045,6,px);vec4 f=fbm(vec3(p.x,3.,p.z),.6,5,px);
+ float dx=p.x-rx(p.z),d=abs(dx);vec4 n=fbm(vec3(p.x,0.,p.z),.045,5,px);vec4 f=fbm(vec3(p.x,3.,p.z),.6,4,px);
  vec3 c=mix(B.rgb*B.rgb,A.rgb*A.rgb,smoothstep(-.4,.5,n.x+f.x*.4))*(1.+f.x*.55);
  vec2 q=vec2(p.x*.045+n.x*.12,p.z*.03);ivec2 ci=ivec2(floor(q));float h=h13(ivec3(ci,5));vec3 crop=mix(vec3(.07,.11,.03),vec3(.36,.28,.11),h*h);crop=mix(crop,vec3(.13,.09,.055),step(.82,h13(ivec3(ci,9))));crop*=1.-.3*smoothstep(.3,.5,abs(fract(p.x*(h>.5?1.2:.0)+p.z*(h>.5?.0:1.2))-.5))*(1.-smoothstep(.1,.4,px));vec2 e=abs(fract(q)-.5);crop=mix(crop,vec3(.03,.05,.018),smoothstep(.465,.49,max(e.x,e.y)));
  c=mix(c,crop*(1.+f.x*.25),step(h13(ivec3(ci,13)),field)*smoothstep(12.,20.,d)*(1.-.85*yard*(1.-smoothstep(50.,85.,d))));
@@ -66,7 +66,7 @@ void main(){vec3 p=vW;float px=length(fwidth(p.xz));vec4 A=age(p.z,0.),B=age(p.z
 }`;
 const SKY_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vP; uniform vec3 uTop; uniform float uTime,uCold,uRing,uCity; ${AIR} ${NOISE}
 void main(){vec3 d=normalize(vP);float y=max(d.y,0.),night=1.-uDay;vec3 c=mix(uHaze,uTop,1.-exp(-y*4.6));float s=max(dot(d,uSunW),0.);vec3 warm=mix(vec3(1.,.45,.18),vec3(1.,.86,.62),smoothstep(.2,.6,uSunW.y));c+=warm*(pow(s,7.)*.26+pow(s,60.)*.35+smoothstep(.9994,.9998,s)*4.)*smoothstep(.02,.35,uDay);
- vec4 n=fbm(vec3(d.xz/(y+.13)*1.1+uTime*.006,2.),1.,6,.004);float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y);vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
+ vec4 n=fbm(vec3(d.xz/(y+.13)*1.1+uTime*.006,2.),1.,5,.004);float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y);vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
  vec3 g=floor(d*230.);float st=h13(ivec3(g));c+=vec3(.85,.9,1.)*step(.9972,st)*smoothstep(.35,.9,night)*(1.-cl)*smoothstep(.05,.3,y)*(.35+.65*fract(st*911.))*(1.-uCity*.65)*(.75+.25*sin(uTime*2.+st*900.));
  /* the milky way on nights without lamps, and northern lights in the cold ages */
  float band=exp(-pow(dot(d,normalize(vec3(.5,.42,.75)))*4.2,2.));c+=vec3(.16,.17,.23)*band*(.35+.8*max(n.x+.25,0.))*night*(1.-uCity)*(1.-cl);

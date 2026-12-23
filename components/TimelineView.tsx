@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import type { Engine } from '@/lib/engine';
 import { yearText } from '@/lib/kardashev';
@@ -25,11 +25,26 @@ import css from './timeline3d/Timeline.module.css';
    3D picture; without it they simply stand in order.
    ========================================================================== */
 
-const BEHIND = 0.4, SEEN = 21, MOST = 46;
+const BEHIND = 0.4, SEEN = 21.6, MOST = 46;
 /** The year on the road: exact where history is, rounder the further back. */
 const yearOn = (y: number) => (y >= 1400 ? String(Math.floor(y)) : y >= -1000 ? yearText(Math.round(y / 10) * 10 || 1) : yearText(y));
 /** The recorded date when it is a real one and fits on a card, else the year it stands at. */
 const dateOf = (p: Stop) => (sureDate(p.node) && p.node.date.length <= 44 ? p.node.date : `${p.year < 1000 ? '≈ ' : ''}${yearOn(p.year)}${p.year >= 1000 ? ' CE' : ''}`);
+
+/** A style is written only when it changes: with forty cards in sight every needless write is paid for in every frame. */
+const put = (el: HTMLElement, k: 'opacity' | 'zIndex' | 'visibility', v: string) => { if (el.style[k] !== v) el.style[k] = v; };
+type Keep = (id: string, el: HTMLElement | null) => void;
+/* memo: while travelling the page redraws many times a second, but a card in sight stays the same card */
+const Card = memo(function Card({ p, major, sel, keep, onOpen }: { p: Stop; major: boolean; sel: boolean; keep: Keep; onOpen: (id: string) => void }) {
+  return (
+    <button type="button" data-id={p.id} className={css.card} data-vital={p.vital || undefined} data-sel={sel || undefined} onClick={() => onOpen(p.id)} ref={el => keep(p.id, el)} aria-label={`${p.node.n}, ${dateOf(p)}${major ? ', major world invention' : ''}`}>
+      <span className={css.face}><Glyph node={p.node} /><b>{p.node.n}</b><i>{dateOf(p)}</i></span>
+    </button>
+  );
+});
+const Veil = memo(function Veil({ p, keep }: { p: Stop; keep: Keep }) {
+  return <div className={css.card} data-veil="true" aria-hidden="true" ref={el => keep(p.id, el)}><span className={css.face}><em>?</em><b>Not found yet</b><i>{yearOn(p.year)}</i></span></div>;
+});
 
 export function TimelineView({
   engine, version, active, focusId, onOpen,
@@ -56,11 +71,15 @@ export function TimelineView({
   const gatesShown = road.gates.filter(g => flat || (g.s > at && g.s < at + SEEN + 3));
   const byId = useMemo(() => new Map<string, Stop>([...road.stops, ...road.ahead].map(p => [p.id, p])), [road]);
 
+  const keep = useCallback<Keep>((id, el) => { if (el) cards.current.set(id, el); else cards.current.delete(id); }, []);
+  const opener = useRef(onOpen); useEffect(() => { opener.current = onOpen; }, [onOpen]);
+  const open = useCallback((id: string) => { setTouched(true); opener.current(id); }, []);
   const place = useCallback(() => {
     const s = scene.current; if (!s) return; const o: Placed = { x: 0, y: 0, scale: 1, stem: 0, alpha: 1, near: 1 };
     for (const [id, el] of cards.current) {
-      const p = byId.get(id); if (!p || !s.project(p.s, p.side, p.lane, p.up, p.vital, o)) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; continue; }
-      el.style.visibility = ''; el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; const half = (p.vital ? 112 : 74) * o.scale, tall = (p.vital ? 210 : 150) * o.scale; el.style.opacity = (o.x - half < quiet.current.x && o.y - tall < quiet.current.y ? o.alpha * 0.12 : o.alpha).toFixed(2); el.style.zIndex = String(2000 - Math.round(o.near * 10)); el.style.setProperty('--stem', `${o.stem.toFixed(0)}px`);
+      const p = byId.get(id); if (!p || !s.project(p.s, p.side, p.lane, p.up, p.vital, o)) { put(el, 'visibility', 'hidden'); continue; }
+      put(el, 'visibility', ''); el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; const half = (p.vital ? 112 : 74) * o.scale, tall = (p.vital ? 210 : 150) * o.scale;
+      put(el, 'opacity', String(Math.round((o.x - half < quiet.current.x && o.y - tall < quiet.current.y ? o.alpha * 0.12 : o.alpha) * 50) / 50)); put(el, 'zIndex', String(2000 - Math.round(o.near * 2))); const stem = `${o.stem.toFixed(0)}px`; if (el.dataset.stem !== stem) { el.dataset.stem = stem; el.style.setProperty('--stem', stem); }
     }
     for (const g of roadNow.current.gates) { const el = gates.current.get(g.era); if (!el) continue; if (!s.gate(g.s, o)) { el.style.visibility = 'hidden'; continue; } el.style.visibility = ''; el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; const half = g.name.length * 27 * o.scale; el.style.opacity = (o.x - half < quiet.current.x && o.y - 118 * o.scale < quiet.current.y ? o.alpha * 0.1 : o.alpha).toFixed(2); el.style.zIndex = String(2000 - Math.round(o.near * 10)); }
   }, [byId]);
@@ -71,7 +90,7 @@ export function TimelineView({
     if (!active || !box.current) return;
     let last = -1e9;
     const s = createTimeScene(box.current, {
-      frame: () => { placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.3) { last = x; setAt(x); } },
+      frame: () => { placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
       lost: () => window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 600),
       idle: () => setTouched(true),
     });
@@ -97,14 +116,8 @@ export function TimelineView({
       <div ref={box} className={css.stage}>
         <div className={css.cards}>
           {gatesShown.map(g => <div key={g.era} className={css.gate} aria-hidden="true" ref={el => { if (el) gates.current.set(g.era, el); else gates.current.delete(g.era); }}><span>{g.name}</span></div>)}
-          {veiled.map(p => <div key={p.id} className={css.card} data-veil="true" aria-hidden="true" ref={el => { if (el) cards.current.set(p.id, el); else cards.current.delete(p.id); }}><span className={css.face}><em>?</em><b>Not found yet</b><i>{yearOn(p.year)}</i></span></div>)}
-          {shown.map(p => (
-            <button key={p.id} type="button" data-id={p.id} className={css.card} data-vital={p.vital || undefined} data-sel={p.id === focusId || undefined} onClick={() => { setTouched(true); onOpen(p.id); }}
-              ref={el => { if (el) cards.current.set(p.id, el); else cards.current.delete(p.id); }}
-              aria-label={`${p.node.n}, ${dateOf(p)}${engine.isMajor(p.id) ? ', major world invention' : ''}`}>
-              <span className={css.face}><Glyph node={p.node} /><b>{p.node.n}</b><i>{dateOf(p)}</i></span>
-            </button>
-          ))}
+          {veiled.map(p => <Veil key={p.id} p={p} keep={keep} />)}
+          {shown.map(p => <Card key={p.id} p={p} major={engine.isMajor(p.id)} sel={p.id === focusId} keep={keep} onOpen={open} />)}
         </div>
       </div>
       <header ref={head} className={css.read}>
