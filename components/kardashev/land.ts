@@ -45,14 +45,14 @@ Plot plot(vec3 p,float lat,float lon,float cl,float gr,float dry,float mount,flo
 /* The plan of the cells around the eye: one pixel for each cell. r = town, g = forest, b = farm (or -1 where nothing can stand), a = height */
 export const PLAN_FRAG = /* glsl */ `
 precision highp float; precision highp int; out vec4 o;
-uniform sampler2D tDay,tWater,tElev,tLights; uniform float uFarm,uCity,uInd,uIce; uniform ivec2 uO; uniform ivec4 uCol; uniform vec4 uCos; uniform int uBand0;
+uniform sampler2D tDay,tWater,tElev,tLights; uniform float uFarm,uCity,uInd,uIce; uniform ivec2 uO; uniform ivec4 uCol; uniform vec4 uCos; uniform int uBand0; uniform float uPx; /* not a constant: with one, Direct3D unrolls every loop and takes three times as long to build this */
 ${NOISE}
 ${LAND}
 void main(){ivec2 t=ivec2(gl_FragCoord.xy);int cv=uO.y+t.y;int k=clamp((cv>>7)-uBand0,0,3);int cu=uCol[k]+t.x;float lat=(float(cv)+.5)*GC,lon=(float(cu)+.5)*GC/uCos[k];float cl=max(cos(lat),.02);
  vec3 p=vec3(cl*cos(lon),sin(lat),-cl*sin(lon));vec2 uv=vec2(lon/6.2831853+.5,lat/3.14159265+.5);
- vec3 day=bic(tDay,uv).rgb;float e0=bic(tElev,uv).r;float mount=smoothstep(.12,.55,e0);float w=bic(tWater,uv).r;vec4 n1=fbm(p,260.,9,2e-5);w+=n1.x*.55*4.*w*(1.-w);
+ vec3 day=bic(tDay,uv).rgb;float e0=bic(tElev,uv).r;float mount=smoothstep(.12,.55,e0);float w=bic(tWater,uv).r;vec4 n1=fbm(p,260.,9,uPx);w+=n1.x*.55*4.*w*(1.-w);
  vec3 g=pow(day,vec3(1.2))*.68;g.b=min(g.b,g.g*.6);float gr=clamp((g.g-max(g.r*.86,g.b))*9.,0.,1.);float dry=smoothstep(.10,.34,g.r)*(1.-smoothstep(.55,.8,g.b));
  float nl=smoothstep(.16,.95,bic(tLights,uv).r),nb=textureLod(tLights,uv,3.).r+textureLod(tLights,uv,5.).r;
- Plot q=plot(p,lat,lon,cl,gr,dry,mount,nl,nb,2e-5);float free=step(w,.4)*step(.00001,q.river)*step(.000016,q.road);
+ Plot q=plot(p,lat,lon,cl,gr,dry,mount,nl,nb,uPx);float free=step(w,.4)*step(.00001,q.river)*step(.000016,q.road);
  float ld=degrees(lat);free*=step(ld,74.)*step(-62.,ld);
- o=vec4(q.town,q.forest,mix(-1.,q.farm,free),heightAt(p,uv,2e-5));}`;
+ o=vec4(q.town,q.forest,mix(-1.,q.farm,free),heightAt(p,uv,uPx));}`;

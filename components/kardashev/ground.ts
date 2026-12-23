@@ -64,6 +64,8 @@ export interface Ground {
   busy: boolean;
   counts: { tree: number; house: number; tower: number };
   root: THREE.Group;
+  /** build the plan's program before it is needed, off the main thread where the browser can */
+  warm(): Promise<unknown>;
 }
 
 export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Texture; water: THREE.Texture; elevation: THREE.Texture; lights: THREE.Texture }, shared: Record<string, THREE.IUniform>, keep: <X extends { dispose(): void }>(x: X) => X): Ground {
@@ -98,7 +100,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   /* the plan */
   const canPlan = !!renderer.extensions.get('EXT_color_buffer_float');
   const rt = keep(new THREE.WebGLRenderTarget(N, N, { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false }));
-  const qu = { ...maps, uFarm: shared.uFarm, uCity: shared.uCity, uInd: shared.uInd, uIce: shared.uIce, uO: { value: new THREE.Vector2() }, uCol: { value: [0, 0, 0, 0] }, uCos: { value: v4() }, uBand0: { value: 0 } };
+  const qu = { ...maps, uFarm: shared.uFarm, uCity: shared.uCity, uInd: shared.uInd, uIce: shared.uIce, uO: { value: new THREE.Vector2() }, uCol: { value: [0, 0, 0, 0] }, uCos: { value: v4() }, uBand0: { value: 0 }, uPx: { value: 2e-5 } };
   const flat = new THREE.Scene(), cam = new THREE.Camera();
   const quad = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: FULL_VERT, fragmentShader: PLAN_FRAG, uniforms: qu, depthTest: false, depthWrite: false }))); quad.frustumCulled = false; flat.add(quad);
   const buf = new Float32Array(N * N * 4);
@@ -146,7 +148,8 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   }
 
   const api: Ground = {
-    root, near: false, busy: false, counts: { tree: 0, house: 0, tower: 0 },
+    root, warm: () => { const was = renderer.getRenderTarget(); renderer.setRenderTarget(rt); const p = renderer.compileAsync(flat, cam); renderer.setRenderTarget(was); return p; },
+    near: false, busy: false, counts: { tree: 0, house: 0, tower: 0 },
     heightAt: (lat, lon) => { const e = elev(lat, lon)[0]; return e * 0.0022 + sstep(0.12, 0.55, e) * 0.0003 + 0.000015; },
     update(lat, lon, h, ahead, sun, lv) {
       api.near = h < 0.045; root.visible = api.near; if (!api.near) return;

@@ -494,7 +494,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   // build the shaders off the main thread where the browser can, so the page never freezes for them
   solar.bake(renderer);
   const shown: [THREE.Object3D, boolean][] = []; scene.traverse(o => { shown.push([o, o.visible]); o.visible = true; });
-  await Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise(r => setTimeout(r, 15000))]);
+  await Promise.race([Promise.all([renderer.compileAsync(scene, camera), ground.warm()]).catch(() => undefined), new Promise(r => setTimeout(r, 15000))]);
   for (const [o, v] of shown) o.visible = v;
   let maps = false;
 
