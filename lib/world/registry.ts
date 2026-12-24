@@ -1,4 +1,5 @@
 import majorsJson from '@/data/majors.json';
+import { MASTER_MAJORS } from '../expansion/master/majors';
 import type { Db, EraId } from '../types';
 import type { GeoId, Major, MajorDef, MajorsFile, EraProgress, RegionProgress, WorldSummary } from './types';
 
@@ -12,6 +13,8 @@ import type { GeoId, Major, MajorDef, MajorsFile, EraProgress, RegionProgress, W
    ========================================================================== */
 
 export const majorsFile = majorsJson as unknown as MajorsFile;
+/** The same catalogue with the great finds of the master items added. */
+const playedMajors: MajorsFile = { ...majorsFile, majors: [...majorsFile.majors, ...MASTER_MAJORS] };
 
 const defaultMarker = (d: MajorDef): 'pin' | 'ring' | 'halo' =>
   d.marker ?? (d.precision === 'site' ? 'pin' : d.precision === 'area' ? 'ring' : 'halo');
@@ -28,7 +31,7 @@ export class WorldModel {
   /** era → every major id (required, optional and hidden) */
   readonly inEra = new Map<EraId, string[]>();
 
-  constructor(db: Pick<Db, 'nodes' | 'eras'>, file: MajorsFile = majorsFile) {
+  constructor(db: Pick<Db, 'nodes' | 'eras'>, file: MajorsFile = playedMajors) {
     const nodes = new Map(db.nodes.map(n => [n.id, n]));
     this.eras = db.eras.map(e => ({ id: e.id, name: e.name }));
     this.eras.forEach((e, i) => { this.eraIndex.set(e.id, i); this.required.set(e.id, []); this.inEra.set(e.id, []); });
@@ -157,6 +160,6 @@ export class WorldModel {
 }
 
 /** The world model for the database the game plays. */
-export function buildWorldModel(db: Pick<Db, 'nodes' | 'eras'>, file: MajorsFile = majorsFile): WorldModel {
+export function buildWorldModel(db: Pick<Db, 'nodes' | 'eras'>, file: MajorsFile = playedMajors): WorldModel {
   return new WorldModel(db, file);
 }

@@ -1,0 +1,48 @@
+import shapesJson from '@/data/expansion/master11000/shapes.json';
+import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
+import type { Material } from '@/lib/ai-gen/art/system/depth';
+import { craftDepth } from './craftDepth';
+
+/* Drawings of the master items. The files keep the shared line shapes once; an item only says which main shape it shows and which small
+   one stands in front. The finished drawing (hidden lines, light and shade) is made when the item is first shown, a few milliseconds
+   each, and lib/glyphs keeps it. Storing every finished drawing would add more than 30 MB to the game. */
+
+/** [main shape, companion shapes, layout] */
+export type ArtRef = [main: number, companions: number[], layout: number];
+type Box = readonly [number, number, number, number];
+
+const SHAPES = (shapesJson as unknown as { shapes: [Material, string][] }).shapes;
+const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
+  0: [[6, 4, 82, 86], [54, 54, 96, 96]],
+  1: [[18, 4, 94, 86], [4, 54, 46, 96]],
+  2: [[4, 16, 82, 96], [56, 4, 97, 45]],
+  3: [[14, 2, 86, 74], [3, 58, 42, 97], [58, 58, 97, 97]],
+};
+const ALONE: Box = [5, 5, 95, 95];
+const boxes = new Map<number, ReturnType<typeof boxOf>>();
+
+function place(k: number, to: Box, dz: number): string {
+  let q = boxes.get(k);
+  if (!q) { q = boxOf(parseMarkup(SHAPES[k][1])); boxes.set(k, q); }
+  const s = Math.min((to[2] - to[0]) / (q[2] - q[0]), (to[3] - to[1]) / (q[3] - q[1]), 1.25);
+  const tx = (to[0] + to[2]) / 2 - ((q[0] + q[2]) / 2) * s, ty = (to[1] + to[3]) / 2 - ((q[1] + q[3]) / 2) * s;
+  return SHAPES[k][1]
+    .replace(/<g data-z="([^"]*)">/g, (_, z: string) => `<g data-z="${(+z + dz).toFixed(2)}"><g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(3)})">`)
+    .replace(/<\/g>(?=<g data-z|$)/g, '</g></g>');
+}
+
+export function drawMaster(id: string, [main, companions, layout]: ArtRef): string {
+  const at = LAYOUTS[layout] ?? LAYOUTS[0];
+  const raw = place(main, companions.length ? at[0] : ALONE, 0) + companions.map((c, i) => place(c, at[i + 1], 40 * (i + 1))).join('');
+  let seed = 0; for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  return craftDepth(raw, { material: SHAPES[main][0], seed, hide: true });
+}
+
+/** Adds each drawing to `into` as a value worked out on first use. */
+export function addLazyArt(into: Record<string, string>, refs: ReadonlyMap<string, ArtRef>): void {
+  for (const [id, ref] of refs) {
+    if (id in into) continue;
+    let done: string | undefined;
+    Object.defineProperty(into, id, { get: () => (done ??= drawMaster(id, ref)), enumerable: false, configurable: true });
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "about": "A fourth way for five older items. Adds only; no older recipe changes.",
+ "routes": [
+  {
+   "targetId": "exp26_floor_paver",
+   "ingredientIds": [
+    "brick",
+    "c_cement",
+    "hammer"
+   ]
+  },
+  {
+   "targetId": "exp26_parchment_sheet",
+   "ingredientIds": [
+    "c_goat",
+    "c_quicklime",
+    "c_knife"
+   ]
+  },
+  {
+   "targetId": "exp26_hand_operated_track_switch",
+   "ingredientIds": [
+    "railway",
+    "lever",
+    "iron"
+   ]
+  },
+  {
+   "targetId": "exp26_character_display_routine",
+   "ingredientIds": [
+    "c_memory_chip",
+    "c_alphabet",
+    "c_laptop"
+   ]
+  },
+  {
+   "targetId": "exp26_network_packet_buffer",
+   "ingredientIds": [
+    "c_router",
+    "c_memory_chip",
+    "ethernet"
+   ]
+  }
+ ]
+}

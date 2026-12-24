@@ -1,5 +1,6 @@
 import { playDb } from '@/lib/processing';
 import majorsFile from '@/data/majors.json';
+import { MASTER_MAJORS } from '@/lib/expansion/master/majors';
 import { staticProgressionData } from '@/lib/civprog/static';
 import { kardashev, yearAt } from '@/lib/kardashev';
 import { kardashevModel, type GameKModel } from '@/lib/kardashev/static';
@@ -12,7 +13,7 @@ const names = new Map<string, string>();
 for (const n of [...playDb.nodes, ...(playDb.states ?? [])]) names.set(n.id, n.n);
 const geo = new Map<string, NewsGeo>();
 const facts = new Map<string, string>();
-for (const m of (majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
+for (const m of [...(majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors, ...MASTER_MAJORS]) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
 
 let model: GameKModel | null = null;
 const scale = (): GameKModel => (model ??= kardashevModel());

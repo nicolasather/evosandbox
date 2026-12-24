@@ -57,7 +57,7 @@ describe('Type II', () => {
     const given = new Set(milestonesUpTo(1.95).map(x => x.k));
     expect(rules.due(held, given)[0].ids).toEqual(['dyson_sphere', 'kardashev_type_ii_civilization']);
   });
-  test('today it is out of reach, and the ruler says so', () => { expect(reachable(m)).toBeLessThan(1); expect(reachable(m)).toBeGreaterThan(m.todayK); });
+  test('today it is out of reach: with the 11,000 master items the scale passes Type I and stops far below Type II', () => { expect(reachable(m)).toBeLessThan(1.5); expect(reachable(m)).toBeGreaterThan(m.todayK); });
 });
 
 test('a whole game with the rules on: no dead end, only the reserved items stay closed', () => {

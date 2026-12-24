@@ -7,6 +7,7 @@ import art5398Json from '@/data/expansion/batch5398/art_5398.json';
 import itemTextJson from '@/data/expansion/item_text.json';
 import fillRoutesJson from '@/data/expansion/routes.fill.json';
 import removedJson from '@/data/expansion/removed.json';
+import { MASTER_ART_REF, MASTER_FILL, MASTER_NODES } from './master';
 import type { Db, Discovery } from '../types';
 
 /* ============================================================================
@@ -39,14 +40,15 @@ const batch5398Nodes = (layer5398Json as unknown as { nodes: Discovery[] }).node
 /** Written item text (tools/item-text): k 'desc' = what the thing is, 'pred' = it does not exist yet, `b` is a prediction. Replaces the template sentences. */
 export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a: string; b: string; g?: 1 }>;
 /** [Giả định] Extra ways to craft (tools/item-recipes): every craftable item has at least four. Data only adds; no authored recipe is changed. */
-export const EXPANSION_FILL_ROUTES = (fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes
+export const EXPANSION_FILL_ROUTES = [...(fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes, ...MASTER_FILL]
   .filter(r => !REMOVED_IDS.has(r.targetId) && !r.ingredientIds.some(i => REMOVED_IDS.has(i)));
 const layer = {
-  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes]),
+  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES]),
   recipe_state: {
     ...catalogueLayer.recipe_state,
     ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(batch5398Nodes.map(n => [n.id, 'authored' as const])),
+    ...Object.fromEntries(MASTER_NODES.map(n => [n.id, 'authored' as const])),
   },
 };
 
@@ -54,6 +56,9 @@ const layer = {
 export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED
   ? { ...(artJson as Record<string, string>), ...(craftArtJson as Record<string, string>), ...(art5398Json as Record<string, string>) }
   : {};
+
+/** Drawings of the 11,000 master items, made on first use (lib/expansion/master/art.ts). */
+export const EXPANSION_ART_REF = EXPANSION_ENABLED ? MASTER_ART_REF : new Map<never, never>();
 
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);
@@ -86,7 +91,7 @@ export function withExpansion(base: Db): Db {
   };
   const extra = layer.nodes.filter(n => !have.has(n.id)).map(n => {
     const t = ITEM_TEXT[n.id];
-    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : {}), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: visibleNote(n) };
+    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : n.l2 ? {} : { l2: second(n.id) }), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: visibleNote(n) };
   });
   // base items that only carried a template sentence get their written text too; ids, dates and recipes are untouched
   const nodes = base.nodes.map(n => { const t = ITEM_TEXT[n.id]; return t ? { ...n, l1: t.a, l2: t.b || second(n.id) } : n; });
