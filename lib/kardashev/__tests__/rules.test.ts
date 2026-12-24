@@ -57,28 +57,27 @@ describe('Type II', () => {
     const given = new Set(milestonesUpTo(1.95).map(x => x.k));
     expect(rules.due(held, given)[0].ids).toEqual(['dyson_sphere', 'kardashev_type_ii_civilization']);
   });
-  test('today it is out of reach: with the 11,000 master items the scale passes Type I and stops far below Type II', () => { expect(reachable(m)).toBeLessThan(1.5); expect(reachable(m)).toBeGreaterThan(m.todayK); });
+  test('every item together makes 2, and no more, however many there are', () => { expect(m.maxK).toBeCloseTo(2, 4); expect(reachable(m)).toBeCloseTo(2, 4); });
 });
 
-test('a whole game with the rules on: no dead end, only the reserved items stay closed', () => {
+test('a whole game with the rules on, by bringing things together alone: no dead end, everything is found', () => {
   const save = jest.spyOn(Engine.prototype, 'save').mockImplementation(() => undefined);
-  const e = new Engine(playDb, { scale: gameScale() });
+  const e = new Engine(playDb, { scale: gameScale(), hands: false });
   const given: number[] = [];
-  for (let round = 0; round < 200; round++) {
+  for (let round = 0; round < 400; round++) {
     let made = 0;
     for (const n of e.withinReach(true)) {
       const before = e.found.size;
       for (const r of n.rec ?? []) if (!e.found.has(n.id) && r.every(i => e.holds(i))) e.combineMany(r);
-      for (const v of n.via ?? []) if (!e.found.has(n.id) && e.canWork(v)) e.process(v.from, v.action);
       if (e.found.size > before) made++;
     }
     given.push(...e.takeScaleGifts().map(g => g.k));
     if (!made) break;
   }
   save.mockRestore();
-  expect(playDb.nodes.filter(n => !e.found.has(n.id)).map(n => n.id).sort()).toEqual(['dyson_sphere', 'kardashev_type_ii_civilization']);
-  expect(given.slice(0, 4)).toEqual([0.1, 0.2, 0.3, 0.4]);
-  expect(liveK(e).state.k).toBeCloseTo(reachable(m), 6);
+  expect(playDb.nodes.filter(n => !e.found.has(n.id)).map(n => n.id)).toEqual([]);
+  expect(given.length).toBeGreaterThan(3); expect([...given].sort((a, b) => a - b)).toEqual(given);
+  expect(liveK(e).state.k).toBeCloseTo(m.maxK, 6);
 }, 120000);
 
 test('milestones are remembered: a reloaded game is not given them twice, and an engine without the rules plays as before', () => {

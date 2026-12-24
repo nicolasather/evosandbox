@@ -287,7 +287,6 @@
 :root[data-theme="pixel"] .trail-item{color:var(--px-cream)}
 :root[data-theme="pixel"] .scene-pick{color:var(--px-cream)}
 
-/* ── the narrator: a classic dialogue window — dark field, cream inner rule, name tab ── */
 :root[data-theme="pixel"] .nar{background:var(--px-night)!important;border:0!important;
   box-shadow:inset 0 0 0 var(--px2) var(--px-night),inset 0 0 0 calc(var(--px2) + var(--px2)) var(--px-cream),var(--px-notch),0 calc(var(--px) * 2) 0 0 var(--px-ol)!important;
   backdrop-filter:none!important}

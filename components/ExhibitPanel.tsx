@@ -294,14 +294,14 @@ export function ExhibitPanel({
         <section className="sec">
           <h3>What it&rsquo;s like</h3>
           {(() => {
-            const { ph, reveals, unknownCount } = revealedPhysics(engine, node);
+            const { ph, reveals } = revealedPhysics(engine, node);
             return (
               <>
                 <p className="mono" style={{ color: 'var(--bone-4)' }}>{MATERIAL_WORD[ph.materialClass]}</p>
                 <div className="reqrow" style={{ flexWrap: 'wrap' }}>
                   {reveals.map(r => (
-                    <span key={r.id} className="chip" style={!r.known ? { opacity: 0.45 } : undefined}>
-                      {r.known ? r.word : '???'}
+                    <span key={r.id} className="chip">
+                      {r.word}
                     </span>
                   ))}
                   {reveals.length === 0 && <span className="chip" style={{ opacity: 0.45 }}>???</span>}
@@ -309,7 +309,6 @@ export function ExhibitPanel({
                 <p className="alt-note mono" style={{ marginTop: 8 }}>
                   {usesFound.length} known {usesFound.length === 1 ? 'reaction' : 'reactions'}
                   {usesOpen > 0 && ` · ${usesOpen} more not yet found`}
-                  {unknownCount > 0 && ` · ${unknownCount} ${unknownCount === 1 ? 'property' : 'properties'} still unknown`}
                 </p>
               </>
             );

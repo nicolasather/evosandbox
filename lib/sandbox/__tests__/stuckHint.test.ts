@@ -46,9 +46,9 @@ describe('the next step', () => {
   });
 
   it('carries a player who follows every step to the last era without one wrong word', () => {
-    const e = new Engine(playDb, { scale: gameScale() });
+    const e = new Engine(playDb, { scale: gameScale(), hands: false });
     let i = 0;
-    for (; i < 240 && e.currentEra().id !== 'simulation'; i++) { const f = follow(e, e.found.size > 7); expect([f?.step.result.id, f?.grew]).toEqual([f?.step.result.id, true]); }
+    for (; i < 1500 && e.currentEra().id !== 'simulation'; i++) { const f = follow(e, e.found.size > 7); expect([f?.step.result.id, f?.grew]).toEqual([f?.step.result.id, true]); }
     expect(e.currentEra().id).toBe('simulation');
   }, 120_000);
 

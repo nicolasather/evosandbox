@@ -36,24 +36,18 @@ describe('Sandbox guide', () => {
     expect(container.textContent).toMatch(/Wood.*Stone/);
     rerender(guide(1));
     expect(step(container)).toBe('own');
-    rerender(guide(2));
-    expect(step(container)).toBeNull();
-    rerender(guide(3));
-    expect(step(container)).toBe('hands');
   });
 
-  it('is over once the hands have been used', () => {
+  it('is over with the second find, and a line stays three seconds: the first one comes back, the last one ends the guide', () => {
     jest.useFakeTimers();
     const onFinish = jest.fn();
-    render(guide(3, { onFinish }));
-    const rail = document.createElement('div');
-    rail.className = 'wb-rail';
-    rail.innerHTML = '<button class="wb-act" data-a="smash"></button>';
-    document.body.appendChild(rail);
-    fireEvent.click(rail.querySelector('button')!);
-    act(() => { jest.advanceTimersByTime(7000); });
-    expect(onFinish).toHaveBeenCalledTimes(1);
-    rail.remove();
+    const { container, rerender } = render(guide(0, { onFinish }));
+    act(() => { jest.advanceTimersByTime(2900); }); expect(container.textContent).toMatch(/Wood/);
+    act(() => { jest.advanceTimersByTime(200); }); expect(container.textContent).not.toMatch(/Wood/);
+    act(() => { jest.advanceTimersByTime(9100); }); expect(container.textContent).toMatch(/Wood/);
+    fireEvent.contextMenu(container.querySelector('.sx-guide')!); expect(container.textContent).not.toMatch(/Wood/);
+    rerender(guide(1, { onFinish })); expect(onFinish).not.toHaveBeenCalled();
+    act(() => { jest.advanceTimersByTime(3100); }); expect(onFinish).toHaveBeenCalled();
     jest.useRealTimers();
   });
 
@@ -61,7 +55,7 @@ describe('Sandbox guide', () => {
     const { container, rerender } = render(guide(40, { start: 40 }));
     expect(step(container)).toBe('pair');
     rerender(guide(41, { start: 40 }));
-    expect(step(container)).toBe('hands');
+    expect(step(container)).toBe('own');
   });
 });
 

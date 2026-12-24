@@ -84,7 +84,7 @@ describe('the programme', () => {
     for (const who of CHARACTER_IDS) for (let i = 0; i < 400; i++) { const t = chooseTrick(who, 'work', new Map(), 1e9, () => i / 400, false, true)!; expect(TAKES_THE_SCREEN.has(t.id)).toBe(false); expect(programmed(t.id, who)).toBeGreaterThan(0); }
     for (const old of ['portable-hole', 'zip-line', 'slingshot'] as const) for (const who of CHARACTER_IDS) expect(programmed(old, who)).toBe(0);
   });
-  it('there is about a minute between two things', () => { for (const r of [0, 0.5, 0.999]) { expect(nextPause(() => r)).toBeGreaterThanOrEqual(50_000); expect(nextPause(() => r)).toBeLessThanOrEqual(75_000); } });
+  it('the next thing comes after a short rest, not after a minute', () => { for (const r of [0, 0.5, 0.999]) { expect(nextPause(() => r)).toBeGreaterThanOrEqual(9_000); expect(nextPause(() => r)).toBeLessThanOrEqual(18_000); } });
 });
 
 describe('a rope', () => {

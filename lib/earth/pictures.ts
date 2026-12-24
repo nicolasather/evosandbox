@@ -17,7 +17,7 @@ export const hasPicture = (article: string): boolean => article in FILES;
 /** Plain words out of the bit of HTML in which Commons keeps a name. */
 export function plain(html: string): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/https?:\/\/\S+/g, '').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').trim().replace(/^(Unknown author)\s*\1$/i, 'Unknown author');
+    .replace(/https?:\/\/[^\s)]+/g, '').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').trim().replace(/^(Unknown author)\s*\1$/i, 'Unknown author');
 }
 interface Info { thumburl?: string; url?: string; thumbwidth?: number; thumbheight?: number; descriptionurl?: string; extmetadata?: Record<string, { value?: string } | undefined> }
 /** What Commons answers, by file name. */

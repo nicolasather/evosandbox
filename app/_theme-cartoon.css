@@ -250,7 +250,6 @@
 :root[data-theme="cartoon"] .trail-item{color:var(--ct-ink)}
 :root[data-theme="cartoon"] .scene-pick{color:var(--ct-ink)}
 
-/* ── the narrator: an inked speech card with a name tag (C17) ── */
 :root[data-theme="cartoon"] .nar{background:var(--ct-paper)!important;border:var(--ct-w) solid var(--ct-ink)!important;
   border-radius:var(--ct-r)!important;box-shadow:0 var(--ct-lip) 0 0 var(--ct-ink)!important;backdrop-filter:none!important}
 
