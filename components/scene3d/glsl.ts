@@ -50,7 +50,11 @@ void main(){float k=vS.x,d=length(uEye-vP);vec3 N=normalize(vN),V=normalize(uEye
  else if(k==30.){ /* water: strokes that come and go, closer together the farther off they lie */
   float y=230./vP.y+sin(vP.x*.35+uTime*.35)*.10+sin(vP.x*.13-uTime*.22)*.16,i=floor(y),fy=fwidth(y),dash=n2(vec2(vP.x*(.16+2./vP.y)+uTime*(.18+.1*h1(i)),i*7.3));pen=aa(abs(fract(y)-.5)/fy,.55*uPx)*smoothstep(.55,.72,dash)*(1.-smoothstep(.12,.3,fy))*.8;c=mix(c,pg,.6);}
  else if(k==40.){ /* the land: lines of equal height, as on a map, over the plain a very quiet version of them */
-  float h=vP.z,flat_=1.-smoothstep(1.,4.,h);pen=rows(h*.62,.5)*(1.-flat_)*.42+rows((h*.8+fb(vP.xy*.085)*3.4)*1.7,.45)*flat_*.3;c=mix(c,pg,.5);
+  float h=vP.z,flat_=1.-smoothstep(1.,4.,h);pen=rows(h*.62,.5)*(1.-flat_)*.42+rows((h*.8+fb(vP.xy*.085)*3.4)*1.7,.45)*flat_*.12;c=mix(c,pg,.5);
+  /* near by one sees how it lies: close lines of height, so that a bank or a hollow shows as a bundle of them, strokes on the side away from the light, and here and there a scratch in the soil */
+  float by=(1.-smoothstep(34.,78.,vP.y))*flat_,tilt=smoothstep(.02,.34,1.-N.z*N.z),wob=(fb(vP.xy*.7)-.5)*.16;pen=max(pen,rows((h+wob)*9.,.45)*by*mix(.28,.7,tilt));
+  float sh2=smoothstep(.0,.2,-dot(N.xy,normalize(uKey.xy)))*tilt;pen=max(pen,rows((vP.x*.8+vP.y*.45+wob)*5.,.42)*sh2*by*.6);c=mix(c,uInk,by*tilt*sh2*.05);
+  float gr=n2(vec2(vP.x*.9,vP.y*1.6)+31.),dash=smoothstep(.6,.68,n2(vec2(vP.x*2.1,vP.y*7.)));pen=max(pen,rows(vP.y*6.+wob*9.,.42)*dash*smoothstep(.56,.72,gr)*by*.42);
   if(uPave.x>0.){float on=(uPave.z<0.?smoothstep(-.2,.2,abs(vP.x-uPave.y)+uPave.z):smoothstep(.5,0.,abs(vP.x-uPave.y)-uPave.z))*smoothstep(.5,0.,vP.y-uPave.w)*smoothstep(-.7,-.5,vP.z);vec2 g=vP.xy/uPave.x*vec2(1.,1.35);float row=floor(g.y);vec2 fw=max(fwidth(g),vec2(1e-4));g.x=g.x*(.8+.5*h1(row*1.7))+h1(row)*7.;vec2 f=abs(fract(g)-.5);float gap=max(aa((.5-f.x)/fw.x,.45*uPx),aa((.5-f.y)/fw.y,.45*uPx));pen=mix(pen,gap*.38*(1.-smoothstep(.1,.35,max(fw.x,fw.y))),on);}}
  if(k==7.){ /* leaves: small loops of the pen */vec2 q=vec2(vL.x+vL.y*.6,vL.z*1.3+vL.y*.35)*2.6;float n=n2(q)+.5*n2(q*2.1+9.),f=max(fwidth(n),1e-5);pen=max(pen,aa(abs(n-.82)/f,.42*uPx)*(.35+.4*(1.-lit))*(1.-smoothstep(.12,.4,f)));}
  if(k==4.)warm=.25+.6*uNight; if(k==5.)warm=.3; if(k==25.)warm=1.; if(k==6.)warm=.5; if(k==10.)warm=.25+.5*step(.35,h1(floor(uTime*1.3+vS.y*9.)));

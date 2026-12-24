@@ -233,5 +233,17 @@ const digital: Place = {
   },
 };
 
-export const PLACES: readonly Place[] = [savanna, firecamp, rivervillage, fields, ancientcity, harbor, forge, observatory, industry, nightcity, digital];
+/** The near ground is uneven: broad swells, banks with an edge, hollows, small humps, and loose stones on it. Nothing of this touches water,
+    paving or the hills behind, so whatever stands there stands as it did. `a` how much of it there is, `stones` how many. */
+const rough = (p: Place, a: number, stones: number, seed: number): Place => {
+  const P = p.air.pave, paved = (x: number, y: number) => (!P?.[0] || y > P[3] + 1 ? 0 : P[2] < 0 ? 1 : smooth(P[2] + 1.6, P[2] + 0.2, Math.abs(x - P[1])));
+  const uneven = (x: number, y: number) => {
+    const swell = smooth(0.34, 0.74, fbm(x / 7.5 + seed, y / 5 + seed, 3)), bank = smooth(0.49, 0.545, fbm(x / 10 + seed * 2, y / 6.5 - seed, 3)), hump = smooth(0.56, 0.92, noise(x / 1.7 + seed, y / 1.3)), hollow = smooth(0.66, 0.9, noise(x / 3.6 - seed, y / 2.6 + seed * 3));
+    return 0.42 + 0.85 * swell + 0.5 * bank + 0.2 * hump - 0.62 * hollow + 0.05 * noise(x * 1.7, y * 1.7);
+  };
+  const land = (x: number, y: number) => { const h = p.land(x, y); if (y < 4 || y > 80 || h < 0) return h; const m = smooth(4, 9, y) * smooth(80, 40, y) * smooth(0, 0.3, h) * (1 - paved(x, y)); return m > 0 ? Math.max(h + a * m * uneven(x, y), Math.min(h, 0.02)) : h; };
+  return { ...p, land, build: w => { p.build(w); const stone = k().ball(0, 0, 0.5, 1, '#8d857a', 0, 0.62, 0.22, 0); if (stones) w.scatter(stone, stones, [-30, 30, 9.5, 34], { near: 1.5, s: [0.09, 0.3], tall: [0.7, 1.15], sink: 0.2, ok: (x, y) => p.land(x, y) > 0.05 && paved(x, y) < 0.05 && noise(x / 2.4 + seed, y / 2.4) > 0.44 }); } };
+};
+
+export const PLACES: readonly Place[] = [rough(savanna, 1, 110, 1.3), rough(firecamp, 1.15, 130, 2.7), rough(rivervillage, 0.8, 90, 4.1), rough(fields, 0.6, 60, 5.9), rough(ancientcity, 0.6, 80, 7.7), rough(harbor, 0.4, 0, 8.3), rough(forge, 1, 120, 9.1), rough(observatory, 1, 100, 10.6), rough(industry, 0.5, 60, 12.4), nightcity, rough(digital, 0.8, 0, 14.2)];
 export const placeOf = (id: string): Place | undefined => PLACES.find(p => p.id === id);
