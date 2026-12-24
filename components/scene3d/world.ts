@@ -160,6 +160,12 @@ export class Drawer {
     if (this.n++ % (this.lite ? 4 : 2) === 0) { w.scene.overrideMaterial = this.shadeMat; g.setRenderTarget(this.shade); g.setClearColor('#ffffff', 1); g.clear(); g.render(w.scene, this.sunCam); w.scene.overrideMaterial = null; }
     g.setRenderTarget(this.rt); g.setClearColor('#000000', 0); g.clear(); g.render(w.scene, this.cam); g.setRenderTarget(null); g.render(this.pageScene, this.flat);
   }
+  /** let the graphics card translate the programs beside the game; drawing at once would hold the page still while it does */
+  async warm(w: World) {
+    const g = this.gl, one = new THREE.Scene(), geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3)); one.add(new THREE.Mesh(geo, this.shadeMat));
+    const jobs = ([[one, this.sunCam, this.shade], [w.scene, this.cam, this.rt], [this.pageScene, this.flat, null]] as const).map(([scene, cam, to]) => { g.setRenderTarget(to); return g.compileAsync(scene, cam); }); g.setRenderTarget(null);
+    await Promise.all(jobs); geo.dispose();
+  }
   /** a point of the screen (-1 … 1) as a place on the ground, or null for the sky */
   touch(x: number, y: number, land: (x: number, y: number) => number): THREE.Vector3 | null { const d = new THREE.Vector3(x, y, 0.5).unproject(this.cam).sub(this.eye).normalize(); let t = 6; for (let i = 0; i < 260; i++) { const p = this.eye.clone().addScaledVector(d, t); if (p.z <= land(p.x, p.y)) return p; t += 0.25 + t * 0.012; if (t > 260) return null; } return null; }
   see(p: { x: number; y: number; z: number }): THREE.Vector3 { return new THREE.Vector3(p.x, p.y, p.z).project(this.cam); }

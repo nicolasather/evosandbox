@@ -13,7 +13,7 @@ export class Live {
   /** `lite`: fewer things and a smaller shadow map */
   constructor(readonly lite: boolean, keep = false) {
     const c = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: keep }); if (!c) throw new Error('no webgl2');
-    this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, context: c }); this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.toneMapping = THREE.NoToneMapping; this.gl.autoClear = false; this.pen = new Drawer(this.gl, lite);
+    this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, context: c }); this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.toneMapping = THREE.NoToneMapping; this.gl.autoClear = false; this.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'; this.pen = new Drawer(this.gl, lite);
   }
   private found: ReadonlySet<string> = new Set(); private up = new Set<string>();
   /** what the player has made: it stands in the land. What is new since the last call is built before the player's eyes. Says whether something was. */
@@ -21,6 +21,8 @@ export class Live {
     let news = false; for (const m of now) if (!this.up.has(m.id)) { this.up.add(m.id); m.make(w, PLOTS[p.id][m.id], true); news = true; } return news; }
   show(id: string) { const p = placeOf(id) ?? PLACES[0]; if (p === this.place) return; this.world?.dispose(); this.place = p; const w = new World(this.pen.form, p.air, p.land, this.lite); w.ground(p.color); p.build(w); this.up.clear(); for (const m of marksOf(p.id, this.found)) { this.up.add(m.id); m.make(w, PLOTS[p.id][m.id], false); } this.world = w; this.pen.air(p.air); w.step(this.t, 0.016); }
   dress() { const theme = document.documentElement.dataset.theme ?? 'dark'; this.pen.dress(lookOf(theme), srgb(read('--ink-0', '#0b0b0c')), srgb(read('--bone', '#e9e5dd')), srgb(read('--ochre', '#c9974a'))); }
+  /** resolves when the first picture can be drawn without a pause (or after a while, whatever the driver says) */
+  async warm() { const w = this.world; if (w) await Promise.race([this.pen.warm(w), new Promise(r => setTimeout(r, 9000))]); }
   size(w: number, h: number, scale: number) { this.w = w; this.h = h; this.scale = scale; const r = Math.min(window.devicePixelRatio || 1, 1.25) * scale; this.gl.setPixelRatio(r); this.gl.setSize(w, h, false); this.pen.size(w, h, r); }
   point(x: number, y: number) { this.pen.px = x; this.pen.py = y; }
   frame(dt: number) { if (!this.world || !this.place) return; this.t += dt; this.world.step(this.t, dt); this.pen.aim(this.place.land(0, 0), this.t); this.pen.draw(this.world, this.t); }

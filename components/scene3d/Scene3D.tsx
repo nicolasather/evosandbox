@@ -39,7 +39,7 @@ export function Scene3D({ place, active, found, onReady }: { place: string; acti
     /* a lost context (too many of them, a driver reset): the drawing takes over, and the place comes back when the card has room */
     const start = async () => {
       try {
-        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { if (live.current !== l) return; live.current = null; sceneState.touch = null; cancelAnimationFrame(raf); raf = 0; said.current(false); host.classList.remove('on'); l.canvas.remove(); if (tries++ < 2) again = window.setTimeout(() => { if (!gone) void start(); }, 2500); }); host.appendChild(l.canvas); if (made.current) l.grow(made.current); l.show(want.current); l.dress(); }
+        if (!live.current) { const { Live } = await import('./live'); if (gone) return; const l = new Live(q !== 'high'); live.current = l; l.canvas.addEventListener('webglcontextlost', () => { if (live.current !== l) return; live.current = null; sceneState.touch = null; cancelAnimationFrame(raf); raf = 0; said.current(false); host.classList.remove('on'); l.canvas.remove(); if (tries++ < 2) again = window.setTimeout(() => { if (!gone) void start(); }, 2500); }); host.appendChild(l.canvas); if (made.current) l.grow(made.current); l.show(want.current); l.dress(); await l.warm(); if (gone || !live.current) return; }
         fit(); live.current.frame(0.016); requestAnimationFrame(() => { if (!gone) { host.classList.add('on'); said.current(true); } });
         sceneState.touch = (x, y) => { const l = live.current; if (!l) return null; const hit = l.touch(x, y); if (!raf) once(); return hit; };
         change(); go();
