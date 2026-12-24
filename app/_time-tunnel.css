@@ -64,6 +64,5 @@
 
 /* while the film runs and the interface loads in, the bench keeps its own words to itself */
 #app:not([data-reveal="6"]) .wb-empty,
-#app:not([data-reveal="6"]) .wb-tools,
-#app:not([data-reveal="6"]) .wb-hud{opacity:0}
-.wb-empty,.wb-tools,.wb-hud{transition:opacity .6s ease}
+#app:not([data-reveal="6"]) .wb-tools{opacity:0}
+.wb-empty,.wb-tools{transition:opacity .6s ease}

@@ -8,18 +8,31 @@ import { DiscoveryCeremony } from './fx/DiscoveryCeremony';
 import { Workbench } from './Workbench';
 import { StuckHint } from './sandbox/StuckHint';
 import { SceneFx, type SceneFxHandle } from './fx/SceneFx';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { isAttentionClaimed } from '@/lib/attention';
+import { isWorldBusy } from '@/lib/world/bus';
 import { ambienceForEra, setAmbience } from '@/lib/craft/audio';
 import { cn } from '@/lib/utils';
 import { nearLine } from '@/lib/near';
 import type { Engine } from '@/lib/engine';
 import { ALL_STAGES, type Stages } from '@/lib/sandbox/stages';
 import type { NextMove } from './sandbox/useNextMove';
-import type { CombineResult, ProcessResult, ActionId } from '@/lib/types';
+import type { CombineResult } from '@/lib/types';
 
 type Outcome = (CombineResult & { key: number }) | null;
 
+/** how long the card of a find stays */
+export const CARD_MS = 3600;
 const SPEAK_IN_PLACE = true;
+
+/* "Your path" along the foot of the bench: the player may put it away, and that is remembered. */
+const PATH_KEY = 'evo.path.shown', pathListeners = new Set<() => void>();
+let pathMem = true;
+const readPath = (): boolean => { try { const v = window.localStorage.getItem(PATH_KEY); return v === null ? pathMem : v === '1'; } catch { return pathMem; } };
+function usePathShown(): [boolean, (v: boolean) => void] {
+  const on = useSyncExternalStore(l => { pathListeners.add(l); return () => { pathListeners.delete(l); }; }, readPath, () => true);
+  return [on, v => { pathMem = v; try { window.localStorage.setItem(PATH_KEY, v ? '1' : '0'); } catch { /* it lasts this visit */ } pathListeners.forEach(l => l()); window.setTimeout(() => window.dispatchEvent(new Event('evo:layout')), 0); }];
+}
 
 function OutcomeCard({
   result, onOpen, engine,
@@ -167,14 +180,13 @@ function OutcomeCard({
 }
 
 export function Bench({
-  engine, active, result, onCombine, onBegin, onOpen, onUse, onProcess, next, stages = ALL_STAGES, guiding = false,
+  engine, active, result, onCombine, onBegin, onOpen, onUse, next, stages = ALL_STAGES, guiding = false,
 }: {
   engine: Engine;
   /** The workspace view is showing (the bench sleeps otherwise). */
   active: boolean;
   result: Outcome;
   onCombine: (ids: string[], opts?: { player?: boolean }) => CombineResult;
-  onProcess: (id: string, action: ActionId) => ProcessResult;
   onBegin: () => void;
   onOpen: (id: string) => void;
   onUse: (id: string) => void;
@@ -196,27 +208,39 @@ export function Bench({
   const reach = stages.has('reach') ? engine.withinReach().length : 0;
   const step = next?.step ?? null;
 
+  /* The card of a find: up for a moment, then it is over, whichever tab the player goes to meanwhile. The clock waits while a reveal has the
+     screen (the card is under it) and while the pointer rests on the card. */
+  const key = result?.key ?? 0, begin = useRef(onBegin), over = useRef(false);
+  useEffect(() => { begin.current = onBegin; });
+  useEffect(() => {
+    if (!key) return;
+    if (!active) { begin.current(); return; }
+    let left = CARD_MS;
+    const id = window.setInterval(() => { if (over.current || isAttentionClaimed() || isWorldBusy()) return; left -= 200; if (left <= 0) { over.current = false; begin.current(); } }, 200);
+    return () => window.clearInterval(id);
+  }, [key, active]);
+  const [path, setPath] = usePathShown();
+
   return (
     <div id="bench">
       <div id="bench-stage">
         <SceneFx ref={sceneFx} active={active} />
-        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={step?.action ?? null} stages={stages} guiding={guiding || !!step}
+        <Workbench engine={engine} active={active} onCombine={onCombine} onBegin={onBegin} onInspect={onOpen} stages={stages} guiding={guiding || !!step}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />
 
-        <div id="outcome" aria-live="polite">
+        <div id="outcome" aria-live="polite" onPointerEnter={() => { over.current = true; }} onPointerLeave={() => { over.current = false; }}>
           <AnimatePresence mode="popLayout" initial={false}>
             {result && <OutcomeCard key={result.key} result={result} onOpen={stages.has('inspect') ? onOpen : undefined} engine={engine} />}
           </AnimatePresence>
         </div>
       </div>
 
-      {next && <StuckHint step={step} visible={active && next.visible} onUse={onUse} onDismiss={next.dismiss}
-        onAction={a => window.dispatchEvent(new CustomEvent('evo:take-technique', { detail: a }))} />}
+      {next && <StuckHint step={step} visible={active && next.visible} onUse={onUse} onDismiss={next.dismiss} />}
 
-      <div id="bench-foot" data-wb-avoid data-empty={!stages.has('trail') && !stages.has('scenes') ? '' : undefined}>
-      {(stages.has('scenes') || stages.has('reach')) && <div id="bench-bar">
-        <span />
+      <div id="bench-foot" data-wb-avoid data-empty={!stages.has('trail') && !stages.has('scenes') ? '' : undefined} data-path={path ? undefined : 'off'}>
+      {(stages.has('trail') || stages.has('scenes') || stages.has('reach')) && <div id="bench-bar">
+        {stages.has('trail') ? <button type="button" className="chip path-toggle" aria-expanded={path} aria-controls="trail" onClick={() => setPath(!path)}>{path ? 'Hide your path' : 'Show your path'}</button> : <span />}
         <div className="bar-right">
           {stages.has('scenes') && <ScenePicker era={engine.currentEra().id} />}
           {stages.has('reach') && <span className="reach mono stage-in" title="Undiscovered entries that things you already hold can make">
@@ -225,7 +249,7 @@ export function Bench({
         </div>
       </div>}
 
-      {stages.has('trail') && <div id="trail" className="stage-in">
+      {stages.has('trail') && path && <div id="trail" className="stage-in">
         <span className="trail-lbl mono">Your path</span>
         <div id="trail-items">
           {trail.map((n, i) => (

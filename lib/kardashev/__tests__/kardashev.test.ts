@@ -53,10 +53,10 @@ describe('the scale', () => {
     let last = -Infinity; for (let k = 0; k <= 2; k += 0.01) { const y = yearAt(m, k).year; expect(y).toBeGreaterThanOrEqual(last); last = y; }
     expect([yearText(-3300000), yearText(-12034), yearText(-2000), yearText(1903), yearText(2712)]).toEqual(['3.3 million BCE', '12,000 BCE', '2,000 BCE', '1900', '2700']);
   });
-  test('key inventions carry most of an era', () => {
+  test('key inventions weigh more than others, but the whole catalogue counts', () => {
     const era = [...m.items.values()].filter(i => i.era === 'electric' && i.itemClass === 'real_world');
     const sum = (f: (i: KItem) => boolean) => era.filter(f).reduce((s, i) => s + m.gain.get(i.id)!, 0);
-    expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(0.7, 2);
+    expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(0.15, 2);
   });
 });
 

@@ -58,7 +58,7 @@ export function feasibleKinds(engine: Engine): Set<DailyKind> {
   const made = [...engine.found].filter(id => !prim.has(id) && !engine.get(id)?.state);
   if (engine.withinReach(false).length > 0) out.add('discover-new');
   if (made.length >= 2) { out.add('inspect-object'); out.add('study-history'); }
-  if (engine.known.length > 0) out.add('try-technique');
+  if (engine.knows('smash')) out.add('try-technique');
   if (offersDaily('visit-museum') && profile.get().museum.length > 0) out.add('visit-museum');
   if (unlockedFor(progressOf(engine)).has('minpath')) out.add('solve-small-path');
   if (offersDaily('inspect-npc')) out.add('inspect-npc');

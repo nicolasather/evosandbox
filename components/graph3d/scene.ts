@@ -32,15 +32,16 @@ const NODE_FRAG = `varying vec4 vC; varying float vK; varying float vS; varying 
  float l=max(dot(n,normalize(vec3(-.5,.75,.6))),0.); vec3 c=vC.rgb*(.2+.95*l)+vec3(1.,.97,.9)*pow(l,gem>.5?7.:22.)*(gem>.5?.35:.6)+vC.rgb*.22*pow(1.-z,2.)*(1.-gem);
  float halo=exp(-max(r-1.,0.)*(gem>.5?2.6:3.4))*(gem>.5?.34:.2)*(1.-smoothstep(1.7,vG,length(q))); float a=max(o,halo)*vC.a; if(a<.008)discard; gl_FragColor=vec4(mix(vC.rgb,c,o),a); }`;
 /* a crafting line: a ribbon as wide on screen as we like, rising between the two things it joins, in the colours of both */
-const LINE_VERT = `attribute vec3 a; attribute vec3 b; attribute vec2 kind; attribute float mark; attribute vec3 ca; attribute vec3 cb; uniform vec3 uAt; uniform vec2 uView; uniform float uReach,uNear,uTrace,uDpr,uFar; varying vec4 vC; varying float vT; varying float vM; varying float vV; varying float vP;
+const LINE_VERT = `attribute vec3 a; attribute vec3 b; attribute vec2 kind; attribute float mark; attribute vec3 ca; attribute vec3 cb; uniform vec3 uAt; uniform vec2 uView; uniform float uReach,uNear,uTrace,uDpr,uFar,uOpen,uR; varying vec4 vC; varying float vD; varying float vT; varying float vM; varying float vV; varying float vP;
 vec3 P(float t){ float l=distance(a,b); vec3 m=(a+b)*.5+vec3(0.,l*.2+.3,0.); return mix(mix(a,m,t),mix(m,b,t),t); }
 void main(){ float t=position.x; vec3 p=P(t); vec4 c0=projectionMatrix*modelViewMatrix*vec4(p,1.),c1=projectionMatrix*modelViewMatrix*vec4(P(t+.02),1.);
  float ends=1.-smoothstep(uReach*.3,uReach*.8,min(distance(a,uAt),distance(b,uAt))); /* lines that only pass by stay faint */ float near=uNear*(1.-smoothstep(uReach*.35,uReach,distance(p,uAt)))*(.1+.9*ends); float base=max(near*.7,kind.x*.42*uFar); float tr=step(.5,mark); float al=mix(base,mix(base*.05,mark<1.5?.95:.62,tr),uTrace);
  vec3 c=mix(mix(ca,cb,t),vec3(.85,.82,.76),.12); if(mark>.5)c=mix(c,mark<1.5?vec3(1.,.66,.33):mix(vec3(.74,.84,.97),cb,.3),uTrace); vC=vec4(c,al); vT=t; vM=tr*uTrace; vV=position.y; vP=fract(a.x*3.17+b.z*1.73);
+ /* when the tab opens the lines run out from the first fire, one after the other, in the order of the ages */ vD=clamp((uOpen-length(b.xz)/uR*2.6-vP*.5)/.9,0.,1.); vC.a=al=max(al,.55*smoothstep(0.,.1,vD)*(1.-smoothstep(.9,2.6,uOpen-length(b.xz)/uR*2.6-vP*.5))); if(vD<=0.)al=0.;
  if(al<.012){gl_Position=vec4(2.,2.,2.,1.);return;}
  vec2 d=(c1.xy/c1.w-c0.xy/c0.w)*uView; d=normalize(d+1e-6); float w=mix(1.35+near*.6,3.4,tr*uTrace); c0.xy+=vec2(-d.y,d.x)*position.y*w/uView*2.*c0.w; gl_Position=c0; }`;
-const LINE_FRAG = `varying vec4 vC; varying float vT; varying float vM; varying float vV; varying float vP; uniform float uT; void main(){ float v=abs(vV); float body=mix(1.-smoothstep(.35,1.,v),exp(-v*v*5.)*.42+(1.-smoothstep(.16,.36,v))*.75,vM);
- float f=fract(uT*.22+vP-vT*.9); float head=exp(-f*9.); /* one spark runs along each traced line, from what it was made of to what it became */ gl_FragColor=vec4(vC.rgb*(1.+head*1.6*vM)+head*vM*.25,vC.a*body*mix(.6+.4*vT,.62+.5*head,vM)); }`;
+const LINE_FRAG = `varying vec4 vC; varying float vT; varying float vM; varying float vV; varying float vP; varying float vD; uniform float uT; void main(){ if(vT>vD)discard; float tip=vD<1.?exp(-(vD-vT)*14.):0.; float v=abs(vV); float body=mix(1.-smoothstep(.35,1.,v),exp(-v*v*5.)*.42+(1.-smoothstep(.16,.36,v))*.75,vM);
+ float f=fract(uT*.22+vP-vT*.9); float head=exp(-f*9.); /* one spark runs along each traced line, from what it was made of to what it became */ gl_FragColor=vec4(vC.rgb*(1.+head*1.6*vM)+head*vM*.25+vec3(1.,.86,.6)*tip,max(vC.a,tip*.9)*body*mix(.6+.4*vT,.62+.5*head,vM)); }`;
 /* the disc they stand on: dust in the colours of the ages, turning slowly, brighter towards the first fire in the middle */
 const DUST_VERT = `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 const DUST_FRAG = `varying vec3 vP; uniform sampler2D tRing; uniform float uT,uR,uStars,uTrace,uWave,uClose; float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);} float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
@@ -52,7 +53,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   if (!stage) return null;
   const { renderer, canvas, size, keep } = stage, still = reducedMotion();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.05, 900), N = space.spots.length;
-  const u = { uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 } };
+  const u = { uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 }, uOpen: { value: still ? 99 : 0 } };
 
   /* things */
   const pos = new Float32Array(N * 3); space.spots.forEach((s, i) => pos.set([s.x, s.y, s.z], i * 3));
@@ -173,7 +174,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
       cx.to = cz.to = 0; cy.to = bowl(r) * 0.35; ld.to = lim(Math.log(r * 2.15)); el.to = 0.68; for (const g of [cx, cy, cz, ld]) g.time = 0.4; if (instant || still) for (const g of all) g.set(g.to); touched = 0;
     },
     frame(t, dt) {
-      now = t; u.uT.value = still ? 0 : t;
+      now = t; u.uT.value = still ? 0 : t; if (u.uOpen.value < 99) u.uOpen.value += Math.min(dt, 0.05); // slow machines see the lines grow too
       if (!ptr.size && (spin.a || spin.e)) { az.to += spin.a * dt * 60; el.to = clamp(el.to + spin.e * dt * 60, 0.12, 1.5); const k = Math.exp(-dt * 4); spin.a *= k; spin.e *= k; if (Math.abs(spin.a) + Math.abs(spin.e) < 1e-5) spin = { a: 0, e: 0 }; }
       if (!still && t - touched > 6 && !ptr.size) az.to += dt * 0.02 * (trace.to > 0.5 ? 0.5 : 1);
       for (const g of all) { g.step(dt); if (g.time > 0.24 && g.still) g.time = g === ld ? 0.2 : 0.24; } trace.step(dt); side.step(dt); stars.step(dt); u.uStars.value = stars.x; u.uWave.value = still ? -99 : ((t * 9) % (space.radius * 1.5)) - 10; /* a slow ring of light runs outwards, as time does */ if (Math.abs(az.x) > 50) { const k = az.x - wrap(az.x); az.x -= k; az.to -= k; }

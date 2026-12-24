@@ -67,7 +67,6 @@
 /* What things physically are: warmth, scorch, wetness, ripples, wind. Motion-safe. */
 @import "./_physics.css" layer(components);
 @import "./_learn.css" layer(components);
-@import "./_narrator.css" layer(components);
 @import "./_journal.css" layer(components);
 /* Milestones: how far the player has come and which doors are open. */
 @import "./_milestones.css" layer(components);
@@ -112,6 +111,7 @@
 /* Two art-direction themes (Pixel art, Cartoon). Imported last so their shape rules —
    stepped pixel frames, hand-inked raised panels — sit above every component file;
    everything in them is scoped to its own :root[data-theme], so no other theme changes. */
+@import "./_exhibit.css" layer(components);
 @import "./_theme-pixel.css" layer(components);
 @import "./_theme-cartoon.css" layer(components);
 

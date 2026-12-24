@@ -1,0 +1,153 @@
+# stories of data/news/humanity.json, by number: place|lat,lon|scene|figure
+0|Lomekwi, Kenya|3.9,35.8|rock|
+1|Hadar, Ethiopia|11.1,40.6|savanna|thing:1.1:Lucy
+2|Ledi-Geraru, Ethiopia|11.4,40.9|savanna|
+3|Gona, Ethiopia|11.1,40.3|rock|
+4|East Africa|2,37|savanna|
+5|Kanjera, Kenya|-0.3,34.5|savanna|
+6|Lake Turkana, Kenya|3.9,35.8|savanna|thing:1.6:The boy from Lake Turkana, at about nine
+7|Dmanisi, Georgia|41.3,44.3|forest|
+8|Kokiselei, Kenya|4.1,35.8|rock|thing:0.2:A hand axe
+9|East Africa|0,37|camp|
+10|Wonderwerk Cave, South Africa|-27.8,23.6|cave|
+11|Africa|0,25|savanna|
+12|Gesher Benot Ya'aqov, Israel|33,35.6|camp|
+13|Kalambo Falls, Zambia|-8.6,31.2|forest|thing:235:The waterfall next to it
+14|Atapuerca, Spain|42.4,-3.5|cave|
+15|Qesem Cave, Israel|32.1,35|cave|
+16|Schöningen, Germany|52.1,11|snow|thing:2.3:The longest of the spears
+17|Jebel Irhoud, Morocco|31.9,-8.9|rock|
+18|The Old World|25,40|savanna|
+19|Africa|-5,30|savanna|
+20|Pinnacle Point, South Africa|-34.2,22.1|shore|
+21|Bizmoune Cave, Morocco|31.7,-9.6|cave|
+22|London|51.5,-0.1|savanna|drop:8:The sea, higher than today
+23|Blombos Cave, South Africa|-34.4,21.2|cave|
+24|Panga ya Saidi, Kenya|-3.7,39.7|cave|
+25|Lake Toba, Sumatra|2.7,98.9|ash|plume:40000:The column of ash
+26|Blombos Cave, South Africa|-34.4,21.2|cave|
+27|Northern Australia|-12.5,133|shore|drop:80:How far down the shore lay
+28|The Gate of Tears, Red Sea|12.6,43.4|shore|
+29|Sulawesi, Indonesia|-4.9,119.7|cave|
+30|Europe and western Asia|32.7,35|camp|
+31|Bacho Kiro, Bulgaria|42.9,25.4|snow|
+32|Hohle Fels, Germany|48.4,9.8|cave|thing:0.22:The flute
+33|Gibraltar|36.1,-5.3|shore|
+34|Chauvet, France|44.4,4.4|cave|
+35|Sungir, Russia|56.2,40.5|snow|
+36|Dzudzuana Cave, Georgia|42.3,43.3|cave|
+37|Dolní Věstonice, Czechia|48.9,16.6|camp|thing:0.11:The Venus
+38|White Sands, New Mexico|32.8,-106.3|desert|
+39|Ohalo, Israel|32.7,35.6|camp|
+40|The north of Europe|60,20|ice|ice:3000:The ice over Scandinavia
+41|Xianren Cave, China|28.7,117.2|cave|
+42|Bonn, Germany|50.7,7.2|camp|
+43|Monte Verde, Chile|-41.5,-73.2|forest|
+44|Shubayqa, Jordan|32.4,37.2|camp|
+45|The whole Earth|60,-40|flood|drop:120:How far the sea rises
+46|Göbekli Tepe, Turkey|37.2,38.9|rock|thing:5.5:The tallest pillars
+47|The Fertile Crescent|36.5,41|field|
+48|The whole Earth|35,40|field|
+49|Çatalhöyük, Turkey|37.7,32.8|town|
+50|The Yangtze, China|30,121.4|field|
+51|The Hungarian plain|47,20|field|
+52|Doggerland|54.5,3|flood|drop:25:How deep it lies now, about
+53|Kuyavia, Poland|52.6,18.7|room|
+54|The Balsas valley, Mexico|18,-99.9|field|thing:0.05:The first cobs
+55|Varna, Bulgaria|43.2,27.9|harbor|
+56|Mesopotamia|32,45|town|
+57|The Ötztal Alps|46.8,10.8|snow|thing:1.6:Ötzi
+58|Uruk, Iraq|31.3,45.6|town|
+59|Memphis, Egypt|29.9,31.3|desert|
+60|Giza, Egypt|30,31.1|desert|thing:147:The Great Pyramid
+61|Mohenjo-daro, Pakistan|27.3,68.1|town|
+62|Greenland|80,-30|snow|
+63|Ur, Iraq|31,46.1|town|
+64|The steppe on the Volga|48,45|savanna|
+65|Serabit el-Khadim, Sinai|29,33.5|desert|
+66|Babylon, Iraq|32.5,44.4|town|thing:2.25:The stone
+67|Ugarit, Syria|35.6,35.8|town|
+68|Tonga|-21.2,-175.2|sea|
+69|Olympia, Greece|37.6,21.6|town|
+70|Sardis, Turkey|38.5,28|town|
+71|Athens|38,23.7|town|
+72|Greece, India, China|34.7,112.4|town|
+73|Aswan, Egypt|24.1,32.9|desert|
+74|Xi'an, China|34.4,109.3|town|
+75|Antikythera, Greece|35.9,23.3|sea|drop:45:How deep the wreck lay
+76|Rome and Chang'an|41.9,12.5|town|
+77|Rome|41.9,12.5|town|thing:48:The Colosseum
+78|Luoyang, China|34.7,112.4|room|
+79|Teotihuacan, Mexico|19.7,-98.8|town|thing:65:The Pyramid of the Sun
+80|Bhinmal, India|25,72.3|room|
+81|Baghdad, Iraq|33.3,44.4|room|
+82|Dunhuang, China|40,94.8|cave|
+83|L'Anse aux Meadows, Canada|51.6,-55.5|shore|
+84|Cahokia, Angkor, Great Zimbabwe|38.7,-90.1|town|thing:30:Monks Mound at Cahokia
+85|Karakorum, Mongolia|47.2,102.8|savanna|
+86|New Zealand|-41.5,174|shore|
+87|Cairo, Egypt|30,31.2|town|
+88|Florence, Italy|43.8,11.3|town|
+89|Mainz, Germany|50,8.3|room|
+90|The Bahamas|24,-74.5|harbor|
+91|Seville, Spain|37.4,-6|harbor|
+92|Frombork, Poland|54.4,19.7|night|
+93|Padua, Italy|45.4,11.9|night|
+94|London|51.5,-0.1|room|
+95|Cambridge, England|52.2,0.1|room|
+96|The whole Earth|30,110|field|
+97|Dudley, England|52.5,-2.1|plant|
+98|Glasgow, Scotland|55.9,-4.2|plant|
+99|Paris|48.9,2.3|sky|thing:910:How high they got
+100|Berkeley, England|51.7,-2.5|field|
+101|The whole Earth|30,110|city|
+102|London, and the coast of Ghana|5.1,-1.2|harbor|
+103|Darlington, England|54.5,-1.6|plant|
+104|Down House, England|51.3,0|room|
+105|Valentia Island, Ireland|51.9,-10.3|sea|drop:3700:How deep the wire lay, at most about
+106|Menlo Park, New Jersey|40.6,-74.3|night|
+107|Paris|48.8,2.3|room|
+108|Wellington, New Zealand|-41.3,174.8|town|
+109|The whole Earth|40,-74|city|
+110|Kitty Hawk, North Carolina|36,-75.7|sky|thing:3:How high it flew
+111|Karlsruhe, Germany|49,8.4|plant|
+112|Kansas|39.1,-96.8|room|
+113|The whole Earth|40,-74|city|
+114|London|51.5,-0.2|room|
+115|Ithaca, New York|42.4,-76.5|space|
+116|Hiroshima, Japan|34.4,132.5|quiet|
+117|Paris|48.9,2.3|room|
+118|Cambridge, England|52.2,0.1|room|
+119|Baikonur, Kazakhstan|45.9,63.3|space|thing:0.58:Sputnik
+120|Baikonur, Kazakhstan|45.9,63.3|space|
+121|Byurakan, Armenia|40.3,44.3|night|
+122|The Sea of Tranquility|0.7,23.5|space|
+123|Arecibo, Puerto Rico|18.3,-66.8|night|thing:305:The dish, from rim to rim
+124|Cape Canaveral, Florida|28.5,-80.6|space|
+125|Geneva, and every village|46.2,6.1|room|
+126|Chernobyl, Ukraine|51.4,30.1|quiet|
+127|Montreal, Canada|45.5,-73.6|sky|
+128|Out in space|0,30|space|
+129|Geneva, Switzerland|46.2,6.1|room|
+130|New York|40.7,-74|room|
+131|The space station|45.9,63.3|space|thing:109:The space station, side to side
+132|Cambridge and Washington|38.9,-77|room|
+133|Lagos, Nigeria|6.5,3.4|city|
+134|Nairobi, Kenya|-1.3,36.8|city|
+135|Geneva, Switzerland|46.2,6.1|room|thing:27000:The ring under the ground
+136|Louisiana and Washington State|30.6,-90.8|space|
+137|Seoul, South Korea|37.6,127|room|
+138|Hawaii, Chile, Spain, the South Pole|19.8,-155.5|space|
+139|The whole Earth|40,-3.7|city|
+140|The whole Earth|14.6,121|city|
+141|The Tengger desert, China|37.5,105|desert|
+142|The whole Earth|20,0|sky|
+143|The whole Earth|35.7,139.7|city|
+144|The whole Earth|23,81|city|
+145|The Solar System|-30,130|night|
+146|The whole Earth|15,20|city|
+147|The Sahara|24,5|desert|
+148|The whole Earth|1.3,103.8|city|
+149|Out in space|0,60|space|
+150|The Moon|0,-20|space|
+151|The Sun|0,0|space|

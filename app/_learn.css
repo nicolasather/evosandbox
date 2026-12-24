@@ -41,9 +41,6 @@
 .qc-conf[data-conf="medium"],.qc-conf[data-conf="contested"]{color:var(--ochre)}
 .qc-src a{color:var(--bone-2);text-decoration:underline;text-underline-offset:2px}
 .qc-src a:hover{color:var(--bone)}
-.qc-taught{display:flex;align-items:center;gap:7px;margin:8px 0 6px;padding:6px 8px;border:1px solid var(--ochre-mid);
-  background:var(--ochre-lo);color:var(--bone)}
-.qc-taught span{font-size:10px;letter-spacing:.14em}
 
 .qc-fold{width:34px;height:34px;display:grid;place-items:center;padding:0;cursor:pointer;
   font-family:var(--fs-display);font-size:19px;line-height:1;color:var(--bone-2);

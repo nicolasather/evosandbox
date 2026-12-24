@@ -32,7 +32,7 @@ export function CharacterSettings({ save, onClose }: { save: CrewSave; onClose: 
   return (
     <div className="crew-panel" role="dialog" aria-label="Crew settings" ref={first}>
       <h2>The crew</h2>
-      <Toggle label="Show the crew" checked={s.enabled} onChange={v => set({ enabled: v })} />
+      <Toggle label="Crew awake" hint="Off: they walk to the corner, lie down and sleep until you wake them." checked={s.enabled} onChange={v => set({ enabled: v })} />
       <h3>Who</h3>
       {CREW.map(c => save.unlocked[c.id] !== undefined
         ? <Toggle key={c.id} label={c.name} hint={c.role} checked={s.perCharacter[c.id]} disabled={off} onChange={v => crewStore.setCharacterEnabled(c.id, v)} />

@@ -22,7 +22,7 @@ export const lie = (x: number, y: number): number => (noise(x / 150 + 3, y / 60)
 
 export class Soil {
   readonly nx: number; readonly base: Float32Array; readonly dug: Float32Array; private bits: Bit[] = []; private things: Thing[] = []; private buried: Buried[] = [];
-  /** how fast it becomes level again, per second; 0 while somebody is at work */ heal = 0.045; private raf = 0; private last = 0; private tint = '#888'; private back: CanvasRenderingContext2D | null = null; private front: CanvasRenderingContext2D | null = null; private lo = 1e9; private hi = -1e9;
+  /** how fast it becomes level again, per second; 0 while somebody is at work */ heal = 0.08; private raf = 0; private last = 0; private tint = '#888'; private back: CanvasRenderingContext2D | null = null; private front: CanvasRenderingContext2D | null = null; private lo = 1e9; private hi = -1e9;
   constructor(readonly W: number, readonly floor: number, readonly kind: Kind = 'earth') {
     this.nx = Math.ceil(W / DX) + 2; const n = this.nx * ROWS, k = kind === 'paved' ? 0.12 : kind === 'snow' ? 0.8 : 1; this.base = new Float32Array(n); this.dug = new Float32Array(n);
     for (let j = 0; j < ROWS; j++) for (let i = 0; i < this.nx; i++) this.base[j * this.nx + i] = lie(i * DX, rowY(j) * 2.6) * k * (j < 5 ? 0.35 + j * 0.13 : 1);

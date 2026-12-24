@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import { processingData } from '@/lib/processing';
 import { useSandbox } from '@/lib/useSandbox';
 import { resetWorldBus, setWorldBusy } from '@/lib/world/bus';
 
@@ -25,11 +24,6 @@ describe('useSandbox with the globe', () => {
         if (engine.has(n.id) || n.era !== 'origins' || !engine.isRecipeUnlocked(n.id)) continue;
         const r = n.rec.find(rec => rec.every(i => engine.holds(i)));
         if (r) act(() => { h.result.current.fireMany(r, false); });
-      }
-      for (const t of processingData.transforms) {
-        if (!engine.holds(t.from) || engine.isEraOpen('fire')) continue;
-        if (t.out.some(o => engine.db.nodes.find(n => n.id === o)?.era !== 'origins' && engine.db.nodes.some(n => n.id === o))) continue;
-        act(() => { h.result.current.processOnBench(t.from, t.action); });
       }
     }
   }

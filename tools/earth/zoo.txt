@@ -1,0 +1,62 @@
+# animals already in data/earth/story.json: name|Wikipedia article|lat,lon|what is measured, metres (s shoulder, t tall, l long, w wings)|kg
+Titanis|Titanis|29.9,-82.8|t1.5|200
+Dinofelis|Dinofelis|3.9,36.2|s0.7|100
+Deinotherium|Deinotherium|3.9,36.2|s4|10000
+Giant hyena|Pachycrocuta|37.7,-2.4|s1|110
+Giant baboon|Theropithecus oswaldi|-1.6,36.4|l1.3|70
+Gigantopithecus|Gigantopithecus|22.6,107|t2.5|250
+Stegodon of Flores|Stegodon|-8.5,120.4|s1.5|570
+Megalania|Megalania|-27.6,151.9|l5|
+Genyornis|Genyornis|-29.7,140.1|t2|230
+Marsupial lion|Thylacoleo|-37,140.8|l1.5|110
+Short-faced kangaroo|Procoptodon|-33.7,143|t2|230
+Diprotodon|Diprotodon|-29.7,140.1|s1.8|2700
+Elasmotherium|Elasmotherium|50,45|s2.3|4000
+Straight-tusked elephant|Straight-tusked elephant|51.3,11.9|s4|13000
+Scimitar-toothed cat|Homotherium|29.6,-98.4|s1.1|190
+Cave bear|Cave bear|46.6,22.6|s1.3|500
+Cave lion|Panthera spelaea|44.4,4.4|s1.2|250
+Woolly rhinoceros|Woolly rhinoceros|55,60|s1.8|2500
+Dire wolf|Dire wolf|34.1,-118.4|s0.9|65
+Giant short-faced bear|Arctodus|40.8,-122.3|s1.6|900
+American mastodon|American mastodon|41.5,-74|s2.9|8000
+Giant ground sloth|Megatherium|-34.6,-59|l6|4000
+Glyptodon|Glyptodon|-33,-61|l3|1000
+Teratornis|Teratornis|34.1,-118.4|w3.5|14
+Sabre-toothed cat|Smilodon|34.1,-118.4|s1|220
+Giant beaver|Castoroides|40,-84|l2|100
+American horse|Equus scotti|34.5,-101.2|s1.5|500
+Irish elk|Irish elk|53.3,-7|s2|600
+Giant buffalo|Syncerus antiquus|33,1|s1.8|1200
+Caribbean ground sloth|Megalocnus|22.4,-79.5|l1.7|90
+Woolly mammoth|Woolly mammoth|71.2,-179.4|s3|6000
+Elephant bird|Elephant bird|-25,45.5|t3|700
+Haast's eagle|Haast's eagle|-43.5,171.5|w2.6|14
+Moa|Moa|-45,170|t3.6|230
+Giant lemur|Archaeoindris|-18.9,46.7|l1.5|160
+Aurochs|Aurochs|52.1,20.4|s1.7|900
+Dodo|Dodo|-20.4,57.7|t0.7|14
+Steller's sea cow|Steller's sea cow|55,166.3|l8|9000
+Bluebuck|Bluebuck|-34.3,20|s1.1|160
+Great auk|Great auk|63.7,-23|t0.8|5
+Falkland Islands wolf|Falkland Islands wolf|-51.7,-59|s0.6|
+Labrador duck|Labrador duck|40.8,-72.7|l0.56|
+Quagga|Quagga|-31.5,23.5|s1.3|
+Japanese wolf|Japanese wolf|34.4,136|s0.55|
+Huia|Huia|-41,175.5|l0.48|
+Passenger pigeon|Passenger pigeon|44,-90.5|l0.4|0.3
+Carolina parakeet|Carolina parakeet|27.3,-80.9|l0.33|0.1
+Syrian wild ass|Syrian wild ass|31.9,36.8|s1|
+Heath hen|Heath hen|41.4,-70.6|l0.43|0.9
+Thylacine|Thylacine|-42,146.5|s0.6|17
+Caribbean monk seal|Caribbean monk seal|15.8,-79.8|l2.4|200
+Caspian tiger|Caspian tiger|43.6,59|l2.7|
+Gastric-brooding frog|Gastric-brooding frog|-26.7,152.6|l0.05|
+Kauaʻi ʻōʻō|Kauaʻi ʻōʻō|22.1,-159.5|l0.2|
+Golden toad|Golden toad|10.3,-84.8|l0.05|
+Pyrenean ibex|Pyrenean ibex|42.6,0|s0.75|
+Baiji|Baiji|30,113|l2.4|160
+Poʻouli|Poʻouli|20.8,-156.2|l0.14|
+Western black rhinoceros|Western black rhinoceros|8,13.5|s1.6|1300
+Christmas Island pipistrelle|Christmas Island pipistrelle|-10.5,105.6|l0.04|
+Pinta giant tortoise|Pinta Island tortoise|0.6,-90.7|l1|

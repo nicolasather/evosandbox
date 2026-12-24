@@ -1,0 +1,47 @@
+# facts before people: from|to (million years ago)|place|lat,lon|scene|figure|text|more
+4540|4400|The whole Earth|0,0|lava||The Earth is a drop of molten rock. A crust forms and breaks, again and again.|The iron sank to the middle. It is still there, as hot as the surface of the Sun, and it makes the compass needle point north.
+4500|4000|The whole Earth|0,-30|lava||A day lasts only a few hours. The Moon is huge, and pulls tides of lava and later of water after it.|Tides have been slowing the Earth down ever since. That is where the 24 hours come from.
+4400|3800|Western Australia|-26.2,117|sea||There is water. A grain of crystal no wider than two hairs says so.|The zircons of the Jack Hills are up to 4.4 billion years old, the oldest bits of the Earth we have.
+4300|3700|The whole Earth|0,150|sea||The sky is orange, the sea may be green with iron, and there is nothing in the air that you could breathe.|You would need a suit, as on Mars.
+4100|3800|The whole Earth|10,60|rock||Rocks fall from the sky, large ones too. The face of the Moon still shows what it was like.|On the Earth wind, water and moving plates have rubbed out the traces.
+3800|3400|Greenland|65,-50|sea||Something is alive. It is too small to see, and it lives on what comes out of the sea floor.|The rocks of Isua in Greenland may hold the oldest trace. Not everybody is convinced.
+3500|2500|Western Australia|-21.1,119.4|shore|thing:0.5:A stromatolite|The largest things alive are cushions of slime. Bacteria build them, layer by layer.|Stromatolites still grow in Shark Bay in Australia. They are as tall as your knee.
+2700|2400|Western Australia|-22.7,117.8|sea||Some bacteria have learned to live on sunlight. Their waste is a poisonous gas: oxygen.|It is the best invention there has ever been. Every leaf still uses it.
+2450|2000|The whole Earth|-22.7,117.8|sea||The sea rusts. All its iron falls to the bottom, in red stripes.|Most of the steel in your home comes from this rust.
+2400|2100|South Africa and Canada|-27,24|ice|ice:1000:The ice, a guess|The new oxygen eats up the gas that kept the Earth warm. The first great ice age begins.|It may have been the first time that living things changed the climate of the whole world.
+1800|800|The whole Earth|20,20|sea||A billion years in which hardly anything happens. Scientists really call it the boring billion.|Yet in it one cell swallowed another and kept it. All plants, animals and mushrooms come from such pairs.
+1600|1000|Canada|73,-93|sea||A red alga in the Arctic of Canada is the oldest living thing we know that had two parents.|It is called Bangiomorpha and lived about 1.05 billion years ago.
+1100|750|The whole Earth|0,-60|desert||All land is one continent, called Rodinia. Nothing grows on it, not even moss.|Rain runs off bare rock. A river has no fixed bed, because no root holds the bank.
+717|635|The equator|0,20|ice|ice:1000:Ice on the sea, near the equator|From space the Earth is a white ball. Ice covers the sea even at the equator.|Life held out in cracks, by hot springs and in meltwater. This happened twice.
+635|540|South Australia|-31.3,138.6|sea||The ice is gone, and the sea floor is a garden of soft things. Nobody eats anybody yet.|No shells, no legs, no eyes. It is called the Garden of Ediacara.
+538|500|Canada|51.4,-116.5|sea||Within some twenty million years nearly every kind of animal body turns up. Eyes are new, and so are teeth.|Whoever can see can hunt. That may have started the race.
+538|420|The whole Earth|25,0|desert||The sea is full of life, and the land is brown and empty.|If you had walked there you would have needed an oxygen mask.
+470|430|Oman and Argentina|22,57|shore|thing:0.05:The first land plants|The first plants step ashore. They are green, flat and as high as your thumb is long.|They had no roots, and brought mushrooms with them to help.
+430|400|Scotland|56.9,-2.2|shore|thing:0.01:Pneumodesmus, a millipede|The first animal known to have breathed air is a millipede of one centimetre.|A bus driver found it on a beach in Scotland.
+419|359|The whole Earth|46,-65|sea||The age of fishes. They have invented jaws, and everything has become more dangerous.|Your own jaw goes back to them.
+390|360|New York State|42.4,-74.4|jungle|thing:8:A tree of Gilboa|The first forests. Trees put down roots, break the rock and turn it to soil.|So much carbon went into the wood that the world grew colder.
+359|300|Europe and North America|46.3,2.7|jungle|thing:40:Lepidodendron, a scale tree|Swamp forests from Pennsylvania to the Ruhr. What sinks into the mud becomes coal.|Every lump of coal is sunshine of that time. Burning it gives back the air of that time as well.
+330|280|The whole Earth|46.3,2.7|jungle||There is so much oxygen that insects grow as large as birds. Lightning sets even wet wood on fire.|Today it is 21 parts in a hundred. It may have been 30 then.
+335|200|Pangaea|10,0|desert||All continents are one: Pangaea. You could walk from the South Pole to the North.|The middle was so far from any sea that it hardly ever rained there.
+299|252|Texas|33.6,-99.3|savanna||Our own family rules the land, long before the dinosaurs. It looks like lizards with sails.|They are called synapsids. Mammals are the only ones of them left.
+252|247|The whole Earth|60,60|desert||It is so hot after the great dying that almost nothing lives near the equator. The sea there is as warm as a bath.|It took life about ten million years to recover.
+234|232|Italy|46.5,11.9|jungle||It rains, more or less, for a million years or two. Afterwards there are dinosaurs everywhere.|The rain was found in the rocks of the Dolomites.
+225|201|Pangaea|36.3,-106.5|desert||The first mammals are as big as a mouse. They see in the dark, and hear well.|We have that from them: our ears are better than our noses, and our eyes were once made for the night.
+201|145|The whole Earth|39.3,-110.7|jungle||No ice at the poles. Ferns and conifers grow in Antarctica, and giants graze them.|There is no grass. There will not be any for another hundred million years.
+180|100|The Atlantic|0,-25|sea||A narrow sea opens between Africa and America. It grows as fast as a fingernail.|It has not stopped. New York moves away from London by about two and a half centimetres a year.
+150|100|China|41.5,120.5|jungle||Feathers are not for flying at first. They are for keeping warm, and for showing off.|Birds did not come after the dinosaurs. They are dinosaurs.
+130|100|China and Portugal|39.7,-8.8|forest||The first flowers open, and bees come to them.|Before that the whole world was green, brown and grey.
+100|66|North America|38.8,-99.3|sea|drop:200:The sea, higher than today|The sea stands so high that North America is two islands. Sharks swim over Kansas.|The chalk of Dover is made of the shells of tiny things that lived then.
+94|90|Antarctica|-75,-107|jungle||A rainforest grows 900 kilometres from the South Pole. For four months a year it is dark there.|Its roots were found in 2017, in mud from under the sea.
+80|66|The whole Earth|47,-106.9|forest||Grass has come. Some dinosaurs eat it, but there are no meadows yet.|We know it from their droppings, in India.
+66|65|North Dakota|46,-103.5|ash||Night at noon. What did not burn now freezes.|At Tanis in North Dakota fish lie with glass from the sky in their gills. They died in spring.
+66|62|The whole Earth|40,-104.7|forest||Ferns come first, then mammals. Whoever was small, ate anything and could hide has won.|Within 700,000 years there were mammals as large as a wolf.
+56|50|The Arctic|79,-80|jungle||Palm trees in Alaska, crocodiles near the North Pole. The Earth has not been so warm since.|The forest on Ellesmere Island stood in the dark for months.
+50|40|India and Tibet|28,86.9|rock|thing:8849:Mount Everest today|India runs into Asia at fifteen centimetres a year. Where they meet, the Himalaya goes up.|The top of Everest is made of limestone: it was once the floor of a sea.
+49|34|Pakistan|33.6,72.5|shore||An animal like a wolf with hooves goes into the water. Its grandchildren are whales.|You can still find hip bones inside a whale.
+40|30|The Atlantic|-5,-20|sea||Monkeys reach South America. The sea is 1,500 kilometres wide, and they can only have come on floating trees.|No one has found a better explanation.
+34|20|The whole Earth|40,-100|savanna||It is getting cooler and drier. Grass spreads, and horses get long legs to run on it.|Their teeth grew tall as well: grass has tiny grains of glass in it.
+23|10|Africa and Europe|0,34.5|jungle||The planet of the apes: there are dozens of kinds, from Kenya to Spain.|There are only a few kinds left, and one of them is reading this.
+10|4|East Africa|-3,35.4|savanna||The forest breaks up into islands of trees. Whoever wants to get from one to the next has to walk.|At about this time the line that leads to us parted from that of the chimpanzees.
+6|5.3|The Mediterranean|36,18|desert|drop:1500:How far down the dry floor lay|The Mediterranean has dried up. You could walk from Africa to Italy, across salt.|The salt is still there under the sea floor, more than a kilometre thick.
+4.4|3.3|Laetoli, Tanzania|-3,35.4|ash||Two or three walk across wet ash, side by side. Their footprints are still there.|3.66 million years old, and they look like yours on a beach.

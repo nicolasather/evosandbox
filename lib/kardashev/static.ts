@@ -3,6 +3,7 @@ import { playDb } from '@/lib/processing';
 import { staticProgressionData } from '@/lib/civprog/static';
 import type { ItemClass } from '@/lib/classification';
 import { buildKardashev, type KItem, type KModel } from './index';
+import { reservedAt } from './rules';
 import { weigh, type Weighed } from './weigh';
 
 export interface GameKModel extends KModel { why: ReadonlyMap<string, Weighed> }
@@ -19,7 +20,7 @@ function shipped() {
   for (const n of d.nodes.values()) {
     const w = weigh({ id: n.id, name: names.get(n.id) ?? n.id, cat: n.cat, itemClass: n.itemClass, key: n.weight, opens: opens.get(n.id) ?? 0 }, cfg.weights);
     why.set(n.id, w);
-    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key });
+    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key, last: reservedAt(n.id) !== undefined || undefined });
   }
   base = { items, why, eras: d.eras.map(e => e.id) };
   return base;

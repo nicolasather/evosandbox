@@ -24,7 +24,6 @@ import { ReactiveLabel } from './fx/ReactiveLabel';
 import { ViewVeil } from './fx/ViewVeil';
 import { EraShift } from './fx/EraShift';
 import { QuestionCard } from './QuestionCard';
-import { NarratorView } from './Narrator';
 import { UnlockNotice } from './UnlockNotice';
 import { NewsTicker } from './news/NewsTicker';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
@@ -37,7 +36,6 @@ import { crewStore } from '@/lib/characters/store';
 import { useNextMove } from './sandbox/useNextMove';
 import { diveStore } from '@/lib/characters/dive';
 import type { FeatureId } from '@/lib/unlocks/registry';
-import { Narrator } from '@/lib/narrator/narrator';
 import { Tutor } from '@/lib/learn/tutor';
 import { ContextMenu, type ContextMenuTarget } from './fx/ContextMenu';
 import { ShortcutsOverlay } from './fx/ShortcutsOverlay';
@@ -105,8 +103,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   const panelReturn = useRef<HTMLElement | null>(null);
   /** The corner questions: when one appears, which one, and what it opens. */
   const [tutor] = useState(() => new Tutor(Math.random, Date.now()));
-  /** The voice of the era: welcomes an era, marks the weighty finds, nudges when stuck. */
-  const [narrator] = useState(() => new Narrator(Math.random, Date.now()));
 
   /* The film is over → the interface loads into existence, one layer at a
      time (see the WORLD REVEAL block in _museum.css). 6 is the finished state. */
@@ -230,7 +226,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
   const confirmReset = useCallback(() => {
     setConfirmOpen(false);
-    narrator.reset(Date.now());
     unlockMemory.reset(); // everything is locked again, so everything is new again
     diveStore.free(); // the item it was stuck in is locked again, so let it out
     crewStore.update(c => ({ ...c, unlocked: {}, ceremonySeen: {} })); // they walk on again, and introduce themselves again
@@ -238,7 +233,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     reset();
     tutor.reset(Date.now());
     setPanelOpen(false);
-  }, [reset, tutor, narrator]);
+  }, [reset, tutor]);
   const cancelReset = useCallback(() => setConfirmOpen(false), []);
 
   // one keyboard listener for the page; it reads the latest state through a ref
@@ -320,7 +315,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   const live = s.entered && reveal >= 6;
   const attention = useAttention();
   const guiding = guideOn === true && live && view === 'work' && !s.ending && !confirmOpen && !helpOpen;
-  const next = useNextMove(engine, { active: inputActive && live && guideOn !== null && view === 'work' && !covered && !attention, hands: stages.has('hands') });
+  const next = useNextMove(engine, { active: inputActive && live && guideOn !== null && view === 'work' && !covered && !attention });
   const nextIds = useMemo(() => next.step?.items.map(n => n.id) ?? [], [next.step]);
 
   return (
@@ -409,7 +404,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               active={s.entered && view === 'work'}
               result={s.result}
               onCombine={s.combineOnBench}
-              onProcess={s.processOnBench}
               onBegin={s.dismissResult}
               onOpen={openExhibit}
               onUse={id => s.place(id)}
@@ -484,7 +478,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       </nav>
 
       {/* Help and expressions: small, out of the way, present whenever the workspace is */}
-      {live && stages.has('hands') && view === 'work' && (
+      {live && stages.has('undo') && view === 'work' && (
         <div className="sx-tray" data-wb-avoid="off">
           {stages.has('emotes') && <EmoteTray />}
           <button type="button" className="sx-help-btn chip" onClick={() => setHelpOpen(true)} aria-haspopup="dialog"
@@ -494,7 +488,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </div>
       )}
 
-      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} narrator={stages.has('voice') ? narrator : null} />
+      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} />
 
       {guiding && !attention && (
         <SandboxGuide onFinish={() => setGuideOn(false)} combineKey={s.result?.key ?? 0} lastResult={s.result} made={made} start={guideFrom} />
@@ -538,14 +532,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         onPlace={s.place}
         onClose={closeContextMenu}
       />
-
-      {stages.has('voice') && <NarratorView
-        narrator={narrator}
-        engine={engine}
-        entered={s.entered && reveal >= 6}
-        active={s.entered && reveal >= 6 && view === 'work' && !s.ending && !confirmOpen}
-        result={s.result}
-      />}
 
       {s.entered && reveal >= 6 && unlocks.has('quiz') && (
         <QuestionCard

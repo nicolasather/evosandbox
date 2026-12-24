@@ -63,15 +63,12 @@
 /* the words the bench says to itself, kept clear of the inventory */
 #bench .wb-empty{inset:var(--wb-pt,0px) var(--wb-pr,0px) var(--wb-pb,0px) var(--wb-pl,0px);
   text-shadow:0 0 8px var(--ink-0),0 0 2px var(--ink-0);color:var(--bone-3)}
-#bench .wb-hud{left:var(--wb-pl,0px);right:var(--wb-pr,0px);top:calc(var(--wb-pt,0px) + 12px);justify-content:center}
-#bench .wb-cue{text-shadow:0 0 8px var(--ink-0),0 0 2px var(--ink-0)}
 
 /* compact tools, tucked into the top-right corner */
 #bench .wb-tools{top:10px;right:12px;bottom:auto;gap:4px}
 #bench .wb-tools .chip{padding:3px 8px;font-size:10px;border-color:transparent;
   background:color-mix(in srgb,var(--ink-0) 55%,transparent)}
 #bench .wb-tools .chip:hover,#bench .wb-tools .chip[aria-pressed="true"]{border-color:var(--line-2)}
-#bench .wb-prog{bottom:var(--wb-pb,0px)}
 
 /* the floating outcome */
 #outcome{position:absolute;top:calc(var(--wb-pt,0px) + 46px);left:var(--wb-pl,0px);right:var(--wb-pr,0px);
@@ -310,9 +307,7 @@
   /* one voice at a time: while the bench answers, the guide is silent */
   .sx-guide{transition:opacity .3s}
   body:has(:is(#outcome > *,.wb-note)) .sx-guide:not([data-step="pair"]){opacity:0;visibility:hidden}
-  .wb-rail .wb-rail-left{display:none}
   /* the open row of hands stands where undo, clear and sound were: they move up beside its handle */
-  #bench:has(.wb-rail[data-folded="false"]) .wb-tools{bottom:calc(var(--wb-pb,0px) + 92px)}
 }
 /* a remark of the bench waits under the card of a new find, not across it */
 #v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}
@@ -326,11 +321,6 @@
   #rail .item .g{width:56px;height:56px}
   #rail .item .nm{font-size:15px}
   #rail .inv-era,#rail .rail-filters .chip,#rail .inv-more{font-size:12px}
-  .wb-rail-row{grid-template-columns:repeat(2,74px)}
-  .wb-rail .wb-act{width:74px;height:62px}
-  .wb-rail .wb-act svg{scale:1.15}
-  .wb-rail .wb-act span.mono,.wb-rail-h,.wb-rail-left{font-size:13.5px}
-  .wb-rail-tab{font-size:14.5px}
   #bench .wb-lbl{font-size:13px}
   #bench-foot .trail-item,#bench-foot .trail-lbl,#bench-foot .reach,#bench-foot .sp-v{font-size:12.5px}
   #bench .wb-empty{font-size:13px}

@@ -133,7 +133,7 @@ export function InventoryRail({
     <aside id="rail" aria-label="Your discoveries" data-open={open ? 'true' : 'false'} data-wb-avoid={open ? '' : 'off'}>
       <div className="rail-head">
         <span className="mono">Inventory · {all.length}</span>
-        {stages.has('hands') && <button type="button" className="rail-hide mono" aria-expanded={open} aria-controls="inv"
+        {stages.has('undo') && <button type="button" className="rail-hide mono" aria-expanded={open} aria-controls="inv"
           onClick={() => { emitHere('inventory-close', undefined, 'ui'); setOpenStored(false); }}>Hide</button>}
       </div>
 

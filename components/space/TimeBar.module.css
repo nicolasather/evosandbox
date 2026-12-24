@@ -16,7 +16,17 @@
 .bar b[data-side='end'] { left: auto; right: -4px; transform: none; } .bar b[data-side='start'] { left: -4px; transform: none; }
 .bar:focus-visible em { outline-width: 4px; }
 
+.turn { position: absolute; left: clamp(20px, 3vw, 44px); top: -26px; min-height: 40px; padding: 7px 14px; font: 700 14.5px var(--fs-ui); color: #f4f0e8; background: rgba(12, 12, 15, .82); border: 1px solid rgba(243, 207, 157, .7); cursor: pointer; pointer-events: auto; }
+.turn:hover { background: #f3cf9d; color: #1a1409; }
+.turn:focus-visible, .mark:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
+.band { position: absolute; top: 6px; height: 24px; background: rgba(243, 207, 157, .42); border: solid #f3cf9d; border-width: 0 2px; text-decoration: none; pointer-events: none; }
+.bar .band b { left: 0; bottom: auto; top: -26px; transform: none; font: 700 15px/1 var(--fs-ui); color: #f3cf9d; display: none; }
+.mark { position: absolute; top: -9px; width: 18px; height: 22px; padding: 0; transform: translateX(-50%); background: none; border: 0; cursor: pointer; }
+.mark::before { content: ''; position: absolute; left: 4px; top: 7px; border: 5px solid transparent; border-top: 9px solid #ff9a5c; }
+.mark:hover::before { border-top-color: #fff; }
+
 @media (max-width: 720px) {
+  .turn { top: -34px; }
   .time { padding: 60px 24px 76px 20px; }
   .bar span:not(.first):not(.last) { display: none; } .bar b { font-size: 24px; } .time[data-away] .bar b { font-size: 30px; }
 }

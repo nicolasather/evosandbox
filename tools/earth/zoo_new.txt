@@ -1,0 +1,34 @@
+# new ones of the time of people: name|from|gone|where|Wikipedia article|lat,lon|size|kg|one or two sentences
+Southern mammoth|-2600000|-700000|Europe and western Asia|Mammuthus meridionalis|42.4,13.4|s4|10000|The grandmother of all later mammoths. It lived in warm woods and had little hair.
+Sivatherium|-5000000|-1000000|Africa and India|Sivatherium|3.9,36.2|s2.2|1200|A giraffe built like a bull, with horns like the antlers of a moose.
+Dagger-toothed cat|-3500000|-400000|Africa, Europe, Asia, America|Megantereon|41.3,44.3|s0.7|100|One of them bit through the skull of a man at Dmanisi. The two holes fit its teeth.
+Running hyena|-4900000|-780000|Africa, Europe, Asia, America|Chasmaporthetes|34.6,-112|s0.8|60|A hyena with the legs of a cheetah. It is the only one that ever made it to America.
+Dwarf elephant of Sicily|-500000|-200000|Sicily and Malta|Palaeoloxodon falconeri|37,15.1|s1|300|Its forefathers were four metres tall. On an island with little food, small was better.
+Toxodon|-2600000|-9500|South America|Toxodon|-34.6,-59|s1.5|1400|Like a rhino without a horn. Darwin bought a skull for eighteen pence. Boys had been throwing stones at it.
+Macrauchenia|-5000000|-9500|South America|Macrauchenia|-49.3,-67.7|s1.8|1000|A long neck, three toes, and a nose that nobody can explain for certain.
+Hippidion|-2500000|-8000|South America|Hippidion|-51.6,-72.6|s1.4|400|A small horse with a high, domed nose. People met it at the far end of the continent.
+Columbian mammoth|-1500000|-9500|North America|Columbian mammoth|43.4,-103.5|s3.9|9500|Taller than the woolly one. More than sixty drowned in one pond at Hot Springs, South Dakota.
+American camel|-3600000|-10500|North America|Camelops|34.1,-118.4|s2.2|800|Camels come from America. They left for Asia, and the ones that stayed died out.
+American cheetah|-2500000|-10500|North America|Miracinonyx|40.8,-108.4|s0.85|70|It may be the reason why pronghorns still run faster than anything that hunts them today.
+Cave hyena|-500000|-29000|Europe and Asia|Cave hyena|51.2,-2.7|s0.95|90|Neanderthals and hyenas wanted the same caves, and took turns.
+Wonambi|-1000000|-45000|Australia|Wonambi|-37,140.8|l5|50|A snake that waited at the water hole and squeezed. It had no poison.
+Zygomaturus|-2000000|-40000|Australia|Zygomaturus|-37,140.8|s1.5|500|A marsupial the size of a small hippo, at home in swamps.
+Cyprus dwarf hippo|-200000|-10500|Cyprus|Cyprus dwarf hippopotamus|34.6,32.9|s0.7|130|A hippo as big as a pig. It was gone soon after the first people landed.
+Balearic goat|-5000000|-2500|Mallorca and Menorca|Myotragus|39.8,2.9|s0.5|40|Its eyes looked forwards, like a cat's. On an island without hunters it did not have to look behind.
+Malagasy hippo|-100000|1000|Madagascar|Malagasy hippopotamus|-19.9,46.9|s0.8|350|There are no hippos on Madagascar today. People there still told stories about one in 1976.
+Moa-nalo|-3000000|1000|Hawaii|Moa-nalo|21,-156.9|t1|6|Ducks as big as geese that could not fly, and did a goat's work.
+Adzebill|-2000000|1400|New Zealand|Adzebill|-44,170|t0.8|18|A bird with a pickaxe for a beak. It dug for its dinner.
+Rodrigues solitaire|-1000000|1760|Rodrigues, near Mauritius|Rodrigues solitaire|-19.7,63.4|t0.9|25|A cousin of the dodo with a bony knob on each wing. It used them in boxing matches.
+Atlas bear|-100000|1870|North Africa|Atlas bear|33,-5|s1|350|The only bear of Africa. Rome bought thousands of them for its arenas.
+Tarpan|-10000|1909|Europe's steppes|Tarpan|46.5,34|s1.3|300|The last wild horse of Europe. The very last one died in a zoo.
+Bubal hartebeest|-500000|1925|North Africa|Bubal hartebeest|34,2|s1.1|150|The Egyptians kept them in herds. The last one lived in the zoo of Paris.
+Paradise parrot|-500000|1927|Queensland, Australia|Paradise parrot|-25.5,151.5|l0.3|0.1|It nested in termite hills, in a tunnel that it dug itself.
+Schomburgk's deer|-100000|1938|Thailand|Schomburgk's deer|14.5,100.5|s1|100|A deer with a crown of up to thirty points. The last one was somebody's pet in a temple.
+Arabian ostrich|-500000|1941|Arabia and Syria|Arabian ostrich|29,40|t2.1|100|Hunters with cars and rifles finished it within thirty years.
+Laysan rail|-100000|1944|Laysan, Hawaii|Laysan rail|25.8,-171.7|l0.15|0.05|A bird the size of a mouse that could not fly. Rats came ashore from ships in the war.
+Javan tiger|-10000|1976|Java|Javan tiger|-8.5,113.8|l2.4|120|The last tracks were seen in a small park. It could cross a rice field, but not a plantation.
+Dusky seaside sparrow|-10000|1987|Florida|Dusky seaside sparrow|28.6,-80.7|l0.15|0.02|The last one was blind in one eye, and died in a garden of Disney World.
+Alaotra grebe|-100000|1985|Lake Alaotra, Madagascar|Alaotra grebe|-17.5,48.5|l0.25|0.2|One lake was all it had. Then came new fish and nylon nets.
+Chinese paddlefish|-5000000|2003|The Yangtze, China|Chinese paddlefish|30.8,111.3|l3|300|Perhaps the largest freshwater fish of our time. A dam cut it off from the place where it was born.
+Bramble Cay melomys|-10000|2009|One small island off Queensland|Bramble Cay melomys|-9.1,143.9|l0.15|0.1|The first mammal lost to the rising sea. Its island is as big as four football fields.
+Mountain mist frog|-100000|1990|Queensland, Australia|Mountain mist frog|-17.6,145.7|l0.04|0.01|A fungus that travelled round the world with people has wiped out some ninety kinds of frogs.

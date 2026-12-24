@@ -2,7 +2,6 @@ import { createEngine } from '@/lib/engine';
 import { playDb } from '@/lib/processing';
 import { progressOf } from '../useUnlocks';
 import { ERA_IDS, unlockedFor } from '../registry';
-import { BAND_ERA, bandOpen } from '../techniqueGate';
 
 /* Save compatibility: every unlock is DERIVED from the engine's discoveries, so an existing save
    (which only stores discoveries) gives the same unlocks it always did. Nothing here is stored. */
@@ -40,24 +39,5 @@ describe('progression is derived from the engine, so old saves keep their place'
     expect(earned.has('museum')).toBe(false);
     expect(earned.has('lab')).toBe(false);
     expect(earned.has('events')).toBe(false); // needs Science too
-  });
-});
-
-describe('technique bands: the early loop stays open, later techniques wait for their era', () => {
-  it('the first two bands are always open', () => {
-    expect(bandOpen('foundational', 0)).toBe(true);
-    expect(bandOpen('first_tools', 0)).toBe(true);
-  });
-
-  it('a later band opens once its era has been reached, and not before', () => {
-    const fire = ERA_IDS.indexOf(BAND_ERA.fire_shaping as (typeof ERA_IDS)[number]);
-    expect(bandOpen('fire_shaping', fire - 1)).toBe(false);
-    expect(bandOpen('fire_shaping', fire)).toBe(true);
-    expect(bandOpen('metallurgy', ERA_IDS.indexOf('agriculture'))).toBe(false);
-    expect(bandOpen('metallurgy', ERA_IDS.indexOf('metallurgy'))).toBe(true);
-  });
-
-  it('an unknown band never hides a technique', () => {
-    expect(bandOpen('not-a-band', 0)).toBe(true);
   });
 });

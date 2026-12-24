@@ -25,6 +25,13 @@ K('push-done', 1300, `0=|${rep(6, 0.08, 0.7, i => (i % 2 ? 'armL.r-40 armR.r40' 
 /* ── a crab's own business ── */
 K('shell-tuck', 620, '0=|0.6=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.1|1=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.1', { hold: true });
 K('shell-peek', 2600, `0=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.1|0.25=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.55 eye.x-3|0.5=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.55 eye.x3|0.7=legs.sy0 legs.sx0 body.y17 armL.r-64 armR.r64 armL.sy.4 armR.sy.4 eye.sy.1|0.88=legs.sy1.06 body.sy1.08 ${ARMS_OUT}|1=`);
+// asleep in the corner, one slow breath after another. The crab lets its shell down on its folded legs, Vex lies on his side, Orra melts flat
+const SLEEP = (pose: string, out: string) => `0=${pose} body.sy1|0.5=${pose} ${out}|1=${pose} body.sy1`;
+K('shell-sleep-kip', 3600, SLEEP('legs.sy.22 body.y15 body.r-7 head.y2.5 head.r9 armL.r-26 armR.r34 armL.sy.72 armR.sy.72 eye.sy.06', 'body.sy1.06'), { loop: true, fx: ['zzz'] });
+K('shell-sleep-vex', 3900, SLEEP('root.r-70 root.y-2 head.r-8 armL.r24 armR.r52 legs.r-16 eye.sy.06', 'body.sx1.05'), { loop: true, fx: ['zzz'] });
+K('shell-sleep-orra', 4300, SLEEP('body.y9 body.sx1.12 legs.sy.4 head.y3 head.r7 armL.r-34 armR.r38 armL.sy.7 armR.sy.7 eye.sy.06', 'body.sy1.07'), { loop: true, fx: ['zzz'] });
+// both claws in turn, down and back past the shell: the earth itself is the ground's business (soil.ts), so no cloud of dust is drawn
+K('push-dig', 1500, `0=|${rep(8, 0.05, 0.95, i => `body.sy.9 body.r${i % 2 ? 7 : -7} body.y3 head.y2 eye.y2 ${i % 2 ? 'armL.r-74 armR.r12' : 'armL.r-12 armR.r74'}`)}|1=`);
 K('belly-flip', 700, '0=|0.2=body.sy.86|0.6=root.y-9 root.r110|1=root.r180 root.y-1', { hold: true });
 K('belly-flail', 2600, `0=root.r180 root.y-1|${rep(12, 0.04, 0.96, i => `root.r${180 + (i % 2 ? 7 : -7)} root.y-1 armL.r${i % 2 ? 110 : 40} armR.r${i % 2 ? -40 : -110} legs.r${i % 2 ? 40 : -40}`)}|1=root.r180 root.y-1`, { hold: true, fx: ['exclaim'] });
 K('belly-right', 1000, '0=root.r180 root.y-1|0.2=root.r160 root.y-1|0.35=root.r205 root.y-1|0.7=root.r330 root.y-7|0.85=root.r360 body.sy.86|1=root.r360');

@@ -1,0 +1,109 @@
+# facts of data/earth/story.json, by number: place|lat,lon|scene|figure|more
+0|Panama|9,-79.5|jungle|thing:1.8:A ground sloth that walked north|The new land bridge also turned the currents of the sea round. That may have helped the ice ages along.
+1|The Arctic|78,-82|forest|drop:15:The sea, higher than today|On Ellesmere Island there were camels then, in a forest of larch and birch.
+2|Canada|55,-85|ice|ice:3000:The ice sheet|Under it the ground sank by hundreds of metres. It has not finished coming back up.
+3|The magnetic north pole|-75,100|snow||It has happened some 180 times in the last 83 million years. The rocks of the sea floor have written it down in stripes.
+4|The magnetic poles|75,-100|snow||While they change, the field is weak and there may be several norths at once.
+5|The Sahara|13.5,14.5|savanna|drop:180:Lake Mega-Chad, at its deepest|The Earth wobbles like a top, once in some 21,000 years. When it leans the right way, the rain comes to Africa.
+6|The Strait of Dover|51,1.4|shore|thing:100:The ridge of chalk, about|The white cliffs of Dover and of Cap Blanc-Nez are its two ends.
+7|Yellowstone|44.6,-110.5|ash|plume:30000:The column of ash|You can still find the ash as a white stripe in road cuts in Nebraska.
+8|Greenland|65,-45|forest||DNA from under the ice at the southern tip belongs to spruce, butterflies and spiders.
+9|Düsseldorf|51.2,6.8|ice|ice:200:The edge of the ice, about|The low hills on the Lower Rhine are earth that this ice pushed up.
+10|Germany|51.3,11.9|savanna|drop:8:The sea, higher than today|Hippos swam in the Thames and in the Rhine.
+11|The edge of the old coasts|48,-8|snow|drop:120:How far down the shore lay|Fishing boats in the North Sea still pull up the teeth of mammoths.
+12|Lake Toba, Sumatra|2.7,98.9|ash|plume:40000:The column of ash|The island in the lake is the floor of the crater, pushed up again since. People live on it.
+13|Meteor Crater, Arizona|35,-111|rock|crater:1200:The crater, side to side|It hit with the power of some ten million tons of explosive.
+14|The mammoth steppe|62,140|snow|thing:3:A woolly mammoth, at the shoulder|It was the largest grassland there has ever been, and it is gone. A little of it is left in the Altai.
+15|New York|40.8,-74|ice|ice:3000:The ice farther north, over Hudson Bay|The rocks in Central Park still have the scratches. Long Island is what the ice pushed in front of it.
+16|The Bering Strait|65.5,-170|snow|drop:120:How far down the shore lay|People seem to have lived there for thousands of years before the way south was open.
+17|The Gulf of Carpentaria|-13,139|savanna|drop:120:How far down the shore lay|Kangaroos live in New Guinea to this day, up in the trees.
+18|Washington State|47.5,-119.5|flood|drop:600:Water behind the dam of ice|A geologist named Bretz said so in 1923. It took forty years until his colleagues believed him.
+19|Greenland|72,-38|snow||It is called the Younger Dryas, after a small flower of the cold that was back in Denmark.
+20|The Sahara|24.5,9|savanna||On the rocks of the Tassili they swim, dance and drive cattle, in the middle of the sand.
+21|The High Coast, Sweden|63,18.3|shore|drop:285:How far the coast has risen|Old boathouses there stand far away from the water. The land wins about eight millimetres a year.
+22|Shetland|60.4,-1.3|wave|wave:20:The wave, at its highest|The sand of the wave lies in the peat of Scotland as a thin pale stripe.
+23|Crater Lake, Oregon|42.9,-122.1|ash|plume:50000:The column of ash|Its water comes only from rain and snow. It is among the clearest in the world.
+24|The Nile|26,32|desert||Under the dunes one can still see from space where the rivers ran.
+25|The White Mountains, California|37.4,-118.2|rock|thing:15:A bristlecone pine, at most|Nobody says which tree is the oldest, so that people leave it alone.
+26|Egypt|29.9,31.1|desert||The age we live in is counted from this drought. Its mark is a stone in a cave in India.
+27|Santorini|36.4,25.4|ash|plume:36000:The column of ash|Many think that the tale of Atlantis began here. Plato did not say so.
+28|Pompeii|40.75,14.5|ash|plume:33000:The column of ash|Where bodies had lain there were holes in the ash. Somebody had the idea to fill them with plaster.
+29|Constantinople|41,29|snow||Tree rings show almost no growth. Five years later the plague came.
+30|Brattahlíð, Greenland|61.2,-45.5|field||Erik the Red called it Greenland so that people would come. The last wedding we know of was in 1408.
+31|Lombok, Indonesia|-8.4,116.4|ash|plume:40000:The column of ash|A mass grave in London of 1258 was long thought to be the plague. It was hunger.
+32|London|51.5,-0.1|snow||In 1814 they led an elephant over the frozen Thames below Blackfriars Bridge.
+33|Cascadia, off Oregon|44.5,-124.8|wave|wave:12:The wave, about|It was at nine in the evening of 26 January 1700. The next one will come, nobody knows when.
+34|Lisbon|38.7,-9.1|wave|wave:12:The wave at the coast, in places|Voltaire asked how this could be the best of all worlds. Kant wrote three essays about earthquakes.
+35|Lake Geneva|46.2,6.2|storm|plume:43000:The column of ash over Tambora|Horses starved for want of oats. That may be why a baron in Germany thought up the bicycle.
+36|North America|45,-75|night||In Boston and Portland two clerks took out the batteries and talked for two hours on the current of the sky.
+37|Krakatoa|-6.1,105.4|wave|wave:30:The wave at the coast|A child of the volcano, Anak Krakatau, rose out of the sea in 1927.
+38|The Alps|46.5,8|ice||The Rhône glacier has lost well over a kilometre since then. In summer they lay cloths over it.
+39|Tunguska, Siberia|60.9,101.9|forest|crater:50000:The flattened forest, side to side|The first scientist got there nineteen years later. The trees in the middle still stood, without their branches.
+40|East London, South Africa|-33,28|sea|thing:2:A coelacanth, at most|Marjorie Courtenay-Latimer, who ran the small museum, saw that it was special. It is named after her.
+41|The deep sea|11.4,142.2|sea|drop:10900:The deepest place in the sea|A plastic bag was seen at the very bottom.
+42|The Mariana Trench|11.4,142.2|sea|drop:10900:The deepest place in the sea|Down there more than a ton rests on every square centimetre. There are shrimps.
+43|The Great Plains|41,-99|field||At any moment there are more than 20 billion chickens.
+44|Antarctica|-75,-26|ice||Three people found it with a machine wrapped in a blanket. Spray cans and refrigerators had done it.
+45|Kiribati|1.4,173|shore||It is getting faster: it was two millimetres a year then, and it is more than four now.
+46|The Amazon|-3,-60|jungle|thing:88:The tallest tree of the Amazon|We cut down about 15 billion a year and plant some 5 billion.
+47|The Pacific|-20,-130|sea|drop:3700:The sea, on average|We have better maps of Mars than of our own sea floor.
+48|The Sahel|14,0|field||It is meant to be 8,000 kilometres long, from Senegal to Djibouti.
+49|South Georgia|-54.5,-36.5|sea|thing:15:A humpback, from nose to tail|Its song can be heard for many kilometres, and it changes from year to year, like a hit.
+50|Shanghai|31.2,121.5|city|thing:632:The Shanghai Tower|In 1900 it was about three parts in a hundred of all that lives.
+51|Hadar, Ethiopia|11.1,40.6|savanna|thing:1.1:Lucy|Chimpanzees still build themselves a new bed of branches every night.
+52|Olduvai Gorge, Tanzania|-3,35.4|savanna||The place was chosen for water, stones, and a tree to climb.
+53|Gona, Ethiopia|11.1,40.3|rock||In one spot the flakes could be put together again like a puzzle.
+54|East Africa|2,37|savanna||Among today's hunters a grandmother brings home as much food as anyone.
+55|Africa|-1,37|camp||In a genetic sense we are all fairly close cousins, far closer than two groups of chimpanzees.
+56|South Africa|-33,20|savanna||Sugar was honey, and bees guarded it.
+57|Anywhere|5,38|camp||In the year 1800 there was no country on Earth where a newborn could expect to reach 45.
+58|Blombos, South Africa|-34.4,21.2|night||Most people in cities today have never seen the Milky Way.
+59|The Kalahari|-20,21|camp||What you own is what you can carry, and a small child has to be carried too.
+60|El Castillo, Spain|43.3,-4|cave||One can tell from the length of the fingers. Some hands belong to children who were lifted up.
+61|Mezhyrich, Ukraine|49.6,31.4|snow|thing:4:A hut of mammoth bones|Needles with an eye are more than 40,000 years old.
+62|Jericho|31.9,35.4|field||Porridge every day is worse for you than berries, nuts and meat. But it keeps through the winter.
+63|Cyprus|34.8,33.2|town||A cat was buried beside a person on Cyprus 9,500 years ago. Somebody had brought it there by boat.
+64|Çatalhöyük, Turkey|37.7,32.8|room||Some skulls were given a new face of plaster, and shells for eyes.
+65|Uruk, Iraq|31.3,45.6|town||One of the oldest texts we have is a receipt for beer.
+66|Deir el-Medina, Egypt|25.7,32.6|town||It was in the year 1157 BCE, the first strike on record. They got their grain.
+67|Knossos, Crete|35.3,25.2|room||It had a wooden seat and water from the roof.
+68|Athens|38,23.7|town||Most worked in houses and fields. In the silver mines of Laurion few got old.
+69|Rome|41.9,12.5|town|thing:21:A block of flats, at most|A bar in Pompeii still had duck, snails and beans in its pots when it was dug out.
+70|Vindolanda, England|55,-2.4|room||On Hadrian's Wall somebody got socks and two pairs of underpants, and the letter about it.
+71|Timbuktu, Mali|16.8,-3|room||Whoever could read often did it aloud, for the others.
+72|France|48.4,1.5|town|thing:105:The older spire of Chartres|An hour was a twelfth of the daylight, however long that was.
+73|Calicut, India|11.3,75.8|harbor||A peppercorn rent means next to nothing today. It once meant a great deal.
+74|Venice|45.4,12.3|room||A princess from Constantinople brought a golden fork to Venice. A bishop called it vanity.
+75|Pisa, Italy|43.7,10.4|room||The first ones, in about 1290, were for reading only. For far sight people waited 150 years more.
+76|Peru|-13.5,-72|field||In the Andes there are more than 4,000 kinds, blue and red ones among them.
+77|London|51.5,-0.1|room||Lloyd's, the insurance market, began as a coffee house.
+78|Paris|48.9,2.3|night||A lamplighter had about a hundred lamps to do, morning and evening.
+79|Manchester|53.5,-2.2|plant||In 1833 Britain allowed children under nine to stay out of the cotton mills.
+80|London|51.5,-0.1|city||In 1894 people feared that the dung would lie three metres deep. Then came the car.
+81|Boston, then Calcutta|42.4,-71.2|harbor||After four months at sea about half of it was still there.
+82|New York|40.7,-74|city|thing:443:The Empire State Building, to the tip|In 1945 the lift drivers of New York went on strike, and the city stood still.
+83|Anywhere with running water|52,5|room||Some economists say that the washing machine changed the world more than the internet did.
+84|Chicago|41.9,-87.6|room||In 1938 a play about Martians on the radio made some listeners pack their things.
+85|Anywhere|48,11|room||In many villages there was one telephone, at the post office.
+86|Anywhere|40,-3.7|town||For many children it was the first night that they were allowed to stay up.
+87|Anywhere|37.4,-122.1|room||One picture took a minute, from top to bottom.
+88|Houston|29.6,-95.1|room||The computer that landed on the Moon had four kilobytes of working memory.
+89|Bangladesh|23.8,90.4|room||The change was greatest for girls.
+90|China and India|30,104|city||The line is drawn at about three dollars a day. Some 700 million people are still below it.
+91|Anywhere|0,20|room||In 1850 more than four children in ten died before their fifth birthday. Now it is about one in twenty-seven.
+92|Ethiopia|9,38.7|room||The smoke in the kitchen kills about three million people a year.
+93|The Sun|0,0|space||It is as old as the Earth and has used up about half.
+94|The Moon|0,-23|space||Mirrors that the astronauts left there send back a laser beam. That is how we know.
+95|The whole Earth|0,-90|space||Corals of that time have some 400 fine rings for one year.
+96|Iceland|64.3,-21.1|rock||In Iceland you can walk along the crack.
+97|The whole Earth|52,-100|sky||A part of it will still be there in 100,000 years.
+98|Greenland|70,-40|ice|ice:3200:The ice, at its thickest|If all of it melted, the sea would stand some seven metres higher.
+99|The north pole of the sky|80,0|night||The axis of the Earth draws a circle in the sky, once in 26,000 years.
+100|Out in space|0,120|space||It is about a light day away. A signal takes that long to reach it.
+101|Anywhere|50,8|room||A clay tablet lasts 5,000 years. A hard disk lasts about ten.
+102|Anywhere|42,43|room||Beowulf is a thousand years old and in English. Try to read it.
+103|The Sea of Tranquility|0.7,23.5|space||Only tiny meteorites wear them down. It will take millions of years.
+104|The Rift Valley|2,36|rock||In some millions of years there will be a new sea.
+105|Ethiopia|11.1,40.6|savanna|thing:1.1:Australopithecus|It has a brain as big as an orange, about a third of yours.
+106|East Africa|3.9,36.2|savanna||Whoever sits in the sun and has his back scratched has friends.
+107|Taung, South Africa|-27.6,24.6|savanna|thing:2:An eagle's wings, from tip to tip|Its eye sockets have the same scratches as those of monkeys that eagles eat today.

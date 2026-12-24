@@ -88,13 +88,21 @@ const DESKTOP = '(min-width: 901px) and (hover: hover) and (pointer: fine)';
 
 /** On a desktop with a mouse, the top bar hides and slides down when the
  *  pointer reaches the top edge (or keyboard focus enters it). */
+/** How long the pointer has to rest at the top edge before the bar comes down (owner, 24/12/2026): passing by does not open it. A click there does, at once. */
+export const TOP_DWELL_MS = 2000;
 export function installImmersiveTop(): () => void {
   const root = document.documentElement;
   if (typeof window.matchMedia !== 'function') return () => {};
   const mq = window.matchMedia(DESKTOP);
-  let hideTimer = 0;
+  let hideTimer = 0, dwell = 0;
   const top = () => document.getElementById('top');
   const show = () => { window.clearTimeout(hideTimer); root.classList.add('top-show'); };
+  const disarm = () => { window.clearTimeout(dwell); dwell = 0; root.classList.remove('top-arming'); };
+  const arm = () => {
+    if (dwell || root.classList.contains('top-show')) { if (!dwell) show(); return; }
+    root.classList.add('top-arming');
+    dwell = window.setTimeout(() => { disarm(); show(); }, TOP_DWELL_MS);
+  };
   const hideSoon = (ms = 420) => {
     window.clearTimeout(hideTimer);
     hideTimer = window.setTimeout(() => {
@@ -105,26 +113,31 @@ export function installImmersiveTop(): () => void {
   };
   const apply = () => {
     root.classList.toggle('immersive', mq.matches);
-    if (!mq.matches) root.classList.remove('top-show');
+    if (!mq.matches) { disarm(); root.classList.remove('top-show'); }
   };
   const onMove = (e: PointerEvent) => {
     if (!mq.matches || e.pointerType !== 'mouse') return;
     const h = top()?.offsetHeight ?? 52;
-    if (e.clientY <= 8) show();
-    else if (root.classList.contains('top-show') && e.clientY > h + 28) hideSoon();
+    if (e.clientY <= 8) arm(); else if (dwell && e.clientY > 14) disarm();
+    if (e.clientY <= 8) return;
+    if (root.classList.contains('top-show') && e.clientY > h + 28) hideSoon();
   };
   const onFocusIn = (e: FocusEvent) => { if (top()?.contains(e.target as Node)) show(); };
   const onFocusOut = () => hideSoon(600);
-  const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && mq.matches) show(); };
+  // out over the top edge of the window: the pointer is still up there
+  const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && mq.matches) arm(); };
+  const onDown = (e: PointerEvent) => { if (mq.matches && e.clientY <= 8 && !root.classList.contains('top-show')) { disarm(); show(); } };
 
   apply();
   mq.addEventListener?.('change', apply);
   window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerdown', onDown, { passive: true });
   document.addEventListener('focusin', onFocusIn);
   document.addEventListener('focusout', onFocusOut);
   document.documentElement.addEventListener('mouseleave', onLeave);
   return () => {
-    window.clearTimeout(hideTimer);
+    window.clearTimeout(hideTimer); disarm();
+    window.removeEventListener('pointerdown', onDown);
     mq.removeEventListener?.('change', apply);
     window.removeEventListener('pointermove', onMove);
     document.removeEventListener('focusin', onFocusIn);

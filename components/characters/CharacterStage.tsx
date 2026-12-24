@@ -93,9 +93,15 @@ const PACE = 115;
  *  (24/12/2026): one of them does one thing about once a minute now (`conduct`). */
 const LIVELY = false;
 /** between two things that they do by themselves or because of something in the game (a click on one of them is always answered) */
-const QUIET_MS = 45_000;
+const QUIET_MS = 12_000;
 /** what a creature that has nothing to do does */
 const SMALL = ['idle-blink-slow', 'idle-blink-double', 'idle-look-left', 'idle-look-right', 'idle-look-up', 'idle-head-tilt-left', 'idle-head-tilt-right', 'idle-blink-slow', 'idle-listen', 'idle-shell-adjust'];
+/** and the things it does for its own amusement, on the spot, each in its own way */
+const LITTLE: Record<CharacterId, string[]> = {
+  kip: ['move-hop', 'emote-dance-happy', 'cheer-hop-clap', 'idle-foot-tap', 'idle-curious-cock', 'emote-scratch-head', 'jump-small', 'emote-bounce-excited', 'screen-wave-player'],
+  vex: ['emote-roll-eyes', 'silly-dance-terribly', 'prank-innocent-whistle', 'idle-foot-tap', 'silly-funny-faces', 'item-toss-up', 'emote-pout', 'jump-spin', 'idle-shell-adjust', 'emote-laugh'],
+  orra: ['idle-tail-sway', 'emote-smile', 'guide-think-pose', 'act-write', 'idle-look-up', 'emote-scratch-head', 'cheer-quiet-pride', 'act-read-clue', 'emotion-awe', 'emote-thumbs-up'],
+};
 const LINEAR = (t: number) => t;
 
 /** the on-screen event log is opt-in even in dev builds (add ?crewdebug to the address): it covers the game's own controls */
@@ -218,6 +224,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const onStage = useRef<CharacterId | null>(null);
   /** how fast it is going, for as long as it is in the air: a jump out of a flight carries on from there */
   const speed = useRef<Partial<Record<CharacterId, { x: number; y: number; at: number }>>>({});
+  /** switched off: on the way to its corner, or lying there asleep. Nobody vanishes, and nobody has to be fetched back from nowhere. */
+  const bed = useRef<Partial<Record<CharacterId, { down: boolean; play?: Playing }>>>({});
   /** stuck in something until the player has clicked it free */
   const trap = useRef<{ c: CharacterId; left: number; hit: () => void } | null>(null);
   /* keeps them solid against the pieces on the bench, and carries what they pick up */
@@ -253,10 +261,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     let now: typeof land.current = null;
     if (modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') === 'work') {
       const foot = document.getElementById('bench-foot')?.getBoundingClientRect(), rail = document.getElementById('rail')?.getBoundingClientRect(), side = !!rail && rail.width > 40 && rail.width < W * 0.6 && rail.right > 0 && rail.left < 20;
-      const y = foot && foot.height > 30 && foot.top > H * 0.5 ? foot.top + 6 : side && W > 700 ? H - (parseFloat(de.style.getPropertyValue('--news-h')) || 0) - 78 /* a new player has no buttons down there yet; the ground is the same */ : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? Math.min(rail.top, ...Array.from(document.querySelectorAll('.wb-rail,.wb-tools'), e => { const r = e.getBoundingClientRect(); return r.height > 8 && r.top > H * 0.25 ? r.top : Infinity; })) - 3 : 0; // on a phone: over the rows of buttons, not on them
-      // the techniques hang at the right edge, down to the ground: in front of them is no place to stand either
-      const hands = document.querySelector('.wb-rail')?.getBoundingClientRect(), wall = !!hands && hands.width > 30 && hands.left > W * 0.6 && hands.bottom > y - size() && hands.top < y;
-      if (y > H * 0.3) now = { y: Math.round(y), left: side ? Math.round(rail!.right) + 6 : 4, right: wall ? Math.round(hands!.left) - 2 : W - 10 };
+      const y = foot && foot.height > 30 && foot.top > H * 0.5 ? foot.top + 6 : side && W > 700 ? H - (parseFloat(de.style.getPropertyValue('--news-h')) || 0) - 78 /* a new player has no buttons down there yet; the ground is the same */ : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? Math.min(rail.top, ...Array.from(document.querySelectorAll('.wb-tools'), e => { const r = e.getBoundingClientRect(); return r.height > 8 && r.top > H * 0.25 ? r.top : Infinity; })) - 3 : 0; // on a phone: over the rows of buttons, not on them
+      if (y > H * 0.3) now = { y: Math.round(y), left: side ? Math.round(rail!.right) + 6 : 4, right: W - 10 };
     }
     land.current = now;
   }, []);
@@ -425,7 +431,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /* ── playback ─────────────────────────────────────────────────── */
 
   const startIdle = useCallback((c: CharacterId) => {
-    if (reducedRef.current || idle.current[c] || slots.current[c]) return;
+    if (reducedRef.current || idle.current[c] || slots.current[c] || bed.current[c]) return;
     const clip = getClip('idle-breathe'); const el = rootOf(c);
     if (clip && el) idle.current[c] = playClip(el, clip, { char: c, unit: size(), amp: amp(), reduced: false });
   }, []);
@@ -727,7 +733,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     stopGlide(c);
     const my = epoch.current;
     // a trick is about what is on the screen: another tab, or a hand on the bench while the lights are out, ends it
-    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(!forced && TAKES_THE_SCREEN.has(trick) && trick !== 'pointer-orbit' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
+    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && !bed.current[c] && (!trick || (tabNow() === tab && !(!forced && TAKES_THE_SCREEN.has(trick) && trick !== 'pointer-orbit' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
     const chased: { el: HTMLElement | null } = { el: null };
     const here = (): Pt => { const s = place.current[c]; const p = s.free ?? pointAt(g, s.s); return { x: p.x, y: p.y, rot: 0 }; };
     const sNear = place.current[c].s;
@@ -1092,7 +1098,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const conduct = useCallback(() => {
     const d = dir(), t = turn.current, now = Date.now(), lane = laneRef.current;
     if (!lane || !readyRef.current || reducedRef.current || gateRef.current || merging.current || document.hidden || lane.dataset.tucked === '1' || intro.current) { t.at = Math.max(t.at, now + 6000); return; }
-    if (!t.at) t.at = now + 14_000 + Math.random() * 8000;
+    if (!t.at) t.at = now + 5000 + Math.random() * 4000;
     const free = d.active().filter(c => actors.current[c] && c !== awayRef.current && !slots.current[c] && !held.current[c] && !roaming.current[c] && !movers.current[c] && !actors.current[c]!.dataset.act);
     // anyone left out on the page (cut short by a click) walks back first
     for (const c of free) if (place.current[c].free) { roaming.current[c] = true; void returnToLoop(c).finally(() => { roaming.current[c] = false; }); return; }
@@ -1102,16 +1108,63 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       void (async () => {
         let r: string = 'skipped';
         try { if (lane.dataset.tucked === 'tab' || Math.random() < 0.82) r = await performAct(c); if (r === 'skipped' && lane.dataset.tucked !== 'tab') r = await stroll(c); }
-        finally { t.busy = false; if (my === epoch.current) roaming.current[c] = false; t.at = Date.now() + (r === 'skipped' ? 15_000 : nextPause()); }
+        finally { t.busy = false; if (my === epoch.current) roaming.current[c] = false; t.at = Date.now() + (r === 'skipped' ? 5000 : nextPause()); }
       })();
       return;
     }
     if (lane.dataset.tucked) return;
     for (const c of free) {
-      const due = t.small[c] ??= now + 2000 + Math.random() * 8000; if (now < due) continue;
-      t.small[c] = now + 5000 + Math.random() * 9000; void play([c], SMALL[Math.floor(Math.random() * SMALL.length)], 'ambient', undefined, undefined, true, true); break;
+      const due = t.small[c] ??= now + 1500 + Math.random() * 4000; if (now < due) continue;
+      t.small[c] = now + 3500 + Math.random() * 5000;
+      // while another one has its scene, or in between, the rest go for a few steps, stretch, dance to themselves: nobody is a statue
+      const r = Math.random();
+      if (r < 0.42 && d.safe()) { roaming.current[c] = true; void stroll(c).finally(() => { roaming.current[c] = false; }); }
+      else void play([c], r < 0.72 ? LITTLE[c][Math.floor(Math.random() * LITTLE[c].length)] : SMALL[Math.floor(Math.random() * SMALL.length)], 'ambient', undefined, undefined, true, true);
+      break;
     }
   }, [dir, performAct, play, returnToLoop, stroll]);
+
+  /* ── switched off: to bed ─────────────────────────────────────── */
+
+  /** its place in the corner: the nearer end of the land, one beside the other */
+  const bedS = useCallback((c: CharacterId): number => {
+    const g = getGeo(), l = land.current?.left ?? 0, r = land.current?.right ?? g.W, st = place.current[c], x = (st.free ?? pointAt(g, st.s)).x, i = CHARACTER_IDS.indexOf(c), in_ = g.S * (0.55 + 0.86 * i);
+    return bottomS(g, onLand(x < (l + r) / 2 && actors.current[c]?.dataset.placed ? l + in_ : r - in_), 0);
+  }, [getGeo, onLand]);
+  /** lying down, eyes shut; breathing, one breath after another */
+  const breathe = useCallback((c: CharacterId) => {
+    const b = bed.current[c], el = rootOf(c), clip = getClip(`shell-sleep-${c}`); if (!b?.down || !el || !clip || b.play) return;
+    b.play = playClip(el, clip, { char: c, unit: size(), amp: 1, reduced: false }); // it breathes until it is woken; lying still is no motion to speak of
+  }, []);
+  const lie = useCallback((c: CharacterId) => { const b = bed.current[c], el = actors.current[c]; if (!b || !el) return; b.down = true; el.dataset.asleep = ''; stopIdle(c); slots.current[c]?.play.cancel(); delete slots.current[c]; paint(c); breathe(c); }, [breathe, paint, stopIdle]);
+  /** It is switched off: it stops what it does, walks to the corner, yawns, lies down. With nobody to see it, it is there already. */
+  const toBed = useCallback(async (c: CharacterId) => {
+    const el = actors.current[c]; if (bed.current[c] || !el) return;
+    const mine = { down: false }; bed.current[c] = mine;
+    stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; held.current[c]?.release(); delete held.current[c]; bodies.drop(el); dir().clearPlaying(c);
+    if (trap.current?.c === c) { trap.current = null; delete el.dataset.trapped; }
+    const still = () => bed.current[c] === mine && actors.current[c] === el;
+    for (let i = 0; i < 40 && el.dataset.act && still(); i++) await new Promise<void>(r => window.setTimeout(r, 50)); // the act notices and tidies up after itself
+    if (!still()) return;
+    roaming.current[c] = false;
+    const unseen = !el.dataset.placed || !readyRef.current || reducedRef.current || document.hidden || !!laneRef.current?.dataset.tucked;
+    if (!unseen) {
+      if (place.current[c].free) await returnToLoop(c);
+      if (!still()) return;
+      const s1 = bedS(c); await travelTo(c, s1, RUN_EASY, 'normal', true, 130);
+      if (!still()) return;
+      await play([c], 'idle-sleepy-dip', 'normal', undefined, undefined, true);
+      if (!still()) return;
+      if (Math.abs(place.current[c].s - s1) > 4 || place.current[c].free) setS(c, s1);
+    } else setS(c, bedS(c));
+    lie(c);
+  }, [bedS, bodies, dir, lie, play, returnToLoop, setS, stopGlide, travelTo]);
+  const wakeUp = useCallback((c: CharacterId) => {
+    const b = bed.current[c]; if (!b) return; delete bed.current[c]; b.play?.cancel();
+    const el = actors.current[c]; if (el) delete el.dataset.asleep;
+    roaming.current[c] = false; stopGlide(c); paint(c); startIdle(c);
+    void play([c], 'emote-wake-up', 'normal').then(r => { if (r === 'done' && !bed.current[c]) void play([c], 'guide-wave-over', 'normal'); });
+  }, [paint, play, startIdle, stopGlide]);
 
   /** Someone gave one of them something (an inventory item or a bench piece dropped on them): they catch it, react, and the others come over. */
   const receive = useCallback((c: CharacterId, piece?: Element) => {
@@ -1179,7 +1232,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       if (!LIVELY) {
         const t = turn.current, now = Date.now(), asked = /^character-/.test(p.eventId) && p.source === 'ui';
         if (!asked && PRIORITY_RANK[p.priority] < PRIORITY_RANK.critical) { if (p.source === 'scheduler' && !p.actionId) return; if (t.busy || now - lastShow.current < QUIET_MS) return; }
-        lastShow.current = now; t.at = Math.max(t.at, now + QUIET_MS);
+        lastShow.current = now; t.at = Math.max(t.at, now + QUIET_MS / 2);
       }
       if (p.actionId === 'bench.tryRandomMerge') { void runMerge(p); return; }
       if (p.speech) d.speech.offer(p.speech, p.source === 'ui');
@@ -1207,8 +1260,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const d = dir();
     d.setSettings(save.settings); d.disclosureSeen = save.disclosureSeen;
     d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && appeared[c]));
-    if (!save.settings.enabled) cancelAll();
-  }, [save, appeared, away, dir, cancelAll]);
+    if (!save.settings.enabled) d.speech.clear();
+    for (const c of CHARACTER_IDS) { const off = !save.settings.enabled || !save.settings.perCharacter[c]; if (!appeared[c]) delete bed.current[c]; else if (off) void toBed(c); else wakeUp(c); }
+  }, [save, appeared, away, dir, mounted, ready, toBed, wakeUp]);
 
   // the one button action: press a marked, harmless control. Re-scans and re-validates at press time; never in Civilization.
   useEffect(() => {
@@ -1318,7 +1372,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       if (document.hidden) cancelAll();
       else { for (const c of CHARACTER_IDS) if (appeared[c]) startIdle(c); emitCrew(modeRef.current, 'app-return-focus', undefined, 'ui'); }
     };
-    const resize = () => { restAt.current = {}; survey(); for (const c of CHARACTER_IDS) { stopGlide(c); setS(c, homeS(c)); } };
+    const resize = () => { restAt.current = {}; survey(); for (const c of CHARACTER_IDS) { stopGlide(c); setS(c, bed.current[c] ? bedS(c) : homeS(c)); } };
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
@@ -1339,7 +1393,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', resize);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [dir, cancelAll, startIdle, appeared, setS, homeS, paint, play, giveAt, stopGlide, survey]);
+  }, [dir, cancelAll, startIdle, appeared, setS, homeS, bedS, paint, play, giveAt, stopGlide, survey]);
 
   // THE scheduler: one timer for the whole crew
   useEffect(() => {
@@ -1348,6 +1402,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       if (!readyRef.current) return;
       survey(); const ground = JSON.stringify(land.current), moved = ground !== settled.current; settled.current = ground; earth(); // whoever was put down before the land was known moves over
       if (moved) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) { if (!place.current[c].free) { const g = getGeo(); setS(c, bottomS(g, onLand(pointAt(g, place.current[c].s).x), 0)); } else paint(c); }
+      for (const c of CHARACTER_IDS) breathe(c); // whoever sleeps goes on sleeping, whatever else was cancelled
       for (const p of d.tick()) perform(p);
       if (!LIVELY) conduct();
       // the old way: between performances they are never standing about but off patrolling the border
@@ -1398,14 +1453,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const id = window.setInterval(tick, 1000);
     const sub = d.speech.subscribe(setLine);
     return () => { window.clearInterval(id); sub(); };
-  }, [conduct, earth, dir, perform, later, setS, homeS, face, onLand, paint, play, survey, wander, getGeo, stopGlide]);
+  }, [breathe, conduct, earth, dir, perform, later, setS, homeS, face, onLand, paint, play, survey, wander, getGeo, stopGlide]);
 
   // set the home slots when creatures first appear
   useEffect(() => {
     if (!mounted) return;
     survey();
-    for (const c of CHARACTER_IDS) if (appeared[c] && actors.current[c] && !actors.current[c]!.dataset.placed) { setS(c, homeS(c)); startIdle(c); }
-  }, [mounted, appeared, ready, setS, homeS, startIdle, survey]);
+    for (const c of CHARACTER_IDS) if (appeared[c] && actors.current[c] && !actors.current[c]!.dataset.placed) { setS(c, bed.current[c] ? bedS(c) : homeS(c)); if (bed.current[c]) lie(c); else startIdle(c); }
+  }, [mounted, appeared, ready, setS, homeS, bedS, lie, startIdle, survey]);
 
   // unmount: kill every timeline, timer and subscription
   useEffect(() => () => { cancelAll(); }, [cancelAll]);
@@ -1470,8 +1525,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
     </>
   );
-  if (!save.settings.enabled) return controls;
-  const visible = CREW.filter(c => save.unlocked[c.id] !== undefined && appeared[c.id] && save.settings.perCharacter[c.id]);
+  /* Everyone who has been met is there, also when switched off: then it lies asleep in the corner (`toBed`). */
+  const visible = CREW.filter(c => save.unlocked[c.id] !== undefined && appeared[c.id]), up = (id: CharacterId) => save.settings.enabled && save.settings.perCharacter[id];
 
   return (
     <>
@@ -1482,7 +1537,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
             <div className="crew-rot">
               <div className="crew-flip" data-facing="right"><CharacterRig id={c.id} size={size()} /></div>
-              <button type="button" className="crew-hit" aria-label={`${c.name}, ${c.role}. Activate for a reaction.`}
+              <button type="button" className="crew-hit" disabled={!up(c.id)} aria-label={up(c.id) ? `${c.name}, ${c.role}. Activate for a reaction.` : `${c.name} is asleep. Crew settings wake it.`}
                 onClick={e => onClick(c.id, e.timeStamp)} onKeyDown={e => onKey(c.id, e)}
                 onPointerDown={() => pressStart(c.id)} onPointerUp={pressEnd} onPointerLeave={() => { pressEnd(); poke(c.id, 'pointer-leaves-character'); }}
                 onPointerEnter={() => poke(c.id, 'pointer-near-character')} />
@@ -1498,7 +1553,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
           </div>
         ))}
       </div>
-      <DiveLayer roster={visible.map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
+      <DiveLayer roster={visible.filter(c => up(c.id)).map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
       <div className="crew-sr" aria-live="polite" role="status">{line && save.settings.dialogue ? `${CHARACTERS[line.speakerId].name}: ${line.text}` : ''}</div>
       {controls}
       {ceremony && <CrewIntro key={ceremony} id={ceremony} reduced={reduced} landing={landingOf} onDone={onIntroduced} />}

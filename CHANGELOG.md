@@ -1,3 +1,21 @@
+## An Earth one can visit, time before people, and a quieter bench (2026-12-24, sixth round)
+Earth tab
+- Figures stand beside today: how much more or less, with two bars; more of them (temperature, children, reading, farmland, ice, fastest travel, news), as the years call for them.
+- Kinds of humans: each with who it is to us. Homo sapiens is marked "This is us"; before that the panel says how long until we come.
+- "Find out more" on every fact, "Find out" on every animal, "Meet them" on every human: the camera flies there and comes down through the clouds. A drawn place with its weather and a person for the size; then the eye steps back until all of it fits, beside things of known height. The clock turns to when an animal lived, the bar shows that stretch, and both go back afterwards.
+- Pictures of 171 animals and early humans, from Wikimedia Commons, with maker and licence.
+- "Before people": back to the birth of the Earth. The globe shows the continents where they lay (a sketch), snowball, molten rock. 66 more animals, 46 facts, air, temperature, oxygen, length of the day. 33 more animals for the age of people.
+- 47 events of nature (the comet, Toba, Vesuvius, the wave of 2004 ...): marked on the bar, played on the globe when the bar stands on them, "Watch it" in the panel, and pointed out when they happened since the last look.
+- The number counts up when the tab opens. The scale is longer: 26 finds make about 0.02 instead of 0.1, and all 23,266 items together make 2 (`ceiling`, `keyShare` in `data/kardashev/config.json`).
+Graph: the lines draw themselves when the tab opens.
+Exhibit: heavier and larger letters, names and headings in the accent colour (`app/_exhibit.css`). All properties of a thing are told at once.
+Bench
+- The hands are gone with everything that belonged to them; every item can still be found by bringing things together (checked by a test that plays the whole game). The toolmaker with its portrait and voice is gone too.
+- Tips and lines of the guide close after three seconds, or at a right click. The card of a new discovery closes by itself and does not come back with the tab. "Your path" can be hidden. The top bar opens after the mouse has rested there for two seconds (a click opens it at once).
+Crew
+- Switched off, they walk to the corner, lie down and sleep; switched on, they wake up. The crab no longer stays away after that.
+- They do something every 9 to 18 seconds, small things in between. Kip's digging: no dust over the pit, it looks out properly half way, the pit fills in.
+
 ## Notes for the player instead of working notes (2026-12-24, fifth round)
 - "Careful here" on the added items showed the working note from the data files, in Vietnamese. It now reads "The date is an estimate.", or "This is a guess about the future." for things that do not exist yet (`visibleNote` in `lib/expansion/index.ts`). The notes on the 2,998 first items are as they were. A test keeps working notes and credits out of what the player reads.
 

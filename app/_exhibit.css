@@ -1,0 +1,17 @@
+/* WHAT IS WRITTEN ABOUT A THING (components/ExhibitPanel.tsx), made to be read (owner, 24/12/2026): heavier letters, larger, and the
+   accent colour of the age for what matters most. Colours come from the theme, so it stays the game's own look in every one of them. */
+.exh-name{font-size:clamp(28px,2.5vw,40px);color:var(--ochre)}
+.exh-meta{font-size:13px;font-weight:600;color:var(--bone)}
+.exh-plate{font-size:12px;color:var(--bone-2)}
+.exh-body .sec h3{font:700 15px/1.3 var(--fs-ui);letter-spacing:0;text-transform:none;color:var(--ochre)}
+.exh-body .sec p{font-size:15.5px;line-height:1.56;font-weight:500;color:var(--bone)}
+.exh-body .sec .lead{font-size:18.5px;line-height:1.42;font-weight:700;color:var(--bone)}
+.exh-body .sec:first-child{border-left:4px solid var(--ochre);padding-left:16px;margin-top:18px;padding-top:6px;padding-bottom:12px}
+.exh-body .sec p.mono,.exh-body .alt-note{font:600 13.5px/1.5 var(--fs-ui)!important;letter-spacing:0;text-transform:none;color:var(--bone-2)!important}
+.exh-body .sec-world .lead{color:var(--ochre)}
+.exh-body .evline{font-size:14.5px;font-weight:600;color:var(--bone)}
+.exh-body .evline .mono{font-weight:700;color:var(--ochre)!important}
+.exh-body .chip{font-weight:700}
+.exh-body .caution p{font-weight:600}
+.exh-body .src-t{font-size:14px;font-weight:600}
+.exh-body .src-o,.exh-body .path-h{font-size:12px;color:var(--bone-2)}

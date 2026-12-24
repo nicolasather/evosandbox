@@ -18,9 +18,8 @@
 @media (max-width: 720px) { .sx-guide { top: 11vh; top: 11dvh; } }
 
 /* the hand that shows the first move */
-.sx-hand { position: fixed; left: 0; top: 0; z-index: 61; width: 0; height: 0; opacity: 0; pointer-events: none; }
-.sx-hand svg { position: absolute; left: -14px; top: -6px; fill: var(--ink-1); stroke: var(--bone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 6px 8px var(--shadow, rgba(0,0,0,.4))); }
-.sx-hand-wood { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ochre); opacity: .9; }
+.sx-carry { position: fixed; left: 0; top: 0; z-index: 61; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.sx-carry-wood { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ochre); opacity: .9; }
 
 /* the one element a line points at: a slow, warm pulse */
 .sx-guide-hl { position: relative; z-index: 59; border-radius: 8px; animation: sxGuideHl 1.7s ease-in-out infinite; }
@@ -104,3 +103,10 @@
 }
 .sx-help-voice{display:flex;gap:6px;margin:8px 0 4px}
 .sx-help-voice .chip[aria-pressed="true"]{border-color:var(--ochre);color:var(--bone)}
+
+/* the path along the foot of the bench can be put away (components/Bench.tsx) */
+.path-toggle { pointer-events: auto; }
+@media (max-width: 720px) { .path-toggle { display: none; } }
+/* the pointer rests at the top edge: the handle fills for two seconds, then the bar comes down (lib/fx.ts, TOP_DWELL_MS) */
+:root.top-arming #top-handle i { width: 120px; height: 4px; background: linear-gradient(90deg, var(--ochre) 50%, var(--line-3) 50%) 100% 0 / 200% 100%; animation: topArm 2s linear both; transition: width .3s; }
+@keyframes topArm { to { background-position: 0 0; } }

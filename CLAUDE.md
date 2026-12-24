@@ -43,9 +43,13 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 
 ## Nhân vật, tin tức, Trái Đất (24/12/2026, vòng 2)
 - Nền: nét line-art không gian, 3D. Không khối, không pixel, không tô mảng (anh Tuấn yêu cầu 24/12/2026).
-- Nhân vật: đứng trên mặt đất của cảnh, chân không trượt, mỗi khoảng 1 phút một trò của MỘT nhân vật. Trò mới phải bám vào mặt đất hoặc vật thật (`lib/characters/scenes.ts`; đất đào được: `soil.ts`; bay lơ lửng, hiếm: `float.ts` + `air.ts`, không bao giờ đẩy vật này vào vật kia). Hành vi cũ tắt bằng `LIVELY`, không xóa.
+- Nhân vật: đứng trên mặt đất của cảnh, chân không trượt, mỗi 9 đến 18 giây một trò của MỘT nhân vật, xen giữa là động tác nhỏ (đổi 24/12/2026 vòng 6). Tắt nhân vật = đi vào góc nằm ngủ, không biến mất. Trò mới phải bám vào mặt đất hoặc vật thật (`lib/characters/scenes.ts`; đất đào được: `soil.ts`; bay lơ lửng, hiếm: `float.ts` + `air.ts`, không bao giờ đẩy vật này vào vật kia). Hành vi cũ tắt bằng `LIVELY`, không xóa.
 - Tin tức: 50-60% trở lên là chuyện loài người (kèm Kardashev lúc đó) hoặc con người làm được gì với món vừa chế. Nội dung ở `data/news/*.json`; chỉ ghi sự kiện đã được công nhận, phần đoán ghi rõ "A guess".
-- Tab Earth: bảng số liệu bên phải ở `data/earth/story.json`; số cũ là ước tính, có ghi nguồn.
+- Tab Earth: bảng số liệu bên phải ở `data/earth/story.json`; số cũ là ước tính, có ghi nguồn. Phần còn lại ở `data/earth/world.json`, dựng bằng `python3 tools/earth/build.py` từ các file text trong `tools/earth/` (sửa ở đó, không sửa json).
+- Tab Earth (vòng 6): xuống mặt đất `components/kardashev/Descent.tsx` + `ground2d.ts` (vẽ bằng code, không sinh ảnh); trước loài người `paleo.ts`, `oldEarth.ts`; sự kiện thiên nhiên `nature.ts`. Ảnh động vật tải từ Wikimedia Commons lúc chạy (`lib/earth/pictures.ts`), luôn hiện tác giả và giấy phép.
+- Đã bỏ hẳn theo yêu cầu anh Tuấn: thanh Hands (kỹ thuật tay), Toolmaker/narrator. Không thêm lại. Game chạy engine với `hands: false`.
+- Thang Kardashev: tất cả món cộng lại = 2 (`ceiling` trong `data/kardashev/config.json`).
+- Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 2 giây mới mở.
 
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)

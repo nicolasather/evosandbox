@@ -12,22 +12,21 @@
    ========================================================================== */
 
 export type StageId =
-  | 'scenery' | 'crew' | 'hands' | 'inspect' | 'topbar' | 'news' | 'emotes'
-  | 'trail' | 'filters' | 'voice' | 'instant' | 'scenes' | 'reach';
+  | 'scenery' | 'crew' | 'undo' | 'inspect' | 'topbar' | 'news' | 'emotes'
+  | 'trail' | 'filters' | 'volume' | 'scenes' | 'reach';
 
 /** Discoveries made before each part of the workspace appears. Listed in the order they arrive. */
 export const STAGE_AT: Record<StageId, number> = {
   scenery: 1,   // the land draws itself in around the first find
   crew: 2,      // Kip walks on and introduces himself
-  hands: 3,     // techniques: working one thing
+  undo: 3,      // undo and clear, help
   inspect: 4,   // the "i" on every item
   topbar: 5,    // arrives with the Earth tab
   news: 6,      // the world news line
   emotes: 7,    // expressions
   trail: 9,     // "Your path"
   filters: 11,  // search and eras in the inventory
-  voice: 13,    // the narrator of the era speaks up
-  instant: 16,  // skip the hands-on part
+  volume: 16,   // how loud the bench is
   scenes: 18,   // choose another landscape
   reach: 24,    // how many finds are one step away
 };

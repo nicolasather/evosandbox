@@ -4,14 +4,12 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { ERA_ORDER } from '@/lib/learn/knowledge';
 import type { Tutor } from '@/lib/learn/tutor';
 import type { Engine } from '@/lib/engine';
-import { TECH_BY_ID } from '@/lib/processing/techniques';
-import { TechniqueIcon } from './TechniqueIcon';
 import { emitHere } from '@/lib/characters/bus';
 
 /* ============================================================================
    QUESTION CARD — a small question in the top-right corner. Not a modal: it
    takes no focus and blocks nothing. Ignored, it folds to a "?"; answer it and
-   it may open a technique. No score, no streak — a wrong answer just fades.
+   it is explained. No score, no streak — a wrong answer just fades.
    Sources are shown with the answer, and where the record is thin the card
    says so.
    ========================================================================== */
@@ -66,8 +64,6 @@ export function QuestionCard({ tutor, engine, busy, giveWay = false }: { tutor: 
 
   const done = phase === 'right';
   const cites = q.source.map(id => engine.db.sources[id]).filter(Boolean);
-  const taught = shown.taught ? TECH_BY_ID[shown.taught] : null;
-  const noted = !taught && shown.notedPending ? TECH_BY_ID[shown.notedPending] : null;
 
   return (
     <aside className="qc" data-phase={phase} data-conf={q.confidence} aria-label="A question" role="region">
@@ -102,17 +98,6 @@ export function QuestionCard({ tutor, engine, busy, giveWay = false }: { tutor: 
           <p className="qc-conf mono" data-conf={q.confidence}>
             {CONF[q.confidence]}{q.uncertainty ? ` — ${q.uncertainty}` : ''}
           </p>
-          {taught && (
-            <p className="qc-taught">
-              <TechniqueIcon id={taught.id} size={18} />
-              <span className="mono">{taught.label} learned</span>
-            </p>
-          )}
-          {noted && (
-            <p className="qc-conf mono">
-              Knowledge noted — the materials for {noted.label} do not exist in your world yet.
-            </p>
-          )}
           {q.checked && <p className="qc-conf mono">Source read {new Date(q.checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>}
           <p className="qc-src mono">
             Source{cites.length > 1 ? 's' : ''}:{' '}

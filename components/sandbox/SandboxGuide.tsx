@@ -4,28 +4,25 @@ import { useEffect, useRef, useState } from 'react';
 import type { CombineResult } from '@/lib/types';
 import { benchSpawn } from '@/lib/craft/bus';
 import { markGuideDone, type GuideVariant } from '@/lib/sandbox/guideStore';
-import { STAGE_AT } from '@/lib/sandbox/stages';
-import { cn } from '@/lib/utils';
 
 /* ============================================================================
    FIRST-TIME GUIDE — one short line at a time in the empty part of the screen,
-   and a hand that shows the move. No cards, no slides, nothing to press: each
-   line waits for the player to do it and then gives way to the next.
+   and a piece of wood that shows the move. No cards, no slides, nothing to
+   press: each line stays three seconds (a right click sends it away sooner),
+   and the first one comes back when the player has not moved for a while.
 
-     0  the first pair      a hand carries Wood onto the Stone, over and over
-     1  a pair of your own  after the first find
-     2  using the hands     when the techniques arrive (after the third find)
-
-   Between 1 and 2 it keeps quiet. It ends when the hands have been used once,
-   or as soon as the player is clearly past it.
+     0  the first pair      wood travels onto the stone, over and over
+     1  a pair of your own  after the first find, and then it is over
    ========================================================================== */
 
-type Step = 'pair' | 'own' | 'quiet' | 'hands';
+type Step = 'pair' | 'own';
+/** how long a line stays, and how long the player may do nothing before the first one comes back */
+export const LINE_MS = 3000, AGAIN_MS = 9000;
 
 const HL = 'sx-guide-hl';
 
-/** The hand: carries a copy of the wood from the inventory to the stone and lets go, until the player takes hold of something. */
-function CarryHand() {
+/** A copy of the wood goes from the inventory to the stone, until the player takes hold of something. */
+function CarryWood() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -57,9 +54,8 @@ function CarryHand() {
     return () => { live = false; window.clearTimeout(timer); anim?.cancel(); window.removeEventListener('pointerdown', down, true); window.removeEventListener('pointerup', up, true); };
   }, []);
   return (
-    <div ref={ref} className="sx-hand" aria-hidden="true">
-      <span className="sx-hand-wood" />
-      <svg viewBox="0 0 48 48" width="52" height="52"><path d="M15 25.5V10.2a3.6 3.6 0 0 1 7.2 0V21m0-1.6a3.4 3.4 0 0 1 6.8 0V22m0-1.2a3.3 3.3 0 0 1 6.6 0v3m0-1.4a3.2 3.2 0 0 1 6.4 0V31c0 7.6-5 13-12.6 13-6.2 0-9.6-2.6-12.8-7.8l-5.4-8.8c-2.3-3.8 2.6-7 5.2-3.9z" /></svg>
+    <div ref={ref} className="sx-carry" aria-hidden="true">
+      <span className="sx-carry-wood" />
     </div>
   );
 }
@@ -77,14 +73,22 @@ export function SandboxGuide({ onFinish, combineKey, lastResult, made, start = 0
   /** Which completion flag to use. */
   variant?: GuideVariant;
 }) {
-  const [handsDone, setHandsDone] = useState(false);
   const since = made - start;
-  const replay = start >= STAGE_AT.hands;
-  const step: Step = since === 0 ? 'pair' : since === 1 && !replay ? 'own' : made >= STAGE_AT.hands ? 'hands' : 'quiet';
+  const step: Step = since <= 0 ? 'pair' : 'own';
   const failed = step === 'pair' && lastResult?.status === 'fail' ? combineKey : 0;
+  /** the line that has had its time (or was sent away) */
+  const [gone, setGone] = useState('');
+  const line = `${step}-${failed}`, up = gone !== line;
 
   const finish = useRef(() => {});
   useEffect(() => { finish.current = () => { markGuideDone(variant); onFinish(); }; });
+
+  // a line stays three seconds; the first comes back while there is still nothing made, the last one ends the guide
+  useEffect(() => {
+    if (since >= 2) { finish.current(); return; }
+    const t = window.setTimeout(() => { if (step === 'own') finish.current(); else setGone(up ? line : ''); }, up ? LINE_MS : AGAIN_MS);
+    return () => window.clearTimeout(t);
+  }, [since, step, line, up]);
 
   // the stone of the opening may be gone (a reload, a cleared bench): the first line needs one on the ground
   useEffect(() => {
@@ -95,37 +99,20 @@ export function SandboxGuide({ onFinish, combineKey, lastResult, made, start = 0
 
   // the one thing a line points at
   useEffect(() => {
-    const sel = step === 'pair' ? '#inv [data-id="wood"]' : step === 'hands' ? '.wb-rail .wb-act[data-a="smash"]' : null;
-    if (!sel) return;
-    let el: HTMLElement | null = null;
-    const t = window.setTimeout(() => { el = document.querySelector<HTMLElement>(sel); el?.classList.add(HL); }, step === 'hands' ? 500 : 0);
-    return () => { window.clearTimeout(t); el?.classList.remove(HL); };
+    if (step !== 'pair') return;
+    const el = document.querySelector<HTMLElement>('#inv [data-id="wood"]'); el?.classList.add(HL);
+    return () => { el?.classList.remove(HL); };
   }, [step]);
 
-  // the hands have been used once: that is all there is to teach
-  useEffect(() => {
-    if (step !== 'hands') return;
-    const onClick = (ev: MouseEvent) => { if ((ev.target as HTMLElement | null)?.closest('.wb-rail .wb-act')) setHandsDone(true); };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
-  }, [step]);
-  const past = made > Math.max(start, STAGE_AT.hands) + 1;
-  useEffect(() => {
-    if (step !== 'hands' || !(handsDone || past)) return;
-    const t = window.setTimeout(() => finish.current(), past ? 0 : 6500);
-    return () => window.clearTimeout(t);
-  }, [step, handsDone, past]);
-
-  if (step === 'quiet') return null;
   return (
-    <aside className="sx-guide" role="region" aria-label="Introduction" data-step={step}>
-      {step === 'pair' && <CarryHand />}
-      <p className={cn('sx-guide-text')} key={`${step}-${failed}-${handsDone}`} aria-live="polite">
+    <aside className="sx-guide" role="region" aria-label="Introduction" data-step={step} data-gone={up ? undefined : ''}
+      onContextMenu={e => { e.preventDefault(); if (step === 'own') finish.current(); else setGone(line); }}>
+      {step === 'pair' && <CarryWood />}
+      {up && <p className="sx-guide-text" key={line} aria-live="polite" title="Right-click to close">
         {step === 'pair' && (failed ? <>Not those two. Put <b>Wood</b> on the <b>Stone</b>.</> : <>Put the <b>Wood</b> on the <b>Stone</b>.</>)}
         {step === 'own' && <>You made something new. <br />Now try two things of your own.</>}
-        {step === 'hands' && (handsDone ? <>Now use it on something on the ground.</> : <>You have hands. Pick <b>Smash</b> and hit something.</>)}
-      </p>
-      <button type="button" className="sx-guide-skip" onClick={() => finish.current()}>Skip</button>
+      </p>}
+      {up && <button type="button" className="sx-guide-skip" onClick={() => finish.current()}>Skip</button>}
     </aside>
   );
 }

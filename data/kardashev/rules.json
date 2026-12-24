@@ -2,7 +2,7 @@
   "_note": "What the scale opens and closes in the game. Change numbers and ids here only.",
   "horizon": {
     "_note": "How far ahead a civilization can invent: an item is closed while its date is later than the year read here for the scale reached (straight lines between the points). At 0.1 nothing made after 2000 BCE can be made (owner, 23/12/2026). Past the last point nothing is closed by date.",
-    "points": [[0, -8000], [0.1, -2000], [0.3, -1000], [0.32, 1500], [0.36, 1560], [0.365, 1720], [0.369, 1810], [0.374, 1870], [0.392, 1915], [0.42, 1950], [0.44, 1980], [0.455, 2010], [0.47, 2026], [0.5, 2060], [0.55, 2160], [0.6, 2400], [0.67, 3000], [0.75, 4000]]
+    "points": [[0, -8000], [0.1, -2000], [0.3, -1000], [0.315, 1500], [0.325, 1560], [0.33, 1720], [0.335, 1810], [0.34, 1870], [0.36, 1915], [0.385, 1950], [0.405, 1980], [0.42, 2010], [0.435, 2026], [0.465, 2060], [0.51, 2160], [0.55, 2400], [0.62, 3000], [0.7, 4000]]
   },
   "reserved": {
     "_note": "Items nobody can craft: the scale itself brings them.",

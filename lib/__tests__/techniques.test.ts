@@ -7,7 +7,6 @@ import { physicsOf, envOf } from '@/lib/processing/physics';
 import { FAMILIES, TECHNIQUES } from '@/lib/processing/techniques';
 import { TUNE, handKindOf } from '@/lib/craft/kinds';
 import { revealedPhysics } from '@/lib/processing/reveal';
-import { Gesture } from '@/lib/craft/gesture';
 import type { ProcessingData } from '@/lib/processing/types';
 import type { Db } from '@/lib/types';
 
@@ -239,39 +238,7 @@ describe('physics classification', () => {
   });
 });
 
-describe('gesture kinds', () => {
-  const T = { x: 100, y: 100, r: 30, hard: 0.2 };
-  it('twist is done by going round, not by dragging across', () => {
-    const g = new Gesture('twist', T);
-    expect(g.down(130, 100)).toBe(true);
-    for (let x = 130; x >= 70; x -= 6) g.move(x, 100);
-    expect(g.done).toBe(false);
-    for (let a = 0; a < Math.PI * 2 * 1.4; a += 0.15) g.move(100 + Math.cos(a) * 35, 100 + Math.sin(a) * 35);
-    expect(g.done).toBe(true);
-  });
-  it('hold fills while the pointer stays and drains when it lets go', () => {
-    const g = new Gesture('dry', T);
-    g.down(100, 100);
-    for (let i = 0; i < 20; i++) g.tick(0.1);
-    expect(g.prog).toBeGreaterThan(0.5);
-    g.up();
-    for (let i = 0; i < 20; i++) g.tick(0.1);
-    expect(g.prog).toBeLessThan(0.2);
-    g.down(100, 100);
-    for (let i = 0; i < 40; i++) g.tick(0.1);
-    expect(g.done).toBe(true);
-  });
-  it('every hold action completes in about its stated time, and no sooner', () => {
-    for (const a of ACTION_ORDER.filter(x => TUNE[x].kind === 'hold')) {
-      const g = new Gesture(a, T);
-      expect(g.down(100, 100)).toBe(true);
-      const secs = TUNE[a].secs ?? 2;
-      for (let t = 0; t < secs - 0.2; t += 0.1) g.tick(0.1);
-      expect(g.done).toBe(false);
-      for (let t = 0; t < 0.6; t += 0.1) g.tick(0.1);
-      expect(g.done).toBe(true);
-    }
-  });
+describe('what a technique gives', () => {
   it('scraping bark gives strands, and says so plainly once they are already in hand', () => {
     const e = fresh();
     give(e, 'sharp_stone', 'wood', 'bark');
@@ -281,12 +248,6 @@ describe('gesture kinds', () => {
     const again = e.process('bark', 'scrape');
     expect(again.status).toBe('nothing');
     expect((again as { kind?: string }).kind).toBe('spent');
-  });
-  it('hammer takes three blows even on a soft thing; chisel takes four, spaced', () => {
-    const h = new Gesture('hammer', T);
-    expect(h.need).toBe(3);
-    const c = new Gesture('chisel', T);
-    expect(c.need).toBe(4);
   });
   it('every action borrows one of the five hand poses', () => {
     for (const a of ACTION_ORDER) expect(['brush', 'smash', 'cut', 'separate', 'dig']).toContain(handKindOf(a));

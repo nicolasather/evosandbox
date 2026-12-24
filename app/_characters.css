@@ -227,6 +227,9 @@
 @keyframes dive-peek{from{transform:translateX(130%)}}
 @keyframes dive-shake{from{translate:-2px 1px}to{translate:2px -1px}}
 @keyframes dive-yell{0%,100%{scale:1}12%{scale:1.1}24%{scale:.98}36%{scale:1.06}}
+/* switched off: asleep in the corner, dim and out of the way */
+.crew-actor[data-asleep]{opacity:.72}.crew-actor[data-asleep] .crew-rig{filter:saturate(.75) brightness(.86)}
+.crew-hit:disabled{pointer-events:none}
 .crew-actor[data-away]{visibility:hidden;pointer-events:none}
 .crew-actor[data-away] .crew-hit{pointer-events:none}
 /* the shadow on the ground: it stays down when its owner jumps, and shrinks with the height */
