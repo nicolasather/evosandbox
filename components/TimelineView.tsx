@@ -1,4 +1,5 @@
 'use client';
+import { Count } from './Count';
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
@@ -123,7 +124,7 @@ export function TimelineView({
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{over ? 'The road goes on as your world grows.' : says}</p>}
-        <p>{found ? `${found} of ${all} great finds of humanity on the road so far.` : 'Make something great, and it will take its place beside the road.'}</p>
+        <p>{found ? <Count key={found} text={`${found} of ${all} great finds of humanity on the road so far.`} run={active} /> : 'Make something great, and it will take its place beside the road.'}</p>
       </header>
       {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
       {!flat && <p className={css.hint} data-off={touched || undefined}>{touch ? 'Swipe to travel through time. Tap a card to open it.' : 'Scroll to travel through time. Click a card to open it.'}</p>}

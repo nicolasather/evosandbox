@@ -6,12 +6,17 @@ import css from './TimeBar.module.css';
    letters above the handle. Values run from 0 (the beginning) to 1 (the present). */
 
 export interface TimeStop { at: number; text: string; /** the age it marks */ era?: string }
-export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange }: {
+/** a moment marked above the track; a click goes there */
+export interface TimeMark { id: string; at: number; text: string }
+export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn }: {
   value: number; stops: readonly TimeStop[]; first: string; last: string;
   /** the large letters over the handle */
   bubble: string;
   /** not at the end: shown in the accent colour */
   away: boolean; label: string; valueText: string; onChange: (v: number) => void;
+  /** a stretch of time: when an animal lived */ band?: { from: number; to: number; text: string };
+  marks?: readonly TimeMark[];
+  /** the way to the other half of time */ turn?: { text: string; onClick: () => void };
 }) {
   const bar = useRef<HTMLDivElement>(null), held = useRef(false), [px, setPx] = useState(0);
   useEffect(() => { const el = bar.current; if (!el || typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(() => setPx(Math.round(el.clientWidth / 40) * 40)); o.observe(el); return () => o.disconnect(); }, []);
@@ -25,10 +30,13 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   const x = `${value * 100}%`;
   return (
     <div className={css.time} data-away={away || undefined}>
+      {turn && <button type="button" className={css.turn} onClick={turn.onClick}>{turn.text}</button>}
       <div ref={bar} className={css.bar} role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)} aria-valuetext={valueText}
         onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; pick(e); }} onPointerMove={e => { if (held.current) pick(e); }}
         onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }} onKeyDown={onKey}>
         <i /><i className={css.fill} style={{ width: x }} />
+        {band && <u className={css.band} style={{ left: `${band.from * 100}%`, width: `${Math.max(0.7, (band.to - band.from) * 100)}%` }} data-side={band.from > 0.7 ? 'end' : undefined}><b>{band.text}</b></u>}
+        {marks?.map(m => <button key={m.id} type="button" className={css.mark} style={{ left: `${m.at * 100}%` }} title={m.text} aria-label={`Go to: ${m.text}`} onPointerDown={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} onClick={() => onChange(m.at)} />)}
         <span className={css.first} data-on={value < 0.004 || undefined}>{first}</span>
         {names.map(m => <span key={m.text} data-era={m.era} style={{ left: `${m.at * 100}%` }} data-on={value >= m.at - 1e-9 || undefined}>{m.text}</span>)}
         <span className={css.last} data-on={!away || undefined}>{last}</span>

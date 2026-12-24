@@ -1,0 +1,14 @@
+# kinds of humans: name (as in story.json)|Wikipedia article|lat,lon|size|kg|role: us, ancestor, cousin|what the badge says|text
+Australopithecus afarensis|Australopithecus afarensis|11.1,40.6|t1.1|30|ancestor|Perhaps our ancestor|Lucy's kind. It walked upright like you, with a brain a third the size of yours.
+Australopithecus africanus|Australopithecus africanus|-26,27.7|t1.3|35|cousin|A cousin|It lived in South Africa. It was the first ape-man found in Africa, in 1924, and for twenty years hardly anybody believed it.
+Paranthropus boisei|Paranthropus boisei|-3,35.4|t1.4|45|cousin|A cousin|Nutcracker Man: molars four times as large as yours, and a crest on the skull to hold the muscles.
+Paranthropus robustus|Paranthropus robustus|-26,27.7|t1.2|40|cousin|A cousin|It dug for termites and roots with pieces of bone. The bones are polished from it.
+Homo habilis|Homo habilis|-3,35.4|t1.2|35|ancestor|Perhaps our ancestor|The handy man. It lies next to some of the oldest stone tools.
+Homo erectus|Homo erectus|3.9,35.8|t1.7|60|ancestor|Our ancestor|The first with a body like ours, and the first to leave Africa. It lasted nearly two million years, six times as long as we have.
+Homo heidelbergensis|Homo heidelbergensis|49.4,8.8|t1.7|70|ancestor|Closest to us|It hunted horses with spears. We and the Neanderthals probably both come from it, or from someone very much like it.
+Neanderthals|Neanderthal|51.2,6.9|t1.6|75|cousin|Family: some of it is in us|Broad, strong and at least as large in the brain. Most people alive today carry one or two percent of their genes.
+Denisovans|Denisovan|51.4,84.7|t1.7|80|cousin|Family: some of it is in us|They were found in a finger bone, by their genes. Tibetans can live so high up because of a gene from them.
+Homo naledi|Homo naledi|-26,27.7|t1.4|40|cousin|A cousin|Its bones lay in a chamber that one can only reach through a gap as wide as a hand is long.
+Homo floresiensis|Homo floresiensis|-8.5,120.4|t1.1|27|cousin|A cousin|The hobbit. A grown-up came up to your waist, and hunted dwarf elephants.
+Homo luzonensis|Homo luzonensis|17.7,121.8|t1.2|30|cousin|A cousin|Seven teeth and six small bones from a cave in the Philippines: that is all we have.
+Homo sapiens|Homo sapiens|31.9,-8.9|t1.7|62|us|This is us|A round head, a chin, and stories. The oldest bones known are from Jebel Irhoud in Morocco.

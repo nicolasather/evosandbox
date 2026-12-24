@@ -28,14 +28,21 @@
 .last { padding-top: 16px; line-height: 1.5; }
 .last b { font: 400 12.5px var(--fs-mono); color: #f3cf9d; margin-left: 4px; }
 
-.scale { position: absolute; z-index: 5; left: clamp(20px, 3vw, 44px); bottom: 116px; margin: 0; font: 12.5px var(--fs-mono); color: #cfcac0; text-shadow: 0 0 6px #000; pointer-events: none; }
+.ago { font: 400 clamp(20px, 2vw, 27px)/1.1 var(--fs-display); color: #f3cf9d; margin-top: -10px !important; }
+.age { margin-top: 16px !important; font: 700 19px/1.25 var(--fs-ui); color: #fffaf0; }
+/* down on the ground the picture has the page to itself */
+.root[data-visit] .labels, .root[data-visit] .hint { opacity: 0; }
+.root[data-visit='above'] .labels { opacity: 1; }
+.root[data-visit='down'] .read, .root[data-visit='down'] .scale, .root[data-visit='down'] .credit { display: none; }
+
+.scale { position: absolute; z-index: 5; left: clamp(20px, 3vw, 44px); bottom: 202px; margin: 0; font: 12.5px var(--fs-mono); color: #cfcac0; text-shadow: 0 0 6px #000; pointer-events: none; }
 .credit { position: absolute; z-index: 3; left: clamp(20px, 3vw, 44px); bottom: 7px; z-index: 5; margin: 0; font-size: 11.5px; color: #8f8a82; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .hint { position: absolute; z-index: 3; left: 50%; bottom: 168px; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: rgba(8, 8, 10, .72); font-size: 15px; color: #f0ebe2; transition: opacity .8s; pointer-events: none; white-space: nowrap; }
 .hint[data-off] { opacity: 0; }
 @media (max-width: 720px) {
   .read { top: 14px; } .read .k { font-size: 48px; }
   .last, .next { display: none; } .gone { font-size: 15px; }
-  .scale { bottom: 170px; } .credit { bottom: 62px; max-width: 80vw; } .hint { bottom: 206px; font-size: 12.5px; }
+  .scale { bottom: 226px; } .credit { bottom: 62px; max-width: 80vw; } .hint { bottom: 236px; font-size: 12.5px; }
 }
 @media (max-height: 560px) { .scale, .hint { display: none; } }
 :global(:root.immersive.top-show) .read { transform: translateY(var(--top)); } .read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }

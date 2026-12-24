@@ -5,6 +5,9 @@ import { earthFrag } from './earthShader';
 import { createGround } from './ground';
 import { clamp, ease, Rig, sstep, wrap, type Focus } from './rig';
 import { buildSolar, ECLIPTIC, rng } from './solar';
+import { createNature, type NatureKind } from './nature';
+import { createOldEarth } from './oldEarth';
+import type { Look } from '@/lib/kardashev/deep';
 import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
 
 /* The 3D model, with no React in it: the Earth, and around it the whole solar system (solar.ts). The eye always orbits one world
@@ -27,6 +30,9 @@ const focusOf = (id: string): Focus => { const w = BY_ID.get(id)!; return { id, 
 /** Where to stop when flying to a world: rings and moons in view where it has them. */
 const STOP: Record<string, number> = { earth: HOME, sun: 5.5, saturn: 4.6, jupiter: 3.4, uranus: 3.8, pluto: 6, mars: 2.6 };
 
+/** how near one may come to the Earth before people, in Earth radii */
+export const DEEP_MIN = 0.42;
+
 /** lat, lon of big cities: where routes start and end, and where a discovery ripples from. */
 const CITIES: [number, number][] = [[40.7, -74], [34, -118.2], [41.9, -87.6], [19.4, -99.1], [-23.5, -46.6], [-34.6, -58.4], [4.7, -74.1], [51.5, -0.1], [48.9, 2.3], [52.5, 13.4], [40.4, -3.7], [41.9, 12.5], [55.8, 37.6], [41, 29], [30, 31.2], [6.5, 3.4], [-1.3, 36.8], [-26.2, 28], [25.2, 55.3], [24.9, 67], [28.6, 77.2], [19, 72.9], [23.8, 90.4], [13.8, 100.5], [21, 105.8], [10.8, 106.7], [1.35, 103.8], [-6.2, 106.8], [22.3, 114.2], [31.2, 121.5], [39.9, 116.4], [37.6, 127], [35.7, 139.7], [14.6, 121], [-33.9, 151.2], [-36.8, 174.8], [49.3, -123.1], [64.1, -21.9], [21.3, -157.9], [-12, -77]];
 
@@ -38,6 +44,12 @@ export interface EarthScene {
   pulse(lat: number, lon: number): void;
   /** turn the Earth so that this place faces the eye; height in Earth radii */
   lookAt(lat: number, lon: number, height?: number, instant?: boolean, /** with the Sun on the other side */ night?: boolean): void;
+  /** come to a place and turn the Earth until the Sun shines on it */
+  visit(lat: number, lon: number, height: number): void;
+  /** the Earth before people, at an age in millions of years; null = the Earth of people */
+  setOld(view: { age: number; look: Look } | null, instant?: boolean): void;
+  /** something the Earth does by itself, seen from above; null puts it away */
+  event(e: { k: NatureKind; name: string; lat: number; lon: number; z: number } | null): void;
   /** fly to a world; the Earth when nothing is named */
   goTo(id?: string, height?: number): void;
   zoomBy(factor: number): void;
@@ -114,8 +126,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   clouds.scale.setScalar(1.0035);
   clouds.renderOrder = 2;
   turning.add(clouds);
+  const old = createOldEarth(ball, T.water, { uSun, uCam, uTime: time }, keep); turning.add(old.mesh);
+  const nature = createNature(ball, { uSun, uTime: time }, keep); turning.add(nature.group);
+  let happening: { name: string; lat: number; lon: number } | null = null;
+  const SKY = new THREE.Color().setRGB(0.27, 0.52, 1), uSky = { value: SKY.clone() };
   const SHELL = 1.07;
-  const air = new THREE.Mesh(ballLo, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: AIR_FRAG, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uSun: uSunStill, uCam: uCamStill, uSky: { value: new THREE.Color().setRGB(0.27, 0.52, 1) }, uDusk: { value: new THREE.Color().setRGB(1, 0.42, 0.16) }, uShell: { value: SHELL }, uH: { value: 0.0075 }, uGain: { value: 0.95 } } })));
+  const air = new THREE.Mesh(ballLo, keep(new THREE.ShaderMaterial({ vertexShader: SPHERE_VERT, fragmentShader: AIR_FRAG, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uSun: uSunStill, uCam: uCamStill, uSky, uDusk: { value: new THREE.Color().setRGB(1, 0.42, 0.16) }, uShell: { value: SHELL }, uH: { value: 0.0075 }, uGain: { value: 0.95 } } })));
   air.scale.setScalar(SHELL);
   air.renderOrder = 3;
   still.add(air);
@@ -232,6 +248,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
 
   /* ── time and place ── */
   const rig = new Rig(focusOf('earth'));
+  let spinTo: number | null = null;
   let spin = 0, orbitT = 0, pulseT = 0, raf = 0, last = 0, dirtyUntil = 0, idleAt = 0;
   const centre = new THREE.Vector3(), eye = new THREE.Vector3(), jump = new THREE.Vector3(), Q = new THREE.Quaternion(), Qi = new THREE.Quaternion(), W = new THREE.Vector3();
   const YUP = new THREE.Vector3(0, 1, 0), ID = new THREE.Quaternion();
@@ -299,6 +316,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     solar.setAmounts(lv.Sys.value, grown);
     marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008;
     marks.get('elevator')!.obj.getObjectByName('cars')!.children.forEach((c, i) => c.position.copy(dir(0, -60, P)).multiplyScalar(1.01 + ((t * 0.02 + i / 7) % 1) * 2.15));
+    old.step(dt); nature.step(dt, solar.dpr.value); uSky.value.copy(SKY).lerp(old.haze, old.amount * 0.85);
     if (pulseT > 0) { pulseT += dt / 2.6; if (pulseT >= 1) pulseT = 0; uPulse.value.w = pulseT; }
   }
 
@@ -310,8 +328,10 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     sunLight.position.copy(uSunStill.value).multiplyScalar(50);
     earth.geometry = h > 14 ? ballLo : ball; clouds.geometry = earth.geometry;
     uFade.value = sstep(0.022, 0.11, h) * (1 - 0.12 * lv.Ind.value); clouds.visible = uFade.value > 0.01;
-    uAmt.value = clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1) * (1 - sstep(9, 24, h)); sats.visible = uAmt.value > 0.001;
-    uArc.value.set(lv.Elec.value * 0.9, lv.Net.value * 0.7, sstep(0.05, 0.5, h) * (1 - sstep(6, 14, h))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
+    const then = 1 - old.amount; earth.renderOrder = 0; old.mesh.geometry = earth.geometry;
+    if (old.amount > 0) { uFade.value *= 1 - old.amount * (old.thick > 0.7 ? 0.25 : old.thick > 0.5 ? 0.9 : 0.2); clouds.visible = uFade.value > 0.01; }
+    uAmt.value = then * clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1) * (1 - sstep(9, 24, h)); sats.visible = uAmt.value > 0.001;
+    uArc.value.set(lv.Elec.value * 0.9 * then, lv.Net.value * 0.7 * then, sstep(0.05, 0.5, h) * (1 - sstep(6, 14, h))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
     home.group.visible = h < 900;
   }
 
@@ -322,7 +342,9 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     // time runs calmly beside the Earth and faster from far away, where a year should be seen to pass
     const calm = opts.reducedMotion ? 0 : 1;
     const turnBy = calm * Math.min(dt, 0.5) * RAD * (0.12 + 1.5 * sstep(0.1, 2.4, near));
-    spin += turnBy; orbitT += calm * Math.min(dt, 0.5) * (0.015 + 0.985 * sstep(8, 90, d0));
+    spin += turnBy; if (spinTo !== null) { spinTo += turnBy; const d = wrap(spinTo - spin); spin += d * (1 - Math.exp(-dt * 3)); if (Math.abs(d) < 0.002) spinTo = null; }
+    if (old.amount > 0.4 && rig.targetHeight < DEEP_MIN && onEarth) rig.zoomTo(DEEP_MIN); // nobody knows what the streets of the old Earth looked like
+    orbitT += calm * Math.min(dt, 0.5) * (0.015 + 0.985 * sstep(8, 90, d0));
     if (onEarth && rig.flight >= 1) rig.carry(turnBy * (1 - 0.55 * sstep(0.6, 2.2, near)) * (1 - sstep(6, 30, near)));
     if (calm && !onEarth && !rig.dragging && t > idleAt) rig.turn(dt * 0.012, 0); // a slow drift, so moons and rings show their depth
     rig.step(Math.min(dt, 9)); world(t, dt);
@@ -379,6 +401,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const near = on.id === 'earth' && h > 0.35 && h < 9;
     const pct = (id: LandmarkId, name: string) => { const g = want.get(id) ?? 0; return g > 0 && g < 0.995 ? `${name} ${Math.max(1, Math.round(g * 100))}%` : name; };
     for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); const up = B.copy(A).sub(home.group.position).normalize(); put(`o:${o.id}`, o.name, A, on.id === 'earth' && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
+    if (happening) { turning.localToWorld(dir(happening.lat, happening.lon, A).multiplyScalar(1.02)); const up = B.copy(A).sub(home.group.position).normalize(); put('o:now', happening.name, A, on.id === 'earth' && h > 0.02 && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
     if (want.get('elevator')) put('elevator', pct('elevator', 'Space elevator'), turning.localToWorld(dir(0, -60, A).multiplyScalar(1.5)), near && !behindEarth(A));
     for (const [id, name, r] of [['ring', 'Orbital ring', 1.16], ['solar', 'Orbital solar power', 2.5]] as const) if (want.get(id)) { marks.get(id)!.obj.localToWorld(A.set(r, 0, 0)); put(id, pct(id, name), A, near && !behindEarth(A)); }
     const works = (['sphere', 'swarm', 'ringworld'] as const).filter(id => want.get(id)).map(id => pct(id, { swarm: 'Dyson swarm', sphere: 'Dyson sphere', ringworld: 'Ringworld' }[id]));
@@ -416,7 +439,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (document.hidden) { last = now; return; }
     const real = now - last; last = now;
     // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
-    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && now > dirtyUntil) {
+    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && !old.busy && !nature.active && spinTo === null && now > dirtyUntil) {
       if (rested) return;
       // a heavy one waits until the hand has really stopped, and stays below what would hold up the whole screen
       if (cost > 40) { stillAt ||= now; if (now - stillAt < 500) return; }
@@ -452,6 +475,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   };
   const hover = (e: PointerEvent) => { const p = local(e), hit = pick(p.x, p.y); canvas.style.cursor = hit ? 'pointer' : ''; const o = hit?.origin ?? null; if (o !== hoverOrigin) { hoverOrigin = o; dirtyUntil = performance.now() + 150; } };
   const goTo = (id = 'earth', height = STOP[id] ?? 2.6) => {
+    spinTo = null;
     if (!BY_ID.has(id)) return; touch();
     if (id === rig.focus.id) { rig.zoomTo(height); return; }
     rig.go(focusOf(id), height, solar.bodies.get(id)!.pos.distanceTo(centre)); jumping = true;
@@ -523,6 +547,14 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       } else { if (rig.focus.id !== 'earth') goTo(); rig.aim(spin + o * RAD, a * RAD, height); }
       touch();
     },
+    visit(a, o, height) {
+      if (rig.focus.id !== 'earth') goTo();
+      const az = sunAt() - 48 * RAD; spinTo = spin + wrap(az - o * RAD - spin); rig.aim(az, clamp(a, -78, 78) * RAD * 0.96, height);
+      if (opts.reducedMotion) { spin = spinTo; spinTo = null; rig.snap(); }
+      touch(); idleAt = time.value + 20;
+    },
+    setOld(view, instant) { old.set(view, instant || opts.reducedMotion); dirtyUntil = performance.now() + 2500; },
+    event(e) { happening = e; nature.play(e ? { k: e.k, at: dir(e.lat, e.lon, new THREE.Vector3()), z: e.z } : null); dirtyUntil = performance.now() + 400; },
     goTo, zoomBy(f) { rig.zoom(f); touch(); },
     resize, frame, reveal,
     start() {

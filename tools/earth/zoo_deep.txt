@@ -1,0 +1,67 @@
+# before people, ages in million years: name|from|gone|where|Wikipedia article|lat,lon|size|kg|text
+Dickinsonia|567|550|The sea floor of Australia and Russia|Dickinsonia|-31.3,138.6|l1.4|1|One of the very first animals we know. It lay on the sea floor like a quilted mat and had no mouth.
+Charnia|574|550|England, Canada, Australia|Charnia|52.7,-1.2|l0.6|1|It looks like a fern and was an animal, far too deep in the sea for light. A schoolgirl saw it first, in 1956.
+Kimberella|558|550|Russia and Australia|Kimberella|65,39.7|l0.15|0.1|It crawled, and it left scratches where it had been eating. The first lawn mower.
+Anomalocaris|520|499|Canada and China|Anomalocaris|51.4,-116.5|l0.38|1|The terror of its sea, as long as your arm. Each eye had some 16,000 lenses.
+Opabinia|508|505|Canada|Opabinia|51.4,-116.5|l0.06|0.05|Five eyes and a claw on a hose. When it was first shown to scientists, they laughed.
+Hallucigenia|518|505|Canada and China|Hallucigenia|51.4,-116.5|l0.03|0.01|For years it was drawn upside down, walking on its spines.
+Pikaia|508|505|Canada|Pikaia|51.4,-116.5|l0.04|0.01|A small thing like a leaf with a stiff string along its back. Everything with a backbone is related to it.
+Trilobites|521|252|Every sea|Trilobite|33,-8|l0.05|0.05|More than 20,000 kinds in 270 million years. Nobody has lasted longer among animals of their size.
+Cameroceras|470|443|North America and Europe|Cameroceras|39.1,-84.5|l5.7|200|An octopus in a shell like a giant ice cream cone. Nothing in its sea was larger.
+Isotelus|470|443|North America|Isotelus|58.8,-94.2|l0.7|5|The largest trilobite ever found is as long as a dog. It lay on a beach in Canada.
+Eurypterus|432|418|North America and Europe|Eurypterus|43,-75|l0.2|1|A sea scorpion. Its big cousins were longer than a person.
+Jaekelopterus|410|402|Germany|Jaekelopterus|50.2,7.4|l2.5|180|A sea scorpion of two and a half metres, with claws like arms.
+Prototaxites|420|370|Every continent|Prototaxites|46,-65|t8|1000|A trunk eight metres tall when plants came up to your knee. It may have been a fungus, or something that no longer exists.
+Dunkleosteus|382|358|North America, Europe, Morocco|Dunkleosteus|41.5,-81.7|l4|1500|A fish in armour. It had no teeth: the bones of its jaw were the blades.
+Tiktaalik|375|374|Arctic Canada|Tiktaalik|77.2,-86|l2|30|A fish with a neck and with wrists. It could do a push-up.
+Ichthyostega|365|360|Greenland|Ichthyostega|73,-24|l1.5|25|Four legs, seven toes on each hind foot. It dragged itself over the mud like a seal.
+Arthropleura|345|290|Scotland, Germany, North America|Arthropleura|55.6,-1.7|l2.5|50|A millipede as long as a car is wide, and longer. It ate leaves.
+Meganeura|305|299|France|Meganeura|46.3,2.7|w0.65|0.2|A hunter in the air with wings as wide as a crow's. There were no birds yet.
+Hylonomus|318|312|Nova Scotia, Canada|Hylonomus|45.7,-64.4|l0.2|0.1|The first reptile we know of. It was found inside a hollow tree stump.
+Tully monster|309|307|Illinois|Tullimonstrum|41.3,-88.2|l0.35|0.3|Eyes on a bar, a trunk with teeth. Nobody is sure what it was. It is the state fossil of Illinois.
+Dimetrodon|295|272|Texas and Germany|Dimetrodon|33.6,-99.3|l3.5|200|Not a dinosaur. It is a closer relative of yours than of theirs.
+Helicoprion|290|270|Every ocean|Helicoprion|42.7,-111.4|l7|450|A shark-like fish with a circular saw of teeth in the middle of its mouth.
+Inostrancevia|259|252|Russia and South Africa|Inostrancevia|61.3,46.6|l3|300|The first sabre teeth. It was the top of the food chain, up to the day everything ended.
+Lystrosaurus|255|248|Africa, India, Antarctica, China|Lystrosaurus|-31,25|l0.9|50|After the greatest dying of all, most animals one met on land were of this kind.
+Eoraptor|231|228|Argentina|Eoraptor|-30.2,-67.9|l1|10|One of the first dinosaurs. It would have fitted under a kitchen table.
+Coelophysis|221|200|North America and Africa|Coelophysis|36.3,-106.5|l3|20|Hundreds of them died together at Ghost Ranch in New Mexico, probably in a flood.
+Plateosaurus|214|204|Germany, Switzerland, France|Plateosaurus|48.5,9|l8|2000|So many were found in Swabia that people there call it the Swabian lindworm.
+Morganucodon|205|199|Wales and China|Morganucodon|51.5,-3.6|l0.1|0.05|It is small, furry and awake at night. All the time the dinosaurs ruled, our family kept its head down.
+Shonisaurus|237|227|Nevada|Shonisaurus|38.9,-117.6|l15|25000|A reptile the size of a whale. Nine of them lie side by side in the desert.
+Ichthyosaurus|201|190|England|Ichthyosaurus|50.7,-2.9|l2.5|90|Mary Anning and her brother found one of its kind at Lyme Regis when she was twelve.
+Dilophosaurus|196|183|Arizona|Dilophosaurus|35.7,-111|l7|400|It did not spit poison and had no frill. That was the film.
+Leedsichthys|165|152|England, France, Chile|Leedsichthys|52.6,-0.2|l16|20000|The largest bony fish that ever lived. It strained tiny food out of the water, as whales do now.
+Allosaurus|155|145|North America and Portugal|Allosaurus|39.3,-110.7|l8.5|2000|The lion of the Jurassic. One of them has nineteen broken or infected bones, and lived with them.
+Stegosaurus|155|145|North America and Portugal|Stegosaurus|39.7,-105.2|l6.5|4000|It lived longer before Tyrannosaurus than Tyrannosaurus did before you.
+Brachiosaurus|154|150|North America|Brachiosaurus|39.1,-108.7|l20|40000|It could have looked in at a window on the fourth floor.
+Diplodocus|154|152|North America|Diplodocus|41,-106|l26|14000|A tail of eighty bones. The tip may have cracked like a whip.
+Archaeopteryx|151|148|Germany|Archaeopteryx|48.9,11|l0.5|0.8|Feathers and wings, but also teeth, claws and a long bony tail.
+Sarcosuchus|130|112|Niger and Brazil|Sarcosuchus|16.9,9.5|l9.5|4000|A crocodile as long as a bus. The desert where it lies was a river then.
+Iguanodon|126|122|Belgium and England|Iguanodon|50.5,3.7|l10|4000|The second dinosaur that got a name. Its thumb was first put on its nose, as a horn.
+Microraptor|125|120|China|Microraptor|41.5,120.5|w0.9|1|Four wings, black and shiny like a starling. It glided from tree to tree.
+Spinosaurus|100|94|North Africa|Spinosaurus|31.4,-4.1|l14|7000|A dinosaur that hunted fish, with a sail on its back and a tail like a paddle.
+Argentinosaurus|96|92|Argentina|Argentinosaurus|-38.9,-69.1|l33|70000|Perhaps the heaviest animal that ever walked. It hatched from an egg not much bigger than a football.
+Giganotosaurus|99|95|Argentina|Giganotosaurus|-39.3,-69|l12.5|7000|As long as Tyrannosaurus, thirty million years earlier, and on another continent.
+Velociraptor|75|71|Mongolia|Velociraptor|44.1,103.7|l1.8|15|It was as big as a turkey and had feathers. One died in the middle of a fight with a Protoceratops.
+Archelon|80|74|South Dakota|Archelon|43.5,-103|l4.6|3200|The largest turtle ever. A small car would fit between its flippers.
+Mosasaurus|82|66|Every sea|Mosasaurus|50.8,5.7|l12|10000|A lizard that went back to the sea. Its skull was carried off by Napoleon's soldiers.
+Quetzalcoatlus|68|66|Texas|Quetzalcoatlus|29.3,-103.3|w10.5|220|As tall as a giraffe, with the wings of a small plane. It flew.
+Triceratops|68|66|North America|Triceratops|47.6,-106.9|l8.5|7000|One of the last. Its skull was longer than a grown man.
+Tyrannosaurus|69|66|North America|Tyrannosaurus|47.6,-106.9|l12.3|8500|It lived closer in time to us than to Stegosaurus. No land animal had a stronger bite.
+Titanoboa|60|58|Colombia|Titanoboa|11.1,-72.7|l13|1100|The dinosaurs are gone, and a snake is the largest hunter on land.
+Gastornis|56|45|Europe, North America, China|Gastornis|49.3,8.7|t2|150|A bird taller than you with a beak like an axe. It ate plants after all.
+Eohippus|56|48|North America|Eohippus|44.3,-108|s0.3|9|The first horse was as tall as a fox and had toes.
+Darwinius|47|46.5|Germany|Darwinius|49.9,8.8|l0.58|0.9|A young cousin of ours who fell into a lake at Messel. Its last meal is still in its stomach.
+Ambulocetus|49|47|Pakistan|Ambulocetus|33.6,72.5|l3|200|The walking whale. It lay in wait at the water's edge like a crocodile.
+Basilosaurus|41|34|Egypt and the United States|Basilosaurus|29.3,30|l17|15000|A whale with hind legs as long as your arm, far too small to stand on. They lie in the Sahara.
+Paraceratherium|34|23|Asia|Paraceratherium|29,68.9|s4.8|17000|A rhino without a horn, as heavy as three elephants. No mammal on land has ever been larger.
+Pelagornis|25|24|South Carolina|Pelagornis sandersi|32.9,-80|w6.5|30|The widest wings of any bird. It could hardly beat them. It sailed.
+Megalodon|23|3.6|Every warm sea|Megalodon|38.3,-76.4|l16|50000|A shark with teeth as big as your hand. It ate whales.
+Daeodon|29|16|North America|Daeodon|42.4,-103.8|s1.8|750|People call it the hell pig. It was closer to hippos and whales.
+Kelenken|15|13|Patagonia|Kelenken|-41,-70|t3|200|The largest head of any bird: seventy centimetres, most of it beak.
+Livyatan|10|8|Peru|Livyatan|-14.6,-75.6|l15|50000|A sperm whale with teeth as long as your forearm. It was named after the author of Moby-Dick.
+Argentavis|9|6.8|Argentina|Argentavis|-36.6,-64|w6|70|It weighed as much as you do, and it flew. It needed a hill or a wind to get off.
+Purussaurus|13|6|The Amazon|Purussaurus|-9.5,-69|l11|8000|A caiman that ate giant sloths. We have the bone with the bite marks.
+Platybelodon|15|4|Asia, Africa, North America|Platybelodon|37.4,105|s2.8|3000|An elephant with a shovel for a lower jaw. It probably cut branches with it.
+Sahelanthropus|7|6|Chad|Sahelanthropus|16.3,17.5|t1.1|40|Perhaps the first of our line after we parted from the chimpanzees. Its nickname, Toumaï, means hope of life.
+Ardipithecus|5.8|4.4|Ethiopia|Ardipithecus|10.5,40.5|t1.2|50|It walked upright, and still had a big toe that could hold on to a branch.

@@ -181,6 +181,13 @@ export function yearAt(model: KModel, k: number): { year: number; forecast: bool
   return { year: b.year < 1000 ? now - Math.exp(Math.log(now - a.year) + (Math.log(now - b.year) - Math.log(now - a.year)) * t) : a.year + (b.year - a.year) * t, forecast: false };
 }
 
+/** The other way round: where the scale stands in a year, between its beginning and `most`. */
+export function scaleAt(model: KModel, year: number, most: number): number {
+  let a = model.startK, b = most; if (yearAt(model, b).year <= year) return b;
+  for (let i = 0; i < 48; i++) { const m = (a + b) / 2; if (yearAt(model, m).year < year) a = m; else b = m; }
+  return (a + b) / 2;
+}
+
 /** "12,000 BCE", "1 CE", "1950": rounded to what the estimate can bear. */
 export function yearText(y: number): string {
   const ago = Math.abs(y - 2025);

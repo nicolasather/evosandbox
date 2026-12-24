@@ -111,6 +111,7 @@
 /* Two art-direction themes (Pixel art, Cartoon). Imported last so their shape rules —
    stepped pixel frames, hand-inked raised panels — sit above every component file;
    everything in them is scoped to its own :root[data-theme], so no other theme changes. */
+@import "./_exhibit.css" layer(components);
 @import "./_theme-pixel.css" layer(components);
 @import "./_theme-cartoon.css" layer(components);
 
