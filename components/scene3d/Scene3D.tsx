@@ -17,14 +17,15 @@ export function Scene3D({ place, active, found, onReady }: { place: string; acti
   useEffect(() => {
     if (!active) return;
     const host = box.current; if (!host) return;
-    let raf = 0, gone = false, again = 0, tries = 0, last = 0, slow = 0, quick = 0, scale = 1, px = 0, py = 0, tx = 0, ty = 0, fade = 0;
+    let raf = 0, gone = false, again = 0, tries = 0, last = 0, slow = 0, lazy = false, scale = 1, px = 0, py = 0, tx = 0, ty = 0, fade = 0;
     const calm = prefersReducedMotion(), q = getQuality();
     const fit = () => live.current?.size(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight, scale);
     const once = () => { const l = live.current; if (l && !gone) { fit(); l.frame(0.001); } };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop); const l = live.current; if (!l || document.hidden) { last = now; return; }
-      const ms = now - last; if (ms < 30) return; last = now;
-      { if (ms > 52) { quick = 0; slow += ms > 200 ? 5 : 1; if (slow > 14) { slow = 0; if (scale > 0.55) { scale *= 0.8; fit(); } else { still.current = true; cancelAnimationFrame(raf); raf = 0; return; } } } else { slow = Math.max(0, slow - 1); if (ms < 37 && scale < 1 && ++quick > 900) { quick = 0; scale = Math.min(1, scale / 0.8); fit(); } } }
+      const ms = now - last; if (ms < (lazy ? 62 : 30)) return; last = now;
+      // a thin line has to stay thin: a slow machine first gets a slightly coarser picture, then fewer of them, then a still one in full sharpness
+      if (ms > (lazy ? 120 : 52)) { slow += ms > 200 ? 5 : 1; if (slow > 14) { slow = 0; if (scale > 0.8) { scale = 0.8; fit(); } else if (!lazy) lazy = true; else { still.current = true; cancelAnimationFrame(raf); raf = 0; scale = 1; once(); return; } } } else slow = Math.max(0, slow - 1);
       px += (tx - px) * 0.07; py += (ty - py) * 0.07; l.point(px, py); l.frame(Math.min(0.08, ms / 1000));
     };
     const go = () => { if (!raf && !calm && !still.current) { last = performance.now(); raf = requestAnimationFrame(loop); } };

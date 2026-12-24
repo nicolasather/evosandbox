@@ -113,9 +113,9 @@ export class World {
     const t = this.idleT * sp;
     const k = Math.min(1, b.r / 34) * 0.5 + 0.5; // bigger pieces drift a little less
     return {
-      dy: Math.sin(t + p) * 4.2 * k - 2.4,
-      dx: Math.sin(t * 0.63 + p * 1.7) * 2.2 * k,
-      rot: Math.sin(t * 0.71 + p * 0.6) * 0.045,
+      dy: Math.sin(t + p) * 6 * k - 3,
+      dx: Math.sin(t * 0.63 + p * 1.7) * 3.2 * k,
+      rot: Math.sin(t * 0.71 + p * 0.6) * 0.055,
       sc: 1 + Math.sin(t * 1.3 + p) * 0.012,
     };
   }

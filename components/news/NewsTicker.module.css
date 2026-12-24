@@ -14,6 +14,10 @@
 .track .car::after{content:"";width:7px;height:7px;margin:0 28px 0 18px;rotate:45deg;background:var(--ochre);opacity:.8}
 .kind{flex:none;font-size:12.5px;font-weight:700;line-height:1;padding:5px 8px;color:var(--bone);background:color-mix(in srgb,var(--bone) 12%,transparent)}
 .kind[data-kind='milestone'],.kind[data-kind='era_open'],.kind[data-kind='era_complete']{color:var(--ink-1);background:var(--bone)}
+.kind[data-kind='humanity'],.kind[data-can]{color:var(--on-ochre,#fff);background:var(--ochre)}
+.kind[data-kind='canon']{color:var(--ink-1);background:var(--bone)}
+.scale{flex:none;font-size:13px;color:var(--bone-2);font-variant-numeric:tabular-nums}
+.just .scale{color:inherit;opacity:.72}
 .head{font-weight:600}
 .detail{color:var(--bone-2);font-size:15px}
 /* what has just happened, held up in front of the line */

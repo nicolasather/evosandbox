@@ -100,6 +100,15 @@ export class Stagecraft {
     }
   }
 
+  /** a clod of earth: up, over and down on the ground, where it breaks */
+  clod(x: number, y: number, dir: 1 | -1, floor: number) {
+    for (let i = 0; i < 2; i++) {
+      const e = this.div('crew-clod', `--w:${(4 + Math.random() * 5).toFixed(1)}px`), vx = dir * (40 + Math.random() * 110), vy = 130 + Math.random() * 170, G = 900, fall = Math.max(0, floor - y), T = (vy + Math.sqrt(vy * vy + 2 * G * fall)) / G, n = 12;
+      const at = (t: number) => `translate(${(x + vx * t).toFixed(1)}px,${(y - vy * t + (G * t * t) / 2).toFixed(1)}px) rotate(${(t * vx * 4).toFixed(0)}deg)`;
+      void this.anim(e, [...Array.from({ length: n + 1 }, (_, k) => ({ transform: at((k / n) * T), opacity: 1, offset: (k / n) * 0.72 })), { transform: at(T), opacity: 0 }], { duration: (T / 0.72) * 1000, fill: 'forwards' }).then(() => this.gone(e));
+    }
+  }
+
   /** Push something on the page and let it swing back. Ends exactly where it began: only an animation, no style is written. */
   wobble(el: Element, how: 'side' | 'press' | 'flip' | 'topple' | 'bump', dir: 1 | -1 = 1, delay = 0): void {
     if (how === 'flip') { void this.anim(el, frames(820, t => { const k = Math.min(1, t / 0.82), u = k * k * (3 - 2 * k); return { transform: `perspective(700px) rotateY(${(dir * 360 * u).toFixed(1)}deg)` }; }), { duration: 820, delay }); return; }

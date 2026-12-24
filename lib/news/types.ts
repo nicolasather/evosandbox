@@ -1,7 +1,9 @@
 import type { ItemClass } from '@/lib/classification';
 
 export type NewsKind =
-  | 'era_open' | 'era_complete' | 'milestone' | 'discovery' | 'index_milestone' | 'frontier_first' | 'ai_item' | 'world';
+  | 'era_open' | 'era_complete' | 'milestone' | 'discovery' | 'index_milestone' | 'frontier_first' | 'ai_item' | 'world'
+  /** a story of humanity at the moment the player's world has reached; and the few very big ones, shown in the middle of the screen */
+  | 'humanity' | 'canon';
 
 export interface NewsGeo { lat: number; lon: number; region?: string }
 
@@ -14,6 +16,13 @@ export interface NewsEvent {
   headline: string;
   /** a second line of plain fact for a milestone (from data/majors.json) */
   detail?: string;
+  /** a third line, for the big ones */
+  more?: string;
+  /** the year the news is from, and the Kardashev scale of that moment */
+  y?: number;
+  k?: number;
+  /** says what people can do with the thing, not only that it exists */
+  can?: boolean;
   itemId?: string;
   itemClass?: ItemClass;
   eraId?: string;

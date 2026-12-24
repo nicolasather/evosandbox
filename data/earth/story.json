@@ -1,0 +1,1798 @@
+{
+ "_note": "What the Earth tab tells beside the globe. Years: negative = BCE. stats: [year, value], straight lines between them; after 2025 United Nations forecasts. Old figures are estimates and are shown as \"about\". facts: true from one year to another; at = planet (seen from afar) or street (seen from close by). animals: gone = the year of the last one, rounded. All figures from general knowledge of the sources listed; dates older than a few thousand years are rounded.",
+ "sources": [
+  "Population: M. Kremer, Quarterly Journal of Economics, 1993, to 1900; United Nations, World Population Prospects 2024, from 1950.",
+  "Life expectancy: J. Riley 2005 and United Nations 2024, as published by Our World in Data. Before 1800 a general estimate.",
+  "People ever born: Population Reference Bureau, 2022.",
+  "Carbon dioxide: Antarctic ice cores; NOAA from 1958.",
+  "Sea level: rounded from reconstructions of the last 130,000 years.",
+  "Cities: T. Chandler 1987 and later estimates; United Nations, World Urbanization Prospects 2025, for 2025."
+ ],
+ "stats": {
+  "population": [
+   [
+    -1000000,
+    125000
+   ],
+   [
+    -300000,
+    1000000
+   ],
+   [
+    -25000,
+    3340000
+   ],
+   [
+    -10000,
+    4000000
+   ],
+   [
+    -5000,
+    5000000
+   ],
+   [
+    -4000,
+    7000000
+   ],
+   [
+    -3000,
+    14000000
+   ],
+   [
+    -2000,
+    27000000
+   ],
+   [
+    -1000,
+    50000000
+   ],
+   [
+    -500,
+    100000000
+   ],
+   [
+    -200,
+    150000000
+   ],
+   [
+    1,
+    170000000
+   ],
+   [
+    400,
+    190000000
+   ],
+   [
+    600,
+    200000000
+   ],
+   [
+    800,
+    220000000
+   ],
+   [
+    1000,
+    265000000
+   ],
+   [
+    1100,
+    320000000
+   ],
+   [
+    1200,
+    360000000
+   ],
+   [
+    1400,
+    350000000
+   ],
+   [
+    1500,
+    425000000
+   ],
+   [
+    1600,
+    545000000
+   ],
+   [
+    1700,
+    610000000
+   ],
+   [
+    1750,
+    720000000
+   ],
+   [
+    1804,
+    1000000000
+   ],
+   [
+    1850,
+    1200000000
+   ],
+   [
+    1900,
+    1625000000
+   ],
+   [
+    1927,
+    2000000000
+   ],
+   [
+    1950,
+    2500000000
+   ],
+   [
+    1960,
+    3000000000
+   ],
+   [
+    1974,
+    4000000000
+   ],
+   [
+    1987,
+    5000000000
+   ],
+   [
+    1999,
+    6100000000
+   ],
+   [
+    2011,
+    7100000000
+   ],
+   [
+    2022,
+    8000000000
+   ],
+   [
+    2025,
+    8200000000
+   ],
+   [
+    2037,
+    9000000000
+   ],
+   [
+    2061,
+    10000000000
+   ],
+   [
+    2084,
+    10300000000
+   ],
+   [
+    2100,
+    10200000000
+   ]
+  ],
+  "life": [
+   [
+    -50000,
+    30
+   ],
+   [
+    1800,
+    29
+   ],
+   [
+    1900,
+    32
+   ],
+   [
+    1950,
+    46.5
+   ],
+   [
+    1970,
+    56
+   ],
+   [
+    1980,
+    61
+   ],
+   [
+    1990,
+    64
+   ],
+   [
+    2000,
+    66.5
+   ],
+   [
+    2010,
+    70
+   ],
+   [
+    2019,
+    72.6
+   ],
+   [
+    2021,
+    71
+   ],
+   [
+    2023,
+    73.2
+   ],
+   [
+    2050,
+    77
+   ],
+   [
+    2100,
+    82
+   ]
+  ],
+  "born": [
+   [
+    -50000,
+    7900000000
+   ],
+   [
+    -8000,
+    9000000000
+   ],
+   [
+    1,
+    55000000000
+   ],
+   [
+    1200,
+    82000000000
+   ],
+   [
+    1650,
+    94000000000
+   ],
+   [
+    1750,
+    98000000000
+   ],
+   [
+    1850,
+    102000000000
+   ],
+   [
+    1900,
+    104500000000
+   ],
+   [
+    1950,
+    108000000000
+   ],
+   [
+    2022,
+    117000000000
+   ],
+   [
+    2050,
+    121000000000
+   ]
+  ],
+  "co2": [
+   [
+    -130000,
+    265
+   ],
+   [
+    -125000,
+    275
+   ],
+   [
+    -115000,
+    265
+   ],
+   [
+    -70000,
+    240
+   ],
+   [
+    -60000,
+    205
+   ],
+   [
+    -40000,
+    200
+   ],
+   [
+    -20000,
+    187
+   ],
+   [
+    -14000,
+    225
+   ],
+   [
+    -12500,
+    238
+   ],
+   [
+    -9700,
+    262
+   ],
+   [
+    -5000,
+    263
+   ],
+   [
+    1,
+    278
+   ],
+   [
+    1000,
+    280
+   ],
+   [
+    1600,
+    276
+   ],
+   [
+    1750,
+    278
+   ],
+   [
+    1800,
+    283
+   ],
+   [
+    1850,
+    285
+   ],
+   [
+    1900,
+    296
+   ],
+   [
+    1950,
+    311
+   ],
+   [
+    1960,
+    317
+   ],
+   [
+    1970,
+    326
+   ],
+   [
+    1980,
+    339
+   ],
+   [
+    1990,
+    354
+   ],
+   [
+    2000,
+    370
+   ],
+   [
+    2010,
+    390
+   ],
+   [
+    2020,
+    414
+   ],
+   [
+    2024,
+    425
+   ]
+  ],
+  "sea": [
+   [
+    -125000,
+    6
+   ],
+   [
+    -110000,
+    -20
+   ],
+   [
+    -60000,
+    -80
+   ],
+   [
+    -40000,
+    -80
+   ],
+   [
+    -20000,
+    -125
+   ],
+   [
+    -16000,
+    -105
+   ],
+   [
+    -12000,
+    -75
+   ],
+   [
+    -9700,
+    -55
+   ],
+   [
+    -8000,
+    -40
+   ],
+   [
+    -6000,
+    -15
+   ],
+   [
+    -4000,
+    -4
+   ],
+   [
+    -2000,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2025,
+    0
+   ]
+  ],
+  "town": [
+   [
+    -3000,
+    1
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1000,
+    4
+   ],
+   [
+    1500,
+    5
+   ],
+   [
+    1800,
+    8
+   ],
+   [
+    1900,
+    16
+   ],
+   [
+    1950,
+    30
+   ],
+   [
+    1970,
+    37
+   ],
+   [
+    1990,
+    43
+   ],
+   [
+    2007,
+    50
+   ],
+   [
+    2024,
+    58
+   ],
+   [
+    2050,
+    68
+   ]
+  ]
+ },
+ "cities": [
+  [
+   -7400,
+   "Çatalhöyük",
+   "a few thousand"
+  ],
+  [
+   -3900,
+   "Uruk",
+   "some thousands"
+  ],
+  [
+   -3200,
+   "Uruk",
+   "about 40,000"
+  ],
+  [
+   -2600,
+   "Mohenjo-daro",
+   "about 40,000"
+  ],
+  [
+   -2100,
+   "Ur",
+   "about 60,000"
+  ],
+  [
+   -1700,
+   "Babylon",
+   "about 60,000"
+  ],
+  [
+   -1300,
+   "Pi-Ramesses",
+   "more than 100,000"
+  ],
+  [
+   -600,
+   "Babylon",
+   "about 150,000"
+  ],
+  [
+   -300,
+   "Pataliputra or Alexandria",
+   "about 300,000"
+  ],
+  [
+   -50,
+   "Rome",
+   "up to a million"
+  ],
+  [
+   400,
+   "Constantinople",
+   "about 400,000"
+  ],
+  [
+   650,
+   "Chang'an",
+   "about a million"
+  ],
+  [
+   850,
+   "Baghdad",
+   "up to a million"
+  ],
+  [
+   1000,
+   "Kaifeng",
+   "about a million"
+  ],
+  [
+   1150,
+   "Hangzhou",
+   "about a million"
+  ],
+  [
+   1370,
+   "Nanjing",
+   "about half a million"
+  ],
+  [
+   1450,
+   "Beijing",
+   "about 700,000"
+  ],
+  [
+   1650,
+   "Istanbul",
+   "about 700,000"
+  ],
+  [
+   1710,
+   "Beijing",
+   "about a million"
+  ],
+  [
+   1825,
+   "London",
+   "1.4 million"
+  ],
+  [
+   1900,
+   "London",
+   "6.5 million"
+  ],
+  [
+   1925,
+   "New York",
+   "8 million"
+  ],
+  [
+   1955,
+   "Tokyo",
+   "14 million"
+  ],
+  [
+   1980,
+   "Tokyo",
+   "28 million"
+  ],
+  [
+   2000,
+   "Tokyo",
+   "34 million"
+  ],
+  [
+   2025,
+   "Jakarta",
+   "42 million"
+  ]
+ ],
+ "humans": [
+  [
+   "Australopithecus afarensis",
+   -3900000,
+   -2900000
+  ],
+  [
+   "Australopithecus africanus",
+   -3300000,
+   -2100000
+  ],
+  [
+   "Paranthropus boisei",
+   -2300000,
+   -1200000
+  ],
+  [
+   "Paranthropus robustus",
+   -2000000,
+   -1000000
+  ],
+  [
+   "Homo habilis",
+   -2400000,
+   -1600000
+  ],
+  [
+   "Homo erectus",
+   -1900000,
+   -110000
+  ],
+  [
+   "Homo heidelbergensis",
+   -700000,
+   -200000
+  ],
+  [
+   "Neanderthals",
+   -430000,
+   -38000
+  ],
+  [
+   "Denisovans",
+   -300000,
+   -40000
+  ],
+  [
+   "Homo naledi",
+   -335000,
+   -236000
+  ],
+  [
+   "Homo floresiensis",
+   -190000,
+   -50000
+  ],
+  [
+   "Homo luzonensis",
+   -134000,
+   -50000
+  ],
+  [
+   "Homo sapiens",
+   -300000,
+   null
+  ]
+ ],
+ "animals": [
+  {
+   "n": "Titanis",
+   "from": -5000000,
+   "gone": -1800000,
+   "where": "Florida and Texas",
+   "t": "A bird taller than a person that could not fly. It ran its dinner down."
+  },
+  {
+   "n": "Dinofelis",
+   "from": -5000000,
+   "gone": -1200000,
+   "where": "Africa",
+   "t": "A heavy cat with half-long fangs. It was about, at night, when our ancestors were small."
+  },
+  {
+   "n": "Deinotherium",
+   "from": -7000000,
+   "gone": -1000000,
+   "where": "Africa",
+   "t": "An elephant's cousin, four metres tall, with tusks that grew out of its chin and pointed down."
+  },
+  {
+   "n": "Giant hyena",
+   "from": -2000000,
+   "gone": -500000,
+   "where": "Africa, Asia and Europe",
+   "t": "As heavy as a lion. It cracked elephant bones and may have stolen from early humans, and they from it."
+  },
+  {
+   "n": "Giant baboon",
+   "from": -3000000,
+   "gone": -400000,
+   "where": "East Africa",
+   "t": "A baboon the size of a man. Our ancestors hunted it."
+  },
+  {
+   "n": "Gigantopithecus",
+   "from": -2000000,
+   "gone": -250000,
+   "where": "Southern China",
+   "t": "The largest ape that ever lived, perhaps 250 kilos or more. We have its teeth and jaws, and nothing else."
+  },
+  {
+   "n": "Stegodon of Flores",
+   "from": -1000000,
+   "gone": -48000,
+   "where": "Flores, Indonesia",
+   "t": "An elephant the size of a cow. Homo floresiensis, one metre tall, hunted it."
+  },
+  {
+   "n": "Megalania",
+   "from": -1500000,
+   "gone": -46000,
+   "where": "Australia",
+   "t": "A monitor lizard, perhaps five metres long. The Komodo dragon is its smaller cousin."
+  },
+  {
+   "n": "Genyornis",
+   "from": -1000000,
+   "gone": -46000,
+   "where": "Australia",
+   "t": "A two-metre goose that could not fly. People baked its eggs."
+  },
+  {
+   "n": "Marsupial lion",
+   "from": -2000000,
+   "gone": -43000,
+   "where": "Australia",
+   "t": "A pouch, a thumb with a claw, and the strongest bite for its size of any mammal known."
+  },
+  {
+   "n": "Short-faced kangaroo",
+   "from": -1600000,
+   "gone": -43000,
+   "where": "Australia",
+   "t": "It weighed about 230 kilos, and walked rather than hopped."
+  },
+  {
+   "n": "Diprotodon",
+   "from": -1600000,
+   "gone": -42000,
+   "where": "Australia",
+   "t": "A wombat as big as a rhino, the largest marsupial of all time."
+  },
+  {
+   "n": "Elasmotherium",
+   "from": -2600000,
+   "gone": -37000,
+   "where": "The Russian steppe",
+   "t": "The Siberian unicorn: a rhino of four tons. It may have had one huge horn."
+  },
+  {
+   "n": "Straight-tusked elephant",
+   "from": -800000,
+   "gone": -32000,
+   "where": "Europe",
+   "t": "Nearly twice the weight of an African elephant. Neanderthals butchered it by the lake shore."
+  },
+  {
+   "n": "Scimitar-toothed cat",
+   "from": -4000000,
+   "gone": -26000,
+   "where": "Every continent but Australia and Antarctica",
+   "t": "A runner with saw-edged teeth. A frozen cub turned up in Siberia in 2020, with its fur on."
+  },
+  {
+   "n": "Cave bear",
+   "from": -250000,
+   "gone": -22000,
+   "where": "Europe",
+   "t": "It ate mostly plants, and slept through the winter in caves, sometimes for the last time."
+  },
+  {
+   "n": "Cave lion",
+   "from": -400000,
+   "gone": -12500,
+   "where": "From Spain to Alaska",
+   "t": "Bigger than the lions of today, and without a great mane, as the cave painters show."
+  },
+  {
+   "n": "Woolly rhinoceros",
+   "from": -460000,
+   "gone": -12000,
+   "where": "Europe and northern Asia",
+   "t": "Two tons under a long brown coat. The front horn worked as a snow shovel."
+  },
+  {
+   "n": "Dire wolf",
+   "from": -250000,
+   "gone": -10000,
+   "where": "The Americas",
+   "t": "Heavier than a grey wolf. The pups announced in 2025 are grey wolves with changed genes."
+  },
+  {
+   "n": "Giant short-faced bear",
+   "from": -1800000,
+   "gone": -10000,
+   "where": "North America",
+   "t": "On its hind legs it could look over a basketball hoop."
+  },
+  {
+   "n": "American mastodon",
+   "from": -3500000,
+   "gone": -9000,
+   "where": "North America",
+   "t": "It ate twigs, not grass. In Oregon and Florida people met it, and ate it."
+  },
+  {
+   "n": "Giant ground sloth",
+   "from": -5000000,
+   "gone": -9000,
+   "where": "South America",
+   "t": "Megatherium: as heavy as an elephant, on claws as long as a forearm."
+  },
+  {
+   "n": "Glyptodon",
+   "from": -2500000,
+   "gone": -9000,
+   "where": "South America",
+   "t": "An armadillo the size of a small car, with a helmet to match."
+  },
+  {
+   "n": "Teratornis",
+   "from": -1500000,
+   "gone": -9000,
+   "where": "North America",
+   "t": "A bird with wings nearly four metres across, over the heads of the first Americans."
+  },
+  {
+   "n": "Sabre-toothed cat",
+   "from": -2500000,
+   "gone": -8200,
+   "where": "The Americas",
+   "t": "Fangs of up to 28 centimetres. Thousands of them sank into the tar of Los Angeles."
+  },
+  {
+   "n": "Giant beaver",
+   "from": -1400000,
+   "gone": -8200,
+   "where": "North America",
+   "t": "As big as a black bear. It did not build dams, as far as we know."
+  },
+  {
+   "n": "American horse",
+   "from": -4000000,
+   "gone": -8000,
+   "where": "North America",
+   "t": "Horses began in America and died out there. The Spanish brought them back."
+  },
+  {
+   "n": "Irish elk",
+   "from": -400000,
+   "gone": -5700,
+   "where": "Ireland to Siberia",
+   "t": "Antlers three and a half metres from tip to tip. They grew new ones every year."
+  },
+  {
+   "n": "Giant buffalo",
+   "from": -1000000,
+   "gone": -3000,
+   "where": "Africa",
+   "t": "Horns nearly three metres across. People drew it on rocks in a green Sahara."
+  },
+  {
+   "n": "Caribbean ground sloth",
+   "from": -1000000,
+   "gone": -2500,
+   "where": "Cuba and Hispaniola",
+   "t": "Sloths that walked. They outlived those of the mainland by thousands of years."
+  },
+  {
+   "n": "Woolly mammoth",
+   "from": -400000,
+   "gone": -2000,
+   "where": "Northern Europe, Asia, America",
+   "t": "The last ones lived on Wrangel Island, when the pyramids were already old."
+  },
+  {
+   "n": "Elephant bird",
+   "from": -2000000,
+   "gone": 1000,
+   "where": "Madagascar",
+   "t": "Three metres tall. One egg held as much as 150 hen's eggs."
+  },
+  {
+   "n": "Haast's eagle",
+   "from": -1000000,
+   "gone": 1400,
+   "where": "New Zealand",
+   "t": "The largest eagle ever. It hunted moa, birds many times its own weight."
+  },
+  {
+   "n": "Moa",
+   "from": -2000000,
+   "gone": 1440,
+   "where": "New Zealand",
+   "t": "Nine kinds of birds without any wings at all. They were gone about a century after people came."
+  },
+  {
+   "n": "Giant lemur",
+   "from": -1000000,
+   "gone": 1500,
+   "where": "Madagascar",
+   "t": "Megaladapis: a lemur the size of an orang-utan."
+  },
+  {
+   "n": "Aurochs",
+   "from": -2000000,
+   "gone": 1627,
+   "where": "Europe, Asia, North Africa",
+   "t": "The wild ancestor of our cattle. The last one, a cow, died in a forest in Poland."
+  },
+  {
+   "n": "Dodo",
+   "from": -1000000,
+   "gone": 1662,
+   "where": "Mauritius",
+   "t": "A pigeon that had forgotten how to be afraid. It took less than a century."
+  },
+  {
+   "n": "Steller's sea cow",
+   "from": -1000000,
+   "gone": 1768,
+   "where": "The Bering Sea",
+   "t": "Eight metres long and quite gentle. It was gone 27 years after science had found it."
+  },
+  {
+   "n": "Bluebuck",
+   "from": -500000,
+   "gone": 1800,
+   "where": "South Africa",
+   "t": "An antelope with a blue shine. Only a few skins are left in museums."
+  },
+  {
+   "n": "Great auk",
+   "from": -1000000,
+   "gone": 1844,
+   "where": "The North Atlantic",
+   "t": "The penguin of the north. The last pair was killed for a collector."
+  },
+  {
+   "n": "Falkland Islands wolf",
+   "from": -16000,
+   "gone": 1876,
+   "where": "The Falkland Islands",
+   "t": "So tame that Darwin saw its end coming."
+  },
+  {
+   "n": "Labrador duck",
+   "from": -100000,
+   "gone": 1878,
+   "where": "North America's east coast",
+   "t": "Nobody knows exactly why it vanished."
+  },
+  {
+   "n": "Quagga",
+   "from": -200000,
+   "gone": 1883,
+   "where": "South Africa",
+   "t": "Striped in front, brown behind. When the last one died in Amsterdam, nobody knew it was the last."
+  },
+  {
+   "n": "Japanese wolf",
+   "from": -9000,
+   "gone": 1905,
+   "where": "Japan",
+   "t": "The smallest wolf in the world. People still report seeing it."
+  },
+  {
+   "n": "Huia",
+   "from": -500000,
+   "gone": 1907,
+   "where": "New Zealand",
+   "t": "He had a short beak and she had a long curved one. Hats were trimmed with their feathers."
+  },
+  {
+   "n": "Passenger pigeon",
+   "from": -1000000,
+   "gone": 1914,
+   "where": "North America",
+   "t": "There were billions of them. The last one, Martha, died in a zoo in Cincinnati."
+  },
+  {
+   "n": "Carolina parakeet",
+   "from": -500000,
+   "gone": 1918,
+   "where": "The eastern United States",
+   "t": "A parrot that stood the snow. When one was shot, the flock came back for it."
+  },
+  {
+   "n": "Syrian wild ass",
+   "from": -500000,
+   "gone": 1927,
+   "where": "The Middle East",
+   "t": "It was drawn on the walls of Nineveh. Jeeps and rifles finished it."
+  },
+  {
+   "n": "Heath hen",
+   "from": -10000,
+   "gone": 1932,
+   "where": "The eastern United States",
+   "t": "The last one was called Booming Ben. He called for a mate for three years."
+  },
+  {
+   "n": "Thylacine",
+   "from": -2000000,
+   "gone": 1936,
+   "where": "Tasmania",
+   "t": "The Tasmanian tiger, a wolf with a pouch. It got protection by law 59 days before the last one died."
+  },
+  {
+   "n": "Caribbean monk seal",
+   "from": -1000000,
+   "gone": 1952,
+   "where": "The Caribbean",
+   "t": "Columbus wrote about it. The Hawaiian monk seal, its cousin, is still here."
+  },
+  {
+   "n": "Caspian tiger",
+   "from": -10000,
+   "gone": 1975,
+   "where": "Turkey to Kazakhstan",
+   "t": "Nearly the same animal as the Siberian tiger. There are plans to bring tigers back."
+  },
+  {
+   "n": "Gastric-brooding frog",
+   "from": -1000000,
+   "gone": 1985,
+   "where": "Queensland, Australia",
+   "t": "The mother swallowed her eggs, and gave birth through her mouth."
+  },
+  {
+   "n": "Kauaʻi ʻōʻō",
+   "from": -1000000,
+   "gone": 1987,
+   "where": "Hawaii",
+   "t": "The last recording is of a male singing a duet, and leaving pauses for her."
+  },
+  {
+   "n": "Golden toad",
+   "from": -100000,
+   "gone": 1989,
+   "where": "One mountain ridge in Costa Rica",
+   "t": "Bright orange. In 1987 there were 1,500 of them, and two years later there was one."
+  },
+  {
+   "n": "Pyrenean ibex",
+   "from": -18000,
+   "gone": 2000,
+   "where": "The Pyrenees",
+   "t": "The only animal that has died out twice. A clone was born in 2003 and lived a few minutes."
+  },
+  {
+   "n": "Baiji",
+   "from": -1000000,
+   "gone": 2002,
+   "where": "The Yangtze, China",
+   "t": "A river dolphin. In 2006 a six-week search did not find a single one."
+  },
+  {
+   "n": "Poʻouli",
+   "from": -100000,
+   "gone": 2004,
+   "where": "Maui, Hawaii",
+   "t": "Science met it in 1973, and lost it 31 years later."
+  },
+  {
+   "n": "Western black rhinoceros",
+   "from": -500000,
+   "gone": 2006,
+   "where": "West Africa",
+   "t": "Its horn was the reason. It is made of the same stuff as fingernails."
+  },
+  {
+   "n": "Christmas Island pipistrelle",
+   "from": -100000,
+   "gone": 2009,
+   "where": "Christmas Island",
+   "t": "Researchers recorded its last call on 26 August 2009."
+  },
+  {
+   "n": "Pinta giant tortoise",
+   "from": -300000,
+   "gone": 2012,
+   "where": "Pinta, Galápagos",
+   "t": "Lonesome George was the last. He was more than a hundred years old."
+  }
+ ],
+ "rare": [
+  {
+   "n": "Vaquita",
+   "where": "Gulf of California",
+   "t": "The smallest porpoise. About ten are left."
+  },
+  {
+   "n": "Northern white rhinoceros",
+   "where": "Kenya",
+   "t": "Two are left, mother and daughter. Researchers are trying with embryos."
+  },
+  {
+   "n": "Javan rhinoceros",
+   "where": "One park on Java",
+   "t": "About fifty are left, all of them behind one volcano."
+  },
+  {
+   "n": "Kakapo",
+   "where": "New Zealand",
+   "t": "A parrot that cannot fly. There were 51 in 1995. Now there are more than 200, and each has a name."
+  },
+  {
+   "n": "Amur leopard",
+   "where": "The border of Russia and China",
+   "t": "There were about thirty. Now there are more than a hundred."
+  }
+ ],
+ "facts": [
+  {
+   "from": -3300000,
+   "to": -2500000,
+   "at": "planet",
+   "t": "North and South America have only just been joined. Armadillos walk north, bears walk south."
+  },
+  {
+   "from": -3300000,
+   "to": -2600000,
+   "at": "planet",
+   "t": "It is warmer than today, and the sea stands far higher. Forests grow where there is ice now."
+  },
+  {
+   "from": -2600000,
+   "to": -9700,
+   "at": "planet",
+   "t": "Ice sheets three kilometres thick grow and melt, again and again. There have been dozens of cold spells."
+  },
+  {
+   "from": -2580000,
+   "to": -780000,
+   "at": "planet",
+   "t": "A compass would point south now. The magnetic poles of the Earth are the wrong way round."
+  },
+  {
+   "from": -780000,
+   "to": -770000,
+   "at": "planet",
+   "t": "North and south are changing places. It takes some thousands of years, and life hardly notices."
+  },
+  {
+   "from": -1200000,
+   "to": -100000,
+   "at": "planet",
+   "t": "Dry spells and wet spells take turns in Africa. Lakes as large as seas come and go."
+  },
+  {
+   "from": -900000,
+   "to": -450000,
+   "at": "planet",
+   "t": "A chalk ridge joins England to France. A lake behind it will break through and cut the Channel."
+  },
+  {
+   "from": -640000,
+   "to": -600000,
+   "at": "planet",
+   "t": "Yellowstone has blown up. Its ash falls on more than half of North America."
+  },
+  {
+   "from": -420000,
+   "to": -395000,
+   "at": "planet",
+   "t": "One of the longest warm times. Much of Greenland may be without ice."
+  },
+  {
+   "from": -200000,
+   "to": -130000,
+   "at": "planet",
+   "t": "A cold time. The ice reaches down to where Düsseldorf and Kyiv are today."
+  },
+  {
+   "from": -130000,
+   "to": -115000,
+   "at": "planet",
+   "t": "Warm again. Elephants live in Germany, and the sea is six to nine metres higher than today."
+  },
+  {
+   "from": -115000,
+   "to": -9700,
+   "at": "planet",
+   "t": "The last cold time. With so much water locked up in ice, the coasts lie far out."
+  },
+  {
+   "from": -75000,
+   "to": -73000,
+   "at": "planet",
+   "t": "Toba on Sumatra has exploded. It left a lake a hundred kilometres long."
+  },
+  {
+   "from": -50000,
+   "to": -49000,
+   "at": "planet",
+   "t": "A piece of iron from space, fifty metres across, makes a hole in Arizona in ten seconds."
+  },
+  {
+   "from": -45000,
+   "to": -9000,
+   "at": "planet",
+   "t": "Mammoths, horses and lions share a cold grassland that runs from France to Canada."
+  },
+  {
+   "from": -26000,
+   "to": -17000,
+   "at": "planet",
+   "t": "Canada lies under ice. So do Scotland and Scandinavia. New York is at its edge."
+  },
+  {
+   "from": -26000,
+   "to": -9000,
+   "at": "planet",
+   "t": "Alaska and Siberia are one country, called Beringia. It is a thousand kilometres wide."
+  },
+  {
+   "from": -26000,
+   "to": -12000,
+   "at": "planet",
+   "t": "Tasmania, Australia and New Guinea are one land."
+  },
+  {
+   "from": -15000,
+   "to": -11000,
+   "at": "planet",
+   "t": "In what is now Washington State an ice dam breaks, again and again. Each time a lake empties in days."
+  },
+  {
+   "from": -10900,
+   "to": -9700,
+   "at": "planet",
+   "t": "The cold comes back for 1,200 years, quite suddenly."
+  },
+  {
+   "from": -9000,
+   "to": -3500,
+   "at": "planet",
+   "t": "The Sahara is green. There are lakes, hippos and herds, and people who paint them."
+  },
+  {
+   "from": -8000,
+   "to": -5000,
+   "at": "planet",
+   "t": "The land that the ice let go is still rising. In Sweden it does so to this day."
+  },
+  {
+   "from": -6225,
+   "to": -6100,
+   "at": "planet",
+   "t": "A piece of the sea floor off Norway has slipped. A wave sweeps over the coasts of the North Sea."
+  },
+  {
+   "from": -5700,
+   "to": -5500,
+   "at": "planet",
+   "t": "Mount Mazama in Oregon has fallen in on itself. The hole is now Crater Lake, 600 metres deep."
+  },
+  {
+   "from": -4000,
+   "to": -2500,
+   "at": "planet",
+   "t": "The Sahara dries out. People move to the Nile, and Egypt begins."
+  },
+  {
+   "from": -3000,
+   "to": 1,
+   "at": "planet",
+   "t": "Some trees are sprouting that are alive today. The oldest known, in California, are more than 4,800 years old."
+  },
+  {
+   "from": -2200,
+   "to": -1900,
+   "at": "planet",
+   "t": "A long drought, from Egypt to China. Kingdoms fall."
+  },
+  {
+   "from": -1628,
+   "to": -1500,
+   "at": "planet",
+   "t": "The island of Santorini has blown up. Its ash still lies under the soil of Crete."
+  },
+  {
+   "from": 79,
+   "to": 200,
+   "at": "planet",
+   "t": "Vesuvius has buried Pompeii. The bread was still in the oven."
+  },
+  {
+   "from": 536,
+   "to": 560,
+   "at": "planet",
+   "t": "A veil of ash dims the Sun for more than a year. Some historians call 536 the worst year to be alive."
+  },
+  {
+   "from": 950,
+   "to": 1250,
+   "at": "planet",
+   "t": "Mild summers around the North Atlantic. There are farms in Greenland."
+  },
+  {
+   "from": 1257,
+   "to": 1300,
+   "at": "planet",
+   "t": "A volcano on Lombok has thrown up more dust than any other in thousands of years."
+  },
+  {
+   "from": 1300,
+   "to": 1850,
+   "at": "planet",
+   "t": "The Little Ice Age. The Thames freezes, and people hold fairs on the ice."
+  },
+  {
+   "from": 1700,
+   "to": 1720,
+   "at": "planet",
+   "t": "A great earthquake off Oregon. The wave reaches Japan ten hours later, and that is how we know the date."
+  },
+  {
+   "from": 1755,
+   "to": 1790,
+   "at": "planet",
+   "t": "An earthquake destroys Lisbon. Philosophers argue about it for a generation."
+  },
+  {
+   "from": 1815,
+   "to": 1820,
+   "at": "planet",
+   "t": "Tambora explodes. 1816 has no summer, and indoors in the rain Mary Shelley begins Frankenstein."
+  },
+  {
+   "from": 1859,
+   "to": 1900,
+   "at": "planet",
+   "t": "A storm on the Sun sets telegraph wires sparking. Today it would hit everything with a plug."
+  },
+  {
+   "from": 1883,
+   "to": 1910,
+   "at": "planet",
+   "t": "Krakatoa is heard nearly 5,000 kilometres away. The sunsets are red all over the world."
+  },
+  {
+   "from": 1900,
+   "to": 1960,
+   "at": "planet",
+   "t": "Glaciers begin to draw back, almost everywhere."
+  },
+  {
+   "from": 1908,
+   "to": 1960,
+   "at": "planet",
+   "t": "Something from space has flattened 2,000 square kilometres of forest in Siberia. It left no crater."
+  },
+  {
+   "from": 1938,
+   "to": 2100,
+   "at": "planet",
+   "t": "Coelacanths were thought dead for 66 million years. A fisherman pulls one up near South Africa."
+  },
+  {
+   "from": 1950,
+   "to": 2200,
+   "at": "planet",
+   "t": "The seabed holds a thin layer of ash and plastic. In a million years it will still show when we lived."
+  },
+  {
+   "from": 1960,
+   "to": 2100,
+   "at": "planet",
+   "t": "The deepest place in the sea has been visited. More people have been to space than down there on foot."
+  },
+  {
+   "from": 1970,
+   "to": 2200,
+   "at": "planet",
+   "t": "Farm animals now outweigh all wild mammals by about ten to one."
+  },
+  {
+   "from": 1985,
+   "to": 2070,
+   "at": "planet",
+   "t": "A hole is found in the ozone layer. It is closing: it should be healed by about 2066."
+  },
+  {
+   "from": 1990,
+   "to": 2200,
+   "at": "planet",
+   "t": "The sea has risen by about ten centimetres since satellites began to measure it in 1993."
+  },
+  {
+   "from": 2000,
+   "to": 2200,
+   "at": "planet",
+   "t": "There are about three trillion trees. That is some 370 for each of us, and half as many as there once were."
+  },
+  {
+   "from": 2000,
+   "to": 2200,
+   "at": "planet",
+   "t": "Four fifths of the sea floor had never been mapped in detail. A quarter has been now."
+  },
+  {
+   "from": 2010,
+   "to": 2200,
+   "at": "planet",
+   "t": "The Great Green Wall: across Africa, people plant against the desert."
+  },
+  {
+   "from": 2015,
+   "to": 2200,
+   "at": "planet",
+   "t": "Humpback whales are back. Hunting had left a few thousand of them. Now there are more than 80,000."
+  },
+  {
+   "from": 2020,
+   "to": 2200,
+   "at": "planet",
+   "t": "Everything people have made now weighs about as much as everything alive."
+  },
+  {
+   "from": -3300000,
+   "to": -1000000,
+   "at": "street",
+   "t": "Bedtime is at dusk, up a tree or on a rock. Leopards climb too."
+  },
+  {
+   "from": -3300000,
+   "to": -400000,
+   "at": "street",
+   "t": "Nobody has a home. There is only the place where you slept last night."
+  },
+  {
+   "from": -2600000,
+   "to": -300000,
+   "at": "street",
+   "t": "Two hours of making tools leave a heap of flakes. Some heaps still lie where the maker sat."
+  },
+  {
+   "from": -1800000,
+   "to": -50000,
+   "at": "street",
+   "t": "Mothers are not alone. Grandmothers who gather food may be the reason that people grow old."
+  },
+  {
+   "from": -400000,
+   "to": -10000,
+   "at": "street",
+   "t": "Everybody you will ever meet would fit into one school hall."
+  },
+  {
+   "from": -300000,
+   "to": -10000,
+   "at": "street",
+   "t": "A day's walk is ten to fifteen kilometres. Nobody weighs much, and hardly anybody has tooth decay."
+  },
+  {
+   "from": -300000,
+   "to": 1800,
+   "at": "street",
+   "t": "Nearly half of all children die before they grow up. Those who live to fifteen often reach fifty or more."
+  },
+  {
+   "from": -120000,
+   "to": -10000,
+   "at": "street",
+   "t": "The sky is so dark at night that the Milky Way casts a shadow."
+  },
+  {
+   "from": -100000,
+   "to": -10000,
+   "at": "street",
+   "t": "A camp is some twenty to thirty people. Every few weeks it packs up."
+  },
+  {
+   "from": -50000,
+   "to": -10000,
+   "at": "street",
+   "t": "Somebody has blown paint over a hand on a cave wall. Many of these hands belonged to women."
+  },
+  {
+   "from": -40000,
+   "to": -9000,
+   "at": "street",
+   "t": "A good coat takes weeks. It needs a dozen skins, and chewing them soft is part of the work."
+  },
+  {
+   "from": -9000,
+   "to": -3000,
+   "at": "street",
+   "t": "Farmers are shorter than hunters were, and their teeth are worse. But there are more of them."
+  },
+  {
+   "from": -9000,
+   "to": -1000,
+   "at": "street",
+   "t": "Cats have moved in by themselves. The grain draws mice, and the mice draw cats."
+  },
+  {
+   "from": -7000,
+   "to": -3000,
+   "at": "street",
+   "t": "The dead are buried under the floor. Granny is still at home."
+  },
+  {
+   "from": -3500,
+   "to": 1,
+   "at": "street",
+   "t": "Wages are paid in bread and beer. Beer is safer than the water."
+  },
+  {
+   "from": -3000,
+   "to": 300,
+   "at": "street",
+   "t": "Eggs, onions, bread, fish: that is lunch in Egypt. Workers on the tombs went on strike when it did not come."
+  },
+  {
+   "from": -1700,
+   "to": -1100,
+   "at": "street",
+   "t": "A palace in Crete has a toilet that flushes. The next ones take a while."
+  },
+  {
+   "from": -700,
+   "to": 400,
+   "at": "street",
+   "t": "In Greece and Rome one person in three or four may be a slave."
+  },
+  {
+   "from": -100,
+   "to": 400,
+   "at": "street",
+   "t": "Rome eats at the bar round the corner. Most flats have no kitchen."
+  },
+  {
+   "from": 1,
+   "to": 1900,
+   "at": "street",
+   "t": "A letter costs a day's wages, or a favour. Most people never get one."
+  },
+  {
+   "from": 100,
+   "to": 1500,
+   "at": "street",
+   "t": "Fewer than one person in ten can read."
+  },
+  {
+   "from": 500,
+   "to": 1500,
+   "at": "street",
+   "t": "The church bell tells the time. An hour is longer in summer than in winter."
+  },
+  {
+   "from": 1000,
+   "to": 1700,
+   "at": "street",
+   "t": "Pepper is worth so much that rents are paid in it."
+  },
+  {
+   "from": 1300,
+   "to": 1800,
+   "at": "street",
+   "t": "Forks are thought silly in most of Europe. You have fingers."
+  },
+  {
+   "from": 1450,
+   "to": 1650,
+   "at": "street",
+   "t": "A pair of glasses gives a craftsman twenty more years of work."
+  },
+  {
+   "from": 1550,
+   "to": 1850,
+   "at": "street",
+   "t": "Potatoes from the Andes feed Europe. They give more food per field than any grain."
+  },
+  {
+   "from": 1650,
+   "to": 1800,
+   "at": "street",
+   "t": "Coffee houses: for a penny you get a cup, the newspaper and an argument."
+  },
+  {
+   "from": 1750,
+   "to": 1850,
+   "at": "street",
+   "t": "The street lamps are lit by hand. After dark most people stay at home."
+  },
+  {
+   "from": 1800,
+   "to": 1920,
+   "at": "street",
+   "t": "A working week of sixty or seventy hours is normal. So is a working child of ten."
+  },
+  {
+   "from": 1830,
+   "to": 1910,
+   "at": "street",
+   "t": "London has 300,000 horses. Every one of them leaves ten kilos a day in the street."
+  },
+  {
+   "from": 1860,
+   "to": 1930,
+   "at": "street",
+   "t": "Ice comes in blocks from frozen lakes, wrapped in sawdust, by ship to India."
+  },
+  {
+   "from": 1880,
+   "to": 1950,
+   "at": "street",
+   "t": "The first lifts have a driver. People are afraid of them without one."
+  },
+  {
+   "from": 1900,
+   "to": 1960,
+   "at": "street",
+   "t": "Washing day takes a whole day. The machine will give it back."
+  },
+  {
+   "from": 1920,
+   "to": 1970,
+   "at": "street",
+   "t": "Families sit round one radio, and look at it."
+  },
+  {
+   "from": 1950,
+   "to": 1990,
+   "at": "street",
+   "t": "A telephone hangs on the wall. If somebody rings, nobody knows who it is."
+  },
+  {
+   "from": 1960,
+   "to": 2000,
+   "at": "street",
+   "t": "One street, one television. The Moon landing is seen from the pavement."
+  },
+  {
+   "from": 1990,
+   "to": 2010,
+   "at": "street",
+   "t": "The computer sings before it goes online, and nobody can use the telephone meanwhile."
+  },
+  {
+   "from": 2005,
+   "to": 2100,
+   "at": "street",
+   "t": "Most people carry more computing power than all of NASA had in 1969."
+  },
+  {
+   "from": 2010,
+   "to": 2100,
+   "at": "street",
+   "t": "Four people in five can read. Two hundred years ago it was one in eight."
+  },
+  {
+   "from": 2010,
+   "to": 2100,
+   "at": "street",
+   "t": "More than a billion people have climbed out of the deepest poverty since 1990."
+  },
+  {
+   "from": 2015,
+   "to": 2100,
+   "at": "street",
+   "t": "A child born today is more likely to live to 65 than a child of 1850 was to live to five, in most countries."
+  },
+  {
+   "from": 2020,
+   "to": 2100,
+   "at": "street",
+   "t": "About two billion people still cook over an open fire or a smoky stove."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Sun has fuel for about five billion years more."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Moon moves away by nearly four centimetres a year, as fast as a fingernail grows."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "A day gets longer by about two thousandths of a second in a hundred years. The dinosaurs had 23-hour days."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Atlantic grows wider by about two and a half centimetres a year."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "The carbon dioxide of the coal age stays in the air for many thousands of years."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "The great ice sheets answer slowly. The sea will go on rising for centuries, by how much is being decided now."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "In about 12,000 years Vega will be the pole star, as it was in the last ice age."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "Voyager 1 needs about 40,000 years to come near another star."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "Whoever lives now will find our photographs, if somebody has kept copying them."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "Languages change so fast that a thousand years are enough to make a text hard to read."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "The footprints on the Moon are still there. No wind blows them away."
+  },
+  {
+   "from": -3300000,
+   "to": -1500000,
+   "at": "planet",
+   "t": "East Africa is slowly tearing in two. New lakes fill the cracks, and the bones of our ancestors lie at their shores."
+  },
+  {
+   "from": -3300000,
+   "to": -2000000,
+   "at": "street",
+   "t": "It is about one metre tall, it weighs thirty kilos, and it looks round before it leaves the trees."
+  },
+  {
+   "from": -3300000,
+   "to": -2600000,
+   "at": "street",
+   "t": "No fire, no clothes, no words. But there are friends, and somebody picks the insects from your back."
+  },
+  {
+   "from": -3300000,
+   "to": -1000000,
+   "at": "street",
+   "t": "Eagles are a danger. The skull of a child from Taung in South Africa has the marks of claws."
+  }
+ ]
+}

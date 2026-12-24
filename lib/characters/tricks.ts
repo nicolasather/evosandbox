@@ -4,11 +4,14 @@
 import type { ActPort, Pt , Thing } from './acts';
 import { stepBall, wrapAt, type Ball } from './bounce';
 import type { Box, Stagecraft } from './stagecraft';
+import type { Soil } from './soil';
+import { roomToFloat, runFloat, type FloatId } from './float';
+import { lasso, programmed, runScene, type SceneId } from './scenes';
 import type { CharacterId } from './types';
 import { headroom } from './world/earth';
 
 export type Tab = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'kardashev' | 'panel' | 'other';
-export type TrickId =
+export type TrickId = SceneId | FloatId
   | 'wrap-dash' | 'wrap-fall' | 'wrap-rocket' | 'pinball' | 'portable-hole' | 'slingshot' | 'conga-line' | 'shadow-duel' | 'glitch-hop' | 'spotlight'
   | 'letter-kick' | 'tab-swing' | 'lens-smack' | 'tiny-army' | 'pointer-orbit' | 'rewind' | 'tilt-stomp'
   | 'item-parkour' | 'item-tow' | 'graph-swing' | 'graph-stars' | 'card-flip' | 'card-domino' | 'card-peek'
@@ -74,6 +77,21 @@ export const TRICKS: readonly TrickDef[] = [
   T('graph-pluck', 'Plucks a thread and the whole graph rings', ['graph'], [2.6, 2.6, 3], 'Boiiing!', 'My best note.', 'Everything is connected.', 60_000),
   T('time-age', 'Lives a whole life in eight seconds', ['time'], [3, 2.6, 3], 'I grew up so fast!', 'I got better with age.', 'A complete life cycle.', 70_000),
   T('museum-heist', 'Comes down from the ceiling on a rope', ['museum'], [2.4, 4, 1.4], 'Nobody saw me, right?', 'In and out.', 'A quiet inspection.', 70_000),
+  // on the ground, with something that is really there (scenes.ts)
+  T('burrow', 'Digs itself in here and comes up over there', ['work'], [3, 2, 0.4], 'Back in a minute!', 'Below. Quicker.', 'Subsoil survey.', 150_000),
+  T('sand-drawing', 'Draws in the sand with a stick', ['work'], [2.4, 1.4, 2.4], 'Hold still, sand!', 'My best side.', 'A field sketch.', 150_000),
+  T('pebble', 'Kicks a pebble along', ['work'], [3, 2.4, 0.4], 'My pebble!', 'Watch this.', 'Friction, demonstrated.', 150_000),
+  T('stargaze', 'Finds itself among the stars', ['work'], [1.4, 0.8, 2.4], 'That one looks like me!', 'Obviously, that is me.', 'I shall name it.', 200_000),
+  T('nap', 'Has a nap where it stands', ['work'], [1.2, 1.4, 1], 'Just five minutes.', 'Do not touch anything.', 'Resting my eyes.', 240_000),
+  T('field-study', 'Looks closely at the nearest piece', ['work'], [1.6, 1, 3], 'Ooh, what is it?', 'I have seen better.', 'Fascinating.', 120_000),
+  T('high-five', 'Walks over for a high five', ['work'], [2, 1, 1], 'Up here!', 'Fine. Once.', 'Contact.', 150_000),
+  T('dust-off', 'Shakes the dust out of its shell', ['work'], [1.4, 1.8, 1], 'So much sand.', 'Dust. Everywhere.', 'Better.', 150_000),
+  // off the ground, among the pieces that float there (float.ts)
+  T('balloon', 'Blows itself up like a balloon and floats off', ['work'], [2.6, 1.8, 1], 'Deep breath!', 'I am not inflated. Usually.', 'Displacing some air.', 240_000),
+  T('bubble-ride', 'Goes up in a soap bubble and runs in it', ['work'], [1.2, 0.8, 1], 'Look, I am rolling!', 'My private sphere.', 'A closed environment.', 300_000),
+  T('moon-hop', 'Hops from piece to piece, light as on the moon', ['work'], [1.4, 1.4, 0], 'Boing… boing…', 'One small step.', 'One sixth gravity.', 240_000),
+  T('string-lift', 'Is taken up by a piece on a string', ['work'], [1.2, 1.2, 0.4], 'Take me up!', 'Taxi.', 'An aerial survey.', 240_000),
+  T('jelly-swim', 'Swims through the air between the pieces', ['work'], [0, 0, 2.6], 'Swim, swim!', 'I do not swim.', 'The air is lovely.', 180_000),
   T('earth-comet', 'Rides a rock past the planet', ['kardashev'], [3, 3, 2], 'Hold on tight!', 'Make a wish.', 'Period: nine seconds.', 60_000),
 ];
 /** These take the whole picture with them: the lights go out, a heading loses its letters, the page leans. Good to look up at, bad to be
@@ -83,20 +101,29 @@ export const STILL_MS = 25_000;
 export const trickOf = (id: string): TrickDef | undefined => TRICKS.find(t => t.id === id);
 
 /** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). `ownOnly`: leave out what can happen anywhere. `still`: the player is doing nothing. */
+/** Of its own accord it only does what is on the programme (scenes.ts); the rest is there for whoever asks for it by name. */
 export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random, ownOnly = false, still = true): TrickDef | null {
-  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && (still || !TAKES_THE_SCREEN.has(t.id)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
+  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && (still || !TAKES_THE_SCREEN.has(t.id)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs && programmed(t.id, c) > 0);
   // what belongs to the tab comes up more often than what can happen anywhere
-  const w = (t: TrickDef) => t.weight[c] * (t.tabs === 'any' ? 1 : 1.8);
+  const w = (t: TrickDef) => programmed(t.id, c) * (t.tabs === 'any' ? 1 : 1.8);
   let r = rnd() * open.reduce((s, t) => s + w(t), 0);
   for (const t of open) { r -= w(t); if (r <= 0) return t; }
   return open[open.length - 1] ?? null;
 }
 
-export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number; /** feet this far above y; the shadow stays at y */ lift?: number }
+export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number | 'soil'; /** feet this far above y; the shadow stays at y */ lift?: number; /** full of air: 0 as it always is … 1 as round as it gets */ puff?: number }
 export interface TrickPort extends ActPort {
   art: Stagecraft;
   /** put it somewhere every frame until `f` returns null. `t` in seconds. True if it ran to the end. */
-  drive(f: (t: number, dt: number) => Pose | null, o?: { legs?: boolean }): Promise<boolean>;
+  drive(f: (t: number, dt: number) => Pose | null, o?: { legs?: boolean; /** it is in the ground: no shadow, and legs folded */ below?: boolean }): Promise<boolean>;
+  /** how far it may go to either side: beside the inventory, not in front of it */
+  left: number; right: number;
+  /** the ground, where there is one that can be dug */
+  soil: Soil | null;
+  /** a clod of earth thrown up from the ground */
+  clod(x: number, y: number, dir: 1 | -1): void;
+  /** turn the eyes that way */
+  look(d: 1 | -1 | 0): void;
   /** hold a pose until the next one (not waited for) */
   pose(clip: string): void;
   seen(selector: string, limit?: number, partly?: boolean): { el: HTMLElement; box: Box }[];
@@ -107,7 +134,7 @@ export interface TrickPort extends ActPort {
   /** where its claw is on the screen this moment: ropes, threads and throws start there */
   claw(side?: 'L' | 'R'): { x: number; y: number };
   /** get a thing out from behind the shell and hold on to it (null: put it back). True once it is in the claw. */
-  take(kind: 'rope' | 'spool' | 'hole' | 'hammer' | null): Promise<boolean>;
+  take(kind: 'rope' | 'spool' | 'hole' | 'hammer' | 'marker' | null): Promise<boolean>;
   /** the thing leaves the claw here and now (thrown, let go) */
   letGo(): void;
   /** it is stuck until the player has clicked it this many times; `hit` is called at each click. 0 = free again */
@@ -116,7 +143,13 @@ export interface TrickPort extends ActPort {
   trapped(): number;
   /** legs turning under it without going anywhere, px per s (0 = off) */
   spin(speed: number): void;
+  /** where a piece is at this moment: it may have been moved since the scene began */
+  where(t: Thing): Pt | null;
   grab(t: Thing): { at(): Pt; move(x: number, y: number): boolean; drop(): void } | null;
+  /** may this piece be pushed that way? Not if it would run into another one: two pieces that meet are the player's business. */
+  free(t: Thing, dx: number, dy: number, by: number): boolean;
+  /** a small sound of something that happens to it */
+  noise(id: 'pop' | 'hiss' | 'puff' | 'plip' | 'crackle' | 'clack', vol?: number, rate?: number): void;
   filter(css: string): void;
 }
 
@@ -525,34 +558,9 @@ export async function runTrick(id: TrickId, p: TrickPort): Promise<void> {
       if (await p.leap({ x: cx(p, p.here().x + 120), y: floor(p) }, { clear: 90, quick: true })) await p.play('cheer-victory-pose');
       return;
     }
-    case 'item-tow': {
-      const t = p.things[Math.floor(p.rnd() * p.things.length)]; if (!t) return;
-      const side: 1 | -1 = t.x > W / 2 ? -1 : 1, a = { x: cx(p, t.x + side * Math.max(S * 2.6, W * 0.2)), y: floor(p) }; if (!await p.go(a)) return;
-      p.face(side === 1 ? -1 : 1);
-      // the coil comes out of the shell; the loop grows out of the coil
-      if (!await p.take('rope')) return; const s = art.sheet('crew-rope'), rope = art.draw(s, 'path', {}), loop = art.draw(s, 'ellipse', { rx: 1, ry: 1 }), set = (e: SVGElement, q: Record<string, number>) => { for (const k in q) e.setAttribute(k, q[k].toFixed(1)); };
-      const RX = t.w * 0.42, RY = t.w * 0.16; let L = { x: p.claw().x, y: p.claw().y };
-      const line = (c: { x: number; y: number }, sag: number) => rope.setAttribute('d', `M${c.x.toFixed(1)} ${c.y.toFixed(1)} Q${((c.x + L.x) / 2).toFixed(1)} ${((c.y + L.y) / 2 + sag).toFixed(1)} ${L.x.toFixed(1)} ${L.y.toFixed(1)}`);
-      p.pose('lasso-twirl');
-      if (!await p.drive(u => { const c = p.claw(), k = sm(u / 0.7), sp = u * 12; L = { x: c.x + Math.cos(sp) * 30 * k, y: c.y - 30 * k + Math.sin(sp) * 9 * k }; set(loop, { cx: L.x, cy: L.y, rx: Math.max(1, RX * k), ry: Math.max(1, RY * k) }); line(c, 8); return u > 1.5 && Math.cos(sp) * -side > 0.7 ? null : u > 2.4 ? null : a; })) return;
-      p.pose('throw-over'); const from = L, T1 = 0.32 + Math.hypot(t.x - L.x, t.y - L.y) / 1500;
-      // it flies like anything else that is thrown
-      if (!await p.drive(u => { const k = Math.min(1, u / T1), c = p.claw(); L = { x: lerp(from.x, t.x, k), y: lerp(from.y, t.y, k) - 4 * 46 * k * (1 - k) }; set(loop, { cx: L.x, cy: L.y }); line(c, -14 + 26 * k); return u > T1 ? null : a; })) return;
-      const g = p.grab(t); if (!g) { p.letGo(); return p.play('emotion-confused').then(() => undefined); }
-      if (!await p.drive(u => { const k = sm(u / 0.22); set(loop, { rx: lerp(RX, t.w * 0.33, k), ry: lerp(RY, t.w * 0.12, k) }); line(p.claw(), lerp(12, 0, k)); return u > 0.24 ? null : a; })) { g.drop(); return; }
-      say(); const o = g.at(), way = Math.hypot(a.x - o.x, a.y - S * 0.4 - o.y) || 1, ux = (a.x - o.x) / way, uy = (a.y - S * 0.4 - o.y) / way, most = Math.max(20, Math.min(way - S * 1.5, S * 1.9)); let held = true, gone = 0, pv = 0, next = 0;
-      const ok = await p.drive((u, dt) => {
-        if (u > 3 || !held) return null; if (u > next) { next += 1.05; p.pose('rope-haul'); }
-        // heave by heave: each pull gives it a tug, and it slides a little and stops
-        const beat = (u % 1.05) / 1.05, pull = beat > 0.2 && beat < 0.55 ? 1 : 0; pv += (pull * most * 3.4 - pv * 6) * dt; gone = Math.min(most, gone + pv * dt); held = g.move(o.x + ux * gone, o.y + uy * gone); L = { x: o.x + ux * gone, y: o.y + uy * gone }; set(loop, { cx: L.x, cy: L.y }); line(p.claw(), pull ? 0 : 9 * (1 - Math.min(1, pv / 60)));
-        return { x: a.x + side * (pull ? 5 : 0) * sm((beat - 0.2) * 6), y: a.y, rot: side * (5 + 5 * pull) };
-      }, { legs: true });
-      g.drop(); if (!ok) return;
-      // the loop slips off and the rope is wound back in
-      p.pose('object-polish'); const back = L; if (!await p.drive(u => { const k = sm(u / 0.5), c = p.claw(); L = { x: lerp(back.x, c.x, k), y: lerp(back.y, c.y, k) - Math.sin(k * Math.PI) * 24 }; set(loop, { cx: L.x, cy: L.y, rx: Math.max(1, t.w * 0.33 * (1 - k)), ry: Math.max(1, t.w * 0.12 * (1 - k)) }); line(c, 10); return u > 0.52 ? null : p.here(); }, { legs: true })) return;
-      s.remove(); await p.take(null); await p.play('push-done');
-      return;
-    }
+    case 'item-tow': return lasso(p, say);
+    case 'burrow': case 'sand-drawing': case 'pebble': case 'stargaze': case 'nap': case 'field-study': case 'high-five': case 'dust-off': return runScene(id, p, say);
+    case 'balloon': case 'bubble-ride': case 'moon-hop': case 'string-lift': case 'jelly-swim': return roomToFloat(p) ? runFloat(id, p, say) : runScene('dust-off', p, () => p.say(trickOf('dust-off')!.say[p.c]));
 
     /* ── the graph ── */
     case 'graph-swing': {

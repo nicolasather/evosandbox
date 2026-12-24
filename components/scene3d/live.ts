@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { lookOf } from './looks';
 import { PLOTS, marksOf } from './marks';
+import { forLines } from '@/components/timeline3d/shapes';
 import { placeOf, PLACES, type Place } from './places';
 import { Drawer, World, hex, type RGB } from './world';
 
@@ -10,20 +11,20 @@ const read = (name: string, or: string) => { const v = getComputedStyle(document
 
 export class Live {
   readonly canvas = document.createElement('canvas'); private gl: THREE.WebGLRenderer; private pen: Drawer; private world: World | null = null; place: Place | null = null; private scale = 1; private w = 1; private h = 1; t = 40;
-  /** `lite`: fewer things and a smaller shadow map */
+  /** `lite`: fewer things and a coarser land */
   constructor(readonly lite: boolean, keep = false) {
-    const c = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: keep }); if (!c) throw new Error('no webgl2');
-    this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, context: c }); this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.toneMapping = THREE.NoToneMapping; this.gl.autoClear = false; this.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'; this.pen = new Drawer(this.gl, lite);
+    const c = this.canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: keep }); if (!c) throw new Error('no webgl2');
+    this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, context: c }); this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.toneMapping = THREE.NoToneMapping; this.gl.autoClear = false; this.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'; this.pen = new Drawer(this.gl); this.gl.sortObjects = true;
   }
   private found: ReadonlySet<string> = new Set(); private up = new Set<string>();
   /** what the player has made: it stands in the land. What is new since the last call is built before the player's eyes. Says whether something was. */
   grow(found: ReadonlySet<string>): boolean { this.found = found; const w = this.world, p = this.place; if (!w || !p) return false; const now = marksOf(p.id, found); if ([...this.up].some(id => !now.some(m => m.id === id))) { this.place = null; this.show(p.id); return true; } // started over: the land is as it was
-    let news = false; for (const m of now) if (!this.up.has(m.id)) { this.up.add(m.id); m.make(w, PLOTS[p.id][m.id], true); news = true; } return news; }
-  show(id: string) { const p = placeOf(id) ?? PLACES[0]; if (p === this.place) return; this.world?.dispose(); this.place = p; const w = new World(this.pen.form, p.air, p.land, this.lite); w.ground(p.color); p.build(w); this.up.clear(); for (const m of marksOf(p.id, this.found)) { this.up.add(m.id); m.make(w, PLOTS[p.id][m.id], false); } this.world = w; this.pen.air(p.air); w.step(this.t, 0.016); }
-  dress() { const theme = document.documentElement.dataset.theme ?? 'dark'; this.pen.dress(lookOf(theme), srgb(read('--ink-0', '#0b0b0c')), srgb(read('--bone', '#e9e5dd')), srgb(read('--ochre', '#c9974a'))); }
+    let news = false; for (const m of now) if (!this.up.has(m.id)) { this.up.add(m.id); forLines(() => m.make(w, PLOTS[p.id][m.id], true)); news = true; } return news; }
+  show(id: string) { const p = placeOf(id) ?? PLACES[0]; if (p === this.place) return; this.world?.dispose(); this.place = p; const w = new World(this.pen.pens, p.air, p.land, this.lite); w.ground(p.color); this.up.clear(); forLines(() => { p.build(w); for (const m of marksOf(p.id, this.found)) { this.up.add(m.id); m.make(w, PLOTS[p.id][m.id], false); } }); this.world = w; this.pen.air(p.air); this.pen.begin(this.t); w.step(this.t, 0.016); }
+  dress() { const theme = document.documentElement.dataset.theme ?? 'dark'; this.pen.dress(lookOf(theme), srgb(read('--ink-0', '#0b0b0c')), srgb(read('--bone', '#e9e5dd')), srgb(read('--ochre', '#c9974a'))); this.size(this.w, this.h, this.scale); }
   /** resolves when the first picture can be drawn without a pause (or after a while, whatever the driver says) */
   async warm() { const w = this.world; if (w) await Promise.race([this.pen.warm(w), new Promise(r => setTimeout(r, 9000))]); }
-  size(w: number, h: number, scale: number) { this.w = w; this.h = h; this.scale = scale; const r = Math.min(window.devicePixelRatio || 1, 1.25) * scale; this.gl.setPixelRatio(r); this.gl.setSize(w, h, false); this.pen.size(w, h, r); }
+  size(w: number, h: number, scale: number) { this.w = w; this.h = h; this.scale = scale; const dot = lookOf(document.documentElement.dataset.theme ?? 'dark').pixel, r = (dot > 1 ? 1 / dot : Math.min(window.devicePixelRatio || 1, 2)) * scale; this.canvas.style.imageRendering = dot > 1 ? 'pixelated' : ''; this.gl.setPixelRatio(r); this.gl.setSize(w, h, false); this.pen.size(w, h, r); }
   point(x: number, y: number) { this.pen.px = x; this.pen.py = y; }
   frame(dt: number) { if (!this.world || !this.place) return; this.t += dt; this.world.step(this.t, dt); this.pen.aim(this.place.land(0, 0), this.t); this.pen.draw(this.world, this.t); }
   /** the player touches the picture: whoever is there takes fright, water splashes, the ground gives dust. Says what was touched. */

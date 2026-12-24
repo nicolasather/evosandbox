@@ -1,5 +1,6 @@
 import { civilizationIndex, progressionState, validUnlocked, type ProgressionData } from '@/lib/civprog';
 import { diffNews, worldEvent, TEMPLATES } from './engine';
+import { withPeople, type PeopleDeps } from './people';
 import { addEvents, type NewsFeed } from './feed';
 import type { ItemInfo, NewsContext, NewsGeo, NewsSnapshot } from './types';
 
@@ -14,6 +15,8 @@ export interface NewsDeps {
   majorOf?: (id: string) => { detail?: string } | undefined;
   /** runtime AI items the player holds, by id */
   extra?: ReadonlyMap<string, ItemInfo>;
+  /** the scale, for news about people (lib/news/people); without it the news is about things only */
+  people?: PeopleDeps;
   seed: string;
 }
 
@@ -56,5 +59,6 @@ export function advanceNews(feed: NewsFeed, prev: NewsSnapshot, unlocked: Readon
     const w = worldEvent(deps.seed, feed.worldCount, validUnlocked(deps.data, unlocked), feed.nextSeq + events.length, TEMPLATES);
     if (w) events = [...events, w];
   }
+  if (deps.people) events = withPeople(events, feed.events, prev, unlocked, deps.people, id => deps.extra?.get(id)?.name ?? deps.nameOf(id), deps.seed, feed.nextSeq);
   return { feed: addEvents(feed, events), snapshot: next };
 }

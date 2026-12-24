@@ -11,6 +11,7 @@ import type { FrameInfo } from './scene';
 import { syncEarth } from './sync';
 import { BY_ID, spanText } from './worlds';
 import { fitStops, TimeBar } from '@/components/space/TimeBar';
+import { EarthStory } from './EarthStory';
 import css from './Kardashev.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
@@ -25,6 +26,9 @@ export const gainText = (g: number) => `+${g >= 0.00005 ? g.toFixed(5) : g.toFix
 /** What the number said when the tab was last on screen: it counts up from there. */
 let lastShown: number | null = null;
 
+/** height of the eye, in Earth radii, at which the facts appear (the tab opens at about 2.3) */
+const STORY_AT = 2.05;
+
 export function EarthView({ engine, version, onOpen }: { engine: Engine; version: number; onOpen?: (id: string) => void }) {
   const touch = useCoarsePointer();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
@@ -36,6 +40,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   /** goes up when the graphics driver dropped the Earth and a new one has to be made */
   const [take, setTake] = useState(0);
   const [touched, setTouched] = useState(false);
+  /** how close the eye is to the Earth: the facts beside it come when one comes closer, and change near the ground */
+  const [close, setClose] = useState<'far' | 'planet' | 'street'>('far'); const closeNow = useRef<'far' | 'planet' | 'street'>('far');
   /** how far back the player is looking; null = the present */
   const [at, setAt] = useState<number | null>(null);
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
@@ -56,6 +62,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
     let dead = false; const host = earthHost(); const el = box.current!; const cv = host.canvas;
     const onFrame = (f: FrameInfo) => {
       const far = f.wide > 0.35;
+      const c = f.focus !== 'earth' || far || f.height > (closeNow.current === 'far' ? STORY_AT : STORY_AT * 1.1) ? 'far' : f.height < 0.03 ? 'street' : 'planet'; if (c !== closeNow.current) { closeNow.current = c; setClose(c); }
       if (view.current) { const t = `${far ? 'Solar system' : BY_ID.get(f.focus)?.name ?? ''}, ${spanText(f.km)} across`; if (view.current.textContent !== t) view.current.textContent = t; }
       if (credit.current) { const on = f.wide > 0.02 || f.focus !== 'earth' ? '1' : '0'; if (credit.current.style.opacity !== on) credit.current.style.opacity = on; }
       const b = labels.current; if (!b) return;
@@ -135,6 +142,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
           </p>
         )}
       </div>
+
+      <EarthStory year={year.year} k={k} shown={load === 'ready' && close !== 'far'} near={close === 'street'} touch={touch} />
 
       <TimeBar value={at === null || now <= 0 ? 1 : at / now} stops={stops} first="First people" last="Now" away={!!past} bubble={past ? yearText(year.year) : 'Slide back in time'}
         label="Look back in time. Slide left to see the Earth as it was." valueText={`${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { setTouched(true); setAt(v > 0.985 ? null : v * now); }} />

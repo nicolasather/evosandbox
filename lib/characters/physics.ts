@@ -3,6 +3,8 @@
    own rate, with a fixed 1/120 s step so 30, 60 and 144 Hz screens all move the same. Transforms only. */
 
 import { stepHand } from './hands';
+import { soilNow } from './soil';
+import { LEGS, LegRig, place, restOf, type P } from './legs';
 
 export interface SpringState { x: number; v: number }
 export const STEP = 1 / 120;
@@ -40,31 +42,37 @@ export function legPose(cycle: number, phase: number, gait: number, swing = 13, 
   const a = (cycle + phase) * Math.PI * 2;
   return { r: swing * gait * Math.sin(a), y: -lift * gait * Math.max(0, -Math.cos(a)) };
 }
-/** What kind of step goes with a speed (px/s, for a creature of `size` px whose hips are `leg` of its size above the ground): how far the
- *  legs swing, how high the feet come up, how much ground one whole cycle covers (share of the size) and how much of it is a run, with
- *  both feet off the ground. `reach` < 1: short legs set wide apart, which take more and smaller steps. While a foot is down it stays where it is: that is what decides the length of a stride. Pure. */
-export function gaitFor(speed: number, size: number, leg: number, reach = 1): { swing: number; lift: number; stride: number; run: number } {
-  const v = speed / size, t = Math.min(1, Math.max(0, (v - 0.8) / 3.4)), run = Math.min(1, Math.max(0, (v - 2.3) / 1.7)), swing = (15 + 21 * t) * reach;
-  return { swing, lift: 4 + 5.5 * t, run, stride: 4 * leg * Math.sin((swing * Math.PI) / 180) * (1 + 0.75 * run) };
-}
-/** How the body rides on the legs: up over the standing leg when walking, up between two steps when running; from side to side with the
- *  weight. `cycle` as in legPose. Heights are in hundredths of its size, turns in degrees. Pure. */
-export function ride(cycle: number, gait: number, run: number): { y: number; roll: number } {
-  const c = Math.cos(cycle * Math.PI * 4), walk = (c * 0.5 + 0.5) * 2.1, leap = (0.5 - c * 0.5) * 4.6;
-  return { y: -gait * (walk * (1 - run) + leap * run), roll: gait * (3.4 - 1.6 * run) * Math.sin(cycle * Math.PI * 2) };
-}
-
 /** How the body meets a landing: the push (per second) given to the squash spring by a fall of `vy` px/s. Pure. */
 export const landingPush = (vy: number): number => -Math.min(5.2, Math.max(0, vy - 120) * 0.0036);
 /** How a leg hangs in the air: together and trailing on the way up, spread and reaching for the ground on the way down (degrees outwards). Pure. */
 export const airLeg = (vy: number): number => Math.max(-20, Math.min(24, vy * 0.026));
 
-interface Walk { x: number; y: number; cycle: number; gait: number; /** px/s over the ground, smoothed */ pace: number; lean: SpringState; air: number; aloft: boolean; vy: number; hang: number }
-
+interface Walk { x: number; y: number; /** 0 standing … 1 walking */ gait: number; /** how fast it goes over the ground, smoothed, px/s */ vx: number; vy: number; lean: SpringState; air: number; aloft: boolean; fall: number; hang: number; legs: LegRig | null; way: number }
 interface Body { walk?: Walk; x: number; y: number; vx: number; vy: number; springs: Map<Element, SpringState> }
 
+const through = (m: DOMMatrix, p: P): P => ({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
+
+/** What becomes of each of them when it is full of air: the ball it turns into (middle, half its width and height), how its shell stretches
+ *  (about a point, by how much), where the arms, the face and what stands on the head are pushed to. In the units of the picture (100 × 100). */
+interface Puffed { ball: [x: number, y: number, rx: number, ry: number]; skin: [x: number, y: number, sx: number, sy: number]; head: [dy: number, size: number, about: number]; arm: [dx: number, dy: number]; top: number }
+export const PUFFED: Readonly<Record<string, Puffed>> = {
+  kip: { ball: [50, 42, 43, 38], skin: [50, 72, 0.24, 0.72], head: [-15, 0.22, 60], arm: [8, -3], top: -27 },
+  vex: { ball: [50, 53, 37, 32], skin: [50, 62, 1.1, 0.35], head: [-15, 0.1, 40], arm: [23, 5], top: 0 },
+  orra: { ball: [50, 38, 42, 38], skin: [50, 58, 0.36, 0.42], head: [-10, 0.16, 44], arm: [11, -2], top: 0 },
+};
+function blowUp(rig: Element, who: string, p: number, now: number): void {
+  const parts = rig.querySelectorAll('[data-blow]'), ball = rig.querySelector<SVGGElement>('[data-bulge]'), P = PUFFED[who]; if (!ball || !P) return;
+  if (!p) { if (!ball.hasAttribute('transform')) return; ball.removeAttribute('transform'); parts.forEach(e => e.removeAttribute('transform')); return; }
+  const k = Math.max(0, p), q = 1 + 0.018 * Math.sin(now / 190) * k, z = Math.min(1, k * 1.6), [bx, by, rx, ry] = P.ball, y0 = 60, f = (v: number) => v.toFixed(3);
+  ball.setAttribute('transform', `translate(${bx} ${f(y0 + (by - y0) * k)}) scale(${f(rx * (0.35 * z + 0.65 * k) * q)} ${f(ry * (0.3 * z + 0.7 * k) / q)})`);
+  parts.forEach(e => {
+    const as = e.getAttribute('data-blow'), [sx0, sy0, sx, sy] = P.skin;
+    e.setAttribute('transform', as === 'skin' ? `translate(${sx0} ${sy0}) scale(${f((1 + sx * k) * q)} ${f((1 + sy * k) / q)}) translate(${-sx0} ${-sy0})` : as === 'head' ? `translate(50 ${f(P.head[2] + P.head[0] * k)}) scale(${f(1 + P.head[1] * k)}) translate(-50 ${-P.head[2]})` : as === 'top' ? `translate(0 ${f(P.top * k)})` : `translate(${f((as === 'armL' ? -1 : 1) * P.arm[0] * k)} ${f(P.arm[1] * k)})`);
+  });
+}
+
 /** Run the springs for every `.crew-rig` under `scope()`. Returns a stop function. */
-export function startSprings(scope: () => readonly Element[], onFrame?: (dt: number) => void): () => void {
+export function startSprings(scope: () => readonly Element[], onFrame?: (dt: number) => void, /** a foot has come down */ onDown?: (actor: HTMLElement, p: P, hard: number) => void): () => void {
   if (typeof window === 'undefined' || !window.requestAnimationFrame) return () => {};
   const bodies = new WeakMap<Element, Body>();
   let raf = 0, last = performance.now();
@@ -89,57 +97,70 @@ export function startSprings(scope: () => readonly Element[], onFrame?: (dt: num
       const ax = jumped ? 0 : Math.max(-4000, Math.min(4000, (vx - b.vx) / dt));
       const ay = jumped ? 0 : Math.max(-4000, Math.min(4000, (vy - b.vy) / dt));
       b.x = cx; b.y = cy; b.vx = jumped ? 0 : vx; b.vy = jumped ? 0 : vy;
-      // the legs walk only as fast as the ground really goes by, so the feet never slide or run on the spot
-      const at = grounds[i], air = !actors[i] || actors[i]!.hasAttribute('data-air') || actors[i]!.hasAttribute('data-hover');
+      const actor = actors[i], who = rig.getAttribute('data-char') ?? '', at = grounds[i], wide = Math.max(40, at?.width ?? 84);
       const gx = at ? at.left + at.width / 2 : cx, gy = at ? at.top + at.height / 2 : cy;
-      const w = (b.walk ??= { x: gx, y: gy, cycle: 0, gait: 0, pace: 0, lean: { x: 0, v: 0 }, air: 0, aloft: false, vy: 0, hang: 0 });
-      const vUp = jumped || !at ? 0 : (gy - w.y) / dt; // screen px/s, down is positive
-      const went = Math.hypot(gx - w.x, gy - w.y); w.x = gx; w.y = gy;
-      const extra = Number(actors[i]?.dataset.treadmill ?? 0); // ground that moves under it (a turning globe), px/s
-      const speed = air || jumped ? 0 : went / dt + Math.abs(extra);
-      const wide = Math.max(40, at?.width ?? 84), hips = rig.getAttribute('data-char') === 'vex' ? 0.34 : 0.28;
-      const ease = 1 - Math.exp(-dt * 12);
-      w.pace += (speed - w.pace) * ease;
-      const g = gaitFor(w.pace, wide, hips, rig.getAttribute('data-char') === 'kip' ? 0.68 : 1);
-      if (!air && !jumped) w.cycle += (went + Math.abs(extra) * dt) / (g.stride * wide);
-      w.gait += (Math.min(1, speed / 90) - w.gait) * ease;
-      w.air += ((air ? 1 : 0) - w.air) * ease;
+      const w = (b.walk ??= { x: gx, y: gy, gait: 0, vx: 0, vy: 0, lean: { x: 0, v: 0 }, air: 0, aloft: false, fall: 0, hang: 0, legs: LEGS[who] ? new LegRig(LEGS[who]) : null, way: 1 });
+      const legsG = w.legs ? rig.querySelector<SVGGElement>('[data-joint="legs"]') : null, bodyG = legsG ? rig.querySelector<SVGGElement>('[data-body] > [data-joint="body"]') : null, L = legsG?.getScreenCTM?.() ?? null, B = bodyG?.getScreenCTM?.() ?? null;
+      const flip = rig.parentElement, zoom = Number(flip?.style.scale || 1) || 1, way = flip?.dataset.facing === 'left' ? -1 : 1, u = (wide / 100) * zoom, tilt = (parseFloat(/rotate\((-?[\d.]+)deg/.exec(flip?.parentElement?.style.transform ?? '')?.[1] ?? '0') * Math.PI) / 180, tc = Math.cos(tilt), ts = Math.sin(tilt);
+      /** a point of the resting picture, on the ground it stands on */
+      const home = (p: P): P => { const x = (p.x - 50) * u * way, y = (p.y - 50) * u; return { x: gx + x * tc - y * ts, y: gy + x * ts + y * tc }; };
+      // a clip that takes the whole creature off the floor is a jump too; a short hop on tiptoe is not
+      const hop = L && at ? (home({ x: 50, y: 98 }).y - through(L, { x: 50, y: 98 }).y) / u : 0;
+      const air = !actor || actor.hasAttribute('data-air') || actor.hasAttribute('data-hover') || (hop > 9 && Math.abs(tilt) < 0.2);
+      const vUp = jumped || !at ? 0 : (gy - w.y) / dt, dx = gx - w.x, dy = gy - w.y; w.x = gx; w.y = gy;
+      const extra = Number(actor?.dataset.treadmill ?? 0); // ground that moves under it (a turning globe), px/s
+      const ease = 1 - Math.exp(-dt * 14), still = air || jumped;
+      w.vx += ((still ? 0 : dx / dt + extra) - w.vx) * ease; w.vy += ((still ? 0 : dy / dt) - w.vy) * ease;
+      const speed = Math.hypot(w.vx, w.vy); w.gait += (Math.min(1, speed / 90) - w.gait) * ease; w.air += ((air ? 1 : 0) - w.air) * ease;
       // the moment of take-off stretches it, the moment of landing squashes it, as hard as it really came down
       const squash = rig.querySelector('[data-spring="squash"]');
-      if (squash && actors[i]) {
+      if (squash && actor) {
         const q = b.springs.get(squash) ?? { x: 0, v: 0 };
-        if (w.aloft && !air) b.springs.set(squash, { x: q.x, v: q.v + landingPush(w.vy) });
+        if (w.aloft && !air) b.springs.set(squash, { x: q.x, v: q.v + landingPush(w.fall) });
         else if (!w.aloft && air && vUp < -60) b.springs.set(squash, { x: q.x, v: q.v + Math.min(2.2, -vUp * 0.0024) });
       }
-      w.aloft = air; if (air) w.vy += (Math.max(-2000, Math.min(2000, vUp)) - w.vy) * Math.min(1, dt * 30); else w.vy = 0;
-      w.hang += ((air ? airLeg(w.vy) : 0) - w.hang) * Math.min(1, dt * 13);
-      rig.querySelectorAll('[data-leg]').forEach(el => {
-        const ph = Number(el.getAttribute('data-leg')), p = legPose(w.cycle, ph, w.gait, g.swing * Number(el.getAttribute('data-span') ?? 1), g.lift);
-        const [hx, hy] = el.getAttribute('data-pivot')!.split(' ').map(Number);
-        // off the ground they follow the jump, with a slow paddle while it floats
-        const hang = (hx < 50 ? 1 : -1) * w.hang + w.air * 4 * Math.sin(now / 240 + ph * 6.28) * Math.max(0, 1 - Math.abs(w.vy) / 260);
-        el.setAttribute('transform', `translate(0 ${p.y.toFixed(2)}) rotate(${(p.r + hang).toFixed(2)} ${hx} ${hy})`);
-      });
+      w.aloft = air; if (air) w.fall += (Math.max(-2000, Math.min(2000, vUp || b.vy)) - w.fall) * Math.min(1, dt * 30); else w.fall = 0;
+      w.hang += ((air ? airLeg(w.fall) : 0) - w.hang) * Math.min(1, dt * 13);
+      let bob = 0, roll = 0, stride = 0;
+      if (w.legs && L && B && at) {
+        const det = L.a * L.d - L.b * L.c, whole = Math.abs(det) > u * u * 0.55; // while it turns round it has no width to stand on
+        if (jumped || w.way !== way || !whole) { w.legs.lift(); w.way = way; }
+        if (whole) {
+          const I = L.inverse(); w.legs.onDown = onDown && actor ? (p, hard) => onDown(actor, p, hard) : null;
+          if (extra) for (const f of w.legs.feet) if (!f.from) f.at.x -= extra * dt;
+          const soil = soilNow(), flat = !!soil && !air && !actor!.hasAttribute('data-below') && Math.abs(home({ x: 50, y: 100 }).y - soil.floor) < 7 && Math.abs(tilt) < 0.2;
+          const r = w.legs.step({ home, relief: flat ? x => soil!.at(x) : undefined, toRig: p => through(I, p), hip: p => through(I, through(B, p)), unit: u, vx: w.vx, vy: w.vy, air, hang: w.hang + (Math.abs(w.fall) < 260 ? 4 * Math.sin(now / 240) : 0) }, dt);
+          bob = r.bob; roll = r.roll; stride = (r.pose[0].tip.x - r.pose[0].hip.x - (restOf(w.legs.defs[0]).tip.x - restOf(w.legs.defs[0]).hip.x)) / 14;
+          const legs = rig.querySelectorAll('[data-bones]');
+          w.legs.feet.forEach((f, k) => {
+            const q = r.pose[k], z = f.rest, el = Array.from(legs).find(e => e.getAttribute('data-bones') === f.d.id); if (!el) return; const bone = el.children;
+            bone[0].setAttribute('transform', place(z.hip, z.a, q.hip, q.a)); bone[1].setAttribute('transform', place(z.a, z.b, q.a, q.b));
+            // a flat foot tips onto its toe on the way up and comes down on its heel
+            if (f.d.flat) { const t = f.from ? Math.sin((f.t / f.T) * 6.283) * 16 * Math.sign(w.vx || 1) * way * w.gait : air ? 14 * (f.rest.tip.x < 50 ? -1 : 1) : 0; bone[2].setAttribute('transform', `translate(${q.b.x.toFixed(2)} ${q.b.y.toFixed(2)}) rotate(${t.toFixed(1)}) translate(${(-z.b.x).toFixed(2)} ${(-z.b.y).toFixed(2)})`); }
+            else bone[2].setAttribute('transform', place(z.b, z.tip, q.b, q.tip));
+          });
+        }
+      }
       stepHand(rig, dt * 1000);
-      const mirror = rig.closest('[data-facing="left"]') ? -1 : 1;
-      // The body rides on the steps, leans into its speed, is late when it sets off and swings past when it stops. On a wall "sideways" is
-      // along the wall, so the speed over the ground is what counts, forwards being the way it faces.
-      const vx0 = jumped || air ? 0 : Math.min(420, w.pace), floats = rig.getAttribute('data-char') === 'orra';
-      w.lean = stepSpring(w.lean, 110, 11, 110 * (vx0 / 420) * (floats ? 17 : 11), dt);
-      const q0 = floats ? { y: -1.4 * Math.sin(now / 620) - 1.2 * w.gait * Math.sin(now / 210), roll: 1.6 * Math.sin(now / 900) } : ride(w.cycle, w.gait, g.run), sigh = 0.7 * (1 - w.gait) * Math.sin(now / 1450);
+      const mirror = way;
+      // The body rides on the steps, leans into its speed, is late when it sets off and swings past when it stops.
+      const go = still ? 0 : Math.max(-420, Math.min(420, Math.abs(tilt) < 0.2 ? w.vx * way : speed)), floats = !w.legs;
+      w.lean = stepSpring(w.lean, 110, 11, 110 * (go / 420) * (floats ? 17 : 12), dt);
+      const q0 = floats ? { y: -1.4 * Math.sin(now / 620) - 1.2 * w.gait * Math.sin(now / 210), roll: 1.6 * Math.sin(now / 900) } : { y: bob + 0.55 * Math.sin(now / 760) * (1 - w.gait), roll }, sigh = 0.7 * (1 - w.gait) * Math.sin(now / 1450);
       rig.querySelectorAll('[data-body]').forEach(el => {
         const beat = floats ? 1 + (0.012 + 0.03 * w.gait) * Math.sin(now / 210) : 1;
         el.setAttribute('transform', `translate(0 ${(q0.y * (1 - w.air)).toFixed(2)}) rotate(${(w.lean.x + (q0.roll + sigh) * (1 - w.air)).toFixed(2)} 50 74) translate(50 74) scale(${(1 / beat).toFixed(4)} ${beat.toFixed(4)}) translate(-50 -74)`);
       });
-      // arms go against the legs; at a run they swing wide and are carried high
+      blowUp(rig, who, Number(actor?.dataset.puff ?? 0), now);
+      // arms go against the legs
       rig.querySelectorAll('[data-swing]').forEach(el => {
-        const s = el.getAttribute('data-swing') === 'L' ? 1 : -1, [px, py] = el.getAttribute('data-pivot')!.split(' ').map(Number), far = rig.getAttribute('data-char') === 'vex' ? 1 : floats ? 0.25 : 0.42;
-        el.setAttribute('transform', `rotate(${((-s * (11 + 17 * g.run) * Math.sin(w.cycle * Math.PI * 2) * w.gait * far + s * 7 * g.run * w.gait * far) * (1 - w.air)).toFixed(2)} ${px} ${py})`);
+        const [px, py] = el.getAttribute('data-pivot')!.split(' ').map(Number), far = who === 'vex' ? 1 : 0.35;
+        el.setAttribute('transform', `rotate(${(Math.max(-1, Math.min(1, stride)) * 17 * (el.getAttribute('data-swing') === 'L' ? 1 : -1) * w.gait * far * (1 - w.air)).toFixed(2)} ${px} ${py})`);
       });
       rig.querySelectorAll('[data-spring]').forEach(el => {
         const name = el.getAttribute('data-spring')!;
         const k = KINDS[name]; if (!k) return;
-        const force = name === 'squash' ? k.k * Math.min(0.13, (b!.walk?.aloft ? Math.abs(b!.walk.vy) : 0) / 9000) : -(ax * mirror * k.gx - ay * k.gy) - Math.max(-520, Math.min(520, b!.vx)) * mirror * (k.drag ?? 0);
+        const force = name === 'squash' ? k.k * Math.min(0.13, (b!.walk?.aloft ? Math.abs(b!.walk.fall) : 0) / 9000) : -(ax * mirror * k.gx - ay * k.gy) - Math.max(-520, Math.min(520, b!.vx)) * mirror * (k.drag ?? 0);
         const s = stepSpring(b!.springs.get(el) ?? { x: 0, v: 0 }, k.k, k.c, force, dt);
         s.x = Math.max(-k.max, Math.min(k.max, s.x));
         b!.springs.set(el, s);

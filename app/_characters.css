@@ -155,6 +155,10 @@
 .crew-rig .lid,.crew-rig .iris{transition:transform .2s cubic-bezier(.3,.7,.3,1)}
 .crew-rig .iris{transform-origin:50px 60.5px}
 .crew-rig{--r:7.7px}.crew-rig[data-char="vex"]{--r:6.3px}
+/* it looks where it is going */
+.crew-rig .iris,.crew-rig .of-open .of-in{transition:transform .2s cubic-bezier(.3,.7,.3,1),translate .28s cubic-bezier(.3,.7,.3,1)}
+.crew-actor[data-look="right"] .crew-flip[data-facing="right"] :is(.iris,.of-open .of-in),.crew-actor[data-look="left"] .crew-flip[data-facing="left"] :is(.iris,.of-open .of-in){translate:2.1px 0}
+.crew-actor[data-look="left"] .crew-flip[data-facing="right"] :is(.iris,.of-open .of-in),.crew-actor[data-look="right"] .crew-flip[data-facing="left"] :is(.iris,.of-open .of-in){translate:-2.1px 0}
 .crew-rig[data-char="vex"] .iris{transform-origin:48.2px 24px}
 .crew-rig .lid{transform-origin:0 0}
 .crew-rig [data-lid]{transition:none}
@@ -189,7 +193,7 @@
 .crew-rig:is([data-face="happy"],[data-face="hearts"]) .om-happy,.crew-rig:is([data-face="angry"],[data-face="cry"]) .om-sad,.crew-rig:is([data-face="shocked"],[data-face="dizzy"]) .om-oh{opacity:1}
 .crew-rig:is([data-face="happy"],[data-face="hearts"],[data-face="angry"],[data-face="cry"],[data-face="shocked"],[data-face="dizzy"]) .om-calm{opacity:0}
 .crew-rig [data-spring]{will-change:transform}
-@media (prefers-reduced-motion:reduce){.crew-rig *{animation:none !important}.crew-ground,.crew-puff,.crew-copy,.crew-sheet,.crew-bit{display:none}}
+@media (prefers-reduced-motion:reduce){.crew-rig *{animation:none !important}.crew-ground,.crew-puff,.crew-print,.crew-clod,.crew-copy,.crew-sheet,.crew-bit{display:none}}
 
 /* ── hazards the crew leaves about (decor only; never takes the pointer) ── */
 .crew-prop{position:absolute;left:0;top:0;width:48px;height:40px;pointer-events:none;transition:opacity .5s}
@@ -249,9 +253,9 @@
 .crew-slit{position:fixed;pointer-events:none;background:#bff7ee;border-radius:50%}
 .crew-slit-left,.crew-slit-right{width:9px;height:140px}.crew-slit-top,.crew-slit-bottom{height:9px;width:140px}
 .crew-ring{position:fixed;width:100px;height:100px;border:7px solid #e9dfc6;border-radius:50%;pointer-events:none}
-.crew-bit{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#cbbd9f;pointer-events:none}
-.crew-bit-star{border-radius:0;background:#ffd24a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.crew-bit-paper{border-radius:0;height:13px;background:color-mix(in srgb,#c0452e calc(100% - var(--h)*30%),#e8b04a)}
+.crew-bit{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--fill);border:1.4px solid var(--pen);pointer-events:none}
+.crew-bit-star{border-radius:0;border:0;background:#ffd24a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.crew-bit-paper{border-radius:0;border:0;height:13px;background:color-mix(in srgb,#c0452e calc(100% - var(--h)*30%),#e8b04a)}
 .crew-dark{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 82%,rgba(8,6,10,.78) 100%)}
 .crew-dark~.crew-actor{z-index:1}
 .crew-tape{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(230,240,245,.07) 0 2px,transparent 2px 5px)}
@@ -279,8 +283,30 @@
 .crew-paper .crew-rig{filter:grayscale(1) contrast(1.35) brightness(1.18)}
 .crew-slab{position:fixed;left:0;top:0;width:128px;height:112px;margin:-104px 0 0 -64px;pointer-events:none;background:linear-gradient(160deg,#b7a88d,#8f7f64);clip-path:polygon(8% 12%,30% 0,62% 6%,92% 3%,100% 40%,94% 82%,70% 100%,34% 94%,6% 98%,0 52%)}
 .crew-pit{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#120d0b 45%,rgba(60,38,24,.85) 70%,transparent 74%)}
+/* ── what they do to the ground (lib/characters/scenes): drawn with the same pen as the land itself ── */
+.crew-lane{--pen:color-mix(in srgb,var(--bone,#ddd) 74%,var(--ink-0,#000));--fill:color-mix(in srgb,var(--ink-0,#000) 92%,var(--bone,#ddd))}
+.crew-land,.crew-rope{stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round;z-index:-1}
+.crew-land-front{z-index:3}
+.crew-land .pit{fill:color-mix(in srgb,var(--ink-0,#000) 55%,#000);stroke-width:1.6}
+.crew-land .soil{fill:var(--fill);stroke-width:1.6}
+.crew-land .fine{stroke-width:1;opacity:.75}
+.crew-land .sand{stroke-width:2.2;opacity:.85}
+.crew-land .stick{stroke:#a5794a;stroke-width:3.4}
+.crew-land .stone{fill:var(--fill);stroke-width:1.7}
+.crew-land .star{stroke-width:1.7}
+.crew-rope{z-index:2}.crew-rope .under{stroke:#6d4a24;stroke-width:4.6}.crew-rope .twist{stroke:#d9b27c;stroke-width:2.6;stroke-dasharray:4 3.2;stroke-linecap:butt}
+.crew-clod{position:fixed;left:0;top:0;width:var(--w,7px);height:calc(var(--w,7px)*.8);margin:-4px 0 0 -4px;border:1.4px solid var(--pen);border-radius:45% 55% 40% 60%;background:var(--fill);pointer-events:none}
+/* full of air (lib/characters/float): the skin behind the shell shows only then */
+.bulge:not([transform]){display:none}
+/* the ground itself (lib/characters/soil): two sheets, one behind the crew and one in front of it */
+.crew-soil{position:absolute;left:0;top:0;height:150px;z-index:-1;color:var(--pen);pointer-events:none}.crew-soil-front{z-index:3}.crew-soil[hidden]{display:none}
+.crew-lane[data-tucked] .crew-soil{visibility:hidden}
+/* a footstep: a small mark, gone with the wind */
+.crew-print{position:absolute;left:0;top:0;width:9px;height:3px;margin:-1.5px 0 0 -4.5px;border:1.2px solid var(--pen);border-top-color:transparent;border-radius:50%;pointer-events:none;animation:crew-print 3.2s ease-in forwards}
+@keyframes crew-print{0%{opacity:.6}100%{opacity:0}}
+.crew-lane[data-tucked] .crew-print{visibility:hidden}
 /* what a landing kicks up */
-.crew-puff{position:absolute;left:0;top:0;width:12px;height:12px;margin:-9px 0 0 -6px;border-radius:50%;background:#cbbd9f;opacity:.75;pointer-events:none;animation:crew-puff .55s ease-out forwards}
+.crew-puff{position:absolute;left:0;top:0;width:9px;height:9px;margin:-7px 0 0 -5px;border-radius:50%;border:1.3px solid var(--pen);opacity:.6;pointer-events:none;animation:crew-puff .55s ease-out forwards}
 @keyframes crew-puff{to{translate:var(--dx) var(--dy);scale:2.1;opacity:0}}
 .crew-shadow{position:absolute;left:0;top:0;width:62px;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,14,8,.55),transparent 70%);pointer-events:none;will-change:transform}
 @media (prefers-reduced-motion:reduce){.dive-sos,.dive-sos-peek,.dive-sos-bubble{animation:none}}

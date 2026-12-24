@@ -1,0 +1,343 @@
+{
+ "_note": "The big ones, shown in the middle of the screen. canon: the first time the item is made. scale: when humanity passes k on the Kardashev scale.",
+ "canon": [
+  {
+   "item": "controlled_fire",
+   "t": "Fire is ours",
+   "d": "A flame that stays, and does as it is told. From tonight people cook, keep warm and talk after dark.",
+   "f": "Every later power, from the furnace to the rocket, starts at this hearth."
+  },
+  {
+   "item": "language",
+   "t": "Now we can say it",
+   "d": "Words for what is not here: yesterday, the far valley, a plan for tomorrow.",
+   "f": "What one of them learns, all of them can know."
+  },
+  {
+   "item": "clothing",
+   "t": "Dressed for the ice",
+   "d": "A coat turns a warm-country animal into one that can live anywhere.",
+   "f": "Body lice, which live only in clothes, split off from head lice at least 80,000 years ago. That is how we can date the first wardrobe."
+  },
+  {
+   "item": "cave_art",
+   "t": "Someone has drawn a horse",
+   "d": "It is not a horse. It is a wall. And everybody sees a horse.",
+   "f": "A mind that can do this can also draw a map, a letter and a plan."
+  },
+  {
+   "item": "water_crossing",
+   "t": "Beyond the last beach",
+   "d": "People leave the shore without seeing the other one, and arrive.",
+   "f": "Australia was never joined to Asia. Its first people came by sea."
+  },
+  {
+   "item": "settlement",
+   "t": "They are staying",
+   "d": "The camp has become a place. It has a name, a graveyard and quarrels with the neighbours.",
+   "f": "For the first time, things too heavy to carry are worth owning."
+  },
+  {
+   "item": "agriculture",
+   "t": "The great bargain: farming",
+   "d": "More food from less land, more children, harder work, and a new fear: the bad harvest.",
+   "f": "Farming was invented separately in at least half a dozen parts of the world."
+  },
+  {
+   "item": "domestication",
+   "t": "The wild ones move in",
+   "d": "Sheep, goats, cattle and pigs now belong to the family.",
+   "f": "Today farm animals weigh about ten times as much as all wild mammals on land and in the sea together."
+  },
+  {
+   "item": "city",
+   "t": "A city",
+   "d": "So many people that nobody knows them all. Someone has to bake, someone has to judge, someone has to clean.",
+   "f": "In 1800 fewer than one person in ten lived in a town. Today it is more than half."
+  },
+  {
+   "item": "writing",
+   "t": "The end of forgetting",
+   "d": "Marks in clay hold a word until someone comes and lets it out.",
+   "f": "All that happened before this is called prehistory. All that comes after can speak for itself."
+  },
+  {
+   "item": "law",
+   "t": "The same rule for tomorrow",
+   "d": "A rule that is written down does not change with the mood of the king.",
+   "f": "The oldest laws we can still read are from Ur, about 2100 BCE."
+  },
+  {
+   "item": "money",
+   "t": "Everyone believes in a small piece of metal",
+   "d": "You cannot eat it, wear it or live in it. You can turn it into anything.",
+   "f": "It works for one reason only: because the next person believes in it as well."
+  },
+  {
+   "item": "wheel",
+   "t": "It rolls",
+   "d": "No animal has one. Nothing in nature showed us how.",
+   "f": "The hard part was not the wheel but the axle."
+  },
+  {
+   "item": "bronze",
+   "t": "The metal that nobody finds",
+   "d": "Copper and tin together are harder than either. But they come from places far apart.",
+   "f": "Bronze forced people to trade across whole continents."
+  },
+  {
+   "item": "iron",
+   "t": "Iron for everyone",
+   "d": "The ore lies nearly everywhere. All it needs is a hotter fire and a stubborn smith.",
+   "f": "Farmers can afford the same metal as kings. So can soldiers."
+  },
+  {
+   "item": "paper",
+   "t": "Light as a leaf, cheap as rags",
+   "d": "Words no longer need stone, clay or the skin of a sheep.",
+   "f": "It took paper about a thousand years to travel from China to Europe."
+  },
+  {
+   "item": "compass",
+   "t": "North, even in fog",
+   "d": "A needle that always knows the way. The open sea is no longer the end of the map.",
+   "f": "It works because the Earth is a magnet, with a core of moving iron."
+  },
+  {
+   "item": "gunpowder",
+   "t": "A black powder",
+   "d": "Its makers were looking for a medicine for eternal life.",
+   "f": "Walls that had stood for centuries were suddenly only walls."
+  },
+  {
+   "item": "printing",
+   "t": "One book becomes a thousand",
+   "d": "An idea can now travel faster than those who want to stop it.",
+   "f": "Within fifty years there were printing presses in more than 200 European towns."
+  },
+  {
+   "item": "telescope",
+   "t": "We are not in the middle",
+   "d": "Other worlds have moons of their own. The Milky Way is made of stars.",
+   "f": "Every telescope is a time machine. The light it catches left long ago."
+  },
+  {
+   "item": "scientific_method",
+   "t": "Do not believe it. Test it.",
+   "d": "From now on it does not matter who says so. It matters whether it works again.",
+   "f": "Nearly everything you have made after this rests on it."
+  },
+  {
+   "item": "vaccine",
+   "t": "A disease loses",
+   "d": "A small scratch today, so that nothing happens tomorrow.",
+   "f": "Vaccines have saved about 150 million lives since 1974, says a study for the World Health Organization."
+  },
+  {
+   "item": "steam_engine",
+   "t": "Heat begins to work",
+   "d": "For 300,000 years there were muscles, wind and water. Now there is coal.",
+   "f": "Here the Kardashev curve bends upwards. It has not bent back since."
+  },
+  {
+   "item": "factory",
+   "t": "The whistle blows at six",
+   "d": "Things become cheap. Time becomes a thing that is sold by the hour.",
+   "f": "Children worked there too. It took laws to end it."
+  },
+  {
+   "item": "railway",
+   "t": "Before dinner, in another city",
+   "d": "Nobody in all history had ever travelled faster than a horse. Now everyone does.",
+   "f": "Towns had to agree on one time of day. Before that, each had its own noon."
+  },
+  {
+   "item": "electricity",
+   "t": "Lightning on a wire",
+   "d": "It is here and there at the same moment, and it can become light, heat, motion or a voice.",
+   "f": "About nine people in ten have it at home today."
+  },
+  {
+   "item": "telephone",
+   "t": "A voice without a body",
+   "d": "Someone speaks, and is heard by someone who is not there.",
+   "f": "The first words were a call for help to the next room: Mr Watson, come here."
+  },
+  {
+   "item": "antibiotics",
+   "t": "The small enemy can be beaten",
+   "d": "A scratch, a birth, a sore throat: these had been good reasons to die.",
+   "f": "Germs learn. Used too often, the medicine stops working."
+  },
+  {
+   "item": "flight",
+   "t": "We have left the ground",
+   "d": "It took two bicycle makers, one engine and a windy beach.",
+   "f": "Sixty-six years lie between the first flight and the first step on the Moon."
+  },
+  {
+   "item": "radio",
+   "t": "Out of the thin air",
+   "d": "News, music and calls for help, and no wire anywhere.",
+   "f": "Our first strong broadcasts have been travelling for about a century. They have passed thousands of stars."
+  },
+  {
+   "item": "photography",
+   "t": "The light has drawn it by itself",
+   "d": "A face can stay as it was on that one day.",
+   "f": "The oldest photograph that survives took hours, or even days, to make."
+  },
+  {
+   "item": "computer",
+   "t": "It does not think. It never stops.",
+   "d": "Give it steps, and it will take them, a thousand in a second.",
+   "f": "The first ones filled a hall. They could do less than a musical birthday card."
+  },
+  {
+   "item": "transistor",
+   "t": "Smaller than a pea, larger than a century",
+   "d": "A switch without moving parts.",
+   "f": "People have made more of these than there are grains of sand on all the beaches, by most estimates."
+  },
+  {
+   "item": "satellite",
+   "t": "We have hung something in the sky",
+   "d": "It falls for ever, and never lands.",
+   "f": "More than ten thousand working satellites circle the Earth today."
+  },
+  {
+   "item": "internet",
+   "t": "All of them at once",
+   "d": "One net, no centre. Nobody owns it and everybody is on it.",
+   "f": "The first message was meant to be LOGIN. The system crashed after LO."
+  },
+  {
+   "item": "world_wide_web",
+   "t": "Click",
+   "d": "Every page may point to every other page.",
+   "f": "Its inventor gave it away. That may be the most generous line of code ever written."
+  },
+  {
+   "item": "smartphone",
+   "t": "The whole world in one hand",
+   "d": "A map, a camera, a library, a bank, a cinema. And sometimes a telephone.",
+   "f": "There are now more mobile connections than people."
+  },
+  {
+   "item": "artificial_intelligence",
+   "t": "Something answers",
+   "d": "It has read more than any person could read in a thousand lives.",
+   "f": "What it will be is not decided yet. That news is still being written."
+  },
+  {
+   "item": "fusion_reactor",
+   "t": "A star in a bottle",
+   "d": "Hydrogen becomes helium, here on the ground, and the lights stay on.",
+   "f": "The Sun does this with about 600 million tons of hydrogen every second."
+  },
+  {
+   "item": "space_elevator",
+   "t": "Going up",
+   "d": "A cable from the sea to the stars. The ride takes days and costs less than a flight.",
+   "f": "The idea is from 1895. The hard part is a rope that can carry its own weight."
+  },
+  {
+   "item": "terraforming_system",
+   "t": "A second blue planet",
+   "d": "It rains where it had not rained for three billion years.",
+   "f": "Mars had rivers and lakes once. The dry beds can still be seen."
+  },
+  {
+   "item": "orbital_ring",
+   "t": "A bridge round the world",
+   "d": "It rests on nothing, because it turns.",
+   "f": "A planet that builds one is close to using all the power that reaches it: Type I."
+  },
+  {
+   "item": "dyson_swarm_collector",
+   "t": "Sunlight, all of it",
+   "d": "Millions of mirrors catch what would have missed every planet.",
+   "f": "Less than one billionth of the light of the Sun ever reaches the Earth."
+  }
+ ],
+ "scale": [
+  {
+   "k": 0.1,
+   "t": "Humanity passes 0.1",
+   "d": "Ten million watts: as much power as a hundred thousand people get from their food.",
+   "f": "0.1 on the Kardashev scale is 10 million watts: a few big wind turbines of today."
+  },
+  {
+   "k": 0.2,
+   "t": "Humanity passes 0.2",
+   "d": "100 million watts. Fire, muscle and more hands than ever.",
+   "f": "One large ship of today has engines as strong as that."
+  },
+  {
+   "k": 0.3,
+   "t": "Humanity passes 0.3",
+   "d": "A billion watts. Hearths, herds and the first fields.",
+   "f": "One nuclear reactor of today gives about a billion watts of electricity."
+  },
+  {
+   "k": 0.4,
+   "t": "Humanity passes 0.4",
+   "d": "Ten billion watts: villages, oxen, kilns.",
+   "f": "The largest dam in the world, the Three Gorges, can give more than twice as much."
+  },
+  {
+   "k": 0.5,
+   "t": "Halfway to Type I, says the number",
+   "d": "A hundred billion watts. Cities, sails and forges.",
+   "f": "The scale is made of powers of ten. Halfway on the number is a hundred-thousandth of the way in power."
+  },
+  {
+   "k": 0.6,
+   "t": "Humanity passes 0.6",
+   "d": "A trillion watts. Coal has changed everything.",
+   "f": "It took all of history to get here. The next ten times took about 100 years."
+  },
+  {
+   "k": 0.7,
+   "t": "Humanity passes 0.7",
+   "d": "Ten trillion watts. The whole planet hums.",
+   "f": "The real world crossed this line in the 1980s."
+  },
+  {
+   "k": 0.8,
+   "t": "Past anything that ever was",
+   "d": "A hundred trillion watts. This is about five times what the real world uses today.",
+   "f": "From here on nobody can look anything up. You are writing it."
+  },
+  {
+   "k": 0.9,
+   "t": "Humanity passes 0.9",
+   "d": "A thousand trillion watts.",
+   "f": "That is about as much as all the plants of the Earth, on land and in the sea, take in, several times over."
+  },
+  {
+   "k": 1.0,
+   "t": "Type I",
+   "d": "Humanity commands as much power as a whole planet has to offer.",
+   "f": "Kardashev drew this line in 1964. Nobody he knew of had crossed it."
+  },
+  {
+   "k": 1.5,
+   "t": "Halfway to a star",
+   "d": "Power enough for fifty million worlds like the Earth of today.",
+   "f": "A civilization like this could be seen from other stars, by the warmth it gives off."
+  },
+  {
+   "k": 2.0,
+   "t": "Type II",
+   "d": "Humanity uses the whole light of its star.",
+   "f": "Astronomers have searched for such stars. They have not found one yet."
+  },
+  {
+   "k": 3.0,
+   "t": "Type III",
+   "d": "A galaxy is at work.",
+   "f": "The Milky Way has at least a hundred billion stars."
+  }
+ ]
+}
