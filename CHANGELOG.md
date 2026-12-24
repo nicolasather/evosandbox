@@ -1,3 +1,6 @@
+## Notes for the player instead of working notes (2026-12-24, fifth round)
+- "Careful here" on the added items showed the working note from the data files, in Vietnamese. It now reads "The date is an estimate.", or "This is a guess about the future." for things that do not exist yet (`visibleNote` in `lib/expansion/index.ts`). The notes on the 2,998 first items are as they were. A test keeps working notes and credits out of what the player reads.
+
 ## 1,944 drawings made anew (2026-12-24, fourth round)
 - The 1,944 items of the batch of 20 December that were poorly drawn each have a drawing of their own now, in line and with depth: near things hide far ones, lines are thick and thin, edges in the shade are dark, materials have their texture. Ids, names, descriptions and recipes are as they were, and so are the other 242 drawings of `data/expansion/craft_art.json`.
 - Where they come from: `tools/art-system/craft/` (one function per item; how to change one is in its `README.md`). The old drawings are kept in `old_craft_art.json`; `npx tsx tools/art-system/craft/apply_craft.ts --restore` puts them back.

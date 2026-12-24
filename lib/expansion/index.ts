@@ -15,7 +15,7 @@ import type { Db, Discovery } from '../types';
 
    [Giả định] Everything here is provisional: dates are Claude's estimates (no official source),
    recipes are Claude-authored (recipe_state 'authored') or matched by meaning ('generated', tools/item-recipes),
-   drawings are procedural. Each node says so in its `caution`. When Gemini reasons about merges
+   drawings are procedural. The `caution` in the data says so; the player gets one short line instead (visibleNote). When Gemini reasons about merges
    (lib/merge-engine), its decisions go through the same resolver and win over nothing here: a
    static recipe always resolves first.
 
@@ -63,6 +63,12 @@ export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'no_re
   return Object.fromEntries(Object.entries(layer.recipe_state).map(([id, s]) => [id, s === 'no_recipe' && filled.has(id) ? 'generated' as const : s]));
 })();
 
+/** What the player reads under "Careful here" for an added item. The `caution` in the data files is a working note
+ *  (how the item was made and checked) and must never be shown, so it is replaced here for every added item. */
+export const NOTE_ESTIMATE = 'The date is an estimate.';
+export const NOTE_FUTURE = 'This is a guess about the future.';
+const visibleNote = (n: Discovery): string => ((n as { future?: boolean }).future || n.ds > 2026 ? NOTE_FUTURE : NOTE_ESTIMATE);
+
 /** The base db plus the expansion nodes. An id that already exists in the base is never replaced. */
 export function withExpansion(base: Db): Db {
   if (!EXPANSION_ENABLED) return base;
@@ -80,7 +86,7 @@ export function withExpansion(base: Db): Db {
   };
   const extra = layer.nodes.filter(n => !have.has(n.id)).map(n => {
     const t = ITEM_TEXT[n.id];
-    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : {}), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: n.caution?.replace(/Chưa có công thức có nghĩa.*$/, 'Công thức do thuật toán ghép theo nghĩa của tên và mô tả, chưa thẩm định.') };
+    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : {}), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: visibleNote(n) };
   });
   // base items that only carried a template sentence get their written text too; ids, dates and recipes are untouched
   const nodes = base.nodes.map(n => { const t = ITEM_TEXT[n.id]; return t ? { ...n, l1: t.a, l2: t.b || second(n.id) } : n; });

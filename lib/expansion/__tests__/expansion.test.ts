@@ -1,7 +1,7 @@
 /** The 3,255-item expansion layer, switched ON (the other suites pin the 2,998 base and run with it off). */
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
 import rawDb from '@/data/db.json';
-import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE } from '..';
+import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE, NOTE_ESTIMATE, NOTE_FUTURE } from '..';
 import { playDb } from '@/lib/processing';
 import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
@@ -70,13 +70,21 @@ describe('expansion layer (on)', () => {
     expect(ex.filter(n => !ok.has(n.id) && !waiting.has(n.id)).map(n => n.id)).toEqual([]);
   });
 
-  it('records, for every new item, whether its recipe was authored or auto-generated, and says so in its caution', () => {
+  it('records, for every new item, whether its recipe was authored or auto-generated', () => {
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
       expect(['authored', 'no_recipe', 'generated']).toContain(EXPANSION_RECIPE_STATE[n.id]);
-      expect(n.caution).toMatch(/\[Giả định\]|\[Ước tính\]/);   // batch-5398 dates are bundle estimates, tagged [Ước tính]
+      expect(n.caution).toBe((n as { future?: boolean }).future || n.ds > 2026 ? NOTE_FUTURE : NOTE_ESTIMATE);
       expect(n.src).toEqual(['source_required']);
     }
     expect(Object.values(EXPANSION_RECIPE_STATE).filter(s => s === 'authored').length).toBeGreaterThan(50);
+  });
+
+  it('no text the player can read is a working note or names who wrote the item', () => {
+    const bad = /\[(Giả định|Ước tính|Sự thật|Đề xuất)|đợi bổ sung|Claude soạn|của Claude|niên đại|công thức|by Claude|Claude-authored|Anthropic|chưa có/i;
+    for (const n of playDb.nodes) {
+      const text = [n.n, n.l1, n.l2, n.l3, n.ev, n.date, n.caution].filter(Boolean).join(' | ');
+      if (bad.test(text)) throw new Error(`${n.id}: ${text.slice(0, 200)}`);
+    }
   });
 
   it('every new item has a drawing', () => {
