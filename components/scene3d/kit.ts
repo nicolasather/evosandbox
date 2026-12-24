@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, M } from '@/components/timeline3d/shapes';
+import { isCoarse, Kit, M } from '@/components/timeline3d/shapes';
 
 /* What moves in the living background is built out of the same solids as the Timeline (timeline3d/shapes), with one thing added: a part can
    be a LIMB, which the graphics card turns about its own joint. x = right, y = away from the viewer, z = up. A creature faces +y. */
@@ -28,6 +28,7 @@ const k = () => new Kit();
 /** a round body along a spine: at each point how thick it is, sideways and up. One smooth skin, so that it is drawn with one contour. */
 export type Joint = readonly [x: number, y: number, z: number, thick: number, tall?: number];
 export function tube(b: Kit, J: readonly Joint[], col: string, mat = 0, n = 12, steps = 3): Kit {
+  if (isCoarse()) { n = Math.max(4, Math.round(n * 0.45)); steps = 1; }
   const S: Joint[] = []; for (let i = 0; i < J.length - 1; i++) { const p = [J[Math.max(0, i - 1)], J[i], J[i + 1], J[Math.min(J.length - 1, i + 2)]], m = J.length > 2 ? steps : 1; for (let q = 0; q < m; q++) { const t = q / m, c = (k: number, or: number) => { const [A, B, C, D] = p.map(v => v[k] ?? v[or]) as [number, number, number, number]; return 0.5 * (2 * B + (C - A) * t + (2 * A - 5 * B + 4 * C - D) * t * t + (3 * B - A - 3 * C + D) * t * t * t); }; S.push([c(0, 0), c(1, 1), c(2, 2), Math.max(0.004, c(3, 3)), Math.max(0.004, c(4, 3))]); } } S.push(J[J.length - 1]);
   const v = (a: Joint, q: Joint) => new THREE.Vector3(q[0] - a[0], q[1] - a[1], q[2] - a[2]), ring = S.map((s, i) => { const d = v(S[Math.max(0, i - 1)], S[Math.min(S.length - 1, i + 1)]).normalize(), side = Math.abs(d.x) > 0.95 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0), up = new THREE.Vector3().crossVectors(side, d).normalize(); side.crossVectors(d, up).normalize(); const w = s[3], h = s[4] ?? s[3]; return Array.from({ length: n }, (_, k) => { const a = (k / n) * 6.28319, C = Math.cos(a), N = Math.sin(a), e = side.clone().multiplyScalar(C / w).addScaledVector(up, N / h).normalize(); return { p: [s[0] + side.x * C * w + up.x * N * h, s[1] + side.y * C * w + up.y * N * h, s[2] + side.z * C * w + up.z * N * h] as V, n: [e.x, e.y, e.z] as V }; }); });
   for (let i = 0; i < ring.length - 1; i++) for (let k = 0; k < n; k++) { const [A, B, C, D] = [ring[i][k], ring[i][(k + 1) % n], ring[i + 1][(k + 1) % n], ring[i + 1][k]]; b.quad(D.p, C.p, B.p, A.p, col, mat, D.n, C.n, B.n, A.n); }

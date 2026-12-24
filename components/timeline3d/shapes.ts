@@ -30,6 +30,10 @@ let drawn = false;
 /** a surface of its own for what is only a stroke (scene3d/lines.ts) */
 export const TWIG = 27;
 /** what is built inside will be drawn in lines (scene3d): round things are round, but there are no bevels, leaves or mouldings, which would only be more lines */
+let coarse = false;
+/** Round bodies with few faces: beside the road of time they come in herds. Not while it is being drawn in lines, where one stands close. */
+export function coarsely<X>(build: () => X): X { const was = coarse; coarse = !drawn; try { return build(); } finally { coarse = was; } }
+export const isCoarse = (): boolean => coarse;
 export function forLines<X>(build: () => X): X { const was = drawn, f = fine; drawn = true; fine = false; try { return build(); } finally { drawn = was; fine = f; } }
 
 export class Kit {

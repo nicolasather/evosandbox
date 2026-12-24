@@ -1,5 +1,5 @@
 import { antelope, camel, elephant, horse, mammoth, ox, person, sheep, type Model } from '@/components/scene3d/kit';
-import { type Front, Kit, M } from './shapes';
+import { coarsely, type Front, Kit, M } from './shapes';
 
 /* EVERYTHING THAT STANDS BESIDE THE ROAD, with the years it belongs to. A thing appears only between its two years, so nothing
    turns up before it was built or long after it went out of use. To add one: write a line in SCENERY.
@@ -63,7 +63,7 @@ const tower = (kind: 'stone' | 'deco' | 'box' | 'slab' | 'super' | 'green' | 'ar
   if (kind === 'green') { for (let i = 0; i < 6; i++) { b.box(0, 0, i * 4, 5.8 - i * 0.3, 5.8 - i * 0.3, 3.1, '#6d97a6', M.glass, 1, '#cfd6d2'); const w = 6.5 - i * 0.3; b.box(0, 0, i * 4 + 3.1, w, w, 0.35, '#d5dad4'); for (const [x, y] of [[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1]]) b.ball((x * w) / 2.3, (y * w) / 2.3, i * 4 + 3.8, 0.75, W.green, M.leaf); } return b; }
   for (let i = 0; i < 9; i++) { const a = i * 0.22, r = 3.3 * (1 - i * 0.045), q = 3.3 * (1 - (i + 1) * 0.045), P = (j: number, rr: number, t: number, z: number): [number, number, number] => [Math.cos(j * 1.0472 + t) * rr, Math.sin(j * 1.0472 + t) * rr, z]; for (let j = 0; j < 6; j++) b.quad(P(j, r, a, i * 4), P(j + 1, r, a, i * 4), P(j + 1, q, a + 0.22, i * 4 + 4), P(j, q, a + 0.22, i * 4 + 4), '#8fb8c4', M.glass); if (i % 3 === 2) b.cyl(0, 0, i * 4 + 3.6, r + 0.7, r + 0.7, 0.4, '#bfe6ff', M.cool, 12); } return b.dome(0, 0, 36, 2, 2.4, '#d9f0f4', M.cool, 10, 3); };
 
-export const SCENERY: readonly Thing[] = [
+const ALL: readonly Thing[] = [
   /* woods and stones */
   { id: 'acacia', from: -NOW, to: -420000, zone: 'tree', build: () => k().bar([0, 0, 0], [0.3, 0, 2.6], 0.34, W.wood, 0, 0.22).bar([0.3, 0, 2.6], [1.4, 0.4, 3.9], 0.18, W.wood).bar([0.3, 0, 2.6], [-1.1, -0.3, 3.9], 0.18, W.wood).ball(1.3, 0.4, 4.2, 1.5, '#66753a', M.leaf, 0.3).ball(-1, -0.2, 4.3, 1.6, '#5d6d34', M.leaf, 0.28).ball(0.2, 0.9, 4.5, 1.4, '#6f7d3e', M.leaf, 0.26), size: 1.5, vary: 0.5 },
   /* broad leaves only in the warm ages; pines stand through the cold */
@@ -148,7 +148,7 @@ export const SCENERY: readonly Thing[] = [
   { id: 'giants', from: -4000000, to: -190000, zone: 'drive', every: 46, at: 30, speed: 0.8, max: 20, build: () => live(elephant(), 1.1), vary: 0.5 },
   { id: 'woolly', from: -190000, to: -10500, zone: 'drive', every: 38, at: 26, speed: 0.8, max: 26, build: () => live(mammoth(), 1.1), vary: 0.5 },
   { id: 'steppehorse', from: -72000, to: -5500, zone: 'drive', every: 17, at: 19, speed: 2.4, max: 50, build: () => live(horse('#8f6a42')), vary: 0.3 },
-  { id: 'flockofsheep', from: -8500, to: 1950, zone: 'open', share: 0.03, build: () => { const b = k(), s = live(sheep()); for (let i = 0; i < 6; i++) b.add(s, (i % 3) * 1.5 - 1.5 + (i % 2) * 0.4, Math.floor(i / 3) * 2 - 1); return b; }, max: 40 },
+  { id: 'flockofsheep', from: -8500, to: 1950, zone: 'open', share: 0.03, build: () => { const b = k(), s = live(sheep()); for (let i = 0; i < 5; i++) b.add(s, (i % 3) * 1.5 - 1.5 + (i % 2) * 0.4, Math.floor(i / 3) * 2 - 1); return b; }, max: 40 },
   { id: 'cattle', from: -6500, to: 2030, zone: 'open', share: 0.022, build: () => { const b = k(), s = live(ox()); for (let i = 0; i < 3; i++) b.add(s, i * 2 - 2, (i % 2) * 2.6 - 1.3); return b; }, max: 30 },
   { id: 'caravan', from: -2000, to: 1400, zone: 'drive', every: 140, at: 6, speed: 0.95, max: 24, build: () => { const b = k(), c = live(camel()); b.add(c, 0, 0).add(c, 0, 4.2).add(c, 0, 8.4); for (let i = 0; i < 3; i++) b.box(0, i * 4.2 - 0.1, 2.15, 1.1, 0.9, 0.5, i % 2 ? '#a5512f' : '#ffffff', i % 2 ? 0 : M.cloth); return b; } },
   { id: 'rider', from: -900, to: 1920, zone: 'drive', every: 85, at: -0.9, speed: 2.6, both: true, max: 40, build: () => live(horse()).add(live(person('#a87352'), 0.95), 0, -0.05, 0.75) },
@@ -202,3 +202,4 @@ export const SCENERY: readonly Thing[] = [
   { id: 'halfmile', from: 2010, to: 0, zone: 'mark', at: -54, build: () => tower('super'), size: 2.7 },
   { id: 'elevator', from: 2100, to: 0, zone: 'mark', at: 62, build: elevator, size: 1.2 },
 ];
+export const SCENERY: readonly Thing[] = ALL.map(t => ({ ...t, build: () => coarsely(t.build) }));
