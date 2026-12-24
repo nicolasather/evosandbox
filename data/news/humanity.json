@@ -1,0 +1,769 @@
+{
+ "_note": "World news about people, never about items. y = year (negative: BCE). t = headline, d = one plain fact behind it. guess = after today, made up and said so. Only well-established facts; dates are rounded.",
+ "humanity": [
+  {
+   "y": -3300000,
+   "t": "Someone in East Africa hits one stone with another, on purpose.",
+   "d": "The oldest stone tools known, from Lomekwi in Kenya, are older than our own genus, Homo."
+  },
+  {
+   "y": -3180000,
+   "t": "A small walker named Lucy lives in what is now Ethiopia.",
+   "d": "She stood about 1.1 m tall and walked upright, long before anyone had a big brain."
+  },
+  {
+   "y": -2800000,
+   "t": "A new kind of ape turns up: the first of the genus Homo.",
+   "d": "A jaw from Ledi-Geraru in Ethiopia, about 2.8 million years old, is the oldest trace so far."
+  },
+  {
+   "y": -2600000,
+   "t": "Sharp flakes become a habit. People carry good stone for kilometres.",
+   "d": "Oldowan tools are found from Ethiopia to South Africa, made in much the same way."
+  },
+  {
+   "y": -2400000,
+   "t": "The ice comes and goes. Those who can change their ways stay alive.",
+   "d": "The Ice Age began about 2.6 million years ago. In a strict sense it has not ended."
+  },
+  {
+   "y": -2000000,
+   "t": "Meat is on the menu. Cut marks on bones show who was at the table.",
+   "d": "Butchered bones of about this age are known from several places in East Africa."
+  },
+  {
+   "y": -1900000,
+   "t": "Legs grow long. Homo erectus is built to walk far.",
+   "d": "Its body was close to ours in height and shape: made for open country, not for trees."
+  },
+  {
+   "y": -1800000,
+   "t": "Humans are out of Africa. Some camp at the foot of the Caucasus.",
+   "d": "The five skulls of Dmanisi in Georgia are about 1.8 million years old."
+  },
+  {
+   "y": -1760000,
+   "t": "A new design: the hand axe, the same on both sides.",
+   "d": "It stayed in use for more than a million years. No other tool has been in fashion so long."
+  },
+  {
+   "y": -1500000,
+   "t": "The whole human world runs on food alone: about 100 watts each.",
+   "d": "That is one old light bulb per person. On the Kardashev scale it hardly shows."
+  },
+  {
+   "y": -1000000,
+   "t": "Fire, seen from close by. Ash and burnt bone lie deep in a cave.",
+   "d": "Wonderwerk Cave in South Africa holds some of the earliest good evidence of fire in use."
+  },
+  {
+   "y": -900000,
+   "t": "A narrow escape? Our ancestors may have been down to about a thousand.",
+   "d": "A genetic study of 2023 suggests it. Other researchers doubt it."
+  },
+  {
+   "y": -780000,
+   "t": "Dinner is fish, and it is cooked.",
+   "d": "Fish teeth from Gesher Benot Ya'aqov in Israel show signs of slow cooking over a fire."
+  },
+  {
+   "y": -476000,
+   "t": "Two logs are notched and fitted together. It looks like building.",
+   "d": "The timber from Kalambo Falls in Zambia is the oldest wooden structure known."
+  },
+  {
+   "y": -430000,
+   "t": "Neanderthals and their cousins take over cold Europe.",
+   "d": "Bones from the Sima de los Huesos in Spain already carry Neanderthal genes."
+  },
+  {
+   "y": -400000,
+   "t": "A hearth, night after night, in the same place. The evening is invented.",
+   "d": "With a fire to sit at, the day grew longer, and there was time to talk."
+  },
+  {
+   "y": -300500,
+   "t": "Spears for throwing, carved from spruce, wait beside a lake.",
+   "d": "The Schöningen spears in Germany, 200,000 to 300,000 years old, are among the oldest hunting weapons ever found."
+  },
+  {
+   "y": -300000,
+   "t": "People like us are here.",
+   "d": "Fossils from Jebel Irhoud in Morocco, about 300,000 years old, are the oldest known of Homo sapiens."
+  },
+  {
+   "y": -240000,
+   "t": "At least five kinds of humans share the planet.",
+   "d": "Homo sapiens, Neanderthals, Denisovans, Homo erectus and Homo naledi were all alive."
+  },
+  {
+   "y": -200000,
+   "t": "Every person alive today has an ancestor who is walking about in Africa now.",
+   "d": "All human mothers' lines meet in one woman of about this time. She was not the only woman alive."
+  },
+  {
+   "y": -164000,
+   "t": "The sea is on the menu: shellfish, cooked on the coast of South Africa.",
+   "d": "Pinnacle Point is one of the oldest seaside kitchens known."
+  },
+  {
+   "y": -142000,
+   "t": "Jewellery! Small shells with holes, worn on a string.",
+   "d": "Beads from Bizmoune Cave in Morocco are among the oldest ornaments known."
+  },
+  {
+   "y": -120000,
+   "t": "The world is warm. Hippos swim where London will be.",
+   "d": "Between two cold spells the sea stood several metres higher than today."
+  },
+  {
+   "y": -100000,
+   "t": "Paint, mixed in a shell and stirred with a bone.",
+   "d": "A paint kit of about 100,000 years was found in Blombos Cave, South Africa."
+  },
+  {
+   "y": -78000,
+   "t": "A child is laid to rest with care, the head on a pillow.",
+   "d": "The grave at Panga ya Saidi in Kenya is the oldest known human burial in Africa."
+  },
+  {
+   "y": -74000,
+   "t": "A giant volcano, Toba, darkens the sky. People get through it.",
+   "d": "One of the largest eruptions of the last two million years. Camps in South Africa went on as before."
+  },
+  {
+   "y": -73000,
+   "t": "A few red lines on a stone: perhaps the oldest drawing in the world.",
+   "d": "It was made with an ochre crayon in Blombos Cave, South Africa."
+  },
+  {
+   "y": -65000,
+   "t": "The first people set foot in Australia, after a journey over open sea.",
+   "d": "How early they came is still argued about: somewhere between 50,000 and 65,000 years ago."
+  },
+  {
+   "y": -60000,
+   "t": "Homo sapiens leaves Africa, and this time for good.",
+   "d": "Nearly everyone outside Africa today descends mostly from people of this wave."
+  },
+  {
+   "y": -51000,
+   "t": "A pig, painted on a cave wall. The oldest story in pictures?",
+   "d": "A scene from Sulawesi in Indonesia is at least 51,200 years old."
+  },
+  {
+   "y": -50000,
+   "t": "Families are mixed: Neanderthals and modern humans have children together.",
+   "d": "Most people alive today carry 1 to 2 percent Neanderthal genes."
+  },
+  {
+   "y": -45000,
+   "t": "Modern humans reach Europe, and meet the people who live there.",
+   "d": "For several thousand years two kinds of humans shared the continent."
+  },
+  {
+   "y": -42000,
+   "t": "The first known flutes play, cut from bird bone and mammoth ivory.",
+   "d": "They were found in caves of the Swabian Jura in Germany."
+  },
+  {
+   "y": -40000,
+   "t": "One kind of human is left. The last Neanderthals are gone.",
+   "d": "Something of them lives on, in our genes."
+  },
+  {
+   "y": -36000,
+   "t": "Lions, rhinos and horses run along the walls of Chauvet.",
+   "d": "The paintings in this French cave are more than 30,000 years old."
+  },
+  {
+   "y": -34000,
+   "t": "Someone is buried in a coat with thousands of ivory beads.",
+   "d": "At Sungir in Russia. Each bead is thought to have cost about an hour of work."
+  },
+  {
+   "y": -30000,
+   "t": "Dyed threads of wild flax lie in a cave in Georgia.",
+   "d": "People were spinning long before anyone kept a sheep."
+  },
+  {
+   "y": -27000,
+   "t": "Clay goes into the fire and comes out hard: a small figure of a woman.",
+   "d": "The Venus of Dolní Věstonice is one of the oldest ceramics in the world."
+  },
+  {
+   "y": -21500,
+   "t": "Children run across wet mud in North America. Their footprints stay.",
+   "d": "The tracks at White Sands, New Mexico, are 21,000 to 23,000 years old."
+  },
+  {
+   "y": -21000,
+   "t": "A hut by the Sea of Galilee keeps 140 kinds of plants. Some are wild wheat.",
+   "d": "At Ohalo II people ground wild grain ten thousand years before farming."
+  },
+  {
+   "y": -20000,
+   "t": "The ice is at its greatest. The sea stands 120 metres lower.",
+   "d": "People could walk from Siberia to Alaska, and from France to England."
+  },
+  {
+   "y": -18000,
+   "t": "The first pots are made to cook in, not to look at.",
+   "d": "The oldest pottery known, from Xianren Cave in China, is about 20,000 years old."
+  },
+  {
+   "y": -15000,
+   "t": "A friend for life. The dog is no longer a wolf.",
+   "d": "A puppy was buried with two people at Bonn-Oberkassel in Germany about 14,000 years ago."
+  },
+  {
+   "y": -12500,
+   "t": "People have reached the far south of the Americas.",
+   "d": "Monte Verde in Chile was lived in about 14,500 years ago."
+  },
+  {
+   "y": -12400,
+   "t": "Bread, before there is a field.",
+   "d": "Crumbs of flatbread about 14,400 years old were found in a fireplace in Jordan."
+  },
+  {
+   "y": -9700,
+   "t": "The ice is melting. The long summer that we still live in has begun.",
+   "d": "The Holocene started about 11,700 years ago."
+  },
+  {
+   "y": -9500,
+   "t": "Hunters raise pillars of five metres, carved with foxes and vultures.",
+   "d": "Göbekli Tepe in Turkey is older than the wheel, writing and the first cities."
+  },
+  {
+   "y": -9000,
+   "t": "Wheat, barley, peas and lentils are sown. Someone waits for them to grow.",
+   "d": "Farming began in the Fertile Crescent, and by itself in several other places."
+  },
+  {
+   "y": -8000,
+   "t": "There are about five million people. All of them would fit into one big city of today.",
+   "d": "Estimates run from one to ten million."
+  },
+  {
+   "y": -7500,
+   "t": "A town without streets: the front door is in the roof.",
+   "d": "Several thousand people lived in Çatalhöyük in Turkey, wall to wall."
+  },
+  {
+   "y": -7000,
+   "t": "Rice and millet feed the villages along China's great rivers.",
+   "d": "The Yangtze grew rice, the Yellow River grew millet."
+  },
+  {
+   "y": -6500,
+   "t": "A drink of milk stops being a stomach ache, for some.",
+   "d": "The genes that let adults drink milk spread along with herding, in Europe, Africa and Asia."
+  },
+  {
+   "y": -6200,
+   "t": "The sea rises and Britain becomes an island.",
+   "d": "The land between England and the Netherlands, Doggerland, went under."
+  },
+  {
+   "y": -5500,
+   "t": "Milk becomes cheese. The clay sieves still hold the proof.",
+   "d": "Milk fat was found in sieves from Poland about 7,500 years old."
+  },
+  {
+   "y": -5000,
+   "t": "Maize was once a grass with a finger-sized cob. Farmers keep choosing the big ones.",
+   "d": "People in Mexico turned teosinte into maize over thousands of years."
+  },
+  {
+   "y": -4500,
+   "t": "Copper is poured, and gold is worn. Some graves are richer than others.",
+   "d": "The cemetery of Varna in Bulgaria holds some of the oldest gold work in the world."
+  },
+  {
+   "y": -3500,
+   "t": "Something round is fitted to a sledge. It rolls.",
+   "d": "The first wheels and wagons appear in Mesopotamia, the Caucasus and Europe at nearly the same time."
+  },
+  {
+   "y": -3300,
+   "t": "A man with a copper axe dies in the Alps. He will be found in 1991.",
+   "d": "Ötzi had 61 tattoos, a bow he had not finished, and ibex and deer in his stomach."
+  },
+  {
+   "y": -3200,
+   "t": "Uruk is the largest city in the world, and it writes things down.",
+   "d": "The first texts are not poems. They are lists of barley, beer and sheep."
+  },
+  {
+   "y": -3000,
+   "t": "One king rules the whole Nile, from the marshes to the first rapids.",
+   "d": "Egypt stayed a kingdom, with breaks, for almost three thousand years."
+  },
+  {
+   "y": -2560,
+   "t": "More than two million blocks. The Great Pyramid is done.",
+   "d": "It remained the tallest thing people had built for about 3,800 years."
+  },
+  {
+   "y": -2500,
+   "t": "A city with drains in every street, and no palace anyone can find.",
+   "d": "Mohenjo-daro on the Indus had baths, wells and brick houses for tens of thousands."
+  },
+  {
+   "y": -2450,
+   "t": "People now live in Greenland, too.",
+   "d": "The first ones came over the ice from Canada, following musk oxen."
+  },
+  {
+   "y": -2300,
+   "t": "Someone signs a poem. Her name is Enheduanna.",
+   "d": "The priestess from Ur is the first author in history known by name."
+  },
+  {
+   "y": -2200,
+   "t": "The horse changes everything: riders, messengers, chariots.",
+   "d": "The line of nearly all of today's horses spread out from the steppe at about this time."
+  },
+  {
+   "y": -1800,
+   "t": "A few dozen signs are enough to write everything: the alphabet.",
+   "d": "It began with workers and soldiers in Egypt and Sinai. Most alphabets of today come from it."
+  },
+  {
+   "y": -1754,
+   "t": "282 laws are cut into a black stone for everyone to see.",
+   "d": "Few could read the stone of Hammurabi, but everyone could see that there were rules."
+  },
+  {
+   "y": -1200,
+   "t": "Palaces burn, trade stops. Several great kingdoms fall in one lifetime.",
+   "d": "Nobody is sure why. Drought, war and earthquakes all left traces."
+  },
+  {
+   "y": -1000,
+   "t": "Sailors without a compass settle islands thousands of kilometres apart.",
+   "d": "The ancestors of the Polynesians reached Tonga and Samoa by about 800 BCE."
+  },
+  {
+   "y": -776,
+   "t": "Runners race at Olympia. The winner gets a wreath of leaves.",
+   "d": "The games were held every four years for about a thousand years."
+  },
+  {
+   "y": -600,
+   "t": "A piece of metal with a lion's head is worth the same to everybody.",
+   "d": "The first coins were made in Lydia, in today's Turkey."
+  },
+  {
+   "y": -508,
+   "t": "In Athens, citizens vote. Women, slaves and foreigners may not.",
+   "d": "It was a small part of the people, and still a new idea."
+  },
+  {
+   "y": -450,
+   "t": "Within a few lifetimes: Confucius, the Buddha and Socrates.",
+   "d": "All three taught by talking. None of them left a book of his own."
+  },
+  {
+   "y": -240,
+   "t": "With a stick, a shadow and a well, a librarian measures the Earth.",
+   "d": "Eratosthenes of Alexandria came remarkably close to the true size."
+  },
+  {
+   "y": -221,
+   "t": "One emperor, one script, one width for every cart. China is united.",
+   "d": "Qin Shi Huang was buried with an army of about 8,000 clay soldiers."
+  },
+  {
+   "y": -100,
+   "t": "A box of bronze gears foretells eclipses.",
+   "d": "The Antikythera mechanism is the oldest known machine that calculates."
+  },
+  {
+   "y": 1,
+   "t": "About one person in five lives in the Roman Empire, and as many in Han China.",
+   "d": "The whole world had perhaps 170 to 300 million people."
+  },
+  {
+   "y": 100,
+   "t": "Rome has a million people, free bread and running water.",
+   "d": "No city in Europe was as large again until London, around 1800."
+  },
+  {
+   "y": 105,
+   "t": "Bark, rags and old nets become paper.",
+   "d": "A court official in China, Cai Lun, reported how it is made. It took a thousand years to reach Europe."
+  },
+  {
+   "y": 500,
+   "t": "The largest city of the Americas has a pyramid nearly as wide as Egypt's biggest.",
+   "d": "Teotihuacan in Mexico had 100,000 people or more."
+  },
+  {
+   "y": 628,
+   "t": "Zero becomes a number.",
+   "d": "In India it got rules of its own, written down by Brahmagupta. Every computer depends on it."
+  },
+  {
+   "y": 800,
+   "t": "In Baghdad, scholars are paid to translate every book they can find.",
+   "d": "The words algebra and algorithm both come from there."
+  },
+  {
+   "y": 868,
+   "t": "A book is printed, with its date on it: 11 May 868.",
+   "d": "The Diamond Sutra from China is the oldest dated printed book."
+  },
+  {
+   "y": 1000,
+   "t": "A bridge of ships: Vikings stand in North America.",
+   "d": "L'Anse aux Meadows in Newfoundland was in use in the year 1021."
+  },
+  {
+   "y": 1100,
+   "t": "Great Zimbabwe, Angkor, Cahokia: cities rise on every side of the world.",
+   "d": "Most of them had never heard of each other."
+  },
+  {
+   "y": 1260,
+   "t": "The Mongol post carries a letter 300 kilometres in a day.",
+   "d": "Their empire was the largest on connected land there has ever been."
+  },
+  {
+   "y": 1300,
+   "t": "The last large empty land is found: people settle New Zealand.",
+   "d": "Homo sapiens had been spreading for more than 60,000 years."
+  },
+  {
+   "y": 1324,
+   "t": "A king spends so much gold in Cairo that gold gets cheaper.",
+   "d": "Mansa Musa of Mali was on his way to Mecca."
+  },
+  {
+   "y": 1348,
+   "t": "The Black Death. In Europe, about one person in three dies.",
+   "d": "It was carried by fleas and lice. It took some 200 years for the numbers to recover."
+  },
+  {
+   "y": 1455,
+   "t": "180 copies of one book, all the same.",
+   "d": "After Gutenberg's Bible, Europe printed more books in 50 years than scribes had copied in 1,000."
+  },
+  {
+   "y": 1492,
+   "t": "Two halves of the world meet. Tomatoes go east, horses go west.",
+   "d": "So do diseases. With war and forced labour they killed most of the people of the Americas within about a century."
+  },
+  {
+   "y": 1522,
+   "t": "A ship comes home that has gone round the whole Earth.",
+   "d": "Of about 270 men who set out with Magellan, 18 came back on it."
+  },
+  {
+   "y": 1543,
+   "t": "The Earth is moved out of the middle of the world.",
+   "d": "Copernicus put the Sun there. His book came out in the year he died."
+  },
+  {
+   "y": 1610,
+   "t": "Mountains on the Moon, and four small stars that circle Jupiter.",
+   "d": "Galileo saw them through a telescope that he had made himself."
+  },
+  {
+   "y": 1665,
+   "t": "A cork, looked at closely, is full of little rooms. They are called cells.",
+   "d": "Robert Hooke drew what he saw through his microscope."
+  },
+  {
+   "y": 1687,
+   "t": "The apple and the Moon obey the same law.",
+   "d": "Newton's Principia became the ground on which engineers still stand."
+  },
+  {
+   "y": 1700,
+   "t": "For the first time there are about 600 million of us.",
+   "d": "Most of them still worked on the land."
+  },
+  {
+   "y": 1712,
+   "t": "A machine lifts water by fire. It eats coal by the cartload.",
+   "d": "Newcomen's engine turned heat into work. Most of our electricity is still made that way."
+  },
+  {
+   "y": 1769,
+   "t": "James Watt makes the steam engine about three times as thrifty.",
+   "d": "The unit of power carries his name. The Kardashev scale is counted in watts."
+  },
+  {
+   "y": 1783,
+   "t": "Two men rise above Paris in a balloon of paper and cloth.",
+   "d": "A sheep, a duck and a rooster had tried it out before them."
+  },
+  {
+   "y": 1796,
+   "t": "A scratch with cowpox keeps a boy safe from smallpox.",
+   "d": "Edward Jenner's idea ended in 1980 with the disease gone from the world."
+  },
+  {
+   "y": 1804,
+   "t": "One billion people. It took 300,000 years.",
+   "d": "The second billion took a little more than 120."
+  },
+  {
+   "y": 1807,
+   "t": "Britain stops its trade in enslaved people. It does not end slavery.",
+   "d": "More than 12 million Africans were forced on board ships over about 350 years."
+  },
+  {
+   "y": 1825,
+   "t": "People pay to be pulled by a fire on wheels.",
+   "d": "The Stockton and Darlington was the first public railway to use steam engines."
+  },
+  {
+   "y": 1859,
+   "t": "All living things are related, says a careful man who breeds pigeons.",
+   "d": "Darwin had waited twenty years before he published it."
+  },
+  {
+   "y": 1866,
+   "t": "The Old World and the New are joined by a wire on the sea floor.",
+   "d": "A message that had taken ten days now took minutes."
+  },
+  {
+   "y": 1879,
+   "t": "The night gets a switch.",
+   "d": "Edison's lamp burned for hours. The hard part was the power stations and the wires."
+  },
+  {
+   "y": 1885,
+   "t": "A boy bitten by a mad dog lives, because of a vaccine.",
+   "d": "Joseph Meister was the first person whom Pasteur's rabies vaccine saved."
+  },
+  {
+   "y": 1893,
+   "t": "Women vote for a national parliament for the first time, in New Zealand.",
+   "d": "Switzerland followed in 1971."
+  },
+  {
+   "y": 1900,
+   "t": "The world has 1.6 billion people. A newborn can expect about 32 years.",
+   "d": "Most of that was children who died young, not adults who died early."
+  },
+  {
+   "y": 1903,
+   "t": "Twelve seconds in the air.",
+   "d": "The first flight of the Wright brothers was shorter than the wings of a jumbo jet are wide."
+  },
+  {
+   "y": 1909,
+   "t": "Bread from air: nitrogen is made into fertilizer.",
+   "d": "About half of the people alive today are fed with its help."
+  },
+  {
+   "y": 1918,
+   "t": "A flu kills more people than the war that has just ended.",
+   "d": "Many estimates say about 50 million."
+  },
+  {
+   "y": 1927,
+   "t": "Two billion people.",
+   "d": "The next billion took only 33 years."
+  },
+  {
+   "y": 1928,
+   "t": "A mould has killed the germs in a forgotten dish.",
+   "d": "Alexander Fleming called it penicillin. It took until the 1940s to make enough of it."
+  },
+  {
+   "y": 1938,
+   "t": "A physicist asks where the Sun gets its power, and finds out.",
+   "d": "Hans Bethe: hydrogen becomes helium. A Type II civilization would use all of it."
+  },
+  {
+   "y": 1945,
+   "t": "One bomb, one city.",
+   "d": "Since Hiroshima and Nagasaki, humanity has been able to end itself."
+  },
+  {
+   "y": 1948,
+   "t": "Thirty articles of rights that belong to everyone, simply for being human.",
+   "d": "The Universal Declaration has been translated into more than 500 languages."
+  },
+  {
+   "y": 1953,
+   "t": "The shape of life is a twisted ladder.",
+   "d": "Watson and Crick built the model. Rosalind Franklin's picture had shown the way."
+  },
+  {
+   "y": 1957,
+   "t": "A metal ball the size of a beach ball goes round the Earth and beeps.",
+   "d": "Sputnik was the first thing people put into orbit. It fell back after three months."
+  },
+  {
+   "y": 1961,
+   "t": "A man looks at the Earth from outside, for 108 minutes.",
+   "d": "Yuri Gagarin's whole flight took less time than a film."
+  },
+  {
+   "y": 1964,
+   "t": "An astronomer sorts all possible civilizations by the energy they use.",
+   "d": "Nikolai Kardashev was looking for signals from others. We are not yet a Type I ourselves."
+  },
+  {
+   "y": 1969,
+   "t": "Two people walk on the Moon. About 600 million watch.",
+   "d": "Twelve people have walked there so far. The last one left in 1972."
+  },
+  {
+   "y": 1974,
+   "t": "Four billion people. A message is sent to the stars.",
+   "d": "The Arecibo signal needs about 25,000 years to arrive."
+  },
+  {
+   "y": 1977,
+   "t": "Two probes leave with a golden record on board.",
+   "d": "Voyager 1 is the farthest thing we ever made. It carries greetings in 55 languages."
+  },
+  {
+   "y": 1980,
+   "t": "A disease is gone from the whole world: smallpox.",
+   "d": "It had killed about 300 million people in the 20th century alone."
+  },
+  {
+   "y": 1986,
+   "t": "A reactor burns at Chernobyl, and the cloud asks for no passport.",
+   "d": "The power inside atoms is mighty, and hard to keep in a building."
+  },
+  {
+   "y": 1987,
+   "t": "Five billion. And soon all countries sign the same promise.",
+   "d": "The Montreal Protocol bans the gases that ate the ozone layer. The layer is healing."
+  },
+  {
+   "y": 1990,
+   "t": "From six billion kilometres away, the Earth is a pale blue dot.",
+   "d": "Voyager 1 turned its camera round at the wish of Carl Sagan."
+  },
+  {
+   "y": 1991,
+   "t": "A page appears that explains what a web page is.",
+   "d": "Tim Berners-Lee gave the World Wide Web away for nothing."
+  },
+  {
+   "y": 1997,
+   "t": "A computer beats the world champion at chess.",
+   "d": "Deep Blue looked at about 200 million positions a second. Kasparov looked at a few."
+  },
+  {
+   "y": 2000,
+   "t": "The International Space Station gets its first crew. It has never been empty since.",
+   "d": "Every person born after 2 November 2000 has shared the world with people in space."
+  },
+  {
+   "y": 2003,
+   "t": "The human recipe is written down: three billion letters.",
+   "d": "It took 13 years. Today a genome is read in about a day."
+  },
+  {
+   "y": 2007,
+   "t": "For the first time, more people live in cities than in the country.",
+   "d": "In 1800 it was fewer than one in ten."
+  },
+  {
+   "y": 2008,
+   "t": "There are four billion mobile phone lines for fewer than seven billion people.",
+   "d": "Many places never had a telephone wire. They went straight to the mobile phone."
+  },
+  {
+   "y": 2012,
+   "t": "Found: the particle behind the weight of all the others.",
+   "d": "The Higgs boson turned up at CERN, in a machine 27 kilometres round."
+  },
+  {
+   "y": 2015,
+   "t": "Two black holes collide, and for the first time somebody hears it.",
+   "d": "The gravitational wave had been on its way for more than a billion years."
+  },
+  {
+   "y": 2016,
+   "t": "A program wins at Go with a move that looks like a mistake.",
+   "d": "AlphaGo's move 37 is still talked about."
+  },
+  {
+   "y": 2019,
+   "t": "A photograph of nothing: the shadow of a black hole.",
+   "d": "Telescopes on several continents worked together as one the size of the Earth."
+  },
+  {
+   "y": 2020,
+   "t": "A new virus stops the world. The first vaccines take less than a year.",
+   "d": "Until then the fastest had needed about four."
+  },
+  {
+   "y": 2022,
+   "t": "Eight billion people.",
+   "d": "It took twelve years to add the last billion. The next one will take longer."
+  },
+  {
+   "y": 2023,
+   "t": "Solar power is growing faster than any source of electricity before it.",
+   "d": "Sunlight brings the Earth about as much energy in an hour or two as people use in a year."
+  },
+  {
+   "y": 2024,
+   "t": "1.5 degrees: the warmest year since measuring began.",
+   "d": "It was the first calendar year above that line, compared with 1850 to 1900."
+  },
+  {
+   "y": 2025,
+   "t": "Humanity stands at about 0.73 on the Kardashev scale.",
+   "d": "For Type I it would need several hundred times as much power as today."
+  },
+  {
+   "y": 2037,
+   "t": "The nine billionth person may be born about now.",
+   "d": "A forecast by the United Nations."
+  },
+  {
+   "y": 2061,
+   "t": "Halley's comet is back. Someone who saw it in 1986 waves again.",
+   "d": "It comes round every 75 years or so."
+  },
+  {
+   "y": 2084,
+   "t": "The number of people may stop growing, at a little more than ten billion.",
+   "d": "A forecast by the United Nations. After that there may be fewer of us, not more."
+  },
+  {
+   "y": 2150,
+   "t": "Whole countries run on sunlight, wind and small stars in bottles.",
+   "d": "A guess, not a fact. Nobody has news from here yet.",
+   "guess": true
+  },
+  {
+   "y": 2371,
+   "t": "One estimate has humanity reach Type I in this very year.",
+   "d": "A study of 2022 worked it out. With slower growth it takes some centuries longer."
+  },
+  {
+   "y": 2500,
+   "t": "There are children who have never been to Earth. They find rain hard to believe.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3000,
+   "t": "The Moon has its own weather report. It is always the same.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4000,
+   "t": "A ring of collectors catches sunlight that would have missed every planet.",
+   "d": "A guess, not a fact. It would be the first step towards Type II.",
+   "guess": true
+  }
+ ]
+}

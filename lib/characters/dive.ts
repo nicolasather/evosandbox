@@ -5,7 +5,7 @@
 import type { CharacterId } from './types';
 
 export const DIVE_KEY = 'evo.crew.dive.v1';
-export const DIVE_CHANCE = 0.22;
+export const DIVE_CHANCE = 0.1;
 /** how long one that was shut in calls for help before it finds its own way out: a joke, not a task that follows the player about */
 export const SOS_MS = 9_000;
 /** where it comes down when it leaves the model, as a share of the screen's width: the flight and the creature itself meet there */

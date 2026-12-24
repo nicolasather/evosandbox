@@ -1,5 +1,7 @@
 import { stepBall, swingAt, swingTime, wrapAt, type Ball } from '../bounce';
 import { getClip } from '../clips';
+import { Rope } from '../rope';
+import { nextPause, programmed } from '../scenes';
 import { Stagecraft } from '../stagecraft';
 import { chooseTrick, runTrick, TRICKS, type Pose, type Tab, type TrickPort, TAKES_THE_SCREEN } from '../tricks';
 import { CHARACTER_IDS } from '../types';
@@ -20,7 +22,7 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
     art: new Stagecraft(lane, () => rig, S), pose: c => { clips.push(c); }, spin: () => {}, filter: () => {},
     seen: sel => (sel.includes('#panel') ? [card(900, 300)] : sel.includes('h1') ? [card(300, 200)] : [card(200, 260), card(330, 260), card(460, 260), card(200, 420), card(330, 420), card(460, 420)]),
     mates: () => [{ c: 'vex', x: () => 520, act: c => { clips.push(c); } }, { c: 'orra', x: () => 700, act: c => { clips.push(c); } }],
-    live: () => at,
+    live: () => at, left: 0, right: W, clod: () => {}, look: () => {},
     claw: () => ({ x: at.x + 25, y: at.y - 30 }), take: async () => ok(), letGo: () => {}, trap: (n, hit) => { left = n; tap = hit; }, trapped: () => { if (left > 0 && ++calls % 3 === 0) { left--; tap(); } return left; },
     grab: () => ({ at: () => ({ x: 400, y: 400 }), move: () => true, drop: () => {} }),
     drive: async f => { if (!ok()) return false; for (let t = 0; t < 30; t += 1 / 60) { const q = f(t, 1 / 60); if (!q) return true; seen.push(q); at = { x: q.x, y: q.y }; } throw new Error('a trick that never ends'); },
@@ -29,8 +31,8 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
 
 describe('tricks with the screen', () => {
   const tabs: Tab[] = ['work', 'graph', 'arch', 'time', 'museum', 'kardashev', 'panel'];
-  it('there are fifty-three, and every tab has some of its own', () => {
-    expect(new Set(TRICKS.map(t => t.id)).size).toBe(53); expect(TRICKS).toHaveLength(53);
+  it('there are sixty-one, and every tab has some of its own', () => {
+    expect(new Set(TRICKS.map(t => t.id)).size).toBe(61); expect(TRICKS).toHaveLength(61);
     for (const tab of tabs) expect(TRICKS.filter(t => t.tabs !== 'any' && t.tabs.includes(tab)).length).toBeGreaterThanOrEqual(2);
     for (const t of TRICKS) for (const who of CHARACTER_IDS) expect(t.say[who].split(' ').length).toBeLessThanOrEqual(6);
   });
@@ -74,14 +76,19 @@ describe('the edges of the screen', () => {
   it('a swing gets as far on the other side as it started', () => { expect(swingAt(0.9, 200, swingTime(200))).toBeCloseTo(-0.9); });
 });
 
-describe('what takes the whole screen', () => {
-  it('waits until the player is sitting still', () => {
-    let seen = 0;
-    for (let i = 0; i < 400; i++) {
-      const busy = chooseTrick('vex', 'work', new Map(), 1e9, () => i / 400, false, false);
-      expect(busy && TAKES_THE_SCREEN.has(busy.id)).toBe(false);
-      if (TAKES_THE_SCREEN.has(chooseTrick('vex', 'work', new Map(), 1e9, () => i / 400, false, true)!.id)) seen++;
-    }
-    expect(seen).toBeGreaterThan(20);
+describe('the programme', () => {
+  it('nothing that takes over the screen happens by itself, and what does happens on the ground', () => {
+    for (const who of CHARACTER_IDS) for (let i = 0; i < 400; i++) { const t = chooseTrick(who, 'work', new Map(), 1e9, () => i / 400, false, true)!; expect(TAKES_THE_SCREEN.has(t.id)).toBe(false); expect(programmed(t.id, who)).toBeGreaterThan(0); }
+    for (const old of ['portable-hole', 'zip-line', 'slingshot'] as const) for (const who of CHARACTER_IDS) expect(programmed(old, who)).toBe(0);
+  });
+  it('there is about a minute between two things', () => { for (const r of [0, 0.5, 0.999]) { expect(nextPause(() => r)).toBeGreaterThanOrEqual(50_000); expect(nextPause(() => r)).toBeLessThanOrEqual(75_000); } });
+});
+
+describe('a rope', () => {
+  it('hangs between its ends, is never stretched, never goes into the ground and falls when it is let go', () => {
+    const a = { x: 100, y: 300 }, b = { x: 300, y: 200 }, rope = new Rope(a, 260, 400); for (let i = 0; i < 180; i++) rope.step(1 / 60, a, b);
+    expect(rope.end.x).toBeCloseTo(300); expect(Math.max(...rope.nodes.map(n => n.y))).toBeGreaterThan(300);
+    const long = () => rope.nodes.slice(1).reduce((s, n, i) => s + Math.hypot(n.x - rope.nodes[i].x, n.y - rope.nodes[i].y), 0); expect(long()).toBeLessThan(260 * 1.04);
+    for (let i = 0; i < 120; i++) rope.step(1 / 60, a, null); expect(rope.end.y).toBeGreaterThan(395); expect(Math.max(...rope.nodes.map(n => n.y))).toBeLessThanOrEqual(400); expect(long()).toBeLessThan(260 * 1.06);
   });
 });

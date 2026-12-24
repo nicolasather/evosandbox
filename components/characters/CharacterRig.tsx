@@ -1,6 +1,7 @@
 'use client';
 import { memo, type ReactElement, type ReactNode } from 'react';
 import type { HeldProp } from '@/lib/characters/looks';
+import { LEGS, type LegDef } from '@/lib/characters/legs';
 import type { CharacterId } from '@/lib/characters/types';
 
 /* Three painted creatures built from separate parts (public/crew/*.webp, cut from the owner's sheets).
@@ -139,8 +140,20 @@ const status = (k: 'burning' | 'wet' | 'cold' | 'shocked' | 'stuck' | 'dizzy' | 
 const StatusBack = ({ top }: { top: number }) => <>{status('burning', top, 54)}{status('sooty', top, 58)}{status('shocked', 52, 92)}{status('dusty', 80, 84)}</>;
 const StatusFront = ({ top }: { top: number }) => <>{status('wet', 86, 38)}{status('stuck', 88, 40)}<g className="fx-orbit">{status('dizzy', top - 14, 46)}</g><g className="fx fx-dust">{mid('st_dusty', 20, 92, 20)}{mid('st_dusty', 80, 92, 18)}</g></>;
 
-/** a leg of its own: it swings about its hip, and lib/characters/physics steps it with the ground that really goes by */
-const Leg = ({ hip, phase, span, children }: { hip: [number, number]; phase: number; /** an inner leg swings less, or it would leave the shell */ span?: number; children: ReactNode }) => <g data-leg={phase} data-span={span} data-pivot={hip.join(' ')}>{children}</g>;
+/** A leg in three parts, cut from its picture at the joints. Each part keeps the round joint at its upper end, so that however it turns
+    there is never a gap. lib/characters/legs says where the joints are, lib/characters/physics puts them there. */
+function BoneLeg({ d }: { d: LegDef }) {
+  const { hip, a, b, ra, rb } = d.px, [x, y, w] = d.at, k = w / SIZE[d.part][0], [W, H] = SIZE[d.part], cut = `crew-cut-${d.id}-${d.part}`, out = Math.sign(a.x - hip.x) || 1, far = out > 0 ? W + 6 : -6, back = out > 0 ? -6 : W + 6;
+  const upper = d.flat ? <polygon points={`${back},-6 ${far},-6 ${far},${a.y} ${a.x},${a.y} ${back},${a.y - 20}`} /> : <polygon points={`${a.x},-6 ${back},-6 ${back},${H} ${a.x},${H * 0.45}`} />;
+  const middle = d.flat ? <><circle cx={a.x} cy={a.y} r={ra} /><polygon points={`${far},${a.y} ${a.x},${a.y} ${back},${a.y - 20} ${back},${b.y} ${far},${b.y}`} /></> : <><circle cx={a.x} cy={a.y} r={ra} /><polygon points={`${a.x},-6 ${far},-6 ${far},${b.y} ${b.x - out * 18},${b.y} ${a.x},${a.y + 24}`} /></>;
+  const lower = d.flat ? <rect x="-6" y={b.y - 5} width={W + 12} height={H} /> : <><circle cx={b.x} cy={b.y} r={rb} /><rect x="-6" y={b.y} width={W + 12} height={H} /></>;
+  return (
+    <g data-bones={d.id}>
+      {[upper, middle, lower].map((shape, i) => <g key={i} data-bone={i}><g transform={`translate(${x} ${y}) scale(${k})`}><clipPath id={`${cut}-${i}`}>{shape}</clipPath><image href={partUrl(d.part)} width={W} height={H} clipPath={`url(#${cut}-${i})`} /></g></g>)}
+    </g>
+  );
+}
+const Legs = ({ of, order }: { of: 'kip' | 'vex'; order: readonly number[] }) => <>{order.map(i => <BoneLeg key={i} d={LEGS[of]![i]} />)}</>;
 /** an arm: the inner group is the reach into the shell (lib/characters/hands) */
 const Arm = ({ side, tip, at, children }: { side: 'L' | 'R'; /** where the claw closes */ tip: [number, number]; /** the shoulder: it swings there with the steps (lib/characters/physics) */ at: [number, number]; children: ReactNode }) => <g data-joint={`arm${side}`}><g data-swing={side} data-pivot={at.join(' ')}><g data-reach={side}>{children}<circle data-claw={side} cx={tip[0]} cy={tip[1]} r=".5" /></g></g></g>;
 /** a little rotor for whoever has to fly; it unfolds from the feeler's tip */
@@ -152,8 +165,7 @@ function Kip() {
       <StatusBack top={34} />
       <Back />
       <g data-joint="legs">
-        <Leg hip={[33, 66]} phase={0}>{img('k_legUL', 5, 58, 30)}</Leg><Leg hip={[67, 66]} phase={0.5}>{img('k_legUR', 65, 58, 30)}</Leg>
-        <Leg hip={[42, 74]} phase={0.5} span={0.6}>{img('k_legLL', 24, 69, 20)}</Leg><Leg hip={[58, 74]} phase={0} span={0.6}>{img('k_legLR', 56, 69, 20)}</Leg>
+        <Legs of="kip" order={[0, 1, 2, 3]} />
       </g>
       <g data-body=""><g data-joint="body">
         <g data-joint="tail"><Spring kind="antenna" pivot={[49, 39]}>{img('k_antenna', 47.5, 17, 29)}<Rotor x={61} y={16} /></Spring></g>
@@ -178,7 +190,7 @@ function Vex() {
     <>
       <StatusBack top={26} />
       <Back />
-      <g data-joint="legs"><Leg hip={[42.6, 63]} phase={0}>{img('v_legL', 30, 61, 17)}</Leg><Leg hip={[57.4, 63]} phase={0.5}>{img('v_legR', 53, 61, 17)}</Leg></g>
+      <g data-joint="legs"><Legs of="vex" order={[0, 1]} /></g>
       <g data-body=""><g data-joint="body">
         <g data-joint="tail"><Spring kind="tail" pivot={[50, 68]}>{img('v_tail', 49, 38, 31)}</Spring></g>
         <Arm side="L" at={[38, 44]} tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm>

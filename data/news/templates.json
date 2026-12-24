@@ -1,113 +1,377 @@
 {
-  "_note": "Owner-editable wording for the World News engine. {item} {era} {score} {region} are filled in by lib/news. Plain facts only: no invented dates, people or statistics. World events list `requires`: item ids that must ALL be unlocked with their whole chain (Model C: events follow technologies really unlocked, never the Civilization Index).",
-  "era_open": [
-    "The way into {era} is open.",
-    "People begin to work in the manner of {era}."
+ "_note": "Owner-editable wording for the World News engine. {item} {era} {score} {region} are filled in by lib/news. Plain facts only: no invented dates, people or statistics. World events list `requires`: item ids that must ALL be unlocked with their whole chain (Model C: events follow technologies really unlocked, never the Civilization Index). people: lines about what people do with a thing, by category, for items without a line of their own in can.json.",
+ "era_open": [
+  "The way into {era} is open.",
+  "People begin to work in the manner of {era}."
+ ],
+ "era_complete": [
+  "{era} is complete: every key invention of the age is in hand.",
+  "The age of {era} has given all it has to give."
+ ],
+ "discovery_real_world": [
+  "{item} is made.",
+  "A new thing in the world: {item}."
+ ],
+ "discovery_future": [
+  "Plans for {item} reach the drawing board.",
+  "{item}: a technology still ahead of us."
+ ],
+ "discovery_speculative": [
+  "{item} is imagined; nobody knows if it can be built.",
+  "A speculative idea takes shape: {item}."
+ ],
+ "discovery_non_civilization": [
+  "{item} is noticed in the wild."
+ ],
+ "index_milestone": [
+  "The Civilization Index passes {score}.",
+  "Civilization Index: {score}."
+ ],
+ "frontier_first": [
+  "The first technology beyond the historical record is found: {item}."
+ ],
+ "ai_item": [
+  "A new invention enters the record: {item}."
+ ],
+ "world": [
+  {
+   "id": "drought",
+   "text": "A dry year puts storehouses to the test.",
+   "requires": [
+    "agriculture"
+   ]
+  },
+  {
+   "id": "flood",
+   "text": "Rivers rise and settlements remember where the high ground is.",
+   "requires": [
+    "settlement"
+   ]
+  },
+  {
+   "id": "storm_season",
+   "text": "A hard storm season tests every sail on the coast.",
+   "requires": [
+    "sail"
+   ]
+  },
+  {
+   "id": "trade_caravan",
+   "text": "A long caravan arrives with goods from far away.",
+   "requires": [
+    "money"
+   ]
+  },
+  {
+   "id": "market_fair",
+   "text": "A great fair draws makers and bookkeepers from many regions.",
+   "requires": [
+    "bookkeeping"
+   ]
+  },
+  {
+   "id": "vaccination_drive",
+   "text": "A vaccination drive spreads across the regions.",
+   "requires": [
+    "vaccine"
+   ]
+  },
+  {
+   "id": "grid_flicker",
+   "text": "Lights flicker across the cities as demand outruns supply.",
+   "requires": [
+    "electricity",
+    "electric_light"
+   ]
+  },
+  {
+   "id": "network_outage",
+   "text": "A network fault shows how much now depends on it.",
+   "requires": [
+    "internet"
+   ]
+  },
+  {
+   "id": "orbit_debris",
+   "text": "A satellite changes course to avoid debris in orbit.",
+   "requires": [
+    "satellite"
+   ]
+  },
+  {
+   "id": "machine_debate",
+   "text": "A public debate begins on how far machine intelligence should be trusted.",
+   "requires": [
+    "artificial_intelligence"
+   ]
+  },
+  {
+   "id": "good_harvest",
+   "text": "The barns are full. There will be weddings this winter.",
+   "requires": [
+    "agriculture"
+   ]
+  },
+  {
+   "id": "locusts",
+   "text": "Locusts. Where they have landed there is nothing green left.",
+   "requires": [
+    "agriculture"
+   ]
+  },
+  {
+   "id": "lost_herd",
+   "text": "A herd has walked off in the night. Three families are looking for it.",
+   "requires": [
+    "herding"
+   ]
+  },
+  {
+   "id": "night_fires",
+   "text": "From the hill you can count the fires of eleven other camps.",
+   "requires": [
+    "controlled_fire"
+   ]
+  },
+  {
+   "id": "story_night",
+   "text": "An old woman tells how the world began. Somebody always asks what was before that.",
+   "requires": [
+    "language"
+   ]
+  },
+  {
+   "id": "new_stars",
+   "text": "A new star has been seen by day. It fades after some weeks. Nobody can explain it.",
+   "requires": [
+    "astronomy"
+   ]
+  },
+  {
+   "id": "eclipse",
+   "text": "The Sun goes dark at noon. This time somebody had said so beforehand.",
+   "requires": [
+    "astronomy",
+    "calendar"
+   ]
+  },
+  {
+   "id": "school",
+   "text": "Boys complain about writing exercises. We know, because they wrote it down.",
+   "requires": [
+    "writing"
+   ]
+  },
+  {
+   "id": "smith_secret",
+   "text": "The smiths keep quiet about how they do it.",
+   "requires": [
+    "bronze"
+   ]
+  },
+  {
+   "id": "bread_price",
+   "text": "Bread is dearer. People have gathered in front of the palace.",
+   "requires": [
+    "city"
+   ]
+  },
+  {
+   "id": "well_dry",
+   "text": "The city has outgrown its wells. Water now comes from the hills.",
+   "requires": [
+    "city"
+   ]
+  },
+  {
+   "id": "lawsuit",
+   "text": "Two neighbours go to court about a wall.",
+   "requires": [
+    "law"
+   ]
+  },
+  {
+   "id": "plague_ship",
+   "text": "A ship waits outside the harbour for forty days, in case there is sickness on board.",
+   "requires": [
+    "sail",
+    "city"
+   ]
+  },
+  {
+   "id": "bad_coin",
+   "text": "There is less silver in the coins than there was. People have started to bite them.",
+   "requires": [
+    "money"
+   ]
+  },
+  {
+   "id": "book_fair",
+   "text": "More books were sold at this fair than existed a hundred years ago.",
+   "requires": [
+    "printing"
+   ]
+  },
+  {
+   "id": "forbidden_book",
+   "text": "A book has been banned. It is sold out by evening.",
+   "requires": [
+    "printing"
+   ]
+  },
+  {
+   "id": "comet",
+   "text": "A comet, right on time. The man who had worked it out did not live to see it.",
+   "requires": [
+    "telescope"
+   ]
+  },
+  {
+   "id": "strike",
+   "text": "The machines are standing still. The people who run them want Sundays off.",
+   "requires": [
+    "factory"
+   ]
+  },
+  {
+   "id": "smog",
+   "text": "The fog over the city is yellow, and it is not fog.",
+   "requires": [
+    "factory",
+    "coal"
+   ]
+  },
+  {
+   "id": "railway_time",
+   "text": "All the clocks along the line now show the same time.",
+   "requires": [
+    "railway"
+   ]
+  },
+  {
+   "id": "blackout",
+   "text": "A blackout. For one night the city can see the Milky Way.",
+   "requires": [
+    "electric_light"
+   ]
+  },
+  {
+   "id": "first_call",
+   "text": "Grandmother speaks into the telephone very loudly, because it is far.",
+   "requires": [
+    "telephone"
+   ]
+  },
+  {
+   "id": "record_heat",
+   "text": "The hottest summer since people began to measure.",
+   "requires": [
+    "internal_combustion_engine"
+   ]
+  },
+  {
+   "id": "rescue_radio",
+   "text": "A ship in distress has called for help by radio. All on board are safe.",
+   "requires": [
+    "radio"
+   ]
+  },
+  {
+   "id": "weather_sat",
+   "text": "The storm was seen from above three days early. The coast is empty when it comes.",
+   "requires": [
+    "satellite"
+   ]
+  },
+  {
+   "id": "viral",
+   "text": "A cat falls off a shelf. Half the planet has seen it by dinner.",
+   "requires": [
+    "world_wide_web"
+   ]
+  },
+  {
+   "id": "lost_phone",
+   "text": "A power cut empties the phones. People ask each other for the way.",
+   "requires": [
+    "smartphone"
+   ]
+  }
+ ],
+ "milestone": [
+  "Technology milestone: {item}.",
+  "A turning point for the age: {item}."
+ ],
+ "people": {
+  "material": [
+   "{item}: passed from hand to hand. Everybody tries it for something else.",
+   "{item}: makers ask for it now, and somebody has to go and fetch it.",
+   "{item}: children who bring some home are praised for it."
   ],
-  "era_complete": [
-    "{era} is complete: every key invention of the age is in hand.",
-    "The age of {era} has given all it has to give."
+  "technique": [
+   "{item}: hard to describe, easy to show. So people sit down and show it.",
+   "{item}: an old hand teaches a young one. That is how it will last.",
+   "{item}: people who know how are never short of visitors."
   ],
-  "discovery_real_world": [
-    "{item} is made.",
-    "A new thing in the world: {item}."
+  "technology": [
+   "{item}: a day's work gets shorter. Nobody yet knows what to do with the evening.",
+   "{item}: those who have one are asked for it by those who have not.",
+   "{item}: it saves some backs and some hours. The neighbours have noticed.",
+   "{item}: one pair of hands in the house is free for something else."
   ],
-  "discovery_future": [
-    "Plans for {item} reach the drawing board.",
-    "{item}: a technology still ahead of us."
+  "biology": [
+   "{item}: people look twice, and then a third time.",
+   "{item}: part of the daily walk now. People know where to look, and when.",
+   "{item}: for the pot, for the medicine bag, or for a story."
   ],
-  "discovery_speculative": [
-    "{item} is imagined; nobody knows if it can be built.",
-    "A speculative idea takes shape: {item}."
+  "culture": [
+   "{item}: it spreads without anybody being told to like it.",
+   "{item}: people who share it feel that they belong together.",
+   "{item}: somebody is moved to tears. Somebody else asks what it is for."
   ],
-  "discovery_non_civilization": [
-    "{item} is noticed in the wild."
+  "society": [
+   "{item}: strangers can count on each other a little more.",
+   "{item}: people argue about it. That is part of it.",
+   "{item}: there are new duties, and new people who avoid them."
   ],
-  "index_milestone": [
-    "The Civilization Index passes {score}.",
-    "Civilization Index: {score}."
+  "knowledge": [
+   "{item}: written down, passed on and improved by people who never met.",
+   "{item}: once people know about it, they see it everywhere.",
+   "{item}: it settles an old quarrel, and starts two new ones."
   ],
-  "frontier_first": [
-    "The first technology beyond the historical record is found: {item}."
+  "science": [
+   "{item}: people can ask better questions now.",
+   "{item}: one more thing has an explanation that is not a ghost.",
+   "{item}: people can check for themselves instead of asking the oldest one present."
   ],
-  "ai_item": [
-    "A new invention enters the record: {item}."
+  "engineering": [
+   "{item}: a few people can do what used to take a whole village.",
+   "{item}: people stand in front of it and ask who built it. The answer is: many.",
+   "{item}: the next thing can be built larger."
   ],
-  "world": [
-    {
-      "id": "drought",
-      "text": "A dry year puts storehouses to the test.",
-      "requires": [
-        "agriculture"
-      ]
-    },
-    {
-      "id": "flood",
-      "text": "Rivers rise and settlements remember where the high ground is.",
-      "requires": [
-        "settlement"
-      ]
-    },
-    {
-      "id": "storm_season",
-      "text": "A hard storm season tests every sail on the coast.",
-      "requires": [
-        "sail"
-      ]
-    },
-    {
-      "id": "trade_caravan",
-      "text": "A long caravan arrives with goods from far away.",
-      "requires": [
-        "money"
-      ]
-    },
-    {
-      "id": "market_fair",
-      "text": "A great fair draws makers and bookkeepers from many regions.",
-      "requires": [
-        "bookkeeping"
-      ]
-    },
-    {
-      "id": "vaccination_drive",
-      "text": "A vaccination drive spreads across the regions.",
-      "requires": [
-        "vaccine"
-      ]
-    },
-    {
-      "id": "grid_flicker",
-      "text": "Lights flicker across the cities as demand outruns supply.",
-      "requires": [
-        "electricity",
-        "electric_light"
-      ]
-    },
-    {
-      "id": "network_outage",
-      "text": "A network fault shows how much now depends on it.",
-      "requires": [
-        "internet"
-      ]
-    },
-    {
-      "id": "orbit_debris",
-      "text": "A satellite changes course to avoid debris in orbit.",
-      "requires": [
-        "satellite"
-      ]
-    },
-    {
-      "id": "machine_debate",
-      "text": "A public debate begins on how far machine intelligence should be trusted.",
-      "requires": [
-        "artificial_intelligence"
-      ]
-    }
+  "energy": [
+   "{item}: people have a little more power than they had yesterday, and use it.",
+   "{item}: there is work now that nobody has to do by hand.",
+   "{item}: humanity moves a little further up the Kardashev scale."
   ],
-  "milestone": [
-    "Technology milestone: {item}.",
-    "A turning point for the age: {item}."
+  "computing": [
+   "{item}: done in a blink, what kept a room full of people busy.",
+   "{item}: people who never cared for sums use it every day.",
+   "{item}: out of date in a few years. It will have changed everything by then."
+  ],
+  "media": [
+   "{item}: the same picture is now in a million heads.",
+   "{item}: people who have never met laugh at the same thing.",
+   "{item}: more people than ever have something to say, and somewhere to say it."
+  ],
+  "economy": [
+   "{item}: it makes some people rich and more people busy.",
+   "{item}: people trade with others whose language they do not speak.",
+   "{item}: it works as long as everybody believes in it."
+  ],
+  "other": [
+   "{item}: in use. People wonder how they ever did without it.",
+   "{item}: people talk about it at the fire, at the well and in the street."
   ]
+ }
 }

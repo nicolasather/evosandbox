@@ -4,10 +4,11 @@
 import type { Status } from './world/catalogue';
 import type { CharacterId } from './types';
 import type { Edge, Key } from './perimeter';
+import { ACT_PROGRAMME } from './scenes';
 import { headroom, type EarthOnScreen } from './world/earth';
 
 export type Material = 'hard' | 'soft' | 'wet' | 'hot' | 'fragile' | 'other';
-export interface Thing { x: number; y: number; w: number; h: number; material: Material; id?: string }
+export interface Thing { x: number; y: number; w: number; h: number; material: Material; id?: string; /** how far its lower edge is over the ground, in body heights */ high?: number }
 export interface Pt { x: number; y: number; rot?: number }
 
 export type ActId =
@@ -52,10 +53,13 @@ export const ACTS: readonly ActDef[] = [
   A('earth-giant', 'Stomps about like a giant over the land', 5, 6, 3, 'ground', 14_000),
 ];
 
+/** Nobody works on thin air: a piece that is pushed or carried off has to lie on the ground, one that is climbed has to be within a jump of it. */
+export const within = (id: string, things: readonly Thing[]): Thing[] => { const most = id === 'item-bulldoze' || id === 'item-backpack' ? 0.7 : /^item-(climb|perch|balance)$/.test(id) ? 1.9 : Infinity; return things.filter(t => (t.high ?? 0) < most); };
+
 export function fits(a: ActDef, things: readonly Thing[], crew: number, scene: EarthOnScreen['scene'] | null = null): boolean {
   if (a.needs === 'globe' || a.needs === 'space' || a.needs === 'ground') return scene === a.needs;
   if (a.needs === 'crew') return crew >= 2;
-  if (a.needs === 'thing') return things.length > 0;
+  if (a.needs === 'thing') return within(a.id, things).length > 0;
   if (a.needs === 'hard') return things.some(t => t.material === 'hard');
   if (a.needs === 'soft') return things.some(t => t.material === 'soft');
   if (a.needs === 'messy') return things.some(t => t.material === 'wet' || t.material === 'hot' || t.material === 'fragile');
@@ -64,7 +68,7 @@ export function fits(a: ActDef, things: readonly Thing[], crew: number, scene: E
 
 /** Weighted pick of an act that can happen right now. Pure (pass `rnd`). */
 export function chooseAct(c: CharacterId, things: readonly Thing[], crew: number, last: ReadonlyMap<ActId, number>, now: number, rnd: () => number = Math.random, scene: EarthOnScreen['scene'] | null = null): ActDef | null {
-  const open = ACTS.filter(a => a.weight[c] > 0 && fits(a, things, crew, scene) && now - (last.get(a.id) ?? -Infinity) >= a.cooldownMs);
+  const open = ACTS.filter(a => ACT_PROGRAMME.has(a.id) && a.weight[c] > 0 && fits(a, things, crew, scene) && now - (last.get(a.id) ?? -Infinity) >= a.cooldownMs);
   let r = rnd() * open.reduce((s, a) => s + a.weight[c], 0);
   for (const a of open) { r -= a.weight[c]; if (r <= 0) return a; }
   return open[open.length - 1] ?? null;
@@ -243,7 +247,7 @@ export async function runAct(id: ActId, p: ActPort): Promise<void> {
     case 'item-climb': case 'item-balance': case 'item-perch': {
       const t = pickThing(p, () => true); if (!t) return;
       const d = side(p, t); p.face(d);
-      const foot: Pt = { x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.4)), y: clampY(p, t.y + t.h / 2) };
+      const foot: Pt = { x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.7)), y: p.H - 8 }; // from the ground, in one jump
       const top: Pt = { x: clampX(p, t.x), y: clampY(p, t.y + 2) }; // feet on the piece, not in the air above it
       if (!await p.go(foot)) return;
       p.face(d); p.through(true);
@@ -305,7 +309,7 @@ export async function runAct(id: ActId, p: ActPort): Promise<void> {
       const t = pickThing(p, () => true); if (!t) return;
       // towards the side with more room
       const d: 1 | -1 = t.x < p.W * 0.5 ? 1 : -1;
-      if (!await p.go({ x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.55)), y: clampY(p, t.y + t.h * 0.3) })) return;
+      if (!await p.go({ x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.55)), y: p.H - 8 })) return;
       p.face(d); p.say(LINES.push[p.c]);
       const by = p.S * (t.material === 'soft' ? 3.4 : t.material === 'hard' ? 1.8 : 2.4);
       if (!await p.push(t, d, by, by * 11)) return;
@@ -315,7 +319,7 @@ export async function runAct(id: ActId, p: ActPort): Promise<void> {
     case 'item-backpack': {
       const t = pickThing(p, m => m !== 'hot'); if (!t) return;
       const d = side(p, t);
-      if (!await p.go({ x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.5)), y: clampY(p, t.y + t.h * 0.3) })) return;
+      if (!await p.go({ x: clampX(p, t.x - d * (t.w / 2 + p.S * 0.5)), y: p.H - 8 })) return;
       p.face(d);
       if (!await p.carry(t)) return;
       p.say(LINES.pack[p.c]);

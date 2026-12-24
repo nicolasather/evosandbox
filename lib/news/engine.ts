@@ -10,6 +10,8 @@ export interface Templates {
   era_open: string[]; era_complete: string[]; milestone: string[];
   discovery_real_world: string[]; discovery_future: string[]; discovery_speculative: string[]; discovery_non_civilization: string[];
   index_milestone: string[]; frontier_first: string[]; ai_item: string[];
+  /** what people do with a thing, by its category */
+  people: Readonly<Record<string, string[]>>;
   world: { id: string; text: string; requires: string[] }[];
 }
 export const TEMPLATES: Templates = templatesFile as unknown as Templates;

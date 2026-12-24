@@ -1,3 +1,4 @@
+import { ACT_PROGRAMME } from '../scenes';
 import { ACTS, chooseAct, curve, fits, runAct, type ActId, type ActPort, type Thing } from '../acts';
 import { DIVE_KEY, ORBIT_MAX_MS, ORBIT_MIN_MS, diveStore, orbitMs, orbitPoint, parseStranded } from '../dive';
 import { getClip } from '../clips';
@@ -42,8 +43,8 @@ describe('the shared actions', () => {
     const now = 1_000_000;
     for (const c of CHARACTER_IDS) {
       for (let i = 0; i < 60; i++) {
-        const a = chooseAct(c, [], 1, new Map(), now, () => i / 60)!;
-        expect(fits(a, [], 1)).toBe(true);
+        const a = chooseAct(c, i % 2 ? [] : THINGS, 1, new Map(), now, () => i / 60); if (!a) continue;
+        expect(fits(a, i % 2 ? [] : THINGS, 1)).toBe(true); expect(ACT_PROGRAMME.has(a.id)).toBe(true);
         expect(a.id).not.toBe('dimension-dive');
       }
     }

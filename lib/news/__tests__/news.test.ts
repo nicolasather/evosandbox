@@ -1,6 +1,6 @@
 import { diffNews, emptySnapshot, worldEvent, TEMPLATES, INDEX_STEP, MAX_DISCOVERIES_PER_DIFF } from '../engine';
 import { addEvents, emptyFeed, parseFeed, serializeFeed, NEWS_CAP } from '../feed';
-import type { EraInfo, ItemInfo, NewsContext, NewsSnapshot } from '../types';
+import type { EraInfo, ItemInfo, NewsContext, NewsEvent, NewsSnapshot } from '../types';
 
 const items = {
   axe: { id: 'axe', name: 'Axe', itemClass: 'real_world' as const, eraId: 'e0' },
@@ -165,5 +165,32 @@ describe('world events on the real data follow unlocked technologies', () => {
     const many = new Set([...ord, 'stone', 'wood', 'bone', 'fiber']);
     const r = advanceNews(emptyFeed(), baseline(deps.data, new Set()), many, deps, 1);
     expect(r.feed.events.some(e => e.kind === 'world')).toBe(false);
+  });
+});
+
+import { CAN, CANON, HUMANITY, SCALE, isHuman, nextStories } from '../people';
+describe('news about people', () => {
+  const deps = staticNewsDeps('evo-news');
+  it('more than half of a long game is about people, not about things, and every story has its year and its place on the scale', () => {
+    const order = [...deps.data.nodes.values()].filter(n => n.itemClass === 'real_world').map(n => n.id).slice(0, 1200); const held = new Set(['stone', 'wood', 'bone', 'fiber']); let snap = baseline(deps.data, held), feed = emptyFeed(); const all: NewsEvent[] = [];
+    for (const id of order.filter((_, i) => i % 4 === 0)) { held.add(id); const r = advanceNews(feed, snap, held, deps), n = r.feed.events.filter(e => !feed.events.some(x => x.id === e.id)); all.push(...n); feed = r.feed; snap = r.snapshot; }
+    for (const from of [0, 60, 200]) { const some = all.slice(from, from + 60), share = some.filter(isHuman).length / some.length; expect(share).toBeGreaterThanOrEqual(0.5); expect(share).toBeLessThanOrEqual(0.72); }
+    for (const e of all.filter(x => x.kind === 'humanity')) { expect(typeof e.y).toBe('number'); expect(e.k).toBeGreaterThanOrEqual(0); }
+    expect(new Set(all.slice(-200).map(e => e.id)).size).toBe(Math.min(200, all.length)); expect(all.every((e, i) => !i || e.seq > all[i - 1].seq)).toBe(true); expect(parseFeed(serializeFeed(feed)).events).toEqual(feed.events);
+  });
+  it('nothing is told before its time, and guesses only when the world is past today', () => {
+    expect(nextStories(new Set(), -1e6, 5).every(s => s.y <= -1e6)).toBe(true); expect(nextStories(new Set(), 2025, 500).some(s => s.y > 2025)).toBe(false); expect(nextStories(new Set(), 5000, 500)).toHaveLength(HUMANITY.length);
+    expect(HUMANITY.filter(s => s.y > 2100).every(s => s.guess || /study/.test(s.d))).toBe(true);
+  });
+  it('the big ones come once, with the thing or with a line of the scale', () => {
+    const held = new Set(['stone', 'wood', 'bone', 'fiber']), s0 = baseline(deps.data, held), r = advanceNews(emptyFeed(), s0, new Set([...held, 'controlled_fire']), deps);
+    expect(r.feed.events.filter(e => e.kind === 'canon').map(e => e.id)).toEqual(['canon:controlled_fire']); expect(r.feed.events.some(e => e.id === 'milestone:controlled_fire')).toBe(false);
+    const many = new Set([...held, ...[...deps.data.nodes.values()].filter(n => n.era === 'origins').map(n => n.id)]), big = advanceNews(emptyFeed(), s0, many, deps).feed.events.filter(e => e.id.startsWith('scale:')); expect(big).toHaveLength(1);
+  });
+  it('the files hold together', () => {
+    const layer = new Set((JSON.stringify(require('@/data/expansion/items_3255.json')).match(/"id":"[^"]+"/g) ?? []).map(x => x.slice(6, -1))); // the added catalogue is switched off under test
+    for (const id of [...Object.keys(CAN), ...CANON.keys()]) expect({ id, there: deps.data.nodes.has(id) || layer.has(id) }).toEqual({ id, there: true });
+    expect(HUMANITY.every((s, i) => !i || s.y > HUMANITY[i - 1].y)).toBe(true); expect(SCALE.every((s, i) => !i || s.k > SCALE[i - 1].k)).toBe(true); expect(HUMANITY.length).toBeGreaterThan(140);
+    for (const [cat, l] of Object.entries(TEMPLATES.people)) for (const t of l) expect({ cat, t, ok: t.includes('{item}') || cat === '' }).toEqual({ cat, t, ok: true });
   });
 });
