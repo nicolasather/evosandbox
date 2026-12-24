@@ -17,7 +17,7 @@
 .card .fig { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; padding: 9px 0; border-top: 1px solid rgba(233, 229, 221, .22); border-bottom: 1px solid rgba(233, 229, 221, .22); font-size: 14px; line-height: 1.35; color: #d9d4c9; }
 .fig b { flex: none; font: 400 30px/1 var(--fs-display, serif); color: #f3cf9d; }
 .card .more { margin-top: 12px; font-size: 15px; line-height: 1.48; color: #d9d4c9; }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.acts { position: sticky; bottom: -18px; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px -22px 0; padding: 12px 22px; background: rgb(12, 12, 15); }
 .acts button { min-height: 42px; padding: 8px 15px; font: 700 14.5px var(--fs-ui); color: #1a1409; background: #f3cf9d; border: 1px solid #f3cf9d; cursor: pointer; }
 .acts button:hover { background: #ffe2b8; }
 .acts .back { color: #f0ebe2; background: transparent; border-color: rgba(233, 229, 221, .5); }
@@ -29,7 +29,7 @@
 @keyframes slide { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @media (max-width: 720px) {
   .card { left: 0; right: 0; top: auto; bottom: 200px; width: auto; max-height: 42%; padding: 14px 18px; }
-  .pic img { max-height: 20vh; } .card .text { font-size: 16.5px; }
+  .acts { bottom: -14px; margin: 10px -18px 0; padding: 10px 18px; } .pic img { max-height: 20vh; } .card .text { font-size: 16.5px; }
 }
 @media (max-height: 640px) and (min-width: 721px) { .card { max-height: calc(100% - 150px); } .pic img { max-height: 26vh; } }
 @media (prefers-reduced-motion: reduce) { .ground, .card { animation: none; } .cloud { display: none; } }

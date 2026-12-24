@@ -30,7 +30,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   const x = `${value * 100}%`;
   return (
     <div className={css.time} data-away={away || undefined}>
-      {turn && <button type="button" className={css.turn} onClick={turn.onClick}>{turn.text}</button>}
+      {turn && <button type="button" className={css.turn} data-turn="" onClick={turn.onClick}>{turn.text}</button>}
       <div ref={bar} className={css.bar} role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)} aria-valuetext={valueText}
         onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; pick(e); }} onPointerMove={e => { if (held.current) pick(e); }}
         onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }} onKeyDown={onKey}>

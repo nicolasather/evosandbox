@@ -66,7 +66,8 @@
   .story::before{inset:-40px 0 -206px;background:linear-gradient(0deg,rgba(5,5,6,.95) 60%,transparent)}
   .story:not([data-open])::before{display:none}
   .story:not([data-open]) .in{display:none}
-  .story .pull{display:block;margin:0 14px 0 auto;min-height:42px;background:rgba(8,8,10,.8)}
+  .story .pull{display:block;margin:0 14px 50px auto;min-height:42px;background:rgba(8,8,10,.8)}
+  .story[data-open] .pull{margin-bottom:0}
   .story[data-open]{top:0;padding-top:12px;display:flex;flex-direction:column}
   .story[data-open]::before{inset:0 0 -206px;background:linear-gradient(0deg,rgba(5,5,6,.7),rgba(5,5,6,.99) 240px)}
   .in{height:auto;flex:1;min-height:0;padding:14px 18px 26px}

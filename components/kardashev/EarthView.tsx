@@ -127,7 +127,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
     const s = earthHost().scene; if (!s) return; before.current ??= { at, deep }; setTouched(true);
     const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
-    s.visit(lat, lon, v.event ? OVER : then === null ? LOW : OLD); setVisit(v); setPhase('fly');
+    // on a phone the words cover the lower half: what happens has to stand above them
+    s.visit(v.event && window.innerWidth <= 720 ? lat - 26 : lat, lon, v.event ? OVER : then === null ? LOW : OLD); setVisit(v); setPhase('fly');
   };
   useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
   // nobody sees the globe from the ground: let the graphics card rest
