@@ -151,7 +151,7 @@ export default function MethodPage() {
           no ingredients — only its era and how far away it is. When a combination fails, the
           game may say why — a piece that does not belong, a material that is not ready, a
           recipe that needs more components — never what it makes. When you have been stuck for a
-          while, it shows one next step by itself: the pieces, or the piece and the technique. What
+          while, it shows one next step by itself : the pieces. What
           comes of it is still yours to find out.
         </p>
         <p>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { Glyph } from './Glyph';
-import { TECH_BY_ID } from '@/lib/processing/techniques';
 import type { Engine } from '@/lib/engine';
 
 /* ============================================================================
@@ -30,7 +29,6 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
   if (!open) return null;
   const j = engine.journal();
   const s = engine.stats();
-  const tech = j.mostUsedAction ? TECH_BY_ID[j.mostUsedAction] : null;
 
   return (
     <div
@@ -52,10 +50,6 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
         <div className="jr-row">
           <span className="jr-k mono">DEEPEST REACHED</span>
           <span className="jr-v"><Glyph node={s.deepest} />{s.deepest.n}</span>
-        </div>
-        <div className="jr-row">
-          <span className="jr-k mono">MOST-USED TECHNIQUE</span>
-          <span className="jr-v mono">{tech ? tech.label : '—'}</span>
         </div>
         <div className="jr-row">
           <span className="jr-k mono">ROUTES WALKED</span>

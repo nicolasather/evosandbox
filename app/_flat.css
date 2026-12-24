@@ -30,9 +30,7 @@
 .chip:hover:not(:disabled),.icon-btn:hover,.panel-close:hover{box-shadow:none!important;transform:none}
 .item::after{display:none}
 @keyframes opFlash{45%{transform:scale(1.25)}100%{transform:scale(1)}}
-@keyframes railNew{0%,100%{box-shadow:none}50%{box-shadow:none}}
 @keyframes invReturn{0%{transform:scale(1)}28%{transform:scale(1.08)}100%{transform:scale(1)}}
-.wb-rail .wb-act[data-new]:not([aria-pressed="true"]){box-shadow:none!important}
 #rcursor.craft{box-shadow:none;border-width:1px}
 
 /* ── no soft light behind ceremonies, banners, the globe ────────────────── */

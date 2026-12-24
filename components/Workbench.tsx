@@ -11,48 +11,33 @@ import { registerBench, type SpawnOptions } from '@/lib/craft/bus';
 import { registerProbe } from '@/lib/retention/probe';
 import { getVolume, play, setSoundEnabled, setVolume, soundEnabled, subscribeSound, unlockAudio } from '@/lib/craft/audio';
 import { Fx, readPalette } from '@/lib/craft/fx';
-import { Gesture, segDist } from '@/lib/craft/gesture';
-import { drawHand } from '@/lib/craft/hand';
 import { flyHome } from '@/lib/craft/homeFlight';
 import { loadBench, saveBench, UndoStack, type Placed } from '@/lib/craft/benchMemory';
-import { CUE_LIMIT, instantEnabled, markStepSeen, seenSteps, setInstant, subscribePrefs } from '@/lib/craft/prefs';
-import { FreeformTrial } from '@/lib/craft/freeform';
-import { CraftSession } from '@/lib/craft/session';
 import { deriveSpec, tierOf } from '@/lib/craft/specs';
 import { planFromMaterials } from '@/lib/craft/motionPlan';
 import { resolveMotion } from '@/lib/craft/motionPrefs';
-import { stepHint } from '@/lib/craft/steps';
-import type { Body, StepKind, Tier, ZoneId } from '@/lib/craft/types';
+import type { Body, Tier, ZoneId } from '@/lib/craft/types';
 import { World } from '@/lib/craft/world';
 import type { Engine } from '@/lib/engine';
-import { ACTIONS, ACTION_ORDER } from '@/lib/processing/actions';
-import type { ActionId, CombineResult, ProcessResult } from '@/lib/types';
+import type { CombineResult } from '@/lib/types';
 import { nearLine } from '@/lib/near';
-import { kindOf } from '@/lib/craft/kinds';
 import { envOf, physicsOf } from '@/lib/processing/physics';
 import { isDrop, isPlayerAttempt } from '@/lib/sandbox/attemptOrigin';
 import { ALL_STAGES, type Stages } from '@/lib/sandbox/stages';
-import { ActionRail } from './ActionRail';
-import { TechniqueReveal } from './TechniqueReveal';
 import { emitHere } from '@/lib/characters/bus';
 
 /* ============================================================================
    WORKBENCH — the ground where things are worked and put together.
 
-   Resources from the inventory land here as bodies with weight. Two things
-   can be done with them:
+   Resources from the inventory land here as bodies with weight. One thing
+   is done with them:
 
      ASSEMBLE  Bring 2–5 together. When the set is a real recipe it comes
                together; when it is on the road to one it holds and trembles;
                when it is not, the ground says why (and never what).
-     PROCESS   Take up a technique from the rail — Smash, Cut, Carve, Twist,
-               Burn… whichever the player has learned — and work ONE resource
-               with the gesture it needs. Materials answer by what they are
-               made of; new techniques appear as the player finds what they need.
 
    Nothing here decides what anything makes, opens tiers, or records routes;
-   that stays in lib/engine.ts. The hands-on CraftSession runs only for a
-   milestone made from a pair. Anything on the ground can be put away (right
+   that stays in lib/engine.ts. Anything on the ground can be put away (right
    click, long press, Delete) and flies home to the inventory; a piece hit hard
    enough into a wall goes through it, overshoots, and comes home the same way.
    ========================================================================== */
@@ -66,10 +51,9 @@ const ZONES: { id: ZoneId; label: string }[] = [
   { id: 'basin', label: 'Basin' },
 ];
 
-interface Hud { i: number; total: number; verb: string; kind: StepKind; hint: string; cue: boolean }
 interface Api {
-  clear(): void; cancel(): void; skip(): void; rotate(): void;
-  setMode(m: ActionId | null): void; undo(): void; finishWork(): void;
+  clear(): void;
+  undo(): void;
 }
 interface Note { key: number; text: string; sub?: string; tone: 'info' | 'warn' | 'good'; noticed?: string }
 
@@ -80,8 +64,6 @@ interface Props {
   /** Ask the game what these pieces make. Returns the engine's answer. */
   /** `player: false` — the pieces met on their own (drift, shove, momentum): a miss is not a failed attempt. */
   onCombine: (ids: string[], opts?: { player?: boolean }) => CombineResult;
-  /** Ask the game what working one resource makes. */
-  onProcess: (id: string, action: ActionId) => ProcessResult;
   /** A new attempt begins: the previous outcome gives way. */
   onBegin: () => void;
   /** The player asked, on purpose, to read about a piece. Never called by selecting or dragging. */
@@ -93,63 +75,46 @@ interface Props {
    *  the player" cousin of `onScenery`. Never fired for a touch pointer or while
    *  anything else is held, so it never competes with drag/craft feedback. */
   onSceneryHover?: (clientX: number, clientY: number) => void;
-  /** A hint at level 3+ leans on this action: its hand pulses. */
-  hintAction?: ActionId | null;
   /** Which parts of the workspace are on screen yet (lib/sandbox/stages.ts). Left out: all of them. */
   stages?: Stages;
   /** The first-time guide is speaking: the bench keeps its own words back. */
   guiding?: boolean;
-  /** A hint at level 4+ shows this gesture, faintly, on this piece if it is on the ground. */
-  hintGhost?: { action: ActionId; from: string } | null;
 }
 
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+/** How long a word from the bench stays (owner, 24/12/2026: three seconds; a right click sends it away sooner). */
+const TIP_MS = 3000;
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
-const pairId = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-function hashStr(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
 
 /** A group of bodies that are touching, directly or through each other. */
 type Cluster = Body[];
 const sigOf = (c: Cluster) => c.map(b => b.uid).sort((x, y) => x - y).join('|');
 
-export function Workbench({ engine, active, onCombine, onProcess, onBegin, onInspect, onScenery, onSceneryHover, hintAction = null, hintGhost = null, stages = ALL_STAGES, guiding = false }: Props) {
+export function Workbench({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover, stages = ALL_STAGES, guiding = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const bodiesRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const zonesRef = useRef<HTMLDivElement>(null);
-  const progRef = useRef<HTMLElement>(null);
   const selRef = useRef<HTMLDivElement>(null);
   const selIdRef = useRef<string | null>(null);
   const selBodyRef = useRef<(() => void) | null>(null);
   const api = useRef<Api | null>(null);
 
-  const [hud, setHud] = useState<Hud | null>(null);
   const [empty, setEmpty] = useState(true);
   const [count, setCount] = useState(0);
-  const [stuck, setStuck] = useState(false);
-  const [say, setSay] = useState('');
-  const [mode, setModeUi] = useState<ActionId | null>(null);
   const [note, setNote] = useState<Note | null>(null);
   const [undoable, setUndoable] = useState(0);
-  const [working, setWorking] = useState(false);
   const sound = useSyncExternalStore(subscribeSound, soundEnabled, () => true);
   const volume = useSyncExternalStore(subscribeSound, getVolume, () => 1);
-  const instant = useSyncExternalStore(subscribePrefs, instantEnabled, () => false);
 
   // the loop reads the latest props without being torn down by them
-  const latest = useRef({ engine, active, onCombine, onProcess, onBegin, onInspect, onScenery, onSceneryHover, instant, hintGhost });
-  useEffect(() => { latest.current = { engine, active, onCombine, onProcess, onBegin, onInspect, onScenery, onSceneryHover, instant, hintGhost }; });
+  const latest = useRef({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover });
+  useEffect(() => { latest.current = { engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover }; });
   const latest2 = useRef(onInspect);
   useEffect(() => { latest2.current = onInspect; });
   const wakeRef = useRef<() => void>(() => {});
   useEffect(() => { if (active) wakeRef.current(); }, [active]);
-  useEffect(() => { wakeRef.current(); }, [instant]);
-  useEffect(() => { wakeRef.current(); }, [hintGhost]);
 
   useEffect(() => {
     const hostN = hostRef.current, bodiesN_ = bodiesRef.current, stageN = stageRef.current, canvasN = canvasRef.current;
@@ -170,12 +135,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
     /** Latest impacts between two loose bodies, by pair. A hit counts as an attempt. */
     const hits = new Map<string, { force: number; speed: number }>();
-    /** How much help each pair has earned, so a pair that was hard gets kinder. */
-    const assist = new Map<string, number>();
     const undo = new UndoStack();
-    let session: CraftSession | null = null;
-    let sessionKey = '';
-    let sessionTime = 0;
     let resolving: { bs: Body[]; ids: string[]; player: boolean; t: number; dur: number; tier: Tier; a0: number; d0: number; dust: number } | null = null;
     /** Who started the meeting being answered: a drag by the player (true) or the bodies themselves (false). */
     let evalPlayer = true;
@@ -197,26 +157,14 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     let zoom = 1;
     let raf = 0;
     let last = 0;
-    let cueTimer = 0;
     let noteTimer = 0;
     let saveTimer = 0;
-    let stuckShown = false;
     let bodiesN = -1;
     let restored = false;
     let dirty = false;
 
     /* the hand */
-    let mode: ActionId | null = null;
     const ptr = { x: 0, y: 0, inside: false, down: false, vx: 0, vy: 0, lt: 0, touch: false };
-    let act: { g: Gesture; b: Body; struckAt: number; lastDust: number } | null = null;
-    let demo: { b: Body; t: number; action: ActionId } | null = null;
-    /** No technique selected, but the hand is on a piece: a freeform motion may still match
-     *  an unlearned one it already qualifies for (brief P1.2). Survives a release so a repeat
-     *  press on the same piece still counts as a second strike, for smash-kind candidates. */
-    let trial: { body: Body; sim: FreeformTrial } | null = null;
-    let handA = 0;
-    let actCool = 0;
-    let workFails = 0;
     let longPress: { b: Body; x: number; y: number; timer: number } | null = null;
     const feel = new Set<Body>();
     const clusterAge = new Map<string, number>();
@@ -226,19 +174,19 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
        positions, and it stays silent while a craft session or a resolve is running (see lib/retention/tactile.ts). */
     const tactile = new TactileDirector(fx, {
       enabled: () => retention.get().prefs.tactile,
-      canAct: () => latest.current.active && !session && !resolving && !mode,
+      canAct: () => latest.current.active && !resolving,
       reduced: () => mq.matches,
       onGesture: (g, b) => retentionBus.emit({ t: 'tactile', gesture: g, material: b.material, itemId: b.itemId }),
     });
 
     const failures = new FailureDirector(fx, {
-      enabled: () => retention.get().prefs.failGags && latest.current.active && !session && !resolving && !mode,
+      enabled: () => retention.get().prefs.failGags && latest.current.active && !resolving,
       reduced: () => mq.matches,
       quake: bs => tactile.quake(bs),
       shrug: b => tactile.shrug(b),
     });
 
-    const say_ = (text: string, tone: Note['tone'] = 'info', sub?: string, ms = 5200, noticed?: string) => {
+    const say_ = (text: string, tone: Note['tone'] = 'info', sub?: string, ms = TIP_MS, noticed?: string) => {
       setNote({ key: performance.now(), text, sub, tone, noticed });
       window.clearTimeout(noteTimer);
       noteTimer = window.setTimeout(() => setNote(null), ms);
@@ -257,7 +205,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       },
       onImpact: info => {
         const { a, b, speed, force } = info;
-        if (a.temp || b.temp || session) return;
+        if (a.temp || b.temp) return;
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Math.max(a.z, b.z);
         const hard = a.props.hard >= b.props.hard ? a : b;
         fx.sound(hard.props.sound, { vol: clamp(0.22 + force * 1.1, 0.2, 1) });
@@ -269,11 +217,11 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         wake();
       },
       onWall: (b, speed) => {
-        if (!session && speed > 140) fx.sound('thud', { vol: clamp(speed / 900, 0.08, 0.45), rate: 1.1 - b.mass * 0.05 });
+        if (speed > 140) fx.sound('thud', { vol: clamp(speed / 900, 0.08, 0.45), rate: 1.1 - b.mass * 0.05 });
         if (!b.temp) tactile.wall(b, speed);
       },
       onLand: (_b, speed) => {
-        if (!session && speed > 160) fx.sound('thud', { vol: clamp(speed / 1600, 0.06, 0.4), rate: 1.3 });
+        if (speed > 160) fx.sound('thud', { vol: clamp(speed / 1600, 0.06, 0.4), rate: 1.3 });
         if (!_b.temp) tactile.land(_b, speed);
       },
       onZone: () => {},
@@ -405,28 +353,9 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     }
     wakeRef.current = wake;
 
-    /** The piece a hint's ghost hand is working on, if it is on the ground and nothing else is going on. */
-    function ghostBody(): Body | null {
-      const gh = latest.current.hintGhost;
-      if (!gh || mode || act || session || resolving || !latest.current.active) return null;
-      return world.bodies.find(b => b.itemId === gh.from && !b.temp && !b.outside && !b.held) ?? null;
-    }
-    /** Where the working point of a gesture sits at fraction k of the way through it, on a piece. */
-    function gesturePoint(action: ActionId, b: Body, k: number): { x: number; y: number } {
-      const r = b.r; let x = b.x, y = b.y - b.z;
-      const km = kindOf(action);
-      if (km === 'brush') x += Math.sin(k * Math.PI * 6) * r * 0.75;
-      else if (km === 'cut') x += (k - 0.5) * r * 2.6;
-      else if (km === 'separate') { x += k * r * 1.1; y -= k * r * 0.5; }
-      else if (km === 'dig') y += Math.sin(k * Math.PI * 4) * r * 0.4;
-      else if (km === 'circle') { x += Math.cos(k * Math.PI * 4) * r * 0.7; y += Math.sin(k * Math.PI * 4) * r * 0.7; }
-      return { x, y };
-    }
-
-    const handWanted = () => !!mode && (ptr.inside && (!ptr.touch || ptr.down) || !!demo);
     const needFrame = () =>
-      world.busy || !!session || !!resolving || !!pull || fx.alive || cool > 0 || !!drag || hits.size > 0 || world.touching().length > 0
-      || !!act || !!trial || !!demo || handA > 0.02 || handWanted() || feel.size > 0 || ghostBody() !== null
+      world.busy || !!resolving || !!pull || fx.alive || cool > 0 || !!drag || hits.size > 0 || world.touching().length > 0
+      || feel.size > 0
       || (!mq.matches && world.floating); // pieces at rest keep drifting, so the loop never sleeps while any sit here
 
     function frame(now: number) {
@@ -442,15 +371,10 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     function step(dt: number) {
       world.step(dt);
       if (cool > 0) cool -= dt;
-      if (actCool > 0) actCool -= dt;
       updatePull(dt);
       magnet(dt);
-      if (session) updateSession(dt);
       if (resolving) updateResolving(dt);
-      updateAct(dt);
-      updateTrial(dt);
-      updateDemo(dt);
-      if (!session && !resolving && !pull && cool <= 0 && !mode) checkClusters(dt);
+      if (!resolving && !pull && cool <= 0) checkClusters(dt);
       hits.clear();
       tactile.frame(dt, world.bodies, ptr);
       fx.update(dt);
@@ -473,7 +397,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     }
     function magnet(dt: number) {
       const held = drag?.body;
-      if (!held || mode || session || resolving || pull || !world.bodies.includes(held)) { setNear(null, null); return; }
+      if (!held || resolving || pull || !world.bodies.includes(held)) { setNear(null, null); return; }
       const eng = latest.current.engine;
       let best: Body | null = null, bestScore = 0, bestPull = 'none';
       for (const o of world.bodies) {
@@ -578,16 +502,14 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       const node = rid ? eng.get(rid) : undefined;
       const tooEarly = !!node && !eng.has(node.id) && !eng.isRecipeUnlocked(node.id);
       if (rid && node && !tooEarly) {
-        const known = eng.hasRouteOf(rid, ids) || latest.current.instant;
+        const known = eng.hasRouteOf(rid, ids);
         const eraIndex = Math.max(0, eng.db.eras.findIndex(e => e.id === node.era));
         let tier: Tier;
         if (c.length === 2) {
           const A = eng.get(ids[0])!, B = eng.get(ids[1])!;
           tier = deriveSpec(A, B, node, { eraIndex, relax: eng.has(rid) }).tier;
         } else tier = tierOf(node, eraIndex);
-        if (known) { beginResolve(c, 'quick', latest.current.instant ? 0.26 : 0.46); return; }
-        // the hands-on process is kept for milestones made from a pair
-        if (c.length === 2 && tier === 'major') { startSession(c[0], c[1], rid, pairId(ids[0], ids[1])); return; }
+        if (known) { beginResolve(c, 'quick', 0.46); return; }
         beginResolve(c, tier === 'major' ? 'major' : 'medium', tier === 'major' ? 2.2 : 0.75 + c.length * 0.12);
         return;
       }
@@ -798,74 +720,16 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       let dropped = false;
       for (const b of [...world.bodies]) {
         if (b.temp) continue;
-        if (!eng.holds(b.itemId)) { if (session && (session.a === b || session.b === b)) { session.cancel(); endSession(false); } world.remove(b, true); dropped = true; }
+        if (!eng.holds(b.itemId)) { world.remove(b, true); dropped = true; }
       }
-      if (dropped) { sel = null; lastTap = null; pull = null; resolving = null; act = null; delete host.dataset.resolve; undo.clear(); setUndoable(0); dirty = true; wake(); }
+      if (dropped) { sel = null; lastTap = null; pull = null; resolving = null; delete host.dataset.resolve; undo.clear(); setUndoable(0); dirty = true; wake(); }
     }
     const unsub = engine.subscribe(() => { prune(); tryRestore(); });
-
-    /* ── sessions (milestones made from a pair) ───────────────────── */
-
-    function startSession(a: Body, b: Body, rid: string, key: string) {
-      const eng = latest.current.engine;
-      const A = eng.get(a.itemId), B = eng.get(b.itemId), R = eng.get(rid);
-      if (!A || !B || !R) return;
-      tactile.cancelAll();
-      latest.current.onBegin();
-      snap();
-      const eraIndex = Math.max(0, eng.db.eras.findIndex(e => e.id === R.era));
-      const spec = deriveSpec(A, B, R, { eraIndex, relax: eng.has(rid) });
-      fx.pal = readPalette();
-      if (pull) { pull.a.locked = pull.b.locked = false; pull = null; }
-      sel = null; lastTap = null;
-      sessionKey = key; sessionTime = 0; stuckShown = false;
-      setStuck(false);
-      session = new CraftSession({
-        world, fx, a, b, spec, pal: fx.pal, reduced: mq.matches,
-        assist: assist.get(key) ?? 0, seed: hashStr(key),
-        onStep: (i, total, verb, kind) => {
-          const seen = seenSteps()[kind] ?? 0;
-          const cue = seen < CUE_LIMIT;
-          setHud({ i, total, verb, kind, hint: stepHint(kind), cue });
-          setSay(`${verb}. ${stepHint(kind)}`);
-          window.clearTimeout(cueTimer);
-          if (cue) cueTimer = window.setTimeout(() => { markStepSeen(kind); setHud(h => (h ? { ...h, cue: false } : h)); }, 3400);
-        },
-        onSay: setSay,
-      });
-      host.dataset.tier = spec.tier;
-      wake();
-    }
-
-    function endSession(done: boolean) {
-      const s = session;
-      if (!s) return;
-      session = null;
-      window.clearTimeout(cueTimer);
-      assist.set(sessionKey, done ? s.assist * 0.4 : s.assist);
-      world.zones.clear();
-      setHud(null); setStuck(false);
-      delete host.dataset.tier;
-      if (done) beginResolve([s.a, s.b], s.spec.tier, latest.current.instant ? 0.3 : s.spec.tier === 'major' ? 2.4 : 1.1);
-      else {
-        world.repel(s.a, s.b, 240);
-        cool = 0.7;
-      }
-    }
-
-    function updateSession(dt: number) {
-      const s = session;
-      if (!s) return;
-      sessionTime += dt;
-      s.update(dt);
-      if (s.done) { endSession(true); return; }
-      if (!stuckShown && sessionTime > 22) { stuckShown = true; setStuck(true); }
-    }
 
     /* ── tap-to-pair ──────────────────────────────────────────────── */
 
     function startPull(a: Body, b: Body) {
-      if (session || resolving) return;
+      if (resolving) return;
       pull = { a, b, t: 0 };
       a.locked = b.locked = true;
       sel = null;
@@ -900,7 +764,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
     function sendHome(b: Body, kind: 'quick' | 'knock', v?: { x: number; y: number }) {
       if (!world.bodies.includes(b)) return;
-      if (kind === 'quick' && (b.temp || (session && (session.a === b || session.b === b)))) return;
+      if (kind === 'quick' && (b.temp)) return;
       if (kind === 'quick') snap();
       retentionBus.emit({ t: 'signal', name: 'home', id: b.itemId });
       const pos = toViewport(b.x, b.y - b.z);
@@ -909,8 +773,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (drag?.body === b) drag = null;
       if (sel === b) sel = null;
       if (hover === b) hover = null;
-      if (act?.b === b) act = null;
-      if (trial?.body === b) trial = null;
       if (longPress?.b === b) { window.clearTimeout(longPress.timer); longPress = null; }
       setNear(null, null);
       b.el.removeAttribute('data-unstable'); b.el.removeAttribute('data-hold');
@@ -926,265 +788,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       wake();
     }
 
-    /* ── the hand: working one thing ──────────────────────────────── */
-
-    function setMode(m: ActionId | null) {
-      if (session || resolving) return;
-      mode = m;
-      if (act) act.b.locked = false;
-      act = null; demo = null; workFails = 0; trial = null;
-      setNear(null, null);
-      setModeUi(m);
-      requestAnimationFrame(layoutZones);
-      setWorking(false);
-      host.dataset.mode = m ?? '';
-      if (m) {
-        sel = null;
-        for (const b of feel) { b.el.removeAttribute('data-unstable'); b.el.removeAttribute('data-hold'); }
-        say_(`${ACTIONS[m].label}. ${ACTIONS[m].gesture}, on one thing.`, 'info', ACTIONS[m].blurb, 4200);
-        fx.sound('tick', { vol: 0.25, rate: 1.3 });
-      }
-      wake();
-    }
-
-    function nearestBody(x: number, y: number, k: number): Body | null {
-      let best: Body | null = null, bd = Infinity;
-      for (const b of world.bodies) {
-        if (b.temp || b.locked || b.outside) continue;
-        const d = Math.hypot(x - b.x, y - (b.y - b.z));
-        if (d < b.r * k && d < bd) { best = b; bd = d; }
-      }
-      return best;
-    }
-
-    /** Take hold of a piece with the current hand. */
-    function startAct(b: Body, x: number, y: number) {
-      if (!mode) return;
-      const gst = new Gesture(mode, { x: b.x, y: b.y - b.z, r: b.r, hard: b.props.hard });
-      if (!gst.down(x, y)) { showDemo(b); return; }
-      if (act && act.b !== b) { act.b.locked = false; act.b.ox = act.b.oy = 0; }
-      act = { g: gst, b, struckAt: 0, lastDust: 0 };
-      b.locked = true; b.z = 0;
-      b.el.setAttribute('data-work', mode);
-      setWorking(true);
-      if (latest.current.instant) gst.finish();
-      wake();
-    }
-
-    /** Show what the hand has to do, once, by doing it. */
-    function showDemo(b: Body) {
-      if (!mode || demo) return;
-      demo = { b, t: 0, action: mode };
-      say_(`${ACTIONS[mode].gesture}.`, 'info', ACTIONS[mode].blurb, 3600);
-      wake();
-    }
-
-    /** A line is drawn through whatever it crosses: if the piece the stroke began beside is not the one
-     *  it is heading through, the work moves to the piece it does cross. */
-    function retargetCut() {
-      const a = act;
-      if (!a || a.g.kind !== 'cut' || a.g.done || !a.g.cut) return;
-      const { x0, y0, x1, y1 } = a.g.cut;
-      if (Math.hypot(x1 - x0, y1 - y0) < 26) return;
-      const dOf = (q: Body) => segDist(q.x, q.y - q.z, x0, y0, x1, y1);
-      if (dOf(a.b) <= a.b.r * 0.75) return;
-      let best: Body | null = null, bd = Infinity;
-      for (const q of world.bodies) {
-        if (q === a.b || q.temp || q.outside || q.locked) continue;
-        const d = dOf(q);
-        if (d < q.r * 0.5 && d < bd) { best = q; bd = d; }
-      }
-      if (!best) return;
-      const ng = new Gesture(a.g.action, { x: best.x, y: best.y - best.z, r: best.r, hard: best.props.hard });
-      if (!ng.down(x0, y0)) { ng.pressed = true; ng.cut = { x0, y0, x1: x0, y1: y0 }; }
-      ng.move(x1, y1);
-      a.b.el.removeAttribute('data-work'); a.b.locked = false; a.b.ox = a.b.oy = 0;
-      best.locked = true; best.z = 0; best.el.setAttribute('data-work', a.g.action);
-      act = { g: ng, b: best, struckAt: 0, lastDust: 0 };
-    }
-
-    function endAct(unlock = true) {
-      if (!act) return;
-      const { b } = act;
-      b.el.removeAttribute('data-work');
-      if (unlock) { b.locked = false; b.ox = b.oy = 0; }
-      act = null;
-      setWorking(false);
-    }
-
-    /** A freeform motion just matched a technique the player never selected (P1.2): reveal
-     *  it exactly like any other new technique, then apply it — the motion already performed
-     *  it, so there is nothing left for the player to redo through the rail. */
-    function resolveTrial(action: ActionId, b: Body) {
-      trial = null;
-      if (drag?.body === b) { world.release(b, 0, 0); drag = null; }
-      latest.current.engine.discoverByBehaviour(action);
-      finishWork(b, action);
-    }
-
-    function updateTrial(dt: number) {
-      if (!trial) return;
-      const { body, sim } = trial;
-      if (!world.bodies.includes(body)) { trial = null; return; }
-      const won = sim.tick(dt);
-      if (won) resolveTrial(won, body);
-    }
-
-    function updateAct(dt: number) {
-      const a = act;
-      if (!a) return;
-      const { g: gst, b } = a;
-      if (!world.bodies.includes(b)) { act = null; setWorking(false); return; }
-      gst.tick(dt);
-      gst.t.x = b.x; gst.t.y = b.y - b.z;
-      const act_ = gst.kind;
-      const now = performance.now();
-      if (act_ === 'brush') {
-        b.ox = Math.sin(now / 38) * 1.4 * gst.prog;
-        if (ptr.down && gst.pressed && now - a.lastDust > 70 && gst.prog > 0.02) {
-          a.lastDust = now;
-          fx.burst(ptr.x, ptr.y, { n: 1, color: b.props.dust, speed: 26, life: 0.45, size: 1.6 });
-          if (now - a.struckAt > 220) { a.struckAt = now; fx.sound('rustle', { vol: 0.16, rate: 1 + gst.prog * 0.4 }); }
-        }
-      } else if (act_ === 'smash') {
-        const n = gst.takeStrikes();
-        if (n) {
-          // a chisel taps, a hammer strikes true, a split is one firm blow: same gesture, different weight
-          const soft = gst.action === 'chisel';
-          b.q = soft ? 0.16 : 0.34; b.qv = 0;
-          b.ox = (Math.random() - 0.5) * (soft ? 2.5 : 6); b.oy = 2 + Math.random() * (soft ? 1.5 : 3);
-          fx.sound(soft ? 'tick' : b.props.sound, { vol: soft ? 0.6 : 0.85, rate: (soft ? 1.4 : 0.9) + gst.prog * 0.3 });
-          fx.shake((soft ? 0.8 : 2.2) + gst.prog * (soft ? 0.8 : 2));
-          fx.burst(b.x, b.y - b.z, { n: 6 + Math.round(gst.prog * 6), color: b.props.dust, speed: 120, life: 0.45, size: 2 });
-          if (b.props.hard > 0.6) fx.spark(b.x, b.y - b.z, { n: 4, color: 'ochre', speed: 160, life: 0.3 });
-          b.glow = Math.max(b.glow, 0.5);
-        }
-        b.glow *= 0.94;
-      } else if (act_ === 'cut') {
-        b.ox *= 0.9;
-        if (gst.pressed && gst.prog > 0.05 && now - a.struckAt > 150) { a.struckAt = now; fx.sound('scrape', { vol: 0.2, rate: 1 + gst.prog * 0.6 }); }
-      } else if (act_ === 'separate') {
-        b.ox = gst.pull.x * 0.5; b.oy = gst.pull.y * 0.5;
-        if (gst.pressed && gst.prog > 0.1 && now - a.struckAt > 200) { a.struckAt = now; fx.sound('scrape', { vol: 0.15, rate: 0.7 + gst.prog * 0.5 }); }
-      } else if (act_ === 'circle') {
-        // going round: the piece turns a little with the hand and creaks
-        b.angle += Math.sign(gst.turn || 1) * 0.02 * gst.prog;
-        b.ox = Math.sin(now / 60) * 0.8 * gst.prog;
-        if (gst.pressed && gst.prog > 0.05 && now - a.struckAt > 190) {
-          a.struckAt = now;
-          fx.sound(gst.action === 'mix' ? 'plip' : 'rustle', { vol: 0.2, rate: 0.8 + gst.prog * 0.5 });
-          if (gst.action === 'mix') fx.burst(ptr.x, ptr.y, { n: 1, color: 'water', speed: 20, life: 0.4, size: 1.6 });
-        }
-      } else if (act_ === 'hold') {
-        // held to the heat, the piece warms and lets off what it has: embers for a flame, steam for drying
-        const hot = gst.action === 'burn' || gst.action === 'heat';
-        const cold = gst.action === 'cool';
-        b.heat = cold ? Math.max(0, 1 - gst.prog) : Math.max(b.heat, gst.prog * (hot ? 1 : 0.35));
-        b.glow = Math.max(b.glow, gst.prog * (hot ? 0.6 : 0.2));
-        if (gst.action === 'press') b.q = Math.max(b.q, 0.18 * gst.prog);
-        if (gst.pressed && gst.prog > 0.02 && now - a.lastDust > 110) {
-          a.lastDust = now;
-          if (hot) fx.spark(b.x + (Math.random() - 0.5) * b.r, b.y - b.z - b.r * 0.4, { n: 1, color: 'ochre', speed: 70, life: 0.5 });
-          else if (gst.action !== 'press') fx.burst(b.x + (Math.random() - 0.5) * b.r, b.y - b.z - b.r * 0.5, { n: 1, color: 'water', speed: 24, life: 0.7, size: 1.6 });
-          if (now - a.struckAt > 260) { a.struckAt = now; fx.sound(hot ? 'crackle' : 'hiss', { vol: 0.14, rate: 0.9 + gst.prog * 0.4 }); }
-        }
-      } else if (act_ === 'dig') {
-        b.oy = gst.dip * b.r * 0.22;
-        if (gst.dip > 0.95 && now - a.struckAt > 260) {
-          a.struckAt = now;
-          fx.burst(b.x, b.y - b.z + b.r * 0.4, { n: 4, color: 'ochre', speed: 90, life: 0.5, size: 1.8 });
-          fx.sound('puff', { vol: 0.3 });
-        }
-      }
-      if (gst.done) { const body = b; const action = gst.action; endAct(false); body.locked = false; body.ox = body.oy = 0; finishWork(body, action); return; }
-      if (!gst.pressed && gst.prog <= 0 && act_ !== 'smash') endAct();
-      else if (act_ === 'smash' && gst.prog <= 0 && !gst.pressed) endAct();
-    }
-
-    /** The gesture is complete: ask the game what this made. */
-    function finishWork(b: Body, action: ActionId) {
-      const eng = latest.current.engine;
-      if (!eng.holds(b.itemId)) { prune(); return; }
-      snap();
-      latest.current.onBegin();
-      actCool = 0.4;
-      const res = latest.current.onProcess(b.itemId, action);
-      const bx = b.x, by = b.y - b.z;
-      if (res.status === 'error') return;
-      if (res.status === 'nothing') {
-        workFails++;
-        // three kinds of no, felt differently: never (a dull thud), the wrong way (a shrug), nearly (a tremble)
-        const kind = res.kind ?? 'impossible';
-        b.av += (Math.random() - 0.5) * 5;
-        if (kind === 'close') {
-          b.q = 0.12; b.glow = Math.max(b.glow, 0.55);
-          fx.sound('chime', { vol: 0.22, rate: 0.6 });
-          fx.ring(bx, by, world.unit * 1.2, { color: 'ochre', life: 0.4, width: 1 });
-        } else if (kind === 'wrong_action') {
-          b.q = 0.16;
-          fx.sound('tick', { vol: 0.35, rate: 0.9 });
-          fx.burst(bx, by, { n: 3, color: 'bone3', speed: 30, life: 0.3 });
-        } else {
-          b.q = 0.2;
-          fx.sound(res.reason === 'tool' ? 'tick' : 'thud', { vol: 0.4, rate: 0.75 });
-          fx.burst(bx, by, { n: 4, color: 'bone3', speed: 40, life: 0.3 });
-        }
-        b.el.setAttribute('data-fail', kind);
-        window.setTimeout(() => b.el.removeAttribute('data-fail'), 700);
-        say_(res.message, res.reason === 'tool' ? 'warn' : 'info', res.note ?? (workFails >= 3 ? 'Not every technique suits every thing. Try another — or another thing.' : undefined), res.insight ? 7000 : 5200, res.insight?.text);
-        wake();
-        return;
-      }
-      if (res.status === 'tier_locked' || res.status === 'era_locked' || res.status === 'region_locked' || res.status === 'time_locked') {
-        fx.sound('chime', { vol: 0.5, rate: 0.7 });
-        say_(res.message, 'warn', res.status === 'era_locked' ? 'Complete all major world inventions from this era to advance.'
-          : res.status === 'region_locked' ? `Documented origin: ${res.region.originLabel}.` : undefined);
-        wake();
-        return;
-      }
-      workFails = 0;
-      // what came of it steps out beside what it came from; the source stays: nothing is used up
-      const n = res.outputs.length;
-      const spread = Math.min(1.9, 0.9 + n * 0.3);
-      res.outputs.forEach((o, i) => {
-        const dir = n === 1 ? (bx > world.w / 2 ? -1 : 1) * 0.5 * Math.PI : ((i + 0.5) / n - 0.5) * spread * Math.PI + (bx > world.w / 2 ? Math.PI : 0);
-        const dist = b.r * 2.3;
-        const ob = world.spawn(o.id, bx + Math.cos(dir) * dist, by + Math.sin(dir) * dist * 0.7, { pop: true, z: 46, vx: Math.cos(dir) * 60, vy: Math.sin(dir) * 40 });
-        if (ob) ob.q = 0.2;
-      });
-      const isNew = res.discoveries.some(d => d.status === 'new') || res.fresh.length > 0;
-      fx.ring(bx, by, world.unit * (isNew ? 2.3 : 1.6), { color: 'ochre', life: isNew ? 0.7 : 0.45, width: isNew ? 2 : 1.4 });
-      fx.burst(bx, by, { n: isNew ? 14 : 8, color: b.props.dust, speed: isNew ? 140 : 90, life: 0.55, size: 2.2 });
-      fx.sound(isNew ? 'chime' : 'pop', { vol: isNew ? 0.7 : 0.5 });
-      if (res.discoveries.some(d => d.status === 'new')) fx.shake(2);
-      const sub = res.unlocked.length ? `${res.unlocked.map(u => u.n).join(', ')} appears.` : undefined;
-      say_(res.message, 'good', sub, res.insight ? 7000 : 5200, res.insight?.text);
-      dirty = true;
-      wake();
-    }
-
-    function updateDemo(dt: number) {
-      const d = demo;
-      if (!d) return;
-      d.t += dt;
-      if (d.t > 1.5 || !world.bodies.includes(d.b) || mode !== d.action) { demo = null; return; }
-    }
-
-    /** Where the hand is and what it is doing this frame. */
-    function handFrame(now: number) {
-      const wants = handWanted();
-      handA += ((wants ? 1 : 0) - handA) * Math.min(1, 0.25);
-      if (handA < 0.02 || !mode) return null;
-      let x = ptr.x, y = ptr.y, progress = act?.g.prog ?? 0, press = !!(act?.g.pressed && ptr.down);
-      if (demo) {
-        const b = demo.b, k = demo.t / 1.5;
-        press = true; progress = Math.min(0.75, k * 0.8);
-        ({ x, y } = gesturePoint(mode, b, k));
-      } else if (ptr.touch) { x -= 22; y -= 30; }
-      const scale = clamp(world.unit / 34, 0.75, 1.25) * (ptr.touch ? 1.12 : 1);
-      return { action: mode, x, y, t: now / 1000, progress, press, vx: ptr.vx, vy: ptr.vy, scale, alpha: handA };
-    }
-
     /* ── drawing ──────────────────────────────────────────────────── */
 
     function render(now: number) {
@@ -1197,7 +800,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       world.idleT = now / 1000;
       world.paintAll();
       // the chosen piece is lit by a soft shadow that follows its outline (CSS), not a ring
-      const chosen = sel && world.bodies.includes(sel) && !session ? sel : null;
+      const chosen = sel && world.bodies.includes(sel) ? sel : null;
       if (chosen !== shown) { shown?.el.removeAttribute('data-sel'); chosen?.el.setAttribute('data-sel', ''); shown = chosen; }
       const bar = selRef.current;
       if (bar) {
@@ -1214,69 +817,8 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         } else if (!bar.hidden) { bar.hidden = true; selIdRef.current = null; selBodyRef.current = null; }
       }
       g.globalAlpha = 1;
-      session?.draw(g);
-      drawWork();
       fx.draw(g, world.w, world.h);
-      const hs = handFrame(now);
-      if (hs) drawHand(g, hs, fx.pal.bone, fx.pal.ink);
-      else drawGhost(now);
       g.restore();
-    }
-
-    /** A hint at level 4 or 5: a faint hand does the gesture on the piece, over and over, until it is taken up. */
-    function drawGhost(now: number) {
-      const gh = latest.current.hintGhost;
-      const b = ghostBody();
-      if (!gh || !b) return;
-      const cycle = (now / 1000 % 2.6) / 2.6;
-      const k = cycle < 0.85 ? cycle / 0.85 : 1;
-      const p = gesturePoint(gh.action, b, k);
-      const scale = clamp(world.unit / 34, 0.75, 1.25);
-      const fade = cycle < 0.08 ? cycle / 0.08 : cycle > 0.92 ? (1 - cycle) / 0.08 : 1;
-      drawHand(g, { action: gh.action, x: p.x, y: p.y, t: now / 1000, progress: Math.min(0.75, k * 0.8), press: true, vx: 0, vy: 0, scale, alpha: 0.42 * fade }, fx.pal.bone, fx.pal.ink);
-    }
-
-    /** The work in progress: a ring that fills, and the line of a cut. */
-    function drawWork() {
-      const a = act;
-      if (!a) return;
-      const { g: gst, b } = a;
-      const cx = b.x, cy = b.y - b.z;
-      if (gst.prog > 0.01) {
-        g.save();
-        g.lineWidth = 1.6; g.lineCap = 'round';
-        g.strokeStyle = fx.pal.ochre; g.globalAlpha = 0.85;
-        g.beginPath();
-        g.arc(cx, cy, b.r * 1.08, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * gst.prog);
-        g.stroke();
-        g.globalAlpha = 0.18; g.strokeStyle = fx.pal.bone; g.beginPath(); g.arc(cx, cy, b.r * 1.08, 0, Math.PI * 2); g.stroke();
-        g.restore();
-      }
-      if (gst.kind === 'cut' && gst.cut) {
-        const c = gst.cut;
-        g.save();
-        g.strokeStyle = fx.pal.bone; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.globalAlpha = 0.8; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(c.x0, c.y0); g.lineTo(c.x1, c.y1); g.stroke();
-        g.restore();
-      }
-      if (gst.kind === 'smash' && gst.prog > 0) {
-        // cracks grow with every blow
-        g.save();
-        g.strokeStyle = fx.pal.bone; g.lineWidth = 1.3; g.globalAlpha = 0.85; g.lineJoin = 'round';
-        const n = Math.ceil(gst.prog * 3);
-        for (let i = 0; i < n; i++) {
-          const ang = (hashStr(b.itemId + i) % 628) / 100;
-          let x = cx, y = cy;
-          g.beginPath(); g.moveTo(x, y);
-          for (let s = 1; s <= 4; s++) {
-            const a2 = ang + Math.sin(s * 2.7 + i) * 0.5;
-            x += Math.cos(a2) * b.r * 0.3; y += Math.sin(a2) * b.r * 0.3;
-            g.lineTo(x, y);
-          }
-          g.stroke();
-        }
-        g.restore();
-      }
     }
 
     /** DOM that follows state but is not the canvas: zones, zoom, shake, progress, counts. */
@@ -1287,31 +829,15 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
           if (el.dataset.z) {
             const id = el.dataset.z as ZoneId;
             el.classList.toggle('on', world.zones.has(id));
-            el.classList.toggle('lit', session?.lit === id);
+            el.classList.remove('lit');
           }
         }
-        const pp = zr.querySelector<HTMLElement>('[data-p="processing"]');
         const pa = zr.querySelector<HTMLElement>('[data-p="assembly"]');
-        pp?.classList.toggle('lit', !!mode);
-        pa?.classList.toggle('lit', !mode && (feel.size > 0 || !!drag));
+        pa?.classList.toggle('lit', feel.size > 0 || !!drag);
       }
       stage.style.transform = `translate3d(${fx.shakeX.toFixed(2)}px, ${fx.shakeY.toFixed(2)}px, 0) scale(${zoom})`;
-      const p = progRef.current;
-      if (p) p.style.transform = `scaleX(${session ? session.progress : 0})`;
       const n = world.bodies.filter(b => !b.temp).length;
       if (n !== bodiesN) { bodiesN = n; setEmpty(n === 0); setCount(n); dirty = true; }
-      // a hand held over a piece it can work makes that piece lean toward it
-      if (mode && ptr.inside && !act && !session && !resolving) {
-        const b = world.bodyAt(ptr.x, ptr.y, q => !q.locked);
-        const ready = b && latest.current.engine.proc?.byFrom.get(b.itemId)?.some(t => t.action === mode);
-        if (b && ready) {
-          if (!b.el.hasAttribute('data-eager')) b.el.setAttribute('data-eager', '');
-          b.glow += (0.32 - b.glow) * 0.15;
-        }
-        for (const o of world.bodies) if (o !== b && o.el.hasAttribute('data-eager')) { o.el.removeAttribute('data-eager'); o.glow = 0; }
-      } else {
-        for (const o of world.bodies) if (o.el.hasAttribute('data-eager')) { o.el.removeAttribute('data-eager'); o.glow = 0; }
-      }
     }
 
     /* ── input ────────────────────────────────────────────────────── */
@@ -1329,22 +855,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if ((e.target as HTMLElement).closest('.wb-tools, .wb-hud button, .wb-sel, .wb-rail, .tech-reveal')) return;
+      if ((e.target as HTMLElement).closest('.wb-tools, .wb-sel, .wb-note')) return;
       unlockAudio();
       if (resolving) return;
       const p = track(e);
       ptr.down = true;
       host.setPointerCapture?.(e.pointerId);
-      if (session) { session.pointerDown(p.x, p.y, e.pointerType as 'mouse' | 'touch' | 'pen'); wake(); return; }
-      if (mode) {
-        const b = kindOf(mode) === 'cut' ? (world.bodyAt(p.x, p.y, q => !q.locked) ?? nearestBody(p.x, p.y, 2.4)) : world.bodyAt(p.x, p.y, q => !q.locked || q === act?.b);
-        if (b) {
-          if (act && act.b === b) { act.g.down(p.x, p.y); if (act.g.pressed) act.b.el.setAttribute('data-work', mode); }
-          else if (actCool <= 0) startAct(b, p.x, p.y);
-        }
-        wake();
-        return;
-      }
       const b = world.bodyAt(p.x, p.y, q => !q.locked);
       if (!b) {
         // a click that only lets go of a chosen piece belongs to crafting, not to the scenery
@@ -1357,18 +873,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       }
       bgTap = null;
       if (pull && (pull.a === b || pull.b === b)) { pull.a.locked = pull.b.locked = false; pull = null; }
-      // no technique chosen, but the hand is on a piece: a freeform motion may still discover
-      // one it already qualifies for (P1.2) — a repeat press on the same piece continues the
-      // same trial (so a second strike still counts), a different piece starts a fresh one
-      if (trial && trial.body !== b) trial = null;
-      if (trial) { trial.sim.down(p.x, p.y); }
-      else {
-        const cands = latest.current.engine.unknownReady();
-        if (cands.length) {
-          const sim = new FreeformTrial(cands, { x: b.x, y: b.y - b.z, r: b.r, hard: b.props.hard }, p.x, p.y);
-          if (sim.active) trial = { body: b, sim };
-        }
-      }
       world.grab(b, p.x, p.y);
       tactile.grab(b, p.x, p.y);
       drag = { body: b, t0: performance.now(), x0: e.clientX, y0: e.clientY, moved: false, lx: p.x, ly: p.y, lt: performance.now(), vx: 0, vy: 0 };
@@ -1391,12 +895,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     const onMove = (e: PointerEvent) => {
       const p = track(e);
       if (longPress && Math.hypot(e.clientX - longPress.x, e.clientY - longPress.y) > 9) { window.clearTimeout(longPress.timer); longPress = null; }
-      if (session) { session.pointerMove(p.x, p.y); wake(); return; }
-      if (mode) {
-        if (act) { act.g.move(p.x, p.y); retargetCut(); }
-        wake();
-        return;
-      }
       if (!drag) {
         if (e.pointerType === 'mouse') {
           const h = world.bodyAt(p.x, p.y, q => !q.locked);
@@ -1420,7 +918,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) drag.moved = true;
       world.dragTo(drag.body, p.x, p.y);
       tactile.moveHeld(drag.body, p.x, p.y);
-      if (trial && trial.body === drag.body) trial.sim.move(p.x, p.y);
       wake();
     };
 
@@ -1428,18 +925,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       host.releasePointerCapture?.(e.pointerId);
       ptr.down = false;
       if (longPress) { window.clearTimeout(longPress.timer); longPress = null; }
-      if (e.pointerType !== 'mouse') { ptr.inside = handWanted(); }
-      if (session) { session.pointerUp(); wake(); return; }
-      if (mode) {
-        if (act) {
-          const before = act.g.prog;
-          act.g.up();
-          // a press that made no headway teaches instead of failing quietly
-          if (before < 0.02 && act.g.action !== 'smash') { const b = act.b; endAct(); showDemo(b); }
-        }
-        wake();
-        return;
-      }
+      if (e.pointerType !== 'mouse') { ptr.inside = false; }
       const tap0 = bgTap;
       bgTap = null;
       if (tap0 && e.type === 'pointerup' && e.pointerId === tap0.id && !drag && !resolving
@@ -1470,7 +956,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (!b || b.temp) return;
       e.preventDefault();
       e.stopPropagation();
-      if (session || resolving) return;
+      if (resolving) return;
       if (drag?.body === b) { world.release(b, 0, 0); drag = null; }
       sendHome(b, 'quick');
     };
@@ -1484,7 +970,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     const onWheel = (e: WheelEvent) => {
       if (!latest.current.active) return;
       e.preventDefault();
-      if (session) { session.wheel(e.deltaY); wake(); return; }
       const target = drag?.body ?? hover ?? sel;
       if (target) { world.rotate(target, Math.sign(e.deltaY) * Math.min(0.35, Math.abs(e.deltaY) * 0.0024)); tactile.spin(target, Math.sign(e.deltaY)); wake(); return; }
       zoom = clamp(zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08), 1, 1.6);
@@ -1497,12 +982,10 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     };
 
     const undoNow = () => {
-      if (session || resolving) return;
+      if (resolving) return;
       const items = undo.pop();
       setUndoable(undo.size);
       if (!items) { say_('Nothing to undo.', 'info', undefined, 2200); return; }
-      endAct();
-      trial = null;
       restoreItems(items);
       sel = null; pull = null; clusterDone.clear(); clusterAge.clear();
       fx.sound('tick', { vol: 0.3, rate: 0.9 });
@@ -1516,42 +999,22 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       const k = e.key;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'Z')) { e.preventDefault(); undoNow(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (k === 'Escape' && session) { session.cancel(); endSession(false); wake(); return; }
-      if (k === 'Escape' && mode) { setMode(null); return; }
-      if (session && (k === ' ' || k === 'e' || k === 'E' || k === 'r' || k === 'R')) {
-        e.preventDefault();
-        session.keyDown(k, e.shiftKey, e.repeat);
-        wake();
-        return;
-      }
-      if (!session && !resolving) {
-        const hotkey = ACTION_ORDER.find(a => ACTIONS[a].key === k.toLowerCase() && latest.current.engine.knows(a));
-        if (hotkey) { e.preventDefault(); setMode(mode === hotkey ? null : hotkey); return; }
-        if (mode && (k === 'Enter' || k === ' ')) {
-          // keyboard and switch users: do the work on the piece you are pointing at or have chosen
-          const t = act?.b ?? world.bodyAt(ptr.x, ptr.y) ?? hover ?? sel;
-          if (t) { e.preventDefault(); e.stopPropagation(); endAct(); finishWork(t, mode); }
-          return;
-        }
-      }
-      if (!session && (k === 'i' || k === 'I')) {
+      if ((k === 'i' || k === 'I')) {
         // Inspect: only ever on purpose, for the piece you are pointing at or have chosen
         const t = hover ?? sel ?? drag?.body;
         if (t) { e.preventDefault(); latest.current.onInspect(t.itemId); }
         return;
       }
-      if (!session && (k === 'Delete' || k === 'Backspace')) {
+      if ((k === 'Delete' || k === 'Backspace')) {
         const t = drag?.body ?? hover ?? sel;
         if (t) { e.preventDefault(); sendHome(t, 'quick'); }
         return;
       }
-      if (!session && (k === 'r' || k === 'R')) {
+      if ((k === 'r' || k === 'R')) {
         const t = drag?.body ?? hover ?? sel;
         if (t) { world.rotate(t, e.shiftKey ? -Math.PI / 12 : Math.PI / 12); tactile.spin(t, e.shiftKey ? -1 : 1); wake(); }
       }
     };
-    const onKeyUp = (e: KeyboardEvent) => { session?.keyUp(e.key); };
-    const onBlur = () => { session?.clearKeys(); };
 
     host.addEventListener('pointerdown', onDown);
     host.addEventListener('pointermove', onMove);
@@ -1561,8 +1024,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
     host.addEventListener('contextmenu', onContext);
     host.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('keydown', onKey, true);
-    window.addEventListener('keyup', onKeyUp, true);
-    window.addEventListener('blur', onBlur);
 
     /* ── the handle the rest of the app uses ──────────────────────── */
 
@@ -1585,7 +1046,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (!eng.holds(id)) return false;
       if (world.w < 50 || host.getBoundingClientRect().width < 50) return false;
       unlockAudio();
-      if (session || resolving) { fx.sound('tick', { vol: 0.3, rate: 0.7 }); return true; }
+      if (resolving) { fx.sound('tick', { vol: 0.3, rate: 0.7 }); return true; }
       let pos: { x: number; y: number };
       if (o.clientX !== undefined && o.clientY !== undefined) pos = local(o.clientX, o.clientY);
       else pos = freeSpot();
@@ -1604,7 +1065,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (!b) return false;
       b.vx = (Math.random() - 0.5) * 30;
       fx.sound('pop', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 });
-      if (pairWith && !mode) {
+      if (pairWith) {
         // tried with the one thing that happened to lie there: if nothing comes of it, the next tap goes with this piece, which the player did choose
         const chosen = pairWith === lastTap?.body || pairWith === sel;
         startPull(pairWith, b);
@@ -1626,10 +1087,10 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         return !hit?.closest('[data-wb-avoid]:not([data-wb-avoid="off"]), .wb-sel');
       },
       element: () => host,
-      canAct: () => !session && !resolving && !mode && !drag && !pull && !act && !trial && !demo && hits.size === 0 && world.touching().length === 0 && !world.bodies.some(b => b.carried),
+      canAct: () => !resolving && !drag && !pull && hits.size === 0 && world.touching().length === 0 && !world.bodies.some(b => b.carried),
       mergePair: (a, b) => {
         const eng = latest.current.engine;
-        if (session || resolving || mode || drag || pull || act || trial || hits.size > 0) return false;
+        if (resolving || drag || pull || hits.size > 0) return false;
         if (a === b || !eng.holds(a) || !eng.holds(b)) return false;
         lastTap = null;
         // a creature may have carried the first piece out already: it only needs its partner
@@ -1639,23 +1100,23 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         return spawn(b, { tap: true });
       },
       returnHome: () => {
-        const free = world.bodies.filter(b => !b.temp && !b.held && !b.carried && drag?.body !== b && sel !== b && act?.b !== b && trial?.body !== b && !(session && (session.a === b || session.b === b)));
-        if (session || resolving || free.length === 0) return null;
+        const free = world.bodies.filter(b => !b.temp && !b.held && !b.carried && drag?.body !== b && sel !== b);
+        if (resolving || free.length === 0) return null;
         const b = free[Math.floor(Math.random() * free.length)];
         const id = b.itemId;
         sendHome(b, 'quick');
         return id;
       },
       nudge: (itemId, vx, vy, spin) => {
-        const b = world.bodies.find(x => x.itemId === itemId && !x.temp && !x.held && !x.carried && !x.locked && drag?.body !== x && sel !== x && act?.b !== x && trial?.body !== x && !(session && (session.a === x || session.b === x)));
-        if (!b || session || resolving || mode) return false;
+        const b = world.bodies.find(x => x.itemId === itemId && !x.temp && !x.held && !x.carried && !x.locked && drag?.body !== x && sel !== x);
+        if (!b || resolving) return false;
         const k = 1 / Math.max(0.6, b.mass);
         b.vx += (vx / zoom) * k; b.vy += (vy / zoom) * k; b.av += spin * k;
         dirty = true; wake();
         return true;
       },
       fetch: (itemId, cx, cy) => {
-        if (session || resolving || mode || drag || pull || act || trial || hits.size > 0) return null;
+        if (resolving || drag || pull || hits.size > 0) return null;
         if (!latest.current.engine.holds(itemId) || world.w < 50) return null;
         const p = local(cx, cy);
         const b = world.spawn(itemId, Math.max(30, Math.min(world.w - 30, p.x)), Math.max(30, Math.min(world.h - 30, p.y)), { z: 0, pop: false });
@@ -1674,7 +1135,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       },
       carry: el => {
         const b = world.bodies.find(x => x.el === el);
-        if (!b || session || resolving || mode || drag?.body === b || act?.b === b || trial?.body === b) return null;
+        if (!b || resolving || drag?.body === b) return null;
         if (!world.lift(b)) return null;
         if (sel === b) sel = null;
         if (lastTap?.body === b) lastTap = null;
@@ -1702,20 +1163,18 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       returnItems: ids => {
         let n = 0;
         for (const b of [...world.bodies]) {
-          if (!ids.includes(b.itemId) || b.temp || b.held || drag?.body === b || (session && (session.a === b || session.b === b))) continue;
+          if (!ids.includes(b.itemId) || b.temp || b.held || drag?.body === b) continue;
           sendHome(b, 'quick'); n++;
         }
         return n;
       },
     });
 
-    const onTake = (e: Event) => { const a = (e as CustomEvent<ActionId>).detail; if (latest.current.engine.knows(a)) setMode(a); };
-    window.addEventListener('evo:take-technique', onTake);
 
     const unprobe = registerProbe(() => {
       const r = host.getBoundingClientRect();
       return {
-        busy: !!session || !!resolving || !!mode, w: r.width, h: r.height, left: r.left, top: r.top,
+        busy: !!resolving, w: r.width, h: r.height, left: r.left, top: r.top,
         bodies: world.bodies.map(b => {
           const p = toViewport(b.x, b.y - b.z);
           return { uid: b.uid, itemId: b.itemId, material: b.material, x: p.x, y: p.y, vx: b.vx, vy: b.vy, angle: b.angle, av: b.av, held: b.held, r: b.r * zoom, temp: b.temp };
@@ -1725,23 +1184,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
     api.current = {
       clear: () => {
-        if (session) { session.cancel(); endSession(false); }
         snap();
         for (const b of [...world.bodies]) sendHome(b, 'quick');
         sel = null; lastTap = null; pull = null; resolving = null; delete host.dataset.resolve; drag = null; hits.clear();
-        endAct();
         wake();
       },
-      cancel: () => { if (session) { session.cancel(); endSession(false); wake(); } },
-      skip: () => { if (session) { session.skip(); wake(); } },
-      rotate: () => { if (session) { session.keyDown('r'); session.keyUp('r'); wake(); } },
-      setMode,
       undo: undoNow,
-      finishWork: () => {
-        const t = act?.b ?? demo?.b ?? sel;
-        if (mode && t) { endAct(); demo = null; finishWork(t, mode); }
-        else say_('Point at a piece first.', 'info', undefined, 2000);
-      },
     };
 
     resize();
@@ -1752,7 +1200,6 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       onHide();
       unregister();
       unprobe();
-      window.removeEventListener('evo:take-technique', onTake);
       unsub();
       ro?.disconnect();
       if (!ro) window.removeEventListener('resize', resize);
@@ -1769,14 +1216,10 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       host.removeEventListener('contextmenu', onContext);
       host.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('keyup', onKeyUp, true);
-      window.removeEventListener('blur', onBlur);
-      window.clearTimeout(cueTimer);
       window.clearTimeout(noteTimer);
       window.clearTimeout(saveTimer);
       if (longPress) window.clearTimeout(longPress.timer);
       if (raf) cancelAnimationFrame(raf);
-      session?.cancel();
       tactile.dispose();
       world.clear();
     };
@@ -1786,24 +1229,20 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
   // the open-air eras have a breeze; light things answer it (see app/_physics.css)
   const windy = OPEN_AIR.has(engine.currentEra().id);
-  const rotatable = hud?.kind === 'align' || hud?.kind === 'assemble' || hud?.kind === 'stack';
-  const pips = hud ? Array.from({ length: hud.total }, (_, i) => i) : [];
   const toggleSound = useCallback(() => { unlockAudio(); setSoundEnabled(!soundEnabled()); if (!soundEnabled()) return; play('tick', { vol: 0.4 }); }, []);
 
   return (
     <div
       ref={hostRef}
       className="wb"
-      data-craft={hud ? 'on' : 'off'}
-      data-mode={mode ?? ''}
+      data-craft="off"
       data-wind={windy ? 'breeze' : undefined}
       role="application"
-      aria-label="The scenery is your workbench. Drag two or more things together anywhere to combine them, or choose a technique from the rail and work one thing. Press I to read about a piece. Right click puts a piece away."
+      aria-label="The scenery is your workbench. Drag two or more things together anywhere to combine them. Press I to read about a piece. Right click puts a piece away."
     >
       <div className="wb-stage" ref={stageRef}>
         <div className="wb-zones" ref={zonesRef} aria-hidden="true">
           {ZONES.map(z => <i key={z.id} className="wb-zone" data-z={z.id} data-label={z.label} />)}
-          <i className="wb-patch" data-p="processing" data-label="Work one thing" />
           <i className="wb-patch" data-p="assembly" data-label="Put things together" />
         </div>
         <div className="wb-bodies" ref={bodiesRef} />
@@ -1812,37 +1251,16 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
 
       {empty && !guiding && (
         <p className="wb-empty mono" aria-hidden="true">
-          <span>Put things on the ground.<br />{stages.has('hands') ? 'Bring two or more together — or take up a technique and work one.' : 'Bring two of them together.'}</span>
+          <span>Put things on the ground.<br />{stages.has('undo') ? 'Bring two or more together.' : 'Bring two of them together.'}</span>
         </p>
       )}
 
-      <div className="wb-hud">
-        {hud && (
-          <>
-            <span className="wb-pips" aria-hidden="true">
-              {pips.map(i => <i key={i} className={i < hud.i ? 'done' : i === hud.i ? 'now' : ''} />)}
-            </span>
-            <span className={'wb-cue mono' + (hud.cue ? ' show' : '')}>
-              <b>{hud.verb}</b>{hud.cue && hud.hint ? <> · {hud.hint}</> : null}
-            </span>
-          </>
-        )}
-      </div>
-
-      {note && !hud && (
-        <p key={note.key} className={`wb-note wb-note-${note.tone}`} role="status">
+      {note && (
+        <p key={note.key} className={`wb-note wb-note-${note.tone}`} role="status" title="Right-click to close" onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setNote(null); }}>
           <span>{note.text}</span>
           {note.sub && <em className="mono">{note.sub}</em>}
           {note.noticed && <em className="mono wb-noticed"><b>NOTICED</b> {note.noticed}</em>}
         </p>
-      )}
-
-      {stages.has('hands') && (
-        <>
-          <ActionRail engine={engine} mode={mode} hintAction={hintAction} working={working}
-            onPick={m => api.current?.setMode(m)} onDo={() => api.current?.finishWork()} />
-          <TechniqueReveal engine={engine} />
-        </>
       )}
 
       <div className="wb-sel" ref={selRef} hidden>
@@ -1855,34 +1273,22 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       </div>
 
       <div className="wb-tools" data-wb-avoid="off">
-        {hud && rotatable && (
-          <button type="button" className="chip" onClick={() => api.current?.rotate()} aria-label="Rotate the piece (R)">Rotate</button>
-        )}
-        {hud && stuck && (
-          <button type="button" className="chip warm" onClick={() => api.current?.skip()}>Do it for me</button>
-        )}
-        {hud && (
-          <button type="button" className="chip" onClick={() => api.current?.cancel()} aria-label="Let go and stop (Escape)">Let go</button>
-        )}
-        {!hud && stages.has('hands') && undoable > 0 && (
+        {stages.has('undo') && undoable > 0 && (
           <button type="button" className="chip" onClick={() => api.current?.undo()} aria-label="Undo the last change to the ground (Ctrl Z)">Undo</button>
         )}
-        {!hud && (stages.has('hands') ? count > 0 : count > 3) && (
+        {(stages.has('undo') ? count > 0 : count > 3) && (
           <button type="button" className="chip" onClick={() => api.current?.clear()} title="Send everything back to the inventory">Clear</button>
         )}
-        {stages.has('instant') && <button type="button" className="chip" aria-pressed={instant} onClick={() => setInstant(!instant)}
-          title="Skip the hands-on part: gestures and pairs complete on contact">Instant</button>}
         <button type="button" className="chip" aria-pressed={sound} onClick={toggleSound}
           aria-label={sound ? 'Sound on' : 'Sound off'} title="Material sounds">Sound</button>
-        {sound && stages.has('instant') && (
+        {sound && stages.has('volume') && (
           <input type="range" className="wb-vol" min={0} max={100} step={5} value={Math.round(volume * 100)}
             onChange={e => { unlockAudio(); setVolume(Number(e.target.value) / 100); }}
             aria-label="Volume" title={`Volume ${Math.round(volume * 100)}%`} />
         )}
       </div>
 
-      <div className="wb-prog" aria-hidden="true"><i ref={progRef} /></div>
-      <p className="sr" aria-live="polite">{note ? `${note.text} ${note.sub ?? ''}` : say}</p>
+      <p className="sr" aria-live="polite">{note ? `${note.text} ${note.sub ?? ''}` : ''}</p>
     </div>
   );
 }

@@ -434,7 +434,7 @@ export function ExhibitPanel({
 
         <section className="sec">
           <h3>Position</h3>
-          {worked ? <p>Something you made by working materials with your own hands.</p> : <>
+          {worked ? <p>A material of the bench, not a discovery.</p> : <>
           <div className="evline">
             <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>DEPTH</span>
             <span>{node.depth} {node.depth === 1 ? 'step' : 'steps'} from a bare stone</span>

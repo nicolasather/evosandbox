@@ -787,8 +787,7 @@ html.mode-enter body>:not(script):not(.cg):not(#toasts){animation:modeIn 1.1s cu
 .strip-art{position:relative;box-shadow:none;border-radius:0}
 /* no position here: these three are placed absolutely by their own sheets (_rail.css, _world.css) and
    this later file would win, dropping them into the page flow */
-.wb-rail,.tech-reveal,.wg-card{box-shadow:none;border-radius:0}
-.tech-reveal{animation:none}
+.wg-card{box-shadow:none;border-radius:0}
 .intro-stone{filter:none;animation:none}
 
 /* buttons: no lift, no springy bounce — only colour/border change, like the Combine chips */

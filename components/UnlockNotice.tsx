@@ -12,7 +12,8 @@ import type { Feature } from '@/lib/unlocks/registry';
    of the screen instead. It takes no focus and leaves by itself.
    ========================================================================== */
 
-const SHOWN_MS = 9000;
+/** owner, 24/12/2026: three seconds, and a right click sends it away sooner */
+const SHOWN_MS = 3000;
 
 /** The control this feature is about, if it is on screen. */
 function controlOf(f: Feature): HTMLElement | null {
@@ -62,7 +63,7 @@ export function UnlockNotice({ feature, onDone, hidden }: { feature: Feature | n
   return (
     <div className="un" role="status" aria-live="polite" key={feature.id} data-at={pos ? (pos.below ? 'below' : 'above') : undefined}
       style={pos ? { left: pos.x, ...(pos.below ? { top: pos.y + 14 } : { bottom: window.innerHeight - pos.y + 14 }) } : undefined}>
-      <button type="button" className="un-card" onClick={onDone} aria-label={`${feature.label} unlocked. Dismiss.`}>
+      <button type="button" className="un-card" onClick={onDone} onContextMenu={e => { e.preventDefault(); onDone(); }} aria-label={`${feature.label} unlocked. Dismiss.`}>
         <span className="un-kick" aria-hidden="true">New</span>
         <span className="un-name" aria-hidden="true">{feature.label}</span>
         <span className="un-line">{feature.line}</span>

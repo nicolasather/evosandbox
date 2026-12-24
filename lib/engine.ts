@@ -143,6 +143,12 @@ export interface ScaleGift { k: number; name: string; ids: string[] }
 /** Finds of the stage before that are always enough to open the next one, however large its catalogue grows. */
 export const TIER_NEED_AT_MOST: Record<Exclude<StoneAgeTier, 'olduvai'>, number> = { middle: 10, late: 30 };
 
+/** The same game without its one-piece work: every item is reached by putting things together (lib/kardashev/__tests__/rules.test.ts plays it through). */
+function withoutHands(db: Db): Db {
+  const strip = (n: Discovery): Discovery => (n.via ? { ...n, via: undefined } : n);
+  return { ...db, nodes: db.nodes.map(strip), states: db.states?.map(strip), proc: db.proc && { ...db.proc, transforms: [], byFrom: new Map(), byOut: new Map() } };
+}
+
 export class Engine {
   readonly db: Db;
   readonly byId: Record<string, Discovery> = Object.create(null);
@@ -244,13 +250,18 @@ export class Engine {
     this.listeners.forEach(fn => fn());
   }
 
+  /** Can one thing be worked by itself (smash, cut, dig …)? The game says no since 24/12/2026: things are only put together. What a save knows is kept. */
+  private readonly hands: boolean;
+
   /** Material reactions: a pair with no recipe may still give a by-product (see processing/reactions.ts). Civilization turns it off. */
   private reactions = true;
   private readonly reactor: Reactor;
   setReactions(on: boolean) { this.reactions = on; }
   reactionsEnabled(): boolean { return this.reactions; }
 
-  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean; scale?: ScaleRules }) {
+  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean; scale?: ScaleRules; hands?: boolean }) {
+    this.hands = opts?.hands ?? true;
+    if (!this.hands) db = withoutHands(db);
     this.reactions = opts?.reactions ?? true;
     this.db = db;
     this.regionGate = opts?.regionGate ?? (() => null);
@@ -288,7 +299,7 @@ export class Engine {
 
   /* ── techniques ─────────────────────────────────────────────────────── */
   /** Whether the player has learned this technique yet. */
-  knows(a: ActionId): boolean { return this.knownSet.has(a); }
+  knows(a: ActionId): boolean { return this.hands && this.knownSet.has(a); }
 
   /** How many held resources have something to give to this action (never which). */
   affectedBy(a: ActionId): number {
@@ -341,6 +352,7 @@ export class Engine {
    *  below cannot skip it, so a quiz can never put a historically later action into a
    *  player's hands while their held world still fails its unlock rule. */
   private syncTechniques(silent = false): void {
+    if (!this.hands) return;
     for (const t of TECHNIQUES) {
       if (this.knownSet.has(t.id)) continue;
       if (ruleHolds(t.unlock, id => this.holds(id), c => this.hasCap(c))) this.learn(t.id, 'found', silent);
@@ -355,6 +367,7 @@ export class Engine {
    *  syncTechniques() will make it usable, unprompted, the moment the gate opens for
    *  real, and will note that the player already knew the idea (see `notedEarlier`). */
   teach(a: ActionId): boolean {
+    if (!this.hands) return false;
     if (!TECH_BY_ID[a] || this.knownSet.has(a)) return false;
     const eligible = ruleHolds(TECH_BY_ID[a].unlock, id => this.holds(id), c => this.hasCap(c));
     if (!eligible) {

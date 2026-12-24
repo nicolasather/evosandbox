@@ -10,7 +10,7 @@ import { playDb } from './processing';
 import { profile } from './profile/store';
 import { regionGateFor } from './trade/gate';
 import { tradeStore } from './trade/store';
-import type { ActionId, CombineResult, Db, Discovery, ProcessResult, RegionLockInfo, ViewId } from './types';
+import type { CombineResult, Db, Discovery, RegionLockInfo, ViewId } from './types';
 import { afterWorld } from './world/bus';
 import { gameScale } from './kardashev/engine';
 import { retentionBus } from './retention/bus';
@@ -57,7 +57,7 @@ const SETTLE_MS = 520;
  * useSyncExternalStore, which is also what keeps hydration honest.
  */
 export function useSandbox(opts: { reactions?: boolean } = {}) {
-  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale() }));
+  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
 
   // Developer Beta only: a changed override re-derives the era/tier gates, and the console can reach this engine.
@@ -196,27 +196,6 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
 
   const fire = useCallback((a: string, b: string, viaSlots = true): CombineResult => fireMany([a, b], viaSlots), [fireMany]);
 
-  /** Smash, cut, brush, separate or dig one resource. What it makes is announced like any find. */
-  const processOnBench = useCallback((id: string, action: ActionId): ProcessResult => {
-    const res = engine.process(id, action);
-    if (res.status === 'error') return res;
-    retentionBus.emit({ t: 'technique', action, produced: res.status === 'done' && res.discoveries.length > 0 });
-    setHintError(null);
-    if (res.status === 'done') {
-      const first = res.discoveries.find(d => d.status === 'new') ?? res.discoveries[0];
-      if (first) setResult({ ...first, key: ++seq.current });
-      res.discoveries.forEach(announce);
-      // these small toasts, too, wait for a globe reveal that is about to play
-      afterWorld(() => {
-        res.fresh.forEach(f => pushToast({ kind: 'state', title: f.n, sub: 'New material', node: f }, 2600));
-        // world offers that came from a plain state (Soil after the first Stick)
-        res.unlocked.filter(u => !res.discoveries.some(d => d.unlocked.some(x => x.id === u.id)))
-          .forEach(u => pushToast({ kind: 'world', title: `${u.n} appears`, sub: engine.unlockNote(u.id) ?? 'The world offers something new.', node: u }, 4200));
-      }, engine.peekWorldEvents() > 0);
-    }
-    return res;
-  }, [engine, announce, pushToast]);
-
   /** The workbench's way in: same engine, same toasts, no slots. */
   const combineOnBench = useCallback((ids: string[], opts?: { player?: boolean }) => fireMany(ids, false, opts), [fireMany]);
 
@@ -278,7 +257,7 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
 
   return {
     engine, db, version, view, setView, slotA, slotB,
-    focus, open, place, drop, dropOnBench, clearSlot, clearSlots, fire, fireMany, combineOnBench, processOnBench, reset,
+    focus, open, place, drop, dropOnBench, clearSlot, clearSlots, fire, fireMany, combineOnBench, reset,
     result, dismissResult, busy, toasts, ending, setEnding, entered, enter,
     requestHint, hintError, setHintError,
     ai, retryAi,

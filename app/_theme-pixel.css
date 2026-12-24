@@ -275,17 +275,9 @@
 :root[data-theme="pixel"] .dot{border-radius:0!important}
 
 /* the technique panel on the right */
-:root[data-theme="pixel"] .wb-rail-body{background:var(--ink-1)!important;border:0!important;
-  box-shadow:inset var(--px) var(--px) 0 0 var(--ink-3),inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 0 var(--px-night),var(--px-notch),0 calc(var(--px) * 2) 0 0 var(--px-ol)!important}
-:root[data-theme="pixel"] .wb-rail-h{color:var(--px-gold)}
-:root[data-theme="pixel"] .wb-locked-chip{background:var(--px-night);color:var(--bone-4);border:0!important;
-  box-shadow:inset var(--px2) var(--px2) 0 0 var(--px-ol)}
-:root[data-theme="pixel"] .wb-act,
-:root[data-theme="pixel"] .wb-rail-tab,
 :root[data-theme="pixel"] .sp-btn{border:0!important;background:var(--ink-3);color:var(--px-cream);
   box-shadow:inset var(--px2) var(--px2) 0 0 var(--ink-4),inset calc(-1 * var(--px2)) calc(-1 * var(--px2)) 0 0 var(--ink-1),var(--px-notch-sm)!important}
-:root[data-theme="pixel"] .wb-act:hover,:root[data-theme="pixel"] .wb-rail-tab:hover,:root[data-theme="pixel"] .sp-btn:hover{background:var(--ink-4);translate:0 calc(-1 * var(--px2))}
-:root[data-theme="pixel"] .wb-act[aria-pressed="true"]{background:var(--px-teal);color:var(--px-ol)}
+:root[data-theme="pixel"] .sp-btn:hover{background:var(--ink-4);translate:0 calc(-1 * var(--px2))}
 
 /* the bench's own words */
 :root[data-theme="pixel"] .wb-lbl{color:var(--px-cream);background:var(--px-ol);padding:2px 6px}
@@ -299,17 +291,6 @@
 :root[data-theme="pixel"] .nar{background:var(--px-night)!important;border:0!important;
   box-shadow:inset 0 0 0 var(--px2) var(--px-night),inset 0 0 0 calc(var(--px2) + var(--px2)) var(--px-cream),var(--px-notch),0 calc(var(--px) * 2) 0 0 var(--px-ol)!important;
   backdrop-filter:none!important}
-:root[data-theme="pixel"] .nar-name{display:inline-block;background:var(--px-amber);color:var(--on-ochre);padding:3px 8px 2px;
-  box-shadow:var(--px-notch-sm)}
-:root[data-theme="pixel"] .nar-line{color:var(--px-cream);font-size:14px!important;line-height:1.55;font-style:normal!important;
-  max-height:calc(1.55em * 3)!important;
-  -webkit-font-smoothing:none}
-:root[data-theme="pixel"] .nar-note{color:var(--bone-3)}
-:root[data-theme="pixel"] .nar-portrait{color:var(--px-teal)}
-:root[data-theme="pixel"] .nar-modes button{border:0!important;background:var(--ink-3);color:var(--bone-2);
-  box-shadow:var(--px-notch-sm);margin:0 var(--px2)}
-:root[data-theme="pixel"] .nar-modes button[aria-pressed="true"]{background:var(--px-teal);color:var(--px-ol)}
-:root[data-theme="pixel"] .nar-x{color:var(--px-pink)}
 
 /* ── the corner pills (collection, coins) and the companion ── */
 :root[data-theme="pixel"] .rpill{border:0!important;background:var(--ink-2)!important;color:var(--px-cream);

@@ -67,7 +67,6 @@
 /* What things physically are: warmth, scorch, wetness, ripples, wind. Motion-safe. */
 @import "./_physics.css" layer(components);
 @import "./_learn.css" layer(components);
-@import "./_narrator.css" layer(components);
 @import "./_journal.css" layer(components);
 /* Milestones: how far the player has come and which doors are open. */
 @import "./_milestones.css" layer(components);

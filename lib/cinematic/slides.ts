@@ -17,7 +17,7 @@ import type { SceneId } from './scenes';
 const STATIC: Partial<Record<SceneId, string[]>> = {
   work: [
     'Put things on the ground.',
-    'Bring two or more together — or take up a technique and work one.',
+    'Bring two or more together.',
     'There are ways of working things you have not found yet. Something you make may show you one.',
   ],
   graph: [

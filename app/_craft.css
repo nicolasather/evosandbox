@@ -65,25 +65,11 @@
   color:var(--bone-4);line-height:1.8;pointer-events:none;z-index:2}
 
 /* how-to line and step pips */
-.wb-hud{position:absolute;left:12px;right:12px;top:10px;display:flex;align-items:center;gap:10px;
-  pointer-events:none;z-index:500;min-height:20px}
-.wb-pips{display:inline-flex;gap:4px}
-.wb-pips i{width:14px;height:3px;background:var(--line-3);transition:background .2s,width .2s}
-.wb-pips i.done{background:var(--ochre)}
-.wb-pips i.now{background:var(--bone-2);width:22px}
-.wb-cue{color:var(--bone-3);text-transform:none;letter-spacing:.04em;font-size:11.5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.wb-cue b{font-weight:500;color:var(--bone)}
-.wb-cue:not(.show){opacity:.7}
-.wb-cue.show{animation:wbCue .5s ease-out}
 @keyframes wbCue{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
 .wb-tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:500;flex-wrap:wrap;justify-content:flex-end}
 .wb-tools .chip{padding:4px 9px;font-size:11px;background:color-mix(in srgb,var(--slot-bg) 80%,transparent);
   backdrop-filter:blur(4px)}
-.wb-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent;z-index:500;pointer-events:none}
-.wb-prog i{display:block;height:100%;width:100%;background:var(--ochre);transform-origin:0 50%;transform:scaleX(0);
-  transition:transform .12s linear}
 
 /* stage: the bench takes the slots' place, the outcome sits under it */
 #bench-stage:has(.wb){gap:14px;justify-content:center}
@@ -94,12 +80,10 @@
   #bench-stage:has(.wb){gap:12px;padding-top:12px}
   #bench-stage:has(.wb) #outcome{min-height:64px}
   .wb-tools .chip{min-height:34px;padding:5px 11px}
-  .wb-cue{font-size:11px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .wb-body,.wb-lbl,.wb-zone,.wb-prog i{transition:none}
-  .wb-cue.show{animation:none}
+  .wb-body,.wb-lbl,.wb-zone{transition:none}
 }
 
 /* ============================================================================
@@ -127,17 +111,6 @@
 /* the dock — five hands, one line, no card */
 .wb-dock{position:absolute;z-index:520;display:flex;gap:2px;align-items:center;pointer-events:auto;
   padding:2px;flex-wrap:nowrap}
-.wb-act{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:4px 6px 3px;
-  color:var(--bone-3);background:transparent;border:1px solid transparent;
-  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-  transition:color .18s,border-color .18s,background .18s,transform .18s}
-.wb-act:hover{color:var(--bone);transform:translateY(-1px)}
-.wb-act[aria-pressed="true"]{color:var(--bone);border-color:var(--ochre);background:var(--ochre-lo)}
-.wb-act .wb-hand-icon{display:block;color:inherit}
-.wb-act[data-hint]:not([aria-pressed="true"]){animation:wbActHint 1.8s ease-in-out infinite}
-@keyframes wbActHint{0%,100%{color:var(--bone-3)}50%{color:var(--ochre);transform:translateY(-2px)}}
-.wb-act.wb-do{flex-direction:row;min-width:0;padding:6px 10px;margin-left:6px;border-color:var(--line-2);color:var(--bone-2)}
-.wb-act.wb-do:hover{border-color:var(--ochre)}
 
 /* what the ground says — a short line beside the things, a second gentler line under it */
 .wb-note{position:absolute;left:50%;top:14px;transform:translateX(-50%);margin:0;z-index:510;max-width:min(520px,90%);
@@ -172,17 +145,12 @@
 @keyframes wbShiver{0%{translate:0 0}25%{translate:.7px -.5px}50%{translate:-.6px .5px}75%{translate:.5px .6px}100%{translate:0 0}}
 
 @media (max-width:900px){
-  .wb-act{min-width:44px;min-height:44px;padding:5px 4px;justify-content:center}
   /* icons only on a phone: the names stay for screen readers and for the note that opens with each hand */
-  .wb-act:not(.wb-do) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .wb-act .wb-hand-icon{width:30px!important;height:30px!important}
-  .wb-act.wb-do{min-height:44px;padding:6px 10px;margin-left:2px;font-size:9.5px;letter-spacing:.08em}
   .wb-note{font-size:12px}
   .wb-patch::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .wb-act,.wb-patch,.wb-patch::after{transition:none}
-  .wb-act[data-hint]:not([aria-pressed="true"]){animation:none;color:var(--ochre)}
+  .wb-patch,.wb-patch::after{transition:none}
   .wb-note{animation:none}
   .wb-body[data-unstable]{animation:none}
   #inv .item[data-return]{animation:none;box-shadow:0 0 0 1px var(--ochre)}
@@ -250,5 +218,3 @@
 }
 
 /* the dock sits over busy scenery: give the hands and their names a quiet ground */
-#bench .wb-act:not([aria-pressed="true"]){background:color-mix(in srgb,var(--ink-0) 38%,transparent);backdrop-filter:blur(3px)}
-#bench .wb-act{text-shadow:0 0 8px var(--ink-0),0 0 3px var(--ink-0)}

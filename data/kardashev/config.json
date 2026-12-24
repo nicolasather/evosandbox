@@ -2,6 +2,9 @@
   "_note": "K = (log10(P) - 6) / 10, P in watts (Sagan's interpolation of Kardashev 1964). eras.k = K of the real world at the END of each era. k 0 = 1 MW, about 10,000 people living on food alone. ESTIMATES: before 1800, world population x energy use per person after Earl Cook, 'The flow of energy in an industrial society', Scientific American, 1971 (2,000 / 5,000 / 12,000 / 26,000 kcal per person per day); from 1800, world primary energy (Smil 2017 and the Energy Institute, as published by Our World in Data). Exact figures still to be checked against those tables (source_required). Change numbers here only; the code re-fits itself to any number of items.",
   "startK": 0,
   "todayK": 0.73,
+  "_pace": "Owner, 24/12/2026: a long road. All items = ceiling. keyShare: what the major inventions of an era share of its slice; the lower, the more every single find counts and the slower the first tenths go by (0.7 gave 0.1 after 26 finds).",
+  "ceiling": 2,
+  "keyShare": 0.15,
   "eras": {
     "_start": { "k": 0, "year": -3300000 },
     "origins": { "k": 0.2, "year": -200000 },
@@ -20,7 +23,7 @@
     "simulation": { "k": 0.73, "year": 2025 }
   },
   "frontier": {
-    "_note": "Room above todayK for future and speculative items. It grows with the catalogue: ceiling = todayK + (1 - todayK) * (W / typeOneAt) ^ exponent, W = total weight of those items. No upper limit.",
+    "_note": "Only used when `ceiling` above is taken out. Room above todayK for future and speculative items. It grows with the catalogue: ceiling = todayK + (1 - todayK) * (W / typeOneAt) ^ exponent, W = total weight of those items. No upper limit.",
     "typeOneAt": 18000,
     "exponent": 0.75
   },

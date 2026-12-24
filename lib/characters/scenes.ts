@@ -1,4 +1,5 @@
-/* LITTLE SCENES. What the crew does with its time: one of them, about once a minute, and in between they stand, look about and breathe.
+/* LITTLE SCENES. What the crew does with its time: one of them, every ten to twenty seconds (owner, 24/12/2026: they stood about too much), and in between they stroll, look about
+   and amuse themselves.
    Three rules. They are on the ground, and what they do is done to the ground or to a thing that is really there. Whatever they use has
    two ends one can see: a rope runs from a claw to a piece, a stick from a claw to the sand. And it takes its time, then it is over and
    the land is as it was. The older, louder tricks are still in tricks.ts; they are only not on the programme any more. */
@@ -10,7 +11,7 @@ import type { CharacterId } from './types';
 export type SceneId = 'burrow' | 'sand-drawing' | 'pebble' | 'stargaze' | 'nap' | 'field-study' | 'high-five' | 'dust-off';
 
 /** from the end of one thing to the beginning of the next, for all of them together */
-export const PAUSE_MS: readonly [number, number] = [50_000, 75_000];
+export const PAUSE_MS: readonly [number, number] = [9_000, 18_000];
 export const nextPause = (rnd: () => number = Math.random): number => PAUSE_MS[0] + rnd() * (PAUSE_MS[1] - PAUSE_MS[0]);
 
 /** the programme: tricks and acts they do of their own accord, and how gladly */
@@ -65,20 +66,21 @@ export async function runScene(id: SceneId, p: TrickPort, say: () => void): Prom
         let next = 0, deep = 0, stroke = 0; say();
         // claw after claw: each stroke takes the pit a little deeper and throws a clod over the edge
         if (!await p.drive((t, dt) => {
-          if (t >= next) { next += 1.6; p.pose('act-dig'); } const beat = Math.floor(t * 4.2), side = beat % 2 ? 1 : -1, u = (t * 4.2) % 1; if (beat !== stroke) { stroke = beat; const k = Math.min(1, t / 3.6); soil.pit(x0 + side * 3, R * (0.5 + 0.5 * sm(k * 1.6)), DEEP * sm(k)); soil.fling(x0 + side * R * 0.42, 4, side, 0.75 + 0.35 * k); soil.fling(x0 + side * R * 0.3, 2, side, 0.5); }
+          if (t >= next) { next += 1.4; p.pose('push-dig'); } const beat = Math.floor(t * 4.2), side = beat % 2 ? 1 : -1, u = (t * 4.2) % 1; if (beat !== stroke) { stroke = beat; const k = Math.min(1, t / 3.6); soil.pit(x0 + side * 3, R * (0.5 + 0.5 * sm(k * 1.6)), DEEP * sm(k)); soil.fling(x0 + side * R * 0.42, 4, side, 0.75 + 0.35 * k); soil.fling(x0 + side * R * 0.3, 2, side, 0.5); }
           const to = DEEP * 0.86 * sm(t / 3.6); deep += (to - deep) * Math.min(1, dt * 7); return t > 3.9 ? null : { x: x0 + side * 2.6 * Math.sin(u * Math.PI), y: y + deep - Math.abs(Math.sin(u * Math.PI)) * 2, rot: side * 5 * Math.sin(u * Math.PI), cut: 'soil' };
         }, { below: true })) return;
         p.pose('shell-tuck');
         if (!await p.drive(t => { const k = sm(t / 1.1); if (Math.random() < 0.3) soil.fling(x0 + (Math.random() - 0.5) * R, 2, Math.random() < 0.5 ? 1 : -1, 0.45); soil.pit(x0, R * (1 - 0.1 * k), DEEP * (1 + 0.12 * k)); return t > 1.15 ? null : { x: x0 + Math.sin(t * 24) * 1.8 * (1 - k), y: y + deep + k * S * 0.95, rot: Math.sin(t * 17) * 6 * (1 - k), cut: 'soil' }; }, { below: true })) return;
         // the loose earth falls in behind it
-        for (let k = 0; k < 9; k++) soil.heap(x0 + (p.rnd() - 0.5) * R * 1.1, DEEP * 0.17, R * 0.3);
+        for (let k = 0; k < 14; k++) soil.heap(x0 + (p.rnd() - 0.5) * R * 1.2, DEEP * 0.24, R * 0.32); soil.heal = 0.22; // and what it leaves behind settles while it runs on
         const half = (x0 + x1) / 2, away = (x: number): Q & { cut: 'soil' } => ({ x, y: y + S * 1.35, cut: 'soil' });
         const run = async (a: number, b: number) => { const T = Math.abs(b - a) / 135; let shed = 0; return p.drive(t => { const k = Math.min(1, t / T), x = lerp(a, b, sm(k) * 0.35 + k * 0.65); soil.ridge(x, S * (0.13 + 0.03 * Math.sin(t * 13)), S * 0.21); if (t > shed) { shed = t + 0.16; soil.fling(x + way * 6, S * 0.12, Math.random() < 0.6 ? -way : way, 0.4); } return t >= T ? null : away(x); }, { below: true }); };
         if (!await run(x0 + way * R * 0.6, half)) return;
         p.pose('idle-look-left'); let turned = false;
-        if (!await p.drive(t => { soil.ridge(half, S * 0.2, S * 0.27); if (t > 1.1 && !turned) { turned = true; p.pose('idle-look-right'); } const k = sm(t / 0.4) * (1 - sm((t - 1.9) / 0.35)); return t > 2.3 ? null : { x: half, y: y + S * (1.35 - 0.8 * k), cut: 'soil', rot: 5 * Math.sin(t * 2.4) * k }; }, { below: true })) return;
+        if (!await p.drive(t => { soil.ridge(half, S * 0.2, S * 0.27); if (t > 1.1 && !turned) { turned = true; p.pose('idle-look-right'); } const k = sm(t / 0.4) * (1 - sm((t - 1.9) / 0.35)); return t > 2.3 ? null : { x: half, y: y + S * (1.35 - 1.12 * k), cut: 'soil', rot: 5 * Math.sin(t * 2.4) * k }; }, { below: true })) return;
         if (!await run(half, x1)) return;
         // the ground swells, trembles, cracks and bursts
+        soil.heal = 0;
         if (!await p.drive(t => { const k = sm(t / 0.9); soil.ridge(x1 + Math.sin(t * 38) * 2 * k, S * (0.14 + 0.16 * k), S * (0.22 + 0.16 * k)); if (Math.random() < 0.25 * k) soil.fling(x1 + (Math.random() - 0.5) * R, S * 0.25, Math.random() < 0.5 ? 1 : -1, 0.5); return t > 1 ? null : away(x1); }, { below: true })) return;
         for (let k = 0; k < 8; k++) soil.fling(x1 + (k % 2 ? 1 : -1) * R * 0.3 * p.rnd(), 6, k % 2 ? 1 : -1, 1.25); soil.pit(x1, R * 0.92, DEEP); p.pose('idle-look-left'); let looked = false;
         if (!await p.drive(t => { if (t > 1 && !looked) { looked = true; p.pose('idle-look-right'); } const k = sm(t / 0.3); return t > 2 ? null : { x: x1, y: y + DEEP * 0.86 + S * 0.42 * (1 - k * 0.8) + S * 0.02 * Math.sin(t * 5), cut: 'soil' }; }, { below: true })) return;

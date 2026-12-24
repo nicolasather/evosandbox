@@ -8,21 +8,21 @@ import { stuckDelay } from '@/lib/sandbox/stuckHint';
 export interface NextMove {
   /** The recipe on screen, or null. */
   step: NextStep | null;
-  /** The player sent it away. */
-  dismiss: () => void;
+  /** It goes: the player sent it away, or (`timedOut`) it had its three seconds and may come back. */
+  dismiss: (timedOut?: boolean) => void;
 }
 
 /**
  * Watches for a player who is stuck and hands over the next step (see lib/sandbox/stuckHint.ts for when, nextStep.ts for what).
- * It stays until something new is made or the player closes it. The clock starts again with every new discovery; time with the
+ * It stays three seconds (StuckHint) and comes back after the next quiet spell, until something new is made or the player closes it. The clock starts again with every new discovery; time with the
  * browser tab hidden, a panel open or another view showing does not count.
  */
-export function useNextMove(engine: Engine, { active, hands }: { active: boolean; hands: boolean }): NextMove {
+export function useNextMove(engine: Engine, { active, hands = false }: { active: boolean; hands?: boolean }): NextMove {
   useSyncExternalStore(engine.subscribe, engine.getVersion, () => 0);
   const progress = engine.order.length;
   const failed = engine.failed;
   const [shown, setShown] = useState<{ step: NextStep; at: number } | null>(null);
-  const [closed, setClosed] = useState<{ at: number; n: number }>({ at: -1, n: 0 });
+  const [closed, setClosed] = useState<{ at: number; n: number; timedOut?: boolean }>({ at: -1, n: 0 });
   /** failed tries at the time of the last discovery */
   const base = useRef({ progress, failed });
   const skip = useRef(new Set<string>());
@@ -36,8 +36,8 @@ export function useNextMove(engine: Engine, { active, hands }: { active: boolean
 
   const live = shown && shown.at === progress ? shown.step : null;
   const waiting = active && !live;
-  const dismissed = closed.at === progress;
-  const misses = dismissed ? 0 : Math.max(0, failed - base.current.failed); // eslint-disable-line react-hooks/refs -- only picks the length of a timer
+  const dismissed = closed.at === progress && !closed.timedOut;
+  const misses = closed.at === progress ? 0 : Math.max(0, failed - base.current.failed); // eslint-disable-line react-hooks/refs -- only picks the length of a timer
 
   useEffect(() => {
     if (!waiting) return;
@@ -59,10 +59,10 @@ export function useNextMove(engine: Engine, { active, hands }: { active: boolean
     return () => { stop(); document.removeEventListener('visibilitychange', wait); };
   }, [engine, waiting, hands, progress, misses, dismissed, closed.n]);
 
-  const dismiss = useCallback(() => {
-    setShown(s => { if (s) skip.current.add(s.step.result.id); return null; });
+  const dismiss = useCallback((timedOut = false) => {
+    setShown(s => { if (s && !timedOut) skip.current.add(s.step.result.id); return null; });
     engine.noteShown(null);
-    setClosed(c => ({ at: engine.order.length, n: c.n + 1 }));
+    setClosed(c => ({ at: engine.order.length, n: c.n + 1, timedOut }));
   }, [engine]);
 
   return { step: live, dismiss };
