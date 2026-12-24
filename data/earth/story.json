@@ -1703,6 +1703,96 @@
    "to": 2100,
    "at": "street",
    "t": "About two billion people still cook over an open fire or a smoky stove."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Sun has fuel for about five billion years more."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Moon moves away by nearly four centimetres a year, as fast as a fingernail grows."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "A day gets longer by about two thousandths of a second in a hundred years. The dinosaurs had 23-hour days."
+  },
+  {
+   "from": 2030,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Atlantic grows wider by about two and a half centimetres a year."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "The carbon dioxide of the coal age stays in the air for many thousands of years."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "The great ice sheets answer slowly. The sea will go on rising for centuries, by how much is being decided now."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "In about 12,000 years Vega will be the pole star, as it was in the last ice age."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "Voyager 1 needs about 40,000 years to come near another star."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "Whoever lives now will find our photographs, if somebody has kept copying them."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "Languages change so fast that a thousand years are enough to make a text hard to read."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "The footprints on the Moon are still there. No wind blows them away."
+  },
+  {
+   "from": -3300000,
+   "to": -1500000,
+   "at": "planet",
+   "t": "East Africa is slowly tearing in two. New lakes fill the cracks, and the bones of our ancestors lie at their shores."
+  },
+  {
+   "from": -3300000,
+   "to": -2000000,
+   "at": "street",
+   "t": "It is about one metre tall, it weighs thirty kilos, and it looks round before it leaves the trees."
+  },
+  {
+   "from": -3300000,
+   "to": -2600000,
+   "at": "street",
+   "t": "No fire, no clothes, no words. But there are friends, and somebody picks the insects from your back."
+  },
+  {
+   "from": -3300000,
+   "to": -1000000,
+   "at": "street",
+   "t": "Eagles are a danger. The skull of a child from Taung in South Africa has the marks of claws."
   }
  ]
 }

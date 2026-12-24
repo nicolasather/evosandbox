@@ -1,3 +1,4 @@
+import catalogue from '@/data/expansion/items_3255.json';
 import { diffNews, emptySnapshot, worldEvent, TEMPLATES, INDEX_STEP, MAX_DISCOVERIES_PER_DIFF } from '../engine';
 import { addEvents, emptyFeed, parseFeed, serializeFeed, NEWS_CAP } from '../feed';
 import type { EraInfo, ItemInfo, NewsContext, NewsEvent, NewsSnapshot } from '../types';
@@ -188,7 +189,7 @@ describe('news about people', () => {
     const many = new Set([...held, ...[...deps.data.nodes.values()].filter(n => n.era === 'origins').map(n => n.id)]), big = advanceNews(emptyFeed(), s0, many, deps).feed.events.filter(e => e.id.startsWith('scale:')); expect(big).toHaveLength(1);
   });
   it('the files hold together', () => {
-    const layer = new Set((JSON.stringify(require('@/data/expansion/items_3255.json')).match(/"id":"[^"]+"/g) ?? []).map(x => x.slice(6, -1))); // the added catalogue is switched off under test
+    const layer = new Set((JSON.stringify(catalogue).match(/"id":"[^"]+"/g) ?? []).map(x => x.slice(6, -1))); // the added catalogue is switched off under test
     for (const id of [...Object.keys(CAN), ...CANON.keys()]) expect({ id, there: deps.data.nodes.has(id) || layer.has(id) }).toEqual({ id, there: true });
     expect(HUMANITY.every((s, i) => !i || s.y > HUMANITY[i - 1].y)).toBe(true); expect(SCALE.every((s, i) => !i || s.k > SCALE[i - 1].k)).toBe(true); expect(HUMANITY.length).toBeGreaterThan(140);
     for (const [cat, l] of Object.entries(TEMPLATES.people)) for (const t of l) expect({ cat, t, ok: t.includes('{item}') || cat === '' }).toEqual({ cat, t, ok: true });
