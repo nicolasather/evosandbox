@@ -244,17 +244,18 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** The land they live on: its height on the screen, and how far it goes to either side. On the bench it is the ground of the scenery, over
    *  the line of buttons and beside the inventory, never the edge of the window. Measured once a second, not once a frame. */
   const land = useRef<{ y: number; left: number; right: number } | null>(null);
-  const survey = useCallback((): boolean => {
-    const de = document.documentElement, W = de.clientWidth, H = de.clientHeight, was = land.current;
-    let now: typeof was = null;
+  const settled = useRef('');
+  const survey = useCallback((): void => {
+    const de = document.documentElement, W = de.clientWidth, H = de.clientHeight;
+    let now: typeof land.current = null;
     if (modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') === 'work') {
       const foot = document.getElementById('bench-foot')?.getBoundingClientRect(), rail = document.getElementById('rail')?.getBoundingClientRect(), side = !!rail && rail.width > 40 && rail.width < W * 0.6 && rail.right > 0 && rail.left < 20;
-      const y = foot && foot.height && foot.top > H * 0.5 ? foot.top + 6 : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? Math.min(rail.top, ...Array.from(document.querySelectorAll('.wb-rail,.wb-tools'), e => { const r = e.getBoundingClientRect(); return r.height > 8 && r.top > H * 0.25 ? r.top : Infinity; })) - 3 : 0; // on a phone: over the rows of buttons, not on them
+      const y = foot && foot.height > 30 && foot.top > H * 0.5 ? foot.top + 6 : side && W > 700 ? H - (parseFloat(de.style.getPropertyValue('--news-h')) || 0) - 78 /* a new player has no buttons down there yet; the ground is the same */ : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? Math.min(rail.top, ...Array.from(document.querySelectorAll('.wb-rail,.wb-tools'), e => { const r = e.getBoundingClientRect(); return r.height > 8 && r.top > H * 0.25 ? r.top : Infinity; })) - 3 : 0; // on a phone: over the rows of buttons, not on them
       // the techniques hang at the right edge, down to the ground: in front of them is no place to stand either
       const hands = document.querySelector('.wb-rail')?.getBoundingClientRect(), wall = !!hands && hands.width > 30 && hands.left > W * 0.6 && hands.bottom > y - size() && hands.top < y;
       if (y > H * 0.3) now = { y: Math.round(y), left: side ? Math.round(rail!.right) + 6 : 4, right: wall ? Math.round(hands!.left) - 2 : W - 10 };
     }
-    land.current = now; return was?.y !== now?.y || was?.left !== now?.left || was?.right !== now?.right;
+    land.current = now;
   }, []);
   const getGeo = useCallback((): Geo => {
     const de = document.documentElement;
@@ -1327,7 +1328,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const d = dir();
     const tick = () => {
       if (!readyRef.current) return;
-      if (survey()) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) { if (!place.current[c].free) { const g = getGeo(); setS(c, bottomS(g, onLand(pointAt(g, place.current[c].s).x), 0)); } else paint(c); }
+      survey(); const ground = JSON.stringify(land.current), moved = ground !== settled.current; settled.current = ground; // whoever was put down before the land was known moves over
+      if (moved) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) { if (!place.current[c].free) { const g = getGeo(); setS(c, bottomS(g, onLand(pointAt(g, place.current[c].s).x), 0)); } else paint(c); }
       for (const p of d.tick()) perform(p);
       if (!LIVELY) conduct();
       // the old way: between performances they are never standing about but off patrolling the border
