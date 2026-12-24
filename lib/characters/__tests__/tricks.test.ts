@@ -24,6 +24,7 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
     mates: () => [{ c: 'vex', x: () => 520, act: c => { clips.push(c); } }, { c: 'orra', x: () => 700, act: c => { clips.push(c); } }],
     live: () => at, left: 0, right: W, clod: () => {}, look: () => {},
     claw: () => ({ x: at.x + 25, y: at.y - 30 }), take: async () => ok(), letGo: () => {}, trap: (n, hit) => { left = n; tap = hit; }, trapped: () => { if (left > 0 && ++calls % 3 === 0) { left--; tap(); } return left; },
+    where: t => ({ x: t.x, y: t.y }),
     grab: () => ({ at: () => ({ x: 400, y: 400 }), move: () => true, drop: () => {} }),
     drive: async f => { if (!ok()) return false; for (let t = 0; t < 30; t += 1 / 60) { const q = f(t, 1 / 60); if (!q) return true; seen.push(q); at = { x: q.x, y: q.y }; } throw new Error('a trick that never ends'); },
   };

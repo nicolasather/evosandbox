@@ -16,7 +16,7 @@ export const nextPause = (rnd: () => number = Math.random): number => PAUSE_MS[0
 /** the programme: tricks and acts they do of their own accord, and how gladly */
 export const PROGRAMME: Readonly<Partial<Record<TrickId, Record<CharacterId, number>>>> = {
   burrow: { kip: 3, vex: 2, orra: 0 }, 'sand-drawing': { kip: 2.4, vex: 1.4, orra: 2.4 }, pebble: { kip: 3, vex: 2.4, orra: 0 }, stargaze: { kip: 1.4, vex: 0.8, orra: 2.4 }, nap: { kip: 1.2, vex: 1.4, orra: 1 },
-  'field-study': { kip: 1.6, vex: 1, orra: 3 }, 'high-five': { kip: 2, vex: 1, orra: 1 }, 'dust-off': { kip: 1.4, vex: 1.8, orra: 1 }, 'item-tow': { kip: 2.4, vex: 2.2, orra: 0.6 }, 'skip-rope': { kip: 1.2, vex: 0.8, orra: 0 },
+  'field-study': { kip: 1.6, vex: 1, orra: 3 }, 'high-five': { kip: 2, vex: 1, orra: 1 }, 'dust-off': { kip: 1.4, vex: 1.8, orra: 1 }, 'item-tow': { kip: 2.4, vex: 2.2, orra: 0.6 },
   'graph-stars': { kip: 2, vex: 2, orra: 4 }, 'card-flip': { kip: 3, vex: 3, orra: 1 }, 'card-peek': { kip: 3, vex: 3, orra: 2 }, 'time-ride': { kip: 3, vex: 3, orra: 2 }, 'time-horizon': { kip: 2, vex: 2, orra: 1 }, 'earth-moon': { kip: 1, vex: 1, orra: 3 },
 };
 export const ACT_PROGRAMME: ReadonlySet<ActId> = new Set<ActId>(['item-climb', 'item-perch', 'item-bulldoze', 'item-backpack', 'shell-hide', 'bubble-blow', 'earth-walk', 'earth-float']);
@@ -138,8 +138,9 @@ export async function runScene(id: SceneId, p: TrickPort, say: () => void): Prom
 
 /** The lasso: from its claw, round the piece, and back. */
 export async function lasso(p: TrickPort, say: () => void): Promise<void> {
-  const { art, S } = p, y = p.H - 8, t = p.things[Math.floor(p.rnd() * p.things.length)]; if (!t) return;
-  const side: 1 | -1 = t.x > (p.left + p.right) / 2 ? -1 : 1, a = { x: inside(p, t.x + side * Math.max(S * 2.4, 210)), y }; if (!await p.go(a)) return; a.x = p.here().x;
+  const { art, S } = p, y = p.H - 8, pick = p.things[Math.floor(p.rnd() * p.things.length)]; if (!pick) return;
+  const t = { ...pick }, aim = () => { const w = p.where(pick); if (w) { t.x = w.x; t.y = w.y; } return !!w; }; // it may be moved meanwhile: the eye stays on it
+  const side: 1 | -1 = t.x > (p.left + p.right) / 2 ? -1 : 1, a = { x: inside(p, t.x + side * Math.max(S * 3.1, 260)), y }; if (!await p.go(a) || !aim()) return; a.x = p.here().x;
   p.face(side === 1 ? -1 : 1); if (!await p.take('rope')) return;
   const s = art.sheet('crew-rope'), under = art.draw(s, 'path', { class: 'under' }), top = art.draw(s, 'path', { class: 'twist' }), noose = art.draw(s, 'path', { class: 'under' }), knot = art.draw(s, 'path', { class: 'twist' });
   const RX = t.w * 0.44, RY = t.w * 0.17; let k = 0, c0 = p.claw(); const L: Q = { ...c0 }, rope = new Rope(c0, 8, y);
@@ -148,9 +149,9 @@ export async function lasso(p: TrickPort, say: () => void): Promise<void> {
   const draw = (dt: number, e: Q | null) => { rope.step(dt, p.claw(), e); const d = rope.path(); under.setAttribute('d', d); top.setAttribute('d', d); };
   p.letGo(); p.pose('lasso-twirl'); let next = 1.4;
   if (!await p.drive((u, dt) => { c0 = p.claw(); k = sm(u / 0.7); const sp = u * 11; L.x = c0.x + Math.cos(sp) * S * 0.42 * k; L.y = c0.y - S * 0.5 * k + Math.sin(sp) * S * 0.12 * k; rope.len = 10 + S * 0.72 * k; ring(L, Math.max(1, RX * k), Math.max(1, RY * k), false); draw(dt, { x: L.x + side * RX * k, y: L.y }); if (u > next) { next += 1.4; p.pose('lasso-twirl'); } return (u > 1.7 && Math.cos(sp) * -side > 0.8) || u > 2.7 ? null : a; }, { legs: true })) return;
-  p.pose('throw-over'); const from = { ...L }, far = Math.hypot(t.x - L.x, t.y - L.y), T = 0.34 + far / 1300;
-  if (!await p.drive((u, dt) => { const q = Math.min(1, u / T); L.x = lerp(from.x, t.x, q); L.y = lerp(from.y, t.y + t.h * 0.04, q) - 4 * 52 * q * (1 - q); rope.len = Math.max(rope.len, Math.hypot(L.x + side * RX - p.claw().x, L.y - p.claw().y) * 1.12 + 14); ring(L, RX, RY, q > 0.94); draw(dt, { x: L.x + side * RX, y: L.y }); return u > T ? null : a; }, { legs: true })) return;
-  const g = p.grab(t); if (!g) { p.letGo(); void art.fade(s, 400); return p.play('emotion-confused').then(() => undefined); }
+  if (!aim()) return; p.pose('throw-over'); const from = { ...L }, far = Math.hypot(t.x - L.x, t.y - L.y), T = 0.34 + far / 1300;
+  if (!await p.drive((u, dt) => { aim(); const q = Math.min(1, u / T); L.x = lerp(from.x, t.x, q); L.y = lerp(from.y, t.y + t.h * 0.04, q) - 4 * 52 * q * (1 - q); rope.len = Math.max(rope.len, Math.hypot(L.x + side * RX - p.claw().x, L.y - p.claw().y) * 1.12 + 14); ring(L, RX, RY, q > 0.94); draw(dt, { x: L.x + side * RX, y: L.y }); return u > T ? null : a; }, { legs: true })) return;
+  const g = p.grab(pick); if (!g) { p.letGo(); void art.fade(s, 400); return p.play('emotion-confused').then(() => undefined); }
   const rx = t.w * 0.34, ry = t.w * 0.12; if (!await p.drive((u, dt) => { const q = sm(u / 0.25); ring(L, lerp(RX, rx, q), lerp(RY, ry, q), true); draw(dt, { x: L.x + side * lerp(RX, rx, q), y: L.y }); rope.len -= 40 * dt; return u > 0.3 ? null : a; }, { legs: true })) { g.drop(); return; }
   say(); const o = g.at(), tx = a.x - o.x, dist = Math.abs(tx), most = Math.max(20, Math.min(dist - S * 1.5, S * 1.7)); let gone = 0, pv = 0, held = true, step = 0, back = 0;
   // heave by heave: it leans back until the rope is tight; only then does the piece move

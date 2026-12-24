@@ -133,6 +133,8 @@ export interface TrickPort extends ActPort {
   trapped(): number;
   /** legs turning under it without going anywhere, px per s (0 = off) */
   spin(speed: number): void;
+  /** where a piece is at this moment: it may have been moved since the scene began */
+  where(t: Thing): Pt | null;
   grab(t: Thing): { at(): Pt; move(x: number, y: number): boolean; drop(): void } | null;
   filter(css: string): void;
 }

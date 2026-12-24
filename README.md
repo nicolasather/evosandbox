@@ -239,6 +239,10 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   player made it (plots per place), `looks.ts` how each theme draws and lights it, `world.ts` and `glsl.ts` build and draw. To add a place:
   an entry in `places.ts` with the id of a scene in `data/scenes.json`, and the id in `ids.ts`. It draws about 30 pictures a second, gets
   less sharp when the machine is slow, and falls back to the flat drawing without WebGL 2.
+- News: `data/news/humanity.json` (stories: `y` year, `t` headline, `d` fact), `can.json` (what people can do with an item, by id),
+  `canon.json` (the big ones, by item or by scale). Add a line and it is told; the tests check ids and order. `data/earth/story.json`
+  holds what the Earth tab tells: figures by year, facts with a first and last year, extinct animals.
+- The crew: `lib/characters/scenes.ts` has the programme (who likes to do what, and how often), `legs.ts` the walking, `rope.ts` the rope.
 - `lib/sandbox/stages.ts`: after how many finds each part of the bench appears. `SWITCHED_OFF` in `lib/unlocks/registry.ts`: parts of the
   game that are off for now (Museum, Trade, Scenarios, Visitors).
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.

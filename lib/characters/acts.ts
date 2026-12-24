@@ -54,7 +54,7 @@ export const ACTS: readonly ActDef[] = [
 ];
 
 /** Nobody works on thin air: a piece that is pushed or carried off has to lie on the ground, one that is climbed has to be within a jump of it. */
-export const within = (id: string, things: readonly Thing[]): Thing[] => { const most = id === 'item-bulldoze' || id === 'item-backpack' ? 0.7 : /^item-(climb|perch|balance)$/.test(id) ? 1.9 : Infinity; return things.filter(t => (t.high ?? 0) < most); };
+export const within = (id: string, things: readonly Thing[]): Thing[] => { const most = id === 'item-bulldoze' || id === 'item-backpack' ? 0.4 : /^item-(climb|perch|balance)$/.test(id) ? 1.9 : Infinity; return things.filter(t => (t.high ?? 0) < most); };
 
 export function fits(a: ActDef, things: readonly Thing[], crew: number, scene: EarthOnScreen['scene'] | null = null): boolean {
   if (a.needs === 'globe' || a.needs === 'space' || a.needs === 'ground') return scene === a.needs;

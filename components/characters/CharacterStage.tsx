@@ -883,6 +883,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       pose: clip => { if (alive()) void play([c], clip, 'ambient', undefined, undefined, true, true); },
       spin: v => { if (v) actor.dataset.treadmill = String(v); else actor.removeAttribute('data-treadmill'); },
       filter: css => { const r = rootOf(c); if (r) r.style.filter = css; },
+      where: t => { const el = hitOf(t)?.el; if (!el?.isConnected) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; },
       grab: t => {
         const hit = hitOf(t);
         const grip = hit && alive() ? benchCarry(hit.el) : null; if (!grip) return null;
