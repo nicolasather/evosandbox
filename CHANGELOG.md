@@ -1,3 +1,8 @@
+## 1,944 drawings made anew (2026-12-24, fourth round)
+- The 1,944 items of the batch of 20 December that were poorly drawn each have a drawing of their own now, in line and with depth: near things hide far ones, lines are thick and thin, edges in the shade are dark, materials have their texture. Ids, names, descriptions and recipes are as they were, and so are the other 242 drawings of `data/expansion/craft_art.json`.
+- Where they come from: `tools/art-system/craft/` (one function per item; how to change one is in its `README.md`). The old drawings are kept in `old_craft_art.json`; `npx tsx tools/art-system/craft/apply_craft.ts --restore` puts them back.
+- `craft_art.json` grows from 1.1 to 5.5 MB (0.2 to 1.3 MB compressed).
+
 ## Ground with depth, and a crew that sometimes floats with the pieces (2026-12-24, third round)
 - Ground under the crew (`lib/characters/soil.ts`): a real height map. It has bumps, stones, tufts and shells; it can be dug, heaped and dented, loose earth slides, and after a while it settles again. Feet follow the bumps. In streets there is paving.
 - Digging: rewritten on that ground. The pit gets deeper stroke by stroke, earth is thrown out and lies beside it, a ridge runs where the crab goes, the feeler looks out half way, the ground swells and bursts at the other end. Where the ground is paved it uses a manhole.
