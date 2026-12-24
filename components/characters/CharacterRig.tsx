@@ -159,6 +159,11 @@ const Arm = ({ side, tip, at, children }: { side: 'L' | 'R'; /** where the claw 
 /** a little rotor for whoever has to fly; it unfolds from the feeler's tip */
 const Rotor = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><g className="rotor"><ellipse rx="19" ry="3" fill="#bff7ee" fillOpacity=".55" stroke="#2f8f8a" strokeWidth=".9" /><path d="M-19 0 H19" stroke="#2f8f8a" strokeWidth="1.3" /></g></g>;
 
+/** a part that moves when its owner is full of air (lib/characters/physics says how far) */
+const Blow = ({ as, children }: { as: 'skin' | 'head' | 'armL' | 'armR' | 'top'; children: ReactNode }) => <g data-blow={as}>{children}</g>;
+/** the tight skin of somebody full of air: it lies behind the shell and grows out from under it */
+const Bulge = ({ fill, edge }: { fill: string; edge: string }) => <g className="bulge" data-bulge=""><ellipse rx="1" ry="1" fill={fill} stroke={edge} strokeWidth="1.8" vectorEffect="non-scaling-stroke" /><path d="M-.62 -.42 Q-.5 -.72 -.16 -.8" stroke="#fff" strokeOpacity=".75" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" /><path d="M-.3 .93 l.3 -.09 l.3 .09 l-.16 .13 h-.28 Z" fill={edge} /></g>;
+
 function Kip() {
   return (
     <>
@@ -168,16 +173,16 @@ function Kip() {
         <Legs of="kip" order={[0, 1, 2, 3]} />
       </g>
       <g data-body=""><g data-joint="body">
-        <g data-joint="tail"><Spring kind="antenna" pivot={[49, 39]}>{img('k_antenna', 47.5, 17, 29)}<Rotor x={61} y={16} /></Spring></g>
-        <g className="skin">{img('k_shell', 18, 35, 64)}</g>
+        <Blow as="top"><g data-joint="tail"><Spring kind="antenna" pivot={[49, 39]}>{img('k_antenna', 47.5, 17, 29)}<Rotor x={61} y={16} /></Spring></g></Blow>
+        <Bulge fill="#c9853f" edge={INK} /><Blow as="skin"><g className="skin">{img('k_shell', 18, 35, 64)}</g></Blow>
         <g className="sx sx-cold">{mid('st_cold', 50, 40, 36)}</g>
-        <Arm side="L" at={[24, 49]} tip={[20, 74]}>{img('k_clawL', 9, 46, 18)}</Arm>
-        <Arm side="R" at={[76, 49]} tip={[80, 74]}>{img('k_clawR', 73, 46, 18)}</Arm>
-        <g data-joint="head">
+        <Blow as="armL"><Arm side="L" at={[24, 49]} tip={[20, 74]}>{img('k_clawL', 9, 46, 18)}</Arm></Blow>
+        <Blow as="armR"><Arm side="R" at={[76, 49]} tip={[80, 74]}>{img('k_clawR', 73, 46, 18)}</Arm></Blow>
+        <Blow as="head"><g data-joint="head">
           <Optic part="k_eye" x={50} y={60.5} w={21} r={7.7} lid="#c9853f" edge={INK} />
           <Feelings x={50} y={60.5} dx={17} r={8.6} />
           <Fx x={50} y={52} accent="#4de3d0" />
-        </g>
+        </g></Blow>
       </g></g>
       <Front />
       <StatusFront top={36} />
@@ -193,17 +198,17 @@ function Vex() {
       <g data-joint="legs"><Legs of="vex" order={[0, 1]} /></g>
       <g data-body=""><g data-joint="body">
         <g data-joint="tail"><Spring kind="tail" pivot={[50, 68]}>{img('v_tail', 49, 38, 31)}</Spring></g>
-        <Arm side="L" at={[38, 44]} tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm>
-        <Arm side="R" at={[62, 44]} tip={[70, 71]}>{img('v_armR', 59, 42, 17)}</Arm>
-        <g className="skin">{img('v_torso', 38, 37, 24)}</g>
-        <g data-joint="head">
+        <Blow as="armL"><Arm side="L" at={[38, 44]} tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm></Blow>
+        <Blow as="armR"><Arm side="R" at={[62, 44]} tip={[70, 71]}>{img('v_armR', 59, 42, 17)}</Arm></Blow>
+        <Bulge fill="#b8323c" edge="#3a0f18" /><Blow as="skin"><g className="skin">{img('v_torso', 38, 37, 24)}</g></Blow>
+        <Blow as="head"><g data-joint="head">
           <Spring kind="coil" pivot={[54, 14]}>{img('v_antenna', 52, -3, 12)}<Rotor x={60} y={-3} /></Spring>
           <g className="skin">{img('v_head', 36, 11, 28)}</g>
           <g className="sx sx-cold">{mid('st_cold', 50, 16, 34)}</g>
           <Optic part="v_eye" x={48.2} y={24} w={18} r={6.3} lid="#e2605c" edge="#6d1a28" />
           <Feelings x={48.2} y={24} dx={10} r={7} />
           <Fx x={48} y={22} accent="#ffd24a" />
-        </g>
+        </g></Blow>
       </g></g>
       <Front />
       <StatusFront top={12} />
@@ -243,17 +248,17 @@ function Orra() {
         {tents.map(([p, x, w], i) => <Spring key={p} kind="tentacle" pivot={[x, 57]} phase={i}>{img(p, x - w / 2, 56, w)}</Spring>)}
       </g>
       <g data-body=""><g data-joint="body">
-        <Arm side="L" at={[24, 48.5]} tip={[17, 72]}>{img('o_armL', 13, 47, 12)}</Arm>
-        <Arm side="R" at={[76, 48.5]} tip={[83, 72]}>{img('o_armR', 75, 47, 12)}</Arm>
-        <g className="skin">{img('o_dome', 21, 21, 58)}</g>
-        <g data-joint="head">
+        <Blow as="armL"><Arm side="L" at={[24, 48.5]} tip={[17, 72]}>{img('o_armL', 13, 47, 12)}</Arm></Blow>
+        <Blow as="armR"><Arm side="R" at={[76, 48.5]} tip={[83, 72]}>{img('o_armR', 75, 47, 12)}</Arm></Blow>
+        <Bulge fill="#5fb6c9" edge="#0f3d52" /><Blow as="skin"><g className="skin">{img('o_dome', 21, 21, 58)}</g></Blow>
+        <Blow as="head"><g data-joint="head">
           <Spring kind="crown" pivot={[50, 24]}>{img('o_crown', 39, 9, 22)}</Spring>
           <g className="sx sx-cold">{mid('st_cold', 50, 28, 40)}</g>
           {img('o_monocle', 49.9, 36.4, 15)}
           <OrraFace />
           <Feelings x={50} y={43} dx={14} r={5} />
           <Fx x={50} y={42} accent="#ffd24a" mouth />
-        </g>
+        </g></Blow>
         {/* only the near half of the orbit is drawn, so it passes behind the dome instead of across the face */}
         <g data-joint="tail"><Spring kind="ring" pivot={[50, 54]}><svg x={12} y={56.9} width={76} height={12.9} viewBox="12 56.9 76 12.9" style={{ overflow: 'hidden' }}>{img('o_ring', 12, 44, 76)}</svg></Spring></g>
         <Spring kind="tablet" pivot={[78, 58]}>{img('o_tablet', 68, 50, 20)}</Spring>

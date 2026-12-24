@@ -43,7 +43,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 
 ## Nhân vật, tin tức, Trái Đất (24/12/2026, vòng 2)
 - Nền: nét line-art không gian, 3D. Không khối, không pixel, không tô mảng (anh Tuấn yêu cầu 24/12/2026).
-- Nhân vật: đứng trên mặt đất của cảnh, chân không trượt, mỗi khoảng 1 phút một trò của MỘT nhân vật. Trò mới phải bám vào mặt đất hoặc vật thật (`lib/characters/scenes.ts`). Hành vi cũ tắt bằng `LIVELY`, không xóa.
+- Nhân vật: đứng trên mặt đất của cảnh, chân không trượt, mỗi khoảng 1 phút một trò của MỘT nhân vật. Trò mới phải bám vào mặt đất hoặc vật thật (`lib/characters/scenes.ts`; đất đào được: `soil.ts`; bay lơ lửng, hiếm: `float.ts` + `air.ts`, không bao giờ đẩy vật này vào vật kia). Hành vi cũ tắt bằng `LIVELY`, không xóa.
 - Tin tức: 50-60% trở lên là chuyện loài người (kèm Kardashev lúc đó) hoặc con người làm được gì với món vừa chế. Nội dung ở `data/news/*.json`; chỉ ghi sự kiện đã được công nhận, phần đoán ghi rõ "A guess".
 - Tab Earth: bảng số liệu bên phải ở `data/earth/story.json`; số cũ là ước tính, có ghi nguồn.
 

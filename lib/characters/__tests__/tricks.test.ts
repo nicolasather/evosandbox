@@ -26,6 +26,7 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
     live: () => at, left: 0, right: W, soil: roll > 0.7 ? null : new Soil(W, H - 8, 'grass'), clod: () => {}, look: () => {},
     claw: () => ({ x: at.x + 25, y: at.y - 30 }), take: async () => ok(), letGo: () => {}, trap: (n, hit) => { left = n; tap = hit; }, trapped: () => { if (left > 0 && ++calls % 3 === 0) { left--; tap(); } return left; },
     where: t => ({ x: t.x, y: t.y }),
+    free: () => true, noise: () => {},
     grab: () => ({ at: () => ({ x: 400, y: 400 }), move: () => true, drop: () => {} }),
     drive: async f => { if (!ok()) return false; for (let t = 0; t < 30; t += 1 / 60) { const q = f(t, 1 / 60); if (!q) return true; seen.push(q); at = { x: q.x, y: q.y }; } throw new Error('a trick that never ends'); },
   };
@@ -33,8 +34,8 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
 
 describe('tricks with the screen', () => {
   const tabs: Tab[] = ['work', 'graph', 'arch', 'time', 'museum', 'kardashev', 'panel'];
-  it('there are sixty-one, and every tab has some of its own', () => {
-    expect(new Set(TRICKS.map(t => t.id)).size).toBe(61); expect(TRICKS).toHaveLength(61);
+  it('there are sixty-six, and every tab has some of its own', () => {
+    expect(new Set(TRICKS.map(t => t.id)).size).toBe(66); expect(TRICKS).toHaveLength(66);
     for (const tab of tabs) expect(TRICKS.filter(t => t.tabs !== 'any' && t.tabs.includes(tab)).length).toBeGreaterThanOrEqual(2);
     for (const t of TRICKS) for (const who of CHARACTER_IDS) expect(t.say[who].split(' ').length).toBeLessThanOrEqual(6);
   });
@@ -46,7 +47,7 @@ describe('tricks with the screen', () => {
       await runTrick(id, p); p.art.clear();
       expect(document.querySelectorAll('[class^="crew-"]')).toHaveLength(0);
       for (const c of clips) expect({ c, found: !!getClip(c) }).toEqual({ c, found: true });
-      for (const q of seen) expect(Number.isFinite(q.x + q.y + (q.rot ?? 0) + (q.sx ?? 1) + (q.sy ?? 1) + (q.o ?? 1))).toBe(true);
+      for (const q of seen) expect(Number.isFinite(q.x + q.y + (q.rot ?? 0) + (q.sx ?? 1) + (q.sy ?? 1) + (q.o ?? 1) + (q.puff ?? 0))).toBe(true);
     }
   });
   it('can be cut short at any point without going on', async () => {

@@ -17,6 +17,8 @@ export const nextPause = (rnd: () => number = Math.random): number => PAUSE_MS[0
 export const PROGRAMME: Readonly<Partial<Record<TrickId, Record<CharacterId, number>>>> = {
   burrow: { kip: 3, vex: 2, orra: 0 }, 'sand-drawing': { kip: 2.4, vex: 1.4, orra: 2.4 }, pebble: { kip: 3, vex: 2.4, orra: 0 }, stargaze: { kip: 1.4, vex: 0.8, orra: 2.4 }, nap: { kip: 1.2, vex: 1.4, orra: 1 },
   'field-study': { kip: 1.6, vex: 1, orra: 3 }, 'high-five': { kip: 2, vex: 1, orra: 1 }, 'dust-off': { kip: 1.4, vex: 1.8, orra: 1 }, 'item-tow': { kip: 2.4, vex: 2.2, orra: 0.6 },
+  // now and then one of them leaves the ground (float.ts): about one time in seven
+  balloon: { kip: 2.4, vex: 1.6, orra: 0.8 }, 'bubble-ride': { kip: 0.8, vex: 0.5, orra: 0.5 }, 'moon-hop': { kip: 0.9, vex: 0.9, orra: 0 }, 'string-lift': { kip: 0.8, vex: 0.8, orra: 0.2 }, 'jelly-swim': { kip: 0, vex: 0, orra: 2.2 },
   // the graph and the road of time are for looking at: nobody stands in front of them
   'card-flip': { kip: 3, vex: 3, orra: 1 }, 'card-peek': { kip: 3, vex: 3, orra: 2 }, 'earth-moon': { kip: 1, vex: 1, orra: 3 },
 };

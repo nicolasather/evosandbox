@@ -8,7 +8,7 @@ import { ACT_PROGRAMME } from './scenes';
 import { headroom, type EarthOnScreen } from './world/earth';
 
 export type Material = 'hard' | 'soft' | 'wet' | 'hot' | 'fragile' | 'other';
-export interface Thing { x: number; y: number; w: number; h: number; material: Material; id?: string; /** how far its lower edge is over the ground, in body heights */ high?: number }
+export interface Thing { x: number; y: number; w: number; h: number; material: Material; /** what kind of thing it is (lib/craft/types RClass) */ cls?: string; id?: string; /** how far its lower edge is over the ground, in body heights */ high?: number }
 export interface Pt { x: number; y: number; rot?: number }
 
 export type ActId =

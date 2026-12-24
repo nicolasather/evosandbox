@@ -14,6 +14,7 @@ import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, t
 import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
 import { startSprings } from '@/lib/characters/physics';
+import { feltClass } from '@/lib/characters/air';
 import { TRAITS_OF } from '@/lib/characters/world/catalogue';
 import type { RClass } from '@/lib/processing/reactions';
 import { CharacterSettings } from './CharacterSettings';
@@ -33,6 +34,7 @@ import { CHARACTERS, CREW } from '@/lib/characters/registry';
 import type { ShownLine } from '@/lib/characters/speech';
 import { crewStore } from '@/lib/characters/store';
 import { CHARACTER_IDS, PRIORITY_RANK, type CharacterId, type CharacterMode, type Priority } from '@/lib/characters/types';
+import { play as hear } from '@/lib/craft/audio';
 import { benchCarry, benchElement } from '@/lib/craft/bus';
 import { forTarget, hazardStatus, pick, STATUS_FX } from '@/lib/characters/world/catalogue';
 import { applyEffect, pressSafe, SHOVE } from '@/lib/characters/world/effects';
@@ -708,7 +710,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       return t.includes('wet') ? 'wet' : t.includes('hot') ? 'hot' : t.includes('fragile') ? 'fragile' : t.includes('soft') ? 'soft' : t.includes('hard') ? 'hard' : 'other';
     };
     const targets = st.worldPlay ? scanTargets().filter(t => t.kind.startsWith('item:')) : [];
-    const things: Thing[] = targets.map(t => ({ x: t.x, y: t.rect.top + t.rect.height / 2, w: t.rect.width, h: t.rect.height, material: material(t.kind), id: t.key, high: land.current ? Math.max(0, (g.H - 8 - t.rect.bottom) / g.S) : 0 }));
+    const things: Thing[] = targets.map(t => ({ x: t.x, y: t.rect.top + t.rect.height / 2, w: t.rect.width, h: t.rect.height, material: material(t.kind), cls: feltClass(t.kind.slice(5), (t.itemId ?? '').replace(/[_-]+/g, ' '), t.el.dataset.props, t.el.hasAttribute('data-warm')), id: t.key, high: land.current ? Math.max(0, (g.H - 8 - t.rect.bottom) / g.S) : 0 }));
     const hitOf = (t: Thing) => targets.find(x => x.key === t.id);
     const others = dir().active().filter(o => actors.current[o] && o !== awayRef.current);
     let scaling: Animation | null = null;
@@ -901,6 +903,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const grip = hit && alive() ? benchCarry(hit.el) : null; if (!grip) return null;
         return { at: () => grip.at(), move: (x, y) => grip.move(x, y), drop: () => grip.drop() };
       },
+      free: (t, dx, dy, by) => { const el = hitOf(t)?.el; return !!el && !wouldHit(el, dx, dy, by); },
+      noise: (id, vol = 0.5, rate = 1) => { if (!document.hidden) hear(id, { vol, rate }); },
       drive: (f, o) => new Promise<boolean>(res => {
         if (!alive() || !flip || !turn) { res(false); return; }
         stopGlide(c);
@@ -922,6 +926,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
           place.current[c] = { s: place.current[c].s, rot: q.rot ?? 0, free: { x: q.x, y: q.y - (q.lift ?? 0) } };
           paint(c, g);
           const down = o?.legs && q.y < g.H + 4 ? { x: q.x, y: q.y, size: Math.min(1.6, q.sx ?? 1) * (1 - Math.min(0.5, (q.lift ?? 0) / 160)) } : null; shade(c, down);
+          if (q.puff) actor.dataset.puff = q.puff.toFixed(3); else delete actor.dataset.puff;
           if (q.sx !== undefined || q.sy !== undefined) flip.style.scale = `${(q.sx ?? 1).toFixed(3)} ${(q.sy ?? q.sx ?? 1).toFixed(3)}`; else flip.style.removeProperty('scale');
           const tallBy = (q.sy ?? q.sx ?? 1) - 1; if (tallBy > 0.02) actor.style.setProperty('--grow', `${(g.S * tallBy * (o?.legs ? 1 : 0.5)).toFixed(0)}px`); else actor.style.removeProperty('--grow');
           turn.style.opacity = q.o === undefined ? '' : q.o.toFixed(2);
@@ -938,7 +943,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     finally {
       if (trick) {
         // whatever cut it short, the screen is left as it was and its owner is on it
-        onStage.current = null; tools.trap(0, () => {}); const held_ = rootOf(c); if (held_) delete held_.dataset.keep; art.clear(); actor.removeAttribute('data-treadmill'); actor.removeAttribute('data-air'); actor.style.clipPath = '';
+        onStage.current = null; tools.trap(0, () => {}); const held_ = rootOf(c); if (held_) delete held_.dataset.keep; art.clear(); actor.removeAttribute('data-treadmill'); actor.removeAttribute('data-air'); delete actor.dataset.puff; actor.style.clipPath = '';
         if (turn) turn.style.opacity = ''; const r = rootOf(c); if (r) r.style.filter = '';
         const f = place.current[c].free; if (f && !movers.current[c]) { place.current[c].free = { x: Math.max(g.h, Math.min(g.W - g.h, f.x)), y: Math.max(g.S, Math.min(g.H - 8, f.y)) }; paint(c, g); }
       } chased.el?.remove(); actor.style.removeProperty('--grow'); if (flip) flip.style.transformOrigin = ''; actor.querySelector<HTMLElement>('.crew-flip')?.style.removeProperty('scale'); delete actor.dataset.act; delete actor.dataset.trick; delete actor.dataset.through; bodies.drop(actor); }

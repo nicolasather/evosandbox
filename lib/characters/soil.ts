@@ -124,5 +124,5 @@ let here: Soil | null = null;
 /** the ground there is at this moment, for the feet (physics.ts) and for whoever digs */
 export const soilNow = (): Soil | null => here;
 export const setSoil = (s: Soil | null): void => { if (here !== s) here?.stop(); here = s; };
-const KIND: Readonly<Record<string, Kind>> = { savanna: 'grass', firecamp: 'snow', rivervillage: 'grass', fields: 'grass', observatory: 'grass', forge: 'earth', ancientcity: 'paved', harbor: 'paved', industry: 'paved', nightcity: 'paved', digital: 'paved' };
+const KIND: Readonly<Record<string, Kind>> = { savanna: 'grass', firecamp: 'snow', rivervillage: 'grass', fields: 'grass', observatory: 'grass', forge: 'earth', ancientcity: 'paved', harbor: 'paved', industry: 'paved', nightcity: 'paved', digital: 'grass' };
 export const kindOf = (place: string | undefined): Kind => KIND[place ?? ''] ?? 'earth';

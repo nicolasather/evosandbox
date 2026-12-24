@@ -5,12 +5,13 @@ import type { ActPort, Pt , Thing } from './acts';
 import { stepBall, wrapAt, type Ball } from './bounce';
 import type { Box, Stagecraft } from './stagecraft';
 import type { Soil } from './soil';
+import { roomToFloat, runFloat, type FloatId } from './float';
 import { lasso, programmed, runScene, type SceneId } from './scenes';
 import type { CharacterId } from './types';
 import { headroom } from './world/earth';
 
 export type Tab = 'work' | 'graph' | 'arch' | 'time' | 'museum' | 'kardashev' | 'panel' | 'other';
-export type TrickId = SceneId
+export type TrickId = SceneId | FloatId
   | 'wrap-dash' | 'wrap-fall' | 'wrap-rocket' | 'pinball' | 'portable-hole' | 'slingshot' | 'conga-line' | 'shadow-duel' | 'glitch-hop' | 'spotlight'
   | 'letter-kick' | 'tab-swing' | 'lens-smack' | 'tiny-army' | 'pointer-orbit' | 'rewind' | 'tilt-stomp'
   | 'item-parkour' | 'item-tow' | 'graph-swing' | 'graph-stars' | 'card-flip' | 'card-domino' | 'card-peek'
@@ -85,6 +86,12 @@ export const TRICKS: readonly TrickDef[] = [
   T('field-study', 'Looks closely at the nearest piece', ['work'], [1.6, 1, 3], 'Ooh, what is it?', 'I have seen better.', 'Fascinating.', 120_000),
   T('high-five', 'Walks over for a high five', ['work'], [2, 1, 1], 'Up here!', 'Fine. Once.', 'Contact.', 150_000),
   T('dust-off', 'Shakes the dust out of its shell', ['work'], [1.4, 1.8, 1], 'So much sand.', 'Dust. Everywhere.', 'Better.', 150_000),
+  // off the ground, among the pieces that float there (float.ts)
+  T('balloon', 'Blows itself up like a balloon and floats off', ['work'], [2.6, 1.8, 1], 'Deep breath!', 'I am not inflated. Usually.', 'Displacing some air.', 240_000),
+  T('bubble-ride', 'Goes up in a soap bubble and runs in it', ['work'], [1.2, 0.8, 1], 'Look, I am rolling!', 'My private sphere.', 'A closed environment.', 300_000),
+  T('moon-hop', 'Hops from piece to piece, light as on the moon', ['work'], [1.4, 1.4, 0], 'Boing… boing…', 'One small step.', 'One sixth gravity.', 240_000),
+  T('string-lift', 'Is taken up by a piece on a string', ['work'], [1.2, 1.2, 0.4], 'Take me up!', 'Taxi.', 'An aerial survey.', 240_000),
+  T('jelly-swim', 'Swims through the air between the pieces', ['work'], [0, 0, 2.6], 'Swim, swim!', 'I do not swim.', 'The air is lovely.', 180_000),
   T('earth-comet', 'Rides a rock past the planet', ['kardashev'], [3, 3, 2], 'Hold on tight!', 'Make a wish.', 'Period: nine seconds.', 60_000),
 ];
 /** These take the whole picture with them: the lights go out, a heading loses its letters, the page leans. Good to look up at, bad to be
@@ -104,7 +111,7 @@ export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, 
   return open[open.length - 1] ?? null;
 }
 
-export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number | 'soil'; /** feet this far above y; the shadow stays at y */ lift?: number }
+export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number | 'soil'; /** feet this far above y; the shadow stays at y */ lift?: number; /** full of air: 0 as it always is … 1 as round as it gets */ puff?: number }
 export interface TrickPort extends ActPort {
   art: Stagecraft;
   /** put it somewhere every frame until `f` returns null. `t` in seconds. True if it ran to the end. */
@@ -139,6 +146,10 @@ export interface TrickPort extends ActPort {
   /** where a piece is at this moment: it may have been moved since the scene began */
   where(t: Thing): Pt | null;
   grab(t: Thing): { at(): Pt; move(x: number, y: number): boolean; drop(): void } | null;
+  /** may this piece be pushed that way? Not if it would run into another one: two pieces that meet are the player's business. */
+  free(t: Thing, dx: number, dy: number, by: number): boolean;
+  /** a small sound of something that happens to it */
+  noise(id: 'pop' | 'hiss' | 'puff' | 'plip' | 'crackle' | 'clack', vol?: number, rate?: number): void;
   filter(css: string): void;
 }
 
@@ -549,6 +560,7 @@ export async function runTrick(id: TrickId, p: TrickPort): Promise<void> {
     }
     case 'item-tow': return lasso(p, say);
     case 'burrow': case 'sand-drawing': case 'pebble': case 'stargaze': case 'nap': case 'field-study': case 'high-five': case 'dust-off': return runScene(id, p, say);
+    case 'balloon': case 'bubble-ride': case 'moon-hop': case 'string-lift': case 'jelly-swim': return roomToFloat(p) ? runFloat(id, p, say) : runScene('dust-off', p, () => p.say(trickOf('dust-off')!.say[p.c]));
 
     /* ── the graph ── */
     case 'graph-swing': {

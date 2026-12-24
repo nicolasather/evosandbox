@@ -52,6 +52,25 @@ interface Body { walk?: Walk; x: number; y: number; vx: number; vy: number; spri
 
 const through = (m: DOMMatrix, p: P): P => ({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
 
+/** What becomes of each of them when it is full of air: the ball it turns into (middle, half its width and height), how its shell stretches
+ *  (about a point, by how much), where the arms, the face and what stands on the head are pushed to. In the units of the picture (100 × 100). */
+interface Puffed { ball: [x: number, y: number, rx: number, ry: number]; skin: [x: number, y: number, sx: number, sy: number]; head: [dy: number, size: number, about: number]; arm: [dx: number, dy: number]; top: number }
+export const PUFFED: Readonly<Record<string, Puffed>> = {
+  kip: { ball: [50, 42, 43, 38], skin: [50, 72, 0.24, 0.72], head: [-15, 0.22, 60], arm: [8, -3], top: -27 },
+  vex: { ball: [50, 53, 37, 32], skin: [50, 62, 1.1, 0.35], head: [-15, 0.1, 40], arm: [23, 5], top: 0 },
+  orra: { ball: [50, 38, 42, 38], skin: [50, 58, 0.36, 0.42], head: [-10, 0.16, 44], arm: [11, -2], top: 0 },
+};
+function blowUp(rig: Element, who: string, p: number, now: number): void {
+  const parts = rig.querySelectorAll('[data-blow]'), ball = rig.querySelector<SVGGElement>('[data-bulge]'), P = PUFFED[who]; if (!ball || !P) return;
+  if (!p) { if (!ball.hasAttribute('transform')) return; ball.removeAttribute('transform'); parts.forEach(e => e.removeAttribute('transform')); return; }
+  const k = Math.max(0, p), q = 1 + 0.018 * Math.sin(now / 190) * k, z = Math.min(1, k * 1.6), [bx, by, rx, ry] = P.ball, y0 = 60, f = (v: number) => v.toFixed(3);
+  ball.setAttribute('transform', `translate(${bx} ${f(y0 + (by - y0) * k)}) scale(${f(rx * (0.35 * z + 0.65 * k) * q)} ${f(ry * (0.3 * z + 0.7 * k) / q)})`);
+  parts.forEach(e => {
+    const as = e.getAttribute('data-blow'), [sx0, sy0, sx, sy] = P.skin;
+    e.setAttribute('transform', as === 'skin' ? `translate(${sx0} ${sy0}) scale(${f((1 + sx * k) * q)} ${f((1 + sy * k) / q)}) translate(${-sx0} ${-sy0})` : as === 'head' ? `translate(50 ${f(P.head[2] + P.head[0] * k)}) scale(${f(1 + P.head[1] * k)}) translate(-50 ${-P.head[2]})` : as === 'top' ? `translate(0 ${f(P.top * k)})` : `translate(${f((as === 'armL' ? -1 : 1) * P.arm[0] * k)} ${f(P.arm[1] * k)})`);
+  });
+}
+
 /** Run the springs for every `.crew-rig` under `scope()`. Returns a stop function. */
 export function startSprings(scope: () => readonly Element[], onFrame?: (dt: number) => void, /** a foot has come down */ onDown?: (actor: HTMLElement, p: P, hard: number) => void): () => void {
   if (typeof window === 'undefined' || !window.requestAnimationFrame) return () => {};
@@ -132,6 +151,7 @@ export function startSprings(scope: () => readonly Element[], onFrame?: (dt: num
         const beat = floats ? 1 + (0.012 + 0.03 * w.gait) * Math.sin(now / 210) : 1;
         el.setAttribute('transform', `translate(0 ${(q0.y * (1 - w.air)).toFixed(2)}) rotate(${(w.lean.x + (q0.roll + sigh) * (1 - w.air)).toFixed(2)} 50 74) translate(50 74) scale(${(1 / beat).toFixed(4)} ${beat.toFixed(4)}) translate(-50 -74)`);
       });
+      blowUp(rig, who, Number(actor?.dataset.puff ?? 0), now);
       // arms go against the legs
       rig.querySelectorAll('[data-swing]').forEach(el => {
         const [px, py] = el.getAttribute('data-pivot')!.split(' ').map(Number), far = who === 'vex' ? 1 : 0.35;
