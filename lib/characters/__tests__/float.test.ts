@@ -37,14 +37,14 @@ describe('a body full of air', () => {
 
 /** a stage without a screen, whose pieces really move */
 function stage(c: CharacterId, classes: string[], rnd: () => number, o: { stopAt?: number; card?: boolean; click?: boolean } = {}) {
-  const W = 1200, H = 800, S = 84, lane = document.createElement('div'), rig = document.createElement('div'); document.body.appendChild(lane); let at = { x: 300, y: H - 8 }, calls = 0, tap: (() => void) | null = null, held = 0; const seen: Pose[] = [], clips: string[] = [], ok = () => ++calls < (o.stopAt ?? Infinity), go = async (q: { x: number; y: number }) => { at = { x: q.x, y: q.y }; return ok(); };
+  const W = 1200, H = 800, S = 84, lane = document.createElement('div'), rig = document.createElement('div'); document.body.appendChild(lane); let at = { x: 300, y: H - 8 }, calls = 0, tap: (() => void) | null = null, held = 0; const seen: Pose[] = [], clips: string[] = [], waited: string[] = [], ok = () => ++calls < (o.stopAt ?? Infinity), go = async (q: { x: number; y: number }) => { at = { x: q.x, y: q.y }; return ok(); };
   const things = classes.map((cls, i) => ({ x: 380 + i * 170, y: 470 - (i % 2) * 130, w: 76, h: 90, material: 'other' as const, cls, id: String(i) })), pos = things.map(t => ({ x: t.x, y: t.y }));
   const p = {
-    c, W, H, S, rnd, things, left: 0, right: W, soil: null, here: () => at, live: () => at, wait: async () => ok(), go, walk: go, leap: go, play: async (k: string) => { clips.push(k); return ok(); }, pose: (k: string) => { clips.push(k); }, face: () => {}, say: () => {}, status: () => {}, spin: () => {}, noise: () => {}, clod: () => {}, look: () => {}, pointer: () => ({ x: 900, y: 700 }), mates: () => [{ c: 'vex', x: () => at.x, act: (k: string) => { clips.push(k); } }],
+    c, W, H, S, rnd, things, left: 0, right: W, soil: null, here: () => at, live: () => at, wait: async () => ok(), go, walk: go, leap: go, play: async (k: string) => { clips.push(k); waited.push(k); return ok(); }, pose: (k: string) => { clips.push(k); }, face: () => {}, say: () => {}, status: () => {}, spin: () => {}, noise: () => {}, clod: () => {}, look: () => {}, pointer: () => ({ x: 900, y: 700 }), mates: () => [{ c: 'vex', x: () => at.x, act: (k: string) => { clips.push(k); } }],
     claw: () => ({ x: at.x, y: at.y - 60 }), art: new Stagecraft(lane, () => rig, S), seen: (sel: string) => (o.card && sel.includes('next-step') ? [{ el: document.body, box: { x: 600, y: 230, w: 330, h: 190 } }] : []), trap: (n: number, f: () => void) => { tap = n ? f : null; }, trapped: () => 0,
     where: (t: { id?: string }) => pos[+t.id!], free: () => true, grab: (t: { id?: string }) => { held++; const q = pos[+t.id!]; let mine = true; return { at: () => q, move: (x: number, y: number) => { if (mine) { q.x = x; q.y = y; } return mine; }, drop: () => { if (mine) held--; mine = false; } }; },
     drive: async (f: (t: number, dt: number) => Pose | null) => { if (!ok()) return false; for (let t = 0; t < 30; t += 1 / 60) { if (o.click && t > 5 && tap) tap(); const q = f(t, 1 / 60); if (!q) return true; seen.push(q); at = { x: q.x, y: q.y }; } throw new Error('it never came down'); },
-  } as unknown as TrickPort; return { p, seen, clips, pos, things, held: () => held };
+  } as unknown as TrickPort; return { p, seen, clips, waited, pos, things, held: () => held };
 }
 const dice = (seed: number) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
 
@@ -54,7 +54,7 @@ describe('off the ground', () => {
     for (const c of CHARACTER_IDS) for (const mix of [[], ...KINDS.map(k => [k]), ['mineral', 'fibre', 'edge'], KINDS.slice(0, 5)]) for (const card of [false, true]) {
       const s = stage(c, mix, dice(7 + mix.length), { card }); await runFloat(id, s.p, () => {}); s.p.art.clear(); expect(s.held()).toBe(0);
       expect(s.p.here().y).toBeGreaterThan(785); expect(s.seen.filter(q => !(Number.isFinite(q.x + q.y + (q.rot ?? 0) + (q.sx ?? 1) + (q.sy ?? 1) + (q.puff ?? 0)) && q.x > -20 && q.x < 1220 && q.y > 40 && q.y < 830))).toEqual([]);
-      expect([...new Set(s.clips)].filter(k => !getClip(k))).toEqual([]);
+      expect([...new Set(s.clips)].filter(k => !getClip(k))).toEqual([]); expect([...new Set(s.waited)].filter(k => getClip(k)!.loop)).toEqual([]); // one that goes round for ever is never waited for
     } document.body.innerHTML = '';
   });
   it('a balloon really gets round, pushes what it bumps into, and bursts on a point', async () => {

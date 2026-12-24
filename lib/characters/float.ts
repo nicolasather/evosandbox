@@ -149,7 +149,7 @@ async function balloon(p: TrickPort, say: () => void): Promise<void> {
     });
     p.trap(0, () => {}); zig.setAttribute('d', ''); if (!ok) return;
     if (end === 'pop' || poked) { if (!await burst(p, a, prick, w)) return; }
-    else { const h = p.here(), f0 = full; if (!await p.drive((t, dt) => { w.step(dt); return t > 0.7 ? null : { x: h.x, y: lerp(h.y, y, sm(t * 3)), puff: Math.max(0.001, f0 * (1 - sm(t / 0.6))) }; }, { legs: true })) return; p.soil?.dent(h.x, S * 0.3, 3); if (!await p.play('idle-breathe')) return; await p.play('emotion-proud'); }
+    else { const h = p.here(), f0 = full; if (!await p.drive((t, dt) => { w.step(dt); return t > 0.7 ? null : { x: h.x, y: lerp(h.y, y, sm(t * 3)), puff: Math.max(0.001, f0 * (1 - sm(t / 0.6))) }; }, { legs: true })) return; p.soil?.dent(h.x, S * 0.3, 3); if (!await p.play('idle-shell-adjust')) return; await p.play('emotion-proud'); }
     for (let i = 0; i < 10 && w.all.some(l => l.grip); i++) if (!await p.drive((t, dt) => { w.step(dt); return t > 0.12 ? null : p.here(); }, { legs: true })) return;
   } finally { p.trap(0, () => {}); w.done(); spark.remove(); }
 }
