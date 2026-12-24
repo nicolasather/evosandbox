@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { FORM_FRAG, PAGE_FRAG, PAGE_VERT, SHADE_FRAG, VERT } from './glsl';
+import { FILL_FRAG, FILL_VERT, SKY_FRAG, SKY_VERT, STROKE_FRAG, STROKE_VERT } from './glsl';
 import { Kit, Model, OWN, model, puffball } from './kit';
+import { strokesOf, threadOf } from './lines';
 import type { Look } from './looks';
 
 /* A PLACE and everything in it. A place (places.ts) says where things stand; this file builds them, keeps them moving and draws them.
@@ -15,17 +16,19 @@ const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.
 export const noise = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(0, 1, x - i), v = smooth(0, 1, y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
 export const fbm = (x: number, y: number, n = 4) => { let s = 0, a = 0.5; for (let i = 0; i < n; i++) { s += a * noise(x, y); x = x * 2.03 + 11; y = y * 2.03 + 7; a *= 0.5; } return s; };
 
-export interface Air { top: string; low: string; haze: string; sun: string; /** where the sun (or the moon) stands: degrees to the right, degrees up */ at: [number, number]; /** where the light on things comes from, if not from there (a sun low behind everything would leave only outlines) */ key?: [number, number]; /** how big it looks, radians */ disc?: number; power?: number; night?: number; fog?: number; cloud?: number; wind?: number; /** laid stones: how big, the middle of the way, half its width (negative: everywhere but there), how far it goes */ pave?: [size: number, x: number, half: number, far: number]; /** how wet the ground is, how far off the things stand that are mirrored, how clear the water shows them */ wet?: [number, number, number]; stars?: number; aurora?: number }
+export interface Air { top: string; low: string; haze: string; sun: string; /** where the sun (or the moon) stands: degrees to the right, degrees up */ at: [number, number]; /** how big it looks, radians */ disc?: number; power?: number; night?: number; fog?: number; cloud?: number; wind?: number; /** laid stones: how big, the middle of the way, half its width (negative: everywhere but there), how far it goes */ pave?: [size: number, x: number, half: number, far: number]; stars?: number; aurora?: number }
 export interface Put { x: number; y: number; z?: number; s?: number; yaw?: number; tall?: number; gait?: number; tint?: RGB }
+
+/** the two ways a thing is drawn: its body, which hides what is behind it, and its lines */
+export interface Pens { fill: THREE.Material; stroke: THREE.Material }
 
 /** many of one thing, drawn in one go */
 export class Many {
-  place: Float32Array; turn: Float32Array; tint: Float32Array; mesh: THREE.Mesh; private a: THREE.InstancedBufferAttribute[];
-  constructor(geo: THREE.InstancedBufferGeometry, readonly n: number, mat: THREE.Material) {
+  place: Float32Array; turn: Float32Array; tint: Float32Array; readonly parts: THREE.Mesh[] = []; private a: THREE.InstancedBufferAttribute[];
+  constructor(body: THREE.InstancedBufferGeometry | null, strokes: THREE.InstancedBufferGeometry | null, readonly n: number, pens: Pens) {
     this.place = new Float32Array(n * 4); this.turn = new Float32Array(n * 4); this.tint = new Float32Array(n * 3).fill(1);
     this.a = [new THREE.InstancedBufferAttribute(this.place, 4), new THREE.InstancedBufferAttribute(this.turn, 4), new THREE.InstancedBufferAttribute(this.tint, 3)];
-    geo.setAttribute('iPlace', this.a[0]); geo.setAttribute('iTurn', this.a[1]); geo.setAttribute('iTint', this.a[2]); geo.instanceCount = n;
-    this.mesh = new THREE.Mesh(geo, mat); this.mesh.frustumCulled = false;
+    for (const [geo, mat, order] of [[body, pens.fill, 0], [strokes, pens.stroke, 1]] as const) if (geo) { ['iPlace', 'iTurn', 'iTint'].forEach((k, i) => geo.setAttribute(k, this.a[i])); geo.instanceCount = n; const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; this.parts.push(m); }
   }
   set(i: number, x: number, y: number, z: number, s = 1, yaw = 0, gait = 0, tall = 1, seed = hash(i, 3)) { this.place.set([x, y, z, s], i * 4); this.turn.set([yaw, seed, gait, tall], i * 4); }
   color(i: number, c: RGB) { this.tint.set(c, i * 3); }
@@ -40,10 +43,10 @@ export interface Alive { x: number; y: number; z: number; tall: number; startle(
 export class World {
   readonly scene = new THREE.Scene(); readonly steps: Step[] = []; readonly alive: Alive[] = []; readonly fires: { at: THREE.Vector4; col: THREE.Vector3; power: number }[] = [];
   private trash: { dispose(): void }[] = []; private seed = 7; private dust: { m: Many; next: number; born: Float32Array; v: Float32Array } | null = null; clock = 0;
-  constructor(readonly mat: THREE.Material, readonly air: Air, readonly land: (x: number, y: number) => number, readonly lite: boolean) {}
+  constructor(readonly pens: Pens, readonly air: Air, readonly land: (x: number, y: number) => number, readonly lite: boolean) {}
   rnd = (): number => { this.seed = (this.seed * 16807) % 2147483647; return (this.seed - 1) / 2147483646; };
   between(a: number, b: number) { return a + (b - a) * this.rnd(); }
-  many(geo: THREE.InstancedBufferGeometry, n: number): Many { const m = new Many(geo, n, this.mat); this.scene.add(m.mesh); this.trash.push(geo); return m; }
+  many(geo: THREE.InstancedBufferGeometry, n: number, ground = false): Many { const l = strokesOf(geo, ground), m = new Many(geo, l, n, this.pens); this.scene.add(...m.parts); this.trash.push(geo); if (l) this.trash.push(l); return m; }
 
   /** the ground, as far as one can see: near by in small pieces, far off in large ones */
   ground(color: (x: number, y: number, h: number) => RGB) {
@@ -51,7 +54,7 @@ export class World {
     for (let j = 0; j <= ny; j++) { const v = j / ny, y = 7 + 13 * v + 480 * v ** 3.1, half = 14 + y * 1.35; for (let i = 0; i <= nx; i++) { const u = (i / nx) * 2 - 1, x = half * (0.55 * u + 0.45 * u ** 3), h = this.land(x, y); P.push(x, y, h); C.push(...color(x, y, h)); if (i < nx && j < ny) { const a = j * (nx + 1) + i; I.push(a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1); } } }
     const g = new THREE.InstancedBufferGeometry(), n = P.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals();
     const m = new Float32Array(n * 3); for (let i = 0; i < n; i++) m[i * 3] = 40; g.setAttribute('mat', new THREE.BufferAttribute(m, 3)); g.setAttribute('limb', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
-    this.many(g, 1).set(0, 0, 0, 0);
+    this.many(g, 1, true).set(0, 0, 0, 0);
     return this;
   }
   /** still or flowing water at one height, wherever the ground lies lower */
@@ -107,10 +110,9 @@ export class World {
     this.steps.push((t, dt) => { scare = Math.max(0, scare - dt); B.forEach((b, i) => { b.a += ((sp * (1 + scare * 0.7)) / o.r) * dt; const e = b.a + Math.sin(t * 0.2 + b.k * 6) * 0.2, r = b.r * (1 + scare * 0.16), x = o.x + Math.cos(e) * r * 1.5, y = o.y + Math.sin(e) * r; m.set(i, x, y, o.z + b.z + Math.sin(t * 0.5 + b.k * 9) * o.r * 0.08 + scare * 1.5 * b.k, (o.s ?? 1) * b.s, Math.atan2(Math.cos(e), -Math.sin(e) * 1.5) - 1.5708, 0.4 + b.k * 0.6 + scare * 0.5, 1, b.k); }); m.touch(); });
     return this;
   }
-  /** smoke, steam, mist: round clouds that swell and are carried off */
-  smoke(x: number, y: number, z: number, o: { n?: number; r?: number; rise?: number; col?: string; life?: number; drift?: number } = {}) {
-    const n = Math.ceil((o.n ?? 9) * (this.lite ? 1.3 : 2.1)), m = this.many(model(puffball()).geometry(), n).live(), c = hex(o.col ?? '#cfc8bb'), life = o.life ?? 7; for (let i = 0; i < n; i++) m.color(i, mix(c, [1, 1, 1], this.rnd() * 0.12));
-    this.steps.push(t => { for (let i = 0; i < n; i++) { const off = i / n + hash(i, 5) * 0.09, q = ((t / life + off) % 1 + 1) % 1, k = hash(i, Math.floor(t / life + off)), w = (Math.sin(q * 7 + k * 2) * 0.3 + (k - 0.5) * 1.5 * q) * (o.r ?? 0.6) * 2.2, r = (o.r ?? 0.6) * (0.55 + 0.75 * hash(i, 8)) * (0.3 + q * 1.9) * smooth(0, 0.08, q) * (1 - smooth(0.72, 1, q)); m.set(i, x + (o.drift ?? 2.2) * q * q * 1.6 * (this.air.wind ?? 1) + w, y + (k - 0.5) * (o.r ?? 0.6), z + (o.rise ?? 5) * q ** 0.85, Math.max(0.001, r), k * 6, 0, 0.86, k); } m.touch(); });
+  /** smoke and steam: a few lines that curl upwards and are carried off */
+  smoke(x: number, y: number, z: number, o: { n?: number; r?: number; rise?: number; drift?: number } = {}) {
+    const n = Math.max(2, Math.round((o.n ?? 9) / 2.6)), g = threadOf(Array.from({ length: 27 }, (_, i) => [0, 0, i / 26] as const), 26), m = new Many(null, g, n, this.pens); for (let i = 0; i < n; i++) m.set(i, x + (hash(i, 5) - 0.5) * (o.r ?? 0.6) * 0.8, y, z, (o.r ?? 0.6) * 0.95, (o.drift ?? 2.2) * 1.2, (o.rise ?? 5) * 1.05, 1, hash(i, 8)); this.scene.add(...m.parts); this.trash.push(g);
     return this;
   }
   /** fireflies: small lights that wander over the grass and go on and off */
@@ -132,42 +134,36 @@ export class World {
 
 /* ---------- the camera, the light and the pen ---------- */
 export class Drawer {
-  readonly cam = new THREE.PerspectiveCamera(36, 1, 1, 900); private sunCam = new THREE.OrthographicCamera(-46, 46, 34, -34, 1, 260);
-  readonly form: THREE.ShaderMaterial; private shadeMat: THREE.ShaderMaterial; private page: THREE.ShaderMaterial; private rt: THREE.WebGLRenderTarget; private shade: THREE.WebGLRenderTarget; private quad: THREE.Mesh; private pageScene = new THREE.Scene(); private flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  private U: Record<string, THREE.IUniform>; private P: Record<string, THREE.IUniform>; private n = 0; eye = new THREE.Vector3(0, 0, 4.4); px = 0; py = 0;
-  constructor(readonly gl: THREE.WebGLRenderer, readonly lite: boolean) {
-    const v3 = () => ({ value: new THREE.Vector3() });
-    const S = lite ? 1024 : 2048; this.shade = new THREE.WebGLRenderTarget(S, S, { depthTexture: new THREE.DepthTexture(S, S, THREE.UnsignedIntType), minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-    this.rt = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: lite ? 0 : 4 }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter;
-    this.U = { uTime: { value: 0 }, uWind: { value: 1 }, uSunM: { value: new THREE.Matrix4() }, uNight: { value: 0 }, uPave: { value: new THREE.Vector4() }, uWet: { value: new THREE.Vector2() }, uFog: { value: 120 }, uSun: v3(), uKey: v3(), uSunCol: v3(), uUp: v3(), uLow: v3(), uHaze: v3(), uEye: { value: this.eye }, uFire: { value: [0, 1, 2].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uFireCol: { value: [0, 1, 2].map(() => new THREE.Vector3()) }, tShade: { value: this.shade.depthTexture } };
-    const make = (frag: string, side: THREE.Side) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: frag, uniforms: this.U, side });
-    this.form = make(FORM_FRAG, THREE.DoubleSide); this.shadeMat = make(SHADE_FRAG, THREE.DoubleSide); this.shadeMat.uniforms = { uTime: this.U.uTime, uWind: this.U.uWind, uSunM: this.U.uSunM };
-    this.P = { tCol: { value: this.rt.textures[0] }, tNor: { value: this.rt.textures[1] }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: this.U.uTime, uNight: this.U.uNight, uPx: { value: 1 }, uInv: { value: new THREE.Matrix4() }, uFwd: { value: new THREE.Matrix4() }, uFront: { value: 36 }, uEye: this.U.uEye, uSun: this.U.uSun, uSkyTop: v3(), uSkyLow: v3(), uSunTint: v3(), uPaper: v3(), uInk: v3(), uAcc: v3(), uCloud: { value: new THREE.Vector4() }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4() }, uC: { value: new THREE.Vector4() }, uSunSize: { value: 0.05 }, uDuo: { value: 0 }, uGrade: { value: 0 }, uTone: { value: [v3(), v3(), v3(), v3(), v3()].map(q => q.value) } };
-    this.page = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: PAGE_VERT, fragmentShader: PAGE_FRAG, uniforms: this.P, depthTest: false, depthWrite: false }); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.page); this.quad.frustumCulled = false; this.pageScene.add(this.quad); this.cam.up.set(0, 0, 1);
+  readonly cam = new THREE.PerspectiveCamera(36, 1, 1, 900); readonly pens: { fill: THREE.RawShaderMaterial; stroke: THREE.RawShaderMaterial }; private sky: THREE.RawShaderMaterial; private back: THREE.Mesh; private U: Record<string, THREE.IUniform>; private born = 0;
+  eye = new THREE.Vector3(0, 0, 4.4); px = 0; py = 0;
+  constructor(readonly gl: THREE.WebGLRenderer) {
+    const v3 = () => ({ value: new THREE.Vector3() }), v4 = () => ({ value: new THREE.Vector4() }), f = (value: number) => ({ value });
+    this.U = { uTime: f(0), uWind: f(1), uNight: f(0), uFog: f(120), uPx: f(1), uWash: f(0.1), uDuo: f(0), uVeil: f(0), uDraw: f(1), uSunSize: f(0.05), uRes: { value: new THREE.Vector2(1, 1) }, uPave: v4(), uCloud: v4(), uA: v4(), uB: v4(), uSun: v3(), uKey: v3(), uSkyTop: v3(), uSkyLow: v3(), uPaper: v3(), uInk: v3(), uAcc: v3(), uEye: { value: this.eye }, uInv: { value: new THREE.Matrix4() }, uFire: { value: [0, 1, 2].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uFireCol: { value: [0, 1, 2].map(() => new THREE.Vector3()) } };
+    const make = (vertexShader: string, fragmentShader: string, o: THREE.ShaderMaterialParameters) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader, fragmentShader, uniforms: this.U, side: THREE.DoubleSide, ...o });
+    // the bodies stand back by a hair, so that a line on the edge of one is never half hidden by it
+    this.pens = { fill: make(FILL_VERT, FILL_FRAG, { polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 }), stroke: make(STROKE_VERT, STROKE_FRAG, { transparent: true, depthWrite: false }) };
+    this.sky = make(SKY_VERT, SKY_FRAG, { depthTest: false, depthWrite: false }); this.back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.sky); this.back.frustumCulled = false; this.back.renderOrder = -1; this.cam.up.set(0, 0, 1);
   }
-  size(w: number, h: number, ratio: number) { const W = Math.max(2, Math.round(w * ratio)), H = Math.max(2, Math.round(h * ratio)); this.rt.setSize(W, H); this.P.uRes.value.set(W, H); this.P.uPx.value = ratio; this.cam.aspect = w / h; this.cam.fov = w / h < 1 ? 50 : 36; this.n = 0; }
+  size(w: number, h: number, ratio: number) { this.U.uRes.value.set(Math.max(2, Math.floor(w * ratio)), Math.max(2, Math.floor(h * ratio))); this.U.uPx.value = ratio; this.cam.aspect = w / h; this.cam.fov = w / h < 1 ? 50 : 36; }
   air(a: Air) {
-    const [az, el] = a.at, A = (az * Math.PI) / 180, E = (el * Math.PI) / 180, sun = new THREE.Vector3(Math.sin(A) * Math.cos(E), Math.cos(A) * Math.cos(E), Math.sin(E)), night = a.night ?? 0, set = (u: THREE.IUniform, c: RGB, k = 1) => u.value.set(c[0] * k, c[1] * k, c[2] * k);
-    this.U.uSun.value.copy(sun); const s = hex(a.sun), pw = (a.power ?? 1.5); set(this.U.uSunCol, s, pw); set(this.U.uUp, mix(mix(hex(a.top), s, 0.3), [1, 1, 1], 0.35), night > 0.5 ? 0.5 : 0.72); set(this.U.uLow, mix(hex(a.haze), hex('#a98a64'), 0.5), night > 0.5 ? 0.3 : 0.5); set(this.U.uHaze, hex(a.haze)); set(this.P.uSkyTop, hex(a.top)); set(this.P.uSkyLow, hex(a.low)); set(this.P.uSunTint, s);
-    this.U.uNight.value = night; this.U.uFog.value = a.fog ?? 150; this.U.uPave.value.set(...(a.pave ?? [0, 0, 0, 0])); this.U.uWind.value = a.wind ?? 1; const [ground, front, water] = a.wet ?? [0, 36, 0]; this.U.uWet.value.set(ground, water); this.P.uFront.value = front; this.P.uCloud.value.set(a.cloud ?? 0.6, 0.006 * (a.wind ?? 1), a.stars ?? night, a.aurora ?? 0); this.P.uSunSize.value = a.disc ?? 0.045;
-    // things are lit from the side of the sun, a little from the front, so that every form shows a bright and a dark face; shadows fall the same way
-    const [ka, ke] = (a.key ?? [az < 0 ? -112 : 112, Math.max(26, el * 0.6 + 22)]).map(v => (v * Math.PI) / 180), low = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.cos(ka) * Math.cos(ke), Math.sin(ke)); this.U.uKey.value.copy(low); const c = new THREE.Vector3(2, 44, 0); this.sunCam.position.copy(c).addScaledVector(low, 120); this.sunCam.up.set(0, 0, 1); this.sunCam.lookAt(c); this.sunCam.updateMatrixWorld(); this.sunCam.updateProjectionMatrix(); this.U.uSunM.value.multiplyMatrices(this.sunCam.projectionMatrix, this.sunCam.matrixWorldInverse); this.n = 0;
+    const [az, el] = a.at, A = (az * Math.PI) / 180, E = (el * Math.PI) / 180, night = a.night ?? 0, srgb = (h: string): RGB => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16) / 255) as unknown as RGB;
+    this.U.uSun.value.set(Math.sin(A) * Math.cos(E), Math.cos(A) * Math.cos(E), Math.sin(E)); this.U.uSkyTop.value.set(...srgb(a.top)); this.U.uSkyLow.value.set(...srgb(a.low));
+    this.U.uNight.value = night; this.U.uFog.value = a.fog ?? 150; this.U.uPave.value.set(...(a.pave ?? [0, 0, 0, 0])); this.U.uWind.value = a.wind ?? 1; this.U.uCloud.value.set(a.cloud ?? 0.6, 0.006 * (a.wind ?? 1), a.stars ?? night, a.aurora ?? 0); this.U.uSunSize.value = a.disc ?? 0.045;
+    // things are lit from the side of the sun, a little from the front, so that every form shows a bright and a dark face
+    const [ka, ke] = [az < 0 ? -112 : 112, Math.max(26, el * 0.6 + 22)].map(v => (v * Math.PI) / 180); this.U.uKey.value.set(Math.sin(ka) * Math.cos(ke), Math.cos(ka) * Math.cos(ke), Math.sin(ke));
   }
-  dress(l: Look, paper: RGB, ink: RGB, acc: RGB) { this.P.uPaper.value.set(...paper); this.P.uInk.value.set(...ink); this.P.uAcc.value.set(...acc); this.P.uA.value.set(l.hue, l.light, l.line, l.hatch); this.P.uB.value.set(l.grain, l.steps, l.pixel, l.wobble); this.P.uDuo.value = l.duo ?? 0; this.P.uGrade.value = l.tone ? l.grade ?? 0.5 : 0; l.tone?.forEach((c, i) => (this.P.uTone.value as THREE.Vector3[])[i].set(...(([1, 3, 5].map(j => parseInt(c.slice(j, j + 2), 16) / 255)) as [number, number, number]))); this.P.uC.value.set(l.pen, l.glow, l.veil, l.contrast); }
-  aim(ground: number, t: number) { const sway = Math.sin(t * 0.13) * 0.22; this.eye.set(this.px * 1.5 + sway, 0, 4.4 + ground + this.py * -0.5 + Math.sin(t * 0.21) * 0.06); this.cam.position.copy(this.eye); this.cam.lookAt(this.px * -1.4 + sway * 0.4, 60, 4.4 + ground - 4.6 - this.py * 0.6); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld(); this.P.uFwd.value.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse); this.P.uInv.value.copy(this.P.uFwd.value).invert(); }
+  dress(l: Look, paper: RGB, ink: RGB, acc: RGB) { this.U.uPaper.value.set(...paper); this.U.uInk.value.set(...ink); this.U.uAcc.value.set(...acc); this.U.uA.value.set(l.line, l.tone, l.hue, l.hatch); this.U.uB.value.set(l.pen, l.steps, l.wobble, l.glow); this.U.uDuo.value = l.duo; this.U.uWash.value = l.wash; this.U.uVeil.value = l.veil; }
+  /** from now on the place is drawn stroke by stroke, what is near first */
+  begin(t: number) { this.born = t; }
+  aim(ground: number, t: number) { const sway = Math.sin(t * 0.13) * 0.22; this.eye.set(this.px * 1.5 + sway, 0, 4.4 + ground + this.py * -0.5 + Math.sin(t * 0.21) * 0.06); this.cam.position.copy(this.eye); this.cam.lookAt(this.px * -1.4 + sway * 0.4, 60, 4.4 + ground - 2.9 - this.py * 0.6); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld(); this.U.uInv.value.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse).invert(); }
   draw(w: World, t: number) {
-    const g = this.gl; this.U.uTime.value = t; for (let i = 0; i < 3; i++) { const f = w.fires[i]; if (f) { const k = 0.82 + 0.13 * Math.sin(t * 11 + i * 3) + 0.08 * Math.sin(t * 23.7 + i); this.U.uFire.value[i].copy(f.at); this.U.uFireCol.value[i].copy(f.col).multiplyScalar(f.power * k); } else this.U.uFireCol.value[i].set(0, 0, 0); }
-    if (this.n++ % (this.lite ? 4 : 2) === 0) { w.scene.overrideMaterial = this.shadeMat; g.setRenderTarget(this.shade); g.setClearColor('#ffffff', 1); g.clear(); g.render(w.scene, this.sunCam); w.scene.overrideMaterial = null; }
-    g.setRenderTarget(this.rt); g.setClearColor('#000000', 0); g.clear(); g.render(w.scene, this.cam); g.setRenderTarget(null); g.render(this.pageScene, this.flat);
+    this.U.uTime.value = t; this.U.uDraw.value = clamp((t - this.born) / 2.6); for (let i = 0; i < 3; i++) { const f = w.fires[i]; if (f) { const k = 0.82 + 0.13 * Math.sin(t * 11 + i * 3) + 0.08 * Math.sin(t * 23.7 + i); this.U.uFire.value[i].copy(f.at); this.U.uFireCol.value[i].copy(f.col).multiplyScalar(f.power * k); } else this.U.uFireCol.value[i].set(0, 0, 0); }
+    if (this.back.parent !== w.scene) w.scene.add(this.back); this.gl.clear(); this.gl.render(w.scene, this.cam);
   }
   /** let the graphics card translate the programs beside the game; drawing at once would hold the page still while it does */
-  async warm(w: World) {
-    const g = this.gl, one = new THREE.Scene(), geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3)); one.add(new THREE.Mesh(geo, this.shadeMat));
-    const jobs = ([[one, this.sunCam, this.shade], [w.scene, this.cam, this.rt], [this.pageScene, this.flat, null]] as const).map(([scene, cam, to]) => { g.setRenderTarget(to); return g.compileAsync(scene, cam); }); g.setRenderTarget(null);
-    await Promise.all(jobs); geo.dispose();
-  }
+  async warm(w: World) { w.scene.add(this.back); await this.gl.compileAsync(w.scene, this.cam); }
   /** a point of the screen (-1 … 1) as a place on the ground, or null for the sky */
   touch(x: number, y: number, land: (x: number, y: number) => number): THREE.Vector3 | null { const d = new THREE.Vector3(x, y, 0.5).unproject(this.cam).sub(this.eye).normalize(); let t = 6; for (let i = 0; i < 260; i++) { const p = this.eye.clone().addScaledVector(d, t); if (p.z <= land(p.x, p.y)) return p; t += 0.25 + t * 0.012; if (t > 260) return null; } return null; }
   see(p: { x: number; y: number; z: number }): THREE.Vector3 { return new THREE.Vector3(p.x, p.y, p.z).project(this.cam); }
-  dispose() { this.rt.dispose(); this.shade.dispose(); this.shade.depthTexture?.dispose(); this.form.dispose(); this.shadeMat.dispose(); this.page.dispose(); this.quad.geometry.dispose(); }
+  dispose() { this.pens.fill.dispose(); this.pens.stroke.dispose(); this.sky.dispose(); this.back.geometry.dispose(); }
 }

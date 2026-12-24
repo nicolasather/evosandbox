@@ -26,6 +26,11 @@ const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7
 let fine = false;
 /** what is built inside is built for a close look */
 export function finely<X>(build: () => X): X { const was = fine; fine = true; try { return build(); } finally { fine = was; } }
+let drawn = false;
+/** a surface of its own for what is only a stroke (scene3d/lines.ts) */
+export const TWIG = 27;
+/** what is built inside will be drawn in lines (scene3d): round things are round, but there are no bevels, leaves or mouldings, which would only be more lines */
+export function forLines<X>(build: () => X): X { const was = drawn, f = fine; drawn = true; fine = false; try { return build(); } finally { drawn = was; fine = f; } }
 
 export class Kit {
   p: number[] = []; n: number[] = []; c: number[] = []; /** three for each corner: surface, height of the hub (blades), finish */ m: number[] = [];
@@ -94,7 +99,7 @@ export class Kit {
   }
   /** a round drum or cone */
   cyl(x: number, y: number, z: number, r: number, R: number, h: number, col: string, mat = 0, k = 9, cap = true) {
-    const leaf = mat === M.leaf; if (fine && k > 4) k = Math.min(30, k * 2); // needles and leaves stay jagged
+    const leaf = mat === M.leaf; if ((fine || (drawn && !leaf)) && k > 4) k = Math.min(30, k * 2); // needles and leaves stay jagged
     const jag = (i: number) => (leaf && fine ? (i % 2 ? 0.74 : 1.08) : 1), P = (i: number, q: number, zz: number): V => [x + q * jag(i) * Math.cos((i / k) * 6.2832), y + q * jag(i) * Math.sin((i / k) * 6.2832), zz - (leaf && fine && zz === z && !(i % 2) ? h * 0.12 : 0)];
     const round = !leaf && k > 6, up = (r - R) / (h || 1), N = (i: number): V | undefined => (round ? unit(Math.cos((i / k) * 6.2832), Math.sin((i / k) * 6.2832), up) : undefined);
     for (let i = 0; i < k; i++) { const a = N(i), b = N(i + 1); if (R > 0.01) this.quad(P(i, r, z), P(i + 1, r, z), P(i + 1, R, z + h), P(i, R, z + h), col, mat, a, b, b, a); else this.tri(P(i, r, z), P(i + 1, r, z), [x, y, z + h], col, mat, a, b, a); if (cap && R > 0.01) this.tri(P(i, R, z + h), P(i + 1, R, z + h), [x, y, z + h], col, mat > M.clear ? mat : 0); }
@@ -108,17 +113,17 @@ export class Kit {
     return this.tri(f(-a, -b, 0), f(a, -b, 0), f(0, -b, h), wall).tri(f(a, b, 0), f(-a, b, 0), f(0, b, h), wall);
   }
   dome(x: number, y: number, z: number, r: number, h: number, col: string, mat = 0, k = 10, s = 4) {
-    if (fine) { k = Math.min(32, Math.round(k * 1.7)); s = Math.round(s * 1.7); }
+    if (fine || drawn) { k = Math.min(32, Math.round(k * 1.7)); s = Math.round(s * 1.7); }
     const P = (i: number, j: number): V => { const t = (j / s) * 1.5708, q = r * Math.cos(t); return [x + q * Math.cos((i / k) * 6.2832), y + q * Math.sin((i / k) * 6.2832), z + h * Math.sin(t)]; }, N = (i: number, j: number): V => { const t = (j / s) * 1.5708; return unit((Math.cos(t) * Math.cos((i / k) * 6.2832)) / r, (Math.cos(t) * Math.sin((i / k) * 6.2832)) / r, Math.sin(t) / h); };
     for (let j = 0; j < s; j++) for (let i = 0; i < k; i++) if (j === s - 1) this.tri(P(i, j), P(i + 1, j), [x, y, z + h], col, mat, N(i, j), N(i + 1, j), [0, 0, 1]); else this.quad(P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1), col, mat, N(i, j), N(i + 1, j), N(i + 1, j + 1), N(i, j + 1));
     return this;
   }
   /** a rough ball: leaves, stones */
   ball(x: number, y: number, z: number, r: number, col: string, mat = 0, flat = 1, rough = 0.16, lod = 0) {
-    const more = fine && r > 0.3 ? 1 : 0, g = new THREE.IcosahedronGeometry(r, lod + more), q = g.getAttribute('position');
+    const more = (fine || drawn) && r > 0.3 ? 1 : 0, g = new THREE.IcosahedronGeometry(r, lod + more), q = g.getAttribute('position');
     const v = (i: number): V => { const a = q.getX(i), b = q.getY(i), c = q.getZ(i), w = 1 + rough * Math.sin(a * 7.1 / r + b * 3.7 / r + c * 5.3 / r + x * 3 + y * 5) + (more ? rough * 0.45 * Math.sin((a * 13.3) / r + (c * 17.1) / r + (b * 11.7) / r + y * 7) : 0); return [x + a * w, y + b * w, z + c * w * flat]; };
     for (let i = 0; i < q.count; i += 3) this.tri(v(i), v(i + 1), v(i + 2), col, mat); g.dispose();
-    if (more && mat === M.leaf) for (let i = 0; i < 64; i++) { // sprays of leaves standing out of the crown
+    if (more && fine && mat === M.leaf) for (let i = 0; i < 64; i++) { // sprays of leaves standing out of the crown
       const u = 1 - (2 * (i + 0.5)) / 64, t = i * 2.39996 + x, e = Math.sqrt(1 - u * u), d: V = [e * Math.cos(t), e * Math.sin(t), u], o = r * (0.93 + 0.22 * rnd(i, x + z)), s = Math.min(0.4, r * 0.3) * (0.7 + 0.7 * rnd(i, y)), tw = rnd(i, r) * 6.28;
       const A = unit(-d[1] + 0.01, d[0], 0.2 * Math.sin(tw)), B: V = [d[1] * A[2] - d[2] * A[1], d[2] * A[0] - d[0] * A[2], d[0] * A[1] - d[1] * A[0]], c = Math.cos(tw), n = Math.sin(tw), C: V = [x + d[0] * o, y + d[1] * o, z + d[2] * o * flat], at = (h: number, k: number, l: number): V => [C[0] + (A[0] * c + B[0] * n) * h * s + (B[0] * c - A[0] * n) * k * s + d[0] * l * s, C[1] + (A[1] * c + B[1] * n) * h * s + (B[1] * c - A[1] * n) * k * s + d[1] * l * s, C[2] + (A[2] * c + B[2] * n) * h * s + (B[2] * c - A[2] * n) * k * s + d[2] * l * s];
       this.quad(at(-1, 0, -0.35), at(0, -0.55, 0), at(1, 0, 0.45), at(0, 0.55, 0), col, mat, d, d, d, d);
@@ -129,7 +134,8 @@ export class Kit {
   bar(a: V, b: V, t: number, col: string, mat = 0, T = t) {
     const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), u = new THREE.Vector3(0, 0, 1); if (Math.abs(d.z) > 0.9) u.set(1, 0, 0); const s = new THREE.Vector3().crossVectors(d, u).normalize(), e = new THREE.Vector3().crossVectors(d, s);
     const P = (o: V, i: number, j: number, k: number): V => [o[0] + (s.x * i + e.x * j) * k, o[1] + (s.y * i + e.y * j) * k, o[2] + (s.z * i + e.z * j) * k];
-    if (fine && t >= 0.16 && T !== t) { // something grown or cast: round, and it tapers
+    if (drawn && Math.max(t, T) < 0.075) { const m = mat || TWIG; return this.tri(P(a, -1, 0, t / 2), P(a, 1, 0, t / 2), b, col, m).tri(P(a, 1, 0, t / 2), P(a, -1, 0, t / 2), b, col, m); } // too thin for two sides: one stroke
+    if ((fine && t >= 0.16 && T !== t) || (drawn && t >= 0.1)) { // something grown or cast: round, and it tapers
       const k = 9, C = (i: number) => Math.cos((i / k) * 6.2832), S = (i: number) => Math.sin((i / k) * 6.2832), N = (i: number): V => [s.x * C(i) + e.x * S(i), s.y * C(i) + e.y * S(i), s.z * C(i) + e.z * S(i)];
       for (let i = 0; i < k; i++) this.quad(P(a, C(i), S(i), t * 0.6), P(a, C(i + 1), S(i + 1), t * 0.6), P(b, C(i + 1), S(i + 1), T * 0.6), P(b, C(i), S(i), T * 0.6), col, mat, N(i), N(i + 1), N(i + 1), N(i)); return this;
     }

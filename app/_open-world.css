@@ -267,6 +267,8 @@
 .scene-3d canvas{display:block;width:100%;height:100%}
 #scene.is3d{opacity:1;-webkit-mask-image:none;mask-image:none}
 #scene.is3d:not(.on){opacity:0}
+/* the old contour map with its animals would shine through the drawn land */
+.scene-solid #strata,.scene-solid #bench-stage::before{opacity:0!important}
 #scene.is3d .scene-layer{opacity:0;transition-duration:.6s}
 #scene.is3d .scene-layer *{animation-play-state:paused!important}
 .sp-3d{font-size:10px;width:auto;padding:0 6px;color:var(--bone-3)}

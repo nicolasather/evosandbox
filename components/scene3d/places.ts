@@ -1,5 +1,5 @@
 import { SCENERY } from '@/components/timeline3d/scenery';
-import { finely } from '@/components/timeline3d/shapes';
+import { forLines } from '@/components/timeline3d/shapes';
 import * as K from './kit';
 import { Kit, M } from './kit';
 import { fbm, hex, mix, noise, smooth, type Air, type RGB, type World } from './world';
@@ -10,7 +10,7 @@ import { fbm, hex, mix, noise, smooth, type Air, type RGB, type World } from './
 
 export interface Place { id: string; air: Air; land: (x: number, y: number) => number; color: (x: number, y: number, h: number) => RGB; build: (w: World) => void }
 
-const from = (id: string) => finely(() => SCENERY.find(s => s.id === id)!.build()), k = () => new Kit();
+const from = (id: string) => forLines(() => SCENERY.find(s => s.id === id)!.build()), k = () => new Kit();
 /** mountains: from `y0` on, `h` high, `rough` many peaks */
 const range = (x: number, y: number, y0: number, h: number, w: number, seed: number) => { const u = Math.abs(((fbm(x / w + seed, y / 160 + seed, 5) * 2) % 1) - 0.5) * 2; return smooth(y0, y0 + 70, y) * h * (0.25 + 0.95 * (1 - u) * fbm(x / (w * 1.7) + seed * 3, seed, 3) * 1.7); };
 const bumps = (x: number, y: number, a = 0.5, w = 9) => (noise(x / w, y / w) - 0.5) * a * 2;
@@ -42,7 +42,7 @@ const firecamp: Place = {
   build: w => {
     const T = from('tent'), P = from('pine');
     w.put(T, [{ x: 13.5, y: 29, s: 1.5, yaw: -0.7 }, { x: 4, y: 37, s: 1.45, yaw: 0.2 }, { x: 19, y: 39, s: 1.35, yaw: -0.5 }, { x: -9, y: 33, s: 1.5, yaw: 0.9 }]).put(from('bonehut'), [{ x: 27, y: 48, s: 1.6, yaw: -0.4 }]);
-    w.put(K.hearth(), [{ x: 6, y: 27 }]).put(K.flame(), [{ x: 6, y: 27, s: 1.5 }, { x: 6.15, y: 27.1, s: 1.1, yaw: 1 }]).fire(6, 27, 1, 3.6).smoke(6, 27, 1.4, { n: 11, r: 0.42, rise: 9, col: '#8a93ab', life: 9, drift: 2 });
+    w.put(K.hearth(), [{ x: 6, y: 27 }]).put(K.flame(), [{ x: 6, y: 27, s: 1.5 }, { x: 6.15, y: 27.1, s: 1.1, yaw: 1 }]).fire(6, 27, 1, 3.6).smoke(6, 27, 1.4, { n: 11, r: 0.42, rise: 9, drift: 2 });
     w.put(K.flame(), [{ x: 27, y: 45, s: 0.8 }]).fire(27, 45, 0.8, 1.6);
     const spear = k().bar([0, 0, 0], [0.5, 0, 3], 0.06, '#7a5636').bar([0.5, 0, 3], [0.56, 0, 3.35], 0.13, '#cfc9ba', 0, 0.02); w.put(spear, [0, 1, 2, 3].map(i => ({ x: -13.6 + i * 0.5, y: 29.5 + i * 0.25, yaw: i * 0.25 })));
     const rack = k().bar([-1.3, 0, 0], [-1.3, 0, 1.7], 0.09, '#6b4a2e').bar([1.3, 0, 0], [1.3, 0, 1.7], 0.09, '#6b4a2e').bar([-1.5, 0, 1.6], [1.5, 0, 1.6], 0.07, '#6b4a2e'); for (let i = 0; i < 6; i++) rack.box(-1 + i * 0.4, 0, 0.95, 0.2, 0.05, 0.62, i % 2 ? '#8f4a35' : '#a35c40'); w.put(rack, [{ x: 0.4, y: 31, yaw: 0.25 }]);
@@ -73,7 +73,7 @@ const rivervillage: Place = {
     const F = w.many(K.fish().geometry(), 2).live(); w.steps.push(t => { for (let i = 0; i < 2; i++) { const T = 5.5 + i * 2.3, q = (t + i * 3) % T, n = Math.floor((t + i * 3) / T), y = 19 + noise(n * 3.7, i) * 22, x = riverX(y) + (noise(n * 1.9, i + 5) - 0.5) * 6, u = q / 0.9; F.set(i, x + q * 1.4, y, u < 1 ? -0.5 + 4.4 * u * (1 - u) : -5, 1.2, -1.57, 0, 1); } F.touch(); });
     w.scatter(K.reed(), 190, [-40, 40, 12, 70], { near: 1.3, s: [0.8, 1.35], ok: (x, y) => { const h = Math.abs(x - riverX(y)) - 5.5 - 0.03 * y; return h > -0.9 && h < 0.8 && (Math.abs(x) > 5 || y > 26); } }).put(K.heron(), [{ x: riverX(24) + 6, y: 24, yaw: 1.4 }, { x: riverX(38) - 6.6, y: 38, yaw: -1.2 }]);
     w.put(O, [{ x: 19, y: 25, s: 2.1 }, { x: 31, y: 41, s: 2.4 }, { x: -22, y: 34, s: 2.3 }, { x: -19, y: 25, s: 2 }]).scatter(O, 110, [-130, 130, 52, 150], { s: [1.6, 2.7], ok: (x, y) => Math.abs(x - riverX(y)) > 14 && fbm(x / 20, y / 20) > 0.42 }).scatter(K.tuft(7, 0.6, '#6c8a3c', '#93a950'), 420, [-40, 40, 11, 50], { near: 1.6, ok: (x, y) => Math.abs(x - riverX(y)) > 8 }).scatter(K.flower('#f2d25c'), 70, [-20, 26, 14, 36], { ok: (x, y) => Math.abs(x - riverX(y)) > 9 }).scatter(K.flower('#e8e2f0'), 50, [-24, 26, 14, 40], { ok: (x, y) => Math.abs(x - riverX(y)) > 9 });
-    const cloth = ['#b0643c', '#c9a860', '#6f8a76', '#8a5a48'].map(hex); w.herd(K.person('#8f6040'), 4, { x: 17, y: 32, spread: [5, 4], speed: 0.7, span: 9, graze: 6, tall: 1.8, tints: cloth, run: 2 }).put(K.hearth(), [{ x: 17, y: 29 }]).put(K.flame(), [{ x: 17, y: 29, s: 1.1 }]).fire(17, 29, 0.8, 0.9).smoke(17, 29, 1.2, { n: 9, r: 0.4, rise: 8, col: '#d6d8d2', life: 8 }).flock(K.bird('#f4f1ea', 1.2), 8, { x: 0, y: 70, z: 14, r: 14, speed: 5 });
+    const cloth = ['#b0643c', '#c9a860', '#6f8a76', '#8a5a48'].map(hex); w.herd(K.person('#8f6040'), 4, { x: 17, y: 32, spread: [5, 4], speed: 0.7, span: 9, graze: 6, tall: 1.8, tints: cloth, run: 2 }).put(K.hearth(), [{ x: 17, y: 29 }]).put(K.flame(), [{ x: 17, y: 29, s: 1.1 }]).fire(17, 29, 0.8, 0.9).smoke(17, 29, 1.2, { n: 9, r: 0.4, rise: 8 }).flock(K.bird('#f4f1ea', 1.2), 8, { x: 0, y: 70, z: 14, r: 14, speed: 5 });
   },
 };
 
@@ -92,7 +92,7 @@ const fields: Place = {
     const team = w.many(K.ox().geometry(), 2).live(), man = w.many(K.person('#8f6040', 'staff', 'straw').geometry(), 1).live(), pl = k().bar([0, 3.6, 0.95], [0, 0.2, 0.55], 0.1, '#6b4a2e').bar([0, 0.4, 0.6], [0, -0.7, 1.05], 0.09, '#6b4a2e').bar([0, 0.4, 0.6], [0, 0.75, -0.05], 0.12, '#4c4a48', 0, 0.04).bar([-0.75, 3.6, 1.35], [0.75, 3.6, 1.35], 0.11, '#6b4a2e'), P = w.many(K.model(pl).geometry(), 1).live(); man.color(0, hex('#b9563a'));
     w.steps.push(t => { const L = 34, q = (t * 0.75) % (L * 2), go = q < L ? 1 : -1, x = -17 + (go > 0 ? q : L * 2 - q), y = 38 + Math.floor((t * 0.75) / L) % 3 * 0.8, a = -go * 1.5708, z = w.land(x, y); team.set(0, x + go * 3.4, y - 0.55, z, 1, a, 0.5, 1, 0.1); team.set(1, x + go * 3.4, y + 0.55, z, 1, a, 0.5, 1, 0.4); P.set(0, x, y, z, 1, a); man.set(0, x - go * 1.2, y, z, 1, a, 0.55); team.touch(); P.touch(); man.touch(); });
     const cloth = ['#c9a05a', '#7f8f5a', '#a85a40'].map(hex); w.put(K.person('#8a5c3c', 'hoe', 'straw'), [{ x: 9, y: 33, yaw: 1.2, tint: cloth[0] }, { x: -11, y: 29, yaw: -1.4, tint: cloth[1] }, { x: 5, y: 44, yaw: 0.4, tint: cloth[2] }]).herd(K.sheep(), 12, { x: -14, y: 60, spread: [10, 5], speed: 0.5, span: 26, graze: 10, tall: 1.1 }).herd(K.sheep(), 5, { x: 17, y: 24.5, spread: [4, 2], speed: 0.4, span: 6, graze: 12, tall: 1.1 });
-    w.smoke(15, 36.5, 5.6, { n: 9, r: 0.4, rise: 7, col: '#dcd6c6', life: 9 }).smoke(25, 46.5, 5.6, { n: 8, r: 0.4, rise: 7, col: '#dcd6c6', life: 10 }).flock(K.bird('#2d2620', 1.1), 12, { x: 4, y: 66, z: 15, r: 13, speed: 6 }).scatter(K.tuft(7, 0.55, '#6f8f3c', '#9cb35a'), 380, [-34, 34, 11, 40], { near: 1.5, ok: (x, y) => plot(x, y).k > 0.55 || (y < 27 && Math.abs(x) < 12) }).scatter(K.flower('#d8503a'), 90, [-22, 22, 12, 40], { ok: (x, y) => plot(x, y).edge < 1.2 || y < 26 });
+    w.smoke(15, 36.5, 5.6, { n: 9, r: 0.4, rise: 7 }).smoke(25, 46.5, 5.6, { n: 8, r: 0.4, rise: 7 }).flock(K.bird('#2d2620', 1.1), 12, { x: 4, y: 66, z: 15, r: 13, speed: 6 }).scatter(K.tuft(7, 0.55, '#6f8f3c', '#9cb35a'), 380, [-34, 34, 11, 40], { near: 1.5, ok: (x, y) => plot(x, y).k > 0.55 || (y < 27 && Math.abs(x) < 12) }).scatter(K.flower('#d8503a'), 90, [-22, 22, 12, 40], { ok: (x, y) => plot(x, y).edge < 1.2 || y < 26 });
     const fence = k(); for (let i = 0; i < 6; i++) fence.bar([i * 1.5, 0, 0], [i * 1.5, 0, 1], 0.11, '#7a5636'); fence.bar([-0.2, 0, 0.8], [7.7, 0, 0.8], 0.07, '#8a6640').bar([-0.2, 0, 0.45], [7.7, 0, 0.45], 0.07, '#8a6640'); w.put(fence, [{ x: 13, y: 22.5, yaw: 0.1 }, { x: 20.5, y: 23.2, yaw: 0.1 }]);
   },
 };
@@ -111,7 +111,7 @@ const ancientcity: Place = {
     const stall = (c: string) => { const b = k(); for (const x of [-1.2, 1.2]) for (const y of [-0.8, 0.8]) b.bar([x, y, 0], [x, y, y < 0 ? 1.9 : 2.3], 0.08, '#6b4a2e'); for (let i = 0; i < 6; i++) b.quad([-1.4 + i * 0.467, -1, 1.85], [-1.4 + (i + 1) * 0.467, -1, 1.85], [-1.4 + (i + 1) * 0.467, 1, 2.35], [-1.4 + i * 0.467, 1, 2.35], i % 2 ? '#efe2c4' : c); b.box(0, 0, 0, 2.3, 1.2, 0.85, '#8a6640'); for (let i = 0; i < 7; i++) b.ball(-0.9 + i * 0.3, -0.2 + (i % 2) * 0.3, 0.97, 0.15, ['#d8803a', '#8fae48', '#a53c30'][i % 3], 0, 1, 0.03, 1); return b; };
     w.put(stall('#b0432e'), [{ x: 10.5, y: 31, yaw: 1.1 }]).put(stall('#3f7f8a'), [{ x: 9.6, y: 35.4, yaw: 1.2 }]).put(stall('#c98a2c'), [{ x: -9.4, y: 34, yaw: -1.2 }]);
     const jar = k().cyl(0, 0, 0, 0.16, 0.32, 0.4, '#b8683c', 0, 10, false).cyl(0, 0, 0.4, 0.32, 0.13, 0.34, '#b8683c', 0, 10, false).cyl(0, 0, 0.74, 0.17, 0.19, 0.1, '#8f4a2a', 0, 10); w.put(jar, [[12, 28.2], [12.7, 28.7], [12.2, 29.2], [-8.8, 30.6], [-9.5, 31], [-8.9, 31.6]].map(([x, y], i) => ({ x, y, s: 1 + (i % 3) * 0.2 })));
-    const cloth = ['#e9dfc6', '#b8463a', '#3f6f8f', '#d8a24a', '#efe6d2', '#7f8f5a'].map(hex); w.herd(K.person('#9a6a44'), 9, { x: 1, y: 40, spread: [3, 9], speed: 0.8, span: 7, graze: 5, tall: 1.8, tints: cloth, run: 2.4 }).herd(K.person('#7f5234', 'staff'), 5, { x: 2, y: 60, spread: [4, 8], speed: 0.7, span: 10, graze: 4, tints: cloth, tall: 1.8 }).herd(K.camel(), 5, { x: -6, y: 30, spread: [9, 1.6], speed: 0.75, span: 42, graze: 2, tall: 2.5, run: 2.6 }).smoke(-24, 92, 26, { n: 10, r: 1.4, rise: 14, col: '#e2d2b4', life: 12, drift: 6 }).flock(K.bird('#f1ead8', 1.1), 12, { x: 8, y: 70, z: 20, r: 15, speed: 6 });
+    const cloth = ['#e9dfc6', '#b8463a', '#3f6f8f', '#d8a24a', '#efe6d2', '#7f8f5a'].map(hex); w.herd(K.person('#9a6a44'), 9, { x: 1, y: 40, spread: [3, 9], speed: 0.8, span: 7, graze: 5, tall: 1.8, tints: cloth, run: 2.4 }).herd(K.person('#7f5234', 'staff'), 5, { x: 2, y: 60, spread: [4, 8], speed: 0.7, span: 10, graze: 4, tints: cloth, tall: 1.8 }).herd(K.camel(), 5, { x: -6, y: 30, spread: [9, 1.6], speed: 0.75, span: 42, graze: 2, tall: 2.5, run: 2.6 }).smoke(-24, 92, 26, { n: 10, r: 1.4, rise: 14, drift: 6 }).flock(K.bird('#f1ead8', 1.1), 12, { x: 8, y: 70, z: 20, r: 15, speed: 6 });
   },
 };
 
@@ -142,14 +142,14 @@ const forge: Place = {
     w.water(-0.42, '#3a6f7f', [-40, 7, 40, 150]);
     // the forge: open to the front, a hearth inside, a wide chimney; the hammer is driven by the wheel
     const F = k().box(0, 1.8, 0, 6.4, 0.5, 3, '#8c867a').box(-3, 0, 0, 0.5, 3.8, 3, '#a9a294').box(3, 0.6, 0, 0.5, 2.6, 3, '#a9a294').gable(0, 0, 2.9, 7.4, 5, 2.4, '#4d5158', '#6f5238').box(1.7, 1.2, 0, 2, 1.4, 1.1, '#8c867a').box(1.7, 1.3, 1.1, 1.7, 1.1, 5.6, '#74402f', 0, 0.72).box(-1.2, -0.2, 0, 0.6, 0.5, 0.6, '#6f5238').box(-1.2, -0.2, 0.6, 0.85, 0.32, 0.26, '#3e4146').bar([-2.8, -1.9, 0], [-2.8, -1.9, 2.9], 0.24, '#46362a').bar([2.8, -1.9, 0], [2.8, -1.9, 2.9], 0.24, '#46362a').box(1.7, 0.62, 1.12, 1.1, 0.2, 0.36, '#ff8a2c', M.fire);
-    w.put(F, [{ x: 13.4, y: 30, s: 1.25, yaw: -0.35 }]).fire(14.6, 29, 1.6, 2.6).smoke(16.1, 31, 8.8, { n: 14, r: 0.7, rise: 11, col: '#7d7672', life: 8, drift: 4 }).put(K.flame(), [{ x: 15.3, y: 30.5, z: 1.5, s: 0.9 }]);
+    w.put(F, [{ x: 13.4, y: 30, s: 1.25, yaw: -0.35 }]).fire(14.6, 29, 1.6, 2.6).smoke(16.1, 31, 8.8, { n: 14, r: 0.7, rise: 11, drift: 4 }).put(K.flame(), [{ x: 15.3, y: 30.5, z: 1.5, s: 0.9 }]);
     const wheel = k(); for (let i = 0; i < 14; i++) { const a = i * 0.4488, c = a + 0.4488; for (const x of [-0.5, 0.5]) wheel.bar([x, Math.cos(a) * 2, Math.sin(a) * 2], [x, Math.cos(c) * 2, Math.sin(c) * 2], 0.16, '#54402c'); wheel.quad([-0.5, Math.cos(a) * 1.6, Math.sin(a) * 1.6], [0.5, Math.cos(a) * 1.6, Math.sin(a) * 1.6], [0.5, Math.cos(a) * 2.3, Math.sin(a) * 2.3], [-0.5, Math.cos(a) * 2.3, Math.sin(a) * 2.3], '#7a5636'); if (i % 2) wheel.bar([0, 0, 0], [0, Math.cos(a) * 2, Math.sin(a) * 2], 0.12, '#6b4a2e'); }
     const mill = new K.Model().add(k().box(3, 0, -0.4, 4, 5, 4.4, '#a99776', M.house).gable(3, 0, 4, 4.8, 5.8, 2.8, '#6e3f2b', '#d6c8a4').bar([-0.8, 0, 1.6], [1.2, 0, 1.6], 0.2, '#46362a')).add(wheel, K.LIMB.wheel, [0, 0, 0]);
     for (let i = 0; i < mill.p.length; i += 3) if (mill.l[(i / 3) * 4] >= 5) mill.p[i + 2] += 1.6; for (let i = 0; i < mill.l.length; i += 4) if (mill.l[i] >= 5) mill.l[i + 3] = 1.6; w.put(mill, [{ x: brookX(37) + 2.2, y: 37, z: 0, s: 1.1, yaw: 0.2, gait: 0.32 }]);
     w.put(from('timbered'), [{ x: 22, y: 36, s: 1.1, yaw: -0.5 }, { x: 12, y: 44, s: 1.05, yaw: -1.1 }, { x: 19, y: 50, s: 1.1, yaw: -0.8 }, { x: -19, y: 46, s: 1.1, yaw: 0.9 }]).put(from('cottage'), [{ x: 27, y: 47, s: 1.15, yaw: -0.4 }, { x: -17, y: 32, s: 1.1, yaw: 0.8 }, { x: 11, y: 58, s: 1.1, yaw: -1 }]).put(from('church'), [{ x: 22, y: 66, s: 1.3, yaw: 0.6 }]).put(from('castle'), [{ x: 36, y: 96, s: 1.35 }]).put(from('windmill'), [{ x: -27, y: 58, s: 1.35, yaw: 0.4 }]);
     const P = from('pine2'), O = from('oak3'); w.scatter(P, 230, [-130, 130, 48, 190], { s: [1.7, 3], ok: (x, y) => Math.abs(x - 6) > 14 && Math.hypot(x - 36, y - 96) > 17 && fbm(x / 20, y / 20) > 0.4 }).put(O, [{ x: -14.5, y: 24, s: 2 }, { x: 21, y: 26, s: 2.2 }]).put(P, [{ x: 26, y: 29, s: 2.7 }, { x: 29.5, y: 33, s: 3.1 }, { x: -21, y: 28, s: 3 }]);
     const cloth = ['#6b4a34', '#a53c30', '#4f6f7f', '#b08c4c'].map(hex); w.put(K.person('#a87352', 'hoe', 'cap'), [{ x: 11.2, y: 28.3, yaw: 0.3, tint: cloth[0] }]).herd(K.person('#a87352'), 4, { x: 8, y: 36, spread: [2.5, 6], speed: 0.7, span: 7, graze: 5, tints: cloth, tall: 1.8, run: 2.2 }).line(K.cartModel(), 1, { from: -30, to: 36, y: 25.4, speed: 0.9, gait: 0.8 }).line(K.horse(), 1, { from: -30, to: 36, y: 25.4, speed: 0.9, gait: 0.62, jump: 0 });
-    w.smoke(12.4, 44.6, 7.6, { n: 7, r: 0.34, rise: 6, col: '#cfc8bf', life: 8 }).smoke(27, 48.4, 6.6, { n: 7, r: 0.34, rise: 6, col: '#cfc8bf', life: 9 }).scatter(K.tuft(7, 0.6, '#5f7a38', '#8a9a4c'), 420, [-34, 34, 11, 44], { near: 1.6, ok: (x, y) => Math.abs(x - brookX(y)) > 3.6 && Math.abs(x - 6) > 2 }).scatter(from('rock'), 22, [-26, 26, 14, 50], { s: [0.25, 0.7], ok: (x, y) => Math.abs(Math.abs(x - brookX(y)) - 3.2) < 1.2 }).herd(K.deer(), 5, { x: -24, y: 40, spread: [6, 4], speed: 0.7, span: 14, graze: 9, tall: 1.9 }).flock(K.bird('#2a2523', 1.2), 7, { x: 32, y: 84, z: 36, r: 11, speed: 5 });
+    w.smoke(12.4, 44.6, 7.6, { n: 7, r: 0.34, rise: 6 }).smoke(27, 48.4, 6.6, { n: 7, r: 0.34, rise: 6 }).scatter(K.tuft(7, 0.6, '#5f7a38', '#8a9a4c'), 420, [-34, 34, 11, 44], { near: 1.6, ok: (x, y) => Math.abs(x - brookX(y)) > 3.6 && Math.abs(x - 6) > 2 }).scatter(from('rock'), 22, [-26, 26, 14, 50], { s: [0.25, 0.7], ok: (x, y) => Math.abs(Math.abs(x - brookX(y)) - 3.2) < 1.2 }).herd(K.deer(), 5, { x: -24, y: 40, spread: [6, 4], speed: 0.7, span: 14, graze: 9, tall: 1.9 }).flock(K.bird('#2a2523', 1.2), 7, { x: 32, y: 84, z: 36, r: 11, speed: 5 });
   },
 };
 
@@ -175,7 +175,7 @@ const observatory: Place = {
 /* ---------- 9 the industrial age ---------- */
 const canal = (x: number) => 31 + 1.5 * Math.sin(x * 0.05);
 const industry: Place = {
-  id: 'industry', air: { wet: [0.6, 40, 0.8], top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, pave: [0.7, 0, 200, 27], cloud: 1.05, wind: 1.4 },
+  id: 'industry', air: { top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, pave: [0.7, 0, 200, 27], cloud: 1.05, wind: 1.4 },
   land: (x, y) => { const d = Math.abs(y - canal(x)); return -1.3 + 1.6 * smooth(2.6, 3.3, d) + bumps(x, y, 0.14, 9) * smooth(4, 9, d) + 9 * smooth(80, 150, y) * fbm(x / 40, y / 70) + range(x, y, 210, 18, 80, 7.7); },
   color: (x, y, h) => (h < 0.1 ? hex('#6b5f52') : Math.abs(y - canal(x)) < 5 ? mix(hex('#8d7f70'), hex('#6f6358'), noise(Math.floor(x * 1.2) * 2.1, Math.floor(y * 1.4) * 3.7)) : y < 28 ? pick(x, y, hex('#7d7460'), hex('#8f8462'), 6) : pick(x, y, hex('#77744e'), hex('#6b5f4c'))),
   build: w => {
@@ -183,10 +183,10 @@ const industry: Place = {
     const siding = k(); for (let i = 0; i < 34; i++) siding.box(-25.5 + i * 1.55, 0, 0.02, 0.34, 2.3, 0.05, i % 2 ? '#4d3a2c' : '#594433'); for (const y of [-0.72, 0.72]) siding.box(0, y, 0.07, 54, 0.11, 0.11, '#8d8f96'); w.put(siding, [{ x: 0, y: 19.6, z: Math.max(w.land(-12, 19.6), w.land(0, 19.6), w.land(12, 19.6)) + 0.02 }]);
     w.water(-0.75, '#4a5f63', [-200, 24, 200, 40]);
     const Fa = from('chimney'); w.put(Fa, [{ x: 17, y: 50, s: 1.1, yaw: 0.12 }, { x: 37, y: 58, s: 1.2, yaw: -0.1 }, { x: -20, y: 62, s: 1.15, yaw: 0.2 }, { x: 4, y: 84, s: 1.2 }, { x: -42, y: 78, s: 1.2, yaw: 0.3 }, { x: 60, y: 90, s: 1.3 }]);
-    for (const [x, y, s] of [[17, 50, 1.1], [37, 58, 1.2], [-20, 62, 1.15], [4, 84, 1.2], [-42, 78, 1.2]]) w.smoke(x + 6.2 * s, y + 4 * s, 17.2 * s, { n: 12, r: 1.1, rise: 13, col: '#6b625e', life: 9, drift: 10 });
+    for (const [x, y, s] of [[17, 50, 1.1], [37, 58, 1.2], [-20, 62, 1.15], [4, 84, 1.2], [-42, 78, 1.2]]) w.smoke(x + 6.2 * s, y + 4 * s, 17.2 * s, { n: 12, r: 1.1, rise: 13, drift: 10 });
     w.put(from('gasholder'), [{ x: -33, y: 52, s: 1.3 }]).put(from('terrace'), [{ x: 26, y: 37.5, s: 1.05, yaw: 1.5708 }, { x: 33, y: 38, s: 1.05, yaw: 1.5708 }, { x: 19.2, y: 37.4, s: 1.05, yaw: 1.5708 }, { x: -13, y: 39, s: 1.05, yaw: 1.5708 }, { x: -20, y: 39.4, s: 1.05, yaw: 1.5708 }, { x: -27, y: 39.4, s: 1.05, yaw: 1.5708 }]).scatter(from('oldshops'), 34, [-110, 110, 98, 150], { s: [1.1, 1.5] }).put(from('church'), [{ x: -8, y: 76, s: 1.5, yaw: 0.4 }]).put(from('irontower'), [{ x: 84, y: 190, s: 1.35 }]);
     // the viaduct, and the train that crosses it
-    w.put(finely(() => k().arcade(0, 0, 0, 150, 2.6, 6.4, 19, '#8d4a35', 'x').box(0, 0, 6.4, 152, 3, 0.4, '#a9a294').box(0, -1.4, 6.8, 152, 0.22, 0.6, '#8c867a').box(0, 1.4, 6.8, 152, 0.22, 0.6, '#8c867a')), [{ x: 0, y: 66, z: 0 }]).line(from('steamtrain'), 1, { from: -120, to: 120, y: 66, z: 6.85, speed: 6.5, s: 1, gait: 0, faces: Math.PI });
+    w.put(forLines(() => k().arcade(0, 0, 0, 150, 2.6, 6.4, 19, '#8d4a35', 'x').box(0, 0, 6.4, 152, 3, 0.4, '#a9a294').box(0, -1.4, 6.8, 152, 0.22, 0.6, '#8c867a').box(0, 1.4, 6.8, 152, 0.22, 0.6, '#8c867a')), [{ x: 0, y: 66, z: 0 }]).line(from('steamtrain'), 1, { from: -120, to: 120, y: 66, z: 6.85, speed: 6.5, s: 1, gait: 0, faces: Math.PI });
     const puff = w.many(K.model(K.puffball()).geometry(), 12).live(); for (let i = 0; i < 12; i++) puff.color(i, hex('#e9e4dc')); w.steps.push(t => { for (let i = 0; i < 12; i++) { const age = ((t * 0.5 + i / 12) % 1), born = t - age * 2, x = ((((born * 6.5) % 240) + 240) % 240) - 120 + 4; puff.set(i, x + age * 1.4, 66, 10.6 + age * 4, 0.35 + age * 1.5 * (1 - age * 0.5), i, 0, 0.85); } puff.touch(); });
     // the canal: a barge, an iron bridge, lamps
     const barge = k().box(0, 0, -0.2, 2.2, 9, 0.9, '#3a2f28', 0, 1.04).box(0, 3, 0.7, 1.7, 2, 1.2, '#7f3a2c').box(0, -1, 0.7, 1.8, 4.8, 0.35, '#1d1b1a'); for (let i = 0; i < 9; i++) barge.ball(-0.5 + (i % 3) * 0.5, -3 + Math.floor(i / 3) * 1.6, 1.05, 0.5, '#232021', 0, 0.8, 0.2, 1); w.line(barge, 2, { from: -60, to: 60, y: 31, z: -0.6, speed: 1, bob: 0.04, path: canal });
@@ -198,7 +198,7 @@ const industry: Place = {
 
 /* ---------- 10 the electric city ---------- */
 const nightcity: Place = {
-  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, pave: [1.25, 1, -4.9, 24.6], wet: [1, 36.8, 0], cloud: 0.6, stars: 0.5, wind: 0.8 },
+  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, pave: [1.25, 1, -4.9, 24.6], cloud: 0.6, stars: 0.5, wind: 0.8 },
   land: (x, y) => 0.1 * bumps(x, y, 1, 14),
   color: (x, y) => { const street = Math.max(smooth(4.9, 4.5, Math.abs(y - 30)), smooth(4.8, 4.2, Math.abs(x - 1) - 0.01 * y)); if (street > 0.9) { const lane = Math.abs(y - 30) < 0.14 && Math.abs(x - 1) > 5 && ((x % 4) + 4) % 4 < 2; return lane ? hex('#e8c050') : pick(x, y, hex('#3a3942'), hex('#46444e'), 4); } return mix(mix(hex('#8a8088'), hex('#6f6672'), noise(Math.floor(x * 0.8) * 3.3, Math.floor(y * 0.8) * 1.9)), hex('#3a3942'), street); },
   build: w => {
@@ -210,13 +210,13 @@ const nightcity: Place = {
     const sign = (c: string, h: number) => k().box(0, 0, 0, 0.34, 1, h, '#221f28').box(0, -0.53, 0.2, 0.3, 0.06, h - 0.4, c, M.sign); w.put(sign('#ff4f7a', 4.6), [{ x: 7, y: 36.4, z: 3.2, s: 1 }]).put(sign('#4fd8ff', 5.4), [{ x: 21, y: 36.6, z: 3.4 }]).put(sign('#ffd04f', 4), [{ x: -12.2, y: 36.4, z: 3.6 }]).put(sign('#8f7aff', 5), [{ x: -19.4, y: 36.6, z: 3.2 }]);
     w.put(from('arclamp'), [-26, -17, -8.4, 9.4, 18, 27].map(x => ({ x, y: 24.6 }))).put(from('arclamp'), [-22, -13, 6.6, 14, 23].map(x => ({ x, y: 35.4 }))).fire(9.4, 24.6, 4.6, 1.3, '#ffd090').fire(-8.4, 24.6, 4.6, 1.3, '#ffd090').fire(7, 35.6, 5, 1.6, '#ff6f9a');
     w.line(K.tram(), 1, { from: -70, to: 70, y: 31.8, speed: 4, z: 0.05, gait: 0, faces: Math.PI }).line(from('fincar'), 3, { from: -80, to: 80, y: 28.6, speed: 7, z: 0.05, gait: 0, faces: Math.PI }).line(from('motorcar'), 3, { from: -80, to: 80, y: 33.4, speed: -5.5, z: 0.05, gait: 0, faces: Math.PI }).line(from('fincar'), 2, { from: -80, to: 80, y: 26.6, speed: -8, z: 0.05, gait: 0, faces: Math.PI });
-    const cloth = ['#3d3a54', '#8f3a4a', '#c9a05a', '#3f6f7f', '#6f5a7f'].map(hex); w.herd(K.person('#c49272', 'case', 'top'), 5, { x: 4, y: 36.2, spread: [16, 0.5], speed: 1, span: 30, graze: 3, tints: cloth, tall: 1.9 }).herd(K.person('#a8765a', undefined, 'cap'), 5, { x: -2, y: 23.4, spread: [16, 0.6], speed: 0.95, span: 26, graze: 3, tints: cloth, tall: 1.8, run: 2 }).line(from('airship'), 1, { from: -140, to: 140, y: 110, z: 50, speed: 3, s: 1.5, bob: 0.4, gait: 0, faces: Math.PI }).smoke(17.4, 40, 10.6, { n: 6, r: 0.4, rise: 4, col: '#9a8fa8', life: 6 });
+    const cloth = ['#3d3a54', '#8f3a4a', '#c9a05a', '#3f6f7f', '#6f5a7f'].map(hex); w.herd(K.person('#c49272', 'case', 'top'), 5, { x: 4, y: 36.2, spread: [16, 0.5], speed: 1, span: 30, graze: 3, tints: cloth, tall: 1.9 }).herd(K.person('#a8765a', undefined, 'cap'), 5, { x: -2, y: 23.4, spread: [16, 0.6], speed: 0.95, span: 26, graze: 3, tints: cloth, tall: 1.8, run: 2 }).line(from('airship'), 1, { from: -140, to: 140, y: 110, z: 50, speed: 3, s: 1.5, bob: 0.4, gait: 0, faces: Math.PI }).smoke(17.4, 40, 10.6, { n: 6, r: 0.4, rise: 4 });
   },
 };
 
 /* ---------- 11 the digital frontier ---------- */
 const digital: Place = {
-  id: 'digital', air: { wet: [0, 74, 1], top: '#2a4fa8', low: '#ffc9d2', haze: '#b9b4e0', sun: '#ffd9c0', at: [24, 12], disc: 0.05, power: 1.5, night: 0.45, fog: 210, cloud: 0.7, stars: 0.4, wind: 1 },
+  id: 'digital', air: { top: '#2a4fa8', low: '#ffc9d2', haze: '#b9b4e0', sun: '#ffd9c0', at: [24, 12], disc: 0.05, power: 1.5, night: 0.45, fog: 210, cloud: 0.7, stars: 0.4, wind: 1 },
   land: (x, y) => { const bay = smooth(28, 32, y) * smooth(74, 66, y) * smooth(20, 12, Math.abs(x + 1) - 0.1 * y); return 0.3 + bumps(x, y, 0.3, 12) - 2.4 * bay + 3 * smooth(70, 110, y) * fbm(x / 30, y / 40) + range(x, y, 220, 30, 76, 2.9); },
   color: (x, y, h) => (h < -0.1 ? hex('#8fa0a8') : Math.abs(x - 15 - 0.15 * (y - 20)) < 1.3 && y < 60 ? hex('#cfd3dc') : y > 200 ? pick(x, y, hex('#6f86a8'), hex('#8f9ac0')) : pick(x, y, hex('#5fa06a'), hex('#7fb878'))),
   build: w => {

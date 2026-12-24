@@ -1,5 +1,5 @@
 import { SCENERY } from '@/components/timeline3d/scenery';
-import { finely } from '@/components/timeline3d/shapes';
+import { forLines } from '@/components/timeline3d/shapes';
 import * as K from './kit';
 import { Kit, type Model } from './kit';
 import { hex, type Put, type World } from './world';
@@ -12,7 +12,7 @@ import { hex, type Put, type World } from './world';
 type At = readonly [x: number, y: number, yaw?: number, s?: number];
 export interface Mark { id: string; /** any one of these finds is enough */ by: readonly string[]; make: (w: World, at: At, fresh: boolean) => void }
 
-const from = (id: string) => finely(() => SCENERY.find(s => s.id === id)!.build()), k = () => new Kit();
+const from = (id: string) => forLines(() => SCENERY.find(s => s.id === id)!.build()), k = () => new Kit();
 const wood = '#6b4a2e', pale = '#8a6640', skins = ['#9a6a48', '#8a5c3c', '#7f5234'], cloths = ['#b0643c', '#c9a860', '#6f8a76', '#8a5a48'].map(hex);
 /** a thing or several, in the mark's own measure: 0,0 is the plot */
 const stand = (w: World, [x, y, yaw = 0, s = 1]: At, fresh: boolean, parts: readonly (readonly [Kit | Model, readonly Put[]])[]) => {
@@ -41,7 +41,7 @@ export const MARKS: readonly Mark[] = [
   { id: 'spears', by: ['spear', 'spear_thrower', 'stone_spear'], make: (w, at, f) => stand(w, at, f, [[k().bar([0, 0, 0], [0.5, 0, 3], 0.06, '#7a5636').bar([0.5, 0, 3], [0.56, 0, 3.35], 0.13, '#cfc9ba', 0, 0.02), [0, 1, 2, 3].map(i => ({ x: i * 0.45, y: i * 0.2, yaw: i * 0.3 - 0.4 }))]]) },
   { id: 'shelter', by: ['shelter', 'permanent_shelter'], make: (w, at, f) => stand(w, at, f, [[from('tent'), [{ ...O, s: 1.45 }]]]) },
   { id: 'net', by: ['net', 'fishing', 'fishing_rod'], make: (w, at, f) => stand(w, at, f, [[netRack(), [O]]]) },
-  { id: 'hearth', by: ['campfire', 'controlled_fire', 'fire', 'hearth'], make: (w, at, f) => { stand(w, at, f, [[K.hearth(), [O]], [K.flame(), [{ ...O, s: 1.5 }, { x: 0.12, y: 0.1, s: 1.1, yaw: 1 }]]]); const z = w.land(at[0], at[1]); w.fire(at[0], at[1], z + 1, 1.7).smoke(at[0], at[1], z + 1.4, { n: 10, r: 0.42, rise: 9, col: '#cfc8bb', life: 9, drift: 2 }); stand(w, at, f, [[K.person(skins[0]), [{ x: -1.9, y: 0.5, yaw: -1.3, tint: cloths[0] }, { x: 1.6, y: 0.9, yaw: 2.1, tint: cloths[1], s: 0.95 }]]]); } },
+  { id: 'hearth', by: ['campfire', 'controlled_fire', 'fire', 'hearth'], make: (w, at, f) => { stand(w, at, f, [[K.hearth(), [O]], [K.flame(), [{ ...O, s: 1.5 }, { x: 0.12, y: 0.1, s: 1.1, yaw: 1 }]]]); const z = w.land(at[0], at[1]); w.fire(at[0], at[1], z + 1, 1.7).smoke(at[0], at[1], z + 1.4, { n: 10, r: 0.42, rise: 9, drift: 2 }); stand(w, at, f, [[K.person(skins[0]), [{ x: -1.9, y: 0.5, yaw: -1.3, tint: cloths[0] }, { x: 1.6, y: 0.9, yaw: 2.1, tint: cloths[1], s: 0.95 }]]]); } },
   { id: 'hides', by: ['cloth', 'sewing', 'scraped_hide', 'horse_hide'], make: (w, at, f) => stand(w, at, f, [[hides(), [O]]]) },
   { id: 'woodpile', by: ['hafted_tool', 'composite_tool', 'handaxe'], make: (w, at, f) => stand(w, at, f, [[block(), [O]]]) },
   { id: 'painted', by: ['art', 'red_ochre', 'divje_babe_flute', 'music'], make: (w, at, f) => stand(w, at, f, [[painted(), [O]]]) },
