@@ -13,15 +13,17 @@ import { ambienceForEra, setAmbience } from '@/lib/craft/audio';
 import { cn } from '@/lib/utils';
 import { nearLine } from '@/lib/near';
 import type { Engine } from '@/lib/engine';
-import type { CombineResult, HintView, ProcessResult, ActionId } from '@/lib/types';
+import { ALL_STAGES, type Stages } from '@/lib/sandbox/stages';
+import type { NextMove } from './sandbox/useNextMove';
+import type { CombineResult, ProcessResult, ActionId } from '@/lib/types';
 
 type Outcome = (CombineResult & { key: number }) | null;
 
 const SPEAK_IN_PLACE = true;
 
 function OutcomeCard({
-  result, onUse, onOpen, engine,
-}: { result: NonNullable<Outcome>; onUse: (id: string) => void; onOpen: (id: string) => void; engine: Engine }) {
+  result, onOpen, engine,
+}: { result: NonNullable<Outcome>; onOpen?: (id: string) => void; engine: Engine }) {
   if (result.status === 'error') return null;
   // The workbench answers a refusal where it happens (a quiet note by the things themselves);
   // only finds get a card. The old boxed cards stay below for callers without a workbench.
@@ -132,7 +134,7 @@ function OutcomeCard({
   // (even by a new route) keeps the snappier card — it is not the ceremony's
   // subject
   if (result.status === 'new') {
-    return <DiscoveryCeremony result={result} onUse={onUse} onOpen={onOpen} />;
+    return <DiscoveryCeremony result={result} onOpen={onOpen} />;
   }
 
   const n = result.node;
@@ -157,42 +159,31 @@ function OutcomeCard({
         <span className="oc-route mono">{result.a.n} + {result.b.n}</span>
       </div>
       <div className="oc-actions">
-        <button className="chip" onClick={() => onUse(n.id)} title="Put it on the bench">Use</button>
-        <button className="chip only-narrow" onClick={() => onOpen(n.id)}>Read</button>
+        {onOpen && <button className="chip" onClick={() => onOpen(n.id)}>Read about it</button>}
       </div>
       <span className="sr">{`${n.n}, already known`}</span>
     </motion.div>
   );
 }
 
-function HintButton({ hint, onRequest }: { hint: HintView; onRequest: () => void }) {
-  if (hint.targetId) return <button className="chip" disabled title="Your hint is on the line to the left">Hint shown</button>;
-  const label = hint.stuck ? 'Stuck? Get a nudge' : 'Hint';
-  return (
-    <button className={cn('chip hint-btn', hint.stuck && 'warm')} onClick={onRequest}>
-      {label}
-    </button>
-  );
-}
-
 export function Bench({
-  engine, active, result, hint, hintError, onCombine, onBegin, onOpen, onUse, onProcess, onRequestHint, onDropHint, stuckHint,
+  engine, active, result, onCombine, onBegin, onOpen, onUse, onProcess, next, stages = ALL_STAGES, guiding = false,
 }: {
   engine: Engine;
   /** The workspace view is showing (the bench sleeps otherwise). */
   active: boolean;
   result: Outcome;
-  hint: HintView;
-  hintError: string | null;
   onCombine: (ids: string[], opts?: { player?: boolean }) => CombineResult;
   onProcess: (id: string, action: ActionId) => ProcessResult;
   onBegin: () => void;
   onOpen: (id: string) => void;
   onUse: (id: string) => void;
-  onRequestHint: () => void;
-  onDropHint: () => void;
-  /** Suggest a merge after a quiet spell with nothing new. false: wait quietly; undefined: no hint line at all. */
-  stuckHint?: boolean;
+  /** The recipe for a stuck player: when it is up, and whether something else has the screen. Left out: never shown. */
+  next?: NextMove & { visible: boolean };
+  /** Which parts of the workspace are on screen yet. Left out: all of them. */
+  stages?: Stages;
+  /** The first-time guide is speaking. */
+  guiding?: boolean;
 }) {
   const sceneFx = useRef<SceneFxHandle>(null);
   // the bed of sound that belongs to how far the player has come; only while the workspace is showing
@@ -202,57 +193,39 @@ export function Bench({
     return () => setAmbience(null);
   }, [active, eraId]);
   const trail = engine.path().slice(-26);
-  const reach = engine.withinReach().length;
-  // one short line of guidance: onboarding first, then the hint, then nothing
-  let line: React.ReactNode = null;
-  if (engine.coached === 0) {
-    line = <>Tap <b>Stone</b> twice to knock two together — or pick a technique on the right and work one thing.</>;
-  } else if (engine.coached === 1) {
-    line = <>Most attempts make nothing. That is normal — smash, brush, or try something else.</>;
-  } else if (hint.targetId && hint.text) {
-    line = <>{hint.text}</>;
-  } else if (hint.coach) {
-    line = <>{hint.coach}</>;
-  } else if (engine.order.length < 9) {
-    line = <>Work one thing with your hands, bring several together, discover. Every find is a new ingredient.</>;
-  }
+  const reach = stages.has('reach') ? engine.withinReach().length : 0;
+  const step = next?.step ?? null;
 
   return (
     <div id="bench">
       <div id="bench-stage">
         <SceneFx ref={sceneFx} active={active} />
-        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={hint.action}
+        <Workbench engine={engine} active={active} onCombine={onCombine} onProcess={onProcess} onBegin={onBegin} onInspect={onOpen} hintAction={step?.action ?? null} stages={stages} guiding={guiding || !!step}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />
 
         <div id="outcome" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
-            {result && <OutcomeCard key={result.key} result={result} onUse={onUse} onOpen={onOpen} engine={engine} />}
+            {result && <OutcomeCard key={result.key} result={result} onOpen={stages.has('inspect') ? onOpen : undefined} engine={engine} />}
           </AnimatePresence>
         </div>
       </div>
 
-      <div id="bench-foot" data-wb-avoid>
-      {stuckHint !== undefined && <StuckHint engine={engine} active={active && stuckHint} />}
-      <div id="bench-bar">
-        <p className={cn('guide', hint.targetId && engine.coached === 2 && 'is-hint')} aria-live="polite">
-          <span className="guide-t">{hintError ?? line}</span>
-          {hint.targetId && engine.coached === 2 && !hintError && (
-            <button className="guide-x" onClick={onDropHint} aria-label="Dismiss hint">
-              <svg width="9" height="9" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg>
-            </button>
-          )}
-        </p>
-        <div className="bar-right">
-          <ScenePicker era={engine.currentEra().id} />
-          <span className="reach mono" title="Undiscovered entries that a pair you already hold can make">
-            <b className="num">{reach}</b> within reach
-          </span>
-          {engine.coached === 2 && <HintButton hint={hint} onRequest={onRequestHint} />}
-        </div>
-      </div>
+      {next && <StuckHint step={step} visible={active && next.visible} onUse={onUse} onDismiss={next.dismiss}
+        onAction={a => window.dispatchEvent(new CustomEvent('evo:take-technique', { detail: a }))} />}
 
-      <div id="trail">
+      <div id="bench-foot" data-wb-avoid data-empty={!stages.has('trail') && !stages.has('scenes') ? '' : undefined}>
+      {(stages.has('scenes') || stages.has('reach')) && <div id="bench-bar">
+        <span />
+        <div className="bar-right">
+          {stages.has('scenes') && <ScenePicker era={engine.currentEra().id} />}
+          {stages.has('reach') && <span className="reach mono stage-in" title="Undiscovered entries that things you already hold can make">
+            <b className="num">{reach}</b> within reach
+          </span>}
+        </div>
+      </div>}
+
+      {stages.has('trail') && <div id="trail" className="stage-in">
         <span className="trail-lbl mono">Your path</span>
         <div id="trail-items">
           {trail.map((n, i) => (
@@ -265,7 +238,7 @@ export function Bench({
             </span>
           ))}
         </div>
-      </div>
+      </div>}
       </div>
     </div>
   );

@@ -7,13 +7,14 @@ import { sortDiscoveries } from '@/lib/chronology';
 import { cn } from '@/lib/utils';
 import type { Engine } from '@/lib/engine';
 import { emitHere } from '@/lib/characters/bus';
+import { ALL_STAGES, type Stages } from '@/lib/sandbox/stages';
 import type { Discovery } from '@/lib/types';
 
 const RARITY_LABEL: Record<string, string> = {
   common: 'Common', uncommon: 'Uncommon', rare: 'Rare', hidden: 'Hidden find',
 };
 /** How many items the rail shows at once when it is not filtered. */
-const RAIL_LIMIT = 12;
+const RAIL_LIMIT = 24;
 /** How far back in the path counts as "recently used" for that choice. */
 const RAIL_RECENT = 24;
 /** A long list (a filter, an era, "Show all") is drawn this many at a time: thousands of tiles at once freeze the page. */
@@ -49,14 +50,18 @@ const setOpenStored = (v: boolean) => {
   window.setTimeout(() => window.dispatchEvent(new Event('evo:layout')), 340);
 };
 
+const NONE: readonly string[] = [];
+
 export function InventoryRail({
-  engine, slotA, slotB, highlightId, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
+  engine, slotA, slotB, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
 }: {
   engine: Engine;
   slotA: string | null;
   slotB: string | null;
-  /** Item a hint or the onboarding line points at. */
-  highlightId: string | null;
+  /** Items the next step needs (components/sandbox/useNextMove.ts): they glow, and come to the front of the short list. */
+  highlightIds?: readonly string[];
+  /** Which parts of the inventory are on screen yet. Left out: all of them. */
+  stages?: Stages;
   onPick: (id: string) => void;
   onDrop: (which: 'a' | 'b', id: string) => void;
   onBenchDrop: (id: string, clientX: number, clientY: number) => void;
@@ -92,7 +97,7 @@ export function InventoryRail({
   if (capped) {
     const rank = new Map<string, number>();
     engine.path().slice(-RAIL_RECENT).reverse().forEach((n, i) => { if (!rank.has(n.id)) rank.set(n.id, i + 1); });
-    const score = (n: Discovery) => (engine.isFresh(n.id) ? 0 : (rank.get(n.id) ?? RAIL_RECENT + 1));
+    const score = (n: Discovery) => (highlightIds.includes(n.id) ? -1 : engine.isFresh(n.id) ? 0 : (rank.get(n.id) ?? RAIL_RECENT + 1) + (potential.get(n.id) === 'done' ? 1e6 : 0));
     list = [...list].sort((a, b) => score(a) - score(b)).slice(0, RAIL_LIMIT);
   }
   const hiddenCount = all.length - list.length;
@@ -128,11 +133,11 @@ export function InventoryRail({
     <aside id="rail" aria-label="Your discoveries" data-open={open ? 'true' : 'false'} data-wb-avoid={open ? '' : 'off'}>
       <div className="rail-head">
         <span className="mono">Inventory · {all.length}</span>
-        <button type="button" className="rail-hide mono" aria-expanded={open} aria-controls="inv"
-          onClick={() => { emitHere('inventory-close', undefined, 'ui'); setOpenStored(false); }}>Hide</button>
+        {stages.has('hands') && <button type="button" className="rail-hide mono" aria-expanded={open} aria-controls="inv"
+          onClick={() => { emitHere('inventory-close', undefined, 'ui'); setOpenStored(false); }}>Hide</button>}
       </div>
 
-      <div className="rail-tools">
+      {stages.has('filters') && <div className="rail-tools stage-in">
         <div className="searchbox">
           <svg width="12" height="12" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none"
             style={{ color: 'var(--bone-4)', flex: 'none' }} aria-hidden="true">
@@ -149,16 +154,16 @@ export function InventoryRail({
             Hide used up · {doneCount}
           </button>
         )}
-      </div>
+      </div>}
 
-      <div className="rail-filters">
+      {stages.has('filters') && engine.erasReached().length > 1 && <div className="rail-filters stage-in">
         <button className="chip" aria-pressed={!era} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(null); }}>All</button>
         {engine.erasReached().map(e => (
           <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(e.id); }}>
             {e.name}
           </button>
         ))}
-      </div>
+      </div>}
 
       <div id="inv">
         {groups.size === 0 && <div className="inv-era mono">No match</div>}
@@ -172,7 +177,7 @@ export function InventoryRail({
           if (!g?.length) return null;
           return (
             <div key={e.id} className="inv-group">
-              <div className="inv-era mono">{e.name} · {inEra.get(e.id)}</div>
+              {stages.has('filters') && <div className="inv-era mono">{e.name} · {inEra.get(e.id)}</div>}
               <div className="inv-items">
                 {g.map(n => {
                   const p = potential.get(n.id);
@@ -185,7 +190,7 @@ export function InventoryRail({
                         engine.isFresh(n.id) && 'is-new',
                         (slotA === n.id || slotB === n.id) && 'picked',
                         p === 'done' && 'is-done',
-                        highlightId === n.id && 'hinted',
+                        highlightIds.includes(n.id) && 'hinted',
                       )}
                       style={{ touchAction: 'none' }}
                       onPointerDown={ev => { emitHere('inventory-drag-item', { itemId: n.id }, 'ui'); armItemDrag(ev, {
@@ -195,18 +200,18 @@ export function InventoryRail({
                         getSlots: () => slots.current,
                         onDrop,
                         onBenchDrop,
-                        onLongPress: (x, y) => onContextMenu(x, y, n.id),
+                        onLongPress: (x, y) => { if (stages.has('inspect')) onContextMenu(x, y, n.id); },
                       }); }}
                       onClick={() => { emitHere('inventory-pick-item', { itemId: n.id }, 'ui'); onPick(n.id); }}
-                      onContextMenu={ev => { ev.preventDefault(); onContextMenu(ev.clientX, ev.clientY, n.id); }}
+                      onContextMenu={ev => { ev.preventDefault(); if (stages.has('inspect')) onContextMenu(ev.clientX, ev.clientY, n.id); }}
                       aria-label={`${n.n}. ${RARITY_LABEL[n.rar]}.${p === 'done' ? ' Used up.' : ''} Put on the bench.`}
                     >
                       <Glyph node={n} />
                       <span className="nm">{n.n}</span>
-                      <span className={`dot r-${n.rar}`} aria-hidden="true" />
+                      {stages.has('inspect') && <span className={`dot r-${n.rar}`} aria-hidden="true" />}
                     </button>
-                    <button type="button" className="item-i mono" onClick={() => onInspect(n.id)}
-                      aria-label={`Inspect ${n.n}`} title="Inspect: read about it">i</button>
+                    {stages.has('inspect') && <button type="button" className="item-i mono" onClick={() => onInspect(n.id)}
+                      aria-label={`Inspect ${n.n}`} title="Inspect: read about it">i</button>}
                     </div>
                   );
                 })}

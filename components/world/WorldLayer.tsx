@@ -127,7 +127,9 @@ export function WorldLayer({ engine, version, active }: { engine: Engine; versio
   // fetch the Earth when the browser is idle, so the first reveal does not wait for it
   useEffect(() => {
     if (!playback().enabled) return;
-    preloadEarth(() => { const scene = earthModule()?.earthHost().scene; if (scene) void import('@/components/kardashev/sync').then(x => x.syncEarth(scene, engine)); });
+    // … but not in the first moments, when the bench itself is being drawn for the first time
+    const wait = window.setTimeout(() => preloadEarth(() => { const scene = earthModule()?.earthHost().scene; if (scene) void import('@/components/kardashev/sync').then(x => x.syncEarth(scene, engine)); }), 12_000);
+    return () => window.clearTimeout(wait);
   }, [engine]);
 
   // leaving the page while something plays must not leave the bus, or the

@@ -234,6 +234,8 @@ export function Landing({
   const begin = useCallback((journey: boolean, again = false) => {
     if (phaseRef.current !== 'idle') return;
     onBegin();
+    // the pressed button is about to vanish: focus left on it draws its outline over the game
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     sound.unlock();
     replaying.current = again;
 

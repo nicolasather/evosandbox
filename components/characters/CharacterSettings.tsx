@@ -42,26 +42,12 @@ export function CharacterSettings({ save, onClose }: { save: CrewSave; onClose: 
       <Toggle label="Object pranks" hint="Vex may send a loose bench piece home. You can pick it up again at once." checked={s.objectPranks} disabled={off} onChange={v => set({ objectPranks: v })} />
       <Toggle label="Play with the screen" hint="They bump, pat and knock the pieces about, and sometimes wander into a hazard. Never in Civilization." checked={s.worldPlay} disabled={off} onChange={v => set({ worldPlay: v })} />
       <Toggle label="Screen tricks" hint="Out at one side and in at the other, holes in the floor, a heading kicked to pieces. Only for show: nothing is pressed or changed, and it all goes back." checked={s.tricks} disabled={off || !s.worldPlay} onChange={v => set({ tricks: v })} />
-      <Toggle label="Press harmless buttons" hint="They may tap answer buttons and panel toggles. Never reset, delete or buy anything." checked={s.pressButtons} disabled={off || !s.worldPlay} onChange={v => set({ pressButtons: v })} />
       <Toggle label="Wrong-answer pranks" hint="Vex may point at a clearly marked joke choice. It never selects or submits anything." checked={s.answerPranks} disabled={off} onChange={v => set({ answerPranks: v })} />
       <Toggle label="Play and skits" hint="They wander, joke around and put on little scenes between themselves." checked={s.ambientSkits} disabled={off} onChange={v => set({ ambientSkits: v })} />
-      <Toggle label="Item dimension dives" hint="While you inspect something, one may fly into its 3D space. Close it mid-flight and they shout until you inspect it again." checked={s.dives} disabled={off} onChange={v => set({ dives: v })} />
+      <Toggle label="Item dimension dives" hint="While you inspect something, one may fly into its 3D space. Close it mid-flight and they call for help for a moment." checked={s.dives} disabled={off} onChange={v => set({ dives: v })} />
       <Toggle label="Speech bubbles" hint="A few words, one at a time." checked={s.dialogue} disabled={off} onChange={v => set({ dialogue: v })} />
       <Toggle label="Reduce their motion" hint="Always follows your system setting; this only reduces it further." checked={s.reducedMotion} onChange={v => set({ reducedMotion: v })} />
       <button type="button" className="crew-link" onClick={() => crewStore.resetRelationships()}>Reset their history together</button>
-    </div>
-  );
-}
-
-/** A tiny first-run note, asked in-world at a quiet moment, before anything is ever done on the bench. */
-export function CharacterDisclosure({ onAnswer }: { onAnswer: (accept: boolean) => void }) {
-  return (
-    <div className="crew-ask" role="group" aria-label="Crew bench turns">
-      <p>Kip may now and then try a real combination on the bench for you, using only things you own. Failed pieces go back to the backpack. You can switch this off any time in the crew settings.</p>
-      <div className="crew-btns">
-        <button type="button" onClick={() => onAnswer(true)}>Fine by me</button>
-        <button type="button" onClick={() => onAnswer(false)}>No thanks</button>
-      </div>
     </div>
   );
 }

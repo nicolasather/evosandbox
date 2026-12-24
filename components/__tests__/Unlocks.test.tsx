@@ -62,13 +62,15 @@ describe('top bar and unlocks', () => {
 });
 
 describe('unlock notice', () => {
-  it('names the feature and where to look, and is silent while hidden', () => {
+  it('names the feature and what it is for, keeps the title bar down, and is silent while hidden', () => {
     const f = FEATURES.find(x => x.id === 'graph')!;
     const { container, rerender } = render(<UnlockNotice feature={f} onDone={noop} hidden={false} />);
     expect(container.textContent).toContain('Graph');
-    expect(container.textContent).toContain(f.where);
+    expect(container.textContent).toContain(f.line);
+    expect(document.documentElement).toHaveClass('top-pin');
     rerender(<UnlockNotice feature={f} onDone={noop} hidden />);
     expect(container.textContent).toBe('');
+    expect(document.documentElement).not.toHaveClass('top-pin');
     rerender(<UnlockNotice feature={null} onDone={noop} hidden={false} />);
     expect(container.textContent).toBe('');
   });

@@ -59,6 +59,12 @@ describe('scheduling', () => {
     t.tick(FIRST_MS + 3_999, ctx()); expect(t.phase).toBe('idle');
     t.tick(FIRST_MS + 4_000, ctx()); expect(t.phase).toBe('open');
   });
+  it('gives way to the next step: no new question, and an open one folds', () => {
+    const t = new Tutor(rng, 0);
+    t.tick(FIRST_MS, ctx({ giveWay: true })); expect(t.phase).toBe('idle');
+    t.tick(FIRST_MS + 4_000, ctx()); expect(t.phase).toBe('open');
+    t.tick(FIRST_MS + 5_000, ctx({ giveWay: true })); expect(t.phase).toBe('folded');
+  });
   it('folds to "?" when ignored, then slips away, then comes back later', () => {
     const t = new Tutor(rng, 0);
     t.tick(FIRST_MS, ctx()); const q = t.shown!.q.id;

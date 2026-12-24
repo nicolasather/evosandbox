@@ -12,6 +12,7 @@ import { progressOf } from '../unlocks/useUnlocks';
 import { unlockedFor } from '../unlocks/registry';
 import { profile } from '../profile/store';
 import { DAILY, DAILY_BY_ID, eraIndex, type DailyDef, type DailyKind } from './catalog';
+import { offersDaily } from './offered';
 import type { DailyState } from './store';
 
 /** Hand-written names and lines for the 30 objectives (the catalogue only has placeholders). */
@@ -58,9 +59,9 @@ export function feasibleKinds(engine: Engine): Set<DailyKind> {
   if (engine.withinReach(false).length > 0) out.add('discover-new');
   if (made.length >= 2) { out.add('inspect-object'); out.add('study-history'); }
   if (engine.known.length > 0) out.add('try-technique');
-  if (profile.get().museum.length > 0) out.add('visit-museum');
+  if (offersDaily('visit-museum') && profile.get().museum.length > 0) out.add('visit-museum');
   if (unlockedFor(progressOf(engine)).has('minpath')) out.add('solve-small-path');
-  out.add('inspect-npc');
+  if (offersDaily('inspect-npc')) out.add('inspect-npc');
   // a second route exists only where an owned item has more recipes than it has been made by
   if (made.some(id => { const r = engine.routeCount(id); return r.total > r.found && r.total > 1; })) out.add('new-route');
   return out;

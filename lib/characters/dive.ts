@@ -1,10 +1,13 @@
 /* The dimension dive: while an item is being inspected a creature may fly into its 3D space and orbit it. Close the view while
-   it is inside (or close the whole browser tab) and it is stranded there until that same item is inspected again.
+   it is inside (or close the whole browser tab) and it is stranded there: it calls for help for a few seconds, and is out again when that
+   item is inspected, when it is clicked, or by itself.
    This file is the pure part and the tiny store; components/characters/DiveLayer.tsx draws it. */
 import type { CharacterId } from './types';
 
 export const DIVE_KEY = 'evo.crew.dive.v1';
-export const DIVE_CHANCE = 0.45;
+export const DIVE_CHANCE = 0.22;
+/** how long one that was shut in calls for help before it finds its own way out: a joke, not a task that follows the player about */
+export const SOS_MS = 9_000;
 /** where it comes down when it leaves the model, as a share of the screen's width: the flight and the creature itself meet there */
 export const DIVE_LANDS = 0.55;
 export const DIVE_COOLDOWN_MS = 12_000;

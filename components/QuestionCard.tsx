@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { ERA_ORDER } from '@/lib/learn/knowledge';
 import type { Tutor } from '@/lib/learn/tutor';
 import type { Engine } from '@/lib/engine';
@@ -20,12 +20,20 @@ const CONF: Record<string, string> = { high: 'Well documented', medium: 'Reasona
 const era = (n: number) => (n < 0 ? `${Math.abs(n).toLocaleString('en-GB')} BCE` : `${n} CE`);
 const span = (r: [number, number]) => (r[0] === r[1] ? era(r[0]) : `${era(r[0])} – ${era(r[1])}`);
 
-export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: Engine; busy: boolean }) {
+export function QuestionCard({ tutor, engine, busy, giveWay = false }: { tutor: Tutor; engine: Engine; busy: boolean; giveWay?: boolean }) {
   useSyncExternalStore(tutor.subscribe, tutor.getVersion, () => 0);
   const phase = tutor.phase;
   const shown = tutor.shown;
 
   useEffect(() => { if (phase === 'open' && shown) emitHere('question-open', { id: shown.q.id }, 'game'); }, [phase, shown]);
+
+  // on a phone the card would cover the whole bench: it waits as its "?" until it is touched
+  const asked = useRef<string | null>(null);
+  useEffect(() => {
+    if (phase !== 'open' || !shown || asked.current === shown.q.id) return;
+    asked.current = shown.q.id;
+    if (window.matchMedia?.('(max-width: 560px)').matches) tutor.fold(Date.now());
+  }, [phase, shown, tutor]);
 
   // what was answered before is not asked again
   useEffect(() => { tutor.load(); }, [tutor]);
@@ -36,13 +44,13 @@ export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: En
       tutor.tick(Date.now(), {
         eraIndex: Math.max(0, ERA_ORDER.indexOf(engine.currentEra().id)),
         discoveries: engine.found.size,
-        busy,
+        busy, giveWay,
         knows: a => engine.knows(a),
         reachedDs: engine.reachedDs(),
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [tutor, engine, busy]);
+  }, [tutor, engine, busy, giveWay]);
 
   if (phase === 'idle' || !shown) return null;
   const q = shown.q;
@@ -75,7 +83,7 @@ export function QuestionCard({ tutor, engine, busy }: { tutor: Tutor; engine: En
         <ul className="qc-a">
           {shown.order.map(a => (
             <li key={a}>
-              <button type="button" data-crew-press="answer" className={shown.faded.includes(a) ? 'is-faded' : ''} disabled={phase === 'wrong'}
+              <button type="button" className={shown.faded.includes(a) ? 'is-faded' : ''} disabled={phase === 'wrong'}
                 onClick={() => { const r = tutor.answer(a, Date.now(), { knows: k => engine.knows(k), isPending: k => engine.isPending(k) }, k => engine.teach(k)); /* the real result of the tutor, never the button that was pressed */ if (r) emitHere('question-answer-correct-or-wrong', { correct: r === 'right' }); }}>
                 {a}
               </button>

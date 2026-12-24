@@ -6,6 +6,7 @@ import { playClip } from '@/lib/characters/animator';
 import { characterBus } from '@/lib/characters/bus';
 import { getClip } from '@/lib/characters/clips';
 import { crewProgress } from '@/lib/characters/progress';
+import { INTRODUCTIONS } from '@/lib/characters/introductions';
 import { crewStore } from '@/lib/characters/store';
 import { retentionBus } from '@/lib/retention/bus';
 import * as bench from '@/lib/craft/bus';
@@ -151,7 +152,15 @@ describe('the stage', () => {
     window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener: () => undefined, removeEventListener: () => undefined, addListener: () => undefined, removeListener: () => undefined, onchange: null, dispatchEvent: () => false })) as never;
   });
 
-  it('shows only Kip at the start, as one labelled, keyboard-operable button; the drawn creature is hidden from assistive tech', () => {
+  /** Kip has been earned and has introduced himself */
+  const metKip = () => { crewProgress.report({ made: 3, eraIndex: 0 }); crewStore.update(c => ({ ...c, unlocked: { kip: 0 }, ceremonySeen: { kip: true } })); };
+
+  it('nobody is there before the first finds, not even the settings button', () => {
+    render(<CharacterStage mode="main-evolution" gate={false} />);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+  });
+  it('shows only Kip first, as one labelled, keyboard-operable button; the drawn creature is hidden from assistive tech', () => {
+    metKip();
     const { container } = render(<CharacterStage mode="main-evolution" gate={false} />);
     expect(screen.getAllByRole('button', { name: /Kip/ })).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /Vex/ })).toBeNull();
@@ -164,6 +173,7 @@ describe('the stage', () => {
     off();
   });
   it('has a settings control available in every mode, with every behaviour toggleable and persisted', () => {
+    metKip();
     render(<CharacterStage mode="decipher" gate={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Crew settings' }));
     for (const label of ['Show the crew', 'Autonomous bench turns', 'Object pranks', 'Wrong-answer pranks', 'Play and skits', 'Speech bubbles', 'Reduce their motion']) {
@@ -174,8 +184,13 @@ describe('the stage', () => {
     fireEvent.click(screen.getByLabelText(/Show the crew/));
     expect(crewStore.get().settings.enabled).toBe(false);
     expect(screen.queryByRole('button', { name: /Kip/ })).toBeNull();
+    // and there is a way back
+    expect(screen.getByRole('button', { name: 'Crew settings' })).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Show the crew/));
+    expect(crewStore.get().settings.enabled).toBe(true);
   });
   it('lets the player switch a single character off', () => {
+    metKip();
     render(<CharacterStage mode="survival" gate={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Crew settings' }));
     fireEvent.click(screen.getByRole('checkbox', { name: /Kip/ }));
@@ -189,18 +204,25 @@ describe('the stage', () => {
     unmount();
     expect(characterBus._size()).toBe(before);
   });
-  it('brings Vex and Orra in once, from real progress, and remembers it', () => {
+  it('each one comes in once, from real progress, by introducing itself, and it is remembered', () => {
     jest.useFakeTimers();
+    crewStore.update(c => ({ ...c, unlocked: { kip: 0 }, ceremonySeen: { kip: true } }));
     render(<CharacterStage mode="survival" gate={false} />);
     act(() => crewProgress.report({ made: 25, eraIndex: 0 }));
-    act(() => { jest.advanceTimersByTime(1500); });
-    expect(screen.getByRole('button', { name: /Vex/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Orra/ })).toBeNull();
-    act(() => { jest.advanceTimersByTime(6000); });
+    expect(screen.queryByRole('button', { name: /Vex, / })).toBeNull();
+    act(() => { jest.advanceTimersByTime(3500); });
+    const card = screen.getByRole('dialog', { name: /Vex introduces/ });
+    for (let i = 0; i < INTRODUCTIONS.vex.lines.length * 2 + 3 && screen.queryByRole('dialog', { name: /Vex introduces/ }); i++) act(() => { fireEvent.click(card); jest.advanceTimersByTime(20); });
+    act(() => { jest.advanceTimersByTime(500); });
+    expect(screen.queryByRole('dialog', { name: /introduces/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /Vex, / })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Orra, / })).toBeNull();
     expect(crewStore.get().ceremonySeen.vex).toBe(true);
     const unlockedAt = crewStore.get().unlocked.vex;
     act(() => crewProgress.report({ made: 40, eraIndex: 0 }));
+    act(() => { jest.advanceTimersByTime(6000); });
     expect(crewStore.get().unlocked.vex).toBe(unlockedAt);
+    expect(screen.queryByRole('dialog', { name: /introduces/ })).toBeNull();
     jest.useRealTimers();
   });
 });

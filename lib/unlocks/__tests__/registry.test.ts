@@ -1,4 +1,4 @@
-import { ERA_IDS, FEATURES, requirementText, ruleHolds, unlockedFor } from '../registry';
+import { ALL_FEATURES, ERA_IDS, FEATURES, requirementText, ruleHolds, SWITCHED_OFF, unlockedFor } from '../registry';
 import { parseUnlockMemory } from '../store';
 
 describe('unlock rules', () => {
@@ -6,38 +6,38 @@ describe('unlock rules', () => {
     expect(unlockedFor({ made: 0, eraIndex: 0 }).size).toBe(0);
   });
 
-  it('opens the bench-side features by discoveries, in order', () => {
+  it('opens the bench-side features by discoveries, one door at a time', () => {
     const at = (made: number) => unlockedFor({ made, eraIndex: 0 });
-    expect(at(7).has('archive')).toBe(false);
-    expect(at(8).has('archive')).toBe(true);
-    expect(at(7).has('graph')).toBe(false);
-    expect(at(8).has('graph')).toBe(true);
-    expect(at(8).has('quiz')).toBe(true);
-    expect(at(8).has('companion')).toBe(true);
-    expect(at(12).has('journal')).toBe(true);
-    expect(at(19).has('collection')).toBe(false);
-    expect(at(20).has('collection')).toBe(true);
-    expect(at(20).has('timeline')).toBe(false); // needs an era
+    const order = FEATURES.filter(f => f.rule.made !== undefined && !f.rule.era).sort((a, b) => a.rule.made! - b.rule.made!);
+    order.forEach((f, i) => {
+      expect(at(f.rule.made! - 1).has(f.id)).toBe(false);
+      expect(at(f.rule.made!).size).toBe(i + 1); // nothing else opens with it
+      expect(at(f.rule.made!).has(f.id)).toBe(true);
+    });
+    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'quiz', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline']);
+  });
+
+  it('the Museum, Trade, Scenarios and Visitors are switched off: they never open and are nowhere listed', () => {
+    const all = unlockedFor({ made: 9999, eraIndex: ERA_IDS.length - 1 });
+    for (const id of ['museum', 'trade', 'events', 'visitors', 'minpath'] as const) {
+      expect(SWITCHED_OFF.has(id)).toBe(true);
+      expect(all.has(id)).toBe(false);
+      expect(FEATURES.some(f => f.id === id)).toBe(false);
+      expect(ALL_FEATURES.some(f => f.id === id)).toBe(true); // kept, to be switched on again
+    }
   });
 
   it('keeps the optional layer closed until its milestones', () => {
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('trade') }).has('eggs')).toBe(true);
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('metallurgy') }).has('eggs')).toBe(true);
     expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('agriculture') }).has('eggs')).toBe(false);
-    expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('science') }).has('events')).toBe(false); // discoveries too
-    expect(unlockedFor({ made: 50, eraIndex: ERA_IDS.indexOf('science') }).has('events')).toBe(true);
-    expect(unlockedFor({ made: 50, eraIndex: ERA_IDS.indexOf('trade') }).has('events')).toBe(false);
-    expect(unlockedFor({ made: 7, eraIndex: ERA_IDS.indexOf('settlement') }).has('visitors')).toBe(true);
   });
 
   it('opens the rest era by era and never earlier', () => {
     const era = (id: string) => unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf(id as never) });
-    expect(era('settlement').has('timeline')).toBe(true);
-    expect(era('fire').has('timeline')).toBe(false);
-    expect(era('agriculture').has('museum')).toBe(true);
-    expect(era('trade').has('trade')).toBe(true);
+    expect(era('agriculture').has('world')).toBe(true);
+    expect(era('fire').has('world')).toBe(false);
     expect(era('science').has('lab')).toBe(true);
-    expect(era('electric').has('minpath')).toBe(true);
   });
 
   it('is chronological: the feature list never asks for an earlier era than the one before it', () => {
@@ -69,8 +69,8 @@ describe('unlock rules', () => {
 
   it('says what is still needed', () => {
     const f = FEATURES.find(x => x.id === 'graph')!;
-    expect(requirementText(f, id => id)).toBe('Make 8 discoveries');
-    const m = FEATURES.find(x => x.id === 'museum')!;
+    expect(requirementText(f, id => id)).toBe('Make 12 discoveries');
+    const m = FEATURES.find(x => x.id === 'world')!;
     expect(requirementText(m, id => `the ${id} era`)).toBe('Reach the agriculture era');
   });
 });

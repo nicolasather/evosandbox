@@ -79,14 +79,25 @@
 #bench-stage:has(.wb) #outcome{min-height:0}
 #outcome > *{pointer-events:auto;max-width:min(520px,92%)}
 #outcome .oc-msg,#outcome .oc-nudge,#outcome .oc-near{text-shadow:0 0 10px var(--ink-0),0 0 3px var(--ink-0)}
-#outcome .oc-win{border:0;background:none;padding:0;gap:14px;
-  text-shadow:0 0 12px var(--ink-0),0 0 3px var(--ink-0)}
+/* the title bar is down: the card moves out from under it */
+:root.immersive:is(.top-pin,.top-show) #outcome{translate:0 calc(var(--top) - 24px)}
+#outcome{transition:translate .34s cubic-bezier(.2,.8,.2,1)}
+/* what was just made: one compact card in the middle, gone again after a while (the thing itself stays on the ground) */
+#outcome .oc-win{grid-template-columns:auto auto auto;width:auto;max-width:min(560px,92%);gap:16px;padding:9px 16px 10px;border:1px solid var(--line-2);border-top:2px solid var(--ochre);
+  background:color-mix(in srgb,var(--ink-1) 92%,transparent);box-shadow:0 12px 32px var(--shadow,rgba(0,0,0,.35));animation:ocLeave .8s 9s ease-in forwards}
+#outcome .oc-win:hover,#outcome .oc-win:focus-within{animation-play-state:paused}
+@keyframes ocLeave{to{opacity:0;translate:0 -10px;visibility:hidden}}
+#outcome .oc-win .oc-tag{font-family:var(--fs-ui);font-size:13px;letter-spacing:0;text-transform:none}
+#outcome .oc-win .oc-name{font-size:30px}
+#outcome .oc-win .oc-route{font-family:var(--fs-ui);font-size:14px;letter-spacing:0;color:var(--bone-3)}
+#outcome .oc-win .chip{font-family:var(--fs-ui);font-size:13px;letter-spacing:0;text-transform:none}
 #outcome .oc-art{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 
 /* the foot strip: guidance, hints, the path — floating, no bars */
 #bench-foot{position:absolute;left:0;right:0;bottom:0;z-index:8;pointer-events:none;
   background:linear-gradient(0deg,color-mix(in srgb,var(--ink-0) 80%,transparent),transparent);
   padding-top:12px}
+#bench-foot[data-empty]{background:none;padding-top:0}
 #bench-foot > *{pointer-events:none}
 @media (min-width:901px){
   /* the foot starts where the inventory ends, so nothing dims it */
@@ -99,6 +110,8 @@
 #bench-foot .guide{color:var(--bone-2)}
 #bench-bar{border-top:0;padding:4px 16px 2px;min-height:0}
 #trail{border-top:0;background:none;padding:2px 16px 10px;min-height:0}
+/* the round buttons in the corner have their own ground: the foot ends before them */
+@media (min-width:901px){#bench-foot{padding-right:142px}#bench-foot #trail,#bench-foot #bench-bar{padding-right:0}}
 .scene-pick{position:static;opacity:.8}
 .scene-pick .sp-name{min-width:96px}
 .sp-btn{background:none;border-color:transparent}
@@ -113,7 +126,8 @@
   transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
 #rail[data-open="false"]{transform:translateX(-102%);visibility:hidden;
   transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear .32s}
-#rail .rail-head{border-bottom:0;padding:14px 16px 6px}
+#rail .rail-head{border-bottom:0;padding:14px 16px 8px}
+#rail .rail-head .mono,#rail-tab{font-family:var(--fs-ui);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--bone-2)}
 .rail-hide{color:var(--bone-3);padding:2px 6px;border:1px solid transparent}
 .rail-hide:hover{color:var(--bone);border-color:var(--line-2)}
 #rail .rail-tools{border-bottom:0;padding:4px 14px 6px}
@@ -122,11 +136,11 @@
   border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
   backdrop-filter:blur(4px);transition:color .18s,border-color .18s}
 #rail-tab:hover{color:var(--bone);border-color:var(--ochre)}
-#rail #inv{padding:0 6px 90px}
-#rail .inv-era{padding:12px 12px 3px;background:none;text-shadow:0 0 6px var(--ink-0)}
+#rail #inv{padding:6px 6px 90px}
+#rail .inv-era{padding:12px 12px 3px;position:static;background:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .inv-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 0;padding:0 4px}
 
-.item-wrap{position:relative;min-width:0}
+.item-wrap{position:relative;min-width:0;display:flex}
 #rail .item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   gap:3px;width:100%;min-height:0;padding:8px 2px 6px;text-align:center;overflow:visible;
   border:0;border-left:0;background:none;box-shadow:none;
@@ -139,7 +153,7 @@
 #rail .item:hover .g{transform:translateY(-2px) scale(1.08);
   filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) drop-shadow(0 0 8px color-mix(in srgb,var(--ochre) 30%,transparent))}
 #rail .item .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;
-  max-width:100%;font-size:11.5px;line-height:1.2;transform:none;text-shadow:0 0 6px var(--ink-0)}
+  max-width:100%;font-size:13px;line-height:1.2;transform:none;text-shadow:0 0 6px var(--ink-0)}
 #rail .item:hover .nm{transform:none;color:var(--bone)}
 #rail .item .dot{position:absolute;top:10px;right:14px}
 #rail .item.picked{background:none;border-left-color:transparent;transform:none}
@@ -155,11 +169,13 @@
 
 /* Inspect: a small, deliberate button — never implied by choosing or dragging */
 .item-i{position:absolute;top:8px;left:12px;width:20px;height:20px;border-radius:50%;
-  display:grid;place-items:center;font-size:10px;line-height:1;color:var(--bone-4);
-  border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
-  opacity:.55;transition:opacity .18s,color .18s,border-color .18s}
+  display:grid;place-items:center;font-size:12px;line-height:1;text-transform:none!important;letter-spacing:0;color:var(--bone-3);
+  border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
+  opacity:0;transition:opacity .18s,color .18s,border-color .18s}
+/* with a mouse it comes with the pointer; it never sits on a drawing nobody asked about */
 .item-wrap:hover .item-i,.item-i:focus-visible{opacity:1;color:var(--bone);border-color:var(--ochre)}
-@media (hover:none){.item-i{opacity:.8;width:24px;height:24px}}
+/* a finger has no hover: the letter shows on the piece that was touched last (a long press opens the same page) */
+@media (hover:none){.item-i{opacity:0;pointer-events:none;width:26px;height:26px}.item-wrap:focus-within .item-i{opacity:1;pointer-events:auto}}
 
 /* the world arrives layer by layer: the item stagger targets the wrappers now */
 #app[data-reveal="2"] #inv .item-wrap:nth-child(n+2) .item{animation:itemIn .7s cubic-bezier(.2,.7,.2,1) both}
@@ -243,3 +259,90 @@
   #rail .item .g{transition:none}
   #rail .item.hinted .g{animation:none}
 }
+
+/* ── the 3D place (components/scene3d): it brings its own light and lets the page through where it should ── */
+.scene-3d{position:absolute;inset:0 0 var(--news-h,0px);   /* it ends where the news line begins: nothing opaque may lie on the picture */
+  opacity:0;transition:opacity .5s ease}
+.scene-3d.on{opacity:1}
+.scene-3d canvas{display:block;width:100%;height:100%}
+#scene.is3d{opacity:1;-webkit-mask-image:none;mask-image:none}
+#scene.is3d:not(.on){opacity:0}
+#scene.is3d .scene-layer{opacity:0;transition-duration:.6s}
+#scene.is3d .scene-layer *{animation-play-state:paused!important}
+.sp-3d{font-size:10px;width:auto;padding:0 6px;color:var(--bone-3)}
+.sp-3d[aria-pressed="true"]{color:var(--ochre)}
+/* on a full picture the drawings of the pieces need a ground of their own: a patch of the page, soft at its edge */
+.scene-solid #bench .wb-body:not(.wb-part) .wb-art::before{content:"";position:absolute;inset:-9%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ink-0) 88%,transparent) 52%,color-mix(in srgb,var(--ink-0) 55%,transparent) 76%,transparent)}
+.scene-solid #bench .wb-lbl{padding:1px 7px 2px;border-radius:3px;color:var(--bone);background:color-mix(in srgb,var(--ink-0) 78%,transparent);text-shadow:none}
+.scene-solid #bench .wb-empty{place-items:center;color:var(--bone-2);text-shadow:none}
+.scene-solid #bench .wb-empty > span{display:block;padding:10px 18px;border-radius:4px;background:color-mix(in srgb,var(--ink-0) 82%,transparent)}
+.scene-solid #bench-foot{background:linear-gradient(0deg,color-mix(in srgb,var(--ink-0) 90%,transparent) 30%,transparent)}
+.scene-solid #bench-foot :is(.reach,.trail-lbl,.sp-k){color:var(--bone-2)}
+:root[data-theme="cartoon"] .wb-lbl,:root[data-theme="cartoon"] .wb-empty > span{border-radius:999px!important}
+
+/* a find over the bench: the card swings in, light runs across it once, the picture lands */
+#outcome .oc-win.is-lit{position:relative;overflow:hidden;transform-origin:50% 0}
+#outcome .oc-win.is-lit::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:34%;pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ochre) 30%,transparent) 45%,color-mix(in srgb,#fff 46%,transparent) 55%,transparent);animation:oc-sweep .95s .22s cubic-bezier(.4,0,.2,1) both}
+#outcome .oc-win.is-lit .oc-art{animation:oc-land .62s .08s cubic-bezier(.2,1.5,.4,1) both}
+#outcome .oc-win.is-lit .oc-name{animation:oc-write .5s .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes oc-sweep{to{left:120%}}
+@keyframes oc-land{from{opacity:0;transform:translateY(-26px) rotate(-24deg) scale(1.5)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes oc-write{from{opacity:0;transform:translateY(10px);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:normal}}
+@media (prefers-reduced-motion:reduce){#outcome .oc-win.is-lit::after{display:none}#outcome .oc-win.is-lit :is(.oc-art,.oc-name){animation:none}}
+
+/* on a phone the card of a new find is one line: the bench under it is small */
+@media (max-width:720px){
+  #outcome .oc-win{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:7px 10px 8px;max-width:calc(100vw - 76px)}
+  #outcome .oc-win .oc-art{width:40px;height:40px}
+  #outcome .oc-win .oc-name{font-size:21px;line-height:1.1}
+  #outcome .oc-win :is(.oc-tag,.oc-route){font-size:12px}
+  #outcome .oc-win .oc-actions{grid-column:auto;margin:0}
+  #outcome .oc-win .oc-actions .chip{flex:none;width:34px;height:34px;min-height:0;padding:0;font-size:0}
+  #outcome .oc-win .oc-actions .chip::after{content:"i";font:italic 600 17px/1 var(--fs-display)}
+  .sx-guide-text{font-size:24px}
+}
+@media (max-width:720px){
+  #outcome .oc-win .oc-name{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  /* one voice at a time: while the bench answers, the guide is silent */
+  .sx-guide{transition:opacity .3s}
+  body:has(:is(#outcome > *,.wb-note)) .sx-guide:not([data-step="pair"]){opacity:0;visibility:hidden}
+  .wb-rail .wb-rail-left{display:none}
+  /* the open row of hands stands where undo, clear and sound were: they move up beside its handle */
+  #bench:has(.wb-rail[data-folded="false"]) .wb-tools{bottom:calc(var(--wb-pb,0px) + 92px)}
+}
+/* a remark of the bench waits under the card of a new find, not across it */
+#v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}
+
+/* behind the inventory the picture is only a hint, right up to the last column; then it opens */
+@media (min-width:901px){.scene-solid #rail:not([data-hidden]){background:linear-gradient(90deg,color-mix(in srgb,var(--ink-0) 93%,transparent),color-mix(in srgb,var(--ink-0) 84%,transparent) 78%,color-mix(in srgb,var(--ink-0) 52%,transparent) 93%,transparent)}}
+
+/* on a large screen everything one reads or presses grows with it */
+@media (min-width:1700px){
+  :root{--rail-w:362px}
+  #rail .item .g{width:56px;height:56px}
+  #rail .item .nm{font-size:15px}
+  #rail .inv-era,#rail .rail-filters .chip,#rail .inv-more{font-size:12px}
+  .wb-rail-row{grid-template-columns:repeat(2,74px)}
+  .wb-rail .wb-act{width:74px;height:62px}
+  .wb-rail .wb-act svg{scale:1.15}
+  .wb-rail .wb-act span.mono,.wb-rail-h,.wb-rail-left{font-size:13.5px}
+  .wb-rail-tab{font-size:14.5px}
+  #bench .wb-lbl{font-size:13px}
+  #bench-foot .trail-item,#bench-foot .trail-lbl,#bench-foot .reach,#bench-foot .sp-v{font-size:12.5px}
+  #bench .wb-empty{font-size:13px}
+  #top .tab,#top .mono{font-size:12.5px}
+}
+
+/* the page of a piece is open: the empty bench says nothing behind it */
+body:has(#panel.open) #bench .wb-empty{opacity:0}
+/* over a full picture a remark needs ground of its own to be read */
+.scene-solid #bench .wb-note{padding:9px 16px 10px;border-radius:4px;color:var(--bone);background:color-mix(in srgb,var(--ink-0) 86%,transparent);text-shadow:none}
+.scene-solid #bench .wb-note em{color:var(--bone-2)}
+.scene-solid .remember{padding:10px 18px;border-radius:4px;color:var(--bone-2);background:color-mix(in srgb,var(--ink-0) 82%,transparent)}
+.scene-solid .remember span{color:var(--bone-3)}
+
+/* the opening lines lie on a breath of paper, so that no tree or animal runs through the words */
+.scene-solid .sx-guide::before{content:"";position:absolute;z-index:-1;inset:-34px -70px -26px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink-0) 78%,transparent),color-mix(in srgb,var(--ink-0) 52%,transparent) 55%,transparent)}
+.scene-solid .sx-guide-skip{color:var(--bone-2,var(--bone))}

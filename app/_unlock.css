@@ -27,28 +27,24 @@
 .tab.unlock-fresh{background-color:transparent}
 
 /* ── 2. THE "UNLOCKED" NOTICE ─────────────────────────────────────────── */
-.un{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:9400;display:flex;justify-content:center;
-  pointer-events:none;perspective:900px}
-.un-card{pointer-events:auto;position:relative;display:grid;gap:6px;justify-items:center;text-align:center;cursor:pointer;
-  min-width:min(420px,88vw);max-width:min(560px,92vw);padding:18px 30px 22px;border-radius:0;
-  border:1px solid rgba(var(--guide-glow-rgb,217,178,106),.55);
-  background:linear-gradient(180deg,rgba(var(--guide-glow-rgb,217,178,106),.12),rgba(8,8,10,.86) 55%);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bone,#e8e4dc);font:inherit;
-  box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
-  transform-origin:50% 100%;animation:unIn .9s cubic-bezier(.2,.85,.2,1) both,unFloat 5s ease-in-out .9s infinite alternate}
-.un-card::before,.un-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--guide-glow,var(--ochre,#d9b26a));pointer-events:none}
-.un-card::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
-.un-card::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.un-kick{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--guide-glow,var(--ochre,#d9b26a));animation:unSheen 3s ease-in-out infinite}
-.un-name{font-family:var(--fs-3d,inherit);font-size:clamp(28px,4.4vw,46px);line-height:1.05;text-transform:uppercase;letter-spacing:.1em;color:var(--bone,#e8e4dc);
-  text-shadow:0 -1px 0 rgba(255,255,255,.5),0 1px 0 #8a8a8a,0 2px 0 #777,0 3px 0 #646464,0 4px 0 #515151,0 5px 0 #3e3e3e,0 6px 0 #2e2e2e,0 14px 16px rgba(0,0,0,.6)}
-.un-line{max-width:46ch;font-size:clamp(13px,1.5vw,16px);line-height:1.5;color:rgba(232,228,220,.82)}
-.un-where{margin-top:2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--guide-glow,var(--ochre,#d9b26a));opacity:.9}
-.un-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--guide-glow,var(--ochre,#d9b26a));opacity:.7;transform-origin:0 50%;animation:unBar linear both}
-@keyframes unIn{from{opacity:0;transform:translate3d(0,40px,-260px) rotateX(24deg);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes unFloat{from{transform:translateY(0) rotateX(0)}to{transform:translateY(-6px) rotateX(1.5deg)}}
-@keyframes unSheen{0%,100%{opacity:.65}50%{opacity:1}}
+.un{position:fixed;left:50%;bottom:calc(var(--nav-h,0px) + var(--news-h,0px) + 28px);z-index:9400;translate:-50% 0;pointer-events:none;width:max-content;max-width:min(360px,92vw)}
+.un[data-at]{bottom:auto}
+.un[data-at="above"]{top:auto}
+.un-card{pointer-events:auto;position:relative;display:grid;gap:3px;text-align:left;cursor:pointer;padding:13px 18px 16px;font:inherit;color:var(--bone);
+  background:var(--ink-1);border:2px solid var(--ochre);box-shadow:0 18px 44px var(--shadow,rgba(0,0,0,.4));animation:unIn .5s cubic-bezier(.2,1.35,.4,1) both}
+.un[data-at="below"] .un-card{transform-origin:50% 0}
+.un[data-at="above"] .un-card{transform-origin:50% 100%}
+/* the pointer: a corner of the card turned towards the control */
+.un[data-at]::before{content:"";position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;rotate:45deg;background:var(--ink-1);border:solid var(--ochre);border-width:2px 0 0 2px;z-index:1;top:-7px;animation:unDot .3s .15s ease-out both}
+.un[data-at="above"]::before{top:auto;bottom:-7px;border-width:0 2px 2px 0}
+.un-kick{justify-self:start;font-size:13px;font-weight:700;color:var(--ochre)}
+.un-name{font-family:var(--fs-display);font-size:30px;line-height:1.05}
+.un-line{font-size:15px;line-height:1.4;color:var(--bone-2)}
+.un-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ochre);opacity:.55;transform-origin:0 50%;animation:unBar linear both}
+@keyframes unIn{from{opacity:0;transform:translateY(-10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes unDot{from{opacity:0}to{opacity:1}}
 @keyframes unBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (max-width:900px){.un[data-at]{left:50%!important}.un[data-at]::before{display:none}}
 
 /* ── 3. NEW WINGS IN THE HUB ──────────────────────────────────────────── */
 .hub-new{font-weight:600;color:var(--guide-glow,var(--ochre,#d9b26a));letter-spacing:.3em}
@@ -91,7 +87,7 @@
   .guide-glow,.unlock-fresh,.unlock-fresh-wrap[data-new] .top-slot,.unlock-fresh-wrap[data-new]>*{animation:none;
     box-shadow:inset 0 0 14px 2px rgba(var(--guide-glow-rgb,217,178,106),.5),0 0 10px 1px rgba(var(--guide-glow-rgb,217,178,106),.3);
     background-color:rgba(var(--guide-glow-rgb,217,178,106),.12)}
-  .un-card,.un-kick,.un-bar,.guide-hint:not(.ready) .guide-text::before,.cg .cg-title::after{animation:none}
+  .un-card,.un[data-at]::before,.un-bar,.guide-hint:not(.ready) .guide-text::before,.cg .cg-title::after{animation:none}
   .un-bar{display:none}
   .cg .cg-title,.cg .cg-slide,.cg[data-phase="slides"] .cg-title{transition:none;transform:translateY(-50%)}
   .cg .cg-slide{transform:none}

@@ -58,6 +58,16 @@ const silkscreen = localFont({
   display: 'swap',
   preload: false,
 });
+/* The pixel theme's reading face. Silkscreen has capitals only and runs half as wide again as the other themes' type, which pushed
+   labels out of their boxes; Jersey 10 is as narrow as they are, has small letters, and its size is matched to theirs here, so a
+   layout made for one theme holds in this one. */
+const jersey = localFont({
+  src: [{ path: '../public/fonts/jersey-10-latin-400-normal.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-jersey',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'size-adjust', value: '142%' }],
+});
 const fredoka = localFont({
   src: [
     { path: '../public/fonts/fredoka-400-normal.woff2', weight: '400', style: 'normal' },
@@ -142,7 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${bungee.variable} ${silkscreen.variable} ${fredoka.variable}`}
+      className={`${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${bungee.variable} ${silkscreen.variable} ${jersey.variable} ${fredoka.variable}`}
     >
       <head>
         {/* Developer Beta only: re-point localStorage at the beta's own keys before any app code runs */}

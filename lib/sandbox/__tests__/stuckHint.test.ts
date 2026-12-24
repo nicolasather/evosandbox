@@ -1,78 +1,81 @@
 import { Engine } from '@/lib/engine';
+import { gameScale } from '@/lib/kardashev/engine';
 import { playDb } from '@/lib/processing';
-import { HINT_LINES, SAME_LINES, lineParts, pickLine, pickMergeIdea } from '@/lib/sandbox/stuckHint';
+import { pickNextStep } from '@/lib/sandbox/nextStep';
+import { ALL_STAGES, STAGE_AT, STAGE_ORDER, stagesFor } from '@/lib/sandbox/stages';
+import { stuckDelay, STUCK_AGAIN_MS, STUCK_HINT_FIRST_MS, STUCK_HINT_MS, STUCK_MISS_MS } from '@/lib/sandbox/stuckHint';
+import { FEATURES } from '@/lib/unlocks/registry';
 
-const fresh = () => new Engine(playDb);
-const eraOf = (e: Engine, id: string) => e.db.eras.findIndex(x => x.id === e.get(id)!.era);
-
-/** Make the first ready merge, `steps` times. */
-function play(e: Engine, steps: number, check?: () => void) {
-  for (let i = 0; i < steps; i++) {
-    check?.();
-    const n = e.db.nodes.find(n => !e.has(n.id) && e.isRecipeUnlocked(n.id) && n.rec.some(r => r.every(x => e.holds(x))));
-    if (!n) return;
-    e.combineMany(n.rec.find(r => r.every(x => e.holds(x)))!);
-  }
+/** Do exactly what the step says. */
+function follow(e: Engine, hands = true) {
+  const s = pickNextStep(e, { hands });
+  if (!s) return null;
+  const before = e.found.size;
+  if (s.action) e.process(s.items[0].id, s.action); else e.combineMany(s.items.map(n => n.id), { player: true });
+  return { step: s, grew: e.found.size > before };
 }
 
-describe('stuck hint: what to merge', () => {
-  it('suggests held pieces that really make something new', () => {
-    const e = fresh();
-    play(e, 120, () => {
-      const idea = pickMergeIdea(e)!;
-      expect(idea).not.toBeNull();
-      expect(idea.ids.every(i => e.holds(i))).toBe(true);
-      expect(e.recipeOf(idea.ids)).toBe(idea.result);
-      expect(e.has(idea.result)).toBe(false);
-      expect(e.isRecipeUnlocked(idea.result)).toBe(true);
-    });
-  });
-
-  it('stays on the current era while it has a ready merge', () => {
-    const e = fresh();
-    play(e, 200, () => {
-      const now = e.db.eras.findIndex(x => x.id === e.currentEra().id);
-      const hasNow = e.db.nodes.some(n => !n.hidden && !e.has(n.id) && eraOf(e, n.id) === now && e.isRecipeUnlocked(n.id)
-        && n.rec.some(r => r.every(x => e.holds(x))));
-      if (hasNow) expect(eraOf(e, pickMergeIdea(e)!.result)).toBe(now);
-    });
-  });
-
-  it('does not repeat the previous suggestion while others exist', () => {
-    const e = fresh();
-    play(e, 20);
-    const first = pickMergeIdea(e, [], () => 0)!;
-    expect(pickMergeIdea(e, [first.result], () => 0)!.result).not.toBe(first.result);
-  });
-
-  it('is accepted by the engine as a discovery', () => {
-    const e = fresh();
-    const idea = pickMergeIdea(e)!;
-    expect(e.combineMany(idea.ids).status).toBe('new');
+describe('when a player counts as stuck', () => {
+  it('waits longest in the quiet, helps a newcomer sooner, and answers a row of misses almost at once', () => {
+    expect(stuckDelay({ made: 9, misses: 0, dismissed: false })).toBe(STUCK_HINT_MS);
+    expect(stuckDelay({ made: 0, misses: 0, dismissed: false })).toBe(STUCK_HINT_FIRST_MS);
+    expect(stuckDelay({ made: 9, misses: 3, dismissed: false })).toBe(STUCK_MISS_MS);
+    expect(stuckDelay({ made: 9, misses: 9, dismissed: true })).toBe(STUCK_AGAIN_MS);
   });
 });
 
-describe('stuck hint: wording', () => {
-  const idea = { result: 'r', ids: ['wood', 'stone'], names: ['Wood', 'Stone'] };
-  const say = (line: string, i = idea) => lineParts(line, i).map(p => p.text).join('');
-
-  it('has many different phrasings', () => {
-    expect(new Set([...HINT_LINES, ...SAME_LINES]).size).toBeGreaterThanOrEqual(30);
-    HINT_LINES.forEach(l => expect(say(l)).toContain('Wood and Stone'));
+describe('the next step', () => {
+  it('starts with a major invention, from two things a new player holds', () => {
+    const e = new Engine(playDb);
+    const s = pickNextStep(e, { hands: false })!;
+    expect(s.action).toBeNull();
+    expect(s.items.every(n => e.holds(n.id))).toBe(true);
+    expect(e.isMajor(s.result.id)).toBe(true);
   });
 
-  it('words a pair of the same thing separately', () => {
-    const twice = { result: 'r', ids: ['stone', 'stone'], names: ['Stone', 'Stone'] };
-    expect(SAME_LINES).toContain(pickLine(twice));
-    SAME_LINES.forEach(l => expect(say(l, twice)).not.toMatch(/\{/));
+  it('never asks for the hands while the techniques are not on screen', () => {
+    const e = new Engine(playDb);
+    for (let i = 0; i < 12; i++) { const r = follow(e, false)!; expect(r.step.action).toBeNull(); expect(r.grew).toBe(true); }
   });
 
-  it('does not reuse a phrasing straight away', () => {
-    const first = pickLine(idea, [], () => 0);
-    expect(pickLine(idea, [first], () => 0)).not.toBe(first);
+  it('always works, and leads into the next era', () => {
+    const e = new Engine(playDb);
+    let i = 0;
+    for (; i < 90 && e.currentEra().id === 'origins'; i++) expect(follow(e)!.grew).toBe(true);
+    expect(e.currentEra().id).toBe('fire');
   });
 
-  it('lists larger assemblies', () => {
-    expect(say('{x}', { result: 'r', ids: ['a', 'b', 'c'], names: ['A', 'B', 'C'] })).toBe('A, B and C');
+  it('carries a player who follows every step to the last era without one wrong word', () => {
+    const e = new Engine(playDb, { scale: gameScale() });
+    let i = 0;
+    for (; i < 240 && e.currentEra().id !== 'simulation'; i++) { const f = follow(e, e.found.size > 7); expect([f?.step.result.id, f?.grew]).toEqual([f?.step.result.id, true]); }
+    expect(e.currentEra().id).toBe('simulation');
+  }, 120_000);
+
+  it('offers something else after one was sent away', () => {
+    const e = new Engine(playDb);
+    const a = pickNextStep(e)!, b = pickNextStep(e, { skip: new Set([a.result.id]) })!;
+    expect(b.result.id).not.toBe(a.result.id);
   });
+
+  it('a find made from a shown recipe counts as helped in the journal, one made alone does not', () => {
+    const e = new Engine(playDb);
+    e.combineMany(['stone', 'wood']);
+    expect(e.journal().noHintPercent).toBe(100);
+    const s = pickNextStep(e)!;
+    e.noteShown(s.result.id);
+    e.combineMany(s.items.map(n => n.id));
+    expect(e.journal().noHintPercent).toBe(50);
+  });
+});
+
+describe('the workspace fills up one thing at a time', () => {
+  it('is empty at the start', () => { expect(stagesFor(0).size).toBe(0); });
+  it('never brings two new things on the same discovery, counting the doors of the unlock registry too', () => {
+    const at = [...STAGE_ORDER.map(id => STAGE_AT[id]), ...FEATURES.filter(f => f.rule.made && !f.rule.era).map(f => f.rule.made!)];
+    // the title bar and the Earth tab in it arrive together on purpose
+    expect(at.length - new Set(at).size).toBe(1);
+    expect(STAGE_AT.topbar).toBe(FEATURES.find(f => f.id === 'earth')!.rule.made);
+  });
+  it('is complete for an advanced player', () => { expect(stagesFor(999)).toEqual(ALL_STAGES); });
 });

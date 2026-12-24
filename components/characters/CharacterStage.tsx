@@ -8,15 +8,17 @@ import { chooseAct, runAct, curve, LINES, type ActId, type ActPort, type Materia
 import { carryOn, cruise, flyPath, leapPath, middle, shadowAt } from '@/lib/characters/leap';
 import { clawAt, inClaw, lose } from '@/lib/characters/hands';
 import { seen, Stagecraft } from '@/lib/characters/stagecraft';
-import { chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
+import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
 import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
 import { startSprings } from '@/lib/characters/physics';
 import { TRAITS_OF } from '@/lib/characters/world/catalogue';
 import type { RClass } from '@/lib/processing/reactions';
-import { CharacterDisclosure, CharacterSettings } from './CharacterSettings';
+import { CharacterSettings } from './CharacterSettings';
 import { CharacterPrankTag, CharacterSpeechBubble } from './CharacterSpeechBubble';
-import { CharacterUnlockCeremony } from './CharacterUnlockCeremony';
+import { CrewIntro } from './CrewIntro';
+import { isAttentionClaimed } from '@/lib/attention';
+import { isWorldBusy } from '@/lib/world/bus';
 import { actionRegistry } from '@/lib/characters/actions';
 import { playClip, type Playing } from '@/lib/characters/animator';
 import { attachRetentionBridge } from '@/lib/characters/bridge';
@@ -90,8 +92,9 @@ const DEV = process.env.NEXT_PUBLIC_ENABLE_DEV_TOOLS === 'true' && process.env.N
 const EDGE_DIR: Record<Edge, number> = { bottom: 0, right: -90, top: 180, left: 90 };
 
 /** Where words, buttons and pictures sit on screen right now (leaf elements only; the crew's own parts are ignored). */
-function contentBoxes(): DOMRect[] {
-  const out: DOMRect[] = [];
+/** what is on the screen, and how bad it is to stand in front of it: worst before something one can press */
+function contentBoxes(): { r: DOMRect; bad: number }[] {
+  const out: { r: DOMRect; bad: number }[] = [];
   const vw = window.innerWidth, vh = window.innerHeight;
   const media = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO)$/;
   document.querySelectorAll<HTMLElement>('body *').forEach(el => {
@@ -100,7 +103,8 @@ function contentBoxes(): DOMRect[] {
     if (!media.test(el.tagName) && !el.textContent?.trim()) return;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.right < 0 || r.top > vh || r.left > vw) return;
-    out.push(r);
+    if (r.width > vw * 0.9 && r.height > vh * 0.5) return; // the background is everywhere
+    out.push({ r, bad: el.closest('button,a,input,select,textarea') ? 5 : 1 });
   });
   return out;
 }
@@ -145,11 +149,15 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const [ready, setReady] = useState(mode !== 'main-evolution');
   const [line, setLine] = useState<ShownLine | null>(null);
   const [prankFor, setPrankFor] = useState<CharacterId | null>(null);
-  const [appeared, setAppeared] = useState<Partial<Record<CharacterId, boolean>>>({ kip: true });
+  const [appeared, setAppeared] = useState<Partial<Record<CharacterId, boolean>>>({});
+  /** who is introducing itself right now, large, with everything else dark */
   const [ceremony, setCeremony] = useState<CharacterId | null>(null);
+  const intro = useRef<CharacterId | null>(null);
+  const quietSince = useRef(0);
+  const introAt = useRef(-Infinity);
   const [panel, setPanel] = useState(false);
-  const [ask, setAsk] = useState(false);
-  const [tucked, setTucked] = useState(false);
+  /** out of the way: '1' = a window is open, 'tab' = a page to read (Graph, Archive, …), where they come out only for that page's own tricks */
+  const [tucked, setTucked] = useState<false | '1' | 'tab'>(false);
   const [emote, setEmote] = useState<{ id: CharacterId; mode: CharacterMode } | null>(null);
   const emoteFor = emote && emote.mode === mode ? emote.id : null;
   const setEmoteFor = (id: CharacterId | null) => setEmote(id ? { id, mode } : null);
@@ -226,7 +234,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   const getGeo = useCallback((): Geo => {
     const de = document.documentElement;
-    return makeGeo(de.clientWidth, de.clientHeight, size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
+    // the world news line, once it is there, is the floor they walk on: they never stand in front of the headlines
+    return makeGeo(de.clientWidth, de.clientHeight - (parseFloat(de.style.getPropertyValue('--news-h')) || 0), size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
   }, []);
 
   /** the shadow on the ground under a creature (null: there is no ground there, it is on a wall) */
@@ -281,12 +290,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const scored: { s: number; score: number }[] = [];
     for (let s = 0; s < g.P; s += 24) {
       if (others.some(o => gap(s, o) < g.S + 14)) continue;
-      const p = pointAt(g, s), b = boxAt(g, p.x, p.y, rotAt(g, s));
+      const p = pointAt(g, s); if (p.edge === 'top' || p.y < 96 + g.S) continue; // the title bar comes down there: nobody settles in front of its buttons
+      const b = boxAt(g, p.x, p.y, rotAt(g, s));
       const x0 = b.x - 12, x1 = b.x + g.S + 12, y0 = b.y - 12, y1 = b.y + g.S + 12;
       let score = 0;
-      for (const r of boxes) {
+      for (const { r, bad } of boxes) {
         const ix = Math.min(r.right, x1) - Math.max(r.left, x0), iy = Math.min(r.bottom, y1) - Math.max(r.top, y0);
-        if (ix > 0 && iy > 0) score += ix * iy;
+        if (ix > 0 && iy > 0) score += ix * iy * bad;
       }
       scored.push({ s, score });
     }
@@ -518,7 +528,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** A place in the quiet middle of the screen for a visit: the one with the least content under it, clear of the others. */
   const pickRoomSpot = useCallback((c: CharacterId): { x: number; y: number } | null => {
     const g = getGeo();
-    const boxes = contentBoxes();
+    const boxes = contentBoxes().map(b => b.r);
     const others = CHARACTER_IDS.filter(o => o !== c && actors.current[o]).map(o => {
       const st = place.current[o]; return st.free ?? pointAt(g, st.s);
     });
@@ -646,7 +656,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** One of the new actions (lib/characters/acts): the stage gives it a small port onto the screen. */
   const performAct = useCallback(async (c: CharacterId, forced?: ActId | TrickId): Promise<'done' | 'cancelled' | 'skipped'> => {
     const lane = laneRef.current, actor = actors.current[c];
-    if (!lane || !actor || actor.dataset.act || reducedRef.current || gateRef.current || lane.dataset.tucked || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
+    if (!lane || !actor || actor.dataset.act || reducedRef.current || gateRef.current || lane.dataset.tucked === '1' || modeRef.current === 'civilization' || document.querySelector('#ws-tab-civ[aria-selected="true"]')) return 'skipped';
     const st = crewStore.get().settings;
     const g = getGeo();
     const material = (kind: string): Material => {
@@ -659,9 +669,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const others = dir().active().filter(o => actors.current[o] && o !== awayRef.current);
     let scaling: Animation | null = null;
     const tabNow = (): Tab => (document.getElementById('views')?.dataset.current as Tab | undefined) ?? 'other', tab = tabNow();
+    const reading = lane.dataset.tucked === 'tab';
     const inspecting = () => !!document.querySelector('#panel.open .exh-art');
     const trick: TrickId | undefined = forced ? trickOf(forced)?.id
-      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now())?.id : undefined;
+      : st.worldPlay && st.tricks && !onStage.current && !pointerDown.current && Math.random() < 0.62 ? chooseTrick(c, inspecting() && Math.random() < 0.65 ? 'panel' : tab, trickLast.current, Date.now(), Math.random, reading, dir().idleFor() >= STILL_MS)?.id : undefined;
+    if (reading && !trick) return 'skipped';
     const id = trick ?? (forced as ActId | undefined) ?? chooseAct(c, things, others.length, actLast.current, Date.now(), Math.random, readEarth()?.scene ?? null)?.id;
     if (!id) return 'skipped';
     if (trick) { if (onStage.current) return 'skipped'; onStage.current = c; trickLast.current.set(trick, Date.now()); } else actLast.current.set(id as ActId, Date.now());
@@ -669,7 +681,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     stopGlide(c);
     const my = epoch.current;
     // a trick is about what is on the screen: another tab, or a hand on the bench while the lights are out, ends it
-    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(trick === 'spotlight' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
+    const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && (!trick || (tabNow() === tab && !(!forced && TAKES_THE_SCREEN.has(trick) && trick !== 'pointer-orbit' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
     const chased: { el: HTMLElement | null } = { el: null };
     const here = (): Pt => { const s = place.current[c]; const p = s.free ?? pointAt(g, s.s); return { x: p.x, y: p.y, rot: 0 }; };
     const sNear = place.current[c].s;
@@ -707,7 +719,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       },
       lookAt: kind => {
         if (kind === 'scenery') return { x: g.W * (0.3 + Math.random() * 0.4), y: g.H * (0.35 + Math.random() * 0.2) };
-        const boxes = contentBoxes().filter(r => r.width > 40 && r.top > g.S && r.bottom < g.H - 20);
+        const boxes = contentBoxes().map(b => b.r).filter(r => r.width > 40 && r.top > g.S && r.bottom < g.H - 20);
         const r = boxes[Math.floor(Math.random() * boxes.length)];
         return r ? { x: r.left - g.S * 0.4, y: r.bottom + 6 } : null;
       },
@@ -963,6 +975,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       for (let trip = 0; trip < 60 && free(); trip++) {
         // out in the room (an interrupted visit) they come back first; now and then a visit starts
         if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return; }
+        else if (laneRef.current?.dataset.tucked === 'tab') {
+          // a page to read: nobody is there, and once in a while one of them comes out for a trick of that page
+          await new Promise<void>(res2 => window.setTimeout(res2, 9000 + Math.random() * 9000));
+          if (free() && laneRef.current?.dataset.tucked === 'tab' && Math.random() < 0.3 && await performAct(c) === 'cancelled') return;
+          continue;
+        }
         else if (Math.random() < (readEarth() ? 0.7 : 0.5)) {
           const a = await performAct(c);
           if (a === 'cancelled') return;
@@ -1086,7 +1104,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   useEffect(() => {
     const d = dir();
     d.setSettings(save.settings); d.disclosureSeen = save.disclosureSeen;
-    d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && (appeared[c] || c === 'kip')));
+    d.setRoster(CHARACTER_IDS.filter(c => c !== away && save.unlocked[c] !== undefined && appeared[c]));
     if (!save.settings.enabled) cancelAll();
   }, [save, appeared, away, dir, cancelAll]);
 
@@ -1137,14 +1155,18 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     guideActive: !!document.querySelector('.guide-glow, .sx-guide, [data-guide-step]'),
   })), []);
 
-  // real progress → roster. Kip is there from the start; the others arrive with a ceremony, once.
+  // real progress → roster. Each one arrives once, by introducing itself (CrewIntro).
   useEffect(() => {
     const apply = () => {
       for (const id of crewProgress.earned()) {
         const fresh = crewStore.unlock(id);
-        if ((fresh || !crewStore.get().ceremonySeen[id]) && id !== 'kip' && !pending.current.includes(id)) pending.current.push(id);
+        if ((fresh || !crewStore.get().ceremonySeen[id]) && !pending.current.includes(id) && intro.current !== id) pending.current.push(id);
       }
-      for (const c of CHARACTER_IDS) if (crewStore.get().ceremonySeen[c]) setAppeared(a => (a[c] ? a : { ...a, [c]: true }));
+      // on the floor: whoever is earned and has been met ("Start over" sends them all away again)
+      const seen = crewStore.get().ceremonySeen, here = crewProgress.earned().filter(c => seen[c]);
+      // made once, out here: React may run the updater again and again, and a new object each time would restart every effect that reads it
+      const next: Partial<Record<CharacterId, boolean>> = Object.fromEntries(here.map(c => [c, true]));
+      setAppeared(a => (CHARACTER_IDS.every(c => !!a[c] === !!next[c]) ? a : next));
     };
     apply();
     return crewProgress.subscribe(apply);
@@ -1203,8 +1225,11 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     window.addEventListener('wheel', key, { passive: true });
     window.addEventListener('scroll', scroll, { passive: true, capture: true });
     document.addEventListener('visibilitychange', vis);
+    const floor = () => { for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c]) paint(c); };
+    window.addEventListener('evo:layout', floor);
     window.addEventListener('resize', resize);
     return () => {
+      window.removeEventListener('evo:layout', floor);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('evo:piece-drop', piece);
       window.removeEventListener('keydown', key); window.removeEventListener('wheel', key);
@@ -1212,7 +1237,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', resize);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [dir, cancelAll, startIdle, appeared, setS, homeS, play, giveAt, stopGlide]);
+  }, [dir, cancelAll, startIdle, appeared, setS, homeS, paint, play, giveAt, stopGlide]);
 
   // THE scheduler: one timer for the whole crew
   useEffect(() => {
@@ -1251,26 +1276,20 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         el.style.setProperty('--bshift', `${Math.round(shift)}px`);
       }
       // ceremony queue: only at a quiet moment
-      if (!ceremonyBusy.current && pending.current.length && d.calm() && !gateRef.current) {
+      // someone new walks on: when nothing else has the screen and the player's hands are empty, held for two ticks so it never cuts in
+      const still = !intro.current && pending.current.length > 0 && Date.now() - introAt.current > 90_000 && !gateRef.current && !document.hidden && !pointerDown.current && !isAttentionClaimed() && !isWorldBusy()
+        && !document.querySelector('[aria-modal="true"]:not([hidden]),#panel.open') && (modeRef.current !== 'main-evolution' || document.getElementById('views')?.dataset.current === 'work');
+      quietSince.current = still ? quietSince.current + 1 : 0;
+      if (quietSince.current >= 2) {
         const id = pending.current.shift()!;
-        ceremonyBusy.current = true;
-        setAppeared(a => ({ ...a, [id]: true }));
+        quietSince.current = 0; intro.current = id; introAt.current = Date.now(); // one stranger at a time
         setCeremony(id);
-        later(() => {
-          stopGlide(id); setS(id, homeS(id)); face(id, -1);
-          void play([id], 'transform-unlock-evolution', 'major');
-          emitCrew(modeRef.current, 'crew-arrive-together', { characterId: id }, 'crew');
-        }, 120);
-        later(() => { crewStore.markCeremony(id); setCeremony(null); ceremonyBusy.current = false; }, 4200);
       }
-      // the one-time note about bench turns, asked at a natural idle moment
-      const s = crewStore.get();
-      const want = s.settings.enabled && !s.disclosureSeen && actionRegistry.has(modeRef.current, 'bench.tryRandomMerge') && d.calm() && d.idleFor() > 20_000 && d.active().includes('kip');
-      setAsk(a => (a === want ? a : want));
-      const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])');
+      // the other tabs (Graph, Archive, Timeline, Earth) are for reading: nobody stands about on the pages there
+      const elsewhere = modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') !== 'work';
+      const t = gateRef.current || !!document.querySelector('[aria-modal="true"]:not([hidden])') ? '1' as const : elsewhere && 'tab' as const;
       setTucked(x => (x === t ? x : t));
     };
-    const ceremonyBusy = { current: false };
     const id = window.setInterval(tick, 1000);
     const sub = d.speech.subscribe(setLine);
     return () => { window.clearInterval(id); sub(); };
@@ -1293,6 +1312,22 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (c) { const el = actors.current[c]; if (el) bodies.drop(el); stopGlide(c); slots.current[c]?.play.cancel(); delete slots.current[c]; stopIdle(c); roaming.current[c] = false; dir().clearPlaying(c); }
     if (prev) { roaming.current[prev] = false; later(() => { setS(prev, bottomS(getGeo(), window.innerWidth * DIVE_LANDS, 0)); startIdle(prev); void play([prev], 'cheer-two-arm', 'normal'); }, 60); }
   }, [bodies, dir, getGeo, later, play, setS, startIdle, stopGlide, stopIdle]);
+
+  /** where on the floor the small one will be standing when the big one comes down */
+  const landingOf = useCallback(() => { const g = getGeo(), p = pointAt(g, homeS(intro.current ?? 'kip')); return { x: p.x, y: p.y, size: g.S }; }, [getGeo, homeS]);
+  const onIntroduced = useCallback(() => {
+    const id = intro.current; if (!id) return;
+    intro.current = null;
+    crewStore.markCeremony(id);
+    setAppeared(a => ({ ...a, [id]: true }));
+    setCeremony(null);
+    later(() => {
+      stopGlide(id); setS(id, homeS(id)); face(id, -1);
+      const p = pointAt(getGeo(), place.current[id].s); puff(p.x, p.y, 6);
+      void play([id], 'leap-land', 'major');
+      emitCrew(modeRef.current, 'crew-arrive-together', { characterId: id }, 'crew');
+    }, 60);
+  }, [face, getGeo, homeS, later, play, puff, setS, stopGlide]);
 
   /* ── the creature's own controls ──────────────────────────────── */
 
@@ -1318,12 +1353,23 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   const pressEnd = () => window.clearTimeout(pressTimer.current);
   useEffect(() => () => { window.clearTimeout(pressTimer.current); window.clearTimeout(clickTimer.current); window.clearTimeout(prankTimer.current); }, []);
 
-  if (!mounted || !save.settings.enabled) return null;
+  if (!mounted) return null;
+  /* The way to the settings stays as long as anyone has been met, also with the whole crew switched off: it is the only way to call them back. */
+  const met = CHARACTER_IDS.some(c => appeared[c]);
+  const controls = (
+    <>
+      {met && <button ref={settingsBtn} type="button" className="crew-chip" data-tucked={tucked || undefined} aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>
+      </button>}
+      {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
+    </>
+  );
+  if (!save.settings.enabled) return controls;
   const visible = CREW.filter(c => save.unlocked[c.id] !== undefined && appeared[c.id] && save.settings.perCharacter[c.id]);
 
   return (
     <>
-      <div className="crew-lane" ref={laneRef} data-tucked={tucked || !ready ? '1' : undefined} data-mode={mode}>
+      <div className="crew-lane" ref={laneRef} data-tucked={!ready ? '1' : tucked || undefined} data-mode={mode}>
         {visible.map(c => <div key={`${c.id}-ground`} className="crew-ground" aria-hidden="true" ref={el => { grounds.current[c.id] = el; }} />)}
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
@@ -1334,7 +1380,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
                 onPointerDown={() => pressStart(c.id)} onPointerUp={pressEnd} onPointerLeave={() => { pressEnd(); poke(c.id, 'pointer-leaves-character'); }}
                 onPointerEnter={() => poke(c.id, 'pointer-near-character')} />
             </div>
-            {line?.speakerId === c.id && !tucked && <CharacterSpeechBubble line={line} />}
+            {line?.speakerId === c.id && tucked !== '1' && <CharacterSpeechBubble line={line} />}
             {prankFor === c.id && <CharacterPrankTag />}
             {emoteFor === c.id && (
               <div className="crew-emotes" role="group" aria-label={`${c.name} emotes`}>
@@ -1347,12 +1393,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       </div>
       <DiveLayer roster={visible.map(c => c.id)} allowed={mode === 'main-evolution' && !gate && ready && save.settings.dives} reduced={reduced} speak={save.settings.dialogue} onAway={onAway} />
       <div className="crew-sr" aria-live="polite" role="status">{line && save.settings.dialogue ? `${CHARACTERS[line.speakerId].name}: ${line.text}` : ''}</div>
-      <button ref={settingsBtn} type="button" className="crew-chip" aria-label="Crew settings" aria-expanded={panel} aria-haspopup="dialog" onClick={() => setPanel(p => !p)}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2" /><path d="M5 20c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4" /></svg>
-      </button>
-      {panel && <CharacterSettings save={save} onClose={() => { setPanel(false); settingsBtn.current?.focus(); }} />}
-      {ask && !panel && <CharacterDisclosure onAnswer={a => { crewStore.acceptDisclosure(a); setAsk(false); }} />}
-      {ceremony && <CharacterUnlockCeremony id={ceremony} />}
+      {controls}
+      {ceremony && <CrewIntro key={ceremony} id={ceremony} reduced={reduced} landing={landingOf} onDone={onIntroduced} />}
       {DEV && debugLog.length > 0 && <div className="crew-debug">{debugLog.join('\n')}</div>}
     </>
   );

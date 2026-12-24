@@ -7,7 +7,6 @@ describe('crew save', () => {
   it('falls back to defaults on corrupt or old data and never throws', () => {
     for (const bad of [null, 5, 'x', [], { unlocked: 4, settings: 7 }, { v: 99, settings: { enabled: 'yes' } }]) {
       const s = sanitize(bad);
-      expect(s.unlocked.kip).toBeDefined();
       expect(s.settings.enabled).toBe(true);
     }
     localStorage.setItem(CREW_KEY, '{not json');
@@ -38,12 +37,13 @@ describe('crew save', () => {
     crewStore.bump('vex>kip', 'debt'); crewStore.unlock('orra'); crewStore.resetRelationships();
     expect(crewStore.get().affinity).toEqual({}); expect(crewStore.get().unlocked.orra).toBeDefined();
   });
-  it('blank save has Kip present from the start', () => { expect(blankSave().unlocked.kip).toBe(0); });
+  it('nobody is there from the start: each one is earned, and introduces itself', () => { expect(blankSave().unlocked).toEqual({}); expect(blankSave().ceremonySeen).toEqual({}); });
 });
 
 describe('unlock rules', () => {
-  it('Kip at the start, Vex at 20 discoveries, Orra on reaching the Civilization era', () => {
-    expect(earnedCrew({ made: 0, eraIndex: 0 })).toEqual(['kip']);
+  it('nobody at first, Kip after the second find, Vex at 20 discoveries, Orra on reaching the Civilization era', () => {
+    expect(earnedCrew({ made: 1, eraIndex: 0 })).toEqual([]);
+    expect(earnedCrew({ made: 2, eraIndex: 0 })).toEqual(['kip']);
     expect(earnedCrew({ made: 19, eraIndex: 3 })).toEqual(['kip']);
     expect(earnedCrew({ made: 20, eraIndex: 0 })).toEqual(['kip', 'vex']);
     const civ = ERA_ORDER.indexOf('civilization');

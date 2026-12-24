@@ -11,6 +11,7 @@ import { buildRoad, sureDate, yearAtRoad, type Stop } from './timeline3d/model';
 import { periodAt } from './timeline3d/periods';
 import { createTimeScene, type Placed, type TimeScene } from './timeline3d/scene';
 import css from './timeline3d/Timeline.module.css';
+import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* ============================================================================
    TIMELINE — a road through time. The land, the road under the feet, the light
@@ -57,6 +58,7 @@ export function TimelineView({
     // version: the road fills in as the player finds more
     [engine, version, reach]); // eslint-disable-line react-hooks/exhaustive-deps
   const box = useRef<HTMLDivElement>(null), scene = useRef<TimeScene | null>(null), cards = useRef(new Map<string, HTMLElement>()), gates = useRef(new Map<string, HTMLElement>()), roadNow = useRef(road), head = useRef<HTMLElement>(null), /* cards passing behind the heading step back */ quiet = useRef({ x: 0, y: 0 }), first = useRef(true);
+  const touch = useCoarsePointer();
   const [at, setAt] = useState(() => Math.max(0, road.end - 5));
   const [flat, setFlat] = useState(false);
   const [take, setTake] = useState(0);
@@ -124,7 +126,7 @@ export function TimelineView({
         <p>{found ? `${found} of ${all} great finds of humanity on the road so far.` : 'Make something great, and it will take its place beside the road.'}</p>
       </header>
       {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
-      {!flat && <p className={css.hint} data-off={touched || undefined}>Scroll to travel through time. Click a card to open it.</p>}
+      {!flat && <p className={css.hint} data-off={touched || undefined}>{touch ? 'Swipe to travel through time. Tap a card to open it.' : 'Scroll to travel through time. Click a card to open it.'}</p>}
     </section>
   );
 }

@@ -146,6 +146,10 @@ export function SceneFx({ active, ref }: { active: boolean; ref?: Ref<SceneFxHan
     click(x, y) {
       const eng = engine.current;
       if (!eng || !activeRef.current) return null;
+      if (sceneState.touch) { // the 3D place answers for itself
+        const hit = sceneState.touch(x, y); if (!hit || hit === 'sky') return null;
+        unlockAudio(); play(hit === 'water' ? 'plip' : 'puff', { vol: hit === 'alive' ? 0.34 : 0.24, rate: hit === 'alive' ? 1.25 : 0.9 }); return hit === 'water' ? 'water' : 'dust';
+      }
       const vw = window.innerWidth, vh = window.innerHeight;
       eng.reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       pal.current = readPaletteSafe();
@@ -170,7 +174,7 @@ export function SceneFx({ active, ref }: { active: boolean; ref?: Ref<SceneFxHan
     },
     hover(x, y) {
       const eng = engine.current;
-      if (!eng || !activeRef.current) return null;
+      if (!eng || !activeRef.current || sceneState.touch) return null;
       const vw = window.innerWidth, vh = window.innerHeight;
       eng.reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       if (eng.reduced) return null;                    // a resting reaction is exactly the motion reduced motion asks to skip

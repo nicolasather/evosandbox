@@ -17,7 +17,7 @@ it('shows every held worked material as known, with no blank or "Infinity" field
   expect(states.length).toBeGreaterThan(5);
   for (const state of states) {
     engine.states.add(state.id);
-    const { container, unmount } = render(<ExhibitPanel engine={engine} node={engine.get(state.id)!} open onOpen={nothing} onClose={nothing} onHint={() => null} />);
+    const { container, unmount } = render(<ExhibitPanel engine={engine} node={engine.get(state.id)!} open onOpen={nothing} onClose={nothing} />);
     expect(container.querySelector('.exh-name')!.textContent).toBe(state.n);
     expect(container.querySelector('.exh-head')!.textContent).not.toMatch(/Not found yet|NO\. 000/);
     expect(container.textContent).not.toMatch(/Infinity|Not yet discovered/);

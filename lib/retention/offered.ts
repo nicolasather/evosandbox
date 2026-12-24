@@ -1,0 +1,10 @@
+/* What the optional layer may still ask for. A part of the game that is switched off (lib/unlocks/registry.ts, SWITCHED_OFF) takes its
+   goals, secrets and daily tasks with it: nothing on any list is ever impossible. Switched on again, they are back. */
+import { SWITCHED_OFF } from '../unlocks/registry';
+import type { AchievementDef, DailyKind } from './catalog';
+import type { EggDef } from './eggs';
+
+export const offersAchievement = (a: Pick<AchievementDef, 'trigger'>): boolean =>
+  !(a.trigger === 'museum_unique_exhibits' && SWITCHED_OFF.has('museum')) && !(a.trigger === 'npc_unique_encounters' && SWITCHED_OFF.has('visitors'));
+export const offersEgg = (e: Pick<EggDef, 'area' | 'id'>): boolean => !(e.area === 'museum' && SWITCHED_OFF.has('museum')) && !(e.id === 'e50' && SWITCHED_OFF.has('minpath'));
+export const offersDaily = (k: DailyKind): boolean => !(k === 'visit-museum' && SWITCHED_OFF.has('museum')) && !(k === 'inspect-npc' && SWITCHED_OFF.has('visitors'));

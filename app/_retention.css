@@ -12,7 +12,7 @@
 .rsil{opacity:.3;filter:blur(1.1px)}
 
 /* HUD: coin pill + notices, bottom-left */
-.rhud{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.rhud{position:fixed;left:16px;bottom:calc(var(--news-h,0px) + 16px);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
 .rpill-row{display:flex;gap:6px;pointer-events:auto}
 .rpill{display:flex;align-items:center;gap:7px;padding:6px 11px;min-height:32px;border:1px solid var(--line-2);background:var(--glass-panel-a);
   color:var(--bone-2);backdrop-filter:blur(10px);cursor:pointer;transition:border-color .2s,color .2s}
@@ -26,18 +26,22 @@
 .rnote-i i{font-style:normal;font-size:10.5px;color:var(--ochre)}
 @keyframes rIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:900px){.rhud{bottom:calc(var(--nav-h,58px) + 10px)}}
+/* beside the inventory, not over it */
+@media (min-width:901px){.rhud{left:calc(var(--rail-w,280px) + 18px);bottom:calc(var(--news-h,0px) + 84px)}}
 
 /* Collection drawer */
 .rhub-wrap{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(3px)}
-.rhub{width:min(1040px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column;border:1px solid var(--line-2);background:var(--ink-1);color:var(--bone);outline:none}
+.rhub{width:min(1040px,100%);height:min(88dvh,820px);display:flex;flex-direction:column;border:1px solid var(--line-2);background:var(--ink-1);color:var(--bone);outline:none}
 .rhub>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .rhub h2{font-weight:400;font-size:18px;letter-spacing:.02em;display:flex;gap:14px;align-items:baseline}
 .rcoins{font-size:12px;color:var(--ochre)}
-.rtabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 10px;scrollbar-width:none}
+.rtabs{display:flex;flex:none;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 10px;scrollbar-width:none}
 .rtabs button{padding:10px 12px;font-size:12.5px;color:var(--bone-3);border-bottom:2px solid transparent;white-space:nowrap}
 .rtabs button[aria-selected="true"]{color:var(--bone);border-bottom-color:var(--ochre)}
 .rtabs button:hover{color:var(--bone)}
-.rbody{padding:16px 18px 20px;overflow:auto;min-height:0}
+.rbody{padding:16px 18px 20px;overflow:auto;min-height:0;flex:1}
+/* sentences are read, not scanned: they are set as text, never as spaced capitals */
+.rhub :is(.rnote.mono,.rprefs .rdim,.rgoals .rdim,.rdanger>.mono,.rsecrets [data-found="1"] .rdim){font-family:var(--fs-ui);text-transform:none;letter-spacing:0;font-size:12.5px}
 .rbody h3{font-weight:500;font-size:14px;margin:14px 0 8px}
 .rdim{color:var(--bone-4);font-size:11px}
 .rnote{font-size:11px;color:var(--bone-3);line-height:1.55;margin:0 0 12px;max-width:72ch}
@@ -124,7 +128,7 @@
 @media (max-width:900px){.rcomp{bottom:calc(var(--nav-h,58px) + 14px);right:10px;width:64px;height:64px}}
 
 /* visitors */
-.rnpc{position:fixed;left:16px;bottom:88px;z-index:42;width:min(400px,calc(100vw - 32px));display:flex;gap:14px;padding:14px;border:1px solid var(--line-2);border-left:2px solid var(--ochre);background:var(--ink-1);animation:rIn .45s cubic-bezier(.2,.7,.2,1)}
+.rnpc{position:fixed;left:16px;bottom:calc(var(--news-h,0px) + 88px);z-index:42;width:min(400px,calc(100vw - 32px));display:flex;gap:14px;padding:14px;border:1px solid var(--line-2);border-left:2px solid var(--ochre);background:var(--ink-1);animation:rIn .45s cubic-bezier(.2,.7,.2,1)}
 .rnpc-art{flex:none;width:112px;color:var(--bone)}
 .rnpc-txt{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--bone-2)}
 
@@ -142,7 +146,7 @@
 /* scenarios */
 .rev-wrap{position:fixed;inset:0;z-index:1;pointer-events:none;color:var(--bone-3);opacity:.5;animation:rFadeIn 2s ease both}
 .rev{width:100%;height:100%;display:block}
-.rev-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:38;margin:0;max-width:min(760px,calc(100vw - 32px));padding:6px 12px;border:1px solid var(--line-2);background:var(--glass-panel-a);backdrop-filter:blur(8px);font-size:10.5px;letter-spacing:.04em;color:var(--bone-3);pointer-events:none;text-align:center;line-height:1.5}
+.rev-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--news-h,0px) + 12px);z-index:38;margin:0;max-width:min(760px,calc(100vw - 32px));padding:6px 12px;border:1px solid var(--line-2);background:var(--glass-panel-a);backdrop-filter:blur(8px);font-size:10.5px;letter-spacing:.04em;color:var(--bone-3);pointer-events:none;text-align:center;line-height:1.5}
 .rev-banner b{color:var(--bone);font-weight:500}
 .rev-banner em{font-style:normal;color:var(--ochre)}
 @media (max-width:900px){.rev-banner{bottom:calc(var(--nav-h,58px) + 6px)}}

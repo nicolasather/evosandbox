@@ -11,12 +11,12 @@ import { NarratorPortrait } from './NarratorPortrait';
 /* ============================================================================
    NARRATOR — a short line in the corner of the workspace, in the voice of the
    era. Portrait, name and line in Full; the line alone in Minimal; nothing in
-   Off. Click a line to send it away. It never covers the middle of the bench.
+   Off, which is how it starts: it is turned on in Help. Click a line to send it away. It never covers the middle of the bench.
    ========================================================================== */
 
 type Made = (CombineResult & { key: number }) | null;
 
-const MODES: [NarratorMode, string][] = [['full', 'Full'], ['minimal', 'Minimal'], ['off', 'Off']];
+export const NARRATOR_MODES: [NarratorMode, string][] = [['full', 'Full'], ['minimal', 'Minimal'], ['off', 'Off']];
 
 export function NarratorView({ narrator, engine, entered, active, result }: {
   narrator: NarratorStore; engine: Engine; entered: boolean; active: boolean; result: Made;
@@ -76,13 +76,7 @@ export function NarratorView({ narrator, engine, entered, active, result }: {
   const line = narrator.current;
   const mode = narrator.mode;
 
-  if (mode === 'off') {
-    return active ? (
-      <button type="button" className="nar-chip mono" onClick={() => narrator.setMode('full')} aria-label="Turn the narrator on">
-        Narrator off
-      </button>
-    ) : null;
-  }
+  if (mode === 'off') return null;
   if (!line || !active) return null;
 
   const v = line.voice;
@@ -94,7 +88,7 @@ export function NarratorView({ narrator, engine, entered, active, result }: {
         <p className="nar-line">{line.text}</p>
         {(mode === 'full' || v.kind === 'dramatised') && <p className="nar-note mono">{v.note}</p>}
         <div className="nar-modes" role="group" aria-label="Narrator style">
-          {MODES.map(([m, label]) => (
+          {NARRATOR_MODES.map(([m, label]) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => narrator.setMode(m)}>{label}</button>
           ))}
         </div>

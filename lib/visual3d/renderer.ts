@@ -29,12 +29,17 @@ export function fitPositions(src: Float32Array): Float32Array {
   return out;
 }
 
+let available: boolean | null = null;
+/** Asked once: every probe is a context of its own, and browsers kill the OLDEST one when there are too many — which was the background
+ *  behind the bench. The probe gives its context back at once. */
 export function webglAvailable(doc: Document | undefined = typeof document !== 'undefined' ? document : undefined): boolean {
   if (!doc || typeof WebGLRenderingContext === 'undefined') return false;
+  if (available !== null) return available;
   try {
-    const c = doc.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch { return false; }
+    const c = doc.createElement('canvas'), gl = c.getContext('webgl2') ?? c.getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return available = !!gl;
+  } catch { return available = false; }
 }
 
 export async function mountMesh(canvas: HTMLCanvasElement, mesh: Mesh, look: MaterialDescriptor, opts: { reducedMotion: boolean; onLost?: () => void }): Promise<RenderHandle | null> {
@@ -69,6 +74,7 @@ async function mountInner(canvas: HTMLCanvasElement, mesh: Mesh, look: MaterialD
     index: { data: mesh.indices },
   });
   const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  if (gl.isContextLost()) throw new Error('context lost');
   const program = new Program(gl, {
     vertex: `attribute vec3 position; attribute vec3 normal; attribute float tint;
       uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix; uniform mat3 normalMatrix;
@@ -87,7 +93,7 @@ async function mountInner(canvas: HTMLCanvasElement, mesh: Mesh, look: MaterialD
   const onLost = (e: Event) => { e.preventDefault(); alive = false; cancelAnimationFrame(raf); release(); opts.onLost?.(); };
   canvas.addEventListener('webglcontextlost', onLost);
   const frame = (t: number) => {
-    if (!alive) return;
+    if (!alive || gl.isContextLost()) return;
     obj.rotation.y = spin ? t * 0.0006 : 0.6;
     obj.rotation.x = 0.25;
     renderer.render({ scene, camera });

@@ -9,8 +9,8 @@
      every stepped edge is a deliberate box-shadow / gradient construction;
    • discovery plates, glyph line art, stickers and 3D items keep their
      geometry — they are only recoloured through the existing tokens;
-   • text stays real, sharp text (Silkscreen for labels and titles, Archivo
-     for running copy).
+   • text stays real, sharp text (Jersey 10 for labels and titles, Silkscreen
+     for the title screen only, Archivo for running copy).
    References: P01 Ember Quest menu, P04/P09 Celeste palettes, P08 CrossCode
    title, P10 Shovel Knight HUD band, P16/P26/P28 inventory slots, P13/P14/P19
    colour families.
@@ -87,9 +87,9 @@
   --t0:#1c1640;--t1:#241d4f;--t2:#3a2f74;--t3:#ffb13b;--t4:#ff5d8f;--t5:#34d1bf;
   --t6:#4fb6ff;--t7:#a77bff;--t8:#7ed957;--t9:#fff3d6;--t10:#ffffff;--t11:#ffd25c;
 
-  --fs-mono:var(--font-silkscreen),'JetBrains Mono',ui-monospace,monospace!important;
-  --fs-display:var(--font-silkscreen),'Archivo',sans-serif!important;
-  --fs-3d:var(--font-silkscreen),'Archivo',sans-serif!important;
+  --fs-mono:var(--font-jersey),'JetBrains Mono',ui-monospace,monospace!important;
+  --fs-display:var(--font-jersey),'Archivo',sans-serif!important;
+  --fs-3d:var(--font-jersey),'Archivo',sans-serif!important;
 
   /* ── reusable frames (read by the rules below) ──
      A notched outline: four hard shadows, one per side, leave each corner one
@@ -140,7 +140,9 @@
 /* ── type: labels and numbers set on the pixel face, tight tracking ── */
 :root[data-theme="pixel"] .mono,
 :root[data-theme="pixel"] .tab,
-:root[data-theme="pixel"] .num{font-family:var(--fs-mono);letter-spacing:.06em}
+:root[data-theme="pixel"] .num{font-family:var(--fs-mono)}
+/* a pixel face carries its own spacing: the wide tracking the other themes put on small labels only breaks its words apart */
+:root[data-theme="pixel"] body *:not(.landing-q,.landing-q *,.begin,.begin-alt){letter-spacing:.015em!important}
 :root[data-theme="pixel"] .mono{-webkit-font-smoothing:none}
 
 /* ── focus: a stepped gold ring, the same grammar as the frames ── */
@@ -162,7 +164,7 @@
     calc(var(--px) * 2) calc(var(--px) * 2) 0 #7b3fb5,
     calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-q .q-mark{color:var(--px-amber);font-style:normal}
-:root[data-theme="pixel"] .landing-sub{font-family:var(--font-silkscreen),sans-serif;font-style:normal;color:var(--px-cream);
+:root[data-theme="pixel"] .landing-sub{font-family:var(--fs-mono);font-style:normal;color:var(--px-cream);
   text-shadow:var(--px2) var(--px2) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-mats{color:var(--px-gold);font-size:12px;text-shadow:var(--px2) var(--px2) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-mats i{color:var(--px-pink)}
@@ -199,7 +201,7 @@
 :root[data-theme="pixel"] .counter .big{color:var(--px-gold)}
 :root[data-theme="pixel"] .tick{background:var(--ink-4)}
 :root[data-theme="pixel"] .tick.on{background:var(--px-amber)}
-:root[data-theme="pixel"] .era-now{font-family:var(--font-silkscreen),sans-serif;color:var(--px-teal)}
+:root[data-theme="pixel"] .era-now{font-family:var(--fs-mono);color:var(--px-teal)}
 
 /* tabs: the selected one is a lit amber block sitting in the band */
 :root[data-theme="pixel"] .tab{color:var(--bone-3);text-transform:uppercase;letter-spacing:.02em;padding:0 12px;margin:18px 6px}
@@ -304,7 +306,7 @@
   -webkit-font-smoothing:none}
 :root[data-theme="pixel"] .nar-note{color:var(--bone-3)}
 :root[data-theme="pixel"] .nar-portrait{color:var(--px-teal)}
-:root[data-theme="pixel"] .nar-modes button,:root[data-theme="pixel"] .nar-chip{border:0!important;background:var(--ink-3);color:var(--bone-2);
+:root[data-theme="pixel"] .nar-modes button{border:0!important;background:var(--ink-3);color:var(--bone-2);
   box-shadow:var(--px-notch-sm);margin:0 var(--px2)}
 :root[data-theme="pixel"] .nar-modes button[aria-pressed="true"]{background:var(--px-teal);color:var(--px-ol)}
 :root[data-theme="pixel"] .nar-x{color:var(--px-pink)}
@@ -624,9 +626,10 @@
 
 /* ==== MUSEUM + READING SCREENS ==== */
 /* reading screens (Archive, Timeline, Graph): a plain backdrop so nothing sits behind cards and text */
+:root[data-theme="pixel"] :is(#v-arch,#v-end){background:var(--ink-0)}
 /* the Museum: its own --m-* tokens; each architecture era keeps a distinct material colour */
 :root[data-theme="pixel"] .mu{--m-ink:#1c1640;--m-ink-2:#241d4f;--m-ink-3:#2d255f;--m-text:#fff3d6;--m-text-2:#e2d3ff;--m-text-3:#b9a8e6;--m-text-4:#9483c4;
-  --m-line:#3a2f74;--m-line-2:#4b3d8f;--m-line-3:#6a5bb8;--m-acc:#ffb13b;--m-serif:var(--font-silkscreen),sans-serif;--m-mono:var(--font-silkscreen),monospace}
+  --m-line:#3a2f74;--m-line-2:#4b3d8f;--m-line-3:#6a5bb8;--m-acc:#ffb13b;--m-serif:var(--fs-display);--m-mono:var(--fs-mono)}
 :root[data-theme="pixel"] :is(.mu .at,.mu .hh,.mu .wh,.mu .lg,.mu .mr-dark){background:var(--px-world)!important}
 :root[data-theme="pixel"] .mu .hh-sky{background:linear-gradient(180deg,#1c1640 0 40%,#241d4f 40% 70%,#2d255f 70%)!important}
 :root[data-theme="pixel"] .mu .hh-floor{background-color:#241d4f!important}

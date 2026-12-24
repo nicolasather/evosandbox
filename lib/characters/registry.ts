@@ -1,4 +1,5 @@
 /* The three original creatures: identity, unlock rules, retargeting profile and relationships. */
+import { STAGE_AT } from '@/lib/sandbox/stages';
 import type { CharacterId, CharacterMode } from './types';
 
 export interface UnlockRule {
@@ -38,7 +39,7 @@ export interface CharacterDef {
 export const CHARACTERS: Record<CharacterId, CharacterDef> = {
   kip: {
     id: 'kip', name: 'Kip', role: 'Workshop helper', tagline: 'Eager, clumsy, always helping.',
-    unlock: { kind: 'start' }, home: 0.18,
+    unlock: { kind: 'made', made: STAGE_AT.crew }, home: 0.18,
     retarget: { ax: 0.95, ay: 1.1, ar: 1.15, as: 1.1, speed: 1, easing: 'cubic-bezier(.34,1.45,.64,1)', base: { y: 0 } },
     affinity: { celebrate: 1.3, big: 1.4, pickup: 1.4, work: 1.3, hint: 1.2, greet: 1.2, poke: 1.2, fail: 1 },
   },
@@ -73,7 +74,7 @@ export function ruleHolds(rule: UnlockRule, p: CrewProgress): boolean {
   return need >= 0 && p.eraIndex >= need;
 }
 
-/** Which creatures real progress has earned. Kip always; Vex at 20 discoveries; Orra on reaching the Civilization era. */
+/** Which creatures real progress has earned. Kip after the second find (the first moments belong to the bench alone); Vex at 20 discoveries; Orra on reaching the Civilization era. */
 export function earnedCrew(p: CrewProgress): CharacterId[] {
   return CREW.filter(c => ruleHolds(c.unlock, p)).map(c => c.id);
 }

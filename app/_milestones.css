@@ -10,7 +10,7 @@
 .ms-big i{font-style:normal;color:var(--bone-4);margin:0 2px}
 .ms-big em{font-style:normal;color:var(--bone-4);margin-left:6px}
 .ms-bar{width:100%;height:4px}
-.ms-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:14px 0 0;background:var(--line)}
+.ms-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:14px 0 0;background:var(--line)}
 .ms-stats>div{background:var(--ink-2);padding:10px 12px}
 .ms-stats dt{color:var(--bone-4);font-size:9px;margin:0 0 5px}
 .ms-stats dd{margin:0;font-size:17px;color:var(--bone)}
@@ -23,7 +23,7 @@
 .ms-modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ms-mode{display:grid;grid-template-columns:16px 1fr;column-gap:8px;row-gap:2px;align-items:baseline;padding:9px 11px;border:1px solid var(--line);color:var(--bone-4)}
 .ms-mode-name{font-size:14px}
-.ms-mode-sub{grid-column:2;font-size:10px;letter-spacing:.04em;text-transform:none;line-height:1.5;color:var(--bone-4)}
+.ms-mode-sub{grid-column:2;font-family:var(--fs-ui);font-size:12px;letter-spacing:0;text-transform:none;line-height:1.5;color:var(--bone-4)}
 .ms-mode.is-done{color:var(--bone);border-color:var(--line-2, var(--line))}
 .ms-mode.is-done .ms-mark{color:var(--ochre)}
 .ms-mode.is-next{color:var(--bone-2);border-color:var(--ochre)}
@@ -39,7 +39,7 @@
 .ms-dot{position:absolute;left:0;top:4px;width:11px;height:11px;box-sizing:border-box;border:1px solid var(--bone-4);background:var(--ink-1);border-radius:50%}
 .ms-label{font-size:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .ms-label em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-4)}
-.ms-line{font-size:11px;letter-spacing:.03em;text-transform:none;line-height:1.5;color:var(--bone-4)}
+.ms-line{font-family:var(--fs-ui);font-size:12.5px;letter-spacing:0;text-transform:none;line-height:1.5;color:var(--bone-4)}
 .ms-mini{width:min(260px,100%);height:3px;margin-top:3px}
 .ms-road>li.is-done{color:var(--bone)}
 .ms-road>li.is-done .ms-dot{background:var(--ochre);border-color:var(--ochre)}
@@ -64,7 +64,7 @@
 .ms-box .confirm-row{margin-top:18px}
 
 @media (max-width:640px){
-  .ms-stats{grid-template-columns:repeat(2,1fr)}
+  .ms-stats>div{padding:9px 8px}
   .ms-modes{grid-template-columns:1fr}
   .ms-now{font-size:26px}
   .ms-eras li{grid-template-columns:14px 1fr 48px}

@@ -5,6 +5,8 @@ import type { EraId } from '@/lib/types';
 import { overlaysFor } from '@/lib/scenefx/discoveryOverlays';
 import { sceneState } from '@/lib/scenefx/state';
 import { retentionBus } from '@/lib/retention/bus';
+import { PLACE_IDS } from './scene3d/ids';
+import { Scene3D } from './scene3d/Scene3D';
 
 /* ============================================================================
    SCENE BACKDROP — engraved line-art landscapes behind the craft screen.
@@ -77,6 +79,11 @@ const subscribePref = (cb: () => void) => {
   window.addEventListener(SCENE_EVENT, cb);
   return () => window.removeEventListener(SCENE_EVENT, cb);
 };
+/** 'draw' = the player wants the flat drawings instead of the 3D places. */
+export const SCENE_MODE_KEY = 'evo.scene.mode';
+const readDraw = (): boolean => { try { return window.localStorage.getItem(SCENE_MODE_KEY) === 'draw'; } catch { return false; } };
+export const useDrawn = (): boolean => useSyncExternalStore(subscribePref, readDraw, () => false);
+function saveDraw(on: boolean) { try { window.localStorage.setItem(SCENE_MODE_KEY, on ? 'draw' : '3d'); } catch { /* storage blocked */ } window.dispatchEvent(new CustomEvent(SCENE_EVENT)); }
 /** The player's scene choice: 'auto' (follow the era) or a scene id. */
 function useScenePref(): string {
   return useSyncExternalStore(subscribePref, readScenePref, () => 'auto');
@@ -101,7 +108,12 @@ function stagger(root: Element, seed: string) {
   });
 }
 
-export function SceneBackdrop({ era, active, discovered }: { era: EraId; active: boolean; discovered?: ReadonlySet<string> }) {
+export function SceneBackdrop({ era, active: open, discovered, shown: visible = true }: {
+  era: EraId; active: boolean; discovered?: ReadonlySet<string>;
+  /** false: the ground is still bare (a new player before the first find). Turning true draws the land in. */
+  shown?: boolean;
+}) {
+  const active = open && visible;
   const [scenes, setScenes] = useState<Scene[] | null>(loadedAll);
   const pref = useScenePref();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -170,6 +182,11 @@ export function SceneBackdrop({ era, active, discovered }: { era: EraId; active:
     return () => { window.removeEventListener('pointermove', onMove); if (raf) cancelAnimationFrame(raf); };
   }, [active]);
 
+  // the eleven places of the story also exist in 3D; the other drawings do not
+  const drawn = useDrawn(), solid = !!target && !drawn && PLACE_IDS.has(target.id);
+  const [ready, setReady] = useState(false);
+  // a full picture behind them: the pieces and the loose lines of text get a little ground of their own (app/_open-world.css)
+  useEffect(() => { document.documentElement.classList.toggle('scene-solid', active && solid && ready); return () => document.documentElement.classList.remove('scene-solid'); }, [active, solid, ready]);
   const layer = (s: Scene | null, which: 'a' | 'b') => s && (
     <svg
       key={`${which}-${s.id}`}
@@ -185,9 +202,10 @@ export function SceneBackdrop({ era, active, discovered }: { era: EraId; active:
   );
 
   return (
-    <div id="scene" ref={hostRef} className={active ? 'on' : ''} aria-hidden="true">
+    <div id="scene" ref={hostRef} className={(active ? 'on' : '') + (solid && ready ? ' is3d' : '')} aria-hidden="true">
       {layer(shown.a, 'a')}
       {layer(shown.b, 'b')}
+      {(solid || ready) && target && <Scene3D place={solid ? target.id : 'savanna'} active={active && solid} found={discovered} onReady={setReady} />}
     </div>
   );
 }
@@ -195,7 +213,7 @@ export function SceneBackdrop({ era, active, discovered }: { era: EraId; active:
 /** Small control on the bench: step through the scenes, or let them follow the era. */
 export function ScenePicker({ era }: { era: EraId }) {
   const [scenes, setScenes] = useState<Scene[] | null>(loadedAll);
-  const pref = useScenePref();
+  const pref = useScenePref(), drawn = useDrawn();
   useEffect(() => {
     if (!loadedAll) loadAllScenes().then(setScenes).catch(() => {});
   }, []);
@@ -212,6 +230,8 @@ export function ScenePicker({ era }: { era: EraId }) {
   };
   const current = pref === 'auto' ? sceneForEra(scenes, era) : scenes.find(s => s.id === pref) ?? scenes[0];
 
+  const solid = PLACE_IDS.has(current.id);
+
   return (
     <div className="scene-pick mono" role="group" aria-label="Background scene">
       <button className="sp-btn" onClick={() => step(-1)} aria-label="Previous background">‹</button>
@@ -220,6 +240,7 @@ export function ScenePicker({ era }: { era: EraId }) {
         <span className="sp-v">{current.name}</span>
       </span>
       <button className="sp-btn" onClick={() => step(1)} aria-label="Next background">›</button>
+      {solid && <button className="sp-btn sp-3d" aria-pressed={!drawn} onClick={() => saveDraw(!drawn)} title={drawn ? 'Show this place in 3D' : 'Show the flat drawing (lighter for slow machines)'} aria-label="3D background">3D</button>}
     </div>
   );
 }

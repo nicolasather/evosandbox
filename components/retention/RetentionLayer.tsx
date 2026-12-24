@@ -17,7 +17,7 @@ import { SHOP_BY_ID } from '@/lib/retention/catalog';
 /** The optional layer on top of the game. Each part mounts ONLY once its unlock holds (conditional mounting, so no timers,
  *  polls or listeners run for locked features). Coins, stickers and the reaction wheel are not drawn on the bench any more:
  *  they live in the Collection drawer, opened from the top bar. Transient reward notes stay. */
-export function RetentionLayer({ engine, version, entered, view, busy, unlocks }: {
+export function RetentionLayer({ engine, entered, view, busy, unlocks }: {
   engine: Engine; version: number; entered: boolean; view: string; busy: boolean;
   unlocks: Pick<Unlocks, 'has'>;
 }) {
@@ -50,12 +50,13 @@ export function RetentionLayer({ engine, version, entered, view, busy, unlocks }
       {unlocks.has('visitors') && <NpcEncounter engine={engine} visible={onBench && !busy} />}
       <div className="rhud">
         <div className="rnotes" aria-live="polite">
-          {notes.slice(-2).map(n => (
+          {/* achievements are told once there is a Collection to keep them in: before that they are riddles in a corner */}
+          {unlocks.has('collection') && notes.slice(-1).map(n => (
             <div key={n.key} className={`rnote-i rn-${n.kind}`}><b>{n.title}</b>{n.sub && <span>{n.sub}</span>}{n.coins ? <i className="mono">+{n.coins} ◈</i> : null}</div>
           ))}
         </div>
       </div>
-      <Hub engine={engine} version={version} unlocks={unlocks} />
+      <Hub engine={engine} unlocks={unlocks} />
       <ShareCard engine={engine} />
     </>
   );

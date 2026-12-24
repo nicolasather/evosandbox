@@ -1,20 +1,22 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { Engine } from '@/lib/engine';
-import { ACHIEVEMENTS, DAILY_BY_ID } from '@/lib/retention/catalog';
+import { ACHIEVEMENTS as ALL_ACHIEVEMENTS, DAILY_BY_ID } from '@/lib/retention/catalog';
 import { dailyLine, dailyName, todayKey } from '@/lib/retention/daily';
 import { achievementProgress, runtime, snapshot } from '@/lib/retention/runtime';
 import { EVENTS, activeEvent, eventEligible } from '@/lib/retention/events';
 import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
-import { nextSilhouettes } from '@/lib/retention/silhouettes';
-import { EGGS } from '@/lib/retention/eggs';
+import { EGGS as ALL_EGGS } from '@/lib/retention/eggs';
+import { SWITCHED_OFF } from '@/lib/unlocks/registry';
+import { offersAchievement, offersEgg } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
-import { Glyph } from '../Glyph';
 import { RArt } from './RArt';
 import { useRetention } from './hooks';
 import { forceEvent } from './eventBridge';
+
+const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter(offersAchievement), EGGS = ALL_EGGS.filter(offersEgg);
 
 const when = (at: number) => (at > 0 ? new Date(at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Before tracking began');
 
@@ -137,26 +139,6 @@ export function JourneyTab({ engine }: { engine: Engine }) {
   );
 }
 
-/* ── whispers: opt-in silhouettes ─────────────────────────────────────── */
-export function WhispersTab({ engine, version }: { engine: Engine; version: number }) {
-  const r = useRetention();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const shadows = useMemo(() => (r.prefs.hints ? nextSilhouettes(engine, 3) : []), [engine, version, r.prefs.hints]);
-  return (
-    <div>
-      <p className="rnote mono">Off by default. When on, up to three shadows show what you could make right now: only the outline, its era and field — never a name, a recipe or an ingredient.</p>
-      <label className="rtoggle"><input type="checkbox" checked={r.prefs.hints} onChange={e => retention.setPref('hints', e.target.checked)} /> Show whispers</label>
-      {r.prefs.hints && (shadows.length === 0 ? <p className="mono rdim">Nothing is within reach right now — keep exploring.</p> : (
-        <ul className="rshadows">
-          {shadows.map(s => (
-            <li key={s.id}><span className="rshadow"><Glyph node={s.node} locked /></span><span className="mono rdim">{s.era} · {s.field}</span></li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  );
-}
-
 /* ── settings ─────────────────────────────────────────────────────────── */
 const PREF_ROWS: { k: keyof Prefs; label: string; hint: string }[] = [
   { k: 'companion', label: 'Silent companion', hint: 'A small engraved creature that reacts to what you do, never speaks.' },
@@ -175,7 +157,7 @@ export function SettingsTab() {
     <div>
       <p className="rnote mono">All of this is optional and cosmetic. Reduced-motion and mute settings are always respected. {EGGS.length} secrets exist; {Object.keys(r.eggs).length} found.</p>
       <ul className="rprefs">
-        {PREF_ROWS.map(p => (
+        {PREF_ROWS.filter(p => !(p.k === 'npc' && SWITCHED_OFF.has('visitors')) && !(p.k === 'events' && SWITCHED_OFF.has('events'))).map(p => (
           <li key={p.k}>
             <label className="rtoggle"><input type="checkbox" checked={!!r.prefs[p.k]} onChange={e => retention.setPref(p.k, e.target.checked as never)} /> <b>{p.label}</b></label>
             <span className="mono rdim">{p.hint}</span>

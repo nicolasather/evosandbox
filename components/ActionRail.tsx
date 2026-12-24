@@ -8,7 +8,7 @@ import { TECHNIQUE_BANDS, describeTechniqueOrigin } from '@/lib/chronology';
 import { ERA_IDS } from '@/lib/unlocks/registry';
 import { bandOpen } from '@/lib/unlocks/techniqueGate';
 import type { ActionId } from '@/lib/types';
-import { LockedMark, TechniqueIcon } from './TechniqueIcon';
+import { TechniqueIcon } from './TechniqueIcon';
 
 /* ============================================================================
    ACTION RAIL — the techniques the hands can perform, at the edge of the
@@ -21,9 +21,10 @@ import { LockedMark, TechniqueIcon } from './TechniqueIcon';
    (impact/edge/material/flexible/thermal) still tags each button for colour
    and the narrator, but no longer decides where it sits.
 
-   Only what has been learned is a button. Under each band a row of small "?"
-   marks says how many are still to find in it — a count, never a name — and a
-   technique that has just been learned pulses until it has been used.
+   Only what has been learned is on the rail; a band with nothing in it yet is
+   not drawn, so a beginner sees four buttons and not a wall of question marks.
+   One line at the foot counts what is still to find, and a technique that has
+   just been learned pulses until it has been used.
    ========================================================================== */
 
 const PREF = 'evo.rail.folded';
@@ -67,7 +68,7 @@ export function ActionRail({ engine, mode, hintAction = null, working, onPick, o
 
   return (
     <nav className="wb-rail" data-wb-avoid="off" data-folded={folded ? 'true' : 'false'} aria-label="Techniques: choose how to work one thing, oldest to newest">
-      <button type="button" data-crew-press="ui" className="wb-rail-tab mono" onClick={toggle} aria-expanded={!folded}
+      <button type="button" className="wb-rail-tab mono" onClick={toggle} aria-expanded={!folded}
         title={folded ? 'Show the techniques' : 'Fold the techniques away'}>
         <span aria-hidden="true">{folded ? (mode ? ACTIONS[mode].label : 'Hands') : 'Hands'}</span>
         <i aria-hidden="true">{folded ? '‹' : '›'}</i>
@@ -76,7 +77,7 @@ export function ActionRail({ engine, mode, hintAction = null, working, onPick, o
 
       {!folded && (
         <div className="wb-rail-body" role="toolbar" aria-orientation="vertical">
-          {banded.map(({ band, techs }) => (
+          {banded.filter(({ band, techs }) => bandOpen(band.id, eraIdx) && techs.some(t => known.has(t.id))).map(({ band, techs }) => (
             <div key={band.id} className="wb-rail-group" data-band={band.id} role="group" aria-label={band.label}>
               <span className="wb-rail-h mono" aria-hidden="true">{band.label}</span>
               <div className="wb-rail-row">
@@ -95,23 +96,10 @@ export function ActionRail({ engine, mode, hintAction = null, working, onPick, o
                     </button>
                   );
                 })}
-                {!bandOpen(band.id, eraIdx) && techs.some(t => known.has(t.id)) && (
-                  <span className="wb-rail-soon mono" title="You have found techniques from this period. They appear here as history reaches it.">Later in history</span>
-                )}
-                {(() => {
-                  const left = techs.filter(t => !known.has(t.id)).length;
-                  if (!left) return null;
-                  return (
-                    <span className="wb-locked-chip" role="img"
-                      aria-label={`${left} more ${left === 1 ? 'technique' : 'techniques'} to find from this period`}
-                      title="Techniques you have not found yet. Keep experimenting.">
-                      {Array.from({ length: left }, (_, i) => <LockedMark key={i} size={13} />)}
-                    </span>
-                  );
-                })()}
               </div>
             </div>
           ))}
+          {learned < 25 && <span className="wb-rail-left mono" title="Techniques come by themselves as you find the things they need.">{learned} of 25 found</span>}
         </div>
       )}
       {!folded && mode && (

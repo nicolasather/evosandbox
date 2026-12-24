@@ -196,7 +196,7 @@ input{font:inherit;color:inherit}
   max-width:1500px;margin:0 auto;width:100%;color:var(--bone-4)}
 
 /* ══ APP SHELL ═════════════════════════════════════════════════════════ */
-#app{position:relative;z-index:2;height:100%;display:grid;
+#app{position:relative;z-index:2;height:calc(100% - var(--news-h,0px));display:grid;
   /* minmax(0,1fr): the single column must never grow to a child's min-content
      width (the rail's tool row made #views 434px wide on a 390px phone) */
   grid-template-columns:minmax(0,1fr);
@@ -212,7 +212,7 @@ input{font:inherit;color:inherit}
 
 .counter{display:flex;align-items:baseline;gap:7px}
 .counter .big{font-family:var(--fs-mono);font-size:17px;color:var(--bone);letter-spacing:-.01em}
-.counter .of{font-family:var(--fs-mono);font-size:11px;color:var(--bone-3)}
+.counter .of{font-family:var(--fs-mono);font-size:11px;color:var(--bone-3);white-space:nowrap}
 .era-now{color:var(--bone-2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .tick-row{display:flex;gap:2px;align-items:flex-end;height:17px}
@@ -295,8 +295,8 @@ input{font:inherit;color:inherit}
 .item .nm{font-size:12.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .no{font-family:var(--fs-mono);font-size:9px;color:var(--bone-4)}
 .item.is-done{color:var(--bone-4)}
-.item.is-done .g{opacity:.45}
-.item.is-done .nm{text-decoration:line-through;text-decoration-color:var(--line-3);text-decoration-thickness:1px}
+.item.is-done .g{opacity:.45}   /* used up: quieter, not crossed out (a line through a name reads as a mistake) */
+.item.is-done .nm{text-decoration:none}
 .item.hinted{border-left-color:var(--ochre);color:var(--bone);animation:hintPulse 1.6s ease-in-out infinite}
 @keyframes hintPulse{0%,100%{background:transparent}50%{background:var(--ochre-lo)}}
 .item.is-new .nm::after{content:"NEW";font-family:var(--fs-mono);font-size:8px;
@@ -593,7 +593,9 @@ input{font:inherit;color:inherit}
 
 @media (max-width:900px){
   :root{--top:48px;--nav-h:calc(58px + env(safe-area-inset-bottom,0px))}
-  #app{grid-template-rows:var(--top) 1fr var(--nav-h)}
+  #app{grid-template-rows:var(--top) minmax(0,1fr) var(--nav-h)}
+  #top{grid-row:1}
+  #views{grid-row:2}   /* the title bar may not be there yet: the bench keeps its row */
   #v-work{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
     grid-template-areas:"bench" "rail";right:0}
   #bench{overflow:visible;border-bottom:1px solid var(--line-2)}

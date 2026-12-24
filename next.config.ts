@@ -15,7 +15,8 @@ function swarmOrigins(): string {
 const SW = swarmOrigins();
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sentry.io https://*.sentry.io",
+  // React's development build needs eval for its error overlay; a real build never gets it
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''} https://www.googletagmanager.com https://sentry.io https://*.sentry.io`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: https://sentry.io https://www.google-analytics.com https://www.googletagmanager.com ${SB}`.trim(),
   `media-src 'self' ${SB}`.trim(),

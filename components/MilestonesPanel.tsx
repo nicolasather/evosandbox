@@ -126,7 +126,7 @@ export function MilestonesPanel({
             <li className="is-done">
               <span className="ms-dot" aria-hidden="true" />
               <span className="ms-label">Workbench <em className="mono">start</em></span>
-              <span className="ms-line mono">Main Evolution is open from the first moment.</span>
+              <span className="ms-line mono">Open from the first moment.</span>
             </li>
             {road.map(f => {
               const state = doorOf(f);

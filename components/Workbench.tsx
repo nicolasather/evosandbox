@@ -31,6 +31,7 @@ import { nearLine } from '@/lib/near';
 import { kindOf } from '@/lib/craft/kinds';
 import { envOf, physicsOf } from '@/lib/processing/physics';
 import { isDrop, isPlayerAttempt } from '@/lib/sandbox/attemptOrigin';
+import { ALL_STAGES, type Stages } from '@/lib/sandbox/stages';
 import { ActionRail } from './ActionRail';
 import { TechniqueReveal } from './TechniqueReveal';
 import { emitHere } from '@/lib/characters/bus';
@@ -94,6 +95,10 @@ interface Props {
   onSceneryHover?: (clientX: number, clientY: number) => void;
   /** A hint at level 3+ leans on this action: its hand pulses. */
   hintAction?: ActionId | null;
+  /** Which parts of the workspace are on screen yet (lib/sandbox/stages.ts). Left out: all of them. */
+  stages?: Stages;
+  /** The first-time guide is speaking: the bench keeps its own words back. */
+  guiding?: boolean;
   /** A hint at level 4+ shows this gesture, faintly, on this piece if it is on the ground. */
   hintGhost?: { action: ActionId; from: string } | null;
 }
@@ -111,7 +116,7 @@ function hashStr(s: string): number {
 type Cluster = Body[];
 const sigOf = (c: Cluster) => c.map(b => b.uid).sort((x, y) => x - y).join('|');
 
-export function Workbench({ engine, active, onCombine, onProcess, onBegin, onInspect, onScenery, onSceneryHover, hintAction = null, hintGhost = null }: Props) {
+export function Workbench({ engine, active, onCombine, onProcess, onBegin, onInspect, onScenery, onSceneryHover, hintAction = null, hintGhost = null, stages = ALL_STAGES, guiding = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const bodiesRef = useRef<HTMLDivElement>(null);
@@ -597,7 +602,24 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
           return;
         }
       }
+      // three or more lie together and make nothing as a set, but two of them do: those two answer, the rest is left lying
+      if (!tooEarly && c.length > 2) {
+        const pair = newPairIn(c);
+        if (pair) { evaluate(pair, sigOf(pair)); return; }
+      }
       answerNow(c);
+    }
+
+    /** Two pieces of this heap that would make something the player does not have yet; the piece just moved goes first. */
+    function newPairIn(c: Cluster): Cluster | null {
+      const eng = latest.current.engine, now = performance.now();
+      const moved = (b: Body) => (b === drag?.body || now - (dropped.get(b) ?? -1e9) < 1500 ? 0 : 1);
+      const heap = [...c].sort((a, b) => moved(a) - moved(b));
+      for (let i = 0; i < heap.length; i++) for (let j = i + 1; j < heap.length; j++) {
+        const id = eng.recipeOf([heap[i].itemId, heap[j].itemId]);
+        if (id && !eng.has(id) && eng.isRecipeUnlocked(id) && !eng.regionLocked(id)) return [heap[i], heap[j]];
+      }
+      return null;
     }
 
     /** A set that makes nothing, or is too early: the engine says so, the bodies refuse. */
@@ -1567,8 +1589,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       let pos: { x: number; y: number };
       if (o.clientX !== undefined && o.clientY !== undefined) pos = local(o.clientX, o.clientY);
       else pos = freeSpot();
-      const pairWith = o.tap && lastTap && world.bodies.includes(lastTap.body) && !lastTap.body.held && performance.now() - lastTap.at < 9000
-        ? lastTap.body : null;
+      // a tap tries the new piece with the one chosen or tapped just before; failing that, with the only thing lying on the ground
+      const loose = o.tap ? world.bodies.filter(q => !q.temp && !q.outside && !q.locked && !q.held && !q.carried) : [];
+      const pairWith = !o.tap ? null
+        : lastTap && world.bodies.includes(lastTap.body) && !lastTap.body.held && performance.now() - lastTap.at < 9000 ? lastTap.body
+          : sel && loose.includes(sel) ? sel
+            : loose.length === 1 ? loose[0] : null;
       if (pairWith) {
         // the second tap lands beside the first and closes the gap on its own
         const side = pairWith.x > world.w / 2 ? -1 : 1;
@@ -1578,7 +1604,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (!b) return false;
       b.vx = (Math.random() - 0.5) * 30;
       fx.sound('pop', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 });
-      if (pairWith && !mode) { startPull(pairWith, b); lastTap = null; }
+      if (pairWith && !mode) {
+        // tried with the one thing that happened to lie there: if nothing comes of it, the next tap goes with this piece, which the player did choose
+        const chosen = pairWith === lastTap?.body || pairWith === sel;
+        startPull(pairWith, b);
+        lastTap = chosen ? null : { body: b, at: performance.now() };
+      }
       else lastTap = o.tap ? { body: b, at: performance.now() } : null;
       dirty = true;
       wake();
@@ -1678,6 +1709,9 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       },
     });
 
+    const onTake = (e: Event) => { const a = (e as CustomEvent<ActionId>).detail; if (latest.current.engine.knows(a)) setMode(a); };
+    window.addEventListener('evo:take-technique', onTake);
+
     const unprobe = registerProbe(() => {
       const r = host.getBoundingClientRect();
       return {
@@ -1718,6 +1752,7 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       onHide();
       unregister();
       unprobe();
+      window.removeEventListener('evo:take-technique', onTake);
       unsub();
       ro?.disconnect();
       if (!ro) window.removeEventListener('resize', resize);
@@ -1775,9 +1810,9 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         <canvas className="wb-fx" ref={canvasRef} aria-hidden="true" />
       </div>
 
-      {empty && (
+      {empty && !guiding && (
         <p className="wb-empty mono" aria-hidden="true">
-          Put things on the ground.<br />Bring two or more together — or take up a technique and work one.
+          <span>Put things on the ground.<br />{stages.has('hands') ? 'Bring two or more together — or take up a technique and work one.' : 'Bring two of them together.'}</span>
         </p>
       )}
 
@@ -1802,14 +1837,18 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         </p>
       )}
 
-      <ActionRail engine={engine} mode={mode} hintAction={hintAction} working={working}
-        onPick={m => api.current?.setMode(m)} onDo={() => api.current?.finishWork()} />
-      <TechniqueReveal engine={engine} />
+      {stages.has('hands') && (
+        <>
+          <ActionRail engine={engine} mode={mode} hintAction={hintAction} working={working}
+            onPick={m => api.current?.setMode(m)} onDo={() => api.current?.finishWork()} />
+          <TechniqueReveal engine={engine} />
+        </>
+      )}
 
       <div className="wb-sel" ref={selRef} hidden>
-        <button type="button" className="wb-inspect mono"
+        {stages.has('inspect') && <button type="button" className="wb-inspect mono"
           onClick={() => { const id = selIdRef.current; if (id) latest2.current(id); }}
-          aria-label="Inspect: read about this piece">Inspect</button>
+          aria-label="Inspect: read about this piece">Inspect</button>}
         <button type="button" className="wb-inspect mono"
           onClick={() => selBodyRef.current?.()}
           aria-label="Put away: send this piece back to the inventory">Put away</button>
@@ -1825,17 +1864,17 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
         {hud && (
           <button type="button" className="chip" onClick={() => api.current?.cancel()} aria-label="Let go and stop (Escape)">Let go</button>
         )}
-        {!hud && undoable > 0 && (
+        {!hud && stages.has('hands') && undoable > 0 && (
           <button type="button" className="chip" onClick={() => api.current?.undo()} aria-label="Undo the last change to the ground (Ctrl Z)">Undo</button>
         )}
-        {!hud && count > 0 && (
+        {!hud && (stages.has('hands') ? count > 0 : count > 3) && (
           <button type="button" className="chip" onClick={() => api.current?.clear()} title="Send everything back to the inventory">Clear</button>
         )}
-        <button type="button" className="chip" aria-pressed={instant} onClick={() => setInstant(!instant)}
-          title="Skip the hands-on part: gestures and pairs complete on contact">Instant</button>
+        {stages.has('instant') && <button type="button" className="chip" aria-pressed={instant} onClick={() => setInstant(!instant)}
+          title="Skip the hands-on part: gestures and pairs complete on contact">Instant</button>}
         <button type="button" className="chip" aria-pressed={sound} onClick={toggleSound}
           aria-label={sound ? 'Sound on' : 'Sound off'} title="Material sounds">Sound</button>
-        {sound && (
+        {sound && stages.has('instant') && (
           <input type="range" className="wb-vol" min={0} max={100} step={5} value={Math.round(volume * 100)}
             onChange={e => { unlockAudio(); setVolume(Number(e.target.value) / 100); }}
             aria-label="Volume" title={`Volume ${Math.round(volume * 100)}%`} />

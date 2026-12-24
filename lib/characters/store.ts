@@ -23,7 +23,7 @@ const cloneSettings = (s: CrewSettings): CrewSettings => ({ ...s, perCharacter: 
 
 export function blankSave(): CrewSave {
   return {
-    v: 1, unlocked: { kip: 0 }, ceremonySeen: { kip: true }, settings: cloneSettings(DEFAULT_SETTINGS),
+    v: 1, unlocked: {}, ceremonySeen: {}, settings: cloneSettings(DEFAULT_SETTINGS),
     disclosureSeen: false, affinity: {}, counters: {},
   };
 }
@@ -39,9 +39,7 @@ export function sanitize(raw: unknown): CrewSave {
   if (isObj(raw.unlocked)) {
     for (const id of CHARACTER_IDS) { const t = raw.unlocked[id]; if (typeof t === 'number' && Number.isFinite(t)) out.unlocked[id] = t; }
   }
-  out.unlocked.kip = out.unlocked.kip ?? 0;
   if (isObj(raw.ceremonySeen)) for (const id of CHARACTER_IDS) if (raw.ceremonySeen[id] === true) out.ceremonySeen[id] = true;
-  out.ceremonySeen.kip = true;
   if (isObj(raw.settings)) {
     const s = raw.settings, d = DEFAULT_SETTINGS;
     const pc = isObj(s.perCharacter) ? s.perCharacter : {};

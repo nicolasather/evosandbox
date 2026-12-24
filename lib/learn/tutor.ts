@@ -48,6 +48,8 @@ export interface TutorContext {
   discoveries: number;
   /** Something else has the player's attention (a reveal, an ending, a hint panel). */
   busy: boolean;
+  /** the next step is on the screen: one card at a time, so an open question folds */
+  giveWay?: boolean;
   /** Techniques the player already has, to keep `teaches` honest. */
   knows: (a: ActionId) => boolean;
   /** The furthest real chronological point the player's held world has reached — the
@@ -148,7 +150,7 @@ export class Tutor {
     if (this.phase === 'idle') {
       if (now < this.nextAt) return;
       // never in the middle of something else: try again a little later
-      if (ctx.busy) { this.nextAt = now + 4_000; return; }
+      if (ctx.busy || ctx.giveWay) { this.nextAt = now + 4_000; return; }
       const q = pick(this.pool, ctx, this.right, this.recent, this.rng);
       if (!q) { this.nextAt = now + nextGap(this.rng); return; }
       this.recent = [...this.recent.slice(-3), q.id];
@@ -156,7 +158,7 @@ export class Tutor {
       this.phase = 'open'; this.since = now; this.emit();
       return;
     }
-    if (this.phase === 'open' && now - this.since >= FOLD_MS) { this.phase = 'folded'; this.since = now; this.emit(); return; }
+    if (this.phase === 'open' && (ctx.giveWay || now - this.since >= FOLD_MS)) { this.phase = 'folded'; this.since = now; this.emit(); return; }
     if (this.phase === 'folded' && now - this.since >= DROP_MS) { this.close(now); return; }
     if (this.phase === 'right' && now - this.since >= EXPLAIN_MS) this.close(now);
     if (this.phase === 'wrong' && now - this.since >= WRONG_FADE_MS) {

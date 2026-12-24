@@ -76,11 +76,15 @@ export const TRICKS: readonly TrickDef[] = [
   T('museum-heist', 'Comes down from the ceiling on a rope', ['museum'], [2.4, 4, 1.4], 'Nobody saw me, right?', 'In and out.', 'A quiet inspection.', 70_000),
   T('earth-comet', 'Rides a rock past the planet', ['kardashev'], [3, 3, 2], 'Hold on tight!', 'Make a wish.', 'Period: nine seconds.', 60_000),
 ];
+/** These take the whole picture with them: the lights go out, a heading loses its letters, the page leans. Good to look up at, bad to be
+    working under: only when the player has been sitting still for a while. */
+export const TAKES_THE_SCREEN: ReadonlySet<TrickId> = new Set<TrickId>(['spotlight', 'letter-kick', 'tilt-stomp', 'page-peel', 'lens-smack', 'grow-shrink', 'rewind', 'tab-swing', 'pointer-orbit']);
+export const STILL_MS = 25_000;
 export const trickOf = (id: string): TrickDef | undefined => TRICKS.find(t => t.id === id);
 
-/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). */
-export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random): TrickDef | null {
-  const open = TRICKS.filter(t => (t.tabs === 'any' || t.tabs.includes(tab)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
+/** Weighted pick of one that belongs in this tab and has rested. Pure (pass `rnd`). `ownOnly`: leave out what can happen anywhere. `still`: the player is doing nothing. */
+export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, number>, now: number, rnd: () => number = Math.random, ownOnly = false, still = true): TrickDef | null {
+  const open = TRICKS.filter(t => (t.tabs === 'any' ? !ownOnly : t.tabs.includes(tab)) && (still || !TAKES_THE_SCREEN.has(t.id)) && now - (last.get(t.id) ?? -Infinity) >= t.cooldownMs);
   // what belongs to the tab comes up more often than what can happen anywhere
   const w = (t: TrickDef) => t.weight[c] * (t.tabs === 'any' ? 1 : 1.8);
   let r = rnd() * open.reduce((s, t) => s + w(t), 0);
@@ -120,6 +124,16 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const sm = (t: number) => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); };
 const cx = (p: TrickPort, x: number) => Math.max(p.S / 2 + 8, Math.min(p.W - p.S / 2 - 8, x));
 const floor = (p: TrickPort) => p.H - 8;
+
+/** The back of a lifted page: dark in the crease, a bright bend beside it, then the paper itself. Returns the way to lay it from the crease to the free corner. */
+function curlPaint(svg: SVGElement): (x1: number, y1: number, x2: number, y2: number) => void {
+  const NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'linearGradient'); g.setAttribute('id', 'crew-curl'); g.setAttribute('gradientUnits', 'userSpaceOnUse');
+  for (const [at, mix] of [[0, 'var(--ink-3)'], [0.1, 'color-mix(in srgb,var(--ink-4) 60%,#fff)'], [0.24, 'var(--ink-4)'], [0.7, 'var(--ink-3)'], [1, 'var(--ink-2)']] as const) {
+    const q = document.createElementNS(NS, 'stop'); q.setAttribute('offset', String(at)); q.style.stopColor = mix; g.appendChild(q);
+  }
+  svg.prepend(g);
+  return (x1, y1, x2, y2) => { g.setAttribute('x1', x1.toFixed(1)); g.setAttribute('y1', y1.toFixed(1)); g.setAttribute('x2', x2.toFixed(1)); g.setAttribute('y2', y2.toFixed(1)); };
+}
 
 /** Somewhere to stand or hang along a row of like things: cards, tabs, chips, buttons. The longest row that is in reach. */
 function rows(list: { el: HTMLElement; box: Box }[]): { el: HTMLElement; box: Box }[][] {
@@ -892,9 +906,9 @@ export async function runTrick(id: TrickId, p: TrickPort): Promise<void> {
       return;
     }
     case 'page-peel': {
-      const y = floor(p), d: 1 | -1 = p.here().x > W / 2 ? 1 : -1, C = (s: number) => ({ x: s > 0 ? W : 0, y: H }), under = art.sheet('crew-page'), dark = art.draw(under, 'path', { class: 'under' }), over = art.sheet('crew-page'), flap = art.draw(over, 'path', { class: 'flap' }); under.style.zIndex = '-1'; over.style.zIndex = '3';
+      const y = floor(p), d: 1 | -1 = p.here().x > W / 2 ? 1 : -1, C = (s: number) => ({ x: s > 0 ? W : 0, y: H }), under = art.sheet('crew-page'), dark = art.draw(under, 'path', { class: 'under' }), over = art.sheet('crew-page'), flap = art.draw(over, 'path', { class: 'flap' }), curl = curlPaint(over); under.style.zIndex = '-1'; over.style.zIndex = '3';
       // a folded corner is a mirror: the crease is half way between where the corner was and where it is now
-      const fold = (s: number, T: { x: number; y: number }) => { const c = C(s), dx = Math.max(1, Math.abs(c.x - T.x)), dy = Math.max(1, c.y - T.y), q = dx * dx + dy * dy, P = `${(c.x - s * Math.min(W, q / (2 * dx))).toFixed(1)} ${H}`, Q = `${c.x} ${(H - q / (2 * dy)).toFixed(1)}`; dark.setAttribute('d', `M${P} L${Q} L${c.x} ${H} Z`); flap.setAttribute('d', `M${P} L${Q} L${T.x.toFixed(1)} ${T.y.toFixed(1)} Z`); };
+      const fold = (s: number, T: { x: number; y: number }) => { const c = C(s), dx = Math.max(1, Math.abs(c.x - T.x)), dy = Math.max(1, c.y - T.y), q = dx * dx + dy * dy, P = `${(c.x - s * Math.min(W, q / (2 * dx))).toFixed(1)} ${H}`, Q = `${c.x} ${(H - q / (2 * dy)).toFixed(1)}`; dark.setAttribute('d', `M${P} L${Q} L${c.x} ${H} Z`); flap.setAttribute('d', `M${P} L${Q} L${T.x.toFixed(1)} ${T.y.toFixed(1)} Z`); curl((c.x + T.x) / 2, (c.y + T.y) / 2, T.x, T.y); };
       const c = C(d); fold(d, { x: c.x - d, y: H - 1 }); if (!await p.go({ x: cx(p, c.x), y })) return; p.face(d); p.pose('push-heave'); const a = p.here(); let T = { x: c.x - d, y: H - 1 };
       if (!await p.drive(t => { const k = sm(t / 1.5), q = p.claw(); T = { x: lerp(c.x - d, q.x, Math.min(1, k * 1.6)), y: lerp(H - 1, q.y - 26 * k, k) }; fold(d, T); return t > 1.6 ? null : { x: a.x - d * 105 * k, y, rot: -d * 6 * k }; }, { legs: true })) return; say(); if (!await p.wait(350)) return;
       const b = p.here(), T0 = T; p.pose('walk-sneak'); if (!await p.drive(t => { const k = sm(t / 1.1), z = sm((t - 0.75) / 0.6); fold(d, { x: lerp(T0.x, c.x - d, z), y: lerp(T0.y, H - 1, z) }); return t > 1.4 ? null : { x: lerp(b.x, c.x - d * 12, k), y, sx: 1 - 0.5 * k, o: 1 - sm((k - 0.55) / 0.4) }; }, { legs: true })) return;

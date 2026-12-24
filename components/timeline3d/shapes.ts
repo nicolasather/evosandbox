@@ -4,7 +4,7 @@ import * as THREE from 'three';
    `m` says what a surface is: see M; `as` says what it is made of: see FINISH (else its colour tells).
    Everything is built twice: plainly for the distance, and `finely` for close by, with bevelled edges, round things rounder and leaves
    on the trees. scenery.ts does not have to know. */
-export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, cool: 6, leaf: 7, blade: 8, solar: 9, sign: 10, /** glass one can see through */ clear: 11 } as const;
+export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, cool: 6, leaf: 7, blade: 8, solar: 9, sign: 10, /** glass one can see through */ clear: 11, /** cloth in the colour of the house: awnings, flags, clothes */ cloth: 12, /** a leg: swings as it goes, about the height `hub` */ leg: 13 } as const;
 /** the same numbers are in materials.ts, with roughness, metal and pattern */
 export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14 } as const;
 const MADE: Record<string, readonly string[]> = {
@@ -15,6 +15,9 @@ const OF = new Map(Object.entries(MADE).flatMap(([k, v]) => v.map(c => [c, FINIS
 export const finishOf = (col: string, mat: number): number => OF.get(col) ?? (mat === M.house || mat === M.office ? FINISH.plaster : FINISH.plain);
 
 type V = readonly [number, number, number];
+/** what stands out from a wall, and what lies back in it. The windows themselves are painted by materials.ts, at these distances. */
+export interface Front { /** stone of sills, frames and bands */ trim: string; /** a ledge between the floors */ band?: boolean; /** a heavy edge under the roof */ cornice?: number; /** stones up the corners */ quoin?: boolean; shutter?: string; /** share of the windows with a box of flowers, with a balcony */ flowers?: number; balcony?: number; /** upright ribs between the windows (high buildings: they may be stretched) */ ribs?: number; /** no frames: only ribs and edges */ bare?: boolean }
+const CELL: Record<number, readonly [w: number, h: number, a: number, b: number]> = { 1: [1.75, 2.35, 0.3325, 0.564], 2: [1.25, 1.75, 0.3375, 0.525], 3: [1.5, 2, 0.69, 0.89] };
 const cache = new Map<string, readonly number[]>();
 const rgb = (hex: string) => { let c = cache.get(hex); if (!c) { const k = new THREE.Color(hex); cache.set(hex, c = [k.r, k.g, k.b]); } return c; };
 const unit = (x: number, y: number, z: number): V => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
@@ -26,7 +29,9 @@ export function finely<X>(build: () => X): X { const was = fine; fine = true; tr
 
 export class Kit {
   p: number[] = []; n: number[] = []; c: number[] = []; /** three for each corner: surface, height of the hub (blades), finish */ m: number[] = [];
-  hub = 0; private said: number | null = null;
+  hub = 0; private said: number | null = null; private relief: Front | null = null;
+  /** how the walls that follow are dressed, seen from close by; without a word: bare again */
+  front(f: Front | null = null) { this.relief = f; return this; }
   /** what the following parts are made of; without a name their colour tells */
   as(name?: keyof typeof FINISH) { this.said = name ? FINISH[name] : null; return this; }
   tri(a: V, b: V, c: V, col: string, mat = 0, na?: V, nb?: V, nc?: V) {
@@ -38,6 +43,7 @@ export class Kit {
   quad(a: V, b: V, c: V, d: V, col: string, mat = 0, na?: V, nb?: V, nc?: V, nd?: V) { return this.tri(a, b, c, col, mat, na, nb, nc).tri(a, c, d, col, mat, na, nc, nd); }
   /** a block; `top` narrows its upper face */
   box(x: number, y: number, z: number, w: number, d: number, h: number, col: string, mat = 0, top = 1, roof = col) {
+    if (fine && this.relief && CELL[mat] && h > 1.6 && top > 0.9) { const f = this.relief; this.relief = null; this.dress(f, x, y, z, w, d, h, mat); this.relief = f; }
     const a = w / 2, b = d / 2, edge = Math.min(0.14, Math.min(w, d, h) * 0.13);
     if (fine && edge > 0.018 && top > 0.45 && mat !== M.fire) return this.block(x, y, z, a, b, h, edge, col, mat, top, roof);
     const A = a * top, B = b * top, q: V[] = [[x - a, y - b, z], [x + a, y - b, z], [x + a, y + b, z], [x - a, y + b, z], [x - A, y - B, z + h], [x + A, y - B, z + h], [x + A, y + B, z + h], [x - A, y + B, z + h]];
@@ -56,12 +62,42 @@ export class Kit {
     }
     return this.quad(T[0], T[1], T[2], T[3], roof, mat === M.clear ? mat : 0);
   }
+  private dress(f: Front, x: number, y: number, z: number, w: number, d: number, h: number, mat: number) {
+    const [cw, ch, pa, pb] = CELL[mat], said = this.said, t = f.trim; this.said = null;
+    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]] as const) {
+      // u runs along the wall, o stands out from it
+      const along = dx === 0, c = along ? x : y, half = (along ? w : d) / 2, wall = (along ? y + (dy * d) / 2 : x + (dx * w) / 2), out = along ? dy : dx;
+      const slab = (u: number, zz: number, o: number, len: number, deep: number, high: number, col: string, m = 0) => (along ? this.box(u, wall + out * (o + deep / 2), zz, len, deep, high, col, m) : this.box(wall + out * (o + deep / 2), u, zz, deep, len, high, col, m));
+      const cols: number[] = [], cut: number[] = []; for (let i = Math.floor((c - half) / cw) - 1; i <= (c + half) / cw + 1; i++) { const u = (i + 0.5) * cw; if (u + pa < c - half || u - pa > c + half) continue; if (u - pa > c - half + 0.12 && u + pa < c + half - 0.12) cols.push(u); else cut.push(u); }
+      // a window that the corner would cut in two is walled up behind a pier
+      for (const u of cut) { const a = Math.max(c - half - 0.02, u - pa - 0.06), b = Math.min(c + half + 0.02, u + pa + 0.06); if (b > a) slab((a + b) / 2, z, 0, b - a, 0.09, h, t); }
+      if (f.quoin) for (const s of [-1, 1]) for (let q = 0; q < Math.floor(h / 0.62); q++) slab(c + s * (half - (q % 2 ? 0.17 : 0.25)), z + q * 0.62 + 0.03, 0.02, q % 2 ? 0.36 : 0.52, 0.09, 0.55, t);
+      if (f.ribs) for (let i = Math.ceil((c - half + 0.05) / cw); i * cw <= c + half - 0.05; i++) slab(i * cw, z, 0, mat === 3 ? 0.09 : 0.2, f.ribs, h, t);
+      if (f.band) for (let v = (Math.floor(z / ch) + 1) * ch; v < z + h - 0.6; v += ch) if (v > z + 0.5) slab(c, v - 0.07, 0, half * 2 + 0.14, 0.09, 0.13, t);
+      if (f.cornice) { slab(c, z + h - 0.42, 0, half * 2 + 0.2, f.cornice * 0.45, 0.2, t); slab(c, z + h - 0.22, 0, half * 2 + f.cornice * 1.6, f.cornice, 0.24, t); for (let q = -Math.floor(half / 0.55); q <= half / 0.55; q++) slab(c + q * 0.55, z + h - 0.36, 0.03, 0.16, f.cornice * 0.72, 0.16, t); }
+      if (f.bare) continue;
+      for (const u of cols) for (let j = Math.floor(z / ch); (j + 0.5) * ch + pb < z + h - (f.cornice ? 0.44 : 0.1); j++) {
+        const v = (j + 0.5) * ch; if (v - pb < z + 0.2) continue; const k = rnd(u * 3.7 + dx * 11 + dy * 5, v * 2.3), low = v - pb;
+        slab(u, low - 0.12, 0, pa * 2 + 0.3, 0.2, 0.11, t); slab(u, v + pb, 0, pa * 2 + 0.26, 0.13, 0.17, t); if (f.cornice) slab(u, v + pb + 0.17, 0, pa * 2 + 0.4, 0.22, 0.07, t);
+        for (const s of [-1, 1]) slab(u + s * (pa + 0.05), low, 0, 0.1, 0.09, pb * 2, t);
+        if (f.shutter) for (const s of [-1, 1]) { slab(u + s * (pa + 0.27), low, 0.02, 0.32, 0.055, pb * 2, f.shutter); for (let q = 0; q < 5; q++) slab(u + s * (pa + 0.27), low + 0.1 + q * pb * 0.36, 0.075, 0.24, 0.02, 0.05, f.shutter); }
+        if (f.flowers && k < f.flowers) { slab(u, low - 0.02, 0.06, pa * 2 + 0.06, 0.2, 0.17, '#6b4a34'); for (let q = -2; q <= 2; q++) { const p: V = along ? [u + q * 0.13, wall + out * 0.17, low + 0.2] : [wall + out * 0.17, u + q * 0.13, low + 0.2]; this.ball(p[0], p[1], p[2], 0.1, (q + (k > f.flowers * 0.5 ? 1 : 0)) % 2 ? '#c03a4a' : '#5c8a3c', 0, 1, 0.2); } }
+        if (f.balcony && k > 1 - f.balcony) { const L = pa * 2 + 0.7; slab(u, low - 0.3, 0, L, 0.85, 0.13, t); slab(u, low + 0.52, 0.78, L, 0.06, 0.07, '#22252a'); for (const s of [-1, 1]) slab(u + (s * (L - 0.06)) / 2, low + 0.52, 0, 0.06, 0.82, 0.07, '#22252a'); for (let q = 0; q <= 5; q++) slab(u - L / 2 + 0.03 + (q / 5) * (L - 0.06), low - 0.17, 0.79, 0.04, 0.035, 0.7, '#22252a'); }
+      }
+    }
+    this.said = said;
+  }
+  /** a striped sun-blind over a shop, along the wall at x (it hangs towards -x) or at y */
+  awning(x: number, y: number, z: number, len: number, deep: number, dir: 'x' | 'y' = 'x', sign = -1) {
+    const n = Math.max(3, Math.round(len / 0.42)); for (let i = 0; i < n; i++) { const a = -len / 2 + (i / n) * len, b = a + len / n, col = i % 2 ? '#efe6d2' : '#ffffff', m = i % 2 ? M.plain : M.cloth, P = (u: number, o: number, zz: number): V => (dir === 'x' ? [x + sign * o, y + u, zz] : [x + u, y + sign * o, zz]); this.quad(P(a, 0, z + 0.62), P(b, 0, z + 0.62), P(b, deep, z + 0.12), P(a, deep, z + 0.12), col, m).quad(P(a, deep, z + 0.12), P(b, deep, z + 0.12), P(b, deep, z - 0.12), P(a, deep, z - 0.12), col, m); }
+    return this;
+  }
   /** a round drum or cone */
   cyl(x: number, y: number, z: number, r: number, R: number, h: number, col: string, mat = 0, k = 9, cap = true) {
     const leaf = mat === M.leaf; if (fine && k > 4) k = Math.min(30, k * 2); // needles and leaves stay jagged
     const jag = (i: number) => (leaf && fine ? (i % 2 ? 0.74 : 1.08) : 1), P = (i: number, q: number, zz: number): V => [x + q * jag(i) * Math.cos((i / k) * 6.2832), y + q * jag(i) * Math.sin((i / k) * 6.2832), zz - (leaf && fine && zz === z && !(i % 2) ? h * 0.12 : 0)];
     const round = !leaf && k > 6, up = (r - R) / (h || 1), N = (i: number): V | undefined => (round ? unit(Math.cos((i / k) * 6.2832), Math.sin((i / k) * 6.2832), up) : undefined);
-    for (let i = 0; i < k; i++) { const a = N(i), b = N(i + 1); if (R > 0.01) this.quad(P(i, r, z), P(i + 1, r, z), P(i + 1, R, z + h), P(i, R, z + h), col, mat, a, b, b, a); else this.tri(P(i, r, z), P(i + 1, r, z), [x, y, z + h], col, mat, a, b, a); if (cap && R > 0.01) this.tri(P(i, R, z + h), P(i + 1, R, z + h), [x, y, z + h], col, 0); }
+    for (let i = 0; i < k; i++) { const a = N(i), b = N(i + 1); if (R > 0.01) this.quad(P(i, r, z), P(i + 1, r, z), P(i + 1, R, z + h), P(i, R, z + h), col, mat, a, b, b, a); else this.tri(P(i, r, z), P(i + 1, r, z), [x, y, z + h], col, mat, a, b, a); if (cap && R > 0.01) this.tri(P(i, R, z + h), P(i + 1, R, z + h), [x, y, z + h], col, mat > M.clear ? mat : 0); }
     return this;
   }
   /** a ridge roof, ridge along y (or along x) */

@@ -12,6 +12,7 @@ import { syncEarth } from './sync';
 import { BY_ID, spanText } from './worlds';
 import { fitStops, TimeBar } from '@/components/space/TimeBar';
 import css from './Kardashev.module.css';
+import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* THE EARTH TAB: the player's progress as a world, a number and a year. No buttons: drag to turn, scroll from the solar system down to the
    streets, click a world to fly there. The bar at the bottom is the player's own past: slide it back and the Earth becomes what it was
@@ -25,6 +26,7 @@ export const gainText = (g: number) => `+${g >= 0.00005 ? g.toFixed(5) : g.toFix
 let lastShown: number | null = null;
 
 export function EarthView({ engine, version, onOpen }: { engine: Engine; version: number; onOpen?: (id: string) => void }) {
+  const touch = useCoarsePointer();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
   const live = useMemo(() => liveK(engine), [engine, version]);
   const { model } = live;
@@ -139,7 +141,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
       <p ref={view} className={css.scale} />
       <p ref={credit} className={css.credit}>Sizes and distances are squeezed to fit. Planet maps: Solar System Scope, CC BY 4.0</p>
-      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>Drag to turn. Scroll in as far as the streets, or out to the planets.</p>
+      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the planets.' : 'Drag to turn. Scroll in as far as the streets, or out to the planets.'}</p>
     </section>
   );
 }
