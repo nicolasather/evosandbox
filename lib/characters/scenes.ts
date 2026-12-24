@@ -17,7 +17,8 @@ export const nextPause = (rnd: () => number = Math.random): number => PAUSE_MS[0
 export const PROGRAMME: Readonly<Partial<Record<TrickId, Record<CharacterId, number>>>> = {
   burrow: { kip: 3, vex: 2, orra: 0 }, 'sand-drawing': { kip: 2.4, vex: 1.4, orra: 2.4 }, pebble: { kip: 3, vex: 2.4, orra: 0 }, stargaze: { kip: 1.4, vex: 0.8, orra: 2.4 }, nap: { kip: 1.2, vex: 1.4, orra: 1 },
   'field-study': { kip: 1.6, vex: 1, orra: 3 }, 'high-five': { kip: 2, vex: 1, orra: 1 }, 'dust-off': { kip: 1.4, vex: 1.8, orra: 1 }, 'item-tow': { kip: 2.4, vex: 2.2, orra: 0.6 },
-  'graph-stars': { kip: 2, vex: 2, orra: 4 }, 'card-flip': { kip: 3, vex: 3, orra: 1 }, 'card-peek': { kip: 3, vex: 3, orra: 2 }, 'time-ride': { kip: 3, vex: 3, orra: 2 }, 'time-horizon': { kip: 2, vex: 2, orra: 1 }, 'earth-moon': { kip: 1, vex: 1, orra: 3 },
+  // the graph and the road of time are for looking at: nobody stands in front of them
+  'card-flip': { kip: 3, vex: 3, orra: 1 }, 'card-peek': { kip: 3, vex: 3, orra: 2 }, 'earth-moon': { kip: 1, vex: 1, orra: 3 },
 };
 export const ACT_PROGRAMME: ReadonlySet<ActId> = new Set<ActId>(['item-climb', 'item-perch', 'item-bulldoze', 'item-backpack', 'shell-hide', 'bubble-blow', 'earth-walk', 'earth-float']);
 export const programmed = (id: TrickId, c: CharacterId): number => PROGRAMME[id]?.[c] ?? 0;

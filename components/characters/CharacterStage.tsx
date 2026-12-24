@@ -249,10 +249,10 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     let now: typeof was = null;
     if (modeRef.current === 'main-evolution' && (document.getElementById('views')?.dataset.current ?? 'work') === 'work') {
       const foot = document.getElementById('bench-foot')?.getBoundingClientRect(), rail = document.getElementById('rail')?.getBoundingClientRect(), side = !!rail && rail.width > 40 && rail.width < W * 0.6 && rail.right > 0 && rail.left < 20;
-      const y = foot && foot.height && foot.top > H * 0.5 ? foot.top + 6 : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? rail.top - 2 : 0;
+      const y = foot && foot.height && foot.top > H * 0.5 ? foot.top + 6 : rail && !side && rail.height > 40 && rail.top > H * 0.35 && rail.top < H ? Math.min(rail.top, ...Array.from(document.querySelectorAll('.wb-rail,.wb-tools'), e => { const r = e.getBoundingClientRect(); return r.height > 8 && r.top > H * 0.25 ? r.top : Infinity; })) - 3 : 0; // on a phone: over the rows of buttons, not on them
       // the techniques hang at the right edge, down to the ground: in front of them is no place to stand either
       const hands = document.querySelector('.wb-rail')?.getBoundingClientRect(), wall = !!hands && hands.width > 30 && hands.left > W * 0.6 && hands.bottom > y - size() && hands.top < y;
-      if (y > H * 0.35) now = { y: Math.round(y), left: side ? Math.round(rail!.right) + 6 : 4, right: wall ? Math.round(hands!.left) - 2 : W - 10 };
+      if (y > H * 0.3) now = { y: Math.round(y), left: side ? Math.round(rail!.right) + 6 : 4, right: wall ? Math.round(hands!.left) - 2 : W - 10 };
     }
     land.current = now; return was?.y !== now?.y || was?.left !== now?.left || was?.right !== now?.right;
   }, []);

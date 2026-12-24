@@ -34,7 +34,8 @@
   .story:not([data-open])::before{display:none}
   .story:not([data-open]) .in{display:none}
   .story .pull{display:block;margin:0 14px 0 auto;min-height:42px;background:rgba(8,8,10,.8)}
-  .story[data-open]{top:64px;display:flex;flex-direction:column}
+  .story[data-open]{top:0;padding-top:12px;display:flex;flex-direction:column}
+  .story[data-open]::before{inset:0 0 -206px;background:linear-gradient(0deg,rgba(5,5,6,.7),rgba(5,5,6,.99) 240px)}
   .in{height:auto;flex:1;min-height:0;padding:14px 18px 26px}
 }
 @media (max-height:620px) and (min-width:721px){.fact p{min-height:0}}

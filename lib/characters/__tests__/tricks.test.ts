@@ -53,7 +53,7 @@ describe('tricks with the screen', () => {
     expect(document.querySelectorAll('[class^="crew-"]')).toHaveLength(0);
   });
   it('only picks what belongs in the tab and has rested', () => {
-    for (const tab of tabs) for (let i = 0; i < 80; i++) { const t = chooseTrick('kip', tab, new Map(), 1e6, () => i / 80)!; expect(t.tabs === 'any' || t.tabs.includes(tab)).toBe(true); }
+    for (const tab of tabs) for (let i = 0; i < 80; i++) { const t = chooseTrick('kip', tab, new Map(), 1e6, () => i / 80); if (t) expect(t.tabs === 'any' || t.tabs.includes(tab)).toBe(true); if (tab === 'graph' || tab === 'time') expect(t).toBeNull(); }
     expect(chooseTrick('vex', 'arch', new Map(TRICKS.map(t => [t.id, 1e6])), 1e6 + 1000)).toBeNull();
   });
 });
