@@ -7,6 +7,8 @@ import world from '@/data/earth/world.json';
 const FILES = world.pics as unknown as Record<string, [string, number?]>;
 export interface Picture { url: string; w: number; h: number; by: string; licence: string; page: string; /** the whole animal, free on white: it can stand beside a person */ free: boolean }
 
+/** where Commons keeps its pictures; next.config.ts lets the page load from the same two */
+const HOME = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;
 const API = 'https://commons.wikimedia.org/w/api.php';
 const known = new Map<string, Promise<Picture | null>>();
 const waiting: { file: string; free: boolean; done: (p: Picture | null) => void }[] = [];
@@ -25,7 +27,7 @@ export function readAnswer(data: unknown): Map<string, Omit<Picture, 'free'>> {
   const q = (data as { query?: { normalized?: { from: string; to: string }[]; pages?: { title: string; imageinfo?: Info[] }[] } })?.query, out = new Map<string, Omit<Picture, 'free'>>();
   const was = new Map((q?.normalized ?? []).map(n => [n.to, n.from]));
   for (const p of q?.pages ?? []) {
-    const i = p.imageinfo?.[0], url = i?.thumburl ?? i?.url; if (!i || !url?.startsWith('https://upload.wikimedia.org/')) continue;
+    const i = p.imageinfo?.[0], url = i?.thumburl ?? i?.url; if (!i || !url || !HOME.test(url)) continue;
     const by = plain(i.extmetadata?.Artist?.value ?? '') || 'maker not named', page = i.descriptionurl ?? '';
     out.set((was.get(p.title) ?? p.title).slice(5), { url, w: i.thumbwidth ?? 640, h: i.thumbheight ?? 480, by: by.length > 70 ? `${by.slice(0, 68).trimEnd()}…` : by, licence: plain(i.extmetadata?.LicenseShortName?.value ?? ''), page: page.startsWith('https://commons.wikimedia.org/') ? page : '' });
   }

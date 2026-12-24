@@ -18,7 +18,7 @@ const CSP = [
   // React's development build needs eval for its error overlay; a real build never gets it
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''} https://www.googletagmanager.com https://sentry.io https://*.sentry.io`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: https://sentry.io https://www.google-analytics.com https://www.googletagmanager.com https://upload.wikimedia.org ${SB}`.trim(),
+  `img-src 'self' data: https://sentry.io https://www.google-analytics.com https://www.googletagmanager.com https://upload.wikimedia.org https://thumb.wikimedia.org ${SB}`.trim(),
   `media-src 'self' ${SB}`.trim(),
   "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
   "font-src 'self' data:",
