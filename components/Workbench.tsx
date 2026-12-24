@@ -1604,7 +1604,12 @@ export function Workbench({ engine, active, onCombine, onProcess, onBegin, onIns
       if (!b) return false;
       b.vx = (Math.random() - 0.5) * 30;
       fx.sound('pop', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 });
-      if (pairWith && !mode) { startPull(pairWith, b); lastTap = null; }
+      if (pairWith && !mode) {
+        // tried with the one thing that happened to lie there: if nothing comes of it, the next tap goes with this piece, which the player did choose
+        const chosen = pairWith === lastTap?.body || pairWith === sel;
+        startPull(pairWith, b);
+        lastTap = chosen ? null : { body: b, at: performance.now() };
+      }
       else lastTap = o.tap ? { body: b, at: performance.now() } : null;
       dirty = true;
       wake();

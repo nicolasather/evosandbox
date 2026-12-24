@@ -132,8 +132,7 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
     const expect = engine.peekWorldEvents() > 0;
     afterWorld(() => {
       if (res.status === 'new') {
-        if (n.hidden) pushToast({ kind: 'hidden', title: n.n, sub: 'Hidden find', node: n });
-        else if (n.rar === 'rare') pushToast({ kind: 'rare', title: n.n, sub: 'Rare discovery', node: n });
+        // rare and hidden finds say so on their own card: a second note in the corner only repeats it
         if (res.solvedHint) pushToast({ kind: 'solved', title: 'You figured it out.', sub: n.n, node: n });
         if (ENDPOINTS.has(n.id)) later(() => setEnding(n), 1400);
       } else if (res.newRoute) {

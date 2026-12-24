@@ -301,14 +301,16 @@
   #outcome .oc-win .oc-actions{grid-column:auto;margin:0}
   #outcome .oc-win .oc-actions .chip{flex:none;width:34px;height:34px;min-height:0;padding:0;font-size:0}
   #outcome .oc-win .oc-actions .chip::after{content:"i";font:italic 600 17px/1 var(--fs-display)}
-  /* the guide speaks again once the card has gone */
-  #v-work:has(#outcome .oc-win) .sx-guide,body:has(#outcome .oc-win) .sx-guide{top:calc(var(--top,0px) + 128px)}
   .sx-guide-text{font-size:24px}
 }
 @media (max-width:720px){
   #outcome .oc-win .oc-name{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
-  #v-work:has(#outcome .oc-win) .sx-guide,body:has(#outcome .oc-win) .sx-guide{top:calc(var(--top,0px) + 150px)}
+  /* one voice at a time: while the bench answers, the guide is silent */
+  .sx-guide{transition:opacity .3s}
+  body:has(:is(#outcome > *,.wb-note)) .sx-guide:not([data-step="pair"]){opacity:0;visibility:hidden}
   .wb-rail .wb-rail-left{display:none}
+  /* the open row of hands stands where undo, clear and sound were: they move up beside its handle */
+  #bench:has(.wb-rail[data-folded="false"]) .wb-tools{bottom:calc(var(--wb-pb,0px) + 92px)}
 }
 /* a remark of the bench waits under the card of a new find, not across it */
 #v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}
@@ -340,3 +342,7 @@ body:has(#panel.open) #bench .wb-empty{opacity:0}
 .scene-solid #bench .wb-note em{color:var(--bone-2)}
 .scene-solid .remember{padding:10px 18px;border-radius:4px;color:var(--bone-2);background:color-mix(in srgb,var(--ink-0) 82%,transparent)}
 .scene-solid .remember span{color:var(--bone-3)}
+
+/* the opening lines lie on a breath of paper, so that no tree or animal runs through the words */
+.scene-solid .sx-guide::before{content:"";position:absolute;z-index:-1;inset:-34px -70px -26px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink-0) 78%,transparent),color-mix(in srgb,var(--ink-0) 52%,transparent) 55%,transparent)}
+.scene-solid .sx-guide-skip{color:var(--bone-2,var(--bone))}

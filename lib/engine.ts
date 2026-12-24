@@ -822,8 +822,7 @@ export class Engine {
       const left = Math.max(1, g.need - g.have);
       return {
         status: 'tier_locked', a: A, b: B, items, requiredTier: g.tier, gate: g,
-        message: `Right idea — too early. It opens with the ${g.name} stage: ${left} more ${g.prevName} ` +
-          `discover${left === 1 ? 'y' : 'ies'} to go. Remember this pair.`,
+        message: `Right idea — too early. Make ${left} more ${g.prevName} discover${left === 1 ? 'y' : 'ies'}, then try this pair again.`,
       };
     }
 

@@ -17,12 +17,21 @@ export function TechniqueReveal({ engine }: { engine: Engine }) {
   const [now, setNow] = useState<Reveal[]>([]);
 
   useEffect(() => {
+    let timer = 0, waiting: Reveal[] = [];
     const pump = () => {
       const got = engine.takeReveals();
-      if (got.length) setNow(s => [...s, ...got]);
+      if (!got.length) return;
+      waiting = [...waiting, ...got];
+      window.clearTimeout(timer);
+      // the first hands are the business of the opening guide: two voices about the same thing are one too many
+      timer = window.setTimeout(() => {
+        const all = waiting; waiting = [];
+        if (!document.querySelector('.sx-guide[data-step="hands"]')) setNow(s => [...s, ...all]);
+      }, 350);
     };
     pump();
-    return engine.subscribe(pump);
+    const off = engine.subscribe(pump);
+    return () => { off(); window.clearTimeout(timer); };
   }, [engine]);
 
   const close = useCallback(() => setNow([]), []);
