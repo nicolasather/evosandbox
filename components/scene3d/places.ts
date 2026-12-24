@@ -175,7 +175,7 @@ const observatory: Place = {
 /* ---------- 9 the industrial age ---------- */
 const canal = (x: number) => 31 + 1.5 * Math.sin(x * 0.05);
 const industry: Place = {
-  id: 'industry', air: { top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, pave: [0.7, 0, 200, 27], cloud: 1.05, wind: 1.4 },
+  id: 'industry', air: { wet: [0.6, 40, 0.8], top: '#6f7f98', low: '#f2b98a', haze: '#c9a288', sun: '#ff9d5c', at: [-15, 10], disc: 0.07, power: 1.4, night: 0.35, fog: 125, pave: [0.7, 0, 200, 27], cloud: 1.05, wind: 1.4 },
   land: (x, y) => { const d = Math.abs(y - canal(x)); return -1.3 + 1.6 * smooth(2.6, 3.3, d) + bumps(x, y, 0.14, 9) * smooth(4, 9, d) + 9 * smooth(80, 150, y) * fbm(x / 40, y / 70) + range(x, y, 210, 18, 80, 7.7); },
   color: (x, y, h) => (h < 0.1 ? hex('#6b5f52') : Math.abs(y - canal(x)) < 5 ? mix(hex('#8d7f70'), hex('#6f6358'), noise(Math.floor(x * 1.2) * 2.1, Math.floor(y * 1.4) * 3.7)) : y < 28 ? pick(x, y, hex('#7d7460'), hex('#8f8462'), 6) : pick(x, y, hex('#77744e'), hex('#6b5f4c'))),
   build: w => {
@@ -198,7 +198,7 @@ const industry: Place = {
 
 /* ---------- 10 the electric city ---------- */
 const nightcity: Place = {
-  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, pave: [1.25, 1, -4.9, 24.6], cloud: 0.6, stars: 0.5, wind: 0.8 },
+  id: 'nightcity', air: { top: '#141438', low: '#a14a72', haze: '#5a3a68', sun: '#ffb0c0', at: [30, 13], disc: 0.05, power: 0.55, night: 1, fog: 130, pave: [1.25, 1, -4.9, 24.6], wet: [1, 36.8, 0], cloud: 0.6, stars: 0.5, wind: 0.8 },
   land: (x, y) => 0.1 * bumps(x, y, 1, 14),
   color: (x, y) => { const street = Math.max(smooth(4.9, 4.5, Math.abs(y - 30)), smooth(4.8, 4.2, Math.abs(x - 1) - 0.01 * y)); if (street > 0.9) { const lane = Math.abs(y - 30) < 0.14 && Math.abs(x - 1) > 5 && ((x % 4) + 4) % 4 < 2; return lane ? hex('#e8c050') : pick(x, y, hex('#3a3942'), hex('#46444e'), 4); } return mix(mix(hex('#8a8088'), hex('#6f6672'), noise(Math.floor(x * 0.8) * 3.3, Math.floor(y * 0.8) * 1.9)), hex('#3a3942'), street); },
   build: w => {
@@ -216,7 +216,7 @@ const nightcity: Place = {
 
 /* ---------- 11 the digital frontier ---------- */
 const digital: Place = {
-  id: 'digital', air: { top: '#2a4fa8', low: '#ffc9d2', haze: '#b9b4e0', sun: '#ffd9c0', at: [24, 12], disc: 0.05, power: 1.5, night: 0.45, fog: 210, cloud: 0.7, stars: 0.4, wind: 1 },
+  id: 'digital', air: { wet: [0, 74, 1], top: '#2a4fa8', low: '#ffc9d2', haze: '#b9b4e0', sun: '#ffd9c0', at: [24, 12], disc: 0.05, power: 1.5, night: 0.45, fog: 210, cloud: 0.7, stars: 0.4, wind: 1 },
   land: (x, y) => { const bay = smooth(28, 32, y) * smooth(74, 66, y) * smooth(20, 12, Math.abs(x + 1) - 0.1 * y); return 0.3 + bumps(x, y, 0.3, 12) - 2.4 * bay + 3 * smooth(70, 110, y) * fbm(x / 30, y / 40) + range(x, y, 220, 30, 76, 2.9); },
   color: (x, y, h) => (h < -0.1 ? hex('#8fa0a8') : Math.abs(x - 15 - 0.15 * (y - 20)) < 1.3 && y < 60 ? hex('#cfd3dc') : y > 200 ? pick(x, y, hex('#6f86a8'), hex('#8f9ac0')) : pick(x, y, hex('#5fa06a'), hex('#7fb878'))),
   build: w => {
