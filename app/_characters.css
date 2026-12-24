@@ -296,6 +296,9 @@
 .crew-land .star{stroke-width:1.7}
 .crew-rope{z-index:2}.crew-rope .under{stroke:#6d4a24;stroke-width:4.6}.crew-rope .twist{stroke:#d9b27c;stroke-width:2.6;stroke-dasharray:4 3.2;stroke-linecap:butt}
 .crew-clod{position:fixed;left:0;top:0;width:var(--w,7px);height:calc(var(--w,7px)*.8);margin:-4px 0 0 -4px;border:1.4px solid var(--pen);border-radius:45% 55% 40% 60%;background:var(--fill);pointer-events:none}
+/* the ground itself (lib/characters/soil): two sheets, one behind the crew and one in front of it */
+.crew-soil{position:absolute;left:0;top:0;height:150px;z-index:-1;color:var(--pen);pointer-events:none}.crew-soil-front{z-index:3}.crew-soil[hidden]{display:none}
+.crew-lane[data-tucked] .crew-soil{visibility:hidden}
 /* a footstep: a small mark, gone with the wind */
 .crew-print{position:absolute;left:0;top:0;width:9px;height:3px;margin:-1.5px 0 0 -4.5px;border:1.2px solid var(--pen);border-top-color:transparent;border-radius:50%;pointer-events:none;animation:crew-print 3.2s ease-in forwards}
 @keyframes crew-print{0%{opacity:.6}100%{opacity:0}}

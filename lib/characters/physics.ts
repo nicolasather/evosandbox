@@ -3,6 +3,7 @@
    own rate, with a fixed 1/120 s step so 30, 60 and 144 Hz screens all move the same. Transforms only. */
 
 import { stepHand } from './hands';
+import { soilNow } from './soil';
 import { LEGS, LegRig, place, restOf, type P } from './legs';
 
 export interface SpringState { x: number; v: number }
@@ -108,7 +109,8 @@ export function startSprings(scope: () => readonly Element[], onFrame?: (dt: num
         if (whole) {
           const I = L.inverse(); w.legs.onDown = onDown && actor ? (p, hard) => onDown(actor, p, hard) : null;
           if (extra) for (const f of w.legs.feet) if (!f.from) f.at.x -= extra * dt;
-          const r = w.legs.step({ home, toRig: p => through(I, p), hip: p => through(I, through(B, p)), unit: u, vx: w.vx, vy: w.vy, air, hang: w.hang + (Math.abs(w.fall) < 260 ? 4 * Math.sin(now / 240) : 0) }, dt);
+          const soil = soilNow(), flat = !!soil && !air && !actor!.hasAttribute('data-below') && Math.abs(home({ x: 50, y: 100 }).y - soil.floor) < 7 && Math.abs(tilt) < 0.2;
+          const r = w.legs.step({ home, relief: flat ? x => soil!.at(x) : undefined, toRig: p => through(I, p), hip: p => through(I, through(B, p)), unit: u, vx: w.vx, vy: w.vy, air, hang: w.hang + (Math.abs(w.fall) < 260 ? 4 * Math.sin(now / 240) : 0) }, dt);
           bob = r.bob; roll = r.roll; stride = (r.pose[0].tip.x - r.pose[0].hip.x - (restOf(w.legs.defs[0]).tip.x - restOf(w.legs.defs[0]).hip.x)) / 14;
           const legs = rig.querySelectorAll('[data-bones]');
           w.legs.feet.forEach((f, k) => {

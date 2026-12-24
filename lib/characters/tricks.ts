@@ -4,6 +4,7 @@
 import type { ActPort, Pt , Thing } from './acts';
 import { stepBall, wrapAt, type Ball } from './bounce';
 import type { Box, Stagecraft } from './stagecraft';
+import type { Soil } from './soil';
 import { lasso, programmed, runScene, type SceneId } from './scenes';
 import type { CharacterId } from './types';
 import { headroom } from './world/earth';
@@ -103,13 +104,15 @@ export function chooseTrick(c: CharacterId, tab: Tab, last: ReadonlyMap<string, 
   return open[open.length - 1] ?? null;
 }
 
-export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number; /** feet this far above y; the shadow stays at y */ lift?: number }
+export interface Pose { x: number; y: number; rot?: number; sx?: number; sy?: number; o?: number; /** hide everything below this height (it is going into a hole, or stands behind something) */ cut?: number | 'soil'; /** feet this far above y; the shadow stays at y */ lift?: number }
 export interface TrickPort extends ActPort {
   art: Stagecraft;
   /** put it somewhere every frame until `f` returns null. `t` in seconds. True if it ran to the end. */
   drive(f: (t: number, dt: number) => Pose | null, o?: { legs?: boolean; /** it is in the ground: no shadow, and legs folded */ below?: boolean }): Promise<boolean>;
   /** how far it may go to either side: beside the inventory, not in front of it */
   left: number; right: number;
+  /** the ground, where there is one that can be dug */
+  soil: Soil | null;
   /** a clod of earth thrown up from the ground */
   clod(x: number, y: number, dir: 1 | -1): void;
   /** turn the eyes that way */

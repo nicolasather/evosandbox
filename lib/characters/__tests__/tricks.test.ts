@@ -1,5 +1,6 @@
 import { stepBall, swingAt, swingTime, wrapAt, type Ball } from '../bounce';
 import { getClip } from '../clips';
+import { Soil } from '../soil';
 import { Rope } from '../rope';
 import { nextPause, programmed } from '../scenes';
 import { Stagecraft } from '../stagecraft';
@@ -22,7 +23,7 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
     art: new Stagecraft(lane, () => rig, S), pose: c => { clips.push(c); }, spin: () => {}, filter: () => {},
     seen: sel => (sel.includes('#panel') ? [card(900, 300)] : sel.includes('h1') ? [card(300, 200)] : [card(200, 260), card(330, 260), card(460, 260), card(200, 420), card(330, 420), card(460, 420)]),
     mates: () => [{ c: 'vex', x: () => 520, act: c => { clips.push(c); } }, { c: 'orra', x: () => 700, act: c => { clips.push(c); } }],
-    live: () => at, left: 0, right: W, clod: () => {}, look: () => {},
+    live: () => at, left: 0, right: W, soil: roll > 0.7 ? null : new Soil(W, H - 8, 'grass'), clod: () => {}, look: () => {},
     claw: () => ({ x: at.x + 25, y: at.y - 30 }), take: async () => ok(), letGo: () => {}, trap: (n, hit) => { left = n; tap = hit; }, trapped: () => { if (left > 0 && ++calls % 3 === 0) { left--; tap(); } return left; },
     where: t => ({ x: t.x, y: t.y }),
     grab: () => ({ at: () => ({ x: 400, y: 400 }), move: () => true, drop: () => {} }),

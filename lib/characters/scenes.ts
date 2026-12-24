@@ -24,57 +24,66 @@ export const ACT_PROGRAMME: ReadonlySet<ActId> = new Set<ActId>(['item-climb', '
 export const programmed = (id: TrickId, c: CharacterId): number => PROGRAMME[id]?.[c] ?? 0;
 
 const sm = (t: number) => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); }, lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const set = (e: SVGElement, q: Record<string, number | string>) => { for (const k in q) { const v = q[k]; e.setAttribute(k, typeof v === 'number' ? v.toFixed(1) : v); } };
 const inside = (p: TrickPort, x: number, m = 0.6) => Math.max(p.left + p.S * m, Math.min(p.right - p.S * m, x));
 /** a place on the ground some way off, on the side where there is room */
 const off = (p: TrickPort, by: number): number => { const x = p.here().x, a = inside(p, x + by), b = inside(p, x - by), first = p.rnd() < 0.5; return Math.abs((first ? a : b) - x) > by * 0.7 ? (first ? a : b) : first ? b : a; };
 const WALK = 105;
 
-/** a hole in the ground: the far edge behind whoever is in it, the near edge with its thrown-up earth in front */
-function hole(p: TrickPort, x: number, y: number) {
-  const { art, S } = p, back = art.sheet('crew-land'), front = art.sheet('crew-land crew-land-front'), RX = S * 0.52, RY = S * 0.125;
-  const dark = art.draw(back, 'ellipse', { class: 'pit', cx: x, cy: y, rx: 0, ry: 0 }), inner = art.draw(back, 'path', { class: 'fine' }), lip = art.draw(front, 'path', { class: 'soil' }), crumbs = art.draw(front, 'path', { class: 'fine' });
-  return {
-    /** 0 closed … 1 open; `heap` how much earth lies about it */
-    open(k: number, heap: number) {
-      const a = RX * k, b = RY * k, h = S * 0.12 * heap; set(dark, { rx: Math.max(0.1, a), ry: Math.max(0.1, b) }); inner.setAttribute('d', k < 0.2 ? '' : [0.35, 0.62, 0.85].map(q => `M${(x - a * Math.sqrt(1 - (q - 1) ** 2) * 0.96).toFixed(1)} ${(y - b * (1 - q)).toFixed(1)} Q${x} ${(y - b * (1 - q) + b * 0.5).toFixed(1)} ${(x + a * Math.sqrt(1 - (q - 1) ** 2) * 0.96).toFixed(1)} ${(y - b * (1 - q)).toFixed(1)}`).join(''));
-      const w = a + S * 0.2 * heap, n = 9; let up = '', down = ''; for (let i = 0; i <= n; i++) { const t = i / n, q = lerp(-1, 1, t), e = Math.sqrt(1 - q * q); up += `${i ? 'L' : 'M'}${(x + q * a).toFixed(1)} ${(y + b * e).toFixed(1)}`; down = `L${(x + q * w).toFixed(1)} ${(y + b * e + h * (0.55 + 0.45 * Math.abs(Math.sin(i * 2.7))) * (0.35 + e * 0.65) - h * 0.9 * (1 - e)).toFixed(1)}${down}`; }
-      lip.setAttribute('d', heap * k < 0.03 ? '' : `${up}${down}Z`); crumbs.setAttribute('d', heap < 0.2 ? '' : [-1.35, -1.12, 1.08, 1.3, 1.55].map((q, i) => `M${(x + q * RX).toFixed(1)} ${(y + RY * (0.2 + (i % 3) * 0.5)).toFixed(1)} q2.5 -4 5 0`).join(''));
-    },
-    at: { x, y }, RY,
-    remove() { back.remove(); front.remove(); }, sheets: [back, front],
+/** In a street nobody digs. There is a lid, and there is another one farther on. */
+async function manhole(p: TrickPort, say: () => void): Promise<void> {
+  const { art, S } = p, y = p.H - 8, x0 = inside(p, p.here().x, 1.6), x1 = inside(p, off(p, S * (3.4 + p.rnd() * 2)), 1.6), way: 1 | -1 = x1 > x0 ? 1 : -1, RX = S * 0.5, RY = S * 0.13;
+  /** `k` 0 shut … 1 the lid lies beside the shaft; `up` how far it is lifted */
+  const shaft = (x: number, dir: 1 | -1) => {
+    const back = art.sheet('crew-land'), front = art.sheet('crew-land crew-land-front'), wall = art.draw(back, 'ellipse', { class: 'pit', cx: x, cy: y, rx: RX, ry: RY }), rungs = art.draw(back, 'path', { class: 'fine', d: [0.2, 0.75].map(q => `M${x - RX * 0.3} ${y - RY + q * RY * 1.3}h${RX * 0.6}`).join('') }), lid = art.draw(front, 'g', {}); art.draw(front, 'path', { d: `M${x - RX} ${y}A${RX} ${RY} 0 0 0 ${x + RX} ${y}` });
+    const L = lid as unknown as SVGSVGElement; art.draw(L, 'path', { class: 'soil', d: `M${-RX} 0v5a${RX} ${RY} 0 0 0 ${RX * 2} 0v-5` }); art.draw(L, 'ellipse', { class: 'soil', rx: RX, ry: RY }); art.draw(L, 'ellipse', { class: 'fine', rx: RX * 0.78, ry: RY * 0.76 }); art.draw(L, 'path', { class: 'fine', d: [-0.5, -0.25, 0, 0.25, 0.5].map(q => `M${q * RX} ${-RY * 0.6}v${RY * 1.2}`).join('') + `M${-RX * 0.6} 0h${RX * 1.2}` });
+    const at = (k: number, up = 0, tip = 0) => { lid.setAttribute('transform', `translate(${(x + dir * RX * 1.75 * k).toFixed(1)} ${(y - 4 - up).toFixed(1)}) rotate(${tip.toFixed(1)})`); wall.setAttribute('opacity', k + up > 0.02 ? '1' : '0'); rungs.setAttribute('opacity', k > 0.5 ? '0.8' : '0'); }; at(0); return { at, sheets: [back, front] };
   };
+  if (!await p.walk({ x: x0 - way * S * 1.15, y }, WALK)) return; const A = shaft(x0, way); p.pose('push-heave'); say();
+  if (!await p.drive(t => { const k = sm((t - 0.35) / 1.1); A.at(k, t < 0.35 ? 3 * sm(t / 0.35) : 3 * (1 - k)); return t > 1.6 ? null : { x: x0 - way * S * (1.15 - 0.3 * k), y, rot: way * 5 * Math.sin(Math.min(1, t) * 3.1) }; }, { legs: true }) || !await p.leap({ x: x0, y }, { clear: 26, quick: true })) return;
+  const cut = y + RY * 0.7; p.pose('shell-tuck'); if (!await p.drive(t => (t > 0.7 ? null : { x: x0, y: y + S * 1.15 * sm(t / 0.66), cut }), { below: true })) return;
+  if (!await p.drive(t => { A.at(1 - sm(t / 0.7), 0); return t > 0.8 ? null : { x: x0, y: y + S * 1.4, cut: y - S * 3 }; }, { below: true })) return; for (const e of A.sheets) void art.fade(e, 900);
+  const B = shaft(x1, way), steps = Math.abs(x1 - x0) / 230; if (!await p.drive(t => (t > steps ? null : { x: lerp(x0, x1, t / steps), y: y + S * 1.4, cut: y - S * 3 }), { below: true })) return;
+  // the other lid lifts a hand's breadth; it looks out from under it
+  p.pose('idle-look-left'); let looked = false; if (!await p.drive(t => { if (t > 1.2 && !looked) { looked = true; p.pose('idle-look-right'); } const u = sm(t / 0.4) * (1 - sm((t - 2) / 0.2)); B.at(0, S * 0.3 * u, 4 * Math.sin(t * 3) * u); return t > 2.2 ? null : { x: x1, y: y + S * (1.1 - 0.42 * u), cut }; }, { below: true })) return;
+  if (!await p.drive(t => { const k = sm(t / 0.5); B.at(k, S * 0.5 * Math.sin(Math.PI * k), way * 24 * Math.sin(Math.PI * k)); return t > 0.55 ? null : { x: x1, y: y + S * (1.1 - 0.5 * k), cut }; }, { below: true })) return;
+  if (!await p.drive(t => { const k = Math.min(1, t / 0.6); return t > 0.62 ? null : { x: x1 - way * S * 1.1 * sm(k), y: y + S * 0.6 * (1 - sm(k * 1.9)), lift: S * 0.42 * Math.sin(Math.PI * k), cut: k < 0.32 ? cut : undefined }; })) return;
+  if (!await p.play('guide-look-back-user')) return; if (!await p.drive(t => { B.at(1 - sm(t / 0.9), 0); return t > 1 ? null : p.here(); }, { legs: true })) return; for (const e of B.sheets) void art.fade(e, 900); await p.play('emotion-proud');
 }
 
 export async function runScene(id: SceneId, p: TrickPort, say: () => void): Promise<void> {
   const { art, S } = p, y = p.H - 8;
   if (p.here().y < y - 6 && !await p.go({ x: p.here().x, y })) return;
   switch (id) {
-    /* Down into the ground here, up out of it over there. In between one can see where it is: the earth rises above it. */
+    /* Down into the ground here, up out of it over there. The ground is really dug (soil.ts): the pit gets as deep as it has scraped, what it
+       throws out lies beside it, and the earth rises over it wherever it runs. Half way it puts its feeler out to see where it is. */
     case 'burrow': {
-      const x0 = inside(p, p.here().x, 1.1), x1 = inside(p, off(p, S * (3 + p.rnd() * 2.6)), 1.1), way = Math.sign(x1 - x0) || 1; if (!await p.walk({ x: x0, y }, WALK)) return;
-      const A = hole(p, x0, y - 3); let next = 0; say();
-      // both claws scrape; the earth flies out behind
-      if (!await p.drive(t => { if (t >= next) { next += 1.6; p.pose('act-dig'); } const k = Math.min(1, t / 2.6), scrape = Math.sin(t * 13); if (Math.floor(t * 9) !== Math.floor((t - 1 / 60) * 9)) p.clod(x0 + (scrape > 0 ? 1 : -1) * S * 0.3, y - 4, scrape > 0 ? 1 : -1); A.open(sm(k) * 0.96, sm(k)); return t > 2.7 ? null : { x: x0 + Math.sin(t * 26) * 1.2, y: y + sm(k) * S * 0.16, rot: scrape * 2.2 }; }, { legs: true })) return;
-      p.pose('shell-tuck');
-      if (!await p.drive(t => { const k = sm(t / 0.75); return t > 0.78 ? null : { x: x0, y: y + S * 0.16 + k * S * 1.02, rot: Math.sin(t * 20) * 4 * (1 - k), cut: y + A.RY * 0.7 }; }, { below: true })) return;
-      // the ground closes; the run is thrown up little by little
-      const s = art.sheet('crew-land'), run = art.draw(s, 'path', {}), hump = art.draw(s, 'path', { class: 'soil' }), T = Math.abs(x1 - x0) / 170, humps: number[] = [];
-      if (!await p.drive(t => {
-        A.open(1 - sm(t / 0.5), 1 - sm(t / 0.9) * 0.55); const k = Math.min(1, t / T), x = lerp(x0, x1, k), swell = Math.sin(Math.min(1, t * 3) * 1.57) * (1 - sm((t - T) / 0.2)), hop = 1 + 0.18 * Math.sin(t * 15);
-        const a = Math.abs(x - x0); while ((humps.length + 1) * 15 < a) { humps.push(x0 + way * (humps.length + 1) * 15); if (humps.length % 3 === 0) p.clod(x, y - 8, (humps.length % 2 ? 1 : -1)); }
-        run.setAttribute('d', humps.map((h, i) => `M${(h - 9).toFixed(1)} ${y - 1} Q${h.toFixed(1)} ${(y - 8 - (i % 3) * 2).toFixed(1)} ${(h + 9).toFixed(1)} ${y - 1}`).join(''));
-        const w = S * 0.36, g = S * 0.27 * swell * hop; hump.setAttribute('d', `M${(x - w).toFixed(1)} ${y} C${(x - w * 0.6).toFixed(1)} ${(y - g).toFixed(1)} ${(x + w * 0.6).toFixed(1)} ${(y - g * 1.15).toFixed(1)} ${(x + w).toFixed(1)} ${y} Z`);
-        return t > T + 0.2 ? null : { x, y: y + S * 1.18, cut: y - S * 3 };
-      }, { below: true })) return;
-      // it looks first, one way and the other, then climbs out
-      const B = hole(p, x1, y - 3); p.pose('idle-look-left'); let looked = false; void art.fade(hump, 160);
-      if (!await p.drive(t => { B.open(sm(t / 0.3), sm(t / 0.35)); if (t > 1.15 && !looked) { looked = true; p.pose('idle-look-right'); } const k = 1 - 0.5 * sm(t / 0.45) + 0.03 * Math.sin(t * 3); return t > 2.2 ? null : { x: x1, y: y + S * 1.02 * k, cut: y + B.RY * 0.7 }; }, { below: true })) return;
-      p.clod(x1 - S * 0.3, y - 6, -1); p.clod(x1 + S * 0.3, y - 6, 1);
-      if (!await p.drive(t => { const k = Math.min(1, t / 0.56), out = Math.max(0, (k - 0.3) / 0.7); return t > 0.62 ? null : { x: x1 + way * S * 0.75 * sm(k), y: y + S * 0.5 * (1 - Math.min(1, k / 0.36)), lift: S * 0.34 * Math.sin(Math.PI * out), cut: k < 0.42 ? y + B.RY * 0.7 : undefined }; })) return;
-      p.pose('silly-shake-head'); for (const q of [-1, 1, -1]) { p.clod(p.here().x, y - S * 0.5, q as 1 | -1); if (!await p.wait(170)) return; }
-      if (!await p.drive(t => { B.open(1 - sm(t / 0.8), 1 - sm((t - 0.3) / 0.9)); A.open(0, 0.45 * (1 - sm(t / 1.1))); return t > 1.3 ? null : p.here(); }, { legs: true })) return;
-      A.remove(); B.remove(); void art.fade(s, 1600); await p.walk({ x: inside(p, x1 + way * S * 1.5), y }, WALK); return;
+      const soil = p.soil; if (!soil || soil.kind === 'paved') return manhole(p, say);
+      const x0 = inside(p, p.here().x, 1.3), x1 = inside(p, off(p, S * (3.6 + p.rnd() * 2.4)), 1.3), way = Math.sign(x1 - x0) || 1, R = S * 0.62, DEEP = S * 0.4, rest = soil.heal; if (!await p.walk({ x: x0, y }, WALK)) return;
+      soil.heal = 0; try {
+        let next = 0, deep = 0, stroke = 0; say();
+        // claw after claw: each stroke takes the pit a little deeper and throws a clod over the edge
+        if (!await p.drive((t, dt) => {
+          if (t >= next) { next += 1.6; p.pose('act-dig'); } const beat = Math.floor(t * 4.2), side = beat % 2 ? 1 : -1, u = (t * 4.2) % 1; if (beat !== stroke) { stroke = beat; const k = Math.min(1, t / 3.6); soil.pit(x0 + side * 3, R * (0.5 + 0.5 * sm(k * 1.6)), DEEP * sm(k)); soil.fling(x0 + side * R * 0.42, 4, side, 0.75 + 0.35 * k); soil.fling(x0 + side * R * 0.3, 2, side, 0.5); }
+          const to = DEEP * 0.86 * sm(t / 3.6); deep += (to - deep) * Math.min(1, dt * 7); return t > 3.9 ? null : { x: x0 + side * 2.6 * Math.sin(u * Math.PI), y: y + deep - Math.abs(Math.sin(u * Math.PI)) * 2, rot: side * 5 * Math.sin(u * Math.PI), cut: 'soil' };
+        }, { below: true })) return;
+        p.pose('shell-tuck');
+        if (!await p.drive(t => { const k = sm(t / 1.1); if (Math.random() < 0.3) soil.fling(x0 + (Math.random() - 0.5) * R, 2, Math.random() < 0.5 ? 1 : -1, 0.45); soil.pit(x0, R * (1 - 0.1 * k), DEEP * (1 + 0.12 * k)); return t > 1.15 ? null : { x: x0 + Math.sin(t * 24) * 1.8 * (1 - k), y: y + deep + k * S * 0.95, rot: Math.sin(t * 17) * 6 * (1 - k), cut: 'soil' }; }, { below: true })) return;
+        // the loose earth falls in behind it
+        for (let k = 0; k < 9; k++) soil.heap(x0 + (p.rnd() - 0.5) * R * 1.1, DEEP * 0.17, R * 0.3);
+        const half = (x0 + x1) / 2, away = (x: number): Q & { cut: 'soil' } => ({ x, y: y + S * 1.35, cut: 'soil' });
+        const run = async (a: number, b: number) => { const T = Math.abs(b - a) / 135; let shed = 0; return p.drive(t => { const k = Math.min(1, t / T), x = lerp(a, b, sm(k) * 0.35 + k * 0.65); soil.ridge(x, S * (0.13 + 0.03 * Math.sin(t * 13)), S * 0.21); if (t > shed) { shed = t + 0.16; soil.fling(x + way * 6, S * 0.12, Math.random() < 0.6 ? -way : way, 0.4); } return t >= T ? null : away(x); }, { below: true }); };
+        if (!await run(x0 + way * R * 0.6, half)) return;
+        p.pose('idle-look-left'); let turned = false;
+        if (!await p.drive(t => { soil.ridge(half, S * 0.2, S * 0.27); if (t > 1.1 && !turned) { turned = true; p.pose('idle-look-right'); } const k = sm(t / 0.4) * (1 - sm((t - 1.9) / 0.35)); return t > 2.3 ? null : { x: half, y: y + S * (1.35 - 0.8 * k), cut: 'soil', rot: 5 * Math.sin(t * 2.4) * k }; }, { below: true })) return;
+        if (!await run(half, x1)) return;
+        // the ground swells, trembles, cracks and bursts
+        if (!await p.drive(t => { const k = sm(t / 0.9); soil.ridge(x1 + Math.sin(t * 38) * 2 * k, S * (0.14 + 0.16 * k), S * (0.22 + 0.16 * k)); if (Math.random() < 0.25 * k) soil.fling(x1 + (Math.random() - 0.5) * R, S * 0.25, Math.random() < 0.5 ? 1 : -1, 0.5); return t > 1 ? null : away(x1); }, { below: true })) return;
+        for (let k = 0; k < 8; k++) soil.fling(x1 + (k % 2 ? 1 : -1) * R * 0.3 * p.rnd(), 6, k % 2 ? 1 : -1, 1.25); soil.pit(x1, R * 0.92, DEEP); p.pose('idle-look-left'); let looked = false;
+        if (!await p.drive(t => { if (t > 1 && !looked) { looked = true; p.pose('idle-look-right'); } const k = sm(t / 0.3); return t > 2 ? null : { x: x1, y: y + DEEP * 0.86 + S * 0.42 * (1 - k * 0.8) + S * 0.02 * Math.sin(t * 5), cut: 'soil' }; }, { below: true })) return;
+        const hop = x1 + way * R * 1.5; if (!await p.drive(t => { const k = Math.min(1, t / 0.62); return t > 0.64 ? null : { x: lerp(x1, hop, sm(k)), y: y + (DEEP * 0.86 + S * 0.08) * (1 - sm(k * 1.7)), lift: S * 0.5 * Math.sin(Math.PI * k), cut: k < 0.34 ? 'soil' : undefined }; })) return;
+        p.pose('silly-shake-head'); for (const q of [-1, 1, -1, 1]) { soil.fling(p.here().x, S * 0.5, q, 0.7); if (!await p.wait(170)) return; }
+        if (await p.walk({ x: inside(p, hop + way * S), y }, WALK)) await p.play('emotion-proud');
+      } finally { soil.heal = rest; } return;
     }
 
     /* With a stick, in the sand. It walks along its own line. */

@@ -52,7 +52,7 @@ export interface Ground {
   /** where a point of the rig at rest is on the screen, on the ground the creature stands on */ home(p: P): P;
   /** screen → rig, as the legs are drawn right now */ toRig(p: P): P;
   /** where a hip has got to: the body moves without the legs */ hip(p: P): P;
-  /** px per rig unit */ unit: number; /** how fast the ground goes by, px/s */ vx: number; vy: number; /** nothing under it */ air: boolean; /** how the legs hang then, degrees outwards */ hang: number;
+  /** px per rig unit */ unit: number; /** how fast the ground goes by, px/s */ vx: number; vy: number; /** nothing under it */ air: boolean; /** how the legs hang then, degrees outwards */ hang: number; /** how high the ground is at a place, px over the level it stands on */ relief?(x: number): number;
 }
 
 /** The feet of one creature. `step(dt)` once a frame; it says how the body should ride on them. */
@@ -64,14 +64,15 @@ export class LegRig {
   /** forget where the feet were: it has been put somewhere else */
   lift() { this.fresh = true; }
   step(g: Ground, dt: number): { pose: (Bones & { off: number })[]; bob: number; roll: number } {
+    const spot = (p: P): P => { const h = g.home(p); return g.relief ? { x: h.x, y: h.y - g.relief(h.x) } : h; };
     const v = Math.hypot(g.vx, g.vy), run = clamp(v / (g.unit * 420), 0, 1), out: (Bones & { off: number })[] = [];
-    if (this.fresh || (this.up && !g.air)) { for (const f of this.feet) { f.at = g.home(f.rest.tip); f.from = null; } if (!this.fresh) for (const f of this.feet) this.onDown?.(f.at, 1); this.fresh = false; }
+    if (this.fresh || (this.up && !g.air)) { for (const f of this.feet) { f.at = spot(f.rest.tip); f.from = null; } if (!this.fresh) for (const f of this.feet) this.onDown?.(f.at, 1); this.fresh = false; }
     this.up = g.air;
     // a stride is as long as the legs allow; to go faster they take more of them. While one pair swings the other one stands, so each foot
     // is put down as far ahead of the body as it will be left behind it.
     const pace = v / g.unit, T = clamp(12.5 / Math.max(pace, 1), 0.075, 0.2), far = g.unit * clamp(pace * T * 0.55, 3.2, 9), ahead = v > 6 ? Math.min(T * 0.55, (g.unit * 15) / v) : 0;
     if (!g.air) {
-      const off = this.feet.map(f => { const h = g.home(f.rest.tip); const x = h.x - f.at.x, y = h.y - f.at.y; /* ahead of the body is where it should be: only what is left behind counts */ return v > 6 ? Math.max(0, (x * g.vx + y * g.vy) / v) : Math.hypot(x, y); }), swinging = [0, 1].map(k => this.feet.some(f => f.from && f.d.group === k));
+      const off = this.feet.map(f => { const h = spot(f.rest.tip); const x = h.x - f.at.x, y = h.y - f.at.y; /* ahead of the body is where it should be: only what is left behind counts */ return v > 6 ? Math.max(0, (x * g.vx + y * g.vy) / v) : Math.hypot(x, y); }), swinging = [0, 1].map(k => this.feet.some(f => f.from && f.d.group === k));
       this.quiet = v < 6 ? this.quiet + dt : 0;
       if (!swinging[0] && !swinging[1]) {
         const worst = off.indexOf(Math.max(...off)), k = this.feet[worst].d.group;
@@ -87,7 +88,7 @@ export class LegRig {
       else {
         let w = f.at;
         if (f.from) {
-          f.t += dt * Math.max(1, f.T / T); const u = Math.min(1, f.t / f.T), e = u * u * (3 - 2 * u), home = g.home(f.rest.tip), to = { x: home.x + g.vx * ahead, y: home.y + g.vy * ahead };
+          f.t += dt * Math.max(1, f.T / T); const u = Math.min(1, f.t / f.T), e = u * u * (3 - 2 * u), home = g.home(f.rest.tip), to = { x: home.x + g.vx * ahead, y: home.y + g.vy * ahead }; if (g.relief) to.y -= g.relief(to.x);
           w = { x: f.from.x + (to.x - f.from.x) * e, y: f.from.y + (to.y - f.from.y) * e - Math.sin(Math.PI * Math.pow(u, 0.8)) * f.high };
           const lift = Math.sin(Math.PI * u); bob += lift; roll += lift * (f.d.group ? 1 : -1) * (f.rest.tip.x < 50 ? 1 : 1);
           if (u >= 1) { f.from = null; f.at = to; w = to; this.onDown?.(to, run); }
@@ -96,6 +97,6 @@ export class LegRig {
       }
       out.push(solveLeg(f.d, f.rest, h, p));
     }
-    const n = Math.max(1, this.feet.length / 2); return { pose: out, bob: (-bob / n) * (1.1 + 1.6 * run), roll: (roll / n) * (1.5 + 1.2 * run) };
+    const n = Math.max(1, this.feet.length / 2); return { pose: out, bob: (-bob / n) * (1.1 + 1.6 * run) - (g.relief && !g.air ? this.feet.reduce((s, f) => s + g.relief!(g.home(f.rest.tip).x), 0) / this.feet.length / g.unit : 0), roll: (roll / n) * (1.5 + 1.2 * run) };
   }
 }

@@ -8,6 +8,7 @@ import { chooseAct, within, runAct, curve, LINES, type ActId, type ActPort, type
 import { carryOn, cruise, flyPath, leapPath, middle, shadowAt } from '@/lib/characters/leap';
 import { clawAt, inClaw, lose } from '@/lib/characters/hands';
 import { seen, Stagecraft } from '@/lib/characters/stagecraft';
+import { kindOf, setSoil, Soil, soilNow } from '@/lib/characters/soil';
 import { nextPause } from '@/lib/characters/scenes';
 import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
 import { headroom, readEarth } from '@/lib/characters/world/earth';
@@ -257,6 +258,15 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     }
     land.current = now;
   }, []);
+  /** the ground itself (lib/characters/soil): made anew when the window, the place or the theme is another one */
+  const soilBack = useRef<HTMLCanvasElement>(null), soilFront = useRef<HTMLCanvasElement>(null), soilOf = useRef('');
+  const earth = useCallback(() => {
+    const l = land.current, back = soilBack.current, front = soilFront.current, W = document.documentElement.clientWidth, theme = document.documentElement.dataset.theme ?? ''; if (!back || !front) return;
+    const kind = kindOf(document.querySelector<SVGElement>('.scene-layer.front')?.dataset.scene), key = l ? `${W}:${l.y}:${kind}` : ''; back.hidden = front.hidden = !l; back.dataset.kind = kind;
+    if (soilOf.current.split('|')[0] !== key) { const s = l ? new Soil(W, l.y, kind) : null; setSoil(s); s?.attach(back, front); } else if (soilOf.current !== `${key}|${theme}`) soilNow()?.dress(back);
+    soilOf.current = `${key}|${theme}`;
+  }, []);
+  useEffect(() => () => { setSoil(null); soilOf.current = ''; }, []);
   const getGeo = useCallback((): Geo => {
     const de = document.documentElement;
     if (land.current) return makeGeo(de.clientWidth, land.current.y + 8, size(), 8);
@@ -865,7 +875,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const flip = actor.querySelector<HTMLElement>('.crew-flip'), turn = tiltOf(c);
     const tools: TrickPort = {
       ...port, art, left: land.current?.left ?? 0, right: land.current?.right ?? g.W,
-      clod: (x, y, d) => art.clod(x, y, d, g.H - 7),
+      soil: soilNow(),
+      clod: (x, y, d) => { const s = soilNow(); if (s && land.current) s.fling(x, Math.max(2, s.floor - y), d); else art.clod(x, y, d, g.H - 7); },
       look: d => look(c, d),
       seen: (sel, limit, partly) => seen(sel, g.W, g.H, limit, partly),
       mates: () => dir().active().filter(m => m !== c && actors.current[m] && !actors.current[m]!.dataset.act && !place.current[m].free && !slots.current[m] && !held.current[m] && pointAt(g, place.current[m].s).edge === 'bottom').map(m => ({ c: m, x: () => (place.current[m].free ?? pointAt(g, place.current[m].s)).x, act: (clip: string) => { stopGlide(m); void play([m], clip, 'ambient', undefined, undefined, true, true); } })),
@@ -915,7 +926,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
           const tallBy = (q.sy ?? q.sx ?? 1) - 1; if (tallBy > 0.02) actor.style.setProperty('--grow', `${(g.S * tallBy * (o?.legs ? 1 : 0.5)).toFixed(0)}px`); else actor.style.removeProperty('--grow');
           turn.style.opacity = q.o === undefined ? '' : q.o.toFixed(2);
           // only what is above this height can be seen (the rest is down a hole, or behind a card)
-          actor.style.clipPath = q.cut === undefined ? '' : `inset(-60px -60px ${Math.max(0, q.y - q.cut).toFixed(1)}px -60px)`;
+          const soil = soilNow();
+          if (q.cut === 'soil') { const top = q.y - (q.lift ?? 0) - g.S, L = q.x - g.h, pts: string[] = []; for (let i = 14; i >= 0; i--) { const x = -60 + ((g.S + 120) * i) / 14; pts.push(`${x.toFixed(0)}px ${((soil ? soil.rim(L + x) : q.y) - top).toFixed(1)}px`); } actor.style.clipPath = `polygon(-60px -90px, ${(g.S + 60).toFixed(0)}px -90px, ${pts.join(',')})`; }
+          else actor.style.clipPath = q.cut === undefined ? '' : `inset(-60px -60px ${Math.max(0, q.y - q.cut).toFixed(1)}px -60px)`;
           requestAnimationFrame(frame);
         };
         requestAnimationFrame(frame);
@@ -1328,7 +1341,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const d = dir();
     const tick = () => {
       if (!readyRef.current) return;
-      survey(); const ground = JSON.stringify(land.current), moved = ground !== settled.current; settled.current = ground; // whoever was put down before the land was known moves over
+      survey(); const ground = JSON.stringify(land.current), moved = ground !== settled.current; settled.current = ground; earth(); // whoever was put down before the land was known moves over
       if (moved) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) { if (!place.current[c].free) { const g = getGeo(); setS(c, bottomS(g, onLand(pointAt(g, place.current[c].s).x), 0)); } else paint(c); }
       for (const p of d.tick()) perform(p);
       if (!LIVELY) conduct();
@@ -1380,7 +1393,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const id = window.setInterval(tick, 1000);
     const sub = d.speech.subscribe(setLine);
     return () => { window.clearInterval(id); sub(); };
-  }, [conduct, dir, perform, later, setS, homeS, face, onLand, paint, play, survey, wander, getGeo, stopGlide]);
+  }, [conduct, earth, dir, perform, later, setS, homeS, face, onLand, paint, play, survey, wander, getGeo, stopGlide]);
 
   // set the home slots when creatures first appear
   useEffect(() => {
@@ -1458,6 +1471,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   return (
     <>
       <div className="crew-lane" ref={laneRef} data-tucked={!ready ? '1' : tucked || undefined} data-mode={mode}>
+        <canvas ref={soilBack} className="crew-soil" aria-hidden="true" hidden /><canvas ref={soilFront} className="crew-soil crew-soil-front" aria-hidden="true" hidden />
         {visible.map(c => <div key={`${c.id}-ground`} className="crew-ground" aria-hidden="true" ref={el => { grounds.current[c.id] = el; }} />)}
         {visible.map(c => (
           <div key={c.id} className="crew-actor" data-char={c.id} data-edge="bottom" data-away={away === c.id ? '1' : undefined} ref={el => { actors.current[c.id] = el; }}>
