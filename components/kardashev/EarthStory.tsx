@@ -14,6 +14,8 @@ import css from './EarthStory.module.css';
    has a place can be gone to (Descent). It follows the bar at the bottom, and from close by it talks about daily life instead of oceans. */
 
 export const TURN_MS = 11_000;
+/** animals of this list that stand in the tree of life, or whose nearest kin does */
+const KIN_OF: Readonly<Record<string, string>> = { 'Woolly mammoth': 'mammoth', 'Columbian mammoth': 'mammoth', 'Southern mammoth': 'mammoth', 'American mastodon': 'mastodon', 'Straight-tusked elephant': 'africanelephant', 'Dwarf elephant of Sicily': 'africanelephant', 'Sabre-toothed cat': 'smilodon', 'Scimitar-toothed cat': 'smilodon', 'Cave lion': 'lion', 'Dire wolf': 'wolf', 'Japanese wolf': 'wolf', 'American cheetah': 'cheetah', Thylacine: 'thylacine', Aurochs: 'cattle', "Steller's sea cow": 'seacow', Quagga: 'horse', 'American horse': 'horse', Tarpan: 'horse', Hippidion: 'horse', 'Woolly rhinoceros': 'rhino', 'Western black rhinoceros': 'rhino', Megalodon: 'megalodon', Tyrannosaurus: 'tyrannosaurus', Triceratops: 'triceratops', Archaeopteryx: 'archaeopteryx', Argentinosaurus: 'longnecks', Quetzalcoatlus: 'pterosaurs', Trilobites: 'trilobite', Tiktaalik: 'tiktaalik', Dimetrodon: 'dimetrodon', Eohippus: 'eohippus', Ambulocetus: 'ambulocetus', Basilosaurus: 'basilosaurus', Megalania: 'komodo', 'Arabian ostrich': 'ostrich', 'American camel': 'camel', 'Cave bear': 'polarbear' };
 const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function Figure({ r, run, onCity }: { r: Row; run: number; onCity?: () => void }) {
@@ -37,12 +39,13 @@ function Thumb({ a }: { a: Animal }) {
   return p ? <figure className={css.thumb}><img src={p.url} width={p.w} height={p.h} loading="lazy" alt="" referrerPolicy="no-referrer" /><figcaption>{p.by}{p.licence && `, ${p.licence}`}{p.page && <>, <a href={p.page} target="_blank" rel="noreferrer noopener">Wikimedia</a></>}</figcaption></figure> : null;
 }
 
-export function EarthStory({ year, k, shown, near, touch, deep = false, until = Infinity, fresh, onVisit }: {
+export function EarthStory({ year, k, shown, near, touch, deep = false, until = Infinity, fresh, onVisit, onStudy }: {
   year: number; k: number; shown: boolean; near: boolean; touch?: boolean;
   /** before people */ deep?: boolean;
   /** the year the player has come to: what lies ahead of it is not told */ until?: number;
   /** things that happened since the tab was last open */ fresh?: ReadonlySet<string>;
   onVisit?: (v: Visit) => void;
+  /** read more about an animal in the tree of life */ onStudy?: (id: string) => void;
 }) {
   const y = Math.round(year);
   const rows = useMemo(() => (deep ? deepRows(y) : rowsAt(y, k)), [y, k, deep]), facts = useMemo(() => (deep ? deepFactsAt(y) : factsAt(y, near)), [y, near, deep]), zoo = useMemo(() => (deep ? deepAnimalsAt(y) : animalsAt(y)), [y, deep]), rare = useMemo(() => (deep ? [] : rareAt(y)), [y, deep]);
@@ -108,7 +111,7 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
         {some.length > 0 && (
           <section className={css.zoo} data-testid="earth-zoo">
             <h4>{gone ? 'Alive then, gone today' : now ? 'Gone within living memory' : 'Lately gone'}<span>{list.length > page ? `${(beast % pages) + 1} of ${pages}` : ''}</span></h4>
-            <ul>{some.map(a => <li key={a.n}>{shown && <Thumb a={a} />}<b>{a.n}</b><i>{a.where}. {a.gone < -3_300_000 ? `Gone since ${agoText(a.gone).replace(' ago', '')}` : goneText(a)}.</i>{a.t}{onVisit && <button type="button" className={css.go} onClick={go(ofAnimal(a))}>Find out</button>}</li>)}</ul>
+            <ul>{some.map(a => <li key={a.n}>{shown && <Thumb a={a} />}<b>{a.n}</b><i>{a.where}. {a.gone < -3_300_000 ? `Gone since ${agoText(a.gone).replace(' ago', '')}` : goneText(a)}.</i>{a.t}{onVisit && <button type="button" className={css.go} onClick={go(ofAnimal(a))}>Find out</button>}{onStudy && KIN_OF[a.n] && <button type="button" onClick={() => onStudy(KIN_OF[a.n])}>Its family tree</button>}</li>)}</ul>
             {pages > 1 && <button type="button" onClick={() => setBeast(i => i + 1)}>More animals</button>}
           </section>
         )}

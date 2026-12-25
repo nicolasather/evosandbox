@@ -245,6 +245,20 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - News: `data/news/humanity.json` (stories: `y` year, `t` headline, `d` fact), `can.json` (what people can do with an item, by id),
   `canon.json` (the big ones, by item or by scale). Add a line and it is told; the tests check ids and order. `data/earth/story.json`
   holds what the Earth tab tells: figures by year, facts with a first and last year, extinct animals.
+- The chronicle, news from our own history: `tools/news/chronicle.txt` (stories: year, topic, how sure, place, what the player must hold,
+  items it is about) and `states.txt` (who ruled when), built by `python3 tools/news/build.py` into `data/news/chronicle.json`.
+  `lib/news/chronicle.ts` picks what fits the year and the things held; a story is told once (`old` in `feed.ts`). `NewsRoom.tsx` is the card
+  behind the line, one story at a time, `ItemStories.tsx` the same on an item's own page. After 2025 a story must be `forecast` or `guess`; the build stops if not.
+- Life on Earth: `tools/earth/life.txt` + `build_life.py` -> `data/earth/life.json` (the family tree, the animals to study). `lib/life`:
+  `tree.ts`, `limbs.ts` (one arm, many jobs), `webs.ts` (food webs, a small model tuned to what was
+  seen), `change.ts` (finches, moths, elephants). Pages in `components/kardashev/life`.
+- The animals in 3D: `lib/life/animals.ts` (words, points, size, maker and licence of each model), `components/kardashev/animals` (page and stage), `public/animals`
+  (`<id>.glb` is the shape, `<id>-0.webp` ... its skins, `<id>.webp` the small picture). A new model: `tools/animals/models.json`, then `pack.mjs`, then `split.py`.
+  The skins are files of their own because the security policy (CSP) allows no `blob:`; the decoder is plain JavaScript because it allows no WebAssembly either.
+  `tools/animals/sculpt`: animals made from formulas (`<name>.c` shape and skin, `<name>.py` teeth and eyes): `python3 tools/animals/sculpt/sculpt.py shark <folder>`.
+- The planets through time: `tools/earth/planets.txt` + `build_planets.py` -> `data/earth/planets.json`; `lib/planets` (the bar, the looks),
+  `components/kardashev/PlanetPast.tsx`, and `setPast` in `solar.ts` with `solarShaders.ts` for what a world looks like at that time.
+- `lib/earth/goto.ts`: the way into the Earth tab from elsewhere in the game (a place in the news, an animal, a planet).
 - `data/earth/world.json`: the rest of it, built by `python3 tools/earth/build.py` from the text files beside it (change those, never the
   json): the place, ground and size behind every fact and animal, kinds of humans and who they are to us, the time before people
   (ages, figures, facts, animals), events of nature, names of pictures. `lib/kardashev/story.ts` (people) and `deep.ts` (before) read it.

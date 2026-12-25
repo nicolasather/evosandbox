@@ -25,7 +25,10 @@ const people: PeopleDeps = {
   catOf: id => cats.get(id),
 };
 const cats = new Map<string, string>(playDb.nodes.map(n => [n.id, n.cat]));
+/** The first line of its exhibit, where that says something of its own: not the lines that only repeat the name or the age. */
+const DULL = /ancient-world subject|a design or component for|^Related to |^A Stone Age artifact|exemplif/i;
+const about = new Map<string, string>(playDb.nodes.filter(n => n.l1 && n.l1.length <= 190 && !DULL.test(n.l1)).map(n => [n.id, n.l1]));
 
 export function staticNewsDeps(seed: string): NewsDeps {
-  return { data: staticProgressionData(), nameOf: id => names.get(id), geoOf: id => geo.get(id), majorOf: id => (facts.has(id) ? { detail: facts.get(id) } : undefined), people, seed };
+  return { data: staticProgressionData(), nameOf: id => names.get(id), geoOf: id => geo.get(id), aboutOf: id => about.get(id), majorOf: id => (facts.has(id) ? { detail: facts.get(id) } : undefined), people, seed };
 }

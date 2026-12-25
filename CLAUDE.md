@@ -47,6 +47,9 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Tin tức: 50-60% trở lên là chuyện loài người (kèm Kardashev lúc đó) hoặc con người làm được gì với món vừa chế. Nội dung ở `data/news/*.json`; chỉ ghi sự kiện đã được công nhận, phần đoán ghi rõ "A guess".
 - Tab Earth: bảng số liệu bên phải ở `data/earth/story.json`; số cũ là ước tính, có ghi nguồn. Phần còn lại ở `data/earth/world.json`, dựng bằng `python3 tools/earth/build.py` từ các file text trong `tools/earth/` (sửa ở đó, không sửa json).
 - Tab Earth (vòng 6): xuống mặt đất `components/kardashev/Descent.tsx` + `ground2d.ts` (vẽ bằng code, không sinh ảnh); trước loài người `paleo.ts`, `oldEarth.ts`; sự kiện thiên nhiên `nature.ts`. Ảnh động vật tải từ Wikimedia Commons lúc chạy (`lib/earth/pictures.ts`), luôn hiện tác giả và giấy phép.
+- Con vật 3D (25/12/2026, anh Tuấn duyệt): nơi riêng ở tab Earth, mỗi lúc một con, một câu trả lời. Lời và điểm chú thích ở `lib/life/animals.ts`. Chỉ nhận model có giấy phép CC0, CC BY hoặc tự làm, và đẹp ngang các con đã có; ghi rõ người làm. Không nới CSP để nạp model.
+- Tin lịch sử: mỗi lúc một tin, không gom nhiều cột.
+- Tin lịch sử (25/12/2026): sửa ở `tools/news/chronicle.txt`, `states.txt` rồi chạy `python3 tools/news/build.py`; cây sự sống ở `tools/earth/life.txt` (`build_life.py`); dòng thời gian hành tinh ở `tools/earth/planets.txt` (`build_planets.py`). Không sửa file json. Mỗi mục phải ghi mức chắc chắn: known, debated, forecast, guess; sau 2025 chỉ được forecast hoặc guess.
 - Đã bỏ hẳn theo yêu cầu anh Tuấn: thanh Hands (kỹ thuật tay), Toolmaker/narrator. Không thêm lại. Game chạy engine với `hands: false`.
 - Con vật đứng cạnh người: ảnh tách được nền thì dùng ảnh, còn lại vẽ dáng ở `components/kardashev/silhouettes.ts` (con vật mới phải có dáng). Con vật và robot tương lai: `tools/earth/future.txt`, luôn ghi là phỏng đoán.
 - Thang Kardashev: tất cả món cộng lại = 2 (`ceiling` trong `data/kardashev/config.json`).

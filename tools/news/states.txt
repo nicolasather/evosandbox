@@ -1,0 +1,49 @@
+# States and empires, for "Who rules" in the news and for the news of their rise and end. Years are rounded and, before 700 BCE, often debated.
+# name|from|to (9999 = still there in 2025)|where|lat,lon|items it speaks about, comma|what it was|how it ended
+Old Kingdom of Egypt|-2686|-2181|The Nile|29.9,31.2|writing|God-kings with a tax office. They built the great pyramids.|The Nile stayed low, the governors grew strong, and nobody obeyed the king.
+Indus cities|-2600|-1900|Pakistan and north-west India|27.3,68.1|standardized_weights|A thousand towns with the same bricks and the same weights, and no king that anybody has found.|The rains moved east, and the people moved after them.
+Akkad|-2334|-2154|Mesopotamia|33,44.5|writing|The first empire that called itself one: many peoples, one ruler, Sargon.|It fell apart after 180 years, in a time of drought.
+Babylon of Hammurabi|-1792|-1595|Mesopotamia|32.5,44.4|law|A small town becomes the centre of the world, with one law for all of it.|The Hittites came down the river, plundered it and went home again.
+Shang|-1600|-1046|The Yellow River|36.1,114.3|bronze|Kings who ask their ancestors by heating bones until they crack, and who cast bronze by the tonne.|The Zhou beat them in one morning, the old books say.
+Hittites|-1600|-1180|Anatolia|40,34.6|iron|They have fast chariots, a parliament of nobles, and a little iron, dearer than gold.|Their capital was left empty about 1180 BCE. Nobody knows for certain why.
+New Kingdom of Egypt|-1550|-1070|The Nile, Nubia and the Levant|25.7,32.6|bronze|The Egypt of Hatshepsut, Akhenaten, Tutankhamun and Ramesses.|The priests of Thebes and foreign princes shared it out.
+Olmecs|-1200|-400|The Gulf coast of Mexico|18.1,-94|pottery|The first great towns of Middle America, with drains, ball courts and giant heads.|Their towns were given up, but the calendar and the ball game stayed.
+Assyria|-911|-609|Mesopotamia to Egypt|36.4,43.2|iron|An army with iron weapons, engineers and post riders, and the first library that was collected on purpose.|Babylonians and Medes burned Nineveh in 612 BCE. The clay tablets were baked hard by it, and so they lasted.
+Greek city states|-750|-338|The Aegean|38,23.7|money|A thousand small towns round one sea, each with its own coins and its own quarrel with the next.|Philip of Macedon united them by force.
+Persia of the Achaemenids|-550|-330|From the Indus to the Danube|29.9,52.9|caravan_routes|The largest empire so far. One may keep one's gods as long as one pays.|Alexander needed eleven years and four great battles.
+Carthage|-650|-146|North Africa and Spain|36.9,10.3|sail|A town of traders with the best harbour and the best ships of the west.|Rome took it house by house, in the third war between them.
+Roman Republic and Empire|-509|476|The Mediterranean|41.9,12.5|law|Roads, law and water pipes, from Scotland to the Sahara, on the backs of millions of slaves.|In the west the last emperor was sent into retirement in 476. He was a boy. The east went on.
+Maurya|-322|-185|India|25.6,85.1|law|The first state to rule nearly all of India.|The last king was killed by his own general at a parade.
+Qin and Han|-221|220|China|34.3,108.9|paper|One script, one money, an exam for officials, paper, and a wall.|Rebels, eunuchs and generals pulled it into three pieces.
+Kushan|30|375|Central Asia and north India|34,71.5|caravan_routes|They sit in the middle of the Silk Road. On their coins are the gods of five religions.|Persians and Guptas took it from both sides.
+Aksum|100|940|Ethiopia and Eritrea|14.1,38.7|money|Its own script, its own gold coins, and pillars as high as a house of ten floors.|The trade of the Red Sea went elsewhere, and the soil was worn out.
+Teotihuacan|1|550|Mexico|19.7,-98.8|city|A planned city of 100,000 people. Nobody knows what they called themselves.|The palaces were burned, but not the houses. It may have been a rising.
+Maya cities|250|900|Guatemala, Mexico, Belize|17.2,-89.6|calendar|Dozens of kings, one script, and astronomers who are hardly ever wrong.|Long droughts and long wars emptied the towns of the south. The Maya are still there.
+Gupta|320|550|North India|25.6,85.1|astronomy|A time of poets, sugar, chess and the number zero.|The Huns broke its western provinces, and the rest fell apart.
+Byzantium|395|1453|The eastern Mediterranean|41,29|law|The Roman Empire goes on, in Greek. It keeps the old books and a secret fire.|The Ottomans took its last city in 1453.
+Tang|618|907|China|34.3,108.9|printing|The largest city of the world has streets for Persians, Turks, Jews and Christians.|A rising in 755 cost more lives than any war before. The dynasty never got well.
+The Caliphate|632|1258|From Spain to the Indus|33.3,44.4|paper|One language for scholars from three continents, and paper to write it on.|The Mongols took Baghdad. By then it had long been many states.
+Tiwanaku|600|1000|Lake Titicaca|-16.6,-68.7|irrigation|A city at 3,800 metres, with fields between canals that keep the frost off at night.|The rains failed for generations.
+Srivijaya|650|1275|Sumatra and Malacca|-3,104.8|sail|A kingdom made of harbours. Whoever wants to go from India to China has to pass.|Raiders from India and rivals on Java took its trade.
+Khmer Empire|802|1431|Cambodia|13.4,103.9|irrigation|The largest temples in the world stand between the largest water basins.|Drought, floods and war from the west broke the canals.
+Song|960|1279|China|34.8,114.3|gunpowder|Paper money, gunpowder, coal, the compass: nearly everything but steam.|The Mongols took fifty years to conquer it.
+Great Zimbabwe|1100|1450|Southern Africa|-20.3,30.9|copper|Walls eleven metres high without mortar, built with the gold trade of the Indian Ocean.|The gold and the grass were used up, and people moved north.
+Mongol Empire|1206|1368|From Korea to Hungary|47.2,102.8|herding|The largest empire on one piece of land that there has ever been. It is run from the saddle.|The grandsons quarrelled. Four empires came out of it.
+Mali|1235|1600|West Africa|16.8,-3|trade|Gold and salt meet in Timbuktu, and so do books.|Songhai took the towns, and ships took the gold trade.
+Ottoman Empire|1299|1922|Three continents|41,29|gunpowder|Six hundred years round the eastern Mediterranean, with many peoples and many faiths.|It lost the First World War. The last sultan left on a British ship.
+Aztec Empire|1428|1521|Mexico|19.4,-99.1|agriculture|A city in a lake, larger than any in Spain, fed by gardens on the water.|Cortés, a hundred thousand allies who hated the Aztecs, and smallpox.
+Inca Empire|1438|1533|The Andes|-13.5,-72|cordage|Four thousand kilometres from end to end, with no wheel, no money and no writing on paper.|Smallpox came first, then a civil war, then 168 Spaniards.
+Ming|1368|1644|China|39.9,116.4|printing|The Great Wall as one knows it, blue and white porcelain, and a hundred million people.|Cold years, empty coffers and hungry soldiers. The last emperor hanged himself on a tree.
+Spanish Empire|1492|1898|America and the Philippines|40.4,-3.7|sail|Silver from one mountain in Bolivia pays for wars all over Europe.|Its colonies made themselves free, most of them between 1810 and 1825.
+Mughal Empire|1526|1857|India|27.2,78|gunpowder|A quarter of what the world makes is made here. One emperor invites every religion to argue at his table.|Its governors made themselves kings, and an English company did the rest.
+Safavid Persia|1501|1736|Iran|32.7,51.7|caravan_routes|Isfahan is half the world, people say who have seen its square.|Afghan rebels starved Isfahan out in 1722.
+Tokugawa Japan|1603|1868|Japan|35.7,139.7|printing|Two hundred and fifty years without a war, and with the door nearly shut.|American warships knocked on the door in 1853.
+Qing|1644|1912|China|39.9,116.4|printing|The largest China so far. In 1800 one person in three lives in it.|The last emperor gave up the throne at the age of six.
+British Empire|1583|1997|Every continent|51.5,-0.1|steam_engine|Nearly a quarter of all land and people. It carries railways, cricket and a great deal that is not its own.|After 1945 nearly all of it became independent within twenty years.
+Russian Empire and Soviet Union|1547|1991|From the Baltic to the Pacific|55.8,37.6|railway|One sixth of the land on Earth, first under tsars, then under a party.|In 1991 it came apart into fifteen states, almost without a shot.
+Napoleon's France|1804|1815|Europe|48.9,2.4|law|One man rewrites the laws and the borders of Europe in ten years.|Six hundred thousand men marched to Moscow. Few came back.
+The United States|1776|9999|North America|38.9,-77|automobile|It begins with thirteen colonies and a sentence about all men being equal, and it takes a long time to mean it.|
+China, People's Republic|1949|9999|China|39.9,116.4|mass_production|In forty years hundreds of millions of people have come out of deep poverty. There is one party.|
+India, Republic of|1947|9999|India|28.6,77.2|computer|The largest democracy in the world, and since 2023 the country with the most people.|
+European Union|1993|9999|Europe|50.8,4.4|money|Countries that fought each other for a thousand years share a market, and most of them share a currency.|
+The African Union|2002|9999|Africa|9,38.8|smartphone|Fifty-five states of the youngest continent. Half of its people are not yet twenty.|

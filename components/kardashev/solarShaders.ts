@@ -10,6 +10,8 @@ out vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*m
 export const BODY_FRAG = /* glsl */ `
 precision highp float; precision highp int; in vec3 vP;
 uniform sampler2D tMap; uniform vec3 uSun,uCam,uA,uB,uC; uniform vec4 uCast[4]; uniform vec4 uRing; uniform float uTime,uAmt,uRough,uLights,uAmb; uniform int uKind;
+/* the past and the future of a planet (lib/planets): molten, seas, cloud, floods of lava | rain of rocks, ice, gone; and the colour of its cloud */
+uniform vec4 uPa; uniform vec3 uPb,uFog; uniform float uBare; /* how much of the ground shows where the map is a picture of clouds */
 ${NOISE}
 vec2 ll(vec3 p){return vec2(atan(-p.z,p.x)/6.2831853+.5,asin(clamp(p.y,-1.,1.))/3.14159265+.5);}
 vec3 map(vec2 uv,vec2 gx,vec2 gy){return textureGrad(tMap,uv,gx,gy).rgb;}
@@ -35,12 +37,27 @@ void main(){
   if(uKind==2&&uAmt>0.){ /* Mars, warmed and watered as the work goes on */
    float low=smoothstep(.5,.0,c.r*1.6)+n.x*.3+fbm(p,3.,5,px).x*.5; float g=smoothstep(.95-uAmt*1.05,1.25-uAmt*1.05,low); c=mix(c,vec3(.034,.056,.019)*(1.+n.x*.8+.5*fbm(p,14.,5,px).x),g*.8*uAmt); float w=smoothstep(1.22-uAmt*.75,1.36-uAmt*.75,low); c=mix(c,vec3(.004,.012,.024),w*smoothstep(.35,.6,uAmt)*.97); }
  }
+ vec3 glow=vec3(0.); float past=uPa.x+uPa.y+uPa.z+uPa.w+uPb.x+uPb.y+uPb.z;
+ if(past>.001&&uKind!=1){
+  vec4 b=fbm(p+3.7,2.3,7,px),k=fbm(p*1.3+b.yzw*.05+9.,7.,7,px); float g=dot(c,vec3(.35,.45,.2));
+  if(uBare>0.){c=mix(c,vec3(.15,.095,.06)*(1.+b.x*.9+k.x*.5),uBare); N=normalize(N-(k.yzw-p*dot(k.yzw,p))*.03*uBare); g=dot(c,vec3(.35,.45,.2));}
+  if(uPb.x>0.){float r=craters(p+2.,2.3,px); c=mix(c,vec3(1.04,.98,.92)*(g*.7+.05),uPb.x*.65); c*=1.+r*.6*uPb.x; N=normalize(N-(k.yzw-p*dot(k.yzw,p))*.05*uPb.x);}
+  if(uPa.w>0.){float m=smoothstep(.62-uPa.w*.95,.8-uPa.w*.95,b.x+.12*k.x); c=mix(c,vec3(.035,.03,.03)*(1.+k.x*.8),m*.85); float crack=exp(-abs(k.x+.05)*26.)*smoothstep(.05,.5,b.x+.25*uPa.w); glow+=vec3(1.,.26,.04)*crack*m*uPa.w*1.3;}
+  if(uPa.y>0.){float low=b.x+.15*k.x; float w=smoothstep(.36-uPa.y*.55,.30-uPa.y*.55,-low); float shore=smoothstep(.0,.05,abs(low+.33-uPa.y*.55)); c=mix(c,c*vec3(.92,1.,.88),uPa.y*.5); c=mix(c,vec3(.006,.022,.042),w*.96); vec3 H=normalize(uSun+V); N=normalize(mix(N,p,w)); glow+=vec3(1.,.9,.72)*pow(max(dot(p,H),0.),160.)*w*.8*step(0.,dot(p,uSun)); c=mix(c,vec3(.55),smoothstep(.12,.42,fbm(p*vec3(1.,1.8,1.)+uTime*.002,3.4,6,px).x)*.55*uPa.y);}
+  if(uPb.y>0.)c=mix(c,vec3(.62,.68,.74)*(1.+k.x*.25),smoothstep(1.02-uPb.y,1.12-uPb.y,abs(p.y)+b.x*.12));
+  if(uPa.x>0.){float h=b.x*.7+k.x*.6; float crust=smoothstep(-.3,.34,h+.52-uPa.x*.62); c=mix(c,vec3(.03,.022,.02),smoothstep(0.,.3,uPa.x)); float hot=1.-crust; glow+=mix(vec3(.9,.13,.015),vec3(1.,.72,.28),smoothstep(.5,1.,hot))*pow(hot,1.5)*smoothstep(0.,.25,uPa.x)*1.05*(.4+.6*max(dot(p,V),0.))+vec3(.16,.022,.004)*uPa.x;}
+  if(uPa.z>0.){float s=fbm(p*vec3(1.,2.4,1.)+vec3(uTime*.003,0.,0.),2.2,7,px).x; c=mix(c,uFog*(1.+s*.35),uPa.z); glow*=1.-uPa.z*.9; N=normalize(mix(N,p,uPa.z));}
+ } else if(past>.001){
+  float s=fbm(p*vec3(1.,3.,1.),3.,6,px).x; if(uPa.x>0.){c*=1.-uPa.x*.6; glow+=vec3(1.,.36,.09)*uPa.x*(.42+.5*s+.25*sin(p.y*17.))*(.35+.65*max(dot(p,V),0.));} c=mix(c,uFog*(1.+s*.3),uPa.z*.7);
+ }
+ c*=1.-uPb.z*.97; glow*=1.-uPb.z;
  float sd=dot(p,uSun); float d=max(dot(N,uSun),0.)*smoothstep(-.06,.08,sd);
  /* shadows of moons, and of the rings */
  float sh=1.; for(int i=0;i<4;i++){if(uCast[i].w<=0.)continue;vec3 o=uCast[i].xyz-p;float t=dot(o,uSun);if(t>0.)sh*=smoothstep(uCast[i].w*.8,uCast[i].w*1.25,length(o-uSun*t));}
  if(uRing.x>0.&&abs(uSun.y)>1e-4){float t=-p.y/uSun.y;if(t>0.){float r=length((p+uSun*t).xz);sh*=1.-.75*smoothstep(uRing.x,uRing.x+.05,r)*smoothstep(uRing.y,uRing.y-.04,r)*(1.-.85*smoothstep(.05,.02,abs(r-1.99)));}}
  vec3 col=c*(d*sh*(uKind==1?1.35:2.25)+uAmb);
  if(uKind==1)col*=.45+.55*pow(max(dot(p,V),0.),.45);
+ col+=max(glow,0.);
  /* lights of the people who moved in */
  if(uLights>0.){float night=1.-smoothstep(-.12,.06,sd);vec3 q=p*46.;ivec3 z=ivec3(floor(q));vec3 o=normalize((vec3(z)+.3+.4*vec3(h13(z+1),h13(z+2),h13(z+3)))/46.);float on=step(h13(z+7),.2*uLights)*smoothstep(-.2,.3,fbm(p,2.4,3,px).x+uLights*.35);
   float r=distance(p,o);col+=vec3(1.,.8,.55)*on*(exp(-pow(r/max(px*1.25,.0016),2.))*1.6+exp(-r/.006)*.16)*night*smoothstep(.12,.4,dot(p,V));}
@@ -51,7 +68,7 @@ void main(){
 
 /* Saturn's rings, with the real gaps (radii in planet radii): C, B, Cassini division, A with the Encke gap. */
 export const RING_FRAG = /* glsl */ `
-precision highp float; precision highp int; in vec3 vQ; uniform vec3 uSun,uCam; uniform vec2 uSpan; uniform float uFaint,uTime;
+precision highp float; precision highp int; in vec3 vQ; uniform vec3 uSun,uCam; uniform vec2 uSpan; uniform float uFaint,uTime,uHow;
 ${NOISE}
 void main(){ float r=length(vQ.xz); float px=fwidth(r); if(r<uSpan.x||r>uSpan.y)discard;
  float fine=0.,f=14.,a=.5; for(int i=0;i<6;i++){float k=1.-smoothstep(.25,.6,f*px);fine+=a*k*nd(vec3(r*f,float(i)*7.3,1.)).x;f*=2.4;a*=.62;}
@@ -63,19 +80,20 @@ void main(){ float r=length(vQ.xz); float px=fwidth(r); if(r<uSpan.x||r>uSpan.y)
  float t=dot(vQ,uSun); float sh=t<0.?smoothstep(.97,1.03,length(vQ-uSun*t)):1.;
  float side=sign(uSun.y)*sign(uCam.y); float lit=side>0.?.55+.75*abs(uSun.y):.18+.5*(1.-clamp(o,0.,1.));
  float sp=1.; {vec2 q=vec2(atan(vQ.z,vQ.x)*r*220.+uTime*.6/r,r*900.);float k=1.-smoothstep(.2,.5,px*900.);sp=mix(1.,.6+.9*h13(ivec3(ivec2(floor(q)),3)),k);}
- gl_FragColor=vec4(c*lit*sh*sp*1.25+.003,clamp(o,0.,.97));
+ gl_FragColor=vec4(c*lit*sh*sp*1.25+.003,clamp(o,0.,.97)*uHow);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
 export const RING_VERT = /* glsl */ `out vec3 vQ; void main(){ vQ=vec3(position.x,0.,position.y); gl_Position=projectionMatrix*modelViewMatrix*vec4(vQ,1.); }`;
 
 export const SUN_FRAG = /* glsl */ `
-precision highp float; precision highp int; in vec3 vP; uniform vec3 uCam; uniform float uTime,uDim;
+precision highp float; precision highp int; in vec3 vP; uniform vec3 uCam; uniform float uTime,uDim,uSwell;
 ${NOISE}
 void main(){vec3 p=vP;float px=max(length(dFdx(p)),length(dFdy(p)));float m=max(dot(p,normalize(uCam-p)),0.);
  vec4 w=fbm(p+uTime*.0016,3.,4,px);vec4 g=fbm(p+w.yzw*.012+uTime*.004,24.,6,px);float spots=smoothstep(.4,.56,fbm(p*vec3(1.,1.7,1.)+3.,2.6,5,px).x)*smoothstep(.75,.3,abs(p.y));
  float b=.72+.38*g.x+.16*w.x; b=mix(b,.22,spots*.75); b*=.42+.58*pow(m,.55);
  vec3 c=mix(vec3(.95,.2,.02),vec3(1.,.62,.2),smoothstep(.15,.6,b));c=mix(c,vec3(1.,.95,.78),smoothstep(.55,1.,b));
+ c=mix(c,vec3(1.,.34,.1)*(.55+.6*b),uSwell*.8);
  gl_FragColor=vec4(c*(1.05-.35*uDim),1.);
  #include <colorspace_fragment>
 }`;

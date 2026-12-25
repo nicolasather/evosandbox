@@ -1,3 +1,28 @@
+## News from history, life on Earth, and the planets through time (2026-12-25, sixth round)
+World news
+- 489 stories from our own history, each with its year, place, and how sure it is: states and wars, climate, disasters, animals, science, inventions. Only what lies before the player's year is told, some only once the player holds the thing it needs, and each once.
+- One at a time: the line shows one headline and changes it every seven seconds. A click opens one card with one story, and Next turns to the next. "What about" narrows it to a topic, or to who ruled then (47 states). After 2025 everything is marked "Forecast" or "A guess".
+- "See the place" goes there on the Earth; the item in the story opens its page. An item's page tells its stories and leads to its animals and planets.
+- Sentences are not repeated within a dozen headlines.
+
+Earth tab: The animals
+- A place of their own: 18 animals in 3D, one fills the page. Turn it, come near, click a number and the camera flies to that part; one short answer at a time.
+- Beside a person for the size. The rhinoceros runs, the monarch flies, the Tyrannosaurus runs and bites. From each a way to its family tree, and from the tree back ("See it in 3D").
+- Models: 8 from Grab3D (CC0, drafted by AI and corrected by hand), 3 by LasquetiSpice (CC BY 4.0), 2 scans of real bones from the Smithsonian (CC0), 5 our own (shark, sea turtle, octopus, tree frog, crocodile; `tools/animals/sculpt`). The maker stands under every model. 1 to 3 MB each, fetched only when opened.
+
+Earth tab: Life on Earth
+- Family tree: 95 branches, 62 animals to study, any two side by side, and where their ways parted. A bar of time shows who lived when.
+- One arm, many jobs: one arm turned into seven (hand, wing, paddle, hoof).
+- Who eats whom: seven food webs. Take one out or change the weather, and the others follow.
+- How they change: peppered moths, Darwin's finches, elephants without tusks, set against what was measured.
+
+Earth tab: the planets through time
+- Eight planets and the Moon from the birth of the Sun to its end, on one bar: ages, events, air, temperature, and the planet itself changes its looks (molten, wet, frozen, ringed, swallowed). All nine can be laid side by side.
+- Each event is marked: well established, a hypothesis, or worked out for the future. Each planet ends with what nobody knows, and what people saw of it up to the player's year.
+
+Build
+- `npm run build` ran out of memory on a computer with 8 GB, before these changes too: Next drops the limit of the build script for the worker that makes the static pages. They are now made by two workers, one page at a time each (`next.config.ts`).
+
 ## The road of time goes on to the year 5118, with water, trees, people and things one could touch (2026-12-25, fifth round)
 - The road ended at about 3330. It now runs as far as the scale of the Earth tab, 5118. 20 ages from the year 2412 on, 12 more famous places, 98 signs that say what the Earth tab foretells, each at its year. Lines added there, and new items with later dates, turn up on the road by themselves.
 - From 2412 the road leaves the Earth: Mars with towns under glass, towns in the clouds of Venus, a deck high above the Earth, the Moon with the Earth in its sky, stations between the mirrors of the Sun, worlds of other stars with a ringed giant above them. It comes home six times in between. Where there is no air, everybody wears a suit.

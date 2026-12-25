@@ -1,11 +1,13 @@
-import type { WorldEvent } from '@/lib/kardashev/deep';
+import { EVENTS, type WorldEvent } from '@/lib/kardashev/deep';
+import { newsYear, type Entry } from '@/lib/news/chronicle';
+import { ANIMALS } from '@/lib/kardashev/story';
 import type { Animal, Beast, Fact, Kin, Place, Row } from '@/lib/kardashev/story';
 import { metres } from './ground2d';
 
 /* Something on the page that one can go and look at: where it is, when it was, and what to say there. Pure. */
 
 export interface Visit {
-  key: string; title: string; /** where, in words */ at: string; p: readonly [number, number]; scene: string; text: string; more?: string;
+  key: string; title: string; /** its own year, where the clock would only say "about" */ when?: string; /** where, in words */ at: string; p: readonly [number, number]; scene: string; text: string; more?: string;
   fig?: Place['f']; beast?: Beast & { n: string }; lines?: string[];
   /** nobody knows: a guess about times to come */ guess?: boolean;
   /** when it lived or lasted: the clock is turned into that time if it stands outside; the bar marks it */
@@ -30,3 +32,22 @@ export const ofAnimal = (a: Animal): Visit => ({ key: `a:${a.n}`, title: a.n, at
 export const ofFuture = (a: Animal): Visit => ({ ...ofAnimal(a), key: `z:${a.n}`, guess: true });
 export const ofKin = (k: Kin): Visit => ({ key: `k:${k.n}`, title: k.n, at: k.tag, p: k.p, scene: k.role === 'us' ? 'camp' : k.p[0] > 40 ? 'cave' : 'savanna', text: k.t, beast: k, lines: bodyLines(k), from: k.from, to: k.to ?? 2030 });
 export const ofCity = (r: Row, p: readonly [number, number], year: number): Visit => ({ key: `c:${r.value}`, title: r.value, at: r.value, p, scene: year > 1880 ? 'city' : 'town', text: `The largest city of its time: ${r.note}.`, more: year < 1800 ? 'A city that size needs grain from far away, and somebody who keeps count of it.' : 'More people live here than lived on the whole Earth for most of our history.' });
+/** What grows round a place, roughly: enough not to put an acacia into Manchester. In the ice age the cold reached much farther. */
+export function landAt([lat, lon]: readonly [number, number], y: number): string {
+  const a = Math.abs(lat), cold = y < -11700 ? 14 : 0, within = (s: number, n: number, w: number, e: number) => lat >= s && lat <= n && lon >= w && lon <= e;
+  if (a + cold > 78 || lat < -62 || within(60, 84, -58, -20)) return 'ice'; if (a + cold > 62 && lat > 0) return 'snow';
+  if (within(15, 33, -17, 60) || within(36, 46, 52, 78) || within(38, 46, 85, 108) || within(-31, -18, 118, 142) || within(-28, -17, 12, 20) || within(28, 38, -119, -108) || within(-27, -15, -76, -68)) return 'desert';
+  if (within(-6, 6, 8, 30) || within(-14, 8, -78, -46) || within(-11, 22, 92, 155) || within(7, 21, -98, -77) || within(-26, -12, 43, 51)) return 'jungle';
+  if (within(-35, 15, -17, 52) || within(-20, -11, 122, 146)) return 'savanna'; if (within(30, 52, -106, -94) || within(44, 52, 28, 62)) return 'field'; return a > 34 ? 'forest' : 'quiet';
+}
+const SCENE: Record<Entry['k'], (e: Entry) => string> = {
+  people: e => (e.y < -10000 ? 'camp' : e.y > 1880 ? 'city' : 'town'), tech: e => (e.y < -10000 ? 'camp' : 'room'), science: e => (e.y < -5000 ? 'night' : /sky|star|comet|Sun|eclipse|Moon/.test(e.t) ? 'night' : 'room'),
+  climate: e => (/^Fires|corals/.test(e.t) ? (/corals/.test(e.t) ? 'sea' : 'ash') : Math.abs(e.p[0]) > 62 ? 'ice' : /rain|flood|sea|hippo|swim/i.test(e.t) ? 'shore' : /dry|dust|drought|desert/i.test(e.t) ? 'desert' : /cold|ice|snow|frozen|winter|freez/i.test(e.t) ? 'snow' : landAt(e.p, e.y)),
+  disaster: e => (/from space/i.test(e.t) ? 'lava' : /after the snow, the rain/i.test(e.t) ? 'flood' : /volcano|erupt|ash|caldera|mountain/i.test(`${e.t} ${e.d}`) ? 'ash' : /wave|flood|storm|hurricane|cyclone/i.test(e.t) ? 'storm' : 'town'), animal: e => (/whale|coral|\bturtle|\bfish\b(?! for)|river dolphin|the sea has/i.test(e.t) ? 'sea' : landAt(e.p, e.y)),
+};
+/** A story of the world news: the animal or the event it is about, when the Earth tab knows it, else the place itself. */
+export function ofEntry(e: Entry): Visit {
+  const beast = e.beast ? ANIMALS.find(a => a.n === e.beast) : undefined; if (beast) return ofAnimal(beast);
+  const ev = e.k === 'disaster' || e.k === 'climate' ? EVENTS.find(q => q.y === e.y && Math.abs(q.p[0] - e.p[0]) < 3) : undefined; if (ev) return ofEvent(ev);
+  return { key: `n:${e.id}`, title: e.at, at: e.at, p: e.p, scene: SCENE[e.k](e), when: newsYear(e.y), text: e.t, more: e.d, guess: e.s === 'guess' || undefined, from: e.y, to: e.y + Math.max(1, Math.abs(2026 - e.y) * 0.004) };
+}

@@ -56,7 +56,12 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60,
   },
   experimental: { 
-    optimizePackageImports: ['framer-motion']
+    optimizePackageImports: ['framer-motion'],
+    // The static pages are built by two workers, one page at a time each. Next gives a worker about a quarter of the machine's memory (2 GB on an 8 GB one)
+    // and drops the limit of the build script for it: the whole item database, once per page and route, does not fit in one.
+    cpus: 2,
+    staticGenerationMinPagesPerWorker: 6,
+    staticGenerationMaxConcurrency: 1,
   },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];

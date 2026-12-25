@@ -1,0 +1,192 @@
+# The past and the future of each planet (data/earth/planets.json is built from this file: python3 tools/earth/build_planets.py).
+# planet id|line that sums it up|one question that is open
+# age|from, millions of years from today (negative = ago)|name|what it is like|air|temperature|how it looks: key=0..1, comma (melt glow of molten rock, wet seas, haze air one cannot see through, craters fresh rain of rocks, lava floods of lava, ice, ring, dim, swell)
+# event|when|how sure: known debated forecast guess|kind: birth impact lava air water ice moon ring storm field sun|name|text
+# seen|year|needs: things the player must hold|text
+# src|where it comes from
+planet|mercury|A ball of iron with a thin shell of rock. It has been shrinking for four billion years.|Why is its core so large? Perhaps a great impact tore the rock off. Perhaps it was made like that.
+age|-4568|Being born|Dust becomes stones, stones become small worlds, and they collide.|Hydrogen of the young Sun|over 1,500 °C|melt=1,craters=1
+age|-4400|An ocean of rock|Molten through and through. Black flakes of graphite float up and make the first crust.|A breath of vapour from metals|falling from 1,500 °C|melt=0.55,craters=0.9
+age|-4100|Rain of rocks|Craters lie on craters. What is older has been wiped out.|None|hot by day, cold at night|craters=1,melt=0.12
+age|-3800|Plains of lava|After the greatest impact, lava runs out over more than a quarter of the planet.|A little gas from volcanoes|430 °C by day, -180 °C at night|lava=0.8,craters=0.5
+age|-3500|Shrinking|The core cools, the planet grows smaller, and its skin breaks into cliffs a thousand kilometres long.|None to speak of|430 °C by day, -180 °C at night|craters=0.25
+age|-500|As we know it|A year of 88 days, and a day from noon to noon that lasts two of its years.|Single atoms, knocked off the rock by the Sun|430 °C by day, -180 °C at night|
+age|1000|Hotter|The Sun grows brighter by about a tenth in a billion years.|None|about 450 °C by day|
+age|6500|The Sun swells|The Sun turns into a red giant and comes closer month by month.|None|rock melts|melt=0.7,swell=0.6
+age|7500|Gone|The Sun has swallowed it.|The Sun|thousands of degrees|melt=1,swell=1,dim=1
+event|-4568|known|birth|The Sun is born|The oldest grains in meteorites are 4,567 million years old. All planets count from there.
+event|-4500|debated|impact|Struck and stripped?|A collision may have taken most of its rock and left the iron. The core fills 85 of 100 parts of its radius.
+event|-3800|known|impact|Caloris|A rock some 100 km across makes a basin of 1,550 km. On the far side of the planet the ground jumps and breaks into hills.
+event|-3500|known|lava|The great volcanoes stop|The lava plains are all about 3.5 billion years old or older. By then the shrinking planet had squeezed its vents shut.
+event|-3000|debated|birth|It wrinkles|Cliffs show that it has lost one to seven kilometres of its radius. How much it was is debated.
+event|-200|known|ice|Ice beside the Sun|Comets and rocks bring water. It lies as ice in craters at the poles where the Sun never shines.
+event|3500|forecast|field|A small chance of chaos|In about one of a hundred computer runs Jupiter stretches its path until it hits Venus or falls into the Sun.
+event|7000|forecast|sun|Swallowed|The outer layers of the Sun reach it. It is the first planet to go.
+seen|1631|telescope|Pierre Gassendi watches Mercury cross the Sun, on a day that Kepler had worked out.
+seen|1974|satellite|Mariner 10 is the first to pass by. It finds a magnetic field that nobody had expected.
+seen|2011|satellite|MESSENGER goes into orbit. It finds ice, graphite and hollows that are still growing.
+src|P. Byrne and others 2016 (end of the volcanoes); T. Watters 2021 and P. Byrne and others 2014 (shrinking); J. Laskar and M. Gastineau, Nature 2009 (chaos).
+planet|venus|As large as the Earth, and perhaps once as pleasant. Now lead would melt on it.|Did Venus ever have an ocean? Models say yes and no. Probes that could tell us are to fly in the 2030s.
+age|-4568|Being born|It is made of the same stuff as the Earth, and grows to nearly the same size.|Hydrogen of the young Sun|over 1,500 °C|melt=1,craters=1
+age|-4450|An ocean of rock|Steam and carbon dioxide lie over glowing rock.|Steam and carbon dioxide, very thick|over 1,500 °C|melt=0.8,haze=0.35
+age|-4000|A sea, perhaps|In some models it rains and a shallow sea stays for billions of years. In others the steam never comes down.|Perhaps like the Earth's, perhaps steam|perhaps 15 °C, perhaps far more|wet=0.75,haze=0.08
+age|-1000|The heat runs away|Water vapour holds heat, heat makes more vapour. The Sun splits the water, and the hydrogen leaves for good.|More and more carbon dioxide|rising by hundreds of degrees|wet=0.15,haze=0.4,lava=0.35
+age|-700|New skin|Lava covers most of the old ground. Hardly any crater is older than this.|Carbon dioxide and sulphur|over 400 °C|lava=1,haze=0.45
+age|-300|As we know it|A pressure as a kilometre deep in the sea, clouds of sulphuric acid, and a day longer than a year.|96% carbon dioxide, 92 times as thick as ours|465 °C, day and night|haze=0.85
+age|1000|Still hotter|A brighter Sun changes little under such clouds.|Carbon dioxide|about 480 °C|haze=0.95
+age|7000|The Sun swells|The clouds boil away, and bare rock begins to glow.|Blown away|rock melts|melt=0.8,swell=0.8
+age|7600|Gone|Swallowed by the Sun, soon after Mercury.|The Sun|thousands of degrees|melt=1,swell=1,dim=1
+event|-4568|known|birth|The Sun is born|The oldest grains in meteorites are 4,567 million years old. All planets count from there.
+event|-4400|debated|moon|Turned round|It spins backwards, once in 243 days. A great impact or the pull of the Sun on its thick air may have done that.
+event|-4000|debated|water|An ocean?|There is far too much heavy hydrogen in its air: a lot of water has been lost. Whether it was ever a sea is open.
+event|-700|debated|air|The point of no return|If there was a sea, it was lost about now in some models, perhaps when volcanoes filled the air with carbon dioxide.
+event|-500|debated|lava|A world repaved|There are only about 940 craters, and most of them look new. So the ground is some 300 to 750 million years old. All at once or bit by bit? That is debated.
+event|-2|known|lava|Volcanoes still at work|Some lava fields are so fresh that they may be only thousands or a few million years old.
+event|7600|forecast|sun|Swallowed|The Sun as a red giant reaches the path of Venus.
+seen|1610|telescope|Galileo sees that Venus has phases like the Moon. So it goes round the Sun, not round us.
+seen|1962|satellite|Mariner 2 passes Venus and finds it hot as an oven. It is the first visit to another planet.
+seen|1970|satellite|Venera 7 lands. It sends for 23 minutes from a ground of 475 degrees.
+seen|1991|satellite|A volcano on Maat Mons changes its shape between two radar pictures of Magellan. Nobody notices until 2023.
+src|M. Way and A. Del Genio 2020 (a sea, for); M. Turbet and others, Nature 2021 (a sea, against); R. Herrick and S. Hensley, Science 2023 (the eruption of 1991).
+planet|earth|The only one with seas on the outside, plates that move, and somebody who asks about it.|How did life begin here, and how often?
+age|-4568|Being born|Small worlds collide and melt together. The iron sinks to the middle.|Hydrogen, soon lost|over 1,500 °C|melt=1
+age|-4400|The first sea|Zircon crystals tell of water. The Moon stands close and pulls tides of hundreds of metres.|Carbon dioxide and nitrogen|cooling|wet=1
+age|-2450|Air with oxygen|Bacteria have been giving it off for a long time. Now nothing is left to swallow it.|Nitrogen, the first oxygen|between ice and warmth|wet=1
+age|-717|Snowball|Ice from pole to pole, twice.|Nitrogen, and more and more carbon dioxide|perhaps -20 °C|ice=1
+age|-538|Full of life|Everything that can be seen without a microscope comes in this last ninth of its time.|Nitrogen and oxygen|10 to 28 °C|wet=1
+age|0|Today|One continent has been torn into seven, and they are on their way to the next.|78% nitrogen, 21% oxygen|15 °C|wet=1
+age|250|One continent again|Asia, Africa, Europe, Australia and America have run into one another. The middle of it is desert.|Nitrogen and oxygen, more carbon dioxide|perhaps 25 °C|wet=1
+age|1000|The oxygen goes|The Sun is a tenth brighter. Plants run out of carbon dioxide, and the oxygen falls to almost nothing.|Nitrogen|above 40 °C|wet=0.5
+age|1500|The seas go|Steam rises to where the Sun splits it. The plates stop, for they need water to slide.|Steam, then hardly anything|above 100 °C|wet=0,haze=0.3
+age|7000|The Sun swells|The Sun fills a large part of the sky.|None|rock melts|melt=0.8,swell=0.9
+age|7600|The end, very likely|The Sun gets as large as the path of the Earth. Most sums say that it takes us with it.|The Sun|thousands of degrees|melt=1,swell=1,dim=1
+event|-4568|known|birth|The Sun is born|The oldest grains in meteorites are 4,567 million years old. All planets count from there.
+event|-4500|known|moon|The Moon is made|A world as large as Mars hits the young Earth. The Moon comes from what flew off.
+event|-3500|known|birth|Life|The oldest traces that nearly everybody accepts are 3.5 billion years old.
+event|-2400|known|air|Oxygen|The rocks begin to rust all over the world.
+event|-66|known|impact|Chicxulub|Ten kilometres of rock, and the end of three quarters of all kinds of living things.
+event|250|forecast|birth|The next great continent|Models differ about where it will lie. That there will be one is likely.
+event|1080|forecast|air|The end of oxygen|A model run 400,000 times says 1.08 billion years, give or take 0.14.
+event|7600|debated|sun|Swallowed, or just not|The Sun loses weight and lets the Earth drift outwards, but tides pull it back in. Most sums end inside the Sun.
+seen|1968|satellite,photography|Three men behind the Moon see the Earth rise, small and blue.
+seen|1990|satellite,photography|Voyager 1 looks back from six billion kilometres. The Earth is a pale blue dot, smaller than a pixel.
+src|K. Ozaki and C. Reinhard, Nature Geoscience 2021 (oxygen); K.-P. Schröder and R. Smith 2008 (the Sun and the Earth); A. Farnsworth and others, Nature Geoscience 2023 (the next continent).
+planet|moon|Not a planet, but the best kept diary of what happened to all of them.|When did its volcanoes really stop?
+age|-4500|Out of the fire|It gathers from a ring of glowing rock, fifteen times closer to us than today.|Vapour of rock|over 1,500 °C|melt=1,craters=1
+age|-4350|A white crust|Light crystals float up and make the bright highlands.|None|cooling|melt=0.35,craters=0.9
+age|-3900|The great basins|Holes as large as France open one after the other.|None|120 °C by day, -170 °C at night|craters=1
+age|-3700|The dark seas|Lava fills the basins on the side that looks at us. We still see the face it made.|For a while perhaps a thin one, from the volcanoes|120 °C by day, -170 °C at night|lava=0.9,craters=0.3
+age|-1000|As we know it|A footprint can last for a million years.|None|120 °C by day, -170 °C at night|
+age|600|Too small in the sky|It has moved so far away that it no longer covers the Sun. The last total eclipse is over.|None|120 °C by day|
+age|7000|The Sun swells|What becomes of it is what becomes of us.|None|rock melts|melt=0.9,swell=0.9
+event|-4500|known|birth|Made from the Earth|Its rock is almost the same as ours, atom for atom.
+event|-4250|known|impact|The largest hole|The basin at its south pole is 2,500 km wide and more than six deep. Stones from Chang'e-6 put it at 4.25 billion years.
+event|-3700|known|lava|The dark seas fill|Most of the lava ran out between 3.9 and 3.1 billion years ago.
+event|-2000|known|lava|Late lava|Stones from Chang'e-5 show that there was still lava two billion years ago.
+event|-120|debated|lava|Volcanoes in the days of the dinosaurs?|Three tiny beads of glass seem to come from an eruption only 120 million years ago. That would be a surprise.
+event|-108|known|impact|Tycho|The crater with the bright rays is young: 108 million years.
+event|600|forecast|moon|The last total eclipse|The Moon leaves by 3.8 centimetres a year. That has been measured with lasers.
+seen|1610|telescope|Galileo sees mountains on the Moon and works out their height from their shadows.
+seen|1959|satellite|Luna 3 takes the first picture of the far side.
+seen|1969|satellite,flight|Two people walk on it and bring back 21 kilograms.
+seen|2024|satellite|Chang'e-6 fetches the first stones from the far side.
+src|Q. Li and others, Nature 2021 (Chang'e-5); Z. Cui and others, Science 2024 (Chang'e-6); B. Wang and others, Science 2024 (the glass beads).
+planet|mars|It had rivers when the Earth had only bacteria. Then its air went away.|Did anything ever live there? The place to look is the mud of old lakes.
+age|-4568|Being born|It is finished within a few million years, long before the Earth, and stays small.|Hydrogen of the young Sun|over 1,500 °C|melt=1,craters=1
+age|-4450|Fire and shield|A core of iron makes a magnetic field, and thick air lies over the ground.|Carbon dioxide and steam|cooling|melt=0.3,craters=0.7,haze=0.2
+age|-4100|Rivers|Rain or melting snow cuts valleys. Lakes stand in craters, perhaps a sea in the north.|Carbon dioxide, thicker than ours today|at times above 0 °C|wet=0.8,craters=0.35,haze=0.08
+age|-3700|Fire and flood|The rivers fail. Now and then ground water breaks out and tears canyons. The great volcanoes grow.|Growing thin|mostly below 0 °C|wet=0.22,lava=0.6
+age|-3000|The long cold|Wind, dust, and once in a while some lava.|Under a hundredth of ours|about -63 °C|ice=0.2
+age|0|Today|Water is there, as ice, enough to cover it 20 to 30 metres deep. A dust storm can hide the whole planet.|95% carbon dioxide, very thin|about -63 °C|ice=0.2
+age|40|A ring|Its moon Phobos has come too close and is torn to pieces.|Very thin|about -60 °C|ring=0.8
+age|140|Quiet again|The ring has rained down along the equator.|Very thin|about -55 °C|
+age|6000|A late spring|The swelling Sun warms it. The ice melts and boils away.|Steam for a while|above 0 °C|wet=0.3,haze=0.15,swell=0.4
+age|7600|Next to a giant|The Sun has stopped just short of it. Mars is burnt, but there.|None|hundreds of degrees|melt=0.45,swell=0.9
+event|-4500|debated|impact|One half lower than the other|The north lies five kilometres deeper than the south. One enormous impact would explain it.
+event|-4100|known|field|The shield fails|The core stops making a magnetic field. The wind from the Sun begins to blow the air away.
+event|-3900|known|water|Rivers and lakes|Dry valleys, river deltas and round pebbles are left. The rovers have driven over them.
+event|-3700|debated|water|A northern sea?|There may be old shores, and radar has found what looks like beaches under the ground. Not everybody is convinced.
+event|-3500|known|lava|Olympus Mons|A volcano begins to grow. In the end it is 22 km high, two and a half times Everest.
+event|-3000|known|air|Dry|Most of its air is lost to space. MAVEN has measured how it still goes on.
+event|-0.05|debated|lava|Perhaps the last eruption so far|Near Cerberus Fossae lies dark ash that may be only 50,000 years old. The ground there still shakes.
+event|40|forecast|ring|Phobos breaks up|It comes about two metres closer in a hundred years. In 20 to 50 million years it is torn into a ring, or falls.
+seen|1609|telescope|Kepler finds from the path of Mars that planets run on ellipses, not on circles.
+seen|1971|satellite|Mariner 9 arrives in a dust storm. When it clears, there are volcanoes and dry rivers.
+seen|2004|satellite|Two rovers land for ninety days. One of them drives for fourteen years and finds the traces of water.
+seen|2021|satellite,flight|Perseverance lands in an old river delta and collects stones for a flight home that has not been paid for yet.
+src|ESA and USGS (ages); B. Black and T. Mittal, Nature Geoscience 2015 (Phobos); D. Horvath and others, Icarus 2021 (late ash); B. Jakosky and others 2018 (loss of the air).
+planet|jupiter|The first and the largest. The others had to make do with what it left.|Has it a solid core? Juno found one that is dissolved at the edges, like a sweet in water.
+age|-4568|A core grows fast|Within a million years there is a lump twenty times as heavy as the Earth. It cuts the cloud of dust in two.|Hydrogen and helium pouring in|glowing|melt=0.8,haze=0.3
+age|-4564|The gas falls in|It takes three hundred Earths of gas, until the Sun has blown the rest away. It is twice as large as now and glows.|Hydrogen and helium|over 1,000 °C at the clouds|melt=0.55
+age|-4500|The great disorder|The giants move. Jupiter throws small worlds about, some at us and some out to the stars.|Hydrogen and helium|slowly cooling|melt=0.15
+age|-3800|Bands and storms|It cools and shrinks by about a millimetre a year, and that heat drives its winds.|90% hydrogen, 10% helium|-110 °C at the clouds|
+age|0|Today|A storm larger than the Earth, more than a hundred moons, and a day of ten hours.|90% hydrogen, 10% helium|-110 °C at the clouds|
+age|3000|Paler, perhaps|As it cools, its colours and its belts will change. Nobody can say how.|Hydrogen and helium|a little colder|dim=0.12
+age|7600|A summer|The giant Sun shines on it, and the ice of its moons melts into seas for a while.|Hydrogen and helium|warm clouds of water|swell=0.6
+age|8000|Alone with a white dwarf|The Sun has shrunk to the size of the Earth. Jupiter goes round it, wider and slower.|Hydrogen and helium|very cold|dim=0.7
+event|-4567|known|birth|The oldest planet|Two kinds of meteorites never mixed. Something large must have stood between them within a million years: Jupiter.
+event|-4500|debated|field|In and out again?|It may have wandered inwards as far as Mars is now, and back. That would explain why Mars is so small.
+event|-4500|known|moon|Four large moons|They were made from a disc round Jupiter, like planets round a sun.
+event|-4400|debated|impact|A blow to the core|Its core is blurred. One explanation is that a world ten times as heavy as the Earth fell into it.
+event|-0.00019|known|storm|The Great Red Spot|The storm of today has been seen since 1831. An older spot, seen from 1665 to 1713, was probably another one.
+event|0.00007|guess|storm|The Red Spot closes?|It has shrunk from 39,000 to about 16,000 kilometres since 1879. Whether it will go out, nobody knows.
+event|7600|forecast|sun|Moons with seas|For some hundred million years the ice moons get as much light as the Earth does today.
+seen|1610|telescope|Galileo finds four moons. Something in the sky goes round something else than us.
+seen|1979|satellite|Voyager finds a thin ring, and volcanoes on the moon Io.
+seen|1994|telescope,satellite|A comet in 21 pieces falls into Jupiter. The black marks are larger than the Earth.
+seen|2016|satellite|Juno begins to fly over the poles, and finds storms in a ring like a wreath.
+src|T. Kruijer and others, PNAS 2017 (its age); A. Sánchez-Lavega and others 2024 (the Red Spot); S.-F. Liu and others, Nature 2019 (the blow).
+planet|saturn|The lightest of all: it would swim, if there were a tub.|How old are the rings? As young as the dinosaurs' last days, or as old as Saturn. Both have good arguments.
+age|-4568|A core of ice and rock|It grows more slowly than Jupiter and gets less of the gas.|Hydrogen and helium pouring in|glowing|melt=0.75,haze=0.3
+age|-4560|Swollen and hot|Larger than today, and glowing faintly.|Hydrogen and helium|hundreds of degrees|melt=0.4
+age|-4400|Bands|Drops of helium rain down inside it. That warms it to this day.|96% hydrogen, 3% helium|-140 °C at the clouds|
+age|-300|Rings, in one story|A moon that came too close may have been torn apart. In the other story the rings have been there all along.|96% hydrogen, 3% helium|-140 °C at the clouds|ring=0.6
+age|0|Today|Rings 280,000 km wide and in most places ten metres thick, and more moons than all the other planets together: nearly 300.|96% hydrogen, 3% helium|-140 °C at the clouds|ring=1
+age|150|The rings fade|Ice rains into the planet, enough every half hour to fill a swimming pool.|Hydrogen and helium|-140 °C|ring=0.4
+age|300|Without rings|It looks like a paler Jupiter now.|Hydrogen and helium|-140 °C|ring=0.03
+age|7600|A summer for Titan|The giant Sun melts the ice of its largest moon.|Hydrogen and helium|warmer|ring=0,swell=0.5
+event|-4565|known|birth|The second giant|When the gas of the young Sun was gone, its growth was over.
+event|-4000|debated|moon|Tilted|It leans by 27 degrees. A dance with Neptune, or with a moon that is no longer there, may have done it.
+event|-4500|debated|ring|Rings from the beginning?|A study of 2024 says that dust does not stick to the ice. Then clean rings may still be old rings.
+event|-160|debated|ring|Or rings from yesterday?|The ice is so clean and so light that 100 to 400 million years seemed enough. A moon called Chrysalis may have been lost then.
+event|300|forecast|ring|The rings are gone|Measured from the rain of ice, they have less than 300 million years left, perhaps only 100.
+event|7600|forecast|sun|Titan thaws|A moon with thick air and a sea for some hundred million years.
+seen|1610|telescope|Galileo thinks that Saturn has ears.
+seen|1655|telescope,lens|Christiaan Huygens sees that it is a ring, and finds Titan.
+seen|2005|satellite|A probe lands on Titan, and Cassini flies through a fountain from the sea under the ice of Enceladus.
+seen|2017|satellite|Cassini dives between the rings and the planet, twenty-two times, and then into the clouds.
+src|L. Iess and others, Science 2019 and R. Hyodo and others, Nature Geoscience 2024 (age of the rings); J. O'Donoghue and others, Icarus 2019 (the rain); J. Wisdom and others, Science 2022 (Chrysalis).
+planet|uranus|It rolls round the Sun on its side. Each pole has 42 years of day and 42 years of night.|What knocked it over? And why does it give off hardly any heat?
+age|-4568|Ice and rock|It grows closer to the Sun than it stands today.|Some hydrogen and helium|hot|melt=0.6,haze=0.3
+age|-4500|On its side|After a great blow it lies there. Its moons are made anew, round its new equator.|Hydrogen, helium, methane|hot, then very cold|melt=0.3
+age|-4000|Moved out|The giants spread out, and it goes to the cold edge.|Hydrogen, helium, methane|about -200 °C at the clouds|
+age|0|Today|Methane swallows red light and makes it blue-green. It has 13 dark rings and at least 29 moons.|83% hydrogen, 15% helium, 2% methane|-224 °C at the coldest|
+age|500|Another ring, perhaps|Its small inner moons cross each other's paths and will collide.|Hydrogen, helium, methane|about -220 °C|ring=0.5
+age|7600|A little warmer|The giant Sun gives it as much light as Jupiter gets from ours, and more.|Hydrogen, helium, methane|above -100 °C|swell=0.3
+event|-4550|known|birth|Too late for much gas|The gas was going when its core was ready. So it became a giant of ice.
+event|-4500|debated|impact|Knocked over|A world two or three times as heavy as the Earth, in the likeliest story. Others think of two blows, or of a large moon that was lost.
+event|-4000|debated|field|Outwards|Many models have the giants change places. In some of them Uranus and Neptune swap.
+event|-600|debated|ring|Dark rings|They are thin, and probably no older than some hundred million years.
+event|1|forecast|moon|Moons that collide|The small moons Cupid and Belinda are due to hit each other within some million years.
+seen|1781|telescope|William Herschel finds a planet from his garden. He takes it for a comet at first.
+seen|1977|telescope,flight|A star blinks five times before Uranus covers it. So there are rings.
+seen|1986|satellite|Voyager 2 passes, the only visit so far. It sees a pale, quiet ball, because it is summer at the south pole.
+seen|2023|telescope,satellite|The James Webb telescope sees the rings, storms and a bright cap over the pole.
+src|J. Kegerreis and others 2018 and C. Reinhardt and others 2020 (the blow); M. Saillenfest and others 2022 (a lost moon); R. French and M. Showalter 2012 (moons that collide).
+planet|neptune|The fastest winds of all, at the place with the least sunlight.|Where does it get the power for winds of 2,000 kilometres an hour?
+age|-4568|Ice and rock|It is made much closer to the Sun, for further out there was not enough to build with.|Some hydrogen and helium|hot|melt=0.6,haze=0.3
+age|-4400|Out into the cold|It moves outwards and pushes small worlds of ice before it. Pluto is one of them.|Hydrogen, helium, methane|cooling|melt=0.12
+age|-4000|A moon from elsewhere|It has caught Triton. What moons it had before are smashed or thrown out.|Hydrogen, helium, methane|about -200 °C at the clouds|ring=0.3
+age|0|Today|Dark storms come and go within years. One year takes 165 of ours.|80% hydrogen, 19% helium, 1.5% methane|about -200 °C at the clouds|
+age|3600|A ring like Saturn's|Triton has come too close and is torn apart.|Hydrogen, helium, methane|about -200 °C|ring=1
+age|4200|The ring thins|Most of Triton has rained down on the clouds.|Hydrogen, helium, methane|about -200 °C|ring=0.35
+age|7600|A little warmer|Even here the giant Sun is felt.|Hydrogen, helium, methane|above -150 °C|swell=0.25
+event|-4550|known|birth|The last of the giants|It has only about seventeen times the weight of the Earth, most of it ice and rock.
+event|-4400|known|field|A long move|The paths of Pluto and thousands of its kin are still in step with it. It swept them up on its way out.
+event|-4000|known|moon|Triton is caught|It is the only large moon that goes round the wrong way. It must have come from somewhere else.
+event|-10|known|ice|Triton stays young|There are hardly any craters on it. Something renews its ice, perhaps to this day.
+event|3600|forecast|ring|Triton is torn apart|Tides pull it in, turn by turn. Some sums say 3.6 billion years, others that it takes longer.
+seen|1846|telescope,physics|It is found within a degree of the place that Le Verrier had worked out with pen and paper.
+seen|1989|satellite|Voyager 2 sees a dark storm as large as the Earth, and geysers on Triton. Five years later the storm is gone.
+seen|2011|telescope,clock|Neptune has gone round the Sun once since it was found.
+src|R. Malhotra 1993 (the move); C. Agnor and D. Hamilton, Nature 2006 (Triton is caught); C. Chyba and others 1989 (Triton's end); R. Gomes 2026 (its tilt).

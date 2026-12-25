@@ -455,6 +455,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
             open={panelOpen}
             onOpen={openExhibit}
             onClose={closePanel}
+            onEarth={unlocks.has('earth') ? () => { closePanel(); showView('kardashev'); } : undefined}
           />
         </div>
         <ViewVeil view={view} />
@@ -562,7 +563,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen} view={view} advanced={unlocks.has('companion')} />
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
-      <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news')} />
+      <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news')} onOpen={openExhibit} onEarth={unlocks.has('earth') ? () => showView('kardashev') : undefined} />
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} onReplay={replayJourney} />
 

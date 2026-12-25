@@ -21,12 +21,12 @@ describe('NewsTickerView', () => {
     expect(container).toBeEmptyDOMElement();
     expect(document.documentElement.style.getPropertyValue('--news-h')).toBe('');
   });
-  it('starts with the newest headline, its kind and its detail, and makes room for itself', () => {
+  it('shows one headline, the newest first, with its kind, and makes room for itself', () => {
     render(<NewsTickerView events={[ev(1), ev(2, 'milestone', { detail: 'A plain fact.' })]} active />);
     expect(screen.getByRole('region', { name: 'World news' })).toBeInTheDocument();
     expect(screen.getByText('Headline 2')).toBeInTheDocument();
     expect(screen.getByText('Milestone')).toBeInTheDocument();
-    expect(screen.getByText('A plain fact.')).toBeInTheDocument();
+    expect(screen.queryByText('Headline 1')).toBeNull(); expect(screen.queryByText('A plain fact.')).toBeNull(); // the rest is on the card
     expect(document.documentElement.style.getPropertyValue('--news-h')).not.toBe('');
   });
   it('holds up what has just happened, then lets it join the line', () => {
@@ -44,8 +44,7 @@ describe('NewsTickerView', () => {
     expect(items).toHaveLength(30);
     expect(items[0]).toHaveTextContent('Headline 29');
   });
-  it('with reduced motion the headlines stand still and change in place, only the newest few', () => {
-    still(true);
+  it('the headlines change in place, one at a time, only the newest few', () => {
     render(<NewsTickerView events={Array.from({ length: 50 }, (_, i) => ev(i))} active />);
     expect(screen.getByText('Headline 49')).toBeInTheDocument();
     act(() => { jest.advanceTimersByTime(ROTATE_MS); });

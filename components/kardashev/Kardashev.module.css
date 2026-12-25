@@ -35,6 +35,11 @@
 .root[data-visit='above'] .labels { opacity: 1; }
 .root[data-visit='down'] .read, .root[data-visit='down'] .scale, .root[data-visit='down'] .credit { display: none; }
 
+.doors { position: absolute; z-index: 4; left: clamp(16px, 3vw, 44px); bottom: 232px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 46vw; }
+.doors button { min-height: 40px; padding: 7px 15px; font: 600 14.5px var(--fs-ui); color: #1a1409; background: #f3cf9d; border: 1px solid #f3cf9d; cursor: pointer; }
+.doors button + button { color: #e9e5dd; background: rgba(8, 8, 10, .72); border-color: rgba(233, 229, 221, .45); }
+.doors button:hover { background: #ffe2b8; color: #1a1409; }
+.doors button:focus-visible { outline: 2px solid #fffaf0; outline-offset: 2px; }
 .scale { position: absolute; z-index: 5; left: clamp(20px, 3vw, 44px); bottom: 202px; margin: 0; font: 12.5px var(--fs-mono); color: #cfcac0; text-shadow: 0 0 6px #000; pointer-events: none; }
 .credit { position: absolute; z-index: 3; left: clamp(20px, 3vw, 44px); bottom: 7px; z-index: 5; margin: 0; font-size: 11.5px; color: #8f8a82; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .hint { position: absolute; z-index: 3; left: 50%; bottom: 168px; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: rgba(8, 8, 10, .72); font-size: 15px; color: #f0ebe2; transition: opacity .8s; pointer-events: none; white-space: nowrap; }
@@ -42,7 +47,7 @@
 @media (max-width: 720px) {
   .read { top: 14px; } .read .k { font-size: 48px; }
   .last, .next { display: none; } .gone { font-size: 15px; }
-  .scale { display: none; } .credit { bottom: 62px; max-width: 80vw; } .hint { bottom: 268px; font-size: 12.5px; }
+  .doors { bottom: 268px; left: 14px; max-width: calc(100vw - 28px); } .doors button { min-height: 42px; font-size: 13px; padding: 6px 11px; } .scale { display: none; } .credit { bottom: 42px; max-width: 80vw; } .hint { bottom: 374px; font-size: 12.5px; }
 }
 /* the panel is open over the globe: the way to the other half of time steps aside */
 @media (max-width: 720px) { .root:has([data-testid='earth-story'][data-open]) [data-turn] { display: none; } }

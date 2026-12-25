@@ -12,7 +12,8 @@ export interface Templates {
   index_milestone: string[]; frontier_first: string[]; ai_item: string[];
   /** what people do with a thing, by its category */
   people: Readonly<Record<string, string[]>>;
-  world: { id: string; text: string; requires: string[] }[];
+  /** from, to: years between which it makes sense; left out = always */
+  world: { id: string; text: string; requires: string[]; from?: number; to?: number }[];
 }
 export const TEMPLATES: Templates = templatesFile as unknown as Templates;
 
@@ -27,14 +28,20 @@ function hash32(s: string): number {
   return h >>> 0;
 }
 const pick = <T,>(xs: readonly T[], key: string): T => xs[hash32(key) % xs.length];
+/** The part of a sentence that stays the same whatever it is about. */
+const frame = (t: string) => t.replace(/\{\w+\}/g, '').trim();
+/** Like pick, but a sentence that was used lately has to wait. */
+export function fresh(xs: readonly string[], key: string, recent: readonly string[]): string {
+  const at = hash32(key) % xs.length; for (let i = 0; i < xs.length; i++) { const t = xs[(at + i) % xs.length], f = frame(t); if (!recent.some(r => r.includes(f))) return t; } return xs[at];
+}
 const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 
 export function emptySnapshot(): NewsSnapshot {
   return { unlocked: new Set(), openEras: new Set(), completeEras: new Set(), indexScore: 0 };
 }
 
-export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContext, seed: string, startSeq: number, tpl: Templates = TEMPLATES): NewsEvent[] {
-  const out: NewsEvent[] = [];
+export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContext, seed: string, startSeq: number, tpl: Templates = TEMPLATES, /** the latest headlines, the newest last */ before: readonly string[] = []): NewsEvent[] {
+  const out: NewsEvent[] = [], lately = () => [...before.slice(-10), ...out.map(e => e.headline)];
   let seq = startSeq;
   const push = (e: Omit<NewsEvent, 'seq' | 'source'>) => out.push({ ...e, seq: seq++, source: 'template' });
 
@@ -69,14 +76,14 @@ export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContex
     if (major) {
       push({
         id: `milestone:${it.id}`, kind: 'milestone', itemId: it.id, itemClass: it.itemClass, eraId: it.eraId, geo,
-        headline: fill(pick(tpl.milestone, `${seed}:m:${it.id}`), { item: it.name }), ...(major.detail ? { detail: major.detail } : {}),
+        headline: fill(fresh(tpl.milestone, `${seed}:m:${it.id}`, lately()), { item: it.name }), ...(major.detail ? { detail: major.detail } : {}),
       });
       continue;
     }
     const list = it.ai ? tpl.ai_item : tpl[`discovery_${it.itemClass}` as const];
     push({
       id: `discovery:${it.id}`, kind: it.ai ? 'ai_item' : 'discovery', itemId: it.id, itemClass: it.itemClass, eraId: it.eraId, geo,
-      headline: fill(pick(list, `${seed}:d:${it.id}`), { item: it.name }),
+      headline: fill(fresh(list, `${seed}:d:${it.id}`, lately()), { item: it.name }), ...(ctx.aboutOf?.(it.id) ? { detail: ctx.aboutOf(it.id) } : {}),
     });
   }
   if (added.length > said + (frontierDone ? 1 : 0) && said >= MAX_DISCOVERIES_PER_DIFF) {
@@ -96,9 +103,10 @@ export function diffNews(prev: NewsSnapshot, next: NewsSnapshot, ctx: NewsContex
 /** A background world event (weather, markets, outages). Model C: it depends on technologies REALLY unlocked (`requires`, all of them,
  *  with their whole chain), never on the Civilization Index or on how many items the player holds. Deterministic from the seed and the
  *  number of world events so far. Returns null when nothing fits. Narrative only: no gameplay effect. */
-export function worldEvent(seed: string, n: number, valid: ReadonlySet<string>, seq: number, tpl: Templates = TEMPLATES): NewsEvent | null {
-  const ok = tpl.world.filter(w => w.requires.length > 0 && w.requires.every(id => valid.has(id)));
-  if (!ok.length) return null;
+export function worldEvent(seed: string, n: number, valid: ReadonlySet<string>, seq: number, tpl: Templates = TEMPLATES, year?: number, told: readonly string[] = []): NewsEvent | null {
+  const fit = tpl.world.filter(w => w.requires.length > 0 && w.requires.every(id => valid.has(id)) && (year === undefined || ((w.from ?? -Infinity) <= year && year <= (w.to ?? Infinity))));
+  if (!fit.length) return null;
+  const unsaid = fit.filter(w => !told.includes(w.text)), ok = unsaid.length ? unsaid : fit;
   const w = pick(ok, `${seed}:w:${n}`);
   return { id: `world:${w.id}:${n}`, kind: 'world', seq, headline: w.text, source: 'template' };
 }

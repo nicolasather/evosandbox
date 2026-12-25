@@ -41,7 +41,7 @@ export function Descent({ visit, phase, when, year, life, onDown, onBack }: { vi
     <div className={css.root} data-phase={phase} data-testid="descent">
       {phase === 'down' && <><canvas ref={canvas} className={css.ground} aria-hidden="true" /><div className={css.cloud} aria-hidden="true" /></>}
       <div ref={card} className={css.card} role="dialog" aria-label={visit.title}>
-        <p className={css.when} data-testid="descent-when">{when}</p>
+        <p className={css.when} data-testid="descent-when">{visit.when ?? when}</p>
         <h3>{visit.title}</h3>
         {visit.at !== visit.title && <p className={css.where}>{visit.at}</p>}
         {pic && (

@@ -1,0 +1,42 @@
+/* Red-eyed tree frog. One unit is the length of its body. It sits: the long hind legs are folded, every finger and toe ends in a sticky pad. */
+#include "sculpt.h"
+typedef struct { V a, b; float ra, rb; int kind; } Bone;           /* kind 1 upper arm, 2 lower arm, 3 hand, 4 thigh, 5 shank, 6 foot */
+static Bone bo[64]; static int nb; static V pad[9]; static V padn[9]; static float padr[9];
+static void bone(V a, V b, float ra, float rb, int k) { bo[nb++] = (Bone){a, b, ra, rb, k}; }
+static void digit(int i, V o, float an, float L, float r, int k) { V d = v3(sinf(an), 0, cosf(an)), m = add(o, mul(d, L * .50f)), e = add(o, mul(d, L)), bow = v3(d.z, 0, -d.x); m.y = .030f + r * .7f; m = add(m, mul(bow, .012f * (i & 1 ? 1 : -1))); e.y = .0150f; bone(o, m, r * 1.35f, r * 1.02f, k); bone(m, e, r * 1.10f, r * .92f, k); pad[i] = add(e, mul(d, .014f)); padn[i] = d; padr[i] = r * 2.05f; }
+static void setup(void) {
+  V sh = v3(.150f, .275f, .110f), el = v3(.325f, .165f, .035f), wr = v3(.300f, .040f, .215f); bone(sh, el, .050f, .035f, 1); bone(el, wr, .039f, .024f, 2); V pa = v3(.302f, .026f, .245f); bone(wr, pa, .030f, .030f, 3); const float fa[4] = {-.75f, -.12f, .42f, 1.10f}, fl[4] = {.115f, .150f, .175f, .140f}; for (int i = 0; i < 4; i++) digit(i, pa, fa[i], fl[i], .0135f, 3);
+  V hi = v3(.085f, .235f, -.430f), kn = v3(.375f, .215f, -.085f), he = v3(.215f, .070f, -.505f), ta = v3(.385f, .034f, -.255f); bone(hi, kn, .076f, .046f, 4); bone(kn, he, .046f, .028f, 5); bone(he, ta, .034f, .029f, 6); const float ta2[5] = {-.60f, -.10f, .32f, .74f, 1.25f}, tl[5] = {.110f, .150f, .195f, .225f, .180f}; for (int i = 0; i < 5; i++) digit(4 + i, ta, ta2[i], tl[i], .0138f, 6); }
+static float cone(V p, const Bone *b, float *t) { V e = sub(b->b, b->a), w = sub(p, b->a); *t = cl(dot(w, e) / dot(e, e), 0, 1); return len(sub(w, mul(e, *t))) - mix(b->ra, b->rb, *t); }
+static const V EY = {.150f, .478f, .338f}; static __thread float DBO, DLI; static __thread int KI; static __thread float TT;
+static float mouthy(float x, float z) { return .372f + .10f * (z - .30f) - .030f * ss(.34f, .16f, z); }
+static float shape(V p, int fine) {
+  float x = fabsf(p.x); V q = v3(x, p.y, p.z);
+  /* the body rises to the head */
+  float c = cosf(.30f), s = sinf(.30f); V t = sub(q, v3(0, .300f, -.150f)); t = v3(t.x, t.y * c - t.z * s, t.y * s + t.z * c); float d = ell3(v3(t.x * (1 + .35f * ss(.0f, -.4f, t.z)), t.y + .020f * bump(t.z, .2f), t.z), v3(.190f, .140f, .395f)); d = smin(d, ell3(sub(q, v3(0, .285f, .040f)), v3(.175f, .130f, .200f)), .07f);
+  V h = sub(q, v3(0, .418f, .300f)); float w = .200f - .20f * fmaxf(0, h.z - .02f), hd = ell3(h, v3(fmaxf(w, .09f), .108f, .252f)); hd = smax(hd, h.z + .25f * fabsf(h.y + .02f) + .5f * x * x * 2 - .222f, .040f); d = smin(d, hd, .070f);
+  d -= .010f * bump(x - .046f - .10f * (p.z + .36f), .018f) * bump(p.z + .33f, .11f) * ss(.28f, .34f, p.y);                                       /* the hip bones under the skin */
+  d -= .006f * bump(len(v3(x - .060f + .10f * (p.z - .2f), 0, 0)), .016f) * ss(.36f, .42f, p.y) * ss(.05f, .2f, p.z) * ss(.40f, .30f, p.z);
+  { float m = mouthy(x, p.z), on = ss(.150f, .185f, p.z); d += .0065f * bump(p.y - m, .0042f) * on * ss(.05f, .0f, fabsf(d)); d -= .0042f * bump(p.y - m - .013f, .009f) * on; d -= .0030f * bump(p.y - m + .014f, .009f) * on; }
+  d += .0060f * bump(len(sub(q, v3(.043f, .441f, .512f))), .0085f) - .0040f * bump(len(sub(q, v3(.043f, .441f, .512f))) - .014f, .007f);
+  { V e = sub(q, v3(.186f, .405f, .168f)); float r = hypotf(e.y, e.z); if (fabsf(e.x) < .05f) d += .0035f * bump(r, .020f) - .0038f * bump(r - .029f, .006f); }
+  DBO = d; float lim = 9; KI = 0; for (int i = 0; i < nb; i++) { float u, k = cone(q, &bo[i], &u); if (bo[i].kind == 1 || bo[i].kind == 2) k -= .006f * sinf(u * 3.14f); if (bo[i].kind == 4) k -= .014f * sinf(u * 3.14f); if (bo[i].kind == 5) k -= .013f * sinf(cl(u * 1.5f, 0, 1) * 3.14f); if (k < lim) { KI = bo[i].kind; TT = u; } int hand = bo[i].kind == 3 || bo[i].kind == 6; lim = lim > 8 ? k : smin(lim, k, hand ? .012f : .022f); }
+  for (int i = 0; i < 9; i++) { V e = sub(q, pad[i]), dr = padn[i]; float a = dot(e, dr), b = e.x * dr.z - e.z * dr.x, r = padr[i]; float k = ell3(v3(b, e.y, a), v3(r, .0135f, r * 1.02f)); k = smax(k, -(e.y + .0135f), .003f); if (k < lim) { KI = i < 4 ? 3 : 6; TT = 1; } lim = smin(lim, k, .008f); }
+  /* a little skin between the toes */
+  if (q.z > -.27f && q.z < -.10f && q.y < .05f && q.x > .3f) { float r = hypotf(q.x - .385f, q.z + .255f), an = atan2f(q.x - .385f, q.z + .255f); if (an > -.55f && an < 1.25f) lim = smin(lim, fmaxf(fabsf(q.y - .024f) - .0032f, r - .085f + .018f * cosf(an * 11)), .010f); }
+  DLI = lim; d = smin(d, lim, .026f);
+  { V e = sub(q, EY); float l = len(e); V dir = nrm(v3(.86f, .16f, .42f)); float side = dot(e, dir); float lid = smax(l - .0935f, side - .035f - .28f * bump(e.y + .06f, .04f) * 0, .012f); d = smin(d, lid, .030f); d = fminf(d, l - .0875f); }
+  if (fine) { float ey = len(sub(q, EY)) - .0875f; if (ey > .002f) { float f1, f2; cells(mul(p, 62), &f1, &f2, 0); int belly = p.y < .30f && DBO < .02f && DLI > .02f; d -= (belly ? .0034f : .0007f) * ss(.55f, .1f, f1); d += .0011f * fbm(mul(p, 38), 3) + .0004f * fbm(mul(p, 170), 2); } }
+  return d; }
+static void mixc(float *c, float r, float g, float b, float t) { c[0] = mix(c[0], r, t); c[1] = mix(c[1], g, t); c[2] = mix(c[2], b, t); }
+static void skin(V p, V n, float ao, float *c, float *ro) {
+  shape(p, 0); float db = DBO, dl = DLI, tt = TT; int ki = KI; float x = fabsf(p.x); V q = v3(x, p.y, p.z); float w = fbm(mul(p, 5), 4), f = fbm(mul(p, 32), 3); int lim = dl < db;
+  float G[3] = {.285f, .560f, .100f}; for (int i = 0; i < 3; i++) c[i] = G[i] * (1 + .14f * w + .07f * f); mixc(c, .17f, .43f, .06f, ss(.0f, .5f, w) * .45f); mixc(c, .62f, .80f, .25f, ss(.34f, .56f, f) * .25f);
+  if (!lim) { /* the side: blue with cream bars; the belly and the throat white */
+    float line = mix(.330f, .365f, ss(-.4f, .25f, p.z)) + .010f * w - .10f * ss(-.28f, -.5f, p.z), m = mouthy(x, p.z); if (p.z > .15f) line = mix(line, m - .010f, ss(.15f, .21f, p.z)); float fl = ss(.006f, -.006f, p.y - line) * ss(.02f, .07f, x); float bar = sinf((p.z * 1.0f + p.y * .30f + .020f * w) * 62); float lo = ss(.225f, .195f, p.y - .09f * ss(-.05f, .2f, p.z) + .02f * w) ; float side = fl * ss(.15f, .10f, p.z);
+    mixc(c, .10f, .17f, .50f, side); mixc(c, .93f, .86f, .52f, side * ss(.35f, .62f, bar)); mixc(c, .93f, .92f, .86f, ss(.006f, -.006f, p.y - line) * fmaxf(ss(.10f, .16f, p.z), lo)); mixc(c, .93f, .92f, .86f, ss(-.35f, -.7f, n.y) * ss(.35f, .30f, p.y)); mixc(c, .95f, .90f, .62f, bump(p.y - line, .0050f) * ss(.12f, .02f, p.z) * ss(.05f, .1f, x) * .8f);
+    if (p.z > .15f) mixc(c, .10f, .17f, .05f, bump(p.y - m, .0035f) * .75f); mixc(c, .07f, .13f, .04f, bump(len(sub(q, v3(.043f, .441f, .512f))), .0070f) * .9f); }
+  else { float O[3] = {.93f, .36f, .055f}; float in = ss(.15f, -.45f, n.y + .18f * w); if (ki == 1) { mixc(c, .12f, .22f, .58f, ss(.25f, -.25f, n.y + .15f * w)); } else if (ki == 2) { mixc(c, O[0], O[1], O[2], fmaxf(in, ss(.55f, .95f, tt))); mixc(c, .95f, .86f, .5f, bump(in - .5f, .16f) * .5f); } else if (ki == 4) { mixc(c, .13f, .24f, .60f, in); mixc(c, O[0], O[1], O[2], ss(.45f, .8f, in) * ss(.6f, .2f, tt) * .8f); } else if (ki == 5) { mixc(c, O[0], O[1], O[2], in); mixc(c, .95f, .86f, .5f, bump(in - .5f, .14f) * .55f); } else { mixc(c, O[0], O[1], O[2], 1); mixc(c, .99f, .58f, .20f, ss(.0f, .5f, f) * .5f); mixc(c, .97f, .66f, .36f, tt >= .99f ? .35f : 0); if (ki == 6 && p.z < -.27f) mixc(c, .34f, .58f, .10f, ss(-.1f, .4f, n.y) * ss(-.25f, -.32f, p.z) * .85f); } }
+  *ro = .33f + .12f * f;
+  V e = sub(q, EY); V dir = nrm(v3(.86f, .16f, .42f)), hz = nrm(cross(v3(0, 1, 0), dir)), ve = cross(dir, hz); float l = len(e), side = dot(e, dir); if (fabsf(l - .0875f) < .0035f && side > .030f) { float a = dot(e, hz), b = dot(e, ve), r = hypotf(a, b), an = atan2f(b, a), fib = noise(v3(an * 16, r * 45, 2)); c[0] = .66f + .14f * fib; c[1] = .035f + .03f * fib; c[2] = .020f; mixc(c, .30f, .01f, .01f, ss(.060f, .080f, r) * .8f); mixc(c, .95f, .30f, .06f, bump(r - .031f, .010f) * .30f); float pu = fabsf(a) - .0165f * sqrtf(fmaxf(0, 1 - (b / .052f) * (b / .052f))); mixc(c, .006f, .004f, .004f, fabsf(b) < .052f ? ss(.0016f, -.0016f, pu) : 0); *ro = .04f; } else if (l < .104f) mixc(c, .10f, .20f, .05f, bump(l - .0930f, .006f) * ss(.015f, .035f, side) * .8f);
+  float dark = .72f + .28f * ao; for (int i = 0; i < 3; i++) c[i] *= dark; }

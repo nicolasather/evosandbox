@@ -1,0 +1,17 @@
+[
+  {"id":"elephant","file":"elephant.glb","size":["y",3.39]},
+  {"id":"giraffe","file":"giraffe.glb","size":["y",5.2]},
+  {"id":"camel","file":"dromedary-camel.glb","size":["y",2.16]},
+  {"id":"polarbear","file":"polar-bear.glb","size":["y",1.38]},
+  {"id":"cheetah","file":"cheetah.glb","size":["y",0.93]},
+  {"id":"horse","file":"arabian-horse.glb","size":["y",2.08]},
+  {"id":"humpback","file":"humpback-whale.glb","size":["z",14]},
+  {"id":"penguin","file":"penguin.glb","size":["y",1.15]},
+  {"id":"mammoth","file":"si3d_mammuthus_primigenius_blumbach_mammut.glb","turn":[1,0,0, 0,0,1, 0,-1,0],"size":["y",3.1]},
+  {"id":"triceratops","file":"si3d_triceratops_horridus_marsh_1889_tricer.glb","turn":[0,0,-1, 1,0,0, 0,-1,0],"size":["z",5.9]},
+  {"id":"shark","file":"shark.glb","size":["z",4.5],"tris":130000},
+  {"id":"turtle","file":"turtle.glb","size":["z",1.45],"tris":130000},
+  {"id":"octopus","file":"octopus.glb","size":["z",0.95],"tris":130000},
+  {"id":"frog","file":"frog.glb","size":["z",0.069],"tris":130000},
+  {"id":"crocodile","file":"crocodile.glb","size":["z",4.5],"tris":140000}
+]

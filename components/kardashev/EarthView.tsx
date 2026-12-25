@@ -15,9 +15,23 @@ import { fitStops, TimeBar } from '@/components/space/TimeBar';
 import { Descent, type Phase } from './Descent';
 import { EarthStory } from './EarthStory';
 import { placeThen } from './paleo';
+import { ofEntry } from './visit';
 import { clockFor, type Visit } from './visit';
+import dynamic from 'next/dynamic';
+import { PlanetPast, PlanetRead } from './PlanetPast';
+import { ACROSS, ageOf, earthLook, END, lookAt, momentAt, momentText, NOW as TODAY_AT, placeOf, planet as planetOf, PLANET_NAME, START } from '@/lib/planets';
+import { onRequest, takeRequest } from '@/lib/earth/goto';
+import { modelOf } from '@/lib/life/animals';
+import { entryOf } from '@/lib/news/chronicle';
 import css from './Kardashev.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
+
+/* Life on Earth: the tree, the bodies, the food webs. A page of its own over the globe, loaded when it is opened. */
+/* The animals in 3D, one at a time. */
+const AnimalHall = dynamic(() => import('./animals/AnimalHall').then(m => m.AnimalHall), { ssr: false });
+const LifeLab = dynamic(() => import('./life/LifeLab').then(m => m.LifeLab), { ssr: false });
+/** how long a planet's whole time takes to run by */
+const RUN_MS = 48_000;
 
 /* THE EARTH TAB: the player's progress as a world, a number and a year. No buttons: drag to turn, scroll from the solar system down to the
    streets, click a world to fly there. The bar at the bottom is the player's own past: slide it back and the Earth becomes what it was
@@ -60,6 +74,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const [deep, setDeep] = useState<number | null>(null);
   const [visit, setVisit] = useState<Visit | null>(null), [phase, setPhase] = useState<Phase>('fly'), before = useRef<{ at: number | null; deep: number | null } | null>(null);
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
+  /** the world whose own past is on the page; the Earth only when it is asked for, for its bar tells the player's past */
+  const [far, setFar] = useState<string | null>(null), farNow = useRef<string | null>(null), ownEarth = useRef(false), /** the moment to arrive at */ wish = useRef(0), [moment, setMoment] = useState(0), [playing, setPlaying] = useState(false);
+  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
 
   const now = live.state.k;
   const past = useMemo(() => (at === null || at >= now ? null : madeBy(live, at)), [at, now, live]);
@@ -78,7 +95,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
     const onFrame = (f: FrameInfo) => {
       const far = f.wide > 0.35;
       const c = f.focus !== 'earth' || far || f.height > (closeNow.current === 'far' ? STORY_AT : STORY_AT * 1.1) ? 'far' : f.height < 0.03 ? 'street' : 'planet'; if (c !== closeNow.current) { closeNow.current = c; setClose(c); }
-      if (view.current) { const t = `${far ? 'Solar system' : BY_ID.get(f.focus)?.name ?? ''}, ${spanText(f.km)} across`; if (view.current.textContent !== t) view.current.textContent = t; }
+      const w = f.wide > 0.35 ? null : f.focus === 'earth' ? (ownEarth.current ? 'earth' : null) : planetOf(f.focus) ? f.focus : null; if (w !== farNow.current) { farNow.current = w; setFar(w); setMoment(w ? wish.current : 0); setPlaying(false); if (w) wish.current = 0; }
+      if (view.current) { const t = w ? `${PLANET_NAME[w]} is ${ACROSS[w].toLocaleString('en-US')} km across` : `${far ? 'Solar system' : BY_ID.get(f.focus)?.name ?? ''}, ${spanText(f.km)} across`; if (view.current.textContent !== t) view.current.textContent = t; }
       if (credit.current) { const on = f.wide > 0.02 || f.focus !== 'earth' ? '1' : '0'; if (credit.current.style.opacity !== on) credit.current.style.opacity = on; }
       const b = labels.current; if (!b) return;
       f.labels.forEach((l, i) => {
@@ -126,13 +144,32 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   /* going somewhere: turn the clock, fly there, then down through the clouds */
   const start = (v: Visit) => {
-    const s = earthHost().scene; if (!s) return; before.current ??= { at, deep }; setTouched(true);
+    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); before.current ??= { at, deep }; setTouched(true);
     const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
     // on a phone the words cover the lower half: what happens has to stand above them
     s.visit(v.event && window.innerWidth <= 720 ? lat - 26 : lat, lon, v.event ? OVER : then === null ? LOW : OLD); setVisit(v); setPhase('fly');
   };
   useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
+  /* a planet through time: the model wears the look of the moment, and the bar can run by itself */
+  const goWorld = (id: string, at = 0) => { ownEarth.current = id === 'earth'; wish.current = farNow.current === id ? 0 : at; setTouched(true); setPlaying(false); setMoment(at); setAt(null); setDeep(null); earthHost().scene?.goTo(id, id === 'earth' ? 2.2 : id === 'saturn' ? 4.2 : id === 'neptune' || id === 'mars' ? 3.2 : 2.4); };
+  const leaveWorld = () => { ownEarth.current = false; setPlaying(false); setMoment(0); earthHost().scene?.goTo(); };
+  useEffect(() => {
+    if (load !== 'ready' || !far) return; const s = earthHost().scene, p = planetOf(far); if (!s || !p) return;
+    if (far !== 'earth') { s.setPast(far, moment === 0 ? null : lookAt(p, moment)); return; }
+    const l = moment < 0 ? ageAt(moment * 1e6).look : earthLook(moment); s.setPast('earth', moment === 0 ? null : lookAt(p, moment)); s.setOld(l && moment !== 0 ? { age: moment < 0 ? -moment : 0, look: l } : null);
+  }, [far, moment, load]);
+  useEffect(() => { if (load !== 'ready' || far) return; const s = earthHost().scene; s?.setPast(null, null); if (deep === null) s?.setOld(null); }, [far, load, deep]);
+  useEffect(() => { if (!playing) return; let raf = 0, last = 0, x = placeOf(moment) >= 0.995 ? 0 : placeOf(moment); const run = (t: number) => { raf = requestAnimationFrame(run); if (!last) { last = t; return; } if (t - last < 90) return; x = Math.min(1, x + (t - last) / RUN_MS); last = t; setMoment(x >= 1 ? END : momentAt(x)); if (x >= 1) setPlaying(false); }; raf = requestAnimationFrame(run); return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- it starts where the bar stands and then keeps its own count
+  }, [playing]);
+
+  /* somebody elsewhere in the game asked for a place, a world or an animal (lib/earth/goto) */
+  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
+  useEffect(() => { if (load !== 'ready') return; ask.current(); return onRequest(() => ask.current()); }, [load]);
+  // the globe rests while a page lies over it
+  useEffect(() => { if (!(lab || zoo) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 500); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, load]);
+
   // nobody sees the globe from the ground: let the graphics card rest
   useEffect(() => { if (phase !== 'down' || !visit) return; const t = window.setTimeout(() => earthHost().scene?.stop(), 900); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [phase, visit]);
   const leave = (stay = false) => { setVisit(null); setPhase('fly'); const b = before.current; before.current = null; if (b && !stay) { setAt(b.at); setDeep(b.deep); } earthHost().scene?.goTo('earth', 1.25); };
@@ -165,6 +202,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const age = deep !== null ? ageAt(deep) : null, when = deep !== null ? agoText(deep) : yearText(y), [big, ...rest] = when.split(' ');
   const whenText = (q: number) => (q < DEEP_END ? agoText(q) : yearText(q)), life = visit?.beast && visit.from !== undefined && visit.to !== undefined && !visit.guess ? (visit.to > 2025 ? `Alive since ${whenText(visit.from)}` : `Lived from ${whenText(visit.from)} to ${whenText(visit.to)}`) : undefined;
   const name = lastId ? engine.get(lastId)?.n : undefined;
+  const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? world.events.map(e => ({ id: `${e.at}${e.n}`, at: placeOf(e.at), text: e.n })) : []), [world]);
   const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
   return (
@@ -174,7 +212,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
       {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth could not start. Turn on hardware acceleration in your browser settings, then reload the page. Your progress is safe.</p>}
 
-      {age ? (
+      {world ? <PlanetRead p={world} at={moment} /> : age ? (
         <div className={css.read} data-testid="deep-read">
           <h2>Before people</h2>
           <p className={css.k}>{big}</p>
@@ -200,10 +238,17 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         </div>
       )}
 
-      <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} />
+      <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit && !world} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
+      {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
+      {load === 'ready' && !visit && !world && !lab && !zoo && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button></nav>}
+      {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
+      {lab && <LifeLab engine={engine} species={lab.species} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
 
-      {deep !== null ? (
+      {world ? (
+        <TimeBar value={placeOf(moment)} stops={planetStops} first="Birth of the Sun" last="End of the Sun" away={moment !== 0} bubble={momentText(moment)} marks={planetMarks} turn={moment !== 0 ? { text: 'Today', onClick: () => { setPlaying(false); setMoment(0); } } : undefined}
+          label={`The time of ${PLANET_NAME[world.id]}, from the birth of the Sun to its end. Slide to see it change.`} valueText={`${momentText(moment)}. ${ageOf(world, moment).n}`} onChange={v => { setPlaying(false); setTouched(true); const m = Math.min(END, Math.max(START, momentAt(v))); setMoment(Math.abs(v - TODAY_AT) < 0.006 ? 0 : m); }} />
+      ) : deep !== null ? (
         <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (

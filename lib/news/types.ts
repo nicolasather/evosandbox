@@ -3,7 +3,13 @@ import type { ItemClass } from '@/lib/classification';
 export type NewsKind =
   | 'era_open' | 'era_complete' | 'milestone' | 'discovery' | 'index_milestone' | 'frontier_first' | 'ai_item' | 'world'
   /** a story of humanity at the moment the player's world has reached; and the few very big ones, shown in the middle of the screen */
-  | 'humanity' | 'canon';
+  | 'humanity' | 'canon'
+  /** the world by year (lib/news/chronicle): states, climate, disasters, animals, science */
+  | 'chronicle';
+
+export type NewsTopic = 'people' | 'climate' | 'disaster' | 'animal' | 'science' | 'tech';
+/** known: well established. debated: researchers disagree. forecast: worked out by scientists. guess: made up, and said so. */
+export type NewsSure = 'known' | 'debated' | 'forecast' | 'guess';
 
 export interface NewsGeo { lat: number; lon: number; region?: string }
 
@@ -23,6 +29,11 @@ export interface NewsEvent {
   k?: number;
   /** says what people can do with the thing, not only that it exists */
   can?: boolean;
+  /** chronicle news: what it is about, and how sure it is */
+  topic?: NewsTopic;
+  sure?: NewsSure;
+  /** things of the game it speaks about */
+  about?: readonly string[];
   itemId?: string;
   itemClass?: ItemClass;
   eraId?: string;
@@ -46,6 +57,8 @@ export interface NewsContext {
   item(id: string): ItemInfo | undefined;
   era(id: string): EraInfo | undefined;
   geoOf?(itemId: string): NewsGeo | undefined;
+  /** one line on what the thing is, from its own exhibit */
+  aboutOf?(itemId: string): string | undefined;
   /** Set for a KEY technology (a world major): its discovery is a milestone, not an ordinary line. */
   majorOf?(itemId: string): { detail?: string } | undefined;
 }

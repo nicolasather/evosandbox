@@ -5,6 +5,7 @@ import { AIR_FRAG, SPHERE_VERT } from './shaders';
 import { BODY_FRAG, BODY_VERT, COMET_FRAG, COMET_VERT, CORONA_FRAG, CORONA_VERT, DUST_FRAG, DUST_VERT, FULL_VERT, GALAXY_FRAG, MIST_BAKE, MIST_FRAG, MIST_VERT, RING_FRAG, RING_VERT, RINGWORLD_FRAG, RINGWORLD_VERT, ROCK_FRAG, ROCK_VERT, SHELL_FRAG, SHIP_FRAG, SHIP_VERT, SKY_FRAG, SUN_FRAG, SWARM_FRAG, SWARM_VERT } from './solarShaders';
 import { sstep } from './rig';
 import { orbitAt, WORLDS, type World } from './worlds';
+import type { PastLook } from '@/lib/planets';
 
 /* Everything beyond the Earth: Sun, planets, moons, belts, mist, comet, sky, and what a Type II civilization builds there.
    Positions are kept in double precision and handed to the GPU relative to wherever the eye is centred, so nothing trembles. */
@@ -13,6 +14,11 @@ const RAD = Math.PI / 180;
 export const ECLIPTIC = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 23.44 * RAD);
 const Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 export function rng(seed: number) { let s = seed; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/** the colour of a sky full of cloud, by planet */
+const FOG: Record<string, string> = { venus: '#cbb07a', mars: '#b98d62', earth: '#c9c4bb', jupiter: '#b48a62', saturn: '#c4a673', uranus: '#8fb9bf', neptune: '#6f8fc4' };
+/** planets that get a ring, or lose one, in some age: inner and outer edge in their own radii */
+const RINGS: Record<string, [number, number]> = { saturn: [1.235, 2.275], uranus: [1.6, 2.02], mars: [1.42, 1.86], neptune: [1.3, 2.25] };
 
 export interface Body {
   w: World;
@@ -36,6 +42,11 @@ export interface Solar {
   update(orbitT: number, t: number, centre: THREE.Vector3, eye: THREE.Vector3, pxPerRad: number): void;
   move(orbitT: number, t: number, dist: number): void;
   setAmounts(system: number, marks: ReadonlyMap<LandmarkId, number>): void;
+  /** show a planet as it was or will be; null = as it is */
+  setPast(id: string | null, look: PastLook | null, instant?: boolean): void;
+  /** still on its way to that look? */
+  readonly changing: boolean;
+  easePast(dt: number): void;
   loadMaps(base: string): void;
   /** paint what never changes, once */
   bake(renderer: THREE.WebGLRenderer): void;
@@ -77,12 +88,12 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     const b: Body = { w, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), plane: new THREE.Quaternion(), group, mesh: null, u: null, air: null, ring: null };
     bodies.set(w.id, b);
     if (w.kind === 'earth') continue; // the scene itself builds the Earth
-    if (w.kind === 'star') { b.u = { uTime: time, uCam: { value: new THREE.Vector3() }, uDim: { value: 0 } }; b.mesh = new THREE.Mesh(lo, mat(BODY_VERT, SUN_FRAG, b.u)); }
+    if (w.kind === 'star') { b.u = { uTime: time, uCam: { value: new THREE.Vector3() }, uDim: { value: 0 }, uSwell: { value: 0 } }; b.mesh = new THREE.Mesh(lo, mat(BODY_VERT, SUN_FRAG, b.u)); }
     else {
       const [a, bb, c] = w.colors ?? ['#ffffff', '#ffffff', '#ffffff'];
       b.u = {
         tMap: { value: blank }, uSun: { value: new THREE.Vector3(1, 0, 0) }, uCam: { value: new THREE.Vector3(0, 0, 3) }, uA: { value: new THREE.Color(a) }, uB: { value: new THREE.Color(bb) }, uC: { value: new THREE.Color(c) },
-        uCast: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRing: { value: new THREE.Vector4(w.id === 'saturn' ? 1.24 : 0, 2.27, 0, 0) }, uTime: time, uAmt: { value: 0 }, uLights: { value: 0 }, uAmb: { value: 0.012 }, uRough: { value: w.rough ?? 0 },
+        uCast: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRing: { value: new THREE.Vector4(w.id === 'saturn' ? 1.24 : 0, 2.27, 0, 0) }, uTime: time, uAmt: { value: 0 }, uLights: { value: 0 }, uAmb: { value: 0.012 }, uRough: { value: w.rough ?? 0 }, uPa: { value: new THREE.Vector4(0, 0, 0, 0) }, uPb: { value: new THREE.Vector3() }, uBare: { value: 0 }, uFog: { value: new THREE.Color(FOG[w.id] ?? '#c9b28c') },
         uKind: { value: w.kind === 'gas' ? 1 : w.kind === 'mars' ? 2 : w.kind === 'moon' ? 3 : w.kind === 'luna' ? 4 : 0 },
       };
       b.mesh = new THREE.Mesh(lo, mat(BODY_VERT, BODY_FRAG, b.u));
@@ -93,10 +104,10 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
       b.air = { uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uSky: { value: new THREE.Color(w.air.sky) }, uDusk: { value: new THREE.Color(w.air.dusk) }, uShell: { value: shell }, uH: { value: w.air.h }, uGain: { value: w.air.gain } };
       const a = new THREE.Mesh(hi, mat(SPHERE_VERT, AIR_FRAG, b.air, { ...glass, side: THREE.BackSide })); a.scale.setScalar(shell); a.renderOrder = 3; b.mesh.add(a);
     }
-    if (w.id === 'saturn' || w.id === 'uranus') {
-      const span: [number, number] = w.id === 'saturn' ? [1.235, 2.275] : [1.6, 2.02];
-      b.ring = { uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uSpan: { value: new THREE.Vector2(...span) }, uFaint: { value: w.id === 'uranus' ? 0.8 : 0 }, uTime: time };
-      const ring = new THREE.Mesh(keep(new THREE.RingGeometry(span[0] - 0.01, span[1] + 0.02, 256, 1)), mat(RING_VERT, RING_FRAG, b.ring, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); ring.renderOrder = 4; b.mesh.add(ring);
+    if (RINGS[w.id]) {
+      const span = RINGS[w.id];
+      b.ring = { uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uSpan: { value: new THREE.Vector2(...span) }, uFaint: { value: w.id === 'uranus' ? 0.8 : 0 }, uTime: time, uHow: { value: w.id === 'saturn' || w.id === 'uranus' ? 1 : 0 } };
+      const ring = new THREE.Mesh(keep(new THREE.RingGeometry(span[0] - 0.01, span[1] + 0.02, 256, 1)), mat(RING_VERT, RING_FRAG, b.ring, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); ring.renderOrder = 4; ring.name = 'ring'; ring.visible = b.ring.uHow.value > 0; b.mesh.add(ring);
     }
   }
   const sunB = bodies.get('sun')!, sunU = sunB.u!;
@@ -180,6 +191,16 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     ships = never(new THREE.Points(g, mat(SHIP_VERT, SHIP_FRAG, shipU, { transparent: true, depthWrite: false }))); ships.visible = false; root.add(ships);
   }
 
+  /* a planet in another age: the wish, and how far the picture has come */
+  const NONE: PastLook = { melt: 0, wet: 0, haze: 0, craters: 0, lava: 0, ice: 0, ring: 0, dim: 0, swell: 0 };
+  let pastOf: string | null = null, swell = 0; const goalPast = { ...NONE }, isPast = { ...NONE }; const restRing = (id: string) => (id === 'saturn' || id === 'uranus' ? 1 : 0);
+  function wear(id: string, l: PastLook) {
+    const b = bodies.get(id); if (!b?.u || !b.u.uPa) return; (b.u.uPa.value as THREE.Vector4).set(l.melt, l.wet, l.haze, l.lava); (b.u.uPb.value as THREE.Vector3).set(l.craters, l.ice, l.dim);
+    if (id === 'venus') b.u.uBare.value = Math.min(1, (l.wet + l.lava + l.melt) * 2) * (1 - l.haze); // its map is a picture of its clouds
+    if (b.air) b.air.uGain.value = (b.w.air?.gain ?? 0) * (1 - l.dim) * (1 - 0.5 * l.melt);
+    if (b.ring) { const how = id === 'uranus' ? Math.max(1, 1 + l.ring) : l.ring; b.ring.uHow.value = how; const m = b.mesh?.getObjectByName('ring'); if (m) m.visible = how > 0.01; }
+    if (id === 'saturn') (b.u.uRing.value as THREE.Vector4).x = l.ring > 0.25 ? 1.24 : 0;
+  }
   const v = new THREE.Vector3(), v2 = new THREE.Vector3(), q = new THREE.Quaternion(), iq = new THREE.Quaternion();
   const kids = new Map<string, Body[]>(); for (const b of bodies.values()) if (b.w.parent) kids.set(b.w.parent, [...(kids.get(b.w.parent) ?? []), b]);
 
@@ -209,7 +230,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
       b.group.position.copy(b.pos).sub(centre);
       if (w.kind === 'earth') b.group.scale.setScalar(grow);
       if (!b.mesh || !b.u) continue;
-      const s = w.r * (w.kind === 'star' ? 1 : grow); b.mesh.quaternion.copy(b.quat); b.mesh.scale.setScalar(s);
+      const s = w.r * (w.kind === 'star' ? 1 + swell * 2.1 : grow); b.mesh.quaternion.copy(b.quat); b.mesh.scale.setScalar(s);
       v.copy(eye).sub(b.group.position); const far = v.length(); const px = (s / far) * pxPerRad;
       b.mesh.visible = px > 0.35; const g = px > 130 ? hi : lo; if (b.mesh.geometry !== g) b.mesh.geometry = g;
       if (!b.mesh.visible) continue;
@@ -245,6 +266,15 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
 
   const api: Solar = {
     root, bodies, dpr, update, move, grow: 1,
+    setPast(id, look, instant) {
+      if (id !== pastOf) { if (pastOf) wear(pastOf, { ...NONE, ring: restRing(pastOf) }); pastOf = id; if (id) Object.assign(isPast, NONE, { ring: restRing(id), swell }); }
+      Object.assign(goalPast, look ?? { ...NONE, ring: pastOf ? restRing(pastOf) : 0 }); if (instant) { Object.assign(isPast, goalPast); swell = goalPast.swell; if (pastOf) wear(pastOf, isPast); sunU.uSwell.value = swell; }
+    },
+    get changing() { return Math.abs(swell - (pastOf ? goalPast.swell : 0)) > 0.002 || (!!pastOf && (Object.keys(NONE) as (keyof PastLook)[]).some(k => Math.abs(goalPast[k] - isPast[k]) > 0.002)); },
+    easePast(dt) {
+      if (!api.changing) return; const go = dt >= 1 ? 1 : 1 - Math.exp(-dt * 3.4); const to = pastOf ? goalPast.swell : 0; swell += (to - swell) * go; if (Math.abs(to - swell) < 0.002) swell = to; sunU.uSwell.value = swell; coronaU.uSize.value = 62 * (1 + swell * 1.2);
+      if (!pastOf) return; for (const k of Object.keys(NONE) as (keyof PastLook)[]) { const d = goalPast[k] - isPast[k]; (isPast as Record<string, number>)[k] = Math.abs(d) < 0.002 ? goalPast[k] : isPast[k] + d * go; } wear(pastOf, isPast);
+    },
     setAmounts(sys, marks) { for (const id of Object.keys(amount) as LandmarkId[]) amount[id] = marks.get(id) ?? 0; system = sys; },
     bake(renderer) {
       const cube = keep(new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, depthBuffer: false }));

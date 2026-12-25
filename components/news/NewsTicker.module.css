@@ -1,24 +1,28 @@
 /* World news: a band along the very bottom. Everything else stands on it (--news-h). Only the band itself takes clicks. */
 .ticker{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--news-h,40px);display:flex;align-items:stretch;color:var(--bone);
   background:var(--ink-1);border-top:2px solid var(--ochre);font-family:var(--fs-ui,inherit);font-size:16px;animation:tkUp .6s cubic-bezier(.2,.8,.2,1) both}
+/* the paper lies on top of the ground and of whoever walks about on it */
+.ticker[data-open]{z-index:90}
 .label{flex:none;position:relative;z-index:3;display:flex;align-items:center;gap:9px;padding:0 16px 0 14px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;
   color:var(--on-ochre,#fff);background:var(--ochre);border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:24px}
 .label i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:tkLive 2.2s ease-in-out infinite}
 .label[data-live] i{animation-duration:.55s}
 .label:focus-visible{outline:2px solid var(--bone);outline-offset:-4px}
-.view{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;align-items:center;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent)}
-.track{display:flex;align-items:center;width:max-content;height:100%;will-change:transform}
-.car{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding-right:34px}
-.track .car{padding-right:0}
-.track .car::after{content:"";width:7px;height:7px;margin:0 28px 0 18px;rotate:45deg;background:var(--ochre);opacity:.8}
+.view{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0 18px;cursor:pointer;flex:1;min-width:0;position:relative;overflow:hidden;display:flex;align-items:center;}
+.car{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
+.view .car{animation:tkSwap .5s cubic-bezier(.2,.8,.2,1) both}
+.view:hover .head{text-decoration:underline;text-underline-offset:4px}
+.view:focus-visible{outline:2px solid var(--ochre);outline-offset:-4px}
 .kind{flex:none;font-size:12.5px;font-weight:700;line-height:1;padding:5px 8px;color:var(--bone);background:color-mix(in srgb,var(--bone) 12%,transparent)}
 .kind[data-kind='milestone'],.kind[data-kind='era_open'],.kind[data-kind='era_complete']{color:var(--ink-1);background:var(--bone)}
 .kind[data-kind='humanity'],.kind[data-can]{color:var(--on-ochre,#fff);background:var(--ochre)}
 .kind[data-kind='canon']{color:var(--ink-1);background:var(--bone)}
+.topic{flex:none;font-size:13px;font-weight:600;color:var(--bone-2)}
+.topic i{margin-left:7px;padding:1px 6px;font-style:normal;font-size:12px;border:1px dashed currentColor}
+.just .topic{color:inherit;opacity:.8}
 .scale{flex:none;font-size:13px;color:var(--bone-2);font-variant-numeric:tabular-nums}
 .just .scale{color:inherit;opacity:.72}
-.head{font-weight:600}
+.head{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .detail{color:var(--bone-2);font-size:15px}
 /* what has just happened, held up in front of the line */
 .just{position:absolute;z-index:2;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;gap:14px;padding-left:148px;overflow:hidden;
@@ -34,8 +38,9 @@
 .past li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
 .past li:last-child{border-bottom:0}
 @keyframes tkUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes tkSwap{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 @keyframes tkLive{0%,100%{opacity:1;scale:1}50%{opacity:.35;scale:.7}}
 @keyframes tkJust{0%{transform:translateY(100%)}9%{transform:none}91%{transform:none}100%{transform:translateY(100%)}}
 @media (max-width:900px){.ticker{bottom:var(--nav-h,0px)}}
 @media (max-width:640px){.ticker{font-size:14px}.label{font-size:12.5px;padding-left:10px}.detail{display:none}.just{padding-left:122px;gap:8px}.just b{display:none}}
-@media (prefers-reduced-motion:reduce){.ticker,.just,.past,.label i{animation:none}}
+@media (prefers-reduced-motion:reduce){.ticker,.just,.past,.label i,.view .car{animation:none}}

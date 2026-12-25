@@ -10,18 +10,33 @@
  ],
  "discovery_real_world": [
   "{item} is made.",
-  "A new thing in the world: {item}."
+  "A new thing in the world: {item}.",
+  "{item}: made today, and passed round before supper.",
+  "The bench has something new on it: {item}.",
+  "{item}. It took a few tries.",
+  "People have a word for it now: {item}.",
+  "Word gets round: {item}.",
+  "{item} is here, and it is copied at once."
  ],
  "discovery_future": [
   "Plans for {item} reach the drawing board.",
-  "{item}: a technology still ahead of us."
+  "{item}: a technology still ahead of us.",
+  "{item}: the first drawings are pinned to a wall.",
+  "Somebody says that {item} could work.",
+  "{item} is tried out behind closed doors.",
+  "A prototype: {item}."
  ],
  "discovery_speculative": [
   "{item} is imagined; nobody knows if it can be built.",
-  "A speculative idea takes shape: {item}."
+  "A speculative idea takes shape: {item}.",
+  "{item}: allowed by nothing we know, and forbidden by nothing we know.",
+  "On paper it works: {item}.",
+  "{item}: a good idea, or a good story."
  ],
  "discovery_non_civilization": [
-  "{item} is noticed in the wild."
+  "{item} is noticed in the wild.",
+  "{item}: noticed, talked about and given a name.",
+  "People have a word for it now: {item}."
  ],
  "index_milestone": [
   "The Civilization Index passes {score}.",
@@ -82,14 +97,16 @@
    "requires": [
     "electricity",
     "electric_light"
-   ]
+   ],
+   "to": 2100
   },
   {
    "id": "network_outage",
    "text": "A network fault shows how much now depends on it.",
    "requires": [
     "internet"
-   ]
+   ],
+   "to": 2150
   },
   {
    "id": "orbit_debris",
@@ -117,21 +134,24 @@
    "text": "Locusts. Where they have landed there is nothing green left.",
    "requires": [
     "agriculture"
-   ]
+   ],
+   "to": 2100
   },
   {
    "id": "lost_herd",
    "text": "A herd has walked off in the night. Three families are looking for it.",
    "requires": [
     "herding"
-   ]
+   ],
+   "to": 2000
   },
   {
    "id": "night_fires",
    "text": "From the hill you can count the fires of eleven other camps.",
    "requires": [
     "controlled_fire"
-   ]
+   ],
+   "to": 1700
   },
   {
    "id": "story_night",
@@ -145,7 +165,8 @@
    "text": "A new star has been seen by day. It fades after some weeks. Nobody can explain it.",
    "requires": [
     "astronomy"
-   ]
+   ],
+   "to": 1600
   },
   {
    "id": "eclipse",
@@ -153,28 +174,32 @@
    "requires": [
     "astronomy",
     "calendar"
-   ]
+   ],
+   "to": 1950
   },
   {
    "id": "school",
    "text": "Boys complain about writing exercises. We know, because they wrote it down.",
    "requires": [
     "writing"
-   ]
+   ],
+   "to": 1900
   },
   {
    "id": "smith_secret",
    "text": "The smiths keep quiet about how they do it.",
    "requires": [
     "bronze"
-   ]
+   ],
+   "to": 1700
   },
   {
    "id": "bread_price",
    "text": "Bread is dearer. People have gathered in front of the palace.",
    "requires": [
     "city"
-   ]
+   ],
+   "to": 1900
   },
   {
    "id": "well_dry",
@@ -196,14 +221,16 @@
    "requires": [
     "sail",
     "city"
-   ]
+   ],
+   "to": 1900
   },
   {
    "id": "bad_coin",
    "text": "There is less silver in the coins than there was. People have started to bite them.",
    "requires": [
     "money"
-   ]
+   ],
+   "to": 1950
   },
   {
    "id": "book_fair",
@@ -217,7 +244,8 @@
    "text": "A book has been banned. It is sold out by evening.",
    "requires": [
     "printing"
-   ]
+   ],
+   "to": 2050
   },
   {
    "id": "comet",
@@ -231,7 +259,8 @@
    "text": "The machines are standing still. The people who run them want Sundays off.",
    "requires": [
     "factory"
-   ]
+   ],
+   "to": 2100
   },
   {
    "id": "smog",
@@ -239,14 +268,16 @@
    "requires": [
     "factory",
     "coal"
-   ]
+   ],
+   "to": 2050
   },
   {
    "id": "railway_time",
    "text": "All the clocks along the line now show the same time.",
    "requires": [
     "railway"
-   ]
+   ],
+   "to": 1950
   },
   {
    "id": "blackout",
@@ -260,14 +291,16 @@
    "text": "Grandmother speaks into the telephone very loudly, because it is far.",
    "requires": [
     "telephone"
-   ]
+   ],
+   "to": 1970
   },
   {
    "id": "record_heat",
    "text": "The hottest summer since people began to measure.",
    "requires": [
     "internal_combustion_engine"
-   ]
+   ],
+   "to": 2100
   },
   {
    "id": "rescue_radio",
@@ -281,43 +314,55 @@
    "text": "The storm was seen from above three days early. The coast is empty when it comes.",
    "requires": [
     "satellite"
-   ]
+   ],
+   "to": 2200
   },
   {
    "id": "viral",
    "text": "A cat falls off a shelf. Half the planet has seen it by dinner.",
    "requires": [
     "world_wide_web"
-   ]
+   ],
+   "to": 2100
   },
   {
    "id": "lost_phone",
    "text": "A power cut empties the phones. People ask each other for the way.",
    "requires": [
     "smartphone"
-   ]
+   ],
+   "to": 2100
   }
  ],
  "milestone": [
   "Technology milestone: {item}.",
-  "A turning point for the age: {item}."
+  "A turning point for the age: {item}.",
+  "Before and after: {item}.",
+  "People will count from this day: {item}.",
+  "{item}. Things will not be the same."
  ],
  "people": {
   "material": [
    "{item}: passed from hand to hand. Everybody tries it for something else.",
    "{item}: makers ask for it now, and somebody has to go and fetch it.",
-   "{item}: children who bring some home are praised for it."
+   "{item}: children who bring some home are praised for it.",
+   "{item}: there is a best place to find it, and nobody tells where.",
+   "{item}: good for five things already, and it has been known for a day."
   ],
   "technique": [
    "{item}: hard to describe, easy to show. So people sit down and show it.",
    "{item}: an old hand teaches a young one. That is how it will last.",
-   "{item}: people who know how are never short of visitors."
+   "{item}: people who know how are never short of visitors.",
+   "{item}: the hands learn it first, and the head comes after.",
+   "{item}: done wrong a hundred times, and then never again."
   ],
   "technology": [
    "{item}: a day's work gets shorter. Nobody yet knows what to do with the evening.",
    "{item}: those who have one are asked for it by those who have not.",
    "{item}: it saves some backs and some hours. The neighbours have noticed.",
-   "{item}: one pair of hands in the house is free for something else."
+   "{item}: one pair of hands in the house is free for something else.",
+   "{item}: borrowed twice this week, and returned once.",
+   "{item}: the old way is still quicker, says the one who has not tried it."
   ],
   "biology": [
    "{item}: people look twice, and then a third time.",

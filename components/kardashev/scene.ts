@@ -8,6 +8,7 @@ import { clamp, ease, Rig, sstep, wrap, type Focus } from './rig';
 import { buildSolar, ECLIPTIC, rng } from './solar';
 import { createNature, type NatureKind } from './nature';
 import { createOldEarth } from './oldEarth';
+import type { PastLook } from '@/lib/planets';
 import type { Look } from '@/lib/kardashev/deep';
 import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
 
@@ -49,6 +50,8 @@ export interface EarthScene {
   visit(lat: number, lon: number, height: number): void;
   /** the Earth before people, at an age in millions of years; null = the Earth of people */
   setOld(view: { age: number; look: Look } | null, instant?: boolean): void;
+  /** a planet in another age; null = all of them as they are */
+  setPast(id: string | null, look: PastLook | null): void;
   /** something the Earth does by itself, seen from above; null puts it away */
   event(e: { k: NatureKind; name: string; lat: number; lon: number; z: number } | null): void;
   /** fly to a world; the Earth when nothing is named */
@@ -318,7 +321,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     solar.setAmounts(lv.Sys.value, grown);
     marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008;
     marks.get('elevator')!.obj.getObjectByName('cars')!.children.forEach((c, i) => c.position.copy(dir(0, -60, P)).multiplyScalar(1.01 + ((t * 0.02 + i / 7) % 1) * 2.15));
-    old.step(dt); nature.step(dt, solar.dpr.value); uSky.value.copy(SKY).lerp(old.haze, old.amount * 0.85);
+    old.step(dt); solar.easePast(dt); nature.step(dt, solar.dpr.value); uSky.value.copy(SKY).lerp(old.haze, old.amount * 0.85);
     if (pulseT > 0) { pulseT += dt / 2.6; if (pulseT >= 1) pulseT = 0; uPulse.value.w = pulseT; }
   }
 
@@ -441,7 +444,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (document.hidden) { last = now; return; }
     const real = now - last; last = now;
     // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
-    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && !old.busy && !nature.active && spinTo === null && now > dirtyUntil) {
+    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && !old.busy && !solar.changing && !nature.active && spinTo === null && now > dirtyUntil) {
       if (rested) return;
       // a heavy one waits until the hand has really stopped, and stays below what would hold up the whole screen
       if (cost > 40) { stillAt ||= now; if (now - stillAt < 500) return; }
@@ -556,6 +559,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       touch(); idleAt = time.value + 20;
     },
     setOld(view, instant) { old.set(view, instant || opts.reducedMotion); dirtyUntil = performance.now() + 2500; },
+    setPast(id, look) { solar.setPast(id, look, opts.reducedMotion); dirtyUntil = performance.now() + 2500; },
     event(e) { happening = e; nature.play(e ? { k: e.k, at: dir(e.lat, e.lon, new THREE.Vector3()), z: e.z } : null); dirtyUntil = performance.now() + 400; },
     goTo, zoomBy(f) { rig.zoom(f); touch(); },
     resize, frame, reveal,

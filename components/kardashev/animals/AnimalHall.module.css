@@ -1,0 +1,71 @@
+/* The animal has the page. Words stand in the dark at its left, one thing at a time. */
+.hall{position:absolute;inset:0;z-index:20;overflow:hidden;overflow:clip;color:#f0ebe2;background:#0b0b0d;font-family:var(--fs-ui);animation:ahIn .4s ease-out both;user-select:text}
+.stage{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.stage[data-ready]{opacity:1}
+.hall::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.72),rgba(5,5,6,.3) 26%,transparent 44%),linear-gradient(0deg,rgba(5,5,6,.78),transparent 24%)}
+/* a point is being read: the left goes darker, so that the words never stand on fur */
+.hall::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(90deg,rgba(5,5,6,.86),rgba(5,5,6,.74) 27%,transparent 46%)}
+.hall[data-ask]::before{opacity:1}
+.hall button{font-family:inherit;cursor:pointer}
+.hall button:focus-visible,.hall summary:focus-visible,.hall a:focus-visible{outline:2px solid #f3cf9d;outline-offset:3px}
+.dots{position:absolute;inset:0;z-index:2;overflow:hidden;overflow:clip;pointer-events:none;opacity:0;transition:opacity .4s}
+.dots[data-on]{opacity:1}
+.dots button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;padding:0;background:none;border:0;pointer-events:none;transition:opacity .25s}
+.dots[data-on] button{pointer-events:auto}
+.dots button i{display:grid;place-items:center;width:27px;height:27px;font:700 14px/1 var(--fs-ui);color:#1a1409;background:#f3cf9d;border-radius:50%;box-shadow:0 0 0 5px rgba(243,207,157,.22),0 2px 10px rgba(0,0,0,.5);transition:scale .2s}
+.dots button:hover i{scale:1.18}
+/* one thing at a time: the number being read is an open ring, the others wait */
+.dots button[aria-pressed=true] i{width:56px;height:56px;font-size:0;background:none;box-shadow:0 0 0 2.5px #fffaf0,0 0 14px rgba(0,0,0,.6),inset 0 0 14px rgba(0,0,0,.35)}
+.dots[data-asked] button[aria-pressed=false]{opacity:0;pointer-events:none!important}
+.dots button[data-off]{opacity:.0;pointer-events:none!important}
+.name{position:absolute;z-index:3;left:clamp(18px,4vw,60px);top:clamp(20px,6vh,60px);max-width:min(460px,58vw);pointer-events:none;animation:ahUp .5s cubic-bezier(.2,.8,.2,1) both}
+.name h2{margin:0;font:400 clamp(38px,5.2vw,76px)/.98 var(--fs-display,serif);letter-spacing:-.015em;color:#f3cf9d;text-wrap:balance}
+.name p{margin:10px 0 0;font-size:16px;color:#d9d4c9}
+.name .job{margin-top:4px;font-size:18px;color:#fffaf0}
+.close{position:absolute;z-index:4;right:clamp(14px,3vw,40px);top:clamp(18px,5vh,44px);min-height:42px;padding:8px 16px;font-size:14.5px;font-weight:600;color:#f0ebe2;background:rgba(8,8,10,.55);border:1px solid rgba(233,229,221,.4)}
+.close:hover{background:rgba(233,229,221,.16)}
+.about,.card{position:absolute;z-index:3;left:clamp(18px,4vw,60px);bottom:168px;width:min(390px,calc(100vw - 36px));animation:ahUp .45s cubic-bezier(.2,.8,.2,1) both}
+.about dl{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0}
+.about dt{font-size:13.5px;color:#cfc9be}
+.about dd{margin:1px 0 0;font-size:18px;font-weight:700;color:#fffaf0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.acts button,.card button{min-height:42px;padding:7px 15px;font-size:14.5px;font-weight:600;color:#f0ebe2;background:rgba(8,8,10,.55);border:1px solid rgba(233,229,221,.4)}
+.acts button:hover,.card button:hover{background:rgba(233,229,221,.16)}
+.acts button[aria-pressed=true]{color:#1a1409;background:#f3cf9d;border-color:#f3cf9d}
+.about details{margin-top:16px;font-size:15.5px;line-height:1.5}
+.about summary{cursor:pointer;font-weight:600;color:#f3cf9d}
+.about details p{margin:8px 0 0;color:#e9e5dd}
+.card h3{display:flex;align-items:center;gap:13px;margin:0;font:400 clamp(28px,2.8vw,40px)/1.08 var(--fs-display,serif);color:#f3cf9d}
+.card h3 b{flex:none;display:grid;place-items:center;width:32px;height:32px;font:700 16px/1 var(--fs-ui);color:#1a1409;background:#fffaf0;border-radius:50%}
+.card p{margin:14px 0 0;font-size:18px;line-height:1.5;color:#fffaf0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.card div{display:flex;gap:8px;margin-top:20px}
+.card .go{min-width:104px;color:#1a1409;background:#f3cf9d;border-color:#f3cf9d}
+.card .go:hover{background:#ffe2b8}
+.wait,.hint{position:absolute;z-index:3;left:58%;top:50%;translate:-50% -50%;margin:0;font-size:16px;color:#e9e5dd;animation:ahIn .6s .25s both}
+.wait button{margin-left:8px;min-height:40px;padding:6px 14px;font-size:15px;color:#1a1409;background:#f3cf9d;border:0}
+.hint{top:auto;bottom:122px;translate:-50% 0;padding:7px 14px;font-size:14.5px;background:rgba(8,8,10,.6);pointer-events:none}
+.strip{position:absolute;z-index:3;left:0;right:0;bottom:34px;display:flex;justify-content:center;align-items:center;gap:6px;padding:0 14px}
+.strip div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+.strip div button{flex:none;width:84px;height:62px;padding:0;background:none;border:0;border-bottom:3px solid transparent;opacity:.55;transition:opacity .2s}
+.strip img{display:block;width:84px;height:56px;object-fit:contain}
+.strip div button:hover{opacity:1}
+.strip div button[aria-current]{opacity:1;border-color:#f3cf9d}
+.step{flex:none;width:44px;height:56px;font-size:34px;line-height:1;color:#f0ebe2;background:none;border:0}
+.step:hover{color:#f3cf9d}
+.credit{position:absolute;z-index:3;left:0;right:0;bottom:9px;margin:0;padding:0 16px;text-align:center;font-size:12px;color:#b9b3a8}
+.credit a{color:inherit}
+@keyframes ahHint{0%,100%{opacity:0}8%,85%{opacity:1}}
+@keyframes ahIn{from{opacity:0}to{opacity:1}}
+@keyframes ahUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .hall::before{background:linear-gradient(0deg,rgba(5,5,6,.9) 36%,transparent 58%)}
+  .hall::after{background:linear-gradient(180deg,rgba(5,5,6,.6),transparent 24%),linear-gradient(0deg,rgba(5,5,6,.94) 34%,rgba(5,5,6,.5) 48%,transparent 62%)}
+  .name{top:14px;left:16px;max-width:62vw}.name h2{font-size:34px}.name p{font-size:14px;margin-top:5px}.name .job{font-size:15px}
+  .close{top:14px;right:12px;min-height:40px;padding:6px 11px;font-size:13px}
+  .about,.card{left:16px;bottom:calc(var(--news-h,0px) + 112px);width:calc(100vw - 32px)}.about dl{gap:6px 20px}.about dd{font-size:16px}.acts{margin-top:12px}.acts button{min-height:40px;padding:6px 11px;font-size:13.5px}.about details{margin-top:10px;font-size:14.5px}
+  .card h3{font-size:26px}.card p{font-size:16px;margin-top:8px}.card div{margin-top:12px}
+  .strip{bottom:calc(var(--news-h,0px) + 30px);padding:0 2px}.strip div button{width:68px;height:52px}.strip img{width:68px;height:46px}.step{width:36px;height:48px}
+  .credit{bottom:calc(var(--news-h,0px) + 8px);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint,.wait{left:50%}.hint{bottom:auto;top:148px;white-space:nowrap;font-size:13px;animation:ahHint 5s .4s both}
+}
+@media (max-height:680px) and (min-width:861px){.about details{display:none}.name h2{font-size:44px}.about,.card{bottom:132px}}
+@media (prefers-reduced-motion:reduce){.hall,.name,.about,.card,.wait,.hint{animation:none}}

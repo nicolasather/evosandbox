@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import { ExhibitArt } from './FamilyBadge';
@@ -149,8 +150,11 @@ function Closed({
   );
 }
 
+/** what the world news told about it, and the ways to its animals and planets: loaded with the first page opened */
+const ItemStories = dynamic(() => import('./news/ItemStories').then(m => m.ItemStories), { ssr: false });
+
 export function ExhibitPanel({
-  engine, node, open, onOpen, onClose,
+  engine, node, open, onOpen, onClose, onEarth,
 }: {
   engine: Engine;
   node: Discovery | null;
@@ -159,6 +163,8 @@ export function ExhibitPanel({
   open: boolean;
   onOpen: (id: string) => void;
   onClose: () => void;
+  /** the way into the Earth tab, once the player has it */
+  onEarth?: () => void;
 }) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -288,6 +294,8 @@ export function ExhibitPanel({
             </section>
           );
         })()}
+
+        {open && <ItemStories engine={engine} id={node.id} onEarth={onEarth} />}
 
         <ResilienceSection engine={engine} node={node} />
 
