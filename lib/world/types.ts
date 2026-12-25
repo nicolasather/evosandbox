@@ -19,7 +19,7 @@ export type GeoId =
 export type Precision = 'site' | 'area' | 'region' | 'broad' | 'unlocated';
 
 /** How sure the origin is. Drives the label on the reveal card, never the game logic. */
-export type Certainty = 'firm' | 'regional' | 'debated' | 'multiple' | 'unknown';
+export type Certainty = 'firm' | 'regional' | 'debated' | 'multiple' | 'unknown' | 'guess';
 
 /** A: the full cinematic. B: a shorter reveal. (Tier C — a repeat — is an event, not data.) */
 export type MajorTier = 'A' | 'B';

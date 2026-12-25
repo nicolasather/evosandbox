@@ -274,14 +274,14 @@ export function ExhibitPanel({
         {(() => {
           const m = engine.world.get(node.id);
           if (!m) return null;
-          const certainty = { firm: null, regional: 'Region-level origin', debated: 'Origin debated', multiple: 'Several early centres', unknown: 'Origin unknown' }[m.certainty];
+          const certainty = { firm: null, regional: 'Region-level origin', debated: 'Origin debated', multiple: 'Several early centres', unknown: 'Origin unknown', guess: 'A guess about the future' }[m.certainty];
           return (
             <section className="sec sec-world">
               <h3>Where it began</h3>
               <p className="lead">{m.region}{m.civ ? ` · ${m.civ}` : ''} · {m.period}</p>
               <p>{m.fact}</p>
               {m.more && <p className="alt-note mono" style={{ marginTop: 8 }}>{m.more}</p>}
-              {certainty && <p className="alt-note mono" style={{ marginTop: 8 }}>{certainty}{m.certainty !== 'unknown' && '. The globe marks the region, not a single point.'}</p>}
+              {certainty && <p className="alt-note mono" style={{ marginTop: 8 }}>{certainty}{m.certainty !== 'unknown' && m.certainty !== 'guess' && '. The globe marks the region, not a single point.'}</p>}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
                 <button type="button" className="chip" onClick={() => requestReplay(node.id)}>Watch on the globe</button>
               </div>

@@ -219,6 +219,31 @@
     { "id": "space_elevator", "year": 2100, "basis": "Estimate of the game" },
     { "id": "b14k_space_o_neill_cylinder_shell_habitat", "year": 2200, "basis": "Estimate of the game" },
     { "id": "dyson_sphere", "year": 2300, "basis": "Estimate of the game" },
-    { "id": "b14k_interstellar_generation_ship_hull_ark", "year": 2560, "basis": "Estimate of the game" }
-  ]
+    { "id": "b14k_interstellar_generation_ship_hull_ark", "year": 2560, "basis": "Estimate of the game" },
+  {"id": "r16_ai_agent", "year": 2023, "basis": "Date of the item list"},
+  {"id": "r16p2_ai_bot", "year": 2030, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_mill", "year": 2051, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_road", "year": 2058, "basis": "Estimate of the game"},
+  {"id": "r16p4_gene_seed", "year": 2061, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_lift", "year": 2072, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_base", "year": 2088, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_city", "year": 2095, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_ship", "year": 2107, "basis": "Estimate of the game"},
+  {"id": "r16p6_orbit_home", "year": 2122, "basis": "Estimate of the game"},
+  {"id": "r16p6_orbit_dock", "year": 2150, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_farm", "year": 2186, "basis": "Estimate of the game"},
+  {"id": "r16p6_lunar_mine", "year": 2200, "basis": "Estimate of the game"},
+  {"id": "r16p7_mars_pump", "year": 2233, "basis": "Estimate of the game"},
+  {"id": "r16p10_mars_law", "year": 2258, "basis": "Estimate of the game"},
+  {"id": "r16p7_titan_pump", "year": 2324, "basis": "Estimate of the game"},
+  {"id": "r16p7_ring_sail", "year": 2357, "basis": "Estimate of the game"},
+  {"id": "r16p8_dyson_pump", "year": 2606, "basis": "Estimate of the game"},
+  {"id": "r16p8_dyson_hub", "year": 2655, "basis": "Estimate of the game"},
+  {"id": "r16p8_ring_core", "year": 2709, "basis": "Estimate of the game"},
+  {"id": "r16p8_mega_lift", "year": 2820, "basis": "Estimate of the game"},
+  {"id": "r16p8_mega_core", "year": 2904, "basis": "Estimate of the game"},
+  {"id": "r16p9_warp_gate", "year": 2997, "basis": "Estimate of the game"},
+  {"id": "r16p9_cosmic_gate", "year": 3101, "basis": "Estimate of the game"},
+  {"id": "r16p9_cosmic_seed", "year": 3332, "basis": "Estimate of the game"}
+ ]
 }

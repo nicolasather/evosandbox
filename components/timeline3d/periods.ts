@@ -71,5 +71,7 @@ export const PERIODS: readonly Period[] = [
   P(2100, 'A guess: a thread from the ground to the stars.', { a: '#5b9446', b: '#387230', field: 0.25, yard: 0.8, road: 8, w: 4.2, town: 1, tall: 0.64, trees: 0.38, day: 0.1, haze: '#2c4358', sky: '#0a1530', lamps: 1 }),
   P(2220, 'A guess: a bright ring across the sky.', { a: '#579447', b: '#357231', field: 0.2, yard: 0.75, road: 8, w: 4.2, town: 1, tall: 0.66, trees: 0.42, day: 0.75, haze: '#bfe0de', sky: '#2f86c8', lamps: 1 }),
   P(2500, 'A guess: garden cities under a crowded sky.', { a: '#549548', b: '#327332', field: 0.15, yard: 0.7, road: 8, w: 4.2, town: 1, tall: 0.7, trees: 0.46, day: 0.08, haze: '#27405a', sky: '#070f26', lamps: 1 }),
+  P(2850, 'A guess: towns that hang among bright stations.', { a: '#4f9350', b: '#2f7038', field: 0.12, yard: 0.65, road: 8, w: 4.2, town: 1, tall: 0.74, trees: 0.5, day: 0.7, haze: '#b9d9e4', sky: '#2a74bd', lamps: 1 }),
+  P(3200, 'A guess: lights of far ships fill the night.', { a: '#47904f', b: '#2b6c3a', field: 0.1, yard: 0.6, road: 8, w: 4.2, town: 1, tall: 0.78, trees: 0.54, day: 0.05, haze: '#1c2f52', sky: '#04081c', lamps: 1 }),
 ];
 export function periodAt(year: number): Period { let lo = 0, hi = PERIODS.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (PERIODS[m].from <= year) lo = m; else hi = m - 1; } return PERIODS[lo]; }

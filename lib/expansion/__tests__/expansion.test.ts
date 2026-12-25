@@ -10,14 +10,15 @@ import craftArt from '@/data/expansion/craft_art.json';
 import batch5398 from '@/data/expansion/batch5398/layer_5398.json';
 import { validateArtMarkup } from '@/lib/families/art';
 import { MASTER_NODES } from '../master';
+import { FUTURE_NODES } from '../future';
 
 const base = (rawDb as unknown as { nodes: { id: string; rec: string[][] }[] }).nodes;
 const NEW_5398 = (batch5398 as unknown as { count: number }).count;   // 3,487 batch-5398 items with authored recipes (tools/expansion5398/merge_layer.py)
 
 describe('expansion layer (on)', () => {
   it('adds exactly the 3,255 items, 2,186 craft items, the batch-5398 items and the master items to the 2,998 base, less the removed ones, without touching any base node', async () => {
-    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398 + MASTER_NODES.length - REMOVED_IDS.size);
-    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398 + MASTER_NODES.length - REMOVED_IDS.size);
+    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length - REMOVED_IDS.size);
+    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length - REMOVED_IDS.size);
     // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
     let off!: typeof import('@/lib/processing');
     process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';

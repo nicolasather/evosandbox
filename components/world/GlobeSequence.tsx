@@ -32,6 +32,7 @@ const CERTAINTY_NOTE: Record<Certainty, string | null> = {
   debated: 'Origin debated',
   multiple: 'Several early centres',
   unknown: 'Origin unknown',
+  guess: 'A guess about the future',
 };
 
 /** How many device pixels per CSS pixel each quality tier may spend. */

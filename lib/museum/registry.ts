@@ -21,6 +21,7 @@ const CERTAINTY_NOTE: Record<Certainty, string> = {
   debated: 'Representative reconstruction — origin and dating are actively debated among researchers.',
   multiple: 'Representative reconstruction — independently invented in more than one region.',
   unknown: 'Representative reconstruction — origin not established.',
+  guess: 'A guess about the future; nothing like this has been made.',
 };
 
 export function autoExhibits(engine: Engine): MuseumExhibit[] {

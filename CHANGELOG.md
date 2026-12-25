@@ -9,6 +9,11 @@
 - World news: a headline of its own at 1.1 to 1.4 and 1.6 to 1.9.
 - What is known (comets, eclipses, transits) is said as a fact; everything else begins with "A guess" or stands under one.
 
+## 7,000 more things, up to the year 3399 (2026-12-25)
+- 7,000 new items (2020 to 3399), each with four ways of its own to make it, a drawing, and two lines to read. The game now holds 30,266.
+- Road of time: 25 more great finds, two more ages of the land (2850, 3200). Ten of the finds have a globe card, marked as a guess.
+- Kardashev scale: from today on, later years open step by step (3399 at about 1.3, the last at 2); milestones at 1.1, 1.2 and 1.3. Saved games keep everything.
+
 ## Animals in their true shape, times to come, and who was strongest (2026-12-25, second round)
 - Earth, on the ground: no more photographs squeezed into a dashed box. A picture whose background is plain is cut free of it (`components/kardashev/cutout.ts`); every other animal, and things that were an empty box, are drawn in their own shape at their right size (`silhouettes.ts`, 160 animals).
 - Earth, after 2030: "Perhaps about then", 35 robots and animals, each with a place one can go to. All are marked as a guess (`tools/earth/future.txt`).

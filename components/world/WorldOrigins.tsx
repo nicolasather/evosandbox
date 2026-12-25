@@ -17,7 +17,7 @@ import { WorldMap } from './WorldMap';
    ========================================================================== */
 
 const CERTAINTY: Record<Certainty, string | null> = {
-  firm: null, regional: 'Region-level', debated: 'Origin debated', multiple: 'Several early centres', unknown: 'Origin unknown',
+  firm: null, regional: 'Region-level', debated: 'Origin debated', multiple: 'Several early centres', unknown: 'Origin unknown', guess: 'A guess',
 };
 
 export function WorldOrigins({ engine, onOpen }: { engine: Engine; onOpen: (id: string) => void }) {
