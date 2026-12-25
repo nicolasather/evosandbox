@@ -65,7 +65,7 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
         <dl className={css.rows}>{rows.map(r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; })}</dl>
         {might && (
           <section className={css.might} data-testid="earth-might">
-            <h4>{y > 2030 ? 'Largest economies to come' : 'The strongest of its time'}</h4>
+            <h4>{y > 2075 ? 'Perhaps the strongest' : y > 2030 ? 'Largest economies to come' : 'The strongest of its time'}<span>{y > 2075 ? 'a guess' : ''}</span></h4>
             {might.who && <p className={css.who}><b>{might.who}</b>{might.why}</p>}
             {might.rows.length > 0 && <><ol>{might.rows.map(r => <li key={r.n}><span>{r.n}</span><i aria-hidden="true"><u style={{ width: `${r.share * 100}%` }} /></i><em>{r.pct}%</em></li>)}</ol><small>Share of all that the world makes. {might.about}. Rounded.</small></>}
           </section>
@@ -101,7 +101,7 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
         )}
         {events.length > 0 && (
           <section className={css.zoo} data-testid="earth-events">
-            <h4>What the Earth did</h4>
+            <h4>{y > 2030 ? 'What the Earth may do' : 'What the Earth did'}</h4>
             <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i>{e.t}{onVisit && <button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button>}</li>)}</ul>
           </section>
         )}

@@ -1,3 +1,9 @@
+## The way from 0.73 to 2 (2026-12-25, third round)
+- From today to the year 5118 the Earth tab was nearly empty. Now there are 142 robots and animals to come (35 before), 82 stories of humanity (12), 20 events of nature (none), 72 facts about times ahead, and nine figures that go on: warmth, sea, people away from the Earth, the tallest thing, the way to Mars, work, robots, wild land, and how far people have been.
+- Names and marks on the bar of time beyond today; eleven lives to compare; a guess at who is strongest after 2075, which names no country of today.
+- World news: a headline of its own at 1.1 to 1.4 and 1.6 to 1.9.
+- What is known (comets, eclipses, transits) is said as a fact; everything else begins with "A guess" or stands under one.
+
 ## Animals in their true shape, times to come, and who was strongest (2026-12-25, second round)
 - Earth, on the ground: no more photographs squeezed into a dashed box. A picture whose background is plain is cut free of it (`components/kardashev/cutout.ts`); every other animal, and things that were an empty box, are drawn in their own shape at their right size (`silhouettes.ts`, 160 animals).
 - Earth, after 2030: "Perhaps about then", 35 robots and animals, each with a place one can go to. All are marked as a guess (`tools/earth/future.txt`).

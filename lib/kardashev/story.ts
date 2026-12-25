@@ -82,7 +82,8 @@ export function rowsAt(year: number, k: number): Row[] {
   const word = y > TODAY ? undefined : [...W.word].reverse().find(f => f[0] <= y); if (word && y > -100_000) out.push({ id: 'word', label: 'News travels', value: word[1] });
   const tall = y > TODAY ? undefined : last(file.tallest as [number, string, number][], y); if (tall) out.push({ id: 'tall', label: 'Tallest thing built', value: `${tall[2]} m`, note: tall[1] });
   const sums = y > TODAY ? undefined : last(file.sums as [number, string, string?][], y); if (sums) out.push({ id: 'sums', label: 'Fastest at sums', value: sums[1], note: sums[2] });
-  if (!pop && y > 0) out.push({ id: 'power', label: 'If there are ten billion', value: `${people(wattsOf(k) / 1e10)} watts each`, note: 'It was about 2,400 in 2025.' });
+  if (y > 2030) for (const a of file.ahead as unknown as { id: string; label: string; rows: [number, string, string][] }[]) { const q = last(a.rows, y); if (q) out.push({ id: a.id, label: a.label, value: q[1], note: q[2] }); }
+  if (!pop && y > 0 && y < 2700) out.push({ id: 'power', label: 'If there are ten billion', value: `${people(wattsOf(k) / 1e10)} watts each`, note: 'It was about 2,400 in 2025.' });
   const born = on(S.born, y, true); if (born) out.push({ id: 'born', label: 'People born so far, ever', value: people(born) });
   return out;
 }
@@ -94,12 +95,12 @@ export interface Life { n: string; years: number; guess: boolean; /** of the lon
 /** How long they live, from today on: measured, then a forecast (people), then a guess. */
 export function livesAt(year: number): Life[] {
   if (year < 2020) return []; const list = file.lives.list as unknown as [string, Line, number][];
-  const all = list.map(([n, line, sure]) => ({ n, years: on(line, Math.min(year, line[line.length - 1][0])) ?? line[0][1], guess: year > sure })), top = Math.max(...all.map(a => a.years)); return all.map(a => ({ ...a, share: a.years / top }));
+  const all = list.filter(q => year >= q[1][0][0]).map(([n, line, sure]) => ({ n, years: on(line, Math.min(year, line[line.length - 1][0])) ?? line[0][1], guess: year > sure })), top = Math.max(...all.map(a => a.years)); return all.map(a => ({ ...a, share: a.years / top }));
 }
 export interface Might { /** the strongest power of the age, by common judgement */ who?: string; why?: string; /** shares of the world economy, the largest first */ rows: { n: string; pct: number; share: number }[]; about?: string }
-/** Who was strongest: one name by judgement, and the largest economies by estimate; null before there were states, and when nobody can know. */
+/** After 2075 it is a guess, and names no country of today. Who was strongest: one name by judgement, and the largest economies by estimate; null before there were states. */
 export function mightAt(year: number): Might | null {
-  const y = Math.round(year), p = y > 2030 ? undefined : last(file.powers as [number, string, string][], y), all = file.wealth.rows as unknown as [number, [string, number][]][];
+  const y = Math.round(year), p = y > 2075 ? last(file.mightAhead as [number, string, string][], y) : y > 2030 ? undefined : last(file.powers as [number, string, string][], y), all = file.wealth.rows as unknown as [number, [string, number][]][];
   const near = y < 1 || y > 2075 ? undefined : all.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a)); if (!p && !near) return null; const top = near ? near[1][0][1] : 1;
   return { who: p?.[1], why: p?.[2], rows: (near?.[1] ?? []).map(([n, pct]) => ({ n, pct, share: pct / top })), about: near && (near[0] > TODAY ? `A forecast for ${near[0]}, made in 2017` : near[0] === TODAY ? 'In 2025, by what money buys' : `Estimates for ${near[0] < 1000 ? 'the year ' : ''}${near[0]}`) };
 }

@@ -134,3 +134,48 @@
 132|Anywhere|52,5|room||Creme Puff of Texas got to 38 long ago, without any help from the future.
 133|The Moon|0,-20|space||A child of 36 kilograms weighs six there.
 134|Mars|-4.6,137.4|desert||On Mars you weigh a little more than a third as much.
+135|Out in space|12,-103|space||And another 30,000 before it has crossed it.
+136|Luxor, Egypt|25.7,32.6|desert||The birds will think that it is evening.
+137|Anywhere|37.4,-122|room||They count seconds from 1970, and then the number is full.
+138|Anywhere|41.9,12.5|town||Leave out three in four hundred years and the calendar fits.
+139|Papua New Guinea|-6,145|jungle||More than 800 of them are spoken on New Guinea.
+140|The whole Earth|40,20|night|thing:26000:Comet Swift-Tuttle|Swift-Tuttle goes round once in 133 years.
+141|The whole Earth|-20,30|night||In 1910 it was watched with fear, in 1986 with disappointment.
+142|Off Guyana|7,-46|sky||It can hardly be longer than that.
+143|Anywhere|48.2,16.4|field||The last time was in 1818.
+144|Mount Everest|28,86.9|snow|thing:4:What it gains in a thousand years|India is still pushing into Asia.
+145|California|35,-119.5|rock||The crack between the two plates can be walked along.
+146|Hawaii|19,-155.3|lava||The next one is already a mountain under the sea.
+147|Niagara Falls|43.1,-79.1|flood|drop:51:The fall|People have slowed them down by taking away water.
+148|The Pacific|30,-150|sea|thing:0.25:The bottle|Nobody knows exactly, because none has got that old yet.
+149|Pisa, Italy|43.7,10.4|town|thing:56:The tower|It began to lean while it was being built.
+150|Texas|31.4,-104.9|cave|thing:150:The clock, from top to bottom|It is meant to make people think further ahead than next week.
+151|Onkalo, Finland|61.2,21.5|cave|drop:430:How deep it lies|A hundred thousand years ago there were still Neanderthals.
+152|Svalbard|78.2,15.5|snow||The first to ask for some back were researchers from Syria, in 2015.
+153|Between Earth and Mars|0,100|space|thing:3.9:The car|It was sent up in 2018 to try out a rocket. It should go on for millions of years.
+154|Round the Earth|34,-120|space|thing:0.6:LAGEOS|It has been up there since 1976, and measures how the plates move.
+155|Puerto Rico|18.3,-66.8|night||By then the stars will have moved on, and it will miss most of them.
+156|Out by Neptune|0,-100|space||One year there is 165 of ours.
+157|Saturn|0,-45|space||We are lucky to live while they are there.
+158|Mars|5,0|desert||Phobos is only 22 kilometres across.
+159|Egypt|30,31|field||Pots of honey have been found in old Egyptian graves.
+160|California|36.6,-118.8|forest|thing:84:The General Sherman tree|The oldest we know of was more than 3,200 years old.
+161|Italy|40.8,14.1|harbor||Ours crumbles after a hundred years or so. People are learning the old recipe again.
+162|The magnetic north pole|86,150|snow||It takes some thousands of years, and nobody can say when the next one begins.
+163|Out in space|41,10|space||For a long time people thought it was certain. New measurements in 2025 made it a toss of a coin.
+164|Anywhere|55.7,37.6|room||We still "dial" a number, though the dial went long ago.
+165|Anywhere|46.6,-119.6|plant||A tenth is gone after some 3,700 years.
+166|Naples, Italy|40.8,14.3|town||The first pineapple pizza was made in Canada, in 1962.
+167|Anywhere|51.5,-0.1|city||Today every third person sees badly at a distance.
+168|Scandinavia|62,15|snow||Some reckon with 50,000 years, others with 100,000.
+169|Out by Neptune|0,-120|space||Light takes four hours to Neptune. Nothing is faster.
+170|Japan|35.5,138.3|room||It exists. It opened in 705, and one family ran it for 52 generations.
+171|The North Pole|88,0|night||The builders of the pyramids had yet another one: Thuban.
+172|Mars|-14,-60|city||Astronauts grow by up to five centimetres when they weigh nothing.
+173|The whole Earth|20,20|desert||For Type I a seventeenth of it would be enough, all the time.
+174|Under a city|21,105.8|cave||Try the bone.
+175|The whole Earth|60,0|night||Five of them move together, two go their own way.
+176|Out in space|5,-90|space||It will then be less than four light years away.
+177|Mesopotamia|31.3,45.6|town||The oldest we know of was written in Sumer, about 1900 BCE.
+178|Rome|41.9,12.5|town||It was last mended in 1582, by leaving out ten days.
+179|The Sun|0,0|space||In a billion years it will be too warm here for the oceans.

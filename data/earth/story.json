@@ -1958,6 +1958,276 @@
    "to": 99999,
    "at": "planet",
    "t": "A guess: the first people whose grandparents were all born on Mars. They find the Earth too heavy."
+  },
+  {
+   "from": 2026,
+   "to": 2400,
+   "at": "planet",
+   "t": "Voyager 1 is so far away that light needs a whole day to get there. It will be 300 years before it reaches the cloud of comets."
+  },
+  {
+   "from": 2026,
+   "to": 2090,
+   "at": "street",
+   "t": "On 2 August 2027 the Sun goes dark over Luxor for more than six minutes. That is as long as it gets on land in this century."
+  },
+  {
+   "from": 2026,
+   "to": 2038,
+   "at": "street",
+   "t": "Many old computers cannot count beyond 19 January 2038. Somebody is mending them."
+  },
+  {
+   "from": 2030,
+   "to": 2100,
+   "at": "street",
+   "t": "The year 2100 has no 29 February. It is the first time since 1900 that a leap year is left out."
+  },
+  {
+   "from": 2030,
+   "to": 2100,
+   "at": "street",
+   "t": "People speak some 7,000 languages. By 2100 half of them may be gone, or saved."
+  },
+  {
+   "from": 2030,
+   "to": 2126,
+   "at": "planet",
+   "t": "The comet that makes the shooting stars of August comes back in 2126. It is 26 kilometres across, and it will miss."
+  },
+  {
+   "from": 2060,
+   "to": 2134,
+   "at": "planet",
+   "t": "In May 2134 Halley's comet comes closer than it has for more than a thousand years. It may be as bright as Sirius, or brighter."
+  },
+  {
+   "from": 2030,
+   "to": 2186,
+   "at": "planet",
+   "t": "On 16 July 2186 the Sun is dark for seven and a half minutes over the Atlantic. That is the longest in thousands of years."
+  },
+  {
+   "from": 2030,
+   "to": 2285,
+   "at": "street",
+   "t": "Easter can fall on 22 March, but it does so hardly ever. The next time is in 2285."
+  },
+  {
+   "from": 2050,
+   "to": 99999,
+   "at": "planet",
+   "t": "Mount Everest grows by some four millimetres a year. In a thousand years it will be as much higher as two people standing on each other."
+  },
+  {
+   "from": 2050,
+   "to": 99999,
+   "at": "planet",
+   "t": "Los Angeles moves towards San Francisco by five centimetres a year. They will be neighbours in some fifteen million years."
+  },
+  {
+   "from": 2050,
+   "to": 99999,
+   "at": "planet",
+   "t": "Hawaii drifts towards Japan by eight centimetres a year, and new islands grow behind it."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Niagara Falls eat their way upstream. In some 50,000 years they will reach the lake, and that will be the end of them."
+  },
+  {
+   "from": 2060,
+   "to": 2400,
+   "at": "street",
+   "t": "A plastic bottle in the sea may last for 450 years. One from 1990 would still be there in 2440."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "street",
+   "t": "The Tower of Pisa was straightened a little in 2001. It should stand for another two or three hundred years before anybody has to worry."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "street",
+   "t": "A clock inside a mountain in Texas is built to tick for 10,000 years."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "street",
+   "t": "In Finland there is a cave for nuclear waste that has to stay shut for 100,000 years. Nobody knows in which language to write \"Keep out\"."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "street",
+   "t": "More than a million kinds of seeds sleep in a mountain on Svalbard, in case somebody needs them."
+  },
+  {
+   "from": 2060,
+   "to": 99999,
+   "at": "planet",
+   "t": "A red sports car flies round the Sun, with a doll at the wheel."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "A satellite like a mirror ball falls back to the Earth in eight million years. There is a plaque in it that shows how the continents lay."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "In 1974 a message was sent to a cluster of stars. It is on its way for 25,000 years. The answer takes as long again."
+  },
+  {
+   "from": 2100,
+   "to": 2176,
+   "at": "planet",
+   "t": "In 2176 Neptune will have gone round the Sun twice since we found it."
+  },
+  {
+   "from": 2150,
+   "to": 99999,
+   "at": "planet",
+   "t": "The rings of Saturn are raining down on it. In 100 to 300 million years they will be gone."
+  },
+  {
+   "from": 2150,
+   "to": 99999,
+   "at": "planet",
+   "t": "One of the moons of Mars is falling, very slowly. In some fifty million years it breaks up, and Mars has a ring."
+  },
+  {
+   "from": 2150,
+   "to": 99999,
+   "at": "street",
+   "t": "Honey does not go bad. A jar that is closed today can be eaten in the year 5000."
+  },
+  {
+   "from": 2200,
+   "to": 99999,
+   "at": "street",
+   "t": "A sequoia that sprouts today may still be growing in the year 5000."
+  },
+  {
+   "from": 2200,
+   "to": 99999,
+   "at": "street",
+   "t": "Roman harbours get stronger with every wave. The sea grows new crystals in their concrete."
+  },
+  {
+   "from": 2200,
+   "to": 99999,
+   "at": "planet",
+   "t": "About every 200,000 to 300,000 years north and south change places on the compass. The last time was 780,000 years ago."
+  },
+  {
+   "from": 2300,
+   "to": 99999,
+   "at": "planet",
+   "t": "There is a fifty-fifty chance that our galaxy and Andromeda meet within ten billion years."
+  },
+  {
+   "from": 2300,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: the word \"phone\" is still used, and nobody knows what it had to do with sound."
+  },
+  {
+   "from": 2400,
+   "to": 99999,
+   "at": "planet",
+   "t": "Plutonium loses half its strength in 24,000 years. What was made in 1950 is as good as new."
+  },
+  {
+   "from": 2400,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: pizza is still there, and people still argue about pineapple."
+  },
+  {
+   "from": 2500,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: people wear glasses only for fun, and hats for the same reason as ever."
+  },
+  {
+   "from": 2600,
+   "to": 99999,
+   "at": "planet",
+   "t": "Between the ice ages it is warm for ten to thirty thousand years. The next ice may be very late, because of the carbon dioxide from our time."
+  },
+  {
+   "from": 2700,
+   "to": 99999,
+   "at": "planet",
+   "t": "A guess: one can cross the Solar System in a year. The radio still needs hours for it."
+  },
+  {
+   "from": 2800,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: the oldest shop in the world is a hotel in Japan, and it is 2,100 years old."
+  },
+  {
+   "from": 3000,
+   "to": 99999,
+   "at": "planet",
+   "t": "Around the year 3000 a star called Errai takes over from Polaris. Some four thousand years later it is Alderamin's turn."
+  },
+  {
+   "from": 3000,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: people born on the Earth are easy to tell in a crowd on Mars. They are the short ones."
+  },
+  {
+   "from": 3200,
+   "to": 99999,
+   "at": "planet",
+   "t": "Sunlight that falls on the Earth in one hour holds about as much energy as all people used in the year 2020."
+  },
+  {
+   "from": 3500,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: somebody finds this game on an old machine and cannot get past the stone and the stick."
+  },
+  {
+   "from": 3500,
+   "to": 99999,
+   "at": "planet",
+   "t": "The stars of the Plough are drifting apart. Within 50,000 years it will look like a bent spoon."
+  },
+  {
+   "from": 4000,
+   "to": 99999,
+   "at": "planet",
+   "t": "Barnard's star is coming closer. In about ten thousand years from our time it is the nearest but for the three we know."
+  },
+  {
+   "from": 4000,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: the oldest joke is six thousand years old, and it is still not very good."
+  },
+  {
+   "from": 4500,
+   "to": 99999,
+   "at": "planet",
+   "t": "Our calendar is wrong by one day in some 3,000 years. By now it has to be put right."
+  },
+  {
+   "from": 4500,
+   "to": 99999,
+   "at": "planet",
+   "t": "The Sun gets one percent brighter in about a hundred million years. Nobody has noticed anything yet."
   }
  ],
  "lives": {
@@ -2139,6 +2409,136 @@
      [
       5000,
       9
+     ]
+    ],
+    2026
+   ],
+   [
+    "Grey parrots",
+    [
+     [
+      2020,
+      45
+     ],
+     [
+      2026,
+      45
+     ],
+     [
+      2100,
+      50
+     ],
+     [
+      2300,
+      58
+     ],
+     [
+      5000,
+      75
+     ]
+    ],
+    2026
+   ],
+   [
+    "Chimpanzees",
+    [
+     [
+      2020,
+      33
+     ],
+     [
+      2026,
+      33
+     ],
+     [
+      2100,
+      38
+     ],
+     [
+      2500,
+      46
+     ],
+     [
+      5000,
+      55
+     ]
+    ],
+    2026
+   ],
+   [
+    "Rabbits",
+    [
+     [
+      2020,
+      8
+     ],
+     [
+      2026,
+      8
+     ],
+     [
+      2100,
+      10
+     ],
+     [
+      2500,
+      14
+     ],
+     [
+      5000,
+      18
+     ]
+    ],
+    2026
+   ],
+   [
+    "Goldfish",
+    [
+     [
+      2020,
+      10
+     ],
+     [
+      2026,
+      10
+     ],
+     [
+      2100,
+      12
+     ],
+     [
+      2500,
+      16
+     ],
+     [
+      5000,
+      20
+     ]
+    ],
+    2026
+   ],
+   [
+    "House robots",
+    [
+     [
+      2035,
+      7
+     ],
+     [
+      2100,
+      20
+     ],
+     [
+      2300,
+      60
+     ],
+     [
+      2800,
+      110
+     ],
+     [
+      5000,
+      125
      ]
     ],
     2026
@@ -2633,5 +3033,363 @@
    "a million million million a second",
    "Frontier. Everybody on Earth would need four years for that, doing one sum a second."
   ]
+ ],
+ "mightAhead": [
+  [
+   2076,
+   "Whoever has sun and clever people",
+   "Perhaps no single country any more, but five or six large ones that need each other."
+  ],
+  [
+   2150,
+   "Cities",
+   "A few hundred giant towns, from Lagos to Dhaka, count for more than the countries round them."
+  ],
+  [
+   2250,
+   "Unions of continents",
+   "Borders are lines on old maps. People still cheer for their team."
+  ],
+  [
+   2400,
+   "The Earth, with two loud children",
+   "The Moon and Mars want to decide for themselves."
+  ],
+  [
+   2683,
+   "The whole Earth",
+   "One planet that can use all the power it is given."
+  ],
+  [
+   2950,
+   "The Earth and Mars",
+   "Mars is smaller, but it makes the best machines."
+  ],
+  [
+   3300,
+   "The ring round the Sun",
+   "Whoever looks after the mirrors has the power. So everybody looks after them, by turns."
+  ],
+  [
+   3800,
+   "Nobody",
+   "There is so much of everything that being strongest has gone out of fashion."
+  ],
+  [
+   4500,
+   "A few hundred suns",
+   "They write each other letters that travel for years. One cannot rule by post."
+  ]
+ ],
+ "ahead": [
+  {
+   "id": "warm",
+   "label": "It is warmer than in 1850",
+   "rows": [
+    [
+     2030,
+     "by about 1.5 °C",
+     "A forecast."
+    ],
+    [
+     2050,
+     "by about 2 °C",
+     "A forecast."
+    ],
+    [
+     2090,
+     "by 2 to 3 °C",
+     "A forecast, if things go on as in the 2020s."
+    ],
+    [
+     2200,
+     "by about 2 °C",
+     "A guess: people have begun to take carbon out of the air."
+    ],
+    [
+     2500,
+     "by about 1 °C",
+     "A guess."
+    ],
+    [
+     3000,
+     "hardly at all",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "rise",
+   "label": "The sea stands higher than in 2000",
+   "rows": [
+    [
+     2030,
+     "by about 10 cm",
+     "A forecast."
+    ],
+    [
+     2050,
+     "by about 20 cm",
+     "A forecast."
+    ],
+    [
+     2090,
+     "by half a metre or more",
+     "A forecast of the IPCC: between 30 cm and 1 metre in 2100."
+    ],
+    [
+     2200,
+     "by 1 to 2 m",
+     "Uncertain. It depends on the ice of Antarctica."
+    ],
+    [
+     2500,
+     "by about 3 m",
+     "A guess. Ice answers slowly."
+    ],
+    [
+     3500,
+     "by about 3 m",
+     "A guess. It has stopped."
+    ]
+   ]
+  },
+  {
+   "id": "off",
+   "label": "Live away from the Earth",
+   "rows": [
+    [
+     2030,
+     "about ten",
+     "As many as today, on space stations."
+    ],
+    [
+     2060,
+     "some hundreds",
+     "A guess."
+    ],
+    [
+     2110,
+     "ten thousand",
+     "A guess."
+    ],
+    [
+     2250,
+     "half a million",
+     "A guess."
+    ],
+    [
+     2450,
+     "ten million",
+     "A guess."
+    ],
+    [
+     2700,
+     "a hundred million",
+     "A guess."
+    ],
+    [
+     3100,
+     "a billion",
+     "A guess."
+    ],
+    [
+     3600,
+     "as many as on it",
+     "A guess."
+    ],
+    [
+     4300,
+     "far more than on it",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "high",
+   "label": "Tallest thing built",
+   "rows": [
+    [
+     2030,
+     "1 km",
+     "The Jeddah Tower is meant to be that high."
+    ],
+    [
+     2090,
+     "2 km",
+     "A guess."
+    ],
+    [
+     2250,
+     "5 km",
+     "A guess."
+    ],
+    [
+     2600,
+     "a lift into space, 100,000 km",
+     "A guess. It hangs from above, like a rope."
+    ],
+    [
+     3400,
+     "a ring round the Earth",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "mars",
+   "label": "To Mars it takes",
+   "rows": [
+    [
+     2040,
+     "seven months",
+     "As long as today."
+    ],
+    [
+     2120,
+     "three months",
+     "A guess."
+    ],
+    [
+     2230,
+     "five weeks",
+     "A guess."
+    ],
+    [
+     2500,
+     "a week",
+     "A guess."
+    ],
+    [
+     3000,
+     "two days",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "work",
+   "label": "People work",
+   "rows": [
+    [
+     2050,
+     "four days a week",
+     "A guess."
+    ],
+    [
+     2140,
+     "three days a week",
+     "A guess."
+    ],
+    [
+     2400,
+     "when they feel like it",
+     "A guess."
+    ],
+    [
+     3500,
+     "and play, and it is the same",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "robots",
+   "label": "Robots for every person",
+   "rows": [
+    [
+     2035,
+     "one in a thousand people has one",
+     "A guess."
+    ],
+    [
+     2070,
+     "one for ten",
+     "A guess."
+    ],
+    [
+     2150,
+     "one each",
+     "A guess."
+    ],
+    [
+     2400,
+     "a dozen",
+     "A guess. Most are smaller than a coin."
+    ],
+    [
+     3000,
+     "nobody counts any more",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "wild",
+   "label": "Land left to the animals",
+   "rows": [
+    [
+     2030,
+     "about 17%",
+     "30% is the plan for 2030."
+    ],
+    [
+     2070,
+     "30%",
+     "A guess."
+    ],
+    [
+     2250,
+     "half",
+     "A guess."
+    ],
+    [
+     2900,
+     "two thirds",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "star",
+   "label": "Farthest a person has been",
+   "rows": [
+    [
+     2030,
+     "the far side of the Moon",
+     "406,000 km from home, in 2026."
+    ],
+    [
+     2060,
+     "Mars",
+     "A guess."
+    ],
+    [
+     2190,
+     "Jupiter",
+     "A guess."
+    ],
+    [
+     2350,
+     "Neptune",
+     "A guess."
+    ],
+    [
+     3088,
+     "the nearest star",
+     "A guess."
+    ],
+    [
+     3700,
+     "a hundred light years",
+     "A guess."
+    ],
+    [
+     4600,
+     "a thousand light years",
+     "A guess."
+    ]
+   ]
+  }
  ]
 }

@@ -727,14 +727,78 @@
    "d": "A forecast by the United Nations."
   },
   {
+   "y": 2044,
+   "t": "Venus passes in front of a bright star, Regulus. Everybody looks up on the first of October.",
+   "d": "This one is certain: the paths of the planets are known."
+  },
+  {
+   "y": 2053,
+   "t": "A child asks what a petrol station was.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
    "y": 2061,
    "t": "Halley's comet is back. Someone who saw it in 1986 waves again.",
    "d": "It comes round every 75 years or so."
   },
   {
+   "y": 2065,
+   "t": "Venus slides in front of Jupiter. It is the first time since 1818.",
+   "d": "This one is certain. It happens on 22 November, close to the Sun, so only telescopes will see it."
+  },
+  {
+   "y": 2073,
+   "t": "For the first time more than a thousand people are away from the Earth on the same day.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
    "y": 2084,
    "t": "The number of people may stop growing, at a little more than ten billion.",
    "d": "A forecast by the United Nations. After that there may be fewer of us, not more."
+  },
+  {
+   "y": 2093,
+   "t": "The last coal power station becomes a swimming pool.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2105,
+   "t": "Three people in four live in towns, and the towns smell of leaves.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2112,
+   "t": "A baby is born on the Moon. She is a little bored by the view of the Earth.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2121,
+   "t": "A machine makes a joke, and people laugh for the right reason.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2128,
+   "t": "The first apples from Mars. They cost as much as a car.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2136,
+   "t": "Nobody has died of malaria for a whole year.",
+   "d": "A guess, but many people are working on it. Today it still kills about 600,000 a year.",
+   "guess": true
+  },
+  {
+   "y": 2143,
+   "t": "The working week has three days. People complain about Wednesday.",
+   "d": "A guess, not a fact.",
+   "guess": true
   },
   {
    "y": 2150,
@@ -743,13 +807,199 @@
    "guess": true
   },
   {
+   "y": 2162,
+   "t": "A forest stands where the Aral Sea dried up.",
+   "d": "A guess. The first trees were planted there in the 1990s.",
+   "guess": true
+  },
+  {
+   "y": 2175,
+   "t": "Somebody learns whale, and the first question is: why were you so loud?",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2188,
+   "t": "Ten thousand people live on the Moon. They have two football clubs, and they hate each other.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2201,
+   "t": "A new century. Fireworks are made of light, and dogs are glad.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2214,
+   "t": "The oldest person ever is 140. She says the secret is walking, and cheese.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2229,
+   "t": "A ship goes from Earth to Mars in five weeks.",
+   "d": "A guess. Today it takes about seven months.",
+   "guess": true
+  },
+  {
+   "y": 2246,
+   "t": "The ozone layer, the whales and the Rhine are all in good health. It took two hundred years.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2263,
+   "t": "There is a school on Mars, and the first pupil to be sent out of the room.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2281,
+   "t": "A robot dives through the ice of Europa and finds a sea. It is still looking for somebody.",
+   "d": "A guess. The sea itself is nearly certain; it holds more water than all of ours.",
+   "guess": true
+  },
+  {
+   "y": 2304,
+   "t": "Cities print their own houses. The old bricks are put into museums.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2322,
+   "t": "The last lock is taken off the last door in Reykjavik.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2345,
+   "t": "People can grow a new heart from their own cells in a month.",
+   "d": "A guess. In laboratories tiny pieces of heart are beating today.",
+   "guess": true
+  },
+  {
    "y": 2371,
    "t": "One estimate has humanity reach Type I in this very year.",
    "d": "A study of 2022 worked it out. With slower growth it takes some centuries longer."
   },
   {
+   "y": 2388,
+   "t": "The sea has stopped rising.",
+   "d": "A guess. How far it goes by then is being decided in our time.",
+   "guess": true
+  },
+  {
+   "y": 2412,
+   "t": "A hundred thousand people live on Mars. They play cricket there, and a six is never found again.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2434,
+   "t": "A sail as thin as a soap bubble leaves for the nearest star.",
+   "d": "A guess, not a fact. The star is Proxima, 4.2 light years away.",
+   "guess": true
+  },
+  {
+   "y": 2456,
+   "t": "The first picture of a planet of another star, with coasts and clouds on it.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2478,
+   "t": "Everybody speaks their own language, and everybody understands.",
+   "d": "A guess, not a fact. People argue as before.",
+   "guess": true
+  },
+  {
    "y": 2500,
    "t": "There are children who have never been to Earth. They find rain hard to believe.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2519,
+   "t": "A thousand years after Magellan set sail, a girl goes round the world in an afternoon.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2545,
+   "t": "The first city that floats in the clouds of Venus.",
+   "d": "A guess, not a fact. Fifty kilometres up it is as warm there as in a garden.",
+   "guess": true
+  },
+  {
+   "y": 2569,
+   "t": "Six hundred years since the first step on the Moon. The footprints have a roof now.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2598,
+   "t": "The Great Barrier Reef is as large as it was in 1900.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2624,
+   "t": "Nobody alive remembers a war.",
+   "d": "A guess, and a hope.",
+   "guess": true
+  },
+  {
+   "y": 2658,
+   "t": "Lightning is caught and used. It is less than people had hoped.",
+   "d": "A guess. All the lightning of a year holds no more than a few days of what the world uses now.",
+   "guess": true
+  },
+  {
+   "y": 2683,
+   "t": "Type I: humanity has a thousand times as much power at hand as in 1990.",
+   "d": "A guess: it happens in this year if energy use keeps growing as it has.",
+   "guess": true
+  },
+  {
+   "y": 2717,
+   "t": "A million people live away from the Earth. Most of them miss rain.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2750,
+   "t": "A piece of music is played by the winds of Jupiter. It lasts eleven years.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2791,
+   "t": "The first lake on Mars that does not freeze at night.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2833,
+   "t": "A telescope as wide as the orbit of the Earth sees the first stars light up.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2869,
+   "t": "The Moon landing is 900 years ago. Children draw it with horses.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2925,
+   "t": "A third of the Earth is garden, a third is wild, and nobody can agree about the rest.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 2968,
+   "t": "People on Mars vote on whether to open a window. The air outside is nearly good enough.",
    "d": "A guess, not a fact.",
    "guess": true
   },
@@ -760,9 +1010,177 @@
    "guess": true
   },
   {
+   "y": 3042,
+   "t": "Somebody finds a telephone from 2020. It still wants an update.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3088,
+   "t": "The first people reach another star. They write home; the letter takes four years.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3141,
+   "t": "On the fourteenth of March the whole Earth eats round cake.",
+   "d": "A guess, not a fact. The number pi begins with 3.141.",
+   "guess": true
+  },
+  {
+   "y": 3190,
+   "t": "A pyramid of 120 blocks is finished in a small town in Bavaria, a little late.",
+   "d": "A guess about the being late. The plan really exists.",
+   "guess": true
+  },
+  {
+   "y": 3247,
+   "t": "There are more kinds of apples than ever, and one that tastes of rain.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3318,
+   "t": "Children in school have to learn what an illness was.",
+   "d": "A guess, and a hope.",
+   "guess": true
+  },
+  {
+   "y": 3379,
+   "t": "Rings of mirrors round the Sun give as much power as forty Earths catch.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3444,
+   "t": "A cat has been to every planet. It was not impressed by any.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3512,
+   "t": "There are twenty worlds with people on them. All of them claim to make the best bread.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3587,
+   "t": "Mars has a blue sky for the first time, on a Tuesday.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3655,
+   "t": "Somebody writes a poem about a bicycle. Nobody has seen one for centuries, and yet everyone cries.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3728,
+   "t": "The last piece of plastic from the twentieth century is taken out of the sea and given a birthday party.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3806,
+   "t": "Power for twenty million Earths like that of 2025. Most of it is used to think.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3871,
+   "t": "The oldest tree that people ever planted is more than three times as old as Rome was when it fell.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 3960,
+   "t": "A radio telescope hears something that repeats. It turns out to be a very old kettle.",
+   "d": "A guess. In 1998 a puzzling signal in Australia was really a microwave oven.",
+   "guess": true
+  },
+  {
    "y": 4000,
    "t": "A ring of collectors catches sunlight that would have missed every planet.",
    "d": "A guess, not a fact. It would be the first step towards Type II.",
+   "guess": true
+  },
+  {
+   "y": 4077,
+   "t": "A message comes back from a ship that everybody had forgotten. It says: still flying, send news.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4169,
+   "t": "People live in half a thousand solar systems, and still nobody has met anybody else.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4236,
+   "t": "The Sahara has a rainy season again. Hippos have heard about it.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4310,
+   "t": "A quarter of a million years of human painting hang in one gallery. The queue starts on the Moon.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4388,
+   "t": "Comet Hale-Bopp is back. The last people to see it had cassettes.",
+   "d": "The comet is real, and it is due at about that time. The cassettes are real too.",
+   "guess": true
+  },
+  {
+   "y": 4475,
+   "t": "A star is moved a little to the left, for the view.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4561,
+   "t": "The pyramids are seven thousand years old. There is still a queue.",
+   "d": "A guess about the queue.",
+   "guess": true
+  },
+  {
+   "y": 4649,
+   "t": "Every river on the Earth can be drunk from.",
+   "d": "A guess, and a hope.",
+   "guess": true
+  },
+  {
+   "y": 4733,
+   "t": "One day in the calendar has to be left out. It is a Monday, and nobody protests.",
+   "d": "A guess about the Monday. Our calendar really does run wrong by a day in some three thousand years.",
+   "guess": true
+  },
+  {
+   "y": 4825,
+   "t": "The Earth is a park, a museum and a place to come home to.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4911,
+   "t": "A child on another world digs up a coin. There is a bridge on it, and the word EURO.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 4975,
+   "t": "One part in fifteen of all the light of the Sun is put to use. The Sun has not noticed.",
+   "d": "A guess, not a fact. That is nearly Type II.",
+   "guess": true
+  },
+  {
+   "y": 5000,
+   "t": "New Year, for the five-thousandth time. Somebody has forgotten to buy bread.",
+   "d": "A guess, but a safe one.",
    "guess": true
   }
  ]

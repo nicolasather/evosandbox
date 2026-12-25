@@ -144,10 +144,80 @@
 142|The whole Earth|20,0|sky|
 143|The whole Earth|35.7,139.7|city|
 144|The whole Earth|23,81|city|
-145|The Solar System|-30,130|night|
-146|The whole Earth|15,20|city|
-147|The Sahara|24,5|desert|
-148|The whole Earth|1.3,103.8|city|
-149|Out in space|0,60|space|
-150|The Moon|0,-20|space|
-151|The Sun|0,0|space|
+145|The whole Earth|20,0|night|
+146|Anywhere|45,9|town|
+147|The Solar System|-30,130|night|
+148|The whole Earth|0,40|sky|
+149|Round the Earth|0,-30|space|
+150|The whole Earth|15,20|city|
+151|Silesia|50.3,19|plant|
+152|Lagos|6.5,3.4|city|
+153|The Moon|0,23|space|
+154|Anywhere|40,-4|room|
+155|Mars|18.4,77.5|room|
+156|Africa|0,20|savanna|
+157|Anywhere|52,5|town|
+158|The Sahara|24,5|desert|
+159|Central Asia|45,59|forest|
+160|The Azores|38.5,-28|sea|
+161|The Moon|-10,15|space|
+162|The whole Earth|-33.9,151.2|night|
+163|Sardinia|40,9|field|
+164|Mars|0,-100|space|
+165|The whole Earth|50,7|forest|
+166|Mars|-14,-60|room|
+167|Europa, moon of Jupiter|0,-90|ice|
+168|Anywhere|24,54|city|
+169|Iceland|64.1,-21.9|town|
+170|Anywhere|42.4,-71.1|room|
+171|The whole Earth|1.3,103.8|city|
+172|The Netherlands|52,4.3|shore|
+173|Mars|4,137|desert|
+174|Round the Earth|0,60|space|
+175|Out in space|-62,142|night|
+176|The whole Earth|6,40|town|
+177|Out in space|0,60|space|
+178|Seville, Spain|37.4,-6|harbor|
+179|Venus|0,0|sky|
+180|The Moon|0.7,23.5|space|
+181|Australia|-18.3,147.7|sea|
+182|The whole Earth|50.9,2.9|field|
+183|Lake Maracaibo|9.8,-71.6|storm|
+184|The whole Earth|0,0|city|
+185|Mars and the Moon|-20,30|space|
+186|Jupiter|0,60|sky|
+187|Mars|-42,70|shore|
+188|Round the Sun|0,90|space|
+189|Anywhere|28.6,-80.6|room|
+190|The whole Earth|-3,-60|jungle|
+191|Mars|18,-134|desert|
+192|The Moon|0,-20|space|
+193|Under a city|37.6,127|cave|
+194|Proxima|-62,142|space|
+195|The whole Earth|37.8,-122.5|town|
+196|Wemding, Germany|48.9,10.7|field|
+197|Kazakhstan, where apples come from|43.2,76.9|field|
+198|Anywhere|46.2,6.1|room|
+199|Round the Sun|0,120|space|
+200|Neptune|0,-140|space|
+201|Far out|-30,60|space|
+202|Mars|10,-60|field|
+203|Amsterdam|52.4,4.9|harbor|
+204|The Pacific|30,-150|sea|
+205|Round the Sun|0,-60|space|
+206|Sri Lanka|8.3,80.4|forest|
+207|Australia|-33,148.3|night|
+208|The Sun|0,0|space|
+209|Out in space|60,60|space|
+210|The Galaxy|-29,-90|space|
+211|The Sahara|22,10|savanna|
+212|The Moon|10,20|cave|
+213|The whole Earth|50,10|night|
+214|Far out|-60,30|space|
+215|Giza, Egypt|30,31.1|desert|
+216|The whole Earth|25.6,85.1|flood|
+217|Rome|41.9,12.5|town|
+218|The whole Earth|-1,37|savanna|
+219|Another world|-62,142|field|
+220|Round the Sun|0,0|space|
+221|Anywhere|40.7,-74|night|

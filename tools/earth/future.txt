@@ -34,3 +34,110 @@ Star seed|3000|99999|On the way to another star|swarm|robot|30,-60|l0.1|0.004|sp
 Shore ape|4000|99999|The coast of West Africa|ape|animal|5,-4|t1.4|50|shore|Chimpanzees already use stone tools and wade for food. In two thousand years they may have learned more.
 Old machine|3500|99999|A museum|robodog|robot|51.5,-0.1|s0.6|30|room|The first rescue robot, still running. Children are allowed to throw it a ball.
 Dwarf mammoth|5000|99999|An island in the Arctic|mammoth|animal|71,-179.5|s1.3|700|snow|On islands large animals grow small in a few thousand years. It has happened to elephants before.
+Seaweed farmer|2035|2700|Off the coast of Norway|robofish|robot|63.4,7.5|l3|600|sea|It mows underwater fields. Seaweed grows up to half a metre a day, faster than anybody can eat it.
+Bin robot|2038|2400|Streets at five in the morning|crawler|robot|52.4,4.9|l1.1|80|city|It sorts what people threw into the wrong bin. It has never complained, only sighed.
+Window drone|2042|2300|High towers|drone|robot|22.3,114.2|w0.7|3|city|It cleans glass at the hundredth floor. Cats on the inside try to catch it.
+Museum guide|2045|2900|Museums|helper|robot|48.9,2.3|t1.6|50|room|It knows every painting. When a child asks why the lady smiles, it says that nobody knows.
+Avalanche dog|2050|2500|The Alps|robodog|robot|46,7.7|s0.7|40|snow|It finds people under two metres of snow by their breath, and keeps them warm until help comes.
+Lionfish hunter|2052|2300|The Caribbean|robofish|robot|18.2,-66.5|l0.9|15|sea|Lionfish came from another ocean and eat everything. It catches only them.
+Pocket pig|2065|2600|City flats|boar|animal|55.7,12.6|s0.25|9|room|Bred small and clean. It is cleverer than the dog and lets the dog know it.
+Glowing tree|2070|99999|Parks at night|tree|animal|51.5,-0.2|t9||city|A tree with a gene from a mushroom gives a soft green light. Glowing garden plants have been on sale since 2024.
+Truck without a driver|2036|2400|Long straight roads|crawler|robot|-25,134|l25|60000|desert|It drives for a week without a rest. It still brakes for kangaroos.
+Mosquito catcher|2058|2350|Villages by a river|robobee|robot|-3.1,-60|l0.02|0.001|jungle|It eats three thousand mosquitoes in a night. The bats are a little offended.
+Passenger pigeon, bred again|2090|99999|North America|dove|animal|41,-84|l0.4|0.3|forest|Researchers have been trying since the 2010s. The old ones flew in flocks that darkened the sky.
+Dodo, bred again|2095|99999|Mauritius|dodo|animal|-20.3,57.5|t0.7|14|shore|Something very like a dodo walks there again. It is still not afraid of people. This time that is no mistake.
+Storm sailor|2085|2600|The middle of the Atlantic|robofish|robot|25,-50|l7|900|storm|It sails into hurricanes on purpose and tells the weather service what it is like in there.
+Tunnel worm|2090|99999|Under cities|millipede|robot|47.4,8.5|l40|90000|cave|It eats rock at one end and leaves a finished tunnel at the other.
+Desert lantern bug|2140|99999|The Namib|millipede|animal|-24,15|l0.08|0.02|desert|Beetles there already drink fog from their own backs. This one has learned to do it all day.
+Coconut climber|2125|2500|Beaches of the south|lemur|robot|7,80|l0.6|6|shore|It goes up a palm in eight seconds. Monkeys watch it and take notes.
+Schoolbag robot|2130|2600|On the way to school|robodog|robot|60.2,24.9|s0.4|11|town|It carries the books and walks beside the child. It does not do the homework. It has been asked.
+Ferry whale|2145|2700|Between islands|slimwhale|robot|-17.7,178|l30|70000|sea|A boat that swims by beating its tail. It makes no noise, so real whales come along.
+Moon hopper|2150|99999|The Moon|walker|robot|-20,30|t3|400|space|It crosses craters in leaps of thirty metres. Walking would take it all day.
+Rust-red moss|2170|99999|Mars, under glass|mat|animal|-4.6,137.4|l1||desert|The first thing from Earth that grew on Mars soil by itself. Somebody has given every cushion a name.
+Bridge spider|2175|99999|Between mountains|crawler|robot|28,86.8|l5|900|rock|It spins cables out of carbon. A valley that took a day to walk through takes a minute to cross.
+River cleaner|2110|2600|Great rivers|seaturtle|robot|23.7,90.4|l2.5|300|flood|It paddles slowly upstream with its mouth open and eats bottles.
+Orchard fox|2210|99999|Gardens of Europe|dog|animal|50,8|s0.4|7|field|Foxes in towns are growing shorter snouts and tamer today. In two hundred years some may sleep on doorsteps.
+Balcony goat|2230|99999|Cities in the sky|goat|animal|1.3,103.8|s0.5|25|city|It keeps the green walls short, up to the eightieth floor. It has never fallen.
+Snow maker|2215|2900|The Himalaya|drone|robot|30,80|w8|500|snow|It lays new snow on old glaciers. A third of all people drink from rivers that begin up there.
+Post pigeon|2240|2700|Mountain villages|dove|robot|46.6,8|l0.4|0.5|rock|A letter carrier in the shape of a pigeon. Hawks bring it back to the office, insulted.
+Venus balloon|2250|99999|High above Venus|drone|robot|0,0|w60|8000|sky|Fifty kilometres above Venus it is as warm as in a garden. It has floated there for years and has never seen the ground.
+Chess dog|2260|99999|Cafés|dog|animal|48.2,16.4|s0.5|22|town|Bred for patience. It plays badly but enjoys it.
+Ice mole|2270|99999|Europa, moon of Jupiter|millipede|robot|0,90|l6|1200|ice|It melts its way down through the ice to the sea below. It goes down for three years.
+Europa swimmer|2280|99999|Under the ice of Europa|robofish|robot|0,-90|l1.5|60|sea|It swims in a sea that has never seen the Sun, and calls out. It is listening for an answer.
+Seed whale|2320|99999|The southern seas|whale|animal|-55,-40|l28|130000|sea|Blue whales were down to a few thousand once. After three hundred quiet years there may be as many as ever.
+Library cat|2330|99999|A library in orbit|cat|animal|0,30|s0.25|4|space|It floats, it lands on all four walls, and it still sits on the book you are reading.
+Titan sailor|2340|99999|The lakes of Titan|robofish|robot|70,-120|l4|700|shore|It sails on lakes of liquid gas under an orange sky. The waves are as high as a finger.
+Street painter|2360|99999|Grey walls|crawler|robot|41.9,12.5|l1.2|60|city|It asks everybody in the street what they would like, and then paints something else.
+Cliff hopper|2370|99999|The Mediterranean|goat|animal|39.6,2.9|s0.5|30|rock|Island goats grow small. In a few hundred years they begin to, in a few thousand they are.
+Mars hen|2380|99999|Mars|hen|animal|18.4,77.5|l0.45|2|room|In low weight hens can really fly. Collecting the eggs is a sport.
+Cloud gardener|2390|99999|Above the Amazon|drone|robot|-5,-62|w15|900|jungle|It waters the forest in dry years and counts the parrots.
+Sweater sheep|2420|99999|Scotland|buffalo|animal|57,-4.5|s0.6|60|field|Its wool grows in stripes. Nobody planned the pink ones.
+Echo parrot|2430|99999|Old cities|parrot|animal|19.1,72.9|l0.4|0.4|city|Wild parrots live in many large towns today. These pass on words of people who died centuries ago.
+Bone builder|2450|99999|Hospitals|swarm|robot|35.7,139.7|l0.01|0.001|room|Tiny machines weave a broken bone together in a night. They leave when they are done.
+Lava walker|2460|99999|Inside volcanoes|walker|robot|19.4,-155.3|t4|3000|lava|It stands in glowing rock up to its knees and says when the mountain will wake.
+Coral city crab|2480|99999|Reefs grown by hand|crawler|animal|-16,146|l0.3|1|sea|It moved into the reef that robots planted and thinks that it was always there.
+Sleeping bear|2520|99999|Alaska|bear|animal|63,-150|s1|300|forest|Winters are short now, so it sleeps for six weeks instead of six months. It is in a better mood.
+Phobos shepherd|2530|99999|Phobos, moon of Mars|crawler|robot|10,0|l10|9000|space|It keeps its little moon in place. By itself Phobos would fall in some fifty million years, so there is no hurry.
+Two-tailed dolphin boat|2540|2990|Coasts everywhere|dolphin|robot|-33.9,18.4|l5|1500|sea|It brings children to school across the bay. Dolphins race it and win.
+Storyteller|2550|99999|Round the fire|helper|robot|-2,35|t1.4|40|camp|It knows every story that was ever told, and always says who told it first.
+Shade tree|2560|99999|Hot squares|tree|animal|24.5,54.4|t18||town|Bred to throw deep shade and drink sea water. A whole market fits under one.
+Glass jelly drone|2570|99999|Jupiter|swarm|robot|0,60|l0.5|0.2|sky|A flock that sails the winds of Jupiter, at five hundred kilometres an hour. They stay together by singing.
+Slow lizard|2590|99999|The Galápagos|lizard|animal|-0.7,-91|l1.4|12|shore|Its forefathers learned to dive for seaweed. It has learned to stay down for two hours.
+Comet rider|2610|99999|On the back of a comet|crawler|robot|60,20|l6|1100|space|It sat down on a comet when it passed and will be back in seventy-six years with news.
+Garden elephant|2620|99999|Parks of Thailand|elephant|animal|15,100|s1.2|900|jungle|A small kind, bred for island parks. It waters the flowers, and you.
+Penguin of the north|2640|99999|Svalbard|auk|animal|78,16|t0.8|5|ice|The great auk was the first bird called penguin, and died out in 1844. This is a new one with its genes.
+Ocean mender|2650|99999|The deep Pacific|shrimp|robot|-10,-150|l12|20000|sea|It picks up what the twentieth century dropped. After six hundred years it is nearly finished.
+Type I tower|2690|99999|Where the wind is strongest|tower|robot|-50,-70|t900||shore|One of ten thousand that catch wind, sun and waves at once. Birds nest on it, which was not in the plan.
+Sand reader|2710|99999|The Sahara|crawler|robot|22,15|l2|150|desert|It finds old cities under the dunes by listening to how the sand sounds.
+Two-headed train|2720|99999|Under the Atlantic|snake|robot|45,-35|l200|800000|sea|London to New York in an hour, through a tube without air. There is still something wrong with the coffee.
+Mars deer|2740|99999|Domes on Mars|deer|animal|-14,-60|s1.6|90|forest|Tall and thin, with antlers as wide as a room. On Mars they weigh little more than a third.
+Pocket whale|2760|99999|Aquariums|whale|animal|35,139|l0.3|0.4|room|Bred small over five hundred years. It sings, but so high that only dogs mind.
+Mercury miner|2780|99999|Mercury, at the edge of the night|builder|robot|0,-150|t5|7000|space|It keeps walking so that the Sun never quite rises. Out of what it digs people build mirrors.
+Fog giraffe|2800|99999|East Africa|giraffid|animal|-2.5,36.8|s2.6|1100|savanna|Its neck is a little longer than today. It has learned to lick the dew from power lines.
+Quiet tank|2820|99999|A playground|builder|robot|50.4,30.5|t2.4|30000|field|The last one ever built, with a slide on its back. Nobody remembers how to start it.
+Wind reader|2840|99999|Mongolia|ptero|robot|46,105|w9|120|savanna|A kite with a mind. It stays up for ten years and knows the way of every breeze.
+Sea horse|2860|99999|Shallow flooded plains|horse|animal|51.9,4.5|s1.4|400|flood|Horses of the Camargue have lived in salt water for ages. These have broad hooves and swim to work.
+Oort watcher|2900|99999|The edge of the Solar System|drone|robot|40,170|w20|300|space|Out there the Sun is only the brightest star. It sends one postcard a year.
+House that walks|2910|99999|Wherever it is nice|walker|robot|-41,174|t11|30000|field|In winter it goes to the beach. The post has given up.
+Tree cat|2930|99999|New forests of Europe|sabre|animal|49,14|s0.6|35|forest|Lynxes came back, and had the forests to themselves for nine hundred years. Its teeth are a finger longer.
+Pluto keeper|2950|99999|Pluto|helper|robot|25,175|t2|70|ice|It looks after a small station and a large heart of ice. Its best friend is a radio.
+Deep singer|3020|99999|Every ocean|slimwhale|animal|-20,80|l24|60000|sea|The seas are quiet again without engines. Its song carries from Africa to Australia, as it did before ships.
+Ring skater|3050|99999|The rings of Saturn|crawler|robot|0,-45|l3|250|space|It glides over pieces of ice from as small as sugar to as large as houses.
+Moss turtle|3080|99999|The Amazon|tortoise|animal|-4,-63|l1.1|120|jungle|A small garden grows on its back, with frogs in it. Everybody profits.
+Living bridge|3100|99999|Meghalaya, India|scaletree|animal|25.3,91.7|t20||jungle|People there have grown bridges from roots for centuries. This one is a thousand years old and still getting stronger.
+Paper crane|3120|99999|Schools|ptero|robot|34.4,132.5|w0.3|0.005|room|Fold it, throw it, and it flies round the world and comes back.
+Memory elephant|3150|99999|Southern Africa|mammoth|animal|-24,31|s3.4|7000|savanna|Hunters used to take those with the largest tusks. After a thousand years without hunting the tusks are long again.
+Night gardener|3200|99999|The far side of the Moon|spiny|robot|-10,170|l2|40|space|It plants potatoes in moon dust under lamps. They taste of nothing, and everybody is proud of them.
+Island rail|3250|99999|A new island near Iceland|hen|animal|63.3,-20.6|l0.3|0.3|shore|It landed on an empty island and gave up flying. Rails have done that dozens of times.
+Asteroid whale|3300|99999|The asteroid belt|whale|robot|0,130|l300|900000|space|A ship that swallows rocks and builds itself longer out of them. It has a village in its belly.
+Sun diver|3350|99999|The air of the Sun|drone|robot|0,0|w5|700|lava|It flies through the outer fire behind a shield of white stone and comes out with a sunbeam in a box.
+Moon moth|3400|99999|Domes on the Moon|bat|animal|20,-10|w1.2|0.05|space|In low weight wings can be wide. It is the only moth with fans.
+Stair robot, retired|3420|99999|A garden in Kyoto|helper|robot|35,135.8|t1.5|45|quiet|It worked for a thousand years. Now it feeds the carp.
+Free horse|3450|99999|The Great Plains|horse|animal|43,-104|s1.5|420|savanna|No one has ridden one for three hundred years. They come and look at people out of curiosity.
+Living submarine|3480|99999|The Mariana Trench|armour|robot|11.3,142.2|l9|14000|sea|Eleven kilometres down it feels at home. It brings up mud in jars and is very proud of it.
+Red squirrel of Mars|3520|99999|The first forest on Mars|mouse|animal|5,-110|l0.35|0.4|forest|It buried so many nuts that the forest doubled. It was thanked in a speech.
+Dune whale|3550|99999|The deserts of Mars|slimwhale|robot|-40,60|l45|80000|desert|It swims through sand and leaves soil behind it.
+Star map bird|3600|99999|Between north and south|flyer|animal|10,20|w2.4|4|sky|Birds find their way by the stars, and the stars have moved a little. It has noticed.
+Child-sized spaceship|3650|99999|Near the Earth|drone|robot|0,-60|w3|200|space|One seat, one window, and a button that says Home.
+River horse of the Rhine|3700|99999|The Rhine|hippo|animal|50.9,7|s1.2|1300|flood|Hippos lived in the Rhine 120,000 years ago, when it was warm. Some came out of a zoo, and it is warm again.
+Mirror herder|3750|99999|Round the Sun|swarm|robot|0,120|l100|5000|space|It looks after a million mirrors. Now and then one gets lost and dazzles a planet.
+Bark reader|3800|99999|Old forests|sloth|animal|-10,-70|t1.2|40|jungle|Sloths have become a little faster. It took them two thousand years.
+Ship's cat of the Far Star|3850|99999|On the way to Proxima|cat|animal|-62,142|s0.25|4|space|The twentieth cat on board. None of them has ever seen a mouse.
+First stranger's gardener|3900|99999|A planet of another star|crawler|robot|-60,150|l4|800|rock|It plants nothing until it is quite certain that nobody lives there.
+Bridge of birds|3950|99999|The Bering Strait|flyer|animal|65.8,-169|w3|7|shore|Cranes as large as people, on their way from Asia to America. They have the sky to themselves.
+Old oak keeper|4050|99999|An oak in England|helper|robot|52,-1|t1.7|60|forest|It has looked after the same tree for two thousand years. They do not talk much.
+Low sun lizard|4100|99999|The south of Greenland|lizard|animal|61,-45|l0.6|1|rock|The first lizard ever to live in Greenland. It came by itself, nobody knows on what.
+Sculptor|4150|99999|The Moon|builder|robot|-43,-11|t40|200000|space|It carves a face into a mountain. In thirty years one will see it from the Earth with a telescope.
+Tool parrot|4200|99999|New Zealand|parrot|animal|-44,170|l0.5|1|snow|Keas open bins today. These have locks of their own.
+Wave glider|4250|99999|A sea on Mars|robofish|robot|40,-20|l8|2000|sea|Water stands in the old seabed again. It has measured the first tide, as high as a sugar cube.
+Sand dolphin|4300|99999|The coast of Arabia|dolphin|animal|24,52|l1.6|70|sea|It lives in water that would be too warm for its forefathers, and hunts by night.
+Dream painter|4350|99999|Bedrooms|swarm|robot|60,10|l0.05|0.001|room|It draws what you dreamed on the ceiling. Most people dream about being late.
+Seven-league walker|4400|99999|Siberia|walker|robot|62,100|t60|900000|forest|It carries a whole forest fire station on its back and is anywhere in an hour.
+Comet farmer|4450|99999|Beyond Neptune|cone|robot|-30,-160|l80|60000|space|It steers comets full of ice to places that are thirsty.
+Reed people's boat|4500|99999|Mesopotamia|paddle|robot|31,47|l12|3000|flood|It looks like the boats of Sumer, nine thousand years ago. Some shapes are simply right.
+Humming wolf|4550|99999|Northern Europe|dog|animal|62,15|s0.75|38|snow|People and wolves have made peace. It comes to concerts and sits at the back.
+Planet doctor|4600|99999|The Earth|drone|robot|0,0|w200|100000|sky|It takes the temperature of the Earth every morning. The patient is doing well.
+Small giant sloth|4700|99999|Patagonia|sloth|animal|-51,-72|t2.6|600|savanna|Bred again from bones in a cave. It eats the avocado whole, stone and all, as it should.
+Star lamp-lighter|4800|99999|Round a small red star|swarm|robot|-62,-140|l1000|90000|space|It builds a ring of mirrors for the planet of a dim star, so that it is spring there.
+Last delivery drone|4900|99999|A museum in Paris|drone|robot|48.9,2.3|w1.2|6|room|It has a parcel from the year 2071 on board. Nobody has dared to open it.
+Child of the Galaxy|5000|99999|Somewhere far out|robodog|robot|20,100|s0.5|20|space|A puppy robot sent out with a ball. Whoever finds it is meant to throw it.

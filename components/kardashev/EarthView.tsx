@@ -32,6 +32,8 @@ const SEEN = 'evo.earth.year';
 const seenYear = (): number | null => { try { const v = localStorage.getItem(SEEN), n = Number(v); return v !== null && Number.isFinite(n) ? n : null; } catch { return null; } };
 /** ages whose names go on the bar before the others when there is no room for all, the most important last */
 const FIRST = ['Coal swamps', 'Oxygen', 'Snowball Earth', 'The age of giants', 'The last dinosaurs'];
+/** names on the bar beyond today, the most important first: places on the scale, and what may be there */
+const AHEAD: readonly [number, string][] = [[0.732, 'Today'], [1, 'Type I'], [1.5, 'Halfway to a star'], [1.18, 'The first star'], [1.75, 'Many worlds'], [0.87, 'Towns on Mars'], [1.34, 'Blue sky on Mars'], [1.64, 'A green Sahara'], [1.9, 'Nearly a star']];
 const NOBODY: ReadonlySet<string> = new Set();
 /** how high one stops above a place: low over the Earth of people, higher over the old one, whose ground nobody has seen */
 const LOW = 0.055, OVER = 1.05, OLD = 0.5;
@@ -150,7 +152,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [k, past, deep, load]);
 
   /* the bar: from the first people to where the player stands now */
-  const stops = useMemo(() => fitStops(now > 0 ? model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })) : [], 'First people', 'Now'), [model, now]);
+  const stops = useMemo(() => fitStops(now > 0 ? [...AHEAD.slice(0, 3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] })), ...model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })), ...AHEAD.slice(3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] }))] : [], 'First people', 'Now'), [model, now]);
   const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */

@@ -51,10 +51,10 @@ export function deepFactsAt(y: number): Fact[] {
 }
 /** What the Earth itself did about then, the nearest in time first. Nothing that lies ahead of the player: `until` is as far as they have come. */
 export function eventsAt(y: number, until = Infinity): WorldEvent[] {
-  const ago = Math.max(1, 2026 - y), span = y < DEEP_END ? ago * 0.35 : Math.max(60, ago * 0.4);
+  const ago = Math.max(1, 2026 - y), span = y < DEEP_END ? ago * 0.35 : y > 2040 ? 190 : Math.max(60, ago * 0.4); // the years to come lie closer together on the bar
   return EVENTS.filter(e => e.y <= until && Math.abs(e.y - y) <= span).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y)).slice(0, 5);
 }
 /** The one that is happening right now on the bar, if any. */
 export function eventNow(y: number): WorldEvent | null {
-  const ago = Math.max(1, 2026 - y), e = EVENTS.reduce((a, b) => (Math.abs(b.y - y) < Math.abs(a.y - y) ? b : a)); return Math.abs(e.y - y) <= Math.max(1, ago * 0.012) ? e : null;
+  const ago = Math.max(1, 2026 - y), e = EVENTS.reduce((a, b) => (Math.abs(b.y - y) < Math.abs(a.y - y) ? b : a)); return Math.abs(e.y - y) <= (y > 2040 ? 12 : Math.max(1, ago * 0.012)) ? e : null;
 }

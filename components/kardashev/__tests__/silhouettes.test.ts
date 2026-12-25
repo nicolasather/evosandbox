@@ -1,5 +1,6 @@
-import { ANIMALS, FUTURE, futureAt, livesAt, mightAt } from '@/lib/kardashev/story';
-import { DEEP_ANIMALS } from '@/lib/kardashev/deep';
+import { HUMANITY } from '@/lib/news/people';
+import { ANIMALS, FUTURE, factsAt, futureAt, livesAt, mightAt, rowsAt } from '@/lib/kardashev/story';
+import { DEEP_ANIMALS, eventsAt } from '@/lib/kardashev/deep';
 import world from '@/data/earth/world.json';
 import { background, subject } from '../cutout';
 import { extent, isScene } from '../ground2d';
@@ -20,7 +21,12 @@ describe('cutting a picture free', () => {
   it('leaves a photograph alone', () => { const { d, w, h } = paint((x, y) => [(x * 37) % 255, (y * 53) % 255, 90]); expect(background(d, w, h)).toBeNull(); });
 });
 describe('times to come and the strongest', () => {
-  it('there is always something about after 2030, robots and animals', () => { for (const y of [2035, 2101, 2300, 2999, 5000]) { const f = futureAt(y); expect(f.length).toBeGreaterThan(2); } expect(futureAt(2101).some(a => a.robot)).toBe(true); expect(futureAt(2101).some(a => !a.robot)).toBe(true); expect(futureAt(2000)).toEqual([]); });
+  it('there is always something about after 2030, robots and animals', () => { for (const y of [2035, 2101, 2300, 2999, 5000]) { const f = futureAt(y); expect(f.length).toBeGreaterThan(3); } expect(futureAt(2101).some(a => a.robot)).toBe(true); expect(futureAt(2101).some(a => !a.robot)).toBe(true); expect(futureAt(2000)).toEqual([]); });
+  it('the way from today to Type II is as full as the way to today', () => {
+    for (let y = 2050; y <= 5100; y += 50) { const facts = [...factsAt(y, true), ...factsAt(y, false)], near = eventsAt(y).length; expect({ y, beings: futureAt(y).length > (y < 2150 ? 8 : 25), facts: new Set(facts.map(f => f.t)).size > 20, rows: rowsAt(y, 1).length >= 9, might: !!mightAt(y) }).toEqual({ y, beings: true, facts: true, rows: true, might: true }); expect(near).toBeGreaterThan(0); for (const r of rowsAt(y, 1)) expect(`${r.value}${r.note}`).not.toMatch(/NaN|Infinity/); }
+    const gap = HUMANITY.filter(s => s.y > 2025).map(s => s.y); for (let i = 1; i < gap.length; i++) expect(gap[i] - gap[i - 1]).toBeLessThan(125); expect(new Set(HUMANITY.map(s => s.y)).size).toBe(HUMANITY.length);
+    expect(new Set(FUTURE.map(a => a.n)).size).toBe(FUTURE.length); for (const a of FUTURE) expect(a.gone).toBeGreaterThan(a.from);
+  });
   it('says what is a guess', () => { const at = (y: number, n: string) => livesAt(y).find(l => l.n === n)!; expect(at(2023, 'People')).toMatchObject({ guess: false }); expect(at(2080, 'People').guess).toBe(false); expect(at(2080, 'Dogs').guess).toBe(true); expect(at(2200, 'People').guess).toBe(true); expect(livesAt(1900)).toEqual([]); });
-  it('names the strongest, and nobody where nobody can know', () => { expect(mightAt(-20000)).toBeNull(); expect(mightAt(-1300)!.who).toMatch(/Hittites/); expect(mightAt(1820)!.rows[0]).toMatchObject({ n: 'China', pct: 33, share: 1 }); expect(mightAt(2025)!.rows.map(r => r.n)).toEqual(['China', 'United States', 'India']); expect(mightAt(2050)!.who).toBeUndefined(); expect(mightAt(2500)).toBeNull(); });
+  it('names the strongest, and nobody where nobody can know', () => { expect(mightAt(-20000)).toBeNull(); expect(mightAt(-1300)!.who).toMatch(/Hittites/); expect(mightAt(1820)!.rows[0]).toMatchObject({ n: 'China', pct: 33, share: 1 }); expect(mightAt(2025)!.rows.map(r => r.n)).toEqual(['China', 'United States', 'India']); expect(mightAt(2050)!.who).toBeUndefined(); expect(mightAt(2500)!.rows).toEqual([]); });
 });

@@ -322,10 +322,58 @@
    "f": "Kardashev drew this line in 1964. Nobody he knew of had crossed it."
   },
   {
+   "k": 1.1,
+   "t": "As much as the sun gives",
+   "d": "More than half of all the sunlight that falls on the Earth.",
+   "f": "That is about 174 thousand million million watts, day after day."
+  },
+  {
+   "k": 1.2,
+   "t": "Brighter than Jupiter",
+   "d": "As much power as all the warmth that Jupiter gives off.",
+   "f": "Jupiter shines with its own heat too. It is still cooling down from its birth."
+  },
+  {
+   "k": 1.3,
+   "t": "Fifty Earths of sunlight",
+   "d": "The light of the home planet is no longer enough. Mirrors stand out in space.",
+   "f": "Ten billion billion watts. Between the planets the Sun never sets."
+  },
+  {
+   "k": 1.4,
+   "t": "More than all the planets catch",
+   "d": "Sixty times all the sunlight that falls on all the planets together.",
+   "f": "Nearly all of it passes them by. Planets are very small."
+  },
+  {
    "k": 1.5,
    "t": "Halfway to a star",
    "d": "Power enough for fifty million worlds like the Earth of today.",
    "f": "A civilization like this could be seen from other stars, by the warmth it gives off."
+  },
+  {
+   "k": 1.6,
+   "t": "A swarm round the Sun",
+   "d": "One part in forty thousand of the light of the Sun is put to use.",
+   "f": "Freeman Dyson imagined such a swarm in 1960. He got the idea from a novel."
+  },
+  {
+   "k": 1.7,
+   "t": "The Sun has a belt",
+   "d": "One part in four thousand of its light.",
+   "f": "From another star one would see it flicker a little."
+  },
+  {
+   "k": 1.8,
+   "t": "A shadow on the Sun",
+   "d": "One part in four hundred of its light.",
+   "f": "Telescopes look for stars that flicker like that. One of them, in 2015, turned out to be dusty."
+  },
+  {
+   "k": 1.9,
+   "t": "Nearly a star",
+   "d": "One part in forty of the light of the Sun.",
+   "f": "The last tenth of the scale is as much as all the others together, nine times over."
   },
   {
    "k": 2.0,
