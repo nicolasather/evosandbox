@@ -4,6 +4,7 @@ import latestShapesJson from '@/data/expansion/future10000/shapes.json';
 import cultureShapesJson from '@/data/expansion/intangible10000/shapes.json';
 import eraFillShapesJson from '@/data/expansion/erafill/shapes.json';
 import megaShapesJson from '@/data/expansion/mega/shapes.json';
+import spreeShapesJson from '@/data/expansion/spree/shapes.json';
 import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
 import type { Material } from '@/lib/ai-gen/art/system/depth';
 import { craftDepth } from './craftDepth';
@@ -20,7 +21,7 @@ const shapesOf = (x: unknown) => (x as { shapes: [Material, string][] }).shapes;
 const LISTED = [shapesJson, laterShapesJson, latestShapesJson, cultureShapesJson].flatMap(shapesOf);
 /** Where the drawings of data/expansion/erafill start in the shared list: one per item, in item order. */
 export const ERAFILL_BASE = LISTED.length;
-const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson), ...shapesOf(megaShapesJson)];
+const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson), ...shapesOf(megaShapesJson), ...shapesOf(spreeShapesJson)];
 /** The mega list numbers its new shapes from LISTED.length; they sit after the era fill's. */
 const megaAt = (k: number) => (k < LISTED.length ? k : k + shapesOf(eraFillShapesJson).length);
 const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
