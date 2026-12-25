@@ -5,7 +5,7 @@
   "description": "An explorable discovery graph — Evolution Sandbox.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

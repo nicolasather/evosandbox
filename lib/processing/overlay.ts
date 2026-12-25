@@ -14,7 +14,10 @@ import { resolveStateChronology } from '../chronology';
    The base pairs stay unless the data retires one on purpose.
    ========================================================================== */
 
-export const multiKey = (ids: readonly string[]) => [...ids].sort().join(' ');
+/** Nearly every recipe is a pair, so a pair is keyed without copying and sorting (400,000 of them are keyed while the game loads). */
+export const multiKey = (ids: readonly string[]) => (ids.length === 2
+  ? (ids[0] <= ids[1] ? `${ids[0]} ${ids[1]}` : `${ids[1]} ${ids[0]}`)
+  : [...ids].sort().join(' '));
 
 const sameRec = (a: string[], b: string[]) => multiKey(a) === multiKey(b);
 
@@ -62,8 +65,14 @@ export function computeDepths(nodes: Discovery[], proc: Processing, primitives: 
   while (changed) {
     changed = false;
     for (const n of nodes) {
-      for (const r of n.rec) {
-        if (r.every(i => depth.has(i))) changed = set(n.id, Math.max(...r.map(i => depth.get(i)!)) + 1) || changed;
+      recipes: for (const r of n.rec) {
+        let deepest = -Infinity;
+        for (let k = 0; k < r.length; k++) {
+          const d = depth.get(r[k]);
+          if (d === undefined) continue recipes;
+          if (d > deepest) deepest = d;
+        }
+        changed = set(n.id, deepest + 1) || changed;
       }
     }
     for (const t of proc.transforms) {

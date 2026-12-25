@@ -3,6 +3,7 @@ import laterShapesJson from '@/data/expansion/future7000/shapes.json';
 import latestShapesJson from '@/data/expansion/future10000/shapes.json';
 import cultureShapesJson from '@/data/expansion/intangible10000/shapes.json';
 import eraFillShapesJson from '@/data/expansion/erafill/shapes.json';
+import megaShapesJson from '@/data/expansion/mega/shapes.json';
 import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
 import type { Material } from '@/lib/ai-gen/art/system/depth';
 import { craftDepth } from './craftDepth';
@@ -19,7 +20,9 @@ const shapesOf = (x: unknown) => (x as { shapes: [Material, string][] }).shapes;
 const LISTED = [shapesJson, laterShapesJson, latestShapesJson, cultureShapesJson].flatMap(shapesOf);
 /** Where the drawings of data/expansion/erafill start in the shared list: one per item, in item order. */
 export const ERAFILL_BASE = LISTED.length;
-const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson)];
+const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson), ...shapesOf(megaShapesJson)];
+/** The mega list numbers its new shapes from LISTED.length; they sit after the era fill's. */
+const megaAt = (k: number) => (k < LISTED.length ? k : k + shapesOf(eraFillShapesJson).length);
 const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
   0: [[6, 4, 82, 86], [54, 54, 96, 96]],
   1: [[18, 4, 94, 86], [4, 54, 46, 96]],
@@ -39,7 +42,9 @@ function place(k: number, to: Box, dz: number): string {
     .replace(/<\/g>(?=<g data-z|$)/g, '</g></g>');
 }
 
-export function drawMaster(id: string, [main, companions, layout]: ArtRef): string {
+export function drawMaster(id: string, [mainRef, companionRefs, layout]: ArtRef): string {
+  const mega = id.startsWith('mega_');
+  const main = mega ? megaAt(mainRef) : mainRef, companions = mega ? companionRefs.map(megaAt) : companionRefs;
   const at = LAYOUTS[layout] ?? LAYOUTS[0];
   const raw = place(main, companions.length ? at[0] : ALONE, 0) + companions.map((c, i) => place(c, at[i + 1], 40 * (i + 1))).join('');
   let seed = 0; for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
