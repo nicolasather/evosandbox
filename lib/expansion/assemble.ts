@@ -18,6 +18,8 @@ import { SPREE3_ART_REF, SPREE3_NODES } from './spree3';
 import { SPREE4_ART_REF, SPREE4_NODES } from './spree4';
 import { SPREE5_ART_REF, SPREE5_NODES } from './spree5';
 import { SPREE6_ART_REF, SPREE6_NODES } from './spree6';
+import { SPREE7_ART_REF, SPREE7_NODES } from './spree7';
+import { SPREE8_ART_REF, SPREE8_NODES } from './spree8';
 import type { Db, Discovery } from '../types';
 import { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE } from './flags';
 
@@ -53,7 +55,7 @@ export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a:
 export const EXPANSION_FILL_ROUTES = [...(fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes, ...MASTER_FILL]
   .filter(r => !REMOVED_IDS.has(r.targetId) && !r.ingredientIds.some(i => REMOVED_IDS.has(i)));
 const layer = {
-  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES, ...ERAFILL_NODES, ...MEGA_NODES, ...SPREE_NODES, ...SPREE2_NODES, ...SPREE3_NODES, ...SPREE4_NODES, ...SPREE5_NODES, ...SPREE6_NODES]),
+  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES, ...ERAFILL_NODES, ...MEGA_NODES, ...SPREE_NODES, ...SPREE2_NODES, ...SPREE3_NODES, ...SPREE4_NODES, ...SPREE5_NODES, ...SPREE6_NODES, ...SPREE7_NODES, ...SPREE8_NODES]),
   recipe_state: {
     ...catalogueLayer.recipe_state,
     ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])),
@@ -69,6 +71,8 @@ const layer = {
     ...Object.fromEntries(SPREE4_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(SPREE5_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(SPREE6_NODES.map(n => [n.id, 'authored' as const])),
+    ...Object.fromEntries(SPREE7_NODES.map(n => [n.id, 'authored' as const])),
+    ...Object.fromEntries(SPREE8_NODES.map(n => [n.id, 'authored' as const])),
   },
 };
 
@@ -78,7 +82,7 @@ export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED
   : {};
 
 /** Drawings of the 11,000 master items, the later ones, the cultural ones, the era fill, the mega and the spree lists, made on first use (lib/expansion/master/art.ts). */
-export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF, ...ERAFILL_ART_REF, ...MEGA_ART_REF, ...SPREE_ART_REF, ...SPREE2_ART_REF, ...SPREE3_ART_REF, ...SPREE4_ART_REF, ...SPREE5_ART_REF, ...SPREE6_ART_REF]) : new Map<never, never>();
+export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF, ...ERAFILL_ART_REF, ...MEGA_ART_REF, ...SPREE_ART_REF, ...SPREE2_ART_REF, ...SPREE3_ART_REF, ...SPREE4_ART_REF, ...SPREE5_ART_REF, ...SPREE6_ART_REF, ...SPREE7_ART_REF, ...SPREE8_ART_REF]) : new Map<never, never>();
 
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);
