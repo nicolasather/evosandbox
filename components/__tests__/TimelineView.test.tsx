@@ -55,7 +55,8 @@ describe('TimelineView', () => {
 });
 
 const ids = (r: ReturnType<typeof roadOf>) => [...r.stops, ...r.ahead].map(p => p.id);
-const all = (e: Engine) => give(e, ...db.nodes.filter(n => !n.hidden).map(n => n.id));
+/** Everything in the game is more than one call can take as arguments, so it is handed over in slices. */
+const all = (e: Engine) => { const ids = db.nodes.filter(n => !n.hidden).map(n => n.id); for (let i = 0; i < ids.length; i += 20_000) give(e, ...ids.slice(i, i + 20_000)); };
 describe('the road of time', () => {
   it('runs forward, and tells the year between two finds', () => {
     const e = new Engine(db); give(e, ...known.filter((_, i) => i % 3)); const r = roadOf(e), line = [...r.stops, ...r.ahead].sort((a, b) => a.s - b.s);
@@ -98,7 +99,7 @@ describe('the road of time', () => {
   });
   it('takes new items of times to come by itself, only where there is a gap, and never in the past', () => {
     for (const id of fills.keys()) expect(db.nodes.find(n => n.id === id)!.ds).toBeGreaterThan(2026);
-    const last = Math.max(...db.nodes.map(n => n.ds)), later = { ...db.nodes.find(n => n.id === [...fills.keys()][0])!, id: 'new_one', n: 'New One', ds: last + 200 };
+    const last = db.nodes.reduce((a, n) => Math.max(a, n.ds), -Infinity), later = { ...db.nodes.find(n => n.id === [...fills.keys()][0])!, id: 'new_one', n: 'New One', ds: last + 200 };
     const more = fillsOf([...db.nodes, later]); expect(more.get('new_one')).toBe(last + 200);
     const old = { ...later, id: 'old_one', ds: 1700 }; expect(fillsOf([...db.nodes, old]).has('old_one')).toBe(false);
     const e = new Engine(db); expect(buildRoad([...db.nodes, later], id => id === 'new_one' || e.has(id), db.eras).stops.map(p => p.id)).toContain('new_one');
