@@ -204,10 +204,10 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
 
       {deep !== null ? (
-        <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
+        <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (
-        <TimeBar value={at === null || now <= 0 ? 1 : at / now} stops={stops} first="First people" last="Now" away={!!past} bubble={past ? yearText(year.year) : 'Slide back in time'} band={band} marks={marks} turn={visit ? undefined : { text: 'Before people', onClick: () => { setTouched(true); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
+        <TimeBar value={at === null || now <= 0 ? 1 : at / now} stops={stops} first="First people" last="Now" away={!!past} bubble={past ? yearText(year.year) : 'Slide back in time'} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Before people', onClick: () => { setTouched(true); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
           label="Look back in time. Slide left to see the Earth as it was." valueText={`${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); setAt(v > 0.985 ? null : v * now); }} />
       )}
 

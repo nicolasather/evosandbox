@@ -1,3 +1,8 @@
+## Comparison scenes on narrow screens (2026-12-25, fourth round)
+- On screens up to 720 px wide the words no longer cover the person and the animal: the time bar steps aside during a visit, the card sits at the bottom, and the drawing is sized to the room above it.
+- The ground is drawn again when the card grows (its picture arrives); its place is read from the layout, not from a running animation.
+- The name of a human relative no longer touches "You"; the crater chart no longer lies over the person.
+
 ## The way from 0.73 to 2 (2026-12-25, third round)
 - From today to the year 5118 the Earth tab was nearly empty. Now there are 142 robots and animals to come (35 before), 82 stories of humanity (12), 20 events of nature (none), 72 facts about times ahead, and nine figures that go on: warmth, sea, people away from the Earth, the tallest thing, the way to Mars, work, robots, wild land, and how far people have been.
 - Names and marks on the bar of time beyond today; eleven lives to compare; a guess at who is strongest after 2075, which names no country of today.

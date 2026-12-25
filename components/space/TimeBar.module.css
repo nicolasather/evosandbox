@@ -26,6 +26,7 @@
 .mark:hover::before { border-top-color: #fff; }
 
 @media (max-width: 720px) {
+  .time[data-hush] { display: none; }
   .turn { top: -34px; }
   .time { padding: 60px 24px 76px 20px; }
   .bar span:not(.first):not(.last) { display: none; } .bar b { font-size: 24px; } .time[data-away] .bar b { font-size: 30px; }

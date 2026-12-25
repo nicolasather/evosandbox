@@ -29,7 +29,8 @@ export function Descent({ visit, phase, when, year, life, onDown, onBack }: { vi
   const at = useRef(0), yearNow = useRef(year); useEffect(() => { yearNow.current = year; }, [year]);
   useEffect(() => {
     const cv = canvas.current; if (phase !== 'down' || !cv) return;
-    const g = createGround2d(cv, () => { const r = cv.getBoundingClientRect(), c = card.current?.getBoundingClientRect(), wide = r.width > 720; return { x0: r.width * (wide ? 0.045 : 0.05), x1: wide && c ? c.left - r.left - 26 : r.width * 0.95, y1: wide ? r.height - 150 : c ? c.top - r.top - 6 : r.height * 0.6 }; }); if (!g) return;
+    const g = createGround2d(cv, () => { const W = cv.clientWidth || 1, T = cv.clientHeight || 1, c = card.current, wide = W > 720; return { x0: W * (wide ? 0.045 : 0.05), x1: wide && c ? c.offsetLeft - 26 : W * 0.95, y1: wide ? T - 150 : c ? c.offsetTop - 6 : T * 0.6 }; }); // laid-out places, not where an opening animation has them just now
+    if (!g) return;
     g.set(visit.scene, { year: yearNow.current, fig: visit.fig, beast: visit.beast ? { ...visit.beast, img: img ?? undefined, kin: visit.key.startsWith('k:') } : undefined });
     const calm = still(); let raf = 0, last = 0, w = calm ? goal.current : at.current, t = 0;
     const size = () => { g.resize(cv.clientWidth || 1, cv.clientHeight || 1, Math.min(2, window.devicePixelRatio || 1)); };

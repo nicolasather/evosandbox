@@ -8,7 +8,7 @@ import css from './TimeBar.module.css';
 export interface TimeStop { at: number; text: string; /** the age it marks */ era?: string }
 /** a moment marked above the track; a click goes there */
 export interface TimeMark { id: string; at: number; text: string }
-export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn }: {
+export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn, hush }: {
   value: number; stops: readonly TimeStop[]; first: string; last: string;
   /** the large letters over the handle */
   bubble: string;
@@ -17,6 +17,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   /** a stretch of time: when an animal lived */ band?: { from: number; to: number; text: string };
   marks?: readonly TimeMark[];
   /** the way to the other half of time */ turn?: { text: string; onClick: () => void };
+  /** on a narrow screen it makes room for what is looked at */ hush?: boolean;
 }) {
   const bar = useRef<HTMLDivElement>(null), held = useRef(false), [px, setPx] = useState(0);
   useEffect(() => { const el = bar.current; if (!el || typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(() => setPx(Math.round(el.clientWidth / 40) * 40)); o.observe(el); return () => o.disconnect(); }, []);
@@ -29,7 +30,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   };
   const x = `${value * 100}%`;
   return (
-    <div className={css.time} data-away={away || undefined}>
+    <div className={css.time} data-away={away || undefined} data-hush={hush || undefined}>
       {turn && <button type="button" className={css.turn} data-turn="" onClick={turn.onClick}>{turn.text}</button>}
       <div ref={bar} className={css.bar} role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)} aria-valuetext={valueText}
         onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; pick(e); }} onPointerMove={e => { if (held.current) pick(e); }}
