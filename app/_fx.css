@@ -8,7 +8,7 @@
 #top-handle{display:none}
 :root.immersive #app{grid-template-rows:minmax(0,1fr)}
 :root.immersive #top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;
-  transform:translateY(-101%);transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s}
+  transform:translateY(-101%);transition:transform .17s cubic-bezier(.2,.8,.2,1),box-shadow .17s}
 :root.immersive.top-pin #top,:root.immersive.top-show #top{transform:none;box-shadow:0 16px 44px var(--shadow)}
 :root.immersive body:has(#app.on) #top-handle{display:block;position:fixed;top:0;left:50%;z-index:59;
   width:140px;height:12px;transform:translateX(-50%);pointer-events:none}

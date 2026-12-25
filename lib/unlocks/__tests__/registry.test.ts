@@ -14,12 +14,12 @@ describe('unlock rules', () => {
       expect(at(f.rule.made!).size).toBe(i + 1); // nothing else opens with it
       expect(at(f.rule.made!).has(f.id)).toBe(true);
     });
-    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'quiz', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline']);
+    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline']);
   });
 
-  it('the Museum, Trade, Scenarios and Visitors are switched off: they never open and are nowhere listed', () => {
+  it('the Museum, Trade, Scenarios, Visitors and the questions are switched off: they never open and are nowhere listed', () => {
     const all = unlockedFor({ made: 9999, eraIndex: ERA_IDS.length - 1 });
-    for (const id of ['museum', 'trade', 'events', 'visitors', 'minpath'] as const) {
+    for (const id of ['museum', 'trade', 'events', 'visitors', 'minpath', 'quiz'] as const) {
       expect(SWITCHED_OFF.has(id)).toBe(true);
       expect(all.has(id)).toBe(false);
       expect(FEATURES.some(f => f.id === id)).toBe(false);

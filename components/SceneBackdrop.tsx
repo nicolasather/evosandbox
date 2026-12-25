@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { EraId } from '@/lib/types';
 import { overlaysFor } from '@/lib/scenefx/discoveryOverlays';
 import { sceneState } from '@/lib/scenefx/state';
+import { lowDetail, setQualityPref, subscribeQuality } from '@/lib/perf';
 import { retentionBus } from '@/lib/retention/bus';
 import { PLACE_IDS } from './scene3d/ids';
 import { Scene3D } from './scene3d/Scene3D';
@@ -84,6 +85,13 @@ export const SCENE_MODE_KEY = 'evo.scene.mode';
 const readDraw = (): boolean => { try { return window.localStorage.getItem(SCENE_MODE_KEY) === 'draw'; } catch { return false; } };
 export const useDrawn = (): boolean => useSyncExternalStore(subscribePref, readDraw, () => false);
 function saveDraw(on: boolean) { try { window.localStorage.setItem(SCENE_MODE_KEY, on ? 'draw' : '3d'); } catch { /* storage blocked */ } window.dispatchEvent(new CustomEvent(SCENE_EVENT)); }
+/** The player put the background away altogether. */
+export const SCENE_OFF_KEY = 'evo.scene.off';
+const readOff = (): boolean => { try { return window.localStorage.getItem(SCENE_OFF_KEY) === '1'; } catch { return false; } };
+export const useSceneOff = (): boolean => useSyncExternalStore(subscribePref, readOff, () => false);
+function saveOff(off: boolean) { try { window.localStorage.setItem(SCENE_OFF_KEY, off ? '1' : '0'); } catch { /* storage blocked */ } window.dispatchEvent(new CustomEvent(SCENE_EVENT)); }
+/** Low detail, chosen by the player (lib/perf.ts). */
+export const useLowDetail = (): boolean => useSyncExternalStore(subscribeQuality, lowDetail, () => false);
 /** The player's scene choice: 'auto' (follow the era) or a scene id. */
 function useScenePref(): string {
   return useSyncExternalStore(subscribePref, readScenePref, () => 'auto');
@@ -113,7 +121,8 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
   /** false: the ground is still bare (a new player before the first find). Turning true draws the land in. */
   shown?: boolean;
 }) {
-  const active = open && visible;
+  const off = useSceneOff(), low = useLowDetail();
+  const active = open && visible && !off;
   const [scenes, setScenes] = useState<Scene[] | null>(loadedAll);
   const pref = useScenePref();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -157,7 +166,7 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
   // mouse parallax — layers slide by their depth, eased every frame
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || !active) return;
+    if (!host || !active || low) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const fine = window.matchMedia?.('(pointer: fine)').matches ?? true;
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
@@ -180,10 +189,10 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
     };
     if (fine) window.addEventListener('pointermove', onMove, { passive: true });
     return () => { window.removeEventListener('pointermove', onMove); if (raf) cancelAnimationFrame(raf); };
-  }, [active]);
+  }, [active, low]);
 
   // the eleven places of the story also exist in 3D; the other drawings do not
-  const drawn = useDrawn(), solid = !!target && !drawn && PLACE_IDS.has(target.id);
+  const drawn = useDrawn(), solid = !!target && !drawn && !low && PLACE_IDS.has(target.id);
   const [ready, setReady] = useState(false);
   // a full picture behind them: the pieces and the loose lines of text get a little ground of their own (app/_open-world.css)
   useEffect(() => { document.documentElement.classList.toggle('scene-solid', active && solid && ready); return () => document.documentElement.classList.remove('scene-solid'); }, [active, solid, ready]);
@@ -213,7 +222,7 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
 /** Small control on the bench: step through the scenes, or let them follow the era. */
 export function ScenePicker({ era }: { era: EraId }) {
   const [scenes, setScenes] = useState<Scene[] | null>(loadedAll);
-  const pref = useScenePref(), drawn = useDrawn();
+  const pref = useScenePref(), drawn = useDrawn(), off = useSceneOff(), low = useLowDetail();
   useEffect(() => {
     if (!loadedAll) loadAllScenes().then(setScenes).catch(() => {});
   }, []);
@@ -234,13 +243,17 @@ export function ScenePicker({ era }: { era: EraId }) {
 
   return (
     <div className="scene-pick mono" role="group" aria-label="Background scene">
+      {!off && <>
       <button className="sp-btn" onClick={() => step(-1)} aria-label="Previous background">‹</button>
       <span className="sp-name" aria-live="polite">
         <span className="sp-k">{pref === 'auto' ? 'Scene · auto' : 'Scene'}</span>
         <span className="sp-v">{current.name}</span>
       </span>
       <button className="sp-btn" onClick={() => step(1)} aria-label="Next background">›</button>
-      {solid && <button className="sp-btn sp-3d" aria-pressed={!drawn} onClick={() => saveDraw(!drawn)} title={drawn ? 'Show this place in 3D' : 'Show the flat drawing (lighter for slow machines)'} aria-label="3D background">3D</button>}
+      {solid && !low && <button className="sp-btn sp-3d" aria-pressed={!drawn} onClick={() => saveDraw(!drawn)} title={drawn ? 'Show this place in 3D' : 'Show the flat drawing (lighter for slow machines)'} aria-label="3D background">3D</button>}
+      </>}
+      <button className="sp-btn sp-word" aria-pressed={low} onClick={() => setQualityPref(low ? 'auto' : 'low')} title="Low detail: a still, flat background and plainer 3D views. For slow machines." aria-label="Low detail">Low detail</button>
+      <button className="sp-btn sp-word" aria-pressed={!off} onClick={() => saveOff(!off)} title={off ? 'Show the background' : 'Hide the background'} aria-label="Background">{off ? 'Background off' : 'Background on'}</button>
     </div>
   );
 }

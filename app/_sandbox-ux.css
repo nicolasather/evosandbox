@@ -107,6 +107,35 @@
 /* the path along the foot of the bench can be put away (components/Bench.tsx) */
 .path-toggle { pointer-events: auto; }
 @media (max-width: 720px) { .path-toggle { display: none; } }
-/* the pointer rests at the top edge: the handle fills for two seconds, then the bar comes down (lib/fx.ts, TOP_DWELL_MS) */
-:root.top-arming #top-handle i { width: 120px; height: 4px; background: linear-gradient(90deg, var(--ochre) 50%, var(--line-3) 50%) 100% 0 / 200% 100%; animation: topArm 2s linear both; transition: width .3s; }
+/* the pointer rests at the top edge: the handle fills for one second, then the bar comes down (lib/fx.ts, TOP_DWELL_MS) */
+:root.top-arming #top-handle i { width: 120px; height: 4px; background: linear-gradient(90deg, var(--ochre) 50%, var(--line-3) 50%) 100% 0 / 200% 100%; animation: topArm 1s linear both; transition: width .3s; }
 @keyframes topArm { to { background-position: 0 0; } }
+
+/* the inventory and the Archive are for reading (owner, 25/12/2026): their quiet greys are stronger, in every theme, and small print is larger */
+#rail, #rail-tab, #v-arch {
+  --bone-2: color-mix(in srgb, var(--bone) 95%, var(--ink-0));
+  --bone-3: color-mix(in srgb, var(--bone) 86%, var(--ink-0));
+  --bone-4: color-mix(in srgb, var(--bone) 76%, var(--ink-0));
+}
+#rail .item { color: var(--bone); }
+#rail .item.is-done { color: var(--bone-3); }
+#rail .item .nm { font-weight: 500; }
+#rail .item .nm { font-size: 13.5px; }
+#v-arch .card .cn { color: var(--bone); font-size: 19px; }
+#rail :is(.rail-head, .inv-era, .inv-more, .rail-hide), #v-arch :is(.card .cm, .stat span, .today-k, .today-m, .stage-top, .stage-note, .hist-r, .hist-t) { font-size: 11.5px; }
+#rail .chip, #v-arch .chip { font-size: 11px; letter-spacing: .06em; }
+/* not found yet: the drawing stays faint, the words do not */
+#v-arch .card.locked, #v-arch .card.locked:hover, #v-arch .card.reach { opacity: 1; }
+#v-arch .card.locked .g { opacity: .35; }
+#v-arch .card.reach .g { opacity: .7; }
+#v-arch .card.locked :is(.cn, .cm) { color: var(--bone-4); }
+#v-arch .card.reach .cn { color: var(--ochre); }
+
+/* the background can be put away, and low detail keeps only what the game needs (components/SceneBackdrop.tsx, lib/perf.ts) */
+.scene-off #strata, .low-detail #grain { display: none; }
+:is(.scene-off, .low-detail) #bench-stage::before { display: none; }
+.low-detail #scene * { animation: none !important; }
+.low-detail :is(#top, #rail, .arch-filters) { backdrop-filter: none !important; }
+.sp-word { width: auto; padding: 0 7px; font-family: var(--fs-mono); font-size: 10.5px; white-space: nowrap; }
+.sp-word[aria-pressed="true"] { color: var(--ochre); }
+@media (max-width: 560px) { .scene-pick { gap: 2px; } .scene-pick .sp-name { max-width: 84px; } .sp-v { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sp-word { padding: 0 4px; letter-spacing: 0; } }

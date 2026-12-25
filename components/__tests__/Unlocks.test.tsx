@@ -17,7 +17,7 @@ const engine = {
 
 const noop = () => {};
 const bar = (unlocks?: any) => (
-  <TopBar engine={engine} view="work" onView={noop} onOpen={noop} onReset={noop} onShortcuts={noop}
+  <TopBar engine={engine} view="work" onView={noop} onOpen={noop} onReset={noop}
     onJournal={noop} onWorld={noop} onTrade={noop} onLab={noop} onMuseum={noop}
     unlocks={unlocks} />
 );

@@ -18,7 +18,7 @@ import { ExperimentWorkspace } from './experiments/ExperimentWorkspace';
 import { WorldLayer } from './world/WorldLayer';
 import { WorldProgressPanel } from './world/WorldProgressPanel';
 import { WorldCamera } from './world/WorldCamera';
-import { SceneBackdrop } from './SceneBackdrop';
+import { SceneBackdrop, useLowDetail, useSceneOff } from './SceneBackdrop';
 import { ReactiveField } from './fx/ReactiveField';
 import { ReactiveLabel } from './fx/ReactiveLabel';
 import { ViewVeil } from './fx/ViewVeil';
@@ -142,6 +142,14 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     window.dispatchEvent(new Event('evo:layout'));
     return () => { c.remove('stage-no-top', 'stage-no-nav'); };
   }, [stages, oneTab]);
+
+  // the background put away, or drawn plainly (the switches are on the bench, in ScenePicker)
+  const sceneOff = useSceneOff(), low = useLowDetail();
+  useEffect(() => {
+    const c = document.documentElement.classList;
+    c.toggle('scene-off', sceneOff); c.toggle('low-detail', low);
+    return () => { c.remove('scene-off', 'low-detail'); };
+  }, [sceneOff, low]);
 
   const era = engine.currentEra();
   const eraProgress = engine.erasReached().length / Math.max(1, engine.db.eras.length);
@@ -333,7 +341,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </svg>
       </div>
       <WorldCamera active={s.entered} />
-      <ReactiveField active={s.entered && stages.has('scenery')} />
+      {!sceneOff && !low && <ReactiveField active={s.entered && stages.has('scenery')} />}
       <EraShift era={era} index={engine.db.eras.findIndex(e => e.id === era.id)} active={s.entered && reveal >= 6} />
       <SceneBackdrop era={era.id} active={s.entered && view === 'work'} discovered={engine.found} shown={stages.has('scenery')} />
       <div id="grain" aria-hidden="true" />
@@ -386,7 +394,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           onView={showView}
           onOpen={openExhibit}
           onReset={() => setConfirmOpen(true)}
-          onShortcuts={() => setShortcutsOpen(true)}
           unlocks={unlocks}
           onJournal={() => setJournalOpen(true)}
           onWorld={openWorld}

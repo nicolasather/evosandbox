@@ -64,6 +64,9 @@ export function setQualityPref(p: QualityPref) {
   if (isBrowser()) window.dispatchEvent(new Event(EVENT));
 }
 
+/** The player asked for low detail (not merely a small device): no 3D background, plainer 3D views, no idle motion in the drawings. */
+export const lowDetail = (): boolean => qualityPref() === 'low';
+
 /** The tier in force: the visitor's choice, else what the device suggests. Reduced motion always wins. */
 export function getQuality(): Quality {
   if (prefersReducedMotion()) return 'low';

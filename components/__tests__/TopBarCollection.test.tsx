@@ -17,7 +17,7 @@ describe('TopBar Collection tile', () => {
   } as any;
 
   const base = {
-    engine, view: 'work' as const, onView: () => {}, onOpen: () => {}, onReset: () => {}, onShortcuts: () => {},
+    engine, view: 'work' as const, onView: () => {}, onOpen: () => {}, onReset: () => {},
     onJournal: () => {}, onWorld: () => {}, onHub: () => {}, onTrade: () => {}, onLab: () => {}, onMuseum: () => {},
   };
 

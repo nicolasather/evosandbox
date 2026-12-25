@@ -136,7 +136,7 @@ function Tile({
 }
 
 export function TopBar({
-  engine, view, onView, onOpen, onReset, onShortcuts, onJournal, onWorld, onTrade, onLab, onMuseum,
+  engine, view, onView, onOpen, onReset, onJournal, onWorld, onTrade, onLab, onMuseum,
   onMilestones, onCollection, unlocks = NO_LOCKS,
 }: {
   engine: Engine;
@@ -144,7 +144,6 @@ export function TopBar({
   onView: (v: ViewId) => void;
   onOpen: (id: string) => void;
   onReset: () => void;
-  onShortcuts: () => void;
   onJournal: () => void;
   onWorld: () => void;
   onTrade: () => void;
@@ -315,16 +314,6 @@ export function TopBar({
             className="max-[900px]:hidden" onClick={go('journal', onJournal)} />}
         </div>
         <div className="util">
-          <button
-            className="icon-btn max-[900px]:hidden"
-            id="shortcuts"
-            aria-label="Keyboard shortcuts"
-            aria-keyshortcuts="?"
-            title="Keyboard shortcuts (?)"
-            onClick={onShortcuts}
-          >
-            <span className="mono" aria-hidden="true">?</span>
-          </button>
           <SoundButton />
           <ThemeToggle />
           <FullscreenButton />

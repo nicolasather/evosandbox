@@ -1,3 +1,10 @@
+## Quicker top bar, readable lists, a background one can put away (2026-12-25)
+- The top bar opens after the mouse has rested at the top edge for one second instead of two, and slides down in half the time.
+- Inventory and Archive: stronger and larger letters in every theme. Entries not found yet keep a faint drawing, but their words are readable.
+- Beside the scene picker: "Background on / off", and "Low detail" (flat, still background; Graph, Timeline and Earth drawn less sharply). Both are remembered in the browser.
+- The question that popped up in the corner is switched off (`quiz` in `SWITCHED_OFF`, `lib/unlocks/registry.ts`). Saves keep everything.
+- The keyboard shortcuts button is gone from the top bar. The shortcuts still work, and the ? key still shows the list.
+
 ## An Earth one can visit, time before people, and a quieter bench (2026-12-24, sixth round)
 Earth tab
 - Figures stand beside today: how much more or less, with two bars; more of them (temperature, children, reading, farmland, ice, fastest travel, news), as the years call for them.

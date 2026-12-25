@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { lowDetail } from '@/lib/perf';
 import { damp, clamp } from '@/components/kardashev/rig';
 
 /* What the 3D views share: a canvas that fits its box, a picture that gives up sharpness before smoothness, a clock, and a clean end. */
@@ -15,15 +16,16 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   renderer.setClearColor(opts.clear ?? '#050506');
   box.prepend(canvas);
   const trash: { dispose(): void }[] = [], size = { w: 1, h: 1 };
-  let scale = 1, slow = 0, quick = 0, calm = 0, wait = 420, raf = 0, last = 0;
-  const fit = () => { size.w = box.clientWidth || 1; size.h = box.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * scale); renderer.setSize(size.w, size.h, false); };
+  const top = lowDetail() ? 0.67 : 1; // low detail starts less sharp and stays so
+  let scale = top, slow = 0, quick = 0, calm = 0, wait = 420, raf = 0, last = 0;
+  const fit = () => { size.w = box.clientWidth || 1; size.h = box.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowDetail() ? 1 : 2) * scale); renderer.setSize(size.w, size.h, false); };
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
   const lost = (e: Event) => { e.preventDefault(); api.stop(); opts.onLost?.(); };
   canvas.addEventListener('webglcontextlost', lost);
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; }
     const ms = now - last; last = now;
-    if (ms > (opts.ease ? 22 : 26) && ms < 300) { calm = 0; if (++slow > (opts.ease ? 36 : 24)) { slow = 0; if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; fit(); } } } else { slow = Math.max(0, slow - 0.5); if (ms < 12 && scale < 1 && ++quick > 400) { scale = Math.min(1, scale / 0.82); quick = 0; fit(); } if (scale === 1 && opts.more && ++calm > wait) { calm = 0; if (opts.more()) wait *= 3; } } // each time it waits longer, so that it does not go to and fro
+    if (ms > (opts.ease ? 22 : 26) && ms < 300) { calm = 0; if (++slow > (opts.ease ? 36 : 24)) { slow = 0; if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; fit(); } } } else { slow = Math.max(0, slow - 0.5); if (ms < 12 && scale < top && ++quick > 400) { scale = Math.min(top, scale / 0.82); quick = 0; fit(); } if (scale === 1 && opts.more && ++calm > wait) { calm = 0; if (opts.more()) wait *= 3; } } // each time it waits longer, so that it does not go to and fro
     frame(now / 1000, Math.min(0.1, ms / 1000));
   };
   const api: Stage = {

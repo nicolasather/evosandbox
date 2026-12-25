@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Glyph } from './Glyph';
 import { Plate3D } from './Plate3D';
-import { ScenePicker } from './SceneBackdrop';
+import { ScenePicker, useLowDetail, useSceneOff } from './SceneBackdrop';
 import { DiscoveryCeremony } from './fx/DiscoveryCeremony';
 import { Workbench } from './Workbench';
 import { StuckHint } from './sandbox/StuckHint';
@@ -197,6 +197,7 @@ export function Bench({
   /** The first-time guide is speaking. */
   guiding?: boolean;
 }) {
+  const sceneOff = useSceneOff(), low = useLowDetail();
   const sceneFx = useRef<SceneFxHandle>(null);
   // the bed of sound that belongs to how far the player has come; only while the workspace is showing
   const eraId = engine.currentEra().id;
@@ -224,7 +225,7 @@ export function Bench({
   return (
     <div id="bench">
       <div id="bench-stage">
-        <SceneFx ref={sceneFx} active={active} />
+        <SceneFx ref={sceneFx} active={active && !sceneOff && !low} />
         <Workbench engine={engine} active={active} onCombine={onCombine} onBegin={onBegin} onInspect={onOpen} stages={stages} guiding={guiding || !!step}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />

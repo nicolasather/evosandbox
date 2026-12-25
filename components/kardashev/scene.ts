@@ -1,3 +1,4 @@
+import { lowDetail } from '@/lib/perf';
 import * as THREE from 'three';
 import type { LandmarkId, Levels } from '@/lib/kardashev/features';
 import { AIR_FRAG, CLOUD_FRAG, SPHERE_VERT } from './shaders';
@@ -260,7 +261,8 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const BUDGET = 7.5; // ms of graphics time a frame may take: enough for a 120 Hz screen
   let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, stillAt = 0, changed = 0, interval = 16, cost = 0;
   const times: number[] = [];
-  function fit(target: number) {
+  function fit(wish: number) {
+    const target = lowDetail() ? Math.min(wish, 1600) : wish;
     const w = canvas.clientWidth || 1, hh = canvas.clientHeight || 1;
     if (target === long && w === size.w && hh === size.h) return;
     long = target; size = { w, h: hh };

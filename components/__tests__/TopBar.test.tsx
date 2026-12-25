@@ -25,7 +25,6 @@ describe('TopBar', () => {
         onView={() => {}}
         onOpen={() => {}}
         onReset={() => {}}
-        onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={() => {}}
         onTrade={() => {}}
@@ -48,7 +47,6 @@ describe('TopBar', () => {
         onView={() => {}}
         onOpen={() => {}}
         onReset={() => {}}
-        onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={onWorld}
         onTrade={() => {}}
@@ -69,7 +67,6 @@ describe('TopBar', () => {
         onView={() => {}}
         onOpen={() => {}}
         onReset={() => {}}
-        onShortcuts={() => {}}
         onJournal={() => {}}
         onWorld={() => {}}
         onTrade={() => {}}
