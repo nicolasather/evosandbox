@@ -7,6 +7,8 @@ import { devOverrides, engineDevHooks } from './dev/overrides';
 import { Engine } from './engine';
 import { isTradeRoutesEnabled } from './modes/flags';
 import { playDb } from './processing';
+import { FIRST_ERAS } from './play/load';
+import { needLaterArt } from './play/store';
 import { profile } from './profile/store';
 import { regionGateFor } from './trade/gate';
 import { tradeStore } from './trade/store';
@@ -59,6 +61,12 @@ const SETTLE_MS = 520;
 export function useSandbox(opts: { reactions?: boolean } = {}) {
   const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
+
+  // Nearing the ages whose drawings were not in the first download: fetch them before they are wanted.
+  useEffect(() => {
+    const era = engine.get(engine.order[engine.order.length - 1])?.era;
+    if (era && engine.db.eras.findIndex(e => e.id === era) >= FIRST_ERAS - 1) needLaterArt();
+  }, [engine, version]);
 
   // Developer Beta only: a changed override re-derives the era/tier gates, and the console can reach this engine.
   // Outside an authorised beta nothing ever changes the overrides and the console does not exist, so both are idle.

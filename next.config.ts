@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { readFileSync } from 'node:fs';
 import { withSentryConfig } from '@sentry/nextjs/config';
 
 /** Quiz Studio media lives in a PRIVATE Supabase Storage bucket and is read through short-lived signed URLs on the project's own origin, and uploaded straight to it.
@@ -7,6 +8,10 @@ function supabaseOrigin(): string {
   try { const u = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(); return u ? new URL(u).origin : ''; } catch { return ''; }
 }
 const SB = supabaseOrigin();
+/** Version of the packed game data (tools/play-data/build.ts writes it before the build). */
+function playVersion(): string {
+  try { return readFileSync('public/play-data/version.txt', 'utf8').trim(); } catch { return ''; }
+}
 /** Swarm Survival talks to its own persistent worker over WebSocket: allow exactly that origin (http→ws, https→wss) and nothing else. */
 function swarmOrigins(): string {
   const raw = process.env.NEXT_PUBLIC_SWARM_URL; if (!raw) return '';
@@ -47,6 +52,15 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_DEPLOY_ENV: process.env.VERCEL_ENV ?? '',
     NEXT_PUBLIC_ENABLE_DEV_TOOLS: process.env.NEXT_PUBLIC_ENABLE_DEV_TOOLS ?? '',
+    NEXT_PUBLIC_PLAY_VERSION: playVersion(),
+  },
+  // In the browser the game data comes from public/play-data (lib/play), not from the data files inside the program.
+  turbopack: {
+    resolveAlias: {
+      '@/lib/processing/source': { browser: './lib/processing/source.browser.ts' },
+      '@/lib/expansion/source': { browser: './lib/expansion/source.browser.ts' },
+      '@/lib/play/baseArt': { browser: './lib/play/baseArt.browser.ts' },
+    },
   },
   poweredByHeader: false,
   compress: true,
@@ -58,8 +72,14 @@ const nextConfig: NextConfig = {
   experimental: { 
     optimizePackageImports: ['framer-motion']
   },
+  // the packed data is served as plain files: the server functions never read it, so it is not copied into them
+  outputFileTracingExcludes: { '/*': ['public/play-data/**/*'] },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      // a new version of the data has a new address, so a copy the browser holds never goes stale
+      { source: '/play-data/:version/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
   },
 };
 
