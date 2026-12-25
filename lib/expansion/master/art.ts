@@ -1,5 +1,6 @@
 import shapesJson from '@/data/expansion/master11000/shapes.json';
 import laterShapesJson from '@/data/expansion/future7000/shapes.json';
+import latestShapesJson from '@/data/expansion/future10000/shapes.json';
 import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
 import type { Material } from '@/lib/ai-gen/art/system/depth';
 import { craftDepth } from './craftDepth';
@@ -12,7 +13,7 @@ import { craftDepth } from './craftDepth';
 export type ArtRef = [main: number, companions: number[], layout: number];
 type Box = readonly [number, number, number, number];
 
-const SHAPES = [shapesJson, laterShapesJson].flatMap(x => (x as unknown as { shapes: [Material, string][] }).shapes);
+const SHAPES = [shapesJson, laterShapesJson, latestShapesJson].flatMap(x => (x as unknown as { shapes: [Material, string][] }).shapes);
 const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
   0: [[6, 4, 82, 86], [54, 54, 96, 96]],
   1: [[18, 4, 94, 86], [4, 54, 46, 96]],

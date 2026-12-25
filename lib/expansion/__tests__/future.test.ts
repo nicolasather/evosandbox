@@ -1,4 +1,4 @@
-/** The 7,000 items of the second list, 2020 to 3399. */
+/** The later lists: 7,000 items, then 10,000 more, 2020 to 3399. */
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
 import { playDb } from '@/lib/processing';
 import { EXTRA_ART } from '@/lib/processing/art';
@@ -12,15 +12,15 @@ import { FUTURE_MAJORS } from '../future/majors';
 
 const mine = new Set(FUTURE_NODES.map(n => n.id));
 
-describe('the 7,000 later items', () => {
+describe('the 17,000 later items', () => {
   it('are all in the game, with ids, names and numbers used once', () => {
-    expect(FUTURE_NODES).toHaveLength(7000);
+    expect(FUTURE_NODES).toHaveLength(17000);
     expect(new Set(playDb.nodes.map(n => n.id)).size).toBe(playDb.nodes.length);
     const older = new Set(playDb.nodes.filter(n => !mine.has(n.id)).map(n => n.n.toLowerCase()));
-    expect(new Set(FUTURE_NODES.map(n => n.n.toLowerCase())).size).toBe(7000);
+    expect(new Set(FUTURE_NODES.map(n => n.n.toLowerCase())).size).toBe(17000);
     expect(FUTURE_NODES.filter(n => older.has(n.n.toLowerCase())).map(n => n.n)).toEqual([]);
     const taken = new Set(playDb.nodes.filter(n => !mine.has(n.id)).map(n => n.no));
-    expect(new Set(FUTURE_NODES.map(n => n.no)).size).toBe(7000);
+    expect(new Set(FUTURE_NODES.map(n => n.no)).size).toBe(17000);
     expect(FUTURE_NODES.filter(n => taken.has(n.no))).toEqual([]);
     for (const n of FUTURE_NODES) { expect(n.l1).not.toMatch(/undefined|null/); expect(n.l2.length).toBeGreaterThan(20); expect(n.l2).not.toMatch(/undefined|null/); }
   });
@@ -36,7 +36,7 @@ describe('the 7,000 later items', () => {
   });
 
   it('each have a drawing of their own that passes the markup check', () => {
-    expect(new Set([...FUTURE_ART_REF.values()].map(r => JSON.stringify(r))).size).toBe(7000);
+    expect(new Set([...FUTURE_ART_REF.values()].map(r => JSON.stringify(r))).size).toBe(17000);
     FUTURE_NODES.forEach((n, i) => { if (i % 10 === 0) expect(validateArtMarkup(EXTRA_ART[n.id])).toBeNull(); });
   });
 
