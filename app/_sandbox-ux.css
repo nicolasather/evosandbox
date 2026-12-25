@@ -107,12 +107,12 @@
 /* the path along the foot of the bench can be put away (components/Bench.tsx) */
 .path-toggle { pointer-events: auto; }
 @media (max-width: 720px) { .path-toggle { display: none; } }
-/* the pointer rests at the top edge: the handle fills for one second, then the bar comes down (lib/fx.ts, TOP_DWELL_MS) */
-:root.top-arming #top-handle i { width: 120px; height: 4px; background: linear-gradient(90deg, var(--ochre) 50%, var(--line-3) 50%) 100% 0 / 200% 100%; animation: topArm 1s linear both; transition: width .3s; }
+/* the pointer rests at the top edge: the handle fills for half a second, then the bar comes down (lib/fx.ts, TOP_DWELL_MS) */
+:root.top-arming #top-handle i { width: 120px; height: 4px; background: linear-gradient(90deg, var(--ochre) 50%, var(--line-3) 50%) 100% 0 / 200% 100%; animation: topArm .5s linear both; transition: width .3s; }
 @keyframes topArm { to { background-position: 0 0; } }
 
 /* the inventory and the Archive are for reading (owner, 25/12/2026): their quiet greys are stronger, in every theme, and small print is larger */
-#rail, #rail-tab, #v-arch {
+#rail, #rail-tab, #v-arch, #panel, #bench-foot, #bench .wb-tools, .sx-tray {
   --bone-2: color-mix(in srgb, var(--bone) 95%, var(--ink-0));
   --bone-3: color-mix(in srgb, var(--bone) 86%, var(--ink-0));
   --bone-4: color-mix(in srgb, var(--bone) 76%, var(--ink-0));
@@ -139,3 +139,22 @@
 .sp-word { width: auto; padding: 0 7px; font-family: var(--fs-mono); font-size: 10.5px; white-space: nowrap; }
 .sp-word[aria-pressed="true"] { color: var(--ochre); }
 @media (max-width: 560px) { .scene-pick { gap: 2px; } .scene-pick .sp-name { max-width: 84px; } .sp-v { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sp-word { padding: 0 4px; letter-spacing: 0; } }
+
+/* the drawings in the inventory: full strength, thicker lines, larger; what is used up is told by its name, not by a faint drawing */
+#rail .item .g, #rail .item.is-done .g { width: 60px; height: 60px; opacity: 1; color: var(--bone); stroke-width: 3; }
+#rail .item .g [stroke-width] { stroke-width: 2.3; }
+#rail .item .g [opacity] { opacity: .85; }
+@media (max-width: 900px) { #rail .item .g, #rail .item.is-done .g { width: 46px; height: 46px; } }
+/* what is written about a thing: tags, buttons and the paths not walked yet are for reading too */
+#panel .chip { font-size: 12px; font-weight: 700; color: var(--bone); border-color: var(--line-3); }
+#panel .path-h { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--bone-2); }
+#panel .path.closed .path-h { color: var(--bone-3); }
+#panel .path-chain summary { font-size: 12.5px; font-weight: 600; color: var(--bone-2); }
+#panel .pill { font-size: 14px; font-weight: 600; color: var(--bone); border-color: var(--line-3); }
+#panel .pill .g { width: 26px; height: 26px; stroke-width: 3.4; }
+#panel .plus, #panel .sec p.mono { color: var(--bone-2); }
+/* over the picture, in every theme: the words at the foot and the names of the pieces stand on ground of their own */
+.scene-solid #bench-foot { background: linear-gradient(0deg, color-mix(in srgb, var(--ink-0) 96%, transparent) 62%, color-mix(in srgb, var(--ink-0) 70%, transparent) 84%, transparent); }
+#bench-foot :is(.sp-word, .sp-btn, .path-toggle, .trail-item, .reach, .sp-v) { color: var(--bone); font-weight: 600; }
+#bench-foot .sp-word[aria-pressed="true"], #bench-foot .sp-3d[aria-pressed="true"] { color: var(--ochre); }
+.scene-solid #bench .wb-lbl { color: var(--bone); font-weight: 600; background: color-mix(in srgb, var(--ink-0) 93%, transparent); }

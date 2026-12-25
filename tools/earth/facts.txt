@@ -107,3 +107,30 @@
 105|Ethiopia|11.1,40.6|savanna|thing:1.1:Australopithecus|It has a brain as big as an orange, about a third of yours.
 106|East Africa|3.9,36.2|savanna||Whoever sits in the sun and has his back scratched has friends.
 107|Taung, South Africa|-27.6,24.6|savanna|thing:2:An eagle's wings, from tip to tip|Its eye sockets have the same scratches as those of monkeys that eagles eat today.
+108|Arles, France|43.7,4.6|town||She was born in 1875 and died in 1997. As a girl she sold pencils to Vincent van Gogh, or so she said.
+109|Austin, Texas|30.3,-97.7|room||Her name was Creme Puff. She was born in 1967.
+110|Liverpool, England|53.4,-3|field||That was the middle of more than half a million dogs in Britain, in a study of 2024. Nobody knows for certain why small ones win.
+111|Greenland|62,-50|sea|thing:5:A Greenland shark, from nose to tail|The age was read from the lens of the eye, in 2016. Some of those alive today may have been born before steam engines.
+112|The Arctic Ocean|71,-156.8|sea|thing:16:A bowhead, from nose to tail|Researchers read their genes to learn how they keep cancer away for so long.
+113|Iceland|66.5,-18|sea||It began its life in 1499, when China was ruled by the Ming.
+114|Europe and Africa|40,0|night|thing:340:Apophis, about|One will be able to see it with the naked eye, a moving star.
+115|The whole Earth|20,0|night||In 2134 it comes much closer still.
+116|Mars|18.4,77.5|desert||On 10 November 2084. The smaller dot is the Moon.
+117|Oslo, Norway|59.9,10.8|forest||One writer hands in a book each year. The paper is growing in a forest near the city.
+118|Cognac, France|45.7,-0.3|room||It is called "100 Years". The tickets go to grandchildren.
+119|The whole Earth|-25,135|sky||It comes in pairs, eight years apart. The other one is in 2125.
+120|London|51.5,-0.1|city||At any one place it happens once in about 375 years, on average.
+121|Out past Neptune|0,-120|space||It was found in 1930, and one of its years is 248 of ours.
+122|The whole Earth|-10,-70|night||It will look like a very bright orange star, no larger.
+123|Halberstadt, Germany|51.9,11|cave||It began in 2001. When a note changes, people come from far away to hear it.
+124|The whole Earth|0,-30|space|thing:1300:1950 DA, about|Less than one in a thousand. There is time to give it a push.
+125|Wemding, Germany|48.9,10.7|field||The first four blocks lay there in 2023.
+126|New York|40.7,-73.8|city||It was put there for the World's Fair of 1939. Einstein wrote one of the letters in it.
+127|Atlanta, Georgia|33.9,-84.3|cave||There are books on film in it, a toy duck, and a machine that teaches English.
+128|The North Pole|85,0|night||The axis of the Earth swings round once in some 26,000 years.
+129|Out in space|0,60|space||They grow so weak on the way that somebody would need an enormous ear.
+130|Southampton, England|50.9,-1.4|room||Researchers have written whole books into a piece of quartz as large as a coin.
+131|Anywhere|35,135|town||A few researchers have a bet on it: one of them says that somebody born before 2001 will reach 150.
+132|Anywhere|52,5|room||Creme Puff of Texas got to 38 long ago, without any help from the future.
+133|The Moon|0,-20|space||A child of 36 kilograms weighs six there.
+134|Mars|-4.6,137.4|desert||On Mars you weigh a little more than a third as much.

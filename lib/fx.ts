@@ -88,8 +88,8 @@ const DESKTOP = '(min-width: 901px) and (hover: hover) and (pointer: fine)';
 
 /** On a desktop with a mouse, the top bar hides and slides down when the
  *  pointer reaches the top edge (or keyboard focus enters it). */
-/** How long the pointer has to rest at the top edge before the bar comes down (owner, 25/12/2026; it was 2000): passing by does not open it. A click there does, at once. */
-export const TOP_DWELL_MS = 1000;
+/** How long the pointer has to rest at the top edge before the bar comes down (owner, 25/12/2026; it was 2000, then 1000): passing by does not open it. A click there does, at once. */
+export const TOP_DWELL_MS = 500;
 export function installImmersiveTop(): () => void {
   const root = document.documentElement;
   if (typeof window.matchMedia !== 'function') return () => {};

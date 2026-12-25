@@ -1,4 +1,4 @@
-# article|file on Wikimedia Commons|c when the whole animal stands free on white or nothing (it is then put beside a person, to size)
+# article|file on Wikimedia Commons|c when one whole animal stands free on white or nothing, with nothing else in the picture (it is then cut out and put beside a person, to size)
 Australopithecus afarensis|Lucy - Australopithecus afarensis - forensic facial approximation.jpg|
 Australopithecus africanus|Australopithecus africanus face2 (University of Zurich).JPG|
 Paranthropus boisei|Paranthropus boisei - forensic facial reconstruction.png|
@@ -48,7 +48,7 @@ Haast's eagle|Canterbury Museum, Christchurch - Joy of Museums - Haast's Eagle.j
 Moa|Dinornis maximus, Natural History Museum (PV A 608).jpg|
 Archaeoindris|Archaeoindris fontoynonti.jpg|c
 Aurochs|Aurochs reconstruction.jpg|c
-Dodo|Frohawk Dodo.png|c
+Dodo|Frohawk Dodo.png|
 Steller's sea cow|Hydrodamalis gigas skeleton - Finnish Museum of Natural History - DSC04529.JPG|
 Bluebuck|Hippotragus leucophaeus, Naturhistorisches Museum Wien.jpg|
 Great auk|Great Auk (Pinguinis impennis) specimen, Kelvingrove, Glasgow - geograph.org.uk - 1108249.jpg|
@@ -137,7 +137,7 @@ Ichthyosaurus|Ichthyosaurus communis in London.jpg|
 Dilophosaurus|Life reconstruction of Dilophosaurus wetherilli.png|c
 Leedsichthys|Leedsichthys paleoart.jpg|
 Allosaurus|Female Allosaurus jimmadensi reconstruction.jpg|c
-Stegosaurus|Stegosaurus stenops Life Reconstruction.png|c
+Stegosaurus|Stegosaurus stenops Life Reconstruction.png|
 Brachiosaurus|Brachiosaurus NT new.jpg|c
 Diplodocus|Diplodocus carnegii flipped.jpg|c
 Archaeopteryx|Archaeopteryx Thermopolis specimen life reconstruction.jpg|c
@@ -145,7 +145,7 @@ Sarcosuchus|Sarcosuchus Illustration.jpg|
 Iguanodon|Iguanodon paleoart 2025.png|c
 Microraptor|Microraptor Restoration (cropped).png|c
 Spinosaurus|Life reconstruction of Spinosaurus aegyptiacus.png|c
-Argentinosaurus|Argentinosaurus BW.jpg|c
+Argentinosaurus|Argentinosaurus BW.jpg|
 Giganotosaurus|Giganotosaurus carolinii colored pencil drawing.jpg|c
 Velociraptor|Velociraptor recon.png|c
 Archelon|Archelon BW.jpg|

@@ -6,7 +6,10 @@
   "People ever born: Population Reference Bureau, 2022.",
   "Carbon dioxide: Antarctic ice cores; NOAA from 1958.",
   "Sea level: rounded from reconstructions of the last 130,000 years.",
-  "Cities: T. Chandler 1987 and later estimates; United Nations, World Urbanization Prospects 2025, for 2025."
+  "Cities: T. Chandler 1987 and later estimates; United Nations, World Urbanization Prospects 2025, for 2025.",
+  "How long dogs live: K. McMillan and others, Scientific Reports 2024. Cats: K. Teng and others, Journal of Feline Medicine and Surgery 2024. Horses, elephants and hens: rounded.",
+  "Shares of the world economy: A. Maddison (OECD) to 2001; International Monetary Fund for 2025; PwC, The World in 2050, for the forecast. The strongest power of an age is a judgement, and historians do not agree on it.",
+  "Everything about animals and robots after 2030 is a guess of this game."
  ],
  "stats": {
   "population": [
@@ -1793,6 +1796,842 @@
    "to": -1000000,
    "at": "street",
    "t": "Eagles are a danger. The skull of a child from Taung in South Africa has the marks of claws."
+  },
+  {
+   "from": 1990,
+   "to": 2300,
+   "at": "street",
+   "t": "The longest life of a person we are sure of: Jeanne Calment of Arles, 122 years."
+  },
+  {
+   "from": 2010,
+   "to": 2300,
+   "at": "street",
+   "t": "The oldest cat on record lived for 38 years. That is more than three times as long as most."
+  },
+  {
+   "from": 1990,
+   "to": 2300,
+   "at": "street",
+   "t": "A dog lives for about twelve and a half years. Small dogs have longer lives than large ones."
+  },
+  {
+   "from": 2016,
+   "to": 99999,
+   "at": "planet",
+   "t": "A Greenland shark can live for more than 270 years. It is not even grown up before it is about 150."
+  },
+  {
+   "from": 2007,
+   "to": 99999,
+   "at": "planet",
+   "t": "Bowhead whales can live for 200 years. Some carry the points of harpoons made before 1900."
+  },
+  {
+   "from": 2006,
+   "to": 99999,
+   "at": "planet",
+   "t": "A clam called Ming was 507 years old. People found that out by counting the rings on its shell."
+  },
+  {
+   "from": 2026,
+   "to": 2029,
+   "at": "planet",
+   "t": "On 13 April 2029 the asteroid Apophis flies by closer than our television satellites. It will miss."
+  },
+  {
+   "from": 2030,
+   "to": 2061,
+   "at": "planet",
+   "t": "Halley's comet turned round far out by Neptune in 2023. It is on its way back, and here in July 2061."
+  },
+  {
+   "from": 2030,
+   "to": 2084,
+   "at": "street",
+   "t": "In 2084 somebody on Mars could see the Earth cross the Sun, a small black dot with a smaller one beside it."
+  },
+  {
+   "from": 2030,
+   "to": 2114,
+   "at": "street",
+   "t": "A library in Oslo keeps a hundred books that nobody has read. They will be printed in 2114."
+  },
+  {
+   "from": 2030,
+   "to": 2115,
+   "at": "street",
+   "t": "There is a film that nobody may see before 2115. It lies in a safe that opens by itself."
+  },
+  {
+   "from": 2030,
+   "to": 2117,
+   "at": "planet",
+   "t": "The next time Venus crosses the Sun is in December 2117. Nobody who saw it in 2012 is likely to see it again."
+  },
+  {
+   "from": 2030,
+   "to": 2151,
+   "at": "street",
+   "t": "London has its next total eclipse of the Sun on 14 June 2151. The last one was in 1715."
+  },
+  {
+   "from": 2030,
+   "to": 2178,
+   "at": "planet",
+   "t": "In 2178 Pluto will have gone once round the Sun since we found it."
+  },
+  {
+   "from": 2030,
+   "to": 2287,
+   "at": "planet",
+   "t": "In August 2287 Mars comes a little closer than it did in 2003, and that was the closest in 60,000 years."
+  },
+  {
+   "from": 2030,
+   "to": 2640,
+   "at": "street",
+   "t": "In a church in Halberstadt an organ plays the slowest piece of music in the world. It ends in 2640."
+  },
+  {
+   "from": 2030,
+   "to": 2880,
+   "at": "planet",
+   "t": "The asteroid 1950 DA has a very small chance of hitting the Earth in March 2880."
+  },
+  {
+   "from": 2030,
+   "to": 3183,
+   "at": "street",
+   "t": "In a small town in Bavaria people build a pyramid of 120 blocks, one every ten years. It will be done in 3183."
+  },
+  {
+   "from": 2030,
+   "to": 6939,
+   "at": "street",
+   "t": "A time capsule lies under New York. It says when to open it: in 6939."
+  },
+  {
+   "from": 2030,
+   "to": 8113,
+   "at": "street",
+   "t": "In Atlanta there is a room that nobody may enter before 8113. It was closed in 1940."
+  },
+  {
+   "from": 2100,
+   "to": 4200,
+   "at": "planet",
+   "t": "Polaris has stood closest to the pole and is moving away. After the year 3000 another star, Errai, takes over."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "planet",
+   "t": "Radio waves of our first television programmes have passed thousands of stars."
+  },
+  {
+   "from": 2100,
+   "to": 99999,
+   "at": "street",
+   "t": "A letter made of glass can keep words for billions of years. Reading it is the hard part."
+  },
+  {
+   "from": 2150,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: a child is born who will live to be 130, and nobody thinks it is odd."
+  },
+  {
+   "from": 2200,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: a cat has its thirtieth birthday. It is given a fish and does not say thank you."
+  },
+  {
+   "from": 2300,
+   "to": 99999,
+   "at": "street",
+   "t": "A guess: school classes go to the Moon for a week. The food is still bad."
+  },
+  {
+   "from": 2500,
+   "to": 99999,
+   "at": "planet",
+   "t": "A guess: the first people whose grandparents were all born on Mars. They find the Earth too heavy."
   }
+ ],
+ "lives": {
+  "_note": "How long they live, on average, in years: [year, years]. Up to 2025 measured; people to 2100 by forecast of the United Nations; everything else after 2026 is a guess, and the game says so.",
+  "list": [
+   [
+    "People",
+    [
+     [
+      2020,
+      72
+     ],
+     [
+      2023,
+      73.2
+     ],
+     [
+      2050,
+      77
+     ],
+     [
+      2100,
+      82
+     ],
+     [
+      2200,
+      95
+     ],
+     [
+      2500,
+      108
+     ],
+     [
+      3000,
+      118
+     ],
+     [
+      5000,
+      130
+     ]
+    ],
+    2100
+   ],
+   [
+    "Dogs",
+    [
+     [
+      2020,
+      12.5
+     ],
+     [
+      2026,
+      12.5
+     ],
+     [
+      2100,
+      15
+     ],
+     [
+      2200,
+      18
+     ],
+     [
+      2500,
+      22
+     ],
+     [
+      5000,
+      28
+     ]
+    ],
+    2026
+   ],
+   [
+    "Cats",
+    [
+     [
+      2020,
+      11.7
+     ],
+     [
+      2026,
+      11.7
+     ],
+     [
+      2100,
+      15
+     ],
+     [
+      2200,
+      19
+     ],
+     [
+      2500,
+      24
+     ],
+     [
+      5000,
+      30
+     ]
+    ],
+    2026
+   ],
+   [
+    "Horses",
+    [
+     [
+      2020,
+      27
+     ],
+     [
+      2026,
+      27
+     ],
+     [
+      2100,
+      30
+     ],
+     [
+      2200,
+      33
+     ],
+     [
+      2500,
+      37
+     ],
+     [
+      5000,
+      42
+     ]
+    ],
+    2026
+   ],
+   [
+    "Elephants",
+    [
+     [
+      2020,
+      60
+     ],
+     [
+      2026,
+      60
+     ],
+     [
+      2100,
+      64
+     ],
+     [
+      2500,
+      72
+     ],
+     [
+      5000,
+      80
+     ]
+    ],
+    2026
+   ],
+   [
+    "Hens on a farm",
+    [
+     [
+      2020,
+      1.5
+     ],
+     [
+      2026,
+      1.5
+     ],
+     [
+      2100,
+      4
+     ],
+     [
+      2200,
+      8
+     ],
+     [
+      5000,
+      9
+     ]
+    ],
+    2026
+   ]
+  ]
+ },
+ "powers": [
+  [
+   -3100,
+   "Egypt",
+   "The first large state: one king from the sea to the first rapids of the Nile."
+  ],
+  [
+   -2330,
+   "Akkad",
+   "Sargon rules all of Mesopotamia. Perhaps the first empire."
+  ],
+  [
+   -2100,
+   "Ur",
+   "Its kings count every sheep. We still have the lists."
+  ],
+  [
+   -1990,
+   "Egypt",
+   "The Middle Kingdom, with forts far up the Nile."
+  ],
+  [
+   -1760,
+   "Babylon",
+   "Hammurabi writes his laws on a stone taller than a person."
+  ],
+  [
+   -1590,
+   "Egypt and the Hittites",
+   "Two great powers, and a long quarrel over Syria. It ends with a treaty; a copy hangs in the United Nations."
+  ],
+  [
+   -1150,
+   "Nobody",
+   "Within a lifetime nearly all the great states of the eastern Mediterranean fall. Nobody knows for certain why."
+  ],
+  [
+   -880,
+   "Assyria",
+   "The largest army of its time, with roads and post riders."
+  ],
+  [
+   -609,
+   "Babylon",
+   "Nebuchadnezzar builds the blue gate."
+  ],
+  [
+   -539,
+   "Persia",
+   "From the Indus to the Aegean. It was the largest realm there had ever been."
+  ],
+  [
+   -331,
+   "Macedon",
+   "Alexander takes Persia in ten years, and dies at 32."
+  ],
+  [
+   -304,
+   "The Maurya of India",
+   "Nearly all of India. Ashoka gives up war and has it carved into rocks."
+  ],
+  [
+   -221,
+   "China",
+   "Qin Shi Huang makes one country out of seven, and one script."
+  ],
+  [
+   -146,
+   "Rome and China",
+   "Each knows of the other only by rumour, and by silk."
+  ],
+  [
+   395,
+   "The Gupta of India",
+   "Their scholars reckon with a zero."
+  ],
+  [
+   500,
+   "Constantinople and Persia",
+   "Two old rivals, equally strong."
+  ],
+  [
+   630,
+   "China",
+   "The Tang. Their capital has a million people."
+  ],
+  [
+   680,
+   "China and the Caliphate",
+   "From Spain to the Pacific there are only two great realms, or nearly."
+  ],
+  [
+   960,
+   "China",
+   "The Song have paper money, gunpowder and the compass."
+  ],
+  [
+   1220,
+   "The Mongols",
+   "The largest realm in one piece there has ever been."
+  ],
+  [
+   1368,
+   "China",
+   "The Ming. They send out the largest wooden ships ever built."
+  ],
+  [
+   1520,
+   "China and the Ottomans",
+   "While Spain and Portugal divide up the oceans."
+  ],
+  [
+   1650,
+   "China and the Mughals of India",
+   "Together they make nearly half of everything in the world."
+  ],
+  [
+   1757,
+   "China",
+   "The Qing rule a third of all people."
+  ],
+  [
+   1815,
+   "Great Britain",
+   "It rules the sea, and later a quarter of the land."
+  ],
+  [
+   1945,
+   "The United States and the Soviet Union",
+   "They hold each other in check with nuclear weapons."
+  ],
+  [
+   1991,
+   "The United States",
+   "The only one left of the two."
+  ],
+  [
+   2014,
+   "The United States and China",
+   "By dollars the United States is ahead. By what the money buys at home, it has been China since about 2014 to 2016."
+  ]
+ ],
+ "wealth": {
+  "_note": "Share of the world economy in percent, by what money buys. To 2001: A. Maddison, The World Economy (OECD 2001, 2003); 2025: International Monetary Fund; 2050: forecast of PwC, The World in 2050 (2017). Within the borders of today. Rounded.",
+  "rows": [
+   [
+    1,
+    [
+     [
+      "India",
+      33
+     ],
+     [
+      "China",
+      26
+     ]
+    ]
+   ],
+   [
+    1000,
+    [
+     [
+      "India",
+      29
+     ],
+     [
+      "China",
+      23
+     ]
+    ]
+   ],
+   [
+    1500,
+    [
+     [
+      "China",
+      25
+     ],
+     [
+      "India",
+      24
+     ]
+    ]
+   ],
+   [
+    1600,
+    [
+     [
+      "China",
+      29
+     ],
+     [
+      "India",
+      22
+     ]
+    ]
+   ],
+   [
+    1700,
+    [
+     [
+      "India",
+      24
+     ],
+     [
+      "China",
+      22
+     ]
+    ]
+   ],
+   [
+    1820,
+    [
+     [
+      "China",
+      33
+     ],
+     [
+      "India",
+      16
+     ],
+     [
+      "Russia",
+      5
+     ],
+     [
+      "Great Britain",
+      5
+     ]
+    ]
+   ],
+   [
+    1870,
+    [
+     [
+      "China",
+      17
+     ],
+     [
+      "India",
+      12
+     ],
+     [
+      "Great Britain",
+      9
+     ],
+     [
+      "United States",
+      9
+     ]
+    ]
+   ],
+   [
+    1913,
+    [
+     [
+      "United States",
+      19
+     ],
+     [
+      "China",
+      9
+     ],
+     [
+      "Germany",
+      9
+     ],
+     [
+      "Russia",
+      9
+     ]
+    ]
+   ],
+   [
+    1950,
+    [
+     [
+      "United States",
+      27
+     ],
+     [
+      "Soviet Union",
+      10
+     ],
+     [
+      "Great Britain",
+      7
+     ],
+     [
+      "China",
+      5
+     ]
+    ]
+   ],
+   [
+    1973,
+    [
+     [
+      "United States",
+      22
+     ],
+     [
+      "Soviet Union",
+      9
+     ],
+     [
+      "Japan",
+      8
+     ],
+     [
+      "China",
+      5
+     ]
+    ]
+   ],
+   [
+    2001,
+    [
+     [
+      "United States",
+      21
+     ],
+     [
+      "China",
+      12
+     ],
+     [
+      "Japan",
+      7
+     ],
+     [
+      "India",
+      5
+     ]
+    ]
+   ],
+   [
+    2025,
+    [
+     [
+      "China",
+      20
+     ],
+     [
+      "United States",
+      15
+     ],
+     [
+      "India",
+      9
+     ]
+    ]
+   ],
+   [
+    2050,
+    [
+     [
+      "China",
+      20
+     ],
+     [
+      "India",
+      15
+     ],
+     [
+      "United States",
+      12
+     ]
+    ]
+   ]
+  ]
+ },
+ "tallest": [
+  [
+   -2650,
+   "The Pyramid of Djoser",
+   62
+  ],
+  [
+   -2560,
+   "The Great Pyramid",
+   147
+  ],
+  [
+   1311,
+   "Lincoln Cathedral, about",
+   160
+  ],
+  [
+   1549,
+   "St Mary's Church in Stralsund",
+   151
+  ],
+  [
+   1647,
+   "Strasbourg Cathedral",
+   142
+  ],
+  [
+   1880,
+   "Cologne Cathedral",
+   157
+  ],
+  [
+   1884,
+   "The Washington Monument",
+   169
+  ],
+  [
+   1889,
+   "The Eiffel Tower",
+   300
+  ],
+  [
+   1930,
+   "The Chrysler Building",
+   319
+  ],
+  [
+   1931,
+   "The Empire State Building",
+   381
+  ],
+  [
+   1971,
+   "The World Trade Center",
+   417
+  ],
+  [
+   1974,
+   "The Sears Tower",
+   442
+  ],
+  [
+   1998,
+   "The Petronas Towers",
+   452
+  ],
+  [
+   2004,
+   "Taipei 101",
+   508
+  ],
+  [
+   2010,
+   "Burj Khalifa",
+   828
+  ]
+ ],
+ "sums": [
+  [
+   -3000,
+   "on fingers, with pebbles"
+  ],
+  [
+   -500,
+   "on a counting board"
+  ],
+  [
+   1642,
+   "with cogwheels",
+   "Pascal built a machine that adds."
+  ],
+  [
+   1945,
+   "5,000 a second",
+   "ENIAC, as large as a flat."
+  ],
+  [
+   1976,
+   "160 million a second",
+   "The Cray-1."
+  ],
+  [
+   1997,
+   "a million million a second",
+   "ASCI Red. A games console could do as much a few years later."
+  ],
+  [
+   2008,
+   "a thousand million million a second",
+   "Roadrunner."
+  ],
+  [
+   2022,
+   "a million million million a second",
+   "Frontier. Everybody on Earth would need four years for that, doing one sum a second."
+  ]
  ]
 }

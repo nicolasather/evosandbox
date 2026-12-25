@@ -1,3 +1,12 @@
+## Animals in their true shape, times to come, and who was strongest (2026-12-25, second round)
+- Earth, on the ground: no more photographs squeezed into a dashed box. A picture whose background is plain is cut free of it (`components/kardashev/cutout.ts`); every other animal, and things that were an empty box, are drawn in their own shape at their right size (`silhouettes.ts`, 160 animals).
+- Earth, after 2030: "Perhaps about then", 35 robots and animals, each with a place one can go to. All are marked as a guess (`tools/earth/future.txt`).
+- Earth: how long people, dogs, cats, horses, elephants and hens live, from today into the future. What is a guess has a question mark.
+- Earth: the strongest power of each age since 3100 BCE, and shares of the world economy with bars from the year 1 to a forecast for 2050. The tallest thing built and the fastest at sums stand among the figures. 27 more facts, most of them about dates that lie ahead.
+- Top bar: opens after half a second.
+- Exhibit: tags, buttons and paths not walked yet are readable. Inventory: larger drawings with thicker lines, also of what is used up.
+- Background: quieter behind the pieces in every theme, most of all in Neon, Pixel and Cartoon; the words at the foot stand on their own ground.
+
 ## Quicker top bar, readable lists, a background one can put away (2026-12-25)
 - The top bar opens after the mouse has rested at the top edge for one second instead of two, and slides down in half the time.
 - Inventory and Archive: stronger and larger letters in every theme. Entries not found yet keep a faint drawing, but their words are readable.

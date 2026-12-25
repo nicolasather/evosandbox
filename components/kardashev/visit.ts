@@ -7,6 +7,7 @@ import { metres } from './ground2d';
 export interface Visit {
   key: string; title: string; /** where, in words */ at: string; p: readonly [number, number]; scene: string; text: string; more?: string;
   fig?: Place['f']; beast?: Beast & { n: string }; lines?: string[];
+  /** nobody knows: a guess about times to come */ guess?: boolean;
   /** when it lived or lasted: the clock is turned into that time if it stands outside; the bar marks it */
   from?: number; to?: number;
   event?: WorldEvent;
@@ -22,9 +23,10 @@ export const ofEvent = (e: WorldEvent): Visit => ({ key: e.id, title: e.n, at: e
 export const weight = (kg: number): string => (kg >= 1000 ? `${+(kg / 1000).toFixed(1)} tonnes` : kg >= 1 ? `${Math.round(kg)} kg` : `${Math.round(kg * 1000)} g`);
 /** "2.9 m to the shoulder", and beside a person of 70 kg */
 export function bodyLines(b: Beast): string[] {
-  const [k, m] = b.s, out = [`${metres(m)} ${k === 's' ? 'to the shoulder' : k === 't' ? 'tall' : k === 'w' ? 'from wing tip to wing tip' : 'long'}`];
+  const [k, m] = b.s, out = [`${metres(m)} ${k === 's' ? 'to the shoulder' : k === 't' ? 'tall' : k === 'w' ? (b.shape === 'drone' ? 'wide' : 'from wing tip to wing tip') : 'long'}`];
   if (b.kg) out.push(`${weight(b.kg)}${b.kg >= 140 ? `, as much as ${Math.round(b.kg / 70).toLocaleString('en-US')} people` : ''}`); return out;
 }
 export const ofAnimal = (a: Animal): Visit => ({ key: `a:${a.n}`, title: a.n, at: a.where, p: a.p, scene: a.h ?? 'savanna', text: a.t, beast: a, lines: bodyLines(a), from: a.from, to: a.gone });
+export const ofFuture = (a: Animal): Visit => ({ ...ofAnimal(a), key: `z:${a.n}`, guess: true });
 export const ofKin = (k: Kin): Visit => ({ key: `k:${k.n}`, title: k.n, at: k.tag, p: k.p, scene: k.role === 'us' ? 'camp' : k.p[0] > 40 ? 'cave' : 'savanna', text: k.t, beast: k, lines: bodyLines(k), from: k.from, to: k.to ?? 2030 });
 export const ofCity = (r: Row, p: readonly [number, number], year: number): Visit => ({ key: `c:${r.value}`, title: r.value, at: r.value, p, scene: year > 1880 ? 'city' : 'town', text: `The largest city of its time: ${r.note}.`, more: year < 1800 ? 'A city that size needs grain from far away, and somebody who keeps count of it.' : 'More people live here than lived on the whole Earth for most of our history.' });

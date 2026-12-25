@@ -36,6 +36,16 @@
 .kin li[data-role=us] em{font-size:16px;font-weight:700;color:#fffaf0}
 .kin li[data-role=us] p{color:#f0ebe2}
 .kin .wait{margin:11px 0 0;font:600 14.5px/1.4 var(--fs-ui);color:#f3cf9d}
+.might{margin-top:22px;padding-top:14px;border-top:2px solid rgba(243,207,157,.55)}
+.who{margin:0 0 10px;font-size:14.5px;line-height:1.42;color:#e9e5dd}
+.who b{display:block;font:400 25px/1.12 var(--fs-display,serif);color:#ffe2b8;margin-bottom:3px}
+.might ol{margin:0;padding:0;list-style:none}
+.might li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 6.4em;align-items:center;gap:10px;padding:4px 0;font:600 14px/1.3 var(--fs-ui);color:#fffaf0}
+.might li i{height:9px;background:rgba(233,229,221,.14)}
+.might li u{display:block;height:100%;background:#f3cf9d}
+.might li u[data-guess]{background:repeating-linear-gradient(115deg,#8fd0ee 0 5px,rgba(143,208,238,.45) 5px 9px)}
+.might li em{white-space:nowrap;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.might small{display:block;margin-top:7px;font-size:12.5px;line-height:1.4;color:#c9c3b8}
 .fact,.zoo{margin-top:22px;padding-top:14px;border-top:2px solid rgba(243,207,157,.55)}
 .fact p{margin:0;min-height:5.6em;font-size:18px;font-weight:600;color:#fffaf0;line-height:1.42;animation:esIn .7s ease-out both}
 .fact p b{display:block;font:400 13px var(--fs-mono);color:#f3cf9d;margin-bottom:3px}

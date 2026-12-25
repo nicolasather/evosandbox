@@ -48,8 +48,9 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Tab Earth: bảng số liệu bên phải ở `data/earth/story.json`; số cũ là ước tính, có ghi nguồn. Phần còn lại ở `data/earth/world.json`, dựng bằng `python3 tools/earth/build.py` từ các file text trong `tools/earth/` (sửa ở đó, không sửa json).
 - Tab Earth (vòng 6): xuống mặt đất `components/kardashev/Descent.tsx` + `ground2d.ts` (vẽ bằng code, không sinh ảnh); trước loài người `paleo.ts`, `oldEarth.ts`; sự kiện thiên nhiên `nature.ts`. Ảnh động vật tải từ Wikimedia Commons lúc chạy (`lib/earth/pictures.ts`), luôn hiện tác giả và giấy phép.
 - Đã bỏ hẳn theo yêu cầu anh Tuấn: thanh Hands (kỹ thuật tay), Toolmaker/narrator. Không thêm lại. Game chạy engine với `hands: false`.
+- Con vật đứng cạnh người: ảnh tách được nền thì dùng ảnh, còn lại vẽ dáng ở `components/kardashev/silhouettes.ts` (con vật mới phải có dáng). Con vật và robot tương lai: `tools/earth/future.txt`, luôn ghi là phỏng đoán.
 - Thang Kardashev: tất cả món cộng lại = 2 (`ceiling` trong `data/kardashev/config.json`).
-- Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 2 giây mới mở.
+- Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 0,5 giây mới mở (đổi 25/12/2026).
 
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)

@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import world from '@/data/earth/world.json';
 import { yearText } from '@/lib/kardashev';
 import { agoText, deepAnimalsAt, deepFactsAt, deepRows, eventsAt, type WorldEvent } from '@/lib/kardashev/deep';
-import { animalsAt, countText, factsAt, goneText, kinAt, rareAt, rowsAt, SOURCES, untilUs, type Animal, type Row } from '@/lib/kardashev/story';
+import { animalsAt, countText, factsAt, futureAt, goneText, kinAt, livesAt, mightAt, rareAt, rowsAt, SOURCES, untilUs, type Animal, type Row } from '@/lib/kardashev/story';
 import { hasPicture, picture, type Picture } from '@/lib/earth/pictures';
 import { Count } from '@/components/Count';
-import { ofAnimal, ofCity, ofEvent, ofFact, ofKin, type Visit } from './visit';
+import { ofAnimal, ofCity, ofEvent, ofFact, ofFuture, ofKin, type Visit } from './visit';
 import css from './EarthStory.module.css';
 
 /* Beside the globe, when one comes closer: what the world was like in the year on the clock, and how that stands beside today. Figures,
@@ -47,8 +47,9 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
   const y = Math.round(year);
   const rows = useMemo(() => (deep ? deepRows(y) : rowsAt(y, k)), [y, k, deep]), facts = useMemo(() => (deep ? deepFactsAt(y) : factsAt(y, near)), [y, near, deep]), zoo = useMemo(() => (deep ? deepAnimalsAt(y) : animalsAt(y)), [y, deep]), rare = useMemo(() => (deep ? [] : rareAt(y)), [y, deep]);
   const kin = useMemo(() => (deep ? [] : kinAt(y)), [y, deep]), events = useMemo(() => eventsAt(y, until), [y, until]);
+  const soon = useMemo(() => (deep ? [] : futureAt(y)), [y, deep]), lives = useMemo(() => (deep ? [] : livesAt(y)), [y, deep]), might = useMemo(() => (deep ? null : mightAt(y)), [y, deep]), [turn, setTurn] = useState(0);
   const [fact, setFact] = useState(0), [beast, setBeast] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(false), [run, setRun] = useState(0);
-  const [was, setWas] = useState({ y, near, shown: false }); if (was.near !== near || was.shown !== shown || Math.abs(was.y - y) > Math.max(2, Math.abs(2026 - y) * 0.02)) { if (shown && !was.shown) setRun(n => n + 1); if (was.near !== near || Math.abs(was.y - y) > 2) { setFact(0); setBeast(0); } setWas({ y, near, shown }); }
+  const [was, setWas] = useState({ y, near, shown: false }); if (was.near !== near || was.shown !== shown || Math.abs(was.y - y) > Math.max(2, Math.abs(2026 - y) * 0.02)) { if (shown && !was.shown) setRun(n => n + 1); if (was.near !== near || Math.abs(was.y - y) > 2) { setFact(0); setBeast(0); setTurn(0); } setWas({ y, near, shown }); }
   useEffect(() => { if (!shown || hold || reduced()) return; const t = window.setInterval(() => setFact(i => i + 1), TURN_MS); return () => window.clearInterval(t); }, [shown, hold, fact]);
   const f = facts.length ? facts[fact % facts.length] : null, trip = f && ofFact(f);
   const gone = zoo.alive.length > 0, list = gone ? zoo.alive : zoo.lost, page = 3, pages = Math.max(1, Math.ceil(list.length / page)), some = list.slice((beast % pages) * page, (beast % pages) * page + page);
@@ -62,6 +63,27 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
       <div className={css.in}>
         <h3>{now ? 'The world today' : deep ? `The world ${when}` : y > 2030 ? `The world around ${when}` : `The world in ${when}`}</h3>
         <dl className={css.rows}>{rows.map(r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; })}</dl>
+        {might && (
+          <section className={css.might} data-testid="earth-might">
+            <h4>{y > 2030 ? 'Largest economies to come' : 'The strongest of its time'}</h4>
+            {might.who && <p className={css.who}><b>{might.who}</b>{might.why}</p>}
+            {might.rows.length > 0 && <><ol>{might.rows.map(r => <li key={r.n}><span>{r.n}</span><i aria-hidden="true"><u style={{ width: `${r.share * 100}%` }} /></i><em>{r.pct}%</em></li>)}</ol><small>Share of all that the world makes. {might.about}. Rounded.</small></>}
+          </section>
+        )}
+        {lives.length > 0 && (
+          <section className={css.might} data-testid="earth-lives">
+            <h4>How long they live<span>{lives.every(l => l.guess) ? 'all a guess' : ''}</span></h4>
+            <ol>{lives.map(l => <li key={l.n}><span>{l.n}</span><i aria-hidden="true"><u style={{ width: `${Math.max(1.5, l.share * 100)}%` }} data-guess={l.guess || undefined} /></i><em>{l.years < 20 ? +l.years.toFixed(1) : Math.round(l.years)} years{l.guess && ' ?'}</em></li>)}</ol>
+            {lives.some(l => l.guess) && <small>With a question mark: a guess. People to 2100: a forecast of the United Nations.</small>}
+          </section>
+        )}
+        {soon.length > 0 && (
+          <section className={css.zoo} data-testid="earth-future">
+            <h4>Perhaps about then<span>a guess{soon.length > 3 ? `, ${(turn % Math.ceil(soon.length / 3)) + 1} of ${Math.ceil(soon.length / 3)}` : ''}</span></h4>
+            <ul>{soon.slice((turn % Math.ceil(soon.length / 3)) * 3, (turn % Math.ceil(soon.length / 3)) * 3 + 3).map(a => <li key={a.n}><b>{a.n}</b><i>{a.robot ? 'Robot' : 'Animal'}. {a.where}.</i>{a.t}{onVisit && <button type="button" className={css.go} onClick={go(ofFuture(a))}>Go and see</button>}</li>)}</ul>
+            {soon.length > 3 && <button type="button" onClick={() => setTurn(i => i + 1)}>More of them</button>}
+          </section>
+        )}
         {kin.length > 0 && y < 1950 && (
           <section className={css.kin} data-testid="earth-kin">
             <h4>{kin.length > 1 ? 'Kinds of humans' : 'One kind of human is left'}<span>{kin.length > 1 ? countText(kin.length) : ''}</span></h4>

@@ -35,6 +35,8 @@ events = [clean({'y': int(y), 'n': n, 'k': k, 'at': pl, 'p': at(p), 'z': int(z),
 events.sort(key=lambda e: e['y'])
 kin = [clean({'n': n, 'w': w, 'p': at(p), 's': size(s), 'kg': num(kg), 'role': r, 'tag': tag, 't': t}) for n, w, p, s, kg, r, tag, t in rows('kin.txt', 8)]
 assert {k['n'] for k in kin} == {h[0] for h in story['humans']}
+# times to come: guesses, and marked as such
+future = [clean({'n': n, 'from': int(a), 'gone': int(b), 'where': wh, 'shape': sh, 'robot': 1 if k == 'robot' else None, 'p': at(p), 's': size(s), 'kg': num(kg), 'h': h, 't': t, 'w': ''}) | {'w': ''} for n, a, b, wh, sh, k, p, s, kg, h, t in rows('future.txt', 11)]
 L = json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))
 # the ground they stood on, for the picture of the place (same words as the scenes of the facts)
 HOME = {
@@ -52,6 +54,6 @@ for n, a in [*zoo.items(), *((a['n'], a) for a in new + deep)]: a['h'] = ground.
 pics = {w: [f, 1] if c else [f] for w, f, c in rows('pictures.txt', 3)}
 wanted = {a['w'] for a in [*zoo.values(), *new, *deep, *kin]}; print('no picture:', sorted(wanted - set(pics))); assert not set(pics) - wanted, set(pics) - wanted
 out = {'_note': 'Built by tools/earth/build.py from tools/earth/*.txt and lines.json: change it there. Years: negative = BCE. s = size in metres (s shoulder, t tall, l long, w wings); w = article in the English Wikipedia, pics = the picture of an article on Wikimedia Commons (1 = the animal stands free). Figures and dates are rounded, from general knowledge; the sources of the lines are in lines.json.',
-       **L, 'kin': kin, 'pics': pics, 'zoo': zoo, 'animals': new, 'deepAnimals': deep, 'facts': facts, 'tales': tales, 'deepFacts': deep_facts, 'events': events}
+       **L, 'kin': kin, 'pics': pics, 'zoo': zoo, 'animals': new, 'deepAnimals': deep, 'facts': facts, 'tales': tales, 'deepFacts': deep_facts, 'events': events, 'future': future}
 json.dump(out, open(os.path.join(ROOT, 'data/earth/world.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({k: len(v) for k, v in out.items() if hasattr(v, '__len__')})

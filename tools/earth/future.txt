@@ -1,0 +1,36 @@
+# what may be alive or at work in times to come. All of it is a guess, and the game says so: name|from|to (99999 = still there)|where|shape (silhouettes.ts)|robot or animal|lat,lon|size|kg|scene|text
+Delivery drone|2030|2160|Over every town|drone|robot|48.9,2.4|w1.2|6|city|It brings bread, medicine and the wrong parcel. Pigeons have learned to ride on it.
+House robot|2032|2250|Kitchens everywhere|helper|robot|35.7,139.7|t1.5|45|room|It folds the washing, slowly. Children teach it jokes, and it tells them at the wrong moment.
+Rescue dog robot|2030|2300|Earthquakes, mines, fires|robodog|robot|38,37|s0.6|32|town|It crawls in where nobody else may go. It has no nose, so real dogs still work beside it.
+Reef keeper|2040|2400|The Great Barrier Reef|robofish|robot|-18.3,147.7|l0.8|9|sea|It plants corals bred for warm water, one by one, a thousand a day.
+Beach crab robot|2040|2500|Shores of the Pacific|crawler|robot|21.3,-157.8|l0.6|14|shore|It sifts plastic out of the sand at night, when the turtles are not there.
+Woolly elephant|2060|99999|Siberia and Canada|mammoth|animal|68.7,161.5|s2.7|5000|snow|An elephant with some genes of the mammoth. People have been working on it since the 2010s.
+Thylacine, bred again|2080|99999|Tasmania|dog|animal|-42,146.5|s0.6|18|forest|Not the old one, only as near to it as its genes allow. It has nobody to teach it how to hunt.
+Bee robot|2055|2350|Orchards|robobee|robot|36.7,-119.8|l0.04|0.002|field|It helps out where bees are few. The bees are better at it, and they make honey.
+Forest planter|2060|2600|The edge of the Sahara|crawler|robot|14.5,2|l2.5|400|savanna|It walks, digs, drops a seed and pours a cup of water. Then it takes six steps and does it again.
+Carbon tree|2070|2500|Iceland|tower|robot|64,-21.4|t12|9000|rock|A tower that does what a tree does, faster: it takes carbon dioxide from the air. It gives no shade and no apples.
+Talking dog|2110|99999|Every home that wants one|dog|animal|51.5,-0.1|s0.55|25|town|A collar turns its barking into words. Most of them are "food", "outside" and "you".
+City falcon|2100|99999|Towers all over the world|flyer|animal|40.7,-74|w1.1|1|city|Peregrines already nest on skyscrapers today. In the cities to come they may be the commonest bird of prey.
+Heat-proof coral fish|2120|99999|The Red Sea|fish|animal|27.8,34.3|l0.25|0.4|sea|The reefs of the northern Red Sea stand warm water better than any others. Life may spread again from there.
+Nurse robot|2105|2700|Hospitals|helper|robot|1.3,103.8|t1.65|60|room|It never sleeps and never forgets a pill. It still calls a person when somebody is afraid.
+Tower climber|2110|2900|Cities a kilometre high|crawler|robot|25.2,55.3|l3|700|city|It washes, paints and mends what nobody can reach. On windy days it holds on and waits.
+Deep-sea walker|2115|3200|The Pacific floor, 6 km down|crawler|robot|13,-130|l4|2500|sea|It maps the last blank places of the Earth. It meets new animals nearly every day.
+Cloud ship|2130|2800|Over the oceans|drone|robot|-10,-90|w40|3000|sky|It sprays salt water to make clouds whiter, so that they throw back more sunlight.
+Swimming rat|2150|99999|Drowned harbours|beaver|animal|29.9,-90.1|l0.7|3|flood|Rats manage everywhere. Where streets have become canals, those with broad feet do best.
+Moon digger|2140|99999|The Moon|builder|robot|0.7,23.5|t2.2|1800|space|It bakes moon dust into bricks. In the low weight up there it can lift six times as much.
+Ice guard|2160|3000|Greenland|walker|robot|72,-40|t9|12000|ice|It pumps sea water on top of the ice in winter, where it freezes. A slow way of mending a glacier.
+Asteroid miner|2200|99999|Between Mars and Jupiter|crawler|robot|0,120|l18|60000|space|It holds on with its legs, for there is hardly any weight. It sends metal home, one parcel in ten years.
+Mars rover's grandchild|2180|99999|Mars|crawler|robot|18.4,77.5|l3|900|desert|It looks after the old rovers and brushes the dust from their panels. Visitors like that.
+Library robot|2220|99999|Svalbard|helper|robot|78.2,15.5|t1.7|80|cave|It copies everything anybody ever wrote onto something new, every thirty years, for ever.
+Snowless hare|2200|99999|Scandinavia|mouse|animal|61,9|l0.6|4|forest|Its forefathers turned white in winter. Where no snow lies any more, brown ones live longer.
+Repair swarm|2300|99999|In the walls of houses|swarm|robot|52.5,13.4|l0.02|0.001|room|A thousand machines like grains of sand. They mend a crack before anybody has seen it.
+Whale speaker|2250|99999|The North Atlantic|robofish|robot|64,-24|l6|2200|sea|It swims with the whales and has learned what they say. Mostly it is where they are, and who they are.
+Low-gravity cat|2400|99999|The Moon and Mars|cat|animal|0,-20|s0.35|4|space|Born where everything weighs less, it has long thin legs and jumps six metres. It still does not come when called.
+City builder|2350|99999|Wherever a town is wanted|builder|robot|24,54|t30|90000|desert|It prints a house in a morning and a street in a week. People still argue about the colour.
+Glider squirrel|2600|99999|The forests of Canada|bat|animal|54,-115|w0.8|1|forest|Flying squirrels exist today. With more gaps between the trees, the best gliders get the nuts.
+Sun-ring keeper|2700|99999|In orbit round the Sun|drone|robot|0,0|w120|40000|space|It turns mirrors as large as towns so that they always face the light.
+Garden walker|2500|99999|Between two forests|walker|robot|-3,-60|t14|20000|jungle|A garden on legs. It carries seeds and frogs from one piece of forest to the next.
+Star seed|3000|99999|On the way to another star|swarm|robot|30,-60|l0.1|0.004|space|A machine as light as a letter, pushed by light. It takes twenty years to the next star, and says one word when it gets there.
+Shore ape|4000|99999|The coast of West Africa|ape|animal|5,-4|t1.4|50|shore|Chimpanzees already use stone tools and wade for food. In two thousand years they may have learned more.
+Old machine|3500|99999|A museum|robodog|robot|51.5,-0.1|s0.6|30|room|The first rescue robot, still running. Children are allowed to throw it a ball.
+Dwarf mammoth|5000|99999|An island in the Arctic|mammoth|animal|71,-179.5|s1.3|700|snow|On islands large animals grow small in a few thousand years. It has happened to elephants before.

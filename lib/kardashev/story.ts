@@ -12,15 +12,17 @@ export interface Versus { text: string; way: 'more' | 'less' | 'same'; /** then 
 export interface Row { id: string; label: string; value: string; note?: string; vs?: Versus }
 export interface Place { /** where */ at: string; p: readonly [number, number]; /** the ground there (components/kardashev/ground2d) */ s: string; /** what to measure a person against, in metres */ f?: { k: 'thing' | 'ice' | 'drop' | 'plume' | 'crater' | 'wave'; m: number; l: string }; m?: string }
 /** size: s = to the shoulder, t = tall, l = long, w = between the wing tips, in metres; h = the ground it lived on; w = its picture */
-export interface Beast { w: string; p: readonly [number, number]; s: readonly [string, number]; kg?: number; h?: string }
-export interface Animal extends Beast { n: string; from: number; gone: number; where: string; t: string }
+export interface Beast { w: string; p: readonly [number, number]; s: readonly [string, number]; kg?: number; h?: string; /** how to draw it when no picture can stand there (components/kardashev/silhouettes) */ shape?: string }
+export interface Animal extends Beast { n: string; from: number; gone: number; where: string; t: string; robot?: 1 }
 export interface Kin extends Beast { n: string; role: 'us' | 'ancestor' | 'cousin'; tag: string; t: string; from: number; to: number | null }
 export interface Rare { n: string; where: string; t: string }
 export interface Fact { t: string; when?: string; d?: string; at: 'planet' | 'street'; place?: Place; /** the year to turn the clock to, when it is another one */ y?: number }
 
-const W = world as unknown as { zoo: Record<string, Beast>; animals: Animal[]; kin: Omit<Kin, 'from' | 'to'>[]; facts: Place[]; tales: Place[]; today: Record<string, number> } & Record<'temp' | 'farm' | 'read' | 'child' | 'iceland', Line> & { fast: [number, number, string][]; word: [number, string][]; cities: Record<string, [number, number]>; deepSources: string[] };
+const W = world as unknown as { zoo: Record<string, Beast>; animals: Animal[]; kin: Omit<Kin, 'from' | 'to'>[]; facts: Place[]; tales: Place[]; today: Record<string, number> } & Record<'temp' | 'farm' | 'read' | 'child' | 'iceland', Line> & { fast: [number, number, string][]; word: [number, string][]; cities: Record<string, [number, number]>; deepSources: string[]; future: Animal[] };
 export const SOURCES: readonly string[] = [...file.sources, ...world.deepSources];
 export const ANIMALS: readonly Animal[] = [...file.animals.map(a => ({ ...a, ...W.zoo[a.n] })), ...W.animals].sort((a, b) => a.gone - b.gone);
+/** animals and robots of times to come: every one a guess */
+export const FUTURE: readonly Animal[] = W.future;
 const KIN: readonly Kin[] = (file.humans as [string, number, number | null][]).map(([n, from, to]) => ({ ...W.kin.find(k => k.n === n)!, from, to }));
 const S = file.stats as unknown as Record<'population' | 'life' | 'born' | 'co2' | 'sea' | 'town', Line>;
 const LAST_FORECAST = 2100, TODAY = 2025;
@@ -78,9 +80,33 @@ export function rowsAt(year: number, k: number): Row[] {
   const sea = on(S.sea, y); if (sea !== null && Math.abs(sea) >= 1) out.push({ id: 'sea', label: 'The sea stands', value: `${Math.round(Math.abs(sea))} m ${sea < 0 ? 'lower' : 'higher'}`, note: sea <= -30 ? 'Than today. One can walk from France to England.' : 'Than today.' });
   const fast = y > TODAY ? undefined : [...W.fast].reverse().find(f => f[0] <= y); if (fast) out.push({ id: 'fast', label: 'Fastest a person has been', value: `${fast[1].toLocaleString('en-US')} km/h`, note: fast[1] < 6 ? 'On foot, for a day. A sprint makes 30.' : fast[2] });
   const word = y > TODAY ? undefined : [...W.word].reverse().find(f => f[0] <= y); if (word && y > -100_000) out.push({ id: 'word', label: 'News travels', value: word[1] });
+  const tall = y > TODAY ? undefined : last(file.tallest as [number, string, number][], y); if (tall) out.push({ id: 'tall', label: 'Tallest thing built', value: `${tall[2]} m`, note: tall[1] });
+  const sums = y > TODAY ? undefined : last(file.sums as [number, string, string?][], y); if (sums) out.push({ id: 'sums', label: 'Fastest at sums', value: sums[1], note: sums[2] });
   if (!pop && y > 0) out.push({ id: 'power', label: 'If there are ten billion', value: `${people(wattsOf(k) / 1e10)} watts each`, note: 'It was about 2,400 in 2025.' });
   const born = on(S.born, y, true); if (born) out.push({ id: 'born', label: 'People born so far, ever', value: people(born) });
   return out;
+}
+
+/** the newest entry of a list that has begun by then */
+function last<T extends readonly [number, ...unknown[]]>(list: readonly T[], y: number): T | undefined { return [...list].reverse().find(q => q[0] <= y); }
+
+export interface Life { n: string; years: number; guess: boolean; /** of the longest in the list, 0..1 */ share: number }
+/** How long they live, from today on: measured, then a forecast (people), then a guess. */
+export function livesAt(year: number): Life[] {
+  if (year < 2020) return []; const list = file.lives.list as unknown as [string, Line, number][];
+  const all = list.map(([n, line, sure]) => ({ n, years: on(line, Math.min(year, line[line.length - 1][0])) ?? line[0][1], guess: year > sure })), top = Math.max(...all.map(a => a.years)); return all.map(a => ({ ...a, share: a.years / top }));
+}
+export interface Might { /** the strongest power of the age, by common judgement */ who?: string; why?: string; /** shares of the world economy, the largest first */ rows: { n: string; pct: number; share: number }[]; about?: string }
+/** Who was strongest: one name by judgement, and the largest economies by estimate; null before there were states, and when nobody can know. */
+export function mightAt(year: number): Might | null {
+  const y = Math.round(year), p = y > 2030 ? undefined : last(file.powers as [number, string, string][], y), all = file.wealth.rows as unknown as [number, [string, number][]][];
+  const near = y < 1 || y > 2075 ? undefined : all.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a)); if (!p && !near) return null; const top = near ? near[1][0][1] : 1;
+  return { who: p?.[1], why: p?.[2], rows: (near?.[1] ?? []).map(([n, pct]) => ({ n, pct, share: pct / top })), about: near && (near[0] > TODAY ? `A forecast for ${near[0]}, made in 2017` : near[0] === TODAY ? 'In 2025, by what money buys' : `Estimates for ${near[0] < 1000 ? 'the year ' : ''}${near[0]}`) };
+}
+/** What may be about in that year, people's machines and animals by turns. */
+export function futureAt(year: number): Animal[] {
+  if (year < 2030) return []; const here = FUTURE.filter(a => a.from <= year && year < a.gone).sort((a, b) => b.from - a.from), r = here.filter(a => a.robot), b = here.filter(a => !a.robot), out: Animal[] = [];
+  for (let i = 0; i < Math.max(r.length, b.length); i++) { if (b[i]) out.push(b[i]); if (r[i]) out.push(r[i]); } return out;
 }
 
 /** Alive in that year and gone today, those with the least time left first; and those that have only just gone. */
@@ -94,7 +120,7 @@ export const goneText = (a: Animal): string => (a.gone > 1500 ? `Last seen in ${
 
 /** Facts true in that year: from far away those of the planet first, from close by those of everyday life; stories of the time in between. */
 export function factsAt(year: number, near: boolean): Fact[] {
-  const of = (at: Fact['at']): Fact[] => file.facts.map((f, i) => ({ f, place: W.facts[i] })).filter(({ f }) => f.at === at && f.from <= year && year <= f.to).map(({ f, place }) => ({ t: f.t, at, place }));
+  const of = (at: Fact['at']): Fact[] => file.facts.map((f, i) => ({ f, place: W.facts[i] })).filter(({ f }) => f.at === at && f.from <= year && year <= f.to).sort((a, b) => (year > TODAY + 5 ? b.f.from - a.f.from : 0)).map(({ f, place }) => ({ t: f.t, at, place }));
   const ago = Math.max(1, TODAY + 1 - Math.min(year, TODAY)), tale: Fact[] = humanity.humanity.map((h, i) => ({ ...h, place: W.tales[i] })).filter(h => (h.y <= year || h.y - year < ago * 0.03) && (year > TODAY || h.y <= TODAY)).sort((a, b) => Math.abs(year - a.y) - Math.abs(year - b.y)).slice(0, 7).map(h => ({ t: h.t, d: h.d, when: yearText(h.y), at: near ? 'street' : 'planet', place: h.place }));
   const a = near ? of('street') : of('planet'), b = near ? of('planet') : of('street'), out: Fact[] = [];
   for (let i = 0; i < Math.max(a.length, tale.length); i++) { if (a[i]) out.push(a[i]); if (tale[i]) out.push(tale[i]); }

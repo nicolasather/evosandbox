@@ -11,6 +11,7 @@
 .pic img { display: block; width: 100%; height: auto; max-height: 34vh; object-fit: contain; background: #efece5; }
 .pic figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: #b9b3a8; overflow-wrap: anywhere; }
 .pic a { color: #f3cf9d; }
+.card .guess { margin-top: 12px; padding: 5px 10px; width: fit-content; font: 700 13.5px/1.3 var(--fs-ui); color: #1a1409; background: #8fd0ee; }
 .wait { padding-top: 12px; font-size: 13px; color: #b9b3a8; }
 .lines { margin: 13px 0 0; padding: 0; list-style: none; font: 700 16px/1.45 var(--fs-ui); color: #f3cf9d; }
 .card .text { margin-top: 12px; font-size: 18px; font-weight: 600; line-height: 1.42; }

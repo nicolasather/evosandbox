@@ -1,0 +1,26 @@
+import { ANIMALS, FUTURE, futureAt, livesAt, mightAt } from '@/lib/kardashev/story';
+import { DEEP_ANIMALS } from '@/lib/kardashev/deep';
+import world from '@/data/earth/world.json';
+import { background, subject } from '../cutout';
+import { extent, isScene } from '../ground2d';
+import { hasShape, shapeOf, shapeSize, thingShape } from '../silhouettes';
+import { ofFuture } from '../visit';
+
+describe('beside a person', () => {
+  it('every animal and robot has a shape of its own kind, and a size that makes sense', () => {
+    for (const a of [...ANIMALS, ...DEEP_ANIMALS]) { const n = shapeOf(a.n); expect({ a: a.n, ok: !!n && hasShape(n) }).toEqual({ a: a.n, ok: true }); const z = shapeSize(n!, a.s[0], a.s[1]); expect(z.w).toBeGreaterThan(0); expect(z.h).toBeLessThan(a.s[1] * 6); const e = extent({ beast: a }); expect(Number.isFinite(e.h + e.w)).toBe(true); }
+    for (const a of FUTURE) { expect({ a: a.n, ok: hasShape(a.shape!) }).toEqual({ a: a.n, ok: true }); expect(isScene(a.h!)).toBe(true); expect(ofFuture(a).guess).toBe(true); }
+  });
+  it('measures what was measured', () => { expect(shapeSize('shark', 'l', 16).w).toBeCloseTo(16); expect(shapeSize('moa', 't', 3.6).h).toBeCloseTo(3.6); expect(shapeSize('mammoth', 's', 3).h).toBeGreaterThan(3); });
+  it('knows what the things look like', () => { for (const x of [...world.facts, ...world.tales, ...world.deepFacts] as { f?: { k: string; l: string } }[]) { const t = x.f?.k === 'thing' ? thingShape(x.f.l) : undefined; if (t) expect(hasShape(t.shape)).toBe(true); } expect(thingShape('Lucy')?.shape).toBe('apeman'); });
+});
+describe('cutting a picture free', () => {
+  const paint = (back: (x: number, y: number) => number[]) => { const w = 40, h = 30, d = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = x > 10 && x < 30 && y > 8 && y < 22 ? [90, 60, 40] : back(x, y); d.set([...c, 255], (y * w + x) * 4); } return { d, w, h }; };
+  it('takes an animal off white', () => { const { d, w, h } = paint(() => [252, 250, 251]), s = subject(background(d, w, h)!, w, h)!; expect([s.x0, s.y0, s.x1, s.y1]).toEqual([11, 9, 29, 21]); });
+  it('leaves a photograph alone', () => { const { d, w, h } = paint((x, y) => [(x * 37) % 255, (y * 53) % 255, 90]); expect(background(d, w, h)).toBeNull(); });
+});
+describe('times to come and the strongest', () => {
+  it('there is always something about after 2030, robots and animals', () => { for (const y of [2035, 2101, 2300, 2999, 5000]) { const f = futureAt(y); expect(f.length).toBeGreaterThan(2); } expect(futureAt(2101).some(a => a.robot)).toBe(true); expect(futureAt(2101).some(a => !a.robot)).toBe(true); expect(futureAt(2000)).toEqual([]); });
+  it('says what is a guess', () => { const at = (y: number, n: string) => livesAt(y).find(l => l.n === n)!; expect(at(2023, 'People')).toMatchObject({ guess: false }); expect(at(2080, 'People').guess).toBe(false); expect(at(2080, 'Dogs').guess).toBe(true); expect(at(2200, 'People').guess).toBe(true); expect(livesAt(1900)).toEqual([]); });
+  it('names the strongest, and nobody where nobody can know', () => { expect(mightAt(-20000)).toBeNull(); expect(mightAt(-1300)!.who).toMatch(/Hittites/); expect(mightAt(1820)!.rows[0]).toMatchObject({ n: 'China', pct: 33, share: 1 }); expect(mightAt(2025)!.rows.map(r => r.n)).toEqual(['China', 'United States', 'India']); expect(mightAt(2050)!.who).toBeUndefined(); expect(mightAt(2500)).toBeNull(); });
+});
