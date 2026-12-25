@@ -69,7 +69,10 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
   },
-  experimental: { 
+  experimental: {
+    // the whole game is loaded to build the server pages: one worker keeps the build inside 8 GB. The odd spelling of
+    // --max_old-space-size in the build script is on purpose: Next drops the usual spelling for its workers.
+    cpus: 1,
     optimizePackageImports: ['framer-motion']
   },
   // the packed data is served as plain files: the server functions never read it, so it is not copied into them
