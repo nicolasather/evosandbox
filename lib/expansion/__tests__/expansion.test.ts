@@ -1,5 +1,6 @@
 /** The 3,255-item expansion layer, switched ON (the other suites pin the 2,998 base and run with it off). */
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
+import '../envEraOff';   // this suite checks the layer alone: no recipe rewritten, no year corrected
 import rawDb from '@/data/db.json';
 import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE, NOTE_ESTIMATE, NOTE_FUTURE } from '..';
 import { playDb } from '@/lib/processing';

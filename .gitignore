@@ -56,3 +56,7 @@ playwright-report/
 reports/
 swarm-server/dist/
 tools/civ-iso/_contact.png
+
+# era rule generator scratch
+tools/era-rule/work/
+__pycache__/

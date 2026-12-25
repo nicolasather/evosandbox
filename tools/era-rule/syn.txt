@@ -1,0 +1,249 @@
+wood|timber,plank,lumber,plywood,wooden,oak,pine,cedar,board,veneer,chipboard,beam,teak,walnut
+glass|glass,pane,glazing,lens,fiberglass,vitreous,windscreen
+copper|copper,bronze,brass,coil,busbar,conductor,wire
+paper|paper,card,cardboard,page,sheet,ledger,pulp,document
+iron|iron,steel,ferro,girder,rail
+marked trail|trail,path,route,map,waymark,navigation,road,sign
+stone|stone,granite,marble,slate,masonry,concrete,rock,brick,aggregate
+rope|rope,cable,cord,line,tether,hawser
+water|water,aqua,steam,hydro,aqueduct,irrigation,desalination,plumbing
+mirror|mirror,reflector,reflective
+sensor|sensor,detector,transducer,probe,gauge
+light|light,lamp,led,luminaire,photonic,optical,beam,laser
+lever bar|lever,crank,handle,arm,linkage,actuator
+wool|wool,fleece,knit,felt,yarn,textile
+keen edge|blade,edge,cutter,knife,razor,scalpel
+straight shaft|shaft,rod,axle,pole,spindle,column,strut
+plastic|plastic,polymer,resin,vinyl,nylon,acrylic,polyethylene
+handle stock|handle,grip,stock,haft,knob
+template|template,pattern,mould,mold,stencil,model,blueprint,prototype
+tally marks|tally,count,ledger,register,number,record,index
+bronze|bronze,brass,alloy,casting
+trimmed pole|pole,post,mast,strut,pylon,rod
+steel|steel,girder,alloy,rebar
+net|net,mesh,grid,network,web,screen
+sun|sun,solar,daylight,sunlight,photovoltaic
+rubber|rubber,latex,elastomer,tyre,tire,gasket,silicone
+radio|radio,wireless,antenna,transmitter,receiver,broadcast
+laser|laser,photonic,optical
+loudspeaker|loudspeaker,speaker,headphone,audio,amplifier
+pottery|pottery,ceramic,porcelain,stoneware,earthenware,clay
+mathematics|mathematics,math,algebra,calculus,geometry,theorem,theory,statistics,computation
+lens|lens,optic,optics,objective,eyepiece
+wheel|wheel,rotor,gear,pulley,turbine,roller,tyre
+electricity|electricity,electric,power,current,battery,generator,grid
+fire|fire,flame,furnace,kiln,burner,torch,stove,heater,boiler,oven,combustion,ignition
+music|music,song,melody,sound,audio,concert,instrument
+bamboo|bamboo,cane,reed,composite
+clay slab|clay,tile,slab,brick,panel
+silver|silver,nickel,chrome,platinum
+gold|gold,gilded,platinum
+ocean|ocean,sea,marine,offshore,underwater,tidal,deep-sea
+ice|ice,frost,freezer,refrigeration,cryogenic,glacier,snow
+fibre|fibre,fiber,thread,yarn,filament,textile
+metal|metal,alloy,steel,aluminium,titanium,foil
+moon|moon,lunar
+flower|flower,blossom,floral,bouquet,orchid,rose
+axle and hub|axle,hub,bearing,shaft,rotor
+gear part|gear,cog,transmission,sprocket,mechanism
+ceramic glaze|glaze,ceramic,enamel,coating
+optical mount|mount,tripod,gimbal,bracket,holder
+heat|heat,thermal,heater,furnace,boiler,thermo
+rope coil|rope,cable,coil,reel,spool,winch
+book|book,manual,encyclopedia,textbook,novel,library,journal
+rough plank|plank,timber,board,plywood,panel,deck
+gear|gear,cog,transmission,mechanism
+frame piece|frame,chassis,truss,scaffold,skeleton
+rough diagram|diagram,drawing,blueprint,plan,schematic,chart,design
+clay|clay,ceramic,porcelain,brick,pottery,kaolin
+cloth|cloth,fabric,textile,canvas,linen,nylon
+leather|leather,hide,suede,vinyl
+star|star,stellar,astro,constellation
+house|house,home,housing,apartment,dwelling,habitat,building
+compass|compass,gps,navigation,gyroscope,sextant
+rough method|method,technique,process,procedure,protocol,algorithm
+tree|tree,forest,timber,orchard,sapling
+computer|computer,processor,server,laptop,terminal,chip,computing
+antenna|antenna,aerial,dish,transmitter,radar
+quantum mechanics|quantum
+clock|clock,timer,watch,chronometer
+quartz|quartz,crystal,silica,silicon
+chip|chip,microchip,processor,wafer,circuit
+forest|forest,woodland,tree,rainforest,reserve
+resin|resin,polymer,epoxy,adhesive,glue
+furrow|furrow,plough,plow,tiller,tractor,field
+hemp plant|hemp,fibre,fiber,crop,linen
+salt|salt,brine,sodium,electrolyte
+uranium|uranium,nuclear,reactor,fuel
+grass|grass,lawn,meadow,pasture,turf,hay,straw
+garden|garden,park,greenhouse,farm,lawn
+marking|mark,marker,label,stamp,print,sign
+plant|plant,crop,herb,seedling,botanical,greenery
+copper wire coil|coil,winding,solenoid,wire,transformer,inductor
+crystal|crystal,gem,quartz,crystalline
+marble|marble,granite,stone,terrazzo
+space station|station,habitat,orbital
+silk|silk,satin,nylon,fabric
+photon|photon,photonic,optical,quantum
+thermometer|thermometer,thermostat,thermal,temperature
+radar|radar,sonar,lidar
+ring|ring,band,hoop,collar,torus
+oil|oil,petroleum,lubricant,diesel,kerosene,fuel
+air|air,pneumatic,atmosphere,aero,ventilation,wind
+wall|wall,facade,panel,partition,barrier
+data|data,database,dataset,information,record,digital
+wire|wire,cable,filament,conductor
+kiln|kiln,furnace,oven,autoclave
+night|night,nocturnal,moonlight,dark
+sand|sand,silica,silicon,glass,gravel
+engineering|engineering,design,mechanics
+brass|brass,bronze,alloy
+spoil heap|heap,waste,tailings,landfill,compost,recycling
+amber|amber,resin,fossil
+raw hide|hide,leather,pelt,skin
+notched stick|stick,rod,gauge,ruler,wand,baton
+ink|ink,toner,pigment,dye,printer
+marked work spot|bench,workshop,station,workbench,desk,site
+robot|robot,robotic,drone,android,automaton
+cedar|cedar,timber,pine,wood
+fan|fan,blower,turbine,propeller,ventilator
+knapping flakes|flake,chip,shaving,debris,powder,granule
+electric motor|motor,actuator,engine,drive
+ship|ship,vessel,boat,ferry,tanker,carrier
+electron|electron,electronic,transistor,semiconductor
+foam|foam,sponge,cushion,aerogel
+oil paint|paint,pigment,coating,varnish,dye
+statistics|statistics,probability,analysis,data,survey
+alloy|alloy,steel,superalloy,metal
+turbine|turbine,engine,generator,propeller
+gravity|gravity,weight,orbital
+lathe|lathe,mill,machine,drill,cnc
+quarry|quarry,mine,pit,excavator
+honed edge|blade,edge,cutter,knife
+carbon fiber|carbon,composite,graphene,fiber
+rinsed tool|tool,kit,instrument,wrench
+solar panel|solar,photovoltaic,panel
+camera|camera,imaging,photo,video,sensor
+flute|flute,pipe,whistle,clarinet,synthesizer
+leaf|leaf,foliage,plant,frond
+porcelain|porcelain,ceramic,china
+fire-hardened point|point,tip,spike,nail,pin,needle
+brick|brick,block,masonry,concrete,tile
+bone chips|bone,ivory,horn,calcium,implant
+zinc|zinc,galvanized,alloy,battery
+pump|pump,compressor,injector
+bottle|bottle,flask,jar,vial,container
+window|window,pane,glazing,skylight,screen
+fibre shreds|fibre,fiber,pulp,lint,straw
+barrel|barrel,drum,tank,cask,canister
+telescope|telescope,observatory,binocular
+tool chips|chip,shaving,scrap,swarf,powder
+working note|note,notebook,memo,log,record,journal
+shelter panel|panel,shelter,roof,wall,tent,board
+cordage|cord,rope,string,twine,cable,thread
+bone|bone,ivory,horn,skeleton,implant
+city|city,town,urban,metropolis,district
+coffee|coffee,espresso,latte,cafe
+wheel blank|wheel,disc,disk,rotor,flywheel,blank
+rain|rain,storm,drizzle,precipitation,irrigation,weather
+cream|cream,butter,dairy,milk
+bridge|bridge,viaduct,overpass,span
+necklace|necklace,pendant,jewel,chain
+gamma ray|gamma,x-ray,radiation,isotope
+hard point|point,tip,drill,bit,spike,nib
+instrument reading|reading,measurement,gauge,meter,sensor,data
+latex sap|latex,rubber,sap,polymer
+nickel|nickel,alloy,chrome,battery
+kindling bundle|kindling,fuel,match,lighter,firewood,briquette
+cobalt|cobalt,lithium,magnet,alloy
+maps|map,atlas,chart,globe,gps
+steam burst|steam,boiler,pressure,jet
+lever|lever,crank,pedal,handle,switch
+fabric|fabric,textile,cloth,nylon,polyester
+sugar|sugar,syrup,sweet,candy,molasses
+chisel|chisel,drill,blade,cutter,router
+sonar|sonar,radar,ultrasound,acoustic
+oak|oak,timber,plank,wood
+lead|lead,solder,battery,shield
+spring piece|spring,coil,suspension,damper
+jar|jar,bottle,container,canister,vial
+pipe|pipe,tube,duct,conduit,pipeline
+birch bark tar|tar,pitch,asphalt,bitumen,glue,adhesive
+proton|proton,particle,accelerator
+volcano|volcano,lava,geothermal,magma
+medicine|medicine,drug,vaccine,therapy,pharmacy,antibiotic
+milk|milk,dairy,cream,yogurt
+mineral|mineral,ore,crystal,rock
+pine|pine,timber,softwood,plank
+loom|loom,weaving,knitting,textile
+silver coin|coin,money,currency,token,banknote
+wind|wind,air,turbine,aero,storm
+ember pack|ember,fire,heater,warmer,fuel,charcoal
+neutron|neutron,reactor,nuclear
+echo|echo,sonar,acoustic,sound
+pen|pen,pencil,stylus,marker
+flint|flint,lighter,spark,ignition,blade
+seed|seed,sprout,grain,seedling
+harbor|harbor,harbour,port,dock,marina,terminal
+wooden dowel|dowel,peg,pin,bolt,screw,rivet
+desk|desk,table,workbench,workstation,counter
+nuclear reactor|reactor,nuclear,fission,fusion
+door hinge|hinge,door,joint,pivot
+honey|honey,syrup,nectar,sugar
+dice|dice,game,random,lottery
+soap|soap,detergent,shampoo,cleaner,sanitizer
+plank|plank,board,timber,plywood,panel
+vacuum chamber|vacuum,chamber,pressure
+table|table,desk,counter,bench
+tea|tea,infusion,kettle
+cotton|cotton,fabric,textile,yarn
+battery|battery,cell,accumulator,capacitor
+belt|belt,strap,band,conveyor,chain
+wristwatch|watch,smartwatch,timer,clock
+aluminium|aluminium,aluminum,alloy,foil,duralumin
+gauge block set|gauge,caliper,micrometer,metrology,calibration
+smelting|smelting,furnace,foundry,metallurgy,casting
+money|money,currency,coin,banknote,payment,credit
+thread|thread,yarn,filament,string,fiber
+lamp|lamp,lantern,light,bulb,led
+magnet|magnet,magnetic,electromagnet
+arch|arch,vault,dome,span
+snow|snow,ice,frost,ski
+atom|atom,atomic,molecule,quantum,particle
+knife|knife,blade,cutter,scalpel
+needle|needle,pin,syringe,stylus,probe
+shoe|shoe,boot,sneaker,footwear,sandal
+processor|processor,chip,cpu,gpu,computer
+yarn|yarn,thread,fibre,fiber,knit
+cheese|cheese,dairy,curd
+road|road,highway,street,pavement,asphalt
+network|network,internet,grid,web,mesh
+boat|boat,ship,ferry,kayak,yacht,vessel
+key|key,lock,password,card,code
+road|road,highway,street,pavement,motorway
+factory|factory,plant,mill,works,assembly,manufacturing
+casting|casting,mould,mold,foundry,molding,3d-printed
+gyroscope|gyroscope,gyro,stabilizer,inertial
+engine|engine,motor,turbine,thruster
+canvas|canvas,fabric,tarpaulin,screen
+soil|soil,compost,fertilizer,farm,substrate
+soap dish|soap,dish
+oven|oven,stove,furnace,microwave,cooker
+router|router,modem,network
+spacecraft|spacecraft,probe,rocket,satellite,shuttle,starship
+printing press|press,printing,printer,print
+software|software,app,program,code,system
+screen|screen,display,monitor,panel
+orbit|orbit,orbital,satellite
+rocket|rocket,thruster,launcher,booster
+encryption|encryption,cipher,cryptography,security
+bank|bank,finance,credit,payment
+microscope|microscope,microscopy,imaging
+algorithm|algorithm,software,code,program,model
+programming|programming,code,software,compiler
+law|law,act,treaty,regulation,code,court
+bicycle|bicycle,bike,cycle,scooter
+refrigerator|refrigerator,freezer,cooler,cooling
+artificial intelligence|intelligence,ai,neural,learning,agent
+library|library,archive,database,repository
+chair|chair,seat,stool,sofa,bench
