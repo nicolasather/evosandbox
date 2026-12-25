@@ -1,3 +1,13 @@
+## The road of time goes on to the year 5118, with water, trees, people and things one could touch (2026-12-25, fifth round)
+- The road ended at about 3330. It now runs as far as the scale of the Earth tab, 5118. 20 ages from the year 2412 on, 12 more famous places, 98 signs that say what the Earth tab foretells, each at its year. Lines added there, and new items with later dates, turn up on the road by themselves.
+- From 2412 the road leaves the Earth: Mars with towns under glass, towns in the clouds of Venus, a deck high above the Earth, the Moon with the Earth in its sky, stations between the mirrors of the Sun, worlds of other stars with a ringed giant above them. It comes home six times in between. Where there is no air, everybody wears a suit.
+- Water: a river beside the road that mirrors what stands behind it, with depth, foam, ice in the cold ages, reeds, willows, boats of each age. Wet streets mirror the lights.
+- Light: clouds throw shadows, corners are darker, light shines through leaves; a Moon, and after 3379 the rings of mirrors round the Sun.
+- Trees with single leaves (thirteen kinds). People with knees, feet and clothes of their age; the stride is as long as the way made.
+- A traveller walks ahead of the camera in the clothes of the year. "Walk" (or W): on foot, by itself, with changing shots; scrolling, dragging or W stops it.
+- Every find stands on a plinth as a solid thing made from its own drawing. What is not found yet stands under a cloth.
+- "Low detail" now also draws the road without shadows and mirrors. Slow machines step down by themselves, as before.
+
 ## Comparison scenes on narrow screens (2026-12-25, fourth round)
 - On screens up to 720 px wide the words no longer cover the person and the animal: the time bar steps aside during a visit, the card sits at the bottom, and the drawing is sized to the room above it.
 - The ground is drawn again when the card grows (its picture arrives); its place is read from the layout, not from a running animation.

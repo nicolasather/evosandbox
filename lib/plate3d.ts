@@ -30,6 +30,10 @@ export interface Model {
   dots: Dot3[];
   /** Bounding radius about the centre, in drawing units. */
   radius: number;
+  /** Closed parts as plates, front and back (for a solid body, timeline3d/shows.ts): xy pairs in drawing units about the centre. */
+  plates: { p: Float32Array; front: number; back: number; main: boolean }[];
+  /** Round parts, turned about their axis: middle and half-width at even steps from y0 to y1; `flip` = lying on their side. */
+  drums: { flip: boolean; y0: number; y1: number; z: number; mid: number[]; half: number[] }[];
   /** Total vertex count — used to scale down effects on very dense drawings. */
   verts: number;
 }
@@ -248,6 +252,7 @@ export function buildModel(key: string, markup: string, form: Form = 'solid'): M
     const cz = Number.isFinite(minZ) ? (minZ + maxZ) / 2 : 0;
 
     const lines: Line3[] = [];
+    const plates: Model['plates'] = [], drums: Model['drums'] = [];
     let radius = 1, verts = 0;
     const W = maxX - minX, H = maxY - minY;
     const line = (n: number, at: (i: number) => [number, number, number], alpha: number, w: number) => {
@@ -302,6 +307,8 @@ export function buildModel(key: string, markup: string, form: Form = 'solid'): M
     };
     const turn = (t: Profile, hoops: readonly number[], sides: readonly number[]) => {
       const { y0, y1, half: h, mid, z, a, flip } = t, tall = y1 - y0, w = t.w / 2;
+      const at = Array.from({ length: 25 }, (_, i) => y0 + (tall * i) / 24), ax = flip ? cy : cx, ay = flip ? cx : cy;
+      drums.push({ flip, y0: y0 - ay, y1: y1 - ay, z: z - cz, mid: at.map(y => mid(y) - ax), half: at.map(h) });
       const put = (x: number, y: number, dz: number): [number, number, number] => (flip ? [y, x, z + dz] : [x, y, z + dz]);
       for (const k of hoops) {
         const y = y0 + tall * k, r = h(y), m = mid(y);
@@ -340,6 +347,7 @@ export function buildModel(key: string, markup: string, form: Form = 'solid'): M
       const f = line(n, i => [q.xs[i], q.ys[i], front], q.a, w);
       // the back contour and the struts are what make it read as a solid; faint background strokes stay single
       if (!solidStroke(q)) continue;
+      if (q.closed) { const p = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p[i * 2] = q.xs[i] - cx; p[i * 2 + 1] = q.ys[i] - cy; } plates.push({ p, front: front - cz, back: back - cz, main }); }
       const bk = line(n, i => [q.xs[i], q.ys[i], back], q.a * (main ? 0.5 : 0.34), w * 0.8);
       for (const i of strutIndices(q.xs, q.ys, q.closed)) {
         lines.push({ p: new Float32Array([f[i * 3], f[i * 3 + 1], f[i * 3 + 2], bk[i * 3], bk[i * 3 + 1], bk[i * 3 + 2]]), a: q.a * 0.42, w: w * 0.7 });
@@ -353,7 +361,7 @@ export function buildModel(key: string, markup: string, form: Form = 'solid'): M
     }
     for (const d of dots) { d.x -= cx; d.y -= cy; d.z -= cz; }
 
-    const model: Model = { lines, dots, radius, verts };
+    const model: Model = { lines, dots, plates, drums, radius, verts };
     cache.set(key, model);
     return model;
   } catch {

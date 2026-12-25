@@ -4,9 +4,13 @@ import * as THREE from 'three';
    `m` says what a surface is: see M; `as` says what it is made of: see FINISH (else its colour tells).
    Everything is built twice: plainly for the distance, and `finely` for close by, with bevelled edges, round things rounder and leaves
    on the trees. scenery.ts does not have to know. */
-export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, cool: 6, leaf: 7, blade: 8, solar: 9, sign: 10, /** glass one can see through */ clear: 11, /** cloth in the colour of the house: awnings, flags, clothes */ cloth: 12, /** a leg: swings as it goes, about the height `hub` */ leg: 13 } as const;
+export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, cool: 6, leaf: 7, blade: 8, solar: 9, sign: 10, /** glass one can see through */ clear: 11, /** cloth in the colour of the house: awnings, flags, clothes */ cloth: 12, /** a leg: swings as it goes, about the height `hub` */ leg: 13,
+  /** a card full of leaves, cut out by the graphics card (`leaves`) */ spray: 14,
+  /** a part of somebody who walks (folk.ts): body 40, legs 41 42, arms 43 44, the hem of a robe 45 */ folk: 40 } as const;
+/** what is on a card of leaves; the same numbers are in materials.ts */
+export const SPRAY = { broad: 0, needle: 1, frond: 2, small: 3, blossom: 4 } as const;
 /** the same numbers are in materials.ts, with roughness, metal and pattern */
-export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14 } as const;
+export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14, porcelain: 15, bronze: 16, chrome: 17, /** clothes: matt, with a soft edge of light */ fabric: 18, skin: 19, /** clothes in a colour of the wearer's own */ dyed: 20, /** shines by itself, more at night */ glow: 21 } as const;
 const MADE: Record<string, readonly string[]> = {
   wood: ['#6f5238', '#46362a', '#77543c', '#7c6242', '#6b4a3c', '#6b4a34', '#54483d', '#33241a', '#2c2017'], stone: ['#a9a294', '#8c867a', '#d2bd94', '#c4b184', '#b9ae97', '#d2bb88', '#d5c39c'], marble: ['#d8d2c2', '#e6e2d6', '#e6e4da', '#dedcd4'],
   brick: ['#8d4a35', '#74402f'], tile: ['#a5512f'], slate: ['#4d5158'], plaster: ['#cfc3a4', '#b08c5c', '#9a784c', '#a47c4e', '#8f7046'], concrete: ['#9d9a93', '#c9c6bd', '#d9d7cf', '#4a4d50', '#30353a'], metal: ['#3e4146', '#8d949b', '#a0442f', '#8d9194', '#22252a', '#c9cdce', '#33373b'], gold: ['#b99a4d'], straw: ['#a88d4e', '#7d6a3c', '#a98860', '#7d7440', '#6a6a38'], ice: ['#cfe4f2', '#b4d3e8', '#eef6fb'], paint: ['#e8e6df', '#e4e6e6', '#e4e6e4', '#e8eeee'],
@@ -26,6 +30,8 @@ const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7
 let fine = false;
 /** what is built inside is built for a close look */
 export function finely<X>(build: () => X): X { const was = fine; fine = true; try { return build(); } finally { fine = was; } }
+/** the other way about: built for the distance, wherever it is asked for */
+export function plainly<X>(build: () => X): X { const was = fine; fine = false; try { return build(); } finally { fine = was; } }
 let drawn = false;
 /** a surface of its own for what is only a stroke (scene3d/lines.ts) */
 export const TWIG = 27;
@@ -34,6 +40,8 @@ let coarse = false;
 /** Round bodies with few faces: beside the road of time they come in herds. Not while it is being drawn in lines, where one stands close. */
 export function coarsely<X>(build: () => X): X { const was = coarse; coarse = !drawn; try { return build(); } finally { coarse = was; } }
 export const isCoarse = (): boolean => coarse;
+export const isFine = (): boolean => fine;
+export const isDrawn = (): boolean => drawn;
 export function forLines<X>(build: () => X): X { const was = drawn, f = fine; drawn = true; fine = false; try { return build(); } finally { drawn = was; fine = f; } }
 
 export class Kit {
@@ -47,6 +55,12 @@ export class Kit {
     const k = rgb(col), f = this.said ?? finishOf(col, mat); let q = na;
     if (!q) { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; q = unit(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); }
     this.p.push(...a, ...b, ...c); this.n.push(...q, ...(nb ?? q), ...(nc ?? q)); for (let i = 0; i < 3; i++) { this.c.push(...k); this.m.push(mat, this.hub, f); }
+    return this;
+  }
+  /** a card of leaves about `at`: `u` and `v` are half its width and height; `n` is the way its light comes from (out of the crown) */
+  leaves(at: V, u: V, v: V, n: V, col: string, kind: number = SPRAY.broad) {
+    const k = rgb(col), P = (s: number, t: number): V => [at[0] + u[0] * s + v[0] * t, at[1] + u[1] * s + v[1] * t, at[2] + u[2] * s + v[2] * t];
+    for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { this.p.push(...P(s, t)); this.n.push(...n); this.c.push(...k); this.m.push(M.spray, (s + 1) / 2 + kind * 2, (t + 1) / 2); }
     return this;
   }
   quad(a: V, b: V, c: V, d: V, col: string, mat = 0, na?: V, nb?: V, nc?: V, nd?: V) { return this.tri(a, b, c, col, mat, na, nb, nc).tri(a, c, d, col, mat, na, nc, nd); }

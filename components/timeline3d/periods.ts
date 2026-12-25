@@ -2,8 +2,17 @@
    how thickly people lived. The road goes where the news of its day was made, so one line may stand for a leading region.
    To add a background: put a line in here (in order of year), and things that belong to it in scenery.ts. Nothing else to change. */
 
+/** Where the road runs. Beyond today people live in more and more places, and the road goes there with them:
+      earth · mars · clouds (towns that float above a sea of cloud) · orbit (a deck round the Earth) · moon · sun (a deck between the mirrors) ·
+      exo (a world of another star) · deep (a deck far out) */
+export type Place = 'earth' | 'mars' | 'clouds' | 'orbit' | 'moon' | 'sun' | 'exo' | 'deep';
+/** air: how much of a sky there is; deck: no ground, the road is a deck with everything open below; dust: bare ground full of craters */
+export const PLACES: Record<Place, { air: number; deck: number; dust: number; /** out of doors only in a suit */ suit?: boolean }> = {
+  earth: { air: 1, deck: 0, dust: 0 }, exo: { air: 1, deck: 0, dust: 0 }, clouds: { air: 1, deck: 1, dust: 0 },
+  mars: { air: 0.9, deck: 0, dust: 0.75, suit: true }, moon: { air: 0, deck: 0, dust: 1, suit: true }, orbit: { air: 0, deck: 1, dust: 0, suit: true }, sun: { air: 0, deck: 1, dust: 0, suit: true }, deep: { air: 0, deck: 1, dust: 0, suit: true },
+};
 export interface Period {
-  /** first year, negative = BCE */ from: number;
+  /** first year, negative = BCE */ from: number; /** the Earth, unless it says otherwise */ place?: Place;
   /** what one sees, in a few words; it must never name an item */ says: string;
   /** ground, light and dark tone */ a: string; b: string;
   /** 0..1 */ snow?: number; field?: number; /** trodden or paved ground between the houses */ yard?: number;
@@ -11,6 +20,7 @@ export interface Period {
   /** built-up 0..1 */ town: number; /** share of high buildings among them */ tall?: number; trees: number;
   /** daylight 0 (night)..1 */ day: number; /** haze near the ground and top of the sky by day */ haze: string; sky: string; /** smoke in the air 0..1 */ smog?: number;
   /** street and window light at night: 0 none, .25 oil, .5 gas, 1 electric */ lamps?: number; rail?: number;
+  /** how broad the river beside the road is, 1 = as usual, 3 = a lake */ water?: number; /** plants that shine at night 0..1 */ glow?: number;
 }
 const P = (from: number, says: string, p: Omit<Period, 'from' | 'says'>): Period => ({ from, says, ...p });
 
@@ -70,8 +80,26 @@ export const PERIODS: readonly Period[] = [
   P(2060, 'A guess: silent trains on high rails.', { a: '#5f9443', b: '#3a712e', field: 0.3, yard: 0.8, road: 8, w: 4.2, town: 1, tall: 0.62, trees: 0.36, day: 0.4, haze: '#d8a98c', sky: '#2f5a8c', lamps: 1 }),
   P(2100, 'A guess: a thread from the ground to the stars.', { a: '#5b9446', b: '#387230', field: 0.25, yard: 0.8, road: 8, w: 4.2, town: 1, tall: 0.64, trees: 0.38, day: 0.1, haze: '#2c4358', sky: '#0a1530', lamps: 1 }),
   P(2220, 'A guess: a bright ring across the sky.', { a: '#579447', b: '#357231', field: 0.2, yard: 0.75, road: 8, w: 4.2, town: 1, tall: 0.66, trees: 0.42, day: 0.75, haze: '#bfe0de', sky: '#2f86c8', lamps: 1 }),
-  P(2500, 'A guess: garden cities under a crowded sky.', { a: '#549548', b: '#327332', field: 0.15, yard: 0.7, road: 8, w: 4.2, town: 1, tall: 0.7, trees: 0.46, day: 0.08, haze: '#27405a', sky: '#070f26', lamps: 1 }),
-  P(2850, 'A guess: towns that hang among bright stations.', { a: '#4f9350', b: '#2f7038', field: 0.12, yard: 0.65, road: 8, w: 4.2, town: 1, tall: 0.74, trees: 0.5, day: 0.7, haze: '#b9d9e4', sky: '#2a74bd', lamps: 1 }),
-  P(3200, 'A guess: lights of far ships fill the night.', { a: '#47904f', b: '#2b6c3a', field: 0.1, yard: 0.6, road: 8, w: 4.2, town: 1, tall: 0.78, trees: 0.54, day: 0.05, haze: '#1c2f52', sky: '#04081c', lamps: 1 }),
+  /* from here on the land follows what the Earth tab foretells (data/news/humanity.json, data/earth/world.json): out into space, and home again */
+  P(2412, 'A guess: a hundred thousand people live on Mars.', { place: 'mars', a: '#a8623a', b: '#74402a', yard: 0.25, road: 8, w: 3.8, town: 0.7, tall: 0.12, trees: 0.06, day: 0.86, haze: '#d9a67c', sky: '#8f6a58', lamps: 0.7, water: 0 }),
+  P(2545, 'A guess: towns float in the clouds of Venus.', { place: 'clouds', a: '#b9b2a0', b: '#8d8878', road: 8, w: 3.8, town: 0.8, tall: 0.24, trees: 0.2, day: 0.66, haze: '#f2cf96', sky: '#d99a5c', lamps: 0.8, water: 0 }),
+  P(2717, 'A guess: a million people live away from the Earth.', { place: 'orbit', a: '#9aa4aa', b: '#6d777d', road: 8, w: 3.8, town: 0.86, tall: 0.34, trees: 0.12, day: 0.8, haze: '#070a12', sky: '#020308', lamps: 1, water: 0 }),
+  P(2925, 'A guess: a third of the Earth is garden, a third is wild.', { a: '#549548', b: '#327332', field: 0.15, yard: 0.5, road: 8, w: 4, town: 0.86, tall: 0.6, trees: 0.6, day: 0.9, haze: '#cfe8dc', sky: '#3a92d6', lamps: 1 }),
+  P(3000, 'A guess: towns on the Moon. The weather is always the same.', { place: 'moon', a: '#8d8b86', b: '#5f5d59', yard: 0.2, road: 8, w: 3.6, town: 0.72, tall: 0.16, trees: 0.06, day: 0.84, haze: '#050609', sky: '#010204', lamps: 1, water: 0 }),
+  P(3200, 'A guess: a deck among the ships, high above the night of the Earth.', { place: 'orbit', a: '#8f9aa2', b: '#626c74', road: 8, w: 4, town: 0.96, tall: 0.6, trees: 0.12, day: 0.3, haze: '#060914', sky: '#02030a', lamps: 1, water: 0 }),
+  P(3379, 'A guess: people live between the mirrors that stand round the Sun.', { place: 'sun', a: '#b5a88c', b: '#80755e', road: 8, w: 4, town: 0.8, tall: 0.5, trees: 0.1, day: 1, haze: '#1a0d05', sky: '#080302', lamps: 0.8, water: 0 }),
+  P(3512, 'A guess: twenty worlds have people on them. This is one.', { place: 'exo', a: '#7a5f9c', b: '#46407a', yard: 0.2, road: 8, w: 3.6, town: 0.5, tall: 0.3, trees: 0.6, day: 0.52, haze: '#e8a0a8', sky: '#4a4a9c', lamps: 0.8, water: 1.4, glow: 0.7 }),
+  P(3587, 'A guess: Mars has a blue sky, rivers and its first woods.', { a: '#a37a48', b: '#6b6a3a', field: 0.1, yard: 0.25, road: 8, w: 3.6, town: 0.5, tall: 0.3, trees: 0.36, day: 0.95, haze: '#dcd8cc', sky: '#4b86c4', lamps: 0.8, water: 1.2 }),
+  P(3655, 'A guess: at home, the woods shine by themselves at night.', { a: '#3f7f58', b: '#235840', yard: 0.25, road: 8, w: 3.6, town: 0.5, tall: 0.3, trees: 0.86, day: 0.07, haze: '#1b3c4c', sky: '#061026', lamps: 0.55, water: 1.4, glow: 1 }),
+  P(3806, 'A guess: whole towns with their gardens live above the clouds.', { place: 'clouds', a: '#9fb08c', b: '#6f8a66', road: 8, w: 3.6, town: 0.7, tall: 0.36, trees: 0.5, day: 0.94, haze: '#dbe9f2', sky: '#2f7fd0', lamps: 0.8, water: 0 }),
+  P(4000, 'A guess: home is a ring of light round the Sun.', { place: 'sun', a: '#a89f8c', b: '#756d5e', road: 8, w: 4, town: 0.96, tall: 0.7, trees: 0.14, day: 0.92, haze: '#140c08', sky: '#050304', lamps: 1, water: 0 }),
+  P(4169, 'A guess: people live in half a thousand solar systems.', { place: 'exo', a: '#3f8a8a', b: '#235a66', yard: 0.25, road: 8, w: 3.6, town: 0.6, tall: 0.5, trees: 0.56, day: 0.1, haze: '#23305c', sky: '#060720', lamps: 1, water: 1.5, glow: 1 }),
+  P(4236, 'A guess: at home, the desert has its rains back.', { a: '#b4a352', b: '#7d8a3e', yard: 0.1, road: 8, w: 3.4, town: 0.22, tall: 0.2, trees: 0.3, day: 0.9, haze: '#f0dcae', sky: '#4c9ad2', lamps: 0.6, water: 1.9, glow: 0.3 }),
+  P(4388, 'A guess: a town so far out that the Sun is one star of many.', { place: 'deep', a: '#8a8fa8', b: '#5c6078', road: 8, w: 4, town: 0.96, tall: 0.6, trees: 0.16, day: 0.3, haze: '#0c0a1c', sky: '#04030e', lamps: 1, water: 0 }),
+  P(4540, 'A guess: seven thousand years on, there is still a queue.', { a: '#c3a669', b: '#93884a', yard: 0.2, road: 8, w: 3.4, town: 0.3, tall: 0.2, trees: 0.2, day: 1, haze: '#ebd8ac', sky: '#4a96cc', lamps: 0.6, water: 1.5 }),
+  P(4649, 'A guess: a world with two rivers of stars in its sky.', { place: 'exo', a: '#8c7a4a', b: '#a0503c', yard: 0.15, road: 8, w: 3.4, town: 0.4, tall: 0.4, trees: 0.5, day: 0.34, haze: '#d88f6c', sky: '#33306a', lamps: 0.8, water: 1.8, glow: 0.9 }),
+  P(4825, 'A guess: the whole Earth is a park, and a place to come home to.', { a: '#70aa55', b: '#3f8446', yard: 0.1, road: 8, w: 3, town: 0.18, tall: 0.24, trees: 0.8, day: 0.94, haze: '#f0e6cc', sky: '#3f98dc', lamps: 0.5, water: 1.8, glow: 0.4 }),
+  P(4975, 'A guess: one ray of sunlight in fifteen is put to use here.', { place: 'sun', a: '#b0a48c', b: '#7c725c', road: 8, w: 4, town: 1, tall: 0.8, trees: 0.16, day: 0.96, haze: '#1c0e06', sky: '#080303', lamps: 1, water: 0 }),
+  P(5060, 'A guess: home once more. A new sea has come up beside the road.', { a: '#8aa35c', b: '#5a8250', yard: 0.12, road: 8, w: 3, town: 0.2, tall: 0.3, trees: 0.46, day: 0.86, haze: '#d9ecf2', sky: '#2e8ad2', lamps: 0.6, water: 3, glow: 0.5 }),
 ];
 export function periodAt(year: number): Period { let lo = 0, hi = PERIODS.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (PERIODS[m].from <= year) lo = m; else hi = m - 1; } return PERIODS[lo]; }

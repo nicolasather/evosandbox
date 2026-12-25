@@ -3,8 +3,8 @@ import '@/lib/expansion/envOn';
 import { playDb as db } from '@/lib/processing';
 import { Engine } from '@/lib/engine';
 import { TimelineView } from '../TimelineView';
-import { buildRoad, LONG, VITAL, yearAtRoad } from '../timeline3d/model';
-import { periodAt, PERIODS } from '../timeline3d/periods';
+import { buildRoad, END, fillsOf, FORETOLD, hillY, LONG, roadX, roadY, VITAL, yearAtRoad } from '../timeline3d/model';
+import { periodAt, PERIODS, PLACES } from '../timeline3d/periods';
 import { SCENERY } from '../timeline3d/scenery';
 import { fitStops } from '../space/TimeBar';
 
@@ -18,7 +18,8 @@ function give(e: Engine, ...ids: string[]) {
   (e as unknown as { emit(): void }).emit();
 }
 const roadOf = (e: Engine) => buildRoad(e.db.nodes, id => e.has(id), e.db.eras);
-const known = [...VITAL.keys()];
+/** the hand-made list, and what stands in its gaps after today */
+const fills = fillsOf(db.nodes), known = [...VITAL.keys(), ...fills.keys()];
 
 // jsdom draws no 3D: this is also the plain page a browser without WebGL gets
 describe('TimelineView', () => {
@@ -82,7 +83,25 @@ describe('the road of time', () => {
   });
   it('grows by itself with every find that is added to the list', () => {
     const e = new Engine(db), more = buildRoad(db.nodes, id => e.has(id), db.eras, Infinity, new Map([...VITAL, ['toilet_brush', 1920]]));
-    expect(more.length - roadOf(e).length).toBeCloseTo(LONG.vital, 5);
+    const now = buildRoad(db.nodes, id => e.has(id), db.eras, Infinity, new Map(VITAL));
+    expect(more.length - now.length).toBeCloseTo(LONG.vital, 5);
+  });
+  it('goes on after today as far as the scale of the Earth tab, with what that tab foretells', () => {
+    const e = new Engine(db); all(e); const r = roadOf(e); expect(END).toBeGreaterThanOrEqual(5118);
+    expect(Math.round(yearAtRoad(r, r.length))).toBeGreaterThanOrEqual(END - 1);
+    expect(r.signs.map(g => g.id)).toEqual(FORETOLD.map(g => g.id)); expect(FORETOLD.length).toBeGreaterThan(90);
+    r.signs.forEach((g, i) => { expect(g.year).toBeGreaterThan(2026); expect(Math.abs(yearAtRoad(r, g.s) - g.year)).toBeLessThanOrEqual(1); if (i) expect(g.s).toBeGreaterThan(r.signs[i - 1].s); });
+    expect(FORETOLD.every(g => !/^A guess:/.test(g.text) && g.text.length < 170)).toBe(true); // it says so in a line of its own
+    // nothing is told before the world has got that far
+    const found = Math.max(...r.stops.map(p => p.year)); expect(Math.max(...buildRoad(db.nodes, id => e.has(id), db.eras, 2300).signs.map(g => g.year))).toBeLessThanOrEqual(found); // open to the last find
+    const young = new Engine(db); expect(buildRoad(db.nodes, id => young.has(id), db.eras, 2300).signs.every(g => g.year <= 2300)).toBe(true);
+  });
+  it('takes new items of times to come by itself, only where there is a gap, and never in the past', () => {
+    for (const id of fills.keys()) expect(db.nodes.find(n => n.id === id)!.ds).toBeGreaterThan(2026);
+    const last = Math.max(...db.nodes.map(n => n.ds)), later = { ...db.nodes.find(n => n.id === [...fills.keys()][0])!, id: 'new_one', n: 'New One', ds: last + 200 };
+    const more = fillsOf([...db.nodes, later]); expect(more.get('new_one')).toBe(last + 200);
+    const old = { ...later, id: 'old_one', ds: 1700 }; expect(fillsOf([...db.nodes, old]).has('old_one')).toBe(false);
+    const e = new Engine(db); expect(buildRoad([...db.nodes, later], id => id === 'new_one' || e.has(id), db.eras).stops.map(p => p.id)).toContain('new_one');
   });
   it('is open only as far as the world can reach', () => {
     const e = new Engine(db), r = buildRoad(db.nodes, id => e.has(id), db.eras, -2000);
@@ -104,8 +123,16 @@ describe('the land beside the road', () => {
     const at = (y: number) => new Set(SCENERY.filter(t => t.zone !== 'mark' && y >= t.from && y < t.to).map(t => t.id));
     for (const [y, yes, no] of [[-30000, ['tent', 'camp'], ['mudblock', 'cart']], [-3000, ['mudblock', 'cart'], ['villa', 'tent', 'windmill']], [100, ['villa', 'milestone'], ['timbered', 'gaslamp', 'ziggurat']], [1500, ['timbered', 'windmill'], ['villa', 'steamtrain', 'gaslamp']], [1850, ['steamtrain', 'gaslamp', 'wirepole', 'balloon'], ['motorcar', 'pylon', 'arclamp', 'glassbox']], [1925, ['motorcar', 'biplane', 'steelstone'], ['jetliner', 'gaslamp', 'glassbox', 'phonemast']], [1965, ['fincar', 'jetliner', 'glassbox', 'cooling'], ['biplane', 'motorcar', 'solarfield', 'windfarm']], [2022, ['newcar', 'solarfield', 'windfarm', 'drone'], ['steamtrain', 'fincar', 'pod', 'maglev']]] as const) { const s = at(y); for (const x of yes) expect([y, x, s.has(x)]).toEqual([y, x, true]); for (const x of no) expect([y, x, s.has(x)]).toEqual([y, x, false]); }
   });
+  it('leaves the Earth in times to come, comes home again, and has things to show wherever it goes', () => {
+    expect(PERIODS.filter(p => p.from <= 2026).every(p => !p.place)).toBe(true); const later = PERIODS.filter(p => p.from > 2400), been = new Set(later.map(p => p.place ?? 'earth'));
+    expect([...been].sort()).toEqual(Object.keys(PLACES).sort()); expect(later[later.length - 1].place).toBeUndefined();
+    for (const p of later) { const w = p.place ?? 'earth', here = SCENERY.filter(t => p.from >= t.from && p.from < t.to && (t.on ?? ['earth']).includes(w)), zones = new Set(here.map(t => t.zone)); expect([p.from, w, zones.has('house'), zones.has('tall'), zones.has('drive')]).toEqual([p.from, w, true, true, true]); if (PLACES[w].deck) expect(here.some(t => t.id === 'deck')).toBe(true); if (PLACES[w].suit) expect(here.some(t => ['walker12', 'walker13'].includes(t.id))).toBe(false); if (w !== 'earth' && w !== 'exo') expect(p.water).toBe(0); }
+  });
   it('is built of sound shapes', () => {
-    for (const t of SCENERY) { const k = t.build(); expect([t.id, k.p.length > 0 && k.p.every(Number.isFinite) && k.n.every(Number.isFinite)]).toEqual([t.id, true]); expect(k.p.length / 9).toBeLessThan(2600); expect(new Set(SCENERY.map(x => x.id)).size).toBe(SCENERY.length); }
+    for (const t of SCENERY) { const k = t.build(); expect([t.id, k.p.length > 0 && k.p.every(Number.isFinite) && k.n.every(Number.isFinite)]).toEqual([t.id, true]); expect([t.id, k.p.length / 9 < (t.zone === 'mark' ? 9000 : 2600)]).toEqual([t.id, true]); /* a famous building stands alone, the rest in crowds */ expect(new Set(SCENERY.map(x => x.id)).size).toBe(SCENERY.length); }
+  });
+  it('sinks into a bed where the river runs, and nowhere else', () => {
+    const z = 400, river = { off: 20, half: 6 }, x = roadX(z) + 20; expect(hillY(x, z, 1, river)).toBeLessThan(roadY(z) - 2.5); expect(hillY(roadX(z), z, 1, river)).toBeCloseTo(hillY(roadX(z), z), 5); expect(hillY(roadX(z) - 40, z, 1, river)).toBeCloseTo(hillY(roadX(z) - 40, z), 5);
   });
   it('names on the bar never lie on top of each other', () => {
     const out = fitStops([0.1, 0.3, 0.33, 0.6, 0.97].map((at, i) => ({ at, text: `Long name ${i}` })), 'The beginning', 'Latest');
