@@ -72,15 +72,58 @@ export function packDb(db: Db, expansionIds: ReadonlySet<string>): PackedDb {
   };
 }
 
+/* Fields are set by name on purpose. Adding this many through `row[key]` turns every item into a slow "dictionary" object in the
+   browser (V8's limit for keyed adds), and then everything that reads items, the Graph most of all, runs slower. */
+function put(row: Row, key: string, v: unknown): void {
+  switch (key) {
+    case 'no': row.no = v; break;
+    case 'n': row.n = v; break;
+    case 'era': row.era = v; break;
+    case 'cat': row.cat = v; break;
+    case 'date': row.date = v; break;
+    case 'ds': row.ds = v; break;
+    case 'rar': row.rar = v; break;
+    case 'l1': row.l1 = v; break;
+    case 'l2': row.l2 = v; break;
+    case 'l3': row.l3 = v; break;
+    case 'ev': row.ev = v; break;
+    case 'src': row.src = v; break;
+    case 'tags': row.tags = v; break;
+    case 'vis': row.vis = v; break;
+    case 'caution': row.caution = v; break;
+    case 'depth': row.depth = v; break;
+    case 'need': row.need = v; break;
+    case 'hidden': row.hidden = v; break;
+    case 'stone_age_tier': row.stone_age_tier = v; break;
+    case 'primitive': row.primitive = v; break;
+    case 'confidence': row.confidence = v; break;
+    case 'artifactType': row.artifactType = v; break;
+    case 'visualArchetype': row.visualArchetype = v; break;
+    case 'museum': row.museum = v; break;
+    case 'decomposition': row.decomposition = v; break;
+    case 'modeMeta': row.modeMeta = v; break;
+    case 'physicalProperties': row.physicalProperties = v; break;
+    case 'tradeImportance': row.tradeImportance = v; break;
+    case 'historical': row.historical = v; break;
+    case 'regions': row.regions = v; break;
+    case 'rar_src': row.rar_src = v; break;
+    case 'props': row.props = v; break;
+    case 'recipe_state': row.recipe_state = v; break;
+    case 'future': row.future = v; break;
+    case 'group': row.group = v; break;
+    default: row[key] = v; // a new field: add a line for it above
+  }
+}
+
 export function unpackDb(p: PackedDb): { db: Db; expansionIds: string[] } {
   const rows: Row[] = p.id.map(id => ({ id }));
   for (const [key, col] of Object.entries(p.cols)) {
-    if ('r' in col) { col.r.forEach((v, i) => { rows[i][key] = v; }); continue; }
+    if ('r' in col) { col.r.forEach((v, i) => { put(rows[i], key, v); }); continue; }
     col.i.forEach((t, i) => {
       if (t < 0) return;
       const v = col.t[t];
       // lists (tags, sources) are copied: no two items share one
-      rows[i][key] = Array.isArray(v) ? v.slice() : v;
+      put(rows[i], key, Array.isArray(v) ? v.slice() : v);
     });
   }
   const nodes = rows as unknown as Discovery[];

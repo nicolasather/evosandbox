@@ -44,3 +44,15 @@ describe.each([['the 2,998 base', 'off'], ['the game as shipped', 'on']])('packe
     expect(new Set(backIds)).toEqual(new Set([...ids].filter(i => have.has(i))));
   });
 });
+
+it('names every field the items have, so none is added the slow way', () => {
+  const { readFileSync } = require('node:fs');
+  const source: string = readFileSync('lib/play/codec.ts', 'utf8');
+  process.env.NEXT_PUBLIC_EXPANSION_3255 = 'on';
+  const keys = new Set<string>();
+  jest.isolateModules(() => {
+    for (const n of require('@/lib/processing/assemble').playDb.nodes) for (const k in n) if (n[k] !== undefined) keys.add(k);
+  });
+  delete process.env.NEXT_PUBLIC_EXPANSION_3255;
+  expect([...keys].filter(k => !['id', 'rec', 'uses', 'via'].includes(k) && !source.includes(`case '${k}':`))).toEqual([]);
+}, 600_000);
