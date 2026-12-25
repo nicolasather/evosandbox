@@ -10,6 +10,7 @@ import removedJson from '@/data/expansion/removed.json';
 import { MASTER_ART_REF, MASTER_FILL, MASTER_NODES } from './master';
 import { FUTURE_ART_REF, FUTURE_NODES } from './future';
 import { INTANGIBLE_ART_REF, INTANGIBLE_NODES } from './intangible';
+import { ERAFILL_ART_REF, ERAFILL_NODES } from './erafill';
 import type { Db, Discovery } from '../types';
 
 /* ============================================================================
@@ -45,7 +46,7 @@ export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a:
 export const EXPANSION_FILL_ROUTES = [...(fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes, ...MASTER_FILL]
   .filter(r => !REMOVED_IDS.has(r.targetId) && !r.ingredientIds.some(i => REMOVED_IDS.has(i)));
 const layer = {
-  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES]),
+  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES, ...ERAFILL_NODES]),
   recipe_state: {
     ...catalogueLayer.recipe_state,
     ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])),
@@ -53,6 +54,7 @@ const layer = {
     ...Object.fromEntries(MASTER_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(FUTURE_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(INTANGIBLE_NODES.map(n => [n.id, 'authored' as const])),
+    ...Object.fromEntries(ERAFILL_NODES.map(n => [n.id, 'authored' as const])),
   },
 };
 
@@ -61,8 +63,8 @@ export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED
   ? { ...(artJson as Record<string, string>), ...(craftArtJson as Record<string, string>), ...(art5398Json as Record<string, string>) }
   : {};
 
-/** Drawings of the 11,000 master items, the later ones and the cultural ones, made on first use (lib/expansion/master/art.ts). */
-export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF]) : new Map<never, never>();
+/** Drawings of the 11,000 master items, the later ones, the cultural ones and the era fill, made on first use (lib/expansion/master/art.ts). */
+export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF, ...ERAFILL_ART_REF]) : new Map<never, never>();
 
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);

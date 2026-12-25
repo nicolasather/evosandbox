@@ -24,6 +24,12 @@ def tryadd(t,r):
     taken[k]=t; new[t].append(r)
     for i in r: use[i]+=1
     return True
+# ways picked by hand (hand.json) go in first
+HAND=json.loads((HERE/'hand.json').read_text())
+for t,rs in HAND.items():
+    for r in rs:
+        if t in N and comp(N[t],r) and all(i in N and below(i,t) for i in r): tryadd(t,r)
+        else: print('hand way left out',t,r,file=sys.stderr)
 for cnt,t in enumerate(order):
     n=N[t]
     if t in PRIM: continue

@@ -7,7 +7,7 @@ import { eraWindow, fitsInTime } from '..';
 const year = new Map([...playDb.nodes, ...(playDb.states ?? [])].map(n => [n.id, n.ds]));
 
 /** Nothing closer in time exists for these yet (see the list of items to add). The list may only get shorter. */
-const STILL_JUMPING = 6;
+const STILL_JUMPING = 0;
 
 describe('the era rule', () => {
   it('narrows as the result gets younger, and widens again for far guesses', () => {

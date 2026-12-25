@@ -28,7 +28,11 @@ for i,n in N.items():
     y=n['ds']; k=ERA.get(n['era'],0); j=k
     while j<len(d['eras'])-1 and _near(j,y)<NEED_NEAR: j+=1
     if j!=k and _near(j,y)>_near(k,y): MOVED[i]=d['eras'][j]
+# stages were worked out once and are kept: doing it again on an already moved game would push things later every time
+if SAVED.get('eras'): MOVED={}
 for i,e in MOVED.items(): N[i]['era']=e
+# things added to be the piece of the right time for an ingredient that is too old (period.json: ingredient name -> ids)
+PERIOD=json.loads((HERE/'period.json').read_text())
 def level(i):
     n=A[i]
     if i in PRIM: return (-1,n['ds'],0,0,i)
@@ -70,6 +74,7 @@ def base(x):
             n+=1
             if n>1500: break
         if n>1500: break
+    up(PERIOD.get(A[x]['n'],()),80)
     cat=A[x]['cat']
     lst=sorted((N[c]['ds'],c,v+(10 if N[c]['cat']==cat else -8 if cat in ('material','engineering','energy') and N[c]['cat'] in ('culture','society','media','economy') else 0)) for c,v in sc.items() if c!=x and v>0)
     CACHE[x]=lst; return lst

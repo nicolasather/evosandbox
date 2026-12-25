@@ -2,6 +2,7 @@ import shapesJson from '@/data/expansion/master11000/shapes.json';
 import laterShapesJson from '@/data/expansion/future7000/shapes.json';
 import latestShapesJson from '@/data/expansion/future10000/shapes.json';
 import cultureShapesJson from '@/data/expansion/intangible10000/shapes.json';
+import eraFillShapesJson from '@/data/expansion/erafill/shapes.json';
 import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
 import type { Material } from '@/lib/ai-gen/art/system/depth';
 import { craftDepth } from './craftDepth';
@@ -14,7 +15,11 @@ import { craftDepth } from './craftDepth';
 export type ArtRef = [main: number, companions: number[], layout: number];
 type Box = readonly [number, number, number, number];
 
-const SHAPES = [shapesJson, laterShapesJson, latestShapesJson, cultureShapesJson].flatMap(x => (x as unknown as { shapes: [Material, string][] }).shapes);
+const shapesOf = (x: unknown) => (x as { shapes: [Material, string][] }).shapes;
+const LISTED = [shapesJson, laterShapesJson, latestShapesJson, cultureShapesJson].flatMap(shapesOf);
+/** Where the drawings of data/expansion/erafill start in the shared list: one per item, in item order. */
+export const ERAFILL_BASE = LISTED.length;
+const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson)];
 const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
   0: [[6, 4, 82, 86], [54, 54, 96, 96]],
   1: [[18, 4, 94, 86], [4, 54, 46, 96]],

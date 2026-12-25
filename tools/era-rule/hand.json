@@ -1,0 +1,3 @@
+{
+ "c_semaphore": [["b2_semaphore_tower_arms", "telescope"], ["b2_galilean_telescope", "ev_articulated_pulley_block"], ["refracting_telescope", "ev_bronze_pulley_block"], ["b2_keplerian_telescope", "ev_geared_pulley_block"]]
+}

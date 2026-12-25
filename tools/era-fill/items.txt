@@ -1,0 +1,139 @@
+# name|year|category|material|what it is|second line
+Quantum processor|2019|computing|circuit|A chip whose working parts are quantum bits held in superposition.|Where you meet it: research labs that test problems ordinary chips cannot finish.
+Sifted ochre powder|-300000|material|stone|Red earth ground on a slab and picked clean into a fine pigment.|Where you meet it: on skin, hides and tools at very old camps.
+Holographic sound emitter|2540|technology|circuit|A speaker that shapes sound so it seems to come from a point in empty air.|Prediction: rooms where each listener hears a different thing without headphones.
+Trampled animal track|-400000|knowledge|stone|A narrow path pressed into the ground by herds going to water.|Where you meet it: hunters followed it long before anyone made a road.
+Cross-laminated timber panel|1994|material|wood|Layers of boards glued crosswise into one stiff building panel.|Where you meet it: walls and floors of tall wooden buildings.
+Notched tally stick|-42000|knowledge|wood|A bone or stick cut with a row of notches to keep a count.|Where you meet it: one of the oldest ways to store a number outside the head.
+Stripped sapling shaft|-400000|technology|wood|A young trunk with the bark scraped off, ready to become a shaft.|Where you meet it: the body of early spears and digging tools.
+Greenhouse-grown saffron|2020|biology|plant|Saffron crocus raised indoors with controlled light and air.|Where you meet it: growers who want the spice without the weather.
+Debranched wooden pole|-400000|technology|wood|A fallen limb with its side branches knocked off.|Where you meet it: the simplest prop, lever or roof support.
+Computational mathematics|1996|science|circuit|Mathematics explored by running it on machines.|Where you meet it: simulations, proofs by search and large numerical work.
+Silicone balloon whisk|2000|technology|plain|A whisk with heat-proof silicone loops instead of bare wire.|Where you meet it: kitchens with coated pans that metal would scratch.
+Sandstone grit|-400000|material|stone|Loose grains rubbed off sandstone, rough enough to wear other things down.|Where you meet it: smoothing wood and bone by hand.
+Gathered firewood|-400000|energy|wood|Dry sticks and fallen branches carried back to feed a fire.|Where you meet it: every camp that kept a hearth.
+Counterweight stone|-400000|technology|stone|A heavy stone placed to hold something down or balance it.|Where you meet it: weighting hides, covers and leaning poles.
+Carved bone decoy|-400000|technology|stone|A piece of bone shaped to catch an animal's eye.|Where you meet it: an early idea for drawing prey closer.
+Early wooden gear|-2500|engineering|wood|A wooden wheel with pegs that turns another one.|Where you meet it: the ancestor of clockwork and water-lifting drives.
+Blazed tree trail|-9000|knowledge|wood|Marks chopped into trunks to show the way back.|Where you meet it: forests where the ground keeps no path.
+300 mm silicon wafer|2001|technology|circuit|A thin disc of silicon as wide as a dinner plate, printed with many chips.|Where you meet it: the factories behind phones and computers.
+Medical isotope generator|1958|science|metal|A shielded column that yields a short-lived isotope day after day.|Where you meet it: hospital scanning departments.
+Cord-and-peg layout template|-9000|engineering|cloth|Pegs and a stretched cord that fix a shape on the ground before building.|Where you meet it: setting out walls and fields.
+Composite airliner|2009|technology|metal|A passenger jet whose body is mostly carbon-fibre composite.|Where you meet it: long flights on newer aircraft.
+Backside-illuminated image sensor|2009|technology|circuit|A camera chip flipped so light reaches the pixels without passing the wiring.|Where you meet it: phone cameras that work in dim rooms.
+Sighting slot|-2500|engineering|wood|A notch or slit used to line up a view with a distant mark.|Where you meet it: early surveying and building alignment.
+Instant toasted grain snack|2000|culture|plain|Grain pre-cooked and toasted so it can be eaten straight from the packet.|Where you meet it: lunch boxes and vending shelves.
+Debarked tent pole|-9000|engineering|wood|A straight pole with the bark removed so it dries and lasts.|Where you meet it: frames of hide tents and huts.
+Bronze steam vessel|-2400|technology|metal|A bronze pot with a fitted upper part where food cooks in steam.|Where you meet it: early kitchens and ritual meals.
+Smart freezer|2015|technology|metal|A freezer that reports its temperature and contents to a phone.|Where you meet it: shops, clinics and some homes.
+Cast basalt composite|2100|material|stone|Melted volcanic rock cast together with tough fibres.|Prediction: hard-wearing linings made where basalt is the cheapest thing around.
+Additive laser welder|2000|engineering|metal|A laser that feeds wire or powder into the joint and builds it up.|Where you meet it: repair of turbine parts and tooling.
+Self-healing alloy|2120|material|metal|A metal that closes its own small cracks when warmed or stressed.|Prediction: bridges and aircraft that are inspected far less often.
+Orbital vacuum forge|2600|engineering|metal|A workshop in orbit that shapes metal in open vacuum.|Prediction: parts too pure or too large to make on the ground.
+Basalt fiber rebar|2000|material|stone|Reinforcing bar made of basalt fibres set in resin.|Where you meet it: concrete near salt water, where steel would rust.
+Induction-heated forge|2000|technology|metal|A forge that heats the metal itself with a changing magnetic field.|Where you meet it: small workshops that want heat in seconds.
+Modern birch tar oil|2000|material|plain|A dark, smoky oil distilled from birch bark.|Where you meet it: leather care and traditional soaps.
+Birch bark extract|2016|science|wood|A refined extract of white birch bark, used in a wound gel.|Where you meet it: approved treatment of partial skin wounds.
+Room-scale quantum network|2021|computing|circuit|A few quantum processors linked by shared entanglement.|Where you meet it: laboratory tests of a future quantum internet.
+Atomic-precision plating|2120|engineering|metal|Coating laid down one layer of atoms at a time, exactly where wanted.|Prediction: surfaces designed atom by atom for chips and engines.
+Freeze-dried herb pouch|2000|culture|plant|Herbs frozen, dried under vacuum and sealed to keep colour and smell.|Where you meet it: spice shelves and travel kits.
+Aramid fibre rope|1975|material|cloth|A light rope of aramid fibre, very strong for its weight.|Where you meet it: rescue work, sailing and lifting.
+Antler soft hammer|-500000|technology|stone|A length of antler or bone used to strike thin flakes off flint.|Where you meet it: finer stone tools than a hard pebble can make.
+Bent sapling spring snare|-10000|technology|wood|A young tree bent over and held by a trigger, to lift a noose.|Where you meet it: trapping small game without waiting beside it.
+Synthetic cork stopper|1996|material|plain|A bottle stopper moulded from plastic foam instead of cork bark.|Where you meet it: many everyday wine bottles.
+Cryogen-free cryostat|2000|science|metal|A cold chamber cooled by its own cooler, with no liquid helium to top up.|Where you meet it: physics labs and quantum computers.
+Seedless citrus cultivar|1990|biology|plant|A citrus variety bred to set fruit with few or no seeds.|Where you meet it: easy-peel mandarins in the shop.
+Quantum-secure signature|2024|computing|circuit|A digital signature built on problems a quantum computer should not solve.|Where you meet it: new standards for software updates and documents.
+Self-drilling screw|2000|technology|metal|A screw with a drill point that cuts its own hole.|Where you meet it: fixing sheet metal roofs and ducts.
+Heated pine resin|-200000|material|plain|Tree resin softened by a fire until it spreads and sticks.|Where you meet it: fixing a stone point into a handle.
+Struck flint flake set|-9000|technology|stone|A batch of thin flakes knocked from one flint core.|Where you meet it: blades for sickles and arrows.
+Dried peat fuel|-9000|energy|earth|Blocks of bog soil dried until they burn slowly.|Where you meet it: wet country where firewood is scarce.
+Arrow-shaft straightener|-12000|technology|stone|A grooved stone, warmed, that a shaft is drawn through to true it.|Where you meet it: making arrows that fly straight.
+Planet-scale engineering|2650|engineering|plain|Projects that reshape air, sea or land across a whole world.|Prediction: repairing or building the climate of a planet on purpose.
+Gallium nitride semiconductor|1993|material|circuit|A crystal that switches high power and gives off blue light.|Where you meet it: LED lamps and small fast chargers.
+Adaptive camouflage skin|2900|technology|cloth|A surface that copies whatever lies behind it, moment by moment.|Prediction: craft and suits that are hard to pick out from any side.
+Graphene bulk sheet|2009|material|mesh|Large sheets of one-atom-thick carbon grown on metal.|Where you meet it: research screens, sensors and coatings.
+Handheld ultrasound probe|2011|technology|plain|An ultrasound scanner small enough for a coat pocket.|Where you meet it: bedside checks and remote clinics.
+Digital twin engineering|2002|engineering|circuit|A live computer model kept in step with a real machine.|Where you meet it: engines, factories and buildings watched through data.
+RISC-V microprocessor|2014|computing|circuit|A processor built on an instruction set that anyone may use.|Where you meet it: small devices, teaching boards and new chips.
+Hydrogen-reduced green steel|2021|material|metal|Steel whose iron is freed from ore with hydrogen instead of coal.|Where you meet it: first batches from pilot plants.
+Optical lattice atom clock|2005|science|circuit|Atoms held in a grid of laser light and counted as they tick.|Where you meet it: the most precise timekeeping laboratories.
+Vacuum-dried peppercorn|2000|culture|plant|Green peppercorns dried under vacuum so they keep their colour.|Where you meet it: speciality spice jars.
+Scratched ochre mark|-75000|knowledge|stone|Crossed lines cut deliberately into a lump of red ochre.|Where you meet it: among the earliest abstract designs known.
+Permeable paver|2000|engineering|stone|A paving block with gaps that let rain soak into the ground.|Where you meet it: car parks and pavements in newer streets.
+Fusion-bred isotope|2105|science|metal|A rare isotope made by the neutrons of a fusion reactor.|Prediction: medicine and fuel supplies bred beside power plants.
+Knapping floor|-500000|knowledge|stone|A patch of ground littered with the waste of toolmaking.|Where you meet it: archaeologists read it to see how tools were made.
+CZT radiation detector|2000|science|circuit|A cadmium zinc telluride crystal that measures radiation at room temperature.|Where you meet it: medical cameras and security checks.
+Carbon-fiber arrow|1990|technology|metal|A thin, stiff arrow shaft of carbon composite.|Where you meet it: modern archery ranges and hunts.
+Kneaded clay slip|-400000|material|earth|Wet clay worked by hand into a smooth paste.|Where you meet it: sealing, smearing and later coating pots.
+Reed mat cover|-9900|technology|cloth|Reeds laid and tied into a flat mat.|Where you meet it: floors, bedding and covers for stores.
+Antler shaving offcut|-9000|material|stone|Curls and chips left over from working antler.|Where you meet it: waste that shows a workshop was there.
+Hide-and-resin glue|-9000|material|plain|A sticky mix of boiled hide and tree resin.|Where you meet it: holding tool parts together.
+Rehearsed craft method|-9000|knowledge|plain|A way of making something, practised until the steps come in order.|Where you meet it: passed from the skilled to the young.
+Wooden pry lever|-400000|technology|wood|A stout stick wedged under something heavy to lift it.|Where you meet it: rolling stones and splitting wood.
+Copied toolmaking habit|-400000|knowledge|plain|A way of working that one learns by watching another do it.|Where you meet it: similar tools turning up across many sites.
+Nanofiber HEPA filter|2010|technology|mesh|A fine web of polymer threads that traps very small particles.|Where you meet it: masks and air cleaners.
+Autonomous underwater glider|1991|technology|metal|An unpowered-looking craft that glides through the sea by changing its buoyancy.|Where you meet it: months-long ocean measurements.
+Room-temperature superconductor|2840|material|metal|A material that carries current with no loss at everyday temperatures.|Prediction: power lines and magnets with nothing to cool.
+Die-drawn microwire|1990|material|metal|Metal pulled through smaller and smaller dies until finer than a hair.|Where you meet it: chip bonding and medical devices.
+Wrapped hide grip|-400000|technology|fur|A strip of hide wound round a handle.|Where you meet it: a surer hold that spares the palm.
+Cordless reciprocating saw|2000|technology|metal|A battery saw whose blade jabs back and forth.|Where you meet it: demolition and rough cutting.
+Shell scraper flake|-100000|technology|stone|A clam shell chipped to give a sharp scraping edge.|Where you meet it: coastal camps used by Neanderthals.
+Graphene sheet|2004|material|mesh|A single layer of carbon atoms in a honeycomb.|Where you meet it: first lifted from graphite with sticky tape.
+RFID smart library shelf|2005|technology|wood|A shelf that reads the radio tags of the books on it.|Where you meet it: libraries that find misplaced books.
+Automated timber sawmill|1995|engineering|metal|A mill where scanners and computers decide how to cut each log.|Where you meet it: large lumber plants.
+Knotted plant-fibre mesh|-28000|material|mesh|Twisted plant fibre knotted into an open net.|Where you meet it: carrying, trapping and fishing.
+Ergonomic floor cushion|2000|culture|cloth|A firm shaped cushion that eases long sitting on the floor.|Where you meet it: meditation rooms and reading corners.
+Radiation shield gel|2105|material|plain|A thick gel that soaks up harmful radiation and can be poured into gaps.|Prediction: shelter lining for long journeys beyond Earth.
+3D-printed ceramic|2009|material|clay|Ceramic built layer by layer from a digital model, then fired.|Where you meet it: dental crowns and complex small parts.
+Decoy fishing lure|-9000|technology|stone|A small shaped piece that fish mistake for food.|Where you meet it: line and spear fishing.
+Digital icon system|1999|media|circuit|A set of tiny pictures with agreed meanings on screens.|Where you meet it: phone messages and app buttons.
+Proof-generating mind|2610|science|circuit|A machine intelligence that finds and checks new mathematics on its own.|Prediction: theorems nobody asked for, waiting to be understood.
+Bundled tinder|-2500|material|plant|Dry fibres and shavings tied into a ready fire starter.|Where you meet it: carried by travellers to start a flame quickly.
+Low-gluten specialty flour|2000|culture|plain|Flour from grains or processing that leave little gluten.|Where you meet it: baking for people who avoid wheat gluten.
+Cooperative board game|2008|culture|plain|A board game where all players win or lose together.|Where you meet it: family tables and game cafes.
+Rubbing stone set|-9000|technology|stone|Flat and hand stones used together to grind and polish.|Where you meet it: preparing grain, pigment and axe edges.
+Sifted temper powder|-9000|material|earth|Crushed shell, sand or old pot sorted fine to mix into clay.|Where you meet it: it stops pots cracking in the fire.
+Midden refuse layer|-2500|knowledge|earth|Years of discarded shells, bones and ash built up in one place.|Where you meet it: a record of what people ate and threw away.
+Ultra-high-performance mortar|2000|material|stone|A very dense mortar reinforced with fine fibres.|Where you meet it: thin bridge joints and repairs.
+Butchering spot|-400000|knowledge|stone|A place where a large animal was cut up, marked by bones and tools.|Where you meet it: the lake shore or riverbank of a hunt.
+Copper swarf|-2700|material|metal|Thin curls and filings left when copper is worked.|Where you meet it: swept up and melted again.
+Fully recyclable polymer|2019|material|plain|A plastic that can be broken back into its starting molecules.|Where you meet it: laboratory answers to plastic waste.
+Recycled composite panel|2015|material|mesh|A board pressed from reclaimed fibres and resin.|Where you meet it: interior lining and furniture.
+Pulse electroplating cell|1990|engineering|metal|A plating tank that switches current on and off to grow a finer layer.|Where you meet it: circuit boards and hard coatings.
+Retouched bone blank|-9000|technology|stone|A piece of bone trimmed on its edges, on the way to becoming a tool.|Where you meet it: awls, points and needles in the making.
+Tanned oxhide|-2500|material|fur|The hide of an ox treated so it stays supple and does not rot.|Where you meet it: shields, sandals and straps.
+Geothermal magma well|2009|energy|metal|A borehole that reaches molten rock and taps its heat.|Where you meet it: an Icelandic drilling project met magma by surprise.
+Telescopic carbon-fiber ladder|2000|technology|metal|A light ladder whose sections slide into one another.|Where you meet it: vans and small flats.
+Autonomous exchange market|2110|economy|circuit|A market that sets prices and settles trades with nobody running it.|Prediction: machines buying power and parts from one another.
+Carved bone offcut|-9000|material|stone|The leftover end of a bone after a shape has been cut from it.|Where you meet it: workshop waste near hearths.
+Portable ember pot|-2500|technology|clay|A small pot that carries glowing embers under ash.|Where you meet it: moving fire between camps and houses.
+Scribe's work bench|-2500|culture|wood|A low bench where a writer keeps reeds, ink and tablets or rolls.|Where you meet it: temple and palace record rooms.
+Modern chili cultivar|1994|biology|plant|A chili bred for a known heat, shape and yield.|Where you meet it: seed catalogues and markets.
+Plied two-strand cord|-50000|material|cloth|Two twisted strands wound together so they hold each other tight.|Where you meet it: a Neanderthal site in France kept a trace of such string.
+MEMS microphone|2003|technology|circuit|A microphone etched into a silicon chip.|Where you meet it: phones, earbuds and voice assistants.
+Engineered forest tree|2002|biology|wood|A tree whose genes have been changed, planted as a crop.|Where you meet it: trial and plantation poplars.
+Self-settling invoice|2110|economy|circuit|A bill that pays itself once delivery is proven.|Prediction: accounts that close without anyone chasing payment.
+AI civil court|2115|economy|circuit|A court where software hears small disputes and drafts the ruling.|Prediction: quick judgments, with a human court above to appeal to.
+Living real-time census|2540|science|circuit|A population count that updates itself as people are born, move and die.|Prediction: plans made on today's figures instead of last decade's.
+Hitched binding knot|-3000|technology|cloth|A turn of cord that grips a pole and can be undone.|Where you meet it: lashing, mooring and tethering.
+Self-healing rubber|2008|material|plain|Rubber that rejoins after a cut when the pieces are pressed together.|Where you meet it: first shown by chemists in Paris.
+Pine pitch glue pot|-2500|material|clay|A pot kept warm so pine pitch stays ready to brush on.|Where you meet it: sealing boats and jars.
+Milled pigment powder|-2800|material|stone|Colour ground very fine between stones.|Where you meet it: paint for walls, pots and faces.
+Disease-resistant yam|2000|biology|plant|A yam bred to stand up to common rots and viruses.|Where you meet it: breeding programmes in West Africa.
+Sensor-monitored beehive|2015|technology|wood|A hive that reports weight, heat and sound to the beekeeper.|Where you meet it: research apiaries and careful keepers.
+Liquid democracy platform|2009|media|circuit|Software where you vote directly or hand your vote to someone you trust.|Where you meet it: internal votes of some groups and parties.
+Chipping debris pile|-400000|knowledge|stone|A heap of small stone waste where someone sat and knapped.|Where you meet it: often the only trace of a toolmaker.
+Fishing knotted net|-8300|technology|mesh|A knotted net with floats and sinkers for catching fish.|Where you meet it: a very old one was found in a bog at Antrea, Finland.
+Plant-based gelatin|2019|culture|plain|A setting agent from plants that behaves like gelatin.|Where you meet it: sweets and desserts without animal products.
+Deep-space fission fuel|2540|energy|metal|Reactor fuel made to last for decades far from any sun.|Prediction: power for towns and ships beyond the planets.
+Whole-population simulator|2600|computing|circuit|A model that runs the choices of every member of a population.|Prediction: policies tried in a copy of society before the real one.
+Plant-based soy meat|2019|culture|plain|Soy protein shaped and seasoned to eat like meat.|Where you meet it: burgers in ordinary fast-food chains.
+Gene-edited sheep|2014|biology|fur|A sheep with a few chosen letters of its DNA rewritten.|Where you meet it: livestock research stations.
+Smart cargo container|2015|technology|metal|A shipping box that reports where it is and whether it was opened.|Where you meet it: ports and long freight routes.
+Instant oat porridge|1966|culture|plain|Oats rolled and pre-cooked so hot water is enough.|Where you meet it: sachets at breakfast.
+Farmed kelp line|1990|biology|plant|Seaweed grown on ropes hung in the sea.|Where you meet it: coastal farms that need no soil or fresh water.
+Enteric peppermint capsule|1985|science|plain|A peppermint oil capsule that opens only after the stomach.|Where you meet it: pharmacy shelves, for an upset bowel.
+Serverless cloud function|2014|computing|circuit|A small piece of code the cloud runs only when something calls it.|Where you meet it: behind many apps and websites.
+Self-executing contract|2015|economy|circuit|An agreement written as code on a shared ledger that carries itself out.|Where you meet it: payments released by a public blockchain.
+Cold-crucible smelter|1990|engineering|metal|A water-cooled crucible where the melt is held in its own solid skin.|Where you meet it: very pure metals and waste glass.

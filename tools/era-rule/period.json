@@ -1,0 +1,374 @@
+{
+"Quantum mechanics": [
+"ef_quantum_processor",
+"ef_room_scale_quantum_network"
+],
+"Fine Powder": [
+"ef_sifted_ochre_powder",
+"ef_sifted_temper_powder",
+"ef_milled_pigment_powder"
+],
+"Loudspeaker": [
+"ef_holographic_sound_emitter"
+],
+"Marked Trail": [
+"ef_trampled_animal_track",
+"ef_blazed_tree_trail"
+],
+"Split Timber": [
+"ef_cross_laminated_timber_panel"
+],
+"Tally Marks": [
+"ef_notched_tally_stick"
+],
+"Straight Shaft": [
+"ef_stripped_sapling_shaft",
+"ef_arrow_shaft_straightener"
+],
+"Saffron spice": [
+"ef_greenhouse_grown_saffron"
+],
+"Trimmed Pole": [
+"ef_debranched_wooden_pole",
+"ef_debarked_tent_pole"
+],
+"Mathematics": [
+"ef_computational_mathematics",
+"ef_proof_generating_mind"
+],
+"Whisk": [
+"ef_silicone_balloon_whisk"
+],
+"Abrasive Grit": [
+"ef_sandstone_grit",
+"ef_rubbing_stone_set"
+],
+"Fuel": [
+"ef_gathered_firewood",
+"ef_dried_peat_fuel"
+],
+"Weight": [
+"ef_counterweight_stone"
+],
+"Lure": [
+"ef_carved_bone_decoy",
+"ef_decoy_fishing_lure"
+],
+"Gear Part": [
+"ef_early_wooden_gear"
+],
+"Silicon": [
+"ef_300_mm_silicon_wafer"
+],
+"Isotope": [
+"ef_medical_isotope_generator",
+"ef_fusion_bred_isotope"
+],
+"Template": [
+"ef_cord_and_peg_layout_template"
+],
+"Airplane": [
+"ef_composite_airliner"
+],
+"Imaging Sensor Pixel": [
+"ef_backside_illuminated_image_sensor"
+],
+"Optical Mount": [
+"ef_sighting_slot"
+],
+"Toasted Grain": [
+"ef_instant_toasted_grain_snack"
+],
+"Steam Burst": [
+"ef_bronze_steam_vessel"
+],
+"Freezer": [
+"ef_smart_freezer"
+],
+"Basalt Piece": [
+"ef_cast_basalt_composite",
+"ef_basalt_fiber_rebar"
+],
+"Electron beam welder": [
+"ef_additive_laser_welder"
+],
+"Alloy": [
+"ef_self_healing_alloy"
+],
+"Vacuum chamber": [
+"ef_orbital_vacuum_forge"
+],
+"Blacksmith forge": [
+"ef_induction_heated_forge"
+],
+"Raw Birch Pitch": [
+"ef_modern_birch_tar_oil"
+],
+"Birch bark tar": [
+"ef_birch_bark_extract"
+],
+"Electroplating": [
+"ef_atomic_precision_plating",
+"ef_pulse_electroplating_cell"
+],
+"Bundled Dry Herbs": [
+"ef_freeze_dried_herb_pouch"
+],
+"Fibre": [
+"ef_aramid_fibre_rope"
+],
+"Hammerstone": [
+"ef_antler_soft_hammer"
+],
+"Spring Piece": [
+"ef_bent_sapling_spring_snare"
+],
+"Cork Stopper": [
+"ef_synthetic_cork_stopper"
+],
+"Cryostat": [
+"ef_cryogen_free_cryostat"
+],
+"Citrus Fruit": [
+"ef_seedless_citrus_cultivar"
+],
+"Digital signature": [
+"ef_quantum_secure_signature"
+],
+"Screw": [
+"ef_self_drilling_screw"
+],
+"Sticky Pitch": [
+"ef_heated_pine_resin",
+"ef_pine_pitch_glue_pot"
+],
+"Knapping Flakes": [
+"ef_struck_flint_flake_set",
+"ef_shell_scraper_flake"
+],
+"Engineering": [
+"ef_planet_scale_engineering",
+"ef_digital_twin_engineering"
+],
+"Semiconductor": [
+"ef_gallium_nitride_semiconductor"
+],
+"Camouflage": [
+"ef_adaptive_camouflage_skin"
+],
+"Graphite": [
+"ef_graphene_bulk_sheet",
+"ef_graphene_sheet"
+],
+"Ultrasound imaging": [
+"ef_handheld_ultrasound_probe"
+],
+"Microprocessor": [
+"ef_risc_v_microprocessor"
+],
+"Steel": [
+"ef_hydrogen_reduced_green_steel"
+],
+"Atom": [
+"ef_optical_lattice_atom_clock"
+],
+"Peppercorn": [
+"ef_vacuum_dried_peppercorn"
+],
+"Marking": [
+"ef_scratched_ochre_mark"
+],
+"Floor Paver": [
+"ef_permeable_paver"
+],
+"Marked Work Spot": [
+"ef_knapping_floor",
+"ef_butchering_spot",
+"ef_scribe_s_work_bench"
+],
+"Radioactivity": [
+"ef_czt_radiation_detector",
+"ef_radiation_shield_gel"
+],
+"Arrow": [
+"ef_carbon_fiber_arrow"
+],
+"Smooth Paste": [
+"ef_kneaded_clay_slip"
+],
+"Cover Layer": [
+"ef_reed_mat_cover"
+],
+"Tool Chips": [
+"ef_antler_shaving_offcut",
+"ef_copper_swarf"
+],
+"Binding Mix": [
+"ef_hide_and_resin_glue"
+],
+"Rough Method": [
+"ef_rehearsed_craft_method",
+"ef_copied_toolmaking_habit"
+],
+"Lever Bar": [
+"ef_wooden_pry_lever"
+],
+"HEPA Filter": [
+"ef_nanofiber_hepa_filter"
+],
+"Submarine": [
+"ef_autonomous_underwater_glider"
+],
+"Superconductor": [
+"ef_room_temperature_superconductor"
+],
+"Copper Wire Drawing": [
+"ef_die_drawn_microwire"
+],
+"Handle Stock": [
+"ef_wrapped_hide_grip"
+],
+"Saw": [
+"ef_cordless_reciprocating_saw"
+],
+"Bookshelf": [
+"ef_rfid_smart_library_shelf"
+],
+"Sawmill": [
+"ef_automated_timber_sawmill"
+],
+"Knotted Mesh": [
+"ef_knotted_plant_fibre_mesh",
+"ef_fishing_knotted_net"
+],
+"Meditation cushion zafu": [
+"ef_ergonomic_floor_cushion"
+],
+"Pottery": [
+"ef_3d_printed_ceramic"
+],
+"Symbolic Thought": [
+"ef_digital_icon_system"
+],
+"Kindling Bundle": [
+"ef_bundled_tinder"
+],
+"Flour": [
+"ef_low_gluten_specialty_flour"
+],
+"Board game cafe": [
+"ef_cooperative_board_game"
+],
+"Spoil Heap": [
+"ef_midden_refuse_layer",
+"ef_chipping_debris_pile"
+],
+"Nanotechnology": [
+"carbon_nanotube"
+],
+"Mortar": [
+"ef_ultra_high_performance_mortar"
+],
+"Plastic": [
+"ef_fully_recyclable_polymer"
+],
+"Fiberglass": [
+"ef_recycled_composite_panel"
+],
+"Chipped Piece": [
+"ef_retouched_bone_blank"
+],
+"Raw Hide": [
+"ef_tanned_oxhide"
+],
+"Volcano": [
+"ef_geothermal_magma_well"
+],
+"Ladder": [
+"ef_telescopic_carbon_fiber_ladder"
+],
+"Market": [
+"ef_autonomous_exchange_market"
+],
+"Bone Chips": [
+"ef_carved_bone_offcut"
+],
+"Ember Pack": [
+"ef_portable_ember_pot"
+],
+"Chili Pepper": [
+"ef_modern_chili_cultivar"
+],
+"Twisted Cord": [
+"ef_plied_two_strand_cord"
+],
+"Microphone": [
+"ef_mems_microphone"
+],
+"Tree": [
+"ef_engineered_forest_tree"
+],
+"Invoice": [
+"ef_self_settling_invoice"
+],
+"City Magistrate Court": [
+"ef_ai_civil_court"
+],
+"Census": [
+"ef_living_real_time_census"
+],
+"Knot": [
+"ef_hitched_binding_knot"
+],
+"Rubber": [
+"ef_self_healing_rubber"
+],
+"Yam": [
+"ef_disease_resistant_yam"
+],
+"Beehive": [
+"ef_sensor_monitored_beehive"
+],
+"Democracy": [
+"ef_liquid_democracy_platform"
+],
+"Gelatin": [
+"ef_plant_based_gelatin"
+],
+"Uranium": [
+"ef_deep_space_fission_fuel"
+],
+"Statistics": [
+"ef_whole_population_simulator"
+],
+"Soybean": [
+"ef_plant_based_soy_meat"
+],
+"Sheep": [
+"ef_gene_edited_sheep"
+],
+"Cargo Container": [
+"ef_smart_cargo_container"
+],
+"Porridge": [
+"ef_instant_oat_porridge"
+],
+"Seaweed": [
+"ef_farmed_kelp_line"
+],
+"Peppermint": [
+"ef_enteric_peppermint_capsule"
+],
+"Brain": [
+"brain_computer_interface"
+],
+"Cloud Computing": [
+"ef_serverless_cloud_function"
+],
+"Contract": [
+"ef_self_executing_contract"
+],
+"Smelting": [
+"ef_cold_crucible_smelter"
+]
+}

@@ -1,0 +1,305 @@
+6|Wood+Bear Hide; Wood+Hedgehog Claw; Wood+Hedgehog Tooth; Wood+River Area; Wood+Beach Layer; Wood+Workshop Context; Wood+Quarry Context II; Stone+Hedgehog Tooth; Wood+Ochre Compound VI
+8|Wood+Shovel Blank; Wood+Hoe Bit II; Forest Area IV+Wood; Wood+Ochre Compound VI; Wood+Hedgehog Tooth; Bone+Shovel Blank; Bone+Hoe Bit II
+124|Stone+Workshop Context; Stone+Quarry Context II; Stone+River Area; Stone+Beach Layer; Stone+Hedgehog Tooth; Stone+Forest Area IV; Stone+Ochre Compound VI; Bone+Workshop Context; Bone+Quarry Context II
+0|Processor Package+Quantum supremacy; Quantum Computer+Semiconductor Wafer; Multicore Processor+Quantum Computer; Quantum dot+Semiconductor fabrication; Quantum Computer+Silicon photonics
+1|Ochre Shard+Stone; Ochre Preparation III+Sharp Stone; Ochre Piece+Hammerstone; Ochre Preparation IV+Scraped Hide; Red Ochre+Stone Flake
+2|Neural Focus Field Emitter+Holographic Climate Record; Holographic Deep-Time Monument+Neural Auditory Direct Link; Neural Auditory Direct Link+Ring-City Sound-Damp Shell; Zero-Point Thermal Battery+Holographic Deep-Time Monument
+3|Mountain Feature+Hyena; Forest Area+Reindeer Horn; Valley Area+Horse Hide; Plain Feature+Aurochs Tooth; River Context+Deer
+4|Cross-laminated timber+Planked Wall Panel; Cross-laminated timber+Split Wooden Plank; Cross-laminated timber+Edge Joined Board; Cross-laminated timber+Weatherboard Cladding
+5|Wood+Stone Flake; Tally Marks+Wood; Stone Burin+Wood; Wood+Obsidian Knife; Stone Knife+Time
+6|Wood+Sharp Stone; Wood+Stone Flake; Digging Wood+Stone Knife; Forest Area+Stone Tool; Scraping Wood+Wood
+7|Space greenhouse+Seed bank; Miniature greenhouse+Saffron; Organoid+Saffron; Precision agriculture+Saffron; Saffron+Vertical farming
+8|Wood+Stone Tool; Forest Feature+Hafted Tool; Digging Wood+Sharp Stone; Wood+Heavy Flint Chopper; Wood+Handaxe
+9|Computational fluid dynamics+Machine Learning; Bioinformatics+Support vector machine; Computational fluid dynamics+Internet; Machine Learning+Supercomputer
+10|Swimming Silicone Cap+Baking Dough Whisk; Baking Silicone Mat+Baking Dough Whisk; Silicone pastry brush+Baking Whisk Balloon; Silicone pot lid+Baking Whisk Balloon; Silicone baking mat+Baking Dough Whisk
+11|Stone+Water; Sand Core+Stone; Stone+Hammerstone; Sand Chunk+Water; Pumice Abrader+Stone
+12|Wood+Forest Area; Wood+Forest Feature; Kindling+Wood; Wood+Control of fire; Forest Area+Human
+13|Stone+Lever; Stone Chunk+Cordage; Stone+Cordage; Throwing Stone+Knotted Cord; Stone+Knotted Cord
+14|Bone Piece+Stone Flake; Bone+Stone Knife; Bone+Bird; Bird Claw+Bone; Bone Piece+Sharp Stone
+15|Solid Disk Wooden Wheel+Wooden Dowel; Wooden Hub Bearing+Mortise Cut; Wheel+Wooden Dowel; Spoked Chariot Wheel+Wooden Dowel; Potter's wheel+Wooden Dowel
+16|Forest+Carving Knife; Tree+Stone Sickle; Forest+Axe; Tree+Hafted Stone Axe; Forest+Navigation
+17|Doped Silicon Wafer+Semiconductor fabrication; Etched Silicon Wafer+Photolithography Wafer; Semiconductor fab+Doped Silicon Wafer; Semiconductor Wafer+Thermal Cleanroom Wafer
+18|Nuclear reactor+Radioactivity; Cyclotron+Radioactivity; Nuclear reactor+Penicillin; Radium+Nuclear reactor
+19|Cordage+Timber Peg; Rope+Wooden Dowel; Two Ply Cord+Timber Peg; Tally Stick+Rope; Three Ply Cord+Settlement
+20|Boeing 747 jumbo deck+Carbon-carbon composite; Carbon Composite Mast+Concorde; Ceramic matrix composite+Concorde; Carbon-carbon composite+Jet airliner
+21|Imaging Sensor Pixel+Digital camera; Charge-coupled device+Imaging Sensor Pixel; Drone camera+Imaging Sensor Pixel; Digital camera+Etched Silicon Wafer
+22|Plumb bob+Wooden Dowel; Ruler+Wood Core; Horizon+Wooden Dowel; Plumb bob+Split Wooden Plank; Bow and arrow+Star
+23|Energy Bar+Toasted Grain; Artisan Toasted Sesame Cracker+Instant Grain Mix; Instant Grain Mix+Camping Marshmallow; Home Brew Grain Bag+Instant Noodles
+24|Wood+Stone Tool; Wood+Hafted Stone Axe; Wooden Dowel+Obsidian Knife; Timber Peg+Flake Tool; Stone Bark Stripper+Wood
+25|Bronze Cauldron+Water; Bronze Cauldron+Fire; Spun Copper Vessel+Bronze Riveted Joint; Bronze Cauldron+Lidded Stew Pot; Bronze Ingots For Trade+Sealed Slow Cooker Pot
+26|Smart home+Refrigerator; Smart textile+Refrigerator; Smart lock+Freezer; Smart contract+Refrigerator; Smart home+Freezer
+27|Basalt mine+Carbon-negative concrete; Basalt mill+Ceramic matrix composite; Basalt paint+Self-healing concrete; Basalt mine+Self-Healing Polymer
+28|Electron beam welder+Laser Photodiode; Additive manufacturing+Laser; Selective laser sintering+Laser CNC Mill; Additive manufacturing+Electron beam welder
+29|Self-healing concrete+Metallurgy; Nano Self-Healing Concrete+Shape-memory alloy; Self-Healing Polymer+Shape-memory alloy; Self-Healing Polymer+Superalloy
+30|Orbital Refueling Depot+Orbital launch loop; Mercury Orbital Ingot Catcher+Deep Vacuum Decay Monitor; Autonomous Orbital Tug+Induction furnace; Orbital Vacuum Freight Track Ring+Mercury Orbital Ingot Catcher
+31|Aramid fiber+Reinforced concrete; Fiber Optic Cable+Reinforced concrete; Carbon fiber+Reinforced concrete; Fiberglass+Reinforced concrete
+32|Induction cooktop+Wireless Thermocouple; Induction glass cooktop+Electric arc furnace; Induction cooktop+Power hammer; Induction heating+Anvil
+33|Birch bark tar+Retort; Carved Birch Pitch+Distillation; Birch bark tar+Woodshop Danish Oil; Spa Ladle Birch+Birch bark tar
+34|Spa Ladle Birch+DNA sequencing; Birch bark tar+Chromatography; Birch bark tar+Monoclonal antibody; Carved Birch Pitch+Water Sport Defog Gel
+35|Quantum Computer+Mesh network; Quantum supremacy+Fiber Optic Cable; Quantum Computer+Managed Network Switch; Network Interface Card+Quantum dot
+36|Nano Atomic Precision Arm+Electroplating; Atomic layer deposition+Atomic force microscope; Compute Atomic Layer Transistor+Nano Atomic Precision Arm; Atomic layer deposition+Electroplating
+37|Botanical Herb Chart+Freeze-dried instant coffee; Freeze-dried instant coffee+Water Sport Dry Pouch; Freeze drying+Stored Herb Sachet; Freeze-dried instant coffee+Stored Herb Sachet
+38|Aramid fiber+Braided Rope Ring; Kevlar+Climbing rope coiled; Aramid fiber+Climbing rope coiled; Kevlar+Hawser Laid Rope
+39|Bone+Stone Core; Bone+Hammerstone; Reindeer Horn+Stone Flake; Deer Horn+Hammerstone; Elk Bone+Stone Core
+40|Wood+Snare; Snare+Bent wood; Snare+Forest; Knotted Cord+Wooden Dowel; Snare+Rabbit Claw
+41|Home Brew Swing Bottle+Polyethylene; Beach Sandals Cork+Polyethylene; Door draft stopper+Cork; Cork+Polyurethane
+42|CPU cooler+Superconductivity; Free-electron laser+Liquid helium; Recombinant Cryostat+MRI scanner; Superconductivity+Refrigerator; Top quark+Liquid helium
+43|Seed bank+Orange; Gardening Seed Tray+Lemon; Seed bank+Lemon; DNA fingerprint gel+Orange
+44|Quantum Computer+Digital signature; Quantum supremacy+Public-key cryptography; Quantum-Safe Encryption Enclave+Blockchain; Quantum Computer+Public-key cryptography
+45|Handheld cordless drill+Screw; Cordless drill+Screw; Screw+Tungsten carbide; Cordless impact driver+Screw
+46|Plant Resin+Control of fire; Resin Piece+Fire; Plant Resin+Boiling Stones; Resin Core+Controlled Fire; Cedar+Fire
+47|Flint+Hammerstone; Flint+Pressure Flaker; Flint Piece+Round-headed Hammerstone; Flint+Antler; Microlith+Flint
+48|Swamp+Stone Saw; Swamp+Fire; Moss+Food Drying Rack; Swamp+Hafted Stone Axe; Soil+Campfire
+49|Grooved Stone Sink+Arrow Blank; Arrow+Stone Sharpening Block; Arrow Blank II+Pumice Abrader; Stone Groover+Arrow; Stone+Arrow Shaft
+50|World ship+Ceres mining settlement; Interplanetary railway+Outer Solar-System Atlas; Autonomous Atmosphere Processor+Ceres mining settlement; Pressurized Atmosphere Processor+Relativistic Atmosphere Processor
+51|Blue LED chip+Semiconductor fab; Semiconductor Wafer+LED bulb; Semiconductor fabrication+Avalanche photodiode; Blue LED chip+Semiconductor Wafer
+52|Interstellar Autonomous Repair Skin Ark+Self-Replicating Nano-Coat Applicator Swarm; Self-Replicating Mirror-Tiling Rover Swarm+Modular Alcubierre Ring; Self-Replicating Nano-Coat Applicator Swarm+Pressurized Sub-Surface Probe; Biospheric Sub-Surface Probe+Interstellar Autonomous Repair Skin Ark
+53|Graphene+Semiconductor Wafer; Graphene+Carbon fiber; Graphene+Chemical vapor deposition; Graphene+Archery Score Sheet
+54|Handheld point-of-care US+Touchscreen; Medical ultrasound+Smartphone; Handheld point-of-care US+Smartphone; Medical ultrasound+Tablet computer
+55|Digital twin+Computer-aided design; Tissue engineering+Computer-aided design; Digital twin+Internet; Computer-aided design+Simulation
+56|Multicore Processor+Open-source software; Single Core Processor+Open data; Processor Package+Open-source software; Processor Package+Open data
+57|Green steel+Green ammonia; Hydrogen fuel cell+Steel; Electrolyzer+Steel; Green steel+Electrolysis
+58|Optical lattice clock+Magneto-optical trap; Magneto-optical trap+Atomic clock; Optical lattice clock+Laser; Rydberg atom+Atomic clock
+59|Black Pepper+Vacuum pump; Coffee Vacuum Storage Canister+Black Pepper; Freeze drying+Black Pepper; Robot vacuum+Black Pepper
+60|Ground Red Ochre+Stone Burin; Red Ochre+Sharp Stone; Ochre Shard+Obsidian Knife; Ochre Piece+Stone Flake; Ochre Grinding Stone+Bone
+61|Portland cement+Gravel; Waterproof breathable membrane+Cement; Portland cement+Camping Rain Tarp; Porous concrete+Seasonal Rain Boot; Concrete+Garden Copper Rain Chain
+62|Nuclear fusion reactor+Laser ignition fusion; Tokamak Fusion Core+Next-Gen Helical Fusion Vessel Reactor; Fusion Reactor+Inertial confinement fusion; Next-Gen Hybrid Fission-Fusion Reactor+Zero-Point Fusion Core
+63|Stone+Hammerstone; Stone+Flint; Stone Chunk+Hammerstone; Stone Flake+Stone Core; Sharp Stone+Stone
+64|Silicon vertex detector+Crystal Detector Contact; Avalanche photodiode+Super-Kamiokande; Crystal Detector Contact+Dark matter detector; Geiger counter+Semiconductor Wafer
+65|Carbon fiber+Archery Wood Shaft; Carbon-carbon composite+Arrow; Carbon fiber+Arrow; Carbon fiber tow+Bow and arrow
+66|Clay+Water; Clay+Rain; Clay+River; Clay+Hand
+67|Reed+Woven Reeds Basket; Reed+Sleeping mat; Reed+Twisted Bast Strand; Reed+Cordage; Grass+Braided Plant Cord
+68|Antler+Stone Saw; Antler+Adze; Antler mattock+Stone Knife; Antler toggle+Scraper; Antler+Flint
+69|Prepared Animal Hide+Plant Resin; Scraped Hide+Birch bark tar; Rawhide Sheet+Boiling Stones; Oiled Hide+Plant Resin
+70|Teaching+Craft; Teaching+Pottery; Cultural Transmission+Pottery; Teaching+Settlement; Collective Knowledge+Cultivation
+71|Wood+Lever; Wood+Stone; Wood+Hafted Tool; Digging Wood+Stone; Wood+Stone Tool
+72|Teaching+Stone Tool; Communication+Stone Tool; Social Gathering+Stone Tool; Communication+Stone Flake; Cooperation+Hammerstone
+73|Air purifier HEPA tower+Nanofiber; Camping Water Filter+Nanofiber; Cryo Respirator Filter+Nanotechnology; Air purifier HEPA tower+Electrospinning; HEPA filter+Nanotechnology
+74|Ocean glider+Lithium-ion battery; Autonomous underwater vehicle+Hang glider delta wing; Autonomous underwater vehicle+GPS; ROV underwater robot+Indoor Glider Kite
+75|Zero-Point Carbon Nanotube Cable+Superconducting Time Crystal Cell; Superconductivity+Zero-Point Thermal Battery; Metamaterial+Superconducting Time Crystal Cell; Zero-Point Carbon Nanotube Cable+Zero-Point Fusion Core
+76|Matchbox die-cast car+Nanotechnology; Bipolar Transistor Die+Copper wire; Copper wire+Diamond; Compact Disc+Copper wire
+77|Hide+Hafted Tool; Scraped Hide+Stone Tool; Hide+Cordage; Fur+Hafted Tool; Scraped Hide+Wood
+78|Cordless drill+Reciprocating sawzall; Handheld cordless drill+Gardening Pruning Saw; Cordless impact driver+Reciprocating sawzall; Cordless drill+Woodshop Saw Horse
+79|Shell+Hammerstone; Shell+Stone Flake; Piercing Shell+Stone; Shell+Scraper; Sea Sponge+Shell
+80|Graphene+Adhesive tape; Graphene+Silicon photonics; Graphene+Scanning tunneling microscope; Graphene+Silicon Wafer
+81|RFID tag+Library Books Tote; RFID tag+Online Library Catalogue; RFID tag+Bookshop Shelf Puzzle Box; E-paper price shelf tag+RFID tag
+82|Automated warehouse+Sawmill; Automated container terminal+Sawmill; Industrial robot+Sawmill; Automated warehouse ASRS+Chainsaw
+83|Cordage+Knotted Cord; Fibre+Knotted Cord; Knotted Cord+Plant Processing; Sewing Kit+Knotted Cord; Cordage+Grass
+84|Meditation cushion zafu+Memory foam; Ergonomic keyboard+Floor pouf moroccan; Mesh ergonomic chair+Floor pouf moroccan; Air cushion sneaker+Meditation cushion zafu
+85|Fusion Deep-Space Shield Hull Drive+Gel electrophoresis; Plasma shield+Future Pearl Gel Mask; Plasma shield+Gel electrophoresis; Fusion Deep-Space Shield Hull Drive+Hydrogel
+86|3D Printer+Ceramic Base Table Lamp; 3D Printer+Porcelain; 3D Graphics+Ceramic White Watch; 3D printer SLA vat+Ceramic Base Table Lamp
+87|Fishing hook+Bone; Fish Hook+Feather; Fishing Line+Shell; Fish Hook+Stone Burin; Fish Trap+Bone
+88|Digital camera+HTTPS padlock icon; Digital wallet PayPal+RSS news icon; Unicode+Digital payment; HTTPS padlock icon+RSS news icon
+89|Self-Replicating Swarm Logistics Brain Swarm+Self-Replicating Self-Repair Lattice Swarm; Self-Replicating Auto-Assembly Cradle Swarm+Self-Replicating Swarm Logistics Brain Swarm; Holographic Deep-Time Monument+Self-Replicating Swarm Logistics Brain Swarm; Neural Focus Field Emitter+Self-Replicating Swarm Logistics Brain Swarm
+90|Reed+Fire; Flax Fibre+Reed; Twisted Bast Strand+Fire; Grass+Cordage; Flax Fibre+Fire
+91|Flour+Gluten; Baking Flour Sifter+Rice; Baking Flour Sifter+Buckwheat; Baking Measuring Cup+Flour
+92|Board game cafe+Pandemic Cure Board Game; Catan Seafarer Board Game+Cooperation; Spirit Island Board Game+Classic Board; Travel Monopoly Board+Cooperation; Catan Seafarer Board Game+Board Card Sleeve
+93|Stone+Sand; Saddle Quern+Stone; Pumice Abrader+Sandstone grit; Stone+Pumice Abrader; Grindstone / Quern+Stone
+94|Sand+Clay; Pottery+Sand; Cooking pot+Sand; Shell+Grindstone / Quern; Sand+Stone Mortar
+95|Food+Year; Settlement+Bone; Ash+Settlement; Bone+Pottery; Furnace+Bone
+96|Portland cement+Kevlar; Cement+Ceramic matrix composite; Portland cement+Carbon fiber; Concrete+Fiberglass
+97|Stone Butchering Slab+Meat; Stone Tool+Deer; Meat Processing+Stone; Bone+Stone Knife; Hafted Tool+Bison
+98|Copper Awl+Stone; Copper Axe Head+Grindstone / Quern; Native Copper Hammering+Stone; Copper Adze Head+Stone Sharpening Block
+99|Shape-memory polymer+Plastic recycling; Self-Healing Polymer+Plastic recycling; Self-Healing Polymer+Synthetic genome; Shape-memory polymer+Self-Healing Polymer
+100|Bamboo composite+Fiber patch panel; Ceramic matrix composite+Studio Diffuser Panel; Recycling+Solar Panel; Bamboo composite+Recycling; Industrial OLED Panel+Recycling
+101|MOSFET Transistor Cell+Electroplating; Complex CMOS Logic Cell+Electroplating; Electroplating+Function generator; Electroplating+Power supply
+102|Bone+Stone Flake; Bone Piece+Flint; Bone+Stone Burin; Bone Piece+Scraper; Bone+Flint Piece
+103|Ox+Tempered Rawhide Strap; Ox+Smoke; Ox+Oil; Ox+Salt; Ox+Oiled Hide
+104|Geothermal heat pump+Gore-Tex membrane; Geothermal power+Oil drilling rig; Geothermal heat pump+Deep drilling; Geothermal heat pump+Maker Heat Gun
+105|Carbon fiber+Ladder; Carbon fiber wheelchair+Ladder; Carbon Composite Mast+Ladder; Carbon fiber+Basketball Ladder Speed
+106|Autonomous Neural Kernel+Diffie-Hellman key exchange; Autonomous Qubit Controller+European single market; Autonomous parcel drone dock+Autonomous ship; Autonomous flying taxi+Autonomous ship
+107|Bone+Carving Knife; Bone+Stone Saw; Bone comb+Flint; Bone Piece+Micro-serrated Stone Knife; Bone+Obsidian Bladelet
+108|Coil Pot+Charcoal; Pinch Pot+Fire; Clay Milking Pot+Charcoal; Bronze Cauldron+Ash; Pottery+Smouldering Cord
+109|Clay tablet+Split Wooden Plank; Cuneiform reed stylus+Mortise And Tenon Joint; Papyrus scroll+Wooden Dowel; Cuneiform tablet+Planked Wall Panel
+110|Chili pepper+Seed bank; Chili pepper+DNA sequencing; Chili pepper+Gardening Seed Tray; Chili pepper+Satellite crop yield map
+111|Fibre+Hand; Fibre+Wood; Fibre+Cordage; Plant Thread+Fibre; Fibre+Stone Tool
+112|MEMS accelerometer chip+Usb Podcast Microphone; MEMS+Clip Lavalier Microphone; MEMS+Etched Silicon Wafer; MEMS accelerometer chip+Boundary Flat Microphone
+113|Engineered bamboo+DNA sequencing; Recombinant DNA+Pine; Genetic engineering+Tree; DNA sequencing+Pine
+114|Self-Healing Smart Contract+Blockchain; Self-Healing Smart Contract+Digital payment; Smart contract+Auto Self-Charging Chassis; Self-Healing Smart Contract+Self-Healing Biometric Vault
+115|AI app+Explainable AI; Personal AI archivist+Explainable AI; First AI chatbot+Court; AI memory archive+Explainable AI
+116|Academic Living History Sim+Volumetric Census Scroll; Scroll Living History Sim+Decentralized Deep-Time Monument; Volumetric Census Scroll+Holographic Deep-Time Monument; Archival Deep-Time Monument+Superconducting Time Crystal Cell
+117|Cordage+Lashing; Rope+Ox Cart Pole; Knotted Cord+Rope; Rope+Wood; Three Ply Cord+Lever
+118|Self-Healing Polymer+Vulcanized rubber; Self-Healing Polymer+Natural rubber; Self-healing concrete+Synthetic rubber; Self-Healing Polymer+Rubber
+119|Coil Pot+Plant Resin; Pinch Pot+Birch bark tar; Pottery+Pine; Clay Milking Pot+Resin Piece
+120|Mortar and Pestle+Ochre Paint Paste; Stone Mortar+Red Ochre; Grindstone / Quern+Charcoal Black Pigment; Polished Ochre Pigment+Stone Pestle; Stone Pestle+Red Ochre
+121|Yam+DNA sequencing; Yam+Seed bank; Yam+Genetic engineering; Yam+Gene gun
+122|Smart bandage sensor+Beehive; Ultrasonic range sensor+Beehive; Fiber Bragg sensor+Beehive; Precision agriculture+Beehive; Wireless sensor network+Beehive
+123|Platform economy+Voting; Ride-hailing platform+Democracy; Social network+Democracy; Platform economy+Democracy
+124|Stone+Flint; Stone Butchering Slab+Flint; Stone Chunk+Hammerstone; Stone Flake+Stone; Throwing Stone+Flint
+125|Cordage+Fishing Rod; Net+Weighted Net; Fishing Net+Net Sinker; Net+Fishing Line; Knotted Net Cord+Net Sinker
+126|Plant-based meat+Seaweed; Plant-based leather+Agar; Plant-based meat+Gelatin; Plant-based meat+Starch
+127|Antimatter Starship Fuel Depot+Aneutronic Ammonia Fuel Cell; Antimatter Deep-Space Fuel Tug+Martian Sabattier Fuel Plant; Antimatter Starship Fuel Depot+Nuclear fusion reactor; Antimatter Deep-Space Fuel Tug+Orbital Space Seed Bank
+128|Orbital Solar Collector Halo Ring+Ring-City AI Core; Ring-City AI Core+Orbital Earth-Ring Data Spine Ring; Deep Neutrino Comms Array+Ring-City AI Core; Planetary sunshade+Orbital Earth-Ring Data Spine Ring
+129|Plant-based meat+Soybean; Plant-based meat+Candle Soy Flakes; Cell-cultured meat+Soybean; Plant-based meat+Tofu
+130|Gene drive+Dolly cloned sheep; Gene gun+Sheep; DNA sequencing+Dolly cloned sheep; First cloned mammal+DNA sequencing
+131|Smart lock+Shipping container; Smart city+Shipping container; Edge Smart Contract+Shipping container; GPS+Shipping container; Smart textile+Shipping container
+132|Instant Noodles+Porridge; Instant Noodles+Oat; Freeze-dried instant coffee+Oat; Instant Noodles+Granola
+133|Fishing Line Clipper+Seaweed; Climbing rope coiled+Seaweed; Aquaculture+Seaweed; Volleyball Boundary Line+Seaweed
+134|Space capsule+Peppermint; Gachapon capsule ball+Peppermint; Black truffle oil+Peppermint; Aspirin+Peppermint; Capsule+Peppermint
+135|Cloud Computing+Python script editor; Cloud Computing+Network Interface Card; Cloud gaming+Cloud Computing; Cloud Computing+Cloud docs live cursor
+136|Smart contract+Self-driving car; Smart contract+Blockchain; Edge Smart Contract+Self-Healing Code Verifier; Smart contract+Digital payment
+137|Induction furnace+Recombinant Cryostat; Induction furnace+CANDU reactor; Electric arc furnace+Picnic Bottle Cooler; Induction cooktop+Vacuum cold chain
+0|Superconducting qubit+Processor Package; Superconducting qubit+Multicore Processor; Trapped-ion qubit+Processor Package; Superconducting qubit+Vector Qubit Controller; Qubit+Processor Package; Topological qubit+Processor Package
+1|Ochre Shard+Scraping Stone; Ochre Compound II+Stone; Roasting Ochre+Stone; Ochre Preparation IV+Stone; Ochre Compound VI+Piercing Stone; Ochre Shard+Bear Hide
+3|Deer Bone+River Area; Horse Claw+Beach Layer; Bear Hide+River Area; Hedgehog Claw+Beach Layer; Forest Area IV+Horse Claw; River Area+Stone
+4|Cross-laminated timber+Woodshop Wood Glue; Cross-laminated timber+Maker Glue Gun; Cross-laminated timber+Eames molded plywood; Eames molded plywood+Woodshop Wood Glue; Eames molded plywood+Maker Glue Gun
+5|Tally Marks+Wood; Stone Burin+Wood; Burin Head+Wood; Engraver+Wood; Pressure Flaker+Wood; Tally Marks+Stone Burin
+6|Wood+Scraping Stone; Wood+Piercing Stone; Wood Piece+Scraping Stone; Wood+Basalt Piece; Wood+Shale Fragment
+7|Space greenhouse+Saffron pan; Miniature greenhouse+Saffron pan; Miniature greenhouse+Artisan Saffron Lemon Dip; Miniature greenhouse+Infused Saffron Cream Syrup; Space greenhouse+Spice jar magnetic
+8|Wood Piece+Piercing Stone; Wood+Hoe Bit II; Wood+Shovel Blank; Wood Piece+Basalt Piece; Forest Area IV+Scraping Stone; Forest Area IV+Wood
+9|Grid computing+Algorithmic trading; RSA algorithm+Dijkstra's algorithm; Decision tree algorithm+Edge computing; Grid computing+Dijkstra's algorithm; Grid computing+RSA algorithm
+10|Baking Whisk Balloon+Silicone baking mat; Baking Dough Whisk+Silicone pot lid; Baking Whisk Balloon+Silicone muffin tray; Baking Whisk Balloon+Silicone pot lid; Baking Dough Whisk+Swimming Silicone Cap; Baking Dough Whisk+Silicone baking mat
+11|Stone+Basalt Piece; Stone+Shale Fragment; Stone+River Area; Stone+Beach Layer; Stone+Scraping Stone; Stone+Quarry Context II
+12|Wood+Forest Area IV; Wood+Campfire Context; Wood+Campfire Area; Wood+Discovery of fire; Wood+Forest Feature II
+13|Stone+Sinew Nodule; Stone+Wrapping Bone; Stone+Wood Piece; Stone+Bear Hide; Wood Piece+Basalt Piece; Stone+Workshop Context
+14|Deer Bone+Scraping Stone; Deer Bone+Piercing Stone; Wrapping Bone+Stone; Deer Bone+Stone; Bone+Scraping Stone
+15|Wheel+Carpenter; Potter's wheel+Carpenter; Heavy Cart Axle+Wheel; Pottery wheel+Bronze Carpenter Adze; Wheel+Axle; Fast kick wheel+Axle; Wheel+Greased Axle Housing
+16|Adze+Fence; Adze+Palisade; Split Timber+Adze; Adze+Settlement; Split Timber+Chisel Handle
+17|Doped Silicon Wafer+Photolithography Wafer; Etched Silicon Wafer+Multilayer Device Wafer; Thermal Cleanroom Wafer+Semiconductor Fabrication Stock; Doped Silicon Wafer+Thermal Cleanroom Wafer; Silicon photonics+Etched Silicon Wafer
+18|Nuclear Reactor+Technetium; Cyclotron+Technetium; Nuclear Reactor+Positron; Nuclear fission+Cyclotron; Nuclear Reactor+Cyclotron; Technetium+Nuclear fission
+19|Peg+Leather Lace; Timber Peg+Cut Leather Strip; Peg+Fence; Peg+Sling; Wooden Dowel+Leather Lace; Peg+Stone Hut
+20|Boeing 747 jumbo deck+Carbon Composite Mast; Boeing 747+Ceramic matrix composite; Concorde supersonic jet+Carbon fiber wheelchair; Boeing 747+Bamboo composite; Boeing 747 jumbo deck+Retro Console AV Composite
+22|Plumb bob+Ruler; Ancient Plumb Bob+Ruler; Plumb bob+Carpenter; Knotted Surveying Rope+Carpenter; Surveying Groma Device+Ruler; Stargazing+Ruler; Plumb bob+Stargazing
+23|Granola+Home Brew Grain Bag; Granola+Artisan Toasted Sesame Cracker; Artisanal Walnut Fig Granola+Instant induction kettle; Artisanal Date Honey Granola+Artisan Toasted Sesame Cracker; Artisanal Apricot Almond Granola+Home Brew Grain Bag
+24|Adze+Split Timber; Adze+Shaped Rafter; Chisel+Split Timber; Adze+Timber Peg; Adze+Lapped Beam
+25|Tin bronze alloy+Prepared Vessel Clay; Bronze Cauldron+Bronze; Bronze Cauldron+Prepared Vessel Clay; Spun Copper Vessel+Bronze; Bronze Tools+Prepared Vessel Clay; Bronze Cauldron+Tin bronze alloy
+26|Smartphone+Magnetic Fridge Calendar; Smart home+Magnetic fridge pad; Wi-Fi+Magnetic fridge spice jar; Smart home+Wi-Fi; Smart city+Magnetic Fridge Calendar; Smart home+Fiber Bragg sensor
+27|Cislunar Lunar Concrete Mixer+Basalt cap; Cislunar Lunar Concrete Mixer+Ceramic box; Basalt bot+Ceramic orb; Cislunar Lunar Concrete Mixer+Ceramic ray; Basalt oar+Ceramic map
+29|Mega Superconduct Ribbon+Self-Healing Polymer; Self-Healing Polymer+Basalt cap; Basalt cap+Ceramic box; Ceramic ray+Cislunar Lunar Concrete Mixer
+31|Aramid fiber+Ceramic matrix composite; Bamboo composite+Aramid fiber; Fiber Optic Cable+Metal matrix composite; Carbon Composite Mast+Aramid fiber; Ceramic matrix composite+Carbon Composite Mast
+32|Induction cooktop+Electric arc furnace dome; Induction glass cooktop+Electric arc furnace dome; Induction cooktop+Instant induction kettle; Induction glass cooktop+Instant induction kettle; Induction cooktop+Plasma arc cutter
+33|Spa Ladle Birch+Woodshop Block Birch; Spa Ladle Birch+Black truffle oil; Woodshop Block Birch+Avocado green oil; Woodshop Block Birch+Camping Rain Tarp; Spa Ladle Birch+Avocado green oil
+34|Spa Ladle Birch+Supercritical fluid extractor; Birch mask+Supercritical fluid extractor; Birch room+Robotic pharmacy picker; Spa Ladle Birch+Pharmacogenomics; Woodshop Block Birch+Supercritical fluid extractor
+35|Quantum Computer+Mesh network; Quantum Computer+Managed Network Switch; Network Interface Card+Quantum dot; Quantum Computer+Fiber optic ring; Superconducting qubit+Fiber Optic Cable
+36|Nano Atomic Precision Arm+Atomic layer deposition; Compute Atomic Layer Transistor+Nano Atomic Precision Arm; Nano Atomic Precision Arm+Basalt cap; Nano Atomic Precision Arm+Nano chip; Atomic layer deposition+Atomic force microscope
+37|Herbal Calendula Tisane+Water Sport Dry Pouch; Botanical Herb Chart+Taiwanese Dried Mango; Herbes de Provence+Artisan Sun-Dried Tomato Cracker; Herb scissors five-blade+Pocket Earbud Pouch; Herbal Holy Basil Tisane+Water Sport Dry Pouch
+38|Aramid fiber+Braided Rope Ring; Kevlar+Climbing rope coiled; Aramid fiber+Climbing rope coiled; Kevlar+Braided Rope Ring
+40|Spike Trap+Tripwire; Tripwire+Peg; Stone Trap Clamp+Tripwire; Stone Trap Weight+Tripwire; Peg+Stone Trap Clamp; Tripwire+Sling
+41|Vinyl Cork Mat+Shape-memory polymer; Wall Cork Board+Biodegradable plastic; Cork yoga block+Plastic bag; Cork yoga block+Clay polymer charm; Platform cork shoe+Biodegradable plastic; Picnic Corkscrew+Conductive polymer
+42|Dilution refrigerator+Superconducting Magnet; Superconducting MRI coil+Dilution refrigerator; Superconducting cable+Dilution refrigerator; Cryo Assay Kit+Superconducting Magnet; Superconducting qubit+Dilution refrigerator
+43|Gardening Seed Tray+Citrus Grove Silk Scarf; DNA sequencing+Seed bank; Herbal Lemon Verbena Tisane+Gardening Seed Tray; Seed bank+Gelato Blood Orange Scoop; Seed bank+Sorbet Yuzu Citrus Cup; Seed bank+Citrus Hand Cream Tube
+44|Elliptic-curve cryptography+Superconducting qubit; Homomorphic encryption+Superconducting qubit; Trapped-ion qubit+Elliptic-curve cryptography; Edge Encryption Enclave+Superconducting qubit; Quantum Computer+Homomorphic encryption
+45|Cordless drill+Maker Screwdriver; Handheld cordless drill+Maker Screwdriver; Cordless drill+Sonic screwdriver; Cordless impact driver+Maker Screwdriver; Cordless drill+Maker Pliers Set
+46|Resin+Hearth; Resin+Campfire Context; Resin+Campfire Area; Resin+Stone Hearth Guard; Resin+Campfire Feature
+47|Adze+Pressure Flaker; Crescent Microlith+Trapezoid Microlith; Pressure Flaker+Rock Chisel; Geometric Microlith - Triangle+Crescent Microlith; Slate Core+Pressure Flaker
+48|Smudge Fire+Hoe; Smokehouse+Mattock; Fireplace Hood+Mattock; Signal Fire+Hoe; Smudge Fire+Mattock
+49|Grooved Stone Sink+Arrow; Arrow+Stone Sharpening Block; Arrow Blank II+Pumice Abrader; Stone Groover+Arrow; Arrow+Gouge Stone; Bow+Grooved Stone Sink
+50|World ship+Ceres mining settlement; Interplanetary railway+Outer Solar-System Atlas; Autonomous Atmosphere Processor+Ceres mining settlement; World ship+Interplanetary railway
+53|Graphene+Tennis Graphite Frame; Graphene+Graphite tennis racket; Graphene+Gore-Tex membrane; Graphene+Electrochromic Film; Graphene+Polaroid film pack
+54|Ultrasonic range sensor+Smartphone; Telehealth tablet cart+Ultrasonic range sensor; Smartphone+Digital meat probe; Portable power bank+Ultrasonic range sensor; Handheld point-of-care US+Smartphone
+55|Digital twin+Computer-aided design; Tissue engineering+Computer-aided design; Digital twin+Internet; Digital twin+Tissue engineering
+56|Single Core Processor+Open data; Processor Package+Open-source software; Processor Package+Open data; Single Core Processor+Open-source software
+57|Green steel+Green ammonia; Green steel+Maker Ruler Steel; Green ammonia+Maker Ruler Steel; Green steel+Hydrogen fuel-cell vehicle; Green steel+Hydrogen storage alloy
+58|Atomic Ball Wall Clock+Optical lattice clock; Optical lattice clock+Laser cooling; Laser cooling+Optical tweezers; Optical lattice clock+Cryo Optical Trap; Optical lattice clock+Magneto-optical trap
+59|Artisan Black Pepper Parm Cracker+Coffee Vacuum Storage Canister; Spice Rack Storage Canister+Kitchen Pepper Mill Dishware; Kitchen Pepper Mill Dishware+Laundry Wool Dryer Ball; Pepper Jack fiery+Coffee Vacuum Storage Canister; Kitchen Pepper Mill Dishware+Coffee Vacuum Storage Canister
+60|Ground Red Ochre+Scraping Flint; Ochre Shard+Cutting Obsidian; Red Ochre+Burin Head; Ground Red Ochre+Burin Head; Red Ochre+Scraping Flint; Red Ochre+Bone Point
+61|Interior Raw Concrete Vase+Garden Copper Rain Chain; Concrete Face Wall Clock+Gore-Tex membrane; Concrete Cone Table Lamp+Waterproof breathable membrane; Interior Raw Concrete Vase+Waterproof breathable membrane; Interior Raw Concrete Vase+Gore-Tex membrane
+63|Stone+Bone; Stone+Wood
+64|Silicon vertex detector+Crystal Detector Contact; Avalanche photodiode+Super-Kamiokande; Crystal Detector Contact+Dark matter detector; Crystal Detector Contact+Gravitational wave detector
+65|Carbon fiber tow+Archery Wood Shaft; Carbon fiber tow+Archery Compound; Carbon fiber+Archery Compound; Carbon fiber+Archery Sight Pin; Carbon fiber+Archery Arm Guard
+66|Stone+River Area; Bone+River Area; Wood+River Area; River Area+Shale Fragment; River Area+Fibre
+67|Thatch+Sorted Weaving Reeds; Mat+Sorted Weaving Reeds; Thatch+Weaving Shuttle; Sorted Weaving Reeds+Weaving Shuttle; Mat+Thatch Roof
+69|Prepared Animal Hide+Cooking Pot Stand; Rawhide Sheet+Lidded Stew Pot; Scraped Hide+Insulated Cooking Pot; Oiled Hide+Portable Cooking Hearth; Pitch Sealed Water Bag+Rawhide Binding
+70|Division of Labour+Pottery; Division of Labour+Chisel; Construction+Adze; Resource Management+Weaving Shuttle; Division of Labour+Construction
+71|Wood Piece+Stone; Wood+Quarry Context II; Wood+Workshop Context; Wood Piece+Quarry Context II; Wood+Basalt Piece; Wood Piece+Workshop Context
+72|Communication+Scraping Stone; Communication+Workshop Context; Communication+Piercing Stone; Communication+Shovel Blank; Communication+Basalt Piece
+73|Air purifier HEPA tower+Water filter pitcher; Air purifier HEPA tower+Cryo Respirator Filter; Air purifier HEPA tower+Boom pop filter mesh; Air purifier HEPA tower+Gore-Tex membrane
+74|Ocean glider+Lithium-ion battery; Autonomous underwater vehicle+Hang glider delta wing; ROV underwater robot+Indoor Glider Kite; Autonomous underwater vehicle+GPS navigation; Autonomous underwater vehicle+Ocean glider
+75|Mega Superconduct Ribbon+Deep Zero-Point Lab Cell; Mega Superconduct Ribbon+Mega Cryo-Elastic Gasket; Mega Superconduct Ribbon+Cryogenic Warp Field Coil; Mega Superconduct Ribbon+Quantum ash
+76|Wire Loop Antenna+Bipolar Transistor Die; Copper Radio Coil+FDM extrusion nozzle; Copper Radio Coil+Matchbox die-cast car; Retro Copper Tonearm Turntable+Bipolar Transistor Die; Copper Radio Coil+Bipolar Transistor Die
+77|Bear Hide+Wood; Bear Hide+Stone; Bear Hide+Wood Piece; Bear Hide+Wrapping Bone; Bear Hide+Sinew Nodule
+79|Piercing Shell+Scraping Stone; Piercing Shell+Scraping Flint; Piercing Shell+Flint; Piercing Shell+Cutting Obsidian; Piercing Shell+Stone Hearth Guard
+80|Graphene+Tennis Grip Tape; Graphene+Washi masking tape; Graphene+Scanning tunneling microscope; Graphene+Atomic force microscope; Graphene+Doped Silicon Wafer
+81|RFID tag+Library Books Tote; RFID tag+Online Library Catalogue; RFID tag+Bookshop Shelf Puzzle Box; RFID tag+Desk Pegboard Shelf
+82|Industrial Robot+Woodshop Saw Horse; Automated warehouse+Reciprocating sawzall; Industrial Robot+Cross-laminated timber; Automated warehouse+Woodshop Saw Horse; Industrial Robot+Gardening Pruning Saw
+83|Knotted Cord+Plant Processing; Knotted Cord+Two Ply Cord; Knotted Cord+Prepared Plant Bast; Knotted Cord+Twisted Bast Strand; Sewing Kit+Knotted Cord
+84|Meditation cushion zafu+Floor pouf moroccan; Ergonomic keyboard+Floor pouf moroccan; Mesh ergonomic chair+Floor pouf moroccan; Air cushion sneaker+Meditation cushion zafu
+86|3D Printer+Ceramic Base Table Lamp; 3D printer SLA vat+Ceramic Base Table Lamp; 3D Printer+Autumn Pumpkin Ceramic; 3D printing resin+Ceramic White Watch; 3D Printer+Ceramic White Watch
+87|Stone Net Sinker+Mussel; Fish Spear+Stone Net Sinker; Fishing rod+Stone Scriber; Fishing rod+Mussel; Fish Trap+Gouge Stone; Fish Spear+Mussel
+88|Digital camera+HTTPS padlock icon; Digital wallet PayPal+RSS news icon; HTTPS padlock icon+Digital payment; HTTPS padlock icon+RSS news icon
+89|Self-Replicating Swarm Logistics Brain Swarm+Self-Replicating Self-Repair Lattice Swarm; Self-Replicating Auto-Assembly Cradle Swarm+Self-Replicating Swarm Logistics Brain Swarm; Holographic Deep-Time Monument+Self-Replicating Swarm Logistics Brain Swarm; Holographic Deep-Time Monument+Self-Replicating Auto-Assembly Cradle Swarm
+90|Reed Grain Bundler+Fire Setting Rock Fracture; Papyrus Reed Raft+Wood Fired Clamp Kiln; Reed Grain Bundler+Wood Fired Clamp Kiln; Quipu knotted cord+Reed Grain Bundler; Boats of reed+Wood Fired Clamp Kiln
+91|Baking Flour Sifter+Home Brew Grain Bag; Baking Flour Sifter+Bread Box Storage Canister; Bakery Jam Jar+Baking Flour Sifter; Baking Flour Sifter+Kimchi fried rice; Baking Flour Sifter+Bakery Oven Peel
+92|Board game cafe+Pandemic Cure Board Game; Spirit Island Board Game+Classic Board; Catan Seafarer Board Game+Board Card Sleeve; Spirit Island Board Game+Catan Seafarer Board Game
+93|Saddle Quern+Stone Pestle; Stone Mortar+Grain Grinding Set; Saddle Quern+Gouge Stone; Rotary Stone Drill Head+Stone Tray; Saddle Quern+Stone Mortar
+94|Stone Mortar+Earthenware; Stone Pestle+Earthenware; Lime+Stone Mortar; Cement+Stone Pestle; Lime+Stone Pestle
+95|Communal Village Oven+Bone Sewing Needle; Open Wastewater Ditch+Bone six-sided die; Copper Annealing Hearth+Settlement Water Network; Hearth Wind Screen+Communal Village Well; Village Collective Granary+Pacific Shell Exchange
+96|Ceramic matrix composite+Interior Raw Concrete Vase; Kevlar+Interior Raw Concrete Vase; Aramid fiber+Concrete Cone Table Lamp; Carbon fiber+Interior Raw Concrete Vase; Kevlar+Concrete Face Wall Clock
+97|Deer Bone+Stone; Deer Bone+Basalt Piece; Deer Bone+Quarry Context II; Horse Claw+Workshop Context; Bear Hide+Deer Bone; Deer Bone+Shale Fragment
+98|Copper Awl+Smelting; Copper Axe Head+Grain Grinding Slab; Copper Needle+Metate grinding slab; Copper Rod Blank+Bronze Chisel Head; Copper Axe Head+Metate grinding slab; Copper Awl+Grain Grinding Slab
+99|Shape-memory polymer+Ocean plastic drone; Self-Healing Polymer+Ocean plastic drone; Self-Healing Polymer+Biodegradable plastic; Shape-memory polymer+Biodegradable plastic; Shape-memory polymer+Self-Healing Polymer
+100|Bamboo composite+Fiber patch panel; Ceramic matrix composite+Studio Diffuser Panel; Bamboo composite+Ocean plastic drone; Fiber patch panel+Biodegradable plastic; Bamboo composite+Biodegradable plastic
+101|DRAM memory cell+Pulse laser tattoo remover; Cell+Pulse oximeter; DRAM memory cell+Studio Tremolo Pulse Pedal; Solar photovoltaic cell+Pulse laser tattoo remover; DRAM memory cell+Doped Silicon Wafer; Solar photovoltaic cell+Retro Copper Tonearm Turntable
+102|Marrow Storage II+Pressure Flaker; Mammoth bone hut+Pressure Flaker; Bone Dwelling+Stone Scriber; Chisel+Marrow Storage II; Bone Dwelling+Pressure Flaker
+103|Ox+Leather; Ox yoke+Leather; Leather+Oxen team; Hide Covered Riverboat+Ox; Leather+Ox Cart Pole
+104|Geothermal heat pump+Gore-Tex membrane; Geothermal heat pump+Maker Heat Gun; Geothermal heat pump+Dilution refrigerator; Geothermal heat pump+Cordless drill
+105|Carbon fiber wheelchair+Carbon ski pole; Carbon vaulting pole+Basketball Ladder Speed; Carbon fiber wheelchair+Basketball Ladder Speed; Carbon Composite Mast+Carbon ski pole; Carbon Composite Mast+Basketball Ladder Speed
+107|Bone Dwelling+Rock Chisel; Marrow Storage II+Rock Chisel; Mammoth bone hut+Stone Scriber; Lunar tally bone+Chisel; Bone Dwelling+Chisel
+108|Coil Pot+Charcoal production; Pinch Pot+Charcoal production; Coil Pot+Wood Fired Clamp Kiln; Pottery wheel+Charcoal production; Pinch Pot+Wood Fired Clamp Kiln
+109|Clay tablet+Carpenter; Cuneiform reed stylus+Carpenter; Table+Clay tablet; Table+Cuneiform reed stylus; Cuneiform tablet+Carpenter
+110|Chili crisp jar+DNA sequencing; Chili crisp jar+Seed bank; Gardening Seed Tray+Chili crisp jar; Seed bank+Sorbet Mango Chili Cup; DNA sequencing+Sorbet Mango Chili Cup
+111|Fibre+Twisted Bast Strand; Fibre+Prepared Plant Bast; Prepared Plant Bast+Knotted Cord; Twisted Bast Strand+Knotted Cord; Fibre+Plant Binding Strip
+113|Recombinant DNA vial+Rubber Tree Houseplant; DNA sequencing+Holiday Wood Tree; DNA sequencing+Rubber Tree Houseplant; Recombinant DNA vial+Tabletop RPG Forest Tree; DNA ligase+Rubber Tree Houseplant
+114|Self-Healing Smart Contract+Digital payment; Smart contract+Auto Self-Charging Chassis; Self-Healing Smart Contract+Self-Healing Biometric Vault; Self-Healing Smart Contract+Smart contract
+115|AI app+Explainable AI; Personal AI archivist+Explainable AI; AI memory archive+Explainable AI; AI app+Personal AI archivist
+117|Bola weighted cord+Ox Cart Pole; Quipu knotted cord+Ox Cart Pole; Bola weighted cord+Quipu knotted cord; Quipu knotted cord+Papyrus Reed Raft; Bola weighted cord+Reed Grain Bundler
+118|Self-Healing Polymer+Gore-Tex membrane; Self-Healing Polymer+Shape-memory polymer; Self-Healing Polymer+Silicone baking mat; Self-Healing Polymer+Tennis Grip Tape; Self-Healing Polymer+Vinyl Cork Mat
+119|Coil Pot+Myrrh resin tear; Pinch Pot+Pitch-Sealed Hull Seam; Coil Pot+Pitch-Sealed Hull Seam; Pottery wheel+Myrrh resin tear; Pinch Pot+Myrrh resin tear
+120|Egyptian blue pigment+Mortar and pestle granite; Grain Husk Mortar+Egyptian blue pigment; Pestle And Mortar Set+Egyptian blue pigment; Egyptian blue pigment+Metate grinding slab; Egyptian blue pigment+Grain Grinding Slab
+121|DNA sequencing+Satellite crop yield map; Recombinant DNA vial+Satellite crop yield map; DNA fingerprint gel+Satellite crop yield map; Seed bank+Satellite crop yield map; DNA ligase+Seed bank
+122|Autumn Honey Jar+Wireless Thermocouple; Manuka honey crock+Ultrasonic range sensor; Beeswax food wrap+Smart bandage sensor; Honey hot chili jar+Fiber Bragg sensor; Manuka honey crock+Wireless Thermocouple
+123|Platform economy+Social network; Ride-hailing platform+Social network; Social network+Blockchain; Platform economy+Blockchain; Social network+Open data
+126|Plant-based meat+Seaweed Clay Mask Jar; Plant-based meat+Plant-based leather; Plant-based leather+Seaweed Clay Mask Jar; Plant-based meat+Cell-cultured meat
+127|Antimatter Starship Fuel Depot+Aneutronic Ammonia Fuel Cell; Antimatter Deep-Space Fuel Tug+Martian Sabattier Fuel Plant; Antimatter Deep-Space Fuel Tug+Orbital Space Seed Bank; Antimatter Starship Fuel Depot+Antimatter Deep-Space Fuel Tug
+129|Plant-based meat+Soy candle bubble; Plant-based meat+Candle Soy Flakes; Cell-cultured meat+Taco Spicy Tofu Trio; Plant-based meat+Taco Spicy Tofu Trio; Plant-based meat+Dumpling Mushroom Tofu Plate
+130|CRISPR-Cas9+Dolly cloned sheep; First CRISPR-edited crop+Dolly cloned sheep; Gene gun+Dolly cloned sheep; DNA sequencing+Dolly cloned sheep; CRISPR-Cas9+First cloned mammal
+131|Containerization+Smartphone; Containerization+GPS navigation; Containerization+RFID tracking sticker; Automated container terminal+Smart lock; Containerization+Smart lock
+132|Instant Noodles+Freeze-dried instant coffee; Instant Noodles+Granola; Instant Noodles+Instant camera; Instant Noodles+Frozen dinner
+133|Aquaculture sea cage+Climbing rope coiled; Aquaculture sea cage+Juggling Slack Line; Aquaculture sea cage+Cinema Rope Stanchion; Aquaculture sea cage+Offshore wind farm; Aquaculture sea cage+Solar farm
+134|Fluoxetine capsule+Peppermint Lip Balm Tube; Fluoxetine capsule+Gelato Mint Chip Scoop; Fluoxetine capsule+Kitchen Mint Wall Clock; Space capsule+Peppermint Lip Balm Tube; Fluoxetine capsule+Oleophobic coating; Pocket Pill Box+Peppermint Lip Balm Tube
+135|Cloud Computing+Python script editor; Cloud Computing+Network Interface Card; Cloud Computing+Cloud docs live cursor; Cloud Computing+Open-source software
+136|Smart contract+Self-driving car; Edge Smart Contract+Self-Healing Code Verifier; Smart contract+Digital payment; Smart contract+Edge Smart Contract
+137|Induction cooktop+Laser cooling; Induction glass cooktop+Plasma arc cutter; Electric arc furnace dome+Tokamak plasma torus; Induction cooktop+Cryo Cell Culture; Electric arc furnace dome+Laser cooling
+30|Orbital Refueling Depot+Orbital launch loop; Mercury Orbital Ingot Catcher+Deep Vacuum Decay Monitor; Orbital Vacuum Freight Track Ring+Mercury Orbital Ingot Catcher; Orbital launch loop+Antimatter Vacuum Cryo Containment
+2|Neural Focus Field Emitter+Holographic Climate Record; Holographic Deep-Time Monument+Neural Auditory Direct Link; Neural Auditory Direct Link+Ring-City Sound-Damp Shell; Zero-Point Thermal Battery+Holographic Deep-Time Monument
+5|Burin Head+Tally Marks; Stone Burin+Burin Head; Engraver+Tally Marks; Tally Marks+Carving Knife; Stone Burin+Wood Core
+11|Stone+Campfire Context; Stone+Workshop Context; Basalt Piece+Shale Fragment; Basalt Piece+Scraping Stone; Shale Fragment+River Area
+12|Wood+Seeds Preparation; Wood+Workshop Context; Wood+Wood Piece; Wood Piece+Campfire Area; Wood+Bear Hide
+13|Stone+Horse Claw; Stone+Hoe Bit II; Stone+Hedgehog Claw; Sinew Nodule+Basalt Piece
+16|Adze+Seasoned Construction Timber; Adze+Demountable Timber Frame; Adze+Weatherboard Cladding; Adze+Split Wooden Plank
+29|High-entropy alloy+Self-Healing Polymer; High-entropy alloy+Basalt cap; High-entropy alloy+Ceramic orb; Self-Healing Polymer+Basalt bot; High-entropy alloy+Cislunar Lunar Concrete Mixer
+35|Quantum Computer+Social network; Superconducting qubit+Managed Network Switch; Superconducting qubit+Mesh network; Trapped-ion qubit+Network Interface Card; Quantum Computer+Internet
+39|Bone+Fire; Bone+Cleaver Axe; Bone+Broom Handle; Bone+Blade Blank; Bone+Cutting Tar
+47|Adze+Crescent Microlith; Rock Chisel+Trapezoid Microlith; Slate Core+Crescent Microlith; Slate Core+Adze; Slate Core+Rock Chisel
+57|Green steel+Solar photovoltaic cell; Green ammonia+Electric arc furnace dome; Green steel+Electric arc furnace dome; Green steel+Offshore wind farm
+63|Stone+Cutting Tar; Stone+Blade Blank; Stone+Cleaver Axe; Stone+Fire; Stone+Ochre Preparation II
+66|River Area+Campfire Context; River Area+Basalt Piece; River Area+Beach Layer; River Area+Scraping Stone
+67|Thatch+Mat; Thatch Roof+Sorted Weaving Reeds; Mat+Weaving Shuttle; Thatch Roof+Weaving Shuttle
+68|Antler toggle+Adze; Antler mattock+Chisel; Antler mattock+Rock Chisel; Antler toggle+Chisel; Antler mattock+Stone Adze
+71|Wood+Communication; Wood+Scraping Stone; Wood Piece+Scraping Stone; Wood+Shale Fragment; Wood+Piercing Stone
+73|Air purifier HEPA tower+Nano chip; Air purifier HEPA tower+Podcast pop filter; Air purifier HEPA tower+Water filter pitcher; Air purifier HEPA tower+Dolby noise filter
+77|Bear Hide+Forest Area IV; Bear Hide+Campfire Context; Bear Hide+Workshop Context; Bear Hide+Deer Bone
+83|Prepared Plant Bast+Plant Processing; Knotted Cord+Plant Binding Strip; Knotted Cord+Braided Plant Cord; Prepared Plant Bast+Sewing Kit; Twisted Bast Strand+Plant Processing
+87|Fish Trap+Hook; Fish Spear+Hook; Fisherman+Gouge Stone; Fish Spear+Spoon; Weighted Net+Hook
+93|Saddle Quern+Grain Grinding Set; Saddle Quern+Rotary Stone Drill Head; Saddle Quern+Stone Hoe; Grain Grinding Set+Gouge Stone; Saddle Quern+Stone Plate
+94|Lime+Saddle Quern; Lime+Earthenware; Pottery+Saddle Quern; Lidded Stew Pot+Lime; Earthenware+Saddle Quern; Pottery+Lime
+99|Self-Healing Polymer+Plastic shopping bag; Shape-memory polymer+Ocean plastic drone; Self-Healing Polymer+Shape-memory polymer; Shape-memory polymer+Plastic bag; Self-Healing Polymer+Plastic bag
+102|Adze+Bone comb; Chisel+Bone comb; Rock Chisel+Bone comb; Stone Adze+Bone comb; Bone+Adze
+104|Geothermal heat pump+Laser dentistry drill; Geothermal heat pump+Math rock record; Geothermal heat pump+Ground Source; Geothermal heat pump+Pet rock box
+107|Adze+Lunar tally bone; Bone comb+Rock Chisel; Chisel+Marrow Storage II; Bone+Chisel; Bone+Rock Chisel
+111|Fibre+Braided Plant Cord; Prepared Plant Bast+Twisted Bast Strand; Fibre+Two Ply Cord; Twisted Bast Strand+Wrapped Lash; Prepared Plant Bast+Wrapped Lash
+114|Self-Healing Smart Contract+Event-Driven Smart Contract; Self-Healing Smart Contract+Photonic Smart Contract; Smart contract+Zero-Knowledge Smart Contract
+117|Bola weighted cord+Rope Halter; Rope Halter+Crop Sheaf Binding; Cord Marked Pottery+Crop Sheaf Binding; Bola weighted cord+Ox Cart Pole; Rope Suspension Crossing+Cord Marked Pottery
+124|Stone+Quarry Context II; Basalt Piece+Workshop Context; Shale Fragment+Workshop Context; Scraping Stone+Basalt Piece; Stone+Campfire Area
+125|Fishing Net+Linen Thread; Weighted Net+Linen Thread; Fishing Net+Bound Reed Float; Weighted Net+Bound Reed Float; Fishing Net+Weighted Net
+132|Instant Noodles+Instant camera; Instant Noodles+Oat Milk Bath Salt Jar; Instant Noodles+Polaroid Land Model 95; Instant Noodles+Microwave oven
+135|Cloud Computing+Internet; Cloud Computing+World Wide Web; Cloud Computing+Smartphone
+136|Smart contract+Bitcoin genesis ledger; Smart contract+Edge computing; Smart contract+Open data
+16|Adze+Edge Joined Board; Adze+Planked Wall Panel
+30|Orbital launch loop+Autonomous Orbital Tug
+66|River Area+Workshop Context; River Area+Quarry Context II; River Area+Wood Piece
+71|Wood+Stone Butchering Slab; Wood Piece+Shale Fragment; Wood+Sinew Nodule; Wood+Horse Claw; Wood Piece+Communication
+107|Adze+Marrow Storage II; Rock Chisel+Marrow Storage II; Chisel+Ivory comb; Adze+Spoon; Chisel+Spoon; Rock Chisel+Spoon
+124|Stone+Sinew Nodule; Basalt Piece+Campfire Area; Basalt Piece+Beach Layer; Stone+Shovel Blank; Shale Fragment+Campfire Context
+24|Adze+Planked Wall Panel; Chisel+Shaped Rafter; Adze+Wedged Tenon Frame; Chisel+Timber Peg
+63|Stone+Ochre Preparation II; Stone+Communication; Stone+Broom Handle; Stone+Blade Blank
