@@ -1,3 +1,7 @@
+## 500 source things and repaired names (2026-12-26)
+- 500 new things that list items are made from ("Edo castle town", "Hoi An old port" ...): `data/expansion/sources500`, `lib/expansion/sources500`. Their drawings are pairs of shared shapes; their dates are estimates and no source has been checked page by page.
+- Names cut off in the source lists are written out ("anemom" is "anemometer") and stray last letters are gone ("lease k" is "lease"); a name already taken gets "II". About 13,500 list items. Ids, ways and saved games are unchanged. Table: `data/name-fix/words.json`; `NEXT_PUBLIC_NAME_FIX=off` gives the old names back.
+
 ## Ways of making list items start from real sources (2026-12-26)
 - A list item such as "Clipper roast" is now made from an earlier roast and the clipper ship, not from two other items that only share one of its words. About 36,700 list items have four such ways, about 13,500 have one to three.
 - The others keep their old ways: the thing their first word names is not in the game yet, or is too far from their year.

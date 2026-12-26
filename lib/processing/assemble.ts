@@ -13,6 +13,7 @@ import { withExpansion } from '../expansion';
 import { altRoutesFile, type ApprovedAltRoute } from './altRoutes';
 export type { ApprovedAltRoute };
 import { applyEraRule, withEraDates } from '../era-rule';
+import { applyNameFix } from '../name-fix';
 
 /** Fold approved alternative routes into the processing overlay as extra recipes. Unknown targets and
  *  malformed rows are skipped, never thrown on: a bad file must not take the game down. */
@@ -81,4 +82,4 @@ export const processingData: ProcessingData = { ...withFill, states: [...withFil
 
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
 /** No recipe in it may jump across time (lib/era-rule). */
-export const playDb: Db = applyEraRule(applyProcessing(baseDb, processingData));
+export const playDb: Db = applyNameFix(applyEraRule(applyProcessing(baseDb, processingData)));
