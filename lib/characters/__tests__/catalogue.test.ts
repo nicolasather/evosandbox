@@ -86,8 +86,8 @@ describe('Merging-only coverage (the other modes moved to other9modes)', () => {
       expect(hit.length).toBeGreaterThanOrEqual(10);
     });
   }
-  it('mounts the stage exactly once, at AppRoot, and the old Companion is gone from RetentionLayer', () => {
-    expect(read('components/AppRoot.tsx').match(/<CharacterStage/g)!.length).toBe(1);
+  it('mounts the stage exactly once, at Game (inside AppRoot), and the old Companion is gone from RetentionLayer', () => {
+    expect(read('components/Game.tsx').match(/<CharacterStage/g)!.length).toBe(1);
     expect(read('components/retention/RetentionLayer.tsx')).not.toMatch(/<Companion/);
     for (const f of Object.values(FILES).flat()) expect(read(f)).not.toMatch(/<CharacterStage/);
   });

@@ -1,0 +1,34 @@
+'use client';
+
+import { useEffect, useState, type ComponentType } from 'react';
+import { loadPlayData } from '@/lib/play/load';
+
+/* Nothing that reads the game data is loaded until the data is here: `load` imports the screen only after lib/play/load.ts has
+   filled the database, so module-level lookups see the whole of it. */
+export function PlayGate({ load }: { load: () => Promise<ComponentType> }) {
+  const [Screen, setScreen] = useState<ComponentType | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    loadPlayData().then(load).then(
+      screen => { if (live) setScreen(() => screen); },
+      e => { console.error(e); if (live) setFailed(true); },
+    );
+    return () => { live = false; };
+  }, [load, attempt]);
+
+  if (Screen) return <Screen />;
+  return (
+    <main style={{ position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, background: '#121110', color: '#e8e2d6', textAlign: 'center', padding: 24 }} aria-busy={!failed}>
+      <h1 style={{ fontSize: 22, letterSpacing: '.08em', margin: 0 }}>Evolution Sandbox</h1>
+      {failed ? (
+        <>
+          <p role="alert" style={{ margin: 0 }}>The game data did not load. Check your connection and try again. Your progress is safe.</p>
+          <button type="button" onClick={() => { setFailed(false); setAttempt(a => a + 1); }} style={{ padding: '8px 20px', border: '1px solid currentColor', borderRadius: 6, background: 'transparent', color: 'inherit', cursor: 'pointer' }}>Try again</button>
+        </>
+      ) : <p role="status" style={{ margin: 0, opacity: 0.7 }}>Gathering the materials…</p>}
+    </main>
+  );
+}

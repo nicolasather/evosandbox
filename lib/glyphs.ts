@@ -9,7 +9,8 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import ART_JSON from '@/data/art.json';
+import { BASE_ART } from '@/lib/play/baseArt';
+import { needLaterArt, subscribeArt } from '@/lib/play/store';
 import { EXTRA_ART } from './processing/art';
 
 /** Hand-drawn plate for every discovery, keyed by node id (data/art.json).
@@ -17,7 +18,7 @@ import { EXTRA_ART } from './processing/art';
  *  stroke language. Parts may sit on <g data-z="N"> layers — the 3D exhibit
  *  plate (components/Plate3D.tsx) reads those as depth; the flat icon ignores
  *  them. The primitive grammar below remains only as a fallback. */
-const ART: Record<string, string> = ART_JSON as Record<string, string>;
+const ART: Record<string, string> = BASE_ART;
 
 /** Options bag for a primitive. Deliberately loose — each primitive reads only
  *  the keys it needs, which is what keeps the spec table compact. */
@@ -613,11 +614,15 @@ export function registerRuntimeArt(id: string, inner: string): boolean {
 function build(node: GlyphNode): string {
   const drawn = EXTRA_ART[node.id] ?? ART[node.id] ?? RUNTIME_ART.get(node.id);
   if (drawn) return drawn;
+  // in the browser the later ages' drawings are fetched on first need (lib/play/load.ts); until then, the category mark
+  needLaterArt();
   const spec = S[node.vis] || (FALLBACK[node.cat] || FALLBACK.material)(node.id);
   return spec.map(([fn, args]) => (P[fn] ? P[fn](args || {}) : '')).join('');
 }
 
 const cache = new Map<string, string>();
+// drawings that arrive later replace the category marks drawn in the meantime
+subscribeArt(() => cache.clear());
 
 /** Render a discovery's mark. `locked` draws it as an unexcavated silhouette. */
 export function svg(node: GlyphNode, options?: GlyphOpts): string {

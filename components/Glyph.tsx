@@ -1,4 +1,6 @@
+import { useSyncExternalStore } from 'react';
 import { svg, type GlyphNode, type GlyphOpts } from '@/lib/glyphs';
+import { getArtVersion, subscribeArt } from '@/lib/play/store';
 
 /**
  * Renders a discovery's mark. The markup comes from the shape grammar in
@@ -7,5 +9,6 @@ import { svg, type GlyphNode, type GlyphOpts } from '@/lib/glyphs';
  * React elements per frame for what is a static drawing.
  */
 export function Glyph({ node, ...opts }: { node: GlyphNode } & GlyphOpts) {
+  useSyncExternalStore(subscribeArt, getArtVersion, getArtVersion); // drawn again when more drawings arrive
   return <span className="glyph-host" dangerouslySetInnerHTML={{ __html: svg(node, opts) }} />;
 }

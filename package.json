@@ -4,8 +4,8 @@
   "private": true,
   "description": "An explorable discovery graph — Evolution Sandbox.",
   "scripts": {
-    "dev": "next dev",
-    "build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "dev": "tsx tools/play-data/build.ts --dev && next dev",
+    "build": "tsx tools/play-data/build.ts && NODE_OPTIONS=--max_old-space-size=6144 next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -39,7 +39,8 @@
     "lab:report": "tsx tools/devlab/report.ts",
     "lab:schema": "tsx tools/devlab/schema-doc.ts",
     "retention:art": "node tools/retention/build-art.mjs",
-    "db:migrate": "tsx tools/db/migrate.ts"
+    "db:migrate": "tsx tools/db/migrate.ts",
+    "data:play": "tsx tools/play-data/build.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

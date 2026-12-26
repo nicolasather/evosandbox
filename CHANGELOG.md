@@ -20,9 +20,6 @@ Earth tab: the planets through time
 - Eight planets and the Moon from the birth of the Sun to its end, on one bar: ages, events, air, temperature, and the planet itself changes its looks (molten, wet, frozen, ringed, swallowed). All nine can be laid side by side.
 - Each event is marked: well established, a hypothesis, or worked out for the future. Each planet ends with what nobody knows, and what people saw of it up to the player's year.
 
-Build
-- `npm run build` ran out of memory on a computer with 8 GB, before these changes too: Next drops the limit of the build script for the worker that makes the static pages. They are now made by two workers, one page at a time each (`next.config.ts`).
-
 ## The road of time goes on to the year 5118, with water, trees, people and things one could touch (2026-12-25, fifth round)
 - The road ended at about 3330. It now runs as far as the scale of the Earth tab, 5118. 20 ages from the year 2412 on, 12 more famous places, 98 signs that say what the Earth tab foretells, each at its year. Lines added there, and new items with later dates, turn up on the road by themselves.
 - From 2412 the road leaves the Earth: Mars with towns under glass, towns in the clouds of Venus, a deck high above the Earth, the Moon with the Earth in its sky, stations between the mirrors of the Sun, worlds of other stars with a ringed giant above them. It comes home six times in between. Where there is no air, everybody wears a suit.

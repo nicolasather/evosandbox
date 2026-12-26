@@ -14,7 +14,7 @@ const hist = [...m.items.values()].filter(i => i.itemClass !== 'future' && i.ite
 
 describe('the scale', () => {
   test('every item of the shipped game raises it, and not by the same amount', () => {
-    expect(Math.min(...m.gain.values())).toBeGreaterThan(0);
+    expect([...m.gain.values()].reduce((a, v) => Math.min(a, v), Infinity)).toBeGreaterThan(0);
     expect(new Set([...m.gain.values()].map(x => x.toPrecision(6))).size).toBeGreaterThan(100);
   });
   test('nothing held = the start; all real-world items = 0.73; everything = above it', () => {
@@ -23,7 +23,7 @@ describe('the scale', () => {
     expect(kardashev(m, all).k).toBeGreaterThan(0.73);
     expect(kardashev(m, all).k).toBeCloseTo(m.maxK, 9);
   });
-  test('no single item jumps the scale', () => { expect(Math.max(...m.gain.values())).toBeLessThan(0.03); });
+  test('no single item jumps the scale', () => { expect([...m.gain.values()].reduce((a, v) => Math.max(a, v), -Infinity)).toBeLessThan(0.03); });
   test('adding items re-fits: history still ends at 0.73, the ceiling rises, 1 and 2 can be passed', () => {
     const more = (n: number): KItem[] => Array.from({ length: n }, (_, i) => ({ id: `new_${i}`, era: i % 2 ? 'fire' : 'simulation', itemClass: i % 2 ? 'real_world' : 'future', weight: i % 2 ? 2 : 9 }));
     const grown = (n: number) => buildKardashev(m.eraIds, [...m.items.values(), ...more(n)], cfg);
@@ -36,7 +36,7 @@ describe('the scale', () => {
   test('an era nobody configured still works, and an empty catalogue does not break', () => {
     const it = (id: string, era: string): KItem => ({ id, era, itemClass: 'real_world', weight: 1 });
     const x = buildKardashev(['origins', 'brand_new', 'simulation'], [it('a', 'origins'), it('b', 'brand_new'), it('c', 'simulation'), it('d', 'unlisted')], cfg);
-    expect(Math.min(...x.gain.values())).toBeGreaterThanOrEqual(0);
+    expect([...x.gain.values()].reduce((a, v) => Math.min(a, v), Infinity)).toBeGreaterThanOrEqual(0);
     expect(x.gain.get('b')).toBeGreaterThan(0);
     expect(kardashev(x, ['a', 'b', 'c', 'd']).k).toBeCloseTo(0.73, 9);
     expect(kardashev(buildKardashev([], [], cfg), []).k).toBe(cfg.startK);

@@ -60,3 +60,6 @@ tools/civ-iso/_contact.png
 # era rule generator scratch
 tools/era-rule/work/
 __pycache__/
+
+# packed game data, written by tools/play-data/build.ts
+public/play-data/
