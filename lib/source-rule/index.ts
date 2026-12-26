@@ -1,4 +1,5 @@
 import sourcesJson from '@/data/source-rule/sources.json';
+import versionsJson from '@/data/source-rule/versions.json';
 import { fitsInTime } from '../era-rule/window';
 import type { Discovery } from '../types';
 
@@ -14,6 +15,9 @@ import type { Discovery } from '../types';
    ========================================================================== */
 
 export const SOURCES = sourcesJson as unknown as Record<string, string[]>;
+
+/** The thing as it stood at one time ("1850s abacus"): data/source-rule/versions.json, by the name of the thing. */
+const VERSIONS = versionsJson as unknown as Record<string, string[]>;
 
 /** Items named "<word> <thing>" by the list formulas. Hand written items are never touched. */
 const FORMULA = /^(spree\d*|mega|intg|r1\dp\d+)_/;
@@ -54,6 +58,7 @@ export function applySourceRule(nodes: Discovery[], eraOrder: string[], listed: 
   // oldest first; a way only ever starts from a thing that stands earlier in this line, so no circle can form
   const line = nodes.map((_, i) => i).sort((a, b) => nodes[a].ds - nodes[b].ds || a - b);
 
+  const byId = new Map(nodes.map(n => [n.id, n]));
   const byName = new Map<string, Discovery>();
   for (const i of line) {
     const n = nodes[i], key = n.n.toLowerCase();
@@ -83,6 +88,9 @@ export function applySourceRule(nodes: Discovery[], eraOrder: string[], listed: 
       const starts: Discovery[] = [];
       const plain = byName.get(thing);
       if (plain && !isFormulaItem(plain) && usable(n, plain) && independent.has(plain.id)) starts.push(plain);
+      // the latest version of the thing that is close enough in time
+      const version = (VERSIONS[thing] ?? []).map(id => byId.get(id)).filter((v): v is Discovery => !!v && usable(n, v) && independent.has(v.id)).sort((a, b) => b.ds - a.ds)[0];
+      if (version) starts.push(version);
       const latest: Discovery[] = [];
       for (let k = kin.length - 1; k >= 0 && latest.length < LATEST; k--) if (usable(n, kin[k])) latest.push(kin[k]);
       const turn = latest.length ? hash(n.id) % latest.length : 0;

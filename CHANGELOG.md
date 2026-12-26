@@ -1,3 +1,8 @@
+## What list items still lacked (2026-12-26)
+- 31,696 new things from anh Tuấn's filled list: the source of a list item's first word ("Edo artisans") and, where nothing of its kind was close enough in time, the thing as it stood then ("1850s abacus"): `data/expansion/era31k`, `lib/expansion/era31k`.
+- About 195,400 list items now have four ways made of an earlier thing of their kind and the source of their word (`data/source-rule/sources.json`, `versions.json`).
+- The new things' own ways were chosen by the computer from short descriptions; many are still loose. Dates are estimates; no source has been checked.
+
 ## 500 source things and repaired names (2026-12-26)
 - 500 new things that list items are made from ("Edo castle town", "Hoi An old port" ...): `data/expansion/sources500`, `lib/expansion/sources500`. Their drawings are pairs of shared shapes; their dates are estimates and no source has been checked page by page.
 - Names cut off in the source lists are written out ("anemom" is "anemometer") and stray last letters are gone ("lease k" is "lease"); a name already taken gets "II". About 13,500 list items. Ids, ways and saved games are unchanged. Table: `data/name-fix/words.json`; `NEXT_PUBLIC_NAME_FIX=off` gives the old names back.

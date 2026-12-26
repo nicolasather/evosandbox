@@ -1,6 +1,8 @@
-import fixes from '@/data/name-fix/words.json';
 import { isFormulaItem, splitName } from '../source-rule';
+import { fixThing } from './fixThing';
 import type { Db } from '../types';
+
+export { fixThing };
 
 /* ============================================================================
    CUT-OFF NAMES (anh Tuấn, 26/12/2026). Some names in the source lists lost the
@@ -9,14 +11,7 @@ import type { Db } from '../types';
    NEXT_PUBLIC_NAME_FIX=off gives the old names back.
    ========================================================================== */
 
-const { phrases, words } = fixes as { phrases: Record<string, string>; words: Record<string, string> };
 const ENABLED = process.env.NEXT_PUBLIC_NAME_FIX !== 'off';
-
-/** The thing part of a list item's name (all but the first word), written out. */
-export function fixThing(thing: string): string {
-  const whole = phrases[thing] ?? phrases[thing.replace(/(?<=\S) [a-z]$/, '')] ?? thing.replace(/(?<=\S) [a-z]$/, '');
-  return whole.split(' ').map(w => words[w] ?? w).join(' ');
-}
 
 export function applyNameFix(db: Db): Db {
   if (!ENABLED) return db;
