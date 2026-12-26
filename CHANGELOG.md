@@ -1,3 +1,8 @@
+## Ways of making list items start from real sources (2026-12-26)
+- A list item such as "Clipper roast" is now made from an earlier roast and the clipper ship, not from two other items that only share one of its words. About 36,700 list items have four such ways, about 13,500 have one to three.
+- The others keep their old ways: the thing their first word names is not in the game yet, or is too far from their year.
+- Table of sources: `data/source-rule/sources.json`; rule: `lib/source-rule`. `NEXT_PUBLIC_SOURCE_RULE=off` gives the old ways back.
+
 ## News from history, life on Earth, and the planets through time (2026-12-25, sixth round)
 World news
 - 489 stories from our own history, each with its year, place, and how sure it is: states and wars, climate, disasters, animals, science, inventions. Only what lies before the player's year is told, some only once the player holds the thing it needs, and each once.
