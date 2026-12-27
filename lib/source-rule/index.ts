@@ -119,7 +119,7 @@ export function applySourceRule(nodes: Discovery[], eraOrder: string[], listed: 
   nodes.forEach((n, i) => { if (!remade.has(i)) for (const r of n.rec) if (r.length === 2) claimed.add(pair(r[0], r[1])); });
 
   const out = nodes.slice();
-  const startsOf = new Map(plan.map(p => [p.at, p.starts]));
+  const startsOf = new Map(plan.map(p => [p.at, p.starts])), sourcesOf = new Map(plan.map(p => [p.at, p.sources]));
   const rewritten: { at: number; ways: string[][] }[] = [];
   for (const { at, sources, starts } of plan) {
     const ways: string[][] = [];
@@ -151,7 +151,7 @@ export function applySourceRule(nodes: Discovery[], eraOrder: string[], listed: 
       }
     }
     // the last gap is filled by three pieces: two earlier things and the source
-    const { sources } = plan.find(p => p.at === at)!;
+    const sources = sourcesOf.get(at)!;
     for (let a = 0; a < starts.length && ways.length < WAYS; a++) {
       for (let b = a + 1; b < starts.length && ways.length < WAYS; b++) ways.push([starts[a].id, starts[b].id, sources[0].id]);
     }
