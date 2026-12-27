@@ -10,6 +10,8 @@
      - Inside an era, KEY_SHARE of the slice belongs to its major inventions and the rest to everything else (Model C, 17/12/2026:
        quantity cannot replace the key technologies). Each part is shared by weight (weigh.ts: energy role x key technology x reach). Add 100 items to an era and the
        same slice is shared by more items; the end of the era stays where history puts it.
+     - Weights are evened out first (config `spread`): without it a hundred good finds of the Stone Age took the scale half way
+       through its first era, though 1,179 items share it (owner, 27/12/2026: the start has to be slower).
      - An era with very few items would make each of them far too heavy, so it pools its slice with the era after it until it has
        enough of its own (THIN).
      - Future and speculative items share the room between todayK and `ceiling` (owner, 24/12/2026: every item of the game together
@@ -27,6 +29,8 @@ export interface KConfig {
   ceiling?: number;
   /** part of an era's slice that its major inventions share; KEY_SHARE when left out */
   keyShare?: number;
+  /** how far apart the items of one era stand: 1 = by their full weight, 0.5 = by its square root, 0 = all the same. 1 when left out. */
+  spread?: number;
   forecast: { fromYear: number; growthPerYear: number };
 }
 
@@ -106,7 +110,7 @@ export function buildKardashev(eraIds: readonly string[], list: Iterable<KItem>,
   const eras = [...eraIds];
   for (const raw of list) {
     if (items.has(raw.id)) continue;
-    const it = raw.weight > 0 ? raw : { ...raw, weight: 1 };
+    const it = { ...raw, weight: (raw.weight > 0 ? raw.weight : 1) ** (cfg.spread ?? 1) };
     items.set(it.id, it);
     if (isFrontier(it.itemClass)) { if (!it.last) frontierWeight += it.weight; continue; }
     if (!seen.has(it.era)) { seen.add(it.era); eras.push(it.era); }

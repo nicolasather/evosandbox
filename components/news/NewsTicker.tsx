@@ -47,7 +47,7 @@ function Headline({ e }: { e: NewsEvent }) {
   return (
     <>
       <span className={css.kind} data-kind={e.kind} data-can={e.can || undefined}>{e.kind === 'chronicle' && e.y !== undefined ? newsYear(e.y) : e.kind === 'humanity' && e.y !== undefined ? yearText(e.y) : e.can ? 'New for people' : KIND_LABEL[e.kind]}</span>
-      {e.kind === 'chronicle' && e.sure && SURE_NAME[e.sure] && <span className={css.topic}><i data-sure={e.sure}>{SURE_NAME[e.sure]}</i></span>}
+      {e.sure && SURE_NAME[e.sure] && <span className={css.topic}><i data-sure={e.sure}>{SURE_NAME[e.sure]}</i></span>}
       <span className={css.head}>{e.headline}</span>
     </>
   );

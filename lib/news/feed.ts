@@ -15,7 +15,7 @@ export interface NewsFeed { events: NewsEvent[]; nextSeq: number; worldCount: nu
 export const emptyFeed = (): NewsFeed => ({ events: [], nextSeq: 0, worldCount: 0 });
 
 /** the news that is told once in a lifetime */
-const STORY = /^(h|c|canon|scale|k):/;
+const STORY = /^(h|c|d|canon|scale|k):/;
 export const toldIn = (feed: NewsFeed): Set<string> => new Set([...(feed.old ?? []), ...feed.events.map(e => e.id)]);
 
 /** Adds events whose id is new; the oldest fall off past the cap. Returns a new feed (never mutates). */

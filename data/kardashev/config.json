@@ -4,7 +4,9 @@
   "todayK": 0.73,
   "_pace": "Owner, 24/12/2026: a long road. All items = ceiling. keyShare: what the major inventions of an era share of its slice; the lower, the more every single find counts and the slower the first tenths go by (0.7 gave 0.1 after 26 finds).",
   "ceiling": 2,
-  "keyShare": 0.15,
+  "keyShare": 0.04,
+  "_spread": "Owner, 27/12/2026: the start went too fast (100 finds of 251,705 made about 0.05). Weights inside an era are raised to this power: 1 = full differences, 0 = every item the same. With 0.8 and keyShare 0.04 a hundred finds make 0.02 to 0.03 and a thousand about 0.1 (simulated, players choosing at random or going for the big finds). Slower than that and nothing after 2000 BCE would open for thousands of finds.",
+  "spread": 0.8,
   "eras": {
     "_start": { "k": 0, "year": -3300000 },
     "origins": { "k": 0.2, "year": -200000 },

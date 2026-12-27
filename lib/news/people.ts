@@ -2,6 +2,7 @@ import canFile from '@/data/news/can.json';
 import canonFile from '@/data/news/canon.json';
 import humanityFile from '@/data/news/humanity.json';
 import { HUMAN_TOPICS, newsYear, nextEntries, storiesOf, type Entry } from './chronicle';
+import { dailyEvent, nextDaily } from './daily';
 import { fresh, TEMPLATES } from './engine';
 import type { NewsEvent, NewsSnapshot, NewsTopic } from './types';
 
@@ -69,13 +70,13 @@ export function ownHistory(itemId: string): string | undefined { const e = stori
 /** Puts the people into the news of one change: `events` is what the item engine wrote. The newest thing stays last. */
 export function withPeople(events: readonly NewsEvent[], feed: readonly NewsEvent[], prev: NewsSnapshot, unlocked: ReadonlySet<string>, deps: PeopleDeps, nameOf: (id: string) => string | undefined, seed: string, startSeq: number, told: ReadonlySet<string> = new Set(feed.map(e => e.id))): NewsEvent[] {
   if (!events.length) return [];
-  const now = deps.at(unlocked), was = deps.at(prev.unlocked).k, big: NewsEvent[] = [], items: NewsEvent[] = [], rest: NewsEvent[] = []; let at = prev.unlocked.size, stories = 0, wild = 0;
+  const now = deps.at(unlocked), was = deps.at(prev.unlocked).k, big: NewsEvent[] = [], items: NewsEvent[] = [], rest: NewsEvent[] = [], plain = new Map<string, NewsEvent>(); let at = prev.unlocked.size, stories = 0, wild = 0;
   const said = () => [...feed.slice(-12), ...items].map(e => e.headline);
   for (const e of events) {
     const own = (e.kind === 'discovery' || e.kind === 'milestone') && e.itemId; if (!own) { rest.push(e); continue; }
     const c = CANON.get(e.itemId!), name = nameOf(e.itemId!) ?? '', turn = at++ % PER; if (turn !== 2) stories++; if (turn === 1) wild++;
     if (c && !told.has(`canon:${e.itemId}`)) big.push({ ...e, id: `canon:${e.itemId}`, kind: 'canon', headline: c.t, detail: c.d, more: c.f, k: now.k, y: now.year });
-    else { const own = e.detail && e.kind === 'milestone' ? undefined : ownHistory(e.itemId!), x = own ? { ...e, detail: own } : { ...e }; items.push((turn === 0 || (turn === 1 && e.kind !== 'milestone')) && name && e.itemClass === 'real_world' ? { ...x, headline: canLine(e.itemId!, name, deps.catOf(e.itemId!), seed, said()), can: true } : x); }
+    else { const own = e.detail && e.kind === 'milestone' ? undefined : ownHistory(e.itemId!), x = own ? { ...e, detail: own } : { ...e }; plain.set(e.itemId!, x); items.push((turn === 0 || (turn === 1 && e.kind !== 'milestone')) && name && e.itemClass === 'real_world' ? { ...x, headline: canLine(e.itemId!, name, deps.catOf(e.itemId!), seed, said()), can: true } : x); }
   }
   const line = [...SCALE].reverse().find(s => was < s.k && s.k <= now.k); // a jump over several lines is told as the last one
   if (line) big.push({ id: `scale:${line.k}`, kind: 'canon', seq: 0, headline: line.t, detail: line.d, more: line.f, k: line.k, y: now.year, source: 'template' });
@@ -88,6 +89,10 @@ export function withPeople(events: readonly NewsEvent[], feed: readonly NewsEven
     if (chron ? short.length : !long.length) { const e = short.shift()!; human.push(chronicleEvent(e, deps.kIn(e.y))); } else { const s = long.shift()!; human.push({ id: `h:${s.y}`, kind: 'humanity', seq: 0, headline: s.t, detail: s.d, y: s.y, k: deps.kIn(s.y), source: 'template' }); }
     chron = !chron;
   }
+  // the finds of this time are all told: everyday life goes on
+  for (const d of nextDaily(told, now.year, want - human.length, feed.slice(-12).map(e => e.id), seed)) human.push(dailyEvent(d, now.year, now.k));
+  // so that things are not crowded out: now and then the thing that came with it is told as a thing
+  if (human.at(-1)?.id.startsWith('d:') && at % 9 === 1) { const i = items.findIndex(e => e.can); if (i >= 0) items[i] = plain.get(items[i].itemId!)!; }
   const nature = nextEntries(told, now.year, unlocked, Math.min(2, wild), topics, NATURE).map(e => chronicleEvent(e, deps.kIn(e.y)));
   if (up) human.push({ id: `k:${step}`, kind: 'humanity', seq: 0, headline: up.t, detail: up.d, y: now.year, k: step / 100, source: 'template' });
   // no story of this time left: then what people do with the new things has to be told instead

@@ -25,7 +25,7 @@ def entry(y, topic, sure, where, p, needs, items, t, d):
     if needs: e['needs'] = needs
     if items: e['items'] = items
     return e
-out = [entry(int(y), k, s, wh, at(p), ids(n), ids(i), t, d) for y, k, s, wh, p, n, i, t, d in rows(os.path.join(HERE, 'chronicle.txt'), 9)]
+out = [entry(int(y), k, s, wh, at(p), ids(n), ids(i), t, d) for f in ('chronicle.txt', 'minor.txt') for y, k, s, wh, p, n, i, t, d in rows(os.path.join(HERE, f), 9)]
 # nature: the events of the Earth tab. What the news already tells in its own words is left out.
 # where the first sentence of an event does not make a headline
 HEAD = {1257: 'Somewhere in the tropics a volcano explodes, and nobody writes down where.', 2011: 'The sea off Japan rises in a wave of up to forty metres.', 79: 'A pine tree of smoke stands over the bay of Naples. By next morning Pompeii is gone.',

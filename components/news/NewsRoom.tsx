@@ -16,7 +16,7 @@ const SURE_NOTE: Record<NewsSure, string> = { known: '', debated: 'Researchers d
 
 interface Card { id: string; topic?: NewsTopic; about?: string; when: string; at?: string; sure?: NewsSure; head: string; fact?: string; items?: readonly string[]; entry?: Entry }
 const ofStory = (e: Entry): Card => ({ id: e.id, topic: e.k, about: TOPIC_NAME[e.k], when: newsYear(e.y), at: e.at, sure: e.s, head: e.t, fact: e.d, items: e.items, entry: e });
-const ofNews = (e: NewsEvent): Card => { const x = e.id.startsWith('c:') ? entryOf(e.id.slice(2)) : undefined; return x ? ofStory(x) : { id: e.id, when: e.y !== undefined ? yearText(e.y) : 'Your world', head: e.headline, fact: e.detail, items: e.about ?? (e.itemId ? [e.itemId] : undefined) }; };
+const ofNews = (e: NewsEvent): Card => { const x = e.id.startsWith('c:') ? entryOf(e.id.slice(2)) : undefined; return x ? ofStory(x) : { id: e.id, when: e.y !== undefined ? yearText(e.y) : 'Your world', sure: e.sure, head: e.headline, fact: e.detail, items: e.about ?? (e.itemId ? [e.itemId] : undefined) }; };
 const nobody = (y: number): string => (y > 2030 ? 'Nobody can say which states there will be.' : y < -3500 ? 'Nobody rules. People live in families and bands, and there is no king anywhere.' : 'Towns and villages, each for itself.');
 
 export function NewsRoom({ first, info: ask, onClose }: { /** the headline that was on the line */ first?: NewsEvent; info: () => RoomInfo; onClose: () => void }) {

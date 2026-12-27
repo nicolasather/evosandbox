@@ -37,8 +37,10 @@ const SOURCE = /^(controlled )?fire$|\b(campfire|hearth|kindling|charcoal|coal|p
 const MACHINE = /\b(engine|motors?|furnace|kiln|forge|smelt(ing|er|ery)?|foundry|boiler|locomotive|railway|railroad|train|tram|steam ?(ship|boat|hammer|shovel)|automobile|car|truck|lorry|tractor|aircraft|air ?plane|aeroplane|airliner|flight|helicopter|rocket|space (shuttle|station)|ship|submarine|factory|mass production|assembly line|machine tools?|power (grid|line|tool)|electric(al)? (grid|light|furnace|arc|car)|electrification|transformer|substation|refrigerat(or|ion)|air condition(er|ing)|data cent(er|re)s?|steel ?(mill|works)|blast|compressor|excavator|bulldozer|fertili[sz]er|haber|cement|desalination|elevator|supercomputer)\b/;
 const FOOD = /\b(agriculture|farm(ing)?|irrigation|herding|domesticat\w*|plou?gh|crops?|granary|livestock|cattle|ox|oxen|horse collar|yoke|seed drill|harvest(er)?|reaper|fishing|cooking|bread|rice|wheat|maize|barley|gristmill|terracing|canning|spear|bow)\b/;
 
+/** a whole set of finds from after Type II: they reach past one star, whatever the rest of the name says */
+const BEYOND = /^post type ii\b/;
 const GALAXY = /\b(galactic|galaxy|intergalactic|interstellar|wormhole|warp|alcubierre|generation (ship|ark)|world ship|seed ship|starship|sleeper ship|kardashev type iii)\b/;
-const STAR = /\b(dyson|matrioshka|stellar|star ?lifting|shkadov|nicoll|ringworld|alderson|birch|topopolis|black hole|penrose|kardashev type ii|jupiter brain|artificial star|shellworld|discworld)\b/;
+const STAR = /\b(dyson|matrioshka|stellar|star ?lifting|shkadov|nicoll|ringworld|alderson|birch (planet|world)|topopolis|black hole|penrose|kardashev type ii|jupiter brain|artificial star|shellworld|discworld)\b/;
 const SYSTEM = /\b(mars|martian|lunar|moon|asteroid|venus|titan|europa|jovian|saturn|comet|interplanetary|solar system|mercury|ceres|callisto|enceladus|kuiper|oort|phobos|deimos|helium 3|terraform\w*|von neumann|o neill|stanford torus|bishop ring|exoplanet|lagrange|artificial planet|space colony|regolith|docking collar|gravity ring|beacon buoy|sail deployment|refueling depot|ice extractor|micrometeoroid|mass driver|hibernation pod|habitat dome|bussard|biosignature)\b/;
 const PLANET = /\b(planet(ary)?|global|orbital|space|fusion|antimatter|climate|atmospher(e|ic)|ocean|superconductor|power beam(er|ing)|rectenna|solar (power|shade|sail)|desert greening|skyhook|launch|ecosystem|biodiversity|glacier|sea ice|reactor|universal constructor|replicat(or|ing)|world|ecumenopolis|magnet coil|tether)\b/;
 const CITY = /\b(city|urban|public|street|road|freight|maglev|factory|grid|neighbou?rhood|network|flood|pipeline|tunnel|taxi|transport|airship|fleet|swarm|hypersonic|capsule|energy|hydrogen|carbon|thruster|heat exchanger|radiator fin|containment|breeding blanket|divertor|laser pellet|thermal battery|flywheel|shield generator|data cent(er|re)|supercomput\w*)\b/;
@@ -57,7 +59,7 @@ export function roleOf(x: Pick<Weighable, 'name' | 'cat' | 'itemClass'>): Role {
   const n = plain(x.name);
   if (x.itemClass === 'non_civilization') return 'nature';
   if (x.itemClass === 'future' || x.itemClass === 'speculative') {
-    return GALAXY.test(n) ? 'galaxy' : STAR.test(n) ? 'star' : SYSTEM.test(n) ? 'system' : PLANET.test(n) ? 'planet' : CITY.test(n) ? 'city' : 'home';
+    return BEYOND.test(n) || GALAXY.test(n) ? 'galaxy' : STAR.test(n) ? 'star' : SYSTEM.test(n) ? 'system' : PLANET.test(n) ? 'planet' : CITY.test(n) ? 'city' : 'home';
   }
   if (!NOT_ENERGY.test(n)) {
     if (SOURCE.test(n)) return 'source';

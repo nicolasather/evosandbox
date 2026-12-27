@@ -1,3 +1,9 @@
+## A slower scale and much more news (2026-12-27)
+- Kardashev scale: 100 finds now make about 0.02 (before: 0.04 to 0.05), 1,000 about 0.10. New `spread` 0.8, `keyShare` 0.04 (was 0.15) in `data/kardashev/config.json`. All items together still make 2. Saved games keep everything they hold; their number goes down.
+- Fixed: 187 things of birch wood counted as works at the size of a star, because of "Birch planet"; 19 of the 20 "Post-Type-II" items counted as household goods.
+- News: 219 small stories of people with their year and how sure it is (`tools/news/minor.txt`), 94 of them from before 40,000 BCE. Written from general knowledge, not checked source by source.
+- News: about 1,100 everyday lines (`tools/news/make_daily.py`) for the times when the finds are all told. They claim no real event and are marked "A guess" in the band and in the paper.
+
 ## What list items still lacked (2026-12-26)
 - 31,696 new things from anh Tuấn's filled list: the source of a list item's first word ("Edo artisans") and, where nothing of its kind was close enough in time, the thing as it stood then ("1850s abacus"): `data/expansion/era31k`, `lib/expansion/era31k`.
 - About 195,400 list items now have four ways made of an earlier thing of their kind and the source of their word (`data/source-rule/sources.json`, `versions.json`).

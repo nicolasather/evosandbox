@@ -56,7 +56,7 @@ describe('the scale', () => {
   test('key inventions weigh more than others, but the whole catalogue counts', () => {
     const era = [...m.items.values()].filter(i => i.era === 'electric' && i.itemClass === 'real_world');
     const sum = (f: (i: KItem) => boolean) => era.filter(f).reduce((s, i) => s + m.gain.get(i.id)!, 0);
-    expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(0.15, 2);
+    expect(sum(i => !!i.key) / sum(() => true)).toBeCloseTo(cfg.keyShare, 2);
   });
 });
 
@@ -80,6 +80,21 @@ describe('what an item is worth', () => {
     expect(reason(weigh({ ...x, key: 10, opens: 14 }))).toBe('A tool or material, a major invention, opens 14 items');
   });
   test('fire outweighs an ordinary item of its era', () => { expect(m.gain.get('fire')!).toBeGreaterThan(5 * [...m.gain].filter(([i]) => m.items.get(i)!.era === 'fire').map(x => x[1]).sort((a, b) => a - b)[40]); });
+});
+
+describe('a slow start (owner, 27/12/2026)', () => {
+  test('a hundred of the best finds before 8000 BCE stay under 0.05', () => {
+    const early = playDb.nodes.filter(n => (n.ds ?? 0) <= -8000).map(n => m.gain.get(n.id) ?? 0).sort((a, b) => b - a);
+    expect(early.slice(0, 100).reduce((a, b) => a + b, 0)).toBeLessThan(0.05);
+  });
+  test('birch wood is wood; what comes after Type II reaches past one star', () => {
+    const role = (name: string) => roleOf({ name, cat: 'technology', itemClass: 'future' });
+    expect([role('Birch desk'), role('Birch planet'), role('Post-Type-II Void-Crossing Ark')]).toEqual(['home', 'star', 'galaxy']);
+  });
+  test('evening out moves the shares, never the ends', () => {
+    const list = [...m.items.values()];
+    for (const spread of [0, 0.5, 1]) expect(buildKardashev(m.eraIds, list, { ...cfg, spread }).maxK).toBeCloseTo(2, 4);
+  });
 });
 
 describe('landmarks', () => {

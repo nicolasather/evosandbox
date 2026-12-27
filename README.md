@@ -247,6 +247,9 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   holds what the Earth tab tells: figures by year, facts with a first and last year, extinct animals.
 - The chronicle, news from our own history: `tools/news/chronicle.txt` (stories: year, topic, how sure, place, what the player must hold,
   items it is about) and `states.txt` (who ruled when), built by `python3 tools/news/build.py` into `data/news/chronicle.json`.
+  Small steps of people (they begin to hunt gazelles, to eat rabbits, to sew) are in `minor.txt`, same columns, same build.
+- Everyday news, made up and marked "A guess", for the times when all finds have been told: words in `tools/news/make_daily.py`
+  (`python3 tools/news/make_daily.py` -> `data/news/daily.json`), chosen by `lib/news/daily.ts`.
   `lib/news/chronicle.ts` picks what fits the year and the things held; a story is told once (`old` in `feed.ts`). `NewsRoom.tsx` is the card
   behind the line, one story at a time, `ItemStories.tsx` the same on an item's own page. After 2025 a story must be `forecast` or `guess`; the build stops if not.
 - Life on Earth: `tools/earth/life.txt` + `build_life.py` -> `data/earth/life.json` (the family tree, the animals to study). `lib/life`:
@@ -268,6 +271,7 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   `nature.ts` (eruptions, impacts, waves, ice, seen from above).
 - Pictures of animals and early humans stay on Wikimedia Commons: `lib/earth/pictures.ts` asks there for address, maker and licence, and
   both are shown under every picture. File names in `tools/earth/pictures.txt`. Without a connection the words stand alone.
+- Speed of the scale: `spread` (1 = full differences between items, 0 = all the same) and `keyShare` in `config.json`.
 - Scale: `ceiling` in `config.json` (2) is what every item together makes; `horizon` in `rules.json` was moved to fit.
 - The crew: `lib/characters/scenes.ts` has the programme (who likes to do what, and how often), `legs.ts` the walking, `rope.ts` the rope, `soil.ts` the ground that can be dug, `float.ts` and `air.ts` what they do off the ground.
 - `lib/sandbox/stages.ts`: after how many finds each part of the bench appears. `SWITCHED_OFF` in `lib/unlocks/registry.ts`: parts of the
