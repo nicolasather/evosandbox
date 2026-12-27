@@ -51,7 +51,9 @@
 .on-hud .on-btn:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
 /* under the strip, over the ground: words that come and go never move the bench */
 .on-hud .on-hud-line{position:absolute;top:100%;left:20px;margin-top:12px;pointer-events:none}
-#v-online #bench .wb-tools{top:calc(var(--wb-pt,0px) + 10px)}
+@media (min-width:901px){#v-online #bench .wb-tools{top:calc(var(--wb-pt,0px) + 10px)}}   /* narrow screens keep the tools at the foot of the bench */
 @media (max-width:900px){.on-hud{left:0;padding:8px 12px;gap:4px 14px}.on-hud h2,.on-hud .on-hud-time{font-size:22px}.on-hud-art{width:40px;height:40px}}
 @media (max-width:700px){.on-page{padding:20px 14px 110px}.on-player dl{gap:20px}
   .on-meet{grid-template-columns:1fr}.on-meet .on-player:first-child{display:block;text-align:left}.on-meet-goal{order:-1}}
+/* before and after a race there are words to read: the scenery steps back */
+:root:has(#v-online.on > .on-page) #scene{opacity:.14!important}
