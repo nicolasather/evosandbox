@@ -1,5 +1,5 @@
-## Ways rewritten from closer pieces (2026-12-27, not yet on the web)
-- 3,783 items get their loose ways replaced by ways from an earlier thing of the same kind, the source of the name's first word, or a thing the description names: `data/rewrite/recipes.json`, applied last by `lib/rewrite`. No way jumps across time; every item keeps four. The base game (`data/db.json`) and list items are untouched.
+## Ways rewritten from closer pieces (2026-12-27)
+- 3,768 items get their loose ways replaced by ways from an earlier thing of the same kind, the source of the name's first word, or a thing the description names: `data/rewrite/recipes.json`, applied last by `lib/rewrite`. No way jumps across time; every item keeps four. The base game (`data/db.json`), list items and the online race items (`data/online/arena.json`) are untouched.
 
 ## What list items still lacked (2026-12-26)
 - 31,696 new things from anh Tuấn's filled list: the source of a list item's first word ("Edo artisans") and, where nothing of its kind was close enough in time, the thing as it stood then ("1850s abacus"): `data/expansion/era31k`, `lib/expansion/era31k`.
