@@ -1,6 +1,6 @@
 /* The online referee on this computer, with a real PostgreSQL in memory: nothing leaves the machine.
    `npx tsx tools/online/dev-server.ts`, then `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { PGlite } from '@electric-sql/pglite';
 import { referee, type Rpc } from '../../lib/online/server';
@@ -8,7 +8,7 @@ import { referee, type Rpc } from '../../lib/online/server';
 export async function localRpc(): Promise<{ db: PGlite; rpc: Rpc }> {
   const db = new PGlite();
   await db.exec('create role anon; create role authenticated; create role service_role;');
-  await db.exec(readFileSync('supabase/online/0001_online.sql', 'utf8'));
+  for (const f of readdirSync('supabase/online').sort()) await db.exec(readFileSync(`supabase/online/${f}`, 'utf8'));
   const rpc: Rpc = async (fn, args) => {
     const k = Object.keys(args);
     const q = await db.query<{ r: unknown }>(`select public.${fn}(${k.map((n, i) => `${n} => $${i + 1}`).join(', ')}) as r`, Object.values(args));

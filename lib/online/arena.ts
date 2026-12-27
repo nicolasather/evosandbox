@@ -13,6 +13,11 @@ const RECIPES = new Map<string, string>(
   data.recipes.split(' ').map(t => { const [a, b, r] = t.split('.').map(n => data.ids[parseInt(n, 36)]); return [key(a, b), r]; }),
 );
 
+const WAYS = new Map<string, string[][]>();
+for (const [k, r] of RECIPES) WAYS.set(r, [...(WAYS.get(r) ?? []), k.split(' ')]);
+
+/** Every pair that makes this item. */
+export const waysTo = (id: string): string[][] => WAYS.get(id) ?? [];
 export const ARENA_IDS: readonly string[] = data.ids;
 export const makes = (a: string, b: string): string | null => RECIPES.get(key(a, b)) ?? null;
 

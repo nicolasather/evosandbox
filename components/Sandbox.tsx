@@ -347,7 +347,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <WorldCamera active={s.entered} />
       {!sceneOff && !low && <ReactiveField active={s.entered && stages.has('scenery')} />}
       <EraShift era={era} index={engine.db.eras.findIndex(e => e.id === era.id)} active={s.entered && reveal >= 6} />
-      <SceneBackdrop era={era.id} active={s.entered && view === 'work'} discovered={engine.found} shown={stages.has('scenery')} />
+      <SceneBackdrop era={era.id} active={s.entered && (view === 'work' || view === 'online')} discovered={engine.found} shown={stages.has('scenery')} />
       <div id="grain" aria-hidden="true" />
       <div id="top-handle" aria-hidden="true"><i /></div>
 
@@ -410,7 +410,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         />
 
         <div id="views" data-current={view}>
-          <section className={'view' + (view === 'work' ? ' on' : '')} id="v-work" role="tabpanel" aria-label="Workspace">
+          {/* an online race brings its own bench to the same place, so this one steps aside; it keeps what lies on it */}
+          {view !== 'online' && <section className={'view' + (view === 'work' ? ' on' : '')} id="v-work" role="tabpanel" aria-label="Workspace">
             <Bench
               engine={engine}
               active={s.entered && view === 'work'}
@@ -435,7 +436,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               onContextMenu={openContextMenu}
               onInspect={openExhibit}
             />
-          </section>
+          </section>}
 
           {view === 'graph' && <GraphView
             engine={engine}

@@ -1,6 +1,7 @@
 /* ONLINE RACE, the browser's side: one seat in one match. Asks the referee (/api/online) what is happening about once a second,
    keeps the start on the server's clock, and never touches the solo save. The seat lives in sessionStorage so a reload comes back to it. */
 import { makes, START, TARGET, type Move } from './arena';
+import { cleanCard, record, type Card } from './record';
 
 export type Phase = 'lobby' | 'asking' | 'waiting' | 'racing' | 'done';
 export interface Race {
@@ -14,8 +15,13 @@ export interface Race {
   theirs: number;
   /** The other player has not been heard from for a few seconds. */
   quiet: boolean;
+  /** Null once it is over: a draw. */
   won: boolean | null;
   left: boolean;
+  /** What the other player brought: wins, draws, losses, scale. */
+  them: Card;
+  /** How long a race lasts at most, ms. */
+  limit: number;
   took: number;
   /** The referee could not be reached at the last try. */
   offline: boolean;
@@ -26,13 +32,15 @@ export interface Race {
 interface Wire {
   error?: string; match?: string; key?: string; status?: 'waiting' | 'playing' | 'done'; reason?: string | null; code?: string | null;
   target?: string; won?: boolean | null; theirs?: number; quiet?: boolean; startsIn?: number | null; took?: number | null;
+  them?: unknown; limit?: number;
 }
 export type Send = (body: object) => Promise<Wire>;
 
 const KEEP = 'evo.online.seat';
+export const BENCH_KEEP = 'evo.online.bench';
 const EVERY = 900;
 const lobby = (error: string | null = null): Race => ({
-  phase: 'lobby', code: null, target: TARGET, have: START, startAt: 0, theirs: 0, quiet: false, won: null, left: false, took: 0, offline: false, claiming: false, error,
+  phase: 'lobby', code: null, target: TARGET, have: START, startAt: 0, theirs: 0, quiet: false, won: null, left: false, them: cleanCard(null), limit: 600_000, took: 0, offline: false, claiming: false, error,
 });
 const SAY: Record<string, string> = {
   no_room: 'No room is open under that code. Check it, or ask for a new one.',
@@ -50,14 +58,14 @@ const post: Send = async body => {
 export class RaceClient {
   state: Race = lobby();
   private seat: { match: string; key: string } | null = null;
-  private moves: Move[] = [];
+  moves: Move[] = [];
   private timer: ReturnType<typeof setTimeout> | undefined;
   /** Raised whenever the seat changes, so an answer to an older question is dropped. */
   private turn = 0;
   private bestTrip = Infinity;
   private subs = new Set<() => void>();
 
-  constructor(private send: Send = post, private now: () => number = () => performance.now()) {}
+  constructor(private send: Send = post, private now: () => number = () => performance.now(), private card: () => Card = () => cleanCard(null)) {}
 
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
   get = () => this.state;
@@ -73,11 +81,12 @@ export class RaceClient {
     this.state = lobby(); this.set({ phase: 'asking' });
     const t0 = this.now();
     try {
-      const w = await this.send(body);
+      const w = await this.send({ ...body, card: this.card() });
       if (turn !== this.turn) { if (w.match) void this.send({ op: 'leave', match: w.match, key: w.key }).catch(() => {}); return; }
       if (w.error || !w.match || !w.key) { this.seat = null; this.state = lobby(sorry(w.error)); this.set({}); return; }
       this.seat = { match: w.match, key: w.key };
       this.moves = [];
+      try { window.sessionStorage.removeItem(BENCH_KEEP); } catch { /* no storage */ }
       this.keep();
       this.take(w, this.now() - t0);
       this.loop();
@@ -87,6 +96,7 @@ export class RaceClient {
   /** Give up the seat and go back to the start of the tab. */
   leave = () => {
     const seat = this.seat, over = this.state.phase === 'done';
+    if (seat && this.state.phase === 'racing') record.add('l', seat.key);
     this.fresh(); this.seat = null; this.keep();
     this.state = lobby(); this.set({});
     if (seat && !over) void this.send({ op: 'leave', ...seat }).catch(() => {});
@@ -95,7 +105,7 @@ export class RaceClient {
   /** Put two pieces together. Null: they make nothing (or it is not time yet). */
   combine = (a: string, b: string): { id: string; isNew: boolean } | null => {
     const s = this.state;
-    if (s.phase !== 'racing' || s.claiming || this.now() < s.startAt || !s.have.includes(a) || !s.have.includes(b)) return null;
+    if (s.phase !== 'racing' || s.claiming || this.now() < s.startAt || this.now() >= s.startAt + s.limit || !s.have.includes(a) || !s.have.includes(b)) return null;
     const id = makes(a, b);
     if (!id) return null;
     const isNew = !s.have.includes(id);
@@ -152,14 +162,17 @@ export class RaceClient {
   }
 
   private take(w: Wire, trip: number) {
-    const p: Partial<Race> = { offline: false, code: w.code ?? null, target: w.target ?? TARGET, theirs: w.theirs ?? 0, quiet: !!w.quiet };
+    const p: Partial<Race> = { offline: false, code: w.code ?? null, target: w.target ?? TARGET, theirs: w.theirs ?? 0, quiet: !!w.quiet, them: cleanCard(w.them), limit: w.limit ?? 600_000 };
     if (w.startsIn != null && trip < this.bestTrip) { // the quickest answer tells the server's clock best
       this.bestTrip = trip;
       p.startAt = this.now() - trip / 2 + w.startsIn;
     }
     if (w.status === 'waiting') p.phase = 'waiting';
     if (w.status === 'playing') p.phase = 'racing';
-    if (w.status === 'done') Object.assign(p, { phase: 'done', won: !!w.won, left: w.reason === 'left', took: w.took ?? 0, claiming: false });
+    if (w.status === 'done') {
+      if (this.seat) record.add(w.won == null ? 'd' : w.won ? 'w' : 'l', this.seat.key);
+      Object.assign(p, { phase: 'done', won: w.won ?? null, left: w.reason === 'left', took: w.took ?? 0, claiming: false });
+    }
     this.set(p);
   }
 }

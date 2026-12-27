@@ -12,7 +12,7 @@ import { registerProbe } from '@/lib/retention/probe';
 import { getVolume, play, setSoundEnabled, setVolume, soundEnabled, subscribeSound, unlockAudio } from '@/lib/craft/audio';
 import { Fx, readPalette } from '@/lib/craft/fx';
 import { flyHome } from '@/lib/craft/homeFlight';
-import { loadBench, saveBench, UndoStack, type Placed } from '@/lib/craft/benchMemory';
+import { loadBench, saveBench, UndoStack, type BenchPlace, type Placed } from '@/lib/craft/benchMemory';
 import { deriveSpec, tierOf } from '@/lib/craft/specs';
 import { planFromMaterials } from '@/lib/craft/motionPlan';
 import { resolveMotion } from '@/lib/craft/motionPrefs';
@@ -79,6 +79,9 @@ interface Props {
   stages?: Stages;
   /** The first-time guide is speaking: the bench keeps its own words back. */
   guiding?: boolean;
+  /** A bench that is not the solo game's (an online race). It keeps its ground here, its finds are nobody's progress,
+   *  and a left click on a piece brings out another one like it, where the solo bench offers to read about it. */
+  guest?: BenchPlace;
 }
 
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -90,7 +93,7 @@ const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi 
 type Cluster = Body[];
 const sigOf = (c: Cluster) => c.map(b => b.uid).sort((x, y) => x - y).join('|');
 
-export function Workbench({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover, stages = ALL_STAGES, guiding = false }: Props) {
+export function Workbench({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover, stages = ALL_STAGES, guiding = false, guest }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const bodiesRef = useRef<HTMLDivElement>(null);
@@ -123,6 +126,8 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
     const g0 = canvas.getContext('2d');
     if (!g0) return;
     const g: CanvasRenderingContext2D = g0;
+    /** Tell the solo game's goals, coins and keepsakes. Nothing done on a guest bench counts there. */
+    const tell: typeof retentionBus.emit = e => { if (!guest) retentionBus.emit(e); };
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fx = new Fx(readPalette());
@@ -176,7 +181,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       enabled: () => retention.get().prefs.tactile,
       canAct: () => latest.current.active && !resolving,
       reduced: () => mq.matches,
-      onGesture: (g, b) => retentionBus.emit({ t: 'tactile', gesture: g, material: b.material, itemId: b.itemId }),
+      onGesture: (g, b) => tell({ t: 'tactile', gesture: g, material: b.material, itemId: b.itemId }),
     });
 
     const failures = new FailureDirector(fx, {
@@ -334,13 +339,13 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
     function tryRestore() {
       if (restored || world.w < 50) return;
       const eng = latest.current.engine;
-      if (!eng.resumed) return;
+      if (!eng.resumed && eng.order.length <= eng.db.primitives.length) return;
       restored = true;
-      const items = loadBench().filter(p => eng.holds(p.id));
+      const items = loadBench(guest).filter(p => eng.holds(p.id));
       if (items.length && world.bodies.filter(b => !b.temp).length === 0) restoreItems(items);
       wake();
     }
-    const flushSave = () => { window.clearTimeout(saveTimer); saveBench(placed()); dirty = false; };
+    const flushSave = () => { window.clearTimeout(saveTimer); saveBench(placed(), guest); dirty = false; };
     const onHide = () => { if (world.bodies.length || dirty) flushSave(); };
     window.addEventListener('pagehide', onHide);
 
@@ -569,13 +574,13 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
         const f = res as Extract<CombineResult, { status: 'fail' }>;
         // a plain "that makes nothing" may rarely earn a tiny gag; informative lines never do
         if (f.info.kind === 'none' && !f.nudge && !(f.items.length === 2 && nearLine(eng, f.a.id, f.b.id))) failures.attempt(c, world.bodies);
-        retentionBus.emit({ t: 'attempt-fail', kind: f.info.kind });
+        tell({ t: 'attempt-fail', kind: f.info.kind });
         const near = f.nudge ? null : (f.items.length === 2 ? nearLine(eng, f.a.id, f.b.id) : null);
         say_(f.message, f.info.kind === 'irrelevant' || f.info.kind === 'wrong_state' || f.info.kind === 'needs_processing' ? 'good' : 'info',
           f.nudge ?? near?.text ?? undefined);
         // Phase 2 (off by default): a combination the book does not know may be sent for private review. Fire-and-forget:
         // it never delays, changes or replaces the line above, and any failure is silent.
-        if (creativeUiEnabled() && (f.info.kind === 'none' || f.info.kind === 'related')) {
+        if (!guest && creativeUiEnabled() && (f.info.kind === 'none' || f.info.kind === 'related')) {
           const ids = c.map(b => b.itemId);
           void tryRecipeOnServer(ids, null).then(o => { if (o === 'pending_review') say_(REVIEW_NOTICE, 'info'); });
         }
@@ -705,7 +710,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
         const sig = SIGNATURES[retention.get().equipped.effect ?? ''];
         if (sig) sig(fx, mx, my - world.unit * 0.2, rs);
       }
-      if (res.status === 'new' || res.status === 'known') retentionBus.emit({ t: 'discovery', id: res.node.id, status: res.status, newRoute: res.status === 'known' && !!res.newRoute, era: res.node.era, rar: res.node.rar, hidden: res.node.rar === 'hidden' });
+      if (res.status === 'new' || res.status === 'known') tell({ t: 'discovery', id: res.node.id, status: res.status, newRoute: res.status === 'known' && !!res.newRoute, era: res.node.era, rar: res.node.rar, hidden: res.node.rar === 'hidden' });
       if (res.unlocked.length) say_(`${res.unlocked.map(u => u.n).join(', ')} appears.`, 'good', latest.current.engine.unlockNote(res.unlocked[0].id) ?? undefined);
       lastTap = null;
       sel = null;
@@ -766,7 +771,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       if (!world.bodies.includes(b)) return;
       if (kind === 'quick' && (b.temp)) return;
       if (kind === 'quick') snap();
-      retentionBus.emit({ t: 'signal', name: 'home', id: b.itemId });
+      tell({ t: 'signal', name: 'home', id: b.itemId });
       const pos = toViewport(b.x, b.y - b.z);
       const art = b.el.querySelector('.wb-art')?.innerHTML ?? '';
       const id = b.itemId, size = b.r * 2 * zoom, angle = b.angle;
@@ -961,7 +966,22 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       sendHome(b, 'quick');
     };
 
+    /** Another piece like this one, set down beside it, clear of everything else. */
+    function another(b: Body) {
+      const a = world.area, gap = world.unit * 2.6;
+      for (const far of [1, 1.5, 2]) for (const turn of [0, 1, -1, 2, -2, 3, -3, 4]) {
+        const th = turn * Math.PI / 4, x = b.x + Math.cos(th) * gap * far, y = b.y + Math.sin(th) * gap * far;
+        if (x < a.x + b.r || x > a.x + a.w - b.r || y < a.y + b.r || y > a.y + a.h - b.r) continue;
+        if (world.bodies.some(o => o !== b && !o.temp && Math.hypot(o.x - x, o.y - y) < world.unit * 2.3)) continue;
+        const at = toViewport(x, y);
+        spawn(b.itemId, { clientX: at.x, clientY: at.y });
+        return;
+      }
+      spawn(b.itemId);
+    }
+
     function tap(b: Body) {
+      if (guest) { another(b); return; }
       if (sel && sel !== b && world.bodies.includes(sel)) { const a = sel; sel = null; startPull(a, b); return; }
       sel = sel === b ? null : b;
       fx.sound('tick', { vol: 0.25, rate: 1.5 });
@@ -1238,7 +1258,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       data-craft="off"
       data-wind={windy ? 'breeze' : undefined}
       role="application"
-      aria-label="The scenery is your workbench. Drag two or more things together anywhere to combine them. Press I to read about a piece. Right click puts a piece away."
+      aria-label={`The scenery is your workbench. Drag two or more things together anywhere to combine them. ${guest ? 'Click a piece for another one like it.' : 'Press I to read about a piece.'} Right click puts a piece away.`}
     >
       <div className="wb-stage" ref={stageRef}>
         <div className="wb-zones" ref={zonesRef} aria-hidden="true">

@@ -8,6 +8,7 @@
 - Names cut off in the source lists are written out ("anemom" is "anemometer") and stray last letters are gone ("lease k" is "lease"); a name already taken gets "II". About 13,500 list items. Ids, ways and saved games are unchanged. Table: `data/name-fix/words.json`; `NEXT_PUBLIC_NAME_FIX=off` gives the old names back.
 
 ## Online race on trial (26/12/2026)
+- 27/12: played on the merge tab's own bench, by dragging. A left click on a piece brings out another like it. Draw after 10 minutes. Wins, draws, losses and Kardashev scale of both players are shown. Races do not touch solo progress, goals or coins.
 - New tab Online, shown only after opening the site with `?online=1`. Two players, four starting pieces, one item (Clothing). First to make it wins.
 - Random opponent, private room by code, countdown on the server clock, reload keeps the seat, 30 seconds of silence loses, race again.
 - Solo save, data and recipes untouched. Code: `lib/online`, `components/online`, `supabase/online`, `supabase/functions/online`, `tools/online`.

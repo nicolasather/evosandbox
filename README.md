@@ -416,9 +416,12 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 
 - **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
 - **Luật:** cùng 4 món đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng.
+- **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
+- **Hòa:** hết 10 phút mà không ai làm ra. Đổi thời gian: hàm `online_limit()` trên Supabase.
+- **W/D/L:** lưu trong trình duyệt của người chơi (`evo.online.record`); W/D/L và thang Kardashev được gửi cho đối thủ xem trong trận.
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
-- **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, số món, giờ, khóa ngẫu nhiên của trận). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
-- **Đổi món đích:** `npx tsx tools/online/build.ts <id>` rồi triển khai lại edge function.
+- **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, số món, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
+- **Đổi món đích:** `npx tsx tools/online/build.ts <id>` rồi triển khai lại edge function. Chỉ đóng gói lại function: thêm `--function`.
 - **Chạy thử trên máy:** `npx tsx tools/online/dev-server.ts`, cửa sổ khác: `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`.
 - **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
 - **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches` và các hàm `online_*`.

@@ -27,13 +27,17 @@ export class UndoStack {
   clear() { this.stack = []; }
 }
 
-export function saveBench(items: Placed[]) {
-  try { window.localStorage.setItem(BENCH_KEY, JSON.stringify({ v: 1, items })); } catch { /* storage blocked */ }
+/** Where a bench keeps what lies on it: the solo bench by default, a race has its own. */
+export interface BenchPlace { key: string; area: () => Storage }
+const SOLO: BenchPlace = { key: BENCH_KEY, area: () => window.localStorage };
+
+export function saveBench(items: Placed[], at: BenchPlace = SOLO) {
+  try { at.area().setItem(at.key, JSON.stringify({ v: 1, items })); } catch { /* storage blocked */ }
 }
 
-export function loadBench(): Placed[] {
+export function loadBench(at: BenchPlace = SOLO): Placed[] {
   try {
-    const raw = window.localStorage.getItem(BENCH_KEY);
+    const raw = at.area().getItem(at.key);
     if (!raw) return [];
     const d = JSON.parse(raw) as { v?: number; items?: Placed[] };
     if (d?.v !== 1 || !Array.isArray(d.items)) return [];

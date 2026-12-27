@@ -91,6 +91,25 @@ test('leaving, or 30 seconds of silence, gives the race to the other', async () 
   expect(await ask({ op: 'tick', ...seat(c), made: 0 })).toMatchObject({ status: 'done', won: true, reason: 'left' });
 });
 
+test('each player is shown the other one\'s record and scale; rubbish becomes zeros', async () => {
+  const a = await ask({ op: 'find', card: { k: 0.51234, w: 3, d: 1, l: 2 } });
+  const b = await ask({ op: 'find', card: { k: 'x', w: -4, d: 1.5, name: 'Bob' } });
+  expect(b.them).toEqual({ k: 0.512, w: 3, d: 1, l: 2 });
+  expect((await ask({ op: 'tick', ...seat(a), made: 0 })).them).toEqual({ k: 0, w: 0, d: 0, l: 0 });
+  expect(b.limit).toBe(600_000);
+});
+
+test('after ten minutes it is a draw, for a late claim too', async () => {
+  for (const op of ['tick', 'claim']) {
+    const a = await ask({ op: 'find' }), b = await ask({ op: 'find' });
+    await db.exec("update online_matches set starts_at = now() - interval '599 seconds' where status = 'playing'");
+    expect((await ask({ op: 'tick', ...seat(a), made: 0 })).status).toBe('playing');
+    await db.exec("update online_matches set starts_at = now() - interval '601 seconds' where status = 'playing'");
+    expect(await ask({ op, ...seat(a), made: 1, moves: way })).toMatchObject({ status: 'done', reason: 'time', won: null, took: 600_000 });
+    expect(await ask({ op: 'claim', ...seat(b), moves: way })).toMatchObject({ status: 'done', reason: 'time', won: null });
+  }
+});
+
 test('again: both end up in one new race', async () => {
   const a = await ask({ op: 'find' }), b = await ask({ op: 'find' }); await begin();
   await ask({ op: 'claim', ...seat(a), moves: way });
@@ -106,7 +125,7 @@ test('at most 100 open matches', async () => {
 });
 
 test('browser roles can neither read the table nor call a function', async () => {
-  for (const q of ['select * from public.online_matches', "select public.online_find('x')"]) {
+  for (const q of ['select * from public.online_matches', "select public.online_find('x', '{}')"]) {
     await db.exec('set role anon');
     await expect(db.query(q)).rejects.toThrow(/permission denied/);
     await db.exec('reset role');
