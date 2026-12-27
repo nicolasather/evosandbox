@@ -85,4 +85,7 @@ for i, ways in cards.items():
 print(f'{len(cards)} thẻ, {len(seen)} cách, {len(stage)} món mở sớm, {len(ever)} thứ cũ còn dùng; không có trong game: {missing}')
 print('\n'.join(errors) or 'Không lỗi')
 if errors: sys.exit(1)
+# a dump made with the cards on already shows the moved stages: keep the ones written before
+old = D / 'cards.json'
+if old.exists(): stage = {**{k: v for k, v in json.load(open(old, encoding='utf8'))['stage'].items() if k in cards}, **stage}
 json.dump({'cards': cards, 'stage': stage, 'nature': nature + ['water'], 'everlasting': dict(sorted(ever.items()))}, open(D / 'cards.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
