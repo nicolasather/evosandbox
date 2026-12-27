@@ -78,7 +78,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['framer-motion']
   },
   // the packed data is served as plain files: the server functions never read it, so it is not copied into them
-  outputFileTracingExcludes: { '/*': ['public/play-data/**/*'] },
+  outputFileTracingExcludes: { '/*': ['public/play-data/**/*', 'public/galaxy/**/*'] },
   async rewrites() {
     return [{ source: '/api/online', destination: ONLINE_URL }];
   },
@@ -86,6 +86,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
       // a new version of the data has a new address, so a copy the browser holds never goes stale
+      // the star lists: a changed list goes into a folder with the next number
+      { source: '/galaxy/:version/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/play-data/:version/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },

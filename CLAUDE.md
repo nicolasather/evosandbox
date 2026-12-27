@@ -53,6 +53,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Đã bỏ hẳn theo yêu cầu anh Tuấn: thanh Hands (kỹ thuật tay), Toolmaker/narrator. Không thêm lại. Game chạy engine với `hands: false`.
 - Con vật đứng cạnh người: ảnh tách được nền thì dùng ảnh, còn lại vẽ dáng ở `components/kardashev/silhouettes.ts` (con vật mới phải có dáng). Con vật và robot tương lai: `tools/earth/future.txt`, luôn ghi là phỏng đoán.
 - Thang Kardashev: tất cả món cộng lại = 2 (`ceiling` trong `data/kardashev/config.json`). Tốc độ (27/12/2026): 100 món khoảng 0,02, 1.000 món khoảng 0,10 (`spread`, `keyShare`).
+- Dải Ngân Hà (27/12/2026, anh Tuấn duyệt): nút "The galaxy" ở tab Earth, `components/galaxy`, dữ liệu sao `public/galaxy`. Đúng tỷ lệ thật, mọi sao có khoảng cách đều có tên. Đoạn 2 đến 3 chỉ là một tương lai có thể, không đổi điểm của người chơi. Không nới CSP, không dùng iframe.
 - Tin nhỏ (27/12/2026): sự kiện thật ở `tools/news/minor.txt`; chuyện đời thường do mình đặt ở `tools/news/make_daily.py`, luôn ghi "A guess".
 - Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 0,5 giây mới mở (đổi 25/12/2026).
 

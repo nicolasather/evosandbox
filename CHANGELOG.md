@@ -1,3 +1,8 @@
+## The galaxy (2026-12-27)
+- Earth tab, new button "The galaxy": the Milky Way at true size, from a planet to the whole disc. 2,495,421 measured stars, 7,306 planets, 12,206 nebulae, clusters, pulsars and black holes, each with its name when one comes near. A search box, a click on a star or a name flies there.
+- It opens as the galaxy is now, with the player's own scale. Slide past 2, or press Play, for one possible future: Dyson shells (the game's own) round star after star, up to 3. This is a view: the player's scale still ends at 2.
+- Star lists come in when they are needed: about 4 MB at first, 33 MB more when one zooms in or searches (a phone loads fewer). Sources and licences: `public/galaxy/README.md`.
+
 ## A slower scale and much more news (2026-12-27)
 - Kardashev scale: 100 finds now make about 0.02 (before: 0.04 to 0.05), 1,000 about 0.10. New `spread` 0.8, `keyShare` 0.04 (was 0.15) in `data/kardashev/config.json`. All items together still make 2. Saved games keep everything they hold; their number goes down.
 - Fixed: 187 things of birch wood counted as works at the size of a star, because of "Birch planet"; 19 of the 20 "Post-Type-II" items counted as household goods.

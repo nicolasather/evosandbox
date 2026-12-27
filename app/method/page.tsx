@@ -77,6 +77,11 @@ export default function MethodPage() {
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, re-encoded. Sizes and distances in the
           solar system are squeezed so that everything fits in one view.
         </p>
+        <p>
+          The galaxy is at true size. Its stars come from the AT-HYG 3.2 catalogue by David Nash,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, its nebulae, planets and pulsars from
+          Stellarium and its open clusters from the Unified Cluster Catalogue. The road from 2 to 3 is a guess.
+        </p>
       </section>
 
       <section>

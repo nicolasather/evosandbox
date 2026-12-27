@@ -29,6 +29,8 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
 /* Life on Earth: the tree, the bodies, the food webs. A page of its own over the globe, loaded when it is opened. */
 /* The animals in 3D, one at a time. */
 const AnimalHall = dynamic(() => import('./animals/AnimalHall').then(m => m.AnimalHall), { ssr: false });
+/* The whole galaxy at true size, and one way the scale could go on from 2 to 3. */
+const GalaxyView = dynamic(() => import('@/components/galaxy/GalaxyView').then(m => m.GalaxyView), { ssr: false });
 const LifeLab = dynamic(() => import('./life/LifeLab').then(m => m.LifeLab), { ssr: false });
 /** how long a planet's whole time takes to run by */
 const RUN_MS = 48_000;
@@ -76,7 +78,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
   /** the world whose own past is on the page; the Earth only when it is asked for, for its bar tells the player's past */
   const [far, setFar] = useState<string | null>(null), farNow = useRef<string | null>(null), ownEarth = useRef(false), /** the moment to arrive at */ wish = useRef(0), [moment, setMoment] = useState(0), [playing, setPlaying] = useState(false);
-  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
+  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null), [galaxy, setGalaxy] = useState(false);
 
   const now = live.state.k;
   const past = useMemo(() => (at === null || at >= now ? null : madeBy(live, at)), [at, now, live]);
@@ -144,7 +146,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   /* going somewhere: turn the clock, fly there, then down through the clouds */
   const start = (v: Visit) => {
-    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); before.current ??= { at, deep }; setTouched(true);
+    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); setGalaxy(false); before.current ??= { at, deep }; setTouched(true);
     const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
     // on a phone the words cover the lower half: what happens has to stand above them
@@ -165,10 +167,10 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [playing]);
 
   /* somebody elsewhere in the game asked for a place, a world or an animal (lib/earth/goto) */
-  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
+  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; setGalaxy(false); if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
   useEffect(() => { if (load !== 'ready') return; ask.current(); return onRequest(() => ask.current()); }, [load]);
   // the globe rests while a page lies over it
-  useEffect(() => { if (!(lab || zoo) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 500); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, load]);
+  useEffect(() => { if (!(lab || zoo || galaxy) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 500); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, galaxy, load]);
 
   // nobody sees the globe from the ground: let the graphics card rest
   useEffect(() => { if (phase !== 'down' || !visit) return; const t = window.setTimeout(() => earthHost().scene?.stop(), 900); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [phase, visit]);
@@ -240,8 +242,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
       <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit && !world} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
-      {load === 'ready' && !visit && !world && !lab && !zoo && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button></nav>}
+      {load === 'ready' && !visit && !world && !lab && !zoo && !galaxy && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button><button type="button" onClick={() => setGalaxy(true)}>The galaxy</button></nav>}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
+      {galaxy && <GalaxyView k={now} year={yearAt(model, now).forecast ? `Around ${yearText(nowYear)}, if energy use keeps growing` : now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(nowYear)}`} lights={Math.min(1, Math.max(0, (now - 0.55) * 5))} onClose={() => setGalaxy(false)} />}
       {lab && <LifeLab engine={engine} species={lab.species} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
 

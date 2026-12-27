@@ -279,6 +279,12 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.
 - New items need no change: the scale re-fits itself (`lib/kardashev/__tests__`).
 - Maps in `public/kardashev/`, credits in its README.
+- The galaxy, a page over the Earth tab: `lib/galaxy/scale.ts` (the road from 2 to 3, tested), `components/galaxy` (`GalaxyView.tsx` the markup, `engine.js`
+  camera, names, search and words, `bodies.js` stars, planets, holes and pulsars at true size, `shaders.js`, `places.js` planets and the stages of the road,
+  `data.js` the lists), `public/galaxy/1` (star lists, 40 MB in all; 4 MB when the page opens, the rest when somebody zooms in or searches). The shell and the
+  swarm are the shaders of `solarShaders.ts`: change both. The player's scale still ends at 2; what lies beyond is shown as a possible future and changes nothing in the game.
+  New lists: put `a1.gz`, `a2.gz` (AT-HYG), `neb.txt`, `nebnames.txt`, `psr.json`, `exo.json` (Stellarium) and `ucc.csv.gz` (Unified Cluster Catalogue) into a folder,
+  then `python3 tools/galaxy/build.py <that folder> public/galaxy/2`.
 
 ### The glyph system
 
