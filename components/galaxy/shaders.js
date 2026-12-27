@@ -180,9 +180,10 @@ vec3 tone(float t){return t<.35?mix(vec3(.60,.73,1.),vec3(.80,.88,1.),t/.35):t<.
 void main(){vec3 q=position-uFocus;vec4 v=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*v;float d=max(length(v.xyz),1e-4);float M=aM*255.*.125-12.;
  float map=clamp(2.35-.17*M,.8,3.6)*clamp(1.15*uD/d,.18,2.3);float m=M+5.*log(d/32.6156)/2.302585;map*=1.+.75*smoothstep(260.,20.,uD);float sky=clamp(3.3-.36*m,0.,4.6);float s=mix(sky,map,smoothstep(.03,1.5,uD)*smoothstep(9.,2.5,d/uD))*uScale*1.05;
  // from far off only the great stars stand out; the others come up as one goes nearer
- float lim=3.5-2.6*log(uD/300.)+9.*smoothstep(110.,45.,uD);float dense=mix(mix(.035,.004,smoothstep(1200.,5000.,uD)),1.,smoothstep(lim+1.5,lim-1.,M));
+ float lim=3.5-2.6*log(uD/300.)+9.*smoothstep(110.,45.,uD);float clear_=smoothstep(lim+1.5,lim-1.,M);float dense=mix(mix(.035,.004,smoothstep(1200.,5000.,uD)),1.,clear_);bool haze=clear_<.04;
+ if(haze){dense*=5.*s*s;s=1.2;}
  float x0=length(position)/max(uReach,1e-3);float held=smoothstep(aH,aH+.12,.95*(1.-x0*x0*x0*x0))*uKeep;vC=mix(tone(aCi*255./80.-.5+.15),vec3(1.,.27,.07),held*.94);
- vA=min(1.,s*s*.55)*uFade*mix(1.,.72,held)*dense;gl_PointSize=max(s,1.2);if(vA<.006||length(q)<uHide)gl_Position=vec4(2.,2.,2.,1.);}`;
+ vA=min(1.,s*s*.55)*uFade*mix(1.,.72,held)*dense;gl_PointSize=max(s,1.2);if(vA<.006||(haze&&aH>.2)||length(q)<uHide)gl_Position=vec4(2.,2.,2.,1.);}`;
 
 /* Clouds, clusters and remnants at their true size. Kind: 0 glowing gas, 1 reflection, 2 shell of a dying star, 3 remnant of an explosion, 4 open cluster, 5 globular cluster, 6 dark cloud, 7 small galaxy */
 export const THING_V = /* glsl */ `
