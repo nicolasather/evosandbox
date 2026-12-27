@@ -62,7 +62,8 @@ export function applySourceRule(nodes: Discovery[], eraOrder: string[], listed: 
   const byName = new Map<string, Discovery>();
   for (const i of line) {
     const n = nodes[i], key = n.n.toLowerCase();
-    if (!n.hidden && !byName.has(key)) byName.set(key, n);
+    // the Span lists (es_) came later and do not remake the ways of older list items
+    if (!n.hidden && !n.id.startsWith('es_') && !byName.has(key)) byName.set(key, n);
   }
   const usable = (result: Discovery, piece: Discovery) =>
     piece.id !== result.id && fitsInTime(result.ds, piece.id, piece.ds) && rank.get(piece.era)! <= rank.get(result.era)!;

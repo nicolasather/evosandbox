@@ -32,8 +32,8 @@ const STARTS = AGES.slice(1).map(([id], i) => ({ id, year: AGES[i][1].year }));
 /** Every item on the road, with the year to use while its own record has none. */
 export const VITAL: ReadonlyMap<string, number> = new Map(vitalFile.vital.map(v => [v.id, v.year]));
 const LAST = 2026;
-/** the year the scale of the Earth tab ends in: the road goes just as far */
-export const END = rules.horizon.points[rules.horizon.points.length - 1][1];
+/** the year the road ends in. The scale reads much later years (rules.horizon), but the road laid out year by year stops here. */
+export const END = rules.roadEnd;
 
 /** Does the record itself say when this was? (A forecast counts, as a forecast.) */
 export function sureDate(n: Discovery): boolean {
@@ -57,7 +57,7 @@ const filled = new WeakMap<readonly Discovery[], Map<string, number>>();
     from it). It depends on the catalogue only, never on the player, so nothing on the road changes its place while one plays. */
 export function fillsOf(nodes: readonly Discovery[], list: ReadonlyMap<string, number> = VITAL): ReadonlyMap<string, number> {
   const own = list === VITAL, had = own ? filled.get(nodes) : undefined; if (had) return had;
-  const out = new Map<string, number>(), later = nodes.filter(n => n.ds > LAST && !n.hidden && !n.state && !list.has(n.id)), taken = nodes.filter(n => list.has(n.id)).map(n => (sureDate(n) ? n.ds : list.get(n.id)!)).filter(y => y > LAST).sort((a, b) => a - b);
+  const out = new Map<string, number>(), later = nodes.filter(n => n.ds > LAST && n.ds <= END && !n.hidden && !n.state && !list.has(n.id)), taken = nodes.filter(n => list.has(n.id)).map(n => (sureDate(n) ? n.ds : list.get(n.id)!)).filter(y => y > LAST).sort((a, b) => a - b);
   const end = later.reduce((m, n) => Math.max(m, n.ds), LAST), at = [LAST, ...taken.filter(y => y < end), end + GAP], heads = new Set<string>();
   for (let i = 1; i < at.length; i++) {
     const a = at[i - 1], b = at[i], many = Math.floor((b - a) / GAP) - (b - a >= GAP * 2 ? 1 : 0); if (many < 1) continue; const step = (b - a) / (many + 1);

@@ -99,10 +99,12 @@ describe('the road of time', () => {
   });
   it('takes new items of times to come by itself, only where there is a gap, and never in the past', () => {
     for (const id of fills.keys()) expect(db.nodes.find(n => n.id === id)!.ds).toBeGreaterThan(2026);
-    const last = db.nodes.reduce((a, n) => Math.max(a, n.ds), -Infinity), later = { ...db.nodes.find(n => n.id === [...fills.keys()][0])!, id: 'new_one', n: 'New One', ds: last + 200 };
-    const more = fillsOf([...db.nodes, later]); expect(more.get('new_one')).toBe(last + 200);
-    const old = { ...later, id: 'old_one', ds: 1700 }; expect(fillsOf([...db.nodes, old]).has('old_one')).toBe(false);
-    const e = new Engine(db); expect(buildRoad([...db.nodes, later], id => id === 'new_one' || e.has(id), db.eras).stops.map(p => p.id)).toContain('new_one');
+    // the catalogue now fills the road to its end, so the gap is opened by leaving out the years after 4500
+    const upTo = db.nodes.filter(n => n.ds <= 4500);
+    const last = upTo.reduce((a, n) => Math.max(a, n.ds), -Infinity), later = { ...db.nodes.find(n => n.id === [...fills.keys()][0])!, id: 'new_one', n: 'New One', ds: last + 200 };
+    const more = fillsOf([...upTo, later]); expect(more.get('new_one')).toBe(last + 200);
+    const old = { ...later, id: 'old_one', ds: 1700 }; expect(fillsOf([...upTo, old]).has('old_one')).toBe(false);
+    const e = new Engine(db); expect(buildRoad([...upTo, later], id => id === 'new_one' || e.has(id), db.eras).stops.map(p => p.id)).toContain('new_one');
   });
   it('is open only as far as the world can reach', () => {
     const e = new Engine(db), r = buildRoad(db.nodes, id => e.has(id), db.eras, -2000);

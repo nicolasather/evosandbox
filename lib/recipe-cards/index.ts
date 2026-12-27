@@ -1,6 +1,7 @@
 import cardsJson from '@/data/recipe-cards/cards.json';
 import madeJson from '@/data/recipe-cards/made.json';
 import { fitsInTime } from '../era-rule/window';
+import { SPAN_WAYS } from '../expansion/span120k';
 import type { Discovery } from '../types';
 
 /* ============================================================================
@@ -67,7 +68,7 @@ export function oldInModeration(resultId: string, year: number, ways: readonly (
 }
 
 /** Ways the formula made (tools/recipe-cards/formula) for things that were short of four, or are new. They add to the ways a thing has. */
-export const MADE = madeJson as unknown as Record<string, string[][]>;
+export const MADE: Readonly<Record<string, string[][]>> = { ...(madeJson as unknown as Record<string, string[][]>), ...SPAN_WAYS };
 
 function addMade(nodes: Discovery[]): Discovery[] {
   const known = new Set(nodes.map(n => n.id));
