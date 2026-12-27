@@ -3,6 +3,7 @@
 - Left out and listed in `left_out.json`: 1,746 repeated names, 8,448 dated before their kind could exist.
 - Ways of older things are unchanged, and saved games keep what they hold.
 - The scale's year curve past 1.13 now rises to 1,000,000 CE at 2 (`data/kardashev/rules.json`); without this nothing after about 3400 CE could ever open. The road on the Earth tab still ends at 5118 (`roadEnd`).
+- All years are open from scale 1.98, so the last things do not stay shut when a few old things are still missing.
 
 ## Ways made by a formula, impossible things out (2026-12-27)
 - `lib/recipe-cards`, `data/recipe-cards`: 155 hand-written cards and a formula that makes ways from the kind of a thing, its time and how close two things are in meaning. New items go through the same check: `tools/recipe-cards/README.md`.
