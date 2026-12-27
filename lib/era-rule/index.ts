@@ -3,6 +3,7 @@ import datesJson from '@/data/era/dates.json';
 import { EXPANSION_ENABLED, EXPANSION_IDS, NOTE_ESTIMATE, NOTE_FUTURE } from '../expansion';
 import { computeDepths, multiKey } from '../processing/overlay';
 import { applySourceRule } from '../source-rule';
+import { applyRewrite } from '../rewrite';
 import { fitsInTime } from './window';
 
 export { eraWindow, fitsInTime } from './window';
@@ -73,8 +74,8 @@ export function applyEraRule(db: Db): Db {
     }
     return { ...n, rec };
   });
-  // the ways of list items are remade from their real sources (lib/source-rule)
-  const nodes = SOURCE_RULE_ENABLED ? applySourceRule(timed, db.eras.map(e => e.id), db.nodes) : timed;
+  // the ways of list items are remade from their real sources (lib/source-rule), then loose ways are replaced (lib/rewrite)
+  const nodes = SOURCE_RULE_ENABLED ? applyRewrite(applySourceRule(timed, db.eras.map(e => e.id), db.nodes)) : timed;
   const states = (db.states ?? []).map(s => ({ ...s }));
   if (db.proc) {
     // oldest first: most ways point back in time, so the fixed point settles in a few passes
