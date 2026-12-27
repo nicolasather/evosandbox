@@ -15,6 +15,7 @@ import { FUTURE_NODES } from '../future';
 import { INTANGIBLE_NODES } from '../intangible';
 import { ERA31K_NODES } from '../era31k';
 import { ERAFILL_NODES } from '../erafill';
+import { CARDNEW_NODES } from '../cardnew';
 import { SOURCES500_NODES } from '../sources500';
 import { MEGA_NODES } from '../mega';
 import { SPREE_NODES } from '../spree';
@@ -31,8 +32,8 @@ const NEW_5398 = (batch5398 as unknown as { count: number }).count;   // 3,487 b
 
 describe('expansion layer (on)', () => {
   it('adds exactly the 3,255 items, 2,186 craft items, the batch-5398 items and the master items to the 2,998 base, less the removed ones, without touching any base node', async () => {
-    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length + INTANGIBLE_NODES.length + ERAFILL_NODES.length + MEGA_NODES.length + SPREE_NODES.length + SPREE2_NODES.length + SPREE3_NODES.length + SPREE4_NODES.length + SPREE5_NODES.length + SPREE6_NODES.length + SPREE7_NODES.length + SPREE8_NODES.length + SOURCES500_NODES.length + ERA31K_NODES.length - REMOVED_IDS.size);
-    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length + INTANGIBLE_NODES.length + ERAFILL_NODES.length + MEGA_NODES.length + SPREE_NODES.length + SPREE2_NODES.length + SPREE3_NODES.length + SPREE4_NODES.length + SPREE5_NODES.length + SPREE6_NODES.length + SPREE7_NODES.length + SPREE8_NODES.length + SOURCES500_NODES.length + ERA31K_NODES.length - REMOVED_IDS.size);
+    expect(EXPANSION_IDS.size).toBe(3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length + INTANGIBLE_NODES.length + ERAFILL_NODES.length + MEGA_NODES.length + SPREE_NODES.length + SPREE2_NODES.length + SPREE3_NODES.length + SPREE4_NODES.length + SPREE5_NODES.length + SPREE6_NODES.length + SPREE7_NODES.length + SPREE8_NODES.length + SOURCES500_NODES.length + ERA31K_NODES.length + CARDNEW_NODES.length - REMOVED_IDS.size);
+    expect(playDb.nodes.length).toBe(base.length + 3255 + 2186 + NEW_5398 + MASTER_NODES.length + FUTURE_NODES.length + INTANGIBLE_NODES.length + ERAFILL_NODES.length + MEGA_NODES.length + SPREE_NODES.length + SPREE2_NODES.length + SPREE3_NODES.length + SPREE4_NODES.length + SPREE5_NODES.length + SPREE6_NODES.length + SPREE7_NODES.length + SPREE8_NODES.length + SOURCES500_NODES.length + ERA31K_NODES.length + CARDNEW_NODES.length - REMOVED_IDS.size);
     // the same game with the layer switched off (a separate module registry): every base node and recipe must be identical
     let off!: typeof import('@/lib/processing');
     process.env.NEXT_PUBLIC_EXPANSION_3255 = 'off';

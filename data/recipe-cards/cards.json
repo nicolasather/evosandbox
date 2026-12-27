@@ -1,0 +1,5662 @@
+{
+"cards": {
+"c_soil": [
+[
+[
+"grass",
+"rx_stone_grit"
+],
+"dead grass and rock grit make soil"
+],
+[
+[
+"plant",
+"rx_stone_grit"
+],
+"dead plants and rock grit make soil"
+],
+[
+[
+"c_leaf",
+"rx_stone_grit"
+],
+"rotten leaves and grit make soil"
+],
+[
+[
+"grass",
+"rx_rinsed_gravel"
+],
+"grass takes hold in gravel and builds soil"
+]
+],
+"c_sand": [
+[
+[
+"rx_stone_grit",
+"water"
+],
+"water washes grit into sand"
+],
+[
+[
+"c_river",
+"rx_stone_grit"
+],
+"a river sorts grit into sand"
+],
+[
+[
+"hammering",
+"rx_rinsed_gravel"
+],
+"gravel crushed fine"
+],
+[
+[
+"rx_rinsed_gravel",
+"water"
+],
+"moving water grinds gravel down"
+]
+],
+"c_clay": [
+[
+[
+"c_soil",
+"water"
+],
+"the finest part of wet soil settles as clay"
+],
+[
+[
+"c_soil",
+"nb_mud"
+],
+"sticky clay under the mud"
+],
+[
+[
+"nb_mud",
+"water"
+],
+"mud washed until only clay is left"
+],
+[
+[
+"rx_gritty_paste",
+"water"
+],
+"rock paste washed fine"
+]
+],
+"c_seed": [
+[
+[
+"hammering",
+"plant"
+],
+"seeds beaten out of the plant"
+],
+[
+[
+"grass",
+"hammering"
+],
+"grass beaten for its grain"
+],
+[
+[
+"plant",
+"stone"
+],
+"pods cracked open"
+],
+[
+[
+"c_flower",
+"sharp_stone"
+],
+"a dry seed head cut off"
+]
+],
+"bark_chunk": [
+[
+[
+"c_tree",
+"stone_tool"
+],
+"bark pried off a tree"
+],
+[
+[
+"c_tree",
+"hammering"
+],
+"bark beaten loose"
+],
+[
+[
+"hammering",
+"wood"
+],
+"bark beaten off a log"
+],
+[
+[
+"c_tree",
+"oldowan_handaxe"
+],
+"bark cut from the trunk"
+]
+],
+"c_tree": [
+[
+[
+"c_seed",
+"c_soil"
+],
+"a seed in soil grows into a tree"
+],
+[
+[
+"c_seed",
+"water"
+],
+"a seed sprouts when it gets water"
+],
+[
+[
+"c_soil",
+"rx_notched_stick"
+],
+"a cut willow branch takes root in soil"
+],
+[
+[
+"rx_notched_stick",
+"water"
+],
+"a cut branch puts out roots in water"
+]
+],
+"c_leaf": [
+[
+[
+"c_tree",
+"cutting"
+],
+"leaves cut from a branch"
+],
+[
+[
+"cutting",
+"plant"
+],
+"leaves cut from a plant"
+],
+[
+[
+"c_tree",
+"rx_notched_stick"
+],
+"a stick knocks leaves down"
+],
+[
+[
+"plant",
+"stone_flake"
+],
+"a flake slices leaves off"
+]
+],
+"c_root": [
+[
+[
+"digging_stick",
+"plant"
+],
+"roots are dug up with a stick"
+],
+[
+[
+"c_tree",
+"digging_stick"
+],
+"tree roots lie just under the soil"
+],
+[
+[
+"digging_stick",
+"grass"
+],
+"reeds and grasses have edible roots"
+],
+[
+[
+"lever",
+"plant"
+],
+"a bar pries the root out"
+]
+],
+"c_flower": [
+[
+[
+"c_soil",
+"plant"
+],
+"a plant in good soil blooms"
+],
+[
+[
+"c_seed",
+"plant"
+],
+"sown plants bloom"
+],
+[
+[
+"c_seed",
+"grass"
+],
+"meadow grass and seed give wild flowers"
+],
+[
+[
+"plant",
+"water"
+],
+"a watered plant blooms"
+]
+],
+"c_mushroom": [
+[
+[
+"c_tree",
+"water"
+],
+"fungi grow on damp trunks"
+],
+[
+[
+"forest_area",
+"water"
+],
+"mushrooms come up in a wet forest"
+],
+[
+[
+"c_soil",
+"wood"
+],
+"a rotting log on soil feeds fungi"
+],
+[
+[
+"c_soil",
+"rx_soaked_wood"
+],
+"wet dead wood feeds fungi"
+]
+],
+"c_moss": [
+[
+[
+"stone",
+"water"
+],
+"moss covers wet rock"
+],
+[
+[
+"forest_area",
+"stone"
+],
+"shaded forest rocks grow moss"
+],
+[
+[
+"bark_chunk",
+"water"
+],
+"moss lives on damp bark"
+],
+[
+[
+"c_tree",
+"stone"
+],
+"moss spreads from trunk to rock"
+]
+],
+"c_river": [
+[
+[
+"mountain_feature",
+"water"
+],
+"streams run down from high ground"
+],
+[
+[
+"valley_area",
+"water"
+],
+"water gathers in the valley"
+],
+[
+[
+"mountain_feature",
+"rx_spring_seep"
+],
+"a hill spring feeds a river"
+],
+[
+[
+"rx_spring_seep",
+"valley_area"
+],
+"a spring runs along the valley"
+]
+],
+"c_lake": [
+[
+[
+"c_river",
+"valley_area"
+],
+"a river fills a hollow"
+],
+[
+[
+"plain_area",
+"water"
+],
+"water stands on flat land"
+],
+[
+[
+"c_river",
+"plain_area"
+],
+"a river spreads out on flat land"
+],
+[
+[
+"rx_pooled_water",
+"valley_area"
+],
+"pools join in the hollow"
+]
+],
+"c_volcano": [
+[
+[
+"fire",
+"mountain_feature"
+],
+"a mountain that burns"
+],
+[
+[
+"mountain_feature",
+"rx_heated_stone"
+],
+"melted rock rises through a mountain"
+],
+[
+[
+"mountain_feature",
+"rx_blaze"
+],
+"fire breaks out at the top"
+],
+[
+[
+"c_smoke_signal",
+"mountain_feature"
+],
+"smoke over a peak shows a volcano"
+]
+],
+"c_insect": [
+[
+[
+"c_leaf",
+"c_soil"
+],
+"beetles live in leaf litter"
+],
+[
+[
+"c_soil",
+"grass"
+],
+"crickets live in grassy soil"
+],
+[
+[
+"c_leaf",
+"plant"
+],
+"caterpillars feed on leaves"
+],
+[
+[
+"grass",
+"rx_dung_cake"
+],
+"dung beetles come to dung"
+]
+],
+"c_bee": [
+[
+[
+"c_flower",
+"c_insect"
+],
+"the insect that lives from flowers"
+],
+[
+[
+"c_flower",
+"c_leaf"
+],
+"bees visit plants in bloom"
+],
+[
+[
+"c_flower",
+"forest_area"
+],
+"wild bees live at the forest edge"
+],
+[
+[
+"c_flower",
+"grass"
+],
+"bees work a meadow"
+]
+],
+"c_honeycomb": [
+[
+[
+"c_bee",
+"c_tree"
+],
+"bees build comb in a hollow tree"
+],
+[
+[
+"c_bee",
+"c_flower"
+],
+"bees turn nectar into honey"
+],
+[
+[
+"c_bee",
+"fire"
+],
+"smoke calms bees so the comb can be taken"
+],
+[
+[
+"c_bee",
+"smudge_fire"
+],
+"a smoky fire drives bees off the comb"
+]
+],
+"c_wolf": [
+[
+[
+"forest_area",
+"rx_game_trail"
+],
+"wolves follow the trails of prey"
+],
+[
+[
+"bone",
+"forest_area"
+],
+"gnawed bones betray wolves"
+],
+[
+[
+"c_meat",
+"forest_area"
+],
+"wolves come to meat"
+],
+[
+[
+"c_deer",
+"forest_area"
+],
+"where deer live wolves hunt"
+]
+],
+"c_deer": [
+[
+[
+"forest_area",
+"grass"
+],
+"deer graze at the forest edge"
+],
+[
+[
+"grass",
+"rx_game_trail"
+],
+"a trail to the grazing ground"
+],
+[
+[
+"c_leaf",
+"forest_area"
+],
+"deer browse on leaves"
+],
+[
+[
+"rx_game_trail",
+"water"
+],
+"a trail to the drinking place"
+]
+],
+"c_horse": [
+[
+[
+"grass",
+"plain_area"
+],
+"wild horses graze the plain"
+],
+[
+[
+"plain_area",
+"rx_game_trail"
+],
+"herd tracks cross the plain"
+],
+[
+[
+"c_lake",
+"plain_area"
+],
+"herds drink at the lake"
+],
+[
+[
+"grass",
+"plain_context"
+],
+"wild horses lived on open grassland"
+]
+],
+"eras_540": [
+[
+[
+"grass",
+"valley_area"
+],
+"wild cattle graze valley grass"
+],
+[
+[
+"rx_game_trail",
+"valley_area"
+],
+"herd tracks in the valley"
+],
+[
+[
+"c_river",
+"grass"
+],
+"wild cattle liked wet riverside meadows"
+],
+[
+[
+"grass",
+"valley_context"
+],
+"wild cattle lived in grassy valleys"
+]
+],
+"eras_874": [
+[
+[
+"grass",
+"plain_feature"
+],
+"mammoths ate the grass of cold plains"
+],
+[
+[
+"plain_feature",
+"rx_game_trail"
+],
+"huge tracks on the plain"
+],
+[
+[
+"plain_area",
+"spear"
+],
+"mammoths were hunted on open ground"
+],
+[
+[
+"plain_feature",
+"water"
+],
+"herds came to water holes"
+]
+],
+"c_reindeer": [
+[
+[
+"c_moss",
+"plain_area"
+],
+"reindeer feed on moss and lichen"
+],
+[
+[
+"c_moss",
+"rx_game_trail"
+],
+"their trail leads to moss"
+],
+[
+[
+"c_moss",
+"mountain_feature"
+],
+"they graze high mossy ground"
+],
+[
+[
+"c_moss",
+"valley_area"
+],
+"herds cross mossy valleys"
+]
+],
+"c_hyena": [
+[
+[
+"bone",
+"plain_area"
+],
+"hyenas crack bones on the plain"
+],
+[
+[
+"c_meat",
+"plain_area"
+],
+"hyenas come to a carcass"
+],
+[
+[
+"c_meat",
+"cave_area"
+],
+"hyenas dragged food into cave dens"
+],
+[
+[
+"cave_area",
+"rx_meat_strips"
+],
+"hyenas raid stored meat"
+]
+],
+"c_bird": [
+[
+[
+"c_feather",
+"c_tree"
+],
+"feathers under a tree show a roost"
+],
+[
+[
+"c_seed",
+"c_tree"
+],
+"seed eaters live in trees"
+],
+[
+[
+"c_insect",
+"forest_area"
+],
+"forest birds hunt insects"
+],
+[
+[
+"c_tree",
+"rx_bedding"
+],
+"a nest in a tree"
+]
+],
+"c_egg": [
+[
+[
+"c_bird",
+"rx_bedding"
+],
+"birds lay in nests"
+],
+[
+[
+"c_bird",
+"grass"
+],
+"ground birds nest in grass"
+],
+[
+[
+"c_bird",
+"cave_area"
+],
+"cliff birds lay on rock ledges"
+],
+[
+[
+"c_bird",
+"c_sand"
+],
+"shore birds lay in sand"
+]
+],
+"c_fish": [
+[
+[
+"fishing",
+"water"
+],
+"caught on a line"
+],
+[
+[
+"c_river",
+"fishing"
+],
+"caught on a line in the river"
+],
+[
+[
+"c_river",
+"spear"
+],
+"speared in shallow water"
+],
+[
+[
+"net",
+"water"
+],
+"caught in a net"
+]
+],
+"c_meat": [
+[
+[
+"c_deer",
+"cutting"
+],
+"a deer cut up"
+],
+[
+[
+"c_deer",
+"spear"
+],
+"a deer hunted"
+],
+[
+[
+"c_horse",
+"spear"
+],
+"a horse hunted"
+],
+[
+[
+"eras_540",
+"spear"
+],
+"an aurochs hunted"
+],
+[
+[
+"c_horse",
+"stone_flake"
+],
+"a horse cut up"
+]
+],
+"c_hide": [
+[
+[
+"cutting",
+"eras_540"
+],
+"skinned with a knife"
+],
+[
+[
+"c_deer",
+"stone_flake"
+],
+"skinned with a flake"
+],
+[
+[
+"eras_540",
+"stone_tool"
+],
+"skinned and scraped off"
+],
+[
+[
+"c_deer",
+"flake_tool"
+],
+"skinned with a sharp sliver"
+]
+],
+"salt": [
+[
+[
+"beach_feature",
+"water"
+],
+"sea water dries and leaves salt"
+],
+[
+[
+"beach_feature",
+"fire"
+],
+"brine boiled dry over a fire"
+],
+[
+[
+"beach_feature",
+"rx_heated_stone"
+],
+"sea water boiled off hot stones"
+],
+[
+[
+"c_lake",
+"fire"
+],
+"lake brine boiled dry"
+]
+],
+"b0_shell": [
+[
+[
+"beach_feature",
+"c_sand"
+],
+"shells lie in beach sand"
+],
+[
+[
+"c_lake",
+"nb_mud"
+],
+"mussels live in lake mud"
+],
+[
+[
+"beach_feature",
+"digging_stick"
+],
+"clams are dug from the beach"
+],
+[
+[
+"beach_feature",
+"net"
+],
+"shells raked up in a net"
+]
+],
+"c_pine": [
+[
+[
+"c_tree",
+"mountain_feature"
+],
+"pines stand on high ground"
+],
+[
+[
+"c_seed",
+"mountain_feature"
+],
+"pine seeds root between rocks"
+],
+[
+[
+"c_sand",
+"c_tree"
+],
+"pines grow on sandy ground"
+],
+[
+[
+"c_sand",
+"c_seed"
+],
+"pine seeds sprout in sand"
+]
+],
+"eggs_cache": [
+[
+[
+"c_egg",
+"grass"
+],
+"eggs bedded in grass do not break"
+],
+[
+[
+"c_egg",
+"c_sand"
+],
+"eggs keep in cool sand"
+],
+[
+[
+"c_egg",
+"digging_stick"
+],
+"eggs buried in a pit"
+],
+[
+[
+"c_egg",
+"cave_area"
+],
+"a cave keeps eggs cool"
+]
+],
+"eggs_preparation": [
+[
+[
+"c_egg",
+"fire"
+],
+"roasted in the fire"
+],
+[
+[
+"c_egg",
+"rx_heated_stone"
+],
+"baked on a hot stone"
+],
+[
+[
+"boiling_stone_1",
+"c_egg"
+],
+"boiled with hot stones"
+],
+[
+[
+"c_egg",
+"water"
+],
+"boiled in water"
+]
+],
+"roots_cache": [
+[
+[
+"c_root",
+"digging_stick"
+],
+"roots stored in a pit"
+],
+[
+[
+"c_root",
+"c_sand"
+],
+"roots keep in dry sand"
+],
+[
+[
+"c_root",
+"cave_area"
+],
+"a cool cave keeps roots"
+],
+[
+[
+"c_root",
+"c_soil"
+],
+"roots covered with soil"
+]
+],
+"roots_storage": [
+[
+[
+"bark_chunk",
+"c_root"
+],
+"roots in a bark basket"
+],
+[
+[
+"c_hide",
+"c_root"
+],
+"roots in a skin bag"
+],
+[
+[
+"c_root",
+"shelter"
+],
+"roots kept dry under a roof"
+],
+[
+[
+"c_root",
+"grass"
+],
+"roots packed in grass"
+]
+],
+"nuts_cache": [
+[
+[
+"c_tree",
+"cache_area"
+],
+"nuts from a tree put in a store"
+],
+[
+[
+"c_seed",
+"cache_area"
+],
+"nuts are big seeds, stored"
+],
+[
+[
+"cache_area",
+"forest_area"
+],
+"the forest harvest put away"
+],
+[
+[
+"c_tree",
+"shelter"
+],
+"nuts from the tree kept under a roof"
+]
+],
+"nuts_storage": [
+[
+[
+"bark_chunk",
+"nuts_cache"
+],
+"nuts in a bark basket"
+],
+[
+[
+"c_hide",
+"nuts_cache"
+],
+"nuts in a skin bag"
+],
+[
+[
+"nuts_cache",
+"shelter"
+],
+"nuts kept dry under a roof"
+],
+[
+[
+"c_leaf",
+"nuts_cache"
+],
+"nuts packed in leaves"
+]
+],
+"leaves_cache": [
+[
+[
+"c_leaf",
+"cache_area"
+],
+"leaves put in a store"
+],
+[
+[
+"c_leaf",
+"digging_stick"
+],
+"leaves laid in a pit"
+],
+[
+[
+"c_leaf",
+"cave_area"
+],
+"leaves kept in a dry cave"
+],
+[
+[
+"c_leaf",
+"stone"
+],
+"a heap held down by a stone"
+]
+],
+"leaves_container": [
+[
+[
+"c_leaf",
+"fiber"
+],
+"leaves stitched with fibre"
+],
+[
+[
+"c_leaf",
+"cordage"
+],
+"a leaf bundle tied up"
+],
+[
+[
+"c_leaf",
+"rx_notched_stick"
+],
+"a leaf bowl pinned with a twig"
+],
+[
+[
+"c_leaf",
+"thread_and_needle"
+],
+"leaves sewn into a bowl"
+]
+],
+"leaves_preparation": [
+[
+[
+"c_leaf",
+"water"
+],
+"leaves washed and soaked"
+],
+[
+[
+"c_leaf",
+"fire"
+],
+"leaves wilted over fire"
+],
+[
+[
+"c_leaf",
+"mortar_and_pestle"
+],
+"leaves pounded"
+],
+[
+[
+"c_leaf",
+"rx_heated_stone"
+],
+"leaves cooked on a hot stone"
+]
+],
+"berries_container": [
+[
+[
+"bark_chunk",
+"plant"
+],
+"berries in a bark tray"
+],
+[
+[
+"b0_shell",
+"plant"
+],
+"berries in a shell"
+],
+[
+[
+"c_hide",
+"plant"
+],
+"berries in a skin bag"
+],
+[
+[
+"bark_chunk",
+"cordage"
+],
+"a folded bark basket tied with cord"
+]
+],
+"berries_container_1": [
+[
+[
+"berries_container",
+"cordage"
+],
+"a carrying cord added"
+],
+[
+[
+"bark_chunk",
+"berries_container"
+],
+"a bark lid added"
+],
+[
+[
+"berries_container",
+"c_hide"
+],
+"a skin lining added"
+],
+[
+[
+"berries_container",
+"fiber"
+],
+"sides woven higher"
+]
+],
+"honey_storage": [
+[
+[
+"bark_chunk",
+"c_honeycomb"
+],
+"comb in a bark vessel"
+],
+[
+[
+"c_hide",
+"c_honeycomb"
+],
+"honey in a skin bag"
+],
+[
+[
+"b0_shell",
+"c_honeycomb"
+],
+"honey in a shell"
+],
+[
+[
+"c_honeycomb",
+"c_leaf"
+],
+"comb wrapped in leaves"
+]
+],
+"mushrooms_storage": [
+[
+[
+"c_mushroom",
+"cordage"
+],
+"strung on a cord to dry"
+],
+[
+[
+"c_mushroom",
+"fire"
+],
+"dried by the fire"
+],
+[
+[
+"bark_chunk",
+"c_mushroom"
+],
+"kept in a bark basket"
+],
+[
+[
+"c_mushroom",
+"rx_notched_stick"
+],
+"dried on a skewer"
+]
+],
+"shellfish_storage": [
+[
+[
+"b0_shell",
+"water"
+],
+"kept alive in water"
+],
+[
+[
+"b0_shell",
+"net"
+],
+"held in a net in the shallows"
+],
+[
+[
+"b0_shell",
+"grass"
+],
+"kept in damp grass"
+],
+[
+[
+"b0_shell",
+"bark_chunk"
+],
+"carried in a bark tray"
+]
+],
+"seeds_container": [
+[
+[
+"bark_chunk",
+"c_seed"
+],
+"seed in a bark box"
+],
+[
+[
+"c_hide",
+"c_seed"
+],
+"seed in a skin bag"
+],
+[
+[
+"c_leaf",
+"c_seed"
+],
+"seed wrapped in leaves"
+],
+[
+[
+"c_clay",
+"c_seed"
+],
+"seed sealed in clay"
+]
+],
+"offal_container": [
+[
+[
+"bark_chunk",
+"c_meat"
+],
+"organs in a bark tray"
+],
+[
+[
+"c_hide",
+"c_meat"
+],
+"organs carried in the skin"
+],
+[
+[
+"c_leaf",
+"c_meat"
+],
+"organs wrapped in leaves"
+],
+[
+[
+"c_meat",
+"leaves_container"
+],
+"organs in a leaf bowl"
+]
+],
+"marrow_cache": [
+[
+[
+"bone",
+"cave_area"
+],
+"bones kept in a cave with the marrow inside"
+],
+[
+[
+"bone",
+"cache_area"
+],
+"marrow bones put in a store"
+],
+[
+[
+"bone",
+"horse_hide"
+],
+"bones left in their skin keep the marrow fresh"
+],
+[
+[
+"bone",
+"c_leaf"
+],
+"marrow bones wrapped in leaves"
+]
+],
+"marrow_preparation": [
+[
+[
+"bone",
+"hammering"
+],
+"a bone cracked for its marrow"
+],
+[
+[
+"bone",
+"rx_heated_stone"
+],
+"marrow warmed on a hot stone"
+],
+[
+[
+"boiling_stone_1",
+"bone"
+],
+"fat boiled out with hot stones"
+],
+[
+[
+"rx_bone_splinters",
+"water"
+],
+"broken bone boiled for fat"
+]
+],
+"insects_preparation": [
+[
+[
+"c_insect",
+"fire"
+],
+"insects roasted"
+],
+[
+[
+"c_insect",
+"rx_heated_stone"
+],
+"insects toasted on a stone"
+],
+[
+[
+"c_insect",
+"rx_notched_stick"
+],
+"grubs on a skewer"
+],
+[
+[
+"c_insect",
+"mortar_and_pestle"
+],
+"insects ground to meal"
+]
+],
+"quartz_nodule": [
+[
+[
+"c_river",
+"rx_rinsed_gravel"
+],
+"quartz pebbles lie in river gravel"
+],
+[
+[
+"c_river",
+"digging_stick"
+],
+"dug from river gravel"
+],
+[
+[
+"digging_stick",
+"mountain_feature"
+],
+"dug from a vein in the hill"
+],
+[
+[
+"mountain_feature",
+"stone"
+],
+"quartz veins run through mountain rock"
+]
+],
+"quartz_piece": [
+[
+[
+"hammering",
+"quartz_nodule"
+],
+"a nodule broken with a hammerstone"
+],
+[
+[
+"quartz_nodule",
+"stone"
+],
+"a nodule broken on a rock"
+],
+[
+[
+"quartz_nodule",
+"stone_tool"
+],
+"a piece chipped off"
+],
+[
+[
+"quartz_nodule",
+"round_headed_hammerstone"
+],
+"a nodule cracked with a round cobble"
+]
+],
+"obsidian_nodule": [
+[
+[
+"c_volcano",
+"stone"
+],
+"volcanoes make glass rock"
+],
+[
+[
+"c_volcano",
+"water"
+],
+"lava cooled quickly turns to glass"
+],
+[
+[
+"c_volcano",
+"digging_stick"
+],
+"dug from old lava"
+],
+[
+[
+"c_sand",
+"c_volcano"
+],
+"melted sandy rock turns to glass"
+]
+],
+"obsidian_piece": [
+[
+[
+"hammering",
+"obsidian_nodule"
+],
+"a nodule broken up"
+],
+[
+[
+"obsidian_nodule",
+"stone"
+],
+"a nodule struck on a rock"
+],
+[
+[
+"bone",
+"obsidian_nodule"
+],
+"a flake pressed off with bone"
+],
+[
+[
+"obsidian_nodule",
+"stone_tool"
+],
+"a piece chipped off"
+]
+],
+"calcium_fragment": [
+[
+[
+"b0_shell",
+"hammering"
+],
+"shells are calcium, crushed"
+],
+[
+[
+"b0_shell",
+"stone"
+],
+"a shell broken on a rock"
+],
+[
+[
+"b0_shell",
+"fire"
+],
+"burnt shell crumbles to lime"
+],
+[
+[
+"rx_bone_splinters",
+"stone"
+],
+"bone holds calcium, crushed"
+]
+],
+"iron_ore_piece": [
+[
+[
+"lever",
+"red_ochre"
+],
+"red ochre is an iron ore, pried out"
+],
+[
+[
+"hammering",
+"red_ochre"
+],
+"hard ochre hammered off"
+],
+[
+[
+"digging_stick",
+"red_ochre"
+],
+"ore dug from red ground"
+],
+[
+[
+"hammering",
+"mountain_feature"
+],
+"ore broken from a hill"
+]
+],
+"phosphate_piece": [
+[
+[
+"bone",
+"c_soil"
+],
+"bones in soil turn into phosphate"
+],
+[
+[
+"cave_area",
+"digging_stick"
+],
+"bat droppings leave phosphate in caves"
+],
+[
+[
+"c_bird",
+"stone"
+],
+"bird droppings harden on rock"
+],
+[
+[
+"rx_bone_meal",
+"stone"
+],
+"ground bone is phosphate"
+]
+],
+"stone_chunk": [
+[
+[
+"digging_stick",
+"stone"
+],
+"a rock dug out"
+],
+[
+[
+"lever",
+"stone"
+],
+"a rock pried loose"
+],
+[
+[
+"hammering",
+"quarry_context"
+],
+"a block knocked off at the quarry"
+],
+[
+[
+"lever",
+"quarry_context"
+],
+"a block pried out at the quarry"
+]
+],
+"stone_core": [
+[
+[
+"hammering",
+"stone_chunk"
+],
+"a chunk shaped to strike flakes from"
+],
+[
+[
+"stone",
+"stone_chunk"
+],
+"a chunk trimmed on a rock"
+],
+[
+[
+"stone_chunk",
+"stone_tool"
+],
+"its edge prepared with a tool"
+],
+[
+[
+"round_headed_hammerstone",
+"stone_chunk"
+],
+"trimmed with a round cobble"
+]
+],
+"sediment_chunk": [
+[
+[
+"c_soil",
+"digging_stick"
+],
+"a lump dug from the ground"
+],
+[
+[
+"digging_stick",
+"nb_mud"
+],
+"a lump dug from a mud bank"
+],
+[
+[
+"c_lake",
+"c_soil"
+],
+"lake mud settles in layers"
+],
+[
+[
+"c_sand",
+"digging_stick"
+],
+"a lump dug from sandy ground"
+]
+],
+"clay_core": [
+[
+[
+"c_clay",
+"digging_stick"
+],
+"clay dug from the bank"
+],
+[
+[
+"c_clay",
+"rx_notched_stick"
+],
+"clay pressed around a stick"
+],
+[
+[
+"c_clay",
+"cutting"
+],
+"clay cut into a block"
+],
+[
+[
+"c_clay",
+"stone"
+],
+"clay shaped around a stone"
+]
+],
+"sand_core": [
+[
+[
+"c_clay",
+"c_sand"
+],
+"clay holds sand together"
+],
+[
+[
+"c_sand",
+"rx_notched_stick"
+],
+"wet sand packed around a stick"
+],
+[
+[
+"c_sand",
+"rx_baked_clod"
+],
+"sand and clay dust pressed"
+],
+[
+[
+"c_sand",
+"nb_mud"
+],
+"sand bound with wet clay"
+]
+],
+"binding_clay": [
+[
+[
+"c_clay",
+"grass"
+],
+"grass keeps clay from cracking"
+],
+[
+[
+"c_clay",
+"fiber"
+],
+"fibre makes clay hold"
+],
+[
+[
+"c_leaf",
+"nb_mud"
+],
+"wet clay kneaded with leaves"
+],
+[
+[
+"fiber",
+"nb_mud"
+],
+"wet clay kneaded with fibre"
+]
+],
+"grinding_clay": [
+[
+[
+"rx_baked_clod",
+"stone"
+],
+"dry clay crushed on a stone"
+],
+[
+[
+"hammering",
+"rx_baked_clod"
+],
+"dry clay pounded"
+],
+[
+[
+"mortar_and_pestle",
+"rx_baked_clod"
+],
+"dry clay ground fine"
+],
+[
+[
+"c_clay",
+"mortar_and_pestle"
+],
+"clay worked smooth"
+]
+],
+"tar_chunk": [
+[
+[
+"bark_chunk",
+"fire"
+],
+"tar runs from heated birch bark"
+],
+[
+[
+"bark_chunk",
+"rx_embers"
+],
+"bark cooked slowly under embers gives tar"
+],
+[
+[
+"bark_chunk",
+"rx_heated_stone"
+],
+"tar gathers on a stone beside burning bark"
+],
+[
+[
+"bark_chunk",
+"smudge_fire"
+],
+"bark smouldering with little air gives tar"
+]
+],
+"drying_tar": [
+[
+[
+"stone",
+"tar_chunk"
+],
+"tar spread on a stone to set"
+],
+[
+[
+"rx_notched_stick",
+"tar_chunk"
+],
+"tar rolled on a stick to set"
+],
+[
+[
+"bark_chunk",
+"tar_chunk"
+],
+"tar laid on bark to set"
+],
+[
+[
+"c_leaf",
+"tar_chunk"
+],
+"tar wrapped in a leaf to set"
+]
+],
+"pigment_preparation": [
+[
+[
+"red_ochre",
+"water"
+],
+"ochre washed clean"
+],
+[
+[
+"mortar_and_pestle",
+"red_ochre"
+],
+"ochre ground to powder"
+],
+[
+[
+"c_flower",
+"stone"
+],
+"petals crushed for colour"
+],
+[
+[
+"rx_burnt_bone",
+"stone"
+],
+"burnt bone ground to black"
+]
+],
+"ochre_preparation": [
+[
+[
+"red_ochre",
+"stone_flake"
+],
+"powder scraped off with a flake"
+],
+[
+[
+"fire",
+"red_ochre"
+],
+"heat turns yellow ochre red"
+],
+[
+[
+"red_ochre",
+"stone_tool"
+],
+"ochre rubbed down"
+],
+[
+[
+"red_ochre",
+"sharp_stone"
+],
+"ochre scratched to powder"
+]
+],
+"ochre_blend": [
+[
+[
+"c_clay",
+"red_ochre"
+],
+"ochre mixed with clay"
+],
+[
+[
+"c_egg",
+"red_ochre"
+],
+"egg binds the colour"
+],
+[
+[
+"c_meat",
+"red_ochre"
+],
+"ochre mixed with animal fat"
+],
+[
+[
+"c_honeycomb",
+"red_ochre"
+],
+"honey and wax bind the colour"
+]
+],
+"ochre_compound": [
+[
+[
+"red_ochre",
+"tar_chunk"
+],
+"ochre and tar make a strong glue"
+],
+[
+[
+"plant",
+"red_ochre"
+],
+"ochre and plant gum make glue"
+],
+[
+[
+"c_tree",
+"red_ochre"
+],
+"ochre and tree resin make glue"
+],
+[
+[
+"ochre_preparation",
+"tar_chunk"
+],
+"fine ochre hardens tar glue"
+]
+],
+"pigment_compound": [
+[
+[
+"pigment_preparation",
+"water"
+],
+"colour stirred into paint"
+],
+[
+[
+"c_clay",
+"pigment_preparation"
+],
+"colour thickened with clay"
+],
+[
+[
+"c_egg",
+"pigment_preparation"
+],
+"colour bound with egg"
+],
+[
+[
+"bone",
+"pigment_preparation"
+],
+"colour bound with marrow fat"
+]
+],
+"digging_ochre": [
+[
+[
+"quarry_context",
+"red_ochre"
+],
+"ochre was mined in quarries"
+],
+[
+[
+"cave_area",
+"red_ochre"
+],
+"ochre dug from cave walls"
+],
+[
+[
+"red_ochre",
+"shovel_handle"
+],
+"ochre shovelled out"
+],
+[
+[
+"hoe_bit",
+"red_ochre"
+],
+"ochre hacked from the ground"
+]
+],
+"chalk_preparation": [
+[
+[
+"b0_shell",
+"mortar_and_pestle"
+],
+"ground shell makes white powder"
+],
+[
+[
+"calcium_fragment",
+"mortar_and_pestle"
+],
+"ground to white powder"
+],
+[
+[
+"calcium_fragment",
+"stone"
+],
+"crushed on a stone"
+],
+[
+[
+"calcium_fragment",
+"water"
+],
+"washed clean"
+]
+],
+"chalk_compound": [
+[
+[
+"chalk_preparation",
+"water"
+],
+"white powder stirred into wash"
+],
+[
+[
+"c_clay",
+"chalk_preparation"
+],
+"white powder kneaded with clay"
+],
+[
+[
+"c_egg",
+"chalk_preparation"
+],
+"white bound with egg"
+],
+[
+[
+"chalk_preparation",
+"plant"
+],
+"white bound with plant gum"
+]
+],
+"awl_head": [
+[
+[
+"bone",
+"sharp_stone"
+],
+"a bone sharpened to a point"
+],
+[
+[
+"rx_bone_splinters",
+"stone_flake"
+],
+"a splinter trimmed to a point"
+],
+[
+[
+"c_sand",
+"rx_bone_splinters"
+],
+"a splinter ground sharp on sand"
+],
+[
+[
+"deer_horn",
+"sharp_stone"
+],
+"an antler tip sharpened"
+]
+],
+"awl_bit": [
+[
+[
+"awl_head",
+"stone"
+],
+"the tip ground on a stone"
+],
+[
+[
+"awl_head",
+"c_sand"
+],
+"the tip polished with sand"
+],
+[
+[
+"awl_head",
+"stone_tool"
+],
+"the tip scraped thin"
+],
+[
+[
+"awl_head",
+"stone_flake"
+],
+"the tip cut finer"
+]
+],
+"arrow_blank": [
+[
+[
+"cutting",
+"rx_notched_stick"
+],
+"a straight stick whittled"
+],
+[
+[
+"rx_notched_stick",
+"stone_flake"
+],
+"bark stripped with a flake"
+],
+[
+[
+"rx_notched_stick",
+"stone_tool"
+],
+"a stick scraped smooth"
+],
+[
+[
+"c_tree",
+"stone_flake"
+],
+"a shoot cut from a tree"
+]
+],
+"arrow_bit": [
+[
+[
+"bone",
+"flake_tool"
+],
+"a flake pressed to a point with bone"
+],
+[
+[
+"flake_tool",
+"stone"
+],
+"a flake trimmed to a point"
+],
+[
+[
+"flake_tool",
+"hammering"
+],
+"a flake tapped into shape"
+],
+[
+[
+"deer_horn",
+"flake_tool"
+],
+"a flake pressed to a point with antler"
+]
+],
+"blade_blank": [
+[
+[
+"hammering",
+"stone_core"
+],
+"a long flake struck from a core"
+],
+[
+[
+"stone",
+"stone_core"
+],
+"a flake knocked off a core"
+],
+[
+[
+"bone",
+"stone_core"
+],
+"a blade struck off with a bone punch"
+],
+[
+[
+"deer_horn",
+"stone_core"
+],
+"a blade struck off with antler"
+]
+],
+"blade_preform": [
+[
+[
+"blade_blank",
+"rx_stone_grit"
+],
+"the edge rubbed so it does not crumble"
+],
+[
+[
+"blade_blank",
+"stone_tool"
+],
+"the edge trimmed with a tool"
+],
+[
+[
+"blade_blank",
+"hammering"
+],
+"the shape roughed out"
+],
+[
+[
+"blade_blank",
+"deer_horn"
+],
+"the edge pressed even with antler"
+]
+],
+"needle_blank": [
+[
+[
+"bone",
+"cutting"
+],
+"a sliver cut from bone"
+],
+[
+[
+"cutting",
+"rx_bone_splinters"
+],
+"a splinter whittled thin"
+],
+[
+[
+"rx_bone_splinters",
+"sharp_stone"
+],
+"a splinter scraped thin"
+],
+[
+[
+"cutting",
+"reindeer_horn"
+],
+"a sliver cut from antler"
+]
+],
+"needle": [
+[
+[
+"c_sand",
+"needle_blank"
+],
+"polished smooth with sand"
+],
+[
+[
+"needle_blank",
+"stone"
+],
+"ground to a point"
+],
+[
+[
+"awl_bit",
+"needle_blank"
+],
+"the eye is drilled"
+],
+[
+[
+"needle_blank",
+"stone_flake"
+],
+"the eye is cut through"
+]
+],
+"hook_preform": [
+[
+[
+"b0_shell",
+"stone_flake"
+],
+"a hook cut from shell"
+],
+[
+[
+"b0_shell",
+"stone_tool"
+],
+"a shell ground into a curve"
+],
+[
+[
+"rx_bone_splinters",
+"stone_tool"
+],
+"a hook cut from bone"
+],
+[
+[
+"flake_tool",
+"rx_bone_splinters"
+],
+"bone carved into a curve"
+]
+],
+"harpoon_blank": [
+[
+[
+"reindeer_horn",
+"stone_flake"
+],
+"a length cut from antler"
+],
+[
+[
+"reindeer_horn",
+"stone_tool"
+],
+"antler split and scraped"
+],
+[
+[
+"deer_horn",
+"stone_flake"
+],
+"deer antler cut to length"
+],
+[
+[
+"deer_horn",
+"stone_tool"
+],
+"deer antler scraped straight"
+]
+],
+"harpoon_bit": [
+[
+[
+"harpoon_blank",
+"stone_flake"
+],
+"barbs cut with a flake"
+],
+[
+[
+"cutting",
+"harpoon_blank"
+],
+"barbs carved with a knife"
+],
+[
+[
+"c_sand",
+"harpoon_blank"
+],
+"the point ground with sand"
+],
+[
+[
+"harpoon_blank",
+"stone"
+],
+"the point ground on a stone"
+]
+],
+"hoe_bit": [
+[
+[
+"deer_horn",
+"stone"
+],
+"an antler tine ground to an edge"
+],
+[
+[
+"deer_horn",
+"hammering"
+],
+"antler broken to shape for digging"
+],
+[
+[
+"c_sand",
+"stone_chunk"
+],
+"a stone edge ground with sand"
+],
+[
+[
+"c_sand",
+"deer_horn"
+],
+"an antler edge ground with sand"
+]
+],
+"rake_head": [
+[
+[
+"deer_horn",
+"rx_notched_stick"
+],
+"antler tines on a stick make a rake"
+],
+[
+[
+"cordage",
+"deer_horn"
+],
+"antler tines tied in a row"
+],
+[
+[
+"deer_horn",
+"fiber"
+],
+"antler bound with fibre"
+],
+[
+[
+"cordage",
+"rx_notched_stick"
+],
+"twigs tied in a row"
+]
+],
+"shovel_handle": [
+[
+[
+"c_sand",
+"wood"
+],
+"a pole rubbed smooth"
+],
+[
+[
+"cutting",
+"wood"
+],
+"a pole whittled"
+],
+[
+[
+"rx_stone_grit",
+"wood"
+],
+"a pole sanded with grit"
+],
+[
+[
+"scraping",
+"wood"
+],
+"a grip wrapped with leather"
+]
+],
+"broom_handle": [
+[
+[
+"fiber",
+"rx_notched_stick"
+],
+"twigs bound with fibre"
+],
+[
+[
+"grass",
+"rx_notched_stick"
+],
+"grass tied to a stick sweeps"
+],
+[
+[
+"c_tree",
+"sharp_stone"
+],
+"a straight branch cut off"
+],
+[
+[
+"rx_notched_stick",
+"rx_stone_grit"
+],
+"a stick sanded with grit"
+]
+],
+"digging_stick": [
+[
+[
+"rx_notched_stick",
+"sharp_stone"
+],
+"a stick cut to a point"
+],
+[
+[
+"sharp_stone",
+"wood"
+],
+"a branch cut to a point"
+],
+[
+[
+"rx_notched_stick",
+"stone"
+],
+"a stick rubbed to a point"
+],
+[
+[
+"rx_hardened_point",
+"rx_notched_stick"
+],
+"the point hardened in fire"
+]
+],
+"boiling_stone_1": [
+[
+[
+"fire",
+"stone"
+],
+"a stone heated for cooking"
+],
+[
+[
+"rx_heated_stone",
+"water"
+],
+"a hot stone dropped into water"
+],
+[
+[
+"rx_embers",
+"stone"
+],
+"a stone heated in embers"
+],
+[
+[
+"fire",
+"stone_chunk"
+],
+"a rock heated for cooking"
+]
+],
+"hafting_shell": [
+[
+[
+"b0_shell",
+"tar_chunk"
+],
+"a shell blade glued on with tar"
+],
+[
+[
+"b0_shell",
+"cordage"
+],
+"a shell blade tied on"
+],
+[
+[
+"b0_shell",
+"wood"
+],
+"a shell blade set in a handle"
+],
+[
+[
+"b0_shell",
+"fiber"
+],
+"a shell blade bound on"
+]
+],
+"hafted_tool": [
+[
+[
+"sinew_chunk",
+"stone_tool"
+],
+"a stone head tied on with sinew"
+],
+[
+[
+"flake_tool",
+"rx_notched_stick"
+],
+"a flake set in a stick"
+],
+[
+[
+"flake_tool",
+"tar_chunk"
+],
+"a flake glued on with tar"
+],
+[
+[
+"blade_preform",
+"wood"
+],
+"a blade set in a handle"
+]
+],
+"spear": [
+[
+[
+"bone",
+"wood"
+],
+"a bone point on a shaft"
+],
+[
+[
+"fire",
+"rx_notched_stick"
+],
+"a sharpened stick hardened in fire"
+],
+[
+[
+"blade_blank",
+"rx_notched_stick"
+],
+"a stone point on a shaft"
+],
+[
+[
+"rx_bone_splinters",
+"rx_notched_stick"
+],
+"a bone splinter on a shaft"
+]
+],
+"fishing": [
+[
+[
+"hook_preform",
+"rx_notched_stick"
+],
+"a hook on a pole"
+],
+[
+[
+"cordage",
+"hook_preform"
+],
+"a hook on a line"
+],
+[
+[
+"bone",
+"cordage"
+],
+"a line with a bone hook"
+],
+[
+[
+"exp26_fiber_fishing_line",
+"rx_notched_stick"
+],
+"a line on a pole"
+]
+],
+"cordage": [
+[
+[
+"fiber",
+"fiber"
+],
+"fibres twisted together"
+],
+[
+[
+"fiber",
+"rx_frayed_strands"
+],
+"strands twisted together"
+],
+[
+[
+"fiber",
+"rx_twisted_strand"
+],
+"more fibre twisted into a strand"
+],
+[
+[
+"fiber",
+"sinew_chunk"
+],
+"sinew and fibre twisted together"
+]
+],
+"net": [
+[
+[
+"cordage",
+"rx_knot"
+],
+"knot after knot makes a net"
+],
+[
+[
+"rx_knot",
+"rx_knot"
+],
+"a net is rows of knots"
+],
+[
+[
+"rx_knot",
+"rx_twisted_strand"
+],
+"thin strands knotted into mesh"
+],
+[
+[
+"c_river",
+"cordage"
+],
+"cord knotted to stretch across a river"
+]
+],
+"shelter": [
+[
+[
+"c_hide",
+"rx_notched_stick"
+],
+"a skin over poles"
+],
+[
+[
+"c_hide",
+"wood"
+],
+"a skin over a wooden frame"
+],
+[
+[
+"grass",
+"wood"
+],
+"a frame covered with grass"
+],
+[
+[
+"c_leaf",
+"wood"
+],
+"a frame covered with leaves"
+],
+[
+[
+"bark_chunk",
+"rx_notched_stick"
+],
+"bark sheets over poles"
+]
+],
+"sandal": [
+[
+[
+"c_hide",
+"cordage"
+],
+"a hide sole tied to the foot"
+],
+[
+[
+"bark_chunk",
+"fiber"
+],
+"a woven bark sole"
+],
+[
+[
+"cordage",
+"grass"
+],
+"a woven grass sole"
+],
+[
+[
+"c_hide",
+"fiber"
+],
+"a hide sole laced with fibre"
+]
+],
+"piercing_bark": [
+[
+[
+"bark_chunk",
+"needle"
+],
+"bark pierced for sewing"
+],
+[
+[
+"awl_bit",
+"bark_chunk"
+],
+"holes made with an awl"
+],
+[
+[
+"awl_head",
+"bark_chunk"
+],
+"holes punched with a bone point"
+],
+[
+[
+"bark_chunk",
+"sharp_stone"
+],
+"holes bored with a sharp stone"
+]
+],
+"drying_wood": [
+[
+[
+"smudge_fire",
+"wood"
+],
+"wood dried over smoke"
+],
+[
+[
+"shelter",
+"wood"
+],
+"wood dries under a roof"
+],
+[
+[
+"fire",
+"rx_soaked_wood"
+],
+"wet wood dried by the fire"
+],
+[
+[
+"campfire_layer",
+"wood"
+],
+"wood stacked by the hearth"
+]
+],
+"wolf_fur": [
+[
+[
+"c_wolf",
+"cutting"
+],
+"skinned with a knife"
+],
+[
+[
+"c_wolf",
+"stone_flake"
+],
+"skinned with a flake"
+],
+[
+[
+"c_wolf",
+"spear"
+],
+"hunted for its fur"
+],
+[
+[
+"c_wolf",
+"stone_tool"
+],
+"the skin scraped off"
+]
+],
+"mammoth_fur": [
+[
+[
+"cutting",
+"eras_874"
+],
+"skinned with a knife"
+],
+[
+[
+"eras_874",
+"stone_flake"
+],
+"skinned with a flake"
+],
+[
+[
+"eras_874",
+"spear"
+],
+"hunted for its fur"
+],
+[
+[
+"eras_874",
+"stone_tool"
+],
+"the skin scraped off"
+]
+],
+"horse_hide": [
+[
+[
+"c_horse",
+"stone_tool"
+],
+"the skin scraped off"
+],
+[
+[
+"c_horse",
+"flake_tool"
+],
+"skinned with a sharp sliver"
+],
+[
+[
+"c_horse",
+"sharp_stone"
+],
+"skinned with a sharp stone"
+],
+[
+[
+"c_horse",
+"oldowan_handaxe"
+],
+"skinned with a handaxe"
+]
+],
+"horse_fur": [
+[
+[
+"cutting",
+"horse_hide"
+],
+"hair cut from the hide"
+],
+[
+[
+"horse_hide",
+"stone_flake"
+],
+"hair shaved off with a flake"
+],
+[
+[
+"horse_hide",
+"water"
+],
+"a soaked hide lets go of its hair"
+],
+[
+[
+"horse_hide",
+"stone_tool"
+],
+"hair scraped from the hide"
+]
+],
+"hyena_hide": [
+[
+[
+"c_hyena",
+"cutting"
+],
+"skinned with a knife"
+],
+[
+[
+"c_hyena",
+"stone_flake"
+],
+"skinned with a flake"
+],
+[
+[
+"c_hyena",
+"spear"
+],
+"killed at the den"
+],
+[
+[
+"c_hyena",
+"stone_tool"
+],
+"the skin scraped off"
+]
+],
+"squirrel_fur": [
+[
+[
+"c_tree",
+"net"
+],
+"a squirrel netted in a tree"
+],
+[
+[
+"forest_area",
+"net"
+],
+"small animals netted in the forest"
+],
+[
+[
+"c_tree",
+"spear"
+],
+"a squirrel hunted in a tree"
+],
+[
+[
+"forest_area",
+"spear"
+],
+"small game hunted in the forest"
+]
+],
+"aurochs_tooth": [
+[
+[
+"eras_540",
+"hammering"
+],
+"knocked from the jaw"
+],
+[
+[
+"eras_540",
+"stone"
+],
+"knocked out with a rock"
+],
+[
+[
+"eras_540",
+"sharp_stone"
+],
+"pried from the jaw"
+],
+[
+[
+"eras_540",
+"flake_tool"
+],
+"cut from the jaw"
+]
+],
+"reindeer_horn": [
+[
+[
+"c_reindeer",
+"hammering"
+],
+"antler knocked off"
+],
+[
+[
+"c_reindeer",
+"stone_tool"
+],
+"antler sawn off"
+],
+[
+[
+"c_reindeer",
+"spear"
+],
+"taken after the hunt"
+],
+[
+[
+"c_reindeer",
+"plain_area"
+],
+"shed antlers lie on the plain"
+]
+],
+"deer_horn": [
+[
+[
+"c_deer",
+"hammering"
+],
+"antler knocked off"
+],
+[
+[
+"c_deer",
+"stone_tool"
+],
+"antler sawn off"
+],
+[
+[
+"c_deer",
+"c_tree"
+],
+"antlers rubbed off on a tree"
+],
+[
+[
+"c_deer",
+"sharp_stone"
+],
+"antler cut off"
+]
+],
+"bird_claw": [
+[
+[
+"c_bird",
+"cutting"
+],
+"a claw cut off"
+],
+[
+[
+"c_bird",
+"stone_flake"
+],
+"a claw cut off with a flake"
+],
+[
+[
+"c_bird",
+"net"
+],
+"a bird caught in a net"
+],
+[
+[
+"c_bird",
+"stone_tool"
+],
+"a claw taken with a tool"
+]
+],
+"scraping": [
+[
+[
+"c_hide",
+"stone_tool"
+],
+"flesh and fat scraped off"
+],
+[
+[
+"c_hide",
+"stone_flake"
+],
+"a hide cleaned with a flake"
+],
+[
+[
+"c_hide",
+"stone"
+],
+"a hide rubbed down with a stone"
+],
+[
+[
+"c_hide",
+"oldowan_handaxe"
+],
+"a hide scraped with a handaxe"
+]
+],
+"cutting_hide": [
+[
+[
+"c_hide",
+"cutting"
+],
+"a hide cut to size"
+],
+[
+[
+"c_hide",
+"flake_tool"
+],
+"a hide cut with a sharp sliver"
+],
+[
+[
+"c_hide",
+"sharp_stone"
+],
+"a hide slit with a sharp stone"
+],
+[
+[
+"flake_tool",
+"horse_hide"
+],
+"a horse hide cut to size"
+]
+],
+"sinew_chunk": [
+[
+[
+"c_meat",
+"cutting"
+],
+"sinew cut from meat"
+],
+[
+[
+"c_meat",
+"stone_flake"
+],
+"sinew stripped with a flake"
+],
+[
+[
+"c_meat",
+"flake_tool"
+],
+"sinew separated from meat"
+],
+[
+[
+"c_meat",
+"sharp_stone"
+],
+"sinew pulled free"
+]
+],
+"heating_sinew": [
+[
+[
+"fire",
+"sinew_chunk"
+],
+"sinew warmed until soft"
+],
+[
+[
+"rx_heated_stone",
+"sinew_chunk"
+],
+"sinew softened on a hot stone"
+],
+[
+[
+"boiling_stone_1",
+"sinew_chunk"
+],
+"sinew boiled into glue"
+],
+[
+[
+"sinew_chunk",
+"water"
+],
+"sinew soaked for warming"
+]
+],
+"forest_area": [
+[
+[
+"c_tree",
+"c_tree"
+],
+"many trees make a forest"
+],
+[
+[
+"c_tree",
+"plant"
+],
+"trees and undergrowth"
+],
+[
+[
+"c_tree",
+"grass"
+],
+"trees spread over grassland"
+],
+[
+[
+"plant",
+"wood"
+],
+"woodland with undergrowth"
+]
+],
+"plain_area": [
+[
+[
+"grass",
+"grass"
+],
+"grass as far as one can see"
+],
+[
+[
+"grass",
+"plant"
+],
+"open land of grass and herbs"
+],
+[
+[
+"fire",
+"grass"
+],
+"fires keep grassland free of trees"
+],
+[
+[
+"grass",
+"wildfire"
+],
+"wildfire clears the trees"
+]
+],
+"mountain_feature": [
+[
+[
+"stone_chunk",
+"stone_chunk"
+],
+"rock piled on rock"
+],
+[
+[
+"c_soil",
+"stone_chunk"
+],
+"rock standing out of the ground"
+],
+[
+[
+"grass",
+"stone_chunk"
+],
+"bare rock above the grass"
+],
+[
+[
+"rx_landmark",
+"stone"
+],
+"a peak to steer by"
+]
+],
+"valley_area": [
+[
+[
+"c_river",
+"mountain_feature"
+],
+"rivers cut valleys"
+],
+[
+[
+"c_soil",
+"mountain_feature"
+],
+"soil gathers at the foot of the hills"
+],
+[
+[
+"grass",
+"mountain_feature"
+],
+"green ground between hills"
+],
+[
+[
+"mountain_feature",
+"mountain_feature"
+],
+"the low land between two mountains"
+]
+],
+"cave_area": [
+[
+[
+"mountain_feature",
+"shelter"
+],
+"a cave is a shelter in a mountain"
+],
+[
+[
+"campfire_layer",
+"mountain_feature"
+],
+"a hearth inside a mountain hollow"
+],
+[
+[
+"shelter",
+"stone_chunk"
+],
+"living space under a rock"
+],
+[
+[
+"quarry_context",
+"shelter"
+],
+"people lived in the hollow they dug"
+]
+],
+"quarry_context": [
+[
+[
+"digging_stick",
+"stone_chunk"
+],
+"rock dug from one place"
+],
+[
+[
+"lever",
+"stone_chunk"
+],
+"rock pried from one place"
+],
+[
+[
+"lever",
+"mountain_feature"
+],
+"rock pried from a hill"
+],
+[
+[
+"shovel_handle",
+"stone_chunk"
+],
+"rubble cleared from a pit"
+]
+],
+"workshop_area": [
+[
+[
+"hammering",
+"shelter"
+],
+"a sheltered place to make tools"
+],
+[
+[
+"shelter",
+"stone_core"
+],
+"cores left where people worked"
+],
+[
+[
+"flake_tool",
+"shelter"
+],
+"flakes left where people worked"
+],
+[
+[
+"campfire_layer",
+"stone_core"
+],
+"tools made beside the fire"
+]
+],
+"cache_area": [
+[
+[
+"c_meat",
+"stone"
+],
+"meat hidden under stones"
+],
+[
+[
+"c_meat",
+"shovel_handle"
+],
+"a pit shovelled out for meat"
+],
+[
+[
+"c_meat",
+"digging_stick"
+],
+"a pit dug for meat"
+],
+[
+[
+"c_meat",
+"rx_stone_cairn"
+],
+"a pile of stones guards the food"
+]
+],
+"campfire_layer": [
+[
+[
+"c_soil",
+"fire"
+],
+"fire leaves a burnt layer in the soil"
+],
+[
+[
+"c_soil",
+"rx_embers"
+],
+"embers burn the ground red"
+],
+[
+[
+"c_soil",
+"rx_ash_circle"
+],
+"ash covered by soil"
+],
+[
+[
+"c_soil",
+"rx_burnt_bone"
+],
+"burnt bone from a meal by the fire"
+]
+],
+"burial_layer": [
+[
+[
+"bone",
+"digging_stick"
+],
+"a grave dug for the dead"
+],
+[
+[
+"bone",
+"c_flower"
+],
+"flowers laid with the dead"
+],
+[
+[
+"c_soil",
+"red_ochre"
+],
+"ochre was strewn in graves"
+],
+[
+[
+"bone",
+"rx_stone_cairn"
+],
+"stones piled over a grave"
+]
+],
+"beach_feature": [
+[
+[
+"c_sand",
+"water"
+],
+"sand at the edge of the water"
+],
+[
+[
+"c_sand",
+"fishing"
+],
+"people fish from the sand"
+],
+[
+[
+"c_sand",
+"rx_ripple"
+],
+"waves leave ripples in sand"
+],
+[
+[
+"c_sand",
+"net"
+],
+"nets used from the sand"
+]
+],
+"c_teacher": [
+[
+[
+"c_dictionary",
+"c_school"
+],
+"word lists were the first school books"
+],
+[
+[
+"c_school",
+"language"
+],
+"lessons are spoken"
+],
+[
+[
+"anc27_communal_ritual_calendar",
+"c_school"
+],
+"temples taught the calendar"
+],
+[
+[
+"c_school",
+"ef_scribe_s_work_bench"
+],
+"a scribe trains the next one"
+],
+[
+[
+"c_school",
+"written_knowledge"
+],
+"what is written is passed on in class"
+]
+],
+"exp28_pascaline": [
+[
+[
+"abacus",
+"exp26_navigation_almanac"
+],
+"tables of sums ask for a machine"
+],
+[
+[
+"gear",
+"logarithm"
+],
+"wheels that carry numbers"
+],
+[
+[
+"c_brass",
+"logarithm"
+],
+"brass wheels for long sums"
+],
+[
+[
+"c_tax",
+"logarithm"
+],
+"made for a tax collector's sums"
+]
+],
+"bank_run": [
+[
+[
+"c_bank",
+"exp26_steam_driven_printing_press"
+],
+"printed news of trouble empties a bank"
+],
+[
+[
+"c_bank",
+"src_packet_line"
+],
+"a late ship frightens savers"
+],
+[
+[
+"c_newspaper",
+"src_canal_lock_flight"
+],
+"canal shares fell and savers read of it"
+],
+[
+[
+"c_newspaper",
+"eight_hour_workday"
+],
+"workers read the news and want their wages out"
+]
+],
+"c_madrid": [
+[
+[
+"c_castle",
+"c_morocco"
+],
+"a Moorish fort on a hill"
+],
+[
+[
+"c_castle",
+"c_wall"
+],
+"a walled fort grew into a town"
+],
+[
+[
+"c_castle",
+"src_andalusian_courtyard"
+],
+"a fort of al-Andalus"
+],
+[
+[
+"city",
+"src_andalusian_courtyard"
+],
+"a town in Moorish Spain"
+]
+],
+"exp26_hydraulic_mill_components": [
+[
+[
+"machine_tools",
+"water"
+],
+"tools cut the parts, water turns them"
+],
+[
+[
+"gear",
+"machine_tools"
+],
+"cut gears for a mill"
+],
+[
+[
+"axle",
+"src_wilkinson_boring_mill"
+],
+"bored bearings for the shaft"
+],
+[
+[
+"c_textile_mill",
+"gear"
+],
+"a mill needs its gearing"
+]
+],
+"ev_cryo_bioreactor": [
+[
+[
+"hydroponics",
+"vacuum_flask"
+],
+"living things grown in a cold vessel"
+],
+[
+[
+"aseptic_technique",
+"c_yeast"
+],
+"clean growing of yeast"
+],
+[
+[
+"aseptic_technique",
+"c_beer"
+],
+"brewing kept free of germs"
+],
+[
+[
+"aseptic_technique",
+"thermometer"
+],
+"growth at a watched temperature"
+]
+],
+"ev_electric_heat_pump": [
+[
+[
+"c_electric_stove",
+"heat_pump"
+],
+"electric heat, moved instead of made"
+],
+[
+[
+"electricity",
+"heat_pump"
+],
+"power moves the heat"
+],
+[
+[
+"refrigerator",
+"water_heater"
+],
+"a refrigerator run to heat"
+],
+[
+[
+"c_thermostat",
+"refrigerator"
+],
+"heat moved on demand"
+]
+],
+"ev_steam_heat_pump": [
+[
+[
+"heat_pump",
+"steam_turbine"
+],
+"steam drives the pump"
+],
+[
+[
+"exp26_water_tube_boiler",
+"heat_pump"
+],
+"boiler steam drives it"
+],
+[
+[
+"exp26_surface_steam_condenser",
+"heat_pump"
+],
+"heat is won back from steam"
+],
+[
+[
+"exp26_superheated_steam_boiler",
+"refrigerator"
+],
+"a steam driven refrigerator turned round"
+]
+],
+"ev_electric_lathe": [
+[
+[
+"lathe",
+"washing_machine"
+],
+"the same small motor turns the work"
+],
+[
+[
+"c_mixer",
+"lathe"
+],
+"a small electric motor on a lathe"
+],
+[
+[
+"b3_corded_rotary_drill",
+"wood"
+],
+"a drill motor turns the wood"
+],
+[
+[
+"b3_corded_rotary_drill",
+"c_metal"
+],
+"metal turned under power"
+]
+],
+"ev_pneumatic_piston_valve": [
+[
+[
+"b0_piston",
+"b3_pneumatic_jackhammer"
+],
+"air pushes a piston"
+],
+[
+[
+"b3_aerosol_spray_valve",
+"c_cylinder"
+],
+"a valve that lets air through"
+],
+[
+[
+"b0_piston",
+"c_actuator"
+],
+"an actuator slides the piston"
+],
+[
+[
+"c_actuator",
+"c_cylinder"
+],
+"a sliding valve in a cylinder"
+]
+],
+"ev_recombinant_cryostat": [
+[
+[
+"b1_superfluid_helium",
+"vacuum_flask"
+],
+"helium kept in a flask"
+],
+[
+[
+"b1_superfluid_helium",
+"b1_ultrahigh_vacuum_chamber"
+],
+"a vacuum keeps the cold in"
+],
+[
+[
+"dehumidifier",
+"vacuum_flask"
+],
+"dry cold storage"
+],
+[
+[
+"b1_ultrahigh_vacuum_chamber",
+"refrigerator"
+],
+"cold behind a vacuum"
+]
+],
+"ev_recombinant_petri_dish": [
+[
+[
+"b3_penicillin_petri_dish",
+"plastic"
+],
+"a dish moulded in plastic"
+],
+[
+[
+"b3_penicillin_petri_dish",
+"glass"
+],
+"a glass dish for mould"
+],
+[
+[
+"b3_penicillin_petri_dish",
+"c_bacteria"
+],
+"bacteria on a plate"
+],
+[
+[
+"b3_penicillin_petri_dish",
+"c_gelatin"
+],
+"jelly for microbes to grow on"
+]
+],
+"ev_recombinant_prosthetic_joint": [
+[
+[
+"c_doctor",
+"laminated_composite"
+],
+"a doctor fits a man-made joint"
+],
+[
+[
+"bone",
+"rotational_molding"
+],
+"a moulded joint in place of bone"
+],
+[
+[
+"c_metal",
+"laminated_composite"
+],
+"metal and plastic wear well together"
+],
+[
+[
+"bioplastic",
+"c_doctor"
+],
+"a material the body accepts"
+]
+],
+"ev_thermal_euv_lithography_lens": [
+[
+[
+"b4_photolithography_stepper",
+"c_mirror"
+],
+"EUV light is steered by mirrors"
+],
+[
+[
+"b4_photolithography_stepper",
+"lens"
+],
+"optics for the stepper"
+],
+[
+[
+"c_mirror",
+"exp26_photolithography_wafer"
+],
+"mirrors draw on the wafer"
+],
+[
+[
+"exp26_photolithography_wafer",
+"lens"
+],
+"a pattern focused on the wafer"
+]
+],
+"ev_wireless_cleanroom_wafer": [
+[
+[
+"c_crystal",
+"c_zirconium_sponge"
+],
+"pure material for a crystal"
+],
+[
+[
+"b3_diode_vacuum_tube",
+"c_zirconium_sponge"
+],
+"pure solid matter takes the tube's place"
+],
+[
+[
+"c_crystal",
+"vacuum_tube"
+],
+"a crystal detector instead of a tube"
+],
+[
+[
+"c_laboratory",
+"c_zirconium_sponge"
+],
+"matter refined until it is pure"
+]
+],
+"b1_dark_field_microscopy": [
+[
+[
+"electric_light",
+"microscope"
+],
+"strong side light"
+],
+[
+[
+"exp28_carbon_filament_bulb",
+"microscope"
+],
+"a lamp beside the stage"
+],
+[
+[
+"b2_ophthalmoscope_mirror",
+"lens"
+],
+"a mirror throws light in from the side"
+],
+[
+[
+"b2_ophthalmoscope_mirror",
+"c_bacteria"
+],
+"thin germs shine on a dark ground"
+]
+],
+"b3_planck_blackbody_curve": [
+[
+[
+"c_heat",
+"max_planck"
+],
+"Planck's law of glowing heat"
+],
+[
+[
+"exp28_carbon_filament_bulb",
+"max_planck"
+],
+"he studied how lamps glow"
+],
+[
+[
+"c_light",
+"max_planck"
+],
+"light comes in small packets"
+],
+[
+[
+"c_furnace",
+"max_planck"
+],
+"a hot oven glows by one law"
+]
+],
+"b6_compass_pocket_brass": [
+[
+[
+"b10_button_brass_shank_craft",
+"compass"
+],
+"small brass work"
+],
+[
+[
+"b6_kaleidoscope_brass_tube",
+"compass"
+],
+"a brass case for the needle"
+],
+[
+[
+"b6_locket_gold_oval",
+"c_magnet"
+],
+"a needle under a hinged lid"
+],
+[
+[
+"b6_kaleidoscope_brass_tube",
+"c_magnet"
+],
+"a needle in a brass case"
+]
+],
+"b7_comb_decorative_tortoiseshell": [
+[
+[
+"b6_hand_mirror_silver_oval",
+"comb"
+],
+"a dressing table set"
+],
+[
+[
+"b6_brooch_enamel_bee",
+"comb"
+],
+"a comb worn as a jewel"
+],
+[
+[
+"b6_hand_mirror_silver_oval",
+"c_scissors"
+],
+"hair is dressed at the mirror"
+],
+[
+[
+"b6_tuning_peg_ivory",
+"c_saw"
+],
+"fine teeth sawn as ivory is"
+]
+],
+"b7_clue_magnifying_glass": [
+[
+[
+"b11_magic_invisible_deck_trick",
+"lens"
+],
+"a prop for a game table"
+],
+[
+[
+"b3_glass_block_masonry",
+"lens"
+],
+"ground from clear glass"
+],
+[
+[
+"b10_vintage_hand_mirror_vanity",
+"glass"
+],
+"clear glass in a hand frame"
+],
+[
+[
+"b11_magic_invisible_deck_trick",
+"glass"
+],
+"a glass for reading marked cards"
+]
+],
+"b7_camper_van_vw_blue": [
+[
+[
+"b4_motel_roadside_neon",
+"c_car"
+],
+"a car to sleep in"
+],
+[
+[
+"b4_jeep_canvas_top",
+"c_bed"
+],
+"a bed under a folding roof"
+],
+[
+[
+"b3_forklift_mast_truck",
+"c_bed"
+],
+"a small works van with a bed"
+],
+[
+[
+"b6_beach_umbrella_stripe",
+"c_car"
+],
+"a car for a holiday by the sea"
+]
+],
+"b10_knitwear_cable_pullover_piece": [
+[
+[
+"b10_knitwear_rib_turtleneck_piece",
+"c_wool"
+],
+"a jumper with twisted cables"
+],
+[
+[
+"b10_knitwear_rib_turtleneck_piece",
+"c_knitting"
+],
+"cables knitted in"
+],
+[
+[
+"b10_knitwear_rib_turtleneck_piece",
+"c_yarn"
+],
+"thick yarn for cables"
+],
+[
+[
+"b7_crochet_hook_aluminum",
+"c_yarn"
+],
+"a hook crosses the stitches"
+]
+],
+"c_nuclear_power": [
+[
+[
+"nuclear_reactor",
+"steam_turbine"
+],
+"the reactor's heat drives a turbine"
+],
+[
+[
+"generator",
+"nuclear_reactor"
+],
+"a reactor runs the generator"
+],
+[
+[
+"b1_nuclear_fission",
+"steam_turbine"
+],
+"split atoms boil water for the turbine"
+],
+[
+[
+"b1_nuclear_fission",
+"c_power_grid"
+],
+"split atoms light a town"
+]
+],
+"c_antenna": [
+[
+[
+"b1_radio_wave",
+"capacitor"
+],
+"a tuned rod picks up the waves"
+],
+[
+[
+"b1_radio_wave",
+"generator"
+],
+"sparks sent out from a rod"
+],
+[
+[
+"b1_radio_wave",
+"copper"
+],
+"a copper rod catches the waves"
+],
+[
+[
+"b1_radio_wave",
+"c_tower"
+],
+"a mast lifts the wire into the waves"
+]
+],
+"c_smartwatch": [
+[
+[
+"b5_barometer_digital_watch",
+"bluetooth"
+],
+"a watch that talks to the phone"
+],
+[
+[
+"b5_barometer_digital_watch",
+"first_commercial_smartphone"
+],
+"phone messages shown on the wrist"
+],
+[
+[
+"b5_swatches_pop_wristwatch",
+"macintosh_computer"
+],
+"a small computer worn as a watch"
+],
+[
+[
+"b5_swatches_pop_wristwatch",
+"first_commercial_smartphone"
+],
+"a phone shrunk to a watch"
+]
+],
+"c_sydney_opera_house": [
+[
+[
+"b4_geodesic_glass_dome",
+"opera"
+],
+"a new kind of roof over an opera stage"
+],
+[
+[
+"b4_container_gantry_crane",
+"c_theatre"
+],
+"tower cranes set the shells over the stages"
+],
+[
+[
+"float_glass",
+"opera"
+],
+"glass walls between the shells and the harbour"
+],
+[
+[
+"c_theatre",
+"computer_aided_design"
+],
+"the shells were worked out on computers"
+]
+],
+"c_self_driving_truck": [
+[
+[
+"c_truck",
+"self_driving_car"
+],
+"car technology moved to freight"
+],
+[
+[
+"b5_lane_keep_camera_array",
+"c_truck"
+],
+"a truck that keeps its own lane"
+],
+[
+[
+"c_electric_truck",
+"self_driving_car"
+],
+"an electric lorry with no driver"
+],
+[
+[
+"autonomous_delivery_robot",
+"c_electric_truck"
+],
+"freight carried without a driver"
+]
+],
+"c_compass_rose": [
+[
+[
+"compass",
+"exp28_portolan_chart"
+],
+"the winds drawn on a sea chart"
+],
+[
+[
+"exp28_portolan_chart",
+"magnetic_compass"
+],
+"needle points marked on the chart"
+],
+[
+[
+"c_nautical_chart",
+"compass"
+],
+"points of the compass on a chart"
+],
+[
+[
+"c_nautical_chart",
+"magnetic_compass"
+],
+"a chart marked for the needle"
+]
+]
+},
+"stage": {},
+"nature": [
+"c_soil",
+"c_sand",
+"c_clay",
+"c_seed",
+"bark_chunk",
+"c_tree",
+"c_leaf",
+"c_root",
+"c_flower",
+"c_mushroom",
+"c_moss",
+"c_river",
+"c_lake",
+"c_volcano",
+"c_insect",
+"c_bee",
+"c_honeycomb",
+"c_wolf",
+"c_deer",
+"c_horse",
+"eras_540",
+"eras_874",
+"c_reindeer",
+"c_hyena",
+"c_bird",
+"c_egg",
+"c_fish",
+"c_meat",
+"c_hide",
+"salt",
+"b0_shell",
+"c_pine",
+"nb_berry",
+"nb_nut",
+"nb_squirrel",
+"nb_mud",
+"nb_dust",
+"nb_lava",
+"nb_volcanic_rock",
+"nb_sandstone",
+"nb_slate_slab",
+"nb_boulder",
+"nb_cliff",
+"nb_marsh",
+"nb_island",
+"nb_stream",
+"nb_shore",
+"nb_sap",
+"nb_birch",
+"nb_willow",
+"nb_vine",
+"nb_reed_bed",
+"nb_tail",
+"nb_stick",
+"nb_pole",
+"nb_trail",
+"nb_tendon",
+"nb_soot",
+"nb_breath",
+"nb_darkness",
+"nb_hillside",
+"nb_animal_fat",
+"nb_vapour",
+"nb_seawater",
+"nb_rainwater",
+"water"
+],
+"everlasting": {
+"abacus": 1970,
+"accounting": null,
+"anatomy": null,
+"animation": null,
+"anvil": null,
+"art": null,
+"artificial_intelligence": null,
+"ash": null,
+"assembly_line": null,
+"astronomy": null,
+"awl": null,
+"axe": null,
+"axle": null,
+"b0_acid": null,
+"b0_arch": null,
+"b0_atom": null,
+"b0_bark": null,
+"b0_battery": null,
+"b0_chain": null,
+"b0_column": null,
+"b0_dome": null,
+"b0_dye": null,
+"b0_electrode": null,
+"b0_electromagnet": null,
+"b0_elephant": null,
+"b0_gas": null,
+"b0_glue": null,
+"b0_granite": null,
+"b0_ivory": null,
+"b0_marble": null,
+"b0_mineral": null,
+"b0_pendulum": null,
+"b0_pigment": null,
+"b0_pipe": null,
+"b0_piston": null,
+"b0_protein": null,
+"b0_pump": null,
+"b0_quartz": null,
+"b0_resin": null,
+"b0_rivet": null,
+"b0_shell": null,
+"b0_snake": null,
+"b0_spring": null,
+"b0_turbine": null,
+"b1_americium": null,
+"b1_amino_acid": null,
+"b1_berkelium": null,
+"b1_beryllium": null,
+"b1_californium": null,
+"b1_chlorophyll": null,
+"b1_curium": null,
+"b1_electroencephalography": null,
+"b1_infrared": null,
+"b1_myosin": null,
+"b1_neon": null,
+"b1_ozone": null,
+"b1_positron": null,
+"b1_radio_wave": null,
+"b1_ultraviolet": null,
+"b1_x_ray": null,
+"ballet": null,
+"bark": null,
+"bark_chunk": null,
+"barometer": null,
+"baseball": null,
+"basket": null,
+"basketball": null,
+"bicycle": null,
+"bitumen": null,
+"blues": null,
+"boat": null,
+"bone": null,
+"bookshelf": null,
+"bow": null,
+"bow_drill": 0,
+"brick": null,
+"bronze": null,
+"buoy": null,
+"button": null,
+"c_actor": null,
+"c_air": null,
+"c_airplane": null,
+"c_algorithm": null,
+"c_almond": null,
+"c_alphabet": null,
+"c_aluminium": null,
+"c_amber": null,
+"c_anchor": null,
+"c_ant": null,
+"c_apple": null,
+"c_archer": 1600,
+"c_architect": null,
+"c_armor": 1650,
+"c_army": null,
+"c_arrow": null,
+"c_arsenic": null,
+"c_asteroid": null,
+"c_audit": null,
+"c_autumn": null,
+"c_bacteria": null,
+"c_baker": null,
+"c_balloon": null,
+"c_bamboo": null,
+"c_bandage": null,
+"c_bank": null,
+"c_barley": null,
+"c_barrel": null,
+"c_basil": null,
+"c_bat": null,
+"c_battle": null,
+"c_beach": null,
+"c_bear": null,
+"c_bed": null,
+"c_bee": null,
+"c_beer": null,
+"c_beeswax": null,
+"c_bell": null,
+"c_bell_pepper": null,
+"c_belt": null,
+"c_binoculars": null,
+"c_bird": null,
+"c_bison": null,
+"c_blanket": null,
+"c_bleach": null,
+"c_blood": null,
+"c_book": null,
+"c_boots": null,
+"c_bottle": null,
+"c_bowl": null,
+"c_bracelet": null,
+"c_brain": null,
+"c_brandy": null,
+"c_brass": null,
+"c_bread": null,
+"c_bread_dough": null,
+"c_bridge": null,
+"c_broth": null,
+"c_bucket": null,
+"c_bulb": null,
+"c_bus": null,
+"c_butcher": null,
+"c_butter": null,
+"c_cabbage": null,
+"c_cake": null,
+"c_calcium": null,
+"c_calligraphy": null,
+"c_camel": null,
+"c_camera": null,
+"c_canal": null,
+"c_cancer": null,
+"c_candle": null,
+"c_canvas": null,
+"c_car": null,
+"c_carbon": null,
+"c_carbon_dioxide": null,
+"c_carpenter": null,
+"c_carpet": null,
+"c_carriage": 1930,
+"c_cashmere": null,
+"c_cast_iron": null,
+"c_castle": 1700,
+"c_cat": null,
+"c_cave": null,
+"c_cedar": null,
+"c_cement": null,
+"c_chair": null,
+"c_cheese": null,
+"c_chickpea": null,
+"c_chili_pepper": null,
+"c_china": null,
+"c_choir": null,
+"c_chord": null,
+"c_chromium": null,
+"c_church": null,
+"c_cider": null,
+"c_circle": null,
+"c_circuit": null,
+"c_circus": null,
+"c_claw": null,
+"c_clay": null,
+"c_cloud": null,
+"c_clover": null,
+"c_coast": null,
+"c_coat": null,
+"c_cocoa_bean": null,
+"c_coconut": null,
+"c_cod": null,
+"c_coffee": null,
+"c_coffee_bean": null,
+"c_comet": null,
+"c_concert": null,
+"c_contract": null,
+"c_coral": null,
+"c_corn": null,
+"c_cotton": null,
+"c_cough": null,
+"c_cow": null,
+"c_cream": null,
+"c_crossbow": 1600,
+"c_crown": null,
+"c_crystal": null,
+"c_cube": null,
+"c_cucumber": null,
+"c_cup": null,
+"c_curtain": null,
+"c_curve": null,
+"c_custard": null,
+"c_cylinder": null,
+"c_dam": null,
+"c_dawn": null,
+"c_day": null,
+"c_debt": null,
+"c_deer": null,
+"c_desert": null,
+"c_diamond": null,
+"c_dice": null,
+"c_dictionary": null,
+"c_doctor": null,
+"c_dog": null,
+"c_donkey": null,
+"c_drawer": null,
+"c_dream": null,
+"c_dress": null,
+"c_duck": null,
+"c_earth": null,
+"c_echo": null,
+"c_egg": null,
+"c_egg_white": null,
+"c_egypt": null,
+"c_electric_plug": null,
+"c_energy": null,
+"c_engine": null,
+"c_engineer": null,
+"c_england": null,
+"c_enzyme": null,
+"c_epic": null,
+"c_equation": null,
+"c_ethiopia": null,
+"c_eye": null,
+"c_fable": null,
+"c_farm": null,
+"c_farmer": null,
+"c_fat": null,
+"c_feather": null,
+"c_field": null,
+"c_fig": null,
+"c_fish": null,
+"c_flask": null,
+"c_flea": null,
+"c_flood": null,
+"c_florence": null,
+"c_flour": null,
+"c_flower": null,
+"c_foot": null,
+"c_football": null,
+"c_force": null,
+"c_forest": null,
+"c_fork": null,
+"c_fortress": null,
+"c_fossil": null,
+"c_foundry": null,
+"c_fox": null,
+"c_france": null,
+"c_fresco": null,
+"c_frog": null,
+"c_fruit": null,
+"c_fur": null,
+"c_furnace": null,
+"c_garden": null,
+"c_garlic": null,
+"c_gasoline": null,
+"c_gelatin": null,
+"c_gene": null,
+"c_geography": null,
+"c_germany": null,
+"c_ghost": null,
+"c_glasses": null,
+"c_gloves": null,
+"c_goat": null,
+"c_gold": null,
+"c_goose": null,
+"c_grammar": null,
+"c_graphite": null,
+"c_greece": null,
+"c_gymnasium": null,
+"c_gypsum": null,
+"c_ham": null,
+"c_harp": null,
+"c_hay": null,
+"c_heart": null,
+"c_heat": null,
+"c_helmet": null,
+"c_hero": null,
+"c_hide": null,
+"c_hill": null,
+"c_history": null,
+"c_hologram": null,
+"c_honey": null,
+"c_honeycomb": null,
+"c_horizon": null,
+"c_horn": null,
+"c_horse": null,
+"c_hospital": null,
+"c_hot_spring": null,
+"c_hotel": null,
+"c_house": null,
+"c_hull": null,
+"c_hunter": null,
+"c_hydrogen": null,
+"c_hyena": null,
+"c_ice": null,
+"c_ice_cream": null,
+"c_iceberg": null,
+"c_india": null,
+"c_ink": null,
+"c_insect": null,
+"c_insurance": null,
+"c_interest": null,
+"c_invoice": null,
+"c_jacket": null,
+"c_japan": null,
+"c_jar": null,
+"c_judge": null,
+"c_kettle": null,
+"c_key": null,
+"c_kimono": null,
+"c_king": null,
+"c_kitchen": null,
+"c_knife": null,
+"c_knight": 1600,
+"c_knitting": null,
+"c_korea": null,
+"c_laboratory": null,
+"c_lake": null,
+"c_lamp": null,
+"c_land": null,
+"c_laptop": null,
+"c_lawyer": null,
+"c_lead": null,
+"c_leaf": null,
+"c_leather": null,
+"c_legend": null,
+"c_lemon": null,
+"c_lentil": null,
+"c_library": null,
+"c_light": null,
+"c_light_bulb": null,
+"c_limestone": null,
+"c_lion": null,
+"c_liver": null,
+"c_london": null,
+"c_love": null,
+"c_lullaby": null,
+"c_lung": null,
+"c_machine_learning": null,
+"c_magazine": null,
+"c_magic": null,
+"c_magnet": null,
+"c_maize": null,
+"c_manure": null,
+"c_maple": null,
+"c_market": null,
+"c_mars": null,
+"c_mask": null,
+"c_mason": null,
+"c_maze": null,
+"c_meat": null,
+"c_melody": null,
+"c_merchant": null,
+"c_mercury": null,
+"c_messenger": 1900,
+"c_metal": null,
+"c_metronome": null,
+"c_microphone": null,
+"c_milk": null,
+"c_mill": null,
+"c_millet": null,
+"c_mine": null,
+"c_miner": null,
+"c_mint": null,
+"c_mirror": null,
+"c_monk": null,
+"c_moon": null,
+"c_morse_code": 1999,
+"c_mosquito": null,
+"c_moss": null,
+"c_moth": null,
+"c_motor": null,
+"c_mountain": null,
+"c_muscle": null,
+"c_museum": null,
+"c_mushroom": null,
+"c_myth": null,
+"c_nail": null,
+"c_natural_gas": null,
+"c_necklace": null,
+"c_nerve": null,
+"c_nest": null,
+"c_newspaper": null,
+"c_nickel": null,
+"c_night": null,
+"c_nitrogen": null,
+"c_novel": null,
+"c_nurse": null,
+"c_oak": null,
+"c_oat": null,
+"c_observatory": null,
+"c_ocean": null,
+"c_oil": null,
+"c_olive_oil": null,
+"c_onion": null,
+"c_orange": null,
+"c_orbit": null,
+"c_orchard": null,
+"c_organ": null,
+"c_oven": null,
+"c_owl": null,
+"c_ox": null,
+"c_oxygen": null,
+"c_palace": null,
+"c_palm": null,
+"c_parchment": 1700,
+"c_paris": null,
+"c_pea": null,
+"c_pen": null,
+"c_perfume": null,
+"c_philosophy": null,
+"c_photographer": null,
+"c_pig": null,
+"c_pigeon": null,
+"c_pine": null,
+"c_plane": null,
+"c_planet": null,
+"c_plaster": null,
+"c_plate": null,
+"c_platinum": null,
+"c_play": null,
+"c_playground": null,
+"c_poem": null,
+"c_pond": null,
+"c_portugal": null,
+"c_post_office": null,
+"c_potter": null,
+"c_pressure": null,
+"c_priest": null,
+"c_prison": null,
+"c_probability": null,
+"c_programmer": null,
+"c_proverb": null,
+"c_pyramid": null,
+"c_queen": null,
+"c_quill": 1850,
+"c_rabbit": null,
+"c_race": null,
+"c_rain": null,
+"c_receipt": null,
+"c_reed": null,
+"c_reindeer": null,
+"c_rice": null,
+"c_riddle": null,
+"c_rifle": null,
+"c_ring": null,
+"c_river": null,
+"c_robot": null,
+"c_rome": null,
+"c_roof": null,
+"c_root": null,
+"c_rose": null,
+"c_rubber": null,
+"c_ruby": null,
+"c_russia": null,
+"c_sack": null,
+"c_sadness": null,
+"c_sailor": null,
+"c_sand": null,
+"c_saw": null,
+"c_school": null,
+"c_scientist": null,
+"c_scissors": null,
+"c_scotland": null,
+"c_screen": null,
+"c_screw": null,
+"c_seal": null,
+"c_seed": null,
+"c_selenium": null,
+"c_sensor": null,
+"c_server": null,
+"c_sesame": null,
+"c_shadow": null,
+"c_sheep": null,
+"c_shelf": null,
+"c_shepherd": null,
+"c_shield": 1600,
+"c_ship": null,
+"c_shipyard": null,
+"c_shirt": null,
+"c_shoe": null,
+"c_shovel": null,
+"c_siberia": null,
+"c_silk": null,
+"c_silkworm": null,
+"c_silver": null,
+"c_singer": null,
+"c_skin": null,
+"c_sky": null,
+"c_sled": null,
+"c_snow": null,
+"c_soap": null,
+"c_socks": null,
+"c_sodium": null,
+"c_soil": null,
+"c_solder": null,
+"c_soldier": null,
+"c_song": null,
+"c_soup": null,
+"c_soybean": null,
+"c_spain": null,
+"c_sphere": null,
+"c_sphinx": 0,
+"c_spinach": null,
+"c_spiral": null,
+"c_spool": null,
+"c_stadium": null,
+"c_stage": null,
+"c_star": null,
+"c_starch": null,
+"c_stew": null,
+"c_stomach": null,
+"c_storm": null,
+"c_story": null,
+"c_stove": null,
+"c_straw": null,
+"c_sugar": null,
+"c_sugarcane": null,
+"c_sulfur": null,
+"c_summer": null,
+"c_sun": null,
+"c_surgery": null,
+"c_sweden": null,
+"c_switch": null,
+"c_switzerland": null,
+"c_sword": 1900,
+"c_table": null,
+"c_tailor": null,
+"c_tax": null,
+"c_tea": null,
+"c_tea_leaf": null,
+"c_teacher": null,
+"c_television": null,
+"c_temple": null,
+"c_tennis": null,
+"c_theatre": null,
+"c_thread": null,
+"c_tin": null,
+"c_tissue": null,
+"c_titanium": null,
+"c_tomato": null,
+"c_tooth": null,
+"c_towel": null,
+"c_tower": null,
+"c_train": null,
+"c_tram": null,
+"c_tree": null,
+"c_truck": null,
+"c_trumpet": null,
+"c_truth": null,
+"c_tungsten": null,
+"c_turquoise": null,
+"c_university": null,
+"c_uranium": null,
+"c_valley": null,
+"c_vampire": null,
+"c_vegetable": null,
+"c_venice": null,
+"c_vienna": null,
+"c_vinegar": null,
+"c_vineyard": null,
+"c_vise": null,
+"c_vitamin": null,
+"c_volcano": null,
+"c_wagon": 1930,
+"c_wall": null,
+"c_walnut": null,
+"c_war": null,
+"c_warehouse": null,
+"c_wasp": null,
+"c_water": null,
+"c_wave": null,
+"c_weaver": null,
+"c_wheat": null,
+"c_whisk": null,
+"c_wind": null,
+"c_window": null,
+"c_wine": null,
+"c_wine_press": 1900,
+"c_wing": null,
+"c_winter": null,
+"c_wire": null,
+"c_wisdom": null,
+"c_wizard": null,
+"c_wolf": null,
+"c_wool": null,
+"c_worm": null,
+"c_wound": null,
+"c_wrench": null,
+"c_yarn": null,
+"c_year": null,
+"c_yeast": null,
+"c_yogurt": null,
+"c_zinc": null,
+"calculus": null,
+"calendar": null,
+"campfire": null,
+"capacitor": null,
+"cart": 1930,
+"cello": null,
+"celluloid": 1950,
+"chalk": null,
+"charcoal": null,
+"chemistry": null,
+"chess": null,
+"chisel": null,
+"cinema": null,
+"city": null,
+"clay": null,
+"clay_tablet": 100,
+"clock": null,
+"cloth": null,
+"coal": null,
+"codex": 1500,
+"comb": null,
+"compass": null,
+"computer": null,
+"concrete": null,
+"contact_lens": null,
+"cooperation": null,
+"copper": null,
+"cordage": null,
+"cryptography": null,
+"cutting": -3000,
+"data": null,
+"database": null,
+"diesel_engine": null,
+"digging_stick": -1000,
+"diode": null,
+"dragon": null,
+"drill": null,
+"dumpling": null,
+"dynamo": null,
+"electric_motor": null,
+"electricity": null,
+"electrolysis": null,
+"electron": null,
+"elevator": null,
+"ellipse": null,
+"envelope": null,
+"eras_540": 1627,
+"eras_874": -2000,
+"exp28_camera_obscura": 1850,
+"exp28_clarinet": null,
+"exp28_flywheel": null,
+"exp28_leyden_jar": 1850,
+"exp28_magic_lantern": 1910,
+"exp28_siphon": null,
+"exp28_tuning_fork": null,
+"exp28_zoetrope": 1900,
+"experiment": null,
+"factory": null,
+"fence": null,
+"fermentation": null,
+"fiber": null,
+"film_editing": null,
+"fire": null,
+"fishing_net": null,
+"flint": null,
+"flour": null,
+"flute": null,
+"freezer": null,
+"gear": null,
+"generator": null,
+"geometry": null,
+"glass": null,
+"grape": null,
+"grass": null,
+"gunpowder": null,
+"gyroscope": null,
+"hammer": null,
+"hammock": null,
+"harpoon": 1950,
+"harpsichord": null,
+"hearing_aid": null,
+"insulin": null,
+"integrated_circuit": null,
+"iron": null,
+"irrigation": null,
+"jazz": null,
+"joystick": null,
+"kiln": null,
+"ladder": null,
+"language": null,
+"laser": null,
+"lathe": null,
+"law": null,
+"lens": null,
+"lever": null,
+"lighthouse": null,
+"lightning": null,
+"lime": null,
+"linen": null,
+"locomotive": null,
+"logarithm": null,
+"loom": null,
+"maps": null,
+"mathematics": null,
+"measurement": null,
+"medicine": null,
+"memory": null,
+"microscope": null,
+"milling_machine": null,
+"money": null,
+"mortar": null,
+"mortar_and_pestle": null,
+"movable_type": 1975,
+"mudbrick": 1900,
+"music": null,
+"nb_animal_fat": null,
+"nb_artisan": null,
+"nb_ball": null,
+"nb_beef": null,
+"nb_berry": null,
+"nb_birch": null,
+"nb_bishop": null,
+"nb_board": null,
+"nb_brake": null,
+"nb_cage": null,
+"nb_camp": null,
+"nb_cargo": null,
+"nb_catalyst": null,
+"nb_chemist": null,
+"nb_chessboard": null,
+"nb_coil": null,
+"nb_compressor": null,
+"nb_cork": null,
+"nb_court": null,
+"nb_craft": null,
+"nb_crank": null,
+"nb_cushion": null,
+"nb_diver": null,
+"nb_dough": null,
+"nb_dust": null,
+"nb_emperor": 1950,
+"nb_friend": null,
+"nb_grain": null,
+"nb_guard": null,
+"nb_guest": null,
+"nb_handle": null,
+"nb_hardwood": null,
+"nb_hemp": null,
+"nb_hinge": null,
+"nb_indigo": null,
+"nb_jewel": null,
+"nb_joint": null,
+"nb_juice": null,
+"nb_ledger": null,
+"nb_loan": null,
+"nb_meal": null,
+"nb_mould": null,
+"nb_mud": null,
+"nb_nut": null,
+"nb_office": null,
+"nb_page": null,
+"nb_painter": null,
+"nb_pastry": null,
+"nb_pasture": null,
+"nb_photograph": null,
+"nb_playing_card": null,
+"nb_pole": null,
+"nb_polymer": null,
+"nb_pork": null,
+"nb_puzzle": null,
+"nb_rook": null,
+"nb_sandstone": null,
+"nb_sap": null,
+"nb_sculptor": null,
+"nb_seawater": null,
+"nb_shop": null,
+"nb_soot": null,
+"nb_spice": null,
+"nb_stick": null,
+"nb_stopwatch": null,
+"nb_strap": null,
+"nb_string": null,
+"nb_team": null,
+"nb_timber": null,
+"nb_toy": null,
+"nb_traveller": null,
+"nb_tube": null,
+"nb_vine": null,
+"nb_wax": null,
+"nb_wick": null,
+"nb_willow": null,
+"needle": null,
+"net": null,
+"neural_network": null,
+"neutrino": null,
+"neutron": null,
+"notebook": null,
+"oar": null,
+"opera": null,
+"optics": null,
+"paper": null,
+"paper_money": null,
+"papyrus": 1000,
+"parabola": null,
+"particle_accelerator": null,
+"pasta": null,
+"peg": null,
+"pencil": null,
+"periodic_table": null,
+"pestle": null,
+"petri_dish": null,
+"photosynthesis": null,
+"physics": null,
+"piano": null,
+"plant": null,
+"plastic": null,
+"pliers": null,
+"plumb_bob": null,
+"plywood": null,
+"pocket_watch": null,
+"porcelain": null,
+"postage_stamp": null,
+"potter_s_wheel": null,
+"pottery": null,
+"pressure_cooker": null,
+"printing_press": null,
+"programming": null,
+"projector": null,
+"proton": null,
+"protractor": null,
+"pulley": null,
+"quadrant": 1800,
+"quantum_mechanics": null,
+"quarry": null,
+"radio": null,
+"raft": null,
+"railway": null,
+"red_ochre": null,
+"refrigerator": null,
+"relay": null,
+"rice_cooker": null,
+"road": null,
+"rope": null,
+"ruler": null,
+"rx_ink": null,
+"rx_mould": null,
+"rx_mud": null,
+"sail": null,
+"salt": null,
+"sand": null,
+"sandal": null,
+"satellite": null,
+"saxophone": null,
+"senate": null,
+"sewing_machine": null,
+"shelter": null,
+"silicon": null,
+"software": null,
+"soil": null,
+"spear": 1700,
+"spinning_wheel": 1900,
+"sponge": null,
+"spoon": null,
+"stapler": null,
+"statistics": null,
+"steam": null,
+"steam_engine": 1960,
+"steam_turbine": null,
+"steel": null,
+"stick": null,
+"stirrup": null,
+"stock_exchange": null,
+"stone": null,
+"submarine": null,
+"sundial": null,
+"sunglasses": null,
+"sunspot": null,
+"symphony": null,
+"syringe": null,
+"telegraph": 1960,
+"telephone": null,
+"telescope": null,
+"tent": null,
+"terracotta": null,
+"thatch": null,
+"thermometer": null,
+"toothbrush": null,
+"torch": null,
+"trade": null,
+"transistor": null,
+"treaty": null,
+"typewriter": 1990,
+"umbrella": null,
+"vacuum_flask": null,
+"vacuum_tube": 1975,
+"video_game": null,
+"village": null,
+"violin": null,
+"washing_machine": null,
+"water": null,
+"water_clock": 1400,
+"wheel": null,
+"wind_turbine": null,
+"windmill": null,
+"wood": null,
+"writing": null
+}
+}

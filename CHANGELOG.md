@@ -1,3 +1,10 @@
+## Ways made by a formula, impossible things out (2026-12-27)
+- `lib/recipe-cards`, `data/recipe-cards`: 155 hand-written cards and a formula that makes ways from the kind of a thing, its time and how close two things are in meaning. New items go through the same check: `tools/recipe-cards/README.md`.
+- An old thing still in use (fire) may join a thing of the time. Each way holds something of its own time, and one old thing stands in two ways of an item at most.
+- Taken out: 38,175 things dated before their kind could exist (`data/expansion/absurd.json`) and 8,476 that no way could reach (`waiting.json`). Lists, ids and descriptions are untouched. A saved game loses those things when it loads.
+- 148 new things; 127 of them have no drawing of their own yet. 4,489 items still have fewer than four ways.
+- Switches: `NEXT_PUBLIC_RECIPE_CARDS=off`, `NEXT_PUBLIC_ABSURD=on`, `NEXT_PUBLIC_WAITING=on`.
+
 ## The galaxy (2026-12-27)
 - Earth tab, new button "The galaxy": the Milky Way at true size, from a planet to the whole disc. 2,495,421 measured stars, 7,306 planets, 12,206 nebulae, clusters, pulsars and black holes, each with its name when one comes near. A search box, a click on a star or a name flies there.
 - It opens as the galaxy is now, with the player's own scale. Slide past 2, or press Play, for one possible future: Dyson shells (the game's own) round star after star, up to 3. This is a view: the player's scale still ends at 2.

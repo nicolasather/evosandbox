@@ -1,0 +1,236 @@
+Grain|-9000|material|Hard seeds of cereal grasses, good for keeping.|wheat, barley, grass, seed, rice/sickle, hammerstone, stone, sun, basket, stone knife
+Dough|-8000|material|Flour and water worked into a soft mass.|flour, grain, wheat, barley/water, stone, wooden bowl, milk, clay vessel
+Berry|-100000|biology|A small juicy fruit from a bush.|plant, flower, forest area, seed/bee, seed, bird, water, moss, forest area
+Nut|-100000|biology|A dry fruit in a hard shell.|tree, forest area, oak/flower, stone, hammerstone, notched stick, seed
+Squirrel|-100000|biology|A small climbing animal that hides nuts.|nut, seed, walnut, hazelnut/tree, forest area, oak, pine
+Herb|-60000|biology|A leafy plant used for taste or healing.|plant, leaf, seed, flower/water, soil, sun, stone knife, garden
+Spice|-6000|material|Dried plant parts that give food its taste.|herb, pepper, seed, bark chunk, root/sun, mortar and pestle, fire, stone
+Juice|-8000|biology|Liquid pressed from fruit.|fruit, grape, berry, apple, orange/stone, water, clay vessel, mortar and pestle, cup
+Meal|-8000|material|Grain ground coarse.|grain, wheat, barley, corn/stone, mortar and pestle, millstone, sandstone
+Mud|-300000|material|Earth soaked with water.|soil, clay, river, lake/water, rain, river, lake, soil, clay
+Dust|-300000|material|Fine dry powder of earth.|soil, sand, clay/wind, sun, stone, broom, hammerstone
+Lava|-300000|material|Melted rock that flows from a volcano.|volcano/fire, stone, stone chunk, heated stone, mountain
+Volcanic Rock|-300000|material|Rock made when lava cools.|lava, volcano/water, rain, stone, wind, ocean
+Sandstone|-300000|material|Rock made of sand pressed together.|sand/stone, water, clay, river, desert, sediment chunk
+Slate Slab|-300000|material|A flat piece of rock that splits in sheets.|stone chunk, clay, mud/stone, hammerstone, lever, mountain
+Boulder|-300000|material|A very large rounded rock.|stone, stone chunk/river, mountain, stone chunk, glacier
+Cliff|-300000|knowledge|A steep face of rock.|stone, mountain, stone chunk/ocean, river, wind, beach
+Meadow|-300000|knowledge|Open ground of grass and flowers.|grass, flower/flower, plant, seed, bee, rain
+Marsh|-300000|knowledge|Wet ground where reeds grow.|water, mud, lake, river/grass, reed, moss, plant
+Island|-300000|knowledge|Land with water all round.|ocean, lake/volcano, sand, stone, mountain
+Stream|-300000|knowledge|A small river.|water, rain, river, spring seep/hill, mountain, stone, valley
+Shore|-300000|knowledge|Where the land meets the sea.|ocean, lake, water/sand, stone, beach, shell
+Sap|-300000|material|The juice that runs in trees.|tree, pine, bark chunk, birch/stone knife, stone flake, sharp stone, axe, clay vessel
+Birch|-100000|biology|A tree with white peeling bark.|seed, tree/forest area, forest, rain, soil, snow
+Willow|-100000|biology|A tree with long thin branches that grows by water.|seed, tree/river, lake, water, marsh
+Vine|-100000|biology|A climbing plant.|plant, seed/tree, wall, stone, sun, rain
+Reed Bed|-100000|biology|Reeds growing thick in shallow water.|reed, plant, grass/water, marsh, lake, river
+Tail|-100000|biology|The part at the end of an animal's back.|horse, wolf, bird, fish, deer/stone knife, stone flake, sharp stone, stone tool
+Tusk|-100000|material|A long tooth of a mammoth or an elephant.|mammoth, elephant, boar/stone knife, hammerstone, spear, stone tool, handaxe
+Skin Bag|-60000|technology|A bag made from one hide.|hide, leather, scraped hide/sinew chunk, needle, cordage, fibre, stone knife
+Stick|-300000|material|A branch broken to length.|wood, tree, willow, birch/stone, stone knife, wind, sharp stone, hammerstone
+Pole|-300000|material|A long straight piece of wood.|stick, tree, wood, birch/stone knife, stone tool, handaxe, stone flake, axe
+Trail|-300000|knowledge|A path worn by feet.|deer, horse, hunter, wolf/forest area, plain area, hill, grass, mud
+Camp|-300000|society|A place where people stay for some nights.|fire, shelter, campfire, hearth/shelter, hunter, family, forest area, river
+Trap|-40000|technology|A device that catches an animal.|cordage, net, pit, stick, rope/stick, meat, game trail, trail, berry
+Pit|-60000|technology|A hole dug in the ground.|soil, clay, sand/digging stick, shovel, hoe, antler, shovel handle
+String|-40000|material|Thin twisted cord.|fibre, plant thread, flax, sinew chunk, hemp, grass, bark chunk/fibre, spindle whorl, wax, stick, twisted strand, water
+Strap|-20000|material|A flat strip that holds or carries.|leather, hide, scraped hide/stone knife, needle, stone flake, knife, awl
+Flax|-9000|biology|A blue-flowered plant grown for its stem fibre.|plant, seed, flower, fibre/soil, water, field, garden, sun
+Hemp|-8000|biology|A tall plant with strong stem fibre.|plant, seed, fibre/soil, water, field, garden, sun
+Yarn|-10000|material|Fibre spun long and even.|wool, cotton, flax, fibre, silk/spindle whorl, spinning wheel, hand, stick
+Lace|1500|culture|Fine openwork made of thread.|thread, linen, silk, cotton/needle, bobbin, pillow, pin
+Velvet|1300|material|Cloth with a soft short pile.|silk, cotton, thread/loom, knife, dye, weaving
+Satin|1100|material|Silk cloth with a shiny face.|silk, thread, yarn/loom, dye, weaving, shuttle
+Denim|1850|material|Strong blue cotton cloth.|cotton, thread, yarn/indigo, loom, dye, weaving
+Cushion|-3000|culture|A soft bag to sit or lean on.|cloth, feather, wool, leather, straw/needle, thread, cotton, wool, feather
+Tendon|-300000|biology|The cord that ties muscle to bone.|deer, meat, horse, aurochs/stone knife, bone, stone flake, sharp stone
+Handle|-60000|technology|The part of a tool that the hand holds.|wood, bone, antler, stick, horn/stone knife, sinew chunk, sand, cordage, leather
+Blade|-50000|technology|A long thin cutting edge.|flint, obsidian, bronze, iron, steel/hammerstone, antler, whetstone, hammer, anvil, stone
+Edge Tool|-40000|technology|Any tool that cuts with an edge.|blade, flint, bronze, iron/handle, whetstone, wood, stone, sand
+Timber|-8000|material|Tree trunks cut for building.|tree, wood, oak, pine/axe, saw, stone axe, wedge, handaxe
+Board|-6000|material|Wood split or sawn flat.|timber, wood, oak, pine/saw, wedge, axe, adze, plane
+Joint|-6000|engineering|A place where two parts are fitted together.|wood, timber, board, stone/chisel, peg, nail, glue, saw
+Hinge|-2500|engineering|Two parts that turn on a pin.|bronze, iron, wood, leather/pin, door, nail, hammer, rivet
+Rim|-3000|engineering|The outer ring of a wheel or a vessel.|wheel, wood, bronze, iron/hammer, clay, fire, spoke, nail, water
+Spoke|-2000|engineering|A bar that joins the hub of a wheel to its rim.|wood, wheel, timber/axe, knife, chisel, axle, saw
+Crank|-100|engineering|A bent arm that turns a shaft.|iron, axle, wood, handle/hammer, handle, wheel, lever
+Pedal|1500|engineering|A lever worked by the foot.|lever, wood, iron, board/foot, spring, crank, loom, axle
+Hook|-30000|technology|A bent piece that catches or holds.|bone, bronze, iron, shell, antler/stone flake, fire, hammer, stone knife, sand
+Chain|-225|engineering|Rings of metal linked in a row.|iron, bronze, ring, wire/hammer, fire, anvil, ring, forge
+Nail|-3400|technology|A metal pin that holds wood together.|bronze, copper, iron, wire/hammer, fire, anvil, forge
+Harness|-3000|technology|Straps that let an animal pull.|leather, strap, rope, hide/horse, ox, buckle, needle, donkey
+Bridle|-1500|technology|Straps on a horse's head to guide it.|leather, strap, rope/horse, bronze, iron, buckle
+Plank Boat|-3000|engineering|A boat built of boards.|board, timber, wood/rope, pitch, tar chunk, nail, adze
+Raft|-40000|technology|Logs or reeds tied together to float.|wood, timber, reed, bamboo, pole/rope, cordage, river, fibre, lake
+Cage|-3000|technology|A box of bars that holds an animal.|stick, wood, wire, bamboo, iron/rope, bird, wire, hammer, cordage
+Pail|-3000|technology|An open vessel with a handle.|wood, bronze, leather, tin, board/handle, hoop, rope, water, rivet
+Tub|-2000|technology|A wide open vessel for washing.|board, wood, clay, bronze, iron/water, hoop, soap, hammer, kiln
+Crate|1800|technology|A box of boards for carrying goods.|board, wood, timber/nail, hammer, straw, rope
+Barrel Stave|-300|technology|A curved board that forms the side of a barrel.|board, oak, timber/fire, water, drawknife, plane, axe
+Bobbin|-3000|technology|A small spool for thread.|wood, bone, clay/thread, yarn, knife, string, lathe
+Mould|-3000|technology|A hollow form that gives its shape to what is poured in.|clay, stone, sand, wax/fire, bronze, stone, chisel, copper
+Wax|-4000|material|What bees build with, melted and cleaned.|beeswax, honeycomb/fire, heated stone, water, cloth, clay vessel
+Wick|-3000|technology|The cord in a lamp or candle that burns.|cotton, flax, fibre, string, thread, reed/oil, wax, tallow, lamp
+Soot|-300000|material|Black powder left by smoke.|fire, wood, smoke, campfire, lamp, torch/stone, cave, wood, oil, resin
+Coke|1620|material|Coal baked until only carbon is left.|coal/furnace, oven, fire, kiln, brick
+Rust|-1200|material|Red crust that forms on wet iron.|iron, steel, nail/water, rain, air, ocean, salt
+Wrought Iron|-1200|material|Iron hammered while hot.|iron, iron ore, ingot/hammer, anvil, fire, charcoal, forge
+Iron Rod|-500|material|A long bar of iron.|iron, wrought iron, ingot/hammer, anvil, forge, fire
+Tube|-2500|engineering|A long hollow body.|copper, bamboo, clay, bronze, reed, glass/hammer, fire, stick, drill, kiln
+Glass Tube|1650|science|A thin pipe of glass.|glass, sand/fire, furnace, blowpipe, tube
+Hose|1650|technology|A bendable pipe for water.|leather, rubber, canvas, pipe/water, pump, rivet, thread
+Pump Handle|1500|engineering|The lever that works a pump.|iron, wood, lever/pump, water, hammer
+Capsule|1833|science|A small closed case.|gelatin, glass, sugar/medicine, powder, oil, mould
+Crank Wheel|1000|engineering|A wheel turned by a crank.|wheel, crank/crank, axle, handle, wood
+Catalyst|1835|science|A substance that speeds a reaction and is not used up.|platinum, iron, acid, metal, nickel/chemistry, laboratory, hydrogen, oxygen, acid
+Polymer|1907|material|A material of very long molecules.|plastic, rubber, celluloid, oil, cellulose/chemistry, laboratory, heat, acid, catalyst
+Epoxy|1936|material|A strong glue that hardens when two parts are mixed.|polymer, plastic, resin, glue/chemistry, laboratory, acid, catalyst
+Acrylic|1933|material|A clear light plastic.|plastic, polymer, resin/acid, laboratory, mould, catalyst
+Silica|1800|material|The stuff of sand and quartz.|sand, quartz, flint/acid, chemistry, water, laboratory
+Filament|1879|technology|A thin thread that glows when current runs through it.|carbon, tungsten, cotton, bamboo, wire/electricity, glass, vacuum, battery
+Circuit Board|1936|technology|A plate that joins electric parts with copper paths.|copper, wire, plastic, resistor/plastic, solder, resistor, capacitor, epoxy
+Printed Page|1450|culture|A sheet marked by a printing press.|paper, ink, movable type/printing press, movable type, book, ink
+Page|-200|culture|One side of a leaf in a book.|paper, papyrus, parchment, book/ink, pen, knife, book, brush
+Booklet|1500|culture|A thin book of a few sheets.|page, paper, printed page/thread, printing press, needle, glue
+Folder|1850|culture|A folded cover that keeps papers together.|cardboard, paper, leather/office, knife, glue, page
+Cardboard|1817|material|Thick stiff paper.|paper, pulp, wood pulp/glue, press, paper mill, water
+Carton|1880|technology|A box of folded cardboard.|cardboard, paper/glue, knife, printing press, scissors
+Picture|-30000|culture|A likeness drawn or painted on a surface.|pigment, red ochre, charcoal, paint, ink/cave, cave area, wall, paper, brush, canvas
+Picture Frame|1200|culture|A border that holds a picture.|wood, board, picture/picture, nail, saw, glue, gold leaf
+Sculpture|-35000|culture|A figure cut, shaped or cast.|stone, clay, ivory, marble, bronze, wood/stone tool, chisel, hammer, knife, fire
+Doll|-2000|culture|A small figure of a person for play.|clay, wood, cloth, straw, bone/child, knife, thread, paint, string
+Toy|-2500|culture|A thing made for play.|wood, clay, doll, ball, tin/child, wheel, string, paint, spring
+Puzzle|-250|culture|A game that asks for a clever answer.|board, riddle, picture, wood/riddle, game, saw, mathematics
+Jigsaw|1760|culture|A picture cut into pieces to be put together.|puzzle, picture, map, board/saw, wood, map, cardboard
+Ball|-2500|culture|A round thing to throw, roll or kick.|leather, hide, cloth, rubber, clay, wool/string, needle, feather, straw, thread
+Dance|-9000|culture|Moving the body to a beat.|music, song, drum, rhythm/drum, fire, ritual, flute, festival
+Dancer|-3300|culture|A person who dances.|dance, music/music, stage, costume, temple, drum
+Song Book|1500|culture|A book of songs.|song, book, paper/ink, book, printing press, choir
+Harmonica|1821|culture|A small instrument played by blowing over reeds.|reed, brass, wood/accordion, metal, music, spring, comb
+Snare Drum|1650|culture|A drum with strings that rattle under it.|drum, wood, hide/string, stick, wire, rope
+Bass Guitar|1935|culture|A guitar for the lowest notes.|guitar, electric guitar, double bass/amplifier, string, wood, magnet
+Record Player|1895|technology|A machine that plays sound from a disc.|gramophone, phonograph, vinyl record/needle, motor, spring, loudspeaker, horn
+Stereo|1933|technology|Sound from two sides at once.|loudspeaker, record player, microphone, amplifier/record player, amplifier, radio, headphone
+Phone|1876|technology|A device that carries the voice along a wire.|microphone, wire, telegraph, electromagnet/electricity, bell, battery, telegraph, copper wire
+Photograph|1826|technology|A picture made by light.|camera, light, silver, camera obscura/paper, lens, glass, silver, acid
+Stopwatch|1776|technology|A watch that can be started and stopped.|watch, pocket watch, clock/spring, gear, button, race
+Wall Clock|1400|technology|A clock that hangs on a wall.|clock, gear, pendulum/wall, bell, weight, wood, iron
+Alarm|1500|technology|A signal that wakes or warns.|bell, clock, whistle/clock, hammer, spring, wall clock
+Compressor|1799|engineering|A machine that squeezes air.|piston, pump, cylinder, steam engine/air, motor, valve, steam, steel
+Launcher|1230|technology|A device that sends something flying.|bow, gunpowder, bamboo, catapult, tube/arrow, rocket, gunpowder, spring
+Brake|1838|engineering|A part that slows a wheel.|wood, iron, leather, lever/wheel, wagon, train, lever, cable
+Rail Track|1767|engineering|Two iron bars laid for wheels to run on.|iron, wrought iron, timber, steel/timber, wagon, gravel, hammer, nail
+Railing|-500|engineering|A low fence of bars.|iron, wood, stone, bronze/stairs, hammer, bridge, nail
+Bar|-3000|material|A long solid piece of metal or wood.|bronze, copper, iron, wood/hammer, anvil, fire, mould
+Road Paving|-2600|engineering|A hard top laid on a road.|stone, brick, gravel, slate slab/road, sand, hammer, cement, mortar
+Highway|1920|engineering|A wide road for fast traffic.|road, asphalt, concrete/car, steel, bridge, bulldozer, truck
+Doorway|-9000|engineering|An opening to walk through.|wall, timber, stone, mudbrick/house, door, timber, wood
+Room|-9000|society|One closed part of a house.|wall, house, mudbrick/door, house, floor, window, wall
+Roof Tile|-3000|engineering|A fired plate that covers a roof.|clay, terracotta/kiln, roof, fire, mould, sand
+Building|-9500|engineering|A lasting structure with walls and a roof.|stone, brick, timber, mudbrick, wall/roof, wall, clay, architect, door
+Office|-500|society|A room where records and accounts are kept.|room, desk, book, clay tablet, house/paper, scribe, ink, clerk, book
+Shop|-600|society|A place where goods are sold.|market, house, merchant, room/coin, merchant, bread, pottery, sign
+Restaurant Table|1780|society|A table where guests are served meals.|table, wood/chef, plate, waiter, soup, candle
+Stage|-500|culture|A raised place for players.|wood, board, timber, stone/actor, theatre, play, music, dance
+Court|-2000|society|A place where cases are judged.|law, judge, king, justice/house, judge, lawyer, clay tablet, city
+Judge|-2000|society|A person who decides cases by law.|law, court, king, justice/court, scale, clay tablet, book, justice
+Artisan|-5000|society|A person skilled at making things by hand.|pottery, craft, tool, hammer, loom/workshop, village, hammer, clay, market
+Craft|-5000|culture|Skill in making things by hand.|pottery, weaving, basket, tool/clay, artisan, wood, loom, knife
+Trader|-5000|society|A person who buys in one place and sells in another.|trade, market, obsidian, salt, shell/boat, donkey, road, coin, camel
+Traveller|-3000|society|A person on a journey.|road, map, boat, horse, trail/road, sandal, bread, camel, inn
+Guest|-3000|society|A person who is welcomed into a house.|traveller, family, house, friend/bread, house, inn, table, fire
+Friend|-40000|society|A person one likes and trusts.|people, family, story, hunter/fire, campfire, song, food, bread
+Child|-300000|society|A young person.|family, mother, homo sapiens/mother, family, milk, camp, shelter
+Mother|-300000|society|A woman who has a child.|family, homo sapiens/child, fire, milk, shelter, camp
+Emperor|-221|society|A ruler over many lands.|king, empire, crown/army, palace, throne, crown, empire
+Physicist|1840|science|A person who studies matter and energy.|physics, science, experiment/laboratory, mathematics, light, magnet
+Chemist|1661|science|A person who studies what things are made of.|chemistry, alchemy, science/laboratory, flask, acid, fire
+Inventor|1420|science|A person who makes a thing that was not there before.|patent, engineer, idea, machine/machine, workshop, wood, drawing, gear
+Painter|-30000|culture|A person who paints.|paint, red ochre, picture, pigment/brush, cave, canvas, charcoal
+Sculptor|-2600|culture|A person who makes sculptures.|sculpture, stone, clay, marble/chisel, hammer, bronze, temple
+Diver|-4500|society|A person who works under water.|ocean, pearl, shell, water/rope, boat, stone, sponge, basket
+Sailor|-3000|society|A person who works on a ship.|ship, boat, sail, ocean/rope, sail, wind, star, oar
+Rider|-3500|society|A person on horseback.|horse, saddle/bridle, saddle, rope, leather, plain area
+Guard|-2500|society|A person who watches over a place.|spear, wall, shield, soldier/gate, night, dog, spear, palace
+Audience|-500|society|The people who watch or listen.|theatre, stage, story, play/theatre, music, city, drum
+Team|-700|society|People who play or work together.|game, ball, race, soldier/ball, stadium, rope, race
+Cargo|-3000|economy|Goods carried by ship, cart or air.|grain, pottery, timber, salt, cloth/boat, ship, cart, rope, donkey
+Parcel|1500|economy|Something wrapped to be sent.|paper, cloth, box/string, post, wax, rope, ship
+Contract|-2300|economy|A promise put in writing.|clay tablet, law, trade, paper, writing/seal, merchant, ink, witness, silver
+Debt|-2400|economy|What must be paid back.|silver, grain, coin, loan, contract/clay tablet, merchant, bank, temple
+Loan|-2000|economy|Money or goods lent for a time.|silver, grain, coin, money/merchant, temple, contract, bank
+Ledger|-2000|economy|A book of what came in and went out.|clay tablet, papyrus, paper, book/trade, merchant, ink, coin, grain
+Price|-3000|economy|What must be given for a thing.|silver, coin, grain, trade, market/market, merchant, scale, clay tablet, trade
+Copper Wire|-2000|material|Copper drawn out long and thin.|copper, ingot, copper rod/hammer, drawplate, fire, anvil, stone
+Wire Mesh|1688|material|Wire woven like cloth.|wire, copper wire, iron/loom, weaving, pliers, hammer
+Voice|-300000|culture|The sound a person makes to speak or sing.|breath, homo sapiens, song, air/language, ear, story, air, cave
+Breath|-300000|biology|Air taken in and let out.|air, wind, lung/lung, homo sapiens, nose, wind
+Word|-100000|culture|The smallest piece of speech that means something.|voice, language, sound/story, fire, hunter, family, language
+Speech|-50000|culture|Talking to others.|voice, word, language/language, story, fire, elder, camp
+Poem|-2100|culture|Words set in lines with a beat.|song, story, word, writing/clay tablet, lyre, writing, love, rhythm
+Actor|-534|culture|A person who plays a part on a stage.|theatre, play, mask, voice, story/mask, stage, theatre, costume
+Orchestra|1600|culture|Many players of music together.|violin, flute, trumpet, music, drum/composer, violin, opera, music
+Composer|1100|culture|A person who writes music.|music, song, melody, organ/paper, piano, church, ink, violin
+Teacher|-2000|society|A person who helps others learn.|school, book, writing, clay tablet, language/school, book, child, wax tablet
+Grammar|-400|knowledge|The rules of a language.|language, writing, word, alphabet/book, teacher, school, papyrus
+Rule|-2100|society|What must or must not be done.|law, king, clay tablet, elder/village, king, stone, temple, game
+Ice Block|-300|material|A cut piece of ice.|ice, snow, lake/saw, winter, axe, straw, mountain
+Icicle|-100000|material|A hanging point of ice.|ice, water, snow/cave, roof, wind, cave area, stone
+Darkness|-300000|knowledge|Where no light comes.|night, cave, shadow, cave area/moon, star, cave, forest, night
+Trunk|-100000|material|The main stem of a tree.|tree, oak, pine, birch/stone tool, axe, wood, handaxe, wind
+Hillside|-300000|knowledge|The slope of a hill.|hill, mountain, grass/soil, rain, stone, sheep, grass
+Pasture|-8000|technology|Grassland where animals feed.|grass, meadow, plain area/sheep, goat, cow, fence, horse
+Orchard Row|-4000|technology|Fruit trees planted in a line.|apple, tree, fig, olive/soil, water, field, farmer
+Fodder|-7000|technology|Food for farm animals.|grass, hay, straw, grain/sickle, cow, sheep, goat, basket
+Straw Bale|1850|technology|Straw pressed and tied in a block.|straw, hay/wire, rope, press, string, machine
+Malt|-4000|material|Grain that has sprouted and been dried.|barley, grain, wheat/water, fire, oven, sun, kiln
+Sourdough|-1500|material|Dough raised by wild yeast.|dough, flour/yeast, water, warmth, clay vessel, bread
+Crust|-3000|material|The hard outside of a loaf.|bread, dough/oven, fire, knife, stone
+Biscuit|-500|biology|A flat dry baked cake.|flour, dough, sugar, honey, butter/oven, fire, honey, salt, egg
+Pastry|-1500|biology|Rich dough baked with a filling.|dough, flour, butter, honey/oven, nut, fruit, honey, oil
+Dessert|1600|culture|Something sweet at the end of a meal.|sugar, cream, fruit, cake, honey/milk, fruit, egg, plate, ice
+Vanilla|1500|material|The sweet pod of an orchid.|orchid, flower, vine/sun, fire, sugar, seed, milk
+Dark Chocolate|1847|biology|Chocolate with little or no milk.|cocoa bean, chocolate, cacao/sugar, mould, mill, cocoa bean
+Brown Sugar|1500|material|Sugar with some molasses left in.|sugar, molasses, sugarcane/molasses, fire, pan, mill
+Sugar Syrup|700|material|Sugar melted in water.|sugar, sugarcane, honey/water, fire, pan, lemon
+Lemon Juice|1000|material|The sour juice of a lemon.|lemon/knife, water, cup, hand, spoon
+Whey|-5000|biology|The thin part of milk left after cheese is made.|milk, curd, cheese/cloth, fire, basket, clay vessel
+Animal Fat|-300000|material|Soft white part of meat that melts by the fire.|meat, bison, deer, boar/fire, heated stone, stone knife, clay vessel
+Pork|-7000|biology|Meat from a pig.|pig, boar/knife, fire, salt, stone knife, spear
+Beef|-7000|biology|Meat from a cow.|cow, bull, aurochs/knife, fire, salt, stone knife, spear
+Citrus|-2000|biology|Sour-sweet fruit such as lemons and oranges.|lemon, orange, tree/garden, sun, flower, water
+Hardwood|-8000|material|Wood of oak, ash or maple.|oak, maple, timber/axe, saw, wood, stone axe
+Cork|-3000|material|The light bark of the cork oak.|oak, bark chunk, tree/knife, axe, bottle, water
+Mahogany|1550|material|A red hard wood from the tropics.|tree, timber/saw, axe, ship, jungle, forest
+Indigo|-4000|material|A blue dye from leaves.|leaf, plant, dye/water, cotton, clay vessel, cloth
+Saffron|-1600|material|Red threads of a crocus, used as spice and dye.|flower, plant/sun, garden, bee, knife
+Pearl|-5500|material|A round bead that grows in an oyster.|oyster, shell/ocean, diver, sand, water
+Jewel|-20000|culture|A thing worn for its beauty.|shell, amber, gold, pearl, ivory/string, wire, stone tool, cordage, gold
+Earring|-7000|culture|A jewel worn in the ear.|gold, jade, shell, silver, bronze/hook, wire, ear, stone, needle
+Ornament|-75000|culture|A thing that makes another look better.|shell, tooth, bone, feather, gold/string, red ochre, cordage, sand, needle
+Costume|-3000|culture|Clothes for a feast or a play.|cloth, mask, feather, linen/needle, dance, dye, thread, festival
+Bandage|-1600|science|A strip of cloth bound over a wound.|linen, cloth, cotton/honey, doctor, knife, herb
+Eyeglass Lens|1290|science|A polished glass that helps the eye.|glass, lens, crystal/sand, eye, lens, water
+Optical Bench|1850|science|A rail on which lenses are lined up.|lens, mirror, steel, prism/lens, candle, laboratory, screw, light
+Lattice|-1500|engineering|Strips crossed to leave open squares.|wood, bamboo, stick, iron/nail, vine, window, string, knife
+Membrane|1748|science|A thin skin that lets some things through.|skin, bladder, cellulose, polymer/water, salt, laboratory, cell
+Vapour|-300000|material|Water in the air.|water, steam puff, rain/fire, sun, wind, hot spring
+Seawater|-300000|material|The salt water of the sea.|ocean, water, shore/salt, water, wave, shell
+Rainwater|-300000|material|Water that falls from clouds.|rain, cloud, water/leaf, stone, clay vessel, roof
+Iron Core|1824|engineering|Iron inside a coil that makes its pull stronger.|iron, wrought iron, steel/coil, magnet, copper wire, electromagnet
+Coil|1820|engineering|Wire wound round and round.|copper wire, wire, copper/magnet, battery, iron, stick, electricity
+Rook|600|culture|The chess piece that stands in the corner.|chess, chaturanga, ivory, wood/chariot, knife, chessboard, tower, king
+Bishop|1000|culture|The chess piece that moves slantwise.|chess, chaturanga, ivory, wood/elephant, knife, chessboard, church, king
+Chessboard|600|culture|A board of sixty-four squares.|wood, board, chess, ivory/chess, paint, ivory, chaturanga, saw
+Playing Card|900|culture|A small stiff card marked for games.|paper, cardboard, woodblock/ink, game, dice, printing press, paint
+Trade Route|-3000|economy|A way used again and again to carry goods.|trade, road, trail, river/camel, ship, donkey, salt, silk
+Village Hall|-3000|society|A house where a village meets.|house, building, village, timber/village, elder, table, fire
+Ethernet|1973|technology|A way to join computers near each other by cable.|computer, cable, packet, coaxial cable/computer, network, coaxial cable, packet
+Computer Network|1969|technology|Computers joined so that they can send data.|computer, modem, cable, packet/telephone, packet, cable, computer
+File Folder Icon|1981|technology|A small picture that stands for a place on a disk.|computer, screen, folder, mouse/screen, computer, office, hard disk
+Data|1946|science|Facts and figures kept for a computer to use.|computer, punched card, number, statistics/computer, magnetic tape, mathematics, punched card
+Vector Data|1986|science|A list of numbers that stands for a meaning.|data, computer, matrix, neural network/mathematics, computer, database, algorithm
+Optical Sensor|1931|technology|A device that turns light into a signal.|photoelectric cell, lens, silicon, light/lens, electricity, transistor, glass, wire
+Sensor|1883|technology|A device that notices heat, light or touch.|thermometer, thermostat, wire, magnet/electricity, spring, wire, bell, battery
+Motor Drive Belt|1850|engineering|A band that carries turning from one wheel to another.|leather, rubber, strap/wheel, steam engine, pulley, motor

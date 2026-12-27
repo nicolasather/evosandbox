@@ -7,11 +7,14 @@ import art5398Json from '@/data/expansion/batch5398/art_5398.json';
 import itemTextJson from '@/data/expansion/item_text.json';
 import fillRoutesJson from '@/data/expansion/routes.fill.json';
 import removedJson from '@/data/expansion/removed.json';
+import absurdJson from '@/data/expansion/absurd.json';
+import waitingJson from '@/data/expansion/waiting.json';
 import { MASTER_ART_REF, MASTER_FILL, MASTER_NODES } from './master';
 import { FUTURE_ART_REF, FUTURE_NODES } from './future';
 import { INTANGIBLE_ART_REF, INTANGIBLE_NODES } from './intangible';
 import { ERA31K_ART_REF, ERA31K_NODES } from './era31k';
 import { ERAFILL_ART_REF, ERAFILL_NODES } from './erafill';
+import { CARDNEW_ART_REF, CARDNEW_NODES } from './cardnew';
 import { SOURCES500_ART_REF, SOURCES500_NODES } from './sources500';
 import { MEGA_ART_REF, MEGA_NODES } from './mega';
 import { SPREE_ART_REF, SPREE_NODES } from './spree';
@@ -42,8 +45,14 @@ import { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE } from './flags';
  *  (counts, ids, one pair = one answer), and the expansion has its own suite (lib/expansion/__tests__). */
 export { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE };
 
+/** NEXT_PUBLIC_ERA_RULE=off gives the old game back, and with it everything taken out or added on 27/12/2026. */
+const OLD_GAME = process.env.NEXT_PUBLIC_ERA_RULE === 'off';
 /** Items the owner took out of the game (data/expansion/removed.json): left out here, with every recipe that uses them. */
-export const REMOVED_IDS: ReadonlySet<string> = new Set((removedJson as { ids: string[] }).ids);
+export const REMOVED_IDS: ReadonlySet<string> = new Set([...(removedJson as { ids: string[] }).ids,
+  // things older than their own kind ("Paleolithic radar"): anh Tuấn, 27/12/2026. NEXT_PUBLIC_ABSURD=on brings them back.
+  ...(OLD_GAME || process.env.NEXT_PUBLIC_ABSURD === 'on' ? [] : Object.values((absurdJson as { first: Record<string, string[]> }).first).flat()),
+  // things nothing can make any more, taken out for good: anh Tuấn, 27/12/2026 (NEXT_PUBLIC_WAITING=on)
+  ...(OLD_GAME || process.env.NEXT_PUBLIC_WAITING === 'on' ? [] : (waitingJson as { ids: string[] }).ids)]);
 const kept = (nodes: Discovery[]): Discovery[] => nodes.filter(n => !REMOVED_IDS.has(n.id)).map(n => (n.rec.some(r => r.some(i => REMOVED_IDS.has(i))) ? { ...n, rec: n.rec.filter(r => !r.some(i => REMOVED_IDS.has(i))) } : n));
 
 const catalogueLayer = layerJson as unknown as { nodes: Discovery[]; recipe_state: Record<string, 'authored' | 'no_recipe'> };
@@ -57,7 +66,7 @@ export const ITEM_TEXT = itemTextJson as Record<string, { k: 'desc' | 'pred'; a:
 export const EXPANSION_FILL_ROUTES = [...(fillRoutesJson as unknown as { routes: { targetId: string; ingredientIds: string[] }[] }).routes, ...MASTER_FILL]
   .filter(r => !REMOVED_IDS.has(r.targetId) && !r.ingredientIds.some(i => REMOVED_IDS.has(i)));
 const layer = {
-  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES, ...ERAFILL_NODES, ...MEGA_NODES, ...SPREE_NODES, ...SPREE2_NODES, ...SPREE3_NODES, ...SPREE4_NODES, ...SPREE5_NODES, ...SPREE6_NODES, ...SPREE7_NODES, ...SPREE8_NODES, ...SOURCES500_NODES, ...ERA31K_NODES]),
+  nodes: kept([...catalogueLayer.nodes, ...craftNodes, ...batch5398Nodes, ...MASTER_NODES, ...FUTURE_NODES, ...INTANGIBLE_NODES, ...ERAFILL_NODES, ...MEGA_NODES, ...SPREE_NODES, ...SPREE2_NODES, ...SPREE3_NODES, ...SPREE4_NODES, ...SPREE5_NODES, ...SPREE6_NODES, ...SPREE7_NODES, ...SPREE8_NODES, ...SOURCES500_NODES, ...ERA31K_NODES, ...CARDNEW_NODES]),
   recipe_state: {
     ...catalogueLayer.recipe_state,
     ...Object.fromEntries(craftNodes.map(n => [n.id, 'authored' as const])),
@@ -68,6 +77,7 @@ const layer = {
     ...Object.fromEntries(ERAFILL_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(SOURCES500_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(ERA31K_NODES.map(n => [n.id, 'authored' as const])),
+    ...Object.fromEntries(CARDNEW_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(MEGA_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(SPREE_NODES.map(n => [n.id, 'authored' as const])),
     ...Object.fromEntries(SPREE2_NODES.map(n => [n.id, 'authored' as const])),
@@ -86,7 +96,7 @@ export const EXPANSION_ART: Record<string, string> = EXPANSION_ENABLED
   : {};
 
 /** Drawings of the 11,000 master items, the later ones, the cultural ones, the era fill, the mega and the spree lists, made on first use (lib/expansion/master/art.ts). */
-export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF, ...ERAFILL_ART_REF, ...MEGA_ART_REF, ...SPREE_ART_REF, ...SPREE2_ART_REF, ...SPREE3_ART_REF, ...SPREE4_ART_REF, ...SPREE5_ART_REF, ...SPREE6_ART_REF, ...SPREE7_ART_REF, ...SPREE8_ART_REF, ...SOURCES500_ART_REF, ...ERA31K_ART_REF]) : new Map<never, never>();
+export const EXPANSION_ART_REF = EXPANSION_ENABLED ? new Map([...MASTER_ART_REF, ...FUTURE_ART_REF, ...INTANGIBLE_ART_REF, ...ERAFILL_ART_REF, ...MEGA_ART_REF, ...SPREE_ART_REF, ...SPREE2_ART_REF, ...SPREE3_ART_REF, ...SPREE4_ART_REF, ...SPREE5_ART_REF, ...SPREE6_ART_REF, ...SPREE7_ART_REF, ...SPREE8_ART_REF, ...SOURCES500_ART_REF, ...ERA31K_ART_REF, ...CARDNEW_ART_REF]) : new Map<never, never>();
 
 /** Ids added by the layer (empty when switched off). */
 export const EXPANSION_IDS: ReadonlySet<string> = new Set(EXPANSION_ENABLED ? layer.nodes.map(n => n.id) : []);

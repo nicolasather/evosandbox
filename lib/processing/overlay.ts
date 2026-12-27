@@ -49,8 +49,9 @@ function makeState(s: StateDef): Discovery {
 }
 
 /** Minimum crafting depth of everything, counting recipes, processing and world offers. */
-export function computeDepths(nodes: Discovery[], proc: Processing, primitives: string[]): Map<string, number> {
-  const depth = new Map<string, number>(primitives.map(p => [p, 0]));
+/** `given`: things that are made outside the recipes (by-products of material reactions), each with its depth. */
+export function computeDepths(nodes: Discovery[], proc: Processing, primitives: string[], given: readonly (readonly [string, number])[] = []): Map<string, number> {
+  const depth = new Map<string, number>([...given, ...primitives.map(p => [p, 0] as const)]);
   const capDepth = (cap: Capability) => {
     let best = Infinity;
     for (const id of proc.capSet[cap] ?? []) { const d = depth.get(id); if (d !== undefined && d < best) best = d; }

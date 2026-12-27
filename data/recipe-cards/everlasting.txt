@@ -1,0 +1,58 @@
+# Things that are old and still in use today. A way may use ONE of them with a piece of the result's own time (tools/recipe-cards/rule.py). Chosen by hand.
+# nature
+Tree, Leaf, Root, Flower, Mushroom, Moss, River, Lake, Volcano, Insect, Bee, Honeycomb, Honey, Beeswax, Wolf, Deer, Horse, Reindeer, Hyena, Bird, Egg, Fish, Meat, Hide, Shell, Feather, Bear, Bison, Frog, Seed, Plant, Grass, Reed, Bamboo, Oak, Pine, Ocean, Mountain, Valley, Forest, Cave, Beach, Hill, Fur, Horn, Tooth, Claw, Rain, Wind, Sun, Air, Lightning, Bark Chunk
+# raw materials
+Water, Soil, Clay, Sand, Stone, Wood, Bone, Fibre, Salt, Flint, Quartz, Granite, Limestone, Chalk, Resin, Bitumen, Red Ochre, Pigment, Charcoal, Ash, Graphite, Sulfur, Coal, Copper, Tin, Lead, Zinc, Iron, Gold, Silver, Oil, Cotton, Wool, Silk, Leather, Rubber, Rope, Cordage, Cloth, Linen, Paper, Glass
+# force and food
+Fire, Steam, Milk, Flour, Wheat, Rice, Maize, Barley, Sugar, Bread, Cheese, Butter, Olive oil, Vinegar, Yeast
+# plain materials added 27/12/2026
+Steel, Bronze, Brass, Wire, Glue, Brick, Concrete, Dye, Ink, Soap, Thread, Acid, Electricity
+# made things still in use (anh Tuấn chose this, 27/12/2026). "..1900" = went out of use about then: later things may not use it. Years are estimates.
+Hammer, Knife, Axe, Saw, Needle, Nail, Wheel, Axle, Lever, Pulley, Spring, Screw, Chisel, Anvil, Furnace, Kiln, Oven, Stove, Loom, Spinning wheel ..1900, Stone Knife ..-3000, Pump, Pipe, Chain, Ladder, Net, Magnet, Battery, Engine, Steam Engine ..1960
+Cup, Bowl, Plate, Bottle, Basket, Barrel, Lamp, Candle, Mirror, Scissors, Comb, Pen, Book, Maps, Button, Shoe, Bed, Table, Chair, Blanket, Carpet, Umbrella, Ring, Crown
+Bell, Flute, Violin, Piano, Harp, Song, Story, Dance, Theatre, Play, Mask, Ball, Chess, Dice
+House, Window, Wall, Roof, Road, Bridge, Temple, Church, Library, School, Market, Bank, City, Village, Garden, Field, Laboratory
+Boat, Ship, Sail, Anchor, Cart ..1930, Wagon ..1930, Bicycle, Train
+Telescope, Microscope, Thermometer, Printing Press
+Farmer, Merchant, King, Judge, Soldier, Doctor, Priest, Child, Mother, Friend
+Writing, Alphabet, Language, Mathematics, Law, Experiment
+Dog, Cat, Cow, Sheep, Goat, Pig, Donkey, Camel, Moon, Star, Night, Winter
+Wine, Beer, Tea, Coffee, Cake, Soup, Fruit, Apple, Grape, Lemon, Orange, Corn
+# died out
+Mammoth ..-2000, Aurochs ..1627
+# from the new items (tools/recipe-cards/formula/new.txt), once they are in the game
+Grain, Dough, Berry, Nut, Herb, Spice, Mud, Dust, Sandstone, Timber, Board, Birch, Willow, Flax, Hemp, String, Wax, Vine, Hardwood, Stick, Pole, Juice, Meal, Animal Fat, Seawater, Sap, Cork, Soot
+# found by the formula as blocked and read through one by one, 27/12/2026 (years are estimates)
+Speech, Monk, Clay tablet ..100, Rivet, Music, Papyrus ..1000, Handle, Singer, Camp, Weaver, Shepherd, Lathe, Parchment ..1700, Voice, Teacher, Hunter, Campfire, Painter, Mason, Plane
+Wound, Land, Word, Composer, Organ, Newspaper, Blood, Office, Light, Sailor, Mortar, Tax, Algorithm, Carpenter, Court, Seal, Ledger, Lawyer, Ruler, Ivory
+Actor, Factory, Storm, Programming, Drawn Copper Wire, Crystal, Spear ..1700, Arch, Lens, Foot, Mould, Love, Geometry, Team, Accounting, Compass, Gear, Choir, Queen, Telephone
+Engineer, Stadium, Shelter, Loan, Debt, Statistics, Insurance, Costume, Orchestra, Electromagnet, Coil, Artisan, Traveller, Heat, Computer, Medicine, Craft, Philosophy, Drill, Hinge
+Dictionary, Metal, Tailor, Probability, Mortar and Pestle, Contract, Bacteria, Cargo, Irrigation, Metronome, Data, Calendar, Mercury, Digging Stick ..-1000, Warehouse, Harpsichord, Mudbrick ..1900, Mine, Bat, Skin
+War, Football, Ice, Bark, Fence, Neural Network, Melody, Screen, Hull, Straw, Snow, Marble, Stage, Myth, Jar, University, Page, Sword ..1900, Whey, Blade
+Equation, Race, Novel, Plaster, Telegraph ..1960, Camera, Glass Tube, Proverb, Fishing Net, Cedar, Onion, Column, Belt, Architect, Tent, Poem, Electric Motor, Walnut, Gloves, Physicist
+Guest, Opera, Mill, Lion, Movable type ..1975, Assembly line, Hospital, Plastic, Trade, Particle Accelerator, Castle ..1700, Magazine, Radio, Trumpet, Spoon, Cushion, Garlic, Cello, Treaty, Perfume
+Riddle, Canal, Fox, Ox, Duck, Flood, Interest, Relay, Server, Elephant, Lullaby, Curve, Arrow, Curtain, Tuning Fork, Chemist, Pasture, Bread dough, Sphinx ..0, Gas
+Airplane, Artificial Intelligence, Software, Hay, Protein, Bow, Oat, Amber, Tube, Magic Lantern ..1910, Dragon, Yarn, Pork, Potter, Dynamo, Photograph, Stock exchange, Pigeon, Tower, Baseball
+Stopwatch, Switch, Crank, Piston, Wing, Ghost, Hero, Museum, Vacuum Tube ..1975, Planet, Cylinder, Fat, Canvas, Solder, Snake, Television, Pottery, Observatory, Car, History
+Heart, Machine Learning, Chessboard, Rook, Chromium, Nickel, Calcium, Periodic table, Uranium, Compressor, Knight ..1600, Electrode, Circuit, Butcher, Prison, Beef, Chili Pepper, Calculus, Eye, Rome
+Velvet, Lime, China, Cream, Shadow, X-ray, Lung, Earth, Dam, Jewel, Cloud, Bandage, Playing Card, Microphone, Oar, Pliers, Shovel, Motor, Turbine, Sculptor
+Database, Platinum, Chickpea, Cucumber, Soybean, Basil, Sesame, Yogurt, Sugarcane, Porcelain, Raft, Codex ..1500, Silkworm, Paris, Aluminium, Bishop, Proton, Senate, Tomato, Orchard
+Shipyard, Windmill, Diode, Grammar, Plumb bob, Curium, Americium, Berkelium, Californium, Brain, Dancer, Pencil, Electron, Shelf, Circus, Water clock ..1400, Sky, England, Kitchen, Flywheel
+Coral, Broth, Shop, Railway, Messenger ..1900, Sled, Gelatin, Vienna, Echo, Iceberg, Cabbage, Refrigerator, Atom, Enzyme, Legend, Spinach, Gunpowder, Picture, Magic, Sphere
+Sewing machine, Cast Iron, Zoetrope ..1900, Wave, Autumn, Post office, Neutron, Physics, Potter's wheel, Diver, Saffron, Wrench, Dome, Polymer, Pendulum, Key, Torch, Clarinet, Selenium, Goose
+Liver, Sack, Japan, Hot spring, Manure, Chord, Saxophone, Lentil, Astronomy, India, Coast, Baker, Florence, Projector, Cinema, Capacitor, Clock, Nurse, Emperor ..1950, Pestle
+Dawn, Positron, Pearl, Carriage ..1930, Generator, Cocoa Bean, Coffee Bean, Hydrogen, Millet, Circle, Fossil, Concert, Elevator, London, Ruby, Truck, Fortress, Cooperation, Gyroscope, Lighthouse
+Doll, Spain, Knitting, Audit, Peg, Boots, Cider, Nerve, Spiral, Almond, Nest, France, Summer, Diamond, Rabbit, Camera Obscura ..1850, Basketball, Membrane, Muscle, Venice
+Epic, Oxygen, Sundial, Switzerland, Palace, Binoculars, Awl, Sandal, Wisdom, Moth, Tennis, Tea Leaf, Foundry, Battle, Barometer, Bucket, Radio wave, Contact lens, Necklace, Quadrant ..1800
+Protractor, Ethiopia, Pea, Worm, Vise, Stomach, Rule, Wine press ..1900, Carbon Dioxide, Catalyst, Cashmere, Scotland, Measurement, Russia, Pastry, Bulb, Archer ..1600, Fermentation, Hotel, Pyramid
+Maple, Ellipse, Miner, Calligraphy, Money, Puzzle, Vegetable, Laptop, Pond, Symphony, Arsenic, Jazz, Blues, Desert, Integrated Circuit, Denim, Washing machine, Wick, Pressure Cooker, Sweden
+Gypsum, Coat, Tungsten, Mint, Celluloid ..1950, Maze, Leyden Jar ..1850, Terracotta, Gasoline, Typewriter ..1990, Amino acid, Carbon, Lace, Photographer, Cage, Wasp, Portugal, Comet, Greece, Submarine
+Quarry, Drawer, Sensor, Animation, Notebook, Rose, Force, Shield ..1600, Joystick, Nitrogen, Locomotive, Fable, Whisk, Electrolysis, Wind Turbine, Bell Pepper, Vacuum flask, Pocket Watch, Strap, Bracelet
+Neon, Playground, Toy, Army, Pressure, Thatch, Buoy, Titanium, Joint, Starch, Vampire, Chlorophyll, Photosynthesis, Flea, Flask, Anatomy, Electric plug, Cement, Germany, Ballet
+Logarithm, Insulin, Vitamin, Syringe, Mars, Paper money, Invoice, Fresco, Freezer, Cube, Turquoise, Dress, Orbit, Film editing, Parabola, Day, Electroencephalography, Video Game, Beryllium, Fork
+Quantum mechanics, Wizard, Cardboard, Bleach, Ant, Rider, Stirrup, Cancer, Postage stamp, Stapler, Dream, Hologram, Glasses, Helmet, Brake, Steam Turbine, Natural Gas, Programmer, Cryptography, Pasta
+Year, Mineral, Hammock, Tram, Chemistry, Brandy, Bow Drill ..0, Korea, Rice Cooker, Art, Bookshelf, Abacus ..1970, Shirt, Harpoon ..1950, Bus, Jacket, Indigo, Socks, Mosquito, Audience
+Scientist, Energy, Siberia, Asteroid, Sponge, Truth, Kettle, Laser, Silicon, Hearing aid, Horizon, Custard, Vanilla, Rifle, Infrared, Robot, Gymnasium, Farm, Ice Cream, Envelope
+Sadness, Quill ..1850, Tissue, Petri Dish, Surgery, Sodium, Sunspot, Neutrino, Receipt, Transistor, Memory, Plywood, Fig, Diesel engine, Sunglasses, Guard, Cod, Spool, Coconut, Palm
+Light bulb, Milling machine, Armor ..1650, Egypt, Towel, Siphon, Geography, Myosin, Stew, Owl, Egg white, Ham, Crossbow ..1600, Cough, Optics, Kimono, Clover, Gene, Ultraviolet, Ozone
+Balloon, Satellite, Vineyard, Dumpling, Toothbrush, Morse code ..1999

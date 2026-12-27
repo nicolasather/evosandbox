@@ -2,6 +2,7 @@ import recipesJson from '@/data/era/recipes.json';
 import datesJson from '@/data/era/dates.json';
 import { EXPANSION_ENABLED, EXPANSION_IDS, NOTE_ESTIMATE, NOTE_FUTURE } from '../expansion';
 import { computeDepths, multiKey } from '../processing/overlay';
+import { applyRecipeCards, RECIPE_CARDS_ENABLED } from '../recipe-cards';
 import { applySourceRule } from '../source-rule';
 import { applyRewrite } from '../rewrite';
 import { fitsInTime } from './window';
@@ -75,11 +76,13 @@ export function applyEraRule(db: Db): Db {
     return { ...n, rec };
   });
   // the ways of list items are remade from their real sources (lib/source-rule), then loose ways are replaced (lib/rewrite)
-  const nodes = SOURCE_RULE_ENABLED ? applyRewrite(applySourceRule(timed, db.eras.map(e => e.id), db.nodes)) : timed;
+  const sourced = SOURCE_RULE_ENABLED ? applyRewrite(applySourceRule(timed, db.eras.map(e => e.id), db.nodes)) : timed;
+  // things with a card are made the way they are in real life, and short ones get the formula's ways (lib/recipe-cards); both need the whole catalogue
+  const nodes = RECIPE_CARDS_ENABLED && EXPANSION_ENABLED ? applyRecipeCards(sourced) : sourced;
   const states = (db.states ?? []).map(s => ({ ...s }));
   if (db.proc) {
     // oldest first: most ways point back in time, so the fixed point settles in a few passes
-    const depth = computeDepths([...nodes].sort((a, b) => a.ds - b.ds), db.proc, db.primitives);
+    const depth = computeDepths([...nodes].sort((a, b) => a.ds - b.ds), db.proc, db.primitives, states.filter(s => s.id.startsWith('rx_') || s.id === 'water').map(s => [s.id, s.depth ?? 1] as const));
     for (const n of [...nodes, ...states]) n.depth = depth.get(n.id) ?? n.depth;
   }
   const uses = new Map<string, Set<string>>();
