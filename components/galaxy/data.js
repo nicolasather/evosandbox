@@ -11,7 +11,7 @@ export const MEASURED = { 'TRAPPIST-1': [2566, .000553, .119], 'Proxima Centauri
 export async function first() {
   if (tiers.length) return tiers[0]; // kept from the last visit
   const [b, j, o] = await Promise.all([get('stars.bin', 'arrayBuffer'), get('names.json', 'json'), get('objects.json', 'json')]), n = j.n;
-  names = j.names; planets = j.planets; things = o.map(([nm, t, x, y, z, r], i) => ({ i, names: nm, t, p: [x, y, z], r, d: Math.hypot(x, y, z) }));
+  names = j.names; planets = j.planets; things = o.map(([nm, t, x, y, z, r], i) => ({ i, names: t === 'O' && / Nebula$/.test(nm[0]) ? [`${nm[0]} cluster`, ...nm.slice(1).filter(n => !/ Nebula$/.test(n))] : nm, t, p: [x, y, z], r, d: Math.hypot(x, y, z) }));
   hip = new Uint32Array(b, n * 12, n); hd = new Uint32Array(b, n * 16, n);
   tiers.push({ n, pos: new Float32Array(b, 0, n * 3), m: new Uint8Array(b, n * 20, n), ci: new Uint8Array(b, n * 21, n), h: mix(n), first: 0 });
   for (const i in names) if (names[i].some(s => FIRST.includes(s))) tiers[0].h[i] = 16; return tiers[0];

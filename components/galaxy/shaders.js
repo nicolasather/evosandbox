@@ -5,9 +5,12 @@ export const NOISE = /* glsl */ `
 float h11(float n){return fract(sin(n*127.1)*43758.5453);}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
-float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+/* whole-number hashes for the corners of the grid: with fractions some graphics cards give the same corner two values, and clouds break into shards */
+float c2(ivec2 p){uvec2 q=uvec2(p)*uvec2(1597334673U,3812015801U);uint n=(q.x^q.y)*1597334673U;n^=n>>15;n*=2246822519U;n^=n>>13;return float(n)*(1./4294967295.);}
+float c3(ivec3 p){uvec3 q=uvec3(p)*uvec3(1597334673U,3812015801U,2798796415U);uint n=(q.x^q.y^q.z)*1597334673U;n^=n>>15;n*=2246822519U;n^=n>>13;return float(n)*(1./4294967295.);}
+float n2(vec2 p){vec2 g=floor(p),f=p-g;ivec2 i=ivec2(g);f=f*f*(3.-2.*f);return mix(mix(c2(i),c2(i+ivec2(1,0)),f.x),mix(c2(i+ivec2(0,1)),c2(i+ivec2(1,1)),f.x),f.y);}
+float n3(vec3 p){vec3 g=floor(p),f=p-g;ivec3 i=ivec3(g);f=f*f*(3.-2.*f);
+ return mix(mix(mix(c3(i),c3(i+ivec3(1,0,0)),f.x),mix(c3(i+ivec3(0,1,0)),c3(i+ivec3(1,1,0)),f.x),f.y),mix(mix(c3(i+ivec3(0,0,1)),c3(i+ivec3(1,0,1)),f.x),mix(c3(i+ivec3(0,1,1)),c3(i+ivec3(1,1,1)),f.x),f.y),f.z);}
 float fbm2(vec2 p,int o){float a=.5,s=0.;for(int i=0;i<o;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
 float fbm3(vec3 p,int o){float a=.5,s=0.;for(int i=0;i<o;i++){s+=a*n3(p);p=p.zxy*2.03+3.1;a*=.5;}return s;}
 `;
@@ -193,12 +196,12 @@ void main(){vQ=position.xy*1.3;vI=iX;vec4 v=modelViewMatrix*vec4(iPos-uFocus,1.)
 export const THING_F = /* glsl */ `
 precision highp float;varying vec2 vQ;varying vec3 vI;varying float vA,vH;uniform float uDark;
 ${NOISE}
-float dots(vec2 p,float n,float s){vec2 g=p*n,i=floor(g),f=fract(g)-.5;float r=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 o=vec2(x,y);float h=h21(i+o+s);vec2 c=o+vec2(h21(i+o+s+3.1),h21(i+o+s+7.7))-.5-f;float w=step(.35,h);r+=w*(.3+h)*exp(-dot(c,c)*30.);}return r;}
-void main(){float r=length(vQ),k=vI.y,s=vI.z*61.;if(r>1.28)discard;vec3 c=vec3(0.);float a=0.;
+float dots(vec2 p,float n,float s){vec2 g=p*n,q=floor(g),f=g-q-.5;ivec2 i=ivec2(q)+int(s)*ivec2(131,57);float r=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 o=vec2(x,y);ivec2 j=i+ivec2(x,y);float h=c2(j);vec2 c=o+vec2(c2(j+ivec2(9001,17)),c2(j+ivec2(31,7717)))-.5-f;float w=step(.35,h);r+=w*(.3+h)*exp(-dot(c,c)*30.);}return r;}
+void main(){float r=length(vQ),k=floor(vI.y+.5),s=floor(vI.z*255.+.5);if(r>1.28)discard;vec3 c=vec3(0.);float a=0.;
  if(k<1.5||k>5.5&&k<6.5){float w=fbm2(vQ*1.6+s,4);float f=fbm2(vQ*2.3+w*2.2+s,6);a=max(0.,f*1.65-.42-r*r*.42)*smoothstep(1.25,.55,r);c=k<.5?mix(vec3(.86,.3,.3),vec3(.75,.62,.58),smoothstep(.45,.05,r)):vec3(.42,.58,.9);a*=1.5;}
- else if(k<2.5){float el=length(vQ*vec2(1.,.72+.5*fract(s)));float ring=exp(-pow((el-.62)*5.5,2.))*(.6+.6*fbm2(vQ*4.+s,4));a=ring+exp(-r*26.)*1.6+.16*smoothstep(.8,.1,el);c=mix(vec3(.38,.78,.74),vec3(.95,.42,.32),smoothstep(.5,.85,el));}
+ else if(k<2.5){float el=length(vQ*vec2(1.,0.72+.5*fract(s*.31)));float ring=exp(-pow((el-.62)*5.5,2.))*(.6+.6*fbm2(vQ*4.+s,4));a=ring+exp(-r*26.)*1.6+.16*smoothstep(.8,.1,el);c=mix(vec3(.38,.78,.74),vec3(.95,.42,.32),smoothstep(.5,.85,el));}
  else if(k<3.5){float f=pow(1.-abs(2.*fbm2(vQ*3.4+s+fbm2(vQ*2.+s,3),6)-1.),7.);a=f*smoothstep(.25,.85,r)*smoothstep(1.12,.9,r)*1.7+.05*smoothstep(1.,.6,r);c=mix(vec3(.45,.68,.78),vec3(.95,.46,.34),fbm2(vQ*2.+s+9.,3)*1.3);}
- else if(k<4.5){float g=exp(-r*r*3.4);a=dots(vQ,7.,s)*g*1.5+dots(vQ,13.,s+5.)*g*g*.8;c=mix(vec3(.74,.84,1.),vec3(1.,.86,.66),fract(s*1.7));}
+ else if(k<4.5){float g=exp(-r*r*3.4);a=dots(vQ,7.,s)*g*1.5+dots(vQ,13.,s+5.)*g*g*.8;c=mix(vec3(.74,.84,1.),vec3(1.,.86,.66),fract(s*.137));}
  else if(k<5.5){float g=1./(1.+r*r*30.);a=dots(vQ,17.,s)*(g*1.6+.12*smoothstep(1.2,.3,r))+dots(vQ,34.,s+2.)*g*1.6+g*g*.95;c=vec3(1.,.86,.64);}
  else{float f=fbm2(vQ*3.+s,5);a=exp(-dot(vQ*vec2(1.,1.9),vQ)*2.6)*(.45+f*.9);c=vec3(.82,.82,.88);}
  if(uDark>.5){gl_FragColor=vec4(.012,.008,.006,clamp(a*1.1,0.,.86)*vA);return;}
