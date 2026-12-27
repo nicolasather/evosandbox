@@ -1,0 +1,45 @@
+/* ONLINE — the race tab (components/online). Flat: hairlines, square corners, ochre only for the one thing to press. */
+#v-online{overflow-y:auto}   /* display is set only by .view / .view.on, see _design-system.css */
+.on-page{box-sizing:border-box;min-height:100%;max-width:1080px;margin:0 auto;padding:clamp(24px,5vh,56px) 24px 96px;color:var(--bone);display:flex;flex-direction:column}
+.on-page h2{margin:0;font-family:var(--fs-display);font-weight:500;font-size:clamp(26px,3.2vw,40px);line-height:1.1;text-wrap:balance}
+.on-page h3{margin:0;font-size:16px;font-weight:500}
+.on-page p{margin:0}
+.on-kicker{color:var(--bone-3);font-size:12px}
+.on-lead{color:var(--bone-2);font-size:16px;line-height:1.5;max-width:52ch}
+.on-lobby{margin:auto;width:min(100%,520px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.on-btn{min-height:44px;padding:0 20px;border:1px solid var(--line-3);border-radius:0;background:var(--ink-1);color:var(--bone);font:500 15px/1 var(--fs-ui);cursor:pointer}
+.on-btn:hover:not(:disabled){background:var(--ink-3)}
+.on-btn:active:not(:disabled){transform:translateY(1px)}
+.on-btn:disabled{opacity:.45;cursor:default}
+.on-btn.main{background:var(--bone);border-color:var(--bone);color:var(--ink-0)}
+.on-btn.main:hover:not(:disabled){background:var(--bone-2)}
+.on-btn.quiet{border-color:transparent;background:none;color:var(--bone-2);padding:0 4px}
+.on-btn.quiet:hover{color:var(--bone);background:none;text-decoration:underline}
+.on-page :is(button,input):focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.on-friend{width:100%;margin-top:16px;padding-top:24px;border-top:1px solid var(--line-2);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.on-friend form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.on-friend label{font-size:14px;color:var(--bone-2)}
+.on-friend input{width:7.5em;min-height:44px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line-3);border-radius:0;background:var(--ink-1);color:var(--bone);font:500 18px/1 var(--fs-mono);letter-spacing:.12em}
+.on-error{color:var(--r-hidden);font-size:15px;line-height:1.45}
+.on-page h2.on-code{font-family:var(--fs-mono);font-size:clamp(44px,9vw,76px);letter-spacing:.12em}
+.on-race{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.on-goal{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line-2)}
+.on-goal-art{width:88px;height:88px;flex:none;color:var(--bone)}
+.on-goal-art.big{width:140px;height:140px}
+.on-goal-art svg,.on-item svg{width:100%;height:100%;display:block}
+.on-goal dl{display:flex;gap:28px;margin:0 0 0 auto}
+.on-goal dt{font-size:13px;color:var(--bone-3)}
+.on-goal dd{margin:4px 0 0;font-size:24px;font-variant-numeric:tabular-nums;min-width:2.2ch}
+.on-goal dl>div:first-child dd{min-width:4.4em}
+.on-count{align-self:center;margin:8vh 0;text-align:center;color:var(--bone-2)}
+.on-count span{display:block;font-size:clamp(96px,18vw,200px);line-height:1;color:var(--bone)}
+.on-said{min-height:1.5em;font-size:16px;color:var(--bone-2)}
+.on-items{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.on-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border:1px solid var(--line-2);border-radius:0;background:var(--ink-1);color:var(--bone);font:400 14px/1.25 var(--fs-ui);cursor:grab;touch-action:manipulation;min-width:0}
+.on-item svg{width:56px;height:56px;pointer-events:none}
+.on-item span{overflow-wrap:anywhere;text-align:center}
+.on-item:hover{border-color:var(--line-3);background:var(--ink-2)}
+.on-item[aria-pressed="true"]{border-color:var(--ochre);background:var(--ink-3)}
+.on-item.fresh{border-color:var(--bone-3)}
+.on-note{font-size:14px;color:var(--bone-3)}
+@media (max-width:700px){.on-page{padding:20px 14px 110px}.on-goal dl{margin:0;width:100%;justify-content:space-between}.on-items{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}

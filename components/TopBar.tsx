@@ -25,6 +25,8 @@ const VIEWS: { id: ViewId; label: string; feature?: FeatureId }[] = [
   { id: 'time', label: 'Timeline', feature: 'timeline' },
   { id: 'kardashev', label: 'Earth', feature: 'earth' },
 ];
+/** On trial: only with ?online=1 (lib/online/flag.ts). */
+const ONLINE: (typeof VIEWS)[number] = { id: 'online', label: 'Online' };
 
 /** SOUND ON / OFF — the one switch for every sound in the game. */
 function SoundButton() {
@@ -137,7 +139,7 @@ function Tile({
 
 export function TopBar({
   engine, view, onView, onOpen, onReset, onJournal, onWorld, onTrade, onLab, onMuseum,
-  onMilestones, onCollection, unlocks = NO_LOCKS,
+  onMilestones, onCollection, unlocks = NO_LOCKS, online = false,
 }: {
   engine: Engine;
   view: ViewId;
@@ -155,6 +157,7 @@ export function TopBar({
   onCollection?: () => void;
   /** What has opened so far. Left out, everything is open (tests, embedded uses). */
   unlocks?: Pick<Unlocks, 'has' | 'fresh' | 'opened'>;
+  online?: boolean;
 }) {
   const s = engine.stats();
   const [q, setQ] = useState('');
@@ -220,7 +223,7 @@ export function TopBar({
       )}
 
       <nav className="tabs top-spacer" id="tabs" role="tablist" aria-label="Views">
-        {VIEWS.filter(v => !v.feature || has(v.feature)).map(v => (
+        {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => !v.feature || has(v.feature)).map(v => (
           <button
             key={v.id}
             className={'tab' + (v.feature && fresh(v.feature) ? ' unlock-fresh' : '')}

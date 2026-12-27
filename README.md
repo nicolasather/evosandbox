@@ -411,3 +411,15 @@ institutions that hold them and are linked, not reproduced.
 ---
 
 Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set values there (`.env*` is gitignored).
+
+## Tab Online (đua 2 người, đang thử)
+
+- **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
+- **Luật:** cùng 4 món đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng.
+- **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
+- **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, số món, giờ, khóa ngẫu nhiên của trận). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
+- **Đổi món đích:** `npx tsx tools/online/build.ts <id>` rồi triển khai lại edge function.
+- **Chạy thử trên máy:** `npx tsx tools/online/dev-server.ts`, cửa sổ khác: `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`.
+- **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
+- **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches` và các hàm `online_*`.
+- **Chưa mở công khai:** chờ xác định giấy phép theo Nghị định 147/2024/NĐ-CP.

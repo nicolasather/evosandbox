@@ -55,6 +55,7 @@ import { SandboxHelp } from './sandbox/SandboxHelp';
 import { EmoteTray } from './sandbox/EmoteTray';
 import { SandboxIcon, type SandboxIconId } from './sandbox/SandboxIcons';
 import { cn } from '@/lib/utils';
+import { neverChanges, onlineOn } from '@/lib/online/flag';
 import type { ViewId } from '@/lib/types';
 
 const GraphView = dynamic(() => import('./GraphView').then(mod => mod.GraphView), { ssr: false });
@@ -62,6 +63,8 @@ const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.Time
 const ArchiveView = dynamic(() => import('./ArchiveView').then(mod => mod.ArchiveView), { ssr: false });
 /* The Earth tab: the player's progress as a world and a number (components/kardashev). */
 const EarthView = dynamic(() => import('./kardashev/EarthView').then(mod => mod.EarthView), { ssr: false });
+/* Two players race for one item (components/online); on trial, only with ?online=1. */
+const OnlineView = dynamic(() => import('./online/OnlineView').then(mod => mod.OnlineView), { ssr: false });
 /* The Museum and Trade are switched off (lib/unlocks/registry.ts, SWITCHED_OFF). Their windows are only loaded, and their background
    work only runs, when they are switched on again. */
 const MuseumLayer = SWITCHED_OFF.has('museum') ? null : dynamic(() => import('./museum/MuseumLayer').then(mod => mod.MuseumLayer), { ssr: false });
@@ -134,14 +137,15 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // no Earth of one's own yet: finds are told on the discovery page, not on the globe
   const globeOn = unlocks.has('earth');
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
-  const oneTab = !unlocks.has('earth') && !unlocks.has('archive');
+  const online = useSyncExternalStore(neverChanges, onlineOn, () => false);
+  const oneTab = !online && !unlocks.has('earth') && !unlocks.has('archive');
   useEffect(() => {
     const c = document.documentElement.classList;
-    c.toggle('stage-no-top', !stages.has('topbar'));
+    c.toggle('stage-no-top', !online && !stages.has('topbar'));
     c.toggle('stage-no-nav', oneTab);
     window.dispatchEvent(new Event('evo:layout'));
     return () => { c.remove('stage-no-top', 'stage-no-nav'); };
-  }, [stages, oneTab]);
+  }, [stages, oneTab, online]);
 
   // the background put away, or drawn plainly (the switches are on the bench, in ScenePicker)
   const sceneOff = useSceneOff(), low = useLowDetail();
@@ -395,6 +399,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           onOpen={openExhibit}
           onReset={() => setConfirmOpen(true)}
           unlocks={unlocks}
+          online={online}
           onJournal={() => setJournalOpen(true)}
           onWorld={openWorld}
           onTrade={() => { if (unlocks.has('trade')) setTradeOpen(true); }}
@@ -445,6 +450,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
           {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
           {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
+          {online && <OnlineView engine={engine} active={view === 'online'} />}
           <MinimumPathChallenge engine={engine} active={view === 'minpath'} />
 
           {/* outside the three views: a column beside the bench, a drawer over the
@@ -476,6 +482,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <nav id="mtabs" aria-label="Views">
         {([
           ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'], ['kardashev', 'Earth', 'earth'],
+          ...(online ? [['online', 'Online', 'online']] : []),
         ] as [ViewId, string, SandboxIconId][]).filter(([id]) => !VIEW_FEATURE[id] || unlocks.has(VIEW_FEATURE[id] as FeatureId)).map(([id, label, icon]) => (
           <button key={id} aria-pressed={view === id} onClick={() => showView(id)}
             className={VIEW_FEATURE[id] && unlocks.fresh(VIEW_FEATURE[id] as FeatureId) ? 'unlock-fresh' : undefined}>

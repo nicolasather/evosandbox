@@ -18,6 +18,8 @@ function swarmOrigins(): string {
   try { const u = new URL(raw); const host = u.host; return u.protocol === 'https:' || u.protocol === 'wss:' ? `https://${host} wss://${host}` : `http://${host} ws://${host}`; } catch { return ''; }
 }
 const SW = swarmOrigins();
+/** The online race's referee (supabase/functions/online). Reached through /api/online on this site, so the browser talks to nobody else. */
+const ONLINE_URL = process.env.ONLINE_URL || 'https://ywsojuskzhmahunyguuv.supabase.co/functions/v1/online';
 const CSP = [
   "default-src 'self'",
   // React's development build needs eval for its error overlay; a real build never gets it
@@ -77,6 +79,9 @@ const nextConfig: NextConfig = {
   },
   // the packed data is served as plain files: the server functions never read it, so it is not copied into them
   outputFileTracingExcludes: { '/*': ['public/play-data/**/*'] },
+  async rewrites() {
+    return [{ source: '/api/online', destination: ONLINE_URL }];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
