@@ -755,7 +755,7 @@
   },
   {
    "y": 2084,
-   "t": "The number of people may stop growing, at a little more than ten billion.",
+   "t": "The number of people may stop growing, at about 10.3 billion.",
    "d": "A forecast by the United Nations. After that there may be fewer of us, not more."
   },
   {
@@ -880,8 +880,8 @@
   },
   {
    "y": 2371,
-   "t": "One estimate has humanity reach Type I in this very year.",
-   "d": "A study of 2022 worked it out. With slower growth it takes some centuries longer."
+   "t": "Type I: humanity has as much power at hand as a whole planet gives.",
+   "d": "A study of 2022 worked out this very year, give or take thirty. With slower growth it takes some centuries longer."
   },
   {
    "y": 2388,
@@ -957,8 +957,8 @@
   },
   {
    "y": 2683,
-   "t": "Type I: humanity has a thousand times as much power at hand as in 1990.",
-   "d": "A guess: it happens in this year if energy use keeps growing as it has.",
+   "t": "All the power in use gives as much warmth as a small Sun would. It is sent out into space.",
+   "d": "A guess. All power ends as heat, so a planet can only bear so much of it. That is why it is made elsewhere.",
    "guess": true
   },
   {
@@ -1047,7 +1047,7 @@
   },
   {
    "y": 3379,
-   "t": "Rings of mirrors round the Sun give as much power as forty Earths catch.",
+   "t": "Rings of mirrors round the Sun give as much power as two hundred and seventy Earths catch.",
    "d": "A guess, not a fact.",
    "guess": true
   },
@@ -1083,7 +1083,7 @@
   },
   {
    "y": 3806,
-   "t": "Power for twenty million Earths like that of 2025. Most of it is used to think.",
+   "t": "Power for eighty million Earths like that of 2025. Most of it is used to think.",
    "d": "A guess, not a fact.",
    "guess": true
   },
@@ -1173,7 +1173,7 @@
   },
   {
    "y": 4975,
-   "t": "One part in fifteen of all the light of the Sun is put to use. The Sun has not noticed.",
+   "t": "One part in thirteen of all the light of the Sun is put to use. The Sun has not noticed.",
    "d": "A guess, not a fact. That is nearly Type II.",
    "guess": true
   },
@@ -1181,6 +1181,171 @@
    "y": 5000,
    "t": "New Year, for the five-thousandth time. Somebody has forgotten to buy bread.",
    "d": "A guess, but a safe one.",
+   "guess": true
+  },
+  {
+   "y": 5118,
+   "t": "Type II: all the light of the Sun is put to use.",
+   "d": "A guess. Kardashev himself reckoned in 1964 with 3,200 years, at one per cent more every year.",
+   "guess": true
+  },
+  {
+   "y": 5290,
+   "t": "A second star is wrapped in mirrors. It is Proxima, and it is so small that it was done by a Tuesday.",
+   "d": "A guess, not a fact. Proxima gives less than a five-hundredth of the light of the Sun.",
+   "guess": true
+  },
+  {
+   "y": 5480,
+   "t": "Machines that build themselves have flown ahead. They have been asked to leave some room.",
+   "d": "A guess. John von Neumann worked out the principle in the 1940s.",
+   "guess": true
+  },
+  {
+   "y": 5760,
+   "t": "Somebody answers a letter that was sent before they were born.",
+   "d": "A guess about the letter. The waiting is certain: nothing we know of is faster than light.",
+   "guess": true
+  },
+  {
+   "y": 6200,
+   "t": "A ship that is a town arrives. The grandchildren of the grandchildren are not sure whether they want to get out.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 7100,
+   "t": "People live round a thousand stars, and every one of them calls its own star the Sun.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 8246,
+   "t": "The light of a hundred thousand suns is put to use. The sky looks the same as ever.",
+   "d": "A guess: that is 2.5 on the scale. The Milky Way has more than a hundred billion stars.",
+   "guess": true
+  },
+  {
+   "y": 10000,
+   "t": "The year gets a fifth figure. Old calendars are given to museums, new ones are wider.",
+   "d": "A guess, but the figure is certain.",
+   "guess": true
+  },
+  {
+   "y": 12090,
+   "t": "The Sun sets out, with all its planets behind it. Nobody on board feels anything.",
+   "d": "A guess. In 2019 Matthew Caplan worked out how such an engine could run on a little of the Sun itself.",
+   "guess": true
+  },
+  {
+   "y": 13700,
+   "t": "Vega is the pole star now. Sailors have been told.",
+   "d": "This one is certain: the axis of the Earth turns once round in about 26,000 years."
+  },
+  {
+   "y": 18400,
+   "t": "There are nine kinds of people, and one kind of joke.",
+   "d": "A guess. Peoples who live apart for long enough go their own ways.",
+   "guess": true
+  },
+  {
+   "y": 24989,
+   "t": "Ten million suns. A message to everybody takes four thousand years, so it had better be important.",
+   "d": "A guess: that is 2.7 on the scale.",
+   "guess": true
+  },
+  {
+   "y": 33000,
+   "t": "The great-great-grandchildren of the first letter between the stars are still writing to each other.",
+   "d": "A guess, not a fact.",
+   "guess": true
+  },
+  {
+   "y": 40272,
+   "t": "Voyager 1 passes a small star in the Little Bear. It left the Earth in 1977 with music on board.",
+   "d": "This one is worked out: it will be about 1.7 light years away from the star Gliese 445."
+  },
+  {
+   "y": 45010,
+   "t": "People travel as light. One lies down here and gets up there, a little older than one's shoes.",
+   "d": "A guess. It would be far cheaper than any ship, if a person can be written down at all.",
+   "guess": true
+  },
+  {
+   "y": 52000,
+   "t": "The council of the peoples meets for the first time. It had been called seven thousand years before.",
+   "d": "A guess, not a fact. Light takes that long to cross a part of the galaxy.",
+   "guess": true
+  },
+  {
+   "y": 62036,
+   "t": "A hundred million suns. Nobody has seen more than a few of them.",
+   "d": "A guess: that is 2.8 on the scale.",
+   "guess": true
+  },
+  {
+   "y": 98000,
+   "t": "Betelgeuse has burst. For weeks it stood in the sky, as bright as half a Moon.",
+   "d": "It will really happen some time in the next hundred thousand years or so. Nobody knows the day.",
+   "guess": true
+  },
+  {
+   "y": 101969,
+   "t": "A hundred thousand years since the first step on the Moon. The footprints are still there.",
+   "d": "That may well be true. There is no wind on the Moon, only a very fine rain of dust.",
+   "guess": true
+  },
+  {
+   "y": 120020,
+   "t": "Seen from outside, a part of the Milky Way has become darker, and warmer.",
+   "d": "A guess. Astronomers looked for that in 100,000 galaxies in 2015 and found none.",
+   "guess": true
+  },
+  {
+   "y": 189225,
+   "t": "A billion suns. Somebody has counted them, and somebody else is counting again.",
+   "d": "A guess: that is 2.9 on the scale.",
+   "guess": true
+  },
+  {
+   "y": 220000,
+   "t": "Nobody can find the Great Bear any more. Its stars have gone their own ways.",
+   "d": "That is certain. In a hundred thousand years its shape is already a different one.",
+   "guess": true
+  },
+  {
+   "y": 298000,
+   "t": "Voyager 2 passes Sirius, the brightest star. It has said nothing for a very long time.",
+   "d": "This one is worked out: about 296,000 years from now, some four light years away."
+  },
+  {
+   "y": 300060,
+   "t": "The giant in the middle of the galaxy is fed, very carefully, and shines.",
+   "d": "A guess. Gas that falls towards a black hole gives far more power than burning stars do.",
+   "guess": true
+  },
+  {
+   "y": 450050,
+   "t": "A child walks along a beach that nobody has walked to its end.",
+   "d": "A dream. A shell round a giant black hole would have more room than a trillion Earths.",
+   "guess": true
+  },
+  {
+   "y": 600060,
+   "t": "Some peoples lie down to wait until the universe is colder. They have left a note on the door.",
+   "d": "A guess. In 2017 three scientists wondered whether others are doing that already.",
+   "guess": true
+  },
+  {
+   "y": 700000,
+   "t": "The road signs to the Earth are repainted. It is the most visited place there is, and the quietest.",
+   "d": "A dream. Kardashev thought that the Earth would be kept as it was.",
+   "guess": true
+  },
+  {
+   "y": 765118,
+   "t": "Type III: the light of a whole galaxy is put to use. On an old, blue planet it is raining.",
+   "d": "A guess. Michio Kaku reckons with 100,000 to a million years until then.",
    "guess": true
   }
  ]

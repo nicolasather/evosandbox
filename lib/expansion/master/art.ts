@@ -12,6 +12,7 @@ import spree5ShapesJson from '@/data/expansion/spree5/shapes.json';
 import spree6ShapesJson from '@/data/expansion/spree6/shapes.json';
 import spree7ShapesJson from '@/data/expansion/spree7/shapes.json';
 import spree8ShapesJson from '@/data/expansion/spree8/shapes.json';
+import kardashevShapesJson from '@/data/kardashev/items/shapes.json';
 import { boxOf, parseMarkup } from '@/lib/ai-gen/art/system/geom';
 import type { Material } from '@/lib/ai-gen/art/system/depth';
 import { craftDepth } from './craftDepth';
@@ -29,6 +30,9 @@ const LISTED = [shapesJson, laterShapesJson, latestShapesJson, cultureShapesJson
 /** Where the drawings of data/expansion/erafill start in the shared list: one per item, in item order. */
 export const ERAFILL_BASE = LISTED.length;
 const SHAPES = [...LISTED, ...shapesOf(eraFillShapesJson), ...shapesOf(megaShapesJson), ...shapesOf(spreeShapesJson), ...shapesOf(spree2ShapesJson), ...shapesOf(spree3ShapesJson), ...shapesOf(spree4ShapesJson), ...shapesOf(spree5ShapesJson), ...shapesOf(spree6ShapesJson), ...shapesOf(spree7ShapesJson), ...shapesOf(spree8ShapesJson)];
+/** The Kardashev items (tools/kardashev-items) count their own shapes from -1 downwards, so that they need no place in the long list. */
+const OWN = shapesOf(kardashevShapesJson);
+const shapeAt = (k: number) => (k < 0 ? OWN[-1 - k] : SHAPES[k]);
 /** The mega list numbers its new shapes from LISTED.length; they sit after the era fill's. */
 const megaAt = (k: number) => (k < LISTED.length ? k : k + shapesOf(eraFillShapesJson).length);
 const LAYOUTS: Readonly<Record<number, readonly Box[]>> = {
@@ -42,10 +46,10 @@ const boxes = new Map<number, ReturnType<typeof boxOf>>();
 
 function place(k: number, to: Box, dz: number): string {
   let q = boxes.get(k);
-  if (!q) { q = boxOf(parseMarkup(SHAPES[k][1])); boxes.set(k, q); }
+  if (!q) { q = boxOf(parseMarkup(shapeAt(k)[1])); boxes.set(k, q); }
   const s = Math.min((to[2] - to[0]) / (q[2] - q[0]), (to[3] - to[1]) / (q[3] - q[1]), 1.25);
   const tx = (to[0] + to[2]) / 2 - ((q[0] + q[2]) / 2) * s, ty = (to[1] + to[3]) / 2 - ((q[1] + q[3]) / 2) * s;
-  return SHAPES[k][1]
+  return shapeAt(k)[1]
     .replace(/<g data-z="([^"]*)">/g, (_, z: string) => `<g data-z="${(+z + dz).toFixed(2)}"><g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(3)})">`)
     .replace(/<\/g>(?=<g data-z|$)/g, '</g></g>');
 }
@@ -56,7 +60,7 @@ export function drawMaster(id: string, [mainRef, companionRefs, layout]: ArtRef)
   const at = LAYOUTS[layout] ?? LAYOUTS[0];
   const raw = place(main, companions.length ? at[0] : ALONE, 0) + companions.map((c, i) => place(c, at[i + 1], 40 * (i + 1))).join('');
   let seed = 0; for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  return craftDepth(raw, { material: SHAPES[main][0], seed, hide: true });
+  return craftDepth(raw, { material: shapeAt(main)[0], seed, hide: true });
 }
 
 /** Adds each drawing to `into` as a value worked out on first use. */

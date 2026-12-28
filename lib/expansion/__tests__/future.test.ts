@@ -53,7 +53,7 @@ describe('the 17,000 later items', () => {
 
   it('open one after another as the scale rises from today', () => {
     expect(horizonAt(0.73)).toBeCloseTo(2400, 6);
-    expect(horizonAt(1.5)).toBeCloseTo(200000, 0);   // the Span lists reach 1,000,000 CE
+    expect(horizonAt(1.6)).toBeCloseTo(5118, 0); expect(horizonAt(2.9)).toBeCloseTo(1000000, 0);   // Type II; the Span lists reach 1,000,000 CE
     expect(scaleFor(3399)).toBeLessThan(1.31);
     let last = 0; for (const y of [2030, 2160, 2500, 3000, 3399]) { expect(scaleFor(y)).toBeGreaterThan(last); last = scaleFor(y); }
   });

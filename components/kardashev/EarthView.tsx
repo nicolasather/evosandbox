@@ -25,7 +25,7 @@ import { modelOf } from '@/lib/life/animals';
 import { entryOf } from '@/lib/news/chronicle';
 import type { GalaxyHandle } from '@/components/galaxy/engine';
 import { RoadRead, roadAt, roadYear } from '@/components/galaxy/Road';
-import { aheadPlace, NOW_AT, onBar, pastPlace } from '@/lib/galaxy/bar';
+import { aheadFrom, aheadPlace, NOW_AT, onBar, pastPlace } from '@/lib/galaxy/bar';
 import { lightIn, reach } from '@/lib/galaxy/scale';
 import css from './Kardashev.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
@@ -53,7 +53,7 @@ const seenYear = (): number | null => { try { const v = localStorage.getItem(SEE
 /** ages whose names go on the bar before the others when there is no room for all, the most important last */
 const FIRST = ['Coal swamps', 'Oxygen', 'Snowball Earth', 'The age of giants', 'The last dinosaurs'];
 /** names on the bar beyond today, the most important first: places on the scale, and what may be there */
-const AHEAD: readonly [number, string][] = [[0.732, 'Today'], [1, 'Type I'], [1.5, 'Halfway to a star'], [1.18, 'The first star'], [1.75, 'Many worlds'], [0.87, 'Towns on Mars'], [1.34, 'Blue sky on Mars'], [1.64, 'A green Sahara'], [1.9, 'Nearly a star']];
+const AHEAD: readonly [number, string][] = [[0.732, 'Today'], [1, 'Type I'], [1.5, 'Halfway to a star'], [1.26, 'The first star'], [1.78, 'Many worlds'], [1.05, 'Towns on Mars'], [1.44, 'Blue sky on Mars'], [1.68, 'A green Sahara'], [2, 'Type II'], [1.93, 'Nearly a star']];
 const NOBODY: ReadonlySet<string> = new Set();
 /** the road from 2 to 3 on the bar, the most important first */
 const ROAD: readonly [number, string][] = [[2.3, 'A thousand stars'], [2.84, 'An arm of the galaxy'], [2.06, 'Nearest stars'], [2.55, 'First clusters']];
@@ -139,7 +139,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const look3 = (k: number | null) => { setAhead(k); if (road !== '') { window.clearTimeout(roadTimer.current); setRoad(''); stars.current?.pause(); } };
   const pressPlay = () => {
     if (road !== '') { window.clearTimeout(roadTimer.current); setRoad(''); stars.current?.pause(); return; }
-    setTouched(true); setAt(null); setDeep(null); const k = ahead === null || ahead >= 2.999 ? 2 : ahead; setAhead(k); stars.current?.setScale(k);
+    setTouched(true); setAt(null); setDeep(null); const k = ahead === null || ahead >= 2.999 ? (now >= 2.999 ? 2 : aheadFrom(now)) : ahead; setAhead(k); stars.current?.setScale(k);
     if (spaceNow.current) { stars.current?.play(); return; }
     // first the Sun with its shell, then out to the neighbours
     ownEarth.current = false; earthHost().scene?.goTo('sun', 7); setSky(true); setRoad('home'); roadTimer.current = window.setTimeout(() => flyOut({ play: true }), AT_HOME);
@@ -255,7 +255,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [k, past, deep, load]);
 
   /* the bar: from the first people to where the player stands now */
-  const stops = useMemo(() => fitStops([{ at: NOW_AT, text: 'Now' }, ...ROAD.map(([q, text]) => ({ at: aheadPlace(q), text })), ...(now > 0 ? [...AHEAD.slice(0, 3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] })), ...model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })), ...AHEAD.slice(3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] }))].map(q => ({ ...q, at: q.at * NOW_AT })) : [])], 'First people', '3, a galaxy'), [model, now]);
+  const stops = useMemo(() => fitStops([{ at: NOW_AT, text: 'Now' }, ...ROAD.filter(([q]) => q > aheadFrom(now)).map(([q, text]) => ({ at: aheadPlace(q, now), text })), ...(now > 0 ? [...ROAD.filter(([q]) => q < now * 0.98).map(([q, text]) => ({ at: q / now, text })), ...AHEAD.slice(0, 3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] })), ...model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })), ...AHEAD.slice(3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] }))].map(q => ({ ...q, at: q.at * NOW_AT })) : [])], 'First people', '3, a galaxy'), [model, now]);
   const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */
@@ -269,7 +269,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const whenText = (q: number) => (q < DEEP_END ? agoText(q) : yearText(q)), life = visit?.beast && visit.from !== undefined && visit.to !== undefined && !visit.guess ? (visit.to > 2025 ? `Alive since ${whenText(visit.from)}` : `Lived from ${whenText(visit.from)} to ${whenText(visit.to)}`) : undefined;
   const name = lastId ? engine.get(lastId)?.n : undefined;
   const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? world.events.map(e => ({ id: `${e.at}${e.n}`, at: placeOf(e.at), text: e.n })) : []), [world]);
-  const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
+  const yearLine = year.forecast ? `Around ${yearText(year.year)}, ${k < 1 ? 'if Type I comes in 2371, as one study reckons' : k < 2 ? 'if a whole star takes some 3,200 years from 1964, as Kardashev reckoned' : 'a guess: a galaxy may take 100,000 to a million years'}` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
   const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space;
   return (
@@ -324,7 +324,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (
-        <TimeBar value={ahead !== null ? aheadPlace(ahead) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} stops={stops} first="First people" last="3, a galaxy" away={!!past || ahead !== null} bubble={ahead !== null ? `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : past ? yearText(year.year) : 'Slide through time'} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
+        <TimeBar value={ahead !== null ? aheadPlace(ahead, now) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} stops={stops} first="First people" last="3, a galaxy" away={!!past || ahead !== null} bubble={ahead !== null ? `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : past ? yearText(year.year) : 'Slide through time'} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
           label="The scale from 0 to 3. Slide left to see your world as it was, right of Now to see one possible future, up to a whole galaxy." valueText={ahead !== null ? `One possible future, around the year ${roadYear(ahead)}. ${roadAt(ahead).name}. Scale ${ahead.toFixed(3)}` : `${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); const q = onBar(v, now); setAt(q.past); look3(q.ahead); }} />
       )}
 

@@ -3,8 +3,8 @@ import '@/lib/expansion/envOn';
 import { playDb as db } from '@/lib/processing';
 import { Engine } from '@/lib/engine';
 import { TimelineView } from '../TimelineView';
-import { buildRoad, END, fillsOf, FORETOLD, hillY, LONG, roadX, roadY, VITAL, yearAtRoad } from '../timeline3d/model';
-import { periodAt, PERIODS, PLACES } from '../timeline3d/periods';
+import { buildRoad, END, fillsOf, FORETOLD, hillY, LONG, roadX, roadY, VITAL, yearAtRoad, slopes } from '../timeline3d/model';
+import { periodAt, PERIODS, PLACES, standsOn } from '../timeline3d/periods';
 import { SCENERY } from '../timeline3d/scenery';
 import { fitStops } from '../space/TimeBar';
 
@@ -127,9 +127,14 @@ describe('the land beside the road', () => {
     for (const [y, yes, no] of [[-30000, ['tent', 'camp'], ['mudblock', 'cart']], [-3000, ['mudblock', 'cart'], ['villa', 'tent', 'windmill']], [100, ['villa', 'milestone'], ['timbered', 'gaslamp', 'ziggurat']], [1500, ['timbered', 'windmill'], ['villa', 'steamtrain', 'gaslamp']], [1850, ['steamtrain', 'gaslamp', 'wirepole', 'balloon'], ['motorcar', 'pylon', 'arclamp', 'glassbox']], [1925, ['motorcar', 'biplane', 'steelstone'], ['jetliner', 'gaslamp', 'glassbox', 'phonemast']], [1965, ['fincar', 'jetliner', 'glassbox', 'cooling'], ['biplane', 'motorcar', 'solarfield', 'windfarm']], [2022, ['newcar', 'solarfield', 'windfarm', 'drone'], ['steamtrain', 'fincar', 'pod', 'maglev']]] as const) { const s = at(y); for (const x of yes) expect([y, x, s.has(x)]).toEqual([y, x, true]); for (const x of no) expect([y, x, s.has(x)]).toEqual([y, x, false]); }
   });
   it('leaves the Earth in times to come, comes home again, and has things to show wherever it goes', () => {
-    expect(PERIODS.filter(p => p.from <= 2026).every(p => !p.place)).toBe(true); const later = PERIODS.filter(p => p.from > 2400), been = new Set(later.map(p => p.place ?? 'earth'));
+    expect(PERIODS.filter(p => p.from <= 2026).every(p => !p.place)).toBe(true); const later = PERIODS.filter(p => p.from > 2070), been = new Set(later.map(p => p.place ?? 'earth'));
     expect([...been].sort()).toEqual(Object.keys(PLACES).sort()); expect(later[later.length - 1].place).toBeUndefined();
-    for (const p of later) { const w = p.place ?? 'earth', here = SCENERY.filter(t => p.from >= t.from && p.from < t.to && (t.on ?? ['earth']).includes(w)), zones = new Set(here.map(t => t.zone)); expect([p.from, w, zones.has('house'), zones.has('tall'), zones.has('drive')]).toEqual([p.from, w, true, true, true]); if (PLACES[w].deck) expect(here.some(t => t.id === 'deck')).toBe(true); if (PLACES[w].suit) expect(here.some(t => ['walker12', 'walker13'].includes(t.id))).toBe(false); if (w !== 'earth' && w !== 'exo') expect(p.water).toBe(0); }
+    for (const p of later) { const w = p.place ?? 'earth', here = SCENERY.filter(t => p.from >= t.from && p.from < t.to && standsOn(t.on, w)), zones = new Set(here.map(t => t.zone)); expect([p.from, w, zones.has('house'), zones.has('tall'), zones.has('drive')]).toEqual([p.from, w, true, true, true]); if (PLACES[w].deck) expect(here.some(t => t.id === 'deck')).toBe(true); if (PLACES[w].suit) expect(here.some(t => ['walker12', 'walker13'].includes(t.id))).toBe(false); if (PLACES[w].deck || PLACES[w].dust > 0.5) expect(p.water).toBe(0); }
+  });
+  it('climbs off the ground to reach a deck, never steeply, and is down again before the ground begins', () => {
+    const lift = [...Array(60).fill(0), ...Array(200).fill(28), ...Array(60).fill(0), ...Array(20).fill(28), ...Array(60).fill(0)], h = slopes(lift, 1.75);
+    expect(Math.max(...h)).toBeCloseTo(28, 6); lift.forEach((l, i) => { if (!l) expect(h[i]).toBe(0); if (i) expect(Math.abs(h[i] - h[i - 1])).toBeLessThanOrEqual(0.4 * 1.75 + 1e-9); });
+    expect(PERIODS.find(p => PLACES[p.place ?? 'earth'].lift)!.place).toBe('climb');
   });
   it('is built of sound shapes', () => {
     for (const t of SCENERY) { const k = t.build(); expect([t.id, k.p.length > 0 && k.p.every(Number.isFinite) && k.n.every(Number.isFinite)]).toEqual([t.id, true]); expect([t.id, k.p.length / 9 < (t.zone === 'mark' ? 9000 : 2600)]).toEqual([t.id, true]); /* a famous building stands alone, the rest in crowds */ expect(new Set(SCENERY.map(x => x.id)).size).toBe(SCENERY.length); }

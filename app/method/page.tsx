@@ -66,10 +66,13 @@ export default function MethodPage() {
       <section>
         <h2>The Earth and the scale</h2>
         <p>
-          The Kardashev value and its years are estimates. Up to today they follow history; after that
-          they assume that energy use keeps growing 0.95% a year, worked out from Zhang and others,{' '}
-          <a href="https://doi.org/10.1038/s41598-023-38351-y">Scientific Reports, 2023</a>. The same authors warn
-          that on today&rsquo;s course Type I could take far longer.
+          The Kardashev value and its years are estimates. Up to today they follow history. After that they go by three
+          published guesses: 0.7474 in 2060 (Zhang and others,{' '}
+          <a href="https://doi.org/10.1038/s41598-023-38351-y">Scientific Reports, 2023</a>), Type I in 2371 (Jiang and
+          others, <a href="https://doi.org/10.3390/galaxies10030068">Galaxies, 2022</a>) and Type II about 3,200 years
+          after 1964, as Kardashev himself reckoned. The way to Type III is worked out from a border that moves out at a
+          tenth of the speed of light. It ends about the year 765,000, inside the 100,000 to a million years that Michio
+          Kaku names. Texts say whether something is known, a prediction or imagined.
         </p>
         <p>
           The Earth is made from NASA imagery. Planet and Moon maps are by{' '}

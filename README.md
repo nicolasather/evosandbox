@@ -230,7 +230,9 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 `lib/kardashev` (pure, tested) turns what the player holds into a number; `components/kardashev` draws it.
 
 - `data/kardashev/config.json`: every tunable number. `eras.*.k` is where the real world stood when each era ended,
-  `frontier` is the room for future items, `weights` overrides one item by id.
+  `frontier` is the room for future items, `weights` overrides one item by id. `ceiling` is 3. `forecast` gives the years beyond today
+  with their sources: Type I in 2371, Type II in 5118, Type III about 765,000. All of them are guesses, and the game says so.
+- The items of the way to Type III: `tools/kardashev-items/README.md`. The road itself: `data/timeline/README.md`.
 - `weigh.ts`: how much an item is worth (energy role x key technology x reach). `features.ts`: what each stage and each
   structure looks like; to make a new item visible, add its id to a landmark there.
 - `data/kardashev/rules.json`: what the scale does to the game: `horizon` (the latest year a civilization can make things from),

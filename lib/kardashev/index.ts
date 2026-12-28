@@ -1,3 +1,5 @@
+import { yearOf } from '../galaxy/scale';
+
 /* KARDASHEV SCALE of the player's Earth. Pure: no DOM, no storage, no data import.
 
    Rules (owner, 23/12/2026): every item moves the scale up a little, and different items move it by different amounts; the
@@ -14,25 +16,30 @@
        through its first era, though 1,179 items share it (owner, 27/12/2026: the start has to be slower).
      - An era with very few items would make each of them far too heavy, so it pools its slice with the era after it until it has
        enough of its own (THIN).
-     - Future and speculative items share the room between todayK and `ceiling` (owner, 24/12/2026: every item of the game together
-       makes 2, however many there are). Without a ceiling in the config that room grows with their weight (`frontier`).
+     - Future and speculative items share the room between todayK and `ceiling` (owner, 28/12/2026: every item of the game together
+       makes 3, a whole galaxy, however many there are). The room is laid out along the forecast: things dated up to 2371 bring
+       the world to Type I, those up to 5118 to Type II, later ones to Type III, so the year on the scale and the years of the
+       things held stay together. Without a ceiling in the config the room grows with their weight (`frontier`).
      - An era the config does not know gets a slice of its own between its neighbours. */
 
 export type KClass = 'real_world' | 'future' | 'speculative' | 'non_civilization';
-export interface KItem { id: string; era: string; itemClass: KClass; weight: number; /** one of the world's major inventions */ key?: boolean; /** nobody makes it: the scale brings it once everything else is held, so it adds next to nothing itself */ last?: boolean }
+export interface KItem { id: string; era: string; itemClass: KClass; weight: number; /** one of the world's major inventions */ key?: boolean; /** the year it is dated, when that lies ahead */ year?: number; /** nobody makes it: the scale brings it once everything else is held, so it adds next to nothing itself */ last?: boolean }
 export interface KConfig {
   startK: number;
   todayK: number;
   eras: Readonly<Record<string, { k: number; year: number; label?: string }>>;
   frontier: { typeOneAt: number; exponent: number };
-  /** the scale when every item is held (owner, 24/12/2026: 2). Left out: the room above todayK grows with the catalogue. */
+  /** the scale when every item is held (owner, 28/12/2026: 3). Left out: the room above todayK grows with the catalogue. */
   ceiling?: number;
   /** part of an era's slice that its major inventions share; KEY_SHARE when left out */
   keyShare?: number;
   /** how far apart the items of one era stand: 1 = by their full weight, 0.5 = by its square root, 0 = all the same. 1 when left out. */
   spread?: number;
-  forecast: { fromYear: number; growthPerYear: number };
+  forecast: Forecast;
 }
+
+/** places on the way ahead, [k, year], both rising; the first is today */
+export interface Forecast { points: readonly (readonly number[])[] }
 
 export interface KModel {
   /** K added by each item */
@@ -44,6 +51,8 @@ export interface KModel {
   eraWeight: ReadonlyMap<string, number>;
   /** K earned by each whole era, and by all future items ('frontier') */
   eraGain: ReadonlyMap<string, number>;
+  /** items that count between Type II and Type III */
+  far: ReadonlySet<string>;
   frontierWeight: number;
   startK: number;
   todayK: number;
@@ -51,7 +60,7 @@ export interface KModel {
   maxK: number;
   /** real-world years at known values of K, rising */
   history: readonly { k: number; year: number; label?: string }[];
-  forecast: { fromYear: number; growthPerYear: number };
+  forecast: Forecast;
 }
 
 export interface KState {
@@ -60,13 +69,15 @@ export interface KState {
   watts: number;
   /** era id -> 0..1, share of the era's slice earned */
   share: Readonly<Record<string, number>>;
-  /** 0..1, share of the future items' room earned */
+  /** 0..1, share earned of the room between today and Type II */
   frontier: number;
+  /** 0..1, share earned of the way from Type II to Type III */
+  beyond: number;
   held: number;
   total: number;
 }
 
-const FRONTIER = 'frontier';
+const FRONTIER = 'frontier', BEYOND = 'beyond';
 /** what an item that only the scale can bring adds to it: seen in the last digits, and no more */
 const LAST_GAIN = 1e-6;
 /** An era whose items weigh less than this share of the average era pools its slice with a neighbour. */
@@ -100,6 +111,22 @@ export function eraEnds(eraIds: readonly string[], cfg: KConfig): number[] {
 export function frontierRoom(weight: number, cfg: KConfig): number {
   if (weight > 0 && cfg.ceiling) return Math.max(0, cfg.ceiling - cfg.todayK);
   return weight <= 0 ? 0 : (1 - cfg.todayK) * (weight / cfg.frontier.typeOneAt) ** cfg.frontier.exponent;
+}
+
+interface Stretch { from: number; to: number; weight: number }
+/** The stretch of the way ahead that a thing of that year belongs to; one without a year stands before Type I. */
+export function stretchOf(points: Forecast['points'], year: number | undefined): number {
+  const i = year === undefined ? points.findIndex(p => p[0] >= 1) : points.findIndex((p, j) => j > 0 && year <= p[1]);
+  return Math.max(0, (i < 0 ? points.length - 1 : i) - 1);
+}
+/** The way ahead in stretches, each with the weight of its things. One that nothing belongs to goes with the next (the last ones with the one before). */
+function stretches(items: Iterable<KItem>, cfg: KConfig): (Stretch | undefined)[] {
+  const p = cfg.forecast.points, weight = new Array<number>(Math.max(1, p.length - 1)).fill(0), top = cfg.ceiling ?? cfg.todayK;
+  for (const i of items) if (isFrontier(i.itemClass) && !i.last) weight[stretchOf(p, i.year)] += i.weight;
+  let from = cfg.todayK, last: Stretch | undefined; const out: (Stretch | undefined)[] = [];
+  weight.forEach((w, i) => { const to = i === weight.length - 1 ? top : Math.min(top, p[i + 1][0]); if (w > 0) { out.push(last = { from, to, weight: w }); from = to; } else out.push(undefined); });
+  if (last) last.to = top;
+  return out;
 }
 
 export function buildKardashev(eraIds: readonly string[], list: Iterable<KItem>, cfg: KConfig): KModel {
@@ -136,18 +163,24 @@ export function buildKardashev(eraIds: readonly string[], list: Iterable<KItem>,
   /** K per unit of weight, for the major inventions and for everything else */
   const rate = new Map(pools.map(p => { const kw = keyWeight.get(p) ?? 0, ow = p.weight - kw; const ks = kw > 0 ? (ow > 0 ? keyShare : 1) : 0; return [p, { key: kw > 0 ? (p.slice * ks) / kw : 0, rest: ow > 0 ? (p.slice * (1 - ks)) / ow : 0 }] as const; }));
   const room = frontierRoom(frontierWeight, cfg);
+  const way = cfg.ceiling && frontierWeight > 0 ? stretches(items.values(), cfg) : null;
+  const at = (it: KItem) => way?.[stretchOf(cfg.forecast.points, it.year)];
+  const ahead = (it: KItem): string => ((at(it)?.from ?? 0) >= 2 - 1e-9 ? BEYOND : FRONTIER);
+  const share = (it: KItem): number => { const s = at(it); return s ? ((s.to - s.from) * it.weight) / s.weight : frontierWeight > 0 ? (room * it.weight) / frontierWeight : 0; };
   const gain = new Map<string, number>();
   const eraGain = new Map<string, number>();
+  const far = new Set<string>();
   let maxK = cfg.startK;
   for (const it of items.values()) {
-    const g = it.last ? LAST_GAIN : isFrontier(it.itemClass) ? (room * it.weight) / frontierWeight : rate.get(poolOf.get(it.era)!)![it.key ? 'key' : 'rest'] * it.weight;
+    const g = it.last ? LAST_GAIN : isFrontier(it.itemClass) ? share(it) : rate.get(poolOf.get(it.era)!)![it.key ? 'key' : 'rest'] * it.weight;
     gain.set(it.id, g);
     maxK += g;
-    const group = isFrontier(it.itemClass) ? FRONTIER : it.era;
+    const group = isFrontier(it.itemClass) ? ahead(it) : it.era;
+    if (group === BEYOND) far.add(it.id);
     eraGain.set(group, (eraGain.get(group) ?? 0) + g);
   }
   const history = Object.values(cfg.eras).map(e => ({ ...e })).sort((a, b) => a.k - b.k);
-  return { gain, items, eraIds: eras, eraEnd, eraWeight, eraGain, frontierWeight, startK: cfg.startK, todayK: cfg.todayK, maxK, history, forecast: cfg.forecast };
+  return { gain, items, eraIds: eras, eraEnd, eraWeight, eraGain, far, frontierWeight, startK: cfg.startK, todayK: cfg.todayK, maxK, history, forecast: cfg.forecast };
 }
 
 export function kardashev(model: KModel, found: Iterable<string>): KState {
@@ -160,28 +193,30 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
     held++;
     const g = model.gain.get(id) ?? 0;
     k += g;
-    const key = isFrontier(it.itemClass) ? FRONTIER : it.era;
+    const key = isFrontier(it.itemClass) ? (model.far.has(id) ? BEYOND : FRONTIER) : it.era;
     got.set(key, (got.get(key) ?? 0) + g);
   }
   const share: Record<string, number> = {};
   for (const e of model.eraIds) { const all = model.eraGain.get(e) ?? 0; share[e] = all ? Math.min(1, (got.get(e) ?? 0) / all) : 0; }
-  const room = model.eraGain.get(FRONTIER) ?? 0;
-  return { k, watts: wattsOf(k), share, frontier: room ? Math.min(1, (got.get(FRONTIER) ?? 0) / room) : 0, held, total: model.items.size };
+  const part = (key: string) => { const all = model.eraGain.get(key) ?? 0; return all ? Math.min(1, (got.get(key) ?? 0) / all) : 0; };
+  return { k, watts: wattsOf(k), share, frontier: part(FRONTIER), beyond: part(BEYOND), held, total: model.items.size };
 }
 
-/** The year a civilization at this level belongs to: read off history up to today, and a FORECAST beyond it (world energy use
- *  growing at a steady rate, config `forecast`). */
+/** The year a civilization at this level belongs to: read off history up to today, and a FORECAST beyond it (straight lines
+ *  between the places in config `forecast`; from Type II on the border of lib/galaxy/scale, which moves at a tenth of light speed). */
 export function yearAt(model: KModel, k: number): { year: number; forecast: boolean } {
   const h = model.history;
   if (k >= model.todayK - 1e-9) {
-    const { fromYear, growthPerYear } = model.forecast;
-    return { year: fromYear + (Math.max(0, k - model.todayK) * 10 * Math.LN10) / Math.log(1 + growthPerYear), forecast: k > model.todayK + 1e-9 };
+    const p = model.forecast.points, forecast = k > model.todayK + 1e-9;
+    if (k >= 2 && p.some(x => x[0] === 2)) return { year: yearOf(Math.min(3, k)), forecast };
+    const i = p.findIndex(x => x[0] > k), j = Math.max(1, i < 0 ? p.length - 1 : i), [a, ya] = p[j - 1], [b, yb] = p[j];
+    return { year: ya + (yb - ya) * Math.max(0, (k - a) / (b - a || 1)), forecast };
   }
-  if (!h.length || k <= h[0].k) return { year: h[0]?.year ?? model.forecast.fromYear, forecast: false };
+  if (!h.length || k <= h[0].k) return { year: h[0]?.year ?? model.forecast.points[0][1], forecast: false };
   const i = Math.max(1, h.findIndex(x => x.k > k));
   const a = h[i - 1], b = h[i], t = (k - a.k) / (b.k - a.k || 1);
   // deep time is read on a log scale of years ago, the recent past on a plain one
-  const now = model.forecast.fromYear + 1;
+  const now = model.forecast.points[0][1] + 1;
   return { year: b.year < 1000 ? now - Math.exp(Math.log(now - a.year) + (Math.log(now - b.year) - Math.log(now - a.year)) * t) : a.year + (b.year - a.year) * t, forecast: false };
 }
 

@@ -1,3 +1,11 @@
+## The road to Type III (2026-12-28)
+- The player's scale goes to 3 (it ended at 2). Type I is in 2371, Type II in 5118, Type III about 765,000: forecasts, each with its source in `data/kardashev/config.json` and on the page about the method.
+- The road of time goes on to 765,118. In 2378 it climbs off the ground, through the clouds into space, and then follows where people might live: a wheel town, the inside of a turning cylinder, a ring without a roof, shells of machines round the Sun, a world of a red star, a black hole, outside the galaxy, and home.
+- 121 new items with 484 ways, each with a drawing of its own (`tools/kardashev-items`). Known things, hypotheses and imagined ones are told apart in their text.
+- The Type III item is back. Like Type II it cannot be made by hand and comes by itself.
+- The Dyson sphere stands in 5118 instead of 2300, and 21 older items that used it before that time use a swarm that is still growing.
+- Corrected or added: 29 texts of items, 6 lines of news, 28 new ones, 14 facts, 4 predictions and 3 events of the sky on the Earth tab.
+
 ## The Earth tab and the animals: bolder words, less at once (2026-12-28)
 - Words and buttons are as strong as on the page of an item: bold, gold headings, a bar beside the sentence that matters, dark plates behind the buttons.
 - One "Explore" button holds the five ways that stood over the globe (animals, life on Earth, planets, galaxy, the road to 3). The scale keeps two lines; the rest is under "More about this world".

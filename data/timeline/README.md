@@ -16,12 +16,13 @@ After today it also grows without any of them (see "Times to come").
 - `components/__tests__/TimelineView.test.tsx` checks the order, the years and that every shape can be built.
 - Shapes are built twice, plainly for the distance and finely for close by; a new shape needs nothing for that. What it is made of comes from its colour (`MADE` in `shapes.ts`) or from `.as('metal')`. `M.clear` is glass one can see through.
 
-## Times to come (2027 to the end of the Kardashev scale, now 5118)
+## Times to come (2027 to Type III, now 765118)
 
-- The road ends in the last year of `horizon.points` in `data/kardashev/rules.json`. Move that year and the road moves with it.
-- **Places**: from 2412 on the road leaves the Earth and comes home again: Mars, the clouds of Venus, a deck round the Earth, the Moon, between the mirrors of the Sun, worlds of other stars. `place` in a line of `periods.ts` says where; a thing in `scenery.ts` says with `on` in which places it stands (without it: only on the Earth). Where there is no air the traveller wears a suit.
+- The road ends in `roadEnd` in `data/kardashev/rules.json`: the year of Type III. Move that year and the road moves with it.
+- **Places**: in 2378 the road climbs off the ground, through the clouds and into space, and from then on it follows where people live: a wheel town, Mars, the inside of a turning cylinder, the clouds of Venus, the Moon, a ring without a roof, between the mirrors of the Sun and the shells of a thinking machine, worlds of other stars, a black hole, outside the galaxy, and home at the end. `place` in a line of `periods.ts` says where; a thing in `scenery.ts` says with `on` in which places it stands (without it: only on the Earth). Where there is no air the traveller wears a suit.
+- **A new place** needs one entry in `PLACES` (air, deck or ground, `lift` = how many metres the road climbs, `like` = the older place whose houses and ships also fit), its sky in `SKY_FRAG` (`materials.ts`, with its switch set in `scene.ts`) and a line in `PERIODS`. The slopes lay themselves (`slopes` in `model.ts`).
 - **Signs**: every line of `data/news/humanity.json` and every event of `tools/earth/events.txt` that lies after 2026 stands beside the road at its year, as on the Earth tab. "A guess" is said on the sign itself. Write new lines there, not here.
-- **Items**: where `vital.json` leaves more than about 55 years empty, one item of the catalogue stands in the gap (`fillsOf` in `components/timeline3d/model.ts`): the rarest one, then the one most is made from. New items with later dates turn up by themselves; to choose one by hand, put it into `vital.json`.
+- **Items**: where `vital.json` leaves more than about 55 years empty, one item of the catalogue stands in the gap (`fillsOf` in `components/timeline3d/model.ts`); after Type II (5118) a gap is 13 per cent of the year, so that 760,000 years do not make an endless road: the rarest one, then the one most is made from. New items with later dates turn up by themselves; to choose one by hand, put it into `vital.json`.
 
 ## What each thing looks like
 

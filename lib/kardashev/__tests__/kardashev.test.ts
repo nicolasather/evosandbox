@@ -29,7 +29,7 @@ describe('the scale', () => {
     const grown = (n: number) => buildKardashev(m.eraIds, [...m.items.values(), ...more(n)], cfg);
     const a = grown(500);
     expect(kardashev(a, [...a.items.values()].filter(i => i.itemClass === 'real_world' || i.itemClass === 'non_civilization').map(i => i.id)).k).toBeCloseTo(0.73, 9);
-    expect(a.maxK).toBeGreaterThan(m.maxK - 1e-6);   // held at the ceiling of 2: only rounding moves it
+    expect(a.maxK).toBeGreaterThan(m.maxK - 1e-6);   // held at the ceiling of 3: only rounding moves it
     expect(grown(4000).maxK).toBeGreaterThan(1);
     expect(grown(40000).maxK).toBeGreaterThan(2);
   });
@@ -42,15 +42,14 @@ describe('the scale', () => {
     expect(kardashev(buildKardashev([], [], cfg), []).k).toBe(cfg.startK);
   });
   test('watts and K are inverse', () => { expect(kOfWatts(wattsOf(0.73))).toBeCloseTo(0.73, 12); });
-  test('gives the year of a level: read off history, then a forecast from the growth of energy use', () => {
+  test('gives the year of a level: read off history, then a forecast with the years of the reports it names', () => {
     expect(yearAt(m, 0)).toEqual({ year: -3300000, forecast: false });
     expect(yearAt(m, 0.391).year).toBeLessThan(0);
     expect(Math.round(yearAt(m, 0.614).year)).toBe(1900);
     expect(yearAt(m, 0.73).forecast).toBe(false);
     const one = yearAt(m, 1), two = yearAt(m, 2);
-    expect(one.forecast).toBe(true); expect(one.year).toBeGreaterThan(2600); expect(one.year).toBeLessThan(2800);
-    expect(two.year - one.year).toBeCloseTo((10 * Math.LN10) / Math.log(1 + cfg.forecast.growthPerYear), 6);
-    let last = -Infinity; for (let k = 0; k <= 2; k += 0.01) { const y = yearAt(m, k).year; expect(y).toBeGreaterThanOrEqual(last); last = y; }
+    expect(one.forecast).toBe(true); expect(one.year).toBeCloseTo(2371, 6); expect(Math.abs(two.year - 5118)).toBeLessThan(10); expect(yearAt(m, 3).year).toBeCloseTo(765118, -1);
+    let last = -Infinity; for (let k = 0; k <= 3; k += 0.01) { const y = yearAt(m, k).year; expect(y).toBeGreaterThanOrEqual(last); last = y; }
     expect([yearText(-3300000), yearText(-12034), yearText(-2000), yearText(1903), yearText(2712)]).toEqual(['3.3 million BCE', '12,000 BCE', '2,000 BCE', '1900', '2700']);
   });
   test('key inventions weigh more than others, but the whole catalogue counts', () => {
@@ -93,7 +92,7 @@ describe('a slow start (owner, 27/12/2026)', () => {
   });
   test('evening out moves the shares, never the ends', () => {
     const list = [...m.items.values()];
-    for (const spread of [0, 0.5, 1]) expect(buildKardashev(m.eraIds, list, { ...cfg, spread }).maxK).toBeCloseTo(2, 4);
+    for (const spread of [0, 0.5, 1]) expect(buildKardashev(m.eraIds, list, { ...cfg, spread }).maxK).toBeCloseTo(cfg.ceiling, 4);
   });
 });
 

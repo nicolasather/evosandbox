@@ -180,8 +180,8 @@ describe('news about people', () => {
     expect(new Set(all.slice(-200).map(e => e.id)).size).toBe(Math.min(200, all.length)); expect(all.every((e, i) => !i || e.seq > all[i - 1].seq)).toBe(true); expect(parseFeed(serializeFeed(feed)).events).toEqual(feed.events);
   });
   it('nothing is told before its time, and guesses only when the world is past today', () => {
-    expect(nextStories(new Set(), -1e6, 5).every(s => s.y <= -1e6)).toBe(true); expect(nextStories(new Set(), 2025, 500).some(s => s.y > 2025)).toBe(false); expect(nextStories(new Set(), 5000, 500)).toHaveLength(HUMANITY.length);
-    expect(HUMANITY.filter(s => s.y > 2100).every(s => s.guess || /study/.test(s.d))).toBe(true);
+    expect(nextStories(new Set(), -1e6, 5).every(s => s.y <= -1e6)).toBe(true); expect(nextStories(new Set(), 2025, 500).some(s => s.y > 2025)).toBe(false); expect(nextStories(new Set(), 800000, 500)).toHaveLength(HUMANITY.length);
+    expect(HUMANITY.filter(s => s.y > 2100).every(s => s.guess || /study|certain|worked out/.test(s.d))).toBe(true);
   });
   it('the big ones come once, with the thing or with a line of the scale', () => {
     const held = new Set(['stone', 'wood', 'bone', 'fiber']), s0 = baseline(deps.data, held), r = advanceNews(emptyFeed(), s0, new Set([...held, 'controlled_fire']), deps);

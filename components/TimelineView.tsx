@@ -29,7 +29,7 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 const BEHIND = 0.4, SEEN = 21.6;
 /** The year on the road: exact where history is, rounder the further back. */
-const yearOn = (y: number) => (y >= 1400 ? String(Math.floor(y)) : y >= -1000 ? yearText(Math.round(y / 10) * 10 || 1) : yearText(y));
+const yearOn = (y: number) => (y >= 1400 ? y >= 10000 ? Math.floor(y).toLocaleString('en-US') : String(Math.floor(y)) : y >= -1000 ? yearText(Math.round(y / 10) * 10 || 1) : yearText(y));
 /** The recorded date when it is a real one and fits on a card, else the year it stands at. */
 const dateOf = (p: Stop) => (sureDate(p.node) && p.node.date.length <= 44 ? p.node.date : `${p.year < 1000 ? '≈ ' : ''}${yearOn(p.year)}${p.year >= 1000 ? ' CE' : ''}`);
 

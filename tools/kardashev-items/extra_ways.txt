@@ -1,0 +1,27 @@
+# Ways for items that were in the game before. id = A + B ; C + D
+# 1. The Dyson sphere, Type II and Type III come by themselves (data/kardashev/rules.json, reserved). Their ways only show what they rest on.
+dyson_sphere = Sun's Warm Coat + Sphere ; Supernova Watch + Dyson swarm ; Sun's Warm Coat + Statite ; Supernova Watch + Sphere
+kardashev_type_ii_civilization = Sun's Warm Coat + Kardashev scale ; Type II Day + Kardashev scale ; Type II Day + City ; Sun's Warm Coat + City
+kardashev_type_iii_civilization = Hundred Billion Swarms + Kardashev scale ; Road Home + Kardashev scale ; Hundred Billion Swarms + City ; Letter to Andromeda + City
+# 2. These used the Dyson sphere (now of 5118) or Type II long before their time. A swarm that grows piece by piece is what they need.
+dyson_cloud = Oort cloud observatory + Dyson swarm
+b14k_mercury_plasma_cutter_rig_foundry = Metamaterial Quark-Gluon Plasma Cell + Dyson swarm
+b14k_mercury_autonomous_hauler_fleet_foundry = Sonic bus + Dyson swarm
+b14k_mercury_swarm_assembly_dock_foundry = Mercury Automated Smelter City + Dyson swarm ; Sun tip + Dyson swarm
+b14k_swarm_solar_collector_dock_logistics = Mercury Swarm Assembly Dock + Dyson swarm ; Orbital Solar Collector Halo Ring + Dyson swarm ; Mercury Swarm Assembly Dock + Statite
+b14k_swarm_autonomous_mirror_tug_logistics = Swarm Solar Collector Dock + Dyson swarm
+b14k_swarm_collector_recycling_logistics = Mercury Silicon Wafer Plant + Dyson swarm
+b14k_swarm_swarm_density_map_logistics = Comet map + Dyson swarm
+b14k_swarm_swarm_control_tower_logistics = Swarm Collector Recycling + Dyson swarm
+b14k_swarm_collector_tile_press_logistics = Swarm Control Tower + Dyson swarm
+b14k_dyson_petawatt_bus_node_swarm = Orbital Equatorial Power Trunk Ring + Dyson swarm ; Sun bell + Dyson swarm
+b14k_dyson_statite_mirror_sail_swarm = Mercury Solar-Sail Launch Pad + Dyson swarm
+b14k_dyson_collector_hex_panel_swarm = Self-Replicating Modular Hex Constructor Swarm + Dyson swarm ; Swarm Panel Replacement Bot + Dyson swarm
+b14k_dyson_full_shell_scaffold_swarm = Dyson Swarm Shadow Shaper Swarm + Dyson swarm
+b14k_dyson_energy_transfer_laser_swarm = Swarm Power-Beam Router + Dyson swarm
+erav_2424 = 2270s flip toss + Dyson swarm ; 2240s target shoot + Dyson swarm
+erav_8257 = Red handbook + Dyson swarm ; 2330s shock + Dyson swarm
+erav_21878 = Artificial Star + Dyson swarm ; 2280s tug match + Dyson swarm
+galactic_civilization_network = Stellar Galaxy-Scale Compass Thruster + Kardashev scale ; Stellar Galactic Trajectory AI Thruster + Kardashev scale
+b14k_type_ii_system_weather_engine_civilization = Dyson Stirling Solar Node Swarm + Kardashev scale
+b14k_type_ii_kardashev_ii_beacon_civilization = Stellar Civilization Beacon + Kardashev scale ; Dyson Type-II Time Capsule + Kardashev scale

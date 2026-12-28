@@ -382,10 +382,64 @@
    "f": "Astronomers have searched for such stars. They have not found one yet."
   },
   {
+   "k": 2.1,
+   "t": "A second star, and a third",
+   "d": "Ten suns at work. The nearest neighbours of the Sun are home.",
+   "f": "From here on each tenth of the scale means ten times as many stars."
+  },
+  {
+   "k": 2.2,
+   "t": "A hundred suns",
+   "d": "A hundred stars give their light. A letter to all of them takes a lifetime.",
+   "f": "Within thirty light years of the Sun there are a few hundred stars."
+  },
+  {
+   "k": 2.3,
+   "t": "A thousand suns",
+   "d": "People live under a thousand different skies.",
+   "f": "Nothing we know of is faster than light. So nobody can rule them all from one place."
+  },
+  {
+   "k": 2.4,
+   "t": "Ten thousand suns",
+   "d": "Machines that build themselves have gone ahead.",
+   "f": "John von Neumann worked out in the 1940s how a machine could copy itself."
+  },
+  {
+   "k": 2.5,
+   "t": "A hundred thousand suns",
+   "d": "Halfway between a star and a galaxy, says the number.",
+   "f": "It is a hundred-thousandth of the way in power."
+  },
+  {
+   "k": 2.6,
+   "t": "A million suns",
+   "d": "From outside a small part of the Milky Way looks darker, and warmer.",
+   "f": "All used light ends as warmth. That is what astronomers look for."
+  },
+  {
+   "k": 2.7,
+   "t": "Ten million suns",
+   "d": "Across all of it a message takes thousands of years.",
+   "f": "The Milky Way is about 100,000 light years wide."
+  },
+  {
+   "k": 2.8,
+   "t": "A hundred million suns",
+   "d": "The stars themselves are moved to better places.",
+   "f": "Kardashev wondered in 1985 whether a civilization could do that."
+  },
+  {
+   "k": 2.9,
+   "t": "A billion suns",
+   "d": "The giant black hole in the middle of the galaxy is put to work.",
+   "f": "It weighs as much as four million Suns. Today it is very quiet."
+  },
+  {
    "k": 3.0,
    "t": "Type III",
-   "d": "A galaxy is at work.",
-   "f": "The Milky Way has at least a hundred billion stars."
+   "d": "The light of a whole galaxy is put to use.",
+   "f": "People have looked at 100,000 galaxies for such a civilization. They have not found one yet."
   }
  ]
 }

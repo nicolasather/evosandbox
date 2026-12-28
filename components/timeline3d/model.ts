@@ -5,7 +5,7 @@ import world from '@/data/earth/world.json';
 import { sortDiscoveries } from '@/lib/chronology';
 import type { Discovery } from '@/lib/types';
 import rules from '@/data/kardashev/rules.json';
-import { PERIODS } from './periods';
+import { periodAt, PERIODS } from './periods';
 import { SCENERY, type Thing } from './scenery';
 
 /* THE ROAD OF TIME, as numbers. One road, oldest to newest. Three kinds of things lie along it, by the year they belong to: the
@@ -49,22 +49,26 @@ export const FORETOLD: readonly Omit<Sign, 's' | 'side'>[] = [
   ...(world.events as { y: number; n: string; t: string }[]).filter(e => e.y > LAST).map(e => ({ id: `e${e.y}`, year: e.y, name: e.n, text: e.t.replace(/^A guess: (.)/, (_, c: string) => c.toUpperCase()), guess: /^A guess/.test(e.t) })),
 ].sort((a, b) => a.year - b.year);
 
-/** Years between two finds in the times to come, before an item of the catalogue is asked to stand in the gap. */
-const GAP = 55;
+/** Years between two finds in the times to come, before an item of the catalogue is asked to stand in the gap. After Type II the road goes on in
+    ever longer strides: there it is a share of the year itself, or thousands of items would crowd in. */
+const GAP = 55, FAR = 5118, SHARE = 0.13;
 const RANK: Record<string, number> = { rare: 2, uncommon: 1 };
 const filled = new WeakMap<readonly Discovery[], Map<string, number>>();
 /** Items that stand in the gaps of the hand-made list after today: in each gap the one that matters most (rarity, then how much is made
     from it). It depends on the catalogue only, never on the player, so nothing on the road changes its place while one plays. */
 export function fillsOf(nodes: readonly Discovery[], list: ReadonlyMap<string, number> = VITAL): ReadonlyMap<string, number> {
   const own = list === VITAL, had = own ? filled.get(nodes) : undefined; if (had) return had;
-  const out = new Map<string, number>(), later = nodes.filter(n => n.ds > LAST && n.ds <= END && !n.hidden && !n.state && !list.has(n.id)), taken = nodes.filter(n => list.has(n.id)).map(n => (sureDate(n) ? n.ds : list.get(n.id)!)).filter(y => y > LAST).sort((a, b) => a - b);
-  const end = later.reduce((m, n) => Math.max(m, n.ds), LAST), at = [LAST, ...taken.filter(y => y < end), end + GAP], heads = new Set<string>();
+  const out = new Map<string, number>(), later = nodes.filter(n => n.ds > LAST && n.ds <= END && !n.hidden && !n.state && !list.has(n.id)).sort((a, b) => a.ds - b.ds || (a.id < b.id ? -1 : 1)), taken = nodes.filter(n => list.has(n.id)).map(n => (sureDate(n) ? n.ds : list.get(n.id)!)).filter(y => y > LAST).sort((a, b) => a - b);
+  /** the first of `later` from this year on */
+  const first = (y: number) => { let lo = 0, hi = later.length; while (lo < hi) { const m = (lo + hi) >> 1; if (later[m].ds < y) lo = m + 1; else hi = m; } return lo; };
+  const end = later.length ? later[later.length - 1].ds : LAST, at = [LAST, ...taken.filter(y => y < end), end + (end > FAR ? end * SHARE : GAP)], heads = new Set<string>();
+  if (end > FAR && !at.includes(FAR)) { at.push(FAR); at.sort((a, b) => a - b); }
   for (let i = 1; i < at.length; i++) {
-    const a = at[i - 1], b = at[i], many = Math.floor((b - a) / GAP) - (b - a >= GAP * 2 ? 1 : 0); if (many < 1) continue; const step = (b - a) / (many + 1);
+    const a = at[i - 1], b = at[i], far = a >= FAR, wide = far ? Math.log(b / a) / Math.log(1 + SHARE) : (b - a) / GAP, many = Math.floor(wide) - (wide >= 2 ? 1 : 0); if (many < 1) continue;
     for (let k = 1; k <= many; k++) {
-      const mid = a + step * k; let best: Discovery | undefined, top = -Infinity;
-      for (const n of later) {
-        const off = Math.abs(n.ds - mid); if (off > step * 0.42 || out.has(n.id)) continue; const word = n.n.split(' ').pop()!;
+      const mid = far ? a * (b / a) ** (k / (many + 1)) : a + ((b - a) / (many + 1)) * k, step = far ? mid * ((b / a) ** (1 / (many + 1)) - 1) : (b - a) / (many + 1); let best: Discovery | undefined, top = -Infinity;
+      for (let q = first(mid - step * 0.42); q < later.length && later[q].ds <= mid + step * 0.42; q++) {
+        const n = later[q], off = Math.abs(n.ds - mid); if (out.has(n.id)) continue; const word = n.n.split(' ').pop()!;
         const v = (RANK[n.rar] ?? 0) * 3 + Math.min(6, n.uses?.length ?? 0) + Math.min(3, n.n.split(' ').length) - off / step - (heads.has(word) ? 5 : 0);
         if (v > top || (v === top && best && n.id < best.id)) { top = v; best = n; }
       }
@@ -96,7 +100,7 @@ export function buildRoad(nodes: readonly Discovery[], has: (id: string) => bool
     if (e.era) { s += 0.5; at(e.year); const name = eras.find(x => x.id === e.era)?.name; if (name) gates.push({ era: e.era, name, s }); s += 1.2; continue; }
     if (e.mark) { s += LONG.mark / 2; at(e.year); marks.push({ thing: e.mark, s }); s += LONG.mark / 2; continue; }
     if (e.sign) { s += LONG.sign / 2; at(e.year); told.push({ ...e.sign, s, side }); s += LONG.sign / 2; side = side === 1 ? -1 : 1; continue; }
-    const n = e.node; if (!n) { at(e.year); s += LONG.land; continue; }
+    const n = e.node; if (!n) { at(e.year); s += LONG.land * (periodAt(e.year).place === 'climb' ? 4 : 1); continue; } // the way up takes its time
     const found = has(n.id); s += LONG.vital * 0.45; at(e.year);
     (found ? stops : ahead).push({ id: n.id, node: n, found, year: e.year, s, side }); s += LONG.vital * 0.55; side = side === 1 ? -1 : 1;
   }
@@ -114,7 +118,20 @@ export function yearAtRoad(r: Road, s: number): number {
 /* the shape of the land; the same formulas are in the shaders (materials.ts) */
 export const STEP = 7;
 export const roadX = (z: number): number => 13 * Math.sin(z * 0.0083) + 8 * Math.sin(z * 0.0191 + 1.3);
-export const roadY = (z: number): number => 2.4 * Math.sin(z * 0.0117) + 1.3 * Math.sin(z * 0.0273 + 2);
+/** how high the road has climbed above the ground at z. The scene lays it (scene.ts, setRoad) and hands the same heights to the shaders */
+let climbed: (z: number) => number = () => 0;
+export const setClimb = (f: (z: number) => number): void => { climbed = f; };
+/** The slopes of a road, one height for each sample: up only after the ground has ended, down again before it begins, never steeper than `steep`.
+    `lift` = how high each sample would like to be, `step` = metres between two samples. */
+export function slopes(lift: readonly number[], step: number, steep = 0.4): number[] {
+  const n = lift.length, up = steep * step, wait = Math.round(9 / step), edge = lift.map((_, i) => { let m = Infinity; for (let j = Math.max(0, i - wait); j <= Math.min(n - 1, i + wait); j++) m = Math.min(m, lift[j]); return m; });
+  for (let i = 1; i < n; i++) edge[i] = Math.min(edge[i], edge[i - 1] + up);
+  for (let i = n - 2; i >= 0; i--) edge[i] = Math.min(edge[i], edge[i + 1] + up);
+  // round the foot and the top of each slope, inside the stretch that has no ground
+  const reach = Math.max(1, wait - 1), sum = [0]; for (const x of edge) sum.push(sum[sum.length - 1] + x);
+  return edge.map((_, i) => { const a = Math.max(0, i - reach), b = Math.min(n, i + reach + 1); return (sum[b] - sum[a]) / (b - a); });
+}
+export const roadY = (z: number): number => 2.4 * Math.sin(z * 0.0117) + 1.3 * Math.sin(z * 0.0273 + 2) + climbed(z);
 /** A river runs along on the right: how far its middle lies from the road, and half its width. The water stands 0.8 below the road (water.ts). */
 export interface River { off: number; half: number }
 /** `rise`: how much of the hills is left here, 0..1; they lie flat round the famous buildings. */

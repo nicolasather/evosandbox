@@ -204,7 +204,7 @@ function stop() { if (state.play) opts.onPlay?.(false); state.play = false; dirt
 function follow() { if (eye.place.key !== 'sun' || eye.fly || Math.exp(eye.ld) > wideAt(state.k) * 4 || Math.exp(eye.ld) < wideAt(state.k) / 4) { flyTo(SUN, wideAt(state.k), .42 + .5 * step(9000, 60000, reach(state.k))); eye.fly.T = Math.min(eye.fly.T, 3.5); } state.follow = true; }
 function play() { if (state.k >= 2.999 || state.k < 2) { state.k = 2; state.shown = 2; } off(); follow(); state.play = true; opts.onPlay?.(true); dirty = true; }
 /** the bar was moved: null is the player's own present */
-function setScale(k) { const to = k ?? (now0 ? NOW : 2); if (state.play || Math.abs(to - state.k) < 1e-9) return; state.k = to; dirty = true; const d = Math.exp(eye.ld); if (awake && k !== null && !eye.fly && (d > 1 || eye.place.key === 'sun') && d < 90000) follow(); }
+function setScale(k) { const to = k ?? (now0 ? NOW : Math.min(3, opts.k)); if (state.play || Math.abs(to - state.k) < 1e-9) return; state.k = to; dirty = true; const d = Math.exp(eye.ld); if (awake && k !== null && !eye.fly && (d > 1 || eye.place.key === 'sun') && d < 90000) follow(); }
 $('all').onclick = whole; $('go').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('go').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 const panel = on => { $('why').hidden = !on; $('how').setAttribute('aria-expanded', String(on)); }; $('how').onclick = () => panel($('why').hidden); $('shut').onclick = () => { panel(false); $('how').focus(); };
 /* search */

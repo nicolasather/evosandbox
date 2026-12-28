@@ -1,4 +1,4 @@
-/* THE ROAD FROM 2 TO 3. The game's own scale ends at 2 (data/kardashev); this carries it on to a whole galaxy, as one possible future.
+/* THE ROAD FROM 2 TO 3. Past the shell round the Sun (Type II) the scale is counted in suns, up to a whole galaxy: one possible future.
    At 2 one Sun is taken whole, so K says how many suns are taken: 10^(10(K-2)). The light of the stars inside R light-years of the Sun is counted in
    suns: 0.0019 a cubic light-year near home, 2.4 a square light-year of disc further out, forty thousand million in all. A star at distance d has its
    shell when .95(1-(d/R)^4) has passed the number that chance gave it: some 58% of the light inside R. The border moves at a tenth of light speed. */

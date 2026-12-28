@@ -24,7 +24,7 @@ describe('before people', () => {
     expect(eventsAt(1800, 1800).every(e => e.y <= 1800)).toBe(true); expect(new Set(EVENTS.map(e => e.id)).size).toBe(EVENTS.length);
   });
   it('finds the place of a year on the scale', () => {
-    const m = kardashevModel(); expect(model.ceiling).toBe(2);
+    const m = kardashevModel(); expect(model.ceiling).toBe(3);
     for (const y of [-2000000, -70000, -3000, 500, 1950]) expect(Math.abs(yearAt(m, scaleAt(m, y, 0.73)).year - y)).toBeLessThan(Math.abs(y) * 0.001 + 0.5);
     expect(scaleAt(m, 1990, 0.3)).toBe(0.3);
   });

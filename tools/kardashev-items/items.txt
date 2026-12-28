@@ -1,0 +1,252 @@
+# Name | year | category | F = known, H = a prediction or hypothesis, I = imagined | first line | second line
+# = A + B : why ; C + D : why ; ...      (at least four ways)
+
+## 1. What is known, and what people have thought up (1676-2026)
+Light Delay | 1676 | science | F | Light needs time to arrive, so far news is always old. | From the Sun it takes 8.3 minutes, across the Milky Way about 100,000 years.
+= Light + Measurement : its speed can be measured ; Light + Echo : it has to get there and back ; Telescope + Measurement : Rømer timed the moons of Jupiter ; Telescope + Echo : what one sees is old
+Shell Theorem | 1687 | science | F | Inside a hollow ball, its own gravity cancels out. | So a solid shell round a star would not stay centred. One knock, and it drifts into the star.
+= Gravity + Sphere : Newton's proof ; Gravity + Geometry : it is pure geometry ; Isaac Newton + Sphere : his own result ; Gravity + Shell : pulls from all sides cancel
+Waste Heat | 1865 | science | F | The warmth that every machine gives off in the end. | Nearly all energy that is used ends as heat. That is why power has a limit on a planet.
+= Entropy + Engine : what no engine can use ; Entropy + Factory : factories warm the air ; Second law of thermodynamics + Heat : the law behind it ; Second law of thermodynamics + Engine : some is always lost
+Star Maker | 1937 | media | F | A novel by Olaf Stapledon that flies through the whole universe. | It describes stars wrapped in traps for light. Freeman Dyson took the idea from it.
+= General relativity + Novel : a story in the new universe ; Radio + Star : a dreamer among the stars ; General relativity + Story : space as a stage ; Red dwarf + Novel : stars grow old in it
+Landauer's Principle | 1961 | science | F | Forgetting costs energy: wiping one bit gives off a little heat. | At room temperature it is about 3 billion-trillionths of a joule. A colder computer can do more.
+= Computer + Waste Heat : why computers warm up ; Information theory + Heat : information has a price ; Memory + Entropy : wiping makes disorder ; Transistor + Entropy : the least a switch can lose
+Space Treaty | 1967 | society | F | Space belongs to everybody, and no country may own the Moon. | More than a hundred countries have joined it since 1967.
+= Satellite + Treaty : rules for space ; Satellite + Law : law above the air ; Satellite + Contract : who may do what up there ; United Nations + Star : made at the UN
+Penrose Process | 1969 | science | H | A way to take energy out of a spinning black hole. | On paper a fifth of its mass could become energy. Fusion gives less than one part in a hundred.
+= Black hole + Energy : energy from the spin ; Black hole + Flywheel : a flywheel of space itself ; Quasar + Flywheel : something must drive a quasar ; Accretion disk + Equation : worked out on paper
+Zoo Hypothesis | 1973 | knowledge | H | Perhaps others know about us, and only watch. | John Ball's answer to the question why the sky is silent. Nobody can test it yet.
+= Fermi paradox + Fence : we are inside the fence ; Drake equation + Curtain : somebody draws it; Fermi paradox + Museum : looked at, not touched ; Drake equation + Mask : they hide
+Sagan's Formula | 1973 | knowledge | F | One line of mathematics that turns power into a number. | Each step of 0.1 is ten times the power. In 1973 humanity stood at about 0.7.
+= Kardashev scale + Equation : steps between the types ; Kardashev scale + Mathematics : a smooth scale ; Kardashev scale + Curve : no more jumps ; Kardashev scale + Ruler : a finer ruler
+Space Settlement Study | 1975 | engineering | F | NASA asked how ten thousand people could live in space, and drew it. | The wheel was 1.8 kilometres wide and turned once a minute.
+= Space station + City : a town, not a cabin ; Stanford torus + Book : the written plan ; Space station + Architect : homes, streets, trees ; Stanford torus + Architect : homes for a wheel
+Whole Earth Feeling | 1987 | culture | F | What astronauts feel when they see the Earth from outside. | They talk of a thin blue line of air, and no borders. It is called the overview effect.
+= Space station + Earth : seen from above ; Space shuttle + Earth : a window full of blue ; Space station + Heart : it moves people ; Space shuttle + Poem : they came back with words
+Crowding Hypothesis | 1985 | knowledge | H | Perhaps clever beings gather in one place instead of spreading out. | Kardashev's idea of 1985: near each other they can talk without waiting.
+= Fermi paradox + City : a city in the sky ; Kardashev scale + Village : closer is quicker ; Light Delay + Internet : waiting is the enemy ; Kardashev scale + Light Delay :
+Starlifting | 1985 | engineering | H | Taking matter out of a star, a little at a time. | A lighter star lives longer. A tenth of the Sun's power could lift a twelfth of a Moon every year.
+= Dyson swarm + Magnet : fields squeeze the gas out ; Dyson swarm + Pump : a pump for a star ; Kardashev scale + Mine : the Sun as a mine ; Laser + Sun : heat it, and it flows
+Supramundane Planet | 1991 | engineering | H | A shell built round something heavy, to live on its outside. | Paul Birch worked it out. Round a giant black hole it could have room like a trillion Earths.
+= Black hole + Roof : a floor above the dark ; Space station + Planet : a planet that is built ; Supermassive black hole + Bridge : a bridge that closes on itself ; Black hole + Architect : with weight as on Earth
+Statite | 1991 | engineering | H | A mirror so light that sunlight alone holds it up. | It does not circle the Sun, it hangs there. Many of them would make a Dyson bubble.
+= Laser sail + Anchor : a sail that stays ; Laser sail + Mirror : light presses on it ; Laser sail + Satellite : a satellite without an orbit ; Dyson swarm + Sail : hanging, not circling
+Biosphere 2 | 1991 | science | F | Eight people shut into a glass world in Arizona for two years. | The oxygen sank, and they grew thin. Small worlds are hard to keep alive.
+= Greenhouse + Space station : practice for space ; Space shuttle + Garden : what would feed a crew ; Space Settlement Study + Greenhouse : a closed world, tried out ; Space Settlement Study + Garden : air from plants
+Great Filter | 1996 | knowledge | H | Something may stop nearly every kind of life before it reaches the stars. | Robin Hanson's idea. The question is whether it lies behind us or in front of us.
+= Cretaceous-Paleogene extinction + Star : perhaps it happens everywhere ; Adolescent Technology + Wall : a wall that few get over ; Adolescent Technology + Net : hardly anything gets through ; Zoo Hypothesis + War : or they are gone
+Barrow Scale | 1998 | knowledge | H | A scale that counts how small a thing you can work on. | John Barrow turned Kardashev's idea round: from bricks to genes, atoms and space itself.
+= Kardashev scale + Microscope : the scale turned inwards ; Scanning tunneling microscope + Ruler : moving single atoms ; Nanotechnology + Ladder : a ladder down ; Kardashev scale + Atom : small instead of large
+McKendree Cylinder | 2000 | engineering | H | A spinning world as wide as a country, made of carbon tubes. | Tom McKendree reckoned with 460 kilometres in radius and 4,600 in length.
+= Carbon nanotube + Cylinder : strong enough on paper ; Stanford torus + Carbon nanotube : the old idea, new stuff ; Carbon nanotube + City : a country in a tube ; Space Settlement Study + Carbon nanotube : the plan grows
+Dark Forest | 2008 | media | I | In a novel by Liu Cixin, everybody out there keeps quiet out of fear. | It is a story, but scientists argue about it as an answer to Fermi's question.
+= Exoplanet + Forest : a hunter behind every tree; Zoo Hypothesis + Night : ; Great Filter + Novel : fear as the filter ; Exoplanet + Shadow : somebody may be there
+Planetary Heat Limit | 2011 | science | H | Too much power would cook a planet, however clean it is. | Tom Murphy put the limit at about 7,000 terawatts, some 370 times what we use.
+= Planetary boundaries + Waste Heat : one more boundary ; Planetary boundaries + Oven : the planet as an oven ; Heatwave Credit + Waste Heat : heat gets a price ; Internet + Oven : even thinking warms the air
+Meat Without Animals | 2013 | biology | F | Meat grown from cells in a tank. | The first burger of this kind cost more than 250,000 euros. It needs a lot of clean power.
+= Tissue engineering + Meat : ; Tissue engineering + Beef : grown, not raised ; Tissue engineering + Kitchen : from the laboratory to the pan ; Tissue engineering + Pork : any animal will do
+Search for Warm Galaxies | 2015 | science | F | A look at 100,000 galaxies for the glow of a Type III civilization. | None gives most of its light away as heat. Whoever is out there, they are not using it all.
+= Spitzer infrared scope + Galaxy : looking for warmth ; Exoplanet + Galaxy : from planets to galaxies ; Spitzer infrared scope + Dyson swarm : swarms would glow ; Hubble Space Telescope + Waste Heat : used light turns warm
+Aestivation Hypothesis | 2017 | knowledge | H | Perhaps the old ones are asleep, waiting for a colder universe. | A computer does more with each joule when it is cold. Other scientists have found holes in the idea.
+= Exoplanet + Hibernation : sleeping through the warm time ; Great Filter + Hibernation : not gone, only asleep ; Great Filter + Calendar : they wait ; Exoplanet + Bed : somebody may be asleep there
+Hybrid Planet | 2017 | science | H | A planet where machines and living things keep each other in balance. | Adam Frank and others see it as what a grown-up civilization would look like.
+= Planetary boundaries + Garden : ; Planetary boundaries + Factory : industry inside the limits ; Rewilding + City : wild and built together ; Rewilding + Motor : machines that make room
+Floating District | 2019 | engineering | H | Part of a town that rises and falls with the sea. | Oceanix drew one in 2019, with homes, farms and power on rafts that are tied together.
+= Planetary boundaries + Raft : room without taking land ; Paris Agreement + Raft : towns that need not fear the sea ; Vertical Farm + Boat : it feeds itself ; Paris Agreement + Boat : homes that rise with the sea
+Caplan Engine | 2019 | engineering | H | An engine that eats a little of the Sun and pushes all of it along. | Matthew Caplan's plan: fifty light years in a million years, with every planet in tow.
+= Starlifting + Engine : gas from the Sun is the fuel ; Statite + Engine : it hangs over the Sun and pushes ; Supramundane Planet + Rocket : building on that scale ; Starlifting + Rocket : the largest rocket there could be
+Project Hephaistos | 2024 | science | F | Astronomers looked at five million stars for the warmth of a Dyson swarm. | Seven looked odd. By the end of 2026 only two were left without a plain explanation.
+= James Webb Space Telescope + Dyson swarm : a second look at each ; Spitzer infrared scope + Star : warmth where none should be ; Search for Warm Galaxies + Star : from galaxies to single stars ; Large language model + Dyson swarm : computers sift the stars
+Adolescent Technology | 1980 | knowledge | H | A time when people have the power of gods and not yet the wisdom. | Carl Sagan warned that the way from 0.7 to 1 is the most dangerous part.
+= Carl Sagan + Toy : a dangerous toy ; Nuclear power + Toy : strong, and not yet wise ; Satellite + War : reaching for space and the trigger ; Kardashev scale + War : the step may fail
+
+## 2. The road to Type I (2027-2371)
+Asteroid Tug | 2036 | engineering | H | A spacecraft that pulls a rock off its course with nothing but its gravity. | It needs years. So one has to see the rock early.
+= DART mission + Rope : pull instead of push ; DART mission + Gravity : gravity is the rope ; Bennu asteroid + Ship : fly beside it ; Bennu asteroid + Rope : a rock that may come close
+World Grid | 2048 | energy | H | One power line round the Earth: it is always noon somewhere. | Losses on long lines are the problem. Superconductors would help.
+= Solar cell + Earth : noon is always somewhere ; Solar cell + Superconductor : lines without loss ; Microgrid handbook + Earth : from a house to the world ; Paris Agreement + Wire : countries share power
+Farm Tower | 2042 | biology | H | Thirty floors of salad in the middle of a town. | It needs up to 99 per cent less water. Wheat and rice still want a field.
+= Vertical Farm + Elevator : lifts instead of tractors ; Vertical Farm + Robot : who picks on floor 28 ; Vertical Farm + City : fields in the town ; Solar cell + Vegetable : sunlight for the lamps
+Sulphur Veil | 2052 | science | H | A thin haze high up, sprayed to cool the Earth a little. | It works like a volcano. It cures the fever and not the illness, and it must never stop suddenly.
+= Paris Agreement + Sulfur : the plan B nobody likes ; Paris Agreement + Volcano : as volcanoes do it ; Volcano Drill + Cloud : a cloud like after an eruption ; World Grid + Cloud : power to carry it up
+Glacier Pump | 2056 | engineering | H | Pumps that take the water from under a glacier, so that it slides more slowly. | It is an idea from glaciologists, and it stands in a novel of 2020 too.
+= World Grid + Pump : power in the ice ; Sulphur Veil + Ice : both keep the ice ; World Grid + Ice : a line to the glacier ; Sulphur Veil + Pump : two ways to win time
+Sea-Floor Town | 2078 | engineering | H | Homes on the bottom of the sea, with whales for neighbours. | Cold water takes the waste heat away for nothing.
+= Floating City + Coral : a reef next door ; Floating City + Diver : from the top to the bottom ; Coral reef builder swarm + Village : robots build the walls ; Fusion Reactor + Ocean : power down there
+Moon Ice Works | 2082 | engineering | H | Ice from craters that never see the Sun, turned into water, air and fuel. | Ice has really been found at the Moon's poles. How much is not known.
+= Moon base + Ice : ; Moon base + Furnace : ; Fusion Reactor + Moon : ; Moon base + Mine :
+Lava Tube Town | 2094 | engineering | H | A town in a cave that lava left behind on the Moon. | Metres of rock keep the radiation out. Some of these caves seem wide enough for a city.
+= Lunar base + Cave : ; Moon Ice Works + City : ; Lunar base + Village : ; Moon Ice Works + Cave :
+Type I Speech | 2099 | culture | H | A language that everybody shares, beside the one from home. | Michio Kaku expects one, with English and Mandarin in it.
+= Moon base + Language : people from everywhere ; Moon base + Dictionary : one word for each thing ; Autonomous translator + Language : the machines agree on one ; Autonomous translator + Song : songs come first
+Cell Doctors | 2118 | biology | H | Machines smaller than a blood cell that repair people from the inside. | Kaku writes about them. Today such robots swim in a dish.
+= Lunar base + Medicine : ; Fusion Reactor + Blood : ; World Grid + Doctor : ; Farm Tower + Bacteria :
+Weather Council | 2140 | society | H | Everybody wants another weather, so somebody has to decide. | The machines would be the easy part.
+= Type I Speech + Cloud : ; Sulphur Veil + Judge : ; Type I Speech + Rain : ; Cell Doctors + Storm :
+Storm Coolers | 2156 | engineering | H | Ships that cool the sea in front of a hurricane. | A hurricane lives on water of 27 degrees and more.
+= Weather Council + Ship : ; Weather Council + Storm : ; Space Elevator + Ocean : ; Weather Council + Pump :
+Sea Fuel Works | 2168 | energy | H | Heavy hydrogen from sea water, for stars in bottles. | For Type I one would fuse about a thousand kilograms of hydrogen every second.
+= Fusion Reactor + Seawater : ; Storm Coolers + Hydrogen : ; Cell Doctors + Seawater : ; Space Elevator + Hydrogen :
+Long Life | 2185 | biology | H | People who grow old so slowly that they keep starting again. | It would change families, work and patience.
+= Cell Doctors + Heart : a heart that does not wear out ; Cell Doctors + Clock : the clock is set back ; Cell Doctors + Winter : winter after winter ; Sea Fuel Works + Bread : enough for everyone
+Heat Budget | 2210 | society | H | Every town may warm the Earth only so much. | At this size even clean power warms the planet, so the world shares out its warmth.
+= Sea Fuel Works + Waste Heat : even clean power warms ; Weather Council + Waste Heat : warmth makes the weather ; Sea Fuel Works + Law : a limit by law ; Weather Council + Accounting : somebody keeps the books
+Heat Chimney | 2232 | engineering | H | Huge panels in space that shine the Earth's extra warmth into the dark. | In space heat can only leave as light.
+= Heat Budget + Tower : ; Space Elevator + Waste Heat : ; Heat Budget + Mirror : ; Orbital Ring + Waste Heat :
+Planetary Shield | 2260 | engineering | H | Eyes, mirrors and tugs that keep rocks away from the Earth. | The first small step was real: in 2022 a probe pushed an asteroid.
+= Orbital Ring + Asteroid : ; Heat Chimney + Laser : ; Orbital Ring + Telescope : ; Heat Chimney + Comet :
+Planet Nerve | 2284 | computing | H | Sensors in every sea, forest and street, thinking together. | It knows about an earthquake before the dogs do.
+= Planetary Shield + Neural Network : ; Heat Budget + Nerve : ; Planetary Shield + Earth : ; Heat Chimney + Neural Network :
+World Assembly | 2305 | society | H | A parliament for the whole Earth, with one very long table. | Sagan and Kaku both think that this step is harder than the machines.
+= Planet Nerve + Senate : ; Heat Budget + Senate : ; Planet Nerve + Law : ; Heat Budget + Table :
+Garden Continent | 2338 | biology | H | People live in towers and at sea. The land goes back to the animals. | A town that covers the whole planet could not get rid of its heat.
+= World Assembly + Forest : ; Planet Nerve + Garden : ; World Assembly + Garden : ; Planet Nerve + Forest :
+Type I Day | 2371 | culture | H | The day when humanity uses as much power as a whole planet has to give. | A study of 2022 worked out the year 2371, give or take some thirty years.
+= World Assembly + Sun : ; Garden Continent + Calendar : ; World Assembly + Song : ; Planet Nerve + Sun :
+
+## 3. Homes in space, on the way to Type II (2372-5118)
+Wheel Town | 2384 | engineering | H | A wheel in space, and ten thousand people live inside its tyre. | It turns once a minute. That presses people to the floor as if they were on Earth.
+= Type I Day + Wheel : ; Garden Continent + Wheel : ; Type I Day + Space station : ; Garden Continent + Space station :
+Sky Soil | 2410 | material | H | Moon dust, worms and compost: the first earth that is not from Earth. | Two metres of it under the floor also keep the radiation out.
+= Wheel Town + Soil : ; Wheel Town + Worm : ; Wheel Town + Dust : ; Type I Day + Manure :
+Mirror Morning | 2436 | engineering | H | Large mirrors swing open, and the Sun rises for a town in space. | Close them, and it is evening.
+= Wheel Town + Mirror : ; Wheel Town + Dawn : ; Sky Soil + Mirror : ; Sky Soil + Dawn :
+Island Three | 2480 | engineering | H | Two cylinders 32 kilometres long, side by side, spinning opposite ways. | Gerard O'Neill's plan of 1976. They turn about 28 times an hour and hold millions of people.
+= Mirror Morning + Cylinder : ; Wheel Town + Cylinder : ; Mirror Morning + City : ; Sky Soil + Island :
+River in the Sky | 2504 | biology | I | In a cylinder the land bends up on both sides, and the river runs overhead. | It does not fall. Down is outwards, everywhere.
+= Island Three + River : ; Island Three + Water : ; Sky Soil + River : ; Island Three + Lake :
+Window Sea | 2520 | material | H | Strips of glass as long as a country, with stars under your feet. | Island Three has three strips of land and three of window.
+= Island Three + Glass : ; Island Three + Window : ; Mirror Morning + Glass : ; River in the Sky + Window :
+Indoor Rain | 2541 | science | H | Clouds that form inside a cylinder, and rain that falls a little sideways. | The spin bends its way. Children learn early where to hold the umbrella.
+= Island Three + Cloud : ; Island Three + Rain : ; River in the Sky + Cloud : ; River in the Sky + Umbrella :
+Axis Fliers | 2563 | culture | I | In the middle of the cylinder nothing weighs anything, so people fly there with wings of cloth. | On the way home one gets heavier with every metre.
+= Island Three + Wing : wings of cloth ; Indoor Rain + Wing : above the clouds ; Island Three + Bird : like a bird ; Window Sea + Bird : stars above and below
+Hollow Rock | 2597 | engineering | H | A village dug into an asteroid. | The rock is the wall, the shield and the building material.
+= Island Three + Asteroid : ; Axis Fliers + Asteroid : ; Indoor Rain + Cave : ; Island Three + Cave :
+Mercury Mine | 2652 | engineering | H | A whole planet of metal, taken apart to make mirrors. | It is close to the Sun, and nobody lives there. Spread out, it gives about one kilogram per square metre.
+= Hollow Rock + Mine : ; Hollow Rock + Mercury : ; Hollow Rock + Iron : ; Island Three + Mercury :
+Mirror Foundry | 2689 | engineering | H | Machines that make mirrors, and more machines. | Doubling again and again, it turns out more in the last year than in all the years before.
+= Mercury Mine + Mirror : ; Mercury Mine + Robot : ; Mercury Mine + Foundry : ; Hollow Rock + Foundry :
+First Swarm Ring | 2745 | energy | H | The first belt of mirrors round the Sun. | A swarm can grow piece by piece. A solid shell could not hold together, nor stay in its place.
+= Mirror Foundry + Sun : ; Mirror Foundry + Dyson swarm : ; Mercury Mine + Sun : ; Mercury Mine + Dyson swarm :
+Light-Minute Law | 2790 | society | H | No ruler can rule by return of post when the post takes an hour. | So every world decides for itself, and they write long letters.
+= First Swarm Ring + Law : too wide for one law ; First Swarm Ring + Light Delay : an order comes late ; Mercury Mine + Light Delay : minutes from the Earth ; Mirror Foundry + King : a king without a kingdom
+League of Habitats | 2846 | society | H | A million small worlds with a million flags. | Sunlight is for everybody, so they mostly quarrel about music.
+= Light-Minute Law + City : ; Light-Minute Law + Trade : ; First Swarm Ring + Village : ; Light-Minute Law + Team :
+Mind Copy | 2888 | computing | H | A person as a pattern that a machine can run. | Nobody knows whether the copy would be you. The copy says it is.
+= First Swarm Ring + Brain : ; League of Habitats + Brain : ; Light-Minute Law + Neural Network : ; First Swarm Ring + Neural Network :
+Low-Gravity People | 2942 | biology | H | Tall, light people who have never stood on the Earth, and would not like to. | After many generations humankind may have several kinds of humans.
+= League of Habitats + Bone : bones grow long ; League of Habitats + Egg : born out there ; Mind Copy + Bone : a body that fits the place ; Mind Copy + Skin : skin for another sun
+Laser Highway | 3004 | engineering | H | Lasers that push sails from star to star. | Some designs reach a quarter of the speed of light. Braking is the hard part.
+= First Swarm Ring + Laser : ; League of Habitats + Laser : ; First Swarm Ring + Sail : ; League of Habitats + Sail :
+Sunshade of Venus | 3055 | engineering | H | A disc in space that puts Venus into the shade, until its air snows down. | Venus is as hot as an oven. It would need centuries in the dark.
+= Laser Highway + Venus : ; League of Habitats + Venus : ; League of Habitats + Umbrella : ; First Swarm Ring + Umbrella :
+Proxima Landing | 3096 | technology | I | The first people under another sun. | A small red one. They write home, and the answer comes after more than eight years.
+= Laser Highway + Red dwarf : ; Low-Gravity People + Star : ; Laser Highway + Star : ; Low-Gravity People + Red dwarf :
+Mars Shield | 3150 | engineering | H | A magnet in space that keeps the wind of the Sun away from Mars. | Mars lost its own shield four billion years ago, and then its air.
+= Laser Highway + Mars : ; Sunshade of Venus + Magnet : ; Sunshade of Venus + Mars : ; Laser Highway + Electromagnet :
+Earth Reserve | 3212 | society | H | The old planet is kept as it was: a garden and a museum. | Kardashev himself thought that this might happen.
+= League of Habitats + Earth : everybody else has moved out ; Proxima Landing + Earth : seen from far away ; Proxima Landing + Museum : a museum of home ; Mars Shield + Garden : the first garden
+Homesick Season | 3260 | culture | I | Once in a life everyone comes to stand in the rain on the Earth. | Nearly all of them have forgotten to bring shoes.
+= Earth Reserve + Rain : ; Earth Reserve + Traveller : ; Low-Gravity People + Rain : ; Earth Reserve + Shoe :
+Star Mine | 3345 | engineering | H | Gas lifted out of the Sun and sorted: helium, iron, gold. | The Sun hardly notices, and lives longer for it.
+= Starlifting + Mars Shield : ; Earth Reserve + Sun : ; Proxima Landing + Mine : ; Mars Shield + Sun :
+Roofless Ring | 3420 | engineering | H | A turning band 1,000 kilometres in radius, open to the stars. | Forrest Bishop's idea of 1997. The spin holds the air in, behind walls 200 kilometres high.
+= Star Mine + Ring : a ring of star metal ; Homesick Season + Ring : land like at home ; Star Mine + Planet : planets are too small ; Mars Shield + Sky : an open sky
+Wall of Air | 3458 | science | I | From the ring one sees a mountain range on each side: that is where the sky ends. | Birds turn back long before it.
+= Roofless Ring + Wall : ; Roofless Ring + Air : ; Roofless Ring + Mountain : ; Roofless Ring + Bird :
+Blue Mars | 3587 | biology | H | Air to breathe on Mars, after a thousand years of patience. | The first thing people do is open a window.
+= Star Mine + Mars : gas for a new air ; Wall of Air + Mars : air that stays ; Roofless Ring + Tree : trees make the air ; Star Mine + Seed : seeds in red sand
+Mirror Shoal | 3640 | energy | H | Millions of thin mirrors that hang still on sunlight alone. | This is a Dyson bubble. All of it together would weigh less than a small moon.
+= Star Mine + Mirror : mirrors of star metal ; Blue Mars + Mirror : light for a new world ; Roofless Ring + Statite : hanging, not turning ; Star Mine + Statite : held up by light
+Tube Continent | 3802 | engineering | H | A cylinder with more land inside than North America has. | It would be McKendree's plan, built at last. People there can live a life long and never see the end wall.
+= Mirror Shoal + Cylinder : light for the inside ; Blue Mars + Cylinder : Mars is full ; Mirror Shoal + Land : new land ; Wall of Air + Land : a wall far behind the horizon
+Inside Weather | 3850 | science | I | A storm that takes a week to go round the inside of a world. | Weather nobody planned. People are proud of it.
+= Tube Continent + Storm : ; Tube Continent + Cloud : ; Blue Mars + Storm : ; Tube Continent + Wind :
+Thinking Shell | 4105 | computing | H | A layer of computers round the Sun, living on its light. | It is the innermost layer of a Matrioshka brain, and runs nearly red-hot.
+= Tube Continent + Computer : a wall that computes ; Inside Weather + Computer : somebody has to forecast it ; Tube Continent + Neural Network : a brain as wide as a land ; Inside Weather + Sun : close to the fire
+World Inside | 4180 | computing | I | A world that runs in a computer, with people who were born there. | It rains there too. Somebody asked for it.
+= Thinking Shell + Planet : a planet of numbers ; Thinking Shell + Rain : rain that is reckoned ; Thinking Shell + Garden : gardens without earth ; Thinking Shell + Story : a story to live in
+Time Dial | 4260 | computing | I | In a simulated world you may live a year in a minute, or a minute in a year. | Appointments have become difficult.
+= World Inside + Clock : the clock runs as you like ; Thinking Shell + Clock : faster machine, longer day ; World Inside + Calendar : a year in a minute ; Thinking Shell + Sundial : no shadow, any hour
+Shell in a Shell | 4410 | computing | H | Eleven layers of computers, each living on the warmth of the one inside. | Students in Leicester worked it out in 2017: eleven are enough for 99.9 per cent of the light.
+= Thinking Shell + Toy : like Russian dolls ; Thinking Shell + Waste Heat : the next one lives on it ; World Inside + Waste Heat : even dreams give off heat ; Time Dial + Mirror : shell in shell in shell
+Gift Economy | 4470 | economy | H | Things cost nothing. A good idea is worth a great deal. | When power is nearly free, people pay each other with stories, songs and time.
+= Shell in a Shell + Market : ; Time Dial + Market : ; World Inside + Money : ; Shell in a Shell + Money :
+Sun Pusher | 4640 | engineering | H | A mirror so large that sunlight pushes the Sun itself. | Leonid Shkadov's idea. In one round of the galaxy the Sun would move about 100 light years.
+= Shell in a Shell + Mirror : ; Gift Economy + Mirror : ; Shell in a Shell + Sail : ; Gift Economy + Sail :
+Supernova Watch | 4760 | science | H | People who listen for stars that are about to burst. | One exploding close by would hurt every world here. With a moving Sun one can step aside.
+= Sun Pusher + Supernova : ; Sun Pusher + Observatory : ; Gift Economy + Supernova : ; Sun Pusher + Bell :
+Sun's Warm Coat | 4890 | science | H | From far away the Sun is hardly a star any more: it only glows with warmth. | All used power ends as heat. That is what astronomers look for round other stars.
+= Sun Pusher + Waste Heat : ; Supernova Watch + Waste Heat : ; Sun Pusher + Coat : ; Supernova Watch + Coat :
+Type II Day | 5118 | culture | H | The day when all the light of the Sun is put to use. | Kardashev counted 3,200 years from his own time, with one per cent more every year.
+= Sun's Warm Coat + Sun : ; Supernova Watch + Sun : ; Sun's Warm Coat + Calendar : ; Sun's Warm Coat + Song :
+
+## 4. From star to star, on the way to Type III (5119-765118). Everything here is a guess or a dream.
+Second Swarm | 5290 | energy | H | The light of another star is gathered too. | Two suns are not Type III. For that one would need about a hundred billion.
+= Type II Day + Star : one more star ; Type II Day + Dyson swarm : the plan is known ; Sun's Warm Coat + Dyson swarm : done once already ; Collector Dock + Star : the first collectors leave
+Red Hearth | 5352 | energy | H | A home by a small red star that will burn for trillions of years. | The Sun has about five billion left. Small stars are the patient ones.
+= Second Swarm + Red dwarf : a small one next ; Type II Day + Red dwarf : light for later ; Second Swarm + Campfire : a small fire that lasts ; Swarm Archive + Campfire : a place to stay
+Letter Between Stars | 5410 | media | H | A message that takes years, written by people who will be other people when the answer comes. | Sending words by radio is far cheaper than sending a ship.
+= Second Swarm + Light Delay : ; Red Hearth + Light Delay : ; Second Swarm + Post office : ; Red Hearth + Post office :
+Seed Probes | 5482 | technology | H | A machine that lands, builds copies of itself and flies on. | John von Neumann thought of the principle, and Frank Tipler sent it to the stars. In some million years it would be everywhere.
+= Second Swarm + Robot : ; Red Hearth + Seed : ; Letter Between Stars + Robot : ; Second Swarm + Seed :
+Slow Boat | 5560 | technology | H | A ship that is a town, and arrives with the great-great-grandchildren. | At one per cent of the speed of light the whole galaxy takes ten million years.
+= Red Hearth + Ship : home is on the way ; Seed Probes + Ship : after the probes the people ; Letter Between Stars + Boat : they answered the letter ; Seed Probes + City : a city that flies
+Thousand Suns | 12010 | society | I | People under a thousand different suns. | Nobody rules them. There is a recipe for bread that they all have.
+= Orbital Colony + Star : one colony, one star ; Hive-Mind Framework + Star : how so many get on ; Orbital Archive + Bread : the recipe is kept ; Orbital Colony + Bread : home is where bread is
+Sun Engine | 12090 | engineering | H | The Sun on the move, with all its planets behind it. | Caplan's engine would need a million years for fifty light years. That is quick for a star.
+= Thousand Suns + Engine : ; Thousand Suns + Caplan Engine : ; Orbital Colony + Caplan Engine : ; Thousand Suns + Rocket :
+Cloud Harvest | 12180 | engineering | H | Hydrogen gathered from a nebula, enough for ten thousand new stars. | One leaves the pretty ones alone.
+= Thousand Suns + Nebula : ; Sun Engine + Nebula : ; Thousand Suns + Hydrogen : ; Sun Engine + Hydrogen :
+Family Tree of Peoples | 12260 | biology | H | Humankind has many branches, and some no longer look like us at all. | After ten thousand years apart they need a translator, and get on well.
+= Thousand Suns + Tree : a tree with many branches ; Cloud Harvest + Bone : bones of another kind ; Thousand Suns + Gene : genes drift apart ; Cloud Harvest + Gene : made to fit the place
+Beam Travel | 45010 | technology | H | People travel as light: a copy is sent, and wakes up in a body over there. | Louis Scheffer reckoned that it is at least a hundred million times cheaper than a ship.
+= Emulation Doctrine + Light : a person as a signal ; Emulation Doctrine + Brain : a brain is read ; Libration Mirror + Light : a mirror sends the beam ; Libration Mirror + Brain : thoughts on a beam
+Pulsar Clocks | 45080 | science | H | The whole galaxy tells the time by its spinning dead stars. | Some pulsars run nearly as evenly as atomic clocks.
+= Beam Travel + Pulsar : lighthouses for travellers ; Binary-Star Loop + Clock : two stars, one beat ; Binary-Star Loop + Pulsar : it was a pulsar that proved Einstein right ; Beam Travel + Clock : what time is it here
+Slow Council | 45170 | society | I | A council that meets once in ten thousand years, because the members need so long to answer. | The minutes of the last meeting are still being read out.
+= Beam Travel + Senate : ; Pulsar Clocks + Senate : ; Pulsar Clocks + Table : ; Beam Travel + Table :
+Library of the Arm | 45260 | knowledge | I | Everything that anybody wrote down along one arm of the Milky Way. | It is always out of date by a few thousand years.
+= Beam Travel + Library : books come as light ; Slow Council + Library : the minutes alone fill a hall ; Pulsar Clocks + Book : every page has its hour ; Slow Council + Book : nobody hurries a reader
+Field of Suns | 120020 | energy | H | From outside one can see it now: part of the galaxy is darker, and warmer. | A hundred million suns make 2.8 on the scale. The galaxy has about a thousand times as many stars.
+= Long-Range Census + Star : counting takes a while ; Long-Range Census + Dyson swarm : a million swarms ; Galactic Barge + Star : goods from sun to sun ; Galactic Barge + Dyson swarm : mirrors by the shipload
+Star Orchard | 120090 | engineering | H | Stars moved into rows, where they do not get in each other's way. | Kardashev thought that a Type III civilization might change the paths of stars.
+= Field of Suns + Orchard : stars in rows ; Field of Suns + Garden : looked after like plants ; Field of Suns + Caplan Engine : how to move them ; Galactic Barge + Orchard : lanes between the rows
+Star Nursery | 120180 | science | I | A cloud where stars are born, and nobody may touch it. | Visitors are asked to be quiet for a few million years.
+= Star Orchard + Nebula : where young stars come from ; Field of Suns + Nebula : one is left alone ; Star Orchard + Nest : a nest of stars ; Field of Suns + Law : the law that protects it
+Burst Tamers | 120270 | engineering | I | They let old giant stars go out gently instead of bursting. | A supernova would light up a galaxy for weeks. They save the gold.
+= Star Orchard + Supernova : no fires in the orchard ; Field of Suns + Supernova : somebody lives next door ; Star Nursery + Gold : dying stars make gold ; Star Orchard + Gold : they save the gold
+Dark Dynamo | 299960 | energy | H | A power station that lives on the spin of a black hole. | It is the idea of Roger Penrose. A large part of the hole's mass can be used, far more than by burning stars.
+= Accelerating Drydock + Penrose Process : ; Accelerating Drydock + Black hole : ; Void-Bridge Drydock + Black hole : ; Void-Bridge Drydock + Penrose Process :
+Bright Whirlpool | 300060 | energy | H | Gas is fed to the giant hole in the middle of the galaxy, and shines before it falls in. | Sagittarius A* weighs four million Suns. Today it is hungry and dim.
+= Dark Dynamo + Supermassive black hole : ; Dark Dynamo + Accretion disk : ; Dark Dynamo + Flood : ; Dark Dynamo + Nebula :
+City at the Core | 300150 | society | H | Near the middle, where everyone is close, the largest town of all has grown. | Kardashev's crowding hypothesis: whoever lives together need not wait for answers.
+= Bright Whirlpool + City : ; Dark Dynamo + City : ; Bright Whirlpool + Crowding Hypothesis : ; Dark Dynamo + Crowding Hypothesis :
+Starlight Harbour | 300240 | trade | I | Ships from every arm meet above the glow. | You can hear forty thousand languages and buy one good soup.
+= City at the Core + Ship : ; Bright Whirlpool + Ship : ; City at the Core + Market : ; City at the Core + Soup :
+Birch World | 449960 | engineering | H | A floor round the giant black hole, with more room than a trillion Earths. | It would stand where gravity is as strong as on Earth. It could be the last home when the stars go out.
+= Clock-Slowing Curvature + Supramundane Planet : ; Clock-Slowing Curvature + Planet : ; ER-Bridge Crucible + Supramundane Planet : ; ER-Bridge Crucible + Planet :
+Endless Shore | 450050 | culture | I | A beach on Birch World. Nobody has walked it to the end. | One would need longer than there have been people.
+= Birch World + Beach : ; Birch World + Ocean : ; Birch World + Coast : ; Birch World + Traveller :
+Slow Valley | 450140 | science | H | Close to the hole time runs more slowly than outside. | That is real physics. People go there to wait for something.
+= Birch World + Clock : ; Birch World + Valley : ; Endless Shore + Clock : ; Birch World + General relativity :
+Lamp Sky | 450230 | energy | I | There is no Sun above Birch World, so people have hung up a sky of lamps. | On some nights they show the old constellations.
+= Birch World + Lamp : ; Endless Shore + Lamp : ; Slow Valley + Light : ; Birch World + Sky :
+Cold Thinker | 599960 | computing | H | A computer as cold as space, that needs hardly any power for a thought. | The colder it is, the less each forgotten bit costs. That is Landauer's principle.
+= Deep-Freeze Array + Landauer's Principle : cold makes forgetting cheap ; Deep-Freeze Array + Ice : colder than any ice ; Single-Photon Array + Landauer's Principle : one speck of light per thought ; Low-Loss Array + Ice : nothing is wasted
+Long Sleep | 600060 | society | H | Some peoples have lain down to wait for a colder universe. | They have left a note on the door. The idea is called the aestivation hypothesis.
+= Cold Thinker + Bed : the coldest bed ; Cold Thinker + Aestivation Hypothesis : so it was true ; Cold Thinker + Winter : waiting for winter ; Hibernation Array + Hibernation : machines watch over them
+Last Meadow | 600150 | biology | I | A real meadow with real bees, kept in a museum the size of a moon. | Everywhere else there are perfect copies. Visitors come for the smell.
+= Cold Thinker + Grass : ; Long Sleep + Flower : ; Cold Thinker + Bee : ; Long Sleep + Museum :
+Many-in-One | 600240 | society | I | A thousand people who think together, and can still each sing alone. | It is a hive mind with a door that opens from the inside.
+= Cold Thinker + Choir : ; Cold Thinker + Brain : ; Long Sleep + Choir : ; Last Meadow + Honeycomb :
+Warm Galaxy | 764700 | science | H | From another galaxy the Milky Way is dim to the eye and bright in warmth. | It is what astronomers of 2015 looked for in 100,000 galaxies, and did not find.
+= Starless Proof + Milky Way : its stars can no longer be seen ; Far-Field Proof + Milky Way : seen from outside ; Far-Field Proof + Search for Warm Galaxies : somebody else may search now ; Starless Proof + Search for Warm Galaxies : this is what they looked for
+Hundred Billion Swarms | 764820 | energy | H | Mirrors round nearly every star of the Milky Way. | This is what Type III means: about 10^36 watts, ten billion times as much as Type II.
+= Warm Galaxy + Dyson swarm : one round each star ; Warm Galaxy + Star : all of them ; Warm Galaxy + Mirror : more mirrors than sand ; Far-Field Proof + Dyson swarm : it can be seen from Andromeda
+Letter to Andromeda | 764910 | media | I | A letter to the next galaxy. It will be there in two and a half million years. | It begins: we were small once, and we had a blue planet.
+= Warm Galaxy + Andromeda Galaxy : ; Hundred Billion Swarms + Andromeda Galaxy : ; Hundred Billion Swarms + Post office : ; Warm Galaxy + Post office :
+Road Home | 765010 | culture | I | A path of lights that leads from every star to one small old planet. | Its first stone was laid in Kenya.
+= Hundred Billion Swarms + Earth : ; Letter to Andromeda + Earth : ; Hundred Billion Swarms + Road : ; Letter to Andromeda + Road :

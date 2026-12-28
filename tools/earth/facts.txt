@@ -179,3 +179,17 @@
 177|Mesopotamia|31.3,45.6|town||The oldest we know of was written in Sumer, about 1900 BCE.
 178|Rome|41.9,12.5|town||It was last mended in 1582, by leaving out ten days.
 179|The Sun|0,0|space||In a billion years it will be too warm here for the oceans.
+180|The whole Earth|0,0|field||This is what the first step of the Kardashev scale is about.
+181|The whole Earth|10,20|city||So the large machines stand out in space, where the warmth can shine away.
+182|An O'Neill cylinder|0,60|flood||Gerard O'Neill drew such towns in the 1970s: 32 kilometres long, one turn in about two minutes.
+183|Round the Sun|0,-30|space||That is why every world decides for itself.
+184|The Earth|-3,36|savanna||He wrote so in 1985 and again in 1997.
+185|A Bishop ring|0,-120|town||Forrest Bishop worked it out in 1997.
+186|Round the Sun|0,150|space||Its inner shells would glow, its outer ones would be as cold as winter.
+187|Out in space|-62,-143|night||Whoever plans for a long time looks for a small star.
+188|Out in space|30,40|space||That is short beside its age of more than 13 billion years. So where is everybody?
+189|Out in space|45,-60|space||Louis Scheffer worked it out in 1994.
+190|The Milky Way|10,80|night||Another look in 2026 at the 129 nearest ones found nothing either.
+191|The middle of the Milky Way|-29,-94|space||Roger Penrose found the way in 1969.
+192|Birch World|-29,-94|shore||That is no dream: clocks on the ground really run more slowly than clocks on satellites.
+193|Out in space|-70,0|space||The rule was found by Rolf Landauer in 1961.

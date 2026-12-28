@@ -2,7 +2,7 @@ import { playDb } from '@/lib/processing';
 import type { ScaleRules } from '@/lib/engine';
 import type { Discovery } from '@/lib/types';
 import { kardashevModel, type GameKModel } from './static';
-import { giftsOf, milestonesUpTo, timeLock } from './rules';
+import { giftsOf, milestonesUpTo, nextMilestone, reservedAt, timeLock } from './rules';
 
 /* The bridge the engine is given (Engine option `scale`). Items made up while playing (AI items) are not in the shipped model:
    they are never closed by date and do not move milestones until the Earth tab counts them. */
@@ -17,9 +17,15 @@ export function scaleRules(model: GameKModel, nodes: ReadonlyMap<string, Discove
     size = held.size;
     return k;
   };
+  // the last step of the scale is made of everything there is, the thing it brings included: that thing's own share must not hold it back
+  const reach = (held: ReadonlySet<string>): number => {
+    const now = scaleOf(held), next = nextMilestone(now);
+    const own = next.items.reduce((t, id) => t + (held.has(id) || reservedAt(id) === undefined ? 0 : model.gain.get(id) ?? 0), 0);
+    return own > 0 && now + own >= next.k - 1e-6 ? next.k : now;
+  };
   return {
     lock: (node, held) => (nodes.has(node.id) ? timeLock(node, scaleOf(held)) : null),
-    due: (held, given) => milestonesUpTo(scaleOf(held)).filter(m => !given.has(m.k)).slice(0, 1).map(m => ({ k: m.k, name: m.name, ids: giftsOf(m, model, nodes, held) })),
+    due: (held, given) => milestonesUpTo(reach(held)).filter(m => !given.has(m.k)).slice(0, 1).map(m => ({ k: m.k, name: m.name, ids: giftsOf(m, model, nodes, held) })),
   };
 }
 

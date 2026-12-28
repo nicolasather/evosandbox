@@ -67,3 +67,6 @@
 4386|Hale-Bopp|field|The whole Earth|50,0|1||The great comet of 1997 is back, or due at about this time.|It could be seen with the naked eye for eighteen months, longer than any other.
 4720|The ice stays|freeze|The Earth|80,0|1||A guess: an ice age would be due in some thousands of years. People have decided against it.|Warming a planet on purpose is easy. It has been done by accident.
 5060|A new sea|flood|East Africa|12,41|1||A guess: the ocean breaks into the Afar lowland. It is a little early.|The land there lies more than a hundred metres below the sea, and Africa is slowly tearing.
+38000|Hawaii has a new island|lava|South of Hawaii|18.9,-155.3|1|drop:975:How far below the sea its top was in 2020|A mountain under the sea has grown until it stands in the air. The first bird is there already.|It is really growing. Scientists reckon with ten thousand to a hundred thousand years.
+52500|The end of Niagara Falls|flood|Canada and the United States|43.1,-79.1|1||The falls have eaten their way back to Lake Erie. Now there are only rapids. People have hung up a picture.|The rock really wears away, by about thirty centimetres a year in our time.
+72000|Hyakutake is back|field|The whole Earth|60,20|1||The comet of 1996 is seen again, or will be soon. Its orbit is not known very exactly.|In 1996 it came so close that its tail reached over half the sky.

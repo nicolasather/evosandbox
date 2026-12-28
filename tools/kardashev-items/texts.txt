@@ -1,0 +1,30 @@
+# New words for items that were in the game before: id | P = prediction, F = known | first line | second line   (from the owner's report of 28/12/2026)
+dyson_sphere | P | A star wrapped in collectors, so that hardly any of its light gets away. | A solid shell would drift into the star. It has to be a swarm of separate pieces.
+dyson_swarm | P | Many separate collectors that circle a star. | This is what Freeman Dyson meant in 1960. It can grow piece by piece, unlike a solid shell.
+dyson_bubble | P | Light sails that hang round a star without circling it. | Sunlight holds them up, so they need no orbit. All together they would weigh less than a small moon.
+matrioshka_brain | P | A star-sized computer: shells inside shells, each living on the warmth of the one within. | Robert Bradbury's idea. Eleven layers would catch 99.9 per cent of the light.
+stanford_torus | P | A wheel in space, 1.8 kilometres wide, with a town inside its rim. | A study of 1975 planned it for ten thousand people. It turns once a minute.
+bishop_ring | P | An open turning ring 1,000 kilometres in radius, with walls 200 kilometres high. | Its spin would hold the air in without a roof. No material made in bulk today is strong enough.
+o_neill_cylinder | P | Two cylinders, 32 kilometres long and up to 8 wide, with land and windows inside. | Turning about 28 times an hour would give weight as on Earth, for millions of people.
+shkadov_thruster | P | A giant mirror that lets a star push itself along with its own light. | In one round of the galaxy, 230 million years, the Sun could be moved about 100 light years.
+space_based_solar_power_station | P | A power station in orbit that beams energy down. | NASA looked at it in 2024: for 2 gigawatts it needs 11.5 to 19 square kilometres of panels.
+space_based_solar_power | P | Solar power collected in orbit, day and night, in any weather. | It could compete when a kilogram goes up for about 500 dollars, says a NASA study of 2024.
+self_sustaining_ecumenopolis | P | A city that covers a whole planet and feeds itself. | It could hardly get rid of its warmth. Many think it impossible on a planet like ours.
+kardashev_scale | F | A scale that ranks civilizations by the power they use. | A planet's worth is Type I, a star's is Type II, a galaxy's is Type III. We stand at about 0.73.
+vertical_farm | F | A farm that grows crops in stacked indoor layers. | It can do with up to 99 per cent less water, but it needs power, and wheat still wants a field.
+dart_mission | F | In 2022 a probe hit an asteroid on purpose and changed its path. | It was the first time people moved something in the sky.
+von_neumann_probe | P | A probe that builds copies of itself from what it finds. | In some million years its copies could be round every star of the galaxy.
+fermi_paradox | F | If life is common, why have we seen no sign of others? | The Milky Way could be crossed many times over in its age, and still the sky is silent.
+stratospheric_aerosol_injection | F | The proposal to cool the Earth with particles high in the air. | It would work as large volcanoes do. It takes no carbon out, and it must not stop suddenly.
+c_terraformed_mars | P | Mars made liveable for people. | It has little air and no magnetic shield. Air to breathe would take thousands of years.
+kardashev_type_ii_civilization | P | A civilization that uses all the light of its star. | That is about 4 x 10^26 watts. Kardashev reckoned with 3,200 years from 1964.
+kardashev_type_iii_civilization | P | A civilization that uses the power of a whole galaxy. | That takes about a hundred billion stars. Michio Kaku guesses at 100,000 to a million years.
+galactic_civilization_network | P | A network that joins peoples across the galaxy. | From one end to the other a message needs 100,000 years, so nobody can rule it from one place.
+birch_planet | P | An artificial world built round a black hole. | Paul Birch worked out such shells. Round a giant hole there would be room like on a trillion Earths.
+b1_dyson_swarm_candidate | F | A star with an odd warm glow that might be a swarm of collectors, or only dust. | Project Hephaistos found seven in 2024. By the end of 2026 two were still unexplained.
+b1_sagittarius_a | F | The giant black hole in the middle of the Milky Way. | It weighs as much as four million Suns.
+b1_kilonova | F | Two dead stars crash into each other and make gold. | One was seen for the first time in 2017. For days it is brighter than millions of Suns.
+hawking_radiation | F | The faint glow that black holes are thought to give off. | For a large one it is far too weak to measure. A tiny one would be blindingly hot.
+drake_equation | F | A formula for estimating how many civilizations might signal us. | Most of its numbers are not known, so the answer lies anywhere between none and millions.
+wormhole | F | A possible shortcut through space, never yet observed. | The mathematics allows it. Whether nature does, nobody knows.
+warp_drive | F | A fictional engine faster than light. | Nothing we know of can outrun light. That is why no one could rule a galaxy.

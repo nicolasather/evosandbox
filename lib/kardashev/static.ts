@@ -14,13 +14,13 @@ function shipped() {
   const d = staticProgressionData();
   const opens = new Map<string, number>();
   for (const n of d.nodes.values()) for (const i of new Set(n.recipes.flat())) opens.set(i, (opens.get(i) ?? 0) + 1);
-  const names = new Map(playDb.nodes.map(n => [n.id, n.n]));
+  const names = new Map(playDb.nodes.map(n => [n.id, n.n])), years = new Map(playDb.nodes.map(n => [n.id, n.ds]));
   const why = new Map<string, Weighed>();
   const items: KItem[] = [];
   for (const n of d.nodes.values()) {
     const w = weigh({ id: n.id, name: names.get(n.id) ?? n.id, cat: n.cat, itemClass: n.itemClass, key: n.weight, opens: opens.get(n.id) ?? 0 }, cfg.weights);
     why.set(n.id, w);
-    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key, last: reservedAt(n.id) !== undefined || undefined });
+    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key, year: years.get(n.id), last: reservedAt(n.id) !== undefined || undefined });
   }
   base = { items, why, eras: d.eras.map(e => e.id) };
   return base;

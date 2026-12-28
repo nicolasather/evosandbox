@@ -1,6 +1,5 @@
 import '@/lib/expansion/envOn';
 import file from '@/data/kardashev/rules.json';
-import removed from '@/data/expansion/removed.json';
 import { Engine } from '@/lib/engine';
 import { playDb } from '@/lib/processing';
 import { buildKardashev } from '../index';
@@ -22,7 +21,7 @@ describe('the year a civilization can make things from', () => {
   });
   test('it only moves forward, has an inverse, and ends', () => {
     let last = -Infinity; for (let k = 0; k < 1; k += 0.005) { expect(horizonAt(k)).toBeGreaterThanOrEqual(last); last = horizonAt(k); }
-    expect(horizonAt(scaleFor(1700))).toBeCloseTo(1700, 6); expect(horizonAt(5)).toBe(Infinity);
+    expect(horizonAt(scaleFor(1700))).toBeCloseTo(1700, 6); expect(horizonAt(2.9)).toBe(1000000); expect(horizonAt(5)).toBe(Infinity);
   });
 });
 
@@ -40,9 +39,16 @@ describe('milestones', () => {
   });
 });
 
-test('the Type III item is gone and nothing needs it', () => {
-  expect(removed.ids).toContain('kardashev_type_iii_civilization');
-  for (const id of removed.ids) { expect(nodes.has(id)).toBe(false); for (const n of playDb.nodes) { expect(n.rec?.some(r => r.includes(id)) ?? false).toBe(false); expect(n.via?.some(v => v.from === id) ?? false).toBe(false); } }
+describe('Type III', () => {
+  const three = 'kardashev_type_iii_civilization';
+  test('is an item again, cannot be made by hand, and nothing else needs it', () => {
+    expect(timeLock(nodes.get(three)!, 2.99)?.reserved).toBe(true);
+    expect(playDb.nodes.filter(n => n.rec?.some(r => r.includes(three)) || n.via?.some(v => v.from === three)).map(n => n.id)).toEqual([]);
+  });
+  test('comes by itself when everything else is there', () => {
+    const rules = scaleRules(m, nodes), held = new Set([...m.items.keys()].filter(id => id !== three));
+    expect(rules.due(held, new Set(milestonesUpTo(2.95).map(x => x.k))).flatMap(x => x.ids)).toEqual([three]);
+  });
 });
 
 describe('Type II', () => {
@@ -57,7 +63,7 @@ describe('Type II', () => {
     const given = new Set(milestonesUpTo(1.95).map(x => x.k));
     expect(rules.due(held, given)[0].ids).toEqual(['dyson_sphere', 'kardashev_type_ii_civilization']);
   });
-  test('every item together makes 2, and no more, however many there are', () => { expect(m.maxK).toBeCloseTo(2, 4); expect(reachable(m)).toBeCloseTo(2, 4); });
+  test('every item together makes 3, and no more, however many there are', () => { expect(m.maxK).toBeCloseTo(3, 4); expect(reachable(m)).toBeCloseTo(3, 4); });
 });
 
 test('a whole game with the rules on, by bringing things together alone: no dead end, everything is found', () => {

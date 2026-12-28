@@ -221,3 +221,31 @@
 219|Another world|-62,142|field|
 220|Round the Sun|0,0|space|
 221|Anywhere|40.7,-74|night|
+222|Round the Sun|0,0|space|
+223|Round Proxima|-62,-143|space|
+224|Out in space|10,120|space|
+225|A world of a red star|-30,40|night|
+226|Another world|-62,142|field|
+227|Out in space|20,-60|night|
+228|Out in space|35,10|night|
+229|The whole Earth|20,0|town|
+230|Round the Sun|0,60|space|
+231|The whole Earth|60,-20|night|
+232|Out in space|-15,80|space|
+233|Out in space|0,-150|night|
+234|Another world|-40,-110|room|
+235|In the Little Bear|79,175|space|
+236|Out in space|15,150|space|
+237|Out in space|-5,20|space|
+238|Out in space|30,-100|night|
+239|In Orion|7,88|night|
+240|The Moon|0.7,23.5|rock|
+241|The Milky Way, from outside|0,0|space|
+242|The Milky Way|0,30|night|
+243|The whole Earth|55,-3|night|
+244|Near Sirius|-16,101|space|
+245|The middle of the Milky Way|-29,-94|space|
+246|Birch World|-29,-94|shore|
+247|Out in space|-60,0|space|
+248|The Earth|0,35|field|
+249|The Earth|-1,36|savanna|
