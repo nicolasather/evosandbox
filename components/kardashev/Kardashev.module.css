@@ -28,6 +28,12 @@
 .last { padding-top: 16px; line-height: 1.5; }
 .last b { font: 400 12.5px var(--fs-mono); color: #f3cf9d; margin-left: 4px; }
 
+.words { display: contents; }
+.going { position: absolute; z-index: 5; left: 50%; bottom: 200px; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: rgba(8, 8, 10, .78); font-size: 15px; color: #f0ebe2; }
+/* out among the stars: the words of the solar system rest */
+.root[data-space] .credit, .root[data-space] .hint, .root[data-space] .next { display: none; }
+.root[data-space] .scale { bottom: 240px; }
+
 .ago { font: 400 clamp(20px, 2vw, 27px)/1.1 var(--fs-display); color: #f3cf9d; margin-top: -10px !important; }
 .age { margin-top: 16px !important; font: 700 19px/1.25 var(--fs-ui); color: #fffaf0; }
 /* down on the ground the picture has the page to itself */
@@ -35,7 +41,7 @@
 .root[data-visit='above'] .labels { opacity: 1; }
 .root[data-visit='down'] .read, .root[data-visit='down'] .scale, .root[data-visit='down'] .credit { display: none; }
 
-.doors { position: absolute; z-index: 4; left: clamp(16px, 3vw, 44px); bottom: 232px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 46vw; }
+.doors { position: absolute; z-index: 4; left: clamp(16px, 3vw, 44px); bottom: 232px; display: flex; flex-wrap: wrap; gap: 8px; max-width: min(72vw, 900px); }
 .doors button { min-height: 40px; padding: 7px 15px; font: 600 14.5px var(--fs-ui); color: #1a1409; background: #f3cf9d; border: 1px solid #f3cf9d; cursor: pointer; }
 .doors button + button { color: #e9e5dd; background: rgba(8, 8, 10, .72); border-color: rgba(233, 229, 221, .45); }
 .doors button:hover { background: #ffe2b8; color: #1a1409; }
@@ -47,7 +53,7 @@
 @media (max-width: 720px) {
   .read { top: 14px; } .read .k { font-size: 48px; }
   .last, .next { display: none; } .gone { font-size: 15px; }
-  .doors { bottom: 268px; left: 14px; max-width: calc(100vw - 28px); } .doors button { min-height: 42px; font-size: 13px; padding: 6px 11px; } .scale { display: none; } .credit { bottom: 42px; max-width: 80vw; } .hint { bottom: 374px; font-size: 12.5px; }
+  .doors { bottom: 268px; left: 0; right: 0; max-width: none; padding: 2px 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .doors button { flex: none; min-height: 42px; font-size: 13px; padding: 6px 11px; } .scale { display: none; } .credit { bottom: 42px; max-width: 80vw; } .hint { bottom: 326px; font-size: 12.5px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 }
 /* the panel is open over the globe: the way to the other half of time steps aside */
 @media (max-width: 720px) { .root:has([data-testid='earth-story'][data-open]) [data-turn] { display: none; } }

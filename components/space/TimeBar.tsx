@@ -8,7 +8,7 @@ import css from './TimeBar.module.css';
 export interface TimeStop { at: number; text: string; /** the age it marks */ era?: string }
 /** a moment marked above the track; a click goes there */
 export interface TimeMark { id: string; at: number; text: string }
-export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn, hush }: {
+export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn, hush, home }: {
   value: number; stops: readonly TimeStop[]; first: string; last: string;
   /** the large letters over the handle */
   bubble: string;
@@ -17,6 +17,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   /** a stretch of time: when an animal lived */ band?: { from: number; to: number; text: string };
   marks?: readonly TimeMark[];
   /** the way to the other half of time */ turn?: { text: string; onClick: () => void };
+  /** where the present stands when the bar goes on beyond it; else it is the end */ home?: number;
   /** on a narrow screen it makes room for what is looked at */ hush?: boolean;
 }) {
   const bar = useRef<HTMLDivElement>(null), held = useRef(false), [px, setPx] = useState(0);
@@ -24,7 +25,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   const names = px > 0 && px < 1050 ? fitStops(stops, first, last, px) : stops;
   const pick = (e: React.PointerEvent) => { const r = bar.current!.getBoundingClientRect(); onChange(Math.min(1, Math.max(0, (e.clientX - r.left) / (r.width || 1)))); };
   const onKey = (e: React.KeyboardEvent) => {
-    const to = { ArrowLeft: value - 0.01, ArrowDown: value - 0.01, ArrowRight: value + 0.01, ArrowUp: value + 0.01, PageDown: value - 0.1, PageUp: value + 0.1, Home: 0, End: 1 }[e.key] ?? (e.key === 'Escape' && away ? 1 : undefined);
+    const to = { ArrowLeft: value - 0.01, ArrowDown: value - 0.01, ArrowRight: value + 0.01, ArrowUp: value + 0.01, PageDown: value - 0.1, PageUp: value + 0.1, Home: 0, End: 1 }[e.key] ?? (e.key === 'Escape' && away ? home ?? 1 : undefined);
     if (to === undefined) return;
     onChange(Math.min(1, Math.max(0, to))); e.preventDefault(); e.stopPropagation();
   };
@@ -40,7 +41,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
         {marks?.map(m => <button key={m.id} type="button" className={css.mark} style={{ left: `${m.at * 100}%` }} title={m.text} aria-label={`Go to: ${m.text}`} onPointerDown={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} onClick={() => onChange(m.at)} />)}
         <span className={css.first} data-on={value < 0.004 || undefined}>{first}</span>
         {names.map(m => <span key={m.text} data-era={m.era} style={{ left: `${m.at * 100}%` }} data-on={value >= m.at - 1e-9 || undefined}>{m.text}</span>)}
-        <span className={css.last} data-on={!away || undefined}>{last}</span>
+        <span className={css.last} data-on={(home === undefined ? !away : value > 0.996) || undefined}>{last}</span>
         <em style={{ left: x }}><b data-side={value > 0.86 ? 'end' : value < 0.12 ? 'start' : undefined}>{bubble}</b></em>
       </div>
     </div>

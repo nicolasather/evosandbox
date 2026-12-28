@@ -1,3 +1,8 @@
+## The Earth and the galaxy are one (2026-12-28)
+- Scroll out past the planets and the picture goes on to the stars and the whole galaxy; come in on the Sun and it is the solar system of the Earth tab again. No separate page any more.
+- One bar from 0 to 3: left of "Now" the player's own past, right of it one possible future. It stays while one looks at a planet up close: past 2 the Sun has its shell, and the stars in the sky go dark red.
+- "Play the road to 3" starts at the Sun and leads out. The player's own scale still ends at 2; nothing in the game changes.
+
 ## With everything unlocked (2026-12-28)
 - Opening an exhibit no longer fails when the way back to the first materials is thousands of steps long (`lib/routes.ts` called itself too deep). At most 200 steps are drawn.
 - When the graphics card is reset, the browser refuses 3D to the page for a few minutes. The Earth now asks again by itself, and the message says so.

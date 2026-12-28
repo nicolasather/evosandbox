@@ -47,6 +47,8 @@ export interface Solar {
   /** still on its way to that look? */
   readonly changing: boolean;
   easePast(dt: number): void;
+  /** the share of the stars in the sky that people have closed in a shell, 0 to 1: those glow dark red */
+  setTaken(x: number): void;
   loadMaps(base: string): void;
   /** paint what never changes, once */
   bake(renderer: THREE.WebGLRenderer): void;
@@ -69,8 +71,9 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
 
   /* ── sky ── */
   const tSky: THREE.IUniform = { value: null }, tMist: THREE.IUniform = { value: null };
+  const uTaken = { value: 0 }, skyDots = keep(new THREE.PointsMaterial({ size: 1.2, sizeAttenuation: false, vertexColors: true, depthWrite: false }));
   const sky = new THREE.Group(); root.add(sky);
-  const galaxy = never(new THREE.Mesh(lo, mat(BODY_VERT, SKY_FRAG, { tSky }, { side: THREE.BackSide, depthWrite: false, depthTest: false }))); galaxy.scale.setScalar(4000); galaxy.renderOrder = -10; sky.add(galaxy);
+  const galaxy = never(new THREE.Mesh(lo, mat(BODY_VERT, SKY_FRAG, { tSky, uTaken }, { side: THREE.BackSide, depthWrite: false, depthTest: false }))); galaxy.scale.setScalar(4000); galaxy.renderOrder = -10; sky.add(galaxy);
   {
     const N = 9000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3); const pole = new THREE.Vector3(0.48, 0.86, 0.17).normalize(); const v = new THREE.Vector3();
     for (let i = 0; i < N; i++) {
@@ -79,7 +82,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
       v.multiplyScalar(3900); pos.set([v.x, v.y, v.z], i * 3); const b = 0.13 + Math.pow(R(), 8) * 0.95, t = R(); col.set([b * (0.84 + t * 0.2), b * 0.93, b * (1.06 - t * 0.26)], i * 3);
     }
     const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const st = never(new THREE.Points(g, keep(new THREE.PointsMaterial({ size: 1.2, sizeAttenuation: false, vertexColors: true, depthWrite: false })))); st.renderOrder = -9; sky.add(st);
+    const st = never(new THREE.Points(g, skyDots)); st.renderOrder = -9; sky.add(st);
   }
 
   /* ── the bodies ── */
@@ -276,6 +279,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
       if (!pastOf) return; for (const k of Object.keys(NONE) as (keyof PastLook)[]) { const d = goalPast[k] - isPast[k]; (isPast as Record<string, number>)[k] = Math.abs(d) < 0.002 ? goalPast[k] : isPast[k] + d * go; } wear(pastOf, isPast);
     },
     setAmounts(sys, marks) { for (const id of Object.keys(amount) as LandmarkId[]) amount[id] = marks.get(id) ?? 0; system = sys; },
+    setTaken(x) { uTaken.value = x; skyDots.color.setRGB(1 - 0.5 * x, 1 - 0.86 * x, 1 - 0.94 * x); },
     bake(renderer) {
       const cube = keep(new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, depthBuffer: false }));
       const flat = keep(new THREE.WebGLRenderTarget(2048, 2048, { type: THREE.HalfFloatType, depthBuffer: false }));

@@ -18,7 +18,7 @@ import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
 
 export interface TextureUrls { day: string; water: string; elevation: string; lights: string; clouds: string }
 export interface Label { id: string; text: string; /** pixels */ x: number; y: number; show: boolean }
-export interface FrameInfo { /** what the eye is looking at */ focus: string; /** height above it, in its own radii */ height: number; /** real width of the view, km */ km: number; /** 0 = one world … 1 = the solar system */ wide: number; labels: Label[] }
+export interface FrameInfo { /** what the eye is looking at */ focus: string; /** height above it, in its own radii */ height: number; /** real width of the view, km */ km: number; /** 0 = one world … 1 = the solar system */ wide: number; /** how far out: 1 = the edge of the solar system */ out: number; labels: Label[] }
 export interface Origin { id: string; name: string; lat: number; lon: number }
 /** The globe reveal's camera (lib/world/geo.ts): the disc's size on screen, and how far the picture is lifted. */
 export interface RevealView { lat: number; lon: number; dist: number; fovDeg: number; shift: number; sunLon: number }
@@ -57,6 +57,12 @@ export interface EarthScene {
   /** fly to a world; the Earth when nothing is named */
   goTo(id?: string, height?: number): void;
   zoomBy(factor: number): void;
+  /** fly out to the edge of the solar system and tell onEdge */
+  leave(): void;
+  /** back from the galaxy: stand at the edge of the solar system, seen from this side, and come in, to a world if one is named */
+  comeIn(az: number, el: number, id?: string): void;
+  /** the share of the stars in the sky that are taken, 0 to 1 */
+  setTaken(x: number): void;
   resize(): void;
   /** draw one frame of the free view at a given time, in seconds */
   frame(t: number, dt?: number): void;
@@ -71,6 +77,8 @@ export interface SceneOptions {
   onLoad?: (done: number, total: number) => void;
   /** a mark on the ground was clicked */
   onPick?: (origin: string) => void;
+  /** the hand goes on outwards at the edge of the solar system; the angles are those of the eye, in the plane of the planets */
+  onEdge?: (az: number, el: number) => void;
   /** the graphics driver took the picture away */
   onLost?: () => void;
   reducedMotion?: boolean;
@@ -372,7 +380,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     uShow.value = 1 - sstep(5, 9, h); originPts.visible = uShow.value > 0.01;
     draw();
-    if (opts.onFrame) opts.onFrame({ focus: here.id, height: up, wide, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (up / Math.cos(tilt) + sstep(0.5, 6, up))), labels: labels(h) });
+    if (opts.onFrame) opts.onFrame({ focus: here.id, height: up, wide, out: dist / EDGE, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (Math.max(up, 1e-5) / Math.cos(tilt) + sstep(0.5, 6, up))), labels: labels(h) });
   }
   /** Beside the Earth its axis is up; everywhere else the plane of the planets lies flat. */
   function fly(dist: number, dt: number) {
@@ -452,6 +460,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     }
     stillAt = 0; if (rested) rested = false; else pace(real, now);
     fit(LADDER[level]); frame(now / 1000, Math.min(0.1, real / 1000));
+    if (outward && rig.flight >= 1 && rig.dist > EDGE * 0.95) { outward = false; opts.onEdge?.(wrap(rig.az), rig.el); }
   };
 
   /* ── the hand ── */
@@ -462,8 +471,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const ray = new THREE.Raycaster(), globe = new THREE.Sphere(new THREE.Vector3(), 1), ndc = new THREE.Vector2();
   /** the angles, around the focus, of the ground at a point of the screen */
   const groundAt = (x: number, y: number): [number, number] | null => { ndc.set((x / size.w) * 2 - 1, 1 - (y / size.h) * 2); ray.setFromCamera(ndc, camera); globe.radius = rig.focus.r * (rig.focus.id === 'sun' ? 1 : solar.grow) + lift; const p = ray.ray.intersectSphere(globe, P); if (!p) return null; p.applyQuaternion(Qi.copy(Q).invert()).normalize(); return [Math.atan2(-p.z, p.x), Math.asin(clamp(p.y, -1, 1))]; };
+  /** on the way out to the galaxy without the hand */
+  let outward = false;
+  /** already at the edge, and still going out */
+  const leaving = (f: number) => { if (f >= 1 || wide < 0.95 || rig.flight < 1 || rig.dist < EDGE * 0.93) return false; opts.onEdge?.(wrap(rig.az), rig.el); return !!opts.onEdge; };
   function zoomAt(f: number, x: number, y: number) {
-    touch();
+    touch(); outward = false; if (leaving(f)) return;
     if (f > 1 && wide > 0.12 && rig.flight >= 1) { // far out: come in on whatever is under the hand
       let best: string | null = null, bd = 150;
       for (const b of boxes) { const q = BY_ID.get(b.id); if (!q || (q.parent !== 'sun' && q.parent !== null)) continue; const dd = Math.hypot(b.x - x, b.y - y); if (dd < bd) { bd = dd; best = b.id; } }
@@ -480,7 +493,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   };
   const hover = (e: PointerEvent) => { const p = local(e), hit = pick(p.x, p.y); canvas.style.cursor = hit ? 'pointer' : ''; const o = hit?.origin ?? null; if (o !== hoverOrigin) { hoverOrigin = o; dirtyUntil = performance.now() + 150; } };
   const goTo = (id = 'earth', height = STOP[id] ?? 2.6) => {
-    spinTo = null;
+    spinTo = null; outward = false;
     if (!BY_ID.has(id)) return; touch();
     if (id === rig.focus.id) { rig.zoomTo(height); return; }
     rig.go(focusOf(id), height, solar.bodies.get(id)!.pos.distanceTo(centre)); jumping = true;
@@ -515,7 +528,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const key = (e: KeyboardEvent) => {
     const s = Math.min(rig.height, 1.6) * 0.16;
     if (e.key === 'ArrowLeft') rig.turn(-s, 0); else if (e.key === 'ArrowRight') rig.turn(s, 0); else if (e.key === 'ArrowUp') rig.turn(0, s); else if (e.key === 'ArrowDown') rig.turn(0, -s);
-    else if (e.key === '+' || e.key === '=') rig.zoom(1.5); else if (e.key === '-') rig.zoom(1 / 1.5); else if (e.key === '0') goTo(); else return;
+    else if (e.key === '+' || e.key === '=') rig.zoom(1.5); else if (e.key === '-') { if (!leaving(1 / 1.5)) rig.zoom(1 / 1.5); } else if (e.key === '0') goTo(); else return;
     e.preventDefault(); e.stopPropagation(); touch();
   };
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -561,6 +574,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     setOld(view, instant) { old.set(view, instant || opts.reducedMotion); dirtyUntil = performance.now() + 2500; },
     setPast(id, look) { solar.setPast(id, look, opts.reducedMotion); dirtyUntil = performance.now() + 2500; },
     event(e) { happening = e; nature.play(e ? { k: e.k, at: dir(e.lat, e.lon, new THREE.Vector3()), z: e.z } : null); dirtyUntil = performance.now() + 400; },
+    leave() { spinTo = null; touch(); outward = true; if (rig.focus.id === 'sun') rig.zoomTo(EDGE / rig.focus.r); else { rig.go(focusOf('sun'), EDGE / BY_ID.get('sun')!.r, centre.length() + 1); jumping = true; rig.aim(rig.az, 0.42); } if (opts.reducedMotion) { rig.snap(); jumping = false; jump.set(0, 0, 0); } },
+    comeIn(az, el, id) {
+      spinTo = null; outward = false; if (rig.focus.id !== 'sun') rig.go(focusOf('sun'), EDGE, 1); rig.aim(az, el); rig.zoomTo(EDGE); rig.snap(); jumping = false; jump.set(0, 0, 0); upright = 1; wide = 1; touch();
+      if (id) goTo(id); else rig.zoomTo((EDGE * 0.7) / rig.focus.r);
+    },
+    setTaken(x) { solar.setTaken(x); dirtyUntil = performance.now() + 300; },
     goTo, zoomBy(f) { rig.zoom(f); touch(); },
     resize, frame, reveal,
     start() {

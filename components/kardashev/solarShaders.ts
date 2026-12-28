@@ -155,8 +155,8 @@ void main(){vec3 p=vP;float px=max(length(dFdx(p)),length(dFdy(p)));vec3 g=norma
 }`;
 
 export const SKY_FRAG = /* glsl */ `
-precision highp float; in vec3 vP; uniform samplerCube tSky;
-void main(){gl_FragColor=vec4(texture(tSky,vP).rgb+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.,1.);}`;
+precision highp float; in vec3 vP; uniform samplerCube tSky; uniform float uTaken;
+void main(){vec3 c=texture(tSky,vP).rgb;c=mix(c,dot(c,vec3(.33))*vec3(.62,.17,.07),uTaken);gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.,1.);}`;
 
 /* The shell being closed around the Sun: hexagonal panels that fill in one by one, seams glowing with waste heat. */
 export const SHELL_FRAG = /* glsl */ `

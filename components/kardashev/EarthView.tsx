@@ -23,21 +23,25 @@ import { ACROSS, ageOf, earthLook, END, lookAt, momentAt, momentText, NOW as TOD
 import { onRequest, takeRequest } from '@/lib/earth/goto';
 import { modelOf } from '@/lib/life/animals';
 import { entryOf } from '@/lib/news/chronicle';
+import type { GalaxyHandle } from '@/components/galaxy/engine';
+import { RoadRead, roadAt, roadYear } from '@/components/galaxy/Road';
+import { aheadPlace, NOW_AT, onBar, pastPlace } from '@/lib/galaxy/bar';
+import { lightIn, reach } from '@/lib/galaxy/scale';
 import css from './Kardashev.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* Life on Earth: the tree, the bodies, the food webs. A page of its own over the globe, loaded when it is opened. */
 /* The animals in 3D, one at a time. */
 const AnimalHall = dynamic(() => import('./animals/AnimalHall').then(m => m.AnimalHall), { ssr: false });
-/* The whole galaxy at true size, and one way the scale could go on from 2 to 3. */
+/* The whole galaxy at true size: what one sees further out than the solar system. */
 const GalaxyView = dynamic(() => import('@/components/galaxy/GalaxyView').then(m => m.GalaxyView), { ssr: false });
 const LifeLab = dynamic(() => import('./life/LifeLab').then(m => m.LifeLab), { ssr: false });
 /** how long a planet's whole time takes to run by */
 const RUN_MS = 48_000;
 
 /* THE EARTH TAB: the player's progress as a world, a number and a year. No buttons: drag to turn, scroll from the solar system down to the
-   streets, click a world to fly there. The bar at the bottom is the player's own past: slide it back and the Earth becomes what it was
-   then. There is nothing to slide to beyond the present. It only READS the engine. */
+   streets or out past the planets to the whole galaxy, click a world to fly there. The bar at the bottom runs from 0 to 3: left of "Now" is the
+   player's own past, right of it one possible future, from 2 to 3, the same bar beside the Earth and out among the stars. It only READS the engine. */
 
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const power = (w: number) => { const e = Math.floor(Math.log10(w)); return `${(w / 10 ** e).toFixed(1)} × 10${String(e).replace(/\d/g, d => SUP[Number(d)])} watts`; };
@@ -51,6 +55,10 @@ const FIRST = ['Coal swamps', 'Oxygen', 'Snowball Earth', 'The age of giants', '
 /** names on the bar beyond today, the most important first: places on the scale, and what may be there */
 const AHEAD: readonly [number, string][] = [[0.732, 'Today'], [1, 'Type I'], [1.5, 'Halfway to a star'], [1.18, 'The first star'], [1.75, 'Many worlds'], [0.87, 'Towns on Mars'], [1.34, 'Blue sky on Mars'], [1.64, 'A green Sahara'], [1.9, 'Nearly a star']];
 const NOBODY: ReadonlySet<string> = new Set();
+/** the road from 2 to 3 on the bar, the most important first */
+const ROAD: readonly [number, string][] = [[2.3, 'A thousand stars'], [2.84, 'An arm of the galaxy'], [2.06, 'Nearest stars'], [2.55, 'First clusters']];
+/** how long the solar system is shown before the road leads out of it, ms */
+const AT_HOME = 3200;
 /** how high one stops above a place: low over the Earth of people, higher over the old one, whose ground nobody has seen */
 const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 
@@ -78,10 +86,18 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
   /** the world whose own past is on the page; the Earth only when it is asked for, for its bar tells the player's past */
   const [far, setFar] = useState<string | null>(null), farNow = useRef<string | null>(null), ownEarth = useRef(false), /** the moment to arrive at */ wish = useRef(0), [moment, setMoment] = useState(0), [playing, setPlaying] = useState(false);
-  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null), [galaxy, setGalaxy] = useState(false);
+  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
+  /** the eye is out among the stars; the stars are there to be shown; on the way there while they load */
+  const [space, setSpace] = useState(false), [sky, setSky] = useState(false), [wait, setWait] = useState<'' | 'loading' | 'failed'>('');
+  /** the road from 2 to 3: where on it, null = the player's own world; and whether it runs by itself */
+  const [ahead, setAhead] = useState<number | null>(null), [road, setRoad] = useState<'' | 'home' | 'out'>('');
+  const stars = useRef<GalaxyHandle | null>(null), going = useRef<Parameters<GalaxyHandle['enter']>[0] | null>(null), spaceNow = useRef(false), side = useRef({ az: 0, el: 0.42 }), how = useRef<{ far?: boolean; play?: boolean }>({}), roadTimer = useRef(0), idle = useRef(0), words = useRef<HTMLDivElement>(null);
 
   const now = live.state.k;
   const past = useMemo(() => (at === null || at >= now ? null : madeBy(live, at)), [at, now, live]);
+  const looks = ahead !== null;
+  /* past 2 the solar system is a finished one: everything that people can build there stands */
+  const all = useMemo<ReadonlySet<string> | null>(() => (looks ? new Set(Object.keys(engine.byId)) : null), [looks, engine]);
   const state = useMemo(() => (past ? kardashev(model, past) : live.state), [past, model, live]);
   const k = past ? Math.max(state.k, 0) : now;
   const lastId = past ? live.order[live.order.findIndex(id => !past.has(id)) - 1] : live.order[live.order.length - 1];
@@ -91,11 +107,39 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   /* the backdrop pictures lie hidden under this tab: stop them, or they keep animating for nobody (app/_camera.css) */
   useEffect(() => { const de = document.documentElement; de.dataset.earth = 'on'; return () => { delete de.dataset.earth; }; }, []);
 
+  /* out to the galaxy and back. One picture hands over to the other at the same width of space, seen from the same side. */
+  const show = (on: boolean) => { spaceNow.current = on; setSpace(on); };
+  const goOut = (from: Parameters<GalaxyHandle['enter']>[0]) => {
+    setTouched(true); if (spaceNow.current) { if (from.play) stars.current?.play(); else if (from.far) stars.current?.whole(); return; }
+    if (stars.current) { going.current = null; setWait(''); show(true); stars.current.enter(from); } else { going.current = from; setWait('loading'); setSky(true); }
+  };
+  const quit = () => { window.clearTimeout(roadTimer.current); setRoad(''); how.current = {}; going.current = null; setWait(''); if (spaceNow.current) { stars.current?.rest(); show(false); } };
+  const comeHome = (az: number, el: number, world?: string) => { stars.current?.rest(); show(false); setRoad(''); const s = earthHost().scene; s?.start(); s?.comeIn(az, el, world); earthHost().canvas.focus({ preventScroll: true }); };
+  const leaveSun = useRef(goOut); useEffect(() => { leaveSun.current = f => { side.current = { az: f.az, el: f.el }; const h = how.current; how.current = {}; if (!visit && going.current === null) goOut({ ...f, ...h }); }; });
+  /** fly out past the planets first, then on */
+  const flyOut = (h: { far?: boolean; play?: boolean }) => { if (spaceNow.current) { goOut({ ...side.current, ...h }); return; } ownEarth.current = false; how.current = h; setSky(true); setTouched(true); earthHost().scene?.leave(); };
+  const gotStars = (h: GalaxyHandle | null) => { stars.current = h; h?.setScale(ahead); const g = going.current; if (h && g) { going.current = null; setWait(''); show(true); h.enter(g); } };
+  const noStars = () => { const asked = going.current !== null || spaceNow.current; going.current = null; stars.current = null; setRoad(''); setSky(false); if (spaceNow.current) { show(false); const s = earthHost().scene; s?.start(); s?.comeIn(side.current.az, side.current.el); } setWait(asked ? 'failed' : ''); };
+  const look3 = (k: number | null) => { setAhead(k); if (road !== '') { window.clearTimeout(roadTimer.current); setRoad(''); stars.current?.pause(); } };
+  const pressPlay = () => {
+    if (road !== '') { window.clearTimeout(roadTimer.current); setRoad(''); stars.current?.pause(); return; }
+    setTouched(true); setAt(null); setDeep(null); const k = ahead === null || ahead >= 2.999 ? 2 : ahead; setAhead(k); stars.current?.setScale(k);
+    if (spaceNow.current) { stars.current?.play(); return; }
+    // first the Sun with its shell, then out to the neighbours
+    ownEarth.current = false; earthHost().scene?.goTo('sun', 7); setSky(true); setRoad('home'); roadTimer.current = window.setTimeout(() => flyOut({ play: true }), AT_HOME);
+  };
+  useEffect(() => { stars.current?.setScale(ahead); }, [ahead]);
+  useEffect(() => () => { window.clearTimeout(roadTimer.current); window.clearTimeout(idle.current); }, []);
+  useEffect(() => { if (wait !== 'failed') return; const t = window.setTimeout(() => setWait(''), 9000); return () => window.clearTimeout(t); }, [wait]);
+
   /* the one shared Earth moves in while the tab is open */
   useEffect(() => {
     let dead = false; const host = earthHost(); const el = box.current!; const cv = host.canvas;
     const onFrame = (f: FrameInfo) => {
       const far = f.wide > 0.35;
+      // the stars are fetched when one is on the way out to them, and put away when one has been back for a while
+      if (f.out > 0.55) setSky(true);
+      if (f.out > 0.2 || going.current) { window.clearTimeout(idle.current); idle.current = 0; } else if (!idle.current && !spaceNow.current) idle.current = window.setTimeout(() => { if (!spaceNow.current && !going.current) setSky(false); }, 30_000);
       const c = f.focus !== 'earth' || far || f.height > (closeNow.current === 'far' ? STORY_AT : STORY_AT * 1.1) ? 'far' : f.height < 0.03 ? 'street' : 'planet'; if (c !== closeNow.current) { closeNow.current = c; setClose(c); }
       const w = f.wide > 0.35 ? null : f.focus === 'earth' ? (ownEarth.current ? 'earth' : null) : planetOf(f.focus) ? f.focus : null; if (w !== farNow.current) { farNow.current = w; setFar(w); setMoment(w ? wish.current : 0); setPlaying(false); if (w) wish.current = 0; }
       if (view.current) { const t = w ? `${PLANET_NAME[w]} is ${ACROSS[w].toLocaleString('en-US')} km across` : `${far ? 'Solar system' : BY_ID.get(f.focus)?.name ?? ''}, ${spanText(f.km)} across`; if (view.current.textContent !== t) view.current.textContent = t; }
@@ -114,18 +158,18 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
     };
     const used = () => setTouched(true);
     host.onLoad = n => { if (!dead) setMaps(n); };
-    host.onPick = id => open.current?.(id);
+    host.onPick = id => open.current?.(id); host.onEdge = (az, el) => leaveSun.current({ az, el });
     void host.ready.then(s => {
       if (dead) return; if (!s) { setLoad('failed'); return; }
       syncEarth(s, engine, { instant: true });
       const m = engine.majorsFound().filter(x => x.precision !== 'unlocated').pop();
       s.lookAt(m?.lat ?? 18, m?.lon ?? 25, undefined, true);
       showEarth('tab', el, { gained: () => { host.onFrame = onFrame; s.start(); }, lost: () => { host.onFrame = null; s.stop(); } });
-      cv.tabIndex = 0; cv.setAttribute('role', 'application'); cv.setAttribute('aria-label', '3D Earth and solar system. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, click a planet to fly to it, 0 to come back to the Earth.');
+      cv.tabIndex = 0; cv.setAttribute('role', 'application'); cv.setAttribute('aria-label', '3D Earth and solar system. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, out as far as the whole galaxy, click a planet to fly to it, 0 to come back to the Earth.');
       cv.addEventListener('pointerdown', used); cv.addEventListener('wheel', used, { passive: true });
       setLoad('ready');
     });
-    return () => { dead = true; host.onLoad = null; host.onPick = null; cv.removeEventListener('pointerdown', used); cv.removeEventListener('wheel', used); cv.tabIndex = -1; hideEarth('tab'); };
+    return () => { dead = true; host.onLoad = null; host.onPick = null; host.onEdge = null; cv.removeEventListener('pointerdown', used); cv.removeEventListener('wheel', used); cv.tabIndex = -1; hideEarth('tab'); };
   }, [engine, take]);
   useEffect(() => onEarthLost(() => { setLoad('loading'); setMaps(0); window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 800); }), []);
 
@@ -134,8 +178,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   useEffect(() => {
     if (load !== 'ready') return;
-    const s = earthHost().scene; if (s) syncEarth(s, engine, { made: deep !== null ? NOBODY : past ?? undefined });
-  }, [engine, version, past, load, deep]);
+    const s = earthHost().scene; if (s) syncEarth(s, engine, { made: deep !== null ? NOBODY : all ?? past ?? undefined });
+  }, [engine, version, past, load, deep, all]);
+  useEffect(() => { if (load !== 'ready') return; earthHost().scene?.setTaken(ahead === null ? 0 : Math.min(1, lightIn(reach(ahead)) / 1e7) ** 0.4); }, [ahead, load]);
 
   /* the Earth before people, and what the Earth does by itself at the time on the clock */
   const look = deep === null ? null : ageAt(deep).look;
@@ -149,7 +194,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   /* going somewhere: turn the clock, fly there, then down through the clouds */
   const start = (v: Visit) => {
-    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); setGalaxy(false); before.current ??= { at, deep }; setTouched(true);
+    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); quit(); setAhead(null); before.current ??= { at, deep }; setTouched(true);
     const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
     // on a phone the words cover the lower half: what happens has to stand above them
@@ -157,7 +202,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   };
   useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
   /* a planet through time: the model wears the look of the moment, and the bar can run by itself */
-  const goWorld = (id: string, at = 0) => { ownEarth.current = id === 'earth'; wish.current = farNow.current === id ? 0 : at; setTouched(true); setPlaying(false); setMoment(at); setAt(null); setDeep(null); earthHost().scene?.goTo(id, id === 'earth' ? 2.2 : id === 'saturn' ? 4.2 : id === 'neptune' || id === 'mars' ? 3.2 : 2.4); };
+  const goWorld = (id: string, at = 0) => { ownEarth.current = id === 'earth'; wish.current = farNow.current === id ? 0 : at; setTouched(true); setPlaying(false); setMoment(at); setAt(null); setDeep(null); quit(); setAhead(null); earthHost().scene?.goTo(id, id === 'earth' ? 2.2 : id === 'saturn' ? 4.2 : id === 'neptune' || id === 'mars' ? 3.2 : 2.4); };
   const leaveWorld = () => { ownEarth.current = false; setPlaying(false); setMoment(0); earthHost().scene?.goTo(); };
   useEffect(() => {
     if (load !== 'ready' || !far) return; const s = earthHost().scene, p = planetOf(far); if (!s || !p) return;
@@ -170,10 +215,10 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [playing]);
 
   /* somebody elsewhere in the game asked for a place, a world or an animal (lib/earth/goto) */
-  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; setGalaxy(false); if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
+  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; quit(); if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
   useEffect(() => { if (load !== 'ready') return; ask.current(); return onRequest(() => ask.current()); }, [load]);
   // the globe rests while a page lies over it
-  useEffect(() => { if (!(lab || zoo || galaxy) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 500); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, galaxy, load]);
+  useEffect(() => { if (!(lab || zoo || space) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 800); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, space, load]);
 
   // nobody sees the globe from the ground: let the graphics card rest
   useEffect(() => { if (phase !== 'down' || !visit) return; const t = window.setTimeout(() => earthHost().scene?.stop(), 900); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [phase, visit]);
@@ -194,7 +239,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [k, past, deep, load]);
 
   /* the bar: from the first people to where the player stands now */
-  const stops = useMemo(() => fitStops(now > 0 ? [...AHEAD.slice(0, 3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] })), ...model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })), ...AHEAD.slice(3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] }))] : [], 'First people', 'Now'), [model, now]);
+  const stops = useMemo(() => fitStops([{ at: NOW_AT, text: 'Now' }, ...ROAD.map(([q, text]) => ({ at: aheadPlace(q), text })), ...(now > 0 ? [...AHEAD.slice(0, 3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] })), ...model.history.filter(h => h.label).map(h => ({ at: h.k / now, text: h.label! })), ...AHEAD.slice(3).filter(a => a[0] < now * 0.98).map(a => ({ at: a[0] / now, text: a[1] }))].map(q => ({ ...q, at: q.at * NOW_AT })) : [])], 'First people', '3, a galaxy'), [model, now]);
   const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */
@@ -202,8 +247,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const limit = horizonAt(now);
   const deepStops = useMemo(() => fitStops(AGES.slice(1).sort((a, b) => FIRST.indexOf(b.name) - FIRST.indexOf(a.name)).map(a => ({ at: deepPlace(a.year), text: a.name })), 'The Earth is born', 'First people'), []);
   const old = deep !== null;
-  const marks = useMemo(() => (old ? EVENTS.filter(e => e.y < DEEP_END).map(e => ({ id: e.id, at: deepPlace(e.y), text: e.n })) : now <= 0 ? [] : EVENTS.filter(e => e.y >= DEEP_END && e.y <= nowYear).map(e => ({ id: e.id, at: scaleAt(model, e.y, now) / now, text: e.n })).filter((m, i, l) => i === 0 || m.at - l[i - 1].at > 0.004)), [old, model, now, nowYear]);
-  const band = useMemo(() => { if (!visit || visit.from === undefined || visit.to === undefined || visit.event) return undefined; const place = (q: number) => (deep !== null ? deepPlace(q) : now > 0 ? Math.min(1, Math.max(0, scaleAt(model, q, now) / now)) : 0); return { from: place(visit.from), to: place(visit.to), text: 'It lived then' }; }, [visit, deep, model, now]);
+  const marks = useMemo(() => (old ? EVENTS.filter(e => e.y < DEEP_END).map(e => ({ id: e.id, at: deepPlace(e.y), text: e.n })) : now <= 0 ? [] : EVENTS.filter(e => e.y >= DEEP_END && e.y <= nowYear).map(e => ({ id: e.id, at: pastPlace(scaleAt(model, e.y, now), now), text: e.n })).filter((m, i, l) => i === 0 || m.at - l[i - 1].at > 0.004)), [old, model, now, nowYear]);
+  const band = useMemo(() => { if (!visit || visit.from === undefined || visit.to === undefined || visit.event) return undefined; const place = (q: number) => (deep !== null ? deepPlace(q) : pastPlace(scaleAt(model, q, now), now)); return { from: place(visit.from), to: place(visit.to), text: 'It lived then' }; }, [visit, deep, model, now]);
   const age = deep !== null ? ageAt(deep) : null, when = deep !== null ? agoText(deep) : yearText(y), [big, ...rest] = when.split(' ');
   const whenText = (q: number) => (q < DEEP_END ? agoText(q) : yearText(q)), life = visit?.beast && visit.from !== undefined && visit.to !== undefined && !visit.guess ? (visit.to > 2025 ? `Alive since ${whenText(visit.from)}` : `Lived from ${whenText(visit.from)} to ${whenText(visit.to)}`) : undefined;
   const name = lastId ? engine.get(lastId)?.n : undefined;
@@ -211,13 +256,18 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past ? '' : undefined} data-visit={visit ? phase : undefined}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
       {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth has stopped and will try again by itself in a moment. If it is still away after five minutes, turn on hardware acceleration in your browser settings and reload the page. Your progress is safe.</p>}
 
-      {world ? <PlanetRead p={world} at={moment} /> : age ? (
+      {sky && load === 'ready' && <GalaxyView k={now} lights={Math.min(1, Math.max(0, (now - 0.55) * 5))} shown={space} playing={road !== ''} onHandle={gotStars} onFail={noStars} onPlayPress={pressPlay} onHome={comeHome} onScale={q => setAhead(o => (o === null || Math.abs(o - q) > 0.0012 || q >= 3 ? q : o))} onPlay={on => setRoad(on ? 'out' : '')}
+        onSpan={t => { if (view.current && view.current.textContent !== t) view.current.textContent = t; }} beside={() => [words.current?.firstElementChild as HTMLElement | null]} />}
+      {wait && <p className={css.going} role={wait === 'failed' ? 'alert' : 'status'}>{wait === 'failed' ? 'The stars could not be drawn just now. Wait a moment and go out again.' : 'Loading the stars'}</p>}
+
+      <div ref={words} className={css.words}>
+      {ahead !== null && !world ? <RoadRead k={ahead} css={css} /> : world ? <PlanetRead p={world} at={moment} /> : age ? (
         <div className={css.read} data-testid="deep-read">
           <h2>Before people</h2>
           <p className={css.k}>{big}</p>
@@ -242,12 +292,12 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
           )}
         </div>
       )}
+      </div>
 
-      <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit && !world} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
+      <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit && !world && !space && ahead === null} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
-      {load === 'ready' && !visit && !world && !lab && !zoo && !galaxy && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button><button type="button" onClick={() => setGalaxy(true)}>The galaxy</button></nav>}
+      {load === 'ready' && !visit && !world && !lab && !zoo && !space && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button><button type="button" onClick={() => flyOut({ far: true })}>The galaxy</button><button type="button" onClick={pressPlay}>{road ? 'Pause' : 'Play the road to 3'}</button></nav>}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
-      {galaxy && <GalaxyView k={now} year={yearAt(model, now).forecast ? `Around ${yearText(nowYear)}, if energy use keeps growing` : now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(nowYear)}`} lights={Math.min(1, Math.max(0, (now - 0.55) * 5))} onClose={() => setGalaxy(false)} />}
       {lab && <LifeLab engine={engine} species={lab.species} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
 
@@ -258,13 +308,13 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (
-        <TimeBar value={at === null || now <= 0 ? 1 : at / now} stops={stops} first="First people" last="Now" away={!!past} bubble={past ? yearText(year.year) : 'Slide back in time'} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Before people', onClick: () => { setTouched(true); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
-          label="Look back in time. Slide left to see the Earth as it was." valueText={`${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); setAt(v > 0.985 ? null : v * now); }} />
+        <TimeBar value={ahead !== null ? aheadPlace(ahead) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} stops={stops} first="First people" last="3, a galaxy" away={!!past || ahead !== null} bubble={ahead !== null ? `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : past ? yearText(year.year) : 'Slide through time'} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
+          label="The scale from 0 to 3. Slide left to see your world as it was, right of Now to see one possible future, up to a whole galaxy." valueText={ahead !== null ? `One possible future, around the year ${roadYear(ahead)}. ${roadAt(ahead).name}. Scale ${ahead.toFixed(3)}` : `${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); const q = onBar(v, now); setAt(q.past); look3(q.ahead); }} />
       )}
 
       <p ref={view} className={css.scale} />
       <p ref={credit} className={css.credit}>Sizes and distances are squeezed to fit. Planet maps: Solar System Scope, CC BY 4.0</p>
-      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the planets.' : 'Drag to turn. Scroll in as far as the streets, or out to the planets.'}</p>
+      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the whole galaxy.' : 'Drag to turn. Scroll in as far as the streets, or out to the whole galaxy.'}</p>
     </section>
   );
 }

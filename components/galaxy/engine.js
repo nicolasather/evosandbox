@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import * as G from './shaders';
 import * as D from './data';
 import * as B from './bodies';
-import { ARMS, AU, CENTRE, KM, QUICK, STAGES } from './places';
+import { ARMS, AU, CENTRE, KM, QUICK } from './places';
 import { arrive, coverOf, FROM, reach, SPEED } from '@/lib/galaxy/scale';
+import { BY_ID, EDGE, viewKm } from '@/components/kardashev/worlds';
 
 /* THE GALAXY: the Milky Way at true size, from a planet to the whole disc. Every star that has a measured distance in our lists stands in its place.
-   mountGalaxy draws into `root` (the markup is in GalaxyView.tsx) until the function that it gives back is called. */
+   mountGalaxy draws into `root` (the markup is in GalaxyView.tsx) between `enter` and `rest`, until `stop` is called. Our own solar system is not shown from
+   near here: closer than `door` the Earth tab's model takes over (components/kardashev), and this one takes over from it further out. */
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), step = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lstep = (a, b, x) => step(Math.log(a), Math.log(b), Math.log(x));
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), { mat, ADD } = B;
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }, gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2831853 * rnd());
@@ -69,16 +71,17 @@ function flyTo(p, dist, el) { const d = Math.exp(eye.ld); drift(eye.base, d, T0)
   const f = flight(a.distanceTo(T2), d, dist); eye.fly = { a, f, T: calm ? .01 : clamp(f.S * .34, 1.1, 8.5), t: 0, dist }; eye.place = p; eye.base.copy(p.base); eye.loc.copy(a); eye.pan.set(0, 0, 0); eye.spin = 0; if (el !== undefined) eye.tEl = el; $('hint').dataset.off = '1'; scan.dirty = dirty = true; }
 
 const state = { now: now0, sun: now0 ? 0 : .94, k: now0 ? NOW : 2, shown: 2, play: false, follow: false, days: 0, rate: .1 };
-const wideAt = k => Math.exp(Math.log(2.3 * AU) + (Math.log(clamp(reach(Math.max(k, 2.045)) * 3.1, 24, 118000)) - Math.log(2.3 * AU)) * step(2.002, 2.05, k));
+/* where the Earth tab's model ends and this one begins: the same width of space on the screen */
+const door = () => { const t = Math.tan(cam.fov * Math.PI / 360) * cam.aspect; return viewKm(BY_ID.get('sun'), t * EDGE) * KM * AU / 2 / t; };
+const wideAt = k => Math.max(door() * 1.06, wideTrue(k)), wideTrue = k => Math.exp(Math.log(2.3 * AU) + (Math.log(clamp(reach(Math.max(k, 2.045)) * 3.1, 24, 118000)) - Math.log(2.3 * AU)) * step(2.002, 2.05, k));
 
 /* ───────── words ───────── */
 const n0 = x => Math.round(x).toLocaleString('en-US'), about = (x, n = 2) => { if (x < 1) return String(+x.toPrecision(n)); if (x < 10) return String(+x.toPrecision(n)); const e = 10 ** Math.max(0, Math.floor(Math.log10(x)) - n + 1); return n0(Math.round(x / e) * e); };
-const year = y => (y < 10000 ? String(Math.round(y / 10) * 10) : about(y)), many = x => (x >= 1e9 ? `${+(x / 1e9).toPrecision(2)} billion` : x >= 1e6 ? `${+(x / 1e6).toPrecision(2)} million` : about(x)), long = ly => { const au = ly / AU, km = au / KM; return ly >= .1 ? `${about(ly)} light-years` : km >= 1e12 ? `${+(km / 1e12).toPrecision(2)} trillion km` : km >= 1e9 ? `${+(km / 1e9).toPrecision(2)} billion km` : km >= 1e6 ? `${+(km / 1e6).toPrecision(2)} million km` : `${about(km)} km`; };
-const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', watts = k => { const x = 10 * k + 6, e = Math.floor(x + 1e-9); return `${(10 ** (x - e)).toFixed(1)} × 10${String(e).replace(/\d/g, d => SUP[d])} watts`; }, times = (x, w) => (x > .93 && x < 1.07 ? `about ${w} our Sun` : x >= 1 ? `${x < 10 ? x.toFixed(1) : about(x)} times ${w} our Sun` : `${x < .01 ? about(x, 2) : x.toFixed(2)} times ${w} our Sun`);
+const year = y => (y < 10000 ? String(Math.round(y / 10) * 10) : about(y)), long = ly => { const au = ly / AU, km = au / KM; return ly >= .1 ? `${about(ly)} light-years` : km >= 1e12 ? `${+(km / 1e12).toPrecision(2)} trillion km` : km >= 1e9 ? `${+(km / 1e9).toPrecision(2)} billion km` : km >= 1e6 ? `${+(km / 1e6).toPrecision(2)} million km` : `${about(km)} km`; };
+const times = (x, w) => (x > .93 && x < 1.07 ? `about ${w} our Sun` : x >= 1 ? `${x < 10 ? x.toFixed(1) : about(x)} times ${w} our Sun` : `${x < .01 ? about(x, 2) : x.toFixed(2)} times ${w} our Sun`);
 const kindOf = ph => { const c = ph.T > 10500 ? 'Blue' : ph.T > 7600 ? 'White' : ph.T > 6000 ? 'Yellow-white' : ph.T > 5200 ? 'Yellow' : ph.T > 3900 ? 'Orange' : 'Red'; return ph.R < .035 ? 'White dwarf, a burnt-out star' : `${c} ${ph.R > 90 ? 'supergiant' : ph.R > 7 ? 'giant' : ph.R < .65 && ph.T < 4100 ? 'dwarf' : 'star'}`; };
 function words() {
-  const k = state.shown, R = reach(k), own = state.now; $('head').textContent = own ? 'Your world on the Kardashev scale' : 'Kardashev scale, one possible future'; $('k').textContent = own ? opts.k.toFixed(4) : k.toFixed(3); $('w').textContent = watts(own ? Math.max(0, opts.k) : k); $('y').textContent = own ? opts.year : k < 2.012 ? 'Around the year 5118' : `Around the year ${year(FROM + R / SPEED)}`;
-  let i = STAGES.length - 1; while (i && STAGES[i][0] > k + 1e-6) i--; const st = own ? [0, 'Every star is still free', 'This is the galaxy as it is. Slide past 2, or press Play, to see how people might take it over, star by star.'] : STAGES[i]; $('stage').textContent = st[1]; $('r').textContent = st[2]; $('edge').textContent = own || k < 2.012 ? '' : k > 2.997 ? 'Some ten billion suns are taken.' : `The border is ${about(R)} light-years from the Sun. The light of ${many(10 ** (10 * (k - 2)))} suns is taken.`; $('marks').childNodes.forEach((e, n) => e.dataset.on = !own && n <= i ? '1' : '');
+  const k = state.shown, own = state.now;
   const p = eye.place, box = $('card'), d = Math.exp(eye.ld); box.hidden = !p || state.play || (eye.fly && eye.fly.t < eye.fly.T * .6) || d > Math.max(6, 60 * (systemOf(p).main.kind === 'thing' ? systemOf(p).main.r * AU : .1)); if (box.hidden) return;
   const f = takenOf(p), b = bodyOf(p), ph = p.ph, boom = blown(p); $('n').textContent = p.name; const also = p.body ? [] : p.names.slice(1, 5); $('also').textContent = also.join(', '); $('also').hidden = !also.length; $('t').dataset.on = f > 0 ? '1' : '';
   let s = '', t = '', w = p.d ? `${p.d < 100 ? p.d.toFixed(1) : about(p.d, 3)} light-years from the Sun` : 'Home'; const when = own ? 'Nobody has been here.' : `Nobody has been here. The border arrives around the year ${year(FROM + p.d / SPEED)}.`;
@@ -110,14 +113,14 @@ function rescan(now, d) { if (d < 3000 && !eye.fly) void more(); if (now - scan.
   if (d < 900 && D.tiers.length > 1) { scan.tier = scan.tier % (D.tiers.length - 1) + 1; scan.rest[scan.tier] = weigh(scan.tier, d); scan.stamp = d; } else scan.rest = [];
   const all = [...scan.best, ...scan.rest.flat().filter(Boolean), ...weighThings(d).map(x => { if (nowOn.has(`t${x[2]}`)) x[0] -= 1.2; return x; })].sort((a, b) => a[0] - b[0]); scan.list = all.map(x => { if (x[1] === 't') { const o = D.things[x[2]]; return { key: `t${o.i}`, p: o.p, t: o.names[0], v: { thing: o.i }, d: o.d, o }; } const t = D.tiers[x[2]], i = x[3], p = [t.pos[i * 3], t.pos[i * 3 + 1], t.pos[i * 3 + 2]]; return { key: `s${x[2]}-${i}`, p, t: D.starNames(t, i)[0], v: { star: [x[2], i] }, d: Math.hypot(...p), h: t.h[i] / 255 }; }); }
 let shownTags = [];
-function labels(d) { const o = canvas.getBoundingClientRect(), F = share.uFocus.value, used = [], R = reach(state.shown); let k = 0; for (const s of ['read', 'card', 'foot', 'why']) { const b = $(s); if (!b.hidden) { const r = b.getBoundingClientRect(); used.push([r.left - o.left - 6, r.top - o.top - 6, r.right - o.left + 6, r.bottom - o.top + 6]); } } shownTags = [];
-  const put = (key, text, x, y, z, v, gold, cls = '') => { if (k >= POOL || !toScreen(x, y, z)) return; const X = scr.x, Y = scr.y; if (X < 4 || Y < 8 || X > W - 24 || Y > H - 40) return; const w = text.length * (cls ? 7.4 : 7.25) + 16, r = [X - 6, Y - 11, X + w, Y + 11]; if (r[2] > W || used.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return; used.push(r); shownTags.push({ r, v }); let g = pool.find(q => q.key === key && !q.used) ?? pool.find(q => !q.key && !q.used) ?? pool.find(q => !q.used); g.used = true; if (g.key !== key || g.t !== text) { g.key = key; g.t = text; g.e.textContent = text; } const c = `${cls}${gold ? ' got' : ''}`; if (g.c !== c) { g.c = c; g.e.className = c; } g.e.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; if (!g.on) { g.on = true; g.e.dataset.on = '1'; } k++; };
+function labels(d) { const o = canvas.getBoundingClientRect(), F = share.uFocus.value, used = [], R = reach(state.shown); let k = 0; for (const b of [$('card'), $('foot'), $('why'), ...(opts.beside?.() ?? [])]) { if (!b.hidden) { const r = b.getBoundingClientRect(); used.push([r.left - o.left - 6, r.top - o.top - 6, r.right - o.left + 6, r.bottom - o.top + 6]); } } shownTags = [];
+  const put = (key, text, x, y, z, v, gold, cls = '') => { if (k >= POOL || !toScreen(x, y, z)) return; const X = scr.x, Y = scr.y; if (X < 4 || Y < 8 || X > W - 24 || Y > H - 150) return; const w = text.length * (cls ? 7.4 : 7.25) + 16, r = [X - 6, Y - 11, X + w, Y + 11]; if (r[2] > W || used.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return; used.push(r); shownTags.push({ r, v }); let g = pool.find(q => q.key === key && !q.used) ?? pool.find(q => !q.key && !q.used) ?? pool.find(q => !q.used); g.used = true; if (g.key !== key || g.t !== text) { g.key = key; g.t = text; g.e.textContent = text; } const c = `${cls}${gold ? ' got' : ''}`; if (g.c !== c) { g.c = c; g.e.className = c; } g.e.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; if (!g.on) { g.on = true; g.e.dataset.on = '1'; } k++; };
   if (nearBy) for (const b of nearBy) if (b.tag) put(`b${b.name}`, b.info?.short ? b.name : b.name, b.rel.x, b.rel.y, b.rel.z, b.kind === 'star' ? eye.place.sun ? { sun: 1 } : b === systemOf(eye.place).main ? { same: 1 } : null : { bodyIn: b.name }, false, 'body');
   if (d > .05) put('sun', 'The Sun', -F.x, -F.y, -F.z, { sun: 1 }, !state.now, 'body'); else if (!eye.place.sun) put('sun', 'The Sun', -F.x, -F.y, -F.z, { sun: 1 }, !state.now);
   for (const a of arms) { let ok = d > 26000 && d < 210000 && toScreen(a.v.x - F.x, a.v.y - F.y, a.v.z - F.z); if (ok) { a.w ||= a.e.offsetWidth; const r = [scr.x - a.w / 2, scr.y - 12, scr.x + a.w / 2, scr.y + 12]; ok = r[0] > 4 && r[2] < W && !used.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]); if (ok) { used.push(r); a.e.style.transform = `translate(${r[0].toFixed(1)}px,${scr.y.toFixed(1)}px)`; } } if (ok !== a.on) { a.on = ok; a.e.dataset.on = ok ? '1' : ''; } }
   if (!eye.fly || eye.fly.t > eye.fly.T * .75 || eye.fly.t < eye.fly.T * .1) for (const s of scan.list ?? []) { if (k >= POOL) break; if (eye.place && s.key === eye.place.key.split('/')[0] && d < .05) continue; put(s.key, s.t, s.p[0] - F.x, s.p[1] - F.y, s.p[2] - F.z, s.v, state.shown > 2.004 && (s.o ? s.o.t !== 'D' && R > s.d : coverOf(s.d, s.h, R) > 0)); }
   for (const g of pool) { if (!g.used && g.on) { g.on = false; g.e.dataset.on = ''; g.key = ''; } g.used = false; }
-  $('span').textContent = `${long(2 * d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect)} across`; }
+  opts.onSpan?.(`${long(2 * d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect)} across`); }
 
 /* ───────── close by, at true size ───────── */
 const DOT_V = 'attribute vec3 aCol;attribute float aMag;varying vec3 vC;varying float vA;void main(){vC=aCol;vA=1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=max(aMag,1.5);}';
@@ -140,19 +143,19 @@ function close(sys, p, d) { // every body has its own scene, measured in its own
   nearBy = sys.bodies; return fade; }
 
 /* ───────── each frame ───────── */
-let W = 0, H = 0, dpr = 1, most = 2, quality = touch ? .4 : .5, slow = 0, last = performance.now(), T = 0, dirty = true, thingsM = [], roads = null, dotsT = null, alive = !document.hidden, held = false, dead = false, started = false;
+let W = 0, H = 0, dpr = 1, most = 2, quality = touch ? .4 : .5, slow = 0, last = performance.now(), T = 0, dirty = true, thingsM = [], roads = null, dotsT = null, awake = false, raf = 0, alive = false, held = false, dead = false, started = false;
 /* a slow machine first gets a smaller picture of the gas, then fewer dots a side; only the second makes the browser build a new canvas, which takes a moment */
 function sizeGas() { const a = Math.max(2, Math.round(W * dpr * quality)), b = Math.max(2, Math.round(H * dpr * quality)); volT.setSize(a, b); dustT.setSize(a, b); endM.uniforms.uPx.value.set(1 / a, 1 / b); }
 function size() { W = Math.max(2, root.clientWidth); H = Math.max(2, root.clientHeight); dpr = Math.min(devicePixelRatio || 1, most); gl.setPixelRatio(dpr); gl.setSize(W, H, false); sizeGas(); cam.aspect = bcam.aspect = W / H; cam.fov = bcam.fov = W / H < 1 ? 56 : 42; dirty = scan.dirty = true; for (const x of arms) x.w = 0; }
 function slower() { if (quality > .28) { quality *= .75; sizeGas(); } else if (dpr > 1) { most = 1; size(); } else if (most > .75) { most = .75; size(); } }
 function draw(now) {
   if (dead) return; const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt; share.uTime.value = B.clock.value = T;
-  if (state.play) { if (state.k < 2) state.k = 2; state.k = Math.min(3, state.k + dt / 46 * (.12 + .88 * step(2.0, 2.05, state.k))); if (state.k >= 3) stop(); $('scale').value = state.k; }
+  if (state.play) { if (state.k < 2) state.k = 2; state.k = Math.min(3, state.k + dt / 46 * (.12 + .88 * step(2.0, 2.05, state.k))); opts.onScale?.(state.k); if (state.k >= 3) stop(); }
   const n0_ = state.now; state.now = state.k < 2; if (n0_ !== state.now) { dirty = scan.dirty = true; } const s0 = state.sun; state.sun = state.now ? 0 : state.sun + (.94 - state.sun) * (1 - Math.exp(-dt * 1.3)); if (Math.abs(s0 - state.sun) > 1e-3) dirty = true; const k0 = state.shown; state.shown += (Math.max(2, state.k) - state.shown) * (1 - Math.exp(-dt * 9)); if (Math.abs(state.k - state.shown) < 2e-5 || state.now) state.shown = Math.max(2, state.k); if (state.shown !== k0) dirty = true;
   const R = reach(state.shown); share.uReach.value = R; share.uKeep.value = step(2.0, 2.01, state.shown);
   if (state.follow && !eye.fly && !held) { const c = step(9000, 60000, R); eye.tLd += (Math.log(wideAt(state.shown)) - eye.tLd) * (1 - Math.exp(-dt * 3)); eye.pan.multiplyScalar(Math.exp(-dt * 3)); eye.tEl += ((.42 + .5 * c) - eye.tEl) * (1 - Math.exp(-dt * .8)); }
   const p = eye.place, sys = systemOf(p); if (nearBy && nearBy !== sys.bodies) nearBy = null; place(sys, Math.exp(eye.ld), dt);
-  if (eye.fly) { const f = eye.fly; f.t += dt; const x = clamp(f.t / f.T, 0, 1), e = x * x * x * (x * (6 * x - 15) + 10), o = f.f.at(e * f.f.S); eye.ld = eye.tLd = Math.log(x >= 1 ? f.dist : o.w); spot(p, o.w, T2); eye.loc.lerpVectors(f.a, T2, x >= 1 ? 1 : o.q); dirty = true; if (x >= 1) { eye.fly = null; scan.dirty = true; } }
+  if (eye.fly) { const f = eye.fly; f.t += dt; const x = clamp(f.t / f.T, 0, 1), e = x * x * x * (x * (6 * x - 15) + 10), o = f.f.at(e * f.f.S); eye.ld = eye.tLd = Math.log(x >= 1 ? f.dist : o.w); spot(p, o.w, T2); eye.loc.lerpVectors(f.a, T2, x >= 1 ? 1 : o.q); dirty = true; if (x >= 1) { eye.fly = null; scan.dirty = true; if (f.home) { opts.onHome(...angles(), f.home); } } }
   else { eye.tLd = clamp(eye.tLd, Math.log(eye.pan.lengthSq() ? Math.max(least(p), eye.pan.length() * .002) : least(p)), Math.log(MAXD)); const o = eye.ld; eye.ld += (eye.tLd - eye.ld) * (1 - Math.exp(-dt * 7)); if (Math.abs(o - eye.ld) > 1e-4) dirty = true; const d = Math.exp(eye.ld); if (eye.pan.lengthSq() && d > eye.pan.length() * 20) eye.pan.multiplyScalar(Math.exp(-dt * 3)); spot(p, d, eye.loc).add(eye.pan); }
   if (!held && !calm) eye.tAz += dt * .012 + eye.spin * dt; eye.spin *= Math.exp(-dt * 2.6); eye.az += (eye.tAz - eye.az) * (1 - Math.exp(-dt * 10)); eye.el += (eye.tEl - eye.el) * (1 - Math.exp(-dt * 8));
   const d = Math.exp(eye.ld), up = lstep(1, .004, d); Q.identity(); if (sys.frame && up) Q.slerp(sys.frame, up); drift(eye.base, d, T1); if (d >= 15000) eye.off = T1.clone(); else eye.off = null;
@@ -167,10 +170,14 @@ function draw(now) {
   if (show) { if ((p.t === 'B') && skyFor !== p.key && !eye.fly) { skyBox(); skyFor = p.key; } close(sys, p, d); } else nearBy = null;
   rescan(now, d); labels(d); if (dirty) { words(); dirty = false; }
   slow = slow * .96 + (dt > .034 ? 1 : 0) * .04; if (slow > .7 && T > 3 && !eye.fly) { slow = 0; slower(); }
-  if (alive) requestAnimationFrame(draw);
+  if (alive) raf = requestAnimationFrame(draw);
 }
 const skyDim = v => { B.skyAmt.value = v; };
-document.addEventListener('visibilitychange', () => { const was = alive; alive = !document.hidden && !dead; if (alive && !was && started) { last = performance.now(); requestAnimationFrame(draw); } }, on);
+/** draws only while somebody looks */
+function wake() { const was = alive; alive = awake && started && !document.hidden && !dead; if (alive && !was) { last = performance.now(); raf = requestAnimationFrame(draw); } if (!alive) cancelAnimationFrame(raf); }
+document.addEventListener('visibilitychange', wake, on);
+/** the angles of the eye as the Earth tab counts them */
+const angles = () => [eye.az - Math.PI / 2, eye.el];
 
 /* ───────── hands ───────── */
 const pts = new Map(); let pinch = 0, moved = 0, mid = null, downAt = 0; const off = () => { $('hint').dataset.off = '1'; };
@@ -185,25 +192,27 @@ const aim = v => v.bodyIn ? (eye.place.sun ? placeOf({ body: v.bodyIn, sun: 1 })
 function inSystem(name) { const p = eye.place, base = p.key.split('/')[0]; if (p.kind !== 'star') return p; const host = p.host ?? p.name, s = systemOf(p).bodies.find(b => b.name === name); if (!s) return { ...p, key: base, body: undefined, name: host, host: undefined }; return { ...p, key: `${base}/${name}`, body: name, host, name }; }
 /** the star under the finger */
 function pick(mx, my) { const F = share.uFocus.value; let best = null, bs = 13; if (Math.exp(eye.ld) > 20000) return null; D.tiers.forEach((t, ti) => { for (let i = 0, j = 0; i < t.n; i++, j += 3) { if (!toScreen(t.pos[j] - F.x, t.pos[j + 1] - F.y, t.pos[j + 2] - F.z)) continue; const q = Math.abs(scr.x - mx) + Math.abs(scr.y - my); if (q > 14) continue; const s = q + (t.m[i] * .125 - 12) * .35 + Math.log10(scr.z / Math.exp(eye.ld) + 1) * 5; if (s < bs) { bs = s; best = { star: [ti, i] }; } } }); return best; }
-const zoom = f => { state.follow = false; if (eye.fly) { if (eye.fly.t < eye.fly.T * .5) return; eye.fly = null; spot(eye.place, Math.exp(eye.ld), T2); eye.pan.copy(eye.loc).sub(T2); } eye.tLd += Math.log(f); scan.dirty = true; };
+const zoom = f => { state.follow = false; if (eye.fly) { if (eye.fly.t < eye.fly.T * .5) return; eye.fly = null; spot(eye.place, Math.exp(eye.ld), T2); eye.pan.copy(eye.loc).sub(T2); }
+  if (f < 1 && eye.place.sun && eye.pan.length() < door() * 4 && eye.ld < Math.log(door() * 1.12)) { opts.onHome(...angles()); return; }
+  eye.tLd += Math.log(f); if (eye.place.sun && eye.pan.length() < door() * 4) eye.tLd = Math.max(eye.tLd, Math.log(door() * 1.04)); scan.dirty = true; };
 canvas.addEventListener('wheel', e => { e.preventDefault(); off(); zoom(Math.exp(clamp(e.deltaY * (e.deltaMode ? 30 : 1), -160, 160) * (e.ctrlKey ? .009 : .0032))); }, { passive: false });
-root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (!$('why').hidden) panel(false); else if (!out.hidden) { out.hidden = true; box.blur(); root.focus(); } else opts.onClose(); return; } if (e.target.matches('input')) { e.stopPropagation(); return; }
+root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (!$('why').hidden) panel(false); else if (!out.hidden) { out.hidden = true; box.blur(); root.focus(); } else opts.onHome(...angles(), 'earth'); return; } if (e.target.matches('input')) { e.stopPropagation(); return; }
   const s = { ArrowLeft: () => { eye.tAz -= .14; }, ArrowRight: () => { eye.tAz += .14; }, ArrowUp: () => { eye.tEl = clamp(eye.tEl + .12, -1.54, 1.54); }, ArrowDown: () => { eye.tEl = clamp(eye.tEl - .12, -1.54, 1.54); }, '+': () => zoom(.6), '=': () => zoom(.6), '-': () => zoom(1.7), 0: whole, '/': () => box.focus() }[e.key]; if (s) { s(); e.preventDefault(); e.stopPropagation(); } });
-function go(p) { stop(); state.follow = false; const b = bodyOf(p); flyTo(p, stay(p) * (W / H < 1 ? 1.5 : 1), { hole: .17, neutron: .3 }[b.kind] ?? .36); }
+function go(p) { stop(); state.follow = false; if (p.sun) { flyTo(SUN, door(), .42); eye.fly.home = p.body ? p.body.toLowerCase() : 'sun'; return; } const b = bodyOf(p); flyTo(p, stay(p) * (W / H < 1 ? 1.5 : 1), { hole: .17, neutron: .3 }[b.kind] ?? .36); }
 function whole() { stop(); state.follow = false; const p = { ...eye.place }; if (p.body) { p.key = p.key.split('/')[0]; p.name = p.host ?? 'The Sun'; p.body = undefined; } flyTo(p, W / H < 1 ? 150000 : 112000, .9); }
-function stop() { state.play = false; $('play').textContent = state.k >= 3 ? 'Play again' : 'Play'; dirty = true; }
+function stop() { if (state.play) opts.onPlay?.(false); state.play = false; dirty = true; }
 function follow() { if (eye.place.key !== 'sun' || eye.fly || Math.exp(eye.ld) > wideAt(state.k) * 4 || Math.exp(eye.ld) < wideAt(state.k) / 4) { flyTo(SUN, wideAt(state.k), .42 + .5 * step(9000, 60000, reach(state.k))); eye.fly.T = Math.min(eye.fly.T, 3.5); } state.follow = true; }
-$('play').onclick = () => { if (state.play) { stop(); return; } if (state.k >= 2.999 || state.k < 2) { state.k = 2; state.shown = 2; } follow(); state.play = true; $('play').textContent = 'Pause'; dirty = true; };
-$('scale').addEventListener('input', e => { stop(); state.k = +e.target.value; const far_ = Math.exp(eye.ld) > 1 || eye.place.key === 'sun'; if (far_ && state.k >= 2 && Math.exp(eye.ld) < 90000) follow(); dirty = true; });
+function play() { if (state.k >= 2.999 || state.k < 2) { state.k = 2; state.shown = 2; } off(); follow(); state.play = true; opts.onPlay?.(true); dirty = true; }
+/** the bar was moved: null is the player's own present */
+function setScale(k) { const to = k ?? (now0 ? NOW : 2); if (state.play || Math.abs(to - state.k) < 1e-9) return; state.k = to; dirty = true; const d = Math.exp(eye.ld); if (awake && k !== null && !eye.fly && (d > 1 || eye.place.key === 'sun') && d < 90000) follow(); }
 $('all').onclick = whole; $('go').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('go').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
-const lo = now0 ? NOW : 2; $('scale').min = lo; $('scale').value = state.k; $('low').textContent = now0 ? 'Now' : '2, a star'; for (const s of STAGES) { const i = document.createElement('i'); i.style.left = `${(s[0] - lo) * 100 / (3 - lo)}%`; $('marks').append(i); }
 const panel = on => { $('why').hidden = !on; $('how').setAttribute('aria-expanded', String(on)); }; $('how').onclick = () => panel($('why').hidden); $('shut').onclick = () => { panel(false); $('how').focus(); };
 /* search */
 const box = $('find'), out = $('found'); let res = [], sel = 0; const note = v => v.thing !== undefined ? TYPE[D.things[v.thing].t].split(',')[0] : v.planet ? 'Planet' : v.body ? (['Pluto', 'Ceres'].includes(v.body) ? 'Dwarf planet' : 'Solar system') : 'Star';
 function list() { res = D.find(box.value); sel = 0; out.replaceChildren(...res.map(([n, v], i) => { const b = document.createElement('button'); b.type = 'button'; b.append(n, Object.assign(document.createElement('small'), { textContent: note(v) })); b.onclick = () => take(i); return b; })); if (!res.length && box.value.trim()) out.append(Object.assign(document.createElement('p'), { textContent: loading ? 'Nothing yet. More stars are still loading.' : 'Nothing by that name in these catalogues.' })); out.hidden = !box.value.trim(); mark(); }
 const mark = () => [...out.children].forEach((b, i) => b.dataset.on = i === sel ? '1' : ''), take = i => { if (!res[i]) return; out.hidden = true; box.value = ''; box.blur(); go(placeOf(res[i][1])); };
 box.addEventListener('focus', () => { void more(); }); box.addEventListener('input', list); box.addEventListener('keydown', e => { if (e.key === 'Enter') take(sel); else if (e.key === 'ArrowDown') sel = Math.min(res.length - 1, sel + 1); else if (e.key === 'ArrowUp') sel = Math.max(0, sel - 1); else if (e.key === 'Escape') { out.hidden = true; box.blur(); } else return; e.preventDefault(); mark(); });
-const seen = new ResizeObserver(size); seen.observe(root); size(); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); $('wait').hidden = false; $('wait').textContent = 'The graphics card let go of the picture. Close this page and open it again.'; });
+const seen = new ResizeObserver(size); seen.observe(root); size(); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); $('wait').hidden = false; $('wait').textContent = 'The graphics card let go of the picture.'; if (!dead) opts.onLost?.(); });
 
 /* ───────── fetch the catalogues, then open. The faint stars come only when somebody goes near or looks for one: they are 33 MB ───────── */
 let loading = false, asked = false; const count = () => { $('n1').textContent = n0(D.tiers.reduce((a, t) => a + t.n, 0)); };
@@ -221,9 +230,13 @@ const want = touch ? 2 : 8; async function more() { if (asked || dead || !starte
 $('all').disabled = false;
 void (async () => { try {
   await D.first(); if (dead) return; D.tiers.forEach(showTier); setThings(); setRoads(); count(); for (const n of QUICK) { const r = D.find(n, 1)[0]; if (!r) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => go({ ...placeOf(r[1]), ...(n === 'Rigil Kentaurus' ? {} : { name: n }) }); $('go').append(b); }
-  $('wait').hidden = true; dirty = started = true; last = performance.now(); if (alive) requestAnimationFrame(draw);
-} catch (e) { console.error(e); if (!dead) $('wait').textContent = 'The star catalogue did not load. Close this page and open it again.'; } })();
-if (process.env.NODE_ENV !== 'production' || opts.test) window.__galaxy = { eye, state, go, whole, D, reach, follow, more, placeOf, full: () => D.tiers.length > want, to(n, k = 1) { go(placeOf(D.find(n, 1)[0][1])); eye.fly.T = .001; this.frame(3); eye.tLd = eye.ld = eye.ld + Math.log(k); this.frame(4); }, stopTime() { alive = false; }, at(k) { state.k = k; state.shown = Math.max(2, k); state.now = k < 2; state.sun = k < 2 ? 0 : .94; $('scale').value = k; dirty = true; }, speed: () => ({ quality, dpr }), frame(n = 1, dt = 33, names = true) { for (let i = 0; i < n; i++) { last = performance.now() - dt; if (names) scan.at = 0; draw(performance.now()); } }, dist(ly, el, az) { eye.fly = null; eye.ld = eye.tLd = Math.log(ly); if (el !== undefined) eye.el = eye.tEl = el; if (az !== undefined) eye.az = eye.tAz = az; }, set(q) { quality = q; size(); } };
+  $('wait').hidden = true; dirty = started = true; wake(); opts.onReady?.();
+} catch (e) { console.error(e); if (!dead) $('wait').textContent = 'The star catalogue did not load.'; if (!dead) opts.onLost?.(); } })();
+if (process.env.NODE_ENV !== 'production' || opts.test) window.__galaxy = { eye, state, go, whole, D, reach, follow, more, placeOf, full: () => D.tiers.length > want, to(n, k = 1) { go(placeOf(D.find(n, 1)[0][1])); eye.fly.T = .001; this.frame(3); eye.tLd = eye.ld = eye.ld + Math.log(k); this.frame(4); }, stopTime() { awake = false; wake(); }, at(k) { state.k = k; state.shown = Math.max(2, k); state.now = k < 2; state.sun = k < 2 ? 0 : .94; dirty = true; }, speed: () => ({ quality, dpr }), frame(n = 1, dt = 33, names = true) { for (let i = 0; i < n; i++) { last = performance.now() - dt; if (names) scan.at = 0; draw(performance.now()); } }, dist(ly, el, az) { eye.fly = null; eye.ld = eye.tLd = Math.log(ly); if (el !== undefined) eye.el = eye.tEl = el; if (az !== undefined) eye.az = eye.tAz = az; }, set(q) { quality = q; size(); } };
 
-return () => { dead = true; alive = false; over.abort(); seen.disconnect(); const gone_ = s => s.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); gone_(far); for (const s of systems.values()) s.bodies.forEach(b => { gone_(b.scene); if (b.dust) gone_(b.dust); }); systems.clear(); for (const t of [mapT, volT, dustT, sky]) t.dispose(); B.freePictures(); B.SKY.value = null; gl.dispose(); gl.forceContextLoss(); };
+return {
+  /** come in from the solar system, seen from the same side; `far`: go on to the whole galaxy, `play`: run the road from 2 to 3 */
+  enter({ az, el, far: far_, play: play_ }) { eye.fly = null; eye.place = SUN; eye.base.set(0, 0, 0); eye.loc.set(0, 0, 0); eye.pan.set(0, 0, 0); eye.spin = 0; eye.az = eye.tAz = az + Math.PI / 2; eye.el = eye.tEl = clamp(el, -1.54, 1.54); eye.ld = Math.log(door()); eye.tLd = eye.ld + (far_ || play_ ? 0 : .5); state.follow = false; scan.dirty = dirty = true; awake = true; wake(); if (play_) play(); else if (far_) whole(); },
+  rest() { stop(); awake = false; wake(); }, whole, play, pause: stop, setScale,
+  stop() { dead = true; alive = false; cancelAnimationFrame(raf); over.abort(); seen.disconnect(); const gone_ = s => s.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); gone_(far); for (const s of systems.values()) s.bodies.forEach(b => { gone_(b.scene); if (b.dust) gone_(b.dust); }); systems.clear(); for (const t of [mapT, volT, dustT, sky]) t.dispose(); B.freePictures(); B.SKY.value = null; gl.dispose(); gl.forceContextLoss(); } };
 }

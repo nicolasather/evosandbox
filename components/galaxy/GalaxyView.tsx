@@ -1,41 +1,36 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { mountGalaxy } from './engine';
+import { useEffect, useRef } from 'react';
+import { mountGalaxy, type GalaxyHandle, type GalaxyOptions } from './engine';
 import './galaxy.css';
 
-/* THE GALAXY (owner, 27/12/2026): the Milky Way at true size, opened from the Earth tab. It starts as it is today, with the player's own world on the
-   scale; past 2 it shows one possible future, star after star taken, up to 3. The picture and the words that change are in engine.js, the scale in
-   lib/galaxy/scale, the stars in public/galaxy. It reads nothing of the game but the three numbers it is given. */
+/* THE GALAXY (owner, 27/12/2026; one with the Earth tab since 28/12/2026): the Milky Way at true size, further out than the solar system of the Earth tab.
+   It lies over the globe and shows only while the eye is out there. The scale, the reading and the bar are the Earth tab's; this holds the stars, their names,
+   the search and the notes. The stars are in public/galaxy, the road from 2 to 3 in lib/galaxy/scale. */
 
-export function GalaxyView({ k, year, lights, onClose }: { k: number; year: string; lights: number; onClose: () => void }) {
-  const box = useRef<HTMLDivElement>(null), close = useRef(onClose), [failed, setFailed] = useState(false), first = useRef({ k, year, lights });
-  useEffect(() => { close.current = onClose; }, [onClose]);
+export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...opts }: Omit<GalaxyOptions, 'onLost' | 'test'> & { shown: boolean; playing: boolean; onHandle: (h: GalaxyHandle | null) => void; /** it cannot be drawn, or was taken away */ onFail: () => void; onPlayPress: () => void }) {
+  const box = useRef<HTMLDivElement>(null), now = useRef({ opts, onHandle, onFail });
+  useEffect(() => { now.current = { opts, onHandle, onFail }; });
   useEffect(() => {
-    const el = box.current; if (!el) return; let stop: (() => void) | undefined;
-    el.focus({ preventScroll: true });
-    try { stop = mountGalaxy(el, { ...first.current, onClose: () => close.current(), test: window.location.hash === '#galaxy-test' }); } catch (e) { console.error(e); queueMicrotask(() => setFailed(true)); }
-    return () => stop?.();
+    const el = box.current; if (!el) return; let h: GalaxyHandle | undefined; const o = () => now.current.opts, fail = () => queueMicrotask(() => now.current.onFail());
+    try {
+      h = mountGalaxy(el, { k: o().k, lights: o().lights, onReady: () => { now.current.onHandle(h!); o().onReady?.(); }, onHome: (az, e, id) => o().onHome(az, e, id), onScale: k => o().onScale?.(k), onPlay: on => o().onPlay?.(on), onSpan: t => o().onSpan?.(t),
+        beside: () => o().beside?.() ?? [], onLost: fail, test: window.location.hash === '#galaxy-test' });
+    } catch (e) { console.error(e); fail(); }
+    return () => { h?.stop(); now.current.onHandle(null); };
   }, []);
+  useEffect(() => { if (shown) box.current?.focus({ preventScroll: true }); }, [shown]);
   return (
-    <div ref={box} className="gx" role="dialog" aria-label="The galaxy" data-testid="galaxy" tabIndex={-1}>
-      <canvas data-g="sky" tabIndex={0} role="application" aria-label="3D model of the Milky Way. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, 0 shows the whole galaxy, slash goes to the search box." />
+    <div ref={box} className="gx" role="region" aria-label="The galaxy" data-testid="galaxy" data-shown={shown || undefined} aria-hidden={!shown} inert={!shown} tabIndex={-1}>
+      <canvas data-g="sky" tabIndex={0} role="application" aria-label="3D model of the Milky Way. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, 0 shows the whole galaxy, slash goes to the search box, Escape goes back to the Earth." />
       <div data-g="names" aria-hidden="true" />
-      <section data-g="read"><h1 data-g="head">Kardashev scale</h1><p data-g="k" /><p data-g="y" /><p data-g="w" /><h2 data-g="stage" /><p data-g="r" /><p data-g="edge" /></section>
       <section data-g="card" hidden><h2 data-g="n" /><p data-g="also" /><p data-g="d" /><p data-g="s" /><p data-g="t" /></section>
       <p data-g="hint">Drag to turn, scroll to zoom. Click a name or a star to go there.</p>
-      <button type="button" className="gxclose" onClick={onClose}>Back to the Earth</button>
       <div data-g="foot">
-        <div data-g="bar">
-          <button data-g="play" type="button">Play</button>
-          <div data-g="track">
-            <div data-g="line"><div data-g="marks" aria-hidden="true" /><input data-g="scale" type="range" min="2" max="3" step="0.001" defaultValue="2" aria-label="Kardashev scale, up to 3" /></div>
-            <div data-g="ends"><span data-g="low">2, a star</span><span data-g="span" /><span>3, a galaxy</span></div>
-          </div>
-          <button data-g="how" className="how" type="button" aria-expanded="false">What is a guess?</button>
-        </div>
         <div data-g="row">
+          <button data-g="play" type="button" onClick={onPlayPress}>{playing ? 'Pause' : 'Play the road to 3'}</button>
           <div data-g="ask"><input data-g="find" type="search" placeholder="Find a star, planet or nebula" aria-label="Find a star, planet or nebula" autoComplete="off" spellCheck={false} /><div data-g="found" hidden /></div>
           <nav data-g="go" aria-label="Places"><button data-g="all" type="button" disabled>Whole galaxy</button></nav>
+          <button data-g="how" className="how" type="button" aria-expanded="false">What is a guess?</button>
         </div>
       </div>
       <section data-g="why" hidden>
@@ -48,7 +43,7 @@ export function GalaxyView({ k, year, lights, onClose }: { k: number; year: stri
         <p>Sources: AT-HYG 3.2 star catalogue by David Nash (CC BY-SA 4.0), Stellarium lists of nebulae, planets and pulsars (GPL), Unified Cluster Catalogue (GPL 3), planet maps by Solar System Scope (CC BY 4.0) and NASA, warp of the disc after Skowron and others, 2019.</p>
         <button data-g="shut" type="button">Close</button>
       </section>
-      <p data-g="wait" role={failed ? 'alert' : 'status'}>{failed ? 'The galaxy could not start. Turn on hardware acceleration in your browser settings, then reload the page. Your progress is safe.' : 'Loading the stars'}</p>
+      <p data-g="wait" role="status">Loading the stars</p>
     </div>
   );
 }
