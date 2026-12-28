@@ -45,33 +45,55 @@ export interface CivilizationIndex {
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
+interface Whole { byClass: Record<ItemClass, number>; key: Map<string, number>; ord: Map<string, number>; secTotal: Record<string, number>; maxKeyDepth: number }
+const wholes = new WeakMap<ProgressionData, Whole>();
+/** The browser's copy comes with the sums (lib/play/tables.ts). */
+export type WholeList = Omit<Whole, 'key' | 'ord'> & { key: [string, number][]; ord: [string, number][] };
+export const giveWhole = (data: ProgressionData, w: WholeList): void => { wholes.set(data, { ...w, key: new Map(w.key), ord: new Map(w.ord) }); };
+export const listWhole = (data: ProgressionData): WholeList => { const w = wholeOf(data); return { ...w, key: [...w.key], ord: [...w.ord] }; };
+/** What the whole catalogue adds up to. It does not change while one plays. */
+function wholeOf(data: ProgressionData): Whole {
+  const had = wholes.get(data);
+  if (had) return had;
+  const w: Whole = { byClass: { real_world: 0, future: 0, speculative: 0, non_civilization: 0 }, key: new Map(), ord: new Map(), secTotal: {}, maxKeyDepth: 1 };
+  for (const n of data.nodes.values()) {
+    w.byClass[n.itemClass]++;
+    if (n.itemClass !== 'real_world') continue;
+    const bucket = n.weight > 1 ? w.key : w.ord;
+    bucket.set(n.era, (bucket.get(n.era) ?? 0) + n.weight);
+    if (n.weight > 1 && n.depth > w.maxKeyDepth) w.maxKeyDepth = n.depth;
+    const s = SECTOR_OF_CATEGORY[n.cat];
+    if (s) w.secTotal[s] = (w.secTotal[s] ?? 0) + n.weight;
+  }
+  wholes.set(data, w);
+  return w;
+}
+
 /** `extra`: runtime AI items the player holds. They are counted per class (so future/speculative ones show as frontier) but never
  *  add to the 0..100 score, whose denominator is the static historical set. */
 export function civilizationIndex(data: ProgressionData, unlocked: ReadonlySet<string>, extra: Iterable<{ id: string; itemClass: ItemClass }> = []): CivilizationIndex {
   const valid = validUnlocked(data, unlocked);
   const state = progressionState(data, unlocked);
   const byClass = Object.fromEntries(ITEM_CLASSES.map(c => [c, { unlocked: 0, total: 0 }])) as Record<ItemClass, { unlocked: number; total: number }>;
-  const secTotal: Record<string, number> = {};
+  const whole = wholeOf(data), { secTotal, maxKeyDepth } = whole;
   const secDone: Record<string, number> = {};
-  const key = new Map<string, { all: number; held: number }>();
-  const ord = new Map<string, { all: number; held: number }>();
-  let maxKeyDepth = 1;
+  const key = new Map([...whole.key].map(([e, all]) => [e, { all, held: 0 }]));
+  const ord = new Map([...whole.ord].map(([e, all]) => [e, { all, held: 0 }]));
+  for (const c of ITEM_CLASSES) byClass[c].total = whole.byClass[c];
   let reachedKeyDepth = 0;
   let heldWithoutChain = 0;
-  for (const [id, n] of data.nodes) {
-    const held = unlocked.has(id);
-    byClass[n.itemClass].total++;
-    if (held) { byClass[n.itemClass].unlocked++; if (!valid.has(id)) heldWithoutChain++; }
+  // only what is held can have changed: the rest of the catalogue is counted once (wholeOf)
+  for (const id of unlocked) {
+    const n = data.nodes.get(id);
+    if (!n) continue;
+    byClass[n.itemClass].unlocked++;
+    if (!valid.has(id)) { heldWithoutChain++; continue; }
     if (n.itemClass !== 'real_world') continue;
     const isKey = n.weight > 1;
-    const bucket = (isKey ? key : ord);
-    const b = bucket.get(n.era) ?? { all: 0, held: 0 };
-    b.all += n.weight;
-    if (valid.has(id)) b.held += n.weight;
-    bucket.set(n.era, b);
-    if (isKey) { if (n.depth > maxKeyDepth) maxKeyDepth = n.depth; if (valid.has(id) && n.depth > reachedKeyDepth) reachedKeyDepth = n.depth; }
+    (isKey ? key : ord).get(n.era)!.held += n.weight;
+    if (isKey && n.depth > reachedKeyDepth) reachedKeyDepth = n.depth;
     const s = SECTOR_OF_CATEGORY[n.cat];
-    if (s) { secTotal[s] = (secTotal[s] ?? 0) + n.weight; if (valid.has(id)) secDone[s] = (secDone[s] ?? 0) + n.weight; }
+    if (s) secDone[s] = (secDone[s] ?? 0) + n.weight;
   }
   for (const x of extra) { if (!unlocked.has(x.id) || data.nodes.has(x.id)) continue; byClass[x.itemClass].total++; byClass[x.itemClass].unlocked++; }
   const share = (m: Map<string, { all: number; held: number }>, era: string) => { const b = m.get(era); return b && b.all ? b.held / b.all : null; };

@@ -18,8 +18,10 @@
    ========================================================================== */
 import { clearSave, readSave, writeSave } from '@/lib/save/store';
 import { ACTIONS, capabilityNote, refusal } from './processing/actions';
-import { assess as assessSet, probe as probeSet, type AssessCtx, type Pull, type RecipeRow } from './processing/assess';
+import { assess as assessSet, probe as probeSet, type AssessCtx, type Pull, type RecipeSeen } from './processing/assess';
+import { giveRecipeIndex, recipeIndex, type RecipeIndex } from './recipe-index';
 import { multiKey } from './processing/overlay';
+import { changed } from './play/codec';
 import { makeReactor, type Reactor } from './processing/reactions';
 import { actionLine, coachLine } from './processing/coach';
 import { insightFor } from './processing/insights';
@@ -145,20 +147,34 @@ export const TIER_NEED_AT_MOST: Record<Exclude<StoneAgeTier, 'olduvai'>, number>
 
 /** The same game without its one-piece work: every item is reached by putting things together (lib/kardashev/__tests__/rules.test.ts plays it through). */
 function withoutHands(db: Db): Db {
-  const strip = (n: Discovery): Discovery => (n.via ? { ...n, via: undefined } : n);
-  return { ...db, nodes: db.nodes.map(strip), states: db.states?.map(strip), proc: db.proc && { ...db.proc, transforms: [], byFrom: new Map(), byOut: new Map() } };
+  const strip = (n: Discovery): Discovery => (n.via ? changed(n, { via: undefined }) : n);
+  const nodes = db.nodes.map(strip);
+  giveRecipeIndex(nodes, recipeIndex(db)); // the same items with the same recipes
+  return { ...db, nodes, states: db.states?.map(strip), proc: db.proc && { ...db.proc, transforms: [], byFrom: new Map(), byOut: new Map() } };
+}
+
+/** engine.byId as a plain table for readers outside: engine.byId[id], Object.keys, Object.entries. */
+function tableOf(e: Engine): Readonly<Record<string, Discovery>> {
+  const get = (_: object, id: string | symbol) => (typeof id === 'string' ? e.get(id) : undefined);
+  return new Proxy<Record<string, Discovery>>(Object.create(null), {
+    get, has: (_, id) => !!get(_, id), ownKeys: () => [...e.everything()].map(n => n.id),
+    getOwnPropertyDescriptor: (_, id) => { const value = get(_, id); return value && { value, enumerable: true, configurable: true, writable: false }; },
+  });
 }
 
 export class Engine {
   readonly db: Db;
-  readonly byId: Record<string, Discovery> = Object.create(null);
+  /** Every item and worked state by id, for whoever wants to read it as a table. The engine itself asks get(). */
+  readonly byId: Readonly<Record<string, Discovery>>;
   readonly proc: Processing | undefined;
-  /** multiset key → the entry it makes (first declaration wins). */
-  private readonly pairIndex = new Map<string, string>();
-  /** Every recipe, flat: the table assess() and probe() read. */
-  private readonly rows: RecipeRow[] = [];
-  /** id → ids of the results it is an ingredient for (derived from recipes, not trusted from data). */
-  private readonly usesIndex = new Map<string, Set<string>>();
+  /** Every recipe of the catalogue, shared with whatever else reads this database. */
+  readonly recipes: RecipeIndex;
+  /** Items that came while playing (addRuntimeItem), with recipes of their own: the catalogue is never changed. */
+  private readonly added = new Map<string, Discovery>();
+  private readonly addedRecipes = new Map<string, { result: string; ing: string[] }>();
+  /** Things worked by hand: what comes of working `from`. Empty in the game as it is played. */
+  private readonly viaUses = new Map<string, Set<string>>();
+  private readonly viaItems: Discovery[] = [];
   private readonly eraIndex: Record<string, number> = Object.create(null);
   private readonly primitives: Set<string>;
   private readonly tierMembers: Record<StoneAgeTier, string[]> = { olduvai: [], middle: [], late: [] };
@@ -269,22 +285,15 @@ export class Engine {
     this.scale = opts?.scale;
     this.allErasOpen = db.eras.map(() => true);
     this.proc = db.proc;
-    this.reactor = makeReactor({ get: id => this.byId[id], eraIndex: e => this.eraIndex[e] ?? 0, proc: db.proc });
+    this.reactor = makeReactor({ get: id => this.get(id), eraIndex: e => this.eraIndex[e] ?? 0, proc: db.proc });
     this.primitives = new Set(db.primitives);
-    db.nodes.forEach(n => { this.byId[n.id] = n; });
-    db.states?.forEach(n => { this.byId[n.id] = n; });
-    const use = (ing: string, result: string) => {
-      if (!this.usesIndex.has(ing)) this.usesIndex.set(ing, new Set());
-      this.usesIndex.get(ing)!.add(result);
-    };
-    db.nodes.forEach(n => n.rec?.forEach(r => {
-      const k = multiKey(r);
-      // first declaration wins; the validator (E3) keeps this from ever mattering
-      if (!this.pairIndex.has(k)) this.pairIndex.set(k, n.id);
-      this.rows.push({ result: n.id, ing: r.slice().sort(), key: k });
-      r.forEach(ing => use(ing, n.id));
+    this.recipes = recipeIndex(db);
+    this.byId = tableOf(this);
+    for (const n of db.nodes) if (n.via) this.viaItems.push(n);
+    [...this.viaItems, ...(db.states ?? [])].forEach(n => n.via?.forEach(v => {
+      if (!this.viaUses.has(v.from)) this.viaUses.set(v.from, new Set());
+      this.viaUses.get(v.from)!.add(n.id);
     }));
-    [...db.nodes, ...(db.states ?? [])].forEach(n => n.via?.forEach(v => use(v.from, n.id)));
     db.eras.forEach((e, i) => { this.eraIndex[e.id] = i; });
     this.world = buildWorldModel(db);
     db.nodes.forEach(n => {
@@ -424,7 +433,7 @@ export class Engine {
   }
 
   /** The states held, in order. */
-  heldStates(): Discovery[] { return this.bag.filter(id => this.states.has(id)).map(id => this.byId[id]); }
+  heldStates(): Discovery[] { return this.bag.filter(id => this.states.has(id)).map(id => this.item(id)); }
 
   private addState(id: string) {
     if (this.states.has(id)) return false;
@@ -444,7 +453,7 @@ export class Engine {
       for (const u of proc.unlocks) {
         if (this.holds(u.give)) continue;
         const ok = u.any ? u.when.some(w => this.holds(w)) : u.when.every(w => this.holds(w));
-        if (ok && this.byId[u.give] && this.addState(u.give)) { out.push(this.byId[u.give]); again = true; }
+        if (ok && this.item(u.give) && this.addState(u.give)) { out.push(this.item(u.give)); again = true; }
       }
     }
     return out;
@@ -497,7 +506,7 @@ export class Engine {
   }
 
   isRecipeUnlocked(resultId: string): boolean {
-    const n = this.byId[resultId];
+    const n = this.item(resultId);
     if (n && !n.state && !this.isEraOpen(n.era)) return false;
     if (n && this.timeLock(n)) return false;
     const t = n?.stone_age_tier;
@@ -518,7 +527,7 @@ export class Engine {
       if (!due.length) return;
       for (const g of due) {
         this.scaleGiven.add(g.k);
-        const ids = g.ids.filter(id => this.byId[id] && !this.found.has(id));
+        const ids = g.ids.filter(id => this.item(id) && !this.found.has(id));
         for (const id of ids) {
           this.found.add(id); this.order.push(id);
           if (!this.bag.includes(id)) this.bag.push(id);
@@ -548,7 +557,7 @@ export class Engine {
     if (!this.dev?.enabled()) return 0;
     let n = 0;
     for (const id of ids) {
-      const node = this.byId[id];
+      const node = this.item(id);
       if (!node) continue;
       if (node.state) { if (this.addState(id)) n++; continue; } // a worked material (Soil, Cracked Stone…)
       if (this.found.has(id)) continue;
@@ -686,22 +695,18 @@ export class Engine {
    *  right now. `later`: it will matter once more is found. `done`: nothing left. */
   potential(id: string): Potential {
     let later = false;
-    for (const rid of this.usesIndex.get(id) ?? []) {
+    // ready = nothing is lacking but, perhaps, the thing itself
+    const t = this.recipes, i = t.at.get(id), left = this.lacking(), itself = this.holds(id) ? 0 : 1;
+    if (i !== undefined) for (let q = t.inAt[i]; q < t.inAt[i + 1]; q++) {
+      const row = t.inRow[q], rid = t.ids[t.makes[row]];
+      if (this.found.has(rid)) continue;
+      if (left[row] === itself && this.isRecipeUnlocked(rid)) return 'ready';
+      later = true;
+    }
+    for (const r of this.addedRecipes.values()) if (r.ing.includes(id) && !this.holds(r.result)) { if (r.ing.every(o => o === id || this.holds(o)) && this.isRecipeUnlocked(r.result)) return 'ready'; later = true; }
+    for (const rid of this.viaUses.get(id) ?? []) {
       if (this.holds(rid)) continue;
-      const r = this.byId[rid];
-      const open = this.isRecipeUnlocked(rid);
-      for (const rec of r.rec) {
-        const at = rec.indexOf(id);
-        if (at < 0) continue;
-        const others = rec.filter((_, i) => i !== at);
-        if (open && others.every(o => this.holds(o))) return 'ready';
-        later = true;
-      }
-      for (const v of r.via ?? []) {
-        if (v.from !== id) continue;
-        if (open && this.canWork(v)) return 'ready';
-        later = true;
-      }
+      for (const v of this.item(rid).via ?? []) if (v.from === id) { if (this.canWork(v) && this.isRecipeUnlocked(rid)) return 'ready'; later = true; }
     }
     return later ? 'later' : 'done';
   }
@@ -725,10 +730,10 @@ export class Engine {
 
   /* ── reading a set of pieces without committing to it ────────────────── */
   private ctx: AssessCtx = {
-    rows: this.rows,
+    some: (ids, test) => this.someRecipe(ids, test),
     live: id => !this.found.has(id) && this.isRecipeUnlocked(id),
     holds: id => this.holds(id),
-    get: id => this.byId[id],
+    get: id => this.item(id),
     proc: undefined,
     eraGap: (a, b) => Math.abs((this.eraIndex[a.era] ?? 0) - (this.eraIndex[b.era] ?? 0)),
     plain: items => {
@@ -741,6 +746,55 @@ export class Engine {
       return this.failMessage(A, B);
     },
   };
+
+  /** Is there a recipe that uses all of these pieces and passes the test? Reads only the recipes of the rarest of them. */
+  private someRecipe(ids: readonly string[], test: (r: RecipeSeen) => boolean): boolean {
+    const t = this.recipes, want = t.places(ids);
+    if (want?.length && t.some(want, row => test({ result: t.ids[t.makes[row]], size: t.size(row), has: id => { const i = t.at.get(id); return i !== undefined && t.has(row, i); } }))) return true;
+    for (const r of this.addedRecipes.values()) {
+      const pool = [...r.ing];
+      if (ids.every(id => { const i = pool.indexOf(id); if (i < 0) return false; pool.splice(i, 1); return true; }) && test({ result: r.result, size: r.ing.length, has: id => r.ing.includes(id) })) return true;
+    }
+    return false;
+  }
+  /** What exactly these pieces make, if anything (first declaration wins). */
+  private resultOf(ids: readonly string[]): string | undefined {
+    const row = this.recipes.find(ids);
+    return row >= 0 ? this.recipes.ids[this.recipes.makes[row]] : this.addedRecipes.size ? this.addedRecipes.get(multiKey(ids))?.result : undefined;
+  }
+
+  /* How many different pieces each recipe still lacks, kept up to date as things are found, so that "what can be made now?" is read
+     off instead of being worked out over the whole catalogue every time. */
+  private lack: Uint8Array | null = null;
+  /** items some recipe has all its pieces for, in the order they became so */
+  private ready: number[] = [];
+  private readySeen = new Set<number>();
+  /** the bag this was counted for, and how much of it */
+  private counted: readonly string[] | null = null;
+  private countedTo = 0;
+  private lacking(): Uint8Array {
+    const t = this.recipes;
+    if (!this.lack || this.counted !== this.bag || this.countedTo > this.bag.length) {
+      const lack = this.lack = new Uint8Array(t.count);
+      for (let q = 0; q < t.inAt[t.ids.length]; q++) lack[t.inRow[q]]++;
+      this.ready = []; this.readySeen.clear(); this.counted = this.bag; this.countedTo = 0;
+    }
+    for (; this.countedTo < this.bag.length; this.countedTo++) {
+      const i = t.at.get(this.bag[this.countedTo]);
+      if (i !== undefined) for (let q = t.inAt[i]; q < t.inAt[i + 1]; q++) {
+        const row = t.inRow[q], k = t.makes[row];
+        if (--this.lack[row] === 0 && !this.readySeen.has(k)) { this.readySeen.add(k); this.ready.push(k); }
+      }
+    }
+    return this.lack;
+  }
+  /** Items not found yet that some recipe has all its pieces for, whether or not they are open yet, in the order of the catalogue. */
+  makeable(): Discovery[] {
+    this.lacking();
+    const { ids } = this.recipes;
+    this.ready = this.ready.filter(k => !this.found.has(ids[k])).sort((a, b) => a - b);
+    return this.ready.map(k => this.db.nodes[k]);
+  }
 
   private probeMemo = new Map<string, { pull: Pull; missing: number }>();
   private probeStamp = '';
@@ -777,16 +831,16 @@ export class Engine {
   combineMany(ids: string[], opts: { player?: boolean } = {}): CombineResult {
     const player = opts.player !== false;
     if (ids.length < 2 || ids.length > 5) return { status: 'error' };
-    const items = ids.map(i => this.byId[i]);
+    const items = ids.map(i => this.item(i));
     if (items.some(x => !x) || ids.some(i => !this.holds(i))) return { status: 'error' };
     const A = items[0], B = items[1];
     const pk = multiKey(ids);
     if (!this.coached) this.coached = 1;
 
-    const rid = this.pairIndex.get(pk);
+    const rid = this.resultOf(ids);
     if (!rid && this.reactions && ids.length === 2) {
       const rx = this.reactor.find(ids[0], ids[1]);
-      const product = rx ? this.byId[rx.product] : undefined;
+      const product = rx ? this.item(rx.product) : undefined;
       if (rx && product) {
         const fresh = this.addState(product.id);
         if (fresh) this.steps.push({ a: ids[0], b: ids[1], r: product.id });
@@ -812,7 +866,7 @@ export class Engine {
       };
     }
 
-    const node = this.byId[rid];
+    const node = this.item(rid);
     if (!this.found.has(rid) && !this.isRecipeUnlocked(rid)) {
       const eg = this.eraGate(node.era);
       if (eg) {
@@ -860,12 +914,12 @@ export class Engine {
   /** Record that `rid` was made — new, or by a way already known — and settle hints, tiers and world offers. */
   private commit(rid: string, itemIds: string[], rk: string, step: Step, via?: ProcessRoute, player = true):
     Extract<CombineResult, { status: 'new' | 'known' }> {
-    const node = this.byId[rid];
+    const node = this.item(rid);
     const opensBefore = this.getUnlockedTiers();
     const erasBefore = this.openEras().slice();
     const isNew = !this.found.has(rid);
     let firstOfEra = false;
-    if (isNew) { firstOfEra = true; for (const f of this.found) if (this.byId[f].era === node.era) { firstOfEra = false; break; } }
+    if (isNew) firstOfEra = !this.sums().eras.has(node.era);
     const newRoute = !this.routes.has(rk);
     this.routes.add(rk);
     if (isNew) {
@@ -899,11 +953,11 @@ export class Engine {
     const reopened: string[][] = [];
     if (opened.length || eraOpened || (isNew && this.scale)) {
       for (const k of this.lockedPairs) {
-        const r = this.pairIndex.get(k);
+        const r = this.resultOf(k.split(' '));
         if (r && !this.found.has(r) && this.isRecipeUnlocked(r)) reopened.push(k.split(' '));
       }
     }
-    const items = itemIds.map(i => this.byId[i]);
+    const items = itemIds.map(i => this.item(i));
     return {
       status: isNew ? 'new' : 'known', node, items, a: items[0], b: items[1] ?? items[0], process: via,
       newRoute: !isNew && newRoute, routes: this.routeCount(rid), opened, solvedHint, reopened, unlocked, firstOfEra,
@@ -952,7 +1006,7 @@ export class Engine {
 
   /** Smash, cut, brush, separate or dig ONE resource. Materials answer by what they are made of. */
   process(id: string, action: ActionId): ProcessResult {
-    const from = this.byId[id];
+    const from = this.item(id);
     const proc = this.proc;
     if (!from || !proc || !this.holds(id) || !ACTIONS[action]) return { status: 'error' };
     if (!this.coached) this.coached = 1;
@@ -986,7 +1040,7 @@ export class Engine {
 
     // outputs the tier still holds back — a brand-new output additionally has to
     // clear the region gate (lib/trade/, off unless a regionGate was passed)
-    const outs = t.out.map(o => this.byId[o]).filter(Boolean);
+    const outs = t.out.map(o => this.item(o)).filter(Boolean);
     const open = outs.filter(o => o.state || this.found.has(o.id)
       || (this.isRecipeUnlocked(o.id) && !this.regionGate(o)));
     if (!open.length) {
@@ -1073,7 +1127,7 @@ export class Engine {
 
   /* ── routes ─────────────────────────────────────────────────────────── */
   routeCount(id: string): { found: number; total: number } {
-    const n = this.byId[id];
+    const n = this.item(id);
     const total = (n?.rec?.length ?? 0) + (n?.via?.length ?? 0);
     let found = 0;
     n?.rec?.forEach(r => { if (this.routes.has(setKey(id, r))) found++; });
@@ -1088,42 +1142,39 @@ export class Engine {
   routeTotals() {
     if (!this.routesInDb || this.routesInDb.nodes !== this.db.nodes.length) {
       let total = 0;
-      this.db.nodes.forEach(n => { total += (n.rec?.length ?? 0) + (n.via?.length ?? 0); });
+      total = this.recipes.count;
+      this.viaItems.forEach(n => { total += n.via!.length; });
       this.routesInDb = { nodes: this.db.nodes.length, total };
     }
-    const ids = this.catalogueIds();
     let found = 0;
-    this.routes.forEach(k => { if (ids.has(k.slice(0, k.indexOf('|')))) found++; });
+    this.routes.forEach(k => { if (this.inCatalogue(k.slice(0, k.indexOf('|')))) found++; });
     return { found, total: this.routesInDb.total };
   }
   private routesInDb: { nodes: number; total: number } | null = null;
-  private staticIds: Set<string> | null = null;
-  private catalogueIds(): Set<string> {
-    if (!this.staticIds || this.staticIds.size !== this.db.nodes.length) this.staticIds = new Set(this.db.nodes.map(n => n.id));
-    return this.staticIds;
-  }
+  /** An item of the catalogue, not a worked state and not something that came while playing. */
+  private inCatalogue(id: string): boolean { const i = this.recipes.at.get(id); return i !== undefined && i < this.db.nodes.length; }
 
   /* ── what is within reach ───────────────────────────────────────────── */
   /** Undiscovered entries that something held makes right now (tier permitting). */
   withinReach(includeHidden = true): Discovery[] {
-    const out: Discovery[] = [];
-    for (const n of this.db.nodes) {
-      if (this.found.has(n.id) || (!includeHidden && n.hidden)) continue;
-      if (!this.isRecipeUnlocked(n.id)) continue;
-      if (n.rec?.some(r => r.every(i => this.holds(i))) || n.via?.some(v => this.canWork(v))) out.push(n);
-    }
-    return out;
+    const open = (n: Discovery) => (includeHidden || !n.hidden) && this.isRecipeUnlocked(n.id);
+    const out = this.makeable().filter(open);
+    if (!this.hands || !this.viaItems.length) return out;
+    // things worked by hand come in at their own place in the catalogue
+    const have = new Set(out), at = this.recipes.at;
+    const more = this.viaItems.filter(n => !this.found.has(n.id) && !have.has(n) && n.via!.some(v => this.canWork(v)) && open(n));
+    return more.length ? [...out, ...more].sort((a, b) => at.get(a.id)! - at.get(b.id)!) : out;
   }
 
   /** Right pieces, wrong place: the trade-routes gate would refuse this new entry. */
   regionLocked(id: string): boolean {
-    const n = this.byId[id];
+    const n = this.item(id);
     return !!n && !this.found.has(id) && !!this.regionGate(n);
   }
 
   /** Fewest missing pieces between the player and `id` along any single route (0 = ready). */
   distance(id: string): number {
-    const n = this.byId[id];
+    const n = this.item(id);
     if (!n || this.found.has(id)) return 0;
     let best = Infinity;
     n.rec?.forEach(r => {
@@ -1160,8 +1211,8 @@ export class Engine {
   private hintIngredient(target: Discovery): Discovery | null {
     const r = this.readyRoute(target);
     if (!r) return null;
-    if ('via' in r) return this.byId[r.via.from];
-    return r.set.map(i => this.byId[i]).reduce((m, x) => ((x.depth || 0) > (m.depth || 0) ? x : m));
+    if ('via' in r) return this.item(r.via.from);
+    return r.set.map(i => this.item(i)).reduce((m, x) => ((x.depth || 0) > (m.depth || 0) ? x : m));
   }
 
   /** A description of the target with its own name taken out. */
@@ -1205,20 +1256,20 @@ export class Engine {
       const coach = coachLine({ triedAnyWork: this.triedAnyWork(), lockedLeft: this.lockedCount(), failedInARow: this.streak, stuckAfter: STUCK_AFTER });
       return { ...base, targetId: null, text: '', custom: false, action: null, coach };
     }
-    const shown = this.hintText(this.byId[h.target]);
+    const shown = this.hintText(this.item(h.target));
     return { ...base, targetId: h.target, text: shown.text, custom: h.custom, action: shown.action, coach: null };
   }
 
   /** The hint the player would get now, for the quiet-spell nudge. Reads only: opens nothing, saves nothing. */
   peekHint(): { text: string; action: ActionId | null } | null {
     const id = this.hint.target && !this.found.has(this.hint.target) ? this.hint.target : this.pickTarget();
-    return id ? this.hintText(this.byId[id]) : null;
+    return id ? this.hintText(this.item(id)) : null;
   }
 
   /** Ask for the hint: for the nearest thing within reach, or for one the player picked from the archive. */
   requestHint(targetId?: string): HintView | { error: string } {
     if (targetId) {
-      const t = this.byId[targetId];
+      const t = this.item(targetId);
       if (!t || this.found.has(targetId)) return { error: 'You already have that one.' };
       if (!this.isRecipeUnlocked(targetId)) {
         const eg = this.eraGate(t.era);
@@ -1241,7 +1292,7 @@ export class Engine {
   dropHint() { this.hint = { ...NO_HINT }; this.save(); this.emit(); }
 
   /* ── runtime (AI-generated) items, M5 ─────────────────────────────────
-     Additive only. A runtime item joins byId and the recipe indexes (pairIndex, rows, usesIndex) so that it can be
+     Additive only. A runtime item is kept beside the catalogue, with its recipes (added, addedRecipes), so that it can be
      made, held, saved, restored and used as an ingredient (AI + static, AI + AI) exactly like any discovery. It is
      NOT added to db.nodes: the catalogue, its counts, hints, the world model and every static recipe stay as they
      were. A static recipe always wins: a runtime recipe whose multiset the game already owns is skipped. Idempotent:
@@ -1252,7 +1303,7 @@ export class Engine {
     if (typeof input?.id !== 'string' || !RUNTIME_ID_RE.test(input.id)) return { ok: false, reason: 'bad_id' };
     const name = typeof input.name === 'string' ? input.name.trim() : '';
     if (!name || name.length > 80) return { ok: false, reason: 'bad_name' };
-    const existing = this.byId[input.id];
+    const existing = this.item(input.id);
     if (existing && !existing.aiGenerated) return { ok: false, reason: 'id_taken' };
     if (!this.runtimeNames) {
       this.runtimeNames = new Map();
@@ -1270,9 +1321,9 @@ export class Engine {
     for (const r of input.recipes ?? []) {
       if (!Array.isArray(r) || r.length !== 2) continue;
       const ids = r.map(String);
-      if (ids.some(i => i === input.id || !this.byId[i])) continue;
+      if (ids.some(i => i === input.id || !this.item(i))) continue;
       const k = multiKey(ids);
-      const holder = this.pairIndex.get(k);
+      const holder = this.resultOf(ids);
       if (holder === input.id) { mine++; continue; }
       if (holder) continue;                       // the game (or an earlier runtime item) already owns this multiset
       if (fresh.some(f => multiKey(f) === k)) continue;
@@ -1282,7 +1333,7 @@ export class Engine {
 
     let node = existing;
     if (!node) {
-      const ings = fresh[0].map(i => this.byId[i]);
+      const ings = fresh[0].map(i => this.item(i));
       const solid = ings.filter(n => !n.state);
       const ref = (solid.length ? solid : ings).reduce((a, b) => ((this.eraIndex[b.era] ?? 0) > (this.eraIndex[a.era] ?? 0) ? b : a));
       node = {
@@ -1292,19 +1343,14 @@ export class Engine {
         visualArchetype: input.archetype, physicalProperties: { family: input.family },
         ...(input.tint && /^#[0-9A-Fa-f]{6}$/.test(input.tint) ? { visualTint: input.tint } : {}),
       };
-      this.byId[input.id] = node;
+      this.added.set(input.id, node);
       this.runtimeNames.set(name.toLowerCase(), input.id);
       this.runtimeNames.set(input.id, input.id);
     }
     for (const ids of fresh) {
       const k = multiKey(ids);
-      this.pairIndex.set(k, input.id);
-      this.rows.push({ result: input.id, ing: ids.slice().sort(), key: k });
+      this.addedRecipes.set(k, { result: input.id, ing: ids });
       node.rec.push(ids);
-      for (const ing of ids) {
-        if (!this.usesIndex.has(ing)) this.usesIndex.set(ing, new Set());
-        this.usesIndex.get(ing)!.add(input.id);
-      }
       this.failedPairs.delete(k);                 // "you tried this before" would now be wrong
     }
     if (fresh.length || !existing) { this.probeMemo.clear(); this.emit(); }
@@ -1312,26 +1358,38 @@ export class Engine {
   }
 
   /** Runtime items currently registered (held or not). */
-  runtimeItems(): Discovery[] { return Object.values(this.byId).filter(n => n.aiGenerated); }
+  runtimeItems(): Discovery[] { return [...this.added.values()].filter(n => n.aiGenerated); }
 
   /* ── queries ────────────────────────────────────────────────────────── */
   has(id: string) { return this.found.has(id); }
-  get(id: string): Discovery | undefined { return this.byId[id]; }
+  get(id: string): Discovery | undefined {
+    const i = this.recipes.at.get(id), n = this.db.nodes.length;
+    return i === undefined ? this.added.get(id) : i < n ? this.db.nodes[i] : this.db.states?.[i - n] ?? this.added.get(id);
+  }
+  /** The same for an id that is known to be there. */
+  private item(id: string): Discovery { return this.get(id)!; }
+  /** Everything there is: items, worked states, and what came while playing. */
+  *everything(): IterableIterator<Discovery> { yield* this.db.nodes; if (this.db.states) yield* this.db.states; yield* this.added.values(); }
   /** When a held discovery was first found (epoch ms), or null if it isn't
    *  held or predates this being tracked (an old save's primitives). Read-
    *  only — for Museum auto-exhibits (lib/museum/) to date what they show. */
   whenFound(id: string): number | null { return this.when[id] ?? null; }
-  recipeFor(a: string, b: string) { return this.pairIndex.get(pairKey(a, b)) ?? null; }
-  recipeOf(ids: string[]) { return this.pairIndex.get(multiKey(ids)) ?? null; }
+  recipeFor(a: string, b: string) { return this.resultOf([a, b]) ?? null; }
+  recipeOf(ids: string[]) { return this.resultOf(ids) ?? null; }
   triedPair(a: string, b: string) { return this.failedPairs.has(pairKey(a, b)); }
   triedSet(ids: string[]) { return this.failedPairs.has(multiKey(ids)); }
-  usesOf(id: string): string[] { return [...(this.usesIndex.get(id) ?? [])]; }
+  usesOf(id: string): string[] {
+    const i = this.recipes.at.get(id), out = new Set(i === undefined ? [] : this.recipes.uses(i).map(k => this.recipes.ids[k]));
+    this.viaUses.get(id)?.forEach(r => out.add(r));
+    for (const r of this.addedRecipes.values()) if (r.ing.includes(id)) out.add(r.result);
+    return [...out];
+  }
   foundAt(id: string): number | null { return this.when[id] ?? null; }
-  tagsOf(id: string): ReadonlySet<string> { return tagsOf(this.proc, this.byId[id]); }
+  tagsOf(id: string): ReadonlySet<string> { return tagsOf(this.proc, this.item(id)); }
 
   /** Everything held, in the order it came. Pass `states: false` for discoveries alone. */
   inventory(filter?: { era?: string; q?: string; states?: boolean }): Discovery[] {
-    let list = (filter?.states === false ? this.order : this.bag).map(id => this.byId[id]).filter(Boolean);
+    let list = (filter?.states === false ? this.order : this.bag).map(id => this.item(id)).filter(Boolean);
     if (filter?.era) list = list.filter(n => n.era === filter.era);
     if (filter?.q) {
       const q = filter.q.toLowerCase();
@@ -1340,13 +1398,16 @@ export class Engine {
     return list;
   }
 
+  private lastSearch: { query: string; hits: Discovery[] } | null = null;
   /** Search the player's own collection. Undiscovered entries are counted, never named. */
   search(q: string, limit = 20): { hits: Discovery[]; hiddenMatches: number } {
     const query = (q || '').trim().toLowerCase();
     if (!query) return { hits: [], hiddenMatches: 0 };
     const out: { node: Discovery; score: number }[] = [];
     let hiddenMatches = 0;
-    for (const n of this.db.nodes) {
+    // while a word is being typed, what matches the longer word is among what matched the shorter one
+    const pool = this.lastSearch && query.startsWith(this.lastSearch.query) ? this.lastSearch.hits : this.db.nodes, matched: Discovery[] = [];
+    for (const n of pool) {
       const name = n.n.toLowerCase();
       let score = 0;
       if (name === query) score = 100;
@@ -1354,29 +1415,31 @@ export class Engine {
       else if (name.includes(query)) score = 50;
       else if (n.tags?.some(t => t.includes(query))) score = 30;
       if (!score) continue;
+      matched.push(n);
       if (this.found.has(n.id)) out.push({ node: n, score });
       else hiddenMatches++;
     }
+    this.lastSearch = { query, hits: matched };
     out.sort((x, y) => y.score - x.score || x.node.no - y.node.no);
     return { hits: out.slice(0, limit).map(o => o.node), hiddenMatches };
   }
 
   /** Every way in to `id`: assemblies first, then work with the hands. */
   availableRecipes(id: string): RecipeView[] {
-    const n = this.byId[id];
+    const n = this.item(id);
     if (!n) return [];
     const sets: RecipeView[] = (n.rec || []).map(r => {
-      const items = r.map(i => this.byId[i]);
+      const items = r.map(i => this.item(i));
       return { items, a: items[0], b: items[1] ?? items[0], ready: r.every(i => this.holds(i)), found: this.hasRouteOf(id, r), action: null };
     });
     const works: RecipeView[] = (n.via || []).map(v => {
-      const from = this.byId[v.from];
+      const from = this.item(v.from);
       return { items: [from], a: from, b: from, ready: this.canWork(v), found: this.hasViaRoute(id, v), action: v.action };
     });
     return [...sets, ...works];
   }
 
-  path(): Discovery[] { return this.order.map(id => this.byId[id]); }
+  path(): Discovery[] { return this.order.map(id => this.item(id)); }
 
   /** The recorded steps that actually fed `id`, oldest first. */
   lineage(id: string): Step[] {
@@ -1394,37 +1457,36 @@ export class Engine {
   /** The first step that produced each discovery, in the order they were made. */
   history(): Step[] {
     const seen = new Set<string>();
-    return this.steps.filter(s => !this.byId[s.r]?.state && (seen.has(s.r) ? false : (seen.add(s.r), true)));
+    return this.steps.filter(s => !this.get(s.r)?.state && (seen.has(s.r) ? false : (seen.add(s.r), true)));
   }
 
-  erasReached(): Era[] {
-    const set = new Set<string>();
-    this.found.forEach(id => set.add(this.byId[id].era));
-    return this.db.eras.filter(e => set.has(e.id));
+  /* What the finds add up to. The top bar, the bench and the background ask on every change, so each find is counted once, when it
+     comes, and not all of them again every time. */
+  private sum = { order: null as readonly string[] | null, to: 0, eras: new Set<string>(), best: -1, core: 0, hidden: 0, rare: 0, deepest: null as Discovery | null, ds: -Infinity };
+  private sums() {
+    let s = this.sum;
+    if (s.order !== this.order || s.to > this.order.length) s = this.sum = { order: this.order, to: 0, eras: new Set(), best: -1, core: 0, hidden: 0, rare: 0, deepest: null, ds: -Infinity };
+    for (; s.to < this.order.length; s.to++) {
+      const id = this.order[s.to], n = this.get(id);
+      if (!n) continue;
+      s.eras.add(n.era); s.best = Math.max(s.best, this.eraIndex[n.era] ?? -1);
+      if (n.ds !== undefined && n.ds > s.ds) s.ds = n.ds;
+      if (!s.deepest || (n.depth || 0) > (s.deepest.depth || 0)) s.deepest = n;
+      if (!this.inCatalogue(id)) continue; // items made while playing are not part of the catalogue's counts
+      if (n.hidden) s.hidden++; else s.core++;
+      if (n.rar === 'rare') s.rare++;
+    }
+    return s;
   }
 
-  currentEra(): Era {
-    let best = this.db.eras[0], bestI = -1;
-    this.found.forEach(id => {
-      const i = this.eraIndex[this.byId[id].era];
-      if (i > bestI) { bestI = i; best = this.db.eras[i]; }
-    });
-    return best;
-  }
+  erasReached(): Era[] { const { eras } = this.sums(); return this.db.eras.filter(e => eras.has(e.id)); }
+
+  currentEra(): Era { return this.db.eras[Math.max(0, this.sums().best)]; }
 
   stats(): Stats {
-    let core = 0, hidden = 0, rare = 0;
-    const ids = this.catalogueIds();
-    // what is held, not the whole catalogue (items made while playing are not part of the catalogue's counts)
-    this.found.forEach(id => {
-      if (!ids.has(id)) return;
-      const n = this.byId[id];
-      if (n.hidden) hidden++; else core++;
-      if (n.rar === 'rare') rare++;
-    });
+    const { core, hidden, rare } = this.sums(), first = this.item(this.db.primitives[0]);
     // the deepest thing held, a raw material at the start
-    const deepest = this.path().reduce<Discovery>(
-      (m, n) => ((n.depth || 0) > (m.depth || 0) ? n : m), this.byId[this.db.primitives[0]]);
+    const far = this.sums().deepest, deepest = far && (far.depth || 0) > (first.depth || 0) ? far : first;
     const rt = this.routeTotals();
     return {
       core, hidden, rare,
@@ -1447,7 +1509,7 @@ export class Engine {
     for (const [a, n] of tally) if (n > best) { best = n; mostUsedAction = a; }
     const noHintPercent = this.discoveredCount > 0
       ? Math.round(((this.discoveredCount - this.hintedCount) / this.discoveredCount) * 100) : null;
-    return { first: firstId ? this.byId[firstId] : null, deepest: this.stats().deepest, mostUsedAction, noHintPercent };
+    return { first: firstId ? this.item(firstId) : null, deepest: this.stats().deepest, mostUsedAction, noHintPercent };
   }
 
   /* ── persistence (best-effort; never load-bearing) ───────────────────── */
@@ -1475,26 +1537,26 @@ export class Engine {
     try {
       const d = JSON.parse(raw) as Saved;
       if (!d || (d.v !== 1 && d.v !== 2 && d.v !== 3 && d.v !== 4 && d.v !== 5) || !Array.isArray(d.order)) return false;
-      const valid = d.order.filter(id => this.byId[id] && !this.byId[id].state);
+      const valid = d.order.filter(id => this.item(id) && !this.item(id).state);
       if (d.v === 1 && valid.length <= this.db.primitives.length) return false;
       for (const p of this.db.primitives) if (!valid.includes(p)) valid.unshift(p);
       this.gateCacheSize = -1;
       this.found = new Set(valid);
       this.order = valid;
       // v3 keeps states in the bag; older saves hold discoveries only
-      const stateIds = (d.bag ?? []).filter(id => this.byId[id]?.state);
+      const stateIds = (d.bag ?? []).filter(id => this.get(id)?.state);
       this.states = new Set(stateIds);
       this.bag = d.bag ? d.bag.filter(id => this.found.has(id) || this.states.has(id)) : valid.slice();
       const inBag = new Set(this.bag);   // a Set: a full save holds hundreds of thousands
       for (const id of valid) if (!inBag.has(id)) this.bag.push(id);
-      this.steps = (d.steps || []).filter(s => this.byId[s.r] && stepItems(s).every(i => this.byId[i]));
+      this.steps = (d.steps || []).filter(s => this.item(s.r) && stepItems(s).every(i => this.item(i)));
       // routes are re-derived from the steps, keeping only ones the current data still has
       this.routes = new Set();
       for (const s of this.steps) {
         if (s.p) {
-          const r = this.byId[s.r];
+          const r = this.item(s.r);
           if (r?.via?.some(v => v.from === s.a && v.action === s.p)) this.routes.add(viaKey(s.r, { from: s.a, action: s.p }));
-        } else if (this.pairIndex.get(multiKey(stepItems(s))) === s.r) {
+        } else if (this.resultOf(stepItems(s)) === s.r) {
           this.routes.add(setKey(s.r, stepItems(s)));
         }
       }
@@ -1504,7 +1566,7 @@ export class Engine {
       this.seen = new Set(d.seen || []);
       this.when = Object.assign(Object.create(null), d.when || {});
       const h = d.hint;
-      this.hint = h && (h.target === null || this.byId[h.target]) ? { ...NO_HINT, ...h } : { ...NO_HINT };
+      this.hint = h && (h.target === null || this.item(h.target)) ? { ...NO_HINT, ...h } : { ...NO_HINT };
       this.streak = d.streak || 0;
       this.coached = d.coached ?? (valid.length > this.db.primitives.length ? 2 : 0);
       this.discoveredCount = d.discoveredCount ?? 0;
@@ -1547,7 +1609,7 @@ export class Engine {
     }
     const held = new Set(valid);
     this.worldSeen = new Set(valid.filter(id => this.world.isMajor(id)));
-    this.eraFloor = valid.reduce((m, id) => Math.max(m, this.eraIndex[this.byId[id].era] ?? 0), 0);
+    this.eraFloor = valid.reduce((m, id) => Math.max(m, this.eraIndex[this.item(id).era] ?? 0), 0);
     this.celebrated = new Set(
       this.db.eras.map(e => e.id).filter(e => (this.world.required.get(e)?.length ?? 0) > 0 && this.world.eraComplete(e, held)),
     );
@@ -1588,11 +1650,7 @@ export class Engine {
    *  are historically available (lib/learn/tutor.ts), independent of the coarser
    *  era index: eras overlap in real history, `ds` does not lie about it. */
   reachedDs(): number {
-    let max = -Infinity;
-    for (const id of this.found) {
-      const d = this.byId[id]?.ds;
-      if (d !== undefined && d > max) max = d;
-    }
+    const max = this.sums().ds;
     return max === -Infinity ? 0 : max;
   }
 }

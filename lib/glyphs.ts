@@ -10,7 +10,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { BASE_ART } from '@/lib/play/baseArt';
-import { needLaterArt, subscribeArt } from '@/lib/play/store';
+import { needLaterArt, packedArt, subscribeArt } from '@/lib/play/store';
 import { EXTRA_ART } from './processing/art';
 
 /** Hand-drawn plate for every discovery, keyed by node id (data/art.json).
@@ -604,7 +604,7 @@ const FALLBACK: Record<string, (id: string) => Spec> = {
 const RUNTIME_ART = new Map<string, string>();
 
 export function registerRuntimeArt(id: string, inner: string): boolean {
-  if (ART[id] || EXTRA_ART[id] || !inner) return false;
+  if (ART[id] || EXTRA_ART[id] || packedArt(id) || !inner) return false;
   if (RUNTIME_ART.get(id) === inner) return true;
   RUNTIME_ART.set(id, inner);
   for (const k of [...cache.keys()]) if (k === id || k.startsWith(id + '|')) cache.delete(k);
@@ -612,7 +612,7 @@ export function registerRuntimeArt(id: string, inner: string): boolean {
 }
 
 function build(node: GlyphNode): string {
-  const drawn = EXTRA_ART[node.id] ?? ART[node.id] ?? RUNTIME_ART.get(node.id);
+  const drawn = EXTRA_ART[node.id] ?? ART[node.id] ?? packedArt(node.id) ?? RUNTIME_ART.get(node.id);
   if (drawn) return drawn;
   // in the browser the later ages' drawings are fetched on first need (lib/play/load.ts); until then, the category mark
   needLaterArt();

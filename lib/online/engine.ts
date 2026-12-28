@@ -1,4 +1,6 @@
 import { Engine } from '@/lib/engine';
+import { changed } from '@/lib/play/codec';
+import { itemOf } from '@/lib/recipe-index';
 import type { Db } from '@/lib/types';
 import { ARENA_IDS, waysTo, type Move } from './arena';
 
@@ -11,8 +13,8 @@ class RaceEngine extends Engine {
 }
 
 export function raceEngine(db: Db, moves: readonly Move[] = []): Engine {
-  const by = new Map(db.nodes.map(n => [n.id, n]));
-  const nodes = ARENA_IDS.flatMap(id => { const n = by.get(id); return n ? [{ ...n, rec: waysTo(id), via: undefined }] : []; });
+  const by = { get: (id: string) => { const n = itemOf(db, id); return n?.state ? undefined : n; } };
+  const nodes = ARENA_IDS.flatMap(id => { const n = by.get(id); return n ? [changed(n, { rec: waysTo(id), via: undefined })] : []; });
   const e = new RaceEngine({ ...db, nodes, states: [], proc: db.proc && { ...db.proc, unlocks: [] } },
     { reactions: false, hands: false, dev: { enabled: () => true, chronology: () => true } });
   for (const [a, b] of moves) e.combineMany([a, b]);

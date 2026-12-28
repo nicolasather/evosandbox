@@ -1,5 +1,4 @@
 import type { ActionId, Discovery, FailInfo } from '../types';
-import { multiKey } from './overlay';
 import type { Processing } from './types';
 
 /* ============================================================================
@@ -17,10 +16,12 @@ import type { Processing } from './types';
    the answer always looks forward, never at something already held.
    ========================================================================== */
 
-export interface RecipeRow { result: string; ing: string[]; key: string }
+/** A recipe as this file needs to know it. */
+export interface RecipeSeen { result: string; size: number; has(id: string): boolean }
 
 export interface AssessCtx {
-  rows: RecipeRow[];
+  /** Is there a recipe that uses all of these pieces (each at least as often as listed, perhaps with others) and passes `test`? */
+  some(ids: readonly string[], test: (r: RecipeSeen) => boolean): boolean;
   /** Not found yet and its tier is open. */
   live(result: string): boolean;
   holds(id: string): boolean;
@@ -33,22 +34,17 @@ export interface AssessCtx {
 
 const remove = (ids: string[], at: number) => ids.filter((_, i) => i !== at);
 
-/** `sub` is a strictly smaller multiset inside `sup`. */
-export function strictSub(sub: readonly string[], sup: readonly string[]): boolean {
-  if (sub.length >= sup.length) return false;
-  const pool = [...sup];
-  for (const s of sub) {
-    const i = pool.indexOf(s);
-    if (i < 0) return false;
-    pool.splice(i, 1);
-  }
-  return true;
+/** Do exactly these pieces make something still worth finding? */
+const makes = (ctx: AssessCtx, ids: readonly string[]) => ctx.some(ids, r => r.size === ids.length && ctx.live(r.result));
+/** Fewest pieces still missing from something bigger that uses all of these; Infinity when there is none. */
+function missingFrom(ctx: AssessCtx, ids: readonly string[]): number {
+  let missing = Infinity;
+  ctx.some(ids, r => { const left = r.size - ids.length; if (left > 0 && left < missing && ctx.live(r.result)) missing = left; return missing === 1; });
+  return missing;
 }
 
 export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
   const items = ids.map(i => ctx.get(i)).filter((d): d is Discovery => !!d);
-  const live = ctx.rows.filter(r => ctx.live(r.result));
-  const liveKeys = new Set(live.map(r => r.key));
   const info = (kind: FailInfo['kind'], message: string, o: Partial<FailInfo> = {}): FailInfo =>
     ({ kind, message, missing: 0, about: null, action: null, ...o });
 
@@ -60,7 +56,7 @@ export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
   if (ids.length >= 3) {
     for (let i = 0; i < ids.length; i++) {
       if (ids.indexOf(ids[i]) !== i) continue;
-      if (liveKeys.has(multiKey(remove(ids, i)))) {
+      if (makes(ctx, remove(ids, i))) {
         const x = ctx.get(ids[i])!;
         return info('irrelevant', `Nearly. ${x.n} does not belong in this.`, { about: x.id });
       }
@@ -76,7 +72,7 @@ export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
         for (const y of t.out) {
           if (y === ids[i]) continue;
           const swapped = ids.map((v, k) => (k === i ? y : v));
-          if (!liveKeys.has(multiKey(swapped))) continue;
+          if (!makes(ctx, swapped)) continue;
           const x = ctx.get(ids[i])!;
           const has = ctx.holds(y);
           return info(has ? 'wrong_state' : 'needs_processing',
@@ -88,8 +84,7 @@ export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
   }
 
   // part of something bigger
-  let missing = Infinity;
-  for (const r of live) if (strictSub(ids, r.ing)) missing = Math.min(missing, r.ing.length - ids.length);
+  const missing = missingFrom(ctx, ids);
   if (isFinite(missing)) {
     return info('incomplete', 'You are on the right road. This needs more pieces.', { missing });
   }
@@ -99,7 +94,7 @@ export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
     for (let i = 0; i < ids.length; i++) {
       if (ids.indexOf(ids[i]) !== i) continue;
       const rest = remove(ids, i);
-      if (live.some(r => strictSub(rest, r.ing) && !r.ing.includes(ids[i]))) {
+      if (ctx.some(rest, r => r.size > rest.length && !r.has(ids[i]) && ctx.live(r.result))) {
         const x = ctx.get(ids[i])!;
         return info('irrelevant', `${x.n} does not seem to belong with the rest.`, { about: x.id });
       }
@@ -113,7 +108,7 @@ export function assess(ctx: AssessCtx, ids: string[]): FailInfo {
 
   // related: some pair here shares a home in one recipe
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
-    if (ids[i] !== ids[j] && live.some(r => r.ing.includes(ids[i]) && r.ing.includes(ids[j]))) {
+    if (ids[i] !== ids[j] && ctx.some([ids[i], ids[j]], r => ctx.live(r.result))) {
       return info('related', 'These are related — just not like this.');
     }
   }
@@ -124,11 +119,8 @@ export type Pull = 'exact' | 'unstable' | 'attract' | 'none';
 
 /** What the bench should FEEL for this cluster, before anyone commits to it. Side-effect free. */
 export function probe(ctx: AssessCtx, ids: string[]): { pull: Pull; missing: number } {
-  const live = ctx.rows.filter(r => ctx.live(r.result));
-  const key = multiKey(ids);
-  if (live.some(r => r.key === key)) return { pull: 'exact', missing: 0 };
-  let missing = Infinity;
-  for (const r of live) if (strictSub(ids, r.ing)) missing = Math.min(missing, r.ing.length - ids.length);
+  if (makes(ctx, ids)) return { pull: 'exact', missing: 0 };
+  const missing = missingFrom(ctx, ids);
   if (missing === 1) return { pull: 'unstable', missing };
   if (isFinite(missing)) return { pull: 'attract', missing };
   const a = assess(ctx, ids);

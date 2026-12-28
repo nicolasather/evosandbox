@@ -104,12 +104,14 @@ components/             view layer — presentational, no game rules
   world/                the global invention map: the globe reveal, the world-progress panel, the archive's World Origins
   vengeance/            Vengeance UI components, copied from the registry (MIT)
 lib/
-  engine.ts             the whole game: pair index, combining, nudges, hints, routes, tiers — and a tiny store
+  engine.ts             the whole game: combining, nudges, hints, routes, tiers — and a tiny store
+  recipe-index.ts       every recipe as numbers, shared by all that ask "what does this make" and "what is it used in"
+  play/                 the data the browser opens, packed at build time (lib/play/README.md)
   theme.ts              light / dark / system, plus six accent skins (neon, ember, verdant, glacier, bronze, dusk), applied before first paint
   daily.ts              "Today's find" (date-seeded, no streaks)
   glyphs.ts             the shape grammar that draws all 220 marks
   useSandbox.ts         the only place React and the engine meet
-  perf.ts               HIGH / MEDIUM / LOW quality tiers, reduced motion, tunnel length by device
+  perf.ts               HIGH / MEDIUM / LOW quality tiers (Help > Graphics picks one, Auto by default), reduced motion, tunnel length by device
   sound.ts              the one door for every sound (SOUND on/off); synthesis in craft/audio.ts
   routes.ts, near.ts    PATH 01/02… derived from recipes; vague "something is forming" lines
   processing/           the additive layer: tags, actions, states, 2-5 piece recipes, assess()/probe() (see below)

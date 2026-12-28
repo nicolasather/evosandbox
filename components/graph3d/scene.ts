@@ -49,24 +49,24 @@ void main(){ float r=length(vP.xz),q=r/uR,th=atan(vP.z,vP.x)-uT*.006; if(q>1.12)
  a*=(1.-smoothstep(.82,1.1,q))*(.6+.6*exp(-q*3.)); vec3 col=k*a*.46+vec3(1.,.62,.3)*exp(-q*q*70.)*.2; col*=(1.-.42*uStars)*(1.-.55*uTrace)*(1.-.72*uClose); col+=k*exp(-pow((r-uWave)*.3,2.))*.07*(1.-uClose); gl_FragColor=vec4(col,1.); }`;
 
 export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: string) => boolean, rarity: (id: string) => number, on: { tags(t: GraphTag[]): void; hover(id: string | null, x: number, y: number): void; pick(id: string | null): void; lost(): void }): GraphScene | null {
-  const stage = createStage(box, (t, dt) => api.frame(t, dt), { onLost: on.lost, label: '3D graph of your discoveries. Drag to turn, scroll to fly in, click a thing to see what it was made from.' });
+  const stage = createStage(box, (t, dt) => api.frame(t, dt), { onLost: on.lost, name: 'graph', label: '3D graph of your discoveries. Drag to turn, scroll to fly in, click a thing to see what it was made from.' });
   if (!stage) return null;
   const { renderer, canvas, size, keep } = stage, still = reducedMotion();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.05, 900), N = space.spots.length;
   const u = { uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 }, uOpen: { value: still ? 99 : 0 } };
 
   /* things */
-  const pos = new Float32Array(N * 3); space.spots.forEach((s, i) => pos.set([s.x, s.y, s.z], i * 3));
+  const pos = new Float32Array(N * 3); space.spots.forEach((s, i) => { pos[i * 3] = s.x; pos[i * 3 + 1] = s.y; pos[i * 3 + 2] = s.z; });
   const look = new Float32Array(N * 4), mark = new Float32Array(N), ng = keep(new THREE.BufferGeometry());
   ng.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ng.setAttribute('look', new THREE.BufferAttribute(look, 4)); ng.setAttribute('mark', new THREE.BufferAttribute(mark, 1));
-  const hue = (era: string) => new THREE.Color().setStyle(TINTS[era] ?? '#cfc8ba', THREE.LinearSRGBColorSpace), tint = new Float32Array(N * 3); space.nodes.forEach((n, i) => hue(n.era).toArray(tint, i * 3)); ng.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
+  const hue = (era: string) => new THREE.Color().setStyle(TINTS[era] ?? '#cfc8ba', THREE.LinearSRGBColorSpace), tint = new Float32Array(N * 3), hues = new Map<string, number[]>(); space.nodes.forEach((n, i) => { const c = hues.get(n.era) ?? hue(n.era).toArray(); hues.set(n.era, c); tint.set(c, i * 3); }); ng.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
   const pts = new THREE.Points(ng, keep(new THREE.ShaderMaterial({ vertexShader: NODE_VERT, fragmentShader: NODE_FRAG, uniforms: u, transparent: true, depthWrite: false }))); pts.frustumCulled = false; pts.renderOrder = 3; scene.add(pts);
 
   /* lines */
   const strip = new Float32Array((SEG + 1) * 6), si: number[] = []; for (let i = 0; i <= SEG; i++) { strip.set([i / SEG, -1, 0, i / SEG, 1, 0], i * 6); if (i < SEG) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
   const lg = keep(new THREE.InstancedBufferGeometry()); lg.setAttribute('position', new THREE.BufferAttribute(strip, 3)); lg.setIndex(si); lg.instanceCount = 0;
   const lines = new THREE.Mesh(lg, keep(new THREE.ShaderMaterial({ vertexShader: LINE_VERT, fragmentShader: LINE_FRAG, uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide }))); lines.frustumCulled = false; lines.renderOrder = 2; scene.add(lines);
-  let ends: [number, number][] = [], lineMark = new Float32Array(0);
+  let dressed = false, ends: [number, number][] = [], lineMark = new Float32Array(0);
 
   /* rings: one for each age, where most of it lies, in its colour */
   for (const e of space.eras) { const p: number[] = []; for (let i = 0; i <= 200; i++) { const a = (i / 200) * Math.PI * 2; p.push(Math.cos(a) * e.r, bowl(e.r) - 1.6, Math.sin(a) * e.r); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); const l = new THREE.Line(g, keep(new THREE.LineBasicMaterial({ color: hue(e.id), transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false }))); l.frustumCulled = false; l.renderOrder = 1; scene.add(l); }
@@ -114,7 +114,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   let direct = new Set<number>(), made: number[] = [];
   const pickAt = (x: number, y: number, reach: number): number => {
     const w = size.w, h = size.h, px = h / (2 * Math.tan((camera.fov * Math.PI) / 360)); let best = -1, bs = 1e9;
-    for (let i = 0; i < N; i++) { if (!isFound[i] && stars.to < 0.5) continue; v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(camera.matrixWorldInverse); const z = -v.z; if (z < 0.4) continue; const r = Math.max(reach, ((isFound[i] ? 0.5 : 0.1) * px) / z), dd = Math.hypot(w / 2 - side.x * w + (v.x * px) / z - x, h / 2 - (v.y * px) / z - y); if (dd > r) continue; const s = dd / r + (isFound[i] ? 0 : 1.2) + z * 0.002; if (s < bs) { bs = s; best = i; } }
+    const all = stars.to >= 0.5; for (let j = 0, many = all ? N : found.length; j < many; j++) { const i = all ? j : found[j]; v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(camera.matrixWorldInverse); const z = -v.z; if (z < 0.4) continue; const r = Math.max(reach, ((isFound[i] ? 0.5 : 0.1) * px) / z), dd = Math.hypot(w / 2 - side.x * w + (v.x * px) / z - x, h / 2 - (v.y * px) / z - y); if (dd > r) continue; const s = dd / r + (isFound[i] ? 0 : 1.2) + z * 0.002; if (s < bs) { bs = s; best = i; } }
     return best;
   };
   /** the point of the bowl under the hand */
@@ -126,12 +126,12 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   function pan(dx: number, dy: number) { const k = (Math.exp(ld.x) * 2 * Math.tan((camera.fov * Math.PI) / 360)) / size.h, s = Math.sin(az.x), c = Math.cos(az.x); cx.to += (s * dx - c * dy / Math.max(0.35, Math.sin(el.x))) * k; cz.to += (-c * dx - s * dy / Math.max(0.35, Math.sin(el.x))) * k; }
 
   /* the hand */
-  const ptr = new Map<number, { x: number; y: number }>(); let moved = 0, pinch = 0, downId = 0;
+  const ptr = new Map<number, { x: number; y: number }>(); let moved = 0, pinch = 0, downId = 0, looked = -1;
   const local = (e: { clientX: number; clientY: number }) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const down = (e: PointerEvent) => { const p = local(e); ptr.set(e.pointerId, p); canvas.setPointerCapture?.(e.pointerId); spin = { a: 0, e: 0 }; if (ptr.size === 1) { moved = 0; downId = e.button; } else moved = 99; pinch = 0; };
   const move = (e: PointerEvent) => {
     const p = local(e), o = ptr.get(e.pointerId);
-    if (!o) { const i = e.pointerType === 'mouse' ? pickAt(p.x, p.y, 13) : -1; if (i !== hover) { hover = i; canvas.style.cursor = i >= 0 ? 'pointer' : 'grab'; } on.hover(i >= 0 ? space.spots[i].id : null, p.x, p.y); return; }
+    if (!o) { if (now === looked) return; looked = now; /* once for each picture is enough */ const i = e.pointerType === 'mouse' ? pickAt(p.x, p.y, 13) : -1; if (i !== hover) { hover = i; canvas.style.cursor = i >= 0 ? 'pointer' : 'grab'; } on.hover(i >= 0 ? space.spots[i].id : null, p.x, p.y); return; }
     const dx = p.x - o.x, dy = p.y - o.y; moved += Math.abs(dx) + Math.abs(dy); touched = now;
     if (ptr.size === 2) { const q = [...ptr.entries()].find(([k]) => k !== e.pointerId)![1], d = Math.hypot(p.x - q.x, p.y - q.y); if (pinch) zoom(d / pinch, (p.x + q.x) / 2, (p.y + q.y) / 2); pinch = d; pan(dx / 2, dy / 2); }
     else if (moved > 5) { if (downId === 2 || e.shiftKey) pan(dx, dy); else { az.to += dx * 0.0052; el.to = clamp(el.to + dy * 0.0042, 0.12, 1.5); spin = { a: dx * 0.0052, e: dy * 0.0042 }; } }
@@ -146,7 +146,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   const api: GraphScene = {
     setFound(ids, routes, ready) {
       found = []; isFound = new Uint8Array(N);
-      space.spots.forEach((s, i) => { const k = ids.has(s.id); if (k) { found.push(i); isFound[i] = 1; } look.set([k ? 1 : 0, isMajor(s.id) ? 1 : 0, rarity(s.id), ready.has(s.id) ? 1 : 0], i * 4); });
+      space.spots.forEach((s, i) => { const k = ids.has(s.id); if (k) { found.push(i); isFound[i] = 1; } const q = i * 4; look[q] = k ? 1 : 0; look[q + 3] = ready.has(s.id) ? 1 : 0; if (!dressed) { look[q + 1] = isMajor(s.id) ? 1 : 0; look[q + 2] = rarity(s.id); } }); dressed = true;
       ng.getAttribute('look').needsUpdate = true; few = 1 - sstep(140, 420, found.length);
       ends = []; for (const [r, from] of routes) { const b = space.at.get(r); if (b === undefined) continue; for (const f of from) { const a = space.at.get(f); if (a !== undefined && a !== b) ends.push([a, b]); } }
       const n = ends.length, A = new Float32Array(n * 3), B = new Float32Array(n * 3), K = new Float32Array(n * 2), CA = new Float32Array(n * 3), CB = new Float32Array(n * 3); lineMark = new Float32Array(n);

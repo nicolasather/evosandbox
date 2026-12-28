@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Glyph } from './Glyph';
 import { armItemDrag } from '@/lib/dragcraft';
 import { sortDiscoveries } from '@/lib/chronology';
@@ -79,9 +79,13 @@ export function InventoryRail({
   const toggleDone = () => { emitHere('inventory-hide-used-toggle', { on: !hideDone }, 'ui'); setHideDoneStored(!hideDone); };
   const open = useSyncExternalStore(subscribeOpen, readOpen, () => true);
 
-  const all = engine.inventory();
-  const potential = new Map(all.map(n => [n.id, engine.potential(n.id)]));
-  const doneCount = all.filter(n => potential.get(n.id) === 'done').length;
+  // worked out when the game changes, not each time something else on the page is drawn
+  const { version } = engine;
+  const { all, potential, doneCount } = useMemo(() => {
+    void version;
+    const all = engine.inventory(), potential = new Map(all.map(n => [n.id, engine.potential(n.id)]));
+    return { all, potential, doneCount: all.filter(n => potential.get(n.id) === 'done').length };
+  }, [engine, version]);
   let list = all;
   if (era) list = list.filter(n => n.era === era);
   if (hideDone) list = list.filter(n => potential.get(n.id) !== 'done');

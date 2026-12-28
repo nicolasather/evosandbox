@@ -92,6 +92,16 @@ export function sortDiscoveries<T extends Pick<Discovery, 'id' | 'ds' | 'depth' 
   return sortChronological(nodes as readonly Chronological[]) as unknown as T[];
 }
 
+const inOrder = new WeakMap<readonly unknown[], { size: number; sorted: readonly Discovery[] }>();
+/** The whole catalogue, oldest first. It never changes while one plays, so it is sorted once; a part of it is taken by filtering, which keeps the order. */
+export function catalogueInOrder(nodes: readonly Discovery[]): readonly Discovery[] {
+  const had = inOrder.get(nodes);
+  if (had && had.size === nodes.length) return had.sorted;
+  const sorted = sortDiscoveries(nodes);
+  inOrder.set(nodes, { size: nodes.length, sorted });
+  return sorted;
+}
+
 /** Whether a discovery's chronological placement should be shown with a caveat:
  *  no verified subject-level source yet. Placement-only — never hides the item,
  *  never fabricates a firmer date. */

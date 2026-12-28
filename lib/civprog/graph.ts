@@ -1,5 +1,6 @@
 import type { Discovery, Db } from '@/lib/types';
 import type { ItemClass } from '@/lib/classification';
+import { ItemMap, type RecipeIndex } from '@/lib/recipe-index';
 import type { EraDef, ProgressionData, TechNode, TechStatus, TechView } from './types';
 
 /* Technology prerequisites, taken from the recipes the game already has (playDb). A recipe lists ingredients that must all be
@@ -27,13 +28,33 @@ export function buildProgressionData(
       recipes: (n.rec ?? []).filter(r => r.length >= 2 && r.length <= 5),
     });
   }
-  const eras: EraDef[] = db.eras.map((e, index) => ({ id: e.id, index, name: e.name }));
+  return withKeys(nodes, db.eras, majors, (id, weight) => { nodes.get(id)!.weight = weight; });
+}
+
+/** The same data for the browser's packed database: an item is described when it is asked about. */
+export function packedProgressionData(
+  db: Pick<Db, 'nodes' | 'eras'>, index: RecipeIndex, classAt: (i: number) => ItemClass,
+  majors: ReadonlyArray<{ id: string; required: boolean; tier?: string }>,
+): ProgressionData {
+  const weights = new Map<string, number>();
+  const nodes = new ItemMap<TechNode>(index, i => {
+    const n = db.nodes[i];
+    return {
+      weight: weights.get(n.id) ?? 1, id: n.id, era: n.era, cat: n.cat, depth: typeof n.depth === 'number' ? n.depth : 0, itemClass: classAt(i),
+      get recipes() { return index.recipesOf(i).filter(r => r.length >= 2 && r.length <= 5); },
+    };
+  });
+  return withKeys(nodes, db.eras, majors, (id, weight) => { weights.set(id, weight); });
+}
+
+function withKeys(nodes: ReadonlyMap<string, TechNode>, list: Db['eras'], majors: ReadonlyArray<{ id: string; required: boolean; tier?: string }>, setWeight: (id: string, w: number) => void): ProgressionData {
+  const eras: EraDef[] = list.map((e, index) => ({ id: e.id, index, name: e.name }));
   const anchors = new Map<string, string[]>(eras.map(e => [e.id, []]));
   const keyTechs = new Map<string, string[]>(eras.map(e => [e.id, []]));
   for (const m of majors) {
     const n = nodes.get(m.id);
     if (!n) continue;
-    n.weight = majorWeight(m);
+    setWeight(m.id, majorWeight(m));
     keyTechs.get(n.era)?.push(m.id);
     if (m.required) anchors.get(n.era)?.push(m.id);
   }
@@ -91,11 +112,19 @@ export function prerequisiteChain(data: ProgressionData, id: string, unlocked: R
 }
 
 
+const remembered = new WeakMap<ProgressionData, { unlocked: ReadonlySet<string>; valid: ReadonlySet<string> }[]>();
+const holdsAll = (big: ReadonlySet<string>, small: ReadonlySet<string>) => { for (const x of small) if (!big.has(x)) return false; return true; };
+
 /** The items that are VALID: held, and made through a chain whose every ingredient is itself valid (or is not a tech node, such as a
  *  worked state). An item that is held without its chain (an old or hand-edited save) counts for nothing. Model C rule 2 and 3. */
 export function validUnlocked(data: ProgressionData, unlocked: ReadonlySet<string>): Set<string> {
-  const held = [...unlocked].filter(id => data.nodes.has(id));
-  const valid = new Set<string>();
+  // the same few questions are asked over and over while the player finds more: what was valid stays valid, so only the rest is looked at
+  const known = remembered.get(data) ?? [];
+  const same = known.find(k => k.unlocked.size === unlocked.size && holdsAll(unlocked, k.unlocked));
+  if (same) return new Set(same.valid);
+  const before = known.filter(k => k.unlocked.size < unlocked.size && holdsAll(unlocked, k.unlocked)).sort((a, b) => b.unlocked.size - a.unlocked.size)[0];
+  const valid = new Set<string>(before?.valid);
+  const held = [...unlocked].filter(id => !valid.has(id) && data.nodes.has(id));
   let changed = true;
   while (changed) {
     changed = false;
@@ -105,5 +134,6 @@ export function validUnlocked(data: ProgressionData, unlocked: ReadonlySet<strin
       if (rs.length === 0 || rs.some(r => r.every(i => !data.nodes.has(i) || valid.has(i)))) { valid.add(id); changed = true; }
     }
   }
+  remembered.set(data, [{ unlocked: new Set(unlocked), valid: new Set(valid) }, ...known].slice(0, 2));
   return valid;
 }

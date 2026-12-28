@@ -55,8 +55,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   if (phaseSeen !== r.phase) { setPhaseSeen(r.phase); setCopied(false); }
   useEffect(() => { if (r.phase === 'done') sound.sfx(r.won ? 'discovery' : 'tab', 0.8); }, [r.phase, r.won]);
 
-  const name = useCallback((id: string) => engine.byId[id]?.n ?? id, [engine]);
-  const item = (id: string) => engine.byId[id] && <Glyph node={engine.byId[id]} />;
+  const name = useCallback((id: string) => engine.get(id)?.n ?? id, [engine]);
+  const item = (id: string) => { const n = engine.get(id); return n && <Glyph node={n} />; };
 
   const toGo = r.startAt - now;
   const counting = racing && (now === 0 || toGo > 0);

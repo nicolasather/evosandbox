@@ -1,6 +1,7 @@
 import majorsJson from '@/data/majors.json';
 import { MASTER_MAJORS } from '../expansion/master/majors';
 import { FUTURE_MAJORS } from '../expansion/future/majors';
+import { itemOf } from '../recipe-index';
 import type { Db, EraId } from '../types';
 import type { GeoId, Major, MajorDef, MajorsFile, EraProgress, RegionProgress, WorldSummary } from './types';
 
@@ -33,7 +34,7 @@ export class WorldModel {
   readonly inEra = new Map<EraId, string[]>();
 
   constructor(db: Pick<Db, 'nodes' | 'eras'>, file: MajorsFile = playedMajors) {
-    const nodes = new Map(db.nodes.map(n => [n.id, n]));
+    const nodes = { get: (id: string) => itemOf(db, id) };
     this.eras = db.eras.map(e => ({ id: e.id, name: e.name }));
     this.eras.forEach((e, i) => { this.eraIndex.set(e.id, i); this.required.set(e.id, []); this.inEra.set(e.id, []); });
     this.regions = file.regions;

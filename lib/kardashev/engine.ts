@@ -1,4 +1,5 @@
 import { playDb } from '@/lib/processing';
+import { ItemMap, recipeIndex } from '@/lib/recipe-index';
 import type { ScaleRules } from '@/lib/engine';
 import type { Discovery } from '@/lib/types';
 import { kardashevModel, type GameKModel } from './static';
@@ -29,8 +30,8 @@ export function scaleRules(model: GameKModel, nodes: ReadonlyMap<string, Discove
   };
 }
 
-let shared: { model: GameKModel; nodes: Map<string, Discovery> } | null = null;
+let shared: { model: GameKModel; nodes: ReadonlyMap<string, Discovery> } | null = null;
 export function gameScale(): ScaleRules {
-  shared ??= { model: kardashevModel(), nodes: new Map(playDb.nodes.map(n => [n.id, n])) };
+  shared ??= { model: kardashevModel(), nodes: new ItemMap(recipeIndex(playDb), i => playDb.nodes[i]) };
   return scaleRules(shared.model, shared.nodes);
 }

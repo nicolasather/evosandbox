@@ -5,28 +5,33 @@
 /* The browser plays the packed copy of the database (lib/play). It has to be the same database: every item, every way of making
    it, in the same order, with the same ids a save refers to. */
 import { isDeepStrictEqual } from 'node:util';
+import type { RecipeIndex } from '@/lib/recipe-index';
 import type { Db } from '@/lib/types';
 
 const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
 describe.each([['the 2,998 base', 'off'], ['the game as shipped', 'on']])('packed database, %s', (_, expansion) => {
-  let db: Db, back: Db, ids: ReadonlySet<string>, backIds: string[];
+  let db: Db, back: Db, ids: ReadonlySet<string>, isExtra: (id: string) => boolean, index: RecipeIndex, plainIndex: RecipeIndex;
   beforeAll(() => {
     process.env.NEXT_PUBLIC_EXPANSION_3255 = expansion;
     jest.isolateModules(() => {
       db = require('@/lib/processing/assemble').playDb;
       ids = require('@/lib/expansion/assemble').EXPANSION_IDS;
       const { packDb, unpackDb } = require('@/lib/play/codec');
-      const out = unpackDb(JSON.parse(JSON.stringify(packDb(db, ids))));
-      back = out.db; backIds = out.expansionIds;
+      const { recipeArrays, RecipeIndex } = require('@/lib/recipe-index');
+      const { core, text } = packDb(db, ids), out = unpackDb(core, text);
+      back = out.db; isExtra = out.isExtra; index = out.index; plainIndex = new RecipeIndex(recipeArrays(db)).link();
     });
   }, 600_000);
   afterAll(() => { delete process.env.NEXT_PUBLIC_EXPANSION_3255; });
 
   it('gives back every item unchanged, in order', () => {
     expect(back.nodes.length).toBe(db.nodes.length);
-    const differ = db.nodes.filter((n, i) => !isDeepStrictEqual(plain(back.nodes[i]), plain(n))).map(n => n.id);
+    // an opened item looks its fields up, so they are asked for one by one
+    const keys = new Set<string>(db.nodes.flatMap((n, i) => (i % 500 ? [] : Object.keys(n)))); for (const n of db.nodes) for (const k in n) keys.add(k);
+    const differ = db.nodes.filter((n, i) => [...keys].some(k => !isDeepStrictEqual((back.nodes[i] as unknown as Record<string, unknown>)[k], (n as unknown as Record<string, unknown>)[k]))).map(n => n.id);
     expect(differ.slice(0, 5)).toEqual([]);
+    expect([...function* () { for (const k in back.nodes[0]) if (k !== 'k' && !keys.has(k)) yield k; }()]).toEqual([]);
   });
 
   it('gives back the states, the processing layer and everything else', () => {
@@ -40,19 +45,17 @@ describe.each([['the 2,998 base', 'off'], ['the game as shipped', 'on']])('packe
   });
 
   it('knows which items the expansion added', () => {
-    const have = new Set(db.nodes.map(n => n.id));
-    expect(new Set(backIds)).toEqual(new Set([...ids].filter(i => have.has(i))));
+    expect(db.nodes.filter(n => isExtra(n.id) !== ids.has(n.id)).length).toBe(0);
+  });
+
+  it('brings the same recipe index as the plain database gives', () => {
+    for (const k of ['first', 'start', 'piece', 'makes', 'inAt', 'inRow'] as const) expect(Buffer.compare(Buffer.from(index[k].buffer), Buffer.from(plainIndex[k].buffer))).toBe(0);
+    expect(index.ids).toEqual(plainIndex.ids);
+  });
+
+  it('makes a changed copy of an item without losing the rest', () => {
+    const { changed } = require('@/lib/play/codec') as typeof import('../codec');
+    const n = db.nodes[5], c = changed(n, { rec: [], via: undefined });
+    expect([c.id, c.n, c.rec, c.l1]).toEqual([n.id, n.n, [], n.l1]); expect(n.rec).not.toBe(c.rec);
   });
 });
-
-it('names every field the items have, so none is added the slow way', () => {
-  const { readFileSync } = require('node:fs');
-  const source: string = readFileSync('lib/play/codec.ts', 'utf8');
-  process.env.NEXT_PUBLIC_EXPANSION_3255 = 'on';
-  const keys = new Set<string>();
-  jest.isolateModules(() => {
-    for (const n of require('@/lib/processing/assemble').playDb.nodes) for (const k in n) if (n[k] !== undefined) keys.add(k);
-  });
-  delete process.env.NEXT_PUBLIC_EXPANSION_3255;
-  expect([...keys].filter(k => !['id', 'rec', 'uses', 'via'].includes(k) && !source.includes(`case '${k}':`))).toEqual([]);
-}, 600_000);

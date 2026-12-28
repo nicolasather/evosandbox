@@ -1,4 +1,5 @@
 import { playDb } from '@/lib/processing';
+import { itemOf } from '@/lib/recipe-index';
 import majorsFile from '@/data/majors.json';
 import { MASTER_MAJORS } from '@/lib/expansion/master/majors';
 import { FUTURE_MAJORS } from '@/lib/expansion/future/majors';
@@ -10,8 +11,6 @@ import type { NewsDeps } from './tracker';
 import type { NewsGeo } from './types';
 
 /* News dependencies for the game as played: names from playDb, places from data/majors.json (existing project data). */
-const names = new Map<string, string>();
-for (const n of [...playDb.nodes, ...(playDb.states ?? [])]) names.set(n.id, n.n);
 const geo = new Map<string, NewsGeo>();
 const facts = new Map<string, string>();
 for (const m of [...(majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors, ...MASTER_MAJORS, ...FUTURE_MAJORS]) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
@@ -22,13 +21,12 @@ const scale = (): GameKModel => (model ??= kardashevModel());
 const people: PeopleDeps = {
   at: found => { const m = scale(), k = kardashev(m, found).k; return { k, year: yearAt(m, k).year }; },
   kIn: year => { const m = scale(); let a = 0, b = 4; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (yearAt(m, c).year < year) a = c; else b = c; } return b; },
-  catOf: id => cats.get(id),
+  catOf: id => { const n = itemOf(playDb, id); return n?.state ? undefined : n?.cat; },
 };
-const cats = new Map<string, string>(playDb.nodes.map(n => [n.id, n.cat]));
 /** The first line of its exhibit, where that says something of its own: not the lines that only repeat the name or the age. */
 const DULL = /ancient-world subject|a design or component for|^Related to |^A Stone Age artifact|exemplif/i;
-const about = new Map<string, string>(playDb.nodes.filter(n => n.l1 && n.l1.length <= 190 && !DULL.test(n.l1)).map(n => [n.id, n.l1]));
+const about = (id: string): string | undefined => { const n = itemOf(playDb, id); return n && !n.state && n.l1 && n.l1.length <= 190 && !DULL.test(n.l1) ? n.l1 : undefined; };
 
 export function staticNewsDeps(seed: string): NewsDeps {
-  return { data: staticProgressionData(), nameOf: id => names.get(id), geoOf: id => geo.get(id), aboutOf: id => about.get(id), majorOf: id => (facts.has(id) ? { detail: facts.get(id) } : undefined), people, seed };
+  return { data: staticProgressionData(), nameOf: id => itemOf(playDb, id)?.n, geoOf: id => geo.get(id), aboutOf: about, majorOf: id => (facts.has(id) ? { detail: facts.get(id) } : undefined), people, seed };
 }

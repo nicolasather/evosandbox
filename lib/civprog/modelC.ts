@@ -13,6 +13,8 @@ export const OPEN_THRESHOLD = 0.6;
 export function progressionState(data: ProgressionData, unlocked: ReadonlySet<string>, threshold = OPEN_THRESHOLD): ProgressionState {
   const valid = validUnlocked(data, unlocked);
   const eras: EraState[] = [];
+  const heldIn = new Map<string, number>();
+  for (const id of valid) { const n = data.nodes.get(id)!; if (n.itemClass === 'real_world') heldIn.set(n.era, (heldIn.get(n.era) ?? 0) + 1); }
   let prev: EraState | null = null;
   for (const e of data.eras) {
     const keys = data.keyTechs.get(e.id) ?? [];
@@ -22,8 +24,7 @@ export function progressionState(data: ProgressionData, unlocked: ReadonlySet<st
     const coverage = wAll ? wHeld / wAll : 1;
     const anchors = data.anchors.get(e.id) ?? [];
     const anchorsDone = anchors.filter(a => valid.has(a)).length;
-    let held = 0;
-    for (const [id, n] of data.nodes) if (n.era === e.id && valid.has(id) && n.itemClass === 'real_world') held++;
+    const held = heldIn.get(e.id) ?? 0;
     const open = e.index === 0 || (prev !== null && prev.open && prev.coverage >= threshold);
     const state: EraState = { id: e.id, index: e.index, name: e.name, coverage, anchorsDone, anchorsTotal: anchors.length, open, unlocked: held, complete: wAll > 0 && wHeld === wAll };
     eras.push(state);
@@ -33,6 +34,7 @@ export function progressionState(data: ProgressionData, unlocked: ReadonlySet<st
   const focusEra = eras.find(e => e.open && !e.complete) ?? null;
   const openIds = new Set(eras.filter(e => e.open).map(e => e.id));
   // on offer: its own era is open and it is a thing a civilization makes (not raw nature)
-  const researchableCount = researchable(data, valid, n => openIds.has(n.era) && n.itemClass !== 'non_civilization').length;
-  return { eras, currentEra: reached, focusEra, researchableCount };
+  // it reads the whole catalogue, so it is counted only for whoever wants to know
+  let offered: number | null = null;
+  return { eras, currentEra: reached, focusEra, get researchableCount() { return (offered ??= researchable(data, valid, n => openIds.has(n.era) && n.itemClass !== 'non_civilization').length); } };
 }

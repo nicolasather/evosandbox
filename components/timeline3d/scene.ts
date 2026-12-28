@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { clamp, createStage, Glide, reducedMotion } from '@/components/space/stage';
-import { lowDetail } from '@/lib/perf';
+import { getQuality, lowDetail } from '@/lib/perf';
 import { sstep } from '@/components/kardashev/rig';
 import { hash3 } from '@/components/kardashev/ground';
 import { FLAKE_FRAG, FLAKE_VERT, GROUND_FRAG, GROUND_VERT, PUFF_FRAG, PUFF_VERT, SHADE_FRAG, GLASS_FRAG, SKY_FRAG, THING, THING_FRAG, TUFT_FRAG, TUFT_VERT } from './materials';
@@ -44,11 +44,14 @@ const copy = (l: Look): Look => ({ ...l, a: [...l.a], b: [...l.b], haze: [...l.h
 const RES = 4; // samples per unit of road
 
 export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle(): void; /** the walk began or ended */ walk?(on: boolean): void }): TimeScene | null {
-  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; return true; }, more: () => { if (pinned || level >= best) return false; level++; return true; } });
+  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, name: 'road', label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; note(); return true; }, more: () => { if (pinned || level >= best) return false; level++; note(); return true; } });
   if (!stage) return null;
   /* 3 everything, 2 without focus and sun shafts and with simpler shadows, 1 without shadows, 0 the plain picture. It steps down by itself
      when the machine is slow: first to 2, then somewhat less sharp, only then further */
-  const best = lowDetail() ? 1 : window.matchMedia?.('(pointer: coarse)').matches ? 2 : 3; let level = best, pinned = false;
+  const best = lowDetail() ? 1 : getQuality() === 'medium' ? 2 : 3; let level = best, pinned = false;
+  // what this machine managed last time it was here
+  const note = () => { try { sessionStorage.setItem('evo.road.level', String(level)); } catch { /* storage blocked */ } };
+  try { const had = sessionStorage.getItem('evo.road.level'); if (had !== null) level = clamp(Number(had) || 0, 0, best); } catch { /* storage blocked */ }
   const { renderer, canvas, size, keep } = stage, still = reducedMotion();
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);

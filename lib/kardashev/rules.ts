@@ -63,12 +63,20 @@ export function nextMilestone(k: number): Milestone {
 }
 
 /** What a milestone gives this player: its own list, or the automatic choice. Items already held are left out. */
-export function giftsOf(m: Milestone, model: KModel & { why: ReadonlyMap<string, { opens: number }> }, nodes: ReadonlyMap<string, Dated>, held: ReadonlySet<string>): string[] {
+export function giftsOf(m: Milestone, model: KModel & { why: ReadonlyMap<string, { opens: number }> }, nodes: Pick<ReadonlyMap<string, Dated>, 'get' | 'has'>, held: ReadonlySet<string>): string[] {
   if (m.items.length) return m.items.filter(id => nodes.has(id) && !held.has(id));
   const limit = horizonAt(m.k);
-  const pool = [...model.items.values()].filter(i => !held.has(i.id) && !i.key && !RESERVED.has(i.id) && i.itemClass !== 'non_civilization' && nodes.has(i.id) && (nodes.get(i.id)!.ds ?? 0) <= limit);
   const future = m.k > model.todayK;
-  return pool.filter(i => isFrontier(i.itemClass) === future).sort((a, b) => (model.why.get(b.id)?.opens ?? 0) - (model.why.get(a.id)?.opens ?? 0) || a.id.localeCompare(b.id)).slice(0, file.automatic).map(i => i.id);
+  // the few that open the most, best first; the catalogue is far too long to sort for that
+  const best: { id: string; opens: number }[] = [];
+  for (const i of model.items.values()) {
+    if (i.itemClass === 'non_civilization' || isFrontier(i.itemClass) !== future || i.key || held.has(i.id) || RESERVED.has(i.id)) continue;
+    const n = nodes.get(i.id); if (!n || (n.ds ?? 0) > limit) continue;
+    const opens = model.why.get(i.id)?.opens ?? 0; let at = best.length;
+    while (at > 0 && (best[at - 1].opens - opens || i.id.localeCompare(best[at - 1].id)) < 0) at--;
+    if (at < file.automatic) { best.splice(at, 0, { id: i.id, opens }); if (best.length > file.automatic) best.pop(); }
+  }
+  return best.map(i => i.id);
 }
 
 /** The highest scale the present catalogue can reach: items that only open above it cannot count. */

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { svg } from '@/lib/glyphs';
 import { createGraphScene, type GraphScene, type GraphTag } from './graph3d/scene';
-import { buildSpace, traceOf, usedRoutes, usesOf } from './graph3d/model';
+import { spaceOf, traceOf, usedRoutes, usesOf } from './graph3d/model';
 import css from './graph3d/Graph.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
@@ -46,7 +46,7 @@ export function GraphView({
   const [take, setTake] = useState(0);
   /** Whether the unfound show as points of light. */
   const [stars, setStars] = useState(() => { try { return localStorage.getItem(STARS) === '1'; } catch { return false; } });
-  const space = useMemo(() => buildSpace(engine.db.nodes.filter(n => !n.hidden || engine.has(n.id)), engine.db.eras, id => engine.isMajor(id)), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const space = useMemo(() => spaceOf(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const routes = useMemo(() => usedRoutes(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const uses = useMemo(() => usesOf(routes), [routes]);
   /** What the player chose here; the open exhibit until then. Null = nothing traced. */
@@ -68,7 +68,7 @@ export function GraphView({
         let el = pool.get(key);
         if (!el) {
           el = idle.pop() ?? document.createElement('span'); pool.set(key, el); if (!el.parentNode) host.append(el);
-          const n = t.kind === 'item' ? engine.byId[t.id] : null; el.dataset.kind = t.kind;
+          const n = t.kind === 'item' ? engine.get(t.id) : null; el.dataset.kind = t.kind;
           el.innerHTML = t.tile && n ? svg(n) : ''; const b = document.createElement('b'); b.textContent = n ? n.n : engine.db.eras.find(e => e.id === t.id)?.name ?? ''; el.append(b); el.style.display = '';
         }
         if (el.dataset.tone !== t.tone) el.dataset.tone = t.tone;
@@ -78,9 +78,9 @@ export function GraphView({
       }
       for (const [k, el] of pool) if (!keep.has(k)) { pool.delete(k); el.style.display = 'none'; idle.push(el); }
     };
-    const s = createGraphScene(box.current, space, id => engine.isMajor(id), id => RAR[engine.byId[id]?.rar ?? 'common'] ?? 0, {
+    const s = createGraphScene(box.current, space, id => engine.isMajor(id), id => RAR[engine.get(id)?.rar ?? 'common'] ?? 0, {
       tags,
-      hover: (id, x, y) => { const el = tip.current; if (!el) return; const show = id && !engine.has(id); el.style.display = show ? 'block' : 'none'; if (show) { el.style.transform = `translate3d(${x + 14}px, ${y + 14}px, 0)`; el.textContent = `Not found yet. ${engine.db.eras.find(e => e.id === engine.byId[id]?.era)?.name ?? ''}`; } },
+      hover: (id, x, y) => { const el = tip.current; if (!el) return; const show = id && !engine.has(id); el.style.display = show ? 'block' : 'none'; if (show) { el.style.transform = `translate3d(${x + 14}px, ${y + 14}px, 0)`; el.textContent = `Not found yet. ${engine.db.eras.find(e => e.id === engine.get(id)?.era)?.name ?? ''}`; } },
       pick: id => { setPicked(id); if (id) open.current(id); },
       lost: () => window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 600),
     });
@@ -91,7 +91,7 @@ export function GraphView({
   }, [active, engine, space, take]);
 
   useEffect(() => {
-    const ready = new Set(engine.db.nodes.filter(n => !engine.found.has(n.id) && !n.hidden && n.rec?.some(r => r.every(i => engine.holds(i)))).map(n => n.id));
+    const ready = new Set(engine.makeable().filter(n => !n.hidden).map(n => n.id));
     const s = scene.current; if (!s) return;
     s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true); } // first look: what the player has
   }, [engine, version, routes, space, take]);
@@ -103,7 +103,7 @@ export function GraphView({
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const n = chosen ? engine.get(chosen) : null, hidden = space.nodes.length - space.nodes.filter(x => engine.has(x.id)).length;
+  const n = chosen ? engine.get(chosen) : null, hidden = useMemo(() => { let held = 0; for (const id of engine.found) if (space.at.has(id)) held++; return space.nodes.length - held; }, [engine, version, space]); // eslint-disable-line react-hooks/exhaustive-deps
   const from = trace ? trace.from.map(id => engine.get(id)?.n ?? '').filter(Boolean) : [];
   return (
     <section className={`view${active ? ' on' : ''} ${css.root}`} id="v-graph" role="tabpanel" aria-label="Discovery graph">

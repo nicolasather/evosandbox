@@ -10,7 +10,7 @@
    Reads the engine only. No timers, no React, nothing saved.
    ========================================================================== */
 import type { Engine } from '../engine';
-import type { ActionId, Discovery, ProcessRoute, StoneAgeTier } from '../types';
+import type { ActionId, Db, Discovery, ProcessRoute, StoneAgeTier } from '../types';
 
 const TIERS: readonly StoneAgeTier[] = ['olduvai', 'middle', 'late'];
 
@@ -40,20 +40,33 @@ function readyWay(engine: Engine, n: Discovery, hands: boolean): Way | null {
   return via ? { via } : best ? { set: best } : null;
 }
 
+const parts = new WeakMap<Db['nodes'], [string, Discovery[]][]>();
+/** The catalogue by era, without what stays hidden: sorted out once. */
+function eraParts(db: Db): [string, Discovery[]][] {
+  let p = parts.get(db.nodes);
+  if (!p) {
+    const m = new Map<string, Discovery[]>();
+    for (const n of db.nodes) if (!n.hidden) { const l = m.get(n.era); if (l) l.push(n); else m.set(n.era, [n]); }
+    parts.set(db.nodes, p = [...m]);
+  }
+  return p;
+}
+
 /** Cheapest number of new things to make before each entry is held. Cost adds up over a recipe's missing pieces. */
 function costs(engine: Engine): { cost: Map<string, number>; best: Map<string, Way> } {
-  const cost = new Map<string, number>();
+  const cost = new Map<string, number>(), { at } = engine.recipes;
   const best = new Map<string, Way>();
   const of = (id: string) => (engine.holds(id) ? 0 : cost.get(id) ?? Infinity);
   // eras beyond the next one are closed anyway: leaving them out keeps this quick enough to run between two frames
   const eraOpen = new Map(engine.db.eras.map(e => [e.id as string, engine.isEraOpen(e.id)]));
-  const open = engine.db.nodes.filter(n => eraOpen.get(n.era) && !n.hidden && !engine.has(n.id) && engine.isRecipeUnlocked(n.id) && !engine.regionLocked(n.id));
+  const open = eraParts(engine.db).filter(([era]) => eraOpen.get(era)).flatMap(([, part]) => part).sort((a, b) => at.get(a.id)! - at.get(b.id)!).filter(n => !engine.has(n.id) && engine.isRecipeUnlocked(n.id) && !engine.regionLocked(n.id));
+  const ways = new Map(open.map(n => [n.id, n.rec ?? []])); // read once: they are looked at up to twelve times
   // a few sweeps settle everything near the player; far-away entries simply stay expensive
   for (let pass = 0; pass < 12; pass++) {
     let changed = false;
     for (const n of open) {
       let c = cost.get(n.id) ?? Infinity;
-      for (const r of n.rec ?? []) {
+      for (const r of ways.get(n.id)!) {
         let s = 1;
         for (const i of new Set(r)) { s += of(i); if (s >= c) break; }
         if (s < c) { c = s; best.set(n.id, { set: r }); changed = true; }
@@ -97,8 +110,8 @@ export function pickNextStep(engine: Engine, opts: { hands?: boolean; skip?: Rea
   const eraAt = new Map(engine.db.eras.map((e, i) => [e.id as string, i]));
 
   // the majors still to find, earliest unfinished era first, nearest first inside it
-  const goals = engine.db.nodes
-    .filter(n => engine.isMajor(n.id) && !engine.has(n.id) && (cost.get(n.id) ?? Infinity) < Infinity)
+  const goals = engine.world.majors.map(m => engine.get(m.id)!)
+    .filter(n => !engine.has(n.id) && (cost.get(n.id) ?? Infinity) < Infinity)
     .sort((a, b) => (eraAt.get(a.era) ?? 0) - (eraAt.get(b.era) ?? 0) || cost.get(a.id)! - cost.get(b.id)! || (a.depth || 0) - (b.depth || 0) || a.no - b.no);
 
   const make = (f: { n: Discovery; way: Way }, goal: string | null): NextStep => ({

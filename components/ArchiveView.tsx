@@ -7,10 +7,10 @@ import { LineHoverLink } from './vengeance/line-hover-link';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/lib/format';
 import { dailyPick } from '@/lib/daily';
-import { sortDiscoveries } from '@/lib/chronology';
+import { catalogueInOrder } from '@/lib/chronology';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
-import type { StoneAgeTier } from '@/lib/types';
+import type { Discovery, StoneAgeTier } from '@/lib/types';
 import { emitHere } from '@/lib/characters/bus';
 
 type Filter = 'all' | 'found' | 'missing' | 'reach' | 'routes' | 'rare' | 'hidden' | 'req';
@@ -82,7 +82,7 @@ export function ArchiveView({
   // the filtered, sorted collection is rebuilt only when the engine changes or a filter does
   const list = useMemo(() => {
     void version;
-    let list = engine.db.nodes.slice();
+    let list = catalogueInOrder(engine.db.nodes) as Discovery[];
   if (era) list = list.filter(n => n.era === era);
   if (filter === 'found') list = list.filter(n => engine.has(n.id));
   else if (filter === 'missing') list = list.filter(n => !engine.has(n.id));
@@ -95,7 +95,7 @@ export function ArchiveView({
   // filters narrow the collection, they never reorder it. `no` (catalogue
   // number) is still the tie-break inside the central comparator, so this is
   // a superset of the old behaviour, not a replacement for it.
-    return sortDiscoveries(list);
+    return list;
   }, [engine, version, era, filter, reach]);
 
   const stats: [string, React.ReactNode][] = [
@@ -115,18 +115,13 @@ export function ArchiveView({
   const history = engine.history().slice().reverse();
   const worldSum = engine.worldSummary();
   // one pass over the catalogue, grouped by era, instead of a full filter per era on every render
+  const totals = useMemo(() => { const m = new Map<string, number>(); for (const n of engine.db.nodes) if (!n.hidden) m.set(n.era, (m.get(n.era) ?? 0) + 1); return m; }, [engine]);
   const eraProgress = useMemo(() => {
     void version;
-    const byEra = new Map<string, { have: number; total: number }>();
-    for (const n of engine.db.nodes) {
-      if (n.hidden) continue;
-      const t = byEra.get(n.era) ?? { have: 0, total: 0 };
-      t.total += 1;
-      if (engine.has(n.id)) t.have += 1;
-      byEra.set(n.era, t);
-    }
+    const byEra = new Map<string, { have: number; total: number }>(Array.from(totals, ([e, total]) => [e, { have: 0, total }]));
+    for (const id of engine.found) { const n = engine.get(id), t = n && !n.hidden && !n.aiGenerated ? byEra.get(n.era) : undefined; if (t) t.have += 1; }
     return engine.db.eras.map(e => ({ e, have: byEra.get(e.id)?.have ?? 0, total: byEra.get(e.id)?.total ?? 0 }));
-  }, [engine, version]);
+  }, [engine, version, totals]);
 
   return (
     <section className={'view' + (active ? ' on' : '')} id="v-arch" role="tabpanel" aria-label="Archive">

@@ -1,3 +1,11 @@
+## Lighter and smoother (2026-12-29)
+- The game data comes as packed numbers instead of 315,301 filled-in objects, and is worked out once when the site is built. Opening the game takes a fraction of the time and memory it did.
+- A wrong guess, dragging a piece over another, a hint and a new find no longer read the whole catalogue: they ask an index of the recipes (`lib/recipe-index.ts`).
+- The Graph and the Archive sort and place the catalogue once, not on every visit. The inventory works out what is used up only when the game changes.
+- The 3D views draw every second picture on screens of 120 or 144 a second, and remember how sharp a picture this machine managed.
+- Help has a Graphics choice: Auto, High, Medium, Low. The loading screen shows how much is still to come.
+- No item, recipe, year, drawing or saved game changed.
+
 ## The road to Type III (2026-12-28)
 - The player's scale goes to 3 (it ended at 2). Type I is in 2371, Type II in 5118, Type III about 765,000: forecasts, each with its source in `data/kardashev/config.json` and on the page about the method.
 - The road of time goes on to 765,118. In 2378 it climbs off the ground, through the clouds into space, and then follows where people might live: a wheel town, the inside of a turning cylinder, a ring without a roof, shells of machines round the Sun, a world of a red star, a black hole, outside the galaxy, and home.

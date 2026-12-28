@@ -3,6 +3,7 @@ import { playDb } from '@/lib/processing';
 import { staticProgressionData } from '@/lib/civprog/static';
 import type { ItemClass } from '@/lib/classification';
 import { buildKardashev, type KItem, type KModel } from './index';
+import { playTables } from '@/lib/play/tables';
 import { reservedAt } from './rules';
 import { weigh, type Weighed } from './weigh';
 
@@ -28,10 +29,12 @@ function shipped() {
 
 /** Model for the game as shipped, plus the AI items the player holds. Built from the data, so new items need no change here. */
 export function kardashevModel(extra: Iterable<{ id: string; name?: string; itemClass: ItemClass }> = []): GameKModel {
+  const added = [...extra], ready = added.length ? null : playTables();
+  if (ready) return ready.model;
   const b = shipped();
   const items = [...b.items]; const why = new Map(b.why);
   const last = b.eras[b.eras.length - 1];
-  for (const x of extra) {
+  for (const x of added) {
     if (why.has(x.id)) continue;
     const w = weigh({ id: x.id, name: x.name ?? x.id, cat: '', itemClass: x.itemClass, key: 1, opens: 0 }, cfg.weights);
     why.set(x.id, w); items.push({ id: x.id, era: last, itemClass: x.itemClass, weight: w.weight });

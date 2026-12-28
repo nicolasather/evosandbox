@@ -13,7 +13,6 @@ import { Glyph } from './Glyph';
 import { ConfirmDialog } from './ConfirmDialog';
 import { JournalPanel } from './JournalPanel';
 import { MilestonesPanel } from './MilestonesPanel';
-import { MinimumPathChallenge } from './minpath/MinimumPathChallenge';
 import { ExperimentWorkspace } from './experiments/ExperimentWorkspace';
 import { WorldLayer } from './world/WorldLayer';
 import { WorldProgressPanel } from './world/WorldProgressPanel';
@@ -68,6 +67,7 @@ const OnlineView = dynamic(() => import('./online/OnlineView').then(mod => mod.O
 /* The Museum and Trade are switched off (lib/unlocks/registry.ts, SWITCHED_OFF). Their windows are only loaded, and their background
    work only runs, when they are switched on again. */
 const MuseumLayer = SWITCHED_OFF.has('museum') ? null : dynamic(() => import('./museum/MuseumLayer').then(mod => mod.MuseumLayer), { ssr: false });
+const MinimumPathChallenge = SWITCHED_OFF.has('minpath') ? null : dynamic(() => import('./minpath/MinimumPathChallenge').then(mod => mod.MinimumPathChallenge), { ssr: false });
 const TradePanel = SWITCHED_OFF.has('trade') ? null : dynamic(() => import('./trade/TradePanel').then(mod => mod.TradePanel), { ssr: false });
 
 /** The unlock that opens each view (the Workspace is always open). */
@@ -452,7 +452,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
           {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
           {online && <OnlineView engine={engine} active={view === 'online'} />}
-          <MinimumPathChallenge engine={engine} active={view === 'minpath'} />
+          {MinimumPathChallenge && <MinimumPathChallenge engine={engine} active={view === 'minpath'} />}
 
           {/* outside the three views: a column beside the bench, a drawer over the
               graph and the archive, a bottom sheet on a phone */}

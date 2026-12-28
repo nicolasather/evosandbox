@@ -10,10 +10,16 @@ import type { Db, Discovery } from './types';
 
 export const dayKey = dailyKey;
 
+/** The page asks on every change: the pick is worked out once a day. */
+const picked = new WeakMap<readonly Discovery[], { day: string; find: Discovery | null }>();
+
 export function dailyPick(db: Db, day = dayKey()): Discovery | null {
+  const had = picked.get(db.nodes);
+  if (had?.day === day) return had.find;
   const pool = db.nodes
     .filter(n => !n.hidden && !db.primitives.includes(n.id) && (n.depth ?? 0) >= 2)
     .sort((a, b) => a.no - b.no);
-  if (!pool.length) return null;
-  return createRng(`todays-find|${day}`).pick(pool);
+  const find = pool.length ? createRng(`todays-find|${day}`).pick(pool) : null;
+  picked.set(db.nodes, { day, find });
+  return find;
 }

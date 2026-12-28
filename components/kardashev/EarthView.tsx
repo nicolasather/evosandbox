@@ -113,7 +113,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const past = useMemo(() => (at === null || at >= now ? null : madeBy(live, at)), [at, now, live]);
   const looks = ahead !== null;
   /* past 2 the solar system is a finished one: everything that people can build there stands */
-  const all = useMemo<ReadonlySet<string> | null>(() => (looks ? new Set(Object.keys(engine.byId)) : null), [looks, engine]);
+  const all = useMemo<ReadonlySet<string> | null>(() => (looks ? new Set(Array.from(engine.everything(), n => n.id)) : null), [looks, engine]);
   const state = useMemo(() => (past ? kardashev(model, past) : live.state), [past, model, live]);
   const k = past ? Math.max(state.k, 0) : now;
   const lastId = past ? live.order[live.order.findIndex(id => !past.has(id)) - 1] : live.order[live.order.length - 1];
@@ -259,7 +259,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const gone = useMemo(() => (past ? missingFrom(state, live.state) : []), [past, state, live]);
 
   /* what the scale does next. How many things come, never which: undiscovered names stay hidden (lib/engine.ts). */
-  const next = useMemo(() => { const m = nextMilestone(now); return { ...m, count: giftsOf(m, model, new Map(Object.entries(engine.byId)), live.found).length }; }, [now, model, engine, live]);
+  const next = useMemo(() => { const m = nextMilestone(now); return { ...m, count: giftsOf(m, model, { has: id => !!engine.get(id), get: id => engine.get(id) }, live.found).length }; }, [now, model, engine, live]);
   const limit = horizonAt(now);
   const deepStops = useMemo(() => fitStops(AGES.slice(1).sort((a, b) => FIRST.indexOf(b.name) - FIRST.indexOf(a.name)).map(a => ({ at: deepPlace(a.year), text: a.name })), 'The Earth is born', 'First people'), []);
   const old = deep !== null;

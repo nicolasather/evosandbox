@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { heroStone, svg as glyphSvg } from '@/lib/glyphs';
 import { IntroFx } from '@/lib/intro/fx';
+import { itemOf, recipeIndex } from '@/lib/recipe-index';
 import { TUNNEL_OBJECTS, loadTunnelSprites, shortDate } from '@/lib/intro/objects';
 import { getQuality, isPhone, prefersReducedMotion, tunnelDuration } from '@/lib/perf';
 import { sound } from '@/lib/sound';
@@ -91,7 +92,7 @@ function setFilm(v: 'tunnel' | 'clear' | null) {
 export function Landing({
   db, gone, resumedCount, onBegin, returning, onEnter, onLanded, onDone, getBenchTarget, replay = 0, autoSkip = false,
 }: Props) {
-  const routes = db.nodes.reduce((a, n) => a + (n.rec?.length || 0), 0);
+  const routes = recipeIndex(db).count;
   const [phase, setPhase] = useState<Phase>('idle');
   /** The line of text riding the tunnel right now (one at a time). */
   const [cap, setCap] = useState<{ n: number; text: string } | null>(null);
@@ -129,7 +130,7 @@ export function Landing({
     ro?.observe(cv);
 
     // the plates the tunnel needs, prepared while the visitor reads the title
-    const nodes = db.nodes.filter(n => n.id) as Parameters<typeof loadTunnelSprites>[0];
+    const nodes = TUNNEL_OBJECTS.flatMap(o => itemOf(db, o.id) ?? []) as Parameters<typeof loadTunnelSprites>[0];
     spritesReady.current = new Promise<void>(resolve => {
       const run = () => loadTunnelSprites(nodes).then(m => { fx.setSprites(m); resolve(); }, () => resolve());
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
@@ -352,7 +353,7 @@ export function Landing({
 
   // the still strip: the same real, non-hidden discoveries the tunnel flies past, in the same order
   const strip = TUNNEL_OBJECTS.filter(o => o.lite).flatMap(o => {
-    const n = db.nodes.find(x => x.id === o.id);
+    const n = itemOf(db, o.id);
     if (!n || n.hidden) return [];
     return [{ id: n.id, name: n.n, date: shortDate(n.date), art: glyphSvg({ id: n.id, vis: n.vis, cat: n.cat }) }];
   });

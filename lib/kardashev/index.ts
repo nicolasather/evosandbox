@@ -52,7 +52,7 @@ export interface KModel {
   /** K earned by each whole era, and by all future items ('frontier') */
   eraGain: ReadonlyMap<string, number>;
   /** items that count between Type II and Type III */
-  far: ReadonlySet<string>;
+  far: Pick<ReadonlySet<string>, 'has'>;
   frontierWeight: number;
   startK: number;
   todayK: number;
