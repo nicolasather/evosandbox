@@ -45,7 +45,8 @@ export function snapshotSave(s: Storage | null = store()): Record<string, string
   const out: Record<string, string> = {};
   if (!s) return out;
   for (const k of allKeys(s)) {
-    if (NOT_SAVE.has(k) || !k.startsWith('evo.')) continue;
+    // the big-save marker means nothing without the database behind it (lib/save/store.ts), so it is not exported
+    if (NOT_SAVE.has(k) || k === 'evo.sandbox.big' || !k.startsWith('evo.')) continue;
     const v = s.getItem(k);
     if (v !== null) out[k] = v;
   }
@@ -124,7 +125,7 @@ export function restoreBackup(): SaveResult {
 
 /** Extra keys a mode keeps besides its registry `saveKey`. */
 const EXTRA_KEYS: Partial<Record<ModeId, string[]>> = {
-  'main-evolution': ['evo.unlocks.v1', 'evo.learn.v1', 'evo.narrator.mode', 'evo.bench.v1'],
+  'main-evolution': ['evo.sandbox.big', 'evo.unlocks.v1', 'evo.learn.v1', 'evo.narrator.mode', 'evo.bench.v1'],
 };
 
 /** Every storage key that belongs to one mode (prefix matches catch the Lifelines backup keys too). */

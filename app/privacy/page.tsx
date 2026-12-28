@@ -19,7 +19,8 @@ export default function PrivacyPage() {
         <p>
           Your progress — which discoveries you have made, the order you made them in, and how
           many combinations failed — is written to <code>localStorage</code> in
-          your own browser, under the key <code>evo.sandbox.v1</code>.
+          your own browser, under the key <code>evo.sandbox.v1</code>. A very large game is kept in the
+          browser&rsquo;s own database (IndexedDB) instead, on the same device.
         </p>
         <p>
           That data stays on the device you are using. It is not sent to a server, it does not

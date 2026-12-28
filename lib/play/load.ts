@@ -2,11 +2,11 @@
    the first four ages are waited for. The other drawings are fetched only when they are needed: before the game opens if the
    save already holds a later item, and otherwise when play reaches the fourth age or something later is about to be shown. */
 import { unpackDb, type PackedArt, type PackedDb } from './codec';
+import { prepareSave, readSave } from '../save/store';
 import { artArrived, expansionIds, playDb, setArtFetcher } from './store';
 
 /** Ages whose drawings come with the first download. */
 export const FIRST_ERAS = 4;
-const SAVE_KEY = 'evo.sandbox.v1';
 const BASE = `/play-data/${process.env.NEXT_PUBLIC_PLAY_VERSION || 'dev'}`;
 
 async function getJson<T>(name: string): Promise<T> {
@@ -24,7 +24,7 @@ async function addArt(art: PackedArt): Promise<void> {
 /** Does the saved game hold anything whose drawing is in the second file? */
 function saveNeedsLaterArt(): boolean {
   try {
-    const save = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null') as { order?: string[]; bag?: string[] } | null;
+    const save = JSON.parse(readSave() || 'null') as { order?: string[]; bag?: string[] } | null;
     if (!save) return false;
     const held = new Set([...(save.order ?? []), ...(save.bag ?? [])]);
     const first = new Set(playDb.eras.slice(0, FIRST_ERAS).map(e => e.id as string));
@@ -50,6 +50,7 @@ export function loadPlayData(): Promise<void> {
     Object.assign(playDb, db);
     for (const id of ids) expansionIds.add(id);
     await addArt(art);
+    await prepareSave();   // a big save waits in the browser's database: fetch it before the game reads it
     if (saveNeedsLaterArt()) await laterArt(); else setArtFetcher(() => { void laterArt(); });
   })().catch(e => { loading = null; throw e; });
   return loading;

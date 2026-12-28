@@ -132,6 +132,10 @@ and notifies subscribers, and `useSandbox` reads it through
 server's HTML and the browser's first render always match — loading it during
 the first render used to make every returning player's page fail hydration.
 
+**Where progress is kept** (`lib/save/store.ts`): `localStorage` under `evo.sandbox.v1`; a save past 4,000,000 characters moves to
+IndexedDB (`evo-saves`), with the last `localStorage` save kept as `backup`. A save that cannot be written or read shows a message
+in Vietnamese with the cause and the fix. Tests: `npx jest lib/save`.
+
 The same logic drives the single-file build; a randomised run of 16,000
 combinations through both engines gives identical results.
 

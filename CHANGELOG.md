@@ -1,3 +1,8 @@
+## Big saves (2026-12-28)
+- A save past 4,000,000 characters (about 30,000 discoveries) moves from `localStorage` to IndexedDB (`lib/save/store.ts`). The last `localStorage` save is kept there as `backup`. Before this the game stopped saving at about 36,000 discoveries without saying so.
+- If progress cannot be written or read, a message in Vietnamese says why and what to do. A big save that cannot be read is never written over.
+- Loading a full save no longer freezes (the bag was rebuilt item by item in quadratic time).
+
 ## 353 new ingredients (2026-12-28)
 - `data/recipe-cards/new_items.json`: 353 things of their own time (wells, looms, lenses, guild rolls...), each with a year, a line of text and four ways. Years are estimates, not sourced. 180 have no drawing of their own yet.
 - 1,255 items that were short now have four ways. 3,053 items still have fewer than four, down from 4,489.

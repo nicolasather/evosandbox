@@ -16,6 +16,7 @@
      never a piece and never a recipe;
    - undiscovered names, routes and uses are never shown before they are found.
    ========================================================================== */
+import { clearSave, readSave, writeSave } from '@/lib/save/store';
 import { ACTIONS, capabilityNote, refusal } from './processing/actions';
 import { assess as assessSet, probe as probeSet, type AssessCtx, type Pull, type RecipeRow } from './processing/assess';
 import { multiKey } from './processing/overlay';
@@ -33,7 +34,6 @@ import type {
   ProcessRoute, RegionLockInfo, Stats, StoneAgeTier, TierGate, TierProgress,
 } from './types';
 
-const SAVE_KEY = 'evo.sandbox.v1';
 const TIERS: StoneAgeTier[] = ['olduvai', 'middle', 'late'];
 /** Consecutive player-made misses before the bench offers a nudge on its own. */
 export const STUCK_AFTER = 4;
@@ -1464,14 +1464,13 @@ export class Engine {
         pending: [...this.pendingKnowledge],
         ...(this.scale ? { scale: { given: [...this.scaleGiven] } } : {}),
       };
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
-    } catch { /* private mode or blocked storage — play continues in memory */ }
+      writeSave(() => JSON.stringify(payload));   // lib/save/store.ts tells the player if it cannot
+    } catch (e) { console.error(e); }
   }
 
   load(): boolean {
     if (typeof window === 'undefined') return false;
-    let raw: string | null = null;
-    try { raw = window.localStorage.getItem(SAVE_KEY); } catch { return false; }
+    const raw = readSave();
     if (!raw) return false;
     try {
       const d = JSON.parse(raw) as Saved;
@@ -1486,7 +1485,8 @@ export class Engine {
       const stateIds = (d.bag ?? []).filter(id => this.byId[id]?.state);
       this.states = new Set(stateIds);
       this.bag = d.bag ? d.bag.filter(id => this.found.has(id) || this.states.has(id)) : valid.slice();
-      for (const id of valid) if (!this.bag.includes(id)) this.bag.push(id);
+      const inBag = new Set(this.bag);   // a Set: a full save holds hundreds of thousands
+      for (const id of valid) if (!inBag.has(id)) this.bag.push(id);
       this.steps = (d.steps || []).filter(s => this.byId[s.r] && stepItems(s).every(i => this.byId[i]));
       // routes are re-derived from the steps, keeping only ones the current data still has
       this.routes = new Set();
@@ -1572,8 +1572,7 @@ export class Engine {
     this.syncTechniques(true);
     this.resumed = false;
     this.emit();
-    if (typeof window === 'undefined') return;
-    try { window.localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
+    clearSave();
   }
 
   markSeen(id: string) {

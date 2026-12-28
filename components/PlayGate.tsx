@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentType } from 'react';
 import { loadPlayData } from '@/lib/play/load';
+import { SaveAlert } from './SaveAlert';
 
 /* Nothing that reads the game data is loaded until the data is here: `load` imports the screen only after lib/play/load.ts has
    filled the database, so module-level lookups see the whole of it. */
@@ -19,7 +20,7 @@ export function PlayGate({ load }: { load: () => Promise<ComponentType> }) {
     return () => { live = false; };
   }, [load, attempt]);
 
-  if (Screen) return <Screen />;
+  if (Screen) return <><Screen /><SaveAlert /></>;
   return (
     <main style={{ position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, background: '#121110', color: '#e8e2d6', textAlign: 'center', padding: 24 }} aria-busy={!failed}>
       <h1 style={{ fontSize: 22, letterSpacing: '.08em', margin: 0 }}>Evolution Sandbox</h1>
