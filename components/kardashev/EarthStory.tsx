@@ -16,6 +16,9 @@ import css from './EarthStory.module.css';
 export const TURN_MS = 11_000;
 /** animals of this list that stand in the tree of life, or whose nearest kin does */
 const KIN_OF: Readonly<Record<string, string>> = { 'Woolly mammoth': 'mammoth', 'Columbian mammoth': 'mammoth', 'Southern mammoth': 'mammoth', 'American mastodon': 'mastodon', 'Straight-tusked elephant': 'africanelephant', 'Dwarf elephant of Sicily': 'africanelephant', 'Sabre-toothed cat': 'smilodon', 'Scimitar-toothed cat': 'smilodon', 'Cave lion': 'lion', 'Dire wolf': 'wolf', 'Japanese wolf': 'wolf', 'American cheetah': 'cheetah', Thylacine: 'thylacine', Aurochs: 'cattle', "Steller's sea cow": 'seacow', Quagga: 'horse', 'American horse': 'horse', Tarpan: 'horse', Hippidion: 'horse', 'Woolly rhinoceros': 'rhino', 'Western black rhinoceros': 'rhino', Megalodon: 'megalodon', Tyrannosaurus: 'tyrannosaurus', Triceratops: 'triceratops', Archaeopteryx: 'archaeopteryx', Argentinosaurus: 'longnecks', Quetzalcoatlus: 'pterosaurs', Trilobites: 'trilobite', Tiktaalik: 'tiktaalik', Dimetrodon: 'dimetrodon', Eohippus: 'eohippus', Ambulocetus: 'ambulocetus', Basilosaurus: 'basilosaurus', Megalania: 'komodo', 'Arabian ostrich': 'ostrich', 'American camel': 'camel', 'Cave bear': 'polarbear' };
+type Tab = 'now' | 'people' | 'nature' | 'animals';
+/** figures shown before one asks for the rest */
+const FIRST_ROWS = 5;
 const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function Figure({ r, run, onCity }: { r: Row; run: number; onCity?: () => void }) {
@@ -51,12 +54,15 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
   const rows = useMemo(() => (deep ? deepRows(y) : rowsAt(y, k)), [y, k, deep]), facts = useMemo(() => (deep ? deepFactsAt(y) : factsAt(y, near)), [y, near, deep]), zoo = useMemo(() => (deep ? deepAnimalsAt(y) : animalsAt(y)), [y, deep]), rare = useMemo(() => (deep ? [] : rareAt(y)), [y, deep]);
   const kin = useMemo(() => (deep ? [] : kinAt(y)), [y, deep]), events = useMemo(() => eventsAt(y, until), [y, until]);
   const soon = useMemo(() => (deep ? [] : futureAt(y)), [y, deep]), lives = useMemo(() => (deep ? [] : livesAt(y)), [y, deep]), might = useMemo(() => (deep ? null : mightAt(y)), [y, deep]), [turn, setTurn] = useState(0);
-  const [fact, setFact] = useState(0), [beast, setBeast] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(false), [run, setRun] = useState(0);
+  const [fact, setFact] = useState(0), [beast, setBeast] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(false), [run, setRun] = useState(0), [tab, setTab] = useState<Tab>('now'), [all, setAll] = useState(false);
   const [was, setWas] = useState({ y, near, shown: false }); if (was.near !== near || was.shown !== shown || Math.abs(was.y - y) > Math.max(2, Math.abs(2026 - y) * 0.02)) { if (shown && !was.shown) setRun(n => n + 1); if (was.near !== near || Math.abs(was.y - y) > 2) { setFact(0); setBeast(0); setTurn(0); } setWas({ y, near, shown }); }
   useEffect(() => { if (!shown || hold || reduced()) return; const t = window.setInterval(() => setFact(i => i + 1), TURN_MS); return () => window.clearInterval(t); }, [shown, hold, fact]);
   const f = facts.length ? facts[fact % facts.length] : null, trip = f && ofFact(f);
   const gone = zoo.alive.length > 0, list = gone ? zoo.alive : zoo.lost, page = 3, pages = Math.max(1, Math.ceil(list.length / page)), some = list.slice((beast % pages) * page, (beast % pages) * page + page);
   const now = !deep && y >= 2020 && y <= 2030, wait = untilUs(y), when = deep ? agoText(y) : yearText(y);
+  /* one subject at a time; a subject with nothing to say at this time has no tab */
+  const tabs = ([['now', 'Figures', true], ['people', 'People', !!might || lives.length > 0 || (kin.length > 0 && y < 1950)], ['nature', 'Nature', events.length > 0], ['animals', 'Animals', some.length > 0 || rare.length > 0 || soon.length > 0]] as const).filter(t => t[2]);
+  const on: Tab = tabs.some(t => t[0] === tab) ? tab : 'now', news = !!fresh?.size && events.some(e => fresh.has(e.id));
   const go = (v: Visit | null) => (onVisit && v ? () => { setOpen(false); onVisit(v); } : undefined);
   const eventWhen = (e: WorldEvent) => (e.y < -3_300_000 ? agoText(e.y) : yearText(e.y));
   return (
@@ -65,7 +71,28 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
       {touch && <button type="button" className={css.pull} aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Back to the globe' : `The world ${now ? 'today' : deep ? when : `in ${when}`}`}</button>}
       <div className={css.in}>
         <h3>{now ? 'The world today' : deep ? `The world ${when}` : y > 2030 ? `The world around ${when}` : `The world in ${when}`}</h3>
-        <dl className={css.rows}>{rows.map(r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; })}</dl>
+        <div className={css.tabs} role="tablist" aria-label="What to read about">{tabs.map(([id, name]) => <button key={id} type="button" role="tab" aria-selected={on === id} onClick={() => setTab(id)}>{name}{id === 'nature' && news && <i role="img" aria-label="new" />}</button>)}</div>
+        <div className={css.group} role="tabpanel" aria-label="Figures" hidden={on !== 'now'}>
+        {f && (
+          <section className={css.fact} data-testid="earth-fact">
+            <h4>{near ? 'Down there' : 'Did you know'}</h4>
+            <p key={`${fact}-${f.t}`}>{f.when && <b>{f.when}</b>}{f.t}{f.d && <small>{f.d}</small>}</p>
+            {onVisit && trip && <button type="button" className={css.go} onClick={go(trip)}>Find out more</button>}
+            {facts.length > 1 && <button type="button" onClick={() => setFact(i => i + 1)}>Another one</button>}
+          </section>
+        )}
+        <dl className={css.rows}>{(all ? rows : rows.slice(0, FIRST_ROWS)).map(r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; })}</dl>
+        {rows.length > FIRST_ROWS && <button type="button" aria-expanded={all} onClick={() => setAll(o => !o)}>{all ? 'Fewer figures' : `All ${rows.length} figures`}</button>}
+        <details className={css.src}><summary>Where the figures come from</summary><ul>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul></details>
+        </div>
+        <div className={css.group} role="tabpanel" aria-label="People" hidden={on !== 'people'}>
+        {kin.length > 0 && y < 1950 && (
+          <section className={css.kin} data-testid="earth-kin">
+            <h4>{kin.length > 1 ? 'Kinds of humans' : 'One kind of human is left'}<span>{kin.length > 1 ? countText(kin.length) : ''}</span></h4>
+            <ul>{kin.map(h => <li key={h.n} data-role={h.role}><b>{h.n}</b><em>{h.tag}</em><p>{h.t}</p>{onVisit && <button type="button" onClick={go(ofKin(h))}>{h.role === 'us' ? 'Meet us' : 'Meet them'}</button>}</li>)}</ul>
+            {wait && <p className={css.wait}>{wait}</p>}
+          </section>
+        )}
         {might && (
           <section className={css.might} data-testid="earth-might">
             <h4>{y > 2075 ? 'Perhaps the strongest' : y > 2030 ? 'Largest economies to come' : 'The strongest of its time'}<span>{y > 2075 ? 'a guess' : ''}</span></h4>
@@ -80,6 +107,24 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
             {lives.some(l => l.guess) && <small>With a question mark: a guess. People to 2100: a forecast of the United Nations.</small>}
           </section>
         )}
+        </div>
+        <div className={css.group} role="tabpanel" aria-label="Nature" hidden={on !== 'nature'}>
+        {events.length > 0 && (
+          <section className={css.zoo} data-testid="earth-events">
+            <h4>{y > 2030 ? 'What the Earth may do' : 'What the Earth did'}</h4>
+            <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i>{e.t}{onVisit && <button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button>}</li>)}</ul>
+          </section>
+        )}
+        </div>
+        <div className={css.group} role="tabpanel" aria-label="Animals" hidden={on !== 'animals'}>
+        {some.length > 0 && (
+          <section className={css.zoo} data-testid="earth-zoo">
+            <h4>{gone ? 'Alive then, gone today' : now ? 'Gone within living memory' : 'Lately gone'}<span>{list.length > page ? `${(beast % pages) + 1} of ${pages}` : ''}</span></h4>
+            <ul>{some.map(a => <li key={a.n}>{shown && on === 'animals' && <Thumb a={a} />}<b>{a.n}</b><i>{a.where}. {a.gone < -3_300_000 ? `Gone since ${agoText(a.gone).replace(' ago', '')}` : goneText(a)}.</i>{a.t}{onVisit && <button type="button" className={css.go} onClick={go(ofAnimal(a))}>Find out</button>}{onStudy && KIN_OF[a.n] && <button type="button" onClick={() => onStudy(KIN_OF[a.n])}>Its family tree</button>}</li>)}</ul>
+            {pages > 1 && <button type="button" onClick={() => setBeast(i => i + 1)}>More animals</button>}
+          </section>
+        )}
+        {rare.length > 0 && <section className={css.zoo}><h4>Nearly gone</h4><ul>{rare.map(a => <li key={a.n}><b>{a.n}</b><i>{a.where}.</i>{a.t}</li>)}</ul></section>}
         {soon.length > 0 && (
           <section className={css.zoo} data-testid="earth-future">
             <h4>Perhaps about then<span>a guess{soon.length > 3 ? `, ${(turn % Math.ceil(soon.length / 3)) + 1} of ${Math.ceil(soon.length / 3)}` : ''}</span></h4>
@@ -87,36 +132,7 @@ export function EarthStory({ year, k, shown, near, touch, deep = false, until = 
             {soon.length > 3 && <button type="button" onClick={() => setTurn(i => i + 1)}>More of them</button>}
           </section>
         )}
-        {kin.length > 0 && y < 1950 && (
-          <section className={css.kin} data-testid="earth-kin">
-            <h4>{kin.length > 1 ? 'Kinds of humans' : 'One kind of human is left'}<span>{kin.length > 1 ? countText(kin.length) : ''}</span></h4>
-            <ul>{kin.map(h => <li key={h.n} data-role={h.role}><b>{h.n}</b><em>{h.tag}</em><p>{h.t}</p>{onVisit && <button type="button" onClick={go(ofKin(h))}>{h.role === 'us' ? 'Meet us' : 'Meet them'}</button>}</li>)}</ul>
-            {wait && <p className={css.wait}>{wait}</p>}
-          </section>
-        )}
-        {f && (
-          <section className={css.fact} data-testid="earth-fact">
-            <h4>{near ? 'Down there' : 'Did you know'}</h4>
-            <p key={`${fact}-${f.t}`}>{f.when && <b>{f.when}</b>}{f.t}{f.d && <small>{f.d}</small>}</p>
-            {onVisit && trip && <button type="button" className={css.go} onClick={go(trip)}>Find out more</button>}
-            {facts.length > 1 && <button type="button" onClick={() => setFact(i => i + 1)}>Another one</button>}
-          </section>
-        )}
-        {events.length > 0 && (
-          <section className={css.zoo} data-testid="earth-events">
-            <h4>{y > 2030 ? 'What the Earth may do' : 'What the Earth did'}</h4>
-            <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i>{e.t}{onVisit && <button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button>}</li>)}</ul>
-          </section>
-        )}
-        {some.length > 0 && (
-          <section className={css.zoo} data-testid="earth-zoo">
-            <h4>{gone ? 'Alive then, gone today' : now ? 'Gone within living memory' : 'Lately gone'}<span>{list.length > page ? `${(beast % pages) + 1} of ${pages}` : ''}</span></h4>
-            <ul>{some.map(a => <li key={a.n}>{shown && <Thumb a={a} />}<b>{a.n}</b><i>{a.where}. {a.gone < -3_300_000 ? `Gone since ${agoText(a.gone).replace(' ago', '')}` : goneText(a)}.</i>{a.t}{onVisit && <button type="button" className={css.go} onClick={go(ofAnimal(a))}>Find out</button>}{onStudy && KIN_OF[a.n] && <button type="button" onClick={() => onStudy(KIN_OF[a.n])}>Its family tree</button>}</li>)}</ul>
-            {pages > 1 && <button type="button" onClick={() => setBeast(i => i + 1)}>More animals</button>}
-          </section>
-        )}
-        {rare.length > 0 && <section className={css.zoo}><h4>Nearly gone</h4><ul>{rare.map(a => <li key={a.n}><b>{a.n}</b><i>{a.where}.</i>{a.t}</li>)}</ul></section>}
-        <details className={css.src}><summary>Where the figures come from</summary><ul>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul></details>
+        </div>
       </div>
     </aside>
   );

@@ -1,3 +1,9 @@
+## The Earth tab and the animals: bolder words, less at once (2026-12-28)
+- Words and buttons are as strong as on the page of an item: bold, gold headings, a bar beside the sentence that matters, dark plates behind the buttons.
+- One "Explore" button holds the five ways that stood over the globe (animals, life on Earth, planets, galaxy, the road to 3). The scale keeps two lines; the rest is under "More about this world".
+- Beside the globe the figures, the people, nature and the animals each have a tab, and the figures begin with five of up to eighteen. Nothing was taken away.
+- In the hall of the animals "Its family" holds both the words about its kin and the family tree. In the family tree a long line of ancestors is folded.
+
 ## The Earth and the galaxy are one (2026-12-28)
 - Scroll out past the planets and the picture goes on to the stars and the whole galaxy; come in on the Sun and it is the solar system of the Earth tab again. No separate page any more.
 - One bar from 0 to 3: left of "Now" the player's own past, right of it one possible future. It stays while one looks at a planet up close: past 2 the Sun has its shell, and the stars in the sky go dark red.

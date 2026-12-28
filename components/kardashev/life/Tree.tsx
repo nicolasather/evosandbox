@@ -21,7 +21,7 @@ const crownOf = (id: string): string => { const b = branch(id); if (!b) return '
 const place = (b: Branch) => [...ANIMALS, ...DEEP_ANIMALS].find(a => a.n === b.n || a.n.toLowerCase() === b.n.toLowerCase()) ?? (({ smilodon: 'Sabre-toothed cat', cattle: 'Aurochs' } as Record<string, string>)[b.id] ? ANIMALS.find(a => a.n === (b.id === 'cattle' ? 'Aurochs' : 'Sabre-toothed cat')) : undefined);
 
 export function Tree({ pick, onPick, year, chips, onVisit, onModel, onWeb }: { pick: string; onPick: (id: string) => void; year: number; chips: Chips; onVisit: (v: Visit) => void; onModel: (id: string) => void; onWeb: (web: string) => void }) {
-  const [root, setRoot] = useState(() => crownOf(pick)), [other, setOther] = useState<string>(''), box = useRef<HTMLDivElement>(null), [w, setW] = useState(760), [tall, setTall] = useState(520);
+  const [root, setRoot] = useState(() => crownOf(pick)), [other, setOther] = useState<string>(''), box = useRef<HTMLDivElement>(null), [w, setW] = useState(760), [tall, setTall] = useState(520), [wholeLine, setWholeLine] = useState(false);
   const [last, setLast] = useState(pick); if (last !== pick) { setLast(pick); setOther(''); if (!layout(root).spots.some(s => s.b.id === pick)) setRoot(crownOf(pick)); }
   useEffect(() => { const el = box.current; if (!el) return; const set = () => { setW(Math.max(300, el.clientWidth)); setTall(Math.max(360, (el.parentElement?.clientHeight ?? 700) - 190)); }; set(); if (typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(set); o.observe(el); if (el.parentElement) o.observe(el.parentElement); return () => o.disconnect(); }, []);
   const deep = root === 'life' || root === 'animals' ? 1 : 2, view = useMemo(() => layout(root, deep), [root, deep]), b = branch(pick) ?? view.root, span = view.root.from, tiny = w < 560, NAME = tiny ? 138 : 196, W = w - NAME - PAD * 2, ROW = Math.min(92, Math.max(40, Math.floor(tall / view.rows))), H = view.rows * ROW + 46;
@@ -35,7 +35,7 @@ export function Tree({ pick, onPick, year, chips, onVisit, onModel, onWeb }: { p
   return (
     <div className={css.split}>
       <section className={css.crown}>
-        <p className={css.crumbs}>{line(root).reverse().map((q, i) => <span key={q.id}>{i > 0 && <i aria-hidden="true">/</i>}<button type="button" aria-current={q.id === root || undefined} onClick={() => { setRoot(q.id); onPick(q.id); }}>{q.n}</button></span>)}</p>
+        <p className={css.crumbs}>{line(root).reverse().map((q, i, all) => !wholeLine && all.length > 5 && i > 0 && i < all.length - 3 ? (i === 1 ? <span key="between"><i aria-hidden="true">/</i><button type="button" aria-label={`Show the ${all.length - 4} steps between`} onClick={() => setWholeLine(true)}>{all.length - 4} more</button></span> : null) : <span key={q.id}>{i > 0 && <i aria-hidden="true">/</i>}<button type="button" aria-current={q.id === root || undefined} onClick={() => { setRoot(q.id); onPick(q.id); }}>{q.n}</button></span>)}</p>
         <div className={css.tree} ref={box}>
           <svg ref={svg} width={w} height={H} role="group" aria-label={`Branches of ${view.root.n}`}>
             {ticks.map(t => <g key={t.m} className={css.tick}><line x1={X(t.x)} x2={X(t.x)} y1={20} y2={H - 14} /><text x={X(t.x)} y={13} textAnchor={t.x < 0.02 ? 'start' : t.x > 0.98 ? 'end' : 'middle'}>{t.m === 0 ? 'today' : agoWords(t.m).replace(' years ago', '')}</text></g>)}

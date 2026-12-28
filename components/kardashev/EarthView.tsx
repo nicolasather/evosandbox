@@ -65,6 +65,22 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 /** height of the eye, in Earth radii, at which the facts appear (the tab opens at about 2.3) */
 const STORY_AT = 2.05;
 
+/** One button to every other place of the tab, so that the globe has the page. */
+function Doors({ places, road, onRoad }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void }) {
+  const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
+    window.addEventListener('pointerdown', away, true); window.addEventListener('keydown', key, true); return () => { window.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', key, true); };
+  }, [open]);
+  return (
+    <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
+      {road && <button type="button" onClick={onRoad}>Pause</button>}
+      {open && <ul>{places.map(([n, line, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><b>{n}</b>{line}</button></li>)}</ul>}
+    </nav>
+  );
+}
+
 export function EarthView({ engine, version, onOpen }: { engine: Engine; version: number; onOpen?: (id: string) => void }) {
   const touch = useCoarsePointer();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
@@ -255,8 +271,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? world.events.map(e => ({ id: `${e.at}${e.n}`, at: placeOf(e.at), text: e.n })) : []), [world]);
   const yearLine = year.forecast ? `Around ${yearText(year.year)}, if energy use keeps growing ${(model.forecast.growthPerYear * 100).toFixed(2)}% a year` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
+  const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space;
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors ? (road ? 'run' : '') : undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
@@ -280,23 +297,22 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         <div className={css.read}>
           <h2>{past ? 'Your world, back then' : 'Kardashev scale'}</h2>
           <p className={css.k}><span ref={num} data-testid="k-value">{k.toFixed(4)}</span></p>
-          <p className={css.year} data-testid="k-year">{yearLine}</p>
-          <p className={css.sub}>{power(wattsOf(k))}</p>
-          {name && lastId && <p className={css.last}>{name} <b>{gainText(model.gain.get(lastId) ?? 0)}</b>{why && <span>{reason(why)}</span>}</p>}
+          <div className={css.lead}><p data-testid="k-year">{yearLine}</p>
+            {!past && <p className={css.next} data-testid="k-next">At {next.k.toFixed(1)}: {next.name}.{next.count === 1 ? ' One essential comes by itself.' : next.count > 1 ? ` ${next.count} essentials come by themselves.` : ''}</p>}
+          </div>
           {gone.length > 0 && <p className={css.gone} data-testid="k-gone">{gone.slice(0, 4).map(g => <span key={g}>{g}</span>)}</p>}
-          {!past && (
-            <p className={css.next} data-testid="k-next">
-              {Number.isFinite(limit) && <span>Your world can make things from up to {yearText(limit)}.</span>}
-              <span>At {next.k.toFixed(1)}: {next.name}.{next.count === 1 ? ' One essential comes by itself.' : next.count > 1 ? ` ${next.count} essentials come by themselves.` : ''}</span>
-            </p>
-          )}
+          <details className={css.more}><summary>More about this world</summary>
+            <p>{power(wattsOf(k))}</p>
+            {!past && Number.isFinite(limit) && <p>Your world can make things from up to {yearText(limit)}.</p>}
+            {name && lastId && <p className={css.last}>{name} <b>{gainText(model.gain.get(lastId) ?? 0)}</b>{why && <span>{reason(why)}</span>}</p>}
+          </details>
         </div>
       )}
       </div>
 
       <EarthStory year={y} k={k} shown={load === 'ready' && close !== 'far' && !visit && !world && !space && ahead === null} near={close === 'street'} touch={touch} deep={deep !== null} until={deep !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
-      {load === 'ready' && !visit && !world && !lab && !zoo && !space && <nav className={css.doors} aria-label="More about the Earth and its neighbours"><button type="button" onClick={() => setZoo({})}>The animals</button><button type="button" onClick={() => setLab({})}>Life on Earth</button><button type="button" onClick={() => goWorld('mars')}>The planets through time</button><button type="button" onClick={() => flyOut({ far: true })}>The galaxy</button><button type="button" onClick={pressPlay}>{road ? 'Pause' : 'Play the road to 3'}</button></nav>}
+      {doors && <Doors road={road !== ''} onRoad={pressPlay} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Family tree, food webs, how they change', () => setLab({})], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', 'One possible future, by itself', pressPlay]]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
       {lab && <LifeLab engine={engine} species={lab.species} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
@@ -314,7 +330,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
       <p ref={view} className={css.scale} />
       <p ref={credit} className={css.credit}>Sizes and distances are squeezed to fit. Planet maps: Solar System Scope, CC BY 4.0</p>
-      <p className={css.hint} data-off={touched || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the whole galaxy.' : 'Drag to turn. Scroll in as far as the streets, or out to the whole galaxy.'}</p>
+      <p className={css.hint} data-off={touched || close !== 'far' || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the whole galaxy.' : 'Drag to turn. Scroll in as far as the streets, or out to the whole galaxy.'}</p>
     </section>
   );
 }

@@ -10,7 +10,7 @@ import css from './AnimalHall.module.css';
 export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFamily: (life: string) => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), dots = useRef<HTMLDivElement>(null), hall = useRef<Hall | null>(null), close = useRef<HTMLButtonElement>(null), strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
-  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [touched, setTouched] = useState(false);
+  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [touched, setTouched] = useState(false), [kin, setKin] = useState(false);
 
   useEffect(() => {
     const marks = (m: readonly Mark[]) => { const el = dots.current; if (!el) return; m.forEach((k, i) => { const n = el.children[i] as HTMLElement | undefined; if (!n) return; n.style.transform = `translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0)`; const off = k.show ? '' : '1'; if ((n.dataset.off ?? '') !== off) { if (off) n.dataset.off = '1'; else delete n.dataset.off; } }); };
@@ -19,7 +19,7 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
   }, []);
   useEffect(() => { let off = false; const h = hall.current; if (!h) return; void h.load(b).then(ok => { if (!off) setState(ok ? 'ready' : 'failed'); }); const row = strip.current, one = row?.children[at] as HTMLElement | undefined; if (row && one) row.scrollLeft = one.offsetLeft - row.offsetLeft - (row.clientWidth - one.clientWidth) / 2; return () => { off = true; }; }, [b, at]);
 
-  const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); hall.current?.person(false); }, []);
+  const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); setKin(false); hall.current?.person(false); }, []);
   const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
@@ -48,9 +48,9 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
           <div className={css.acts}>
             {b.size[1] > 0.3 && <button type="button" aria-pressed={person} onClick={() => { hall.current?.person(!person); setPerson(!person); }}>Beside a person</button>}
             {b.clips?.map(([id, word]) => <button key={id} type="button" aria-pressed={clip === id} onClick={() => { const n = clip === id ? null : id; setClip(n); hall.current?.play(n); }}>{word}</button>)}
-            {b.life && <button type="button" onClick={() => onFamily(b.life!)}>Its family tree</button>}
+            <button type="button" aria-expanded={kin} aria-pressed={kin} onClick={() => setKin(o => !o)}>Its family</button>
+            {kin && <div className={css.kin}><p>{b.kin}</p>{b.life && <button type="button" onClick={() => onFamily(b.life!)}>Its family tree</button>}</div>}
           </div>
-          <details><summary>Beside its kin</summary><p>{b.kin}</p></details>
         </section>
       )}
 
