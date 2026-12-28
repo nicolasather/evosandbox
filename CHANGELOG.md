@@ -3,6 +3,7 @@
 - The road of time goes on to 765,118. In 2378 it climbs off the ground, through the clouds into space, and then follows where people might live: a wheel town, the inside of a turning cylinder, a ring without a roof, shells of machines round the Sun, a world of a red star, a black hole, outside the galaxy, and home.
 - 121 new items with 484 ways, each with a drawing of its own (`tools/kardashev-items`). Known things, hypotheses and imagined ones are told apart in their text.
 - The Type III item is back. Like Type II it cannot be made by hand and comes by itself.
+- On a slope the deck, its railings and the cars lean with the road.
 - The Dyson sphere stands in 5118 instead of 2300, and 21 older items that used it before that time use a swarm that is still growing.
 - Corrected or added: 29 texts of items, 6 lines of news, 28 new ones, 14 facts, 4 predictions and 3 events of the sky on the Earth tab.
 

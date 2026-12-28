@@ -315,6 +315,10 @@
   {"id": "kd_hundred_billion_swarms", "year": 764820, "basis": "A guess: the year of the item, on the scale of Kardashev"},
   {"id": "kd_letter_to_andromeda", "year": 764910, "basis": "A guess: the year of the item, on the scale of Kardashev"},
   {"id": "kd_road_home", "year": 765010, "basis": "A guess: the year of the item, on the scale of Kardashev"},
-  {"id": "kardashev_type_iii_civilization", "year": 765118, "basis": "A guess: a border that moves at a tenth of the speed of light has reached the rim of the galaxy"}
+  {"id": "kardashev_type_iii_civilization", "year": 765118, "basis": "A guess: a border that moves at a tenth of the speed of light has reached the rim of the galaxy"},
+  {"id": "kd_sky_soil", "year": 2410, "basis": "A guess: the year of the item, on the scale of Kardashev"},
+  {"id": "kd_type_ii_day", "year": 5118, "basis": "A guess: the year of the item, on the scale of Kardashev"},
+  {"id": "kardashev_type_ii_civilization", "year": 5118, "basis": "A guess: the year of the item, on the scale of Kardashev"},
+  {"id": "kd_supernova_watch", "year": 4760, "basis": "A guess: the year of the item, on the scale of Kardashev"}
 ]
 }
