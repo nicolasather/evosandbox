@@ -10,7 +10,7 @@ const year = new Map([...playDb.nodes, ...(playDb.states ?? [])].map(n => [n.id,
 /** Nothing closer in time exists for these yet (see the list of items to add). The list may only get shorter. */
 const STILL_JUMPING = 0;
 /** Things with one to three ways since the absurd items were taken out (27/12/2026). The number may only go down. */
-const STILL_SHORT = 4489;
+const STILL_SHORT = 3052;
 
 describe('the era rule', () => {
   it('narrows as the result gets younger, and widens again for far guesses', () => {

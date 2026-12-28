@@ -1,3 +1,8 @@
+## 353 new ingredients (2026-12-28)
+- `data/recipe-cards/new_items.json`: 353 things of their own time (wells, looms, lenses, guild rolls...), each with a year, a line of text and four ways. Years are estimates, not sourced. 180 have no drawing of their own yet.
+- 1,255 items that were short now have four ways. 3,052 items still have fewer than four, down from 4,489.
+- 182 more items whose name is no thing ("Medieval lob") are out (`waiting.json`). About 1,590 stay because other items are made from them.
+
 ## The eight Span lists (2026-12-27)
 - 109,806 things from the lists numbered 237130-357129 (`data/expansion/span120k`), four ways each, years no later than 1,000,000 CE. 315,008 things in all.
 - Left out and listed in `left_out.json`: 1,746 repeated names, 8,448 dated before their kind could exist.

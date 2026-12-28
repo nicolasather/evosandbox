@@ -1,0 +1,610 @@
+15 A small band of parents, children and cousins who live together.
+35 A fire kept burning in one spot of the camp.
+57 A person from a band nobody here knows.
+69 The deep quiet far inside a cave.
+73 A soft hammer cut from the base of a deer's antler.
+77 Words said to the bear before the hunt.
+94 A starchy root dug up and roasted.
+98 A grave where the dead were covered with red ochre.
+99 A cave whose walls carry painted animals.
+116 Two people who stay together and raise children.
+138 A thought that has not been tried yet.
+156 A person who leads the others in song.
+159 A person who twists plant fibre into cord.
+161 Flat bread baked on hot stones from wild grain.
+187 A small prank that makes the camp laugh.
+206 A fire pit where yellow ochre is heated until it turns red.
+209 Long coarse hair from a mammoth's coat.
+215 A clay pot hardened in an open fire.
+216 A promise kept because everybody heard it.
+250 The aurochs, the large wild ancestor of cattle.
+255 The end of a life.
+257 A clash of words over food, tools or people.
+264 A carved figure with a man's body and a lion's head.
+280 The body of a person, from head to foot.
+282 A twig chewed at one end until it frays into a brush.
+291 A small stone blade blunted on one edge to spare the fingers.
+298 A hunter who reads footprints and broken grass.
+306 The trunk of a tree brought down by wind or age.
+330 Several bands meeting in one place for a few days.
+334 A wolf that lives beside people, on its way to being a dog.
+343 A ball of hide stuffed with grass or hair.
+360 Lines spoken to a beat, easy to remember.
+366 Warm, shallow salt water near the shore.
+397 A box folded from a sheet of bark.
+419 A stick in the ground whose shadow shows the time of day.
+421 A covered ditch dug to catch large animals.
+423 A game played with pebbles on lines drawn in the dirt.
+455 Dry moss spread thick to sleep on.
+456 A hollowed stone in which seeds are crushed.
+469 A low tune hummed to a baby.
+474 A person who grinds ochre and mixes it with fat.
+557 The dim light just after the sun goes down.
+562 The open flower of a wild plant.
+564 A song everybody around the fire knows.
+582 A long bone from an animal's leg, full of marrow.
+591 A flat stone on which grain is ground.
+596 A bone with rows of cuts that keep a count.
+604 An old person whose memory guides the band.
+611 A flint blade glued and tied into a handle.
+617 A piece of ochre scratched with a pattern of crossed lines.
+625 A group of hunters who set out together.
+628 The person the camp listens to in hard times.
+631 A dry pod whose seeds rattle when shaken.
+633 Rolling fibre on the thigh to make thread.
+634 A story of how the world and the people began.
+637 Water turning back on itself behind a rock.
+2 A trimmed log of juniper, slow to rot.
+6 A hard green stone polished into axes.
+13 The people of one long timber house.
+27 A flower grown for its oily seeds.
+33 Fresh water drawn from a dug well.
+45 A baby wrapped tightly in cloth.
+102 The person who settles matters in a village.
+108 A knife of copper hardened with a little arsenic.
+109 A traveller who carries obsidian from village to village.
+126 An old villager who speaks at the council.
+137 A stone hammer with a groove for its handle.
+150 Cord twisted from the inner bark of the linden.
+207 A person in another village with whom goods are exchanged.
+212 A high peak that keeps its snow all year.
+219 A person who keeps clay tokens to count goods.
+221 A song sung while the grain is cut.
+241 A tale of a great flood and the few who lived.
+272 An early farmed wheat whose grains stay in their husks.
+293 Meat of hunted animals, dried in the wind to keep.
+294 The bright, shallow water over a coral reef.
+305 A temple raised from sun-dried bricks.
+336 The bright planet seen after sunset, called Venus today.
+348 Juniper twigs burned for their sweet smoke.
+357 Hours of the night when somebody stays awake to guard.
+375 The thin, cold air of high ground.
+378 A goat's skin scraped and treated until it is soft.
+385 A person who shapes and drills beads.
+391 A brick on which a woman knelt to give birth.
+407 One of the first great cities, built of mudbrick.
+409 A clay ball that sealed counting tokens inside.
+412 Wool pressed and wetted until it holds together.
+422 A dog that keeps the flock together.
+429 A cloak covered with rows of feathers.
+432 A group of trees no one may cut.
+444 A tale about a clever animal who fools the strong.
+460 A person who paints patterns on pots.
+470 The deep hum of a flat board whirled on a cord.
+542 A bone comb that pushes the threads together on a loom.
+547 The skill of weaving reeds and twigs into containers.
+551 A length measured from the elbow to the fingertips.
+555 A clay drum shaped like a goblet with a skin on top.
+575 A horse kept by the herders of Botai on the steppe.
+589 Milk from a mare, often left to ferment.
+601 A person who lived on after a hole was cut in the skull.
+607 Rope twisted from the stems of papyrus.
+609 A carved stone pressed into clay to mark an owner.
+621 A body kept for ages by the acid water of a bog.
+622 The breath a player blows through a reed flute.
+623 A ring of tall stones set upright in the ground.
+629 A person who follows the stars through the year.
+632 A person who keeps the old stories by heart.
+1 Sweet-smelling timber shipped from the mountains of Lebanon.
+7 A scribe trained in a Sumerian tablet school.
+10 A friend bound by a promise to stand together.
+23 A hymn from Ugarit written down with its music.
+25 The family and servants of a king.
+29 A block of very hard dark stone for royal statues.
+42 A clay letter sent between kings and the court of Egypt.
+60 Strips of linen used to wrap the dead in Egypt.
+61 Strong rope twisted from halfa grass.
+76 The fire on which offerings are burned.
+80 A quarrel between two cities over their fields.
+81 Fields that belong to a temple.
+87 A tale of a man who leaves home and comes back.
+100 Cloth dyed with a colour taken from sea snails.
+103 A tall reed of the Nile from which writing sheets are made.
+134 A field watered by a channel from the river.
+151 A hammer with a head of cast bronze.
+163 An ankle bone of a sheep, thrown like a die.
+169 A sea trip sent by Hatshepsut to fetch incense and trees.
+179 A village of the workers who cut royal tombs.
+184 A show of leaping over a bull, painted at Knossos.
+200 Fine thread unwound from the cocoon of a silkworm.
+205 A pole topped with the sign of an early Egyptian king.
+224 A palm trunk laid across the walls to hold a roof.
+235 A carved leg that holds up a table.
+237 An artist who paints the walls of tombs.
+243 A woman who wove cloth for the trade with Kanesh.
+244 Clay records of the grain and animals of a temple.
+258 A drum with a skin at each end of a round body.
+265 A round, fragrant seed used in food and medicine.
+300 A learned priest who copies books in an Egyptian temple.
+303 A thin bronze blade for shaving.
+309 A thick jelly boiled out of bones and skin.
+320 A carved stone that records a gift of land in Babylonia.
+341 A garden with a wall, a pool and fruit trees.
+356 A message carried by a runner for the king.
+363 Two pans hanging from a beam, used for weighing.
+370 The first part of the night, counted by the stars.
+371 River water that covers the fields each year.
+372 A stone vessel that tells time as water runs out.
+390 A red bead with white lines burned into it.
+408 Clay cleaned by letting its coarse grains sink in water.
+424 A board game for two players with twenty squares.
+428 The spring day when day and night are equally long.
+437 A deep grave at Mycenae filled with gold.
+439 The curved horn that forms an arm of a lyre.
+445 A Sumerian proverb that made people laugh.
+471 A river land with several cities and their fields.
+478 A boy who learns the work of a metal smith.
+507 An Egyptian board of thirty squares.
+520 The tents and lines of an army on the march.
+525 A small lion used as a playing piece.
+527 A chisel of copper made hard with arsenic.
+545 Strong cord made from the tendons of animals.
+546 A cow with a hump, at home in hot lands.
+579 A brick city with straight streets by a river.
+597 A priestess who asks the god for an answer.
+606 A king who claims the same land or throne.
+612 A collection of old hymns in Sanskrit.
+616 A workshop where metal is melted and cast.
+635 A drop of hardened tree resin from the Baltic shore.
+636 The voice in which a god was thought to speak.
+3 A king who rules many lands from one throne.
+4 A foreigner bound to a family by shared meals and gifts.
+17 A dense, pale wood that takes fine carving.
+24 Clean water where it leaves the ground.
+43 A prayer said while wine is poured out for the gods.
+46 Fine goat leather later made famous by Cordoba.
+53 A song that keeps a group working in time.
+56 A pale stone laid down by hot springs near Rome.
+83 A hammer with a forged iron head.
+85 A high mountain where gods were said to live.
+111 A collection of old songs written down together.
+113 Rough cord made from esparto grass.
+118 A way to draw one sure statement from two others.
+121 A tiny sharp-tasting seed.
+144 A number that no fraction can write, such as the root of two.
+152 A swift horse from Ferghana, prized in Han China.
+168 A house built around a court with columns.
+178 An open-air theatre cut into the side of a hill.
+189 A sewing needle made of iron.
+220 A promise not to speak for a time.
+231 A Greek dance done in armour.
+251 A planned city by the sea with straight streets.
+260 A fence woven from thin branches between stakes.
+262 Hot glass blown through a tube into a thin vessel.
+297 A free man with the rights of the city of Rome.
+301 A speech that honours those who died in war.
+312 A sky watcher of Babylonia who predicts eclipses.
+313 The autumn weeks when olives are shaken from the trees.
+317 A marble statue that shows only the body.
+322 A fire kept by guards through the night.
+324 A wheel of hard cheese from sheep's milk.
+329 A heavy loaf baked from emmer flour.
+335 A Roman board game of capture, played like soldiers.
+345 A shield covered with layers of ox hide.
+349 The account of a Greek army's long march home.
+359 The person who prepares a chorus for the stage.
+362 A mounted herder of the steppe.
+394 A bone point for writing on wax.
+398 A box of cedar that keeps cloth safe from moths.
+405 An iron chisel for cutting stone.
+425 Snow piled up by the wind.
+427 A scholar who compares copies of Homer and marks errors.
+430 The great festival of Athena in Athens.
+433 The fire in which iron ore turns into a spongy lump.
+435 A scroll that builds geometry from a few rules.
+436 Spelt grain beaten free of its straw.
+443 The idea that things copy a perfect pattern.
+447 A stone seat over a running drain.
+481 The royal library of clay tablets at Nineveh.
+487 A great city behind thick brick walls.
+491 A table where coins were tested, changed and lent.
+508 A wooden board coated with wax for notes.
+514 A flat cake of roasted barley meal.
+526 A playing piece in the shape of a chariot.
+536 Glossy red Roman pottery made in moulds.
+538 A warm cloak of thick felt.
+553 An argument held in public in the market square.
+561 A field left empty for a year to recover.
+566 A person who seeks safety at an altar.
+570 Small stones packed under the paving of a road.
+586 A list that names each year after an official.
+590 Goat's milk turned thick for making cheese.
+595 A musical scale tuned by simple ratios.
+598 Daily news of Rome posted in public.
+610 A spy of the kind described in The Art of War.
+615 Fine gold wire bent into lace-like patterns.
+48 A patterned wood from North Africa, loved for Roman tables.
+63 A writer who draws up contracts for a fee.
+107 A hammer with a split end that pulls nails.
+122 A child left by its parents and raised by others.
+160 An axle greased with animal fat.
+195 The seed of a plant grown to feed horses.
+211 A teaching that all things flow from the One.
+227 A new capital with walls, markets and a harbour.
+246 A basket woven from willow shoots.
+252 A very thin cotton cloth from India.
+276 A table with a marble top from a rich Roman house.
+287 The small flame of an oil lamp.
+374 A masked dancer who tells a story without words.
+384 A room of papyri recording who paid their taxes.
+386 A craftsman who sets small stones into pictures.
+404 A light cup covered with many coats of tree lacquer.
+410 A thin wooden sheet with a letter from a Roman fort.
+426 A great earthquake that struck Antioch in Trajan's reign.
+431 A bar of iron with teeth for smoothing metal.
+440 A horn carved from an elephant's tusk.
+458 A hermit who lived and prayed in the desert of Egypt.
+466 A free man of a busy Roman town.
+476 Ground almonds mixed with honey.
+494 Barley with its hard skin rubbed off.
+509 A description of the body based largely on animals.
+518 A bronze bucket with a handle.
+529 A chant of the church of Milan.
+580 Ink made of pine soot and glue.
+588 A Greek book on plants and drugs by Dioscorides.
+44 Heavy pine timber for a Norse church.
+82 Rich milk from sheep, good for cheese.
+88 A Gospel book with painted and gilded letters.
+141 A law code of the Franks.
+153 A small cake of very pure, hard steel.
+185 Glass painted with a metallic shine.
+186 A hymn of thanks sung in Latin.
+188 Greek logic studied and extended in Baghdad.
+193 A short prayer said at a fixed hour of the day.
+196 Silk woven in the workshops of Constantinople.
+213 Rag paper made at Samarkand.
+239 A thinker who serves at a king's court.
+259 Colour mixed with egg yolk.
+269 A list of rents owed to a monastery.
+285 Bone dice used in the wine houses of Tang China.
+308 A cut stone taken from a Roman ruin and used again.
+316 A blanket woven from llama wool.
+396 A short, strong bow of wood, horn and sinew.
+400 An alloy of copper with plenty of tin that rings well.
+401 A grave in which a ship was buried with its lord.
+406 A thick chisel for cutting square holes in wood.
+415 A thin iron fish that floats and points south.
+479 A scholar paid to read, translate and write.
+485 An astronomer who measures the year for a ruler.
+488 A little sour milk that starts the next batch.
+489 A city laid out as a circle around a palace.
+511 The line between English and Danish law in England.
+539 Thick woollen cloth that served as money in the north.
+541 A cup made from half a coconut shell.
+558 A round house on a small island in a lake.
+559 A farmer who turns wet, heavy soil with a deep plough.
+603 A trader of the Silk Road from Central Asia.
+614 A steady wind that sailors could rely on.
+627 A long kiln that climbs a hillside.
+5 Water blessed by a priest.
+9 A heavy hammer lifted by a water wheel.
+11 A book that lists every field and its owner.
+38 A king whose lords hold land in return for service.
+47 A Latin song of wandering students.
+62 A family that runs a trading house.
+64 Oak sawn so that the board stays flat.
+92 Rich milk from the yak of the high plateau.
+93 Strong rag paper from an Italian town, sized with gelatine.
+110 A string of beads for counting prayers.
+112 A small silver coin of everyday trade.
+128 A thick rope of hemp for ships.
+149 A city built around great stone temples.
+170 Fibonacci's book that spread the Hindu-Arabic numerals.
+190 A needle rubbed with lodestone so it points north.
+199 A notched stick split in two to record a debt.
+204 A spear with a tube of burning powder.
+247 A hive made of coiled straw.
+266 A strong horse trained to carry a knight.
+318 The bones of a saint kept in a shrine.
+327 A tall church of pointed arches and coloured glass.
+333 A die weighted to cheat.
+338 A fine file for finishing armour.
+347 The hunger that follows a lost harvest.
+351 Land held in return for service to a lord.
+364 A cloth that covers a woman's head and neck.
+367 Patterned silk from the Italian town of Lucca.
+399 Brass vessels hammered in the Meuse valley.
+403 Hot-burning charcoal from oak or beech.
+434 A book that describes lands, seas and cities.
+451 A list of the members of a guild.
+459 A man who calls out the news in the streets.
+473 Adding numbers written one under the other.
+548 A swinging bar that keeps an early clock in time.
+552 A lively dance tune of the Middle Ages.
+567 An iron forge blown by falling water.
+587 A long stone bridge with houses on it.
+14 A merry friend at the table.
+22 Oak darkened by long years in a bog.
+40 A song in which several voices follow a new notation.
+50 A clerk who writes the letters of a king.
+52 A fine steel needle for sewing.
+84 A long-handled hammer against plate armour.
+89 The contract between a master and a young learner.
+120 The rope pulled to ring a church bell.
+135 A bright spring flower grown in Ottoman gardens.
+146 A large oven shared by a whole village.
+162 A slow, gliding dance of the court.
+165 A clay pot of burning oil thrown in war.
+191 Paper with a faint mark seen against the light.
+210 The hunger inside a town cut off by an army.
+222 A pale limestone from the south coast of England.
+249 A tall yew bow used by English archers.
+263 A goat with long, silky hair.
+268 A king who builds towns, walls and castles.
+307 A high part sung by a man.
+326 A pointed steel chisel for rough shaping of stone.
+331 The Sun fully covered by the Moon.
+346 Soft, thick leather dressed with oil.
+393 A large copper vessel for boiling beer.
+395 A small bone weight that holds a thread of lace.
+413 A gold coin of Florence trusted across Europe.
+517 A round pin that holds a cloak.
+549 The toothed wheel that lets a tower clock tick.
+572 A hanging bed of the Caribbean islands.
+624 Copper from the great mine at Falun in Sweden.
+16 A printed sheet with the words of a popular song.
+31 A small hammer for shaping gold and silver.
+37 A slow, stately dance in pairs.
+49 A small, cheap printed copy of a play.
+66 A fine steel needle sold as Spanish work.
+97 A table with leaves that slide out.
+119 A way of teaching logic with branching charts.
+148 A strip of brass for measuring and drawing lines.
+157 The winter when people walked on the frozen Thames.
+166 A flute held sideways.
+177 A sailor who reached land after his ship was lost.
+208 A garden of healing plants for students of medicine.
+218 Salt dried from the sea by the sun.
+226 A folding board with inlaid squares for several games.
+267 A proud horse bred in the south of Spain.
+270 Strong light against deep shadow in a painting.
+271 A friar who goes barefoot or in sandals.
+278 An astronomer who turns a telescope to the sky.
+299 A very fine balance for testing gold and silver.
+325 A round Dutch cheese that travels well.
+340 A furnace whose flame never touches the fuel and metal together.
+344 A broad leaf dried for smoking.
+361 A set of sonnets that belong together.
+411 A locksmith who makes small clocks with springs.
+417 A heavy curtain that keeps a bed warm.
+510 A drawing of the human skeleton from a famous anatomy book.
+528 Groups of singers who answer each other across a church.
+530 Three notes sounded together.
+531 A hymn the whole congregation can sing.
+534 A town that grew up beside a silver mountain.
+540 A dense woollen cloth, shrunk and brushed.
+19 A plank of oily wood that resists water.
+51 A small, neat step of a court dance.
+72 Heavy, sparkling glass made with lead.
+101 An old story sung to a simple tune.
+129 A novel about a man alone on an island.
+183 A glazed cotton printed with flowers.
+223 White sugar moulded into a tall cone.
+229 A wooden paddle with the alphabet under clear horn.
+242 A theatre opened with the king's permission.
+248 A squat, dark glass bottle for wine.
+256 Two dice for a popular gambling game.
+273 Music for two high parts and a bass.
+281 A cheap alloy that looks like gold.
+288 Herring packed in barrels with salt.
+304 A teacher of steps and manners.
+354 A round library under a great dome.
+376 The gas later called carbon dioxide.
+379 A warm fur wanted by hat makers.
+383 An arch between two narrow openings.
+450 White light spread into colours by a prism.
+454 A book that explains motion with mathematics.
+468 The shaft that turns a ship's screw.
+569 A row of matching town houses in brick.
+577 A press that multiplies force with water.
+0 Sawn planks of pine or fir.
+8 Water filled with bubbles of gas.
+18 Smooth paper made on a fine woven mesh.
+20 A heavy hammer driven by a wheel or an engine.
+32 A song for one voice and piano.
+36 A king back on his throne after years of war.
+70 Thick, flat glass ground and polished for windows.
+75 A cheap weekly with pictures and useful knowledge.
+104 A strong rope of twisted iron wires.
+131 A small light basket for berries.
+142 Two glasses joined so that colours do not blur.
+145 A society that gives concerts by a large orchestra.
+167 A friend known only through letters.
+174 Bouncy gum from a tropical tree.
+176 Fine steel melted in clay pots.
+181 Very soft wool from merino sheep.
+197 A steam engine that rocks a great beam.
+225 A china head marked with supposed parts of the mind.
+230 A great crowd that demands the vote.
+232 A hollow sugar egg with a small scene inside.
+261 A file whose teeth were cut by a machine.
+275 Steam hot enough to drive a small, strong engine.
+277 A bridge arch set at an angle to the road.
+290 Tough iron rolled into bars and plates.
+295 A poem by Keats about a bird's song.
+323 A red stone carved with a tiny portrait.
+358 A painter of clouds, fields and rivers.
+373 Fresh yeast sold in blocks.
+420 A small top with letters or numbers on its sides.
+449 A letter carried anywhere in the country for one penny.
+452 A loom that lifts its threads for small patterns.
+457 The top of a high Alpine mountain.
+463 An iron hand press for printing.
+464 A written promise to pay on a set day.
+475 Algebra with whole tables of numbers.
+486 The people who listen in a concert hall.
+502 A sharp green berry from a thorny bush.
+503 A small Galapagos bird whose beak fits its food.
+543 A compass that lets you read and aim together.
+544 An agreement on work and wages.
+554 A deep trench dug by hand for a railway.
+565 An early strong battery with platinum and zinc.
+571 A flat iron plate for baking and frying.
+593 A machine that should run for ever, and never does.
+608 A shawl with curved drop patterns.
+12 Timber soaked in tar oil against rot.
+26 Glass shaped in a mould under pressure.
+28 Cheap paper made from ground wood.
+68 A ruler whose power is limited by law.
+71 A theatre lit by electric light.
+86 Steam heated again until it is quite dry.
+90 A power hammer that closes rivets.
+115 A dazzling light between two carbon rods.
+123 A poor child taught in a free school.
+125 Wire pulled thin for telegraph lines.
+130 A solid ball of rubber that bounces well.
+133 A British gold coin worth one pound.
+158 A road surface of crushed stone bound with tar.
+172 A thin hollow needle for injections.
+175 A steam engine that saves fuel with better valves.
+201 A light wheel held by thin steel spokes.
+233 Egg dried to a powder that keeps for months.
+236 A camera lens that is sharp to the edges.
+314 The rod-shaped germ that causes anthrax.
+337 A large, soft feather for hats.
+342 Gold from the creeks of the Yukon.
+350 A workshop where new machines are tried out.
+388 A bank where small savers keep their money.
+416 Very pure copper made with electric current.
+448 A law that limits working hours in factories.
+461 Edison's station that lit part of New York.
+506 A drop of blood spread thin on glass.
+522 Frozen carbon dioxide that turns straight into gas.
+532 A machine that plays music for a coin.
+535 A city of steel frames, lifts and railways.
+537 A wall clock with a small bird that calls the hour.
+563 A climbing flower with a sweet scent.
+573 A harpoon that bursts inside the whale.
+576 A hunter of the great herds of the plains.
+584 A few lines on the back of a card.
+594 A whole line of type cast in one piece.
+599 Fried noodles with vegetables and meat.
+605 A radio wave made by a spark.
+630 A medal for the winner at the Olympic Games.
+21 Electric power that comes into the house by wire.
+30 Thin layers of wood glued across each other.
+58 A quiet fan turned by an alternating current motor.
+65 A bright lamp with a tungsten thread.
+106 A flat sheet of glass pulled from the melt.
+132 A coil that helps telephone calls travel far.
+140 A king of the years before the First World War.
+147 A great ship that carries passengers across the ocean.
+154 A laboratory for the study of atoms and rays.
+155 A band that plays for dancers in a hotel.
+194 An office worker who writes speech down and types it.
+203 A golf ball whose dimples make it fly farther.
+217 A pump that fills cars with fuel.
+228 A silky cloth made from wood fibre.
+311 A coin machine for a minute of fun.
+315 Salted beef sealed in a tin.
+328 A clock driven by electricity.
+381 A piece of railway rail used as a small anvil.
+387 An asteroid that passes close to the Earth.
+392 A picture that shows the bones inside a hand.
+418 A town with every light put out.
+442 A long line of people who wait for free bread.
+462 A power house driven by the great falls.
+482 A store that keeps old films from being lost.
+500 A beer with almost no alcohol.
+533 A circus with three shows at the same time.
+583 A sharp lens built from four pieces of glass.
+592 A house surrounded by water.
+613 A woman who fights for the right to vote.
+34 A hard board pressed from wood fibre.
+54 High wires that join all the power stations of a country.
+95 A very hard material for cutting steel.
+114 A fast dance born in Harlem.
+117 A child sent from the city to safety in wartime.
+136 Glass that does not fall apart when it breaks.
+182 A code-breaking computer built in wartime Britain.
+192 A sealed pot that cooks quickly under steam.
+214 Paper that copies writing without a carbon sheet.
+279 A dish of the mould that gives penicillin.
+286 An open field for games.
+296 Pure crystals of the hormone insulin.
+302 Stone dust and cement cast into blocks.
+321 A small camera for 35 mm film.
+339 A heavy wheel that stores energy for a bus.
+352 A law that created work in the Depression.
+355 A light, strong sheet of aluminium alloy.
+380 A rod antenna that points at one station.
+389 A flat boat that lands soldiers on a beach.
+402 A wire basket on wheels for a shop.
+441 A house rented out by the town.
+446 Text made by guessing the next word from the last ones.
+467 A screw with a cross in its head.
+498 A French beach where the Allies landed.
+499 A slim bearing with thin rollers.
+512 A paper box for milk.
+618 A list of steps a simple machine can follow.
+619 A long-lasting dry battery.
+626 A growing chick seen inside the egg.
+59 A queen whose crowning was watched on television.
+78 Steel made by blowing oxygen through molten iron.
+91 A room with almost no dust, for delicate work.
+105 A telephone exchange that connects calls with moving bars.
+127 Paper that turns dark where it is heated.
+139 Five players of fast, clever jazz.
+180 A smooth board pressed from fine wood fibre.
+202 A bare wire wound tightly around a square post.
+253 Cotton that dries smooth without ironing.
+254 A pure crystal grown for clocks and radios.
+274 The first great stadium with a roof.
+283 A person who builds things at home.
+319 A screw that bone grows onto.
+332 A tube that turns a faint flash into a strong signal.
+353 A lens that brings things closer without moving.
+382 A cabinet with an early video tennis game.
+414 A small coin of Britain's new money.
+465 A reed for wind instruments that never dries out.
+477 A chimpanzee who learned signs with her hands.
+490 A small ball that bounces almost as high as it falls.
+496 A small battery that keeps its power for years.
+501 An electric bell with two notes.
+504 A falcon harmed by a farm poison.
+513 The trumpets and trombones of a band.
+515 A soft loaf made very quickly by machine.
+516 A soft implant used in surgery.
+574 A hard hat that protects a builder's head.
+578 A sudden change in how a science sees the world.
+581 Ink that machines can read on a cheque.
+585 A small, bright lamp filled with halogen gas.
+74 A neural network that learns from its own mistakes.
+79 A network that reads handwritten numbers.
+124 The desk computer that set the standard for others.
+173 A ring 27 kilometres long where particles met.
+234 Thin glass that resists scratches on a phone.
+310 An aircraft shaped to hide from radar.
+365 A thin screen that hangs on a wall.
+497 A light battery that can be charged again and again.
+505 A bleach that whitens without chlorine.
+521 A car with both an engine and an electric motor.
+524 A cello whose sound comes from an amplifier.
+560 A steel tank where microbes make insulin.
+164 A farmer who guides machines by satellite.
+198 Steel melted again from old cars and buildings.
+284 A tiny, cheap computer on one board.
+289 A port where machines move the containers.
+377 A plant that pulls carbon dioxide out of the air.
+493 A bank that lives in a phone.
+495 A barrel that collects rain from the roof.

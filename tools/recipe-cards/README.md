@@ -38,3 +38,11 @@ NEXT_PUBLIC_EXPANSION_3255=on npx jest lib/recipe-cards
 | CARD-11 | Một thứ cũ lặp trong quá 2 cách của món | Đổi bớt |
 
 Tắt để so sánh hoặc quay về cách cũ: `NEXT_PUBLIC_RECIPE_CARDS=off` rồi build lại.
+
+## Lượt 28/12/2026: thêm nguyên liệu (`formula/v2`)
+
+- `names.txt`, `d.txt`: tên, năm, mô tả của nguyên liệu đề xuất. `excl.json`: nguyên liệu bị loại vì chỉ có cách ghép gượng.
+- `t.txt`: thẻ loại cho nguyên liệu mới (`loại = nguồn | vật đi kèm`).
+- `run8.py`: công thức. Ngoài luật cũ còn: chỉ nhận đúng từ (không lấy cừu thay bò), và phần riêng trong tên phải gần nghĩa với món làm ra (Holy Water không phải nước thường).
+- Khi bỏ một món tên vô nghĩa, công thức tìm món cùng dòng thay chỗ. Không có món thay, hoặc bỏ đi làm món khác bị kẹt, thì giữ lại.
+- Chạy với `PYTHONHASHSEED=1`. Đường dẫn trong script đang trỏ vào thư mục làm việc của Claude, phải sửa trước khi chạy ở máy khác.
