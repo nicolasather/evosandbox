@@ -16,8 +16,9 @@ async function getJson<T>(name: string): Promise<T> {
 }
 
 async function addArt(art: PackedArt): Promise<void> {
-  const [{ EXTRA_ART }, { addLazyArt }] = await Promise.all([import('../processing/art'), import('../expansion/master/art')]);
+  const [{ EXTRA_ART }, { addLazyArt, addSameArt }] = await Promise.all([import('../processing/art'), import('../expansion/master/art')]);
   for (const id in art.text) if (!Object.prototype.hasOwnProperty.call(EXTRA_ART, id)) EXTRA_ART[id] = art.text[id];
+  addSameArt(EXTRA_ART, art.same ?? []);
   addLazyArt(EXTRA_ART, new Map(art.refs));
 }
 

@@ -17,6 +17,7 @@ async function main() {
   const { EXPANSION_IDS } = await import('../../lib/expansion/assemble');
   const { EXTRA_ART } = await import('../../lib/processing/art');
   const { EXPANSION_ART_REF } = await import('../../lib/expansion/assemble');
+  const { SAME_ART } = await import('../../lib/name-fix/renamed');
   const { BASE_ART } = await import('../../lib/play/baseArt');
   const { packDb } = await import('../../lib/play/codec');
   const { FIRST_ERAS } = await import('../../lib/play/load');
@@ -25,13 +26,16 @@ async function main() {
   // the opening film shows a few things from much later: their drawings come with the first download
   const { TUNNEL_OBJECTS } = await import('../../lib/intro/objects');
   const film = new Set<string>(TUNNEL_OBJECTS.map(o => o.id));
+  // a drawing that an early item borrows comes with the first download too
+  for (const n of playDb.nodes) if (first.has(n.era) && SAME_ART.has(n.id)) film.add(SAME_ART.get(n.id)!);
   const later = new Set(playDb.nodes.filter(n => !first.has(n.era) && !film.has(n.id)).map(n => n.id));
-  const art = { first: { text: {} as Record<string, string>, refs: [] as unknown[] }, later: { text: {} as Record<string, string>, refs: [] as unknown[] } };
+  const art = { first: { text: {} as Record<string, string>, refs: [] as unknown[], same: [] as unknown[] }, later: { text: {} as Record<string, string>, refs: [] as unknown[], same: [] as unknown[] } };
   const part = (id: string) => (later.has(id) ? art.later : art.first);
   // exactly what lib/glyphs would find: EXTRA_ART first, then data/art.json
   const drawn = new Set<string>();
   for (const id of Object.getOwnPropertyNames(EXTRA_ART)) {
     drawn.add(id);
+    if (SAME_ART.has(id)) { part(id).same.push([id, SAME_ART.get(id)]); continue; }
     const lazy = Object.getOwnPropertyDescriptor(EXTRA_ART, id)!.get;
     if (lazy) part(id).refs.push([id, EXPANSION_ART_REF.get(id as never)]);
     else part(id).text[id] = EXTRA_ART[id];

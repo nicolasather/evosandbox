@@ -1,3 +1,11 @@
+## With everything unlocked (2026-12-28)
+- Opening an exhibit no longer fails when the way back to the first materials is thousands of steps long (`lib/routes.ts` called itself too deep). At most 200 steps are drawn.
+- When the graphics card is reset, the browser refuses 3D to the page for a few minutes. The Earth now asks again by itself, and the message says so.
+
+## 1,637 names that were no thing (2026-12-28)
+- "Medieval lob" is now "Medieval high throw": a new name, a line of text that holds in the item's own year, and the drawing of an existing item that is no later than it. `data/name-fix/renamed.json`, `lib/name-fix/renamed.ts`.
+- Only what is shown changes: ids, ways, years and saved games stay. `NEXT_PUBLIC_RENAMED=off` gives the old ones back.
+
 ## Big saves (2026-12-28)
 - A save past 4,000,000 characters (about 30,000 discoveries) moves from `localStorage` to IndexedDB (`lib/save/store.ts`). The last `localStorage` save is kept there as `backup`. Before this the game stopped saving at about 36,000 discoveries without saying so.
 - If progress cannot be written or read, a message in Vietnamese says why and what to do. A big save that cannot be read is never written over.

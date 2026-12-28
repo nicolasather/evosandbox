@@ -28,32 +28,36 @@ export interface RoutePath {
 
 /** For every recipe of `node`, its ingredients and, when walked, the chain behind them. */
 export function routePaths(engine: Engine, node: Discovery): RoutePath[] {
-  const memo = new Map<string, Discovery[]>();
-
-  /** The shallowest way back to the primitives from `id`, ancestors first. */
-  const back = (id: string, guard: Set<string>): Discovery[] => {
-    const hit = memo.get(id);
-    if (hit) return hit;
-    const n = engine.get(id);
-    if (!n) return [];
-    if (guard.has(id)) return [];
-    guard.add(id);
-    let out: Discovery[] = [];
-    if (!n.primitive && n.rec?.length) {
-      let best: string[] | null = null, bd = Infinity;
-      for (const rec of n.rec) {
+  /** The way back from a thing goes through its shallowest recipe. */
+  const parents = new Map<string, string[]>();
+  const parentsOf = (n: Discovery): string[] => {
+    let best = parents.get(n.id);
+    if (best) return best;
+    best = [];
+    if (!n.primitive) {
+      let bd = Infinity;
+      for (const rec of n.rec ?? []) {
         const d = Math.max(...rec.map(i => engine.get(i)?.depth ?? 99));
         if (d < bd) { bd = d; best = rec; }
       }
-      if (best) {
-        const seen = new Set<string>();
-        for (const parent of best) for (const x of back(parent, guard)) if (!seen.has(x.id)) { seen.add(x.id); out.push(x); }
-      }
     }
-    out = out.filter((x, i, arr) => arr.findIndex(y => y.id === x.id) === i);
-    out.push(n);
-    guard.delete(id);
-    memo.set(id, out);
+    parents.set(n.id, best);
+    return best;
+  };
+
+  /** Everything behind these pieces, themselves included. A list of work, not a function that calls itself: with the whole
+   *  game unlocked the way back can be thousands of steps long. */
+  const back = (from: readonly string[]): Discovery[] => {
+    const seen = new Set<string>(), out: Discovery[] = [], todo = [...from];
+    while (todo.length) {
+      const id = todo.pop()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const n = engine.get(id);
+      if (!n) continue;
+      out.push(n);
+      todo.push(...parentsOf(n));
+    }
     return out;
   };
 
@@ -62,12 +66,7 @@ export function routePaths(engine: Engine, node: Discovery): RoutePath[] {
     .map((r, i) => ({ r, i }))
     .sort((p, q) => Number(q.r.found) - Number(p.r.found) || p.i - q.i)   // routes walked come first
     .map(({ r }, i) => {
-      let chain: Discovery[] = [];
-      if (r.found) {
-        const seen = new Set<string>();
-        for (const x of r.items.flatMap(i => back(i.id, new Set()))) if (!seen.has(x.id)) { seen.add(x.id); chain.push(x); }
-        chain = chain.sort((p, q) => (p.depth || 0) - (q.depth || 0) || p.no - q.no);
-      }
+      const chain = r.found ? back(r.items.map(x => x.id)).sort((p, q) => (p.depth || 0) - (q.depth || 0) || p.no - q.no) : [];
       return { index: i + 1, a: r.a, b: r.b, items: r.items, action: r.action, found: r.found, chain };
     });
 }

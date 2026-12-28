@@ -129,6 +129,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [engine, take]);
   useEffect(() => onEarthLost(() => { setLoad('loading'); setMaps(0); window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 800); }), []);
 
+  /* after a reset of the graphics card the browser refuses 3D to the page for some minutes: ask again until it is allowed */
+  useEffect(() => { if (load !== 'failed' || take > 14) return; const t = window.setTimeout(() => setTake(take + 1), 25_000); return () => window.clearTimeout(t); }, [load, take]);
+
   useEffect(() => {
     if (load !== 'ready') return;
     const s = earthHost().scene; if (s) syncEarth(s, engine, { made: deep !== null ? NOBODY : past ?? undefined });
@@ -212,7 +215,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
-      {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth could not start. Turn on hardware acceleration in your browser settings, then reload the page. Your progress is safe.</p>}
+      {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth has stopped and will try again by itself in a moment. If it is still away after five minutes, turn on hardware acceleration in your browser settings and reload the page. Your progress is safe.</p>}
 
       {world ? <PlanetRead p={world} at={moment} /> : age ? (
         <div className={css.read} data-testid="deep-read">

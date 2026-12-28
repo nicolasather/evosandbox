@@ -67,3 +67,8 @@ export function addLazyArt(into: Record<string, string>, refs: ReadonlyMap<strin
     Object.defineProperty(into, id, { get: () => (done ??= drawMaster(id, ref)), enumerable: false, configurable: true });
   }
 }
+
+/** Items that show the drawing of another item: looked up on first use, so nothing is stored twice. */
+export function addSameArt(into: Record<string, string>, same: Iterable<readonly [string, string]>, base: Readonly<Record<string, string>> = {}): void {
+  for (const [id, other] of same) Object.defineProperty(into, id, { get: () => into[other] ?? base[other], enumerable: false, configurable: true });
+}

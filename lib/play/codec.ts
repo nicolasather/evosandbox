@@ -23,7 +23,7 @@ export interface PackedDb {
   extra: number[];
 }
 
-export interface PackedArt { text: Record<string, string>; refs: [string, ArtRef][] }
+export interface PackedArt { text: Record<string, string>; refs: [string, ArtRef][]; /** [item, the item whose drawing it shows] */ same?: [string, string][] }
 
 /** Built from other fields when unpacking, or stored on their own. */
 const SPECIAL = new Set(['id', 'rec', 'uses', 'via']);

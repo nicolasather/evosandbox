@@ -153,6 +153,9 @@ function Closed({
 /** what the world news told about it, and the ways to its animals and planets: loaded with the first page opened */
 const ItemStories = dynamic(() => import('./news/ItemStories').then(m => m.ItemStories), { ssr: false });
 
+/** Steps of the way back that are drawn; a longer one says how many come before. */
+const CHAIN_SHOWN = 200;
+
 export function ExhibitPanel({
   engine, node, open, onOpen, onClose, onEarth,
 }: {
@@ -395,7 +398,8 @@ export function ExhibitPanel({
                   <details className="path-chain">
                     <summary className="mono">Trace it back · {p.chain.length} {p.chain.length === 1 ? 'step' : 'steps'}</summary>
                     <ol>
-                      {p.chain.map((c, i) => (
+                      {p.chain.length > CHAIN_SHOWN && <li className="mono">{p.chain.length - CHAIN_SHOWN} earlier steps</li>}
+                      {p.chain.slice(-CHAIN_SHOWN).map((c, i) => (
                         <li key={c.id} style={{ ['--i' as string]: i }}>
                           <button onClick={() => onOpen(c.id)}>
                             <Glyph node={c} locked={!engine.holds(c.id)} />
