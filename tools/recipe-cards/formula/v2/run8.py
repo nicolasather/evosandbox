@@ -235,7 +235,8 @@ for n in short:
     W[n['id']]=c
 short={n['id'] for n in short}
 raw={i:len(w) for i,w in W.items()}
-W={i:[q for q in w if okway(i,q)] for i,w in W.items()}
+# two things a player starts with never make a thing later than the Stone Age
+W={i:[q for q in w if okway(i,q) and not (B[i]['ds']>-10000 and all(p in prim for p in q))] for i,w in W.items()}
 taken={tuple(sorted(r)) for n in N if n['id'] not in fixed for r in n['rec'] if len(r)==2}
 free={i:[q for q in w if q not in taken] for i,w in W.items()}
 CORE={i for i in short if B[i]['g'] in('hand','eras')}   # the real things and the sources stay in the game whatever happens

@@ -2749,7 +2749,7 @@
 "ev_electric_piston_valve":[["b0_piston","locomotive"]],
 "erav_9515":[["c_camera","c_novel"],["c_camera","c_night"],["c_camera","exp28_magic_lantern"]],
 "erav_23662":[["satellite","transistor"],["satellite","telephone"]],
-"spree2_indus_balance":[["stone","wood"],["c_gold","ni_palm_trunk_beam"],["c_silver","ni_lebanon_cedar"],["c_merchant","ni_palm_trunk_beam"]],
+"spree2_indus_balance":[["c_gold","ni_palm_trunk_beam"],["c_silver","ni_lebanon_cedar"],["c_merchant","ni_palm_trunk_beam"]],
 "erav_16589":[["c_church","village"]],
 "mega_phoenician_caliper":[["lathe","ruler"],["lathe","nb_string"],["c_brass","chisel"]],
 "erav_10342":[["c_cylinder","c_rubber"],["b0_pump","c_rubber"],["c_screw","ni_crucible_steel_ingot"]],

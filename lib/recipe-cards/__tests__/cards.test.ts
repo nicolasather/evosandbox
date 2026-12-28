@@ -62,6 +62,11 @@ describe('ways the formula made', () => {
     const bad = Object.entries(MADE).filter(([id]) => all.has(id)).flatMap(([id, ways]) => ways.filter(w => w.every(i => all.has(i))).filter(w => w.includes(id) || !wayFits(id, all.get(id)!.ds, w.map(at))).map(w => `${id} = ${w.join(' + ')}`));
     expect(bad).toEqual([]);
   });
+  it('never makes a later thing of two starting pieces', () => {
+    const start = new Set(playDb.primitives);
+    const bad = Object.entries(MADE).filter(([id, ways]) => all.has(id) && all.get(id)!.ds > -10_000 && ways.some(w => w.every(i => start.has(i)))).map(([id]) => id);
+    expect(bad).toEqual([]);
+  });
   it('gives every new thing four ways', () => {
     expect(CARDNEW_NODES.filter(n => all.get(n.id)!.rec.length < 4).map(n => n.n)).toEqual([]);
   });
