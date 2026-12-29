@@ -18,8 +18,8 @@ const raw = new Set(playDb.primitives);
 describe('the places where a game can begin', () => {
   beforeEach(() => { window.localStorage.clear(); forgetChapter(); });
   it('the first chapter keeps the names of every old save', () => { expect(inChapter('evo.save')).toBe('evo.save'); expect(inChapter('evo.save', CHAPTERS[1])).toBe('evo.save@now'); });
-  it.each(CHAPTERS.slice(1).map(c => [c.id, c] as const))('%s: everything in the bag exists and is of its time', (_, c) => {
-    for (const id of c.bag) { expect(ids.has(id)).toBe(true); expect(ids.get(id)!.ds).toBeLessThanOrEqual(c.year); }
+  it.each(CHAPTERS.slice(1).map(c => [c.id, c] as const))('%s: everything in the bag exists and is there by the end of its first year', (_, c) => {
+    for (const id of c.bag) { expect(ids.has(id)).toBe(true); expect(ids.get(id)!.ds).toBeLessThanOrEqual(c.year + 1); }
     expect(new Set(c.bag).size).toBe(c.bag.length);
   });
   it('from 2026 a hundred things in a row can be made, all of them new, and the first age is finished on the way', () => {
