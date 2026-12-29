@@ -2,6 +2,7 @@ import cfg from '@/data/kardashev/config.json';
 import vitalFile from '@/data/timeline/vital.json';
 import humanity from '@/data/news/humanity.json';
 import world from '@/data/earth/world.json';
+import { AGES } from '@/lib/ages';
 import { sortDiscoveries } from '@/lib/chronology';
 import type { Discovery } from '@/lib/types';
 import rules from '@/data/kardashev/rules.json';
@@ -27,8 +28,8 @@ export interface Road {
   signs: readonly Sign[]; gates: readonly Gate[]; marks: readonly { thing: Thing; s: number }[]; length: number; /** the last find */ end: number; years: readonly { s: number; year: number }[];
 }
 
-const AGES = Object.entries(cfg.eras).filter((e): e is [string, { k: number; year: number; label?: string }] => typeof e[1] === 'object').sort((a, b) => a[1].k - b[1].k);
-const STARTS = AGES.slice(1).map(([id], i) => ({ id, year: AGES[i][1].year }));
+const PAST = Object.entries(cfg.eras).filter((e): e is [string, { k: number; year: number; label?: string }] => typeof e[1] === 'object').sort((a, b) => a[1].k - b[1].k);
+const STARTS = [...PAST.slice(1).map(([id], i) => ({ id, year: PAST[i][1].year })), ...AGES.map(a => ({ id: a.id as string, year: a.from }))];
 /** Every item on the road, with the year to use while its own record has none. */
 export const VITAL: ReadonlyMap<string, number> = new Map(vitalFile.vital.map(v => [v.id, v.year]));
 const LAST = 2026;

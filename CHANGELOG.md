@@ -5,6 +5,7 @@
 - Four dangers between today and Type I. The scale waits at each until three safeguards are found; nothing is lost.
 - One sign for waste heat, one line for the Barrow scale, a page of homes in space at one scale beside Hanoi and Vietnam, and a page on why the sky is silent.
 - On the road, clothes and vehicles change after the year 5000; in the end people travel as light, and come home on foot.
+- The ages after today have their names on the road of time; at Type III the Earth tab no longer speaks of a scale 3.1.
 - Ten items the report on the Kardashev scale named and the game did not have, with 45 ways.
 - "Your game": save to a file, open a file, bring the last one back.
 - How far people get is counted at five marks, without cookies or anything about the player; the privacy page says how.

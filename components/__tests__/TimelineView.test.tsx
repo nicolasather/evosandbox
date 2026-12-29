@@ -67,6 +67,8 @@ describe('the road of time', () => {
   it('the ages come in the order of real history, each once', () => {
     const e = new Engine(db); all(e); const ids = roadOf(e).gates.map(g => g.era);
     expect(new Set(ids).size).toBe(ids.length); expect(ids[0]).toBe('origins'); expect(ids).toEqual(db.eras.map(x => x.id).filter(x => ids.includes(x)));
+    // the ages after today have their place too: at the end of the road it is no longer called "Simulation"
+    expect(ids).toEqual(db.eras.map(x => x.id)); expect(roadOf(e).gates[ids.length - 1].name).toBe('One Galaxy');
   });
   it('every listed find is an item of the game, once, and has a place whether found or not', () => {
     const e = new Engine(db), r = roadOf(e), ids = [...r.stops, ...r.ahead].map(p => p.id);

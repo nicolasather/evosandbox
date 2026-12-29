@@ -325,7 +325,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
           <h2>{past ? 'Your world, back then' : 'Kardashev scale'}</h2>
           <p className={css.k}><span ref={num} data-testid="k-value">{k.toFixed(4)}</span></p>
           <div className={css.lead}><p data-testid="k-year">{yearLine}</p>
-            {!past && <p className={css.next} data-testid="k-next">At {next.k.toFixed(1)}: {next.name}.{next.count === 1 ? ' One essential comes by itself.' : next.count > 1 ? ` ${next.count} essentials come by themselves.` : ''}</p>}
+            {!past && next.k <= 3 && <p className={css.next} data-testid="k-next">At {next.k.toFixed(1)}: {next.name}.{next.count === 1 ? ' One essential comes by itself.' : next.count > 1 ? ` ${next.count} essentials come by themselves.` : ''}</p>}
           </div>
           {wait3 && <section className={css.trial} data-testid="k-trial"><b>{wait3.name}</b><p>{wait3.line}</p><p>The scale waits at {wait3.k.toFixed(2)} until {wait3.need} things that keep this safe are found: {wait3.held.length} so far. Nothing is lost, and what you find meanwhile counts later.</p></section>}
           <HeatSign k={k} css={css} />
