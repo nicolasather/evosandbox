@@ -7,8 +7,6 @@ import { playTables } from '@/lib/play/tables';
 import { reservedAt } from './rules';
 import { weigh, type Weighed } from './weigh';
 import { AGES, LAST_KNOWN } from '../ages';
-import { currentChapter } from '../chapters';
-import { chapterModel } from './chapter';
 
 const AHEAD: ReadonlySet<string> = new Set(AGES.map(a => a.id));
 
@@ -34,9 +32,7 @@ function shipped() {
 }
 
 /** Model for the game as shipped, plus the AI items the player holds. Built from the data, so new items need no change here. */
-export function kardashevModel(extra: Iterable<{ id: string; name?: string; itemClass: ItemClass }> = []): GameKModel { return chapterModel(wholeModel(extra), currentChapter()); }
-/** The scale of the first chapter: all of history. */
-export function wholeModel(extra: Iterable<{ id: string; name?: string; itemClass: ItemClass }> = []): GameKModel {
+export function kardashevModel(extra: Iterable<{ id: string; name?: string; itemClass: ItemClass }> = []): GameKModel {
   const added = [...extra], ready = added.length ? null : playTables();
   if (ready) return ready.model;
   const b = shipped();

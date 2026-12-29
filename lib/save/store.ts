@@ -3,12 +3,9 @@
    so once a save passes LOCAL_LIMIT (or a write is refused) it moves to the browser's database (IndexedDB). The last
    localStorage save is kept there as a backup, and BIG_KEY remembers where to look. Nothing here fails silently. */
 import { betaStorageActive } from '@/lib/dev/storageBoot';
-import { inChapter } from '@/lib/chapters';
 
 export const SAVE_KEY = 'evo.sandbox.v1';
 export const BIG_KEY = 'evo.sandbox.big';
-/* every chapter (lib/chapters) has its own places; the first one has the old ones */
-const saveKey = () => inChapter(SAVE_KEY), bigKey = () => inChapter(BIG_KEY), mainKey = () => inChapter('main'), backupKey = () => inChapter('backup');
 /** Longest save kept in localStorage; the rest of its room is left to the game's small saves. */
 export const LOCAL_LIMIT = 4_000_000;
 /** A big save takes a while to write out, so changes close together are written once. */
@@ -48,7 +45,7 @@ function setProblem(p: SaveProblem | null) {
 }
 
 const local = (key: string): string | null => { try { return window.localStorage.getItem(key); } catch { return null; } };
-const isBig = () => local(bigKey()) === '1';
+const isBig = () => local(BIG_KEY) === '1';
 
 /* ── the database: one store, two keys ("main" and "backup") ─────────── */
 let opened: Promise<IDBDatabase> | null = null;
@@ -76,11 +73,11 @@ async function run<T>(mode: IDBTransactionMode, work: (s: IDBObjectStore) => IDB
 /** Remember that the save is in the database, and free the old place. Only called once the database holds it. */
 function markBig() {
   const ls = window.localStorage;
-  try { ls.setItem(bigKey(), '1'); ls.removeItem(saveKey()); return; } catch { /* full: make room first */ }
-  const old = ls.getItem(saveKey());
-  ls.removeItem(saveKey());
-  try { ls.setItem(bigKey(), '1'); }
-  catch (e) { if (old !== null) ls.setItem(saveKey(), old); throw e; }
+  try { ls.setItem(BIG_KEY, '1'); ls.removeItem(SAVE_KEY); return; } catch { /* full: make room first */ }
+  const old = ls.getItem(SAVE_KEY);
+  ls.removeItem(SAVE_KEY);
+  try { ls.setItem(BIG_KEY, '1'); }
+  catch (e) { if (old !== null) ls.setItem(SAVE_KEY, old); throw e; }
 }
 
 function schedule(make: () => string, wait: number) {
@@ -100,9 +97,9 @@ export function flushSave(): Promise<void> {
     try {
       const text = make();
       cache = text;
-      const old = isBig() ? null : local(saveKey());
-      if (old) await run('readwrite', s => s.put(old, backupKey()));
-      await run('readwrite', s => s.put(text, mainKey()));
+      const old = isBig() ? null : local(SAVE_KEY);
+      if (old) await run('readwrite', s => s.put(old, 'backup'));
+      await run('readwrite', s => s.put(text, 'main'));
       if (gen !== generation) return;
       markBig();
       setProblem(null);
@@ -131,7 +128,7 @@ export function writeSave(make: () => string): void {
   if (!moving && !isBig()) {
     const text = make();
     if (text.length <= LOCAL_LIMIT) {
-      try { window.localStorage.setItem(saveKey(), text); setProblem(null); return; }
+      try { window.localStorage.setItem(SAVE_KEY, text); setProblem(null); return; }
       catch { /* full or blocked: try the database */ }
     }
     next = () => text;
@@ -146,7 +143,7 @@ export function writeSave(make: () => string): void {
 export async function prepareSave(): Promise<void> {
   if (typeof window === 'undefined' || !isBig() || cache !== null) return;
   try {
-    const text = await run<unknown>('readonly', s => s.get(mainKey()));
+    const text = await run<unknown>('readonly', s => s.get('main'));
     if (typeof text !== 'string') throw new Error('the save is not in the database');
     cache = text;
     moving = true;
@@ -171,7 +168,7 @@ export async function dropStored(key: string): Promise<void> { await run('readwr
 
 export function readSave(): string | null {
   if (typeof window === 'undefined') return null;
-  return cache ?? local(saveKey());
+  return cache ?? local(SAVE_KEY);
 }
 
 /** Start over: forget the save wherever it is, the backup too. */
@@ -183,11 +180,11 @@ export function clearSave(): void {
   if (timer) { clearTimeout(timer); timer = null; }
   cache = null; moving = false; unreadable = false;
   setProblem(null);
-  try { window.localStorage.removeItem(saveKey()); window.localStorage.removeItem(bigKey()); } catch { /* ignore */ }
+  try { window.localStorage.removeItem(SAVE_KEY); window.localStorage.removeItem(BIG_KEY); } catch { /* ignore */ }
   if (big) {
     void (writing ?? Promise.resolve())
-      .then(() => run('readwrite', s => s.delete(mainKey())))
-      .then(() => run('readwrite', s => s.delete(backupKey())))
+      .then(() => run('readwrite', s => s.delete('main')))
+      .then(() => run('readwrite', s => s.delete('backup')))
       .catch(e => console.error(e));
   }
 }

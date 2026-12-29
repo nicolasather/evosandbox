@@ -8,7 +8,7 @@ import { yearText } from '@/lib/kardashev';
 import { fitStops, TimeBar } from './space/TimeBar';
 import { liveK } from '@/lib/kardashev/live';
 import { horizonAt } from '@/lib/kardashev/rules';
-import { buildRoad, END, sureDate, yearAtRoad, type Sign, type Stop } from './timeline3d/model';
+import { buildRoad, sureDate, yearAtRoad, type Sign, type Stop } from './timeline3d/model';
 import { periodAt } from './timeline3d/periods';
 import { createTimeScene, type Placed, type TimeScene } from './timeline3d/scene';
 import css from './timeline3d/Timeline.module.css';
@@ -19,8 +19,9 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
    and every building belong to the year reached (timeline3d/periods.ts and
    scenery.ts). Only the great finds everybody knows stand beside it
    (data/timeline/vital.json), whether the player has them or not; what is not
-   found yet stands under a cloth with a year and never a name. The road is open
-   as far as the player's world can reach. Beyond today it follows what the Earth
+   found yet stands under a cloth with a year and never a name, and what the
+   player's world cannot make yet is not shown at all. The land and the ages are
+   open to everybody, up to the end. Beyond today it follows what the Earth
    tab foretells: signs beside the road say it, each at its year.
 
    The cards are ordinary buttons, so they can be read and reached without the
@@ -120,7 +121,7 @@ export function TimelineView({
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
   const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = periodAt(date).says;
-  const found = road.stops.length, all = found + road.ahead.length, over = !flat && reach < END && at > road.length - 7;
+  const found = road.stops.length, all = found + road.ahead.length;
   const gate = [...road.gates].reverse().find(g => g.s <= here) ?? road.gates[0];
   useLayoutEffect(() => { const el = head.current; if (!el) return; const read = () => { const t = el.querySelector('h2')!, r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect?.().width ?? 0; quiet.current = { x: el.offsetLeft + Math.max(w, Math.min(330, el.offsetWidth)) + 8, y: el.offsetTop + el.offsetHeight + 4 }; }; read(); window.addEventListener('resize', read); return () => window.removeEventListener('resize', read); }, [gate?.era, says, active, found]);
   const stops = useMemo(() => fitStops(road.gates.map(g => ({ at: Math.min(1, Math.max(0, g.s - 2.4) / span), text: g.name, era: g.era })).concat(road.length > 0 && road.years.length && road.years[road.years.length - 1].year > 2060 ? [{ at: Math.max(0, (road.years.find(q => q.year >= 2026)!.s - 2.4) / span), text: 'Today', era: 'today' }] : []).sort((a, b) => (a.era === 'today' ? -1 : b.era === 'today' ? 1 : a.at - b.at)), 'The beginning', 'Latest'), [road, span]);
@@ -138,7 +139,7 @@ export function TimelineView({
       {!flat && !drawn && <p className={css.wait} role="status">Laying out three million years…</p>}
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
-        {!flat && <p className={css.says}>{over ? 'The road goes on as your world grows.' : says}</p>}
+        {!flat && <p className={css.says}>{says}</p>}
         {!flat && <button type="button" className={css.go} aria-pressed={walk} onClick={() => { setTouched(true); scene.current?.stroll(!walk); }}>{walk ? 'Stop walking' : 'Walk'}</button>}
         <p>{found ? <Count key={found} text={`${found} of ${all} great finds of humanity on the road so far.`} run={active} /> : 'Make something great, and it will take its place beside the road.'}</p>
       </header>

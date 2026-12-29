@@ -37,7 +37,6 @@ describe('progression is derived from the engine, so old saves keep their place'
     const p = { made: 999, eraIndex: 0 };
     const earned = unlockedFor(p);
     expect(earned.has('museum')).toBe(false);
-    expect(earned.has('lab')).toBe(false);
     expect(earned.has('events')).toBe(false); // needs Science too
   });
 });

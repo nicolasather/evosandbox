@@ -15,7 +15,7 @@ import { ALL_ERAS } from '../ages';
 
 export type FeatureId =
   | 'earth' | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
-  | 'museum' | 'world' | 'trade' | 'lab' | 'minpath'
+  | 'museum' | 'world' | 'trade' | 'minpath'
   | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'goals';
 
 /** What the player has done so far — the only input to the rules. */
@@ -69,7 +69,6 @@ export const ALL_FEATURES: Feature[] = [
   { id: 'world',    label: 'World',    line: 'The map of where each invention happened.',              where: 'the World chip, top bar',    rule: { era: 'agriculture' } },
   { id: 'trade',    label: 'Trade',    line: 'Ideas travel further than people ever did.',             where: 'the Trade button, top bar',  rule: { era: 'trade' } },
   { id: 'eggs',     label: 'Secrets',  line: 'Some things on the bench respond to curiosity.',         where: 'the bench',                  rule: { era: 'trade' } },
-  { id: 'lab',      label: 'Laboratory', line: 'Change one thing. Watch what breaks.',                 where: 'the Laboratory button, top bar', rule: { era: 'science' } },
   { id: 'events',   label: 'Scenarios', line: 'Occasional fictional scenarios drift past the bench. They never interrupt your work.', where: 'the bench', rule: { made: 50, era: 'science' } },
   { id: 'minpath',  label: 'Minimum Path', line: 'Find the shortest road through the recipes.',         where: 'the Minimum Path button, top bar', rule: { era: 'electric' } },
 ];

@@ -37,7 +37,6 @@ describe('unlock rules', () => {
     const era = (id: string) => unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf(id as never) });
     expect(era('agriculture').has('world')).toBe(true);
     expect(era('fire').has('world')).toBe(false);
-    expect(era('science').has('lab')).toBe(true);
   });
 
   it('is chronological: the feature list never asks for an earlier era than the one before it', () => {

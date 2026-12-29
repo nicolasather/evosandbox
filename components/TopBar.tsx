@@ -48,7 +48,7 @@ function SoundButton() {
   );
 }
 
-type Tone = 'minpath' | 'museum' | 'trade' | 'lab' | 'journal' | 'milestones' | 'collection';
+type Tone = 'minpath' | 'museum' | 'trade' | 'journal' | 'milestones' | 'collection';
 
 /** The face of a corner tile: one square, hairline, single-colour line drawing.
  *  Strokes use currentColor (see the .tile block in app/_cinematic.css) and every
@@ -76,13 +76,6 @@ function TileArt({ tone }: { tone: Tone }) {
         <>
           <path {...P} d="M6 15h34M33 8l7 7-7 7" />
           <path {...P} d="M42 33H8M15 26l-7 7 7 7" />
-        </>
-      )}
-      {tone === 'lab' && (
-        <>
-          <path {...P} d="M17 5h14M20 5v15L7 41h34L28 20V5" />
-          <path {...P} d="M12 32h24" />
-          <rect className="fill" x="21" y="26" width="3" height="3" />
         </>
       )}
       {tone === 'journal' && (
@@ -138,7 +131,7 @@ function Tile({
 }
 
 export function TopBar({
-  engine, view, onView, onOpen, onReset, onJournal, onWorld, onTrade, onLab, onMuseum,
+  engine, view, onView, onOpen, onReset, onJournal, onWorld, onTrade, onMuseum,
   onMilestones, onCollection, onGame, unlocks = NO_LOCKS, online = false,
 }: {
   engine: Engine;
@@ -149,13 +142,12 @@ export function TopBar({
   onJournal: () => void;
   onWorld: () => void;
   onTrade: () => void;
-  onLab: () => void;
   onMuseum: () => void;
   /** Opens the Milestones page (how far the player has come, which doors are open). Optional: no button without it. */
   onMilestones?: () => void;
   /** Opens the Collection drawer (coins, cosmetics, reactions). Shown once the Collection feature is unlocked. */
   onCollection?: () => void;
-  /** Opens the page of chapters and copies of the save. */
+  /** Opens the page with a copy of the save. */
   onGame?: () => void;
   /** What has opened so far. Left out, everything is open (tests, embedded uses). */
   unlocks?: Pick<Unlocks, 'has' | 'fresh' | 'opened'>;
@@ -304,8 +296,6 @@ export function TopBar({
             pressed={view === 'museum'} className="max-[900px]:hidden" onClick={go('museum', onMuseum)} />}
           {has('trade') && <Tile id="trade-open" tone="trade" cap="Trade" label="Trade" fresh={fresh('trade')}
             className="max-[900px]:hidden" onClick={go('trade', onTrade)} />}
-          {has('lab') && <Tile id="lab-open" tone="lab" cap="Laboratory" label="Laboratory" fresh={fresh('lab')}
-            className="max-[900px]:hidden" onClick={go('lab', onLab)} />}
           {onMilestones && has('archive') && <Tile id="milestones-open" tone="milestones" cap="Milestones" label="Milestones — how far you have come"
             onClick={onMilestones} />}
           {onCollection && has('collection') && <Tile id="collection-open" tone="collection" cap="Collection" label="Collection — coins, cosmetics and reactions" fresh={fresh('collection')}
@@ -318,7 +308,7 @@ export function TopBar({
           <ThemeToggle />
           <FullscreenButton />
           {onGame && (
-            <button className="icon-btn" id="game-open" aria-label="Your game: chapters, and a copy of your save" title="Your game" onClick={onGame}>
+            <button className="icon-btn" id="game-open" aria-label="Your game: a copy of your save" title="Your game" onClick={onGame}>
               <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
                 <path d="M2 13V3h4.5l1.5 2h6v8z" /><path d="M8 7.5v3.5M6.3 9.3 8 11l1.7-1.7" />
               </svg>

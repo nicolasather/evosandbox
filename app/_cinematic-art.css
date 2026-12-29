@@ -85,7 +85,7 @@
 .cg .sg-decipher svg{stroke:var(--ochre);stroke-width:1.2}
 .cg .sg b,.cg .sg i{border-color:color-mix(in srgb,var(--ochre) 65%,transparent)}
 .cg .sg-work .a,.cg .sg-work .b,.cg .sg-work .ring,.cg .sg-work .r2,
-.cg .sg-hub .orbit b,.cg .sg-lab b,.cg .sg-world .globe,.cg .sg-world .globe i,
+.cg .sg-hub .orbit b,.cg .sg-world .globe,.cg .sg-world .globe i,
 .cg .sg-civilization b,.cg .sg-alien-archaeology i,.cg .sg-reverse-evolution i,.cg .sg-reverse-evolution b,
 .cg .sg-time b,.cg .sg-escape-room .hole{box-shadow:0 0 12px color-mix(in srgb,var(--ochre) 40%,transparent),inset 0 0 10px color-mix(in srgb,var(--ochre) 18%,transparent)}
 .cg .sg-time .line,.cg .sg-journal b,.cg .sg-alien-archaeology .scan,.cg .sg-world .globe u,

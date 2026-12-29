@@ -13,7 +13,6 @@ import { Glyph } from './Glyph';
 import { ConfirmDialog } from './ConfirmDialog';
 import { JournalPanel } from './JournalPanel';
 import { MilestonesPanel } from './MilestonesPanel';
-import { ExperimentWorkspace } from './experiments/ExperimentWorkspace';
 import { WorldLayer } from './world/WorldLayer';
 import { WorldProgressPanel } from './world/WorldProgressPanel';
 import { WorldCamera } from './world/WorldCamera';
@@ -54,7 +53,6 @@ import { SandboxHelp } from './sandbox/SandboxHelp';
 import { EmoteTray } from './sandbox/EmoteTray';
 import { SandboxIcon, type SandboxIconId } from './sandbox/SandboxIcons';
 import { cn } from '@/lib/utils';
-import { currentChapter } from '@/lib/chapters';
 import { GamePanel } from './GamePanel';
 import { countReach } from '@/lib/reach';
 import { neverChanges, onlineOn } from '@/lib/online/flag';
@@ -86,8 +84,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   /* Material reactions (by-products for pairs with no recipe) are for the main bench. */
   const s = useSandbox({ reactions: true });
   const { engine, version, view, setView, open, clearSlots, setEnding, reset } = s;
-  /** a game that began later than the first stone (lib/chapters): no lessons, and the whole workspace at once */
-  const later = currentChapter().bag.length > 0;
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [fitSignal, setFitSignal] = useState(0);
@@ -97,7 +93,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   const [guideOn, setGuideOn] = useState<boolean | null>(null);
   // the saved flag lives in localStorage, so it can only be read on the client, after mount
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setGuideOn(!later && !guideDone()); }, [later]);
+  useEffect(() => { setGuideOn(!guideDone()); }, []);
   /** Discoveries made when the guide was started: it teaches from there. */
   const [guideFrom, setGuideFrom] = useState(0);
   const replayGuide = useCallback(() => { clearGuideDone(); setGuideFrom(engine.made); setGuideOn(true); }, [engine]);
@@ -106,7 +102,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   const [gameOpen, setGameOpen] = useState(false);
   const [worldOpen, setWorldOpen] = useState(false);
   const [tradeOpen, setTradeOpen] = useState(false);
-  const [labOpen, setLabOpen] = useState(false);
   const [replay, setReplay] = useState(0);
   const [ctxMenu, setCtxMenu] = useState<ContextMenuTarget | null>(null);
   const panelReturn = useRef<HTMLElement | null>(null);
@@ -139,7 +134,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // active theme already uses, rather than adding a colour of its own.
   /* Which parts of the workspace are on screen: an empty ground at first, then one new thing at a time (lib/sandbox/stages.ts). */
   const made = engine.made;
-  const stages = useMemo(() => (dev.unlockAll || later ? ALL_STAGES : stagesFor(made)), [dev.unlockAll, later, made]);
+  const stages = useMemo(() => (dev.unlockAll ? ALL_STAGES : stagesFor(made)), [dev.unlockAll, made]);
   // no Earth of one's own yet: finds are told on the discovery page, not on the globe
   const globeOn = unlocks.has('earth');
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
@@ -330,7 +325,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     return () => window.clearTimeout(t);
   }, [showRemember]);
   /** Something has the screen, or is about to: the bench's own help waits. */
-  const covered = panelOpen || !!s.ending || confirmOpen || gameOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen;
+  const covered = panelOpen || !!s.ending || confirmOpen || gameOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen;
   const live = s.entered && reveal >= 6;
   const attention = useAttention();
   const guiding = guideOn === true && live && view === 'work' && !s.ending && !confirmOpen && !helpOpen;
@@ -372,7 +367,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         }}
         onLanded={(x, y) => {
           // a brand-new game: the stone that fell is now the first thing on the bench
-          if (!later && engine.coached === 0 && engine.order.length <= engine.db.primitives.length) {
+          if (engine.coached === 0 && engine.order.length <= engine.db.primitives.length) {
             benchSpawn('stone', { clientX: x, clientY: y });
           }
           // stretched to match the now much longer time-tunnel film (see
@@ -411,7 +406,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           onJournal={() => setJournalOpen(true)}
           onWorld={openWorld}
           onTrade={() => { if (unlocks.has('trade')) setTradeOpen(true); }}
-          onLab={() => setLabOpen(true)}
           onMuseum={() => showView('museum')}
           onMilestones={() => setMilestonesOpen(true)}
           onCollection={() => hubUi.open()}
@@ -534,7 +528,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <ConfirmDialog
         open={confirmOpen}
         title="Start over"
-        body={`${later ? `Start “${currentChapter().name}” again?` : 'Start again from four raw materials?'} Your discoveries and routes in this chapter will be cleared. The other chapters stay as they are.`}
+        body="Start again from four raw materials? Your discoveries and routes will be cleared."
         cancelLabel="Keep playing"
         confirmLabel="Clear my path"
         onCancel={cancelReset}
@@ -546,7 +540,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       <MilestonesPanel open={milestonesOpen} engine={engine} unlocks={unlocks} onClose={() => setMilestonesOpen(false)} />
       <WorldProgressPanel open={worldOpen} engine={engine} onClose={() => setWorldOpen(false)} />
       {TradePanel && <TradePanel open={tradeOpen} engine={engine} onClose={() => setTradeOpen(false)} />}
-      <ExperimentWorkspace open={labOpen} engine={engine} onClose={() => setLabOpen(false)} />
       <WorldLayer engine={engine} version={version} active={s.entered && reveal >= 6} />
 
       <ContextMenu
@@ -562,7 +555,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         <QuestionCard
           tutor={tutor}
           engine={engine}
-          busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen || view !== 'work'}
+          busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || view !== 'work'}
           giveWay={!!next.step}
         />
       )}
@@ -577,7 +570,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
       />
       {/* The crew's link to this bench: real progress, readiness, what makes the player busy, and the narrow bench actions. */}
       <BenchCrewLink engine={engine} version={version} active={s.entered && reveal >= 6} mode="main-evolution"
-        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen || labOpen} view={view} advanced={unlocks.has('companion')} />
+        busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen} view={view} advanced={unlocks.has('companion')} />
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
       <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news') && view !== 'time' /* the timeline tells the news of its own year */} onOpen={openExhibit} onEarth={unlocks.has('earth') ? () => showView('kardashev') : undefined} />

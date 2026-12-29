@@ -2,16 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
-import { CHAPTERS, chooseChapter, currentChapter, inChapter, type ChapterId } from '@/lib/chapters';
-import { BIG_KEY, flushSave, SAVE_KEY } from '@/lib/save/store';
 import { asideSince, bringBack, fileName, gameAsText, openFile, type FileResult } from '@/lib/save/file';
 import css from './GamePanel.module.css';
 
-/* YOUR GAME: where to begin, and a copy of the save in a file. */
-
-const begun = (id: ChapterId): boolean => { try { const c = CHAPTERS.find(x => x.id === id)!, ls = window.localStorage; return !!ls.getItem(inChapter(SAVE_KEY, c)) || !!ls.getItem(inChapter(BIG_KEY, c)); } catch { return false; } };
-/** Go to another chapter: this one is saved where it is. */
-export async function goToChapter(id: ChapterId): Promise<void> { await flushSave(); if (chooseChapter(id)) window.location.reload(); }
+/* YOUR GAME: a copy of the save in a file, and back again. */
 
 export function GamePanel({ open, engine, onClose }: { open: boolean; engine: Engine; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null), pick = useRef<HTMLInputElement>(null);
@@ -25,7 +19,7 @@ export function GamePanel({ open, engine, onClose }: { open: boolean; engine: En
   }, [open, onClose]);
   if (!open) return null;
 
-  const here = currentChapter().id, made = engine.made, aside = asideSince();
+  const made = engine.made, aside = asideSince();
   const done = (r: FileResult) => { if (r.ok) window.location.reload(); else { setBad(r); setBusy(false); } };
   const save = async () => {
     setBusy(true); setBad(null);
@@ -39,20 +33,8 @@ export function GamePanel({ open, engine, onClose }: { open: boolean; engine: En
     <div className="confirm" id="game-panel" role="dialog" aria-modal="true" aria-labelledby="game-t" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={`confirm-box ${css.box}`}>
         <p className="mono confirm-k" id="game-t">Your game</p>
-        <h3>Where to begin</h3>
-        <p className={css.note}>Every beginning is a game of its own. You can change whenever you like, and nothing is lost.</p>
-        <ul className={css.list}>
-          {CHAPTERS.map(c => (
-            <li key={c.id}>
-              <button type="button" disabled={busy} aria-current={c.id === here ? 'true' : undefined} onClick={() => { if (c.id === here) onClose(); else { setBusy(true); void goToChapter(c.id); } }}>
-                <b>{c.name}</b><em>{c.id === here ? `${made} ${made === 1 ? 'find' : 'finds'}, you are here` : begun(c.id) ? 'begun' : c.when}</em>
-                <span>{c.line}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
         <h3>A copy of your game</h3>
-        <p className={css.note}>Your game lives in this browser only. Save it to a file to keep it safe, or to go on playing on another computer.</p>
+        <p className={css.note}>{made} {made === 1 ? 'find' : 'finds'} so far, kept in this browser only. Save it to a file to keep it safe, or to go on playing on another computer.</p>
         <div className={css.row}>
           <button type="button" className="chip" id="save-out" disabled={busy} onClick={() => void save()}>Save to a file</button>
           <button type="button" className="chip" id="save-in" disabled={busy} onClick={() => pick.current?.click()}>Open a file</button>

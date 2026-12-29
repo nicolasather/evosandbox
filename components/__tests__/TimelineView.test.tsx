@@ -95,9 +95,8 @@ describe('the road of time', () => {
     expect(r.signs.map(g => g.id)).toEqual(FORETOLD.map(g => g.id)); expect(FORETOLD.length).toBeGreaterThan(90);
     r.signs.forEach((g, i) => { expect(g.year).toBeGreaterThan(2026); expect(Math.abs(yearAtRoad(r, g.s) - g.year)).toBeLessThanOrEqual(1); if (i) expect(g.s).toBeGreaterThan(r.signs[i - 1].s); });
     expect(FORETOLD.every(g => !/^A guess:/.test(g.text) && g.text.length < 170)).toBe(true); // it says so in a line of its own
-    // nothing is told before the world has got that far
-    const found = Math.max(...r.stops.map(p => p.year)); expect(Math.max(...buildRoad(db.nodes, id => e.has(id), db.eras, 2300).signs.map(g => g.year))).toBeLessThanOrEqual(found); // open to the last find
-    const young = new Engine(db); expect(buildRoad(db.nodes, id => young.has(id), db.eras, 2300).signs.every(g => g.year <= 2300)).toBe(true);
+    // what is foretold is there for everybody
+    const young = new Engine(db); expect(buildRoad(db.nodes, id => young.has(id), db.eras, 2300).signs.length).toBe(FORETOLD.length);
   });
   it('takes new items of times to come by itself, only where there is a gap, and never in the past', () => {
     for (const id of fills.keys()) expect(db.nodes.find(n => n.id === id)!.ds).toBeGreaterThan(2026);
@@ -108,9 +107,9 @@ describe('the road of time', () => {
     const old = { ...later, id: 'old_one', ds: 1700 }; expect(fillsOf([...upTo, old]).has('old_one')).toBe(false);
     const e = new Engine(db); expect(buildRoad([...upTo, later], id => id === 'new_one' || e.has(id), db.eras).stops.map(p => p.id)).toContain('new_one');
   });
-  it('is open only as far as the world can reach', () => {
+  it('is open to its end for everybody, without a trace of what cannot be made yet', () => {
     const e = new Engine(db), r = buildRoad(db.nodes, id => e.has(id), db.eras, -2000);
-    expect(Math.max(...r.ahead.map(p => p.year))).toBeLessThanOrEqual(-2000); expect(yearAtRoad(r, r.length)).toBeLessThanOrEqual(-2000);
+    expect(Math.max(...r.ahead.map(p => p.year))).toBeLessThanOrEqual(-2000); expect(r.gates[r.gates.length - 1].name).toBe('One Galaxy'); expect(yearAtRoad(r, r.length)).toBeGreaterThanOrEqual(END - 1);
   });
 });
 

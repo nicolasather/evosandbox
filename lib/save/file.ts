@@ -1,7 +1,6 @@
-import { CHAPTERS, inChapter } from '../chapters';
 import { BIG_KEY, dropStored, flushSave, getStored, LOCAL_LIMIT, putStored, SAVE_KEY, stopSaving } from './store';
 
-/* A COPY OF THE GAME IN A FILE. Everything this site keeps on the player's device (every chapter, the look, the crew) goes into one file,
+/* A COPY OF THE GAME IN A FILE. Everything this site keeps on the player's device (the look, the crew and the games of the other beginnings there were on 29/12/2026 too) goes into one file,
    and can be opened again here or in another browser. Opening one keeps the present game aside, so it can be brought back. Nothing is
    sent anywhere. The Developer Beta has tools of its own (lib/dev/saves.ts); its keys are left out. */
 
@@ -17,7 +16,8 @@ export interface SaveFile { format: typeof FILE_FORMAT; version: 1; savedAt: str
 export type FileResult = { ok: true; finds: number } | { ok: false; title: string; cause: string; fix: string };
 const no = (title: string, cause: string, fix: string): FileResult => ({ ok: false, title, cause, fix });
 
-const saves = () => CHAPTERS.map(c => ({ key: inChapter(SAVE_KEY, c), big: inChapter(BIG_KEY, c), main: inChapter('main', c) }));
+/** for one day a game could begin in 2026, 2371 or 5118, each with a save of its own. They are no longer played, but never thrown away. */
+const saves = () => ['', '@now', '@planet', '@star'].map(at => ({ key: SAVE_KEY + at, big: BIG_KEY + at, main: `main${at}` }));
 
 /** The whole game as text. */
 export async function gameAsText(): Promise<string> {

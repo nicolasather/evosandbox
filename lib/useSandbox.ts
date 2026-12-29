@@ -7,7 +7,6 @@ import { benchSpawn } from './craft/bus';
 import { devBridge } from './dev/bridge';
 import { devOverrides, engineDevHooks } from './dev/overrides';
 import { Engine } from './engine';
-import { currentChapter } from './chapters';
 import { AGES } from './ages';
 import { isTradeRoutesEnabled } from './modes/flags';
 import { playDb } from './processing';
@@ -63,7 +62,7 @@ const SETTLE_MS = 520;
  * useSyncExternalStore, which is also what keeps hydration honest.
  */
 export function useSandbox(opts: { reactions?: boolean } = {}) {
-  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false, start: currentChapter() }));
+  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
 
   // Nearing the ages whose drawings were not in the first download: fetch them before they are wanted.
@@ -135,12 +134,6 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
     if (was === undefined || was === at) return;
     if (at) afterWorld(() => pushToast({ kind: 'world', title: t!.name, sub: `The scale waits at ${t!.k.toFixed(2)} for ${t!.need} things that keep this safe. Nothing is lost.` }, 6500), engine.peekWorldEvents() > 0);
     else afterWorld(() => pushToast({ kind: 'world', title: `${TRIALS.find(x => x.id === was)?.name}: done`, sub: 'The scale goes on.' }, 4500), engine.peekWorldEvents() > 0);
-  }, [engine, version, pushToast]);
-
-  /* a chapter that begins later: old things that came out of the storehouse */
-  useEffect(() => {
-    const ids = engine.takeBrought(); if (!ids.length) return;
-    afterWorld(() => pushToast({ kind: 'world', title: 'From the storehouse', sub: `${ids.map(i => engine.get(i)?.n ?? i).join(', ')} may help now.`, node: engine.get(ids[0]) }, 5200), engine.peekWorldEvents() > 0);
   }, [engine, version, pushToast]);
 
   const clearSlots = useCallback(() => { setSlotA(null); setSlotB(null); }, []);

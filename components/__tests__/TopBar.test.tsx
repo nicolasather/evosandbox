@@ -28,7 +28,6 @@ describe('TopBar', () => {
         onJournal={() => {}}
         onWorld={() => {}}
         onTrade={() => {}}
-        onLab={() => {}}
         onMuseum={() => {}}
       />
     );
@@ -50,7 +49,6 @@ describe('TopBar', () => {
         onJournal={() => {}}
         onWorld={onWorld}
         onTrade={() => {}}
-        onLab={() => {}}
         onMuseum={() => {}}
       />
     );
@@ -70,7 +68,6 @@ describe('TopBar', () => {
         onJournal={() => {}}
         onWorld={() => {}}
         onTrade={() => {}}
-        onLab={() => {}}
         onMuseum={() => {}}
       />
     );

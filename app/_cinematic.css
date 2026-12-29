@@ -261,7 +261,7 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
 .tile-art .float{animation:tileFloat 4.2s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
 @keyframes tileFloat{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .tile[data-tone="minpath"]{--h:160}.tile[data-tone="museum"]{--h:22}.tile[data-tone="hub"]{--h:320}
-.tile[data-tone="trade"]{--h:92}.tile[data-tone="lab"]{--h:280}.tile[data-tone="journal"]{--h:46}
+.tile[data-tone="trade"]{--h:92}.tile[data-tone="journal"]{--h:46}
 
 @media (min-width:901px){
   :root{--top:96px}
@@ -544,12 +544,6 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
   clip-path:polygon(0 25%,70% 25%,70% 0,100% 50%,70% 100%,70% 75%,0 75%);animation:sgShuttle 7s linear infinite;animation-delay:calc(var(--i) * -1.7s)}
 .sg-trade b:nth-child(even){animation-direction:reverse;background:linear-gradient(90deg,var(--k5),var(--k9))}
 @keyframes sgShuttle{from{transform:translateX(-14vw)}to{transform:translateX(112vw)}}
-
-/* Laboratory: bubbles rise */
-.sg-lab b{bottom:-8%;left:calc(var(--i) * 6.2% + 2%);width:calc(2vmin + (var(--i) % 4) * 1.4vmin);aspect-ratio:1;border-radius:50%;
-  border:2px solid var(--k9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),transparent 60%);
-  animation:sgRise calc(6s + (var(--i) % 5) * 1.3s) ease-in infinite;animation-delay:calc(var(--i) * -.9s)}
-@keyframes sgRise{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-118vh) translateX(4vw);opacity:0}}
 
 /* Survival: snow, and a low fire that will not go out */
 .sg-survival b{top:-4%;left:calc(var(--i) * 2.3%);width:calc(3px + (var(--i) % 4) * 2px);aspect-ratio:1;border-radius:50%;background:var(--k10);
@@ -945,7 +939,6 @@ button:not(:disabled):hover,button:not(:disabled):active{transform:none}
 .sg-world .globe i{border-width:1px;border-color:var(--line-2)}
 .sg-world .globe u{height:1px;background:var(--line-2)}
 .sg-trade b,.sg-trade b:nth-child(even){background:var(--line-3)}
-.sg-lab b{background:none;border:1px solid var(--line-3)}
 .sg-survival b{background:var(--bone-4)}
 .sg-survival .fire{background:none;border:1px solid var(--line-2)}
 .sg-civilization b{background:none;border:1px solid var(--line-2);border-bottom:0}

@@ -8,8 +8,7 @@ import css from './Paper.module.css';
 export function Quiet({ engine, onOpen, onClose }: { engine: Engine; onOpen?: (id: string) => void; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null), [pick, setPick] = useState(readPick);
   useEffect(() => { close.current?.focus({ preventScroll: true }); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
-  // a game that begins later begins in a world that knows them
-  const open = (id: string) => engine.has(id) || (engine.get(id)?.ds ?? Infinity) <= engine.startYear, n = CLUES.filter(c => open(c.item)).length, all = n === CLUES.length;
+  const open = (id: string) => engine.has(id), n = CLUES.filter(c => open(c.item)).length, all = n === CLUES.length;
   return (
     <div className={css.paper} role="dialog" aria-label="Why is it so quiet?" data-testid="quiet" data-list="">
       <header><h2>Why is it so quiet?</h2><p>The galaxy is old enough for many to have crossed it, and we see nobody. These ideas are guesses. The two searches are real.</p></header>

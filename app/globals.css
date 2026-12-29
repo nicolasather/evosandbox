@@ -83,9 +83,6 @@
 /* The Trade panel — Main Evolution's optional regional trade-routes layer. */
 @import "./_trade.css" layer(components);
 
-/* The Experiment Workspace (Laboratory) and its Research Notebook logging. */
-@import "./_experiments.css" layer(components);
-
 /* 2.5D: the cinematic gate and slides, 12 colours per theme, the extruded
    lettering, the big corner tiles. Last on purpose — it restyles what came before. */
 @import "./_cinematic.css" layer(components);

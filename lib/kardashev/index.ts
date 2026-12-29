@@ -59,8 +59,6 @@ export interface KModel {
   todayK: number;
   /** K when every item is held */
   maxK: number;
-  /** a later chapter (./chapter): what came before its start is there without being held one by one */
-  begun?: boolean;
   /** real-world years at known values of K, rising */
   history: readonly { k: number; year: number; label?: string }[];
   forecast: Forecast;
@@ -202,7 +200,6 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
     got.set(key, (got.get(key) ?? 0) + g);
   }
   if (model.items.has(FIRST_SAFEGUARD)) k = waits(k, model.startK, all);
-  if (model.begun) return { ...stateAt(model, Math.min(k, model.maxK)), held, total: model.items.size };
   const share: Record<string, number> = {};
   for (const e of model.eraIds) { const all = model.eraGain.get(e) ?? 0; share[e] = all ? Math.min(1, (got.get(e) ?? 0) / all) : 0; }
   const part = (key: string) => { const all = model.eraGain.get(key) ?? 0; return all ? Math.min(1, (got.get(key) ?? 0) / all) : 0; };
@@ -211,7 +208,7 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
 
 /** a catalogue without the real items (tests, small games) has nothing to wait for */
 const FIRST_SAFEGUARD = 'nuclear_test_ban';
-/** The world as it stands at `k` when everything up to there has been made: for looking ahead, and for chapters that begin later. */
+/** The world as it stands at `k` when everything up to there has been made: for looking ahead. */
 export function stateAt(model: KModel, k: number): KState {
   const share: Record<string, number> = {}; let from = 0;
   model.eraIds.forEach((e, i) => { const to = model.eraEnd[i] ?? from; share[e] = k >= to ? 1 : Math.max(0, (k - from) / (to - from || 1)); from = Math.max(from, to); });

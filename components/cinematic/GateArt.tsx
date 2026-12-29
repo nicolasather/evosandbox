@@ -30,7 +30,6 @@ const ART: Record<SceneId, string> = {
   journal: 'firecamp',
   world: 'observatory',
   trade: 'harbor',
-  lab: 'forge',
   survival: 'firecamp',
   civilization: 'industry',
   archaeology: 'fields',

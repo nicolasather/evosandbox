@@ -23,7 +23,7 @@ async function main() {
   const { packDb } = await import('../../lib/play/codec');
   const { packArt } = await import('../../lib/play/art');
   const { packTables } = await import('../../lib/play/tables');
-  const { wholeModel } = await import('../../lib/kardashev/static');
+  const { kardashevModel } = await import('../../lib/kardashev/static');
   const { listWhole } = await import('../../lib/civprog');
   const { staticProgressionData } = await import('../../lib/civprog/static');
   const { recipeArrays } = await import('../../lib/recipe-index');
@@ -51,7 +51,7 @@ async function main() {
   }
   for (const [id, markup] of Object.entries(BASE_ART)) if (!drawn.has(id)) part(id).text[id] = markup;
 
-  const place = recipeArrays(playDb), { core, text } = packDb(playDb, EXPANSION_IDS, out => packTables(out, playDb.nodes, wholeModel(), listWhole(staticProgressionData())));
+  const place = recipeArrays(playDb), { core, text } = packDb(playDb, EXPANSION_IDS, out => packTables(out, playDb.nodes, kardashevModel(), listWhole(staticProgressionData())));
   const files: Record<string, Uint8Array> = { 'core.bin': core, 'text.bin': text, 'art-first.bin': packArt(art.first, place), 'art-later.bin': packArt(art.later, place) };
   const hash = createHash('sha256');
   for (const [name, body] of Object.entries(files)) hash.update(name).update(body);

@@ -13,7 +13,7 @@
 
 export type SceneId =
   | 'work' | 'graph' | 'arch' | 'time' | 'hub' | 'museum' | 'minpath'
-  | 'journal' | 'world' | 'trade' | 'lab'
+  | 'journal' | 'world' | 'trade'
   | 'survival' | 'civilization' | 'archaeology' | 'escape-room' | 'decipher'
   | 'alien-archaeology' | 'reverse-evolution';
 
@@ -69,10 +69,6 @@ export const SCENES: Record<SceneId, Scene> = {
   trade: {
     id: 'trade', title: 'Trade', hue: 96, shape: 'prism',
     lines: ['Ideas travel further than people ever did.', 'Follow the routes.'],
-  },
-  lab: {
-    id: 'lab', title: 'Laboratory', hue: 300, shape: 'ring',
-    lines: ['Change one thing. Watch what breaks.', 'That is how anything is learned.'],
   },
   survival: {
     id: 'survival', title: 'Survival', hue: 20, shape: 'cube',

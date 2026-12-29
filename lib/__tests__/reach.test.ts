@@ -1,8 +1,7 @@
-import { forgetChapter } from '../chapters';
 import { countReach } from '../reach';
 
 describe('counting how far people get', () => {
-  beforeEach(() => { window.localStorage.clear(); forgetChapter(); });
+  beforeEach(() => { window.localStorage.clear(); });
   it('sends one address for each mark, once, and nothing else', () => {
     const send = jest.fn(); countReach(0, send); countReach(1, send); countReach(5, send); countReach(12, send); countReach(12, send);
     expect(send.mock.calls.map(c => c[0].path)).toEqual(['/reached/1', '/reached/10']);

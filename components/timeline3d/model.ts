@@ -79,20 +79,21 @@ export function fillsOf(nodes: readonly Discovery[], list: ReadonlyMap<string, n
   if (own) filled.set(nodes, out); return out;
 }
 
-export function buildRoad(nodes: readonly Discovery[], has: (id: string) => boolean, eras: readonly { id: string; name: string }[], reach = Infinity, chosen: ReadonlyMap<string, number> = VITAL, signs: readonly Omit<Sign, 's' | 'side'>[] = FORETOLD): Road {
+export function buildRoad(nodes: readonly Discovery[], has: (id: string) => boolean, eras: readonly { id: string; name: string }[], /** how far things have been unlocked: what lies beyond is not on the road at all until it is */ reach = Infinity, chosen: ReadonlyMap<string, number> = VITAL, signs: readonly Omit<Sign, 's' | 'side'>[] = FORETOLD): Road {
   type Event = { year: number; order: number; node?: Discovery; era?: string; mark?: Thing; sign?: Omit<Sign, 's' | 'side'> };
   const list = new Map([...fillsOf(nodes, chosen), ...chosen]);
-  const all: Event[] = []; let last = -Infinity;
+  const all: Event[] = [];
   sortDiscoveries(nodes.filter(n => list.has(n.id))).forEach((n, i) => {
     const found = has(n.id); if (n.hidden && !found) return; const year = sureDate(n) ? n.ds : list.get(n.id)!;
-    if (found) last = Math.max(last, year); else if (year > reach) return;
+    if (!found && year > reach) return;
     all.push({ year, order: 10 + i, node: n });
   });
-  const open = Math.max(last, Math.min(reach, 1e9)), from = Math.min(...all.map(e => e.year), PERIODS[0].from);
-  STARTS.forEach((e, i) => { if (e.year <= open) all.push({ year: i ? e.year : from, order: 1, era: e.id }); });
-  PERIODS.forEach(p => { if (p.from <= open) all.push({ year: p.from, order: 0 }); });
-  for (const t of SCENERY) if (t.zone === 'mark' && t.from <= open) all.push({ year: t.from, order: 2, mark: t });
-  for (const g of signs) if (g.year <= open) all.push({ year: g.year, order: 5, sign: g });
+  // the land, the ages and what is foretold are there for everybody, up to the end
+  const from = Math.min(...all.map(e => e.year), PERIODS[0].from);
+  STARTS.forEach((e, i) => { all.push({ year: i ? e.year : from, order: 1, era: e.id }); });
+  PERIODS.forEach(p => { all.push({ year: p.from, order: 0 }); });
+  for (const t of SCENERY) if (t.zone === 'mark') all.push({ year: t.from, order: 2, mark: t });
+  for (const g of signs) all.push({ year: g.year, order: 5, sign: g });
   all.sort((a, b) => a.year - b.year || a.order - b.order);
 
   const stops: Stop[] = [], ahead: Stop[] = [], told: Sign[] = [], gates: Gate[] = [], marks: { thing: Thing; s: number }[] = [], years: { s: number; year: number }[] = [];
@@ -105,7 +106,7 @@ export function buildRoad(nodes: readonly Discovery[], has: (id: string) => bool
     const found = has(n.id); s += LONG.vital * 0.45; at(e.year);
     (found ? stops : ahead).push({ id: n.id, node: n, found, year: e.year, s, side }); s += LONG.vital * 0.55; side = side === 1 ? -1 : 1;
   }
-  if (open >= END && years[years.length - 1].year < END) { years.push({ s, year: END }); }
+  if (years[years.length - 1].year < END) { years.push({ s, year: END }); }
   return { stops, ahead, signs: told, gates, marks, length: s + 2, end: stops.length ? stops[stops.length - 1].s : 0, years };
 }
 /** The date reached at a point of the road. */

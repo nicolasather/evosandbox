@@ -55,8 +55,6 @@ function body(id: SceneId): ReactNode {
       return <div className="globe">{N(5).map(i => <i key={i} style={v({ '--i': i })} />)}<u /></div>;
     case 'trade':
       return <>{N(4).map(i => <b key={i} style={v({ '--i': i })} />)}</>;
-    case 'lab':
-      return <>{N(16).map(i => <b key={i} style={v({ '--i': i })} />)}</>;
     case 'survival':
       return <><i className="fire" />{N(44).map(i => <b key={i} style={v({ '--i': i })} />)}</>;
     case 'civilization':

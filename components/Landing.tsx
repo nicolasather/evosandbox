@@ -9,8 +9,6 @@ import { getQuality, isPhone, prefersReducedMotion, tunnelDuration } from '@/lib
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import type { Db } from '@/lib/types';
-import { CHAPTERS, currentChapter } from '@/lib/chapters';
-import { goToChapter } from './GamePanel';
 
 /* ============================================================================
    LANDING — the exhibition's opening, and the time-tunnel that follows it.
@@ -94,7 +92,6 @@ function setFilm(v: 'tunnel' | 'clear' | null) {
 export function Landing({
   db, gone, resumedCount, onBegin, returning, onEnter, onLanded, onDone, getBenchTarget, replay = 0, autoSkip = false,
 }: Props) {
-  const chapter = currentChapter();
   const [phase, setPhase] = useState<Phase>('idle');
   /** The line of text riding the tunnel right now (one at a time). */
   const [cap, setCap] = useState<{ n: number; text: string } | null>(null);
@@ -360,7 +357,7 @@ export function Landing({
     return [{ id: n.id, name: n.n, date: shortDate(n.date), art: glyphSvg({ id: n.id, vis: n.vis, cat: n.cat }) }];
   });
 
-  const mats = chapter.bag.length ? chapter.bag.slice(0, 4).flatMap(id => itemOf(db, id)?.n ?? []) : ['Stone', 'Wood', 'Bone', 'Fibre'];
+  const mats = ['Stone', 'Wood', 'Bone', 'Fibre'];
   const showReturn = resumedCount > 0 && !!returning;
   const facts = [
     [db.counts.hidden, 'hidden finds'], [db.eras.length, 'ages'], [Object.keys(db.sources).length, 'cited sources'],
@@ -402,7 +399,7 @@ export function Landing({
           </div>
         ) : (
           <>
-            <p className="landing-sub">{chapter.bag.length ? chapter.line : 'Start with almost nothing.'}</p>
+            <p className="landing-sub">Start with almost nothing.</p>
             <p className="landing-mats mono" ref={matsRef} aria-label={mats.join(', ')}>
               {mats.map((m, i) => <Fragment key={m}>{i > 0 && <i>·</i>}<span>{m}</span></Fragment>)}
             </p>
@@ -425,18 +422,11 @@ export function Landing({
           ) : (
             <button
               ref={beginRef} className="begin" id="begin" type="button"
-              onClick={() => begin(!chapter.bag.length)} onPointerEnter={hotOn} onPointerLeave={hotOff}
+              onClick={() => begin(true)} onPointerEnter={hotOn} onPointerLeave={hotOff}
             >
               <span>Begin</span><span className="arrow" aria-hidden="true">→</span>
             </button>
           )}
-          <div className="landing-chapters" role="group" aria-label="Where to begin">
-            {CHAPTERS.map(c => (
-              <button key={c.id} type="button" aria-pressed={c.id === chapter.id} title={c.line} onClick={() => { if (c.id !== chapter.id) void goToChapter(c.id); }}>
-                <b>{c.name}</b><span>{c.when}</span>
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 

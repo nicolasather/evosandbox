@@ -197,15 +197,15 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   arcs.renderOrder = 4;
   turning.add(arcs);
 
-  /* where each major invention was made: small open squares on the ground */
-  const ORIGINS = 256;
+  /* where each major invention was made: small warm lights, as cities have at night. They are for the whole Earth; near the ground they are gone */
+  const ORIGINS = 256, /** lower than this over the ground nothing of them is left (Earth radii) */ NO_LIGHTS = 0.45;
   const oGeo = keep(new THREE.BufferGeometry());
   oGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ORIGINS * 3), 3)); oGeo.setAttribute('big', new THREE.BufferAttribute(new Float32Array(ORIGINS), 1)); oGeo.setDrawRange(0, 0);
   const uShow = { value: 1 };
   const originPts = new THREE.Points(oGeo, keep(new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { uDpr, uShow },
-    vertexShader: 'attribute float big; uniform float uDpr; varying float vB; void main(){ vB=big; vec4 v=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*v; gl_PointSize=uDpr*(big>.5?11.:7.); }',
-    fragmentShader: 'uniform float uShow; varying float vB; void main(){ vec2 q=abs(gl_PointCoord-.5)*2.; float m=max(q.x,q.y); float e=smoothstep(.62,.7,m); float c=vB>.5?1.-smoothstep(.22,.3,m):0.; float a=max(e,c); if(a<.05)discard; gl_FragColor=vec4(.96,.76,.5,a*uShow*(vB>.5?1.:.72)); }',
+    vertexShader: 'attribute float big; uniform float uDpr; varying float vB; void main(){ vB=big; vec4 v=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*v; gl_PointSize=uDpr*(big>.5?15.:9.); }',
+    fragmentShader: 'uniform float uShow; varying float vB; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=exp(-r*r*(vB>.5?5.:6.))*.7+exp(-r*r*40.)*.6; a*=smoothstep(1.,.7,r); if(a<.02)discard; gl_FragColor=vec4(mix(vec3(1.,.72,.4),vec3(1.,.95,.85),exp(-r*r*26.)),a*uShow*(vB>.5?1.:.8)); }',
   })));
   originPts.frustumCulled = false; originPts.renderOrder = 5;
   turning.add(originPts);
@@ -378,7 +378,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     camera.near = clamp(up * 0.2 * here.r, 0.00002, 4); camera.far = 9000;
     camera.position.copy(eye); camera.up.copy(YUP).applyQuaternion(Q); camera.lookAt(0, 0, 0); camera.rotateX(tilt);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    uShow.value = 1 - sstep(5, 9, h); originPts.visible = uShow.value > 0.01;
+    uShow.value = (1 - sstep(5, 9, h)) * sstep(NO_LIGHTS, NO_LIGHTS * 2.2, h); originPts.visible = uShow.value > 0.01;
     draw();
     if (opts.onFrame) opts.onFrame({ focus: here.id, height: up, wide, out: dist / EDGE, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (Math.max(up, 1e-5) / Math.cos(tilt) + sstep(0.5, 6, up))), labels: labels(h) });
   }
@@ -413,7 +413,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     };
     const near = on.id === 'earth' && h > 0.35 && h < 9;
     const pct = (id: LandmarkId, name: string) => { const g = want.get(id) ?? 0; return g > 0 && g < 0.995 ? `${name} ${Math.max(1, Math.round(g * 100))}%` : name; };
-    for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); const up = B.copy(A).sub(home.group.position).normalize(); put(`o:${o.id}`, o.name, A, on.id === 'earth' && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
+    for (const o of origins) if (o.id === hoverOrigin || o.id === latestOrigin) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); const up = B.copy(A).sub(home.group.position).normalize(); put(`o:${o.id}`, o.name, A, on.id === 'earth' && h < 6 && h > NO_LIGHTS * 1.6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
     if (happening) { turning.localToWorld(dir(happening.lat, happening.lon, A).multiplyScalar(1.02)); const up = B.copy(A).sub(home.group.position).normalize(); put('o:now', happening.name, A, on.id === 'earth' && h > 0.02 && h < 6 && W.copy(eye).sub(A).normalize().dot(up) > 0.05); }
     if (want.get('elevator')) put('elevator', pct('elevator', 'Space elevator'), turning.localToWorld(dir(0, -60, A).multiplyScalar(1.5)), near && !behindEarth(A));
     for (const [id, name, r] of [['ring', 'Orbital ring', 1.16], ['solar', 'Orbital solar power', 2.5]] as const) if (want.get(id)) { marks.get(id)!.obj.localToWorld(A.set(r, 0, 0)); put(id, pct(id, name), A, near && !behindEarth(A)); }
@@ -486,7 +486,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (wide < 0.02 && rig.flight >= 1 && (f > 1 || h0 < 0.5)) { const g = groundAt(x, y), c = groundAt(size.w / 2, size.h / 2); if (g && c) { const k = clamp(1 - h1 / h0, -0.5, 0.5) * sstep(3.2, 1.2, h0); rig.turn(wrap(g[0] - c[0]) * k, (g[1] - c[1]) * k); } }
   }
   const pick = (x: number, y: number): { origin?: string; body?: string } | null => {
-    if (rig.focus.id === 'earth' && rig.height < 6) { let best: string | null = null, bd = 16; for (const o of origins) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); if (behindEarth(A)) continue; const v = B.copy(A).project(camera), dd = Math.hypot((v.x * 0.5 + 0.5) * size.w - x, (0.5 - v.y * 0.5) * size.h - y); if (dd < bd) { bd = dd; best = o.id; } } if (best) return { origin: best }; }
+    if (rig.focus.id === 'earth' && rig.height < 6 && rig.height > NO_LIGHTS * 1.6) { let best: string | null = null, bd = 16; for (const o of origins) { turning.localToWorld(dir(o.lat, o.lon, A).multiplyScalar(1.003)); if (behindEarth(A)) continue; const v = B.copy(A).project(camera), dd = Math.hypot((v.x * 0.5 + 0.5) * size.w - x, (0.5 - v.y * 0.5) * size.h - y); if (dd < bd) { bd = dd; best = o.id; } } if (best) return { origin: best }; }
     let best: string | null = null, bd = Infinity;
     for (const b of boxes) { if (!BY_ID.has(b.id)) continue; const inText = b.w > 0 && x > b.x - 8 && x < b.x + b.w && Math.abs(y - b.y) < 13; const dd = Math.hypot(b.x - x, b.y - y) - b.r; if (inText || dd < 14) { const s = inText ? 0 : Math.max(0, dd); if (s < bd) { bd = s; best = b.id; } } }
     return best && (best !== rig.focus.id || wide > 0.02) ? { body: best } : null;

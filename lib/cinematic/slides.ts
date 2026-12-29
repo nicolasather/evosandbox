@@ -50,10 +50,6 @@ const STATIC: Partial<Record<SceneId, string[]>> = {
     'Everywhere else has to reach it by trade, one corridor at a time.',
     'This is an optional layer on top of Main Evolution. It never removes a discovery you already have.',
   ],
-  lab: [
-    'Heating a material changes its internal structure, not just its temperature.',
-    'But how much heat, and for how long, matters. Try a few combinations and watch what actually happens.',
-  ],
   minpath: [
     'Click from the start to the target through real connections only.',
     'Fewest clicks wins.',
