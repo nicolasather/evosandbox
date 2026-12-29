@@ -21,7 +21,11 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   // what this machine managed last time: a slow one does not have to stumble again every time a view opens
   const memo = `evo.sharp.${opts.name ?? 'view'}`, known = (() => { try { return Number(sessionStorage.getItem(memo)) || 1; } catch { return 1; } })();
   let scale = Math.min(top, Math.max(0.45, known / 0.82 /* one step better than it ended: what was slow may be over */)), raf = 0, last = 0;
-  const pace = new Pace(opts.ease ? 22 : 26);
+  const pace = new Pace(opts.ease ? 30 : 26);
+  /* One picture at a time: the next is begun when the card has finished the last. Otherwise a slow card is handed several, and then
+     everything stands still until it has caught up. */
+  let done: WebGLSync | null = null, since = 0;
+  const busy = (now: number) => { if (!done) return false; const s = gl.getSyncParameter(done, gl.SYNC_STATUS); if (s !== gl.SIGNALED && now - since < 250) return true; gl.deleteSync(done); done = null; return false; };
   const fit = () => { size.w = box.clientWidth || 1; size.h = box.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowDetail() ? 1 : 2) * scale); renderer.setSize(size.w, size.h, false); };
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
   const lost = (e: Event) => { e.preventDefault(); api.stop(); opts.onLost?.(); };
@@ -31,15 +35,17 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
     raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; }
     // a screen of 120 or 144 pictures a second gets every second one: as smooth to the eye, half the work
     if (now - last < 1000 / 95) return;
+    if (busy(now)) return;
     const ms = now - last; last = now;
     const how = pace.tick(ms);
     if (how === 'room') { if (scale < top) { pace.tried(); scale = Math.min(top, scale / 0.82); note(); fit(); } else if (opts.more?.()) pace.tried(); }
     else if (how) for (let k = how === 'far behind' ? 3 : 1; k > 0; k--) if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; note(); fit(); }
     frame(now / 1000, Math.min(0.1, ms / 1000));
+    if (gl.fenceSync) { done = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); since = now; gl.flush(); }
   };
   const api: Stage = {
     renderer, canvas, size, keep: x => { trash.push(x); return x; },
-    start() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } },
+    start() { if (!raf) { pace.settle(); last = performance.now(); raf = requestAnimationFrame(loop); } },
     stop() { cancelAnimationFrame(raf); raf = 0; },
     dispose() { api.stop(); ro.disconnect(); canvas.removeEventListener('webglcontextlost', lost); for (const x of trash) x.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); },
   };

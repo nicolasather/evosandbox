@@ -58,6 +58,7 @@ void main(){vec3 c=textureLod(tMap,vUv,0.).rgb;if(uCrisp>.5){vec3 m=min(c,vec3(4
     render(scene, camera, level) {
       if (level < 1) { camera.layers.enable(2); renderer.setRenderTarget(null); renderer.render(scene, camera); camera.layers.mask = solid.mask; return; }
       renderer.getDrawingBufferSize(now); if (!now.equals(size)) { size.copy(now); main.setSize(size.x, size.y); let w = size.x, h = size.y; down.forEach((t, i) => { w = Math.max(2, Math.ceil(w / 2)); h = Math.max(2, Math.ceil(h / 2)); t.setSize(w, h); up[i]?.setSize(w, h); if (!i) focus.setSize(w, h); if (i === 1) rays.setSize(w, h); }); seen.setSize(down[0].width, down[0].height); close.setSize(down[0].width, down[0].height); }
+      const fine = level > 2 ? 4 : 2; if (main.samples !== fine) { main.dispose(); main.samples = fine; }
       const day = u.uDay.value as number, full = level > 2, auto = renderer.autoClear; lens.value.set(camera.near, camera.far); u.uLook.value.copy(size); u.tSeen.value = null;
       renderer.setRenderTarget(main); renderer.render(scene, camera); renderer.autoClear = false;
       if (level > 1) { const t = Math.tan((camera.fov * Math.PI) / 360); touch.uniforms.uHalf.value.set(t * camera.aspect, t); run(touch, main.texture, close, close.width, close.height); run(dim, close.texture, main, close.width, close.height); run(look, main.texture, seen, size.x, size.y); u.tSeen.value = seen.texture; }

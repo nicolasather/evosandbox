@@ -67,7 +67,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   { const strip = (X: number, Z: number) => { const p: number[] = [], ix: number[] = []; for (let j = 0; j <= Z; j++) for (let i = 0; i <= X; i++) { p.push((i / X) * 2 - 1, j / Z, 0); if (i < X && j < Z) { const k = j * (X + 1) + i; ix.push(k, k + 1, k + X + 1, k + 1, k + X + 2, k + X + 1); } } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); return g; };
     const river = never(new THREE.Mesh(strip(14, 150), keep(new THREE.ShaderMaterial({ vertexShader: RIVER_VERT, fragmentShader: RIVER_FRAG, uniforms: u, side: THREE.DoubleSide, transparent: true })))), rain = never(new THREE.Mesh(strip(6, 90), keep(new THREE.ShaderMaterial({ vertexShader: RAIN_VERT, fragmentShader: RAIN_FRAG, uniforms: u, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })))); river.renderOrder = 1.4; rain.renderOrder = 1.5; river.layers.set(2); rain.layers.set(2); }
   // the land under the traveller: rows close together near by, wide apart at the horizon
-  { const X = 150, Z = 220, p: number[] = [], ix: number[] = []; for (let j = 0; j <= Z; j++) for (let i = 0; i <= X; i++) { const a = (i / X) * 2 - 1, b = j / Z; p.push(Math.sign(a) * (Math.abs(a) * 26 + Math.abs(a) ** 3 * 190), b * 60 + b ** 3 * 260 - 14, 0); if (i < X && j < Z) { const k = j * (X + 1) + i; ix.push(k, k + 1, k + X + 1, k + 1, k + X + 2, k + X + 1); } } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); never(new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: GROUND_VERT, fragmentShader: GROUND_FRAG, uniforms: u, side: THREE.DoubleSide })))); }
+  { const X = 150, Z = 220, p: number[] = [], ix: number[] = []; for (let j = 0; j <= Z; j++) for (let i = 0; i <= X; i++) { const a = (i / X) * 2 - 1, b = j / Z; p.push(Math.sign(a) * (Math.abs(a) * 26 + Math.abs(a) ** 3 * 190), b * 60 + b ** 3 * 260 - 14, 0); if (i < X && j < Z) { const k = j * (X + 1) + i; ix.push(k, k + 1, k + X + 1, k + 1, k + X + 2, k + X + 1); } } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); never(new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: GROUND_VERT, fragmentShader: GROUND_FRAG, uniforms: u, side: THREE.DoubleSide })))).renderOrder = 0.5; } // after what stands on it: ground nobody sees is not worked out
 
   /* one drawing for each kind of thing; built the first time its years come into sight */
   const mat = keep(new THREE.ShaderMaterial({ vertexShader: THING, fragmentShader: THING_FRAG, uniforms: u, side: THREE.DoubleSide })), dark = keep(new THREE.ShaderMaterial({ vertexShader: THING, fragmentShader: SHADE_FRAG, uniforms: u, side: THREE.DoubleSide }));
@@ -83,7 +83,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const kind = (t: Thing): Kind => {
     let k = kinds.get(t); if (k) return k; const max = t.zone === 'mark' ? 1 : t.max ?? MANY[t.zone];
     const make = () => { const kit = t.build(); if (t.zone === 'mark') { const b = [1e9, -1e9, 1e9, -1e9]; for (let i = 0; i < kit.p.length; i += 3) if (kit.p[i + 2] < 1) { b[0] = Math.min(b[0], kit.p[i]); b[1] = Math.max(b[1], kit.p[i]); b[2] = Math.min(b[2], kit.p[i + 1]); b[3] = Math.max(b[3], kit.p[i + 1]); } kit.box((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, -4, b[1] - b[0] + 1.2, b[3] - b[2] + 1.2, 4.05, t.from > 2400 ? '#c9cdce' : '#756b50', 0, 0.97); } return kit; }; // ground of its own, so that it never hangs over a slope
-    const plain = make(); let wide = 0; for (let i = 0; i < plain.p.length; i += 3) wide = Math.max(wide, Math.abs(plain.p[i]), Math.abs(plain.p[i + 1])); k = { t, lots: [lot(plain, max), lot(finely(make), max)], wide }; kinds.set(t, k); return k;
+    const plain = make(); let wide = 0; for (let i = 0; i < plain.p.length; i += 3) wide = Math.max(wide, Math.abs(plain.p[i]), Math.abs(plain.p[i + 1])); k = { t, lots: [lot(plain, max), lot(finely(make), max)], wide }; k.lots[1].shown[0].renderOrder = -0.5; if (t.zone === 'tall') k.lots[0].shown[0].renderOrder = 0.2; /* what is near first: it hides much */ kinds.set(t, k); return k;
   };
   const PUFFS = 1400, pg = keep(new THREE.BufferGeometry()), pa = new Float32Array(PUFFS * 3), pr = new Float32Array(PUFFS * 4), pw = new Float32Array(PUFFS * 2); let pn = 0;
   pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PUFFS * 3), 3)); pg.setAttribute('at', new THREE.BufferAttribute(pa, 3)); pg.setAttribute('run', new THREE.BufferAttribute(pr, 4)); pg.setAttribute('what', new THREE.BufferAttribute(pw, 2)); pg.setDrawRange(0, 0);
@@ -142,12 +142,14 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     const stand = (t: Thing, x: number, z: number, rot: number, seed: number, tall = 1) => put(t, x, lookAt(z / STEP).deck > 0.5 && t.zone !== 'verge' ? roadY(z) + (placeHere(z / STEP) === 'sea' ? -1.2 : (hash3(Math.round(x), Math.round(z), 19) - 0.62) * Math.min(34, Math.abs(x - roadX(z)) * 0.62)) : ground(x, z) - 0.15, z, t.face ? 0 : rot, seed, tall);
     const near = marks.filter(m => m.z > z0 - 90 && m.z < z0 + 420); for (const m of near) put(m.t, m.x, (lookAt(m.z / STEP).deck > 0.5 ? roadY(m.z) : ground(m.x, m.z)) - 0.3, m.z, m.t.face || m.t.at! > 0 ? 0 : Math.PI, 0.5);
     const taken = (x: number, z: number, r: number) => near.some(m => Math.abs(x - m.x) < m.r + r && Math.abs(z - m.z) < m.r + r);
+    const see = Math.max(1.05, (size.w / size.h) * 0.62);
     const C = 6.5, j0 = Math.floor((z0 - 20) / C);
     for (let j = j0; j < j0 + 52; j++) {
       const z = (j + 0.5) * C, l = lookAt(z / STEP), y = yearHere(z / STEP), at = placeHere(z / STEP), hung = l.deck > 0.5, mid = roadX(z), here = (list: readonly Thing[]) => list.filter(t => inYears(t, y, at)), homes = here(HOUSE), high = here(TALL), woods = here(TREE), odd = here(OPEN);
       for (let q = 0; q < 35; q++) { // from the road outwards, so that what is near is never the part left out
         const i = q % 2 ? (q + 1) / 2 : -q / 2; if (Math.abs(i) < (hung ? 3 : 2) || (i === -2 && l.rail > 0.3) || (i === 2 && y >= 2055 && y < 3655)) continue;
         const h = hash3(i, j, 3), r = hash3(i, j, 7), t = hash3(i, j, 11), g = hash3(i, j, 17), x = mid + i * C + (r - 0.5) * 2.6 + Math.sign(i) * Math.max(0, l.w - 3), zz = z + (t - 0.5) * 2.6, d = Math.abs(i) * C, far = d > 62;
+        if (d > 26 + (z - z0 + 26) * see) continue; // beside the picture, and too far away to throw a shadow into it
         if (hung && hash3(i, j, 43) < (i > 0 ? 0.74 : 0.38)) continue; /* a deck is open to all sides: one sees what lies below */
         if (taken(x, zz, 4)) continue; const wet = i > 0 ? dry(x, zz) : 99; if (wet < 3.2) continue;
         let sum = 0, thing: Thing | null = null; for (const o of odd) { if (d < (o.at ?? 15)) continue; sum += (o.share ?? 0.02) * (l.town > 0.7 && d < 30 ? 0.3 : 1); if (h < sum) { thing = o; break; } }
@@ -204,13 +206,14 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     const q = still ? [0, 0, 0] : sway(time.value, walking ? 1.3 : 0.7), base = (z: number) => roadX(z) + (me.x - roadX(me.z)) * hug, E = seenFrom.eye, L = seenFrom.look, ez = me.z + E[2], lz = me.z + L[2], ex = base(ez) + E[0] + mx.x * 1.3 * (1 - hug * 0.6) + q[0], ly = roadY(lz) + (me.y - roadY(me.z)) * hug * 0.5 + L[1];
     u.uNear.value = Math.min(5, Math.max(1.2, Math.hypot(ex - me.x, E[1] - 1.2, E[2]) * 0.8)); eye.set(ex, Math.max(roadY(ez) + E[1] - my.x * 0.7 + q[1], ground(ex, ez) + 0.55), -ez); v.set(base(lz) + L[0], ly, -lz);
   }
+  let looks_ = 0, dusk = false;
   function frame(t: number, dt: number) {
     if (walking && !held) { const f = near.p ? sstep(9, 3, Math.abs(near.p.s * STEP - cz - AHEAD - 4)) * 0.45 : 0; go.time = 0.5; go.to = Math.min(road.length, Math.max(go.to, go.x) + (dt * WALK * (1 - f)) / STEP); if (go.to >= road.length) setWalk(false); }
     if (fling && !held) { go.to = clamp(go.to + fling * dt, 0, road.length); fling *= Math.exp(-dt * 2.6); if (Math.abs(fling) < 0.01) fling = 0; }
     go.step(dt); cz = go.x * STEP; u.uZ.value = cz; u.uTime.value = still ? 0 : t; u.uAt.value.set(roadX(cz), cz);
     // the light changes with the year, a little ahead of the traveller, and never all at once
     const e = dt >= 1 ? 1 : 1 - Math.exp(-dt * 1.7); blend(now, lookAt(go.x + 1.5), e); ring += ((yearHere(go.x + 2) >= 2220 ? 1 : 0) - ring) * e; const up = (y: number) => { const a = aloft.get(y) ?? 0, b = a + ((yearHere(go.x + 2) >= y ? 1 : 0) - a) * e; aloft.set(y, b); return b; }; const day = now.day, dim = 0.16 + 0.84 * sstep(0, 0.5, day), top = 0.35 + 0.5 * day;
-    u.uDay.value = day; u.uSmog.value = now.smog; u.uCold.value = now.snow; u.uCity.value = now.lamps * now.town; u.uWild.value = clamp(now.trees * 3, 0, 1) * (1 - 0.7 * now.yard) * (1 - now.smog); u.uTaps.value = level > 2 ? 16 : 8;
+    u.uDay.value = day; u.uSmog.value = now.smog; u.uCold.value = now.snow; u.uCity.value = now.lamps * now.town; u.uWild.value = clamp(now.trees * 3, 0, 1) * (1 - 0.7 * now.yard) * (1 - now.smog); u.uTaps.value = level > 2 ? 12 : level > 1 ? 8 : 4;
     u.uSunW.value.set(0.44, 0.02 + 0.66 * day * day, -0.8).normalize(); u.uHaze.value.setRGB(now.haze[0] * dim, now.haze[1] * dim, now.haze[2] * dim); u.uTop.value.setRGB(now.sky[0] * top, now.sky[1] * top, now.sky[2] * top);
     if (Math.abs(cz - built) > 12) build(cz);
     const w = placeHere(go.x + 1.6), near_ = (id: string, on: boolean) => { const a = seenNow.get(id) ?? 0, b = a + ((on ? 1 : 0) - a) * e; seenNow.set(id, b); return b; }, home = near_('home', w === 'earth' || w === 'clouds' || w === 'sea' || w === 'climb' || w === 'orbit' || w === 'moon');
@@ -223,11 +226,13 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     if (++seen > 4 && seen % 12 && document.querySelector('.cg:not([data-phase=leave])')) return; // behind the opening a picture now and then is enough
     // the sun is asked first; the frame it looks at moves in whole points, so that shadows do not crawl
     const sunlit = level > 1 ? sstep(0.12, 0.34, day) : 0; u.uShade.value = sunlit * (1 - 0.45 * now.smog) * 0.96;
-    if (sunlit > 0) {
+    // the sun stands still and people walk slowly: its look is taken again every second or third picture
+    if (sunlit > 0 && (!u.tShade.value || dt >= 1 || dusk !== sunlit > 0 || ++looks_ % (level > 2 ? 2 : 3) === 0)) {
       const mid = v.set(roadX(cz + 42), roadY(cz + 42), -(cz + 42)), s = u.uSunW.value; sunCam.position.copy(mid).addScaledVector(s, 330); sunCam.up.set(0, 1, 0); sunCam.lookAt(mid); sunCam.updateMatrixWorld(); const grain = (2 * WIDE) / DARK, o = sunCam.position, a = sunCam.matrixWorld.elements, x = o.x * a[0] + o.y * a[1] + o.z * a[2], y = o.x * a[4] + o.y * a[5] + o.z * a[6], dx = Math.round(x / grain) * grain - x, dy = Math.round(y / grain) * grain - y;
       o.set(o.x + a[0] * dx + a[4] * dy, o.y + a[1] * dx + a[5] * dy, o.z + a[2] * dx + a[6] * dy); sunCam.updateMatrixWorld(); u.uLight.value.multiplyMatrices(sunCam.projectionMatrix, sunCam.matrixWorldInverse);
       u.tShade.value = null; scene.overrideMaterial = dark; renderer.setRenderTarget(shadow); renderer.render(scene, sunCam); scene.overrideMaterial = null; u.tShade.value = shadow.depthTexture;
     }
+    dusk = sunlit > 0;
     tufts.visible = level > 0; tufts.geometry.instanceCount = level > 2 ? 22000 : level > 1 ? 11000 : 5200; film.render(scene, camera, level); if (canvas.dataset.quality !== String(level)) canvas.dataset.quality = String(level); on.frame();
   }
   // `grow`: a sign further away shrinks more slowly than the land, so it can be read in good time

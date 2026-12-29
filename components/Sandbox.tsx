@@ -347,7 +347,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </svg>
       </div>
       <WorldCamera active={s.entered} />
-      {!sceneOff && !low && <ReactiveField active={s.entered && stages.has('scenery')} />}
+      {!sceneOff && !low && <ReactiveField active={s.entered && stages.has('scenery')} behind={view === 'time' || view === 'kardashev'} />}
       <EraShift era={era} index={engine.db.eras.findIndex(e => e.id === era.id)} active={s.entered && reveal >= 6} />
       <SceneBackdrop era={era.id} active={s.entered && (view === 'work' || view === 'online')} discovered={engine.found} shown={stages.has('scenery')} />
       <div id="grain" aria-hidden="true" />

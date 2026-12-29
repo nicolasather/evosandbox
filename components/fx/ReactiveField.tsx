@@ -107,8 +107,9 @@ export function setFieldQuiet(on: boolean) {
 const MAX_RIPPLES = 8;
 const RIPPLE_LIFE_MS = 2200;
 
-export function ReactiveField({ active }: { active: boolean }) {
-  const hostRef = useRef<HTMLDivElement>(null);
+export function ReactiveField({ active, behind = false }: { active: boolean; /** another view covers it: nothing is drawn */ behind?: boolean }) {
+  const hostRef = useRef<HTMLDivElement>(null), covered = useRef(behind);
+  useEffect(() => { covered.current = behind; if (hostRef.current) hostRef.current.style.display = behind ? 'none' : ''; }, [behind]);
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -211,7 +212,7 @@ export function ReactiveField({ active }: { active: boolean }) {
       let raf = 0;
       const tick = () => {
         raf = requestAnimationFrame(tick);
-        if (document.hidden) return;
+        if (document.hidden || covered.current) return;
         const cf = cursorField.get();
         quiet += (quietTarget - quiet) * 0.08;
 
