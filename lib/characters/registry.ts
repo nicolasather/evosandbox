@@ -1,4 +1,5 @@
-/* The three original creatures: identity, unlock rules, retargeting profile and relationships. */
+/* The three original creatures (owner, 29/12/2026: the crab is the normal one and climbs walls, the red one is funny, full of energy and
+   jumps, the blue one is a nerd and floats): identity, unlock rules, retargeting profile and relationships. */
 import { STAGE_AT } from '@/lib/sandbox/stages';
 import { ALL_ERAS } from '@/lib/ages';
 import type { CharacterId, CharacterMode } from './types';
@@ -39,19 +40,19 @@ export interface CharacterDef {
 
 export const CHARACTERS: Record<CharacterId, CharacterDef> = {
   kip: {
-    id: 'kip', name: 'Kip', role: 'Workshop helper', tagline: 'Eager, clumsy, always helping.',
+    id: 'kip', name: 'Kip', role: 'Crab and climber', tagline: 'Friendly, sensible, good with walls.',
     unlock: { kind: 'made', made: STAGE_AT.crew }, home: 0.18,
-    retarget: { ax: 0.95, ay: 1.1, ar: 1.15, as: 1.1, speed: 1, easing: 'cubic-bezier(.34,1.45,.64,1)', base: { y: 0 } },
-    affinity: { celebrate: 1.3, big: 1.4, pickup: 1.4, work: 1.3, hint: 1.2, greet: 1.2, poke: 1.2, fail: 1 },
+    retarget: { ax: 0.95, ay: 1, ar: 1, as: 1, speed: 1, easing: 'cubic-bezier(.3,.9,.4,1)', base: { y: 0 } },
+    affinity: { celebrate: 1.1, big: 1.1, pickup: 1.4, work: 1.3, hint: 1.2, greet: 1.2, poke: 1.2, fail: 1 },
   },
   vex: {
-    id: 'vex', name: 'Vex', role: 'Trickster', tagline: 'Fast, theatrical, denies everything.',
+    id: 'vex', name: 'Vex', role: 'Jumper', tagline: 'All springs, no brakes.',
     unlock: { kind: 'made', made: 20 }, home: 0.5,
     retarget: { ax: 1.3, ay: 1.25, ar: 1.4, as: 1.25, speed: 0.8, easing: 'cubic-bezier(.2,.9,.1,1.15)', base: { y: 0 } },
-    affinity: { fail: 1.4, 'crew-compete': 1.5, 'crew-steal': 1.6, hover: 1.5, idle: 1.2, question: 1.3, special: 1.3, worry: 0.6 },
+    affinity: { celebrate: 1.4, big: 1.4, poke: 1.3, 'crew-compete': 1.5, 'crew-steal': 1.6, hover: 1.5, idle: 1.3, question: 1.1, special: 1.5, worry: 0.6 },
   },
   orra: {
-    id: 'orra', name: 'Orra', role: 'Archivist', tagline: 'Patient, precise, quietly amused.',
+    id: 'orra', name: 'Orra', role: 'Researcher', tagline: 'Floats, reads, knows the footnotes.',
     unlock: { kind: 'era', era: 'civilization' }, home: 0.82,
     retarget: { ax: 0.7, ay: 0.7, ar: 0.6, as: 0.7, speed: 1.35, easing: 'cubic-bezier(.45,0,.2,1)', base: { y: -4 } },
     affinity: { observe: 1.5, think: 1.5, hint: 1.5, complete: 1.3, locked: 1.2, look: 1.2, 'crew-help': 1.4, progress: 1.2 },

@@ -39,8 +39,8 @@ export const ACTS: readonly ActDef[] = [
   A('curious-label', 'Studies a label on screen', 1.2, 0.8, 2),
   A('curious-scenery', 'Scans the scenery', 0.8, 0.5, 2.2),
   A('group-sync', 'All do the same thing by accident', 1, 1, 1, 'crew', 120_000),
-  A('item-bulldoze', 'Pushes an item across the bench', 2.6, 1.6, 0.6, 'thing', 30_000),
-  A('item-backpack', 'Carries an item about on its back', 1.8, 1.2, 0.8, 'thing'),
+  A('item-bulldoze', 'Pushes an item across the bench', 2.6, 0.6, 0, 'thing', 30_000),
+  A('item-backpack', 'Carries an item about on its back', 1.8, 0.6, 0, 'thing'),
   A('ui-ram', 'Runs into a button and makes it shake', 1.8, 2.2, 0.3, undefined, 40_000),
   A('ceiling-drop', 'Loses its grip on the ceiling and falls', 1.4, 1.4, 0, undefined, 70_000),
   A('shell-hide', 'Pulls itself into its shell and peeks out', 1.8, 0, 0),
@@ -122,7 +122,7 @@ export interface ActPort {
   /** walk there (feet on the ground all the way) at this speed, px/s */
   walk(to: Pt, speed: number): Promise<boolean>;
   /** one jump: crouch, flight, landing. `clear` = how far over the higher end; `splat` = a hard landing */
-  leap(to: Pt, o?: { clear?: number; splat?: boolean; /** straight off again from a landing */ quick?: boolean; /** it catches hold of something: no landing */ hang?: boolean }): Promise<boolean>;
+  leap(to: Pt, o?: { clear?: number; splat?: boolean; /** straight off again from a landing */ quick?: boolean; /** it catches hold of something: no landing */ hang?: boolean; /** off a wall: up as well as away */ kick?: boolean }): Promise<boolean>;
   /** get there however a small animal would: walk if it is level, jump if it is not */
   go(to: Pt): Promise<boolean>;
   /** stand on (and pass over) pieces instead of going round them */
@@ -146,31 +146,32 @@ export interface ActPort {
 }
 
 export const LINES: Record<string, Record<CharacterId, string>> = {
-  flight: { kip: 'Look, no legs!', vex: 'Eat my dust.', orra: 'Surveying from above.' },
-  hard: { kip: 'Ow! Very solid.', vex: 'Who put that there?', orra: 'Hardness confirmed.' },
-  soft: { kip: 'Boing! Again!', vex: 'Not bad.', orra: 'Excellent elasticity.' },
-  wet: { kip: 'Eek, soggy!', vex: 'My antenna!', orra: 'Humidity: total.' },
-  hot: { kip: 'Hot hot hot!', vex: 'I meant to do that.', orra: 'Combustion. Noted.' },
-  fragile: { kip: 'Careful... oh.', vex: 'It was like that.', orra: 'Structural failure.' },
-  climb: { kip: 'King of the hill!', vex: 'Mine from up here.', orra: 'A better vantage.' },
-  fall: { kip: 'Whoa-oa!', vex: 'Planned dismount.', orra: 'Balance exceeded.' },
-  shadow: { kip: 'Come back, you!', vex: 'Stop copying me.', orra: 'It mimics precisely.' },
-  lens: { kip: 'Hello in there?', vex: 'I see you.', orra: 'Observer detected.' },
-  label: { kip: 'What does this say?', vex: 'Boring words.', orra: 'Interesting notation.' },
-  push: { kip: 'Coming through!', vex: 'Out of my way.', orra: 'Relocating specimen.' },
-  bump: { kip: 'Oops! Scoot, scoot.', vex: 'Move it.', orra: 'Pardon me.' },
-  pack: { kip: 'My new house!', vex: 'Finders keepers.', orra: 'Portable archive.' },
-  ram: { kip: 'Who put a wall there?', vex: 'It started it.', orra: 'Solid interface.' },
-  slip: { kip: 'Slipping... slipping!', vex: 'This is fine.', orra: 'Grip failing.' },
-  hide: { kip: 'Is it gone?', vex: 'Not here.', orra: 'Withdrawing.' },
-  belly: { kip: 'A little help?', vex: 'Nobody look!', orra: 'Inverted.' },
-  rave: { kip: 'Click clack click!', vex: 'Watch and learn.', orra: 'Rhythmic exercise.' },
-  pinch: { kip: 'Got you!', vex: 'Pinch!', orra: 'Contact made.' },
-  globe: { kip: 'I can see my bench!', vex: 'My planet now.', orra: 'A fine horizon.' },
-  carried: { kip: 'Whoa, slow down!', vex: 'Hey, I live here!', orra: 'Please, gently.' },
-  space: { kip: 'Which way is up?', vex: 'No floor. Rude.', orra: 'Home, at last.' },
-  giant: { kip: 'Big crab! Big crab!', vex: 'Bow, tiny people.', orra: 'Mind the cities.' },
-  sync: { kip: 'Jinx!', vex: 'Stop copying!', orra: 'Statistically unlikely.' },
+  flight: { kip: 'I prefer walls, honestly.', vex: 'I can FLYYY!', orra: 'Surveying from above.' },
+  hard: { kip: 'Ow. Very solid.', vex: 'BONK! Do it again!', orra: 'Hardness confirmed.' },
+  soft: { kip: 'Oh. That is comfy.', vex: 'Boing! Boing! BOING!', orra: 'Excellent elasticity.' },
+  wet: { kip: 'Well, now I am wet.', vex: 'Splash! Cannonball!', orra: 'Surface tension. So elegant.' },
+  hot: { kip: 'Hot. Hot. Stepping back.', vex: 'Hot feet! Hot feet!', orra: 'Rapid oxidation. Stand back.' },
+  fragile: { kip: 'Careful… oh.', vex: 'Crunchy!', orra: 'Structural failure. Noted.' },
+  climb: { kip: 'Nice view up here.', vex: 'Top of the world!', orra: 'A better vantage point.' },
+  fall: { kip: 'Ah. Lost my grip.', vex: 'Wheee! Down I go!', orra: 'Balance exceeded.' },
+  shadow: { kip: 'Oh, that is just me.', vex: 'Bet you cannot catch me!', orra: 'It mimics precisely.' },
+  lens: { kip: 'Hello in there.', vex: 'Hi! Hi! HI!', orra: 'Observer effect. Hello.' },
+  label: { kip: 'What does this say?', vex: 'Words! Do they bounce?', orra: 'Interesting notation.' },
+  push: { kip: 'Coming through, sorry.', vex: 'Beep beep! Make way!', orra: 'Relocating specimen.' },
+  bump: { kip: 'Oh, sorry. After you.', vex: 'Bumper cars!', orra: 'Pardon me. Collision course.' },
+  pack: { kip: 'I can carry that.', vex: 'Piggyback ride!', orra: 'Portable archive.' },
+  ram: { kip: 'Was that always there?', vex: 'Boing! Bouncy button!', orra: 'Solid interface.' },
+  slip: { kip: 'Slipping a little.', vex: 'Slippy slidey!', orra: 'Friction: insufficient.' },
+  hide: { kip: 'Just a minute.', vex: 'You cannot see me!', orra: 'Withdrawing.' },
+  belly: { kip: 'A little help, please?', vex: 'Turtle mode! Wait, crab?', orra: 'Inverted. How novel.' },
+  rave: { kip: 'One small dance.', vex: 'Dance party! Right now!', orra: 'Rhythmic exercise.' },
+  pinch: { kip: 'Got you. Gently.', vex: 'Tag! You are it!', orra: 'Contact made.' },
+  globe: { kip: 'I can see my bench.', vex: 'Biggest trampoline EVER!', orra: 'An oblate spheroid. Lovely.' },
+  carried: { kip: 'Slow down, please.', vex: 'Faster! FASTER!', orra: 'Angular momentum. Whoa.' },
+  space: { kip: 'Which way is up?', vex: 'No floor! So much jump!', orra: 'Home, at last.' },
+  giant: { kip: 'Mind the houses.', vex: 'STOMP! Sorry! STOMP!', orra: 'Scale: one to a million.' },
+  sync: { kip: 'Oh. Same idea.', vex: 'Jinx! Jinx! Jinx!', orra: 'Statistically unlikely.' },
+  wall: { kip: 'Walls are just steep floors.', vex: 'Higher! Higher!', orra: 'Ninety degrees. Impressive.' },
 };
 
 const pickThing = (p: ActPort, ok: (m: Material) => boolean): Thing | null => {

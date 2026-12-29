@@ -1,13 +1,17 @@
 import * as THREE from 'three';
-import { clamp, createStage, Glide, reducedMotion } from '@/components/space/stage';
+import { clamp, createFlatStage, createStage, Glide, reducedMotion } from '@/components/space/stage';
 import { sstep, wrap } from '@/components/kardashev/rig';
+import { drawFlat } from './flat';
 import { bowl, type Space, type Trace } from './model';
 
 /* The graph as a place: a bowl of rings you can fly into. Far away only the great inventions and the lines between them show; the
    closer you come, the more lines light up around the point you look at. */
 
 export interface GraphTag { id: string; kind: 'item' | 'era'; x: number; y: number; /** size of the drawing, px; 0 = name only */ tile: number; tone: 'plain' | 'major' | 'up' | 'down' | 'focus'; dim: number }
+/** Where the eye is: handed on when the picture has to be made anew, so the player stays where they were. */
+export type GraphEye = readonly number[];
 export interface GraphScene {
+  eye(): GraphEye; look(at: GraphEye): void;
   setFound(found: ReadonlySet<string>, routes: ReadonlyMap<string, readonly string[]>, ready: ReadonlySet<string>): void;
   setTrace(id: string | null, t: Trace | null): void;
   /** show what is not found yet, as points without a name */ setStars(on: boolean): void;
@@ -48,10 +52,11 @@ const DUST_FRAG = `varying vec3 vP; uniform sampler2D tRing; uniform float uT,uR
 void main(){ float r=length(vP.xz),q=r/uR,th=atan(vP.z,vP.x)-uT*.006; if(q>1.12)discard; vec2 s=vec2(cos(th-r*.022),sin(th-r*.022))*r; float c=fb(s*.05+7.),d=fb(s*.16+c*2.2); float arm=.5+.5*cos(3.*(th-r*.022)+c*5.); float a=smoothstep(.24,.78,d*.62+c*.5)*(.4+.6*arm); vec3 k=texture2D(tRing,vec2(clamp(q,0.,1.),.5)).rgb;
  a*=(1.-smoothstep(.82,1.1,q))*(.6+.6*exp(-q*3.)); vec3 col=k*a*.46+vec3(1.,.62,.3)*exp(-q*q*70.)*.2; col*=(1.-.42*uStars)*(1.-.55*uTrace)*(1.-.72*uClose); col+=k*exp(-pow((r-uWave)*.3,2.))*.07*(1.-uClose); gl_FragColor=vec4(col,1.); }`;
 
-export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: string) => boolean, rarity: (id: string) => number, on: { tags(t: GraphTag[]): void; hover(id: string | null, x: number, y: number): void; pick(id: string | null): void; lost(): void }): GraphScene | null {
-  const stage = createStage(box, (t, dt) => api.frame(t, dt), { onLost: on.lost, name: 'graph', label: '3D graph of your discoveries. Drag to turn, scroll to fly in, click a thing to see what it was made from.' });
+export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: string) => boolean, rarity: (id: string) => number, on: { tags(t: GraphTag[]): void; hover(id: string | null, x: number, y: number): void; pick(id: string | null): void; lost(): void }, /** without the graphics card: the same graph, drawn with a pen */ byHand = false): GraphScene | null {
+  const frame = (t: number, dt: number) => api.frame(t, dt), label = '3D graph of your discoveries. Drag to turn, scroll to fly in, click a thing to see what it was made from.';
+  const solid = byHand ? null : createStage(box, frame, { onLost: on.lost, name: 'graph', label }), plain = byHand ? createFlatStage(box, frame, { label }) : null, stage = solid ?? plain;
   if (!stage) return null;
-  const { renderer, canvas, size, keep } = stage, still = reducedMotion();
+  const { canvas, size, keep } = stage, still = reducedMotion();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.05, 900), N = space.spots.length;
   const u = { uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 }, uOpen: { value: still ? 99 : 0 } };
 
@@ -79,6 +84,9 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   /* a thin stem under every find, down to the disc: it shows how high it stands */
   const sg = keep(new THREE.BufferGeometry()), stems = new THREE.LineSegments(sg, keep(new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }))); stems.frustumCulled = false; stems.renderOrder = 1; scene.add(stems);
   { const n = 1600, p = new Float32Array(n * 3); let s = 9; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; for (let i = 0; i < n; i++) { const v = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(600); p.set([v.x, v.y, v.z], i * 3); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const st = new THREE.Points(g, keep(new THREE.PointsMaterial({ size: 1.3, sizeAttenuation: false, color: '#77736c', transparent: true, opacity: 0.55, depthWrite: false }))); st.frustumCulled = false; scene.add(st); }
+
+  /* for the pen */
+  const rings = space.eras.map(e => ({ r: e.r, y: bowl(e.r) - 1.6, colour: hue(e.id).getStyle(THREE.LinearSRGBColorSpace) })), floor = (i: number) => bowl(space.spots[i].r) - 1.7;
 
   /* the eye */
   const az = new Glide(0.9, 0.14), el = new Glide(0.72, 0.14), ld = new Glide(Math.log(150), 0.2), cx = new Glide(0, 0.24), cy = new Glide(0, 0.24), cz = new Glide(0, 0.24), trace = new Glide(0, 0.2), side = new Glide(0, 0.3), stars = new Glide(0, 0.35);
@@ -144,6 +152,8 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', key); canvas.addEventListener('contextmenu', menu); canvas.addEventListener('dblclick', twice); canvas.addEventListener('pointerleave', leave); // the canvas goes away with the stage, and its listeners with it
 
   const api: GraphScene = {
+    eye: () => all.map(g => g.to),
+    look(at) { at.forEach((x, i) => all[i]?.set(x)); u.uOpen.value = 99; }, // it was open already: the lines do not grow again
     setFound(ids, routes, ready) {
       found = []; isFound = new Uint8Array(N);
       space.spots.forEach((s, i) => { const k = ids.has(s.id); if (k) { found.push(i); isFound[i] = 1; } const q = i * 4; look[q] = k ? 1 : 0; look[q + 3] = ready.has(s.id) ? 1 : 0; if (!dressed) { look[q + 1] = isMajor(s.id) ? 1 : 0; look[q + 2] = rarity(s.id); } }); dressed = true;
@@ -178,8 +188,10 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
       if (!ptr.size && (spin.a || spin.e)) { az.to += spin.a * dt * 60; el.to = clamp(el.to + spin.e * dt * 60, 0.12, 1.5); const k = Math.exp(-dt * 4); spin.a *= k; spin.e *= k; if (Math.abs(spin.a) + Math.abs(spin.e) < 1e-5) spin = { a: 0, e: 0 }; }
       if (!still && t - touched > 6 && !ptr.size) az.to += dt * 0.02 * (trace.to > 0.5 ? 0.5 : 1);
       for (const g of all) { g.step(dt); if (g.time > 0.24 && g.still) g.time = g === ld ? 0.2 : 0.24; } trace.step(dt); side.step(dt); stars.step(dt); u.uStars.value = stars.x; u.uWave.value = still ? -99 : ((t * 9) % (space.radius * 1.5)) - 10; /* a slow ring of light runs outwards, as time does */ if (Math.abs(az.x) > 50) { const k = az.x - wrap(az.x); az.x -= k; az.to -= k; }
-      const d = place(); u.uTrace.value = trace.x; u.uDpr.value = renderer.getPixelRatio(); u.uPx.value = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); u.uView.value.set(size.w, size.h); u.uAt.value.copy(target); u.uReach.value = Math.max(5, d * 0.62) + few * 200; u.uClose.value = sstep(64, 20, d); u.uNear.value = Math.max(u.uClose.value, few * (1 - 0.68 * stars.x)); u.uFar.value = 0.55 + 0.45 * sstep(20, 70, d);
-      renderer.render(scene, camera); tags();
+      const d = place(); u.uTrace.value = trace.x; u.uDpr.value = solid?.renderer.getPixelRatio() ?? 1; u.uPx.value = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); u.uView.value.set(size.w, size.h); u.uAt.value.copy(target); u.uReach.value = Math.max(5, d * 0.62) + few * 200; u.uClose.value = sstep(64, 20, d); u.uNear.value = Math.max(u.uClose.value, few * (1 - 0.68 * stars.x)); u.uFar.value = 0.55 + 0.45 * sstep(20, 70, d);
+      if (solid) solid.renderer.render(scene, camera);
+      else if (plain) drawFlat({ pen: plain.pen, w: size.w, h: size.h, camera, side: side.x, pos, look, tint, mark, found, isFound, ends, lineMark, rings, at: target, reach: u.uReach.value, near: u.uNear.value, far: u.uFar.value, trace: trace.x, stars: stars.x, open: u.uOpen.value, R: u.uR.value, floor });
+      tags();
     },
     start: stage.start, stop: stage.stop, dispose: stage.dispose,
   };

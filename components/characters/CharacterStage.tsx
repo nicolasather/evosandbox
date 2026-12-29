@@ -10,6 +10,8 @@ import { clawAt, inClaw, lose } from '@/lib/characters/hands';
 import { seen, Stagecraft } from '@/lib/characters/stagecraft';
 import { kindOf, setSoil, Soil, soilNow } from '@/lib/characters/soil';
 import { nextPause } from '@/lib/characters/scenes';
+import { climbTo as wallHeight, height, hops, Hover, inTheWay, sway, WAY } from '@/lib/characters/gait';
+import { MEETINGS, nextMeeting, pickMeeting, type Meeting } from '@/lib/characters/meetings';
 import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
 import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
@@ -28,7 +30,7 @@ import { attachRetentionBridge } from '@/lib/characters/bridge';
 import { characterBus, emitCrew, provideCrewContext, setCrewMode } from '@/lib/characters/bus';
 import { getClip } from '@/lib/characters/clips';
 import { CrewDirector, type Performance } from '@/lib/characters/director';
-import { bottomS, boxAt, freePath, glidePath, makeGeo, normalise, pointAt, rotAt, type Edge, type Geo, type Key } from '@/lib/characters/perimeter';
+import { bottomS, boxAt, freePath, glidePath, makeGeo, nearestS, normalise, pointAt, rotAt, type Edge, type Geo, type Key } from '@/lib/characters/perimeter';
 import { crewProgress } from '@/lib/characters/progress';
 import { CHARACTERS, CREW } from '@/lib/characters/registry';
 import type { ShownLine } from '@/lib/characters/speech';
@@ -52,6 +54,8 @@ import { clearHazardProps, spawnHazardProp } from '@/lib/characters/world/props'
    It is moved ONLY with a compositor-friendly transform animation (translate + rotate, never left/top/bottom), one continuous
    glide per trip, while the pose clips play in place on top. An interrupted glide is settled at the spot actually reached, so a
    creature never snaps back or pops somewhere else.
+   Each gets about in its own way (lib/characters/gait): Kip walks and climbs the walls, Vex jumps, Orra floats. Orra has a place along
+   the ground like the others, and `hover` says how far over it she is: every move that is made for feet carries her with it.
    ========================================================================== */
 
 const EMOTES: { label: string; clip: string }[] = [
@@ -66,9 +70,9 @@ const HELD_POSE = /^(leap|shell|belly)-/;
 const WALL_UNSAFE = /spin|flip|fall|slip|trip|upside|somersault|roll|tumble|backflip|dive|sideflip/;
 
 const GIFT: Record<CharacterId, { clips: string[]; id: string; text: string }> = {
-  kip: { clips: ['object-catch', 'item-hug', 'cheer-hop-clap'], id: 'kip.gift', text: 'For me? Thank you!' },
-  vex: { clips: ['object-catch', 'item-hide-behind-back', 'prank-innocent-whistle'], id: 'vex.gift', text: 'Mine now. Thanks.' },
-  orra: { clips: ['object-catch', 'object-inspect-close', 'cheer-two-arm'], id: 'orra.gift', text: 'How thoughtful. Noted.' },
+  kip: { clips: ['object-catch', 'item-hug', 'emote-smile'], id: 'kip.gift', text: 'Oh, thanks. That is kind.' },
+  vex: { clips: ['object-catch', 'item-toss-up', 'cheer-hop-clap'], id: 'vex.gift', text: 'A present! Does it bounce?' },
+  orra: { clips: ['object-catch', 'object-inspect-close', 'act-write'], id: 'orra.gift', text: 'A specimen! For my collection?' },
 };
 
 const RUN_FAST = ['walk-hurry', 'walk-hurry', 'walk-bouncy'];
@@ -83,7 +87,7 @@ interface Slot { play: Playing; prio: Priority; solid: boolean }
 /** where a creature is: on the border at `s`, or (free) out in the room with its feet at `free` */
 interface State { s: number; rot: number; free?: { x: number; y: number } }
 /** one continuous glide: keys of feet and tilt over time, and where it ends up */
-interface Mover { /** frames drawn */ id0: number; id: number; keys: Key[]; dur: number; done: Promise<'done' | 'cancelled'>; finish: (v: 'done' | 'cancelled') => void; after: (k: Key) => State; raf: number; elapsed: number; last: number; ease: (t: number) => number; /** thrown into the air: nothing but the landing ends it */ air?: { from: Pt; to: Pt } }
+interface Mover { /** frames drawn */ id0: number; /** the border it was planned on */ g: Geo; id: number; keys: Key[]; dur: number; done: Promise<'done' | 'cancelled'>; finish: (v: 'done' | 'cancelled') => void; after: (k: Key) => State; raf: number; elapsed: number; last: number; ease: (t: number) => number; /** thrown into the air: nothing but the landing ends it */ air?: { from: Pt; to: Pt } }
 
 /** what a creature does in the middle of the screen, for a little while */
 const ROOM_ACTS = ['move-float', 'jump-big', 'jump-small', 'cheer-two-arm', 'emotion-delighted', 'jump-spin', 'snap-rave', 'bubble-blow'];
@@ -98,10 +102,21 @@ const QUIET_MS = 12_000;
 const SMALL = ['idle-blink-slow', 'idle-blink-double', 'idle-look-left', 'idle-look-right', 'idle-look-up', 'idle-head-tilt-left', 'idle-head-tilt-right', 'idle-blink-slow', 'idle-listen', 'idle-shell-adjust'];
 /** and the things it does for its own amusement, on the spot, each in its own way */
 const LITTLE: Record<CharacterId, string[]> = {
-  kip: ['move-hop', 'emote-dance-happy', 'cheer-hop-clap', 'idle-foot-tap', 'idle-curious-cock', 'emote-scratch-head', 'jump-small', 'emote-bounce-excited', 'screen-wave-player'],
-  vex: ['emote-roll-eyes', 'silly-dance-terribly', 'prank-innocent-whistle', 'idle-foot-tap', 'silly-funny-faces', 'item-toss-up', 'emote-pout', 'jump-spin', 'idle-shell-adjust', 'emote-laugh'],
-  orra: ['idle-tail-sway', 'emote-smile', 'guide-think-pose', 'act-write', 'idle-look-up', 'emote-scratch-head', 'cheer-quiet-pride', 'act-read-clue', 'emotion-awe', 'emote-thumbs-up'],
+  // the sensible one
+  kip: ['idle-foot-tap', 'idle-curious-cock', 'emote-scratch-head', 'emote-smile', 'screen-wave-player', 'emote-thumbs-up', 'idle-shell-adjust', 'item-toss-up', 'emotion-proud'],
+  // the one who cannot stand still
+  vex: ['emote-dance-happy', 'silly-dance-terribly', 'jump-spin', 'jump-pogo', 'jump-triple', 'silly-funny-faces', 'emote-bounce-excited', 'jump-sideflip', 'cheer-spin-burst', 'emote-laugh', 'cheer-hop-clap', 'item-toss-up'],
+  // the one with the notes
+  orra: ['act-write', 'act-read-clue', 'act-draw-diagram', 'guide-think-pose', 'guide-count-on-fingers', 'guide-aha', 'object-measure', 'act-inspect-map', 'dc-jot-notes', 'idle-tail-sway', 'cheer-quiet-pride'],
 };
+/** what fills the time between: ms of rest at least, ms more at most, how often it goes somewhere, and up to where in 0…1 it is one of its own little things */
+const PULSE: Record<CharacterId, readonly [number, number, number, number]> = { kip: [4500, 6000, 0.46, 0.74], vex: [1400, 2600, 0.52, 0.96], orra: [3200, 4800, 0.5, 0.88] };
+/** its favourite thing */
+const OWN: Partial<Record<CharacterId, TrickId>> = { vex: 'spring-tour', orra: 'hover-study' };
+/** how Orra moves her arms and tentacles while she drifts from one place to another */
+const DRIFT = ['move-float', 'space-drift'];
+/** px/s: how fast she drifts when she has to be somewhere */
+const DRIFT_SPEED = 190;
 const LINEAR = (t: number) => t;
 
 /** the on-screen event log is opt-in even in dev builds (add ?crewdebug to the address): it covers the game's own controls */
@@ -231,13 +246,27 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /* keeps them solid against the pieces on the bench, and carries what they pick up */
   const [bodies] = useState(() => new CrewBodies());
 
+  /** Orra: how far over her place on the ground she is; and where each of them would be without it */
+  const [hover] = useState(() => new Hover(50));
+  const base = useRef<Partial<Record<CharacterId, { x: number; y: number }>>>({});
+  /** px its own movement in the air adds to where it is */
+  const air = useRef({ x: 0, y: 0 });
+  /** when the ground or a wall moves they follow it quickly, not from one picture to the next: how far each still has to go */
+  const slip = useRef<Partial<Record<CharacterId, { x: number; y: number }>>>({});
+  /** where along the ground somebody is on the way to: that place is taken */
+  const goal = useRef<Partial<Record<CharacterId, number>>>({});
+  const meetAt = useRef(0), lastMeeting = useRef<string | null>(null);
+
   const reduced = osReduced || save.settings.reducedMotion;
   const size = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 64 : 84);
   const amp = () => (typeof window !== 'undefined' && window.innerWidth <= 720 ? 0.65 : 1);
 
+  /** close enough to do something together? Asked by the director before two of them clap hands */
+  const nearRef = useRef<(a: CharacterId, b: CharacterId) => boolean>(() => true);
+
   /* a stable director, created on first use (not during render) */
   const dir = useCallback((): CrewDirector => {
-    if (!director.current) director.current = new CrewDirector({ reducedMotion: () => reducedRef.current });
+    if (!director.current) director.current = new CrewDirector({ reducedMotion: () => reducedRef.current, near: (a, b) => nearRef.current(a, b) });
     return director.current;
   }, []);
 
@@ -277,7 +306,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   useEffect(() => () => { setSoil(null); soilOf.current = ''; }, []);
   const getGeo = useCallback((): Geo => {
     const de = document.documentElement;
-    if (land.current) return makeGeo(de.clientWidth, land.current.y + 8, size(), 8);
+    if (land.current) return makeGeo(de.clientWidth, land.current.y + 8, size(), 8, Math.max(0, land.current.left - 8)); // the inventory's edge is a wall too
     // the world news line, once it is there, is the floor they walk on: they never stand in front of the headlines
     return makeGeo(de.clientWidth, de.clientHeight - (parseFloat(de.style.getPropertyValue('--news-h')) || 0), size(), 8); // the feet walk just inside the edge of the screen, the body stays on it
   }, []);
@@ -289,9 +318,19 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (at) el.style.transform = `translate3d(${at.x.toFixed(1)}px, ${(at.y - 3).toFixed(1)}px, 0) scale(${(at.size ?? 1).toFixed(3)})`;
   }, []);
 
+  /** The one place where a creature is put on the screen. */
+  const put = useCallback((c: CharacterId, b?: { x: number; y: number }) => {
+    const el = actors.current[c], at = b ?? base.current[c]; if (!el || !at) return; base.current[c] = at;
+    const up = WAY[c] === 'float', q = slip.current[c], x = at.x + (q?.x ?? 0) + (up ? air.current.x : 0), y = at.y + (q?.y ?? 0) - (up ? hover.x + air.current.y : 0);
+    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  }, [hover]);
+  /** her shadow lies on the ground, however high she is */
+  const under = useCallback((g: Geo, x: number, feet: number) => { const h = Math.max(0, g.H - 8 - feet); shade('orra', { x, y: g.H - 8, size: Math.max(0.3, 1 - h / (g.S * 5)) }); }, [shade]);
+
   /** Out on the page with nothing under its feet, it keeps itself up with its rotor: nobody stands or walks on thin air. */
   const floats = (c: CharacterId, g: Geo, p: { x: number; y: number }, rot: number, free: boolean): boolean => {
     const el = actors.current[c]; if (!el) return false;
+    if (WAY[c] === 'float') { delete el.dataset.hover; return free; } // she needs no rotor
     const up = free && !el.dataset.trick && Math.abs(rot % 360) < 12 && p.y < g.H - 60 && !bodyUnder(p.x, p.y);
     if (up) el.dataset.hover = ''; else delete el.dataset.hover;
     return up;
@@ -304,12 +343,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const p = st.free ?? pointAt(g, st.s);
     const rot = st.free ? st.rot : rotAt(g, st.s);
     const b = boxAt(g, p.x, p.y, rot);
-    el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+    put(c, b);
     el.dataset.edge = st.free ? 'bottom' : pointAt(g, st.s).edge; el.dataset.placed = '1';
     const t = tiltOf(c); if (t) t.style.transform = `rotate(${rot.toFixed(1)}deg)`;
     const up = floats(c, g, p, rot, !!st.free);
-    shade(c, !up && Math.abs(rot % 360) < 12 ? p : null);
-  }, [getGeo, shade]);
+    if (WAY[c] === 'float') under(g, p.x, p.y - hover.x);
+    else shade(c, !up && Math.abs(rot % 360) < 12 ? p : null);
+  }, [hover, getGeo, put, shade, under]);
 
   /** jump straight to a place (only used when nobody can see it happen: first appearance, a resize) */
   const setS = useCallback((c: CharacterId, s: number) => {
@@ -370,6 +410,19 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     return da <= db ? 1 : -1;
   }, [getGeo]);
 
+  /** The ground or a wall has moved (another window, the inventory folded away): the place on the border that is nearest to where it is on
+   *  the screen. Whoever stood on the ground stands on the ground, whoever hung on a wall hangs on the wall. */
+  const resettle = useCallback((c: CharacterId, g: Geo = getGeo()) => {
+    const b = base.current[c], st = place.current[c]; if (!b || st.free) return;
+    const rot = normalise(g, 0, st.rot).rot, a = (rot * Math.PI) / 180, x = b.x + g.h - g.h * Math.sin(a), y = b.y + g.h + g.h * Math.cos(a), n = Math.abs(rot) < 45 ? bottomS(g, onLand(x), 0) : nearestS(g, x, y, 0), q = normalise(g, n, rotAt(g, n));
+    place.current[c] = { s: q.s, rot: q.rot };
+  }, [getGeo, onLand]);
+  const follow = useCallback((c: CharacterId, g: Geo = getGeo()) => {
+    const was = base.current[c]; resettle(c, g); paint(c, g); const now = base.current[c];
+    if (was && now && !reducedRef.current && Math.hypot(was.x - now.x, was.y - now.y) > 1) { const q = slip.current[c]; slip.current[c] = { x: was.x - now.x + (q?.x ?? 0), y: was.y - now.y + (q?.y ?? 0) }; put(c); }
+  }, [getGeo, paint, put, resettle]);
+  const sameLand = (a: Geo, b: Geo) => a.P === b.P && a.L === b.L && a.H === b.H;
+
   /** Stop a creature's glide right now and settle it exactly where it has got to (never back where it started). */
   const stopGlide = useCallback((c: CharacterId, only?: number) => {
     const m = movers.current[c];
@@ -378,9 +431,9 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     cancelAnimationFrame(m.raf);
     if (m.air) actors.current[c]?.removeAttribute('data-air');
     place.current[c] = m.after(sampleKeys(m.keys, m.ease(m.dur > 0 ? m.elapsed / m.dur : 1)));
-    paint(c);
+    const g = getGeo(); if (sameLand(g, m.g)) paint(c, g); else follow(c, g);
     m.finish('cancelled');
-  }, [paint]);
+  }, [follow, getGeo, paint]);
 
   /** Glide along keys of feet and tilt. `after` says where it ends up; `ease` turns the share of time into the share of the way. */
   const runKeys = useCallback((c: CharacterId, keys: Key[], dur: number, after: (k: Key) => State, ease: (t: number) => number = LINEAR, air?: Mover['air']): Mover | null => {
@@ -390,7 +443,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const g = getGeo();
     let finish: (v: 'done' | 'cancelled') => void = () => {};
     const done = new Promise<'done' | 'cancelled'>(r => { finish = r; });
-    const m: Mover = { id0: 0, id: ++moverSeq.current, keys, dur, done, finish, after, raf: 0, elapsed: 0, last: performance.now(), ease, air };
+    const m: Mover = { id0: 0, g, id: ++moverSeq.current, keys, dur, done, finish, after, raf: 0, elapsed: 0, last: performance.now(), ease, air };
     if (air) el.dataset.air = ''; else el.removeAttribute('data-air');
     // Driven by the frame clock, not a browser animation: each frame advances the glide by at most 100 ms, so a
     // stall (the page busy, a tab in the background) slows the crew down instead of letting it jump ahead.
@@ -401,15 +454,16 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const f = m.dur > 0 ? m.elapsed / m.dur : 1, k = sampleKeys(keys, ease(f));
       if (air && m.dur > 0) { const q0 = middle(sampleKeys(keys, ease(Math.max(0, f - 12 / m.dur))), g.S / 2), q1 = middle(k, g.S / 2), h = Math.min(m.elapsed, 12) / 1000; if (h > 0.004) speed.current[c] = { x: (q1.x - q0.x) / h, y: (q1.y - q0.y) / h, at: now }; }
       const b = boxAt(g, k.x, k.y, k.rot);
-      el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+      put(c, b);
       tilt.style.transform = `rotate(${k.rot.toFixed(1)}deg)`;
       const up = air ? (delete el.dataset.hover, false) : ++m.id0 % 5 === 0 ? floats(c, g, k, k.rot, k.s === undefined) : 'hover' in el.dataset;
-      shade(c, up ? null : air ? shadowAt(air.from, air.to, k, f) : Math.abs(k.rot % 360) < 12 ? k : null);
+      if (WAY[c] === 'float') under(g, k.x, k.y - hover.x);
+      else shade(c, up ? null : air ? shadowAt(air.from, air.to, k, f) : Math.abs(k.rot % 360) < 12 ? k : null);
       if (m.elapsed >= m.dur) {
         delete movers.current[c];
         if (air) el.removeAttribute('data-air');
         place.current[c] = after(keys[keys.length - 1]);
-        delete el.dataset.look; paint(c, g);
+        const g1 = getGeo(); delete el.dataset.look; if (sameLand(g1, g)) paint(c, g1); else follow(c, g1);
         finish('done');
         return;
       }
@@ -418,7 +472,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     movers.current[c] = m;
     m.raf = requestAnimationFrame(frame);
     return m;
-  }, [getGeo, paint, shade, stopGlide]);
+  }, [follow, getGeo, hover, paint, put, shade, stopGlide, under]);
 
   /** One continuous glide along the border from where it is to s1. */
   const glide = useCallback((c: CharacterId, s1: number, dur: number): Mover | null => {
@@ -471,12 +525,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const toCursor: 1 | -1 = dirToward(c, ptr.current);
       const d: 1 | -1 = travelDir ?? (hint === 'toward-cursor' ? toCursor : hint === 'away-cursor' ? (toCursor === 1 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1));
       // a travelling clip never moves faster than a run (about 420 px a second), however short the clip is
-      const total = Math.max(250, cl.durationMs * CHARACTERS[c].retarget.speed, (Math.abs(cl.travel ?? 0) * size() * amp()) / 0.42);
+      const total = Math.max(250, cl.durationMs * (cl.loop ? 2 : 1) * CHARACTERS[c].retarget.speed, (Math.abs(cl.travel ?? 0) * size() * amp()) / 0.42);
       if (cl.travel && !reducedRef.current && !keepGlide && !flying && !place.current[c].free) {
         look(c, cl.travel * d >= 0 ? 1 : -1);
         glide(c, place.current[c].s + cl.travel * size() * amp() * d, total);
       }
-      const p = playClip(el, cl, { char: c, unit: size(), amp: amp(), role, dir: d, reduced: reducedRef.current, noTravel: true, from });
+      const p = playClip(el, cl, { char: c, unit: size(), amp: amp(), role, dir: d, reduced: reducedRef.current, noTravel: true, from, rounds: 2 /* a clip that goes round for ever would hold on to it for ever */ });
       const slot: Slot = { play: p, prio, solid: !cl.interruptible };
       slots.current[c] = slot;
       if (!quiet) dir().markPlaying(c, total);
@@ -503,8 +557,26 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     }
   }, []);
 
+  /** From her place over the ground to the same place out in the room, without moving. */
+  const lift = useCallback((c: CharacterId) => {
+    const st = place.current[c]; if (WAY[c] !== 'float' || st.free) return;
+    stopGlide(c); const p = pointAt(getGeo(), place.current[c].s); place.current[c] = { s: place.current[c].s, rot: 0, free: { x: p.x, y: p.y - hover.x } }; hover.set(0); paint(c);
+  }, [hover, getGeo, paint, stopGlide]);
+  /** Orra goes anywhere the same way: through the air, in one slow curve. */
+  const floatTo = useCallback(async (c: CharacterId, to: Pt, pace = DRIFT_SPEED): Promise<'done' | 'cancelled'> => {
+    const g = getGeo(); stopGlide(c); lift(c); to = { ...to, y: Math.min(to.y, g.H - 8 - g.S * 0.35) }; // the ground is for others
+    const st = place.current[c], from = st.free!, d = Math.hypot(to.x - from.x, to.y - from.y); if (d < 3 && Math.abs(st.rot) < 2) return 'done';
+    if (Math.abs(to.x - from.x) > 8) look(c, to.x > from.x ? 1 : -1);
+    const arc = Math.min(g.S * 0.7, d * 0.14), mid = { x: (from.x + to.x) / 2, y: Math.max(g.S + 8, Math.min(from.y, to.y, (from.y + to.y) / 2 - arc)) }, tilt = st.rot, f = flyPath(d > g.S ? [from, mid, to] : [from, to], pace, 160, [2, 420]);
+    const m = runKeys(c, f.keys.map(k => ({ ...k, rot: k.rot + tilt * Math.max(0, 1 - k.offset * 4) })), f.ms, k => ({ s: st.s, rot: k.rot, free: { x: k.x, y: k.y } }));
+    if (!m) return 'done';
+    void (async () => { while (movers.current[c] === m) if (await play([c], DRIFT[Math.floor(Math.random() * DRIFT.length)], 'ambient', undefined, undefined, true, true) !== 'done') return; })();
+    return m.done;
+  }, [getGeo, lift, look, play, runKeys, stopGlide]);
+
   /** One jump: crouch, up and over, land. Nothing but the landing ends it once the feet have left the ground. */
-  const leap = useCallback(async (c: CharacterId, to: Pt, o: { clear?: number; splat?: boolean; quick?: boolean; hang?: boolean; after?: (k: Key) => State } = {}): Promise<'done' | 'cancelled'> => {
+  const leap = useCallback(async (c: CharacterId, to: Pt, o: { clear?: number; splat?: boolean; quick?: boolean; hang?: boolean; /** it pushes itself off a wall: up, not only away */ kick?: boolean; after?: (k: Key) => State } = {}): Promise<'done' | 'cancelled'> => {
+    if (WAY[c] === 'float') return floatTo(c, to, 260);
     const g = getGeo(), my = epoch.current;
     stopGlide(c);
     const from = footing(c), sNear = place.current[c].s;
@@ -517,7 +589,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       else if (await play([c], 'leap-crouch', 'ambient', undefined, undefined, true, true) === 'cancelled') return 'cancelled';
     }
     if (my !== epoch.current) return 'cancelled';
-    const target = { x: to.x, y: to.y, rot: to.rot ?? 0 }, f = aloft ? carryOn(from, target, aloft, g.S / 2) : leapPath(from, target, upright ? o.clear ?? 46 : 0, g.S + 8, g.S / 2);
+    const target = { x: to.x, y: to.y, rot: to.rot ?? 0 }, f = aloft ? carryOn(from, target, aloft, g.S / 2) : leapPath(from, target, upright || o.kick ? o.clear ?? 46 : 0, g.S + 8, g.S / 2);
     void play([c], 'leap-air', 'ambient', undefined, undefined, true, true);
     const m = runKeys(c, f.keys, f.ms, o.after ?? (k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } })), LINEAR, { from, to });
     if (!m) return 'done';
@@ -528,13 +600,31 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (!('hover' in (actors.current[c]?.dataset ?? {}))) puff(to.x, to.y, hard ? 8 : f.drop > 90 ? 4 : 2);
     if (o.quick && !hard) return 'done';
     return await play([c], hard ? 'leap-splat' : 'leap-land', 'ambient', undefined, undefined, true, true) === 'cancelled' ? 'cancelled' : 'done';
-  }, [footing, getGeo, look, play, puff, runKeys, stopGlide]);
+  }, [floatTo, footing, getGeo, look, play, puff, runKeys, stopGlide]);
+
+  /** the feet of the others, along the ground */
+  const crowd = useCallback((c: CharacterId): number[] => dir().active().filter(o => o !== c && actors.current[o] && o !== awayRef.current && !(WAY[o] === 'float' && (place.current[o].free || hover.x > size() * 1.1))).map(o => footing(o).x), [hover, dir, footing]);
+  useEffect(() => { nearRef.current = (a, b) => { if (place.current[a].free || place.current[b].free) return false; const p = footing(a), q = footing(b); return Math.abs(p.rot) < 12 && Math.abs(q.rot) < 12 && Math.abs(p.x - q.x) < size() * 1.7 && ![a, b].some(c => WAY[c] === 'float' && hover.x > size() * 0.8); }; }, [hover, footing]);
+  /** Vex gets there in jumps, over whoever is standing on the way; now and then one with a somersault in it, for the joy of it. */
+  const hopAlong = useCallback(async (c: CharacterId, x1: number, onLoop: boolean, y = 0): Promise<'done' | 'cancelled'> => {
+    const g = getGeo(), my = epoch.current, a = footing(c), way = x1 > a.x ? 1 : -1; let first = true;
+    for (const h of hops(a.x, x1, g.S, crowd(c))) {
+      const b = bottomS(g, h.x, place.current[c].s), p = pointAt(g, b), flip = h.clear < g.S && h.clear > g.S * 0.55 && Math.random() < 0.3;
+      const to = onLoop ? { x: p.x, y: p.y } : { x: h.x, y };
+      const r = await leap(c, { ...to, rot: flip ? 360 * way : 0 }, { clear: h.clear * (flip ? 1.5 : 1), quick: !first, after: onLoop ? k => (k.offset >= 1 ? { s: b, rot: rotAt(g, b) } : { s: b, rot: k.rot, free: { x: k.x, y: k.y } }) : k => ({ s: place.current[c].s, rot: k.offset >= 1 ? 0 : k.rot, free: { x: k.x, y: k.y } }) });
+      if (r !== 'done' || my !== epoch.current) return 'cancelled';
+      first = false;
+    }
+    return 'done';
+  }, [crowd, footing, getGeo, leap]);
 
   /** Walk across the bench to a place, the legs keeping step with the ground. */
   const walkFree = useCallback(async (c: CharacterId, to: Pt, speed = PACE): Promise<'done' | 'cancelled'> => {
+    if (WAY[c] === 'float') return floatTo(c, to, Math.max(DRIFT_SPEED, speed * 0.7));
     stopGlide(c);
     const from = footing(c), sNear = place.current[c].s, dist = Math.hypot(to.x - from.x, to.y - from.y);
     if (dist < 4) return 'done';
+    if (WAY[c] === 'hop' && speed < 300 && dist > size() * 1.3 && Math.abs(to.y - from.y) < 24 && Math.abs(from.rot) < 12) return hopAlong(c, to.x, false, to.y);
     if (Math.abs(to.x - from.x) > 6) look(c, to.x > from.x ? 1 : -1);
     const ms = Math.max(220, (dist / speed) * 1000);
     const m = runKeys(c, freePath({ x: from.x, y: from.y, rot: from.rot }, { x: to.x, y: to.y, rot: 0 }), ms, k => ({ s: sNear, rot: k.rot, free: { x: k.x, y: k.y } }), cruise(Math.min(0.5, 180 / ms)));
@@ -542,16 +632,18 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const pool = speed > 300 ? RUN_FAST : RUN_EASY;
     void (async () => { while (movers.current[c] === m) { if (await play([c], pool[Math.floor(Math.random() * pool.length)], 'ambient', undefined, undefined, true, true) !== 'done') return; } })();
     return m.done;
-  }, [footing, look, play, runKeys, stopGlide]);
+  }, [floatTo, footing, hopAlong, look, play, runKeys, stopGlide]);
 
   /** Get to a place the way a small animal would: along the floor until it is near, then a jump up; a walk when it is level. */
   const goTo = useCallback(async (c: CharacterId, to: Pt, speed = PACE): Promise<'done' | 'cancelled'> => {
+    if (WAY[c] === 'float') return floatTo(c, to);
     const g = getGeo(), st = place.current[c];
     let at = footing(c);
     const level = Math.abs(to.y - at.y) < 24; // on the ground already: it walks there, all the way
     if (!st.free && Math.abs(at.rot) < 12 && Math.abs(to.x - at.x) > (level ? 3 : 260)) {
       // walk along the floor until the jump is a short one
       const near = level ? to.x : to.x - Math.sign(to.x - at.x) * (90 + Math.random() * 60), s1 = bottomS(g, near, st.s);
+      if (WAY[c] === 'hop' && Math.abs(near - at.x) > g.S * 1.2) { if (await hopAlong(c, near, true) !== 'done') return 'cancelled'; if (level) return 'done'; return leap(c, to, { quick: true, clear: g.S * 0.7 }); }
       const m = glide(c, s1, (Math.abs(s1 - st.s) / Math.max(speed, 130)) * 1000);
       look(c, s1 > st.s ? 1 : -1);
       if (m) {
@@ -563,19 +655,25 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (level && Math.abs(to.x - at.x) < 6) return 'done';
     if (place.current[c].free && Math.abs(to.y - at.y) < Math.max(g.S * 0.7, Math.abs(to.x - at.x) * 0.45)) return walkFree(c, to, speed);
     return leap(c, to);
-  }, [footing, getGeo, glide, leap, look, play, walkFree]);
+  }, [floatTo, footing, getGeo, glide, hopAlong, leap, look, play, walkFree]);
 
   /** Back from the room: a jump down to the floor. Things fall down, so it is always the floor. */
   const returnToLoop = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled'> => {
     stopGlide(c); // settle wherever it has got to before reading where that is
     const g = getGeo(); const st = place.current[c];
     if (!st.free) return 'done';
+    if (WAY[c] === 'float') { // she only has to be told how high she is over which place
+      const x = Math.max(g.L + 8 + g.h, Math.min(g.W - 8 - g.h, st.free.x)), y = Math.max(g.S * 1.2, Math.min(g.H - 8, st.free.y));
+      if (Math.hypot(x - st.free.x, y - st.free.y) > 4 || Math.abs(st.rot % 360) > 3) { if (await floatTo(c, { x, y }) !== 'done') return 'cancelled'; }
+      const now = place.current[c].free; if (!now) return 'done'; const s0 = bottomS(g, now.x, st.s);
+      place.current[c] = { s: s0, rot: rotAt(g, s0) }; hover.set(Math.max(0, g.H - 8 - now.y)); hover.aim(height(g.S)); paint(c, g); return 'done';
+    }
     const down = st.free.y > g.H - 16; // already on the floor: it only has to be told so
     const b = bottomS(g, st.free.x + (down ? 0 : (Math.random() - 0.5) * g.S * 2.4), st.s), p = pointAt(g, b);
     if (down) { place.current[c] = { s: b, rot: rotAt(g, b) }; paint(c, g); return 'done'; }
     if (!actors.current[c] || !tiltOf(c)) { place.current[c] = { s: b, rot: rotAt(g, b) }; paint(c, g); return 'done'; }
     return leap(c, { x: p.x, y: p.y }, { clear: 24, after: k => (k.offset >= 1 ? { s: b, rot: rotAt(g, b) } : { s: b, rot: k.rot, free: { x: k.x, y: k.y } }) });
-  }, [getGeo, leap, paint, stopGlide]);
+  }, [hover, floatTo, getGeo, leap, paint, stopGlide]);
 
   /** A place in the quiet middle of the screen for a visit: the one with the least content under it, clear of the others. */
   const pickRoomSpot = useCallback((c: CharacterId): { x: number; y: number } | null => {
@@ -730,7 +828,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (!id) return 'skipped';
     if (trick) { if (onStage.current) return 'skipped'; onStage.current = c; trickLast.current.set(trick, Date.now()); } else actLast.current.set(id as ActId, Date.now());
     actor.dataset.act = id; if (trick) actor.dataset.trick = '';
-    stopGlide(c);
+    stopGlide(c); lift(c);
     const my = epoch.current;
     // a trick is about what is on the screen: another tab, or a hand on the bench while the lights are out, ends it
     const alive = () => my === epoch.current && actors.current[c] === actor && awayRef.current !== c && !bed.current[c] && (!trick || (tabNow() === tab && !(!forced && TAKES_THE_SCREEN.has(trick) && trick !== 'pointer-orbit' && pointerDown.current) && (!trickOf(trick)?.tabs.includes('panel') || inspecting())));
@@ -887,8 +985,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       clod: (x, y, d) => { const s = soilNow(); if (s && land.current) s.fling(x, Math.max(2, s.floor - y), d); else art.clod(x, y, d, g.H - 7); },
       look: d => look(c, d),
       seen: (sel, limit, partly) => seen(sel, g.W, g.H, limit, partly),
-      mates: () => dir().active().filter(m => m !== c && actors.current[m] && !actors.current[m]!.dataset.act && !place.current[m].free && !slots.current[m] && !held.current[m] && pointAt(g, place.current[m].s).edge === 'bottom').map(m => ({ c: m, x: () => (place.current[m].free ?? pointAt(g, place.current[m].s)).x, act: (clip: string) => { stopGlide(m); void play([m], clip, 'ambient', undefined, undefined, true, true); } })),
-      live: () => { const q = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(actor.style.transform); return q ? { x: +q[1] + g.S / 2, y: +q[2] + g.S } : here(); },
+      mates: () => dir().active().filter(m => m !== c && WAY[m] !== 'float' && !roaming.current[m] && actors.current[m] && !actors.current[m]!.dataset.act && !place.current[m].free && !slots.current[m] && !held.current[m] && pointAt(g, place.current[m].s).edge === 'bottom').map(m => ({ c: m, x: () => (place.current[m].free ?? pointAt(g, place.current[m].s)).x, act: (clip: string) => { stopGlide(m); void play([m], clip, 'ambient', undefined, undefined, true, true); } })),
+      live: () => { const q = base.current[c]; return q ? { x: q.x + g.S / 2, y: q.y + g.S } : here(); },
       claw: side => { const r = rootOf(c), q = r && clawAt(r, side); return q ?? { x: here().x, y: here().y - g.S / 2 }; },
       take: async kind => {
         const r = rootOf(c); if (!r || !alive()) return false;
@@ -955,13 +1053,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       } chased.el?.remove(); actor.style.removeProperty('--grow'); if (flip) flip.style.transformOrigin = ''; actor.querySelector<HTMLElement>('.crew-flip')?.style.removeProperty('scale'); delete actor.dataset.act; delete actor.dataset.trick; delete actor.dataset.through; bodies.drop(actor); }
     if (!alive()) return 'cancelled';
     return place.current[c].free ? returnToLoop(c) : 'done';
-  }, [bodies, dir, face, getGeo, glide, goTo, later, leap, look, paint, play, puff, returnToLoop, runKeys, shade, stopGlide, walkFree]);
-
-  // for testing by hand and by script, never in a production build
-  useEffect(() => {
-    if (process.env.NODE_ENV === 'production') return;
-    (window as unknown as { __crewAct?: unknown }).__crewAct = Object.assign((c: CharacterId, id: ActId | TrickId) => performAct(c, id), { walk: (c: CharacterId, by: number, ms: number) => { look(c, by > 0 ? 1 : -1); return glide(c, place.current[c].s + by, ms)?.done; } });
-  }, [glide, look, performAct]);
+  }, [bodies, dir, face, getGeo, glide, goTo, later, leap, lift, look, paint, play, puff, returnToLoop, runKeys, shade, stopGlide, walkFree]);
 
   // antennae, tails, tentacles and squash: one frame loop for every creature in the lane
   useEffect(() => {
@@ -981,6 +1073,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       const st = crewStore.get().settings, c = actor.dataset.char as CharacterId;
       if (!st.worldPlay || modeRef.current === 'civilization' || reducedRef.current || (!landing && Math.random() < 0.2)) return false;
       // it puts its shoulder to the piece and shoves it out of the way (the way it is going, else the other way, else it walks round)
+      if (WAY[c] === 'float') return false; // she goes round things
       const ahead = d.x || (Math.random() < 0.5 ? 1 : -1);
       const side = !wouldHit(el, ahead, d.y * 0.6, 170) ? ahead : landing && !wouldHit(el, -ahead, 0, 170) ? -ahead : 0;
       const grip = side ? benchCarry(el) : null; if (!grip) return false;
@@ -994,13 +1087,21 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     });
     let raf = 0, last = performance.now();
     const frame = (now: number) => {
+      for (const c of CHARACTER_IDS) { const q = slip.current[c]; if (!q) continue; const k = Math.exp(-Math.min(100, now - last) / 85); q.x *= k; q.y *= k; if (Math.hypot(q.x, q.y) < 0.4) delete slip.current[c]; if (!movers.current[c]) put(c); }
+      // Orra goes up and down, and the air moves her: also while something else carries her along
+      const up = actors.current.orra; if (up?.dataset.placed && !document.hidden) {
+        const st = place.current.orra, h = hover, was = h.x, bedded = !!bed.current.orra?.down, S = size(), over = st.free ? Math.max(0, getGeo().H - 8 - st.free.y) : h.x, k = reducedRef.current || bedded ? 0 : Math.min(1, over / (S * 0.4)), q = sway(now / 1000, S), x = q.x * k, y = q.y * k;
+        if (reducedRef.current) { if (!st.free && !bedded) h.set(S * 0.5); else if (bedded) h.set(0); } else h.step((now - last) / 1000, st.free || bedded ? 0 : h.to, bedded || !!st.free);
+        const a = air.current, e = Math.min(1, (now - last) / 400); a.x += (x - a.x) * e; a.y += (y - a.y) * e;
+        if (!movers.current.orra) { put('orra'); if (Math.abs(h.x - was) > 0.01) { const g = getGeo(), p = st.free ?? pointAt(g, st.s); under(g, p.x, p.y - h.x); } }
+      }
       bodies.frame(CHARACTER_IDS.map(c => actors.current[c]).filter((e): e is HTMLElement => !!e), Math.max(0, now - last));
       last = now;
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); bodies.stop(); bodies.onBump(null); };
-  }, [bodies, dir]);
+  }, [hover, bodies, dir, getGeo, put, under]);
 
   /** Go to s1 along the border in one continuous glide, running the given walk poses in place on top. */
   const travelTo = useCallback(async (c: CharacterId, s1: number, clips: string[], prio: Priority, quiet: boolean, speed: number): Promise<'done' | 'cancelled' | 'skipped'> => {
@@ -1008,8 +1109,13 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     if (place.current[c].free) { if (await returnToLoop(c) !== 'done') return 'cancelled'; }
     const dist = Math.abs(s1 - place.current[c].s);
     if (dist < 6) return 'done';
-    const sign: 1 | -1 = s1 > place.current[c].s ? 1 : -1;
+    const sign: 1 | -1 = s1 > place.current[c].s ? 1 : -1, g0 = getGeo(), flat = pointAt(g0, s1).edge === 'bottom' && pointAt(g0, place.current[c].s).edge === 'bottom' && dist < g0.A + 1;
     stopGlide(c);
+    if (WAY[c] === 'hop' && flat && dist > g0.S * 0.8) return hopAlong(c, pointAt(g0, s1).x, true);
+    if (WAY[c] === 'float') { // over whoever is on the way, not through them
+      const a = pointAt(g0, place.current[c].s).x, b = pointAt(g0, s1).x; if (inTheWay(a, b, crowd(c), g0.S * 0.9) && hover.x < g0.S * 1.15) { hover.aim(Math.max(hover.to, g0.S * 1.3)); await new Promise<void>(r => window.setTimeout(r, 1300)); if (my !== epoch.current || place.current[c].free) return 'cancelled'; }
+      clips = DRIFT; speed = Math.min(speed, 120);
+    }
     const m = glide(c, s1, Math.max(350, (dist / speed) * 1000));
     look(c, sign);
     if (!m) return 'done';
@@ -1017,11 +1123,12 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     void m.done.then(r => { if (r === 'done') arrived = true; });
     while (!arrived) {
       if (my !== epoch.current || movers.current[c] !== m) return 'cancelled';
-      const r = await play([c], clips[Math.floor(Math.random() * clips.length)], prio, sign, undefined, quiet, true);
+      // the pose lasts as long as the way, not longer: nobody marches on the spot
+      const r = await Promise.race([play([c], clips[Math.floor(Math.random() * clips.length)], prio, sign, undefined, quiet, true), m.done]); if (arrived) return 'done';
       if (r !== 'done') { stopGlide(c, m.id); return r === 'skipped' ? 'skipped' : 'cancelled'; }
     }
     return 'done';
-  }, [glide, look, play, returnToLoop, stopGlide]);
+  }, [hover, crowd, getGeo, glide, hopAlong, look, play, returnToLoop, stopGlide]);
 
   /** walk along the floor to horizontal position x */
   const walkTo = useCallback(async (c: CharacterId, x: number, clips: string[] = ['walk-hurry']) => {
@@ -1087,14 +1194,72 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
   /** THE PROGRAMME. One of them does one thing, about once a minute; the others stand and look on. In between a creature only blinks, looks
    *  about or settles in its shell. `turn` is shared by all of them, also with what they do because of something in the game. */
   const turn = useRef<{ at: number; busy: boolean; last: CharacterId | null; small: Partial<Record<CharacterId, number>> }>({ at: 0, busy: false, last: null, small: {} });
+  /** The crab goes up a wall: along the ground to the nearer one, up it, a look round from there, and down again. */
+  const climb = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled' | 'skipped'> => {
+    const g = getGeo(), from = footing(c).x, others = crowd(c), walls = ([['right', g.W - 8 - g.h], ['left', g.L + 8 + g.h]] as const).filter(([, x]) => !inTheWay(from, x, others, g.S)).sort((p, q) => Math.abs(p[1] - from) - Math.abs(q[1] - from));
+    if (!walls.length || g.V < g.S * 2) return 'skipped';
+    const [side] = walls[walls.length > 1 && Math.random() < 0.3 ? 1 : 0], place1 = (up: number) => { const u = side === 'right' ? g.starts[2] + (up - g.h) : g.starts[6] + g.V - (up - g.h); return u + g.P * Math.round((place.current[c].s - u) / g.P); };
+    goal.current[c] = side === 'right' ? g.W - 8 - g.h : g.L + 8 + g.h; if (await travelTo(c, bottomS(g, goal.current[c]!, place.current[c].s), ['walk-short'], 'ambient', true, 105).finally(() => { delete goal.current[c]; }) !== 'done') return 'cancelled';
+    const high = wallHeight(g.H - g.S * 0.6, g.S); if (await travelTo(c, place1(high), ['walk-short', 'walk-heavy'], 'ambient', true, 78) !== 'done') return 'cancelled';
+    const st = crewStore.get().settings; if (st.dialogue && Math.random() < 0.4) dir().speech.offer({ speakerId: c, lineId: 'act.wall', text: LINES.wall[c], priority: 'normal', expiresAt: Date.now() + 2500, voiceCueId: `vc.${c}.act.wall` });
+    for (const clip of ['guide-look-back-user', SMALL[Math.floor(Math.random() * 4)]]) if (await play([c], clip, 'ambient', undefined, undefined, true, true) === 'cancelled') return 'cancelled';
+    if (Math.random() < 0.5) { if (await travelTo(c, place1(Math.max(g.S, Math.min(g.H - g.S * 2.4, high + (Math.random() - 0.5) * g.S * 3))), ['walk-sneak'], 'ambient', true, 62) !== 'done') return 'cancelled'; if (await play([c], 'idle-curious-cock', 'ambient', undefined, undefined, true, true) === 'cancelled') return 'cancelled'; }
+    return travelTo(c, bottomS(g, side === 'right' ? g.W - g.S * (1.8 + Math.random() * 2) : g.L + g.S * (1.8 + Math.random() * 2), place.current[c].s), ['walk-short'], 'ambient', true, 88);
+  }, [crowd, dir, footing, getGeo, play, travelTo]);
   const stroll = useCallback(async (c: CharacterId): Promise<'done' | 'cancelled' | 'skipped'> => {
-    const g = getGeo(), from = (place.current[c].free ?? pointAt(g, place.current[c].s)).x, by = g.S * (2.5 + Math.random() * 3.5), others = dir().active().filter(o => o !== c && actors.current[o]).map(o => pointAt(g, place.current[o].s).x);
-    // somewhere with room round it, not into the arms of the next one
-    const spots = [-1, -0.6, 0.6, 1].map(k => onLand(from + k * by)).filter(x => Math.abs(x - from) > g.S * 1.2 && others.every(o => Math.abs(o - x) > g.S * 1.2)); if (!spots.length) return 'skipped';
-    const r = await travelTo(c, bottomS(g, spots[Math.floor(Math.random() * spots.length)], place.current[c].s), RUN_EASY, 'ambient', true, 85 + Math.random() * 30);
+    if (WAY[c] === 'walk' && Math.random() < 0.38) { const r = await climb(c); if (r !== 'skipped') return r; }
+    // what the other two like best takes them somewhere too: from thing to thing in jumps, or up to one with the notebook
+    const own = OWN[c]; if (own && Math.random() < 0.32 && !onStage.current && crewStore.get().settings.worldPlay && crewStore.get().settings.tricks && Date.now() - (trickLast.current.get(own) ?? 0) > 28_000) { const r = await performAct(c, own); if (r !== 'skipped') return r; }
+    const g = getGeo(), from = footing(c).x, by = g.S * (2.5 + Math.random() * 3.5), others = dir().active().filter(o => o !== c && actors.current[o]).flatMap(o => [footing(o).x, goal.current[o] ?? footing(o).x]), walks = WAY[c] === 'walk';
+    // somewhere with room round it, not into the arms of the next one; and whoever has to walk does not walk through anybody
+    const spots = [-1, -0.6, 0.6, 1].map(k => onLand(from + k * by)).filter(x => Math.abs(x - from) > g.S * 1.2 && others.every(o => Math.abs(o - x) > g.S * 1.2) && !(walks && inTheWay(from, x, crowd(c), g.S)));
+    if (WAY[c] === 'float') hover.aim(height(g.S)); // up or down she goes in any case
+    if (!spots.length) return 'skipped';
+    const to = spots[Math.floor(Math.random() * spots.length)]; goal.current[c] = to;
+    const r = await travelTo(c, bottomS(g, to, place.current[c].s), RUN_EASY, 'ambient', true, WAY[c] === 'float' ? 60 + Math.random() * 35 : 85 + Math.random() * 30).finally(() => { delete goal.current[c]; });
     if (r === 'done') await play([c], SMALL[2 + Math.floor(Math.random() * 3)], 'ambient', undefined, undefined, true, true);
     return r;
-  }, [dir, getGeo, onLand, play, travelTo]);
+  }, [climb, crowd, dir, footing, getGeo, hover, onLand, performAct, play, travelTo]);
+
+  /** Two of them have a word (lib/characters/meetings). Whatever comes in between ends it, and each is where it is. */
+  const meet = useCallback(async (m: Meeting): Promise<void> => {
+    const my = epoch.current, lane = laneRef.current, S = size(), ok = () => my === epoch.current && readyRef.current && !document.hidden && !lane?.dataset.tucked && !intro.current && m.cast.every(c => actors.current[c] && !bed.current[c] && !actors.current[c]!.dataset.act && awayRef.current !== c && !place.current[c].free);
+    const X = (c: CharacterId) => footing(c).x, go = (c: CharacterId, x: number) => travelTo(c, bottomS(getGeo(), onLand(x), place.current[c].s), RUN_EASY, 'ambient', true, 110), towards = () => { const [a, b] = m.cast, d = X(b) > X(a) ? 1 : -1; look(a, d); look(b, -d as 1 | -1); };
+    try {
+      for (const b of m.beats) {
+        if (!ok()) return;
+        const c = m.cast[b.who], o = m.cast[1 - b.who], g = getGeo(), side = X(c) < X(o) ? -1 : 1, third = crowd(c).filter(q => Math.abs(q - X(o)) > 1), room = (d: number) => { const x = X(o) + d * S * 1.02; return Math.abs(onLand(x) - x) < 4 && third.every(q => Math.abs(q - x) > S * 0.9); };
+        const speak = () => { if (b.say && crewStore.get().settings.dialogue) dir().speech.offer({ speakerId: c, lineId: `meet.${m.id}`, text: b.say, priority: 'major', expiresAt: Date.now() + 2600, voiceCueId: `vc.${c}.meet.${m.id}` }, true); };
+        if (b.move !== 'near') speak(); // whoever comes over says it when it is there
+        let r: string = 'done';
+        if (b.move === 'near') { if (WAY[c] === 'float') hover.aim(S * 0.45); if (WAY[o] === 'float') hover.aim(S * 0.6); if (!room(side) && (WAY[c] === 'walk' || !room(-side))) return; const x = X(o) + (room(side) ? side : -side) * S * 1.02; /* the crab does not walk through anybody to get to the other side */ if (Math.abs(x - X(c)) > S * 0.25) r = await go(c, x); }
+        else if (b.move === 'over' || b.move === 'jump') { const x = b.move === 'jump' ? X(c) : onLand(X(o) - side * S * 1.05), s1 = bottomS(g, x, place.current[c].s), p = pointAt(g, s1); r = await leap(c, { x: p.x, y: p.y }, { clear: S * (b.move === 'jump' ? 1.15 : 1.35), after: k => (k.offset >= 1 ? { s: s1, rot: rotAt(g, s1) } : { s: s1, rot: k.rot, free: { x: k.x, y: k.y } }) }); }
+        else if (b.move === 'above') { hover.aim(S * 1.35); r = await go(c, X(o)); }
+        else if (b.move === 'rise') hover.aim(S * 1.7);
+        else if (b.move === 'away') { const x = X(c) + side * S * 2.6; r = await go(c, Math.abs(onLand(x) - x) < S ? x : X(c) - side * S * 3.4); }
+        if (r === 'cancelled' || !ok()) return;
+        towards(); if (b.move === 'near') speak();
+        await Promise.all([b.clip && play([c], b.clip, 'ambient', undefined, undefined, true, true), b.other && play([o], b.other, 'ambient', undefined, undefined, true, true), new Promise<void>(res => window.setTimeout(res, b.say ? 1900 : 200))]);
+      }
+      if (ok()) crewStore.bump(`${m.cast[0]}>${m.cast[1]}`, 'trust');
+    } finally { for (const c of m.cast) { look(c, 0); held.current[c]?.release(); delete held.current[c]; } if (m.cast.includes('orra')) hover.aim(height(S)); }
+  }, [crowd, dir, footing, getGeo, hover, leap, look, onLand, play, travelTo]);
+  /** Is there room for this one where the two of them are? Whoever is jumped over needs a free place on either side. */
+  const fitsHere = useCallback((m: Meeting): boolean => {
+    const [c, o] = m.cast, x = footing(o).x, a = footing(c).x, S = size(), third = crowd(c).filter(q => Math.abs(q - x) > 1), open = (d: number) => Math.abs(onLand(x + d) - x - d) < 4 && third.every(q => Math.abs(q - x - d) > S);
+    if (WAY[c] === 'walk' && (inTheWay(a, x, third, 0) || !open(a < x ? -S * 1.05 : S * 1.05))) return false;
+    return m.beats.some(b => b.move === 'over') ? open(S * 1.1) && open(-S * 1.1) : open(S * 1.05) || open(-S * 1.05);
+  }, [crowd, footing, onLand]);
+  const gather = useCallback((m: Meeting): Promise<void> => {
+    const t = turn.current, my = epoch.current; lastMeeting.current = m.id; t.busy = true; for (const c of m.cast) roaming.current[c] = true;
+    return meet(m).finally(() => { t.busy = false; if (my === epoch.current) for (const c of m.cast) roaming.current[c] = false; t.at = Math.max(t.at, Date.now() + nextPause()); });
+  }, [meet]);
+  // for testing by hand and by script, never in a production build
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    (window as unknown as { __crewAct?: unknown }).__crewAct = Object.assign((c: CharacterId, id: ActId | TrickId) => performAct(c, id), { state: () => ({ place: place.current, hover: hover.x }), climb, stroll, meet: (id: string) => { const m = MEETINGS.find(q => q.id === id); return m && fitsHere(m) && m.cast.every(c => !roaming.current[c] && !place.current[c].free) ? gather(m).then(() => 'met') : 'no'; }, walk: (c: CharacterId, by: number, ms: number) => { look(c, by > 0 ? 1 : -1); return glide(c, place.current[c].s + by, ms)?.done; } });
+  }, [climb, fitsHere, gather, glide, hover, look, performAct, stroll]);
+
   const conduct = useCallback(() => {
     const d = dir(), t = turn.current, now = Date.now(), lane = laneRef.current;
     if (!lane || !readyRef.current || reducedRef.current || gateRef.current || merging.current || document.hidden || lane.dataset.tucked === '1' || intro.current) { t.at = Math.max(t.at, now + 6000); return; }
@@ -1102,6 +1267,14 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const free = d.active().filter(c => actors.current[c] && c !== awayRef.current && !slots.current[c] && !held.current[c] && !roaming.current[c] && !movers.current[c] && !actors.current[c]!.dataset.act);
     // anyone left out on the page (cut short by a click) walks back first
     for (const c of free) if (place.current[c].free) { roaming.current[c] = true; void returnToLoop(c).finally(() => { roaming.current[c] = false; }); return; }
+    // and whoever was cut short on a wall climbs down
+    for (const c of free) { const g = getGeo(), p = pointAt(g, place.current[c].s); if (p.edge !== 'bottom' && Math.abs(place.current[c].rot % 360) > 45) { roaming.current[c] = true; void travelTo(c, bottomS(g, p.x < g.W / 2 ? g.L + g.S * 2 : g.W - g.S * 2, place.current[c].s), RUN_EASY, 'ambient', true, 95).finally(() => { roaming.current[c] = false; }); return; } }
+    // now and then, not often, one of them goes over to another
+    if (!meetAt.current) meetAt.current = now + nextMeeting(true);
+    if (!t.busy && now >= meetAt.current && !lane.dataset.tucked && d.safe() && crewStore.get().settings.ambientSkits) {
+      const m = pickMeeting(free, lastMeeting.current, Math.random, fitsHere);
+      if (m) { meetAt.current = now + nextMeeting(false); void gather(m); return; }
+    }
     if (!t.busy && now >= t.at && free.length && d.safe() && crewStore.get().settings.ambientSkits) {
       const pool = free.length > 1 ? free.filter(c => c !== t.last) : free, c = pool[Math.floor(Math.random() * pool.length)], my = epoch.current;
       t.busy = true; t.last = c; roaming.current[c] = true;
@@ -1113,16 +1286,17 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       return;
     }
     if (lane.dataset.tucked) return;
-    for (const c of free) {
-      const due = t.small[c] ??= now + 1500 + Math.random() * 4000; if (now < due) continue;
-      t.small[c] = now + 3500 + Math.random() * 5000;
+    for (const c of free) t.small[c] ??= now + 1500 + Math.random() * 4000;
+    for (const c of [...free].sort((a, b) => t.small[a]! - t.small[b]!)) { // whoever has waited longest
+      const [rest, more, go, own] = PULSE[c]; if (now < t.small[c]!) continue;
+      t.small[c] = now + rest + Math.random() * more;
       // while another one has its scene, or in between, the rest go for a few steps, stretch, dance to themselves: nobody is a statue
       const r = Math.random();
-      if (r < 0.42 && d.safe()) { roaming.current[c] = true; void stroll(c).finally(() => { roaming.current[c] = false; }); }
-      else void play([c], r < 0.72 ? LITTLE[c][Math.floor(Math.random() * LITTLE[c].length)] : SMALL[Math.floor(Math.random() * SMALL.length)], 'ambient', undefined, undefined, true, true);
+      if (r < go && d.safe()) { roaming.current[c] = true; void stroll(c).finally(() => { roaming.current[c] = false; }); }
+      else void play([c], r < own ? LITTLE[c][Math.floor(Math.random() * LITTLE[c].length)] : SMALL[Math.floor(Math.random() * SMALL.length)], 'ambient', undefined, undefined, true, true);
       break;
     }
-  }, [dir, performAct, play, returnToLoop, stroll]);
+  }, [dir, fitsHere, gather, getGeo, performAct, play, returnToLoop, stroll, travelTo]);
 
   /* ── switched off: to bed ─────────────────────────────────────── */
 
@@ -1372,7 +1546,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       if (document.hidden) cancelAll();
       else { for (const c of CHARACTER_IDS) if (appeared[c]) startIdle(c); emitCrew(modeRef.current, 'app-return-focus', undefined, 'ui'); }
     };
-    const resize = () => { restAt.current = {}; survey(); for (const c of CHARACTER_IDS) { stopGlide(c); setS(c, bed.current[c] ? bedS(c) : homeS(c)); } };
+    const resize = () => { restAt.current = {}; survey(); for (const c of CHARACTER_IDS) { if (!actors.current[c]?.dataset.placed) continue; stopGlide(c); if (bed.current[c]) setS(c, bedS(c)); else { const g = getGeo(), f = place.current[c].free; if (f) place.current[c].free = { x: Math.max(g.L + g.h + 8, Math.min(g.W - g.h - 8, f.x)), y: Math.max(g.S + 8, Math.min(g.H - 8, f.y)) }; follow(c, g); } } };
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
@@ -1381,7 +1555,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     window.addEventListener('wheel', key, { passive: true });
     window.addEventListener('scroll', scroll, { passive: true, capture: true });
     document.addEventListener('visibilitychange', vis);
-    const floor = () => { survey(); for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c]) paint(c); };
+    const floor = () => { survey(); for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c]) { if (!actors.current[c]!.dataset.act) follow(c); else paint(c); } };
     window.addEventListener('evo:layout', floor);
     window.addEventListener('resize', resize);
     return () => {
@@ -1393,7 +1567,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', resize);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [dir, cancelAll, startIdle, appeared, setS, homeS, bedS, paint, play, giveAt, stopGlide, survey]);
+  }, [dir, cancelAll, startIdle, appeared, setS, bedS, getGeo, paint, play, giveAt, follow, stopGlide, survey]);
 
   // THE scheduler: one timer for the whole crew
   useEffect(() => {
@@ -1401,7 +1575,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const tick = () => {
       if (!readyRef.current) return;
       survey(); const ground = JSON.stringify(land.current), moved = ground !== settled.current; settled.current = ground; earth(); // whoever was put down before the land was known moves over
-      if (moved) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) { if (!place.current[c].free) { const g = getGeo(); setS(c, bottomS(g, onLand(pointAt(g, place.current[c].s).x), 0)); } else paint(c); }
+      if (moved) for (const c of CHARACTER_IDS) if (actors.current[c]?.dataset.placed && !movers.current[c] && !actors.current[c]!.dataset.act) follow(c);
       for (const c of CHARACTER_IDS) breathe(c); // whoever sleeps goes on sleeping, whatever else was cancelled
       for (const p of d.tick()) perform(p);
       if (!LIVELY) conduct();
@@ -1430,7 +1604,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const near: [Edge, number][] = [['left', cx - g.S / 2], ['right', g.W - cx - g.S / 2], ['top', cy - g.S / 2], ['bottom', g.H - cy - g.S / 2]];
         // out on the page it stands upright, so the words go over its head, unless there is no room there
-        const st = place.current[c], edge = st.free && Math.abs(st.rot % 360) < 60 ? (cy - g.S / 2 < 34 ? 'top' : 'bottom') : near.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+        const st = place.current[c], edge = (st.free || WAY[c] === 'float') && Math.abs(st.rot % 360) < 60 ? (cy - g.S / 2 < 34 ? 'top' : 'bottom') : near.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
         if (el.dataset.edge !== edge) el.dataset.edge = edge;
         const shift = (cx < 100 ? 100 - cx : cx > g.W - 100 ? g.W - 100 - cx : 0);
         el.style.setProperty('--bshift', `${Math.round(shift)}px`);
@@ -1453,7 +1627,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
     const id = window.setInterval(tick, 1000);
     const sub = d.speech.subscribe(setLine);
     return () => { window.clearInterval(id); sub(); };
-  }, [breathe, conduct, earth, dir, perform, later, setS, homeS, face, onLand, paint, play, survey, wander, getGeo, stopGlide]);
+  }, [breathe, conduct, earth, dir, perform, later, homeS, face, paint, play, follow, survey, wander, getGeo, stopGlide]);
 
   // set the home slots when creatures first appear
   useEffect(() => {

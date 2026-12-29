@@ -1,3 +1,9 @@
+## The graph always opens, and the crew has character (2026-12-29)
+- The Graph is always there. When the browser gives no 3D for a moment (the driver was reset, too many pictures are open, hardware acceleration is off) the same graph is drawn by hand on a plain canvas, with the same places, names, clicks and traces, and the 3D picture comes back by itself where the player was looking. Before, one refusal meant an error message until the page was loaded again.
+- Kip, the crab, is the sensible one: he walks, and climbs the walls on either side. Vex, the red one, is funny and full of energy, and jumps: along the ground, from piece to piece, off the walls. Orra, the blue one, is a nerd: she always floats, goes up to pieces and takes notes.
+- Two of them meet now and then, every few minutes, and have a word. They no longer do things for two when they stand far apart.
+- Fixed: Orra could get stuck in a movement that never ended. Creatures marched on the spot after they had arrived, walked through each other, and were thrown to another place when the window, the ground or the inventory changed.
+
 ## Beginnings, and the ages ahead (2026-12-29)
 - A game can begin at the first stone, today (2026), at Type I (2371) or at Type II (5118). Each has its own bag, scale and save; old games are where they were. In the later ones old things come out of a storehouse when they are needed.
 - Thirteen ages after 2026, up to the whole galaxy, with 47 great finds made from items that were in the game. All are guesses, and say so.

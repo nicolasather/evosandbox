@@ -3,12 +3,12 @@
    Three rules. They are on the ground, and what they do is done to the ground or to a thing that is really there. Whatever they use has
    two ends one can see: a rope runs from a claw to a piece, a stick from a claw to the sand. And it takes its time, then it is over and
    the land is as it was. The older, louder tricks are still in tricks.ts; they are only not on the programme any more. */
-import type { ActId } from './acts';
+import type { ActId, Material, Thing } from './acts';
 import { Rope, type Q } from './rope';
 import type { TrickId, TrickPort } from './tricks';
 import type { CharacterId } from './types';
 
-export type SceneId = 'burrow' | 'sand-drawing' | 'pebble' | 'stargaze' | 'nap' | 'field-study' | 'high-five' | 'dust-off';
+export type SceneId = 'burrow' | 'sand-drawing' | 'pebble' | 'stargaze' | 'nap' | 'field-study' | 'high-five' | 'dust-off' | 'spring-tour' | 'hover-study';
 
 /** from the end of one thing to the beginning of the next, for all of them together */
 export const PAUSE_MS: readonly [number, number] = [9_000, 18_000];
@@ -16,11 +16,13 @@ export const nextPause = (rnd: () => number = Math.random): number => PAUSE_MS[0
 
 /** the programme: tricks and acts they do of their own accord, and how gladly */
 export const PROGRAMME: Readonly<Partial<Record<TrickId, Record<CharacterId, number>>>> = {
-  burrow: { kip: 3, vex: 2, orra: 0 }, 'sand-drawing': { kip: 2.4, vex: 1.4, orra: 2.4 }, pebble: { kip: 3, vex: 2.4, orra: 0 }, stargaze: { kip: 1.4, vex: 0.8, orra: 2.4 }, nap: { kip: 1.2, vex: 1.4, orra: 1 },
-  'field-study': { kip: 1.6, vex: 1, orra: 3 }, 'high-five': { kip: 2, vex: 1, orra: 1 }, 'dust-off': { kip: 1.4, vex: 1.8, orra: 1 }, 'item-tow': { kip: 2.4, vex: 2.2, orra: 0.6 },
-  // now and then one of them leaves the ground (float.ts): about one time in seven
-  balloon: { kip: 2.4, vex: 1.6, orra: 0.8 }, 'bubble-ride': { kip: 0.8, vex: 0.5, orra: 0.5 }, 'moon-hop': { kip: 0.9, vex: 0.9, orra: 0 }, 'string-lift': { kip: 0.8, vex: 0.8, orra: 0.2 }, 'jelly-swim': { kip: 0, vex: 0, orra: 2.2 },
-  // the graph and the road of time are for looking at: nobody stands in front of them
+  // Kip: down to earth, with his claws in it
+  burrow: { kip: 3, vex: 0.6, orra: 0 }, 'sand-drawing': { kip: 2.4, vex: 0.6, orra: 0 }, pebble: { kip: 3, vex: 1.4, orra: 0 }, nap: { kip: 1.2, vex: 0.3, orra: 0.6 }, 'field-study': { kip: 1.2, vex: 0, orra: 0 }, 'dust-off': { kip: 1.4, vex: 0.8, orra: 0 }, 'item-tow': { kip: 2.4, vex: 0, orra: 0 },
+  // Vex: from here to there, and never along the ground
+  'spring-tour': { kip: 0, vex: 9, orra: 0 }, 'moon-hop': { kip: 0, vex: 1.6, orra: 0 }, balloon: { kip: 0, vex: 1.1, orra: 0 }, 'string-lift': { kip: 0, vex: 0.8, orra: 0 }, 'bubble-ride': { kip: 0, vex: 0.5, orra: 0 },
+  // Orra: up there, with a notebook
+  'hover-study': { kip: 0, vex: 0, orra: 5 }, stargaze: { kip: 1, vex: 0.3, orra: 2.4 }, 'jelly-swim': { kip: 0, vex: 0, orra: 2.4 },
+  // the graph and the road of time are for looking at: nobody stands in front of them. A high five is for when two of them meet (meetings.ts)
   'card-flip': { kip: 3, vex: 3, orra: 1 }, 'card-peek': { kip: 3, vex: 3, orra: 2 }, 'earth-moon': { kip: 1, vex: 1, orra: 3 },
 };
 export const ACT_PROGRAMME: ReadonlySet<ActId> = new Set<ActId>(['item-climb', 'item-perch', 'item-bulldoze', 'item-backpack', 'shell-hide', 'bubble-blow', 'earth-walk', 'earth-float']);
@@ -53,9 +55,19 @@ async function manhole(p: TrickPort, say: () => void): Promise<void> {
   if (!await p.play('guide-look-back-user')) return; if (!await p.drive(t => { B.at(1 - sm(t / 0.9), 0); return t > 1 ? null : p.here(); }, { legs: true })) return; for (const e of B.sheets) void art.fade(e, 900); await p.play('emotion-proud');
 }
 
+/** What Orra has to say about a thing, by what it is made of. */
+export const NOTES: Readonly<Record<Material, readonly string[]>> = {
+  hard: ['Mohs scale: harder than butter.', 'Rigid. Precisely as predicted.'], soft: ['Pliable. I shall cite it.', 'Tensile strength: cuddly.'], wet: ['Surface tension. So elegant.', 'A fluid. It has opinions.'],
+  hot: ['Warm air rises. Observe.', 'Heat transfer! Do stand back.'], fragile: ['Handle with footnotes.', 'Brittle. Like my patience.'], other: ['Fascinating. Needs a footnote.', 'Unclassified! How exciting!', 'I have read about these.'],
+};
+/** and what Vex shouts on the way */
+export const WHEE = ['Boing! Boing! BOING!', 'The floor is LAVA!', 'Catch me if you can!', 'Wheeeee! Next one!', 'I have SPRINGS!'];
+const NO_THING = ['Observation: nothing. Yet.', 'I shall draw a diagram.', 'Hypothesis: something is missing.'];
+
 export async function runScene(id: SceneId, p: TrickPort, say: () => void): Promise<void> {
   const { art, S } = p, y = p.H - 8;
-  if (p.here().y < y - 6 && !await p.go({ x: p.here().x, y })) return;
+  const up = p.c === 'orra' && (id === 'hover-study' || id === 'stargaze' || id === 'nap'), at0 = up ? Math.min(p.here().y, y - S * 0.35) : y; // she does these where she floats
+  if (!up && p.here().y < y - 6 && !await p.go({ x: p.here().x, y })) return;
   switch (id) {
     /* Down into the ground here, up out of it over there. The ground is really dug (soil.ts): the pit gets as deep as it has scraped, what it
        throws out lies beside it, and the earth rises over it wherever it runs. Half way it puts its feeler out to see where it is. */
@@ -109,10 +121,10 @@ export async function runScene(id: SceneId, p: TrickPort, say: () => void): Prom
 
     /* A pebble: it rolls as far as it was pushed, and stops. */
     case 'pebble': {
-      const R = S * 0.125, s = art.sheet('crew-land'), g = art.draw(s, 'g', {}), n = 9; const shape = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283, r = R * (0.86 + 0.24 * Math.abs(Math.sin(i * 2.3))); return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; });
+      const R = S * 0.125, EDGE = S * 1.2 /* there is always room to stand behind it: it used to go off the screen after it */, s = art.sheet('crew-land'), g = art.draw(s, 'g', {}), n = 9; const shape = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283, r = R * (0.86 + 0.24 * Math.abs(Math.sin(i * 2.3))); return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; });
       art.draw(g as unknown as SVGSVGElement, 'path', { class: 'stone', d: `M${shape.join('L')}Z` }); art.draw(g as unknown as SVGSVGElement, 'path', { class: 'fine', d: `M${(-R * 0.5).toFixed(1)} ${(-R * 0.3).toFixed(1)}L${(R * 0.1).toFixed(1)} ${(R * 0.1).toFixed(1)}L${(R * 0.5).toFixed(1)} ${(-R * 0.4).toFixed(1)}` });
-      let x = off(p, S * 2), v = 0, up = 0, vy = 0, turn = 0; const draw = () => g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - R * 0.9 - up).toFixed(1)}) rotate(${((turn * 180) / Math.PI).toFixed(1)})`);
-      const roll = (dt: number) => { up += vy * dt; if (up <= 0) { up = 0; vy = Math.abs(vy) > 40 ? -vy * 0.42 : 0; v -= Math.sign(v) * Math.min(Math.abs(v), 120 * dt); } else vy -= 1500 * dt; x += v * dt; turn += (v * dt) / R; if (x < p.left + R || x > p.right - R) { x = Math.max(p.left + R, Math.min(p.right - R, x)); v = -v * 0.55; } draw(); };
+      let x = inside(p, off(p, S * 2), 1.2), v = 0, up = 0, vy = 0, turn = 0; const draw = () => g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - R * 0.9 - up).toFixed(1)}) rotate(${((turn * 180) / Math.PI).toFixed(1)})`);
+      const roll = (dt: number) => { up += vy * dt; if (up <= 0) { up = 0; vy = Math.abs(vy) > 40 ? -vy * 0.42 : 0; v -= Math.sign(v) * Math.min(Math.abs(v), 120 * dt); } else vy -= 1500 * dt; x += v * dt; turn += (v * dt) / R; if (x < p.left + EDGE || x > p.right - EDGE) { x = Math.max(p.left + EDGE, Math.min(p.right - EDGE, x)); v = -v * 0.55; } draw(); };
       draw(); say();
       for (let k = 0; k < 3; k++) {
         const from = p.here().x, side = x > from ? 1 : -1, a = x - side * S * 0.62; if (!await p.walk({ x: a, y }, WALK + k * 14)) return;
@@ -126,14 +138,14 @@ export async function runScene(id: SceneId, p: TrickPort, say: () => void): Prom
 
     /* On its back in the grass; between the stars it sees one of its own kind. */
     case 'stargaze': {
-      const x0 = inside(p, p.here().x, 1.6); if (!await p.walk({ x: x0, y }, WALK)) return; p.pose('idle-look-up');
-      const s = art.sheet('crew-land crew-sky'), at = { x: x0 + S * 0.5, y: Math.max(S * 2.2, y - S * 4.3) }, stars = FIGURES[p.c === 'orra' ? 1 : 0].filter((_, i) => i % 2 === 0).map(([u, v]) => ({ x: at.x + (u - 0.5) * S * 2, y: at.y + (v - 0.5) * S * 1.3 })), path = art.draw(s, 'path', { class: 'fine' }), dots = stars.map(q => art.draw(s, 'path', { class: 'star', d: `M${q.x - 5} ${q.y}H${q.x + 5}M${q.x} ${q.y - 5}V${q.y + 5}`, opacity: 0 }));
+      const x0 = inside(p, p.here().x, 1.6); if (!await p.walk({ x: x0, y: at0 }, WALK)) return; p.pose('idle-look-up');
+      const s = art.sheet('crew-land crew-sky'), at = { x: x0 + S * 0.5, y: Math.max(S * 2.2, at0 - S * (up ? 3 : 4.3)) }, stars = FIGURES[p.c === 'orra' ? 1 : 0].filter((_, i) => i % 2 === 0).map(([u, v]) => ({ x: at.x + (u - 0.5) * S * 2, y: at.y + (v - 0.5) * S * 1.3 })), path = art.draw(s, 'path', { class: 'fine' }), dots = stars.map(q => art.draw(s, 'path', { class: 'star', d: `M${q.x - 5} ${q.y}H${q.x + 5}M${q.x} ${q.y - 5}V${q.y + 5}`, opacity: 0 }));
       if (!await p.wait(900)) return; say(); let next = 2;
-      if (!await p.drive(t => { const k = t / 0.32; dots.forEach((e, i) => e.setAttribute('opacity', Math.max(0, Math.min(1, k - i)).toFixed(2))); const m = Math.max(0, Math.min(stars.length - 1, (t - 1.2) / 0.34)), i = Math.floor(m), q = stars.slice(0, i + 1); if (i + 1 < stars.length) q.push({ x: lerp(stars[i].x, stars[i + 1].x, m - i), y: lerp(stars[i].y, stars[i + 1].y, m - i) }); path.setAttribute('d', t < 1.2 ? '' : `M${q.map(v => `${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join('L')}`); if (t > next) { next = t + 2; p.pose('idle-look-up'); } return t > 8 ? null : { x: x0, y }; }, { legs: true })) return;
+      if (!await p.drive(t => { const k = t / 0.32; dots.forEach((e, i) => e.setAttribute('opacity', Math.max(0, Math.min(1, k - i)).toFixed(2))); const m = Math.max(0, Math.min(stars.length - 1, (t - 1.2) / 0.34)), i = Math.floor(m), q = stars.slice(0, i + 1); if (i + 1 < stars.length) q.push({ x: lerp(stars[i].x, stars[i + 1].x, m - i), y: lerp(stars[i].y, stars[i + 1].y, m - i) }); path.setAttribute('d', t < 1.2 ? '' : `M${q.map(v => `${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join('L')}`); if (t > next) { next = t + 2; p.pose('idle-look-up'); } return t > 8 ? null : { x: x0, y: at0 }; }, { legs: true })) return;
       void art.fade(s, 1800); await p.play('emotion-awe'); return;
     }
 
-    case 'nap': { const x0 = inside(p, p.here().x, 1); if (!await p.walk({ x: x0, y }, WALK * 0.7) || !await p.play('idle-sleepy-dip')) return; say(); for (let i = 0; i < 4; i++) if (!await p.play('transform-sleep-mode')) return; if (await p.play('emote-wake-up')) await p.play('sv-dawn-stretch'); return; }
+    case 'nap': { const x0 = inside(p, p.here().x, 1); if (!await p.walk({ x: x0, y: at0 }, WALK * 0.7) || !await p.play('idle-sleepy-dip')) return; say(); for (let i = 0; i < 4; i++) if (!await p.play('transform-sleep-mode')) return; if (await p.play('emote-wake-up')) await p.play('sv-dawn-stretch'); return; }
 
     /* It goes to the piece that lies nearest and looks at it properly. */
     case 'field-study': {
@@ -144,6 +156,51 @@ export async function runScene(id: SceneId, p: TrickPort, say: () => void): Prom
     case 'high-five': {
       const m = p.mates().sort((a, b) => Math.abs(a.x() - p.here().x) - Math.abs(b.x() - p.here().x))[0]; if (!m) return runScene('dust-off', p, say);
       const side = p.here().x < m.x() ? -1 : 1; if (!await p.walk({ x: inside(p, m.x() + side * S * 0.82), y }, WALK)) return; say(); m.act('cheer-high-five'); if (!await p.play('cheer-high-five')) return; m.act('emotion-delighted'); await p.play('emotion-delighted'); return;
+    }
+
+    /* All springs: up on the nearest piece, on to the next, each of them gives under it and swings back; down again with a somersault. With
+       nothing to jump on there are always the walls: up one, off it, and higher the next time. */
+    case 'spring-tour': {
+      const whee = () => p.say(WHEE[Math.floor(p.rnd() * WHEE.length)]);
+      const top = (t: Thing) => { const w = p.where(t); return w && { x: inside(p, w.x, 0.5), y: w.y - t.h * 0.27 }; }, left = p.things.filter(t => t.y - t.h > S * 1.4), way: Thing[] = []; let at: Q = p.here();
+      while (left.length && way.length < 6) { left.sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y)); const t = left.shift()!; if (Math.hypot(t.x - at.x, t.y - at.y) > S * 9) break; way.push(t); at = t; }
+      p.through(true); // on them, not round them
+      if (way.length === 1) way.push(way[0], way[0]); // a single one is a trampoline
+      if (way.length) {
+        whee();
+        for (const [i, t] of way.entries()) {
+          const q = top(t), h = p.here(); if (!q) continue; const d = q.x < h.x ? -1 : 1, spin = i > 0 && p.rnd() < 0.35; p.look(d);
+          if (!await p.leap({ ...q, rot: spin ? 360 * d : 0 }, { clear: S * (0.55 + p.rnd() * 0.5) * (spin ? 1.4 : 1), quick: i > 0 })) return; p.noise('clack', 0.14, 1.3); art.bits(q.x, q.y, 2);
+          const g = p.grab(t), o = g?.at(); let lost = !g || !o;
+          try { if (!await p.drive(u => { const dip = !lost && p.free(t, 0, 1, 16) ? 15 * Math.sin(u * 13) * Math.exp(-u * 5) : 0; if (!lost && o && !g!.move(o.x, o.y + dip)) lost = true; const w = top(t); return u > 0.34 || !w ? null : { x: w.x, y: w.y, sy: 1 - 0.16 * Math.sin(Math.min(1, u / 0.3) * Math.PI), sx: 1 + 0.1 * Math.sin(Math.min(1, u / 0.3) * Math.PI) }; }, { legs: true })) return; }
+          finally { if (!lost && o) g!.move(o.x, o.y); g?.drop(); }
+        }
+        const h = p.here(), d = h.x > (p.left + p.right) / 2 ? -1 : 1; if (!await p.leap({ x: inside(p, h.x + d * S * 1.9), y, rot: 360 * d }, { clear: S * 0.9, quick: true })) return;
+      } else {
+        const right = p.here().x > (p.left + p.right) / 2, d = right ? 1 : -1, wall = right ? p.W - 8 : p.left + 2, foot = wall - d * S * 2.7; if (!await p.go({ x: inside(p, foot, 0.8), y })) return; whee();
+        for (const up of [1.7, 2.7]) {
+          if (!await p.leap({ x: wall, y: y - S * up, rot: -90 * d }, { clear: S * 0.25, quick: up > 2, hang: true })) return; p.noise('clack', 0.2, 1); art.bits(wall, y - S * up, 4);
+          if (!await p.wait(190)) return; // the springs are pressed together for a moment
+          if (!await p.leap({ x: inside(p, foot, 0.8), y, rot: -360 * d }, { clear: S * 0.7, kick: true, quick: true })) return;
+        }
+      }
+      p.soil?.dent(p.here().x, S * 0.3, 3); await p.play('cheer-victory-pose'); return;
+    }
+
+    /* She floats up beside a piece, looks at it through the glass, says something clever and writes it down. Then perhaps the next one. */
+    case 'hover-study': {
+      const all = [...p.things].sort((a, b) => Math.abs(a.x - p.here().x) - Math.abs(b.x - p.here().x)), picks = all.slice(0, 4).sort(() => p.rnd() - 0.5).slice(0, 1 + Math.floor(p.rnd() * 2)), words = (l: readonly string[]) => l[Math.floor(p.rnd() * l.length)];
+      if (!picks.length) {
+        if (!await p.fly([p.here(), { x: inside(p, off(p, S * 2.6), 1), y: y - S * (1.6 + p.rnd() * 1.6) }], 110)) return;
+        p.say(words(NO_THING)); if (await p.play('act-draw-diagram')) await p.play('guide-aha'); return;
+      }
+      for (const [i, t] of picks.entries()) {
+        const w = p.where(t); if (!w) continue; const h = p.here(), d = (h.x < w.x ? -1 : 1) * (Math.abs(inside(p, w.x + (h.x < w.x ? -1 : 1) * (t.w / 2 + S * 0.7)) - w.x) < t.w / 2 + S * 0.6 ? -1 : 1), to = { x: inside(p, w.x + d * (t.w / 2 + S * 0.7)), y: Math.max(S * 1.3, Math.min(y, w.y + S * 0.5)) };
+        if (!await p.go(to)) return; p.look(d > 0 ? -1 : 1);
+        if (!await p.play('object-inspect-close')) return; p.say(words(NOTES[t.material])); if (!await p.play('act-write')) return;
+        if (i === picks.length - 1) await p.play(p.rnd() < 0.5 ? 'guide-aha' : 'cheer-quiet-pride');
+      }
+      return;
     }
 
     case 'dust-off': { if (!await p.play('idle-look-down')) return; p.pose('silly-shake-head'); for (const q of [-1, 1, -1, 1] as const) { p.clod(p.here().x + q * S * 0.2, y - S * 0.4, q); if (!await p.wait(150)) return; } await p.play('idle-shell-adjust'); return; }

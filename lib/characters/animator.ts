@@ -19,6 +19,8 @@ export interface PlayOpts {
   /** called once with the net horizontal travel in px, just before the animation is released */
   onTravel?: (dx: number) => void;
   speed?: number;
+  /** a clip that goes round for ever: this often, and then it is over. Without it the caller has to cancel it. */
+  rounds?: number;
   /** play the pose only; the caller moves the creature (so it glides continuously and an interrupted walk never snaps back) */
   noTravel?: boolean;
   /** each joint's transform at the moment the previous clip was interrupted: the new clip crossfades from it */
@@ -130,7 +132,7 @@ export function playClip(root: HTMLElement | null, clip: ClipDef, o: PlayOpts): 
   if (!root || !supportsAnimation(root)) return NOOP;
   const rt = CHARACTERS[o.char].retarget;
   const amp = Math.max(0.2, Math.min(1, o.amp ?? 1));
-  const role = o.role ?? 0;
+  const role = o.role ?? 0, forever = clip.loop && !o.rounds;
   const raw = role > 0 ? clip.roles?.[role - 1] ?? clip.keyframes : clip.keyframes;
   const frames = clip.loop || clip.holdEnd || o.reduced ? raw : settleFrames(raw, Math.min(0.2, 170 / clip.durationMs));
   const anims: Animation[] = [];
@@ -180,11 +182,11 @@ export function playClip(root: HTMLElement | null, clip: ClipDef, o: PlayOpts): 
     for (const j of JOINTS) {
       if (!frames.some(f => f.pose[j]) && !(j === 'root' && travelPx)) continue;
       const built = buildJointFrames(j, frames, o.char, o.unit, amp, travelPx, ease, loose);
-      run(j, clip.loop ? built : blendFrames(built, o.from?.[j], total), total, clip.loop ? Infinity : 1);
+      run(j, clip.loop ? built : blendFrames(built, o.from?.[j], total), total, forever ? Infinity : clip.loop ? o.rounds! : 1);
     }
     const lid = root.querySelector<HTMLElement>('[data-lid]');
     const blink = lid && buildLidFrames(frames, Number(lid.getAttribute('data-lid')));
-    if (lid && blink) { try { anims.push(lid.animate(blink as unknown as Keyframe[], { duration: total, iterations: clip.loop ? Infinity : 1, easing: 'linear' })); } catch { /* it just does not blink */ } }
+    if (lid && blink) { try { anims.push(lid.animate(blink as unknown as Keyframe[], { duration: total, iterations: forever ? Infinity : clip.loop ? o.rounds! : 1, easing: 'linear' })); } catch { /* it just does not blink */ } }
     if (held) {
       // taken out a moment before the clip needs it, and put away as the clip ends
       const shown = frames.filter(f => (f.pose.prop?.o ?? 0) > 0), first = shown[0]?.at ?? 0;
@@ -209,7 +211,7 @@ export function playClip(root: HTMLElement | null, clip: ClipDef, o: PlayOpts): 
       fxOff();
       resolve('done');
     };
-    if (clip.loop && !o.reduced) return; // loops end only by cancel()
+    if (forever && !o.reduced) return; // loops end only by cancel()
     last.finished.then(settle, () => resolve('cancelled'));
   });
 

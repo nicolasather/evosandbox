@@ -99,6 +99,8 @@ export interface DirectorOpts {
   hasAction?: (mode: CharacterMode, id: CharacterActionId) => boolean;
   /** OS prefers-reduced-motion or the player override: ambient life stops entirely. */
   reducedMotion?: () => boolean;
+  /** do these two stand close enough to do something together? Nobody claps hands with somebody at the other end of the screen */
+  near?: (a: CharacterId, b: CharacterId) => boolean;
 }
 
 export class CrewDirector {
@@ -108,6 +110,7 @@ export class CrewDirector {
   private ctx: () => CrewContext;
   private hasAction: (mode: CharacterMode, id: CharacterActionId) => boolean;
   private reduced: () => boolean;
+  private near: (a: CharacterId, b: CharacterId) => boolean;
 
   settings: CrewSettings = { ...DEFAULT_SETTINGS, perCharacter: { ...DEFAULT_SETTINGS.perCharacter } };
   disclosureSeen = false;
@@ -139,6 +142,7 @@ export class CrewDirector {
     this.ctx = o.context ?? readCrewContext;
     this.hasAction = o.hasAction ?? ((m, id) => actionRegistry.has(m, id));
     this.reduced = o.reducedMotion ?? (() => false);
+    this.near = o.near ?? (() => true);
     this.speech = o.speech ?? new SpeechArbiter(this.now, this.random);
     const t = this.now();
     this.lastInputAt = t;
@@ -294,7 +298,7 @@ export class CrewDirector {
     const clip = getClip(clipId);
     if (!clip) return null;
     if (clip.cast > 1) {
-      const partners = roster.filter(c => c !== r.characterId).slice(0, clip.cast - 1);
+      const partners = roster.filter(c => c !== r.characterId && this.near(r.characterId, c)).slice(0, clip.cast - 1);
       if (partners.length < clip.cast - 1) {
         const solo = poolFor(spec.tone, r.characterId).filter(c => (getClip(c)?.cast ?? 2) === 1);
         clipId = solo.length ? solo[Math.floor(this.random() * solo.length)] : 'emotion-curious';
