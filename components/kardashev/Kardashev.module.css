@@ -81,3 +81,9 @@
 @media (max-width: 720px) { .root:has([data-testid='earth-story'][data-open]) [data-turn] { display: none; } }
 @media (max-height: 560px) { .scale, .hint { display: none; } }
 :global(:root.immersive.top-show) .read { transform: translateY(var(--top)); } .read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
+
+/* out among the stars the page beside the sky ends above the galaxy's own buttons, and a star's card makes room for it */
+.root[data-space] [data-testid='earth-story'] { bottom: 252px; }
+.root[data-space] [data-testid='earth-story']::before { inset: 0 0 -26px -90px; -webkit-mask-image: linear-gradient(#000 calc(100% - 60px), transparent); mask-image: linear-gradient(#000 calc(100% - 60px), transparent); }
+@media (min-width: 761px) { .root[data-space]:has([data-testid='earth-story'][data-on]:not([data-shut])) [data-g='card'] { right: calc(min(420px, 36vw) + 30px); } }
+@media (max-width: 720px) { .root[data-space] [data-testid='earth-story'] { bottom: 330px; } }

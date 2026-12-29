@@ -70,3 +70,19 @@
 38000|Hawaii has a new island|lava|South of Hawaii|18.9,-155.3|1|drop:975:How far below the sea its top was in 2020|A mountain under the sea has grown until it stands in the air. The first bird is there already.|It is really growing. Scientists reckon with ten thousand to a hundred thousand years.
 52500|The end of Niagara Falls|flood|Canada and the United States|43.1,-79.1|1||The falls have eaten their way back to Lake Erie. Now there are only rapids. People have hung up a picture.|The rock really wears away, by about thirty centimetres a year in our time.
 72000|Hyakutake is back|field|The whole Earth|60,20|1||The comet of 1996 is seen again, or will be soon. Its orbit is not known very exactly.|In 1996 it came so close that its tail reached over half the sky.
+5600|The ice of the north comes back|freeze|The Arctic|80,-30|2||A guess: in winter one can walk across the North Pole again, as people did in the year 2000. Somebody has reckoned how many mirrors to turn aside.|
+6400|A comet is asked to wait|impact|Between Mars and the Earth|0,-40|2||A guess: it would have come close. A small machine leans on it for twelve years, and that is enough.|
+7800|The Sahara lakes|flood|Chad|15,17|2||A guess: Lake Chad is a sea again, as it was seven thousand years before our time. Hippos have come by themselves.|
+10400|Vesuvius clears its throat|eruption|Italy|40.8,14.4|2||A guess, but volcanoes like it wake again and again. Nobody lives on its slopes any more, only vines.|
+13700|Vega stands over the pole|field|The northern sky|70,0|3||This one is certain. The axis of the Earth turns round once in about 26,000 years, like that of a top.|
+17500|The rains move north|flood|Arabia|21,48|2||The tilt of the Earth changes slowly, and the rains go with it. That Arabia will be green again about then is a guess.|
+23000|The last ice sheet of Greenland|freeze|Greenland|72,-40|2||A guess. Whether the ice there is gone or whole by then is being decided in our century.|
+31000|A very bright night|field|The whole sky|10,-70|3||A guess: somewhere in the galaxy a star bursts about twice in a hundred years. This one is near enough to read by.|
+61000|The next ice age is put off|freeze|Northern Europe|60,18|2||By the turning of the Earth it might have come about now. That people would rather not have it is a guess.|
+98000|Betelgeuse bursts|field|The winter sky|7,88|3||It will happen some time in the next hundred thousand years or so. Nobody knows the day. It is too far away to do harm.|
+130000|The island of 38000 sinks again|lava|South of Hawaii|18.9,-155.3|2||A guess about the day. Hawaiian islands ride away from the hot place that made them, grow cold, and go under. There is a new one behind it.|
+220000|The Great Bear has come apart|field|The northern sky|50,20|3||Certain: its stars travel in different directions. Children draw new animals into the sky.|
+270000|North becomes south|storm|The whole Earth|65,100|2||A compass turns round by itself every few hundred thousand years. That it happens just now is a guess. Birds find their way all the same.|
+420000|A stone of ten kilometres|impact|High above the Pacific|0,-150|2||Such a one comes every hundred million years or so. If one does, somebody is there now to push it aside. That is a guess, and a hope.|
+640000|Yellowstone, as gentle as ever|eruption|North America|44.5,-110.5|2||It has had a great eruption some three times in two million years. A guess: people have let out the steam for so long that it has forgotten how.|
+760000|Rain on an old, blue planet|flood|The Earth|21,105.8|2||A guess, and the easiest one of all.|

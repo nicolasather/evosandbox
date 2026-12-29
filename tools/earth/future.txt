@@ -141,3 +141,45 @@ Small giant sloth|4700|9999999|Patagonia|sloth|animal|-51,-72|t2.6|600|savanna|B
 Star lamp-lighter|4800|9999999|Round a small red star|swarm|robot|-62,-140|l1000|90000|space|It builds a ring of mirrors for the planet of a dim star, so that it is spring there.
 Last delivery drone|4900|9999999|A museum in Paris|drone|robot|48.9,2.3|w1.2|6|room|It has a parcel from the year 2071 on board. Nobody has dared to open it.
 Child of the Galaxy|5000|9999999|Somewhere far out|robodog|robot|20,100|s0.5|20|space|A puppy robot sent out with a ball. Whoever finds it is meant to throw it.
+Proxima fox|5200|9999999|A planet of the star Proxima|dog|animal|-62,-140|s0.4|7|rock|One side of its world is always day and the other always night. It lives on the line between them and hunts by dusk, for ever.
+Shell cleaner|5250|9999999|The mirrors round the Sun|crawler|robot|0,150|l30|40000|space|Dust falls on the mirrors of the Sun. It has been sweeping for a hundred years and is a quarter of the way round.
+Letter carrier|5400|9999999|Between the Sun and Barnard's star|drone|robot|4,-90|w12|900|space|Radio is faster. It carries what cannot be sent by radio: seeds, wine and a violin.
+Red leaf tree|5550|9999999|The garden of a red star|tree|animal|-60,150|t35||forest|Its leaves are black, to catch the little light there is. In autumn they turn green.
+Ice whale of Europa|5700|9999999|Under the ice of Europa|slimwhale|animal|10,-160|l16|24000|sea|Its great-grandparents came from the Earth in a tank. The sea there is a hundred kilometres deep, and it has the whole of it.
+Village elder|5900|9999999|On board a ship|helper|robot|-40,100|t1.4|40|field|Nobody else on board has seen the Earth. It tells the children what a horizon is.
+Feather deer|6200|9999999|The first world where a ship arrived|deer|animal|-50,-120|s1.1|70|savanna|The air is thick there. It leaps, and comes down when it feels like it.
+Star shepherd|6600|9999999|Round a white star|cone|robot|38,-80|l400|900000|space|It nudges comets away from a young planet, one after another. The planet will never know.
+Moon crab|7000|9999999|A moon with tides like mountains|shrimp|animal|-20,60|l1.3|50|shore|Twice a day the sea comes in as high as a church. It holds on to a rock and shuts its eyes.
+Swarm of gardeners|7600|9999999|A thousand gardens|swarm|robot|20,140|l0.01|0.0001|jungle|They make rain, soil and shade before anybody arrives. It takes them eight hundred years, and they are never late.
+Gliding mammoth|8200|9999999|A world a third as heavy as the Earth|mammoth|animal|55,80|s3.9|6000|snow|Where one weighs so little, even a mammoth can glide a little way. It looks as surprised as everybody else.
+Archive tower|9000|9999999|Round a small red star|tower|robot|-62,-143|t3000|90000000|space|It keeps a copy of everything, for the star will still burn when all the others are gone.
+Hen of nine worlds|10000|9999999|Everywhere|hen|animal|0,20|l0.4|3|field|Wherever people went, she went too. She has not noticed anything.
+Sail butterfly|11500|9999999|Close to a bright star|ptero|robot|15,-30|w800|200|space|It lives on light and rides on it. From below it can be seen by day.
+River in the air|13000|9999999|A town without a floor|fish|animal|0,0|l0.6|2|sky|In that town nothing falls. The river hangs between the houses, round as a rope, and the trout do not mind.
+Cloud ox|15000|9999999|The upper air of a giant planet|whale|animal|-10,40|l70|9000|sky|There is no ground there at all. It hangs in the warm layer, eats dust and hums.
+Translator|18500|9999999|Where two peoples meet|parrot|robot|25,45|l0.4|1|town|It knows nine hundred ways to say hello, and which of them are rude.
+Glass hare|21000|9999999|A desert under a blue star|mouse|animal|-25,130|l0.7|4|desert|The blue sun burns. Its fur throws the light back like a mirror, so one sees only its shadow run.
+Planet mover|24000|9999999|Between two stars|builder|robot|60,-20|t9000|2000000000|space|It takes a planet to a better place, a little every year. Whoever lives there should keep the windows shut.
+Lamp fish of the long night|28000|9999999|A planet that left its star|fish|animal|-70,10|l1|9|ice|It has no sun, only the warmth from below. It brings its own light, as people do.
+Oldest cat|31000|9999999|A cushion|cat|animal|48,2|s0.25|5|room|Medicine has done what it could. It is three hundred years old, and still wants the door opened and then does not go out.
+Walking forest|36000|9999999|A world that turns once a year|tree|animal|30,90|t18||forest|Day lasts half a year there, and is too hot. The whole forest walks slowly along behind the evening.
+Hollow asteroid, alive|42000|9999999|The belt of another sun|spiny|robot|5,-150|l9000|900000000|space|It was built as a house. After ten thousand years it asked whether it might choose its own colour.
+Light courier|47000|9999999|On the way|swarm|robot|70,70|l0.001|0.000001|space|It is only a flash with a message in it. It lands in a mirror and is somebody again.
+Bronze lizard of two suns|55000|9999999|A world with two suns|lizard|animal|-15,-45|l2.2|80|rock|It has two shadows and is afraid of neither.
+Singing dunes|64000|9999999|A sand sea by a dim star|mat|animal|10,70|w200||desert|What looks like a dune is one living thing. When the wind blows it answers.
+Council elephant|78000|9999999|The meeting of the peoples|elephant|animal|-3,37|s3.2|6000|savanna|It was given a voice and a seat. It speaks once in a hundred years, and then everybody is quiet.
+Dust weaver|92000|9999999|Between the arms of the galaxy|swarm|robot|45,-170|l100000|10000000|space|Out there is one grain of dust in a room as large as a house. It has all the time it needs, and makes a sail of them.
+Lantern tree|110000|9999999|Streets of a thousand towns|scaletree|animal|21,106|t12||town|It drinks light all day and gives it back at night. There have been no street lamps since.
+Neighbour of the giant|130000|9999999|Near the middle of the galaxy|armour|robot|-29,-94|l600|400000000|space|It works close to the great black hole. When it comes home its grandchildren are older than it is.
+Second dodo|150000|9999999|Its own planet|dodo|animal|-20,57.5|t0.9|15|forest|People owed it something. It got an island first, and in the end a planet. It still cannot fly, and need not.
+Tide bear|180000|9999999|A frozen sea with warm holes|bear|animal|75,-60|s1.7|700|ice|White bears live there as they once lived in the north of the Earth. The ice does not melt: somebody sees to that.
+Memory of the Earth|210000|9999999|Orbit of the Earth|cone|robot|0,-20|l20|40000|space|It knows every street that ever was. One may ask it for the way home of one's great-great-grandmother.
+Slow giant|250000|9999999|A garden round a brown star|sloth|animal|-35,-150|t9|12000|jungle|One breath an hour, one step a day. It has crossed the garden twice.
+Nameless|280000|9999999|A cave under a cold world|snake|animal|-50,20|l7|60|cave|The first living thing that nobody planted. Nobody touches it, and everybody whispers.
+Core diver|310000|9999999|The middle of the galaxy|robofish|robot|-29,-94|l40|300000|space|It feeds gas to the giant in the middle, by the spoonful, and swims away faster than anything before it.
+Seventh wolf|350000|9999999|Seven worlds|dog|animal|60,30|s0.8|45|snow|On seven worlds there are seven kinds of wolves now. When they meet they still know what a bow with the front legs means.
+Shore of the great floor|450000|9999999|The floor round the black hole|seaturtle|animal|10,-94|l1.5|200|shore|It came out of the egg and walked to the water. The beach is longer than the way from here to the stars once was.
+Clock keeper|520000|9999999|Everywhere at once|swarm|robot|40,0|l0.1|0.01|space|High up time runs faster than on the floor. It carries seconds up and down so that lunch is at noon.
+Sleeper's dog|600000|9999999|Before a closed door|robodog|robot|-60,-60|s0.5|18|quiet|Its people have lain down until the universe is colder. It has a ball ready.
+Garden robin|700000|9999999|The Earth|dove|animal|51.5,-1|l0.14|0.02|forest|There are gardens again where the roads were. It sits on a spade that somebody has put there for it.
+First guest|765000|9999999|From another galaxy, perhaps|flyer|animal|41,-10|w3||shore|A bird that nobody knows. It may have been here all the time.

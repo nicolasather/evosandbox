@@ -1,4 +1,5 @@
 import file from '@/data/earth/story.json';
+import folkFile from '@/data/earth/folk.json';
 import humanity from '@/data/news/humanity.json';
 import world from '@/data/earth/world.json';
 import { wattsOf, yearText } from './index';
@@ -19,7 +20,7 @@ export interface Rare { n: string; where: string; t: string }
 export interface Fact { t: string; when?: string; d?: string; at: 'planet' | 'street'; place?: Place; /** the year to turn the clock to, when it is another one */ y?: number }
 
 const W = world as unknown as { zoo: Record<string, Beast>; animals: Animal[]; kin: Omit<Kin, 'from' | 'to'>[]; facts: Place[]; tales: Place[]; today: Record<string, number> } & Record<'temp' | 'farm' | 'read' | 'child' | 'iceland', Line> & { fast: [number, number, string][]; word: [number, string][]; cities: Record<string, [number, number]>; deepSources: string[]; future: Animal[] };
-export const SOURCES: readonly string[] = [...file.sources, ...world.deepSources];
+export const SOURCES: readonly string[] = [...file.sources, ...folkFile.sources, ...world.deepSources];
 export const ANIMALS: readonly Animal[] = [...file.animals.map(a => ({ ...a, ...W.zoo[a.n] })), ...W.animals].sort((a, b) => a.gone - b.gone);
 /** animals and robots of times to come: every one a guess */
 export const FUTURE: readonly Animal[] = W.future;
@@ -62,7 +63,7 @@ const POWER: readonly [number, string][] = [[55, 'less than one old light bulb']
 export function rowsAt(year: number, k: number): Row[] {
   const y = Math.round(year), out: Row[] = [], pop = on(S.population, y, true), soon = y > TODAY, then = (v: number, now: number, unit?: Parameters<typeof versus>[2]) => (y >= 2020 ? undefined : versus(v, now, unit));
   if (pop) out.push({ id: 'people', label: soon ? 'People, by forecast' : 'People', value: y < 1800 ? `about ${people(pop)}` : people(pop), vs: y < 2020 ? { ...versus(pop, T.people), ...(pop / T.people < 0.02 ? { text: `one for every ${people(T.people / pop)} alive today` } : {}) } : undefined });
-  else out.push(y < 0 ? { id: 'people', label: 'People and their kin', value: 'some tens of thousands', note: 'Nobody knows more exactly. They would fit into one stadium.' } : { id: 'people', label: 'People', value: 'nobody knows', note: `Forecasts end in ${LAST_FORECAST}.` });
+  else out.push(y < 0 ? { id: 'people', label: 'People and their kin', value: 'some tens of thousands', note: 'Nobody knows more exactly. They would fit into one stadium.' } : (q => ({ id: 'people', label: 'People, perhaps', value: q[1], note: q[2] }))(last(file.many as [number, string, string][], Math.max(y, LAST_FORECAST + 1))!));
   const co2 = on(S.co2, Math.min(y, 2024));
   if (y <= TODAY) out.push(co2 ? { id: 'air', label: 'Carbon dioxide in the air', value: `${Math.round(co2)} ppm`, vs: then(co2, T.co2), note: y > 1950 ? `It was 280 before there were factories: ${Math.round((co2 / 280 - 1) * 100)}% more now.` : undefined }
     : y < -2_600_000 ? { id: 'air', label: 'Carbon dioxide in the air', value: 'perhaps 400 ppm', vs: versus(400, T.co2), note: 'Nearly as much as today. The sea stood far higher.' }
@@ -126,4 +127,17 @@ export function factsAt(year: number, near: boolean): Fact[] {
   const a = near ? of('street') : of('planet'), b = near ? of('planet') : of('street'), out: Fact[] = [];
   for (let i = 0; i < Math.max(a.length, tale.length); i++) { if (a[i]) out.push(a[i]); if (tale[i]) out.push(tale[i]); }
   return [...out, ...b];
+}
+
+/** One side of how people live: `value` in words, `bar` when it is a figure (0..1 of the most there has been, and today's). */
+export interface Side { id: string; label: string; value: string; note?: string; guess: boolean; bar?: { then: number; now: number } }
+interface Topic { id: string; label: string; unit?: string; digits?: number; sure?: number; note?: string; line?: [number, number][]; steps?: [number, string, string?][] }
+/** How people live in a year, group by group (data/earth/folk.json): measured or known for the past, a guess after today. */
+export function folkAt(year: number): { name: string; sides: Side[] }[] {
+  const y = Math.round(year);
+  return (folkFile.groups as unknown as { name: string; topics: Topic[] }[]).map(g => ({ name: g.name, sides: g.topics.flatMap((t): Side[] => {
+    const v = t.line && y <= t.sure! ? on(t.line, y) : null;
+    if (v !== null) { const most = Math.max(...t.line!.map(q => q[1])); return [{ id: t.id, label: t.label, value: t.unit!.replace('{}', v < 1 && !t.digits ? 'less than one' : v.toFixed(t.digits).replace(/\.0$/, '')).replace(/^1 years/, '1 year'), note: t.note, guess: false, bar: { then: v / most, now: t.line![t.line!.length - 1][1] / most } }]; }
+    const q = t.steps && last(t.steps, y); return q ? [{ id: t.id, label: t.label, value: q[1], note: q[2], guess: y > TODAY + 1 }] : [];
+  }) })).filter(g => g.sides.length);
 }

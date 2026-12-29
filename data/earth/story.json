@@ -2351,6 +2351,18 @@
      [
       5000,
       130
+     ],
+     [
+      20000,
+      180
+     ],
+     [
+      100000,
+      320
+     ],
+     [
+      765118,
+      500
      ]
     ],
     2100
@@ -2381,6 +2393,14 @@
      [
       5000,
       28
+     ],
+     [
+      20000,
+      40
+     ],
+     [
+      765118,
+      60
      ]
     ],
     2026
@@ -2411,6 +2431,14 @@
      [
       5000,
       30
+     ],
+     [
+      31000,
+      60
+     ],
+     [
+      765118,
+      90
      ]
     ],
     2026
@@ -2441,6 +2469,14 @@
      [
       5000,
       42
+     ],
+     [
+      20000,
+      60
+     ],
+     [
+      765118,
+      80
      ]
     ],
     2026
@@ -2467,6 +2503,14 @@
      [
       5000,
       80
+     ],
+     [
+      20000,
+      110
+     ],
+     [
+      765118,
+      150
      ]
     ],
     2026
@@ -2493,6 +2537,14 @@
      [
       5000,
       9
+     ],
+     [
+      20000,
+      12
+     ],
+     [
+      765118,
+      20
      ]
     ],
     2026
@@ -2519,6 +2571,14 @@
      [
       5000,
       75
+     ],
+     [
+      20000,
+      110
+     ],
+     [
+      765118,
+      150
      ]
     ],
     2026
@@ -2545,6 +2605,14 @@
      [
       5000,
       55
+     ],
+     [
+      20000,
+      80
+     ],
+     [
+      765118,
+      120
      ]
     ],
     2026
@@ -2571,6 +2639,14 @@
      [
       5000,
       18
+     ],
+     [
+      20000,
+      25
+     ],
+     [
+      765118,
+      30
      ]
     ],
     2026
@@ -2597,6 +2673,14 @@
      [
       5000,
       20
+     ],
+     [
+      20000,
+      30
+     ],
+     [
+      765118,
+      50
      ]
     ],
     2026
@@ -2623,6 +2707,58 @@
      [
       5000,
       125
+     ],
+     [
+      20000,
+      250
+     ],
+     [
+      765118,
+      450
+     ]
+    ],
+    2026
+   ],
+   [
+    "People on worlds of other stars",
+    [
+     [
+      6200,
+      120
+     ],
+     [
+      20000,
+      160
+     ],
+     [
+      100000,
+      340
+     ],
+     [
+      765118,
+      480
+     ]
+    ],
+    2026
+   ],
+   [
+    "Elephants in space towns",
+    [
+     [
+      2700,
+      85
+     ],
+     [
+      5000,
+      100
+     ],
+     [
+      20000,
+      140
+     ],
+     [
+      765118,
+      190
      ]
     ],
     2026
@@ -3135,14 +3271,14 @@
    "Borders are lines on old maps. People still cheer for their team."
   ],
   [
-   2400,
-   "The Earth, with two loud children",
-   "The Moon and Mars want to decide for themselves."
-  ],
-  [
    2371,
    "The whole Earth",
    "One planet that can use all the power it is given."
+  ],
+  [
+   2400,
+   "The Earth, with two loud children",
+   "The Moon and Mars want to decide for themselves."
   ],
   [
    2950,
@@ -3219,6 +3355,11 @@
      3000,
      "hardly at all",
      "A guess."
+    ],
+    [
+     9000,
+     "as people like it",
+     "A guess. The weather is a matter for the council."
     ]
    ]
   },
@@ -3255,6 +3396,11 @@
      3500,
      "by about 3 m",
      "A guess. It has stopped."
+    ],
+    [
+     9000,
+     "by nothing",
+     "A guess. The coasts of the old maps are back."
     ]
    ]
   },
@@ -3390,6 +3536,11 @@
      "A guess."
     ],
     [
+     9000,
+     "an afternoon",
+     "A guess."
+    ],
+    [
      45010,
      "no time for the traveller",
      "A guess. Whoever travels as light does not grow older on the way."
@@ -3424,6 +3575,11 @@
      4470,
      "for thanks",
      "A guess. Things cost nothing any more."
+    ],
+    [
+     9000,
+     "a hundred years on, a hundred off",
+     "A guess."
     ]
    ]
   },
@@ -3455,6 +3611,11 @@
      3000,
      "nobody counts any more",
      "A guess."
+    ],
+    [
+     9000,
+     "the question is thought rude",
+     "A guess. Most of them are somebody."
     ]
    ]
   },
@@ -3480,6 +3641,11 @@
     [
      2900,
      "two thirds",
+     "A guess."
+    ],
+    [
+     8000,
+     "all of it but the paths",
      "A guess."
     ]
    ]
@@ -3544,6 +3710,150 @@
      "A guess."
     ]
    ]
+  },
+  {
+   "id": "stars",
+   "label": "Suns with people round them",
+   "rows": [
+    [
+     3100,
+     "one",
+     "The nearest others are being built. A guess."
+    ],
+    [
+     4300,
+     "about ten",
+     "A guess."
+    ],
+    [
+     5290,
+     "some hundreds",
+     "A guess."
+    ],
+    [
+     7100,
+     "a thousand",
+     "A guess."
+    ],
+    [
+     8246,
+     "a hundred thousand",
+     "A guess: 2.5 on the scale."
+    ],
+    [
+     24989,
+     "ten million",
+     "A guess: 2.7 on the scale."
+    ],
+    [
+     62036,
+     "a hundred million",
+     "A guess: 2.8 on the scale."
+    ],
+    [
+     189225,
+     "a billion",
+     "A guess: 2.9 on the scale."
+    ],
+    [
+     600000,
+     "nearly every one there is",
+     "A guess."
+    ]
+   ]
+  },
+  {
+   "id": "post",
+   "label": "A letter to the farthest town takes",
+   "rows": [
+    [
+     2110,
+     "a second or two",
+     "To the Moon and back."
+    ],
+    [
+     2250,
+     "up to twenty minutes",
+     "To Mars. Light goes no faster."
+    ],
+    [
+     2700,
+     "five hours",
+     "To Neptune and beyond."
+    ],
+    [
+     4300,
+     "about ten years",
+     "A guess about the town. Light goes no faster."
+    ],
+    [
+     7100,
+     "two hundred years",
+     "A guess about the town."
+    ],
+    [
+     24989,
+     "two thousand years",
+     "A guess about the town."
+    ],
+    [
+     62036,
+     "six thousand years",
+     "A guess about the town."
+    ],
+    [
+     300000,
+     "thirty thousand years",
+     "A guess about the town."
+    ],
+    [
+     765118,
+     "seventy-six thousand years",
+     "A guess about the town. Write clearly."
+    ]
+   ]
   }
+ ],
+ "many": [
+  [
+   2101,
+   "about ten billion",
+   "A forecast of the United Nations."
+  ],
+  [
+   2371,
+   "about eleven billion",
+   "A guess."
+  ],
+  [
+   3100,
+   "twelve billion",
+   "A guess. One in twelve does not live on the Earth."
+  ],
+  [
+   3600,
+   "twenty billion",
+   "A guess. Half of them have never seen the sea."
+  ],
+  [
+   4300,
+   "a trillion",
+   "A guess. Nearly all of them live in turning towns."
+  ],
+  [
+   5118,
+   "ten thousand trillion",
+   "A guess. Round one sun there is room for that many and more."
+  ],
+  [
+   24989,
+   "more than there are grains of sand on the Earth",
+   "A guess."
+  ],
+  [
+   189225,
+   "nobody can count them",
+   "A guess. By the time the last list arrives, the first is out of date."
+  ]
  ]
 }

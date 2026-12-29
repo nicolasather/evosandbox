@@ -2,6 +2,11 @@
 .story{position:absolute;z-index:4;right:0;top:0;bottom:136px;width:min(420px,36vw);opacity:0;transform:translateX(26px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;color:#fffaf0;font-weight:500}
 .story[data-on]{opacity:1;transform:none;pointer-events:auto}
 .story::before{content:'';position:absolute;inset:0 0 -136px -90px;z-index:-1;background:linear-gradient(270deg,rgba(5,5,6,.95) 55%,rgba(5,5,6,.7) 78%,transparent);pointer-events:none}
+/* put aside, while one looks ahead: only a small button is left */
+.story .aside{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);top:clamp(20px,5vh,50px);min-height:34px;padding:6px 14px;font:600 13.5px/1.2 var(--fs-ui);color:#f3cf9d;background:rgba(12,12,15,.82);border:1px solid rgba(243,207,157,.42);border-radius:9px;cursor:pointer}
+.story .aside:hover{border-color:#f3cf9d;color:#fffaf0}
+.story[data-shut]{pointer-events:none}.story[data-shut]::before,.story[data-shut] .in{display:none}.story[data-shut] .aside{pointer-events:auto}
+.story .aside~.in h3{padding-right:84px}
 .in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,5vh,48px) clamp(16px,2.4vw,36px) 28px 10px;scrollbar-width:thin;scrollbar-color:rgba(233,229,221,.3) transparent;user-select:text;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
 .story h3{margin:0 0 10px;font:400 clamp(25px,2.3vw,33px)/1.08 var(--fs-display,serif);letter-spacing:-.01em;color:#f3cf9d}
@@ -68,12 +73,23 @@
 .thumb img{display:block;width:100%;height:84px;object-fit:cover;background:#efece5}
 .thumb figcaption{margin-top:3px;font-size:10.5px;line-height:1.3;color:#cfc9be;overflow-wrap:anywhere}
 .thumb a{color:inherit}
-.zoo li button{display:inline-block;margin-right:8px}
+.zoo li p{margin:0}
 .zoo li i{display:block;font-style:normal;font-size:13.5px;color:#cfc9be;margin:1px 0 3px}
-.story button{min-height:34px;margin-top:8px;padding:6px 13px;font:700 14.5px var(--fs-ui);color:#fffaf0;background:rgba(18,18,22,.94);border:1px solid rgba(243,207,157,.8);cursor:pointer}
-.story .go{color:#1a1409;background:#f3cf9d;border-color:#f3cf9d;margin-right:8px}
-.story .go:hover{background:#ffe2b8}
-.story button:not(.go):hover{background:rgba(243,207,157,.2);border-color:#f3cf9d}
+/* what can be done with it: always a row of its own under the words */
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;clear:both}
+.story .acts button,.story .pull{min-height:38px;margin:0;padding:8px 16px;font:600 14.5px/1.2 var(--fs-ui);color:#fffaf0;background:rgba(243,207,157,.07);border:1px solid rgba(243,207,157,.42);border-radius:9px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.story .acts button:hover{background:rgba(243,207,157,.18);border-color:#f3cf9d}
+.story .acts button:active{transform:translateY(1px)}
+.story .acts .go{color:#1a1409;background:linear-gradient(#ffe0b4,#eebf83);border-color:#f3cf9d;box-shadow:inset 0 1px rgba(255,255,255,.55),0 2px 10px rgba(243,207,157,.16)}
+.story .acts .go::after{content:'→';margin-left:9px;font-weight:400}
+.story .acts .go:hover{background:linear-gradient(#ffecd0,#f6cd97)}
+.story .acts .wide{flex:1}
+.folk{margin-top:22px;padding-top:14px;border-top:2px solid rgba(243,207,157,.55)}
+.group .folk .rows{margin:0}
+.folk .rows div:first-child,.folk .rows div:nth-child(2){border-top:0;padding-top:2px}
+.folk .rows strong{font-size:17.5px;line-height:1.25;text-wrap:balance}
+.folk .rows div:last-child:nth-child(odd){grid-column:1/-1}
+.folk .rows div[data-guess] strong{color:#bfe4f5}
 .story button:focus-visible,.src summary:focus-visible{outline:2px solid #f3cf9d;outline-offset:2px}
 .src{margin-top:22px;font-size:13.5px;line-height:1.5;color:#cfc9be}
 .src summary{cursor:pointer}
@@ -84,7 +100,7 @@
   .story::before{inset:-40px 0 -206px;background:linear-gradient(0deg,rgba(5,5,6,.95) 60%,transparent)}
   .story:not([data-open])::before{display:none}
   .story:not([data-open]) .in{display:none}
-  .story .pull{display:block;margin:0 14px 50px auto;min-height:42px;background:rgba(8,8,10,.8)}
+  .story .pull{display:block;margin:0 14px 50px auto;min-height:42px;background:rgba(8,8,10,.86)}
   .story[data-open] .pull{margin-bottom:0}
   .story[data-open]{top:0;padding-top:12px;display:flex;flex-direction:column}
   .story[data-open]::before{inset:0 0 -206px;background:linear-gradient(0deg,rgba(5,5,6,.7),rgba(5,5,6,.99) 240px)}

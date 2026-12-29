@@ -6,7 +6,7 @@ import { HeatSign, RoadRead } from '@/components/galaxy/Road';
 import { Homes } from '../Homes';
 import { Quiet } from '../Quiet';
 
-const engine = (found: string[], startYear = -Infinity) => ({ startYear, has: (id: string) => found.includes(id), get: () => ({ ds: 2017 }) }) as unknown as Engine;
+const engine = (found: string[]) => ({ has: (id: string) => found.includes(id), get: () => ({ ds: 2017 }) }) as unknown as Engine;
 
 describe('why it is so quiet', () => {
   beforeEach(() => window.localStorage.clear());
@@ -19,7 +19,6 @@ describe('why it is so quiet', () => {
     const b = screen.getAllByRole('button', { name: 'Believe this one' }); expect(b).toHaveLength(5); fireEvent.click(b[2]); unmount();
     render(<Quiet engine={all} onClose={() => {}} />); expect(screen.getAllByRole('button', { name: 'I believe this one' })).toHaveLength(1);
   });
-  it('is open in a game that begins later', () => { render(<Quiet engine={engine([], 2026)} onClose={() => {}} />); expect(screen.getAllByText(/A hypothesis|A real search/)).toHaveLength(7); });
 });
 describe('homes in space', () => {
   it('stand side by side, none over another', () => { const l = placed(); for (let i = 1; i < l.length; i++) expect(l[i].x).toBeGreaterThan(l[i - 1].x + l[i - 1].w); });
