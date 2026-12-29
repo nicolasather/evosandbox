@@ -253,9 +253,9 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   shows what is dated up to that year (`lens` in `EarthView.tsx`), in words of `components/galaxy/Road.tsx`.
 - The ages ahead: `data/ages/ages.json` (thirteen after 2026: first year, colour, great finds and where they lie) and `lib/ages`. An item belongs to the age of its
   year; the base catalogue is not changed. Every great find there is required to open the next age and marked "A guess".
-- Where a game begins: `lib/chapters` (2026, 2371, 5118: year, scale, age, bag). Each has a save of its own (`evo.sandbox.v1@now` and so on); the first chapter keeps the
-  old names. `lib/kardashev/chapter.ts`: what a find adds there. `lib/chapters/storehouse.ts`: old things that come by themselves, so that there is always something to
-  make and a way to the next great find.
+- There is one beginning, the first stone. For one day (29/12/2026) a game could also begin in 2026, 2371 or 5118; such saves stay in the browser under `evo.sandbox.v1@now`,
+  `@planet` and `@star` and go into "Save to a file" with the rest (`lib/save/file.ts`), but nothing plays them any more. The code is in the history before the commit "One beginning again".
+- How people live, in the People tab: `tools/earth/folk.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/folk.json`; `folkAt` in `story.ts`. What stands after 2025 is a guess and shown as one.
 - The four dangers between today and Type I: `data/kardashev/trials.json`, `lib/kardashev/trials.ts`. The scale waits at each until enough safeguards are held; nothing is lost.
 - `heat.ts` (waste heat: one bar, no rule; the 7,000 TW are an estimate), `barrow.ts` + `barrow-items.ts` (the scale that goes inward), `quiet.ts` + `Quiet.tsx` (why the sky is
   silent), `lib/galaxy/homes.ts` + `Homes.tsx` (homes in space at one scale).

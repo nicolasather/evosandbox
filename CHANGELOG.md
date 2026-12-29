@@ -1,3 +1,12 @@
+## One beginning, life up to Type III, a road that shines (2026-12-29)
+- A game begins at the first stone again. The world of times to come can still be looked at by everybody, on the bar of the Earth tab and on the road of time, which now runs to its end for every player. What cannot be made yet is not on the road at all; what can be made and is not found stands under a cloth. Games of the other three beginnings stay in the browser and go into "Save to a file".
+- The Laboratory is gone.
+- The square marks on the ground of the Earth, at the places where finds came from, are small lights now, seen from afar and gone near the ground.
+- Life goes on after Type II: 42 animals and robots, 16 events, ages of people and animals, figures and powers up to the year 765,118, beside the galaxy too. All are guesses, and say so.
+- The People tab tells of fourteen sides of life, at any time from the first humans to Type III: children, height, school, work, food, clothes, homes, evenings, groups, fields, poverty, languages, the internet, and what ends a life. Sources stand under the figures.
+- Buttons beside the globe have a row of their own under the words.
+- The road of time: Roman roads of fitted stones, cobbles with depth, broken stone, tar with grains, cracks, patches, lids and crossings, and roads of glass one looks into. Cars are lacquered, every mirror shows clouds and the line of roofs, the air is lit towards the sun, corners are darker, the turf is thicker, and fences, jars, casks, bollards, hydrants, bins, flowers and glowing posts stand along the way. Low and Medium leave the costly parts out.
+
 ## Beginnings, and the ages ahead (2026-12-29)
 - A game can begin at the first stone, today (2026), at Type I (2371) or at Type II (5118). Each has its own bag, scale and save; old games are where they were. In the later ones old things come out of a storehouse when they are needed.
 - Thirteen ages after 2026, up to the whole galaxy, with 47 great finds made from items that were in the game. All are guesses, and say so.
