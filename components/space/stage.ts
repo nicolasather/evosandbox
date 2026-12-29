@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { lowDetail } from '@/lib/perf';
+import { Pace } from './pace';
 import { damp, clamp } from '@/components/kardashev/rig';
 
 /* What the 3D views share: a canvas that fits its box, a picture that gives up sharpness before smoothness, a clock, and a clean end. */
@@ -19,7 +20,8 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   const top = lowDetail() ? 0.67 : 1; // low detail starts less sharp and stays so
   // what this machine managed last time: a slow one does not have to stumble again every time a view opens
   const memo = `evo.sharp.${opts.name ?? 'view'}`, known = (() => { try { return Number(sessionStorage.getItem(memo)) || 1; } catch { return 1; } })();
-  let scale = Math.min(top, Math.max(0.45, known / 0.82 /* one step better than it ended: what was slow may be over */)), slow = 0, quick = 0, calm = 0, wait = 420, raf = 0, last = 0;
+  let scale = Math.min(top, Math.max(0.45, known / 0.82 /* one step better than it ended: what was slow may be over */)), raf = 0, last = 0;
+  const pace = new Pace(opts.ease ? 22 : 26);
   const fit = () => { size.w = box.clientWidth || 1; size.h = box.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowDetail() ? 1 : 2) * scale); renderer.setSize(size.w, size.h, false); };
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
   const lost = (e: Event) => { e.preventDefault(); api.stop(); opts.onLost?.(); };
@@ -30,7 +32,9 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
     // a screen of 120 or 144 pictures a second gets every second one: as smooth to the eye, half the work
     if (now - last < 1000 / 95) return;
     const ms = now - last; last = now;
-    if (ms > (opts.ease ? 22 : 26) && ms < 300) { calm = 0; if (++slow > (opts.ease ? 36 : 24)) { slow = 0; if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; note(); fit(); } } } else { slow = Math.max(0, slow - 0.5); if (ms < 15 && scale < top && ++quick > 400) { scale = Math.min(top, scale / 0.82); quick = 0; note(); fit(); } if (scale === 1 && opts.more && ++calm > wait) { calm = 0; if (opts.more()) wait *= 3; } } // each time it waits longer, so that it does not go to and fro
+    const how = pace.tick(ms);
+    if (how === 'room') { if (scale < top) { pace.tried(); scale = Math.min(top, scale / 0.82); note(); fit(); } else if (opts.more?.()) pace.tried(); }
+    else if (how) for (let k = how === 'far behind' ? 3 : 1; k > 0; k--) if (!opts.ease?.(scale) && scale > 0.5) { scale *= 0.82; note(); fit(); }
     frame(now / 1000, Math.min(0.1, ms / 1000));
   };
   const api: Stage = {

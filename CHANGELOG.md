@@ -3,6 +3,7 @@
 - A wrong guess, dragging a piece over another, a hint and a new find no longer read the whole catalogue: they ask an index of the recipes (`lib/recipe-index.ts`).
 - The Graph and the Archive sort and place the catalogue once, not on every visit. The inventory works out what is used up only when the game changes.
 - The 3D views draw every second picture on screens of 120 or 144 a second, and remember how sharp a picture this machine managed.
+- The Graph and the Timeline judge a machine by its average over a second (`components/space/pace.ts`), so a graphics card that is far behind gets a simpler picture within a few seconds instead of never.
 - Help has a Graphics choice: Auto, High, Medium, Low. The loading screen shows how much is still to come.
 - No item, recipe, year, drawing or saved game changed.
 
