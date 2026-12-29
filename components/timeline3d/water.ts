@@ -50,12 +50,14 @@ export const RAIN_FRAG = /* glsl */ `${COMMON} in vec3 vW; in float vD,vE;
 void main(){vec3 p=vW;vec4 C=age(p.z,2.);float kind=C.y*8.,w=C.z*6.,snow=age(p.z,0.).w,night=1.-uDay;if(kind<1.6||snow>.7)discard;
  float d=abs(vE),pool=wn(vec2(vE*.55+3.,p.z*.19))*.62+wn(vec2(vE*1.7,p.z*.6)+8.)*.26+wn(p.xz*3.1)*.12;
  /* asphalt and stone shine all over at night, by day only the hollows hold water; the bright roads to come are smooth as glass */
- float modern=smoothstep(5.4,6.2,kind),light=smoothstep(7.3,8.,kind),wet=smoothstep(.56,.64,pool)*mix(.9,1.,modern);wet=max(wet,modern*night*(.34+.5*smoothstep(.36,.6,pool)));wet=max(wet,light*.62);wet=max(wet,smoothstep(3.6,4.,kind)*(1.-modern)*night*.3);
- wet*=(1.-smoothstep(w-.1,w+mix(.15,1.9,modern),d))*(1.-smoothstep(55.,95.,vD))*(1.-snow);if(wet<.02)discard;
- vec3 P=vec3(p.x,p.y-bend(p.z),-p.z),V=normalize(cameraPosition-P);float rough=1.-smoothstep(.55,.66,pool);vec2 g=(vec2(wn(p.xz*vec2(26.,9.)),wn(p.xz*vec2(24.,8.)+5.))-.5)*mix(.012,.12,rough*(1.-light));vec3 N=normalize(vec3(g.x,1.,g.y)),R=reflect(-V,N);R.y=abs(R.y)+.003;R=normalize(R);
- float F=.03+.97*pow(1.-max(dot(N,V),.02),4.),jit=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec4 m=mirror(P+vec3(0.,.03,0.),R,jit);vec3 c=mix(env(R,.08+.2*rough),m.rgb,m.a);
- vec3 H=normalize(uSunW+V);c+=sunny()*min(pow(max(dot(N,H),0.),700.)*6.,8.)*shade(P,vec3(0.,1.,0.));
- c=air(c,vD,0.);gl_FragColor=vec4(c,clamp(F*1.5+.05,0.,1.)*wet*.92);
+ float modern=smoothstep(5.4,6.2,kind),light=smoothstep(7.3,8.,kind),wet=smoothstep(.56,.64,pool)*mix(.9,1.,modern);wet=max(wet,modern*night*(.34+.5*smoothstep(.36,.6,pool)));wet=max(wet,light*.95);wet=max(wet,smoothstep(3.6,4.,kind)*(1.-smoothstep(4.4,5.,kind))*mix(.16,.42,night));
+ /* polished by wheels and feet: every hard road has a sheen of its own, by day too, and most of it in the tracks */
+ float track=1.-smoothstep(.12,.5,abs(abs(d-w*.5)-.72));wet=max(wet,modern*(1.-light)*mix(.1,.24,track)*(.6+.8*wn(p.xz*.6)));wet=max(wet,smoothstep(1.7,2.,kind)*(1.-smoothstep(2.4,2.9,kind))*.22);wet=max(wet,smoothstep(4.6,5.,kind)*(1.-modern)*.12);
+ wet*=(1.-smoothstep(w-.1,w+mix(.12,1.9,modern*(1.-light)*smoothstep(.55,1.,C.x)),d))*(1.-smoothstep(55.,95.,vD))*(1.-snow);if(wet<.02)discard;
+ vec3 P=vec3(p.x,p.y-bend(p.z),-p.z),V=normalize(cameraPosition-P);float rough=(1.-smoothstep(.55,.66,pool))*(1.-light);vec2 g=(vec2(wn(p.xz*vec2(26.,9.)),wn(p.xz*vec2(24.,8.)+5.))-.5)*mix(.012,.12,rough)*(1.-.92*light);vec3 N=normalize(vec3(g.x,1.,g.y)),R=reflect(-V,N);R.y=abs(R.y)+.003;R=normalize(R);
+ float F=.03+.97*pow(1.-max(dot(N,V),.02),4.),jit=.5;vec4 m=mirror(P+vec3(0.,.03,0.),R,jit);vec3 c=mix(env(R,.08+.2*rough),m.rgb,m.a);
+ vec3 H=normalize(uSunW+V);c+=sunny()*min(pow(max(dot(N,H),0.),700.)*4.,5.)*(1.-.55*light)*shade(P,vec3(0.,1.,0.));
+ c=air(c,vD,0.);gl_FragColor=vec4(c,clamp(F*mix(1.6,1.9,light)+.06,0.,1.)*wet*.95);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
