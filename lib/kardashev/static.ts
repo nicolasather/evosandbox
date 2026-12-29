@@ -2,12 +2,15 @@ import cfg from '@/data/kardashev/config.json';
 import { playDb } from '@/lib/processing';
 import { staticProgressionData } from '@/lib/civprog/static';
 import type { ItemClass } from '@/lib/classification';
-import { buildKardashev, type KItem, type KModel } from './index';
+import { buildKardashev, isFrontier, type KItem, type KModel } from './index';
 import { playTables } from '@/lib/play/tables';
 import { reservedAt } from './rules';
 import { weigh, type Weighed } from './weigh';
+import { AGES, LAST_KNOWN } from '../ages';
 import { currentChapter } from '../chapters';
 import { chapterModel } from './chapter';
+
+const AHEAD: ReadonlySet<string> = new Set(AGES.map(a => a.id));
 
 export interface GameKModel extends KModel { why: ReadonlyMap<string, Weighed> }
 
@@ -23,7 +26,8 @@ function shipped() {
   for (const n of d.nodes.values()) {
     const w = weigh({ id: n.id, name: names.get(n.id) ?? n.id, cat: n.cat, itemClass: n.itemClass, key: n.weight, opens: opens.get(n.id) ?? 0 }, cfg.weights);
     why.set(n.id, w);
-    items.push({ id: n.id, era: n.era, itemClass: n.itemClass, weight: w.weight, key: w.key, year: years.get(n.id), last: reservedAt(n.id) !== undefined || undefined });
+    // the ages ahead have no slice of their own (their things go by the forecast): what is no civilization's work counts with the last age that has one
+    items.push({ id: n.id, era: !isFrontier(n.itemClass) && AHEAD.has(n.era) ? LAST_KNOWN : n.era, itemClass: n.itemClass, weight: w.weight, key: w.key, year: years.get(n.id), last: reservedAt(n.id) !== undefined || undefined });
   }
   base = { items, why, eras: d.eras.map(e => e.id) };
   return base;
