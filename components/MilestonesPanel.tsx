@@ -50,8 +50,9 @@ export function MilestonesPanel({
 
   if (!open) return null;
 
-  const progress = progressOf(engine);
-  const earned = unlockedFor(progress);
+  const progress = { ...progressOf(engine), made: engine.made };
+
+  const earned = unlockedFor(progressOf(engine));
   const stats = engine.stats();
   const world = engine.worldSummary();
   const eras = engine.db.eras.map(e => engine.eraProgress(e.id));
@@ -68,7 +69,7 @@ export function MilestonesPanel({
       done = progress.made; total = f.rule.made;
     }
     if (f.rule.era !== undefined) {
-      const target = ERA_IDS.indexOf(f.rule.era as (typeof ERA_IDS)[number]);
+      const target = ERA_IDS.indexOf(f.rule.era);
       if (target >= 0 && progress.eraIndex < target) {
         // the first era before the goal that still has required inventions to find
         const blocker = eras.slice(0, target).find(e => e.required > 0 && !e.complete);
@@ -91,8 +92,6 @@ export function MilestonesPanel({
 
   const featuresOfEra = (era: string) => FEATURES.filter(f => f.rule.era === era && !f.rule.made);
 
-  const pct = Math.round((stats.core / Math.max(1, stats.coreTotal)) * 100);
-
   // the road shows what is open, the next door, and two after it: never the whole catalogue at once
   const nextIdx = FEATURES.findIndex(f => !earned.has(f.id));
   const road = FEATURES.filter((f, i) => earned.has(f.id) || nextIdx < 0 || i <= nextIdx + 2);
@@ -107,12 +106,8 @@ export function MilestonesPanel({
         <section className="ms-top" aria-label="How far you have come">
           <div className="ms-top-row">
             <span className="ms-now">{current.name}</span>
-            <span className="num ms-big">{stats.core}<i>/</i>{stats.coreTotal}<em className="mono"> discoveries</em></span>
+            <span className="num ms-big">{progress.made}<em className="mono"> {progress.made === 1 ? 'find' : 'finds'}</em></span>
           </div>
-          <span className="gate-bar ms-bar" role="progressbar" aria-valuemin={0} aria-valuemax={stats.coreTotal} aria-valuenow={stats.core}
-            aria-label={`${stats.core} of ${stats.coreTotal} discoveries`}>
-            <i style={{ width: `${pct}%` }} />
-          </span>
           <dl className="ms-stats">
             <div><dt className="mono">Eras reached</dt><dd className="num">{stats.eras} / {stats.eraTotal}</dd></div>
             <div><dt className="mono">Major inventions</dt><dd className="num">{world.requiredFound} / {world.requiredTotal}</dd></div>

@@ -1,3 +1,16 @@
+## Beginnings, and the ages ahead (2026-12-29)
+- A game can begin at the first stone, today (2026), at Type I (2371) or at Type II (5118). Each has its own bag, scale and save; old games are where they were. In the later ones old things come out of a storehouse when they are needed.
+- Thirteen ages after 2026, up to the whole galaxy, with 47 great finds made from items that were in the game. All are guesses, and say so.
+- The Earth bar goes on from today: Type I, II and III have their marks, and "Play the road to 3" starts now. The mirrors round the Sun are a swarm, not a shell.
+- Four dangers between today and Type I. The scale waits at each until three safeguards are found; nothing is lost.
+- One sign for waste heat, one line for the Barrow scale, a page of homes in space at one scale beside Hanoi and Vietnam, and a page on why the sky is silent.
+- On the road, clothes and vehicles change after the year 5000; in the end people travel as light, and come home on foot.
+- Ten items the report on the Kardashev scale named and the game did not have, with 45 ways.
+- "Your game": save to a file, open a file, bring the last one back.
+- How far people get is counted at five marks, without cookies or anything about the player; the privacy page says how.
+- The total number of finds is no longer shown anywhere. Lines like "nothing else is made from it yet" are counted afresh, stone tools are in the right family, and made-up copper, bronze, silk and lead things from before their time have other names.
+- Names on the globe stay clear of the words, the crew walks behind an open exhibit, and old news of a scale not reached yet is left out.
+
 ## Lighter and smoother (2026-12-29)
 - The game data comes as packed numbers instead of 315,301 filled-in objects, and is worked out once when the site is built. Opening the game takes a fraction of the time and memory it did.
 - A wrong guess, dragging a piece over another, a hint and a new find no longer read the whole catalogue: they ask an index of the recipes (`lib/recipe-index.ts`).

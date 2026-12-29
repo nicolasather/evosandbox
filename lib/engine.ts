@@ -30,6 +30,8 @@ import { TECHNIQUES, TECH_BY_ID, ruleHolds, type Family } from './processing/tec
 import type { Capability, Processing, TransformDef } from './processing/types';
 import { buildWorldModel, type WorldModel } from './world/registry';
 import type { TimeLock } from './kardashev/rules';
+import type { Chapter } from './chapters';
+import { bring, type Plan } from './chapters/storehouse';
 import type { EraGate, EraProgress, Major, WorldEvent, WorldSave, WorldSummary } from './world/types';
 import type {
   ActionId, CombineResult, Db, Discovery, Era, EraId, FailInfo, HintView, Potential, ProcessResult,
@@ -88,6 +90,8 @@ interface Saved {
   pending?: ActionId[];
   /** Milestones of the Kardashev scale already given (additive; an older save gets the ones it has passed). */
   scale?: { given: number[] };
+  /** Later chapters: what the storehouse brought (additive). */
+  given?: string[];
 }
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a} ${b}` : `${b} ${a}`);
@@ -139,6 +143,8 @@ export interface ScaleRules {
   lock(node: Discovery, held: ReadonlySet<string>): TimeLock | null;
   /** Milestones reached and not given yet, with what each brings. */
   due(held: ReadonlySet<string>, given: ReadonlySet<number>): ScaleGift[];
+  /** What would set the scale free where it waits (lib/kardashev/trials.ts). */
+  wanted?(held: ReadonlySet<string>): readonly string[];
 }
 export interface ScaleGift { k: number; name: string; ids: string[] }
 
@@ -186,6 +192,15 @@ export class Engine {
   private celebrated = new Set<EraId>();
   /** Era indices up to this are open whatever the required majors say (ground an older save already stands on). */
   private eraFloor = 0;
+  /** ages up to this one were always open: 0, or where a later chapter begins (lib/chapters) */
+  private baseFloor = 0;
+  /** the year a later chapter begins; everything counts as new in the first one */
+  startYear = -Infinity;
+  /** old things that came out of the storehouse (lib/chapters/storehouse.ts): held, but not found */
+  private given = new Set<string>();
+  private brought: string[] = [];
+  private plan: Plan | null = null;
+  private yearsOf: Float64Array | null = null;
   /** What the interface has not yet been told about (see takeWorldEvents). */
   private worldEvents: WorldEvent[] = [];
   private eraOpenCache: boolean[] = [];
@@ -275,9 +290,12 @@ export class Engine {
   setReactions(on: boolean) { this.reactions = on; }
   reactionsEnabled(): boolean { return this.reactions; }
 
-  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean; scale?: ScaleRules; hands?: boolean }) {
+  constructor(db: Db, opts?: { regionGate?: (node: Discovery) => RegionLockInfo | null; dev?: EngineDevHooks; reactions?: boolean; scale?: ScaleRules; hands?: boolean; start?: Pick<Chapter, 'bag' | 'era' | 'year'> }) {
     this.hands = opts?.hands ?? true;
     if (!this.hands) db = withoutHands(db);
+    // a later chapter: its bag is what one starts with, beside the raw materials
+    const bag = opts?.start?.bag ?? [];
+    if (bag.length) { const have = new Set(db.nodes.length ? bag.filter(id => recipeIndex(db).at.has(id)) : []); db = { ...db, primitives: [...db.primitives, ...bag.filter(id => have.has(id) && !db.primitives.includes(id))] }; }
     this.reactions = opts?.reactions ?? true;
     this.db = db;
     this.regionGate = opts?.regionGate ?? (() => null);
@@ -295,6 +313,7 @@ export class Engine {
       this.viaUses.get(v.from)!.add(n.id);
     }));
     db.eras.forEach((e, i) => { this.eraIndex[e.id] = i; });
+    if (bag.length) { this.eraFloor = this.baseFloor = this.eraIndex[opts!.start!.era] ?? 0; this.startYear = opts!.start!.year; }
     this.world = buildWorldModel(db);
     db.nodes.forEach(n => {
       if (n.stone_age_tier && !this.primitives.has(n.id)) this.tierMembers[n.stone_age_tier].push(n.id);
@@ -304,6 +323,7 @@ export class Engine {
     this.order = db.primitives.slice();
     this.bag = db.primitives.slice();
     this.syncTechniques(true);
+    this.restock(); this.brought = [];
   }
 
   /* ── techniques ─────────────────────────────────────────────────────── */
@@ -479,7 +499,7 @@ export class Engine {
 
   /** Whether recipes producing entries of `tier` fire yet, and what it takes to open it. */
   gate(tier: StoneAgeTier): TierGate {
-    if (this.devChronology()) {
+    if (this.baseFloor > 0 || this.devChronology()) {
       const prevTier: StoneAgeTier | null = tier === 'olduvai' ? null : tier === 'middle' ? 'olduvai' : 'middle';
       return { tier, name: this.tierName(tier), open: true, have: 0, need: 0, prevTier, prevName: prevTier ? this.tierName(prevTier) : '' };
     }
@@ -538,6 +558,31 @@ export class Engine {
       }
     }
   }
+  /** How many things the player has found: not what one starts with, nor what the storehouse brought. */
+  get made(): number { return Math.max(0, this.found.size - this.db.primitives.length - this.given.size); }
+  /** A later chapter: a few old things come when little is left to try, or when the next great find waits for one. */
+  private restock(): void {
+    if (this.baseFloor === 0) return;
+    const r = this.recipes, year = (this.yearsOf ??= Float64Array.from(this.db.nodes, n => n.ds ?? 0)), held = (i: number) => { const id = r.ids[i]; return this.found.has(id) || this.states.has(id); };
+    for (let turn = 0; turn < 4; turn++) {
+      const lack = this.lacking(), open = (i: number) => this.isRecipeUnlocked(r.ids[i]);
+      let supply = 0; for (const k of this.ready) if (year[k] > this.startYear && !this.found.has(r.ids[k]) && open(k)) supply++;
+      const age = this.db.eras.findIndex((e, i) => i >= this.baseFloor && !this.world.eraComplete(e.id, this.found));
+      const goals = age < 0 || !this.openEras()[age] ? [] : (this.world.required.get(this.db.eras[age].id) ?? []).map(id => r.at.get(id)!).filter(i => open(i));
+      // a danger that holds the scale back is worth a way too
+      for (const id of this.wanted()) { const i = r.at.get(id); if (i !== undefined && year[i] > this.startYear && open(i)) goals.push(i); }
+      const next = bring({ recipes: r, year, start: this.startYear, held, open, lack, goals, supply, known: i => (this.db.nodes[i].no <= 3000 || /^(c|kd)_/.test(r.ids[i]) ? 1 : 0.1) }, this.plan);
+      this.plan = next.plan;
+      const ids = next.bring.map(i => r.ids[i]).filter(id => !this.found.has(id));
+      if (!ids.length) return;
+      for (const id of ids) { this.found.add(id); this.order.push(id); this.bag.push(id); this.fresh.add(id); this.given.add(id); this.when[id] = Date.now(); if (this.world.isMajor(id)) this.worldSeen.add(id); }
+      this.brought.push(...ids); this.runUnlocks();
+    }
+  }
+  /** Things that would set the scale free where it waits; empty when it does not. */
+  wanted(): readonly string[] { return this.scale?.wanted?.(this.found) ?? []; }
+  /** What the storehouse has brought since the last call. */
+  takeBrought(): string[] { const b = this.brought; this.brought = []; return b; }
   /** Milestones reached since the last call, for the interface to announce. */
   takeScaleGifts(): ScaleGift[] { const g = this.scaleGifts; this.scaleGifts = []; return g; }
 
@@ -948,7 +993,7 @@ export class Engine {
     const opened = this.getUnlockedTiers().filter(t => !opensBefore.includes(t));
     const eraOpened = this.openEras().some((o, i) => o && !erasBefore[i]);
     const major = this.noteMajor(rid, isNew, newRoute);
-    if (isNew) this.takeMilestones();
+    if (isNew) { this.takeMilestones(); this.restock(); }
     // pairs the player got right too early, which work now
     const reopened: string[][] = [];
     if (opened.length || eraOpened || (isNew && this.scale)) {
@@ -1525,6 +1570,7 @@ export class Engine {
         world: { seen: [...this.worldSeen], celebrated: [...this.celebrated], floor: this.eraFloor },
         pending: [...this.pendingKnowledge],
         ...(this.scale ? { scale: { given: [...this.scaleGiven] } } : {}),
+        ...(this.given.size ? { given: [...this.given] } : {}),
       };
       writeSave(() => JSON.stringify(payload));   // lib/save/store.ts tells the player if it cannot
     } catch (e) { console.error(e); }
@@ -1587,7 +1633,8 @@ export class Engine {
       this.fresh = new Set();
       this.scaleGiven = new Set((d.scale?.given ?? []).filter(k => typeof k === 'number'));
       this.scaleGifts = [];
-      this.takeMilestones();
+      this.given = new Set((d.given ?? []).filter(id => this.found.has(id))); this.brought = []; this.plan = null;
+      this.takeMilestones(); this.restock();
       this.resumed = valid.length > this.db.primitives.length;
       this.emit();
       return true;
@@ -1604,12 +1651,12 @@ export class Engine {
       this.worldSeen = new Set(w.seen.filter(id => this.world.isMajor(id)));
       this.celebrated = new Set((w.celebrated ?? []).filter(e => this.eraIndex[e] !== undefined));
       const f = Number(w.floor);
-      this.eraFloor = Number.isFinite(f) ? Math.max(0, Math.min(this.db.eras.length - 1, Math.floor(f))) : 0;
+      this.eraFloor = Number.isFinite(f) ? Math.max(this.baseFloor, Math.min(this.db.eras.length - 1, Math.floor(f))) : 0;
       return;
     }
     const held = new Set(valid);
     this.worldSeen = new Set(valid.filter(id => this.world.isMajor(id)));
-    this.eraFloor = valid.reduce((m, id) => Math.max(m, this.eraIndex[this.item(id).era] ?? 0), 0);
+    this.eraFloor = valid.reduce((m, id) => Math.max(m, this.eraIndex[this.item(id).era] ?? 0), this.baseFloor);
     this.celebrated = new Set(
       this.db.eras.map(e => e.id).filter(e => (this.world.required.get(e)?.length ?? 0) > 0 && this.world.eraComplete(e, held)),
     );
@@ -1618,7 +1665,7 @@ export class Engine {
   reset() {
     this.gateCacheSize = -1;
     this.eraOpenSize = -1;
-    this.worldSeen = new Set(); this.celebrated = new Set(); this.eraFloor = 0; this.worldEvents = [];
+    this.worldSeen = new Set(); this.celebrated = new Set(); this.eraFloor = this.baseFloor; this.worldEvents = [];
     this.found = new Set(this.db.primitives);
     this.order = this.db.primitives.slice();
     this.bag = this.db.primitives.slice();
@@ -1630,7 +1677,7 @@ export class Engine {
     this.knownSet = new Set(); this.known = []; this.reveals = []; this.newTech = new Set(); this.insights = new Set(); this.tried = new Map();
     this.pendingKnowledge = new Set();
     this.discoveredCount = 0; this.hintedCount = 0;
-    this.scaleGiven = new Set(); this.scaleGifts = [];
+    this.scaleGiven = new Set(); this.scaleGifts = []; this.given = new Set(); this.brought = []; this.plan = null; this.restock(); this.brought = [];
     this.syncTechniques(true);
     this.resumed = false;
     this.emit();

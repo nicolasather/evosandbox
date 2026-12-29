@@ -620,5 +620,15 @@
 ["kd_warm_galaxy",442217,"Warm Galaxy",764700,"science","simulation","From another galaxy the Milky Way is dim to the eye and bright in warmth.",[-118,[],0]],
 ["kd_hundred_billion_swarms",442218,"Hundred Billion Swarms",764820,"energy","simulation","Mirrors round nearly every star of the Milky Way.",[-119,[],0]],
 ["kd_letter_to_andromeda",442219,"Letter to Andromeda",764910,"media","simulation","A letter to the next galaxy. It will be there in two and a half million years.",[-120,[],0]],
-["kd_road_home",442220,"Road Home",765010,"culture","simulation","A path of lights that leads from every star to one small old planet.",[-121,[],0]]
+["kd_road_home",442220,"Road Home",765010,"culture","simulation","A path of lights that leads from every star to one small old planet.",[-121,[],0]],
+["kd_project_ozma",442221,"Project Ozma",1960,"science","computing","The first time somebody listened for others among the stars.",[-122,[],0]],
+["kd_sagans_letter_scale",442222,"Sagan's Letter Scale",1973,"knowledge","computing","A scale from A to Z that counts what a civilization knows, not what it burns.",[-123,[],0]],
+["kd_arecibo_message",442223,"Arecibo Message",1974,"media","computing","A picture of us, sent by radio to a far cluster of stars.",[-124,[],0]],
+["kd_wow_signal",442224,"Wow Signal",1977,"science","computing","A strong call on the radio from the sky, heard once and never again.",[-125,[],0]],
+["kd_golden_record",442225,"Golden Record",1977,"media","computing","A disc with sounds and pictures of the Earth, on its way out among the stars.",[-126,[],0]],
+["kd_bekensteins_bound",442226,"Bekenstein's Bound",1981,"science","computing","There is a limit to how much can be stored in one place.",[-127,[],0]],
+["kd_resource_based_economy",442227,"Resource-Based Economy",1995,"society","network","A plan for a town without money, because there is enough for everybody.",[-128,[],0]],
+["kd_zubrin_scale",442228,"Zubrin Scale",1999,"knowledge","network","A scale that asks how far people have spread, not how much power they use.",[-129,[],0]],
+["kd_ladder_of_star_flashes",442229,"Ladder of Star Flashes",2017,"science","network","The brightest flashes in the sky, set one above the other.",[-130,[],0]],
+["kd_mission_to_2015_xf261",442230,"Mission to 2015 XF261",2027,"engineering","simulation","A craft that is to hit a small asteroid, to see how far it moves.",[-131,[],0]]
 ]}

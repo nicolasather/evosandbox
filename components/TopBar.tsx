@@ -139,7 +139,7 @@ function Tile({
 
 export function TopBar({
   engine, view, onView, onOpen, onReset, onJournal, onWorld, onTrade, onLab, onMuseum,
-  onMilestones, onCollection, unlocks = NO_LOCKS, online = false,
+  onMilestones, onCollection, onGame, unlocks = NO_LOCKS, online = false,
 }: {
   engine: Engine;
   view: ViewId;
@@ -155,11 +155,13 @@ export function TopBar({
   onMilestones?: () => void;
   /** Opens the Collection drawer (coins, cosmetics, reactions). Shown once the Collection feature is unlocked. */
   onCollection?: () => void;
+  /** Opens the page of chapters and copies of the save. */
+  onGame?: () => void;
   /** What has opened so far. Left out, everything is open (tests, embedded uses). */
   unlocks?: Pick<Unlocks, 'has' | 'fresh' | 'opened'>;
   online?: boolean;
 }) {
-  const s = engine.stats();
+  const s = engine.stats(), made = engine.made;
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const found = q.trim() ? engine.search(q, 10) : { hits: [] as Discovery[], hiddenMatches: 0 };
@@ -177,20 +179,15 @@ export function TopBar({
     <header id="top">
       <div className="top-slot">
         <div className="counter">
-          <svg className="hud-ring" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-            <circle cx="11" cy="11" r="9" className="trk" />
-            <circle cx="11" cy="11" r="9" className="val" pathLength={100}
-              strokeDasharray={`${Math.max(0.5, (s.core / s.coreTotal) * 100)} 100`} />
-          </svg>
-          <AnimatedCount value={s.core} pad={3} className="big" />
-          <span className="of" aria-label={`of ${s.coreTotal} core items`}>/ {s.coreTotal}</span>
+          <AnimatedCount value={made} pad={3} className="big" />
+          <span className="of">{made === 1 ? 'find' : 'finds'}</span>
         </div>
         <div className="tick-row" aria-hidden="true">
           {engine.db.eras.map((e, i) => (
             <i
               key={e.id}
               className={'tick' + (reached.has(e.id) ? ' on' : '')}
-              style={{ height: (reached.has(e.id) ? 8 + i * 0.7 : 4) + 'px' }}
+              style={{ height: (reached.has(e.id) ? 8 + (i / engine.db.eras.length) * 10 : 4) + 'px' }}
               title={e.name}
             />
           ))}
@@ -320,6 +317,13 @@ export function TopBar({
           <SoundButton />
           <ThemeToggle />
           <FullscreenButton />
+          {onGame && (
+            <button className="icon-btn" id="game-open" aria-label="Your game: chapters, and a copy of your save" title="Your game" onClick={onGame}>
+              <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
+                <path d="M2 13V3h4.5l1.5 2h6v8z" /><path d="M8 7.5v3.5M6.3 9.3 8 11l1.7-1.7" />
+              </svg>
+            </button>
+          )}
           <button className="icon-btn" id="reset" aria-label="Start over (Reset progress)" title="Start over" onClick={onReset}>
             <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
               <path d="M14 8A6 6 0 1 1 8 2c2 0 3.7 1 4.7 2.5" /><path d="M13 1v4h-4" />

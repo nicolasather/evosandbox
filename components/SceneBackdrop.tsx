@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ALL_ERAS, LAST_KNOWN } from '@/lib/ages';
 import type { EraId } from '@/lib/types';
 import { overlaysFor } from '@/lib/scenefx/discoveryOverlays';
 import { sceneState } from '@/lib/scenefx/state';
@@ -98,7 +99,8 @@ function useScenePref(): string {
 }
 
 export function sceneForEra(scenes: Scene[], era: EraId): Scene {
-  return scenes.find(s => s.eras.includes(era)) ?? scenes[0];
+  // the ages ahead keep the last scene of today
+  return scenes.find(s => s.eras.includes(era)) ?? (ALL_ERAS.indexOf(era) >= 0 ? scenes.find(s => s.eras.includes(LAST_KNOWN)) : undefined) ?? scenes[0];
 }
 
 /** Deterministic jitter so every animated group runs out of phase. */

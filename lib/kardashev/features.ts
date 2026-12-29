@@ -41,7 +41,7 @@ export const LANDMARKS: readonly Landmark[] = [
 
 const FROM = 0.73;
 /** How much of each landmark stands: absent when its item was never made; from 4% to 100% as K grows. */
-export function landmarksOf(found: ReadonlySet<string>, k: number): Map<LandmarkId, number> {
+export function landmarksOf(found: Pick<ReadonlySet<string>, 'has'>, k: number): Map<LandmarkId, number> {
   const out = new Map<LandmarkId, number>();
   for (const l of LANDMARKS) if (l.items.some(i => found.has(i))) out.set(l.id, l.doneAt <= FROM ? 1 : Math.max(0.04, c01((k - FROM) / (l.doneAt - FROM))));
   return out;

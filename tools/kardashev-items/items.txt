@@ -250,3 +250,24 @@ Letter to Andromeda | 764910 | media | I | A letter to the next galaxy. It will 
 = Warm Galaxy + Andromeda Galaxy : ; Hundred Billion Swarms + Andromeda Galaxy : ; Hundred Billion Swarms + Post office : ; Warm Galaxy + Post office :
 Road Home | 765010 | culture | I | A path of lights that leads from every star to one small old planet. | Its first stone was laid in Kenya.
 = Hundred Billion Swarms + Earth : ; Letter to Andromeda + Earth : ; Hundred Billion Swarms + Road : ; Letter to Andromeda + Road :
+# 29/12/2026: what the report named and the game did not have yet
+Project Ozma | 1960 | science | F | The first time somebody listened for others among the stars. | In 1960 Frank Drake turned a radio telescope to two stars near the Sun. He heard nobody.
+= Radio telescope + Star : pointed at a star ; Fermi paradox + Radio : somebody has to listen ; Fermi paradox + Star : ask the stars ; Fermi paradox + Telephone : is anybody there?
+Sagan's Letter Scale | 1973 | knowledge | H | A scale from A to Z that counts what a civilization knows, not what it burns. | A is a million bits, and every letter is ten times more. Sagan gave the Earth of 1973 an H.
+= Sagan's Formula + Alphabet : letters beside the number ; Sagan's Formula + Library : how much is written down ; Kardashev scale + Information theory : knowledge instead of power ; Sagan's Formula + Information theory :
+Arecibo Message | 1974 | media | F | A picture of us, sent by radio to a far cluster of stars. | It has 1,679 dots: numbers, a person, the solar system. It will be there in some 25,000 years.
+= Radio telescope + DNA Double Helix : what we are made of ; Radio telescope + Alphabet : a letter in beeps ; Project Ozma + Radio : this time we speak ; Project Ozma + Mathematics : numbers first ; Drake equation + Radio :
+Wow Signal | 1977 | science | F | A strong call on the radio from the sky, heard once and never again. | In 1977 an astronomer drew a circle round it on the paper and wrote "Wow!". Nobody knows what it was.
+= Project Ozma + Pen : a circle in red ink ; Project Ozma + Paper : it stood on a roll of paper ; Project Ozma + Computer : it wrote down the sky ; Drake equation + Radio telescope : ; Arecibo Message + Radio telescope :
+Golden Record | 1977 | media | F | A disc with sounds and pictures of the Earth, on its way out among the stars. | Both Voyager craft carry one. It says hello in 55 languages and plays music.
+= Spacecraft + Song : hello from us ; Spacecraft + Music : music for strangers ; Arecibo Message + Gold : gold lasts ; Arecibo Message + Music : ; Arecibo Message + Spacecraft :
+Bekenstein's Bound | 1981 | science | F | There is a limit to how much can be stored in one place. | Jacob Bekenstein worked it out in 1981 from black holes. A brain could hold some 10^42 bits at the very most.
+= Black hole + Entropy : disorder has a limit ; Black hole + Information theory : what a hole hides ; Black hole + Memory : the fullest store there is ; Landauer's Principle + Black hole :
+Resource-Based Economy | 1995 | society | H | A plan for a town without money, because there is enough for everybody. | Jacque Fresco drew it all his life. He called his place in Florida the Venus Project.
+= Biosphere 2 + City : a town that lives on what it has ; Biosphere 2 + Money : and then without the money ; Biosphere 2 + Village : ; Biosphere 2 + Robot : robots do the work ; Biosphere 2 + Computer :
+Zubrin Scale | 1999 | knowledge | H | A scale that asks how far people have spread, not how much power they use. | Robert Zubrin's idea: first one planet, then one sun, then a whole galaxy.
+= Barrow Scale + Sun : outwards again ; Barrow Scale + Galaxy : as far as one can go ; Barrow Scale + Moon : how far have they come? ; Barrow Scale + Planet : ; Kardashev scale + Space Settlement Study : counting homes
+Ladder of Star Flashes | 2017 | science | F | The brightest flashes in the sky, set one above the other. | A kilonova shines like a hundred million suns, a supernova like billions. A magnetar can beat both, for a fifth of a second.
+= Kilonova + Ladder : one step above the other ; Kilonova + Supernova : which is brighter? ; Kilonova + Magnetar : ; Kilonova + Ruler : measuring light
+Mission to 2015 XF261 | 2027 | engineering | H | A craft that is to hit a small asteroid, to see how far it moves. | China plans to launch it in 2027. The asteroid is some thirty metres wide and no danger to us.
+= DART mission + Asteroid : a second try, on a smaller rock ; DART mission + Rocket : ; DART mission + Hammer : a knock in space ; DART mission + Space telescope : somebody has to watch

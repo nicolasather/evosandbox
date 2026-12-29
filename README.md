@@ -227,6 +227,12 @@ one canvas and one GPU context for the whole game, `host.ts`). Without WebGL 2, 
 via the `world-atlas` package) and is served from this origin, as the content-security policy requires.
 Saved state gains one optional block, `world: { seen, celebrated, floor }`, in the existing `evo.sandbox.v1` save.
 
+### The save in a file, and what is counted
+
+`lib/save/file.ts` + `components/GamePanel.tsx`: the whole game as one file, checked before it is opened; the present game is kept aside and can be brought back.
+`lib/reach.ts`: at the 1st, 10th, 32nd, 100th and 1,000th find one page view `/reached/N` goes to Vercel Web Analytics, without cookies and without anything about the
+player; "do not track" is respected. `app/privacy` says the same: change both together.
+
 ### The Earth tab and the Kardashev scale
 
 `lib/kardashev` (pure, tested) turns what the player holds into a number; `components/kardashev` draws it.
@@ -242,7 +248,17 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   `lib/kardashev/engine.ts` hands it to the engine; an engine made without it plays as before.
 - `components/kardashev`: `scene.ts` (Earth, camera, input), `earthShader.ts` + `land.ts` + `ground.ts` (the ground down to streets:
   fields, roads, trees, houses, towers, all computed from one grid of 140 m cells, no picture files), `solar.ts` + `worlds.ts`
-  (solar system), `rig.ts` (camera maths). The bar at the bottom shows the Earth at any earlier scale, never a later one.
+  (solar system), `rig.ts` (camera maths). The bar at the bottom shows the Earth at any earlier scale, and one possible future.
+- The bar goes on beyond "Now": from the real world of today (0.73) to 2 beside the Earth, then to 3 among the stars (`lib/galaxy/bar.ts`). Up to 2 the globe
+  shows what is dated up to that year (`lens` in `EarthView.tsx`), in words of `components/galaxy/Road.tsx`.
+- The ages ahead: `data/ages/ages.json` (thirteen after 2026: first year, colour, great finds and where they lie) and `lib/ages`. An item belongs to the age of its
+  year; the base catalogue is not changed. Every great find there is required to open the next age and marked "A guess".
+- Where a game begins: `lib/chapters` (2026, 2371, 5118: year, scale, age, bag). Each has a save of its own (`evo.sandbox.v1@now` and so on); the first chapter keeps the
+  old names. `lib/kardashev/chapter.ts`: what a find adds there. `lib/chapters/storehouse.ts`: old things that come by themselves, so that there is always something to
+  make and a way to the next great find.
+- The four dangers between today and Type I: `data/kardashev/trials.json`, `lib/kardashev/trials.ts`. The scale waits at each until enough safeguards are held; nothing is lost.
+- `heat.ts` (waste heat: one bar, no rule; the 7,000 TW are an estimate), `barrow.ts` + `barrow-items.ts` (the scale that goes inward), `quiet.ts` + `Quiet.tsx` (why the sky is
+  silent), `lib/galaxy/homes.ts` + `Homes.tsx` (homes in space at one scale).
 - How to add vital finds, backgrounds or buildings to the Timeline: `data/timeline/README.md`.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
@@ -280,7 +296,7 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
 - Pictures of animals and early humans stay on Wikimedia Commons: `lib/earth/pictures.ts` asks there for address, maker and licence, and
   both are shown under every picture. File names in `tools/earth/pictures.txt`. Without a connection the words stand alone.
 - Speed of the scale: `spread` (1 = full differences between items, 0 = all the same) and `keyShare` in `config.json`.
-- Scale: `ceiling` in `config.json` (2) is what every item together makes; `horizon` in `rules.json` was moved to fit.
+- Scale: `ceiling` in `config.json` (3) is what every item together makes; `horizon` in `rules.json` was moved to fit.
 - The crew: `lib/characters/scenes.ts` has the programme (who likes to do what, and how often), `legs.ts` the walking, `rope.ts` the rope, `soil.ts` the ground that can be dug, `float.ts` and `air.ts` what they do off the ground.
 - `lib/sandbox/stages.ts`: after how many finds each part of the bench appears. `SWITCHED_OFF` in `lib/unlocks/registry.ts`: parts of the
   game that are off for now (Museum, Trade, Scenarios, Visitors).
@@ -291,7 +307,7 @@ Saved state gains one optional block, `world: { seen, celebrated, floor }`, in t
   `engine.js`). One bar runs from 0 to 3 (`lib/galaxy/bar.ts`, tested). `lib/galaxy/scale.ts` (the road from 2 to 3, tested), `components/galaxy` (`GalaxyView.tsx` the markup, `Road.tsx` the words between 2 and 3, `engine.js`
   camera, names, search and words, `bodies.js` stars, planets, holes and pulsars at true size, `shaders.js`, `places.js` planets and the stages of the road,
   `data.js` the lists), `public/galaxy/1` (star lists, 40 MB in all; 4 MB on the way out of the solar system, the rest when somebody zooms in or searches). The shell and the
-  swarm are the shaders of `solarShaders.ts`: change both. The player's scale still ends at 2; what lies beyond is shown as a possible future and changes nothing in the game.
+  swarm are the shaders of `solarShaders.ts`: change both. What lies beyond the player's own scale is shown as a possible future and changes nothing in the game.
   New lists: put `a1.gz`, `a2.gz` (AT-HYG), `neb.txt`, `nebnames.txt`, `psr.json`, `exo.json` (Stellarium) and `ucc.csv.gz` (Unified Cluster Catalogue) into a folder,
   then `python3 tools/galaxy/build.py <that folder> public/galaxy/2`.
 

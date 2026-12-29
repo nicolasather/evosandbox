@@ -99,7 +99,7 @@ export function ArchiveView({
   }, [engine, version, era, filter, reach]);
 
   const stats: [string, React.ReactNode][] = [
-    ['discoveries', <StatsCounter key="c" value={s.core} suffix={` / ${s.coreTotal}`} />],
+    ['discoveries', <StatsCounter key="c" value={s.core} />],
     ['hidden finds', <StatsCounter key="h" value={s.hidden} suffix={` / ${s.hiddenTotal}`} />],
     ['routes found', <StatsCounter key="r" value={s.routesFound} suffix={` / ${s.routesTotal}`} />],
     ['within reach', <StatsCounter key="w" value={reach.size} />],

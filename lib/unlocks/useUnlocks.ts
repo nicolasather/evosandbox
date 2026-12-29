@@ -11,7 +11,8 @@ export function progressOf(engine: Engine): Progress {
   const eras = engine.db.eras;
   const cur = engine.currentEra();
   return {
-    made: Math.max(0, engine.found.size - engine.db.primitives.length),
+    // a later chapter is for somebody who wants to be there now: every door is open
+    made: engine.made + (engine.startYear > -Infinity ? 1000 : 0),
     eraIndex: Math.max(0, eras.findIndex(e => e.id === cur.id)),
   };
 }

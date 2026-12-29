@@ -1,5 +1,6 @@
 /* The three original creatures: identity, unlock rules, retargeting profile and relationships. */
 import { STAGE_AT } from '@/lib/sandbox/stages';
+import { ALL_ERAS } from '@/lib/ages';
 import type { CharacterId, CharacterMode } from './types';
 
 export interface UnlockRule {
@@ -60,10 +61,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
 export const CREW: readonly CharacterDef[] = [CHARACTERS.kip, CHARACTERS.vex, CHARACTERS.orra];
 
 /** Era ids in the order of data/db.json (same list as lib/unlocks/registry.ts — kept local so the rules stay pure). */
-export const ERA_ORDER = [
-  'origins', 'fire', 'settlement', 'agriculture', 'civilization', 'trade', 'metallurgy',
-  'science', 'industry', 'electric', 'computing', 'network', 'games', 'simulation',
-] as const;
+export const ERA_ORDER: readonly string[] = ALL_ERAS;
 
 export interface CrewProgress { made: number; eraIndex: number }
 

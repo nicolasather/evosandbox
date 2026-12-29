@@ -9,7 +9,10 @@ export const FAMILIES: readonly FamilyInfo[] = (fam as { families: { id: string;
 const BY_ID = new Map(FAMILIES.map(f => [f.id, f]));
 export const familyInfo = (id: FamilyId): FamilyInfo | undefined => BY_ID.get(id);
 
-export interface ItemLike { id: string; n?: string; cat?: string; tags?: readonly string[] }
+export interface ItemLike { id: string; n?: string; cat?: string; tags?: readonly string[]; ds?: number }
+/** Before this year nobody worked metal: what looks like a metal tool by its name is one of stone, and an ore is a stone. */
+const FIRST_METAL = -9000;
+const beforeMetal = (f: FamilyId, item: ItemLike): FamilyId => (item.ds === undefined || item.ds >= FIRST_METAL ? f : f === '21' ? '02' : f === '20' ? '01' : f);
 export interface Classification { family: FamilyId; score: number; why: string[] }
 
 const PREFIX = /^(exp\d+|anc\d+)_/;
@@ -46,7 +49,7 @@ export function classifyItem(item: ItemLike): Classification {
   for (const [f, s] of score) {
     if (s > bs || (s === bs && (TIE_RANK.get(f) ?? 99) < (TIE_RANK.get(best) ?? 99))) { best = f; bs = s; }
   }
-  return { family: best, score: bs, why: why.get(best) ?? [] };
+  return { family: beforeMetal(best, item), score: bs, why: why.get(best) ?? [] };
 }
 
 /** Family id of one item, with a memo so the picker and the inspector stay cheap. */

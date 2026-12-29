@@ -20,8 +20,8 @@ export const ARMS = [{ name: 'Perseus Arm', p: [-9600, 0, 10900] }, { name: 'Sag
 export const QUICK = ['The Sun', 'Earth', 'Rigil Kentaurus', 'TRAPPIST-1', 'Betelgeuse', 'Pleiades', 'Orion Nebula', 'Ring Nebula', 'Vela Pulsar', 'Cygnus X-1', 'Omega Centauri', 'Sagittarius A*'];
 /* The road from 2 to 3. */
 export const STAGES = [
-  [2, 'One star', 'A shell of six-sided plates is closed round the Sun, where Mercury used to be. From outside only a dark red glow is left. A few gaps let light through to the planets.'],
-  [2.06, 'The nearest stars', 'Machines that build machines reach the first neighbours, and close the same shell round them, plate by plate.'],
+  [2, 'One star', 'Countless six-sided mirrors stand round the Sun, where Mercury used to be, each on its own path. A solid shell would not hold; a swarm does. From outside only a dark red glow is left, and gaps let light through to the planets.'],
+  [2.06, 'The nearest stars', 'Machines that build machines reach the first neighbours, and gather the same swarm round them, mirror by mirror.'],
   [2.3, 'A thousand stars', 'The settled stars lie as far apart as a human life is long, for a message at the speed of light.'],
   [2.55, 'The first clusters', 'The border has passed the Hyades and reaches the Pleiades. Hundreds of thousands of stars have gone out for the eye.'],
   [2.72, 'Clouds, pulsars and black holes', 'Gas is taken from the Orion Nebula, spin from pulsars, and the first stations stand round black holes.'],

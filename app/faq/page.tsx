@@ -25,11 +25,11 @@ const QA: { q: string; a: string; more?: { href: string; label: string } }[] = [
   },
   {
     q: 'What are the hidden discoveries?',
-    a: 'Sixteen entries outside the main 1,901 that are only reachable by experimenting — things like music, glass, printing, money, the compass, and satellite positioning. They are not required to finish anything. They are there because the graph should reward curiosity, and because several of them are quietly load-bearing: without glass there is no lens, and without lenses there are no spectacles and no refracting telescope.',
+    a: 'Sixteen entries that are only reachable by experimenting — things like music, glass, printing, money, the compass, and satellite positioning. They are not required to finish anything. They are there because the graph should reward curiosity, and because several of them are quietly load-bearing: without glass there is no lens, and without lenses there are no spectacles and no refracting telescope.',
   },
   {
     q: 'Is GTA VI the point of this?',
-    a: 'It is one endpoint out of several, and it is a placeholder for whatever the current frontier happens to be. The interesting part is the shape behind it: reaching it needs a minimum of 101 distinct combinations from four raw materials, and it depends on semiconductor fabrication, real-time rendering research, animation principles worked out for hand-drawn film, and roughly three million years of accumulated technique. No single invention is doing the work. The game was unreleased when this was last checked, so nothing here is a claim about the finished product.',
+    a: 'It is one endpoint out of several, and it is a placeholder for whatever the current frontier happens to be. The interesting part is the shape behind it: reaching it takes more than a hundred distinct combinations from four raw materials, and it depends on semiconductor fabrication, real-time rendering research, animation principles worked out for hand-drawn film, and roughly three million years of accumulated technique. No single invention is doing the work. The game was unreleased when this was last checked, so nothing here is a claim about the finished product.',
   },
   {
     q: 'How were the sources chosen, and can I check them?',
@@ -38,7 +38,7 @@ const QA: { q: string; a: string; more?: { href: string; label: string } }[] = [
   },
   {
     q: 'Does it save my progress?',
-    a: 'In your own browser, yes — in local storage on the device you are using. It never leaves that browser, so it does not follow you to another device, and clearing site data or using a private window will lose it. There is no account and nothing is sent anywhere.',
+    a: 'In your own browser, yes, on the device you are using. It does not follow you to another device by itself, and clearing site data or using a private window will lose it. The button "Your game" in the top bar saves everything to a file, and opens such a file again on any computer. There is no account, and your game is not sent anywhere.',
     more: { href: '/privacy', label: 'What is stored, exactly →' },
   },
 ];

@@ -1,6 +1,6 @@
 # The items of the road to Type III
 
-121 items and 484 ways to make them, written from the owner's report on the three levels of the Kardashev scale (28/12/2026),
+131 items and 529 ways to make them, written from the owner's report on the three levels of the Kardashev scale (28/12/2026),
 with 29 corrected texts of older items and new ways for older ones that used the Dyson sphere long before its time.
 
 | File | What it holds |

@@ -9,7 +9,7 @@ export const MODES: ModeDefinition[] = [
     id: 'main-evolution',
     title: 'Main Evolution',
     subtitle: 'The Timeline',
-    description: 'Combine raw materials into 1,917 discoveries, in the order humanity actually reached them.',
+    description: 'Combine raw materials into everything people have made, in the order humanity actually reached them.',
     status: 'available',
     saveKey: 'evo.sandbox.v1',
   },

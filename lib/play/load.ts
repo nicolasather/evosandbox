@@ -4,6 +4,7 @@
 import { openArt } from './art';
 import { unpackDb, type OpenedDb } from './codec';
 import { openTables, setPlayTables } from './tables';
+import { currentChapter } from '../chapters';
 import { prepareSave, readSave } from '../save/store';
 import { artArrived, playDb, setArtFetcher, setDrawings, setExpansion } from './store';
 
@@ -47,6 +48,7 @@ async function addArt(bytes: Uint8Array, place: OpenedDb['index']): Promise<void
 
 /** Does the saved game hold anything whose drawing is in the second file? */
 function saveNeedsLaterArt(index: OpenedDb['index']): boolean {
+  if (currentChapter().bag.length) return true;   // a later chapter begins with later things
   try {
     const save = JSON.parse(readSave() || 'null') as { order?: string[]; bag?: string[] } | null;
     if (!save) return false;

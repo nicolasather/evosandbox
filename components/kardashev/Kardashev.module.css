@@ -24,6 +24,12 @@
 .more summary { width: fit-content; padding: 4px 0; font-weight: 700; color: #f3cf9d; cursor: pointer; }
 .more summary:focus-visible { outline: 2px solid #fffaf0; outline-offset: 3px; }
 .more p + p { margin-top: 8px; }
+/* one sign for the waste heat, one line for the scale that goes inward, and the danger at which the scale waits */
+.heat { margin-top: 14px; font-size: 15px; line-height: 1.4; } .heat b, .small b { margin-right: 6px; color: #f3cf9d; } .read .heat p { margin: 0; }
+.heat i { display: block; height: 5px; margin: 5px 0 3px; background: rgba(255, 250, 240, .22); } .heat u { display: block; height: 100%; background: #f3cf9d; } .heat[data-full] u { background: #e8805c; }
+.heat small { font-size: 12.5px; color: #cfc9be; }
+.read .small { margin-top: 10px; font-size: 15px; line-height: 1.4; } .small span { display: block; font-size: 12.5px; color: #cfc9be; }
+.trial { margin-top: 14px; padding: 9px 12px 10px; background: rgba(12, 12, 15, .82); border: 1px solid rgba(243, 207, 157, .55); font-size: 14.5px; line-height: 1.45; } .trial b { font-size: 16.5px; } .trial p + p { margin-top: 5px; }
 .gone { padding-top: 14px; font-weight: 700; font-size: 17px; line-height: 1.55; }
 .gone span { display: block; }
 .year { font-size: 18px; font-weight: 700; line-height: 1.45; }

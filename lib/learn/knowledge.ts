@@ -1,4 +1,5 @@
 import type { ActionId } from '../types';
+import { ALL_ERAS } from '../ages';
 
 /* ============================================================================
    KNOWLEDGE — the questions the game may put to the player, as plain data.
@@ -291,10 +292,7 @@ export const QUESTIONS: Question[] = [
 ];
 
 /** Era ids in the order the game meets them. */
-export const ERA_ORDER = [
-  'origins', 'fire', 'settlement', 'agriculture', 'civilization', 'trade', 'metallurgy',
-  'science', 'industry', 'electric', 'computing', 'network', 'games', 'simulation',
-];
+export const ERA_ORDER: readonly string[] = ALL_ERAS;
 
 /** What the game may ask: read against its source, and not held back. */
 export const askable = (q: Question): boolean => !!q.checked && !q.hold;

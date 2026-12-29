@@ -2,6 +2,7 @@ import { playDb } from '@/lib/processing';
 import { itemOf } from '@/lib/recipe-index';
 import majorsFile from '@/data/majors.json';
 import { MASTER_MAJORS } from '@/lib/expansion/master/majors';
+import { AGE_MAJORS } from '@/lib/ages';
 import { FUTURE_MAJORS } from '@/lib/expansion/future/majors';
 import { staticProgressionData } from '@/lib/civprog/static';
 import { kardashev, yearAt } from '@/lib/kardashev';
@@ -13,7 +14,7 @@ import type { NewsGeo } from './types';
 /* News dependencies for the game as played: names from playDb, places from data/majors.json (existing project data). */
 const geo = new Map<string, NewsGeo>();
 const facts = new Map<string, string>();
-for (const m of [...(majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors, ...MASTER_MAJORS, ...FUTURE_MAJORS]) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
+for (const m of [...(majorsFile as unknown as { majors: { id: string; lat: number; lon: number; region?: string; fact?: string }[] }).majors, ...MASTER_MAJORS, ...AGE_MAJORS, ...FUTURE_MAJORS]) { geo.set(m.id, { lat: m.lat, lon: m.lon, region: m.region }); if (m.fact) facts.set(m.id, m.fact); }
 
 let model: GameKModel | null = null;
 const scale = (): GameKModel => (model ??= kardashevModel());

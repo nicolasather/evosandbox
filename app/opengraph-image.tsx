@@ -2,7 +2,6 @@ import { ImageResponse } from 'next/og';
 import db from '@/data/db.json';
 
 // figures come from the data, so the card cannot drift from the site
-const TOTAL = db.counts.total;
 const SOURCES = Object.keys(db.sources).length;
 
 export const alt = 'Evolution Sandbox — how did we get here?';
@@ -22,7 +21,7 @@ export default function OpengraphImage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: '#6d6963', letterSpacing: 3 }}>
           <span>EVOLUTION SANDBOX</span>
           {/* one text node: Satori wants display:flex on anything with several children */}
-          <span>{`${TOTAL} DISCOVERIES · ${SOURCES} CITED SOURCES`}</span>
+          <span>{`FROM THE FIRST STONE TO THE STARS · ${SOURCES} CITED SOURCES`}</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 60 }}>

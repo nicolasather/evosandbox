@@ -3,12 +3,10 @@ import achievementsJson from '../../data/retention/achievements.json';
 import shopJson from '../../data/retention/cosmetic-shop.json';
 import dailyJson from '../../data/retention/daily-microgames.json';
 import type { EraId } from '../types';
+import { ALL_ERAS } from '../ages';
 import type { CosmeticCategory } from './store';
 
-export const ERA_ORDER: readonly EraId[] = [
-  'origins', 'fire', 'settlement', 'agriculture', 'civilization', 'trade', 'metallurgy',
-  'science', 'industry', 'electric', 'computing', 'network', 'games', 'simulation',
-];
+export const ERA_ORDER: readonly EraId[] = ALL_ERAS;
 export const eraIndex = (e: string) => ERA_ORDER.indexOf(e as EraId);
 
 export type AchievementTrigger =

@@ -26,7 +26,7 @@ export function cardFacts(engine: Engine, node: Discovery): CardFacts {
   return {
     name: node.n, no: node.no, era: engine.db.eras.find(e => e.id === node.era)?.name ?? node.era, date: node.date, rarity: RARITY[node.rar] ?? node.rar,
     found: at ? `Found ${new Date(at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}` : 'Found before tracking began',
-    progress: `${st.core} of ${st.coreTotal} discoveries`, routes: r.found > 0 ? `${r.found} way${r.found === 1 ? '' : 's'} found to make it` : '',
+    progress: `${st.core} discoveries`, routes: r.found > 0 ? `${r.found} way${r.found === 1 ? '' : 's'} found to make it` : '',
     sources: node.src.includes('source_required') ? 'Sources: verification required' : 'Sources listed in the game',
   };
 }

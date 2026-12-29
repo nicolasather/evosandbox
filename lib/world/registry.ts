@@ -2,6 +2,7 @@ import majorsJson from '@/data/majors.json';
 import { MASTER_MAJORS } from '../expansion/master/majors';
 import { FUTURE_MAJORS } from '../expansion/future/majors';
 import { itemOf } from '../recipe-index';
+import { AGE_MAJORS } from '../ages';
 import type { Db, EraId } from '../types';
 import type { GeoId, Major, MajorDef, MajorsFile, EraProgress, RegionProgress, WorldSummary } from './types';
 
@@ -16,7 +17,7 @@ import type { GeoId, Major, MajorDef, MajorsFile, EraProgress, RegionProgress, W
 
 export const majorsFile = majorsJson as unknown as MajorsFile;
 /** The same catalogue with the great finds of the master items added. */
-const playedMajors: MajorsFile = { ...majorsFile, majors: [...majorsFile.majors, ...MASTER_MAJORS, ...FUTURE_MAJORS] };
+const playedMajors: MajorsFile = { ...majorsFile, majors: [...majorsFile.majors, ...MASTER_MAJORS, ...AGE_MAJORS, ...FUTURE_MAJORS] };
 
 const defaultMarker = (d: MajorDef): 'pin' | 'ring' | 'halo' =>
   d.marker ?? (d.precision === 'site' ? 'pin' : d.precision === 'area' ? 'ring' : 'halo');

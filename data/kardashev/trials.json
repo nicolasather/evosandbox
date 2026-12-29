@@ -1,0 +1,84 @@
+{
+ "_note": "The teenage years of a civilization: four dangers it has to outgrow between today and Type I. The scale waits at k until any `need` of `items` are held; nothing is ever taken away. That such a time decides which civilizations last is a hypothesis (the Great Filter), not a fact. Years and places on the scale are the game's own choice.",
+ "trials": [
+  {
+   "id": "atom",
+   "k": 0.78,
+   "name": "Living with the atom",
+   "line": "The power in the atom can light cities. People agree on rules so that it never does harm.",
+   "need": 3,
+   "items": [
+    "nuclear_test_ban",
+    "peacekeeping",
+    "geiger_counter",
+    "treaty",
+    "united_nations",
+    "kd_world_assembly",
+    "kd_world_grid",
+    "kd_type_i_speech",
+    "fusion_reactor",
+    "nuclear_fusion_reactor"
+   ]
+  },
+  {
+   "id": "minds",
+   "k": 0.84,
+   "name": "Bringing up thinking machines",
+   "line": "Machines that think learn from us. They need good manners, good teachers and somebody who checks.",
+   "need": 3,
+   "items": [
+    "ai_alignment",
+    "law",
+    "b14k_compute_neural_alignment_monitor_scale",
+    "b14k_planetary_ai_safety_treaty_society",
+    "b14k_planetary_autonomous_audit_dao_society",
+    "ai_memory_archive",
+    "personal_ai_archivist"
+   ]
+  },
+  {
+   "id": "climate",
+   "k": 0.9,
+   "name": "Keeping the weather mild",
+   "line": "Clean power, less smoke, and promises that everybody keeps.",
+   "need": 3,
+   "items": [
+    "paris_agreement",
+    "montreal_protocol",
+    "solar_panel",
+    "floating_wind_turbine",
+    "carbon_capture_plant",
+    "b4_geothermal_heat_pump",
+    "kd_heat_budget",
+    "kd_storm_coolers",
+    "kd_sulphur_veil",
+    "orbital_climate_shade",
+    "coral_reef_builder_swarm",
+    "autonomous_forest_restoration_fleet",
+    "planetary_climate_regulator"
+   ]
+  },
+  {
+   "id": "health",
+   "k": 0.96,
+   "name": "Catching illness early",
+   "line": "Watch, warn and share the medicine, before an illness goes round the world.",
+   "need": 3,
+   "items": [
+    "pathogen_surveillance",
+    "wastewater_epidemiology",
+    "mrna_vaccine",
+    "antibiotics",
+    "world_health_organization",
+    "pandemic_preparedness",
+    "portable_pathogen_detector",
+    "one_health_surveillance",
+    "personalized_vaccine_printer",
+    "pocket_dna_analyzer",
+    "smart_wound_patch",
+    "kd_cell_doctors",
+    "artificial_pancreas_implant"
+   ]
+  }
+ ]
+}

@@ -111,8 +111,11 @@ export function pickNextStep(engine: Engine, opts: { hands?: boolean; skip?: Rea
 
   // the majors still to find, earliest unfinished era first, nearest first inside it
   const goals = engine.world.majors.map(m => engine.get(m.id)!)
-    .filter(n => !engine.has(n.id) && (cost.get(n.id) ?? Infinity) < Infinity)
+    .filter(n => !engine.has(n.id) && !(n.ds <= engine.startYear) && (cost.get(n.id) ?? Infinity) < Infinity)
     .sort((a, b) => (eraAt.get(a.era) ?? 0) - (eraAt.get(b.era) ?? 0) || cost.get(a.id)! - cost.get(b.id)! || (a.depth || 0) - (b.depth || 0) || a.no - b.no);
+
+  // where the scale waits for safeguards (lib/kardashev/trials.ts), those come first
+  const safe = new Set(engine.wanted()); if (safe.size) goals.unshift(...[...safe].map(id => engine.get(id)!).filter(n => n && !engine.has(n.id) && (cost.get(n.id) ?? Infinity) < Infinity).sort((a, b) => cost.get(a.id)! - cost.get(b.id)!));
 
   const make = (f: { n: Discovery; way: Way }, goal: string | null): NextStep => ({
     result: f.n,
@@ -130,8 +133,10 @@ export function pickNextStep(engine: Engine, opts: { hands?: boolean; skip?: Rea
   const helps = (n: Discovery) => (shut?.prevTier && n.stone_age_tier === shut.prevTier ? 0 : 1);
   // the hand-written catalogue before the generated one
   const base = (n: Discovery) => (n.no <= 3000 ? 0 : 1);
+  // a chapter that begins later is about what comes after its start
+  const old = (n: Discovery) => (n.ds <= engine.startYear ? 1 : 0);
   const plain = engine.withinReach(false)
-    .sort((a, b) => helps(a) - helps(b) || base(a) - base(b) || (a.depth || 0) - (b.depth || 0) || (eraAt.get(a.era) ?? 0) - (eraAt.get(b.era) ?? 0) || a.no - b.no);
+    .sort((a, b) => old(a) - old(b) || helps(a) - helps(b) || base(a) - base(b) || (a.depth || 0) - (b.depth || 0) || (eraAt.get(a.era) ?? 0) - (eraAt.get(b.era) ?? 0) || a.no - b.no);
   for (const n of plain) {
     if (skip.has(n.id)) continue;
     const way = readyWay(engine, n, hands);

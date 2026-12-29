@@ -6122,4 +6122,14 @@
 "kd_warm_galaxy":[["es_341728","milky_way"],["es_341687","milky_way"],["es_341687","kd_search_for_warm_galaxies"],["es_341728","kd_search_for_warm_galaxies"]],
 "kd_hundred_billion_swarms":[["dyson_swarm","kd_warm_galaxy"],["c_star","kd_warm_galaxy"],["c_mirror","kd_warm_galaxy"],["dyson_swarm","es_341687"]],
 "kd_letter_to_andromeda":[["andromeda_galaxy","kd_warm_galaxy"],["andromeda_galaxy","kd_hundred_billion_swarms"],["c_post_office","kd_hundred_billion_swarms"],["c_post_office","kd_warm_galaxy"]],
-"kd_road_home":[["c_earth","kd_hundred_billion_swarms"],["c_earth","kd_letter_to_andromeda"],["kd_hundred_billion_swarms","road"],["kd_letter_to_andromeda","road"]]}
+"kd_road_home":[["c_earth","kd_hundred_billion_swarms"],["c_earth","kd_letter_to_andromeda"],["kd_hundred_billion_swarms","road"],["kd_letter_to_andromeda","road"]],
+"kd_project_ozma":[["c_star","radio_telescope"],["fermi_paradox","radio"],["c_star","fermi_paradox"],["fermi_paradox","telephone"]],
+"kd_sagans_letter_scale":[["c_alphabet","kd_sagans_formula"],["c_library","kd_sagans_formula"],["information_theory","kardashev_scale"],["information_theory","kd_sagans_formula"]],
+"kd_arecibo_message":[["dna_double_helix","radio_telescope"],["c_alphabet","radio_telescope"],["kd_project_ozma","radio"],["kd_project_ozma","mathematics"],["drake_equation","radio"]],
+"kd_wow_signal":[["c_pen","kd_project_ozma"],["kd_project_ozma","paper"],["computer","kd_project_ozma"],["drake_equation","radio_telescope"],["kd_arecibo_message","radio_telescope"]],
+"kd_golden_record":[["b0_spacecraft","c_song"],["b0_spacecraft","music"],["c_gold","kd_arecibo_message"],["kd_arecibo_message","music"],["b0_spacecraft","kd_arecibo_message"]],
+"kd_bekensteins_bound":[["black_hole","entropy"],["black_hole","information_theory"],["black_hole","memory"],["black_hole","kd_landauers_principle"]],
+"kd_resource_based_economy":[["city","kd_biosphere_2"],["kd_biosphere_2","money"],["kd_biosphere_2","village"],["c_robot","kd_biosphere_2"],["computer","kd_biosphere_2"]],
+"kd_zubrin_scale":[["c_sun","kd_barrow_scale"],["c_galaxy","kd_barrow_scale"],["c_moon","kd_barrow_scale"],["c_planet","kd_barrow_scale"],["kardashev_scale","kd_space_settlement_study"]],
+"kd_ladder_of_star_flashes":[["b1_kilonova","ladder"],["b1_kilonova","supernova"],["b1_kilonova","magnetar"],["b1_kilonova","ruler"]],
+"kd_mission_to_2015_xf261":[["c_asteroid","dart_mission"],["c_rocket","dart_mission"],["dart_mission","hammer"],["dart_mission","space_telescope"]]}

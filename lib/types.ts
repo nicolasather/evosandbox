@@ -6,7 +6,9 @@ import type { ReactionFx } from './processing/reactions';
 export type EraId =
   | 'origins' | 'fire' | 'settlement' | 'agriculture' | 'civilization' | 'trade'
   | 'metallurgy' | 'science' | 'industry' | 'electric' | 'computing'
-  | 'network' | 'games' | 'simulation';
+  | 'network' | 'games' | 'simulation'
+  // after today: data/ages/ages.json
+  | 'minds' | 'mending' | 'planet' | 'habitats' | 'worlds' | 'skies' | 'sun' | 'neighbours' | 'thousand' | 'arm' | 'gardens' | 'heart' | 'galaxy';
 
 export type Category =
   | 'material' | 'technique' | 'technology' | 'biology' | 'culture' | 'society'

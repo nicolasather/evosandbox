@@ -40,8 +40,12 @@ export function NewsTicker({ engine, version, active, shown = true, onOpen, onEa
 }) {
   const feed = useNewsFeed(engine, version, active);
   const room = (): RoomInfo => { const l = liveK(engine), y = yearAt(l.model, l.state.k); return { year: y.year, k: l.state.k, held: l.found, nameOf: id => engine.get(id)?.n, onOpen, onEarth }; };
-  return <><NewsTickerView events={feed.events} active={active && shown} room={room} /><MajorNews events={feed.events} active={active && shown} engine={engine} /></>;
+  // a save from before the scale went slower may hold steps of it that this world has not reached yet
+  const k = liveK(engine).state.k, events = feed.events.some(e => ahead(e, k)) ? feed.events.filter(e => !ahead(e, k)) : feed.events;
+  return <><NewsTickerView events={events} active={active && shown} room={room} /><MajorNews events={events} active={active && shown} engine={engine} /></>;
 }
+
+const ahead = (e: NewsEvent, k: number): boolean => { const m = /^scale:([\d.]+)$/.exec(e.id); return !!m && Number(m[1]) > k + 0.002; };
 
 function Headline({ e }: { e: NewsEvent }) {
   return (

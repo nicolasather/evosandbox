@@ -1,10 +1,14 @@
 'use client';
 
+import { liveK } from '@/lib/kardashev/live';
+import { TRIALS, waitingAt } from '@/lib/kardashev/trials';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { benchSpawn } from './craft/bus';
 import { devBridge } from './dev/bridge';
 import { devOverrides, engineDevHooks } from './dev/overrides';
 import { Engine } from './engine';
+import { currentChapter } from './chapters';
+import { AGES } from './ages';
 import { isTradeRoutesEnabled } from './modes/flags';
 import { playDb } from './processing';
 import { FIRST_ERAS } from './play/load';
@@ -59,7 +63,7 @@ const SETTLE_MS = 520;
  * useSyncExternalStore, which is also what keeps hydration honest.
  */
 export function useSandbox(opts: { reactions?: boolean } = {}) {
-  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false }));
+  const [engine] = useState(() => new Engine(db, { regionGate: liveRegionGate, dev: engineDevHooks, reactions: opts.reactions, scale: gameScale(), hands: false, start: currentChapter() }));
   const version = useSyncExternalStore(engine.subscribe, engine.getVersion, SERVER_VERSION);
 
   // Nearing the ages whose drawings were not in the first download: fetch them before they are wanted.
@@ -122,6 +126,21 @@ export function useSandbox(opts: { reactions?: boolean } = {}) {
       kind: 'world', title: gifts.length > 1 ? `The scale reached ${last.k.toFixed(1)}` : `${last.k.toFixed(1)}: ${last.name}`,
       sub: gifts.length > 1 ? `${all.length} essentials came to you, up to ${names(last.ids)}.` : `${names(last.ids)} came to you.`, node: engine.get(last.ids[0]),
     }, 7500), engine.peekWorldEvents() > 0);
+  }, [engine, version, pushToast]);
+
+  /* the four dangers between today and Type I (lib/kardashev/trials.ts): said once when the scale begins to wait, and once when it goes on */
+  const waits = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    const t = engine.wanted().length ? waitingAt(engine.found) : null, was = waits.current, at = t && liveK(engine).state.k >= t.k - 1e-9 ? t.id : null; waits.current = at;
+    if (was === undefined || was === at) return;
+    if (at) afterWorld(() => pushToast({ kind: 'world', title: t!.name, sub: `The scale waits at ${t!.k.toFixed(2)} for ${t!.need} things that keep this safe. Nothing is lost.` }, 6500), engine.peekWorldEvents() > 0);
+    else afterWorld(() => pushToast({ kind: 'world', title: `${TRIALS.find(x => x.id === was)?.name}: done`, sub: 'The scale goes on.' }, 4500), engine.peekWorldEvents() > 0);
+  }, [engine, version, pushToast]);
+
+  /* a chapter that begins later: old things that came out of the storehouse */
+  useEffect(() => {
+    const ids = engine.takeBrought(); if (!ids.length) return;
+    afterWorld(() => pushToast({ kind: 'world', title: 'From the storehouse', sub: `${ids.map(i => engine.get(i)?.n ?? i).join(', ')} may help now.`, node: engine.get(ids[0]) }, 5200), engine.peekWorldEvents() > 0);
   }, [engine, version, pushToast]);
 
   const clearSlots = useCallback(() => { setSlotA(null); setSlotB(null); }, []);
@@ -281,4 +300,5 @@ export const ERA_TINT: Record<string, string> = {
   civilization: '28,24,18', trade: '27,23,17', metallurgy: '31,22,15', science: '17,21,25', industry: '23,21,19',
   electric: '18,22,28', computing: '14,21,23', network: '13,19,26', games: '21,16,23',
   simulation: '24,17,17',
+  ...Object.fromEntries(AGES.map(a => [a.id, a.tint])),
 };

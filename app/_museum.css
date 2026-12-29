@@ -112,6 +112,13 @@
 #landing .begin:hover .arrow,#landing .begin:focus-visible .arrow{transform:translateX(9px)}
 .begin-alt{color:var(--bone-4);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:8px 10px;transition:color .3s}
 .begin-alt:hover,.begin-alt:focus-visible{color:var(--bone-2)}
+/* where to begin: four games in one (lib/chapters) */
+.landing-chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.landing-chapters button{display:grid;gap:3px;padding:9px 16px;border:1px solid var(--line-2);color:var(--bone-3);text-align:center;transition:color .3s,border-color .3s}
+.landing-chapters button:hover,.landing-chapters button:focus-visible{color:var(--bone);border-color:var(--bone-3)}
+.landing-chapters button[aria-pressed=true]{color:var(--bone);border-color:var(--ochre)}
+.landing-chapters b{font:500 14px/1.2 var(--fs-ui)}
+.landing-chapters span{font:400 11px/1.2 var(--fs-mono)}
 
 .landing-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
   gap:12px 28px;flex-wrap:wrap;padding:0 clamp(20px,4vw,56px) clamp(16px,2.4vw,28px);max-width:none;margin:0;

@@ -103,7 +103,7 @@ export function GraphView({
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const n = chosen ? engine.get(chosen) : null, hidden = useMemo(() => { let held = 0; for (const id of engine.found) if (space.at.has(id)) held++; return space.nodes.length - held; }, [engine, version, space]); // eslint-disable-line react-hooks/exhaustive-deps
+  const n = chosen ? engine.get(chosen) : null;
   const from = trace ? trace.from.map(id => engine.get(id)?.n ?? '').filter(Boolean) : [];
   return (
     <section className={`view${active ? ' on' : ''} ${css.root}`} id="v-graph" role="tabpanel" aria-label="Discovery graph">
@@ -124,7 +124,7 @@ export function GraphView({
         )}
       </div>
       <div className={css.ctrl}>
-        <button type="button" id="g-stars" aria-pressed={stars} onClick={() => setStars(!stars)}>{stars ? 'Hide' : 'Show'} the {hidden.toLocaleString('en-US')} still to be found</button>
+        <button type="button" id="g-stars" aria-pressed={stars} onClick={() => setStars(!stars)}>{stars ? 'Hide' : 'Show'} what is still to be found</button>
         <button type="button" id="g-fit" onClick={() => { setPicked(null); scene.current?.fit(); }}>Whole graph</button>
       </div>
     </section>

@@ -8,7 +8,7 @@ const DB = playDb;
 export const metadata: Metadata = {
   title: 'How this was built',
   description:
-    'The sourcing rules, the graph validation, and the scientific hedges behind the 1,917 discoveries in Evolution Sandbox.',
+    'The sourcing rules, the graph validation, and the scientific hedges behind the discoveries in Evolution Sandbox.',
   alternates: { canonical: '/method' },
 };
 
@@ -49,8 +49,8 @@ export default function MethodPage() {
         <p>
           An entry with only general references says <b>source required</b>. That is deliberate. A
           missing citation is information; a fabricated one is a lie that looks like information. Today{' '}
-          {sourced} of {DB.counts.total} entries have at least one subject-level source and{' '}
-          {DB.counts.sourceRequired} are still marked source required — the archive can filter to them.
+          {sourced.toLocaleString('en-US')} entries have at least one subject-level source. All the others are still marked source
+          required, and the archive can filter to them.
         </p>
         <table className="mt-[18px] w-full border-collapse text-[13.5px]">
           <thead><tr><th className={TH}>Tier</th><th className={TH}>What counts</th><th className={TH}>Count</th></tr></thead>
@@ -91,12 +91,10 @@ export default function MethodPage() {
         <h2>What the numbers are</h2>
         <table className="w-full border-collapse text-[13.5px]">
           <tbody>
-            <tr><td className={TD}>Core discoveries</td><td className={NUM}>{DB.counts.core}</td></tr>
             <tr><td className={TD}>Hidden finds</td><td className={NUM}>{DB.counts.hidden}</td></tr>
             <tr><td className={TD}>Combinations that produce something</td><td className={NUM}>{recipes}</td></tr>
             <tr><td className={TD}>Discoveries reachable by more than one route</td><td className={NUM}>{alt}</td></tr>
             <tr><td className={TD}>Entries carrying an explicit scientific caution</td><td className={NUM}>{cautions}</td></tr>
-            <tr><td className={TD}>Entries still marked source required</td><td className={NUM}>{DB.counts.sourceRequired}</td></tr>
             <tr><td className={TD}>Starting materials</td><td className={NUM}>{DB.primitives.length}</td></tr>
           </tbody>
         </table>
@@ -114,7 +112,7 @@ export default function MethodPage() {
         <ul>
           <li>
             <b>an unreachable node.</b> The validator computes the forward closure from the four
-            starting materials and asserts that all {DB.counts.total} nodes fall inside it. A
+            starting materials and asserts that every node falls inside it. A
             discovery nobody can reach is a dead entry, and it is invisible on inspection.
           </li>
           <li>

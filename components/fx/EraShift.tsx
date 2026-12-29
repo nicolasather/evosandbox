@@ -20,7 +20,7 @@ import type { Era } from '@/lib/types';
    blocks input — the workbench stays live underneath the whole time.
    ========================================================================== */
 
-/** Fourteen eras, seven material worlds — used for CSS hooks on <html>. */
+/** The eras up to today, seven material worlds (those ahead glow like the last) — used for CSS hooks on <html>. */
 export const ERA_GROUP: Record<string, string> = {
   origins: 'stone', fire: 'stone', settlement: 'earth', agriculture: 'earth',
   civilization: 'earth', trade: 'metal', metallurgy: 'metal', science: 'paper',
@@ -36,7 +36,7 @@ export function EraShift({ era, index, active }: { era: Era; index: number; acti
   // material theme hooks
   useEffect(() => {
     document.documentElement.dataset.era = era.id;
-    document.documentElement.dataset.eraGroup = ERA_GROUP[era.id] ?? 'stone';
+    document.documentElement.dataset.eraGroup = ERA_GROUP[era.id] ?? 'glow';
   }, [era.id]);
 
   useEffect(() => {

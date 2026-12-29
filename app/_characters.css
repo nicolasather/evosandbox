@@ -352,3 +352,5 @@
 :root[data-theme="pixel"] .ci-say::after{background:#fff4cf;border-width:0 4px 4px 0}
 :root[data-theme="pixel"] .ci-next{border-radius:0}
 :root[data-theme="pixel"] .ci-line{font-size:clamp(17px,2vw,22px);line-height:1.5;min-height:3em}
+/* an open exhibit is read: the crew walks behind it */
+body:has(#panel.open) .crew-lane{z-index:5}

@@ -51,8 +51,8 @@ const MATERIAL_WORD: Record<string, string> = {
 };
 
 /** A short, shareable line — never a claim, never a spoiler for anyone reading it. */
-function shareText(node: Discovery, core: number, coreTotal: number): string {
-  return `I discovered ${node.n} in Evolution Sandbox — ${core} of ${coreTotal} so far.`;
+function shareText(node: Discovery, core: number): string {
+  return `I discovered ${node.n} in Evolution Sandbox, my find number ${core}.`;
 }
 
 /** Share, if the browser offers it (mostly phones); otherwise copy to the clipboard.
@@ -60,7 +60,7 @@ function shareText(node: Discovery, core: number, coreTotal: number): string {
 function ShareButton({ node, engine }: { node: Discovery; engine: Engine }) {
   const [state, setState] = useState<'idle' | 'copied' | 'shared'>('idle');
   const onShare = async () => {
-    const text = shareText(node, engine.stats().core, engine.stats().coreTotal);
+    const text = shareText(node, engine.stats().core);
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
         await navigator.share({ text, title: 'Evolution Sandbox' });
@@ -450,10 +450,10 @@ export function ExhibitPanel({
             <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>DEPTH</span>
             <span>{node.depth} {node.depth === 1 ? 'step' : 'steps'} from a bare stone</span>
           </div>
-          <div className="evline">
+          {node.need > 1 && <div className="evline">
             <span className="mono" style={{ color: 'var(--bone-4)', flex: 'none' }}>CHAIN</span>
             <span>at least {node.need} distinct discoveries stand behind it</span>
-          </div>
+          </div>}
           </>}
           {engine.foundAt(node.id) && (
             <div className="evline">

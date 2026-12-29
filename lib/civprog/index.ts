@@ -103,7 +103,9 @@ export function civilizationIndex(data: ProgressionData, unlocked: ReadonlySet<s
     const O = share(ord, e.id) ?? 0;
     sum += A === null ? O : A * (KEY_SHARE + (1 - KEY_SHARE) * O);
   }
-  const progress = data.eras.length ? sum / data.eras.length : 0;
+  // the ages ahead hold no real-world items: they are not part of this score
+  const counted = data.eras.filter(e => whole.key.has(e.id) || whole.ord.has(e.id)).length;
+  const progress = counted ? sum / counted : 0;
   const sectors: Record<string, number> = {};
   for (const s of SECTORS) if (secTotal[s]) sectors[s] = (secDone[s] ?? 0) / secTotal[s];
   const shares = Object.values(sectors);
@@ -111,7 +113,7 @@ export function civilizationIndex(data: ProgressionData, unlocked: ReadonlySet<s
   // balance: the weakest sector relative to the strongest. 1 when every sector is equally developed, 0 when any sector is untouched.
   const balance = hi > 0 ? Math.min(...shares) / hi : 0;
   const depth = clamp01(reachedKeyDepth / maxKeyDepth);
-  const era = clamp01(data.eras.length > 1 ? state.currentEra.index / (data.eras.length - 1) : 0);
+  const era = clamp01(counted > 1 ? state.currentEra.index / (counted - 1) : 0);
   const w = INDEX_WEIGHTS;
   const score = r1(100 * (w.progress * progress + w.depth * depth + w.era * era + w.balance * clamp01(balance)));
   return {

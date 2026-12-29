@@ -1,4 +1,5 @@
 import type { Discovery } from '../types';
+import { ALL_ERAS } from '../ages';
 import type { MaterialId, MaterialProps, ToolKind } from './types';
 
 /* ============================================================================
@@ -140,7 +141,7 @@ const BY_CATEGORY: Record<string, MaterialId> = {
 export function materialOf(node: Pick<Discovery, 'id' | 'cat' | 'era'>): MaterialId {
   const hit = MATERIAL_OF[node.id];
   if (hit) return hit;
-  if (node.cat === 'technology' && ['industry', 'electric', 'computing', 'network', 'games', 'simulation'].includes(node.era)) {
+  if (node.cat === 'technology' && ALL_ERAS.indexOf(node.era) >= ALL_ERAS.indexOf('industry')) {
     return 'machine';
   }
   return BY_CATEGORY[node.cat] ?? 'stone';

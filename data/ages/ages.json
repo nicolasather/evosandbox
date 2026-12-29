@@ -1,0 +1,500 @@
+{
+ "_note": "The ages after today (owner, 29/12/2026). from = the first year of the age; great = the finds that open the next age, chosen from the items of the road to Type III; places = where the globe turns for each: latitude, longitude, region id, the place, one line. All of it is a guess, and every line says so. The years follow data/kardashev/config.json: Type I 2371, Type II 5118, the later ones the places of the forecast.",
+ "ages": [
+  {
+   "id": "minds",
+   "name": "Thinking Machines",
+   "blurb": "Helpers that reason, one power grid for the world, the first people living on the Moon.",
+   "from": 2027,
+   "tint": "14,22,30",
+   "great": [
+    "kd_world_grid",
+    "kd_moon_ice_works",
+    "r16p6_lunar_base"
+   ]
+  },
+  {
+   "id": "mending",
+   "name": "Mending the Earth",
+   "blurb": "Cooler seas, calmer storms, and homes that circle the planet.",
+   "from": 2100,
+   "tint": "14,26,22",
+   "great": [
+    "r16p6_orbit_home",
+    "kd_weather_council",
+    "kd_storm_coolers"
+   ]
+  },
+  {
+   "id": "planet",
+   "name": "One Planet",
+   "blurb": "The Earth is run as one house, and it keeps count of its own warmth.",
+   "from": 2200,
+   "tint": "16,26,30",
+   "great": [
+    "kd_heat_budget",
+    "kd_planetary_shield",
+    "kd_planet_nerve",
+    "kd_world_assembly"
+   ]
+  },
+  {
+   "id": "habitats",
+   "name": "Towns in the Sky",
+   "blurb": "Type I. People live in wheels and cylinders that turn for their weight.",
+   "from": 2371,
+   "tint": "20,20,32",
+   "great": [
+    "kd_wheel_town",
+    "kd_island_three",
+    "kd_mercury_mine",
+    "kd_first_swarm_ring"
+   ]
+  },
+  {
+   "id": "worlds",
+   "name": "A Million Small Worlds",
+   "blurb": "More people are born in space than on any planet.",
+   "from": 2800,
+   "tint": "24,18,32",
+   "great": [
+    "kd_league_of_habitats",
+    "kd_laser_highway",
+    "kd_mars_shield",
+    "kd_roofless_ring"
+   ]
+  },
+  {
+   "id": "skies",
+   "name": "New Blue Skies",
+   "blurb": "Mars has air, and lands as large as continents hang in the dark.",
+   "from": 3500,
+   "tint": "16,24,36",
+   "great": [
+    "kd_blue_mars",
+    "kd_tube_continent",
+    "kd_thinking_shell",
+    "kd_world_inside"
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "The Whole Sun",
+   "blurb": "Layer upon layer, until hardly any sunlight goes to waste.",
+   "from": 4300,
+   "tint": "34,24,12",
+   "great": [
+    "kd_shell_in_a_shell",
+    "kd_sun_pusher",
+    "kd_supernova_watch",
+    "kd_suns_warm_coat"
+   ]
+  },
+  {
+   "id": "neighbours",
+   "name": "The Nearest Stars",
+   "blurb": "Type II. The first letters, seeds and ships reach other suns.",
+   "from": 5118,
+   "tint": "30,16,20",
+   "great": [
+    "kd_second_swarm",
+    "kd_red_hearth",
+    "kd_letter_between_stars",
+    "kd_seed_probes"
+   ]
+  },
+  {
+   "id": "thousand",
+   "name": "A Thousand Suns",
+   "blurb": "A sky full of homes, each under a sun of its own.",
+   "from": 8246,
+   "tint": "32,22,16",
+   "great": [
+    "kd_thousand_suns",
+    "kd_sun_engine",
+    "kd_cloud_harvest"
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "An Arm of the Galaxy",
+   "blurb": "News takes longer than a life, so people learn to be patient.",
+   "from": 24989,
+   "tint": "18,16,34",
+   "great": [
+    "kd_beam_travel",
+    "kd_pulsar_clocks",
+    "kd_slow_council"
+   ]
+  },
+  {
+   "id": "gardens",
+   "name": "Star Gardens",
+   "blurb": "Stars are planted, moved and put out like lamps.",
+   "from": 62036,
+   "tint": "14,26,26",
+   "great": [
+    "kd_field_of_suns",
+    "kd_star_orchard",
+    "kd_burst_tamers"
+   ]
+  },
+  {
+   "id": "heart",
+   "name": "The Dark Heart",
+   "blurb": "Power and land round the giant black hole in the middle.",
+   "from": 189225,
+   "tint": "26,12,28",
+   "great": [
+    "kd_dark_dynamo",
+    "kd_bright_whirlpool",
+    "kd_birch_world",
+    "kd_slow_valley"
+   ]
+  },
+  {
+   "id": "galaxy",
+   "name": "One Galaxy",
+   "blurb": "Type III. From outside the Milky Way is dim, and warm.",
+   "from": 599000,
+   "tint": "22,14,14",
+   "great": [
+    "kd_cold_thinker",
+    "kd_long_sleep",
+    "kd_warm_galaxy",
+    "kd_hundred_billion_swarms"
+   ]
+  }
+ ],
+ "places": {
+  "kd_world_grid": [
+   1.35,
+   103.82,
+   "east_asia",
+   "Singapore, a crossing of cables",
+   "A guess: with cables round the whole Earth, the sunny side could light the dark one."
+  ],
+  "kd_moon_ice_works": [
+   28.57,
+   -80.65,
+   "americas",
+   "Cape Canaveral, a launch site",
+   "A guess: there is ice near the poles of the Moon. It could become water, air and fuel."
+  ],
+  "r16p6_lunar_base": [
+   28.57,
+   -80.65,
+   "americas",
+   "Cape Canaveral, a launch site",
+   "A guess: people may live on the Moon all year. The globe marks a place rockets leave from."
+  ],
+  "r16p6_orbit_home": [
+   51.51,
+   -0.13,
+   "europe",
+   "London, as one home port",
+   "A guess: families may one day live in homes that circle the Earth."
+  ],
+  "kd_weather_council": [
+   46.2,
+   6.14,
+   "europe",
+   "Geneva, a place of treaties",
+   "A guess: once weather can be nudged, somebody has to agree on whose rain it is."
+  ],
+  "kd_storm_coolers": [
+   25.76,
+   -80.19,
+   "americas",
+   "Miami, on the road of hurricanes",
+   "A guess: hurricanes feed on warm water, so cooler water in their way would weaken them."
+  ],
+  "kd_heat_budget": [
+   35.68,
+   139.69,
+   "east_asia",
+   "Tokyo, a warm city",
+   "A guess: all power ends as heat, so a planet that uses very much has to share out how warm it gets."
+  ],
+  "kd_planetary_shield": [
+   19.82,
+   -155.47,
+   "americas",
+   "Mauna Kea, where the sky is watched",
+   "A guess: a rock that is seen years ahead needs only a small push to miss us."
+  ],
+  "kd_planet_nerve": [
+   -3.12,
+   -60.02,
+   "americas",
+   "Manaus, in the great forest",
+   "A guess: feelers in every sea and forest would notice trouble while it is small."
+  ],
+  "kd_world_assembly": [
+   40.75,
+   -73.97,
+   "americas",
+   "New York, where the nations meet",
+   "A guess: a world that runs on one grid may want one parliament as well."
+  ],
+  "kd_wheel_town": [
+   37.42,
+   -122.17,
+   "americas",
+   "Stanford, where it was drawn in 1975",
+   "A guess after a real plan: a wheel 1.8 kilometres across that turns once a minute."
+  ],
+  "kd_island_three": [
+   40.34,
+   -74.66,
+   "americas",
+   "Princeton, where O’Neill drew it",
+   "A guess after a real plan: two cylinders 32 kilometres long that turn opposite ways."
+  ],
+  "kd_mercury_mine": [
+   51.75,
+   -1.26,
+   "europe",
+   "Oxford, where the sums were done",
+   "A guess after a study of 2013: taking Mercury apart would give metal for the mirrors."
+  ],
+  "kd_first_swarm_ring": [
+   40.34,
+   -74.66,
+   "americas",
+   "Princeton, home of Freeman Dyson",
+   "A guess: not a solid shell, which would not hold, but countless mirrors, each on its own path."
+  ],
+  "kd_league_of_habitats": [
+   60.17,
+   24.94,
+   "europe",
+   "Helsinki, a city of agreements",
+   "A guess: a million small worlds would still have to agree on a few things."
+  ],
+  "kd_laser_highway": [
+   37.39,
+   -122.08,
+   "americas",
+   "Mountain View, where light sails are planned",
+   "A guess after a real plan: lasers could push very light sails to other stars."
+  ],
+  "kd_mars_shield": [
+   38.99,
+   -76.85,
+   "americas",
+   "Greenbelt, where the idea was told in 2017",
+   "A guess after a real idea: a magnet between Mars and the Sun could protect its new air."
+  ],
+  "kd_roofless_ring": [
+   59.91,
+   10.75,
+   "europe",
+   "Oslo, under the northern lights",
+   "A guess: a band that turns fast enough holds its own air, without a roof."
+  ],
+  "kd_blue_mars": [
+   36.17,
+   -115.14,
+   "americas",
+   "The Nevada desert, which looks like Mars",
+   "A guess: air that people can breathe on Mars might take a thousand years or more."
+  ],
+  "kd_tube_continent": [
+   29.56,
+   -95.09,
+   "americas",
+   "Houston, where it was worked out",
+   "A guess after a study of 2000: with carbon as strong as it can be, a tube could be as wide as a country."
+  ],
+  "kd_thinking_shell": [
+   59.44,
+   24.75,
+   "europe",
+   "Tallinn, a city that thinks in code",
+   "A guess: a cloud of computers round the Sun, living on its light."
+  ],
+  "kd_world_inside": [
+   37.57,
+   126.98,
+   "east_asia",
+   "Seoul, where games became a job",
+   "A guess: a world inside a machine, with people who have never been outside."
+  ],
+  "kd_shell_in_a_shell": [
+   42.36,
+   -71.09,
+   "americas",
+   "Cambridge, Massachusetts",
+   "A guess: each layer of computers lives on the warmth that the one inside gives off."
+  ],
+  "kd_sun_pusher": [
+   55.75,
+   37.62,
+   "europe",
+   "Moscow, where it was thought up in 1987",
+   "A guess after a real idea: one huge mirror would make sunlight push the Sun, very slowly."
+  ],
+  "kd_supernova_watch": [
+   36.42,
+   137.31,
+   "east_asia",
+   "Kamioka, where such stars are listened for",
+   "A guess: people who live near many stars will want to know which one bursts next."
+  ],
+  "kd_suns_warm_coat": [
+   52.52,
+   13.4,
+   "europe",
+   "Berlin",
+   "A guess: from far away the Sun would hardly shine any more, and only give off warmth."
+  ],
+  "kd_second_swarm": [
+   -24.63,
+   -70.4,
+   "americas",
+   "Paranal, under the southern sky",
+   "A guess: what worked at home is built again round another star."
+  ],
+  "kd_red_hearth": [
+   50.58,
+   5.57,
+   "europe",
+   "Liège, where seven worlds of a red star were found",
+   "A guess: small red stars burn for trillions of years, so homes there would last."
+  ],
+  "kd_letter_between_stars": [
+   18.34,
+   -66.75,
+   "americas",
+   "Arecibo, where the first letter was sent in 1974",
+   "A guess: the answer takes years, and somebody else will read it."
+  ],
+  "kd_seed_probes": [
+   47.5,
+   19.04,
+   "europe",
+   "Budapest, birthplace of John von Neumann",
+   "A guess after his idea: a machine that builds copies of itself and flies on."
+  ],
+  "kd_thousand_suns": [
+   -30.24,
+   -70.74,
+   "americas",
+   "Cerro Pachón, in Chile",
+   "A guess: people under a thousand different suns."
+  ],
+  "kd_sun_engine": [
+   40.11,
+   -88.24,
+   "americas",
+   "Illinois, where it was worked out in 2019",
+   "A guess after a real study: the Sun could be steered, with all its planets behind it."
+  ],
+  "kd_cloud_harvest": [
+   -33.0,
+   148.26,
+   "oceania_sea",
+   "Parkes, where the gas of the sky is heard",
+   "A guess: new stars could be made on purpose, from gathered gas."
+  ],
+  "kd_beam_travel": [
+   31.62,
+   120.3,
+   "east_asia",
+   "Wuxi",
+   "A guess that may never come true: a person sent as light, and woken over there."
+  ],
+  "kd_pulsar_clocks": [
+   25.65,
+   106.86,
+   "east_asia",
+   "The FAST telescope, Guizhou",
+   "A guess: dead stars that turn like clockwork could tell the time for everyone."
+  ],
+  "kd_slow_council": [
+   41.9,
+   12.45,
+   "europe",
+   "Rome",
+   "A guess: when answers take ten thousand years, a meeting does too."
+  ],
+  "kd_field_of_suns": [
+   -29.26,
+   -70.73,
+   "americas",
+   "La Silla, in Chile",
+   "A guess: from outside, part of the galaxy would look darker, and warmer."
+  ],
+  "kd_star_orchard": [
+   35.01,
+   135.77,
+   "east_asia",
+   "Kyoto, a city of gardens",
+   "A guess: stars moved apart, so that they do not get in each other’s way."
+  ],
+  "kd_burst_tamers": [
+   -23.02,
+   -67.75,
+   "americas",
+   "The ALMA telescope, Chile",
+   "A guess: old giant stars could be let out gently instead of bursting."
+  ],
+  "kd_dark_dynamo": [
+   51.75,
+   -1.26,
+   "europe",
+   "Oxford, where Roger Penrose worked it out",
+   "A guess after his idea of 1969: a spinning black hole can give away part of its power."
+  ],
+  "kd_bright_whirlpool": [
+   37.07,
+   -3.39,
+   "europe",
+   "Pico Veleta, one eye that saw the black hole",
+   "A guess: gas that falls toward a black hole shines before it is gone."
+  ],
+  "kd_birch_world": [
+   19.82,
+   -155.47,
+   "americas",
+   "Mauna Kea, where the giant in the middle was weighed",
+   "A guess: a floor round the giant black hole, with more room than a trillion Earths."
+  ],
+  "kd_slow_valley": [
+   46.95,
+   7.45,
+   "europe",
+   "Bern, where Einstein thought about time",
+   "A guess built on a real effect: time runs more slowly near a black hole."
+  ],
+  "kd_cold_thinker": [
+   52.16,
+   4.49,
+   "europe",
+   "Leiden, where the great cold was made",
+   "A guess: the colder a computer is, the less power a thought needs."
+  ],
+  "kd_long_sleep": [
+   59.33,
+   18.07,
+   "europe",
+   "Stockholm",
+   "A guess after a paper of 2017: it may pay to sleep until the universe is colder."
+  ],
+  "kd_warm_galaxy": [
+   39.95,
+   -75.17,
+   "americas",
+   "Pennsylvania, where such galaxies are searched for",
+   "A guess: in 2015 a survey of 100,000 galaxies found none that was clearly like this."
+  ],
+  "kd_hundred_billion_swarms": [
+   -32.38,
+   20.81,
+   "africa",
+   "Sutherland, South Africa",
+   "A guess: mirrors round nearly every star of the Milky Way."
+  ]
+ }
+}

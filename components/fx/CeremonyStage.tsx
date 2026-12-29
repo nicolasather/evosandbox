@@ -26,7 +26,6 @@ import type { Discovery } from '@/lib/types';
 type Src = { scope?: string };
 const SOURCES = playDb.sources as unknown as Record<string, Src>;
 const ERA_NAME = new Map(playDb.eras.map(e => [e.id as string, e.name]));
-const TOTAL = playDb.counts.total;   // the db being played, so "no. / total" also holds for the expansion items
 
 /** What the record can honestly say about its evidence. */
 export function evidenceLine(n: Pick<Discovery, 'src'>): { text: string; verified: boolean } {
@@ -188,7 +187,7 @@ export function CeremonyStage({ node, onDone }: { node: Discovery; onDone: () =>
       <div className="cer-body">
         <div className="cer-plate"><Plate3D node={node} variant="card" label={node.n} /></div>
         <p className="cer-tag mono">{node.hidden ? 'New hidden discovery' : node.rar === 'rare' ? 'Rare discovery' : 'New discovery'}</p>
-        <p className="cer-no mono"><span ref={numRef}>000</span><i> / {TOTAL}</i></p>
+        <p className="cer-no mono"><span ref={numRef}>000</span></p>
         <h2 className="cer-name" aria-label={node.hidden && step < 4 ? undefined : node.n}>{name}</h2>
         <p className="cer-meta mono">{era} · {node.hidden && step < 5 ? '—' : node.date}</p>
         <p className={cn('cer-ev mono', !ev.verified && 'need')}>{ev.text}</p>

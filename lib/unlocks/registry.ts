@@ -11,6 +11,8 @@
    real progress and a "Start over" relocks everything by itself.
    ========================================================================== */
 
+import { ALL_ERAS } from '../ages';
+
 export type FeatureId =
   | 'earth' | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
   | 'museum' | 'world' | 'trade' | 'lab' | 'minpath'
@@ -43,12 +45,9 @@ export interface Feature {
 }
 
 /** Era ids in the order of data/db.json. Kept here (not read from the db) so the rules stay pure. */
-export const ERA_IDS = [
-  'origins', 'fire', 'settlement', 'agriculture', 'civilization', 'trade', 'metallurgy',
-  'science', 'industry', 'electric', 'computing', 'network', 'games', 'simulation',
-] as const;
+export const ERA_IDS: readonly string[] = ALL_ERAS;
 
-const eraRank = (id: string) => ERA_IDS.indexOf(id as (typeof ERA_IDS)[number]);
+const eraRank = (id: string) => ERA_IDS.indexOf(id);
 
 /**
  * THE ORDER. First the player's own bench fills up, one door at a time: no two open on the same discovery,

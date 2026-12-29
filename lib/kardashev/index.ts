@@ -1,4 +1,5 @@
 import { yearOf } from '../galaxy/scale';
+import { held as waits } from './trials';
 
 /* KARDASHEV SCALE of the player's Earth. Pure: no DOM, no storage, no data import.
 
@@ -58,6 +59,8 @@ export interface KModel {
   todayK: number;
   /** K when every item is held */
   maxK: number;
+  /** a later chapter (./chapter): what came before its start is there without being held one by one */
+  begun?: boolean;
   /** real-world years at known values of K, rising */
   history: readonly { k: number; year: number; label?: string }[];
   forecast: Forecast;
@@ -146,7 +149,8 @@ export function buildKardashev(eraIds: readonly string[], list: Iterable<KItem>,
   const eraEnd = eraEnds(eras, cfg);
   // K per unit of weight, era by era, thin eras pooled with the next one (the last one with the one before)
   const w = (e: string) => eraWeight.get(e) ?? 0;
-  const average = eras.reduce((s, e) => s + w(e), 0) / (eras.length || 1);
+  // the ages ahead weigh nothing here: their things go by the forecast
+  const average = eras.reduce((s, e) => s + w(e), 0) / (eras.filter(e => cfg.eras[e] || w(e) > 0).length || 1);
   interface Pool { eras: string[]; weight: number; slice: number }
   const pools: Pool[] = [];
   let open: Pool | null = null;
@@ -187,7 +191,8 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
   const got = new Map<string, number>();
   let k = model.startK;
   let held = 0;
-  for (const id of new Set(found)) {
+  const all = new Set(found);
+  for (const id of all) {
     const it = model.items.get(id);
     if (!it) continue;
     held++;
@@ -196,10 +201,22 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
     const key = isFrontier(it.itemClass) ? (model.far.has(id) ? BEYOND : FRONTIER) : it.era;
     got.set(key, (got.get(key) ?? 0) + g);
   }
+  if (model.items.has(FIRST_SAFEGUARD)) k = waits(k, model.startK, all);
+  if (model.begun) return { ...stateAt(model, Math.min(k, model.maxK)), held, total: model.items.size };
   const share: Record<string, number> = {};
   for (const e of model.eraIds) { const all = model.eraGain.get(e) ?? 0; share[e] = all ? Math.min(1, (got.get(e) ?? 0) / all) : 0; }
   const part = (key: string) => { const all = model.eraGain.get(key) ?? 0; return all ? Math.min(1, (got.get(key) ?? 0) / all) : 0; };
   return { k, watts: wattsOf(k), share, frontier: part(FRONTIER), beyond: part(BEYOND), held, total: model.items.size };
+}
+
+/** a catalogue without the real items (tests, small games) has nothing to wait for */
+const FIRST_SAFEGUARD = 'nuclear_test_ban';
+/** The world as it stands at `k` when everything up to there has been made: for looking ahead, and for chapters that begin later. */
+export function stateAt(model: KModel, k: number): KState {
+  const share: Record<string, number> = {}; let from = 0;
+  model.eraIds.forEach((e, i) => { const to = model.eraEnd[i] ?? from; share[e] = k >= to ? 1 : Math.max(0, (k - from) / (to - from || 1)); from = Math.max(from, to); });
+  const c01 = (x: number) => Math.min(1, Math.max(0, x));
+  return { k, watts: wattsOf(k), share, frontier: c01((k - model.todayK) / (2 - model.todayK)), beyond: c01(k - 2), held: 0, total: model.items.size };
 }
 
 /** The year a civilization at this level belongs to: read off history up to today, and a FORECAST beyond it (straight lines
