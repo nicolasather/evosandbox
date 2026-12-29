@@ -4,7 +4,7 @@ import { Landing } from '@/components/Landing';
 
 describe('Landing', () => {
   const mockDb = {
-    nodes: [{ rec: [{ id: 'a' }, { id: 'b' }] }],
+    nodes: [{ rec: [['a', 'b'], ['a', 'c']] }],
     counts: { core: 10, hidden: 3 },
     sources: { s1: 'source1', s2: 'source2' },
   } as any;

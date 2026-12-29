@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-unused-vars -- the modules are loaded per setting, and some fields are taken out only to leave them out */
 /**
  * @jest-environment node
  */
+/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-unused-vars -- the modules are loaded per setting, and some fields are taken out only to leave them out */
 /* The browser plays the packed copy of the database (lib/play). It has to be the same database: every item, every way of making
    it, in the same order, with the same ids a save refers to. */
 import { isDeepStrictEqual } from 'node:util';
