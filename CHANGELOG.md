@@ -1,3 +1,13 @@
+## Creatures on the title, a tunnel of time, running news, a map of people (2026-12-30)
+- Opening screen: no text in the lower corners, the small lines in the middle are larger and brighter. The unlocked creatures sit on GET HERE and turn their heads after the cursor. The way through time runs between walls that change from rock to stones, plates, circuits and stars, with the year on them (`lib/intro/warp.ts`).
+- The names of the tabs are larger. Help lists every tab and what opens it. In the Workspace the cursor is a hand that points, opens and grabs.
+- Online: a new page, a clock while one looks for an opponent, Cancel only after five seconds, a warm-up game and talk while one waits.
+- World news runs along the bottom, with a joke now and then. When something happens on the Earth it blinks red and shows only that. No jokes about disasters that killed people.
+- Earth: a heat map of where people live, from the first people to the far future (`lib/earth/crowd.ts`, `data/earth/crowd.json`, built by `python3 tools/earth/build_crowd.py`). Counted to 2025, a forecast of the United Nations to 2100, a guess after it.
+- Earth: ninety more figures under Figures, People, Nature and Animals (`tools/earth/more.txt`, built by `python3 tools/earth/build_folk.py`). A figure whose count has ended keeps its last value until the first guess, and says of which year it is.
+- Galaxy: only the search box is left, in the corner. A click into it offers well-known places and the sources. Fixed: the names of the stars vanished when the figures were hidden.
+- Graph: things stand nearly twice as far apart, one can go much further out, and only what is near is drawn (`components/graph3d/near.ts`). A long story lights its nearest 220 finds and one thread all the way back, instead of tens of thousands.
+
 ## The road: no white dots, real sails, lamps that stand (2026-12-30)
 - Walls no longer glitter under a low sun or in the lamplight: a rough grain spreads its light, and none flashes on its own.
 - Drops flash on grass only, and the joints between flagstones no longer end in rows of dots: wet pavements mirror the houses more clearly.

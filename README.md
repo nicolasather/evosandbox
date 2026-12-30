@@ -255,6 +255,8 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   year; the base catalogue is not changed. Every great find there is required to open the next age and marked "A guess".
 - There is one beginning, the first stone. For one day (29/12/2026) a game could also begin in 2026, 2371 or 5118; such saves stay in the browser under `evo.sandbox.v1@now`,
   `@planet` and `@star` and go into "Save to a file" with the rest (`lib/save/file.ts`), but nothing plays them any more. The code is in the history before the commit "One beginning again".
+- Where people live, as a heat map: `lib/earth/crowd.ts` (pure), `components/kardashev/Crowd.tsx`, `tools/earth/build_crowd.py`.
+- More figures for all four tabs: `tools/earth/more.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/more.json`; `moreAt` in `story.ts`.
 - How people live, in the People tab: `tools/earth/folk.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/folk.json`; `folkAt` in `story.ts`. What stands after 2025 is a guess and shown as one.
 - The four dangers between today and Type I: `data/kardashev/trials.json`, `lib/kardashev/trials.ts`. The scale waits at each until enough safeguards are held; nothing is lost.
 - `heat.ts` (waste heat: one bar, no rule; the 7,000 TW are an estimate), `barrow.ts` + `barrow-items.ts` (the scale that goes inward), `quiet.ts` + `Quiet.tsx` (why the sky is
@@ -263,6 +265,7 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
 - The surfaces of the road of time (stone, brick, bark, tar ...): `python3 tools/road-skins/make.py` draws them anew into `public/world/road-skins-*.webp` (needs numpy and Pillow, about a minute); `components/timeline3d/skins.ts` says how large and how deep each one is.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
+- The full graph is over 300,000 things and 600,000 lines. `components/graph3d/near.ts` says what stands round a point; `scene.ts` draws only that, the great inventions and what is traced. Never draw or loop over all of it in a frame.
 - The graph without a graphics card: `components/graph3d/flat.ts` draws it with a pen from the same numbers, `again.ts` says when 3D is asked for again. `components/GraphView.tsx` changes from one to the other.
 - `components/scene3d`: the living background of the bench. `places.ts` says what stands where, `marks.ts` what appears there because the
   player made it (plots per place), `looks.ts` how each theme draws and lights it, `world.ts` and `glsl.ts` build and draw. To add a place:

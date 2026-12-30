@@ -152,6 +152,9 @@
 :root[data-theme="cartoon"] .landing-sub{font-family:var(--font-fredoka),sans-serif;font-style:normal;font-weight:600;color:var(--ct-ink)}
 :root[data-theme="cartoon"] .landing-mats{color:var(--ct-tangerine-lo)}
 :root[data-theme="cartoon"] .landing-mats i{color:var(--ct-pink)}
+:root[data-theme="cartoon"] :is(.landing-last,.landing-recent){color:#5b3a66;font-weight:700}
+:root[data-theme="cartoon"] .landing-last b{color:var(--ct-ink)}
+:root[data-theme="cartoon"] .landing-kicker{color:#b8440c;font-weight:700}
 
 :root[data-theme="cartoon"] .begin,:root[data-theme="cartoon"] .begin-alt{
   background:var(--ct-tangerine)!important;color:var(--ct-paper)!important;
