@@ -246,7 +246,7 @@ vec3 lamps(vec3 c,vec3 G,float night){if(vL.x*night<.02)return vec3(0.);float ga
 /* A crown of leaves: light falls on it from outside, comes through the leaves on the far side, and hardly reaches in between */
 vec3 leaves(vec3 N,vec3 V,float id,vec2 lf,float night){vec3 c=vC*(.84+.32*hs(floor(id*53.)+1.))*mix(.5,.95,lf.y);c=mix(c,vec3(dot(c,vec3(.35,.5,.15))),.16);c=mix(c,c*vec3(1.32,1.03,.62),.4*hs(id*17.));c=mix(c,vec3(.44,.49,.56),smoothstep(.25,.7,N.y)*smoothstep(.3,.75,vL.y)*.92);
  float nl=dot(N,uSunW),sh=shade(vP,N),front=max(nl*.8+.2,0.),back=max(-nl,0.)*.32+.3*pow(max(dot(-V,uSunW),0.),4.);vec3 amb=mix(vec3(.05,.065,.12),vec3(.36,.44,.5),uDay)*mix(.34,1.,uAir)*(.52+.5*N.y)+uHaze*.05;float in_=.5+.5*smoothstep(-.8,.5,N.y);
- /* leaves are waxy, and wet: each turns its shine another way */ float wax=max(dot(normalize(N+vec3(lf.y-.8,.0,.8-lf.y)*.9),normalize(uSunW+V)),0.),wag=max(dot(N,normalize(uGlare+V)),0.),edge_=pow(1.-max(dot(N,V),0.),3.);vec3 wax_=sunny()*(vC*1.5+.06)*(pow(wax,26.)*2.2*sh+pow(wag,20.)*.8*uAir)*smoothstep(.78,1.08,lf.y)*(.4+.6*uWet)+(uHaze+uTop*.5)*(vC*1.2+.02)*edge_*.9*in_;
+ /* leaves are waxy, and wet: each turns its shine another way */ float wax=max(dot(normalize(N+vec3(lf.y-.8,.0,.8-lf.y)*.9),normalize(uSunW+V)),0.),wag=max(dot(N,normalize(uGlare+V)),0.),edge_=pow(1.-max(dot(N,V),0.),3.);vec3 wax_=sunny()*(vC*1.5+.06)*(pow(wax,26.)*3.4*sh+pow(wag,20.)*1.5*uAir)*smoothstep(.78,1.08,lf.y)*(.4+.6*uWet)+(uHaze+uTop*.5)*(vC*1.2+.02)*edge_*.9*in_;
  return c*((front+back*vec3(1.1,1.,.35))*sunny()*sh*in_*(.7+.3*lf.y)+amb*in_)+wax_+lamps(c,N,night)+vC*pow(lf.y,3.)*vG_*night*2.6*(.5+.5*sin(uTime*.7+vP.x*.6+vP.z*.4));}`;
 /** cards of leaves: a small program of their own, because only they have holes, and a card that may have holes cannot hide what is behind it early */
 export const LEAF_FRAG = /* glsl */ `
@@ -255,7 +255,7 @@ ${THING_IN} ${LEAVES} ${LEAF_LIGHT}
 void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-uDay,id=vS.x;vec2 w=fwidth(vU);float far=smoothstep(.10,.34,max(w.x>1.?0.:w.x,w.y));vec2 lf=leafy(vU,floor(id*97.),w);lf=mix(lf,vec2(step(h2(floor(gl_FragCoord.xy)+floor(id*91.)),.62),.92),far>h2(gl_FragCoord.yx)?1.:0.);if(lf.x<.5)discard;gl_FragColor=vec4(air(leaves(N,V,id,lf,night),vD,vUp),1.);
  gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 /** what each FINISH (shapes.ts) looks like close by: roughness, metal, which surface of skins.ts lies on it (-1: none), how strongly */
-const L = SKIN, MADE: readonly (readonly [number, number, number, number])[] = [[0.62, 0, L.plaster, 0.5], [0.4, 0, L.planks, 1], [0.6, 0, L.ashlar, 1], [0.62, 0, L.brick, 1], [0.34, 0, L.tiles, 1], [0.26, 0, L.slate, 1], [0.7, 0, L.plaster, 1], [0.5, 0, L.concrete, 1], [0.24, 0.9, L.metal, 1], [0.14, 0, L.metal, 0.35], [0.16, 1, L.metal, 0.5], [0.8, 0, L.thatch, 1], [0.07, 0, L.marble, 0.8], [0.16, 0, L.marble, 1], [0.12, 0.15, -1, 0], [0.06, 0, -1, 0], [0.2, 1, L.metal, 0.7], [0.05, 1, -1, 0], [0.62, 0, L.weave, 1], [0.38, 0, -1, 0], [0.62, 0, L.weave, 1], [0.2, 0, -1, 0], [0.66, 0, L.bark, 1], [0.5, 0, L.fur, 1], [0.17, 0.75, L.plates, 1], [0.6, 0, L.rock, 1]];
+const L = SKIN, MADE: readonly (readonly [number, number, number, number])[] = [[0.62, 0, L.plaster, 0.5], [0.3, 0, L.planks, 1], [0.6, 0, L.ashlar, 1], [0.62, 0, L.brick, 1], [0.34, 0, L.tiles, 1], [0.26, 0, L.slate, 1], [0.7, 0, L.plaster, 1], [0.5, 0, L.concrete, 1], [0.24, 0.9, L.metal, 1], [0.14, 0, L.metal, 0.35], [0.16, 1, L.metal, 0.5], [0.8, 0, L.thatch, 1], [0.07, 0, L.marble, 0.8], [0.16, 0, L.marble, 1], [0.12, 0.15, -1, 0], [0.06, 0, -1, 0], [0.2, 1, L.metal, 0.7], [0.05, 1, -1, 0], [0.62, 0, L.weave, 1], [0.38, 0, -1, 0], [0.62, 0, L.weave, 1], [0.2, 0, -1, 0], [0.66, 0, L.bark, 1], [0.5, 0, L.fur, 1], [0.17, 0.75, L.plates, 1], [0.6, 0, L.rock, 1]];
 export const THING_FRAG = /* glsl */ `${THING_IN} ${LEAF_LIGHT} ${SKINS}
 const vec4 MADE[${MADE.length}]=vec4[${MADE.length}](${MADE.map(m => `vec4(${m.map(x => x.toFixed(2)).join(',')})`).join(',')});
 /* the room behind a window: walls, floor and ceiling where the look really meets them */
@@ -311,9 +311,9 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
  else if(m==9){vec2 g=vec2(vB.x*1.1,vB.y*1.7),f=abs(fract(g)-.5);float line=step(.46,max(f.x,f.y))*(1.-tiny(g));c=mix(vec3(.012,.02,.05),vec3(.55,.6,.66),line);pbr=vec2(.12,0.);} else if(m==10){vec3 k=.5+.5*cos(6.283*(id+vec3(0.,.33,.67)));vec2 q=w*vec2(1.8,2.1),i=floor(q*vec2(4.,1.)),u=fract(q*vec2(4.,1.));float ink=step(.24,u.y)*step(u.y,.8)*step(.14,u.x)*step(.3,h2(i+id*9.))*(1.-.8*step(.42,u.y)*step(u.y,.58)*step(.5,h2(i.yx+3.))*step(.35,u.x)*step(u.x,.75));e=k*night*vL.x*mix(.7,3.6,ink);c=mix(mix(c,k*.4,.5),vec3(.7),ink*.6);}
  float sn=smoothstep(.25,.7,N.y)*smoothstep(.3,.75,vL.y)*(m==5||m==4||vS.y>39.5?0.:.92);c=mix(c,vec3(.44,.49,.56),sn);pbr=mix(pbr,vec2(.6,0.),sn);
  /* after the rain: a film of water on whatever is hard, most where it looks up */
- at_=vP;mirrors=1.;float hard=m==5||m==4||fin==18||fin==19||fin==20||fin==21||fin==23||fin==11?0.:1.,film_=uWet*hard*(1.-sn)*mix(.55,1.,smoothstep(-.1,.6,G.y));pbr.x*=mix(1.,.62,film_);if(hard>.5&&fin!=14&&fin!=9)c*=mix(1.,.84,film_*(1.-pbr.y));f0_=.05;gleam=1.5;
+ at_=vP;mirrors=1.;float hard=m==5||m==4||fin==18||fin==19||fin==20||fin==21||fin==23||fin==11?0.:1.,film_=uWet*hard*(1.-sn)*mix(.55,1.,smoothstep(-.1,.6,G.y));pbr.x*=mix(1.,.62,film_);if(hard>.5&&fin!=14&&fin!=9)c*=mix(1.,.84,film_*(1.-pbr.y));f0_=mix(.05,.085,film_);gleam=1.8;
 #ifdef FAR
- gleam=1.5+film_*.6;
+ gleam=1.8+film_*.5;
 #endif
 
  float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
@@ -321,11 +321,11 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
 #ifdef FAR
   film_=0.;
 #endif
-  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.46)*(1.-pbr.y)*smoothstep(.12,.6,G.y);if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.1:.055)+.945*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
+  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.46)*(1.-pbr.y)*smoothstep(.12,.6,G.y);if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.18:.1)+.9*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
  /* what stands on a plinth, and the traveller a little, are lit from where one looks */
  {float show=abs(id-.37)<.001?1.:abs(id-.13)<.001?.22:0.;if(show>0.){vec3 K=normalize(V+vec3(.35,.7,0.));float kd=max(dot(N,K),0.),ks=pow(max(dot(N,normalize(K+V)),0.),mix(160.,14.,pbr.x))*mix(1.4,.12,pbr.x);o+=(c*(1.-pbr.y*.55)*kd*(.42+.5*uDay)+mix(vec3(.04),c,pbr.y)*ks*2.4+env(reflect(-V,N),pbr.x)*pow(1.-max(dot(N,V),0.),3.)*(1.-pbr.x)*.5)*vec3(1.,.95,.87)*show;}}
  if(fin==19)o+=c*vec3(.55,.16,.08)*sunny()*max(.45-abs(dot(N,uSunW)),0.)*sh; /* and a little through skin */
- if(fin==18||fin==20||fin==11||fin==23||fin==19){float rim=pow(1.-max(dot(G,V),0.),2.6),hs_=max(dot(N,normalize(uSunW+V)),0.),hg=max(dot(N,normalize(uGlare+V)),0.);o+=(c*1.3+.05)*rim*(uHaze*1.2+sunny()*.4*sh)+(c*.6+.05)*sunny()*(pow(hs_,fin==23?26.:18.)*.55*sh+pow(hg,14.)*.2);}
+ if(fin==18||fin==20||fin==11||fin==23||fin==19){float rim=pow(1.-max(dot(G,V),0.),2.6),hs_=max(dot(N,normalize(uSunW+V)),0.),hg=max(dot(N,normalize(uGlare+V)),0.);o+=(c*1.3+.05)*rim*(uHaze*1.2+sunny()*.4*sh)+(c*.6+.05)*sunny()*(pow(hs_,fin==23?30.:20.)*.95*sh+pow(hg,14.)*.38);}
  o+=lamps(c,G,night)+e;o=air(o,vD,vUp);gl_FragColor=vec4(o,1.);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 /* grass, reeds and flowers along the road: every blade finds its own place in the land as it comes near */
 /* The sun's share goes to the fragments apart (`vSun`), with where to look for shadow (`vAt`): graphics drivers stop when corners ask a shadow map. */
