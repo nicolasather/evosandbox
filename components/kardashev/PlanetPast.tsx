@@ -38,7 +38,7 @@ function Lanes({ now, at, onGo }: { now: string; at: number; onGo: (id: string, 
           <div className={css.lane}><i style={{ left: `${placeOf(at) * 100}%` }} aria-hidden="true" /><u style={{ left: `${NOW * 100}%` }} aria-hidden="true" />
             {p.events.map(e => <button key={`${e.at}${e.n}`} type="button" className={css.dot} data-sure={MARK[e.s]} style={{ left: `${placeOf(e.at) * 100}%` }} aria-label={`${PLANET_NAME[p.id]}, ${momentText(e.at)}: ${e.n}`} onPointerEnter={() => setTip({ id: p.id, e })} onFocus={() => setTip({ id: p.id, e })} onClick={() => onGo(p.id, e.at)} />)}</div>
         </li>))}</ul>
-      <p className={css.tip} aria-live="polite">{tip ? <><b>{PLANET_NAME[tip.id]}, {momentText(tip.e.at).toLowerCase()}: {tip.e.n}.</b> {tip.e.t}</> : 'Point at a mark to see what it stands for. Click it to go there.'}</p>
+      <p className={css.tip} aria-live="polite">{tip ? <><b>{PLANET_NAME[tip.id]}, {momentText(tip.e.at).toLowerCase()}: {tip.e.n}.</b> {tip.e.t}</> : null}</p>
       <p className={css.legend}>{(['known', 'debated', 'forecast', 'guess'] as const).map(s => <Badge key={s} s={s} />)}</p>
     </div>
   );

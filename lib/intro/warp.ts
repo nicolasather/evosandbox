@@ -3,9 +3,9 @@
    graphics card on a canvas of its own, under the one of lib/intro/fx.ts.
 
    The tube bends the way IntroFx steers it (same formula, so the things that
-   fly past stay inside it). Its walls are the ages themselves: layers of rock,
-   fitted stones, riveted plates, circuits, then open sky. What lies ahead is
-   always a little later than what passes by. Rings with sixty marks go by like
+   fly past stay inside it). Its walls are the ages themselves, from today back:
+   open sky, circuits, riveted plates, fitted stones, then layers of rock. What
+   lies ahead is always a little older than what passes by. Rings with sixty marks go by like
    clock faces. Bone and ochre on black, no other colour.
 
    It asks the card for little: one triangle, a picture smaller than the screen,
@@ -40,12 +40,12 @@ vec2 wall(float a,float v,float pa,float pv,float age){float i=floor(age),k=smoo
 void main(){vec2 s=vec2(gl_FragCoord.x-uRes.x*.5,uRes.y*.5-gl_FragCoord.y);float R=length(uRes)*.5,r=length(s)/R;vec2 o=s;
  for(int i=0;i<9;i++){float k=1.-min(r,1.);o=s-uBend*k*k;r=mix(r,length(o)/R,.62);}
  r=max(r,.0012);float z=.34/r,a=atan(o.y,o.x)/TAU+z*.012+uTravel*.012,v=z+uTravel*5.2;
- float pv=.34/(r*r*R),pa=1./(TAU*r*R);float age=clamp(uAge*4.1+min(z,9.)*.055-.1,0.,3.999);
+ float pv=.34/(r*r*R),pa=1./(TAU*r*R);float age=clamp(uAge*4.1-min(z,9.)*.055+.1,0.,3.999);
  vec2 w=vec2(0.);float blur=uSpeed*.5+.01;
  for(int i=0;i<${samples};i++){float q=(float(i)+.5)/float(${samples})-.5;w+=wall(a,v+q*blur,pa,max(pv,blur/float(${samples})*.55),age);}w/=float(${samples});
  /* a ring of sixty marks, like the face of a clock, and its hand */
- float ring=v/8.,id=floor(ring),fr=fract(ring)*8.,pr=max(pv,uSpeed*.18),band=(1.-smoothstep(.0,pr*2.,abs(fr-.5)-.5));float an=fract(a+id*.13),tk=an*60.,big=step(abs(mod(floor(tk+.5),5.)),.5),td=abs(fract(tk+.5)-.5)/60.;float mark=ln(td,big>.5?.0021:.0009,pa)*band*step(big>.5?.12:.45,fr);
- float hoop=(ln(abs(fr-.04),.035,pr)+.6*ln(abs(fr-.98),.02,pr));float pool=fract(v/3.4)-.5;pool=exp(-pool*pool*26.);float hand=fract(uTravel*(.33+.2*h1(id))+h1(id));float hd=min(abs(an-hand),1.-abs(an-hand));float sweep=ln(hd,.0032,pa)*band;
+ float ring=v/8.,id=floor(ring),fr=fract(ring)*8.,fw=fr>4.?fr-8.:fr /* how far from the ring, on either side of it */,pr=min(max(pv,uSpeed*.18),.9),band=(1.-smoothstep(.0,pr*2.,abs(fr-.5)-.5));float an=fract(a+id*.13),tk=an*60.,big=step(abs(mod(floor(tk+.5),5.)),.5),td=abs(fract(tk+.5)-.5)/60.;float mark=ln(td,big>.5?.0021:.0009,pa)*band*step(big>.5?.12:.45,fr);
+ float hoop=exp(-fw*fw/(.004+pr*pr*.5))*.55+.35*exp(-(fw-.98)*(fw-.98)/(.002+pr*pr*.4));float pool=fract(v/3.4)-.5;pool=exp(-pool*pool*26.);float hand=fract(uTravel*(.33+.2*h1(id))+h1(id));float hd=min(abs(an-hand),1.-abs(an-hand));float sweep=ln(hd,.0032,pa)*band;
  float fog=exp(-z*.2),lamp=.3+.85*smoothstep(.0,.42,r)*(1.-.5*smoothstep(.5,1.1,r));
  /* lamps along the way: pools of warm light that slide past, evened out at speed so that nothing flickers */
  float even=smoothstep(.35,.85,uSpeed),lit=mix(.5+1.25*pool,1.,even);vec3 warm=mix(BONE,vec3(1.,.74,.5),pool*(1.-even)*.75+.12);
@@ -58,7 +58,7 @@ void main(){vec2 s=vec2(gl_FragCoord.x-uRes.x*.5,uRes.y*.5-gl_FragCoord.y);float
  float m=uExit*1.35;if(uExit>0.){float k=smoothstep(m-.22,m+.02,q);c=c*k+OCHRE*exp(-abs(q-m)*24.)*.5*(1.-uExit);al*=k;}
  c=c/(1.+.18*c);gl_FragColor=vec4(c*al,al)*uFade;}`;
 
-export interface WarpLook { travel: number; speed: number; /** how far the far end is moved aside, CSS px */ bx: number; by: number; /** how far along the ages, 0 to 1 */ age: number; fade: number; glow: number; /** how wide it has opened, 0 to 1 */ open: number; /** how far one is out of it again, 0 to 1 */ exit: number }
+export interface WarpLook { travel: number; speed: number; /** how far the far end is moved aside, CSS px */ bx: number; by: number; /** which age, 0 = the first rock, 1 = today */ age: number; fade: number; glow: number; /** how wide it has opened, 0 to 1 */ open: number; /** how far one is out of it again, 0 to 1 */ exit: number }
 
 const NAMES = ['uRes', 'uBend', 'uTravel', 'uSpeed', 'uAge', 'uFade', 'uGlow', 'uOpen', 'uExit'] as const;
 /** a picture that takes longer than this, on average, is made smaller */
@@ -125,7 +125,7 @@ export class Warp {
 }
 
 /** The year on the counter that runs along: [share of the film, year]. Beside the things that fly past (lib/intro/objects.ts). */
-const YEARS: readonly (readonly [number, number])[] = [[0, -3_300_000], [0.04, -1_700_000], [0.13, -70_000], [0.22, -18_000], [0.32, -3500], [0.42, -1200], [0.52, 1712], [0.62, 1804], [0.72, 1879], [0.8, 1903], [0.88, 1945], [0.95, 2007], [1, 2026]];
+const YEARS: readonly (readonly [number, number])[] = [[0, 2026], [0.04, 2007], [0.13, 1945], [0.22, 1895], [0.32, 1879], [0.41, 1804], [0.51, 1712], [0.61, -1200], [0.71, -3500], [0.79, -18_000], [0.87, -70_000], [0.95, -1_700_000], [1, -3_300_000]];
 const BACK = 2027;
 /** Runs evenly in the logarithm of "years ago", so the counter never crawls and never jumps. Pure. */
 export function yearOnTheWay(u: number): number {

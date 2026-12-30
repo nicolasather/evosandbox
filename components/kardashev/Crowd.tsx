@@ -33,7 +33,7 @@ export function Crowd({ year, ready, onClose }: { year: number; /** the Earth ca
       <section className={css.box} data-testid="crowd" aria-label="Map of where people live">
         <header><h3>Where people live</h3><button type="button" onClick={onClose}>Close</button></header>
         <p className={css.year}>{Math.abs(year - 2025) < 2 ? 'Today' : `Around ${yearText(year)}`}: <b>{year < 1 ? `about ${people(all)}` : people(all)}</b> on the Earth</p>
-        <div className={css.scale} role="img" aria-label={few ? 'Dark red: hardly anybody. Orange: one to a square kilometre. White: ten and more.' : 'Dark red: hardly anybody. Orange: a hundred to a square kilometre. White: a thousand and more.'}><i /><ol>{(few ? FEW : MARKS).map(([t, d]) => <li key={t} style={{ left: `${toHeat(d, few) * 100}%` }}>{t}</li>)}</ol><p>people to a square kilometre</p></div>
+        <div className={css.scale} role="img" aria-label={few ? 'Green: hardly anybody. Yellow: one to a square kilometre. Red: ten and more.' : 'Green: hardly anybody. Yellow: a hundred to a square kilometre. Red: a thousand and more.'}><i /><ol>{(few ? FEW : MARKS).map(([t, d]) => <li key={t} style={{ left: `${toHeat(d, few) * 100}%` }}>{t}</li>)}</ol><p>people to a square kilometre</p></div>
         <ol className={css.share}>{share.slice(0, 6).map(q => <li key={q.n}><span>{q.n}</span><i aria-hidden="true"><u style={{ width: `${(q.share / share[0].share) * 100}%` }} /></i><em>{q.share < 0.1 ? (q.share * 100).toFixed(1).replace(/\.0$/, '') : Math.round(q.share * 100)}%</em></li>)}</ol>
         <p className={css.sure}>{crowdSure(year)}.</p>
       </section>

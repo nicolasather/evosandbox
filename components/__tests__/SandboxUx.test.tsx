@@ -13,16 +13,7 @@ const db = rawDb as unknown as Db;
 describe('Sandbox guide', () => {
   beforeEach(() => { window.localStorage.clear(); });
 
-  const guide = (made: number, over: Partial<Parameters<typeof SandboxGuide>[0]> = {}) => <SandboxGuide onFinish={() => {}} combineKey={0} lastResult={null} made={made} {...over} />;
-  const step = (c: HTMLElement) => c.querySelector('.sx-guide')?.getAttribute('data-step') ?? null;
-
-  it('skip ends the guide and remembers it across visits', () => {
-    const onFinish = jest.fn();
-    render(guide(0, { onFinish }));
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
-    expect(onFinish).toHaveBeenCalledTimes(1);
-    expect(guideDone()).toBe(true);
-  });
+  const guide = (made: number, over: Partial<Parameters<typeof SandboxGuide>[0]> = {}) => <SandboxGuide onFinish={() => {}} made={made} {...over} />;
 
   it('replay clears the saved completion', () => {
     window.localStorage.setItem('evo.sandbox.guide', 'done');
@@ -30,32 +21,18 @@ describe('Sandbox guide', () => {
     expect(guideDone()).toBe(false);
   });
 
-  it('shows one line at a time and moves on with what the player makes, never with a button', () => {
-    const { container, rerender } = render(guide(0));
-    expect(step(container)).toBe('pair');
-    expect(container.textContent).toMatch(/Wood.*Stone/);
-    rerender(guide(1));
-    expect(step(container)).toBe('own');
+  it('says nothing, shows the wood on its way, and is over for good with the first find', () => {
+    const onFinish = jest.fn(), { container, rerender } = render(guide(0, { onFinish }));
+    expect(container.querySelector('.sx-guide')).not.toBeNull();
+    expect(container.textContent).toBe('');
+    rerender(guide(1, { onFinish }));
+    expect(container.querySelector('.sx-guide')).toBeNull(); expect(onFinish).toHaveBeenCalledTimes(1); expect(guideDone()).toBe(true);
   });
 
-  it('is over with the second find, and a line stays three seconds: the first one comes back, the last one ends the guide', () => {
-    jest.useFakeTimers();
-    const onFinish = jest.fn();
-    const { container, rerender } = render(guide(0, { onFinish }));
-    act(() => { jest.advanceTimersByTime(2900); }); expect(container.textContent).toMatch(/Wood/);
-    act(() => { jest.advanceTimersByTime(200); }); expect(container.textContent).not.toMatch(/Wood/);
-    act(() => { jest.advanceTimersByTime(9100); }); expect(container.textContent).toMatch(/Wood/);
-    fireEvent.contextMenu(container.querySelector('.sx-guide')!); expect(container.textContent).not.toMatch(/Wood/);
-    rerender(guide(1, { onFinish })); expect(onFinish).not.toHaveBeenCalled();
-    act(() => { jest.advanceTimersByTime(3100); }); expect(onFinish).toHaveBeenCalled();
-    jest.useRealTimers();
-  });
-
-  it('a replay by an advanced player starts at the first line again', () => {
-    const { container, rerender } = render(guide(40, { start: 40 }));
-    expect(step(container)).toBe('pair');
-    rerender(guide(41, { start: 40 }));
-    expect(step(container)).toBe('own');
+  it('a replay by an advanced player waits for their next find', () => {
+    const onFinish = jest.fn(), { container, rerender } = render(guide(40, { start: 40, onFinish }));
+    expect(container.querySelector('.sx-guide')).not.toBeNull(); expect(onFinish).not.toHaveBeenCalled();
+    rerender(guide(41, { start: 40, onFinish })); expect(onFinish).toHaveBeenCalledTimes(1);
   });
 });
 

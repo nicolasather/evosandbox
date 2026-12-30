@@ -3,28 +3,15 @@
 
 .sx-iconlabel { display: inline-flex; align-items: center; gap: 6px; }
 
-/* ---- first-time guide: one line in the empty upper part of the screen; no card, no buttons but Skip ---- */
-.sx-guide {
-  position: fixed; left: calc(50% + var(--guide-shift, 0px)); top: 25vh; top: 25dvh; transform: translateX(-50%);
-  z-index: 50; width: max-content; max-width: min(720px, calc(100vw - 32px)); text-align: center; color: var(--bone); pointer-events: none;
-}
-.sx-guide-text { margin: 0; font-family: var(--fs-display, inherit); font-size: clamp(26px, 3.3vw, 44px); line-height: 1.18; text-wrap: balance;
-  text-shadow: 0 0 22px var(--ink-0), 0 0 6px var(--ink-0); animation: sxGuideIn 700ms cubic-bezier(.2,.7,.2,1) both; }
-.sx-guide-text b { font-weight: inherit; color: var(--ochre); }
-.sx-guide-skip { pointer-events: auto; margin-top: 12px; padding: 6px 14px; font: inherit; font-size: 14px; color: var(--bone-3); background: none; border: 0; cursor: pointer; }
-.sx-guide-skip:hover, .sx-guide-skip:focus-visible { color: var(--bone); text-decoration: underline; }
-@keyframes sxGuideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@media (min-width: 901px) { .sx-guide { --guide-shift: calc(var(--rail-w, 280px) / 2); } }
-@media (max-width: 720px) { .sx-guide { top: 11vh; top: 11dvh; } }
-
-/* the hand that shows the first move */
+/* ---- first-time guide: no words, only the first move, shown over and over (the box itself has no style: the wood is placed on the screen) ---- */
 .sx-carry { position: fixed; left: 0; top: 0; z-index: 61; width: 0; height: 0; opacity: 0; pointer-events: none; }
-.sx-carry-wood { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ochre); opacity: .9; }
+.sx-carry-wood { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; color: var(--ochre); filter: drop-shadow(0 6px 12px var(--ink-0)); }
+.sx-carry-wood svg { display: block; width: 100%; height: 100%; }
 
 /* the one element a line points at: a slow, warm pulse */
 .sx-guide-hl { position: relative; z-index: 59; border-radius: 8px; animation: sxGuideHl 1.7s ease-in-out infinite; }
 @keyframes sxGuideHl { 0%, 100% { box-shadow: 0 0 0 2px var(--ochre); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ochre) 30%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .sx-guide-text, .sx-guide-hl { animation: none; } .sx-guide-hl { box-shadow: 0 0 0 3px var(--ochre); } }
+@media (prefers-reduced-motion: reduce) { .sx-guide-hl { animation: none; } .sx-guide-hl { box-shadow: 0 0 0 3px var(--ochre); } }
 
 /* parts of the workspace arrive one at a time (lib/sandbox/stages.ts): each fades up once, when it is first there */
 .stage-in { animation: stageIn 900ms cubic-bezier(.2,.7,.2,1) both; }
@@ -137,13 +124,12 @@
 #rail .item .nm { font-weight: 500; }
 #rail .item .nm { font-size: 13.5px; }
 #v-arch .card .cn { color: var(--bone); font-size: 19px; }
-#rail :is(.rail-head, .inv-era, .inv-more, .rail-hide), #v-arch :is(.card .cm, .stat span, .today-k, .today-m, .stage-top, .stage-note, .hist-r, .hist-t) { font-size: 11.5px; }
-#rail .chip, #v-arch .chip { font-size: 11px; letter-spacing: .06em; }
+#rail :is(.rail-head, .inv-era, .inv-more, .rail-hide) { font-size: 11.5px; }
+#rail .chip { font-size: 11px; letter-spacing: .06em; }
 /* not found yet: the drawing stays faint, the words do not */
 #v-arch .card.locked, #v-arch .card.locked:hover, #v-arch .card.reach { opacity: 1; }
 #v-arch .card.locked .g { opacity: .35; }
 #v-arch .card.reach .g { opacity: .7; }
-#v-arch .card.locked :is(.cn, .cm) { color: var(--bone-4); }
 #v-arch .card.reach .cn { color: var(--ochre); }
 
 /* the background can be put away, and low detail keeps only what the game needs (components/SceneBackdrop.tsx, lib/perf.ts) */
@@ -178,3 +164,33 @@
 :root[data-quake] :is(#scene,#rail) { animation: groundShakes .95s linear both; }
 @keyframes groundShakes { 0%,100% { translate: 0 0; } 12% { translate: -5px 2px; } 25% { translate: 5px -3px; } 38% { translate: -4px 3px; } 52% { translate: 4px 1px; } 66% { translate: -3px -2px; } 82% { translate: 2px 1px; } }
 @media (prefers-reduced-motion: reduce) { :root[data-quake] :is(#scene,#rail) { animation: none; } }
+
+/* The Archive is read, not guessed at (owner, 30/12/2026): the quiet greys of the frame are too dark for words that matter. */
+#v-arch { --bone-4: color-mix(in srgb, var(--bone) 78%, var(--ink-0)); --bone-3: color-mix(in srgb, var(--bone) 84%, var(--ink-0)); --bone-2: color-mix(in srgb, var(--bone) 92%, var(--ink-0)); }
+#v-arch .stat b, #v-arch .stat b span { font-size: 34px; font-weight: 600; letter-spacing: 0; color: var(--bone); }
+#v-arch :is(.stat > span, .today-k, .stage-top, .stage-note, .today-m, .hist-t) { font-size: 13px; letter-spacing: .04em; text-transform: none; }
+#v-arch .today-k { font-size: 14px; font-weight: 700; }
+#v-arch :is(.stage-top, .arch-note b) { font-weight: 700; color: var(--bone); }
+#v-arch .today-t { font-size: 16px; }
+#v-arch .hist-n { font-size: 16px; font-weight: 600; }
+#v-arch .hist-r { font-size: 13px; }
+#v-arch .card .cm { font-size: 12.5px; letter-spacing: .03em; }
+#v-arch .card.locked .cn { color: var(--bone-3); }
+#v-arch .arch-note { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+#v-arch .chip { font-size: 13px; letter-spacing: .02em; text-transform: none; color: var(--bone-2); border-color: var(--line-2); }
+#v-arch .chip:hover { border-color: var(--bone-3); }
+#v-arch .chip:is([aria-pressed="true"], [aria-selected="true"]) { color: var(--bone); border-color: var(--ochre); font-weight: 700; }
+#v-arch .chip .num { color: var(--ochre); }
+.arch-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.arch-fold { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px; font: 500 14px/1.2 var(--fs-ui); color: var(--bone-2); background: var(--ink-1); border: 1px solid var(--line-2); cursor: pointer; }
+.arch-fold b { font-weight: 700; color: var(--bone); }
+.arch-fold::after { content: ''; width: 7px; height: 7px; margin: -3px 1px 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.arch-fold[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.arch-fold:hover, .arch-fold[aria-expanded="true"] { border-color: var(--bone-3); }
+.arch-fold[data-set] { border-color: var(--ochre); }
+.arch-clear { min-height: 40px; padding: 6px 10px; font: 600 14px/1.2 var(--fs-ui); color: var(--ochre); background: none; border: 0; cursor: pointer; }
+.arch-clear:hover { text-decoration: underline; text-underline-offset: 4px; }
+:is(.arch-fold, .arch-clear):focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+#arch-choices { animation: archIn .2s ease-out both; }
+@keyframes archIn { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { #arch-choices { animation: none; } }

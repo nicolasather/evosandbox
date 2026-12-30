@@ -180,7 +180,7 @@ function OutcomeCard({
 }
 
 export function Bench({
-  engine, active, result, onCombine, onBegin, onOpen, onUse, next, stages = ALL_STAGES, guiding = false,
+  engine, active, result, onCombine, onBegin, onOpen, onUse, next, stages = ALL_STAGES,
 }: {
   engine: Engine;
   /** The workspace view is showing (the bench sleeps otherwise). */
@@ -195,7 +195,6 @@ export function Bench({
   /** Which parts of the workspace are on screen yet. Left out: all of them. */
   stages?: Stages;
   /** The first-time guide is speaking. */
-  guiding?: boolean;
 }) {
   const sceneOff = useSceneOff(), low = useLowDetail();
   const sceneFx = useRef<SceneFxHandle>(null);
@@ -226,7 +225,7 @@ export function Bench({
     <div id="bench">
       <div id="bench-stage">
         <SceneFx ref={sceneFx} active={active && !sceneOff && !low} />
-        <Workbench engine={engine} active={active} onCombine={onCombine} onBegin={onBegin} onInspect={onOpen} stages={stages} guiding={guiding || !!step}
+        <Workbench engine={engine} active={active} onCombine={onCombine} onBegin={onBegin} onInspect={onOpen} stages={stages}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}
           onSceneryHover={(x, y) => { sceneFx.current?.hover(x, y); }} />
 

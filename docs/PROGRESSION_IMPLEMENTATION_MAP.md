@@ -59,7 +59,7 @@ Before the change, `components/Sandbox.tsx` rendered every optional view and lay
 | `Companion` | `retention` bus subscription, nudge interval 15 s, mood timeouts | cleared on unmount; interval only while `visible` |
 | `NpcEncounter` | bus subscription, encounter timeout | cleared on unmount; cooldown six minutes |
 | `EventLayer` | 30 s clock for scenario windows | cleared on unmount |
-| `ArchiveView` | `StatsCounter` (framer-motion) | framer-motion pauses animation when off screen and when the tab is hidden |
+| `ArchiveView` | `Count` (requestAnimationFrame) | runs up once each time the tab opens, about a second |
 | Mode Hub cards | one `verifiedPacket` fetch per card, only when the packet flag is on | cancelled on unmount |
 
 ## 4. Repeated work reduced

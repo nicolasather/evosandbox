@@ -50,7 +50,8 @@ describe('TimelineView', () => {
   it('says so when there is nothing to show yet', () => {
     render(<TimelineView engine={new Engine(db)} version={0} active focusId={null} onOpen={() => {}} />);
     expect(screen.getByRole('tabpanel', { name: 'Timeline' })).toBeInTheDocument();
-    expect(screen.getByText(/Make something/)).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel', { name: 'Timeline' }).textContent).toMatch(/No great finds yet/);
+    expect(screen.queryByText(/Make something|Scroll to/)).toBeNull();
   });
 });
 

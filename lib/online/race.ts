@@ -36,7 +36,7 @@ export interface Race {
 interface Wire {
   error?: string; match?: string; key?: string; status?: 'waiting' | 'playing' | 'done'; reason?: string | null; code?: string | null;
   target?: string; won?: boolean | null; theirs?: number; quiet?: boolean; startsIn?: number | null; took?: number | null;
-  them?: unknown; limit?: number;
+  them?: unknown; limit?: number; place?: number; of?: number;
 }
 export type Send = (body: object) => Promise<Wire>;
 
@@ -104,6 +104,12 @@ export class RaceClient {
     this.fresh(); this.seat = null; this.keep();
     this.state = lobby(); this.set({});
     if (seat && !over) void this.send({ op: 'leave', ...seat }).catch(() => {});
+  };
+
+  /** How this hand stands among everybody's in the warm-up. Null: nobody can say (no seat, no answer, a referee that does not know yet). */
+  pace = async (ms: number): Promise<{ place: number; of: number } | null> => {
+    if (!this.seat || this.state.phase !== 'waiting') return null;
+    try { const w = await this.send({ op: 'pace', ...this.seat, ms: Math.round(ms) }); return w.place && w.of && w.place <= w.of ? { place: w.place, of: w.of } : null; } catch { return null; }
   };
 
   /** Put two pieces together. Null: they make nothing (or it is not time yet). */

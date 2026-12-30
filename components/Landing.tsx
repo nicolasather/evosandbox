@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { heroStone, svg as glyphSvg } from '@/lib/glyphs';
 import { TitleCrew } from './cinematic/TitleCrew';
+import { TitleEarth } from './cinematic/TitleEarth';
 import { IntroFx } from '@/lib/intro/fx';
 import { yearOnTheWay, yearWords } from '@/lib/intro/warp';
 import { itemOf } from '@/lib/recipe-index';
@@ -77,7 +78,7 @@ const SKIPPABLE: Phase[] = ['collapse', 'tunnel', 'slow', 'reduced'];
 
 /** Spoken by the camera while it falls: [share of the tunnel's length, words]. */
 const TUNNEL_LINES: [number, string][] = [
-  [0.03, 'Ten thousand years.'],
+  [0.03, 'Back to the beginning.'],
   [0.36, 'Every tool was once a guess.'],
   [0.70, 'Hold on.'],
 ];
@@ -376,12 +377,10 @@ export function Landing({
       onPointerLeave={() => { fxRef.current?.leave(); resetReveal(); }}
       onPointerDown={() => { if (SKIPPABLE.includes(phaseRef.current)) skip(); }}
     >
+      {!gone && (phase === 'idle' || phase === 'collapse') && <TitleEarth />}
       <canvas ref={canvasRef} className="intro-canvas" aria-hidden="true" />
 
       <div className="landing-stage">
-        {showReturn && (
-          <p className="landing-kicker mono" role="status">You left the world here.</p>
-        )}
         <div className="landing-title">
           <h1 className="landing-q" ref={titleRef}>
             <span className="q-1">How did we</span>
@@ -394,13 +393,8 @@ export function Landing({
           <div className="landing-return">
             <p className="landing-last mono">
               <span>Last seen</span><b>{returning.era}</b>
-              <span>Latest discovery</span><b>{returning.latest}</b>
+              <span>Last made</span><b className="landing-recent">{(returning.recent.length ? returning.recent.slice(0, 3) : [returning.latest]).map((n, i) => <i key={i}>{n}</i>)}</b>
             </p>
-            {returning.recent.length > 1 && (
-              <p className="landing-recent mono" aria-label="Last discoveries">
-                {returning.recent.slice(0, 3).map((n, i) => <span key={i}>{n}</span>)}
-              </p>
-            )}
           </div>
         ) : (
           <>
@@ -435,8 +429,8 @@ export function Landing({
         </div>
       </div>
 
-      {/* reduced motion: the journey as a still strip, oldest first */}
-      <ol className="intro-strip" aria-label="A journey through time, oldest first" aria-hidden={phase !== 'reduced'}>
+      {/* reduced motion: the journey as a still strip, from today back */}
+      <ol className="intro-strip" aria-label="A journey through time, from today back to the first tools" aria-hidden={phase !== 'reduced'}>
         {strip.map((n, i) => (
           <li key={n.id} style={{ transitionDelay: `${i * 240}ms` }}>
             <span className="strip-art" dangerouslySetInnerHTML={{ __html: n.art }} />

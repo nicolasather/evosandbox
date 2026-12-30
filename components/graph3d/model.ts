@@ -5,14 +5,15 @@ import type { Discovery } from '@/lib/types';
 /* THE GRAPH IN SPACE, as numbers. Time runs outwards: the first materials stand in the middle and every ring is a little later.
    Inside a ring a thing stands as near as it can to what it is made from, so crafting lines run outwards instead of across. */
 
-/** room between two things: wide, so that a full graph is a country one flies over and not a carpet (owner, 30/12/2026; it was 1.6) */
-export const GAP = 3;
+/** Room between two things. The owner asked for more of it twice (30/12/2026: 1.6, then 3): two neighbours never touch, and a line between them can be
+    followed with the eye. What one sees at once is decided by `FIRST` in scene.ts, not by this. */
+export const GAP = 6.4;
 export interface Spot { id: string; x: number; y: number; z: number; r: number; a: number }
 export interface Space { nodes: readonly Discovery[]; at: Pick<ReadonlyMap<string, number>, 'get' | 'has'>; spots: readonly Spot[]; radius: number; eras: readonly { id: string; name: string; r: number }[] }
 
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 4294967296; };
 /** How high the bowl stands at a distance from the middle: round in the middle, a gentle slope far out. */
-export const bowl = (r: number): number => (0.0021 * r * r) / (1 + r / 150);
+export const bowl = (r: number): number => (0.00105 * r * r) / (1 + r / 300);
 
 export function buildSpace(nodes0: readonly Discovery[], eras: readonly { id: string; name: string }[], isMajor: (id: string) => boolean): Space {
   const nodes = sortDiscoveries([...nodes0]), at = new Map(nodes.map((n, k) => [n.id, k]));

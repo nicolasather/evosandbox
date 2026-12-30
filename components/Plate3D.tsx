@@ -444,7 +444,6 @@ export function Plate3D({
           : <Glyph node={node} plate={variant === 'exhibit'} locked={locked} sw={variant === 'exhibit' ? 1.6 : undefined} />}
       </span>
       <canvas ref={canvasRef} aria-hidden="true" />
-      {variant === 'exhibit' && live && <span className="p3d-hint mono" aria-hidden="true">Drag to turn</span>}
     </div>
   );
 }

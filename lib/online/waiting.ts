@@ -16,9 +16,5 @@ export const CHATTER: readonly (readonly ['kip' | 'vex' | 'orra', string])[] = [
   ['orra', 'Bone needs something sharp. I have said nothing.'], ['kip', 'If they are good, we shake hands. If we are good, we shake hands slower.'], ['vex', 'I told everybody you are the best. No pressure.'], ['orra', 'I looked up "patience". It is a long article.'], ['kip', 'The fire is going out. Metaphorically. We have no fire yet.'],
   ['vex', 'What if the opponent is ALSO waiting for the opponent?'], ['orra', 'Four pieces give ten pairs, counting doubles. You are welcome.'], ['kip', 'Good time to go through what goes with fibre.'], ['vex', 'I blinked. Did we win?'],
 ];
-/** after a while the honest advice: a friend with the code is quicker than luck */
-export function adviceAt(ms: number): string | null {
-  return ms > 90_000 ? 'Nobody so far. A friend with a room code is the quickest way to a race: cancel and press Open a room.' : ms > 35_000 ? 'Quiet right now. You can leave this open: the title of the browser tab tells you when somebody comes.' : null;
-}
 /** The i-th of a list, in an order of its own for each wait, never the same one twice in a row. Pure. */
 export const pickAt = <T,>(list: readonly T[], i: number, seed: number): T => list[(seed + i * 7) % list.length];

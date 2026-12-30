@@ -17,23 +17,28 @@ export interface GraphScene {
   setTrace(id: string | null, t: Trace | null): void;
   /** show what is not found yet, as points without a name */ setStars(on: boolean): void;
   flyTo(id: string): void;
-  fit(all?: boolean, instant?: boolean): void;
+  /** The whole of it. `near`: only as far away as two neighbours stay well apart on the screen, however much is found. */
+  fit(all?: boolean, instant?: boolean, near?: boolean): void;
   frame(t: number, dt: number): void;
   start(): void; stop(): void; dispose(): void;
 }
 const SEG = 18;
 /** how much wider things stand than when the distances below were chosen */
 const WIDE = GAP / 1.6;
+/** the first look: so many px between two neighbours in the middle of the picture. The rest lies outside, a drag away. */
+const FIRST = 100;
+/** what is not found yet is a sprinkle, not a carpet: about so many px from one to the next, however far away one is */
+const SPRINKLE = 40;
 /** so many lines and stems at once at most; with fewer than that in the whole graph all are drawn, always */
 const MOST_LINES = 7000, MOST_STEMS = 2200, MANY = 5000;
 /* every age has the colour of what it was made of: ochre, ember, hide, grain, clay, gold, bronze, ink, iron, copper wire, phosphor, glass */
 const TINTS: Readonly<Record<string, string>> = { origins: '#d9b88f', fire: '#f08a4b', settlement: '#c99a6b', agriculture: '#b9c46a', civilization: '#e0c48a', trade: '#f0cf5e', metallurgy: '#d98d5a', science: '#8fb3d9', industry: '#b7a9a0', electric: '#f2dc8c', computing: '#7fd1b0', network: '#79b8ee', games: '#d58ac0', simulation: '#a99cf0' };
 const NODE_VERT = `attribute vec4 look; attribute float mark; attribute vec3 tint; uniform float uDpr,uPx,uTrace,uStars,uT,uWave,uDot; varying vec4 vC; varying float vK; varying float vS; varying float vG;
 void main(){ vec4 v=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*v; float known=look.x,major=look.y,seed=fract(position.x*12.98+position.z*78.23); float tr=step(.5,mark);
- float w=known>.5?(major>.5?1.15:.66):.22+.06*look.w; float px=max(w*uPx/-v.z,known>.5?(major>.5?6.:uDot):mix(1.3,look.w>.5?4.2:3.2,uStars))*(1.+.35*tr*uTrace); px=min(px,64.); vG=known>.5?(px<3.?1.5:2.3):1.; vS=px; gl_PointSize=px*vG*uDpr;
+ float w=known>.5?(major>.5?1.5:.86):.26+.07*look.w; float px=max(w*uPx/-v.z,known>.5?(major>.5?6.:uDot):mix(1.3,look.w>.5?4.2:3.2,uStars))*(1.+.35*tr*uTrace); px=min(px,64.); vG=known>.5?(px<3.?1.5:2.3):1.; vS=px; gl_PointSize=px*vG*uDpr;
  float wave=exp(-pow((length(position.xz)-uWave)*.22,2.)); float tw=.72+.28*sin(uT*(.6+seed)+seed*40.);
  vec3 c=known>.5?mix(tint,vec3(1.,.93,.82),major*.35):mix(tint,vec3(1.),.34)*(look.w>.5?1.35:1.12); if(mark>2.5)c=vec3(1.);
- float a=known>.5?1.:mix(.1,(look.w>.5?1.:.85)*tw,uStars)+wave*mix(.12,.5,uStars); a*=mix(1.,known>.5?mix(.18,1.,tr):.3,uTrace); vC=vec4(c*(1.+wave*.35),min(a,1.)); vK=known>.5?(major>.5?2.:1.):(look.w>.5?3.:0.); }`;
+ float a=known>.5?1.:mix(.1,(look.w>.5?1.:.85)*tw,uStars)+wave*mix(.12,.5,uStars); a*=mix(1.,known>.5?mix(.18,1.,tr):.3,uTrace); /* thinned out by how close they would stand; what can be made now always stays */ if(known<.5&&look.w<.5){float gap=${GAP.toFixed(2)}*uPx/-v.z;a*=smoothstep(look.z-.04,look.z+.04,clamp(gap*gap/${(SPRINKLE * SPRINKLE).toFixed(1)},.012,1.1));} vC=vec4(c*(1.+wave*.35),min(a,1.)); vK=known>.5?(major>.5?2.:1.):(look.w>.5?3.:0.); }`;
 /* finds are small lit solids: a cut gem for a great invention, a bead for the rest; what is still to be found is a point of light */
 const NODE_FRAG = `varying vec4 vC; varying float vK; varying float vS; varying float vG; void main(){ vec2 q=(gl_PointCoord*2.-1.)*vG; q.y=-q.y; float gem=step(1.5,vK)*step(vK,2.5); float r=mix(length(q),(abs(q.x)+abs(q.y)*.82)*.95,gem); float e=2.2/max(vS,2.2); float o=1.-smoothstep(1.-e,1.,r);
  if(vK<.5||vK>2.5){ float ring=vK>2.5?smoothstep(.45,.45+e,r):1.; float a=vC.a*o*mix(1.,ring,step(5.,vS)); if(a<.01)discard; gl_FragColor=vec4(vC.rgb,a); return; }
@@ -41,10 +46,10 @@ const NODE_FRAG = `varying vec4 vC; varying float vK; varying float vS; varying 
  float l=max(dot(n,normalize(vec3(-.5,.75,.6))),0.); vec3 c=vC.rgb*(.2+.95*l)+vec3(1.,.97,.9)*pow(l,gem>.5?7.:22.)*(gem>.5?.35:.6)+vC.rgb*.22*pow(1.-z,2.)*(1.-gem);
  float halo=exp(-max(r-1.,0.)*(gem>.5?2.6:3.4))*(gem>.5?.34:.2)*(1.-smoothstep(1.7,vG,length(q))); float a=max(o,halo)*vC.a; if(a<.008)discard; gl_FragColor=vec4(mix(vC.rgb,c,o),a); }`;
 /* a crafting line: a ribbon as wide on screen as we like, rising between the two things it joins, in the colours of both */
-const LINE_VERT = `attribute vec3 a; attribute vec3 b; attribute vec2 kind; attribute float mark; attribute vec3 ca; attribute vec3 cb; uniform vec3 uAt; uniform vec2 uView; uniform float uReach,uNear,uTrace,uDpr,uFar,uOpen,uR; varying vec4 vC; varying float vD; varying float vT; varying float vM; varying float vV; varying float vP;
+const LINE_VERT = `attribute vec3 a; attribute vec3 b; attribute vec2 kind; attribute float mark; attribute vec3 ca; attribute vec3 cb; uniform vec3 uAt; uniform vec2 uView; uniform float uReach,uNear,uCalm,uTrace,uDpr,uFar,uOpen,uR; varying vec4 vC; varying float vD; varying float vT; varying float vM; varying float vV; varying float vP;
 vec3 P(float t){ float l=distance(a,b); vec3 m=(a+b)*.5+vec3(0.,l*.2+.3,0.); return mix(mix(a,m,t),mix(m,b,t),t); }
 void main(){ float t=position.x; vec3 p=P(t); vec4 c0=projectionMatrix*modelViewMatrix*vec4(p,1.),c1=projectionMatrix*modelViewMatrix*vec4(P(t+.02),1.);
- float ends=1.-smoothstep(uReach*.3,uReach*.8,min(distance(a,uAt),distance(b,uAt))); /* lines that only pass by stay faint */ float near=uNear*(1.-smoothstep(uReach*.35,uReach,distance(p,uAt)))*(.1+.9*ends); float base=max(near*.7,kind.x*.42*uFar); float tr=step(.5,mark); float al=mix(base,mix(base*.05,mark<1.5?.95:.62,tr),uTrace);
+ float ends=1.-smoothstep(uReach*.3,uReach*.8,min(distance(a,uAt),distance(b,uAt))); /* lines that only pass by stay faint */ float near=uNear*(1.-smoothstep(uReach*.35,uReach,distance(p,uAt)))*(.1+.9*ends)*uCalm*mix(1.,.1,smoothstep(26.,120.,distance(a,b))); /* a long thread is only hinted at, or a stone with a thousand children hides them all */ float base=max(near*.7,kind.x*.42*uFar); float tr=step(.5,mark); float al=mix(base,mix(base*.05,mark<1.5?.95:.62,tr),uTrace);
  vec3 c=mix(mix(ca,cb,t),vec3(.85,.82,.76),.12); if(mark>.5)c=mix(c,mark<1.5?vec3(1.,.66,.33):mix(vec3(.74,.84,.97),cb,.3),uTrace); vC=vec4(c,al); vT=t; vM=tr*uTrace; vV=position.y; vP=fract(a.x*3.17+b.z*1.73);
  /* when the tab opens the lines run out from the first fire, one after the other, in the order of the ages */ vD=clamp((uOpen-length(b.xz)/uR*2.6-vP*.5)/.9,0.,1.); vC.a=al=max(al,.55*smoothstep(0.,.1,vD)*(1.-smoothstep(.9,2.6,uOpen-length(b.xz)/uR*2.6-vP*.5))); if(vD<=0.)al=0.;
  if(al<.012){gl_Position=vec4(2.,2.,2.,1.);return;}
@@ -57,13 +62,13 @@ const DUST_FRAG = `varying vec3 vP; uniform sampler2D tRing; uniform float uT,uR
 void main(){ float r=length(vP.xz),q=r/uR,th=atan(vP.z,vP.x)-uT*.006; if(q>1.12)discard; vec2 s=vec2(cos(th-r*uK*.022),sin(th-r*uK*.022))*r*uK; float c=fb(s*.05+7.),d=fb(s*.16+c*2.2); float arm=.5+.5*cos(3.*(th-r*uK*.022)+c*5.); float a=smoothstep(.24,.78,d*.62+c*.5)*(.4+.6*arm); vec3 k=texture2D(tRing,vec2(clamp(q,0.,1.),.5)).rgb;
  a*=(1.-smoothstep(.82,1.1,q))*(.6+.6*exp(-q*3.)); vec3 col=k*a*.46+vec3(1.,.62,.3)*exp(-q*q*70.)*.2; col*=(1.-.42*uStars)*(1.-.55*uTrace)*(1.-.72*uClose); col+=k*exp(-pow((r-uWave)*.3,2.))*.07*(1.-uClose); gl_FragColor=vec4(col,1.); }`;
 
-export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: string) => boolean, rarity: (id: string) => number, on: { tags(t: GraphTag[]): void; hover(id: string | null, x: number, y: number): void; pick(id: string | null): void; lost(): void }, /** without the graphics card: the same graph, drawn with a pen */ byHand = false): GraphScene | null {
+export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: string) => boolean, on: { tags(t: GraphTag[]): void; hover(id: string | null, x: number, y: number): void; pick(id: string | null): void; lost(): void }, /** without the graphics card: the same graph, drawn with a pen */ byHand = false): GraphScene | null {
   const frame = (t: number, dt: number) => api.frame(t, dt), label = '3D graph of your discoveries. Drag to turn, scroll to fly in, click a thing to see what it was made from.';
   const solid = byHand ? null : createStage(box, frame, { onLost: on.lost, name: 'graph', label }), plain = byHand ? createFlatStage(box, frame, { label }) : null, stage = solid ?? plain;
   if (!stage) return null;
   const { canvas, size, keep } = stage, still = reducedMotion();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.05, Math.max(900, space.radius * 8)), N = space.spots.length;
-  const u = { uDot: { value: 3.2 }, uK: { value: Math.min(1, 420 / Math.max(12, space.radius)) }, uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 }, uOpen: { value: still ? 99 : 0 } };
+  const u = { uDot: { value: 3.2 }, uK: { value: Math.min(1, 420 / Math.max(12, space.radius)) }, uDpr: { value: 1 }, uPx: { value: 1 }, uTrace: { value: 0 }, uStars: { value: 0 }, uWave: { value: 0 }, uClose: { value: 0 }, uR: { value: Math.max(12, space.radius) }, uT: { value: 0 }, uAt: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) }, uReach: { value: 1 }, uCalm: { value: 1 }, uNear: { value: 0 }, uFar: { value: 1 }, uOpen: { value: still ? 99 : 0 } };
 
   /* things */
   const pos = new Float32Array(N * 3); space.spots.forEach((s, i) => { pos[i * 3] = s.x; pos[i * 3 + 1] = s.y; pos[i * 3 + 2] = s.z; });
@@ -114,7 +119,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
     const w = size.w, h = size.h, px = h / (2 * Math.tan((camera.fov * Math.PI) / 360)), out: GraphTag[] = [], wide = w > 760, taken: [number, number, number, number][] = wide ? [[0, 0, 400, 210], [0, h - 100, 290, h]] : []; // room for the words and the buttons
     const free = (x0: number, y0: number, x1: number, y1: number) => { for (const t of taken) if (x0 < t[2] && x1 > t[0] && y0 < t[3] && y1 > t[1]) return false; taken.push([x0, y0, x1, y1]); return true; };
     const tr = trace.to > 0.5, cand: { i: number; x: number; y: number; z: number; s: number }[] = [], step = Math.exp(ld.x);
-    if (many && !tr) { closeBy = majors.slice(); near.around(eye.x, eye.z, 78, i => { if (isFound[i] && look[i * 4 + 1] < 0.5) closeBy.push(i); }); if (hover >= 0) closeBy.push(hover); }
+    if (many && !tr) { closeBy = majors.slice(); near.around(eye.x, eye.z, 26 * WIDE, i => { if (isFound[i] && look[i * 4 + 1] < 0.5) closeBy.push(i); }); if (hover >= 0) closeBy.push(hover); }
     for (const i of tr ? (hover >= 0 && mark[hover] < 0.5 ? [...lit, hover] : lit) : many ? closeBy : found) {
       if (!isFound[i]) continue; const m = tr ? mark[i] : 0; if (tr && m < 0.5 && i !== hover) continue;
       v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(camera.matrixWorldInverse); const z = -v.z; if (z < 0.4) continue;
@@ -129,7 +134,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
       const x = (v.x * 0.5 + 0.5) * w, y = (0.5 - v.y * 0.5) * h, tw = e.name.length * 9 + 14; if (v.z < 1 && x > 20 && x < w - tw / 2 && y > 60 && y < h - 40 && free(x - tw / 2, y - 12, x + tw / 2, y + 12)) out.push({ id: e.id, kind: 'era', x, y, tile: 0, tone: 'plain', dim: tr ? 0.35 : 1 });
     }
     for (const c of cand) {
-      if (out.length > 64) break; const m = tr ? mark[c.i] : 0, id = space.spots[c.i].id, big = (1.5 * px) / c.z, tile = big > 26 || m > 2.5 ? clamp(big, 34, 104) : 0, tw = space.nodes[c.i].n.length * 7 + 10;
+      if (out.length > 64) break; const m = tr ? mark[c.i] : 0, id = space.spots[c.i].id, big = (GAP * 0.5 * px) / c.z, tile = big > 26 || m > 2.5 ? clamp(big, 36, 104) : 0, tw = space.nodes[c.i].n.length * 7 + 10;
       const ok = tile ? free(c.x - Math.max(tile, tw) / 2, c.y - tile / 2, c.x + Math.max(tile, tw) / 2, c.y + tile / 2 + 19) : free(c.x - 6, c.y - 9, c.x + tw + 10, c.y + 9);
       if (ok || c.i === hover || m > 2.5) out.push({ id, kind: 'item', x: c.x, y: c.y, tile, tone: m > 2.5 ? 'focus' : tr && m > 1.5 ? 'down' : tr && m > 0.5 ? 'up' : look[c.i * 4 + 1] > 0.5 ? 'major' : 'plain', dim: tr && m > 0.5 && m < 2.5 && !direct.has(c.i) ? 0.62 : 1 });
     }
@@ -138,7 +143,7 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
   let direct = new Set<number>(), made: number[] = [], closeBy: number[] = [];
   const pickAt = (x: number, y: number, reach: number): number => {
     const w = size.w, h = size.h, px = h / (2 * Math.tan((camera.fov * Math.PI) / 360)); let best = -1, bs = 1e9;
-    const all = stars.to >= 0.5, look1 = (i: number) => { v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(camera.matrixWorldInverse); const z = -v.z; if (z < 0.4) return; const r = Math.max(reach, ((isFound[i] ? 0.7 : 0.13) * px) / z), dd = Math.hypot(w / 2 - side.x * w + (v.x * px) / z - x, h / 2 - (v.y * px) / z - y); if (dd > r) return; const s = dd / r + (isFound[i] ? 0 : 1.2) + z * 0.002; if (s < bs) { bs = s; best = i; } };
+    const all = stars.to >= 0.5, look1 = (i: number) => { v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(camera.matrixWorldInverse); const z = -v.z; if (z < 0.4) return; const r = Math.max(reach, ((isFound[i] ? 0.7 : 0.13) * px) / z), dd = Math.hypot(w / 2 - side.x * w + (v.x * px) / z - x, h / 2 - (v.y * px) / z - y); if (dd > r) return; if (!isFound[i] && look[i * 4 + 3] < 0.5 && look[i * 4 + 2] > ((GAP * px) / z) ** 2 / SPRINKLE ** 2) return; /* thinned out: nothing is there to point at */ const s = dd / r + (isFound[i] ? 0 : 1.2) + z * 0.002; if (s < bs) { bs = s; best = i; } };
     // of a great many only those round the point of the bowl under the hand, and what is lit
     const p = N > MANY ? under(x, y) : null;
     if (p) { const z = eye.distanceTo(p), wide = (Math.max(reach, 26) * z) / px + 4 + 4 / Math.max(0.1, Math.sin(el.x)); near.around(p.x, p.z, wide, i => { if (all || isFound[i]) look1(i); }); for (const i of trace.to > 0.5 ? lit : majors) look1(i); }
@@ -193,15 +198,15 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
     const m = Math.min(first.length, lit.length + majors.length); lit.slice(0, m).forEach((i, k) => { first[k] = i; }); for (let k = lit.length; k < m; k++) first[k] = majors[k - lit.length]; ng.setDrawRange(0, m); ng.getIndex()!.needsUpdate = true;
   }
   /** how much of each field is drawn: all of it near by, some of it far away */
-  function thin() { if (N <= MANY * 2) return; for (const f of fields) { const z = Math.max(1, Math.hypot(f.x - eye.x, f.y - eye.y, f.z - eye.z) - f.r); f.p.geometry.setDrawRange(0, Math.ceil(f.n * clamp((200 / z) ** 1.6, 0.14, 1))); } }
+  function thin() { if (N <= MANY * 2) return; for (const f of fields) { const z = Math.max(1, Math.hypot(f.x - eye.x, f.y - eye.y, f.z - eye.z) - f.r); f.p.geometry.setDrawRange(0, Math.ceil(f.n * clamp((420 / z) ** 1.6, 0.14, 1))); } }
 
   const api: GraphScene = {
     eye: () => all.map(g => g.to),
     look(at) { at.forEach((x, i) => all[i]?.set(x)); u.uOpen.value = 99; }, // it was open already: the lines do not grow again
     setFound(ids, routes, ready) {
       found = []; isFound = new Uint8Array(N);
-      space.spots.forEach((s, i) => { const k = ids.has(s.id); if (k) { found.push(i); isFound[i] = 1; } const q = i * 4; look[q] = k ? 1 : 0; look[q + 3] = ready.has(s.id) ? 1 : 0; if (!dressed) { look[q + 1] = isMajor(s.id) ? 1 : 0; look[q + 2] = rarity(s.id); } }); dressed = true;
-      ng.getAttribute('look').needsUpdate = true; few = 1 - sstep(140, 420, found.length); many = found.length > MANY; u.uDot.value = 3.2;
+      space.spots.forEach((s, i) => { const k = ids.has(s.id); if (k) { found.push(i); isFound[i] = 1; } const q = i * 4; look[q] = k ? 1 : 0; look[q + 3] = ready.has(s.id) ? 1 : 0; if (!dressed) { look[q + 1] = isMajor(s.id) ? 1 : 0; look[q + 2] = (Math.imul(i ^ 0x5bd1e995, 2654435761) >>> 0) / 4294967296; } }); dressed = true;
+      ng.getAttribute('look').needsUpdate = true; few = 1 - sstep(140, 420, found.length); many = found.length > MANY; u.uCalm.value = 1 - 0.78 * sstep(150, 3000, found.length); u.uDot.value = 3.2;
       majors = found.filter(i => look[i * 4 + 1] > 0.5); { const k = Math.ceil(found.length / 2500); sample = many ? found.filter((_, i) => i % k === 0) : []; }
       const pairs: number[] = []; for (const [r, from] of routes) { const b = space.at.get(r); if (b === undefined) continue; for (const f of from) { const a = space.at.get(f); if (a !== undefined && a !== b) pairs.push(a, b); } }
       net = new Lines(pairs, N); stamp = new Uint32Array(net.n); turn = 0; litLines = []; asked = null; // whoever sets the finds sets the trace after them
@@ -221,17 +226,17 @@ export function createGraphScene(box: HTMLElement, space: Space, isMajor: (id: s
     setStars(on2) { stars.to = on2 ? 1 : 0; if (still) stars.set(stars.to); },
     flyTo(id) { leave(); const i = space.at.get(id); if (i === undefined) return; touched = now + 6; cx.to = pos[i * 3]; cy.to = pos[i * 3 + 1]; cz.to = pos[i * 3 + 2]; for (const g of [cx, cy, cz, ld]) g.time = 0.5; { let far = 0; if (i === focus) for (const j of made) far = Math.max(far, Math.hypot(pos[j * 3] - pos[i * 3], pos[j * 3 + 2] - pos[i * 3 + 2])); ld.to = lim(Math.log(far ? clamp(far * 2.7, 11 * WIDE, 64 * WIDE) : Math.min(Math.exp(ld.to), 17 * WIDE))); } // near enough to read it, far enough to see what it was made from
       el.to = clamp(el.to, 0.35, 0.9); if (still) for (const g of all) g.set(g.to); },
-    fit(everything, instant) {
-      leave();
+    fit(everything, instant, close) {
+      leave(); const most = close ? (GAP * (size.h || box.clientHeight || 900)) / (2 * Math.tan((camera.fov * Math.PI) / 360)) / FIRST : Infinity;
       const n = everything || !found.length ? N : found.length, k = Math.min(n - 1, Math.floor(n * 0.97)), r = Math.max(5 * WIDE, space.spots[n === N ? k : found[k]]?.r ?? space.radius); // they stand in order, the middle first
-      cx.to = cz.to = 0; cy.to = bowl(r) * 0.35; ld.to = lim(Math.log(r * 2.15)); el.to = 0.68; for (const g of [cx, cy, cz, ld]) g.time = 0.4; if (instant || still) for (const g of all) g.set(g.to); touched = 0;
+      cx.to = cz.to = 0; cy.to = bowl(Math.min(r, most / 2.15)) * 0.35; ld.to = lim(Math.log(Math.min(r * 2.15, most))); el.to = 0.68; for (const g of [cx, cy, cz, ld]) g.time = 0.4; if (instant || still) for (const g of all) g.set(g.to); touched = 0;
     },
     frame(t, dt) {
       now = t; u.uT.value = still ? 0 : t; if (u.uOpen.value < 99) u.uOpen.value += Math.min(dt, 0.05); // slow machines see the lines grow too
       if (!ptr.size && (spin.a || spin.e)) { az.to += spin.a * dt * 60; el.to = clamp(el.to + spin.e * dt * 60, 0.12, 1.5); const k = Math.exp(-dt * 4); spin.a *= k; spin.e *= k; if (Math.abs(spin.a) + Math.abs(spin.e) < 1e-5) spin = { a: 0, e: 0 }; }
       if (!still && t - touched > 6 && !ptr.size) az.to += dt * 0.02 * (trace.to > 0.5 ? 0.5 : 1);
       for (const g of all) { g.step(dt); if (g.time > 0.24 && g.still) g.time = g === ld ? 0.2 : 0.24; } trace.step(dt); side.step(dt); stars.step(dt); u.uStars.value = stars.x; u.uWave.value = still ? -99 : ((t * 9) % (space.radius * 1.5)) - 10; /* a slow ring of light runs outwards, as time does */ if (Math.abs(az.x) > 50) { const k = az.x - wrap(az.x); az.x -= k; az.to -= k; }
-      const d = place(); u.uTrace.value = trace.x; u.uDpr.value = solid?.renderer.getPixelRatio() ?? 1; u.uPx.value = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); u.uView.value.set(size.w, size.h); u.uAt.value.copy(target); u.uReach.value = Math.max(5 * WIDE, d * 0.62) + few * 200 * WIDE; u.uClose.value = sstep(64 * WIDE, 20 * WIDE, d); u.uDot.value = many ? 3.2 - 1.6 * sstep(120, 700, d) : 3.2; sky.position.copy(eye); gather(d); thin(); u.uNear.value = Math.max(u.uClose.value, few * (1 - 0.68 * stars.x)); u.uFar.value = 0.55 + 0.45 * sstep(20 * WIDE, 70 * WIDE, d);
+      const d = place(); u.uTrace.value = trace.x; u.uDpr.value = solid?.renderer.getPixelRatio() ?? 1; u.uPx.value = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); u.uView.value.set(size.w, size.h); u.uAt.value.copy(target); u.uReach.value = Math.max(5 * WIDE, d * 0.62) + few * 200 * WIDE; u.uClose.value = sstep(64 * WIDE, 20 * WIDE, d); u.uDot.value = many ? 3.2 - 1.6 * sstep(250, 1500, d) : 3.2; sky.position.copy(eye); gather(d); thin(); u.uNear.value = Math.max(u.uClose.value, few * (1 - 0.68 * stars.x)); u.uFar.value = 0.55 + 0.45 * sstep(20 * WIDE, 70 * WIDE, d);
       if (solid) solid.renderer.render(scene, camera);
       else if (plain) drawFlat({ pen: plain.pen, w: size.w, h: size.h, camera, side: side.x, pos, look, tint, mark, found: many ? shownThings : found, isFound, ends: shown, lineMark: shownMark, rings, at: target, reach: u.uReach.value, near: u.uNear.value, far: u.uFar.value, trace: trace.x, stars: stars.x, open: u.uOpen.value, R: u.uR.value, floor });
       tags();

@@ -12,6 +12,8 @@ import type { SoundId } from './types';
 
 const KEY = 'evo.craft.sound';
 const VOL_KEY = 'evo.craft.volume';
+/** the last volume that could be heard */
+const WAS_KEY = 'evo.craft.volume.was';
 const EVENT = 'evo:craft-sound';
 /** The master gain at full volume: everything is quiet by design. */
 const MASTER_GAIN = 0.34;
@@ -26,6 +28,8 @@ export function soundEnabled(): boolean {
 }
 export function setSoundEnabled(on: boolean) {
   try { window.localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* storage blocked */ }
+  // switched on means heard: a volume that was drawn down to nothing comes back to what it was
+  if (on && getVolume() === 0) { let was = NaN; try { was = parseFloat(window.localStorage.getItem(WAS_KEY) ?? ''); } catch { /* storage blocked */ } setVolume(was > 0 ? was : 0.6); return; }
   window.dispatchEvent(new Event(EVENT));
 }
 /** 0–1, what the player set with the volume control (1 = the designed level). */
@@ -39,7 +43,7 @@ export function getVolume(): number {
 }
 export function setVolume(v: number) {
   const n = Math.max(0, Math.min(1, v));
-  try { window.localStorage.setItem(VOL_KEY, String(n)); } catch { /* storage blocked */ }
+  try { window.localStorage.setItem(VOL_KEY, String(n)); if (n > 0) window.localStorage.setItem(WAS_KEY, String(n)); } catch { /* storage blocked */ }
   if (ctx && master) master.gain.setTargetAtTime(MASTER_GAIN * n, ctx.currentTime, 0.03);
   window.dispatchEvent(new Event(EVENT));
 }

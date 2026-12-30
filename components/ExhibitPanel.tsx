@@ -206,7 +206,6 @@ export function ExhibitPanel({
           <div style={{ width: 52, height: 52, margin: '0 auto 16px', opacity: 0.4 }}>
             <Glyph node={{ id: 'stone', vis: 'cobble', cat: 'material' }} />
           </div>
-          <p className="mono">Select a discovery<br />to open its exhibit</p>
         </div>
       </aside>
     );

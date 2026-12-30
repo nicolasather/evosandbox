@@ -169,7 +169,7 @@ void main(){
   float near_=clamp(nb*1.3+nl*.9,0.,2.6);float k=mix(mix(1.,.35+gr*.9,.5),.07+2.3*near_*near_,uTowns)*exp(clamp(n0.x*1.6+n1.x*1.1,-1.6,1.6))*(1.-mount*.72)*(1.-dry*.45*(1.-smoothstep(.1,.5,nb)));
   float hv=max(cr.r>.004?(cr.r+log(max(k,.02))/2.302585/6.4771)*land:0.,cr.g*(1.-land));hv=clamp(hv*(1.-ice),0.,1.);
   float grey=dot(alb,vec3(.35,.45,.2));vec3 plain=mix(vec3(.004,.007,.012),vec3(.02,.021,.024)+grey*.16+max(dot(nL,normalize(vec3(-.4,.7,.5)*.4+p)),0.)*.022,land)+vec3(.05,.055,.06)*edge*(1.-ice)*.5;
-  vec3 hc=mix(vec3(.07,.012,.02),vec3(.26,.022,.02),smoothstep(.1,.44,hv));hc=mix(hc,vec3(.8,.1,.02),smoothstep(.44,.63,hv));hc=mix(hc,vec3(1.35,.5,.05),smoothstep(.63,.78,hv));hc=mix(hc,vec3(1.8,1.62,1.1),smoothstep(.79,.95,hv));
+  vec3 hc=mix(vec3(.004,.05,.022),vec3(.012,.2,.06),smoothstep(.1,.36,hv));hc=mix(hc,vec3(.12,.42,.03),smoothstep(.36,.5,hv));hc=mix(hc,vec3(.8,.52,.0),smoothstep(.5,.65,hv));hc=mix(hc,vec3(.95,.19,.0),smoothstep(.66,.78,hv));hc=mix(hc,vec3(.72,.008,.012),smoothstep(.78,.89,hv)); /* green, yellow, red */
   float st=hv*6.4771,sl=max(fwidth(st),1e-4),iso=(1.-smoothstep(.0,1.3,abs(fract(st+.5)-.5)/sl))*step(.6,st)*(1.-smoothstep(.12,.5,sl)); /* a line at every ten times as many */
   vec3 hm=mix(plain,hc,smoothstep(.04,.3,hv)*(.6+.4*smoothstep(.2,.5,hv)))+hc*iso*.22;
   if(uPoint.w>0.){float a=acos(clamp(dot(p,uPoint.xyz),-1.,1.));hm+=vec3(.95,.93,.88)*exp(-pow((a-.03)/max(px*1.4,.0016),2.))*uPoint.w;}

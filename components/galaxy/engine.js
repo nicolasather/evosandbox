@@ -68,7 +68,7 @@ function flight(D0, w0, w1) { const r = 1.25, r2 = r * r; if (D0 < 1e-7 * Math.m
   const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * D0 * D0) / (2 * w0 * r2 * D0), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * D0 * D0) / (2 * w1 * r2 * D0), L = b => -Math.asinh(b), r0 = L(b0), S = (L(b1) - r0) / r;
   return { S, at: s => ({ q: clamp(w0 / r2 * (Math.sinh(r * s) / Math.cosh(r * s + r0)) / D0, 0, 1), w: w0 * Math.cosh(r0) / Math.cosh(r * s + r0) }) }; }
 function flyTo(p, dist, el) { const d = Math.exp(eye.ld); drift(eye.base, d, T0); drift(p.base, d, T1); const a = eye.base.clone().sub(p.base).add(eye.loc).add(T0).sub(T1); systemOf(p); spot(p, dist, T2);
-  const f = flight(a.distanceTo(T2), d, dist); eye.fly = { a, f, T: calm ? .01 : clamp(f.S * .34, 1.1, 8.5), t: 0, dist }; eye.place = p; eye.base.copy(p.base); eye.loc.copy(a); eye.pan.set(0, 0, 0); eye.spin = 0; if (el !== undefined) eye.tEl = el; $('hint').dataset.off = '1'; scan.dirty = dirty = true; }
+  const f = flight(a.distanceTo(T2), d, dist); eye.fly = { a, f, T: calm ? .01 : clamp(f.S * .34, 1.1, 8.5), t: 0, dist }; eye.place = p; eye.base.copy(p.base); eye.loc.copy(a); eye.pan.set(0, 0, 0); eye.spin = 0; if (el !== undefined) eye.tEl = el; scan.dirty = dirty = true; }
 
 const state = { now: now0, sun: now0 ? 0 : .94, k: now0 ? NOW : 2, shown: 2, play: false, follow: false, days: 0, rate: .1 };
 /* where the Earth tab's model ends and this one begins: the same width of space on the screen */
@@ -180,7 +180,7 @@ document.addEventListener('visibilitychange', wake, on);
 const angles = () => [eye.az - Math.PI / 2, eye.el];
 
 /* ───────── hands ───────── */
-const pts = new Map(); let pinch = 0, moved = 0, mid = null, downAt = 0; const off = () => { $('hint').dataset.off = '1'; };
+const pts = new Map(); let pinch = 0, moved = 0, mid = null, downAt = 0; const off = () => { };
 function slide(dx, dy) { const s = 2 * Math.exp(eye.ld) * Math.tan(cam.fov * Math.PI / 360) / H; T0.setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(-dx * s); T1.setFromMatrixColumn(cam.matrixWorld, 1).multiplyScalar(dy * s); state.follow = false; if (!eye.fly) eye.pan.add(T0).add(T1); scan.dirty = true; }
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); held = true; if (pts.size === 1) moved = 0; downAt = performance.now(); eye.spin = 0; off(); $('found').hidden = true; root.focus({ preventScroll: true }); });

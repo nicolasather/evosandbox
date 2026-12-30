@@ -74,8 +74,6 @@ export class IntroFx {
   private frozenSpeed = 0;
   private travel = 0; private ramp = 0; private ramp0 = 1; private bx = 0; private by = 0;
   private hx = 0; private hy = 0; private lookX = 0; private lookY = 0; private glowK = 0;
-  /** Recent pointer positions: the fading comet tail behind the cursor. */
-  private trail: { x: number; y: number; t: number }[] = [];
   private rings: number[] = [0, 0.13, 0.27, 0.41, 0.55, 0.68, 0.82, 0.93];
   /** Fires when collapse, tunnel or slow finish on their own. */
   onModeEnd: ((m: FxMode) => void) | null = null;
@@ -254,7 +252,7 @@ export class IntroFx {
     };
     step();
   }
-  reset() { this.trail = []; this.travel = 0; this.ramp = 0; this.bx = 0; this.by = 0; this.fade = 1; this.flies = []; this.warp = []; this.bokeh = []; this.setMode('idle', 0); }
+  reset() { this.travel = 0; this.ramp = 0; this.bx = 0; this.by = 0; this.fade = 1; this.flies = []; this.warp = []; this.bokeh = []; this.setMode('idle', 0); }
 
   private setMode(m: FxMode, ms: number) { this.mode = m; this.t = 0; this.modeMs = ms; }
 
@@ -285,7 +283,7 @@ export class IntroFx {
     this.attS += ((this.att ? 1 : 0) - this.attS) * 0.08;
 
     switch (this.mode) {
-      case 'idle': this.drawDust(dt, 0); this.drawTrail(); break;
+      case 'idle': this.drawDust(dt, 0); break;
       case 'collapse': this.drawCollapse(dt); break;
       case 'tunnel': this.drawTunnel(dt); break;
       case 'slow': this.drawSlow(dt); break;
@@ -293,24 +291,6 @@ export class IntroFx {
     }
     g.globalAlpha = 1;
   };
-
-  /** A tapering comet behind the pointer that fades out over ~0.6 s. */
-  private drawTrail() {
-    if (this.quality === 'low' || !this.hasPointer) { this.trail.length = 0; return; }
-    const g = this.g, now = this.clock;
-    const last = this.trail[this.trail.length - 1];
-    if (!last || Math.hypot(last.x - this.sx, last.y - this.sy) > 3) this.trail.push({ x: this.sx, y: this.sy, t: now });
-    while (this.trail.length && now - this.trail[0].t > 620) this.trail.shift();
-    g.lineCap = 'round';
-    for (let i = 1; i < this.trail.length; i++) {
-      const a = this.trail[i - 1], b = this.trail[i];
-      const life = 1 - (now - b.t) / 620;
-      if (life <= 0) continue;
-      g.strokeStyle = `rgba(${i % 7 === 0 ? OCHRE : BONE},${(life * 0.42).toFixed(3)})`;
-      g.lineWidth = 0.6 + life * 2.6;
-      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-    }
-  }
 
   /* ── idle dust ───────────────────────────────────────────────────── */
 
@@ -460,7 +440,7 @@ export class IntroFx {
     g.rotate((this.bx / this.w) * 0.55 + Math.sin(u * 5.2) * 0.012 * u);
     g.translate(-this.w / 2, -this.h / 2);
     // the walls: by the card when there is one, with a pen otherwise. They open out of the point the title fell into.
-    const gl = this.drawGl(dt, easeOut3(clamp(this.t / 1300, 0, 1)) * 1.12, 0, u);
+    const gl = this.drawGl(dt, easeOut3(clamp(this.t / 1300, 0, 1)) * 1.12, 0, 1 - u);
     this.onTravel?.(u);
     if (!gl) { this.drawWalls(1); this.drawRings(dt, 1); this.drawBokeh(dt, 1); this.drawWarp(dt, 1); }
     this.drawFlies(u);
@@ -535,7 +515,7 @@ export class IntroFx {
     g.rotate((this.bx / this.w) * 0.55);
     g.translate(-this.w / 2, -this.h / 2);
     // with walls: the camera flies out of the mouth of the tunnel, and the world is there
-    const gl = this.drawGl(dt, 1.12, easeOut3(k), 1);
+    const gl = this.drawGl(dt, 1.12, easeOut3(k), 0);
     if (!gl) { this.drawWalls(1 - k); this.drawRings(dt, 1 - k); this.drawBokeh(dt, 1 - k); this.drawWarp(dt, 1 - k * 0.25); }
     this.drawWarpNear(dt, gl ? (1 - k) * 0.6 : 1 - k * 0.25);
     g.restore();

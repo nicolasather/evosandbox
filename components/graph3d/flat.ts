@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 export interface FlatView {
   pen: CanvasRenderingContext2D; w: number; h: number; camera: THREE.PerspectiveCamera; /** how far the picture is moved aside, share of the width */ side: number;
-  pos: Float32Array; /** four numbers for each: found, major, rarity, can be made now */ look: Float32Array; tint: Float32Array; mark: Float32Array; found: readonly number[]; isFound: Uint8Array;
+  pos: Float32Array; /** four numbers for each: found, major, a dice throw of its own, can be made now */ look: Float32Array; tint: Float32Array; mark: Float32Array; found: readonly number[]; isFound: Uint8Array;
   ends: readonly (readonly [number, number])[]; lineMark: Float32Array; rings: readonly { r: number; y: number; colour: string }[];
   at: THREE.Vector3; reach: number; near: number; far: number; trace: number; stars: number; open: number; R: number; /** the height of the disc under a thing */ floor(i: number): number;
 }
@@ -54,7 +54,7 @@ export function drawFlat(k: FlatView): void {
   const d = (i: number) => Math.hypot(pos[i * 3] - k.at.x, pos[i * 3 + 1] - k.at.y, pos[i * 3 + 2] - k.at.z); let drawn = 0;
   for (let i = 0; i < k.ends.length && drawn < MOST_LINES; i++) {
     const [a, b] = k.ends[i], m = k.lineMark[i] ?? 0, grown = clamp01((k.open - (Math.hypot(pos[b * 3], pos[b * 3 + 2]) / k.R) * 2.6) / 0.9); if (!grown) continue;
-    const close = Math.min(d(a), d(b)), near = k.near * (1 - step(k.reach * 0.35, k.reach, close)) * (0.1 + 0.9 * (1 - step(k.reach * 0.3, k.reach * 0.8, close))), great = look[a * 4 + 1] && look[b * 4 + 1] ? 1 : look[b * 4 + 1] ? 0.45 : 0, base = Math.max(near * 0.7, great * 0.42 * k.far), al = base + ((m ? (m < 1.5 ? 0.95 : 0.62) : base * 0.05) - base) * tr; if (al < 0.02) continue;
+    const close = Math.min(d(a), d(b)), near = k.near * (1 - step(k.reach * 0.35, k.reach, close)) * (0.1 + 0.9 * (1 - step(k.reach * 0.3, k.reach * 0.8, close))) * (1 - 0.78 * step(150, 3000, k.found.length)) * (1 - 0.9 * step(26, 120, Math.hypot(pos[a * 3] - pos[b * 3], pos[a * 3 + 2] - pos[b * 3 + 2]))), great = look[a * 4 + 1] && look[b * 4 + 1] ? 1 : look[b * 4 + 1] ? 0.45 : 0, base = Math.max(near * 0.7, great * 0.42 * k.far), al = base + ((m ? (m < 1.5 ? 0.95 : 0.62) : base * 0.05) - base) * tr; if (al < 0.02) continue;
     const l = Math.hypot(pos[a * 3] - pos[b * 3], pos[a * 3 + 1] - pos[b * 3 + 1], pos[a * 3 + 2] - pos[b * 3 + 2]), A = of(a), B = of(b), M = P((pos[a * 3] + pos[b * 3]) / 2, (pos[a * 3 + 1] + pos[b * 3 + 1]) / 2 + l * 0.2 + 0.3, (pos[a * 3 + 2] + pos[b * 3 + 2]) / 2); if (!A || !B || !M) continue;
     drawn++; g.globalAlpha = al * grown; g.strokeStyle = m && tr > 0.3 ? (m < 1.5 ? '#ffa854' : '#c4d8f8') : colour(b, 0.12); g.lineWidth = m && tr > 0.3 ? 2.4 : 1.3; g.beginPath(); g.moveTo(A.x, A.y); g.quadraticCurveTo(M.x, M.y, B.x, B.y); g.stroke();
   }

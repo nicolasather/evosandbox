@@ -36,8 +36,6 @@
 .read h2 { margin: 0 0 8px; font: 400 clamp(36px, 4.6vw, 64px)/1 var(--fs-display); letter-spacing: -.01em; }
 .read .says { font-size: 18px; line-height: 1.4; color: #fbf6ec; margin-bottom: 8px; }
 .read p { margin: 0; font-size: 15.5px; line-height: 1.5; color: #e4ddd0; }
-.go { pointer-events: auto; display: flex; align-items: center; gap: 12px; margin: 10px 0 18px; padding: 11px 14px 12px 20px; font: 600 16px/1.2 var(--fs-ui); color: #15120d; background: radial-gradient(130% 110% at 50% -48%, rgba(255, 255, 255, .95), rgba(255, 252, 240, .5) 60%, transparent 61%), linear-gradient(#ffe6bd, #efc185 46%, #c98f45 62%, #ffd79a); border: 0; border-radius: 0; cursor: pointer; box-shadow: inset 0 1px 0 #fff, inset 0 -7px 9px -6px rgba(255, 246, 214, .95), 0 4px 0 #7d5727, 0 5px 0 rgba(255, 226, 170, .5), 0 10px 18px rgba(0, 0, 0, .5); transition: transform .08s, box-shadow .08s; } .go:hover { background: radial-gradient(130% 110% at 50% -48%, #fff, rgba(255, 255, 250, .7) 60%, transparent 61%), linear-gradient(#fff2d8, #ffd9a2 46%, #dfa65a 62%, #ffe6bb); } .go:active { transform: translateY(3px); box-shadow: inset 0 1px 0 #fff8e8, 0 1px 0 #7d5727, 0 3px 8px rgba(0, 0, 0, .5); }
-.go kbd { font: 600 12.5px/1 var(--fs-ui); padding: 4px 7px 5px; color: #4a3414; background: rgba(255, 250, 238, .7); box-shadow: 0 2px 0 rgba(90, 58, 18, .55); } .go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; } .go[aria-pressed='true'] { color: #f0ebe2; background: linear-gradient(#3a3027, #14110d); box-shadow: inset 0 1px 0 rgba(255, 248, 232, .3), 0 4px 0 #050403, 0 10px 18px rgba(0, 0, 0, .5); }
 /* how much of the road is filled */
 .meter { display: block; width: 230px; height: 9px; margin: 0 0 8px; background: #0c0a08; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255, 240, 214, .35); } .meter u { display: block; height: 100%; background: linear-gradient(#e8b878, #fffdf6 24%, #f6cf98 48%, #a96f2e 82%, #e9bd80); box-shadow: 0 0 10px rgba(255, 220, 160, .45); } .root[data-walk] .meter { opacity: 0; }
 /* on foot: a wide picture, and nothing that need not be read */
@@ -46,10 +44,8 @@
 .read p { transition: opacity .6s; } .root[data-walk] .read { top: calc(6.5vh + 22px); } .root[data-walk] .read p:last-child { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .stage::before, .stage::after, .read p { transition: none; } }
 .wait { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; margin: 0; font: 400 clamp(24px, 3vw, 38px)/1.2 var(--fs-display); color: #d3cdc1; pointer-events: none; animation: wait 1.2s .5s both; } @keyframes wait { from { opacity: 0; } }
-.hint { position: absolute; z-index: 3; left: 50%; bottom: 172px; transform: translateX(-50%); margin: 0; font-size: 15px; white-space: nowrap; pointer-events: none; transition: opacity .8s; padding: 9px 16px 10px; background: radial-gradient(120% 110% at 50% -50%, rgba(255, 246, 226, .46), rgba(255, 238, 208, .18) 59%, transparent 60%), linear-gradient(#3a332b, #100e0b 60%, #2b241c); box-shadow: inset 0 1px 0 rgba(255, 252, 242, .75), 0 3px 0 #060504, 0 12px 22px rgba(0, 0, 0, .45); } .hint[data-off] { opacity: 0; }
 /* no 3D: the same cards, simply in order */
 .root[data-flat] .stage { overflow: auto; cursor: auto; } .root[data-flat] .cards { position: static; display: flex; flex-wrap: wrap; gap: 14px; padding: 150px 24px 60px; pointer-events: auto; }
 .root[data-flat] .card { position: static; width: auto; height: auto; } .root[data-flat] .card::before, .root[data-flat] .gate { display: none; } .root[data-flat] .face { position: static; }
-@media (max-width: 720px) { .hint { bottom: 208px; font-size: 13.5px; } }
 /* the top bar slides over the page: the words make room for it */
 .read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); } :global(:root.immersive.top-show) .read { transform: translateY(var(--top)); }

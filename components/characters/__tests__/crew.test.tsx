@@ -182,7 +182,7 @@ describe('the stage', () => {
     metKip();
     render(<CharacterStage mode="decipher" gate={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Crew settings' }));
-    for (const label of ['Crew awake', 'Autonomous bench turns', 'Object pranks', 'Wrong-answer pranks', 'Play and skits', 'Speech bubbles', 'Reduce their motion']) {
+    for (const label of ['Crew awake', 'Autonomous bench turns', 'Object pranks', 'Play and skits', 'Speech bubbles', 'Reduce their motion']) {
       expect(screen.getByLabelText(new RegExp(label))).toBeInTheDocument();
     }
     fireEvent.click(screen.getByLabelText(/Object pranks/));

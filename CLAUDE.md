@@ -62,6 +62,10 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Tin nhỏ (27/12/2026): sự kiện thật ở `tools/news/minor.txt`; chuyện đời thường do mình đặt ở `tools/news/make_daily.py`, luôn ghi "A guess".
 - Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 0,5 giây mới mở (đổi 25/12/2026).
 
+- Yêu cầu của anh Tuấn 31/12/2026: KHÔNG đặt câu hướng dẫn ngắn lên màn hình (kiểu "Scroll to travel through time. Click a card to open it."); hướng dẫn chỉ nằm trong Help. Đường hầm mở đầu chạy từ 2026 VỀ khởi đầu. Timeline không có nút Walk. Tab Earth: mỗi lúc chỉ mở một nhóm số liệu, tối đa 5 số. Archive: bộ lọc thu gọn, mỗi lúc mở một danh sách. Tin chạy một tốc độ (`PACE`), không bao giờ nhanh hơn.
+- Hạng "Top x%" ở trò khởi động (Online) tính từ `supabase/online/0003_pace.sql`; không có trả lời của server thì hiện dấu gạch, không bịa số.
+- Giao diện: phải xem ảnh cỡ thật trước khi báo xong.
+
 ## Lệnh kiểm tra
 - `npm ci` (cài dependencies)
 - `npx tsc --noEmit`

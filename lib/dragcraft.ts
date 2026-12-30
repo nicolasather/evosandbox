@@ -119,6 +119,7 @@ export function armItemDrag(e: ReactPointerEvent<HTMLElement>, opts: DragCraftOp
     originEl.classList.add('dragging');
     const r = originEl.getBoundingClientRect();
     ghost = originEl.cloneNode(true) as HTMLElement;
+    ghost.classList.remove('dragging'); // what stays behind goes pale, not what is in the hand
     ghost.classList.add('fx-ghost', 'drag-ghost');
     ghost.removeAttribute('style');
     Object.assign(ghost.style, {

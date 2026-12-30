@@ -120,6 +120,7 @@ export function mix(newestFirst: readonly NewsEvent[]): NewsEvent[] {
   return out;
 }
 
+const byKeyboard = (el: Element): boolean => { try { return el.matches(':focus-visible'); } catch { return true; } };
 const calmNow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const Quip = ({ label, text }: { label: string; text: string }) => <><span className={css.kind} data-kind="joke">{label}</span><span className={css.topic}><i>A joke</i></span><span className={css.head}>{text}</span></>;
 
@@ -132,8 +133,11 @@ export function NewsTickerView({ events, active, room, year = 0, bench = null, a
   const recent = useMemo(() => mix(events.slice(-ROTATE_OVER).reverse()), [events]);
   const newest = events[events.length - 1];
   const on = active && recent.length > 0;
-  const [paused, setPaused] = useState(false);
-  const [open, setOpen] = useState(false);
+  /* the line stands still while the hand is on it, while the keyboard is on it, and while the paper is open; never longer. A button that was only clicked
+     still has the focus, and one that has gone (the paper was shut) never says that it lost it: neither may hold the line. */
+  const [over, setOver] = useState(false), [keys, setKeys] = useState(false), paused = over || keys;
+  const [open, setOpen] = useState(false), [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) { setWasOpen(open); setKeys(false); }
   const [from, setFrom] = useState<NewsEvent | undefined>();
   const [calm] = useState(calmNow);
 
@@ -171,7 +175,7 @@ export function NewsTickerView({ events, active, room, year = 0, bench = null, a
   if (!on) return null;
   return (
     <div className={css.ticker} data-open={open || undefined} data-alarm={alarm?.k} role="region" aria-label="World news" data-testid="news-ticker" data-wb-avoid="off"
-      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      onPointerEnter={() => setOver(true)} onPointerLeave={() => setOver(false)} onFocusCapture={e => setKeys(byKeyboard(e.target))} onBlurCapture={() => setKeys(false)}>
       <button type="button" className={css.label} data-alarm={alarm ? '' : undefined} aria-expanded={open} title="Read the news, one by one" onClick={() => { setFrom(undefined); setOpen(o => !o); }}>
         <i aria-hidden="true" />{alarm ? 'Breaking news' : 'World news'}
       </button>

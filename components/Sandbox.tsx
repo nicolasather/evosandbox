@@ -424,7 +424,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               onUse={id => s.place(id)}
               next={{ ...next, visible: !covered && !attention && !guiding }}
               stages={stages}
-              guiding={guiding}
             />
             <InventoryRail
               engine={engine}
@@ -510,7 +509,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         eraName={id => engine.db.eras.find(e => e.id === id)?.name ?? id} />
 
       {guiding && !attention && (
-        <SandboxGuide onFinish={() => setGuideOn(false)} combineKey={s.result?.key ?? 0} lastResult={s.result} made={made} start={guideFrom} />
+        <SandboxGuide onFinish={() => setGuideOn(false)} made={made} start={guideFrom} />
       )}
 
       {s.ending && (

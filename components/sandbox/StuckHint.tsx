@@ -34,7 +34,6 @@ export function StuckHint({ step, visible, onUse, onDismiss }: {
   }, [up, held, id, onDismiss]);
   if (!mounted) return null;
   const names = step?.items.map(n => n.n) ?? [];
-  const twice = step && step.items.length === 2 && step.items[0].id === step.items[1].id;
   return createPortal(
     <div className={styles.slot} role="status" aria-live="polite" data-next-step="">
       {step && visible && (
@@ -54,9 +53,6 @@ export function StuckHint({ step, visible, onUse, onDismiss }: {
               </span>
             ))}
           </div>
-          <p className={styles.how}>
-            {twice ? <>Bring two pieces of <b>{names[0]}</b> together.</> : <>Bring them together on the ground.</>}
-          </p>
           <i className={styles.left} data-held={held || undefined} aria-hidden="true" />
           <button type="button" className={styles.x} onClick={() => { setHeld(false); onDismiss(); }} aria-label="Not now">×</button>
           <span className="sr">{`Try this: ${names.join(' and ')}.`}</span>

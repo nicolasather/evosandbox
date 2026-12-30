@@ -46,7 +46,7 @@ const blend = (out: Look, to: Look, k: number) => { for (const n of Object.keys(
 const copy = (l: Look): Look => ({ ...l, a: [...l.a], b: [...l.b], haze: [...l.haze], sky: [...l.sky] });
 const RES = 4; // samples per unit of road
 
-export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle(): void; /** the walk began or ended */ walk?(on: boolean): void }): TimeScene | null {
+export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle?(): void; /** the walk began or ended */ walk?(on: boolean): void }): TimeScene | null {
   const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, name: 'road', gentle: true, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.56)) return false; level--; note(); return true; }, more: () => { if (pinned || level >= best) return false; level++; note(); return true; } });
   if (!stage) return null;
   /* 3 everything, 2 without focus and sun shafts and with simpler shadows, 1 without shadows, 0 the plain picture. It steps down by itself
@@ -277,11 +277,11 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   /* the hand */
   let held = false, ly = 0, lx = 0, lt = 0;
   const local = (e: PointerEvent) => { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const wheel = (e: WheelEvent) => { e.preventDefault(); setWalk(false); fling = 0; go.time = 0.34; const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY; go.to = clamp(go.to + clamp(dd * (e.deltaMode === 1 ? 33 : 1), -240, 240) * 0.02, 0, road.length); on.idle(); };
-  const down = (e: PointerEvent) => { if ((e.target as HTMLElement).closest('button,[role=slider]')) return; held = true; setWalk(false); fling = 0; const p = local(e); lx = p.x; ly = p.y; lt = performance.now(); canvas.setPointerCapture?.(e.pointerId); on.idle(); };
+  const wheel = (e: WheelEvent) => { e.preventDefault(); setWalk(false); fling = 0; go.time = 0.34; const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY; go.to = clamp(go.to + clamp(dd * (e.deltaMode === 1 ? 33 : 1), -240, 240) * 0.02, 0, road.length); on.idle?.(); };
+  const down = (e: PointerEvent) => { if ((e.target as HTMLElement).closest('button,[role=slider]')) return; held = true; setWalk(false); fling = 0; const p = local(e); lx = p.x; ly = p.y; lt = performance.now(); canvas.setPointerCapture?.(e.pointerId); on.idle?.(); };
   const move = (e: PointerEvent) => { const p = local(e); mx.to = (p.x / size.w) * 2 - 1; my.to = (p.y / size.h) * 2 - 1; if (!held) return; const d = ((p.y - ly) + (lx - p.x) * 0.6) * 0.018; go.to = clamp(go.to + d, 0, road.length); const n = performance.now(); fling = fling * 0.6 + (d / Math.max(0.008, (n - lt) / 1000)) * 0.4; lx = p.x; ly = p.y; lt = n; };
   const up = () => { if (held && performance.now() - lt > 90) fling = 0; fling = clamp(fling, -30, 30); held = false; };
-  const key = (e: KeyboardEvent) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 8, PageDown: -8 }[e.key]; if (d) go.to = clamp(go.to + d, 0, road.length); else if (e.key === 'Home') go.to = 0; else if (e.key === 'End') go.to = road.end; else return; setWalk(false); fling = 0; e.preventDefault(); e.stopPropagation(); on.idle(); };
+  const key = (e: KeyboardEvent) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 8, PageDown: -8 }[e.key]; if (d) go.to = clamp(go.to + d, 0, road.length); else if (e.key === 'Home') go.to = 0; else if (e.key === 'End') go.to = road.end; else return; setWalk(false); fling = 0; e.preventDefault(); e.stopPropagation(); on.idle?.(); };
   box.addEventListener('wheel', wheel, { passive: false }); box.addEventListener('pointerdown', down); box.addEventListener('pointermove', move); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
 
   let ready = false, over = false, warming: Promise<void> | null = null; for (const m of [glass, dark]) never(new THREE.Mesh(tufts.geometry, m)).visible = false; // so that `warm` finds them

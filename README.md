@@ -37,7 +37,7 @@ data, the Python tools and the design-system stylesheet — see
 | Framework | **Next.js 16**, App Router | every page is statically rendered |
 | Language | **TypeScript**, strict | |
 | Styling | **Tailwind CSS v4** + the shared design system | see [Styling](#styling) |
-| Components | **Vengeance UI** — `AnimatedNumber`, `StatsCounter`, `Kbd`, `LineHoverLink`, `FaqAccordion` | copied in from its registry; `components/vengeance/README.md` |
+| Components | **Vengeance UI** — `AnimatedNumber`, `Kbd`, `LineHoverLink`, `FaqAccordion` | copied in from its registry; `components/vengeance/README.md` |
 | Motion | **framer-motion** | drives the two animated Vengeance components |
 | Fonts | `next/font/google` — Instrument Serif, Archivo, JetBrains Mono | self-hosted at build time |
 | Lint | ESLint 9 flat config, `eslint-config-next` | Next 16 removed `next lint` |
@@ -255,7 +255,8 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   year; the base catalogue is not changed. Every great find there is required to open the next age and marked "A guess".
 - There is one beginning, the first stone. For one day (29/12/2026) a game could also begin in 2026, 2371 or 5118; such saves stay in the browser under `evo.sandbox.v1@now`,
   `@planet` and `@star` and go into "Save to a file" with the rest (`lib/save/file.ts`), but nothing plays them any more. The code is in the history before the commit "One beginning again".
-- Where people live, as a heat map: `lib/earth/crowd.ts` (pure), `components/kardashev/Crowd.tsx`, `tools/earth/build_crowd.py`.
+- Where people live, as a heat map: `lib/earth/crowd.ts` (pure), `components/kardashev/Crowd.tsx`, `tools/earth/build_crowd.py`. The colours (green, yellow, red) are in `earthShader.ts` and once more in the legend of `Crowd.module.css`.
+- The Earth behind the title: `lib/intro/limb.ts`, `components/cinematic/TitleEarth.tsx`. The hand of the bench: `components/fx/hand.ts`. The place in the world of the warm-up: op `pace` in `lib/online/server.ts`, `supabase/online/0003_pace.sql`.
 - More figures for all four tabs: `tools/earth/more.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/more.json`; `moreAt` in `story.ts`.
 - How people live, in the People tab: `tools/earth/folk.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/folk.json`; `folkAt` in `story.ts`. What stands after 2025 is a guess and shown as one.
 - The four dangers between today and Type I: `data/kardashev/trials.json`, `lib/kardashev/trials.ts`. The scale waits at each until enough safeguards are held; nothing is lost.

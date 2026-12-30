@@ -8,7 +8,6 @@ import { nextTry, UNSTEADY_MS } from './graph3d/again';
 import { canDraw3D } from './space/stage';
 import { spaceOf, traceOf, usedRoutes, usesOf } from './graph3d/model';
 import css from './graph3d/Graph.module.css';
-import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* ============================================================================
    GRAPH — every discovery as a place in space. The first materials stand in
@@ -27,7 +26,6 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
    again (graph3d/again.ts) until it comes back, with the eye where it was.
    ========================================================================== */
 
-const RAR = { common: 0, uncommon: 1, rare: 2, hidden: 3 } as const;
 const names = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
 const STARS = 'evo.graph.stars', NO_ROUTES: ReturnType<typeof usedRoutes> = new Map();
@@ -48,7 +46,6 @@ export function GraphView({
   onOpen: (id: string) => void;
 }) {
   const box = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), scene = useRef<GraphScene | null>(null), fresh = useRef(true), /** made anew under the player's eyes: the view does not move */ stay = useRef(false);
-  const touch = useCoarsePointer();
   /** how it is drawn: by the graphics card or by hand. A new object = the picture is made anew. */
   const [how, setHow] = useState<{ byHand: boolean }>({ byHand: false });
   /** when the picture was lost, how often 3D was asked for in vain, and where the eye was */
@@ -88,7 +85,7 @@ export function GraphView({
       }
       for (const [k, el] of pool) if (!keep.has(k)) { pool.delete(k); el.style.display = 'none'; idle.push(el); }
     };
-    const s = createGraphScene(box.current, space, id => engine.isMajor(id), id => RAR[engine.get(id)?.rar ?? 'common'] ?? 0, {
+    const s = createGraphScene(box.current, space, id => engine.isMajor(id), {
       tags,
       hover: (id, x, y) => { const el = tip.current; if (!el) return; const show = id && !engine.has(id); el.style.display = show ? 'block' : 'none'; if (show) { el.style.transform = `translate3d(${x + 14}px, ${y + 14}px, 0)`; el.textContent = `Not found yet. ${engine.db.eras.find(e => e.id === engine.get(id)?.era)?.name ?? ''}`; } },
       pick: id => { setPicked(id); if (id) open.current(id); },
@@ -107,7 +104,7 @@ export function GraphView({
   useEffect(() => {
     if (!scene.current) return; const ready = new Set(engine.makeable().filter(n => !n.hidden).map(n => n.id));
     const s = scene.current; if (!s) return;
-    s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true); } // first look: what the player has
+    s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true, true); } // first look: what the player has
   }, [engine, version, routes, space, how]);
   useEffect(() => { scene.current?.setTrace(chosen, trace); if (chosen && !stay.current) scene.current?.flyTo(chosen); stay.current = false; }, [chosen, trace, space, how]);
   useEffect(() => { scene.current?.setStars(stars); try { localStorage.setItem(STARS, stars ? '1' : '0'); } catch { /* private window: it simply is not remembered */ } }, [stars, active, space, how]);
@@ -132,11 +129,8 @@ export function GraphView({
           <>
             <p>{from.length ? <>Made from <em>{names(from)}</em></> : 'One of the things you started with, or that came by itself'}</p>
             <p>{trace.into.length ? <>Used directly in <strong>{trace.into.length} {trace.into.length === 1 ? 'find' : 'finds'}</strong>{trace.down.size > trace.into.length && `, and behind ${trace.down.size.toLocaleString('en-US')} in all`}</> : 'Nothing has been made from it yet'}</p>
-            {trace.cut && <p>A long story stands behind it. The nearest part is lit, and one thread all the way back.</p>}
           </>
-        ) : (
-          <p>The first materials stand in the middle and time runs outwards. {touch ? 'Pinch to fly in and the crafting lines light up. Tap a find to see its story.' : 'Scroll to fly in and the crafting lines light up. Click a find to see its story.'}</p>
-        )}
+        ) : null}
       </div>
       <div className={css.ctrl}>
         <button type="button" id="g-stars" aria-pressed={stars} onClick={() => setStars(!stars)}>{stars ? 'Hide' : 'Show'} what is still to be found</button>

@@ -77,8 +77,6 @@ interface Props {
   onSceneryHover?: (clientX: number, clientY: number) => void;
   /** Which parts of the workspace are on screen yet (lib/sandbox/stages.ts). Left out: all of them. */
   stages?: Stages;
-  /** The first-time guide is speaking: the bench keeps its own words back. */
-  guiding?: boolean;
   /** A bench that is not the solo game's (an online race). It keeps its ground here, its finds are nobody's progress,
    *  and a left click on a piece brings out another one like it, where the solo bench offers to read about it. */
   guest?: BenchPlace;
@@ -93,7 +91,7 @@ const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi 
 type Cluster = Body[];
 const sigOf = (c: Cluster) => c.map(b => b.uid).sort((x, y) => x - y).join('|');
 
-export function Workbench({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover, stages = ALL_STAGES, guiding = false, guest }: Props) {
+export function Workbench({ engine, active, onCombine, onBegin, onInspect, onScenery, onSceneryHover, stages = ALL_STAGES, guest }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const bodiesRef = useRef<HTMLDivElement>(null);
@@ -104,7 +102,6 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
   const selBodyRef = useRef<(() => void) | null>(null);
   const api = useRef<Api | null>(null);
 
-  const [empty, setEmpty] = useState(true);
   const [count, setCount] = useState(0);
   const [note, setNote] = useState<Note | null>(null);
   const [undoable, setUndoable] = useState(0);
@@ -842,7 +839,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       }
       stage.style.transform = `translate3d(${fx.shakeX.toFixed(2)}px, ${fx.shakeY.toFixed(2)}px, 0) scale(${zoom})`;
       const n = world.bodies.filter(b => !b.temp).length;
-      if (n !== bodiesN) { bodiesN = n; setEmpty(n === 0); setCount(n); dirty = true; }
+      if (n !== bodiesN) { bodiesN = n; setCount(n); dirty = true; }
     }
 
     /* ── input ────────────────────────────────────────────────────── */
@@ -1268,12 +1265,6 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
         <div className="wb-bodies" ref={bodiesRef} />
         <canvas className="wb-fx" ref={canvasRef} aria-hidden="true" />
       </div>
-
-      {empty && !guiding && (
-        <p className="wb-empty mono" aria-hidden="true">
-          <span>Put things on the ground.<br />{stages.has('undo') ? 'Bring two or more together.' : 'Bring two of them together.'}</span>
-        </p>
-      )}
 
       {note && (
         <p key={note.key} className={`wb-note wb-note-${note.tone}`} role="status" title="Right-click to close" onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setNote(null); }}>

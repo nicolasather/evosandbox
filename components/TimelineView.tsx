@@ -12,7 +12,6 @@ import { buildRoad, sureDate, yearAtRoad, type Sign, type Stop } from './timelin
 import { periodAt } from './timeline3d/periods';
 import { createTimeScene, type Placed, type TimeScene } from './timeline3d/scene';
 import css from './timeline3d/Timeline.module.css';
-import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
 /* ============================================================================
    TIMELINE — a road through time. The land, the road under the feet, the light
@@ -65,14 +64,11 @@ export function TimelineView({
     // version: the road fills in as the player finds more
     [engine, version, reach]); // eslint-disable-line react-hooks/exhaustive-deps
   const box = useRef<HTMLDivElement>(null), scene = useRef<TimeScene | null>(null), cards = useRef(new Map<string, HTMLElement>()), gates = useRef(new Map<string, HTMLElement>()), roadNow = useRef(road), head = useRef<HTMLElement>(null), /* cards passing behind the heading step back */ quiet = useRef({ x: 0, y: 0 }), first = useRef(true);
-  const touch = useCoarsePointer();
   const [at, setAt] = useState(() => Math.max(0, road.end - 5));
   const [flat, setFlat] = useState(false);
   const losses = useRef(0);
   const [take, setTake] = useState(0);
-  const [touched, setTouched] = useState(false);
   const [drawn, setDrawn] = useState(false);
-  const [walk, setWalk] = useState(false);
 
   const shown = useMemo(() => (flat ? road.stops : road.stops.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
   const veiled = useMemo(() => (flat ? [] : road.ahead.filter(p => p.s > at - BEHIND && p.s < at + SEEN)), [road, at, flat]);
@@ -82,7 +78,7 @@ export function TimelineView({
 
   const keep = useCallback<Keep>((id, el) => { if (el) cards.current.set(id, el); else cards.current.delete(id); }, []);
   const opener = useRef(onOpen); useEffect(() => { opener.current = onOpen; }, [onOpen]);
-  const open = useCallback((id: string) => { setTouched(true); opener.current(id); }, []);
+  const open = useCallback((id: string) => { opener.current(id); }, []);
   const place = useCallback(() => {
     const s = scene.current; if (!s) return; const o: Placed = { x: 0, y: 0, scale: 1, stem: 0, alpha: 1, near: 1 };
     for (const [id, el] of cards.current) {
@@ -101,24 +97,16 @@ export function TimelineView({
     const s = createTimeScene(box.current, {
       frame: () => { if (last < -1e8) setDrawn(true); placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
       lost: () => window.setTimeout(() => { if (++losses.current > 3) setFlat(true); else setTake(t => t + 1); }, 600), // lost again and again: the plain list, not a dead picture
-      idle: () => setTouched(true), walk: setWalk,
     });
     if (!s) { setFlat(true); return; }
     scene.current = s; s.setRoad(roadNow.current); const end = roadNow.current.end;
     s.travel(Math.max(0, end - 9), true); if (first.current) { first.current = false; s.travel(Math.max(0, end - 5)); }
     s.start();
-    return () => { scene.current = null; setWalk(false); s.dispose(); };
+    return () => { scene.current = null; s.dispose(); };
   }, [active, take]);
   useEffect(() => { roadNow.current = road; scene.current?.setRoad(road); }, [road]);
   // opening an exhibit from elsewhere travels to it
   useEffect(() => { const p = focusId ? byId.get(focusId) : undefined; if (active && p) scene.current?.travel(Math.max(0, p.s - 2.4)); }, [active, focusId]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new exhibit moves the traveller
-
-  // W: on foot, or stop
-  useEffect(() => {
-    if (!active || flat) return;
-    const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement | null; if (e.key.toLowerCase() !== 'w' || e.ctrlKey || e.metaKey || e.altKey || e.repeat || t?.closest('input,textarea,select,[contenteditable]')) return; setTouched(true); scene.current?.stroll(!walk); };
-    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
-  }, [active, flat, walk]);
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
   const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = periodAt(date).says;
@@ -128,7 +116,7 @@ export function TimelineView({
   const stops = useMemo(() => fitStops(road.gates.map(g => ({ at: Math.min(1, Math.max(0, g.s - 2.4) / span), text: g.name, era: g.era })).concat(road.length > 0 && road.years.length && road.years[road.years.length - 1].year > 2060 ? [{ at: Math.max(0, (road.years.find(q => q.year >= 2026)!.s - 2.4) / span), text: 'Today', era: 'today' }] : []).sort((a, b) => (a.era === 'today' ? -1 : b.era === 'today' ? 1 : a.at - b.at)), 'The beginning', 'Latest'), [road, span]);
 
   return (
-    <section className={`view${active ? ' on' : ''} ${css.root}`} id="v-time" role="tabpanel" aria-label="Timeline" data-flat={flat || undefined} data-walk={walk || undefined}>
+    <section className={`view${active ? ' on' : ''} ${css.root}`} id="v-time" role="tabpanel" aria-label="Timeline" data-flat={flat || undefined}>
       <div ref={box} className={css.stage}>
         <div className={css.cards}>
           {gatesShown.map(g => <div key={g.era} className={css.gate} aria-hidden="true" ref={el => { if (el) gates.current.set(g.era, el); else gates.current.delete(g.era); }}><span>{g.name}</span></div>)}
@@ -141,12 +129,10 @@ export function TimelineView({
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{says}</p>}
-        {!flat && <button type="button" className={css.go} aria-pressed={walk} onClick={() => { setTouched(true); scene.current?.stroll(!walk); }}>{walk ? 'Stop walking' : 'Walk'}{!touch && <kbd aria-hidden="true">W</kbd>}</button>}
         {found > 0 && !flat && <span className={css.meter} aria-hidden="true"><u style={{ width: `${(found / Math.max(1, all)) * 100}%` }} /></span>}
-        <p>{found ? <Count key={found} text={`${found} of ${all} great finds stand beside the road.`} run={active} /> : 'Make something great, and it will take its place beside the road.'}</p>
+        <p>{found ? <Count key={found} text={`${found} of ${all} great finds`} run={active} /> : 'No great finds yet'}</p>
       </header>
-      {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away solid bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
-      {!flat && <p className={css.hint} data-off={touched || undefined}>{touch ? 'Swipe to travel through time. Tap a card to open it.' : 'Scroll to travel through time. Click a card to open it.'}</p>}
+      {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away solid bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { scene.current?.travel(v * span); }} />}
     </section>
   );
 }

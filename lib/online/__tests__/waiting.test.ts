@@ -1,4 +1,4 @@
-import { cold, gapOf, lifeOf, strike, tickWarmUp, worth } from '../warmup';
+import { average, cold, gapOf, lifeOf, SOME, strike, tickWarmUp, topOf, worth } from '../warmup';
 import { CHATTER, HOLD_MS, holdLeft, pickAt, PLACES, waitClock } from '../waiting';
 
 test('cancelling is held back for the first five seconds, no longer', () => {
@@ -15,4 +15,12 @@ test('the warm-up: things come, are struck for points, and are gone when the rin
   s = strike(s, 0, 900); expect(s).toMatchObject({ score: 1, row: 1, hits: 1, sparks: [] }); expect(strike(s, 0, 950)).toBe(s);
   s = tickWarmUp(s, 2000, items, dice); s = tickWarmUp(s, 2000 + lifeOf(1), items, dice); expect(s).toMatchObject({ row: 0, missed: 1, score: 1 });
   expect(worth(4)).toBe(1); expect(worth(5)).toBe(2); expect(lifeOf(500)).toBeGreaterThan(1000); expect(gapOf(500)).toBeGreaterThan(400);
+});
+test('the average is the time from a thing coming to its being struck, once there are a few', () => {
+  let s = cold(0), now = 700; for (let i = 0; i < SOME; i++) { expect(average(s)).toBeNull(); s = tickWarmUp(s, now, ['a'], Math.random); s = strike(s, i, now + 400 + i * 100); now += 5000; }
+  expect(average(s)).toBe(600);
+});
+test('a share of the best is never better than it is', () => { expect(topOf(1, 1)).toBe(100); expect(topOf(1, 1000)).toBe(1); expect(topOf(38, 100)).toBe(38); expect(topOf(100, 100)).toBe(100); });
+test('two rings do not lie on each other', () => {
+  for (let round = 0; round < 40; round++) { let s = cold(0); for (let t = 700; t < 6000; t += 70) { s = tickWarmUp(s, t, ['a'], Math.random, { w: 1100, h: 200 }); s.sparks.forEach((p, i) => s.sparks.slice(i + 1).forEach(q => expect(Math.hypot((p.x - q.x) * 11, (p.y - q.y) * 2)).toBeGreaterThan(88))); } }
 });

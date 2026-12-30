@@ -64,6 +64,15 @@ export function setQualityPref(p: QualityPref) {
   if (isBrowser()) window.dispatchEvent(new Event(EVENT));
 }
 
+const WAS = 'evo.quality.was';
+/** Low detail on and off again. Off brings back what was chosen before it; where that, too, would be low, the middle one: a switch that is off must show it. */
+export function toggleLowDetail() {
+  if (qualityPref() !== 'low') { try { window.localStorage.setItem(WAS, qualityPref()); } catch { /* storage blocked */ } setQualityPref('low'); return; }
+  let was: string | null = null; try { was = window.localStorage.getItem(WAS); } catch { /* storage blocked */ }
+  const back: QualityPref = was === 'high' || was === 'medium' ? was : 'auto';
+  setQualityPref(back === 'auto' && detectQuality() === 'low' ? 'medium' : back);
+}
+
 /** The player asked for low detail (not merely a small device): no 3D background, plainer 3D views, no idle motion in the drawings. */
 export const lowDetail = (): boolean => qualityPref() === 'low';
 

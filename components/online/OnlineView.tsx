@@ -9,7 +9,7 @@ import { crewStore } from '@/lib/characters/store';
 import type { CharacterId } from '@/lib/characters/types';
 import { startSprings } from '@/lib/characters/physics';
 import { CHARACTERS } from '@/lib/characters/registry';
-import { adviceAt, CHATTER, HOLD_MS, holdLeft, pickAt, PLACES, waitClock } from '@/lib/online/waiting';
+import { CHATTER, HOLD_MS, holdLeft, pickAt, PLACES, waitClock } from '@/lib/online/waiting';
 import { START } from '@/lib/online/arena';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
@@ -26,12 +26,11 @@ const took = (ms: number) => `${Math.floor(ms / 60_000)}:${((ms % 60_000) / 1000
 
 /** What is going on elsewhere while one waits: where somebody is being looked for, and what the crew thinks of it. */
 function Meanwhile({ waited, seed, room }: { waited: number; seed: number; room?: boolean }) {
-  const [who, line] = pickAt(CHATTER, Math.floor(waited / 6500), seed), advice = room ? null : adviceAt(waited), place = pickAt(PLACES, Math.floor(waited / 3800), seed);
+  const [who, line] = pickAt(CHATTER, Math.floor(waited / 6500), seed), place = pickAt(PLACES, Math.floor(waited / 3800), seed);
   return (
     <div className="on-mean">
       {!room && <p className="on-look" key={place}><i aria-hidden="true" />{place}</p>}
       <p className="on-chat" key={line} data-who={who}><b>{CHARACTERS[who].name}</b>{line}</p>
-      {advice && <p className="on-advice">{advice}</p>}
     </div>
   );
 }
@@ -87,7 +86,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     const line = r.claiming ? 'You made it. Checking who was first.'
       : r.offline ? 'Connection lost. Keep going, it is trying again.'
         : r.quiet ? 'Your opponent has gone quiet. If they are gone for 30 seconds, you win.'
-          : mine === 0 ? 'Drag pieces together. Click one for another like it.' : null;
+          : null;
     return (
       <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
         {active && <RaceBoard db={engine.db} race={race} hud={(
@@ -114,11 +113,11 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         {lobby && (
           <header className="on-top">
             <h2>Race to make it first</h2>
-            <p className="on-lead">You both get the same four pieces and the same item to make. Whoever makes it first wins. After 10 minutes it is a draw.</p>
+            <p className="on-lead">Same four pieces, same goal, ten minutes</p>
           </header>
         )}
-        {looking && <header className="on-top"><h2>Looking for an opponent</h2><p className="on-lead">The race starts by itself as soon as somebody else looks for one too.</p></header>}
-        {room && <header className="on-top"><h2>Your room is open</h2><p className="on-lead">Your friend opens the Online tab, types this code and presses Join. The race starts by itself.</p></header>}
+        {looking && <header className="on-top"><h2>Looking for an opponent</h2></header>}
+        {room && <header className="on-top"><h2>Your room code</h2></header>}
         {counting && <header className="on-top"><h2>Get ready</h2></header>}
         {r.phase === 'done' && (
           <header className="on-top" role="status">
@@ -132,7 +131,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
 
         <div className="on-table" ref={table}>
           <Seat side="left" who="You" card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
-          {lobby ? <Dial engine={engine} target={null}><p className="on-under">Which item it is, you both learn when the race begins.</p></Dial>
+          {lobby ? <Dial engine={engine} target={null} />
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />
                 : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{name(r.target)}</h3><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
@@ -169,7 +168,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
             <button type="button" className="on-btn on-cancel" disabled={looking && held > 0} onClick={race.leave} style={{ '--hold': `${HOLD_MS}ms` } as React.CSSProperties}>
               {looking && held > 0 ? `Cancel in ${held}` : room ? 'Close the room' : 'Cancel'}
             </button>
-            {active && <WarmUp engine={engine} />}
+            {active && <WarmUp engine={engine} rank={race.pace} />}
           </>
         )}
 

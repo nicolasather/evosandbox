@@ -5,7 +5,7 @@ import { ALL_ERAS, LAST_KNOWN } from '@/lib/ages';
 import type { EraId } from '@/lib/types';
 import { overlaysFor } from '@/lib/scenefx/discoveryOverlays';
 import { sceneState } from '@/lib/scenefx/state';
-import { lowDetail, setQualityPref, subscribeQuality } from '@/lib/perf';
+import { lowDetail, toggleLowDetail, subscribeQuality } from '@/lib/perf';
 import { retentionBus } from '@/lib/retention/bus';
 import { PLACE_IDS } from './scene3d/ids';
 import { Scene3D } from './scene3d/Scene3D';
@@ -254,7 +254,7 @@ export function ScenePicker({ era }: { era: EraId }) {
       <button className="sp-btn" onClick={() => step(1)} aria-label="Next background">›</button>
       {solid && !low && <button className="sp-btn sp-3d" aria-pressed={!drawn} onClick={() => saveDraw(!drawn)} title={drawn ? 'Show this place in 3D' : 'Show the flat drawing (lighter for slow machines)'} aria-label="3D background">3D</button>}
       </>}
-      <button className="sp-btn sp-word" aria-pressed={low} onClick={() => setQualityPref(low ? 'auto' : 'low')} title="Low detail: a still, flat background and plainer 3D views. For slow machines." aria-label="Low detail">Low detail</button>
+      <button className="sp-btn sp-word" aria-pressed={low} onClick={toggleLowDetail} title="Low detail: a still, flat background and plainer 3D views. For slow machines." aria-label="Low detail">Low detail</button>
       <button className="sp-btn sp-word" aria-pressed={!off} onClick={() => saveOff(!off)} title={off ? 'Show the background' : 'Hide the background'} aria-label="Background">{off ? 'Background off' : 'Background on'}</button>
     </div>
   );

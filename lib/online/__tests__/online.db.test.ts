@@ -131,3 +131,15 @@ test('browser roles can neither read the table nor call a function', async () =>
     await db.exec('reset role');
   }
 });
+
+test('a hand is ranked among all that were counted, once for each seat', async () => {
+  await db.exec('delete from online_pace');
+  const a = await ask({ op: 'room' }), b = await ask({ op: 'room' }), c = await ask({ op: 'room' });
+  expect(await ask({ op: 'pace', ...seat(a), ms: 900 })).toEqual({ place: 1, of: 1 });
+  expect(await ask({ op: 'pace', ...seat(b), ms: 700 })).toEqual({ place: 1, of: 2 });
+  expect(await ask({ op: 'pace', ...seat(c), ms: 1200 })).toEqual({ place: 3, of: 3 });
+  expect(await ask({ op: 'pace', ...seat(c), ms: 800 })).toEqual({ place: 2, of: 3 });
+  expect(await ask({ op: 'pace', ...seat(c), ms: 800 })).toEqual({ place: 2, of: 3 });
+  expect(await ask({ op: 'pace', ...seat(a), key: b.key, ms: 500 })).toEqual({ error: 'gone' });
+  for (const ms of [5, 99999, 'x', null, 800.5]) expect(await ask({ op: 'pace', ...seat(a), ms })).toEqual({ error: 'bad_request' });
+});

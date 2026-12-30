@@ -99,7 +99,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const [maps, setMaps] = useState(0);
   /** goes up when the graphics driver dropped the Earth and a new one has to be made */
   const [take, setTake] = useState(0);
-  const [touched, setTouched] = useState(false);
+  const [, setTouched] = useState(false);
   /** how close the eye is to the Earth: the facts beside it come when one comes closer, and change near the ground */
   const [close, setClose] = useState<'far' | 'planet' | 'street'>('far'); const closeNow = useRef<'far' | 'planet' | 'street'>('far');
   /** how far back the player is looking; null = the present */
@@ -365,13 +365,12 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
         <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (
-        <TimeBar value={ahead !== null ? aheadPlace(ahead, now) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} stops={stops} first="First people" last="Type III" away={!!past || ahead !== null} bubble={ahead !== null ? `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : past ? yearText(year.year) : 'Slide through time'} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
+        <TimeBar value={ahead !== null ? aheadPlace(ahead, now) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} stops={stops} first="First people" last="Type III" away={!!past || ahead !== null} bubble={ahead !== null ? `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : yearText(year.year)} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
           label="The scale from 0 to 3. Slide left to see your world as it was, right of Now to see one possible future, up to a whole galaxy." valueText={ahead !== null ? `One possible future, around the year ${roadYear(ahead)}. ${roadAt(ahead).name}. Scale ${ahead.toFixed(3)}` : `${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); const q = onBar(v, now); setAt(q.past); look3(q.ahead); }} />
       )}
 
       <p ref={view} className={css.scale} />
       <p ref={credit} className={css.credit}>Sizes and distances are squeezed to fit. Planet maps: Solar System Scope, CC BY 4.0</p>
-      <p className={css.hint} data-off={touched || close !== 'far' || load !== 'ready' || undefined}>{touch ? 'Drag to turn. Pinch in as far as the streets, or out to the whole galaxy.' : 'Drag to turn. Scroll in as far as the streets, or out to the whole galaxy.'}</p>
     </section>
   );
 }

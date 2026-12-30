@@ -57,15 +57,16 @@ describe('Landing', () => {
     expect(onLanded).toHaveBeenCalledTimes(1);
   });
 
-  it('the still (reduced-motion) version lists the same discoveries oldest first, then hands over on its own', () => {
+  it('the still (reduced-motion) version lists the same discoveries from today back, then hands over on its own', () => {
     const onLanded = jest.fn();
     const { container } = render(<Landing db={dbWithHistory} gone={false} resumedCount={0} onBegin={() => {}} onLanded={onLanded} />);
     const items = Array.from(container.querySelectorAll('.intro-strip li')).map(li => li.textContent);
     expect(items.length).toBeGreaterThan(2);
-    expect(items[0]).toMatch(/Handaxe/);
-    expect(items[0]).toMatch(/1\.7 million years ago/);
-    expect(items.findIndex(t => /Pottery/.test(t ?? ''))).toBeGreaterThan(0);
-    expect(items.findIndex(t => /Wheel/.test(t ?? ''))).toBeGreaterThan(items.findIndex(t => /Pottery/.test(t ?? '')));
+    const last = items[items.length - 1];
+    expect(last).toMatch(/Handaxe/);
+    expect(last).toMatch(/1\.7 million years ago/);
+    expect(items.findIndex(t => /Wheel/.test(t ?? ''))).toBeGreaterThanOrEqual(0);
+    expect(items.findIndex(t => /Pottery/.test(t ?? ''))).toBeGreaterThan(items.findIndex(t => /Wheel/.test(t ?? '')));
     fireEvent.click(screen.getByRole('button', { name: /BEGIN/i }));
     expect(phase()).toBe('reduced');
     act(() => { jest.advanceTimersByTime(2600); });

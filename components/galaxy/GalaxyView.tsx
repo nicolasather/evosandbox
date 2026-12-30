@@ -24,7 +24,6 @@ export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...o
       <canvas data-g="sky" tabIndex={0} role="application" aria-label="3D model of the Milky Way. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, 0 shows the whole galaxy, slash goes to the search box, Escape goes back to the Earth." />
       <div data-g="names" aria-hidden="true" />
       <section data-g="card" hidden><h2 data-g="n" /><p data-g="also" /><p data-g="d" /><p data-g="s" /><p data-g="t" /></section>
-      <p data-g="hint">Drag to turn, scroll to zoom. Click a name or a star to go there.</p>
       <div data-g="foot">
         <div data-g="row">
           {/* one box to go anywhere; a click into it offers well-known places, and what is known and what is a guess */}

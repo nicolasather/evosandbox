@@ -1,23 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import type { CombineResult } from '@/lib/types';
+import { useEffect, useRef } from 'react';
 import { benchSpawn } from '@/lib/craft/bus';
 import { markGuideDone, type GuideVariant } from '@/lib/sandbox/guideStore';
 
 /* ============================================================================
-   FIRST-TIME GUIDE — one short line at a time in the empty part of the screen,
-   and a piece of wood that shows the move. No cards, no slides, nothing to
-   press: each line stays three seconds (a right click sends it away sooner),
-   and the first one comes back when the player has not moved for a while.
-
-     0  the first pair      wood travels onto the stone, over and over
-     1  a pair of your own  after the first find, and then it is over
+   FIRST-TIME GUIDE — without a word (owner, 30/12/2026: no short instructions on
+   the screen). A piece of wood travels onto the stone, over and over, until the
+   player has made a first thing.
    ========================================================================== */
-
-type Step = 'pair' | 'own';
-/** how long a line stays, and how long the player may do nothing before the first one comes back */
-export const LINE_MS = 3000, AGAIN_MS = 9000;
 
 const HL = 'sx-guide-hl';
 
@@ -32,8 +23,10 @@ function CarryWood() {
       if (!live) return;
       const from = document.querySelector('#inv [data-id="wood"] .g, #inv [data-id="wood"] .glyph-host svg, #inv [data-id="wood"]')?.getBoundingClientRect();
       const to = document.querySelector('.wb-body')?.getBoundingClientRect();
+      // what travels is the wood itself: its own drawing, as it lies in the inventory
+      const art = document.querySelector('#inv [data-id="wood"] svg'), box = el.firstElementChild; if (art && box && !box.firstChild) box.append(art.cloneNode(true));
       if (held || !from?.width || !to?.width) { timer = window.setTimeout(loop, 500); return; }
-      const x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, x1 = to.left + to.width / 2 - to.width * 0.34, y1 = to.top + to.height * 0.42;
+      const x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, x1 = to.left + to.width / 2 - to.width * 0.3, y1 = to.top + to.height * 0.36;
       const at = (x: number, y: number, s = 1) => `translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,0) scale(${s})`;
       anim = el.animate([
         { transform: at(x0 + 26, y0 + 34, 1.15), opacity: 0, offset: 0 },
@@ -60,12 +53,9 @@ function CarryWood() {
   );
 }
 
-export function SandboxGuide({ onFinish, combineKey, lastResult, made, start = 0, variant = 'main' }: {
+export function SandboxGuide({ onFinish, made, start = 0, variant = 'main' }: {
   /** Ends the guide; it is then never shown automatically again. */
   onFinish: () => void;
-  /** Changes every time the player makes a combine attempt. */
-  combineKey: number;
-  lastResult: (CombineResult & { key: number }) | null;
   /** Discoveries made so far. */
   made: number;
   /** Discoveries made when this guide was started (a replay by an advanced player starts its count there). */
@@ -73,46 +63,24 @@ export function SandboxGuide({ onFinish, combineKey, lastResult, made, start = 0
   /** Which completion flag to use. */
   variant?: GuideVariant;
 }) {
-  const since = made - start;
-  const step: Step = since <= 0 ? 'pair' : 'own';
-  const failed = step === 'pair' && lastResult?.status === 'fail' ? combineKey : 0;
-  /** the line that has had its time (or was sent away) */
-  const [gone, setGone] = useState('');
-  const line = `${step}-${failed}`, up = gone !== line;
-
+  const over = made > start;
   const finish = useRef(() => {});
   useEffect(() => { finish.current = () => { markGuideDone(variant); onFinish(); }; });
+  useEffect(() => { if (over) finish.current(); }, [over]);
 
-  // a line stays three seconds; the first comes back while there is still nothing made, the last one ends the guide
+  // the stone of the opening may be gone (a reload, a cleared bench): the wood needs one on the ground
   useEffect(() => {
-    if (since >= 2) { finish.current(); return; }
-    const t = window.setTimeout(() => { if (step === 'own') finish.current(); else setGone(up ? line : ''); }, up ? LINE_MS : AGAIN_MS);
-    return () => window.clearTimeout(t);
-  }, [since, step, line, up]);
-
-  // the stone of the opening may be gone (a reload, a cleared bench): the first line needs one on the ground
-  useEffect(() => {
-    if (step !== 'pair' || document.querySelector('.wb-body')) return;
+    if (over || document.querySelector('.wb-body')) return;
     const t = window.setTimeout(() => { if (!document.querySelector('.wb-body')) benchSpawn('stone'); }, 700);
     return () => window.clearTimeout(t);
-  }, [step]);
+  }, [over]);
 
-  // the one thing a line points at
+  // the one thing it is about
   useEffect(() => {
-    if (step !== 'pair') return;
+    if (over) return;
     const el = document.querySelector<HTMLElement>('#inv [data-id="wood"]'); el?.classList.add(HL);
     return () => { el?.classList.remove(HL); };
-  }, [step]);
+  }, [over]);
 
-  return (
-    <aside className="sx-guide" role="region" aria-label="Introduction" data-step={step} data-gone={up ? undefined : ''}
-      onContextMenu={e => { e.preventDefault(); if (step === 'own') finish.current(); else setGone(line); }}>
-      {step === 'pair' && <CarryWood />}
-      {up && <p className="sx-guide-text" key={line} aria-live="polite" title="Right-click to close">
-        {step === 'pair' && (failed ? <>Not those two. Put <b>Wood</b> on the <b>Stone</b>.</> : <>Put the <b>Wood</b> on the <b>Stone</b>.</>)}
-        {step === 'own' && <>You made something new. <br />Now try two things of your own.</>}
-      </p>}
-      {up && <button type="button" className="sx-guide-skip" onClick={() => finish.current()}>Skip</button>}
-    </aside>
-  );
+  return over ? null : <aside className="sx-guide" aria-hidden="true"><CarryWood /></aside>;
 }

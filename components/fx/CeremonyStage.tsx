@@ -191,7 +191,7 @@ export function CeremonyStage({ node, onDone }: { node: Discovery; onDone: () =>
         <h2 className="cer-name" aria-label={node.hidden && step < 4 ? undefined : node.n}>{name}</h2>
         <p className="cer-meta mono">{era} · {node.hidden && step < 5 ? '—' : node.date}</p>
         <p className={cn('cer-ev mono', !ev.verified && 'need')}>{ev.text}</p>
-        <p className="cer-go mono">Tap to continue</p>
+        <p className="cer-go mono">Continue</p>
       </div>
     </div>,
     document.body,

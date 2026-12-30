@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Glyph } from './Glyph';
-import { StatsCounter } from './vengeance/stats-counter';
+import { Count } from './Count';
 import { LineHoverLink } from './vengeance/line-hover-link';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/lib/format';
@@ -71,6 +71,11 @@ export function ArchiveView({
   const [tab, setTab] = useState<Tab>('collection');
   const [filter, setFilter] = useState<Filter>('all');
   const [era, setEra] = useState<string | null>(null);
+  /** the figures at the top run up from nothing each time the tab is opened */
+  const [opens, setOpens] = useState(active ? 1 : 0), [was, setWas] = useState(active);
+  if (was !== active) { setWas(active); if (active) setOpens(n => n + 1); }
+  /** which of the two lists of filters is unfolded: never both, and none until it is asked for */
+  const [unfold, setUnfold] = useState<'type' | 'era' | null>(null);
   // the first entries, then more each time the player asks; the filters always look through the whole catalogue
   const [limit, setLimit] = useState(PAGE);
   const s = engine.stats();
@@ -83,12 +88,13 @@ export function ArchiveView({
   const list = useMemo(() => { void version; return archiveList(engine, filter, era, reach); }, [engine, version, era, filter, reach]);
   const eraNames = useMemo(() => new Map<string, string>(engine.db.eras.map(e => [e.id, e.name])), [engine]);
 
-  const stats: [string, React.ReactNode][] = [
-    ['discoveries', <StatsCounter key="c" value={s.core} />],
-    ['hidden finds', <StatsCounter key="h" value={s.hidden} suffix={` / ${s.hiddenTotal}`} />],
-    ['routes found', <StatsCounter key="r" value={s.routesFound} suffix={` / ${s.routesTotal}`} />],
-    ['within reach', <StatsCounter key="w" value={reach.size} />],
-    ['eras reached', <StatsCounter key="e" value={s.eras} suffix={` / ${s.eraTotal}`} />],
+  const n = (v: number) => v.toLocaleString('en-US');
+  const stats: [string, string][] = [
+    ['discoveries', `${n(s.core)}`],
+    ['hidden finds', `${n(s.hidden)} / ${n(s.hiddenTotal)}`],
+    ['routes found', `${n(s.routesFound)} / ${n(s.routesTotal)}`],
+    ['within reach', `${n(reach.size)}`],
+    ['eras reached', `${n(s.eras)} / ${n(s.eraTotal)}`],
   ];
 
   const filters: [Filter, string][] = [
@@ -119,7 +125,7 @@ export function ArchiveView({
         <h2 className="arch-title">Archive</h2>
         <div className="arch-stats">
           {stats.map(([k, v]) => (
-            <div className="stat" key={k}><b>{v}</b><span className="mono">{k}</span></div>
+            <div className="stat" key={k}><b className="num"><Count text={v} run={opens} /></b><span className="mono">{k}</span></div>
           ))}
         </div>
         <div className="arch-row">
@@ -138,19 +144,28 @@ export function ArchiveView({
         </div>
         {tab === 'collection' && (
           <>
-            <div className="chip-row">
-              {filters.map(([f, label]) => (
-                <button key={f} className="chip" data-af={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>{label}</button>
-              ))}
-            </div>
-            <div className="chip-row">
-              <button className="chip" aria-pressed={!era} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(null); setLimit(PAGE); }}>Every era</button>
-              {eraFinds.map(({ e, have }) => (
-                <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(e.id); setLimit(PAGE); }}>
-                  {e.name}{have > 0 && <> <span className="num" style={{ opacity: 0.7 }}>{have}</span></>}
+            <div className="arch-pick">
+              {([['type', 'Type', filters.find(f => f[0] === filter)![1], filter !== 'all'], ['era', 'Era', era ? eraNames.get(era) : 'Every era', !!era]] as const).map(([k, name, now, set]) => (
+                <button key={k} type="button" className="arch-fold" aria-expanded={unfold === k} aria-controls="arch-choices" data-set={set || undefined} onClick={() => setUnfold(u => (u === k ? null : k))}>
+                  <span>{name}</span><b>{now}</b>
                 </button>
               ))}
+              {(era || filter !== 'all') && <button type="button" className="arch-clear" onClick={() => { setEra(null); setFilter('all'); setLimit(PAGE); }}>Clear</button>}
             </div>
+            {unfold && (
+              <div className="chip-row" id="arch-choices" key={unfold}>
+                {unfold === 'type' ? filters.map(([f, label]) => (
+                  <button key={f} className="chip" data-af={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>{label}</button>
+                )) : <>
+                  <button className="chip" aria-pressed={!era} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(null); setLimit(PAGE); }}>Every era</button>
+                  {eraFinds.map(({ e, have }) => (
+                    <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(e.id); setLimit(PAGE); }}>
+                      {e.name}{have > 0 && <> <span className="num">{have}</span></>}
+                    </button>
+                  ))}
+                </>}
+              </div>
+            )}
           </>
         )}
       </div>
@@ -159,12 +174,12 @@ export function ArchiveView({
         <WorldOrigins engine={engine} onOpen={onOpen} />
       ) : tab === 'collection' ? (
         <CardGrid engine={engine} version={version} list={list} limit={limit} reach={reach} eras={eraNames} onOpen={onOpen}>
-          {list.length === 0 && <p className="arch-note mono">Nothing here yet.</p>}
+          {list.length === 0 && <p className="arch-note mono">Nothing here yet</p>}
           {list.length > limit && more(list.length)}
         </CardGrid>
       ) : (
         <ol className="history">
-          {history.length === 0 && <li className="arch-note mono">Nothing yet. Your first discovery will appear here.</li>}
+          {history.length === 0 && <li className="arch-note mono">Nothing yet</li>}
           {history.slice(0, limit).map(st => {
             const r = engine.get(st.r)!, a = engine.get(st.a)!, b = engine.get(st.b)!;
             const t = engine.foundAt(st.r);
@@ -184,7 +199,7 @@ export function ArchiveView({
       )}
 
       <p className="mono arch-note">
-        Undiscovered entries stay closed: no names, no recipes. {counts.sourceRequired} entries are marked
+        {counts.sourceRequired} entries are marked
         <b> source required</b> — no subject-level source has been verified for them yet, and none is invented.
         Sources last checked <span id="src-checked">{formatDate(engine.db.sourcesChecked)}</span>.{' '}
         <LineHoverLink href="/method" variant="slide" className="text-ochre">How this was built →</LineHoverLink>

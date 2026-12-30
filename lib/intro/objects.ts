@@ -26,20 +26,20 @@ export interface TunnelObject {
   lite?: boolean;
 }
 
-/** In historical order — stone tools, pottery, the wheel, metal, machines, then the modern world.
+/** From today back to the first tools (owner, 30/12/2026): the modern world, machines, metal, the wheel, pottery, stone.
  *  Only real, non-hidden discoveries; anything missing from the database is skipped. */
 export const TUNNEL_OBJECTS: TunnelObject[] = [
-  { id: 'handaxe',        at: 0.03, life: 1100, size: 150, far: true, lite: true },
-  { id: 'microblade',     at: 0.12, life: 800,  size: 150 },
-  { id: 'pottery',        at: 0.21, life: 700,  size: 170, lite: true },
-  { id: 'wheel',          at: 0.31, life: 560,  size: 200, near: true, lite: true },
-  { id: 'bronze_tools',   at: 0.40, life: 460,  size: 160, far: true },
+  { id: 'smartphone',     at: 0.03, life: 1100, size: 150, far: true, lite: true },
+  { id: 'computer',       at: 0.12, life: 800,  size: 160, lite: true },
+  { id: 'telephone',      at: 0.21, life: 700,  size: 165 },
+  { id: 'electric_light', at: 0.31, life: 560,  size: 190, near: true },
+  { id: 'locomotive',     at: 0.40, life: 460,  size: 180, far: true },
   { id: 'steam_engine',   at: 0.50, life: 400,  size: 200, near: true, lite: true },
-  { id: 'locomotive',     at: 0.60, life: 340,  size: 180 },
-  { id: 'electric_light', at: 0.70, life: 290,  size: 160, far: true },
-  { id: 'telephone',      at: 0.78, life: 250,  size: 160 },
-  { id: 'computer',       at: 0.86, life: 220,  size: 210, near: true, lite: true },
-  { id: 'smartphone',     at: 0.93, life: 200,  size: 190, lite: true },
+  { id: 'bronze_tools',   at: 0.60, life: 340,  size: 170 },
+  { id: 'wheel',          at: 0.70, life: 290,  size: 200, near: true, lite: true },
+  { id: 'pottery',        at: 0.78, life: 250,  size: 165, lite: true },
+  { id: 'microblade',     at: 0.86, life: 220,  size: 160 },
+  { id: 'handaxe',        at: 0.93, life: 200,  size: 190, near: true, lite: true },
 ];
 
 export interface Sprite { canvas: HTMLCanvasElement; name: string; /** A short, real date from the database, or ''. */ date: string }

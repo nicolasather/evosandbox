@@ -4,7 +4,7 @@
 export class Near {
   private readonly start: Uint32Array; private readonly item: Uint32Array; private readonly n: number; private readonly low: number;
   /** `pos`: x, y, z of each; the height does not count */
-  constructor(private readonly pos: Float32Array, count: number, half: number, private readonly cell = 9) {
+  constructor(private readonly pos: Float32Array, count: number, half: number, private readonly cell = 19) {
     this.low = -half - cell; this.n = Math.max(1, Math.ceil((half * 2) / cell) + 2); const s = (this.start = new Uint32Array(this.n * this.n + 1)), at = new Uint32Array(count);
     for (let i = 0; i < count; i++) { at[i] = this.row(pos[i * 3 + 2]) * this.n + this.row(pos[i * 3]); s[at[i] + 1]++; }
     for (let k = 0; k < this.n * this.n; k++) s[k + 1] += s[k];

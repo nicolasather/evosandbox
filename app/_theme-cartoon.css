@@ -140,7 +140,12 @@
 /* ============================================================================
    MAIN MENU (landing)
    ========================================================================== */
-:root[data-theme="cartoon"] .landing-title{--cap:.74}
+/* its letters are too fat to live in: everybody sits on top, beside the small words */
+:root[data-theme="cartoon"] .landing-limb{display:none}
+:root[data-theme="cartoon"] .title-seat .title-jump{filter:none}
+:root[data-theme="cartoon"] .title-seat[data-seat="orra"]{--x:5%;--up:.7;--s:.4em}
+:root[data-theme="cartoon"] .title-seat[data-seat="vex"]{--x:20%;--up:.6;--s:.46em}
+:root[data-theme="cartoon"] .title-seat[data-seat="kip"]{--x:84%;--up:.63;--s:.46em}
 :root[data-theme="cartoon"] .landing-q{font-family:var(--font-fredoka),sans-serif;font-weight:700}
 :root[data-theme="cartoon"] .landing-q .q-1{color:var(--ct-grape);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 /* inked lettering: paper fill, a thick contour drawn behind it, a tangerine drop */

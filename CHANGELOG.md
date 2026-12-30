@@ -1,3 +1,14 @@
+## An opening over the Earth, a quiet screen, switches that come back (2026-12-31)
+- Opening screen: the title stands over the edge of the Earth before sunrise, seen from above Southeast Asia (`lib/intro/limb.ts`). The creatures sit in the letters and take the light of the dawn. The way through time runs from 2026 back to the beginning.
+- The hand on the bench is drawn in the line of the things around it, with five fingers that bend one by one (`components/fx/hand.ts`). It stays closed as long as it carries something, and what it carries is no longer pale.
+- Graph: far more room between things, and it opens near the middle, where things can be read. Long lines stay faint.
+- Earth: each tab is a list of subjects with one open at a time, and at most five figures stand on the screen together. The heat map goes from green over yellow to red.
+- Online warm-up: every thing stays inside its ring (its drawing was as large as the ring's box, and took on the ring's stroke). The bar shows the average time for one click and the place in the world, worked out from what the server has counted (`supabase/online/0003_pace.sql`). Without an answer from the server it shows a dash, never a made-up figure.
+- News: the line keeps one pace. Every new headline used to restart a rush that never ended. It also goes on again after the paper has been shut.
+- Archive: words are larger and brighter, the figures at the top run up from 0 each time the tab opens, and the filters are folded into Type and Era, one list open at a time.
+- Switches that did not come back: sound after the volume was drawn down to nothing, the detail that was chosen before Low detail, the news line, a second movement in the animal hall. The crew's switch for wrong-answer pranks is gone, because nothing has listened to it since the quiz modes left.
+- Timeline: no Walk button. No short instructions on any screen: Help has them for whoever asks. A new player sees the wood travel to the stone, without words.
+
 ## Creatures on the title, a tunnel of time, running news, a map of people (2026-12-30)
 - Opening screen: no text in the lower corners, the small lines in the middle are larger and brighter. The unlocked creatures sit on GET HERE and turn their heads after the cursor. The way through time runs between walls that change from rock to stones, plates, circuits and stars, with the year on them (`lib/intro/warp.ts`).
 - The names of the tabs are larger. Help lists every tab and what opens it. In the Workspace the cursor is a hand that points, opens and grabs.

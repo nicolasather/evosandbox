@@ -151,7 +151,12 @@
 /* ============================================================================
    MAIN MENU (landing)
    ========================================================================== */
-:root[data-theme="pixel"] .landing-title{--q:clamp(40px,8.2vw,124px);--cap:.86}
+:root[data-theme="pixel"] .landing-title{--q:clamp(40px,8.2vw,124px)}
+:root[data-theme="pixel"] .landing-limb{display:none}
+:root[data-theme="pixel"] .title-seat .title-jump{filter:none}
+:root[data-theme="pixel"] .title-seat[data-seat="orra"]{--x:5%;--up:.74;--s:.62em}
+:root[data-theme="pixel"] .title-seat[data-seat="vex"]{--x:20%;--up:.6;--s:.66em}
+:root[data-theme="pixel"] .title-seat[data-seat="kip"]{--x:81%;--up:.6;--s:.66em}
 :root[data-theme="pixel"] .landing-q{font-family:var(--font-silkscreen),sans-serif;font-weight:700;text-transform:uppercase;
   -webkit-font-smoothing:none}
 :root[data-theme="pixel"] .landing-q .q-1{font-weight:400;color:var(--px-teal);letter-spacing:.18em;

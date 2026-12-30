@@ -10,11 +10,15 @@ import { prefersReducedMotion } from '@/lib/perf';
 import { sound } from '@/lib/sound';
 
 /* ============================================================================
-   THE CREW ON THE TITLE — whoever the player has met so far sits on the words
-   GET HERE and follows the pointer with its head and its eye. Kip has a letter
-   to himself on the left, Vex swings his legs on the right and hops now and
-   then, Orra never sits: she hangs in the air above the middle. A press makes
-   one jump. They are gone the moment the film begins (the title folds away).
+   THE CREW ON THE TITLE — whoever the player has met so far lives in the words
+   GET HERE and follows the pointer with its head and its eye. Orra floats in
+   the bowl of the G, Vex sits on the bar of the H with his legs hanging down,
+   Kip has the top of the last E. A press makes one jump. They are gone the
+   moment the film begins (the title folds away).
+
+   They stand in the light of the picture behind them (#crew-dawn): less
+   colour, the day coming from below on the right along their edges, and their
+   shadow on the letter they belong to.
 
    Same creatures as on the bench (CharacterRig), same springs; only the head,
    the eye and the hanging legs are posed here, once per picture, in one loop.
@@ -75,6 +79,13 @@ export function TitleCrew() {
   if (!ids.length) return null;
   return (
     <div ref={box} className="title-crew" data-with={ids.join(' ')} aria-hidden="true" data-testid="title-crew">
+      <svg width="0" height="0" className="crew-light"><filter id="crew-dawn" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".62" result="grey" />
+        <feComponentTransfer in="grey" result="dusk"><feFuncR type="linear" slope=".74" intercept="-.02" /><feFuncG type="linear" slope=".73" intercept="-.015" /><feFuncB type="linear" slope=".8" /></feComponentTransfer>
+        <feOffset in="SourceAlpha" dx="-1.6" dy="-2.2" result="up" /><feComposite in="SourceAlpha" in2="up" operator="out" result="low" /><feGaussianBlur in="low" stdDeviation=".7" result="soft" /><feFlood floodColor="#ffb878" floodOpacity=".95" /><feComposite in2="soft" operator="in" /><feComposite in2="SourceAlpha" operator="in" result="day" />
+        <feOffset in="SourceAlpha" dx="1.2" dy="1.6" result="down" /><feComposite in="SourceAlpha" in2="down" operator="out" result="high" /><feGaussianBlur in="high" stdDeviation=".6" result="thin" /><feFlood floodColor="#9fc0ff" floodOpacity=".38" /><feComposite in2="thin" operator="in" /><feComposite in2="SourceAlpha" operator="in" result="night" />
+        <feMerge><feMergeNode in="dusk" /><feMergeNode in="night" /><feMergeNode in="day" /></feMerge>
+      </filter></svg>
       {ids.map(id => (
         <div key={id} className="title-seat" data-seat={id} onPointerDown={e => { sound.unlock(); sound.sfx('select'); hop(e.currentTarget.firstElementChild as HTMLElement, id); }}>
           <div className="title-jump"><CharacterRig id={id} size={100} /></div>

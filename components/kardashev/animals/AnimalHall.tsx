@@ -10,7 +10,7 @@ import css from './AnimalHall.module.css';
 export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFamily: (life: string) => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), dots = useRef<HTMLDivElement>(null), hall = useRef<Hall | null>(null), close = useRef<HTMLButtonElement>(null), strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
-  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [touched, setTouched] = useState(false), [kin, setKin] = useState(false);
+  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [kin, setKin] = useState(false);
 
   useEffect(() => {
     const marks = (m: readonly Mark[]) => { const el = dots.current; if (!el) return; m.forEach((k, i) => { const n = el.children[i] as HTMLElement | undefined; if (!n) return; n.style.transform = `translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0)`; const off = k.show ? '' : '1'; if ((n.dataset.off ?? '') !== off) { if (off) n.dataset.off = '1'; else delete n.dataset.off; } }); };
@@ -57,7 +57,6 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
       {state === 'loading' && <p className={css.wait} role="status">Fetching the {b.n.toLowerCase()}</p>}
       {state === 'failed' && <p className={css.wait} role="alert">The model could not be fetched. <button type="button" onClick={() => { setState('loading'); void hall.current?.load(b).then(ok => setState(ok ? 'ready' : 'failed')); }}>Try again</button></p>}
       {state === 'no3d' && <p className={css.wait} role="alert">This browser cannot draw in 3D. The words are all here.</p>}
-      {ready && !touched && !person && pick === null && <p className={css.hint}>Drag to turn it. Click a number to look closer.</p>}
 
       <nav className={css.strip} aria-label="Animals">
         <button type="button" className={css.step} aria-label="The animal before" onClick={() => go(at - 1)}>‹</button>

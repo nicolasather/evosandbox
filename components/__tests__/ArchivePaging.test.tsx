@@ -43,15 +43,26 @@ describe('Archive paging', () => {
     expect(ids()).toEqual(all.slice(0, 300));
     fireEvent.click(container.querySelectorAll('#arch-grid .card .cn')[150]);
     expect(onOpen).toHaveBeenCalledWith(all[150]);
+    fireEvent.click(getByText('Type'));
     fireEvent.click(getByText('Not found'));
     expect(ids()).toHaveLength(100);
   });
 
   it('says how many of an era are found, never how many there are', () => {
-    const { container } = open();
+    const { container, getByText } = open();
+    fireEvent.click(getByText('Era'));
     const eras = Array.from(container.querySelectorAll('#arch-filters .chip-row:last-child .chip'), b => b.textContent ?? '');
     expect(eras.length).toBeGreaterThan(5);
     for (const e of eras) expect(e).not.toMatch(/\d\s*\/\s*\d/);
+  });
+
+  it('shows no choices until asked, and one list of them at a time', () => {
+    const { container, getByText, queryByText } = open(), n = () => container.querySelectorAll('#arch-choices .chip').length;
+    expect(n()).toBe(0);
+    fireEvent.click(getByText('Type')); expect(n()).toBe(8); fireEvent.click(getByText('Rare'));
+    fireEvent.click(getByText('Era')); expect(n()).toBeGreaterThan(8); expect(queryByText('Hidden')).toBeNull();
+    fireEvent.click(getByText('Era')); expect(n()).toBe(0);
+    expect(getByText('Rare')).toBeTruthy(); fireEvent.click(getByText('Clear')); expect(queryByText('Rare')).toBeNull();
   });
 
   it('keeps only the rows near the screen on the page', () => {

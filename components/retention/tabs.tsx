@@ -128,7 +128,7 @@ export function JourneyTab({ engine }: { engine: Engine }) {
   return (
     <div className="rjourney">
       <p className="rnote mono">Your own timeline, from times the game really recorded. Anything that predates tracking says so instead of showing a made-up date.</p>
-      {n === 0 && <p className="mono rdim">Nothing here yet. Make a discovery.</p>}
+      {n === 0 && <p className="mono rdim">Nothing here yet</p>}
       {groups.map(g => (
         <section key={g.label}>
           <h3>{g.label} <span className="mono rdim">{g.items.length}</span></h3>

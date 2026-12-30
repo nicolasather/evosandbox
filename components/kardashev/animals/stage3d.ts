@@ -54,7 +54,7 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   // the person
   const manT = keep(personPicture()), man = new THREE.Mesh(keep(new THREE.PlaneGeometry(220 / 512, 1)), keep(new THREE.MeshBasicMaterial({ map: manT, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }))); man.visible = false; scene.add(man); const manOn = new Glide(0, 0.25);
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); let run = 0, now: { b: Beast3d; root: THREE.Group; mix?: THREE.AnimationMixer; clips: Map<string, THREE.AnimationAction>; metre: number; h: number; box: THREE.Box3; at: { node: THREE.Object3D; p: THREE.Vector3; n: THREE.Vector3; near: number }[] } | null = null, acting: THREE.AnimationAction | null = null;
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); let run = 0, now: { b: Beast3d; root: THREE.Group; mix?: THREE.AnimationMixer; clips: Map<string, THREE.AnimationAction>; metre: number; h: number; box: THREE.Box3; at: { node: THREE.Object3D; p: THREE.Vector3; n: THREE.Vector3; near: number }[] } | null = null, acting: THREE.AnimationAction | null = null, held: THREE.AnimationAction | null = null;
   const yaw = new Glide(0.75, 0.22), tilt = new Glide(0.16, 0.22), dist = new Glide(2.6, 0.26), tx = new Glide(0, 0.24), ty = new Glide(0.35, 0.24), tz = new Glide(0, 0.24); let spin = !calm, picked: number | null = null, home = 2.6;
   const free = (o: THREE.Object3D) => o.traverse(q => { const m = q as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); for (const x of Array.isArray(m.material) ? m.material : [m.material]) { for (const v of Object.values(x)) if (v instanceof THREE.Texture) v.dispose(); x.dispose(); } });
   const boxOf = (o: THREE.Object3D) => { const b = new THREE.Box3(); o.updateMatrixWorld(true); o.traverse(q => { const m = q as THREE.SkinnedMesh; if (!m.isMesh) return; if (m.isSkinnedMesh) { m.computeBoundingBox(); b.union(m.boundingBox!.clone().applyMatrix4(m.matrixWorld)); } else b.expandByObject(m, true); }); return b; };
@@ -70,7 +70,7 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   const goHome = () => { if (!now) return; const h = now.h, b = now.box, c = b.getCenter(new THREE.Vector3()), wide = manOn.to ? 1.25 : 1; tx.to = c.x; ty.to = manOn.to ? Math.max(h, MAN * now.metre) * 0.48 : c.y; tz.to = c.z + (manOn.to ? MAN * now.metre * 0.3 : 0); const need = Math.max(b.getSize(new THREE.Vector3()).length() * wide, manOn.to ? MAN * now.metre * 1.35 : 0), asp = size.w / size.h; home = (need / 2 / Math.tan((FOV * Math.PI) / 360)) * (asp < 1.15 ? 1.18 / Math.max(0.42, asp) * 0.86 : 1.04); dist.to = home; };
   const setClip = (name: string | null) => {
     if (!now?.mix) return; const next = name ? now.clips.get(name) ?? null : now.b.rest ? now.clips.get(now.b.rest) ?? null : null; if (next === acting) return;
-    if (next) { next.reset().setEffectiveWeight(1).fadeIn(0.35).play(); acting?.fadeOut(0.35); acting = next; } else if (acting) { acting.paused = true; acting = null; }
+    if (next) { if (held && held !== next && held !== acting) held.stop(); held = null; /* a stopped movement must not hold on to half of the body */ next.reset().setEffectiveWeight(1).fadeIn(0.35).play(); acting?.fadeOut(0.35); acting = next; } else if (acting) { acting.paused = true; held = acting; acting = null; }
   };
 
   const scratch = new THREE.Vector3();
@@ -101,9 +101,9 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   return {
     async load(b) {
       const mine = ++run; let g; try { g = await loader.loadAsync(`/animals/${b.id}.glb`); } catch { return false; } if (mine !== run) { free(g.scene); return true; }
-      if (now) { scene.remove(now.root); free(now.root); now = null; } acting = null; picked = null;
+      if (now) { scene.remove(now.root); free(now.root); now = null; } acting = held = null; picked = null;
       const root = new THREE.Group(), body = g.scene; root.add(body);
-      const mix = g.animations.length ? new THREE.AnimationMixer(body) : undefined, clips = new Map(g.animations.map(c => [c.name, mix!.clipAction(c)] as const)); const first = b.rest ? clips.get(b.rest) : clips.get(b.clips?.[0]?.[0] ?? ''); if (first && mix) { first.play(); mix.setTime(b.rest ? 0.4 : 0.01); if (b.rest) acting = first; else first.paused = true; }
+      const mix = g.animations.length ? new THREE.AnimationMixer(body) : undefined, clips = new Map(g.animations.map(c => [c.name, mix!.clipAction(c)] as const)); const first = b.rest ? clips.get(b.rest) : clips.get(b.clips?.[0]?.[0] ?? ''); if (first && mix) { first.play(); mix.setTime(b.rest ? 0.4 : 0.01); if (b.rest) acting = first; else { first.paused = true; held = first; } }
       const q = boxOf(body), z = q.getSize(new THREE.Vector3()), true_ = b.size[1] / z[b.size[0]], large = Math.max(z.x, z.y, z.z); /* one unit = its largest side */ const k = 1 / large, metre = 1 / (large * true_), c = q.getCenter(new THREE.Vector3());
       const sea = b.air === 'sea', deep = sea && !b.floor, lift = deep ? 0.32 : 0; body.scale.multiplyScalar(k); body.position.set(-c.x * k, -q.min.y * k + lift, -c.z * k);
       root.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.castShadow = m.receiveShadow = !low; m.frustumCulled = false; const mat = m.material as THREE.MeshStandardMaterial; if (mat.map) mat.map.anisotropy = 8; if (mat.normalMap) mat.normalMap.anisotropy = 8; mat.envMapIntensity = 0.75; if (b.id === 'mammoth') { mat.color.set('#c9b594'); mat.roughness = 0.85; mat.metalness = 0; } });
