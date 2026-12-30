@@ -6,7 +6,7 @@ describe('the map of where people live', () => {
     for (const y of [...YEARS, -40_000, 1348, 1969, 2077, 9000]) { const all = aliveAt(y), sum = partsAt(y).reduce((a, p) => a + p.people, 0); expect(all).toBeGreaterThan(1000); expect(Math.abs(sum / all - 1)).toBeLessThan(1e-6); for (const p of partsAt(y)) expect(p.people).toBeGreaterThanOrEqual(0); }
   });
   it('begins in Africa, and puts most people in Asia today', () => {
-    expect(shareAt(-3_000_000)[0]).toMatchObject({ n: 'Africa' }); expect(shareAt(-3_000_000)[0].share).toBeGreaterThan(0.95);
+    expect(shareAt(-3_000_000)[0]).toMatchObject({ n: 'Africa' }); for (const y of [-3_000_000, -2_500_000, -2_300_000]) expect(shareAt(y)[0].share).toBeGreaterThan(0.95);
     const now = shareAt(2025), share = (n: string) => now.find(q => q.n === n)?.share ?? 0; expect(share('South Asia')).toBeGreaterThan(0.2); expect(share('Africa')).toBeGreaterThan(0.15); expect(share('Africa')).toBeLessThan(0.22);
     expect(shareAt(2100)[0].n).toBe('Africa');
   });

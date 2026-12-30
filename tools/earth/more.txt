@@ -42,6 +42,7 @@
 45000|a star nobody was using|
 =land|People live in
 -3300000|Africa|Nowhere else.
+-2450000|Africa, and perhaps a corner of Asia|Stone tools from Jordan are said to be that old.
 -2100000|Africa, and first ones in Asia|Stone tools from Shangchen in China are that old.
 -1500000|Africa and the south of Asia|As far as Java.
 -1000000|Africa, Asia and the south of Europe|

@@ -144,8 +144,13 @@ const figure = (v: number, digits: number): string => { if (digits < 0) { const 
 function tell(groups: Group[], year: number): Told[] {
   const y = Math.round(year);
   return groups.map(g => ({ name: g.name, sides: g.topics.flatMap((t): Side[] => {
-    const v = t.line && y <= t.sure! ? on(t.line, y) : null;
-    if (v !== null) { const most = Math.max(...t.line!.map(q => q[1])); return [{ id: t.id, label: t.label, value: t.unit!.replace('{}', v < 1 && !t.digits ? 'less than one' : figure(v, t.digits ?? 0)).replace(/^1 years/, '1 year'), note: t.note, guess: false, bar: { then: v / most, now: t.line![t.line!.length - 1][1] / most } }]; }
-    const q = t.steps && last(t.steps, y); return q ? [{ id: t.id, label: t.label, value: q[1], note: q[2], guess: y > TODAY + 1 }] : [];
+    const q = t.steps && last(t.steps, y), end = t.line?.[t.line.length - 1];
+    // measured; or, until the first guess after it, as it was when it was last measured (never an older row)
+    const held = !!end && y > end[0] && end[0] >= 2000 && !(q && q[0] > end[0]), v = !t.line ? null : held ? end![1] : y <= t.sure! ? on(t.line, y) : null;
+    if (v !== null) {
+      const most = Math.max(...t.line!.map(r => r[1])), guess = held && y > TODAY + 1;
+      return [{ id: t.id, label: t.label, value: t.unit!.replace('{}', v < 1 && !t.digits ? 'less than one' : figure(v, t.digits ?? 0)).replace(/^1 years/, '1 year'), note: guess ? `As it was in ${end![0]}.` : t.note, guess, bar: end![0] >= 2000 ? { then: v / most, now: end![1] / most } : undefined }];
+    }
+    return q ? [{ id: t.id, label: t.label, value: q[1], note: q[2], guess: y > TODAY + 1 }] : [];
   }) })).filter(g => g.sides.length);
 }

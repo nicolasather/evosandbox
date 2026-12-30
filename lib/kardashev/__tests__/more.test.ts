@@ -13,5 +13,9 @@ describe('more figures beside the globe', () => {
     expect(find('nature', -3_300_000, 'moon')?.value).toBe('125 km nearer than today'); expect(find('animals', 1900, 'tigers')?.value).toBe('about 100,000'); expect(find('people', 2018, 'earn')?.value).toBe('15,200 dollars'); expect(find('figures', 2024, 'sunny')?.value).toBe('15 in a hundred');
     for (let y = 1800; y < 2030; y += 1) for (const t of TABS) for (const s of moreAt(t, y).flatMap(g => g.sides)) { expect(s.value).not.toMatch(/NaN|undefined|\{\}/); if (s.bar) { expect(s.bar.then).toBeLessThanOrEqual(1.0001); expect(s.bar.now).toBeLessThanOrEqual(1.0001); } }
   });
+  it('never falls back to an old row between the last count and the first guess', () => {
+    expect(find('people', 2044, 'births')?.value).toBe('251'); expect(find('people', 2044, 'births')?.note).toBe('As it was in 2025.'); expect(find('figures', 2044, 'steel')?.value).toBe('1,880 million tonnes'); expect(find('animals', 2044, 'hives')?.value).toBe('102 million'); expect(find('people', 2044, 'lamp')?.value).toBe('92 in a hundred');
+    expect(find('people', 2060, 'births')?.value).toBe('about 260'); expect(find('people', 2044, 'births')?.guess).toBe(true);
+  });
   it('left the older figures as they were', () => { expect(folkAt(2025).flatMap(g => g.sides).find(s => s.id === 'kids')?.value).toBe('about 2.2'); });
 });

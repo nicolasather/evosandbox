@@ -19,12 +19,13 @@ function between(y: number): [number, number, number] {
   const Y = F.years; if (y <= Y[0]) return [0, 0, 0]; const n = Y.length - 1; if (y >= Y[n]) return [n, n, 0];
   const i = Y.findIndex(q => q > y), a = Y[i - 1], b = Y[i], f = (q: number) => (b <= 1500 ? -Math.log(2100 - q) : a >= 2100 ? Math.log(q - 1900) : q); return [i - 1, i, (f(y) - f(a)) / (f(b) - f(a))];
 }
-const grow = (a: number, b: number, t: number): number => (a > 0 && b > 0 ? Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * t) : b > 0 ? b * t * t * t : a * (1 - t) ** 3);
+/** `late`: a land that was empty at first fills only near the end (the first million years there were people in Africa alone) */
+const grow = (a: number, b: number, t: number, late = false): number => (a > 0 && b > 0 ? Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * t) : b > 0 ? b * t ** (late ? 14 : 3) : a * (1 - t) ** 3);
 /** People alive on the Earth in a year: the figure beside the globe where there is one. */
-export function aliveAt(y: number): number { const p = on(POP, y, true); if (p) return p; const [i, j, t] = between(y); return F.parts.reduce((s, q) => s + grow(q.m[i], q.m[j], t), 0) * 1e6; }
+export function aliveAt(y: number): number { const p = on(POP, y, true); if (p) return p; const [i, j, t] = between(y); return F.parts.reduce((s, q) => s + grow(q.m[i], q.m[j], t, i === 0), 0) * 1e6; }
 /** How many live in each part, together as many as there are people. */
 export function partsAt(y: number): { id: string; n: string; of: string; people: number }[] {
-  const [i, j, t] = between(y), raw = F.parts.map(q => grow(q.m[i], q.m[j], t)), sum = raw.reduce((a, b) => a + b, 0) || 1, all = aliveAt(y);
+  const [i, j, t] = between(y), raw = F.parts.map(q => grow(q.m[i], q.m[j], t, i === 0)), sum = raw.reduce((a, b) => a + b, 0) || 1, all = aliveAt(y);
   return F.parts.map((q, k) => ({ id: q.id, n: q.n, of: q.of, people: (raw[k] / sum) * all }));
 }
 /** The large parts of the world, the fullest first, with their share of everybody. */
