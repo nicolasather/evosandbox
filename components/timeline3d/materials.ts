@@ -70,12 +70,12 @@ float thrown(vec3 P,vec3 N){
  return mix(1.,lit,rim_*uShade);}
 float shade(vec3 P,vec3 N){return thrown(P,N)*cloud(P);}
 /* what a mirror would show: sky, haze, ground, the sun, and at night the glow of the town */
-vec3 env(vec3 R,float r){vec3 sky=mix(uHaze,uTop,smoothstep(0.,.75,R.y+r*.1));float sharp=1.-smoothstep(.12,.45,r);
+vec3 env(vec3 R,float r){vec3 sky=mix(uHaze,uTop,smoothstep(0.,.75,R.y+r*.1));float sharp=1.-smoothstep(.12,.3,r);
  if(sharp>.01){float y=max(R.y,0.);vec2 q=R.xz/(y+.16)*1.25+uClock*.012;float n=soil(q*.8,.02).x;sky=mix(sky,mix(uHaze*.5,vec3(1.,.97,.93),smoothstep(.2,.8,uDay))*(.12+uDay*.95),smoothstep(-.04,.34,n)*smoothstep(.02,.2,y)*uAir*.62*sharp);
   float a=atan(R.x,-R.z),far=.05+uCity*.1*fract(sin(floor(a*26.)*12.99)*437.5)*step(.4,fract(sin(floor(a*26.)*78.2)*437.5));sky=mix(sky,uHaze*.42+uTop*.06,smoothstep(far+.01+r*.1,far-.01-r*.1,R.y)*.75*sharp*uAir);}
  sky*=mix(1.,1.3,sharp*uDay);sky+=sunny()*uAir*.24*pow(max(dot(R,uGlare),0.),mix(26.,6.,r));vec3 c=mix(uHaze*mix(.26,.14,uCity)+vec3(.012),sky,smoothstep(-.06-r*.5,.06+r*.5,R.y));float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,mix(90.,4.,r))*mix(.7,.05,r));return c+vec3(1.,.66,.36)*uCity*(1.-uDay)*.22*exp(-abs(R.y)*7.);}
-vec3 mirror(vec3 R,float r){vec3 c=env(R,r);if(r<.6){vec4 m=past(at_,R,r);c=mix(c,m.rgb,m.a*(1.-smoothstep(.42,.6,r)));}return c;}
-vec3 glare(vec3 N,vec3 V,float rough,vec3 F0){vec3 H=normalize(uGlare+V);float nh=max(dot(N,H),0.),a=rough*rough+.02,a2=a*a,D=a2/pow(nh*nh*(a2-1.)+1.,2.);return (F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*min(D*.075,3.)*max(dot(N,uGlare),0.)*mix(vec3(.5,.62,.9)*.25,sunny(),uDay)*mix(.4,1.,uAir)*gleam;}
+vec3 mirror(vec3 R,float r){vec3 c=env(R,r);if(r<.44){vec4 m=past(at_,R,r);c=mix(c,m.rgb,m.a*(1.-smoothstep(.3,.44,r)));}return c;}
+vec3 glare(vec3 N,vec3 V,float rough,vec3 F0){if(rough>.62)return vec3(0.);vec3 H=normalize(uGlare+V);float nh=max(dot(N,H),0.),a=rough*rough+.02,a2=a*a,D=a2/pow(nh*nh*(a2-1.)+1.,2.);return (F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*min(D*.075,3.)*max(dot(N,uGlare),0.)*mix(vec3(.5,.62,.9)*.25,sunny(),uDay)*mix(.4,1.,uAir)*gleam;}
 vec3 lit(vec3 base,vec3 N,vec3 V,float rough,float metal,float sh,float ao){
  vec3 L=uSunW,H=normalize(L+V);float nl=max(dot(N,L),0.),nv=max(dot(N,V),.04),nh=max(dot(N,H),0.),vh=max(dot(V,H),0.),a=rough*rough,a2=a*a;
  vec3 F0=mix(vec3(f0_),base,metal),F=F0+(1.-F0)*pow(1.-vh,5.);float D=a2/pow(nh*nh*(a2-1.)+1.,2.),G=.25/mix(nl*nv,.5*(nl+nv),a+.02);
@@ -321,7 +321,7 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
 #ifdef FAR
   film_=0.;
 #endif
-  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.42)*(1.-pbr.y)*mix(.6,1.,smoothstep(.0,.6,G.y));if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.1:.055)+.945*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
+  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.46)*(1.-pbr.y)*smoothstep(.12,.6,G.y);if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.1:.055)+.945*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
  /* what stands on a plinth, and the traveller a little, are lit from where one looks */
  {float show=abs(id-.37)<.001?1.:abs(id-.13)<.001?.22:0.;if(show>0.){vec3 K=normalize(V+vec3(.35,.7,0.));float kd=max(dot(N,K),0.),ks=pow(max(dot(N,normalize(K+V)),0.),mix(160.,14.,pbr.x))*mix(1.4,.12,pbr.x);o+=(c*(1.-pbr.y*.55)*kd*(.42+.5*uDay)+mix(vec3(.04),c,pbr.y)*ks*2.4+env(reflect(-V,N),pbr.x)*pow(1.-max(dot(N,V),0.),3.)*(1.-pbr.x)*.5)*vec3(1.,.95,.87)*show;}}
  if(fin==19)o+=c*vec3(.55,.16,.08)*sunny()*max(.45-abs(dot(N,uSunW)),0.)*sh; /* and a little through skin */
