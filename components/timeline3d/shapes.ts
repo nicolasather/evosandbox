@@ -177,7 +177,17 @@ export class Kit {
   /** all of another kit, moved */
   add(k: Kit, x = 0, y = 0, z = 0) { for (let i = 0; i < k.p.length; i += 3) this.p.push(k.p[i] + x, k.p[i + 1] + y, k.p[i + 2] + z); for (const q of ['n', 'c', 'm'] as const) for (const v of k[q]) this[q].push(v); return this; }
   has(mat: number): boolean { for (let i = 0; i < this.m.length; i += 3) if (this.m[i] === mat) return true; return false; }
+  /** Corners that are the same in everything are worked out once: the triangles name them. Glass has a list of its own (`glass`). */
   geometry(): THREE.InstancedBufferGeometry {
-    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('mat', new THREE.Float32BufferAttribute(this.m, 3)); return g;
+    const from = [this.p, this.n, this.c, this.m], count = this.p.length / 3, all = new Float32Array(count * 12), bits = new Int32Array(all.buffer);
+    for (let i = 0; i < count; i++) for (let a = 0; a < 4; a++) for (let k = 0; k < 3; k++) all[i * 12 + a * 3 + k] = from[a][i * 3 + k] + 0;
+    let size = 64; while (size < count * 2) size *= 2; const table = new Int32Array(size).fill(-1), solid: number[] = [], clear: number[] = []; let many = 0;
+    for (let i = 0; i < count; i++) {
+      const o = i * 12; let h = 2166136261; for (let k = 0; k < 12; k++) h = Math.imul(h ^ bits[o + k], 16777619) ^ (h >>> 13); let at = (h ^ (h >>> 15)) & (size - 1);
+      for (; ; at = (at + 1) & (size - 1)) { const j = table[at]; if (j < 0) { table[at] = many; if (many !== i) bits.copyWithin(many * 12, o, o + 12); many++; break; } let same = true; for (let k = 0; k < 12 && same; k++) same = bits[j * 12 + k] === bits[o + k]; if (same) break; }
+      (this.m[i * 3] === M.clear ? clear : solid).push(table[at]);
+    }
+    const g = new THREE.InstancedBufferGeometry(), part = (a: number) => { const x = new Float32Array(many * 3); for (let i = 0; i < many; i++) for (let k = 0; k < 3; k++) x[i * 3 + k] = all[i * 12 + a * 3 + k]; return new THREE.BufferAttribute(x, 3); };
+    g.setAttribute('position', part(0)); g.setAttribute('normal', part(1)); g.setAttribute('tint', part(2)); g.setAttribute('mat', part(3)); g.setIndex(solid); if (clear.length) g.userData.clear = clear; return g;
   }
 }

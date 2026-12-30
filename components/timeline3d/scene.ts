@@ -12,7 +12,7 @@ import { covered, plinth, showOf } from './shows';
 import { RAIN_FRAG, RAIN_VERT, RIVER_FRAG, RIVER_VERT } from './water';
 import { periodAt, PLACES, standsOn, type Period, type Place } from './periods';
 import { SCENERY, type Thing, type Zone } from './scenery';
-import { finely, Kit, M } from './shapes';
+import { finely, Kit } from './shapes';
 
 /* A road through time. The land, the road, the light and everything that stands beside it belong to the year reached: periods.ts says
    what the world looked like, scenery.ts what was built when. The land bends away ahead, so each age rises over the horizon.
@@ -75,10 +75,12 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   interface Lot { g: THREE.InstancedBufferGeometry; shown: THREE.Mesh[]; at: THREE.InstancedBufferAttribute; form: THREE.InstancedBufferAttribute; run: THREE.InstancedBufferAttribute; n: number; max: number }
   interface Kind { t: Thing; /** seen from afar, and from close by */ lots: [Lot, Lot]; wide: number }
   const kinds = new Map<Thing, Kind>(), MANY: Record<Zone, number> = { house: 420, tall: 260, tree: 900, open: 120, verge: 90, drive: 120, sky: 12, mark: 1, bank: 260, boat: 14 };
+  /** the glass of a thing: the same corners, only the triangles that are glass */
+  const pane = (o: Lot) => { const ix = o.g.userData.clear as number[] | undefined; if (!ix) return; const g = new THREE.InstancedBufferGeometry(); for (const [k, a] of Object.entries(o.g.attributes)) g.setAttribute(k, a); g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.setIndex(ix); Object.defineProperty(g, 'instanceCount', { get: () => o.g.instanceCount }); const c = never(new THREE.Mesh(g, glass)); c.renderOrder = 2; c.layers.set(2); o.shown.push(c); };
   const lot = (kit: Kit, max: number): Lot => {
     const a = (n: number) => { const x = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); x.setUsage(THREE.DynamicDrawUsage); return x; }, g = keep(kit.geometry()), o: Lot = { g, shown: [never(new THREE.Mesh(g, mat))], at: a(3), form: a(4), run: a(4), n: 0, max }; o.shown[0].layers.enable(1);
-    if (kit.has(M.clear)) { const c = never(new THREE.Mesh(g, glass)); c.renderOrder = 2; c.layers.set(2); o.shown.push(c); }
-    g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 0; for (const m of o.shown) { m.visible = false; m.matrixAutoUpdate = false; } return o;
+    pane(o);
+    g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 0; for (const m of o.shown) { if (m.geometry !== g) keep(m.geometry); m.visible = false; m.matrixAutoUpdate = false; } return o;
   };
   const kind = (t: Thing): Kind => {
     let k = kinds.get(t); if (k) return k; const max = t.zone === 'mark' ? 1 : t.max ?? MANY[t.zone];
@@ -100,9 +102,9 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   /* the finds, as things on plinths: made one at a time as they come into sight, thrown away when they are far behind */
   interface Show { p: Stop; lot: Lot | null; x: number; z: number; y: number; turn: number }
   const shows = new Map<string, Show>(), feet = (['stone', 'marble', 'white'] as const).map(a => lot(finely(() => plinth(a)), 24)), cloths = [0, 1, 2].map(i => lot(covered(i * 1.7 + 1), 12)); let gazing: Show | null = null;
-  const drop = (o: Show) => { if (o.lot) for (const m of o.lot.shown) scene.remove(m); o.lot?.g.dispose(); o.lot = null; };
+  const drop = (o: Show) => { if (o.lot) for (const m of o.lot.shown) { scene.remove(m); m.geometry.dispose(); } o.lot = null; };
   /** like `lot`, but not kept to the end */
-  const once = (kit: Kit): Lot => { const g = kit.geometry(), a = (n: number) => { const x = new THREE.InstancedBufferAttribute(new Float32Array(n), n); x.setUsage(THREE.DynamicDrawUsage); return x; }, o: Lot = { g, shown: [never(new THREE.Mesh(g, mat))], at: a(3), form: a(4), run: a(4), n: 1, max: 1 }; o.shown[0].layers.enable(1); if (kit.has(M.clear)) { const c = never(new THREE.Mesh(g, glass)); c.renderOrder = 2; c.layers.set(2); o.shown.push(c); } g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 1; for (const m of o.shown) m.matrixAutoUpdate = false; return o; };
+  const once = (kit: Kit): Lot => { const g = kit.geometry(), a = (n: number) => { const x = new THREE.InstancedBufferAttribute(new Float32Array(n), n); x.setUsage(THREE.DynamicDrawUsage); return x; }, o: Lot = { g, shown: [never(new THREE.Mesh(g, mat))], at: a(3), form: a(4), run: a(4), n: 1, max: 1 }; o.shown[0].layers.enable(1); pane(o); g.setAttribute('at', o.at); g.setAttribute('form', o.form); g.setAttribute('run', o.run); g.instanceCount = 1; for (const m of o.shown) m.matrixAutoUpdate = false; return o; };
   let making = 0;
   function exhibit(dt: number) {
     const line = [...road.stops, ...road.ahead], near = line.filter(p => p.s > go.x - 1.2 && p.s < go.x + 13.5), want = new Set(near.map(p => p.id)); gazing = null;
@@ -128,14 +130,15 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const aloft = new Map<number, number>(), seenNow = new Map<string, number>(); let marks: { t: Thing; x: number; z: number; r: number }[] = [], lanes: { t: Thing; a: number; b: number }[] = [];
 
   /** put everything beside the stretch of road in sight */
+  let afoot = 0, hereNow = 0, asked = 0;
   function build(z0: number) {
-    built = z0; for (const k of kinds.values()) for (const l of k.lots) l.n = 0; pn = 0;
+    built = z0; afoot = 0; asked = time.value; for (const k of kinds.values()) for (const l of k.lots) l.n = 0; pn = 0;
     const puff = (t: Thing, x: number, y: number, z: number, size: number, run?: readonly number[]) => {
       if (!t.puff) return; const [kd, px, py, pz] = t.puff, many = kd === 3 || kd < 1 ? 5 : 9;
       for (let i = 0; i < many && pn < PUFFS; i++) { pa.set([x + px * size, y + pz * size, z + py * size], pn * 3); pr.set(run ?? [0, 0, 0, 0], pn * 4); pw.set([kd, (i + hash3(Math.round(x), Math.round(z), i)) / many], pn * 2); pn++; }
     };
     const put = (t: Thing, x: number, y: number, z: number, rot: number, seed: number, tall = 1, run?: readonly number[]) => {
-      const k = kind(t).lots[t.zone === 'mark' || (level > 0 && (t.zone === 'boat' || t.zone === 'drive' ? !!run && z < z0 + 400 : Math.hypot(x - roadX(z0), z - z0) < (t.zone === 'tall' ? 80 : 70))) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
+      const k = kind(t).lots[t.zone === 'mark' || (level > 0 && (run ? hereNow < z0 + 74 + Math.abs(run[0]) * 3 : Math.hypot(x - roadX(z0), z - z0) < (t.zone === 'tall' ? 80 : 70))) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
       k.at.setXYZ(k.n, x, y, z); k.form.setXYZW(k.n, rot, size, tall, seed); if (run) k.run.setXYZW(k.n, run[0], run[1], run[2], run[3]); else k.run.setXYZW(k.n, 0, 0, 0, 0); k.n++; puff(t, x, y, z, size, run);
     };
     /* where the road is a deck, things hang beside it at any height */
@@ -176,6 +179,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
       if (b < z0 - 60 || a > z0 + 420) continue; const e = Math.max(t.every ?? 40, (b - a) / Math.max(1, (t.max ?? 60) / (t.both ? 2 : 1))), many = Math.max(1, Math.floor((b - a) / e)), w = t.zone === 'boat' ? 0 : lookAt((a + b) / 2 / STEP).w, at = t.zone === 'boat' ? 1000 : t.at ?? 0, off = at < -4 ? at - w : w + at, sp = t.speed ?? 0;
       for (const side of t.both ? [1, -1] : [1]) for (let n = 0; n < many; n++) {
         const seed = hash3(n, side, 41), z = a + (n + 0.2 + seed * 0.6) * e;
+        if (sp) { const run = t.both && side > 0 ? sp : -Math.abs(sp), wide = Math.max(b - a, 1), at_ = a + ((((z - a + run * u.uTime.value) % wide) + wide) % wide), slack = 26 + Math.abs(sp) * 3; if (at_ < z0 - slack || at_ > z0 + 330 + slack) continue; /* it is somewhere else on its way */ afoot = Math.max(afoot, 1); hereNow = at_; }
         if (sp) put(t, 0, t.height ?? 0, z, t.both && side > 0 ? Math.PI : 0, seed, 1, [t.both && side > 0 ? sp : -Math.abs(sp), t.zone === 'boat' ? 1000 + side * 0.36 : t.both ? side * off : off, a, b]); // they drive on the right
         else if (z > z0 - 20 && z < z0 + 300) put(t, roadX(z) + (n % 2 ? off : -off), roadY(z), z, n % 2 ? 0.1 : 3.2, seed);
       }
@@ -215,7 +219,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     const e = dt >= 1 ? 1 : 1 - Math.exp(-dt * 1.7); blend(now, lookAt(go.x + 1.5), e); ring += ((yearHere(go.x + 2) >= 2220 ? 1 : 0) - ring) * e; const up = (y: number) => { const a = aloft.get(y) ?? 0, b = a + ((yearHere(go.x + 2) >= y ? 1 : 0) - a) * e; aloft.set(y, b); return b; }; const day = now.day, dim = 0.16 + 0.84 * sstep(0, 0.5, day), top = 0.35 + 0.5 * day;
     u.uDay.value = day; u.uSmog.value = now.smog; u.uCold.value = now.snow; u.uCity.value = now.lamps * now.town; u.uWild.value = clamp(now.trees * 3, 0, 1) * (1 - 0.7 * now.yard) * (1 - now.smog); u.uTaps.value = level > 2 ? 12 : level > 1 ? 8 : 4;
     u.uSunW.value.set(0.44, 0.02 + 0.66 * day * day, -0.8).normalize(); u.uHaze.value.setRGB(now.haze[0] * dim, now.haze[1] * dim, now.haze[2] * dim); u.uTop.value.setRGB(now.sky[0] * top, now.sky[1] * top, now.sky[2] * top);
-    if (Math.abs(cz - built) > 12) build(cz);
+    if (Math.abs(cz - built) > 12 || (afoot && Math.abs(time.value - asked) > 2.5)) build(cz); // who walks and drives comes into sight and leaves it
     const w = placeHere(go.x + 1.6), near_ = (id: string, on: boolean) => { const a = seenNow.get(id) ?? 0, b = a + ((on ? 1 : 0) - a) * e; seenNow.set(id, b); return b; }, home = near_('home', w === 'earth' || w === 'clouds' || w === 'sea' || w === 'climb' || w === 'orbit' || w === 'moon');
     u.uAir.value = now.air; u.uAloft.value.set(up(3379) * (near_('ours', w === 'sun' || w === 'mars' || yearHere(go.x + 1.6) < 5118) * 0.25 * (1 - home) + home), up(2412), up(3265) * home, up(2095)); u.uRing.value = ring * near_('ring', w === 'earth');
     u.uNearby.value.set(near_('below', w === 'orbit'), near_('aloft', w === 'moon'), near_('giant', w === 'exo'), near_('close', w === 'sun')); u.uBelow.value.set(near_('clouds', w === 'clouds' || w === 'climb'), 0, near_('stars', w === 'deep'), near_('nomoon', w !== 'earth' && w !== 'sea'));
