@@ -74,8 +74,13 @@ vec3 lit(vec3 base,vec3 N,vec3 V,float rough,float metal,float sh,float ao){
  vec3 Fr=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);return direct+(dif*round_+env(reflect(-V,N),rough)*Fr*(1.-rough*.55))*ao;}
 /* relief from a height, by how it changes from one point of the screen to the next */
 vec3 bump(vec3 P,vec3 N,float h){vec3 sx=dFdx(P),sy=dFdy(P),a=cross(sy,N),b=cross(N,sx);float d=dot(sx,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*N-g);}`;
+/* The sky is told in parts. The great bodies, the inside of a cylinder and the like each stand between #ifdef and #endif, and a program holds only
+   those that are to be seen: all of them together took a small graphics card half a minute to make ready. */
+export const SKY_PARTS: Readonly<Record<string, string>> = { stars: 'STARS', clouds: 'CLOUDS', below: 'GLOBES', aloft: 'GLOBES', giant: 'GLOBES', close: 'CLOSE', tube: 'TUBE', band: 'BAND', shells: 'SHELLS', lamps: 'LAMPS', ember: 'EMBER', far: 'FAR', hole: 'HOLE', sea: 'SEA' };
+/** the same noise, but the number of turns is not known beforehand: then the driver keeps the loop as it is, and does not write it out turn by turn */
+const SLOW_NOISE = `uniform float uNil; ${NOISE.replace('i<oct;', 'i<oct+int(uNil);')}`;
 export const SKY_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vP; uniform float uTime,uCold,uRing,uZ; /* mirrors round the Sun, ships, a second Moon, towns on the Moon */ uniform vec4 uAloft; /* the Earth below, the Earth in the sky, a great world with rings, a near Sun */ uniform vec4 uNearby; /* a sea of cloud below, dust in the air, a cloud of stars */ uniform vec4 uBelow; uniform vec3 uEye;
-/* inside a turning cylinder, on a turning ring, between shells of machines, under a sky of lamps */ uniform vec4 uInside; /* a black hole, the galaxy from outside, the open sea, a red sun */ uniform vec4 uOut; /* how much of the galaxy glows with used power */ uniform float uWarm; ${AIR} ${NOISE} ${GRAIN} ${SHOW}
+/* inside a turning cylinder, on a turning ring, between shells of machines, under a sky of lamps */ uniform vec4 uInside; /* a black hole, the galaxy from outside, the open sea, a red sun */ uniform vec4 uOut; /* how much of the galaxy glows with used power */ uniform float uWarm; ${AIR} ${SLOW_NOISE} ${GRAIN} ${SHOW}
 /* a world seen from outside: 0 the Earth, 1 a giant of gas. r = how large it stands in the sky (radians; more than 1: close below) */
 vec3 globe(vec3 d,vec3 at,float r,int kind,vec3 back){float D=1./sin(min(r,1.45)),b=dot(d,at)*D,q=b*b-D*D+1.;float rim=sqrt(max(D*D-b*b,0.));vec3 blue=kind==0?vec3(.25,.55,1.):vec3(.9,.7,.5);float day_;if(q<0.||b<0.){vec3 near=normalize(d*max(b,0.)-at*D);day_=smoothstep(-.35,.5,dot(near,uSunW));return back+blue*exp(-(rim-1.)*(r>1.?70.:16.))*(.1+1.1*day_)*step(0.,b);}
  vec3 n=d*(b-sqrt(q))-at*D;day_=smoothstep(-.12,.35,dot(n,uSunW));vec3 s=n;float a=uTime*.004+(r>1.?uZ*.00004:0.);s.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*s.xz;vec3 c;
@@ -103,8 +108,11 @@ void main(){vec3 d=normalize(vP);float y=max(d.y,0.),night=1.-uDay,/* where the 
  vec2 high=d.xz/(y+.13)*1.1+uTime*.006;float thin=.0016/((y+.13)*(y+.13));vec4 n=soil(high,thin);n.x+=soil(high.yx*3.7,thin*3.7).y*.16;float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y)*uAir;vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
  vec3 g=floor(d*230.);float st=h13(ivec3(g));c+=vec3(.85,.9,1.)*step(.9972,st)*smoothstep(.48,.12,length(fract(d*230.)-.5))*1.5*max(smoothstep(.35,.9,night),1.-uAir)*(1.-cl)*max(smoothstep(.05,.3,y),1.-uAir)*(.35+.65*fract(st*911.))*(1.-uCity*.65)*(.75+.25*sin(uTime*2.+st*900.));
  /* the milky way on nights without lamps, and northern lights in the cold ages */
- float band=exp(-pow(dot(d,normalize(vec3(.5,.42,.75)))*4.2,2.));c+=vec3(.16,.17,.23)*band*(.35+.8*max(n.x+.25,0.))*max(night*(1.-uCity),(1.-uAir)*.8)*(1.-cl)*(1.+uBelow.z*2.4);if(uBelow.z>.01){vec4 m=fbm(d*2.2+3.,1.,6,.004),m2=fbm(d*3.3+m.x*.5+7.,1.,5,.004);c+=(mix(vec3(.05,.12,.42),vec3(.62,.12,.36),smoothstep(-.2,.35,m2.x))*smoothstep(-.05,.55,m.x)+vec3(1.,.62,.3)*pow(max(m2.x+.1,0.),3.)*2.2)*.42*uBelow.z;}
- float au=sin(d.x*7.+uTime*.12+n.y*.12)*.5+.5;c+=mix(vec3(.08,.5,.28),vec3(.3,.12,.5),smoothstep(.2,.55,y))*pow(au,3.)*smoothstep(.06,.2,y)*(1.-smoothstep(.3,.7,y))*uCold*night*.8;
+ float band=exp(-pow(dot(d,normalize(vec3(.5,.42,.75)))*4.2,2.));c+=vec3(.16,.17,.23)*band*(.35+.8*max(n.x+.25,0.))*max(night*(1.-uCity),(1.-uAir)*.8)*(1.-cl)*(1.+uBelow.z*2.4);
+#ifdef STARS
+if(uBelow.z>.01){vec4 m=fbm(d*2.2+3.,1.,6,.004),m2=fbm(d*3.3+m.x*.5+7.,1.,5,.004);c+=(mix(vec3(.05,.12,.42),vec3(.62,.12,.36),smoothstep(-.2,.35,m2.x))*smoothstep(-.05,.55,m.x)+vec3(1.,.62,.3)*pow(max(m2.x+.1,0.),3.)*2.2)*.42*uBelow.z;}
+#endif
+float au=sin(d.x*7.+uTime*.12+n.y*.12)*.5+.5;c+=mix(vec3(.08,.5,.28),vec3(.3,.12,.5),smoothstep(.2,.55,y))*pow(au,3.)*smoothstep(.06,.2,y)*(1.-smoothstep(.3,.7,y))*uCold*night*.8;
  {float clear=1.-cl*.9;c+=moon(d,normalize(vec3(-.46,.36,-.82)),.034,uAloft.w,smoothstep(.2,.85,night))*clear*(1.-uBelow.w);if(uAloft.z>.01)c+=moon(d,normalize(vec3(-.2,.52,-.8)),.013,0.,smoothstep(.2,.85,night))*clear*uAloft.z;
  /* rings of mirrors: thousands of small glints about the Sun, and faint threads between them */
  if(uAloft.x*lone>.01){vec3 x=normalize(cross(vec3(0.,1.,0.),uSunW)),yy=cross(uSunW,x);vec2 q=vec2(dot(d,x),dot(d,yy));if(dot(d,uSunW)>0.)for(int i=0;i<3;i++){float R=.17+.085*float(i),a=.5+.45*float(i);vec2 e=mat2(cos(a),-sin(a),sin(a),cos(a))*q;e.y*=2.6-.5*float(i);float l=length(e),ang=atan(e.y,e.x)*38.+uTime*(.05+.02*float(i));float seg=step(.22,fract(ang)),tw=h13(ivec3(int(floor(ang)),i,5));float g=smoothstep(.0052,.0018,abs(l-R));c+=mix(vec3(1.,.86,.6),vec3(.7,.9,1.),tw)*g*seg*uAloft.x*lone*(.35+1.5*pow(.5+.5*sin(uTime*.9+tw*80.),8.))*clear;}}
@@ -113,30 +121,63 @@ void main(){vec3 d=normalize(vP);float y=max(d.y,0.),night=1.-uDay,/* where the 
  /* four ranges of hills, each paler than the one before it: how far the land goes */
  {float a=atan(d.x,-d.z)+uZ*.00006;for(int i=0;i<4;i++){float q=float(3-i),sc=3.2+q*1.6;vec4 m=fbm(vec3(a*sc,q*7.3,uZ*.0004+q),1.,4,.1);float hgt=.012+.03*q*.5+(.03+.028*q)*(m.x*.9+.5)*(.75+.25*sin(a*3.+q*2.));float on=smoothstep(.0016,-.0016,d.y-hgt);vec3 hill=mix(mix(uHaze*.42,uTop*.3+vec3(.012,.014,.02),.45)*(.8+m.y*.5),uHaze,.36+q*.16);hill=mix(hill,mix(uHaze,vec3(1.),.35*uDay),smoothstep(.055,.085,hgt)*smoothstep(-.02,.0,d.y-hgt+.018)*step(1.5,q)*(.35+.65*uCold)*.8);c=mix(c,hill,on*(1.-.35*uSmog)*uAir*(1.-uBelow.x)*(1.-uInside.x)*(1.-uOut.z));}}
  /* the great bodies stand before the stars, and whatever has no ground beneath it looks down on them */
- if(uBelow.x>.01&&d.y<.02){vec2 q=(uEye.xz*vec2(1.,1.)+d.xz*(70./max(-d.y,.012)))*.011;q.y-=uTime*.02;float far=smoothstep(-.012,-.2,d.y);vec4 m=fbm(vec3(q.x,3.,q.y),1.,5,.03);vec4 m2=fbm(vec3(q.x*.5+uSunW.x*.25,3.,q.y*.5+uSunW.z*.25),2.,4,.03);float th=smoothstep(-.35,.45,m.x),li=clamp(.62+(m.x-m2.x)*1.1,.12,1.25);vec3 sea=mix(mix(uTop*.55,uHaze*.6,.5),mix(uHaze,vec3(1.,.96,.9),.55)*(.16+.98*uDay)*li,.35+.65*th);c=mix(c,mix(uHaze,sea,far),uBelow.x*smoothstep(.02,-.01,d.y));}
- if(uNearby.x>.01)c=mix(c,globe(d,normalize(vec3(.25,-.93,-.42)),1.2,0,c),uNearby.x);
+ 
+#ifdef CLOUDS
+if(uBelow.x>.01&&d.y<.02){vec2 q=(uEye.xz*vec2(1.,1.)+d.xz*(70./max(-d.y,.012)))*.011;q.y-=uTime*.02;float far=smoothstep(-.012,-.2,d.y);vec4 m=fbm(vec3(q.x,3.,q.y),1.,5,.03);vec4 m2=fbm(vec3(q.x*.5+uSunW.x*.25,3.,q.y*.5+uSunW.z*.25),2.,4,.03);float th=smoothstep(-.35,.45,m.x),li=clamp(.62+(m.x-m2.x)*1.1,.12,1.25);vec3 sea=mix(mix(uTop*.55,uHaze*.6,.5),mix(uHaze,vec3(1.,.96,.9),.55)*(.16+.98*uDay)*li,.35+.65*th);c=mix(c,mix(uHaze,sea,far),uBelow.x*smoothstep(.02,-.01,d.y));}
+#endif
+
+#ifdef GLOBES
+if(uNearby.x>.01)c=mix(c,globe(d,normalize(vec3(.25,-.93,-.42)),1.2,0,c),uNearby.x);
  if(uNearby.y>.01)c=mix(c,globe(d,normalize(vec3(-.5,.33,-.82)),.13,0,c),uNearby.y*step(0.,d.y+.02));
  if(uNearby.z>.01){vec3 at=normalize(vec3(.42,.3,-.86));vec3 g=globe(d,at,.24,1,c);vec3 nr=normalize(vec3(.28,.93,.24));float k=dot(at*4.166,nr)/dot(d,nr);vec3 hit=d*k-at*4.166;float R=length(hit)*1.;bool front=k>0.&&k<4.166||(length(cross(d,at))>.24);float band=smoothstep(1.35,1.42,R)*smoothstep(2.5,2.4,R)*(.35+.65*smoothstep(.2,.8,fract(sin(floor(R*26.))*437.5)))*(1.-smoothstep(1.92,1.95,R)*smoothstep(2.03,2.,R));if(k>0.&&front){float lit_=smoothstep(-.1,.2,dot(normalize(hit),uSunW)+.95);g=mix(g,vec3(.92,.82,.66)*(.12+.8*lit_)*(.35+uDay),band*.8);}float hz=smoothstep(-.02,.16,d.y);c=mix(c,mix(c,g,hz*(.62+.38*(1.-uDay))),uNearby.z);}
- if(uNearby.w>.01){float a=max(dot(d,uSunW),0.),l=acos(min(a,1.))/.13;if(l<1.){vec2 q=vec2(atan(d.x,-d.z),d.y)*22.;vec4 m=fbm(vec3(q,uTime*.05),1.,5,.03);c=mix(c,vec3(5.,2.9,1.1)*(1.05+m.x*1.1)*(.55+.45*sqrt(1.-l*l)),uNearby.w*smoothstep(1.,.96,l));}else c+=vec3(1.,.5,.18)*uNearby.w*(exp(-(l-1.)*1.5)*.9+.05/l);}
- if(uInside.x>.01)c=mix(c,tube(d,mix(uHaze,uTop,.35)),uInside.x*smoothstep(-.06,.0,d.y));
- /* the ring one stands on: a band of land that climbs ahead and behind and meets overhead, between two high walls */
- if(uInside.y>.01&&d.y>0.){float t=2.*d.y/(d.y*d.y+d.z*d.z),w=abs(t*d.x)/.2;if(w<1.05){float ph=atan(-t*d.z,1.-t*d.y);vec3 b=lands(vec2(t*d.x*13.,ph*9.),.006,uDay);vec4 k=fbm(vec3(t*d.x*9.,ph*6.,uTime*.01),1.,4,.01);b=mix(b,vec3(.9)*(.1+uDay),smoothstep(.1,.5,k.x)*.7);b=mix(b,vec3(.75,.8,.84)*(.15+uDay),smoothstep(.93,.97,w));float a=smoothstep(1.02,.99,w)*smoothstep(.12,.75,t);c=mix(c,b*.8+c*.32,a*uInside.y*.9);}}
- /* shells of machines on every side, one behind the other: dark plates, light in the joints, thoughts running along them */
- if(uInside.z>.01)c=mix(c,shells(d,uDay),uInside.z);
- /* lamps hung where a sky would be */
- if(uInside.w>.01&&d.y>.02){vec2 q=d.xz/(d.y+.1)*2.6+vec2(0.,uZ*.0016);ivec2 i=ivec2(floor(q));float s=0.;vec3 k=vec3(0.);for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){ivec2 j=i+ivec2(a,b);float h=h13(ivec3(j,21)),g=h13(ivec3(j,22));vec2 v=q-vec2(j)-.2-.6*vec2(h,g);float l=dot(v,v);k+=mix(vec3(1.,.72,.4),vec3(.75,.85,1.),step(.8,g))*(.0011/(l+.0009)+.05*exp(-l*16.))*(.5+.6*h)*step(.18,g);}c+=k*uInside.w*smoothstep(.02,.2,d.y);}
- /* a sun that is small, red and close */
- if(uOut.w>.01){float l=acos(clamp(dot(d,uSunW),-1.,1.))/.095;vec2 q=vec2(atan(d.x,-d.z),d.y)*30.;if(l<1.1){vec4 m=fbm(vec3(q,uTime*.03),1.,5,.03);c=mix(c,vec3(1.5,.2,.045)*(1.+m.x*1.2)*(.5+.5*sqrt(max(1.-l*l,0.))),uOut.w*smoothstep(1.02,.97,l));}c+=vec3(1.,.3,.1)*uOut.w*exp(-max(l-1.,0.)*.7)*.5*step(1.,l);}
- /* the galaxy seen from outside. Where its light has been put to use, it glows warm instead of white */
- if(uOut.y>.01){vec3 C=vec3(.1,.62,-2.5),N=normalize(vec3(.22,.78,-.58));float k=dot(C,N)/dot(d,N);if(k>0.){vec3 h=d*k-C,X=normalize(cross(N,vec3(0.,0.,1.))),Y=cross(N,X);vec2 p=vec2(dot(h,X),dot(h,Y));float R=length(p);if(R<2.3){float an=atan(p.y,p.x);vec4 m=fbm(vec3(p*3.,1.),1.,6,.01),f=fbm(vec3(p*9.,4.),1.,4,.02);float arm=.5+.5*cos(2.*(an-log(R+.06)*2.9)+m.x*2.2),lane=smoothstep(.55,.2,arm)*smoothstep(.2,.7,R);float den=(.12+1.1*arm*arm)*exp(-R*1.55)*smoothstep(2.25,1.3,R)*(.75+.8*m.x+.5*f.x);
+#endif
+
+#ifdef CLOSE
+if(uNearby.w>.01){float a=max(dot(d,uSunW),0.),l=acos(min(a,1.))/.13;if(l<1.){vec2 q=vec2(atan(d.x,-d.z),d.y)*22.;vec4 m=fbm(vec3(q,uTime*.05),1.,5,.03);c=mix(c,vec3(5.,2.9,1.1)*(1.05+m.x*1.1)*(.55+.45*sqrt(1.-l*l)),uNearby.w*smoothstep(1.,.96,l));}else c+=vec3(1.,.5,.18)*uNearby.w*(exp(-(l-1.)*1.5)*.9+.05/l);}
+#endif
+
+#ifdef TUBE
+if(uInside.x>.01)c=mix(c,tube(d,mix(uHaze,uTop,.35)),uInside.x*smoothstep(-.06,.0,d.y));
+#endif
+/* the ring one stands on: a band of land that climbs ahead and behind and meets overhead, between two high walls */
+ 
+#ifdef BAND
+if(uInside.y>.01&&d.y>0.){float t=2.*d.y/(d.y*d.y+d.z*d.z),w=abs(t*d.x)/.2;if(w<1.05){float ph=atan(-t*d.z,1.-t*d.y);vec3 b=lands(vec2(t*d.x*13.,ph*9.),.006,uDay);vec4 k=fbm(vec3(t*d.x*9.,ph*6.,uTime*.01),1.,4,.01);b=mix(b,vec3(.9)*(.1+uDay),smoothstep(.1,.5,k.x)*.7);b=mix(b,vec3(.75,.8,.84)*(.15+uDay),smoothstep(.93,.97,w));float a=smoothstep(1.02,.99,w)*smoothstep(.12,.75,t);c=mix(c,b*.8+c*.32,a*uInside.y*.9);}}
+#endif
+/* shells of machines on every side, one behind the other: dark plates, light in the joints, thoughts running along them */
+ 
+#ifdef SHELLS
+if(uInside.z>.01)c=mix(c,shells(d,uDay),uInside.z);
+#endif
+/* lamps hung where a sky would be */
+ 
+#ifdef LAMPS
+if(uInside.w>.01&&d.y>.02){vec2 q=d.xz/(d.y+.1)*2.6+vec2(0.,uZ*.0016);ivec2 i=ivec2(floor(q));float s=0.;vec3 k=vec3(0.);for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){ivec2 j=i+ivec2(a,b);float h=h13(ivec3(j,21)),g=h13(ivec3(j,22));vec2 v=q-vec2(j)-.2-.6*vec2(h,g);float l=dot(v,v);k+=mix(vec3(1.,.72,.4),vec3(.75,.85,1.),step(.8,g))*(.0011/(l+.0009)+.05*exp(-l*16.))*(.5+.6*h)*step(.18,g);}c+=k*uInside.w*smoothstep(.02,.2,d.y);}
+#endif
+/* a sun that is small, red and close */
+ 
+#ifdef EMBER
+if(uOut.w>.01){float l=acos(clamp(dot(d,uSunW),-1.,1.))/.095;vec2 q=vec2(atan(d.x,-d.z),d.y)*30.;if(l<1.1){vec4 m=fbm(vec3(q,uTime*.03),1.,5,.03);c=mix(c,vec3(1.5,.2,.045)*(1.+m.x*1.2)*(.5+.5*sqrt(max(1.-l*l,0.))),uOut.w*smoothstep(1.02,.97,l));}c+=vec3(1.,.3,.1)*uOut.w*exp(-max(l-1.,0.)*.7)*.5*step(1.,l);}
+#endif
+/* the galaxy seen from outside. Where its light has been put to use, it glows warm instead of white */
+ 
+#ifdef FAR
+if(uOut.y>.01){vec3 C=vec3(.1,.62,-2.5),N=normalize(vec3(.22,.78,-.58));float k=dot(C,N)/dot(d,N);if(k>0.){vec3 h=d*k-C,X=normalize(cross(N,vec3(0.,0.,1.))),Y=cross(N,X);vec2 p=vec2(dot(h,X),dot(h,Y));float R=length(p);if(R<2.3){float an=atan(p.y,p.x);vec4 m=fbm(vec3(p*3.,1.),1.,6,.01),f=fbm(vec3(p*9.,4.),1.,4,.02);float arm=.5+.5*cos(2.*(an-log(R+.06)*2.9)+m.x*2.2),lane=smoothstep(.55,.2,arm)*smoothstep(.2,.7,R);float den=(.12+1.1*arm*arm)*exp(-R*1.55)*smoothstep(2.25,1.3,R)*(.75+.8*m.x+.5*f.x);
    float used=clamp(uWarm*1.05+(uWarm<.9?smoothstep(.75,.2,length(p-vec2(-.75,.28)))-.22:0.),0.,1.);vec3 col=mix(vec3(.62,.74,1.),vec3(1.,.86,.62),smoothstep(.75,.1,R));col=mix(col,vec3(1.,.42,.17),used*.86);c+=uOut.y*(col*den*2.1*(1.-.5*lane)*mix(1.,.72,used)+mix(vec3(1.,.9,.7),vec3(1.,.55,.28),used)*exp(-R*R*42.)*1.5+vec3(.9,.95,1.)*step(.988,h13(ivec3(floor(p.x*70.),floor(p.y*70.),2)))*arm*exp(-R)*.6*(1.-used*.7));}}}
- /* a black hole: the disc of glowing gas round it, the far side of which is bent up over the top */
- if(uOut.x>.01){vec3 at=normalize(vec3(.1,.27,-.96)),X=normalize(cross(vec3(.2,1.,0.),at)),Y=cross(at,X);if(dot(d,at)>0.){vec2 q=vec2(dot(d,X),dot(d,Y))/.15;float l=length(q),R=length(vec2(q.x,q.y*5.4)),an=atan(q.y*5.4,q.x)-uTime*.5/(.6+R*.5);vec4 m=fbm(vec3(cos(an)*R*.8,sin(an)*R*.8,R*2.6),1.,5,.02);
+#endif
+/* a black hole: the disc of glowing gas round it, the far side of which is bent up over the top */
+ 
+#ifdef HOLE
+if(uOut.x>.01){vec3 at=normalize(vec3(.1,.27,-.96)),X=normalize(cross(vec3(.2,1.,0.),at)),Y=cross(at,X);if(dot(d,at)>0.){vec2 q=vec2(dot(d,X),dot(d,Y))/.15;float l=length(q),R=length(vec2(q.x,q.y*5.4)),an=atan(q.y*5.4,q.x)-uTime*.5/(.6+R*.5);vec4 m=fbm(vec3(cos(an)*R*.8,sin(an)*R*.8,R*2.6),1.,5,.02);
   float side=1.+.6*q.x/max(R,1.),disk=smoothstep(1.3,1.65,R)*exp(-max(R-1.6,0.)*.55)*smoothstep(9.,5.,R)*max(.35+1.5*m.x,.05);vec3 hot=mix(vec3(1.,.38,.1),vec3(1.,.92,.78),exp(-max(R-1.5,0.)*.45));float up_=smoothstep(-.5,.5,q.y),arch=exp(-pow((l-1.38)*5.,2.))*(.25+.75*up_)*(.75+.8*m.x)+exp(-pow((l-1.1)*20.,2.))*.8;
   c=mix(c,vec3(0.),uOut.x*smoothstep(1.07,1.,l));float seen=max(step(q.y,0.),smoothstep(1.,1.05,l));c+=uOut.x*side*(hot*disk*2.2*seen+vec3(1.,.72,.42)*arch*1.25+vec3(1.,.45,.16)*exp(-l*.55)*.16*step(1.,l));}}
- /* the open sea under a road that has no land beside it */
- if(uOut.z>.01&&d.y<.004){float k=5./max(-d.y,.004);vec2 q=vec2(uEye.x+d.x*k,uEye.z+d.z*k);float px=k*.0022;vec4 a=fbm(vec3(q.x*.16,uTime*.11,q.y*.16),1.,6,px*.16),b=fbm(vec3(q.x*.9+uTime*.2,3.,q.y*.9),1.,3,px*.9);float calm=1./(1.+px*2.5);vec3 n=normalize(vec3((a.y*.13+b.y*.05)*calm,1.,(a.w*.13+b.w*.05)*calm));float fr=.03+.97*pow(1.-max(dot(n,-d),0.),5.);vec3 r=reflect(d,n);vec3 w=mix(vec3(.006,.06,.085)*(.25+uDay),mix(uHaze,uTop,smoothstep(0.,.6,r.y)),min(fr,.8));w+=vec3(1.,.9,.7)*pow(max(dot(r,uSunW),0.),180.)*uDay*3.;w+=vec3(.75,.85,.88)*smoothstep(.3,.5,a.x+b.x*.4)*calm*.35*uDay;c=mix(c,mix(w,uHaze,smoothstep(120.,900.,k)*.9),uOut.z*smoothstep(.004,-.004,d.y));}
- float r=dot(d,normalize(vec3(.35,-.62,.7)));c+=vec3(.75,.9,1.)*uRing*(smoothstep(.014,.008,abs(r))*.75+smoothstep(.006,.002,abs(r-.026))*.4)*smoothstep(0.,.08,d.y);gl_FragColor=vec4(c,1.);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
+#endif
+/* the open sea under a road that has no land beside it */
+ 
+#ifdef SEA
+if(uOut.z>.01&&d.y<.004){float k=5./max(-d.y,.004);vec2 q=vec2(uEye.x+d.x*k,uEye.z+d.z*k);float px=k*.0022;vec4 a=fbm(vec3(q.x*.16,uTime*.11,q.y*.16),1.,6,px*.16),b=fbm(vec3(q.x*.9+uTime*.2,3.,q.y*.9),1.,3,px*.9);float calm=1./(1.+px*2.5);vec3 n=normalize(vec3((a.y*.13+b.y*.05)*calm,1.,(a.w*.13+b.w*.05)*calm));float fr=.03+.97*pow(1.-max(dot(n,-d),0.),5.);vec3 r=reflect(d,n);vec3 w=mix(vec3(.006,.06,.085)*(.25+uDay),mix(uHaze,uTop,smoothstep(0.,.6,r.y)),min(fr,.8));w+=vec3(1.,.9,.7)*pow(max(dot(r,uSunW),0.),180.)*uDay*3.;w+=vec3(.75,.85,.88)*smoothstep(.3,.5,a.x+b.x*.4)*calm*.35*uDay;c=mix(c,mix(w,uHaze,smoothstep(120.,900.,k)*.9),uOut.z*smoothstep(.004,-.004,d.y));}
+#endif
+float r=dot(d,normalize(vec3(.35,-.62,.7)));c+=vec3(.75,.9,1.)*uRing*(smoothstep(.014,.008,abs(r))*.75+smoothstep(.006,.002,abs(r-.026))*.4)*smoothstep(0.,.08,d.y);gl_FragColor=vec4(c,1.);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 const RUN = /* glsl */ `float along(float z,vec4 r){return r.x==0.?z:r.z+mod(z-r.z+r.x*uTime,max(r.w-r.z,1.));}`;
 /* HOW PEOPLE WALK. l looks towards -y and is 1.76 high. ph = where in the stride, amp = 0 standing, 1 walking, more: running. The standing foot
    stays where it is: the hips sink by just as much as the slanting leg is shorter, and the stride is as long as the way made (scene.ts: PACE). */
