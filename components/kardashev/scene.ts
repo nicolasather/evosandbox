@@ -11,6 +11,8 @@ import { createOldEarth } from './oldEarth';
 import type { PastLook } from '@/lib/planets';
 import type { Look } from '@/lib/kardashev/deep';
 import { BY_ID, EDGE, viewKm, WORLDS } from './worlds';
+import { letGo, loadMap, rests, type Calm } from './quiet';
+import { sphere } from './sphere';
 
 /* The 3D model, with no React in it: the Earth, and around it the whole solar system (solar.ts). The eye always orbits one world
    (rig.ts) and everything is placed relative to it, so the picture stays steady from the ground to the edge of the system.
@@ -84,6 +86,8 @@ export interface SceneOptions {
   reducedMotion?: boolean;
   /** where the planets' photographs are */
   solarMaps: string;
+  /** on: nobody is waiting for the Earth, so it is built in small pieces that leave the page room (quiet.ts) */
+  calm?: Calm;
 }
 
 export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureUrls, opts: SceneOptions): Promise<EarthScene> {
@@ -94,12 +98,13 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   renderer.setClearColor('#050506');
   const lost = (e: Event) => { e.preventDefault(); opts.onLost?.(); };
   canvas.addEventListener('webglcontextlost', lost);
+  const calm = opts.calm ?? { on: false }, rest = rests(calm, renderer.getContext() as WebGL2RenderingContext); await rest();
   const aniso = renderer.capabilities.getMaxAnisotropy();
   let loaded = 0;
   const names = Object.keys(urls) as (keyof TextureUrls)[];
-  const loader = new THREE.TextureLoader();
+  /** the maps, unpacked before anything needs them */
   const T = Object.fromEntries(await Promise.all(names.map(async n => {
-    const t = await loader.loadAsync(urls[n]);
+    const t = await loadMap(urls[n]);
     t.wrapS = THREE.RepeatWrapping; t.anisotropy = aniso;
     if (n === 'day') t.colorSpace = THREE.SRGBColorSpace; else t.format = THREE.RedFormat;
     opts.onLoad?.(++loaded, names.length);
@@ -110,7 +115,8 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const keep = <X extends { dispose(): void }>(x: X): X => { trash.push(x); return x; };
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 9000);
-  const solar = buildSolar(keep); scene.add(solar.root);
+  await rest();
+  const solar = await buildSolar(keep, rest); scene.add(solar.root);
   const home = solar.bodies.get('earth')!;
   /* `turning` goes round with the ground, `still` does not: orbits, air */
   const turning = new THREE.Group(), still = new THREE.Group(); home.group.add(turning, still);
@@ -122,15 +128,16 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const uPulse = { value: new THREE.Vector4(0, 1, 0, 0) };
 
   /* Earth, clouds, air */
-  const ball = keep(new THREE.SphereGeometry(1, 512, 256));
-  const ballLo = keep(new THREE.SphereGeometry(1, 96, 64));
+  const ball = keep(sphere(512, 256)); await rest();
+  const ballLo = keep(sphere(96, 64));
   const surface = { uSun, uCam, uTime: time, uPulse, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
   const earth = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({
     vertexShader: SPHERE_VERT, fragmentShader: earthFrag(false),
     uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, ...surface },
   })));
   turning.add(earth);
-  const ground = createGround(renderer, T, surface, keep); turning.add(ground.root);
+  await rest();
+  const ground = await createGround(renderer, T, surface, keep, rest); turning.add(ground.root);
   /** the hills under the eye, smoothed: it rides over them */
   let lift = 0;
   const uFade = { value: 1 };
@@ -138,7 +145,9 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   clouds.scale.setScalar(1.0035);
   clouds.renderOrder = 2;
   turning.add(clouds);
+  await rest();
   const old = createOldEarth(ball, T.water, { uSun, uCam, uTime: time }, keep); turning.add(old.mesh);
+  await rest();
   const nature = createNature(ball, { uSun, uTime: time }, keep); turning.add(nature.group);
   let happening: { name: string; lat: number; lon: number } | null = null;
   const SKY = new THREE.Color().setRGB(0.27, 0.52, 1), uSky = { value: SKY.clone() };
@@ -148,6 +157,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   air.renderOrder = 3;
   still.add(air);
 
+  await rest();
   /* satellites: a real mix of shells; how many show follows the network era */
   const R = rng(7);
   const SATS = 2600;
@@ -172,6 +182,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   sats.frustumCulled = false;
   still.add(sats);
 
+  await rest();
   /* routes between cities: air traffic (electric era) and data links (network era) */
   const seg: number[] = []; const at: number[] = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), P = new THREE.Vector3();
@@ -197,6 +208,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   arcs.renderOrder = 4;
   turning.add(arcs);
 
+  await rest();
   /* where each major invention was made: small warm lights, as cities have at night. They are for the whole Earth; near the ground they are gone */
   const ORIGINS = 256, /** lower than this over the ground nothing of them is left (Earth radii) */ NO_LIGHTS = 0.45;
   const oGeo = keep(new THREE.BufferGeometry());
@@ -226,6 +238,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const place = (g: THREE.InstancedMesh, i: number, pos: THREE.Vector3, look: THREE.Vector3, s: [number, number, number]) => { const o = new THREE.Object3D(); o.position.copy(pos); o.lookAt(look); o.scale.set(...s); o.updateMatrix(); g.setMatrixAt(i, o.matrix); };
   const O = new THREE.Vector3();
 
+  await rest();
   { // station
     const g = new THREE.Group(); const u = 0.0011;
     const add = (m: THREE.Material, x: number, y: number, z: number, a: number, b: number, c: number) => { const k = new THREE.Mesh(box, m); k.position.set(x * u, y * u, z * u); k.scale.set(a * u, b * u, c * u); g.add(k); };
@@ -240,6 +253,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const top = new THREE.Mesh(keep(new THREE.TorusGeometry(0.045, 0.006, 8, 40)), steel); top.position.copy(d).multiplyScalar(3.2); top.lookAt(O); g.add(top);
     const cars = new THREE.Group(); cars.name = 'cars'; for (let i = 0; i < 7; i++) { const k = new THREE.Mesh(box, lamp); k.scale.setScalar(0.0052); cars.add(k); } g.add(cars); mark('elevator', g, turning);
   }
+  await rest();
   { // orbital ring: two rails, deck modules and tethers
     const g = new THREE.Group(); for (const z of [-0.011, 0.011]) { const m = hoop(1.16, 0.0014, steel); m.position.z = z; g.add(m); }
     const N = 540; const deck = new THREE.InstancedMesh(box, steel, N), pan = new THREE.InstancedMesh(box, dark, N), lit = new THREE.InstancedMesh(box, lamp, N);
@@ -247,6 +261,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     for (const x of [deck, pan, lit]) x.userData.full = N;
     g.add(deck, pan, lit); g.rotation.x = Math.PI / 2 - 0.12; mark('ring', g);
   }
+  await rest();
   { // solar power stations, high above the equator
     const N = 72; const pan = new THREE.InstancedMesh(box, dark, N * 2), hub = new THREE.InstancedMesh(box, steel, N);
     for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; const v = new THREE.Vector3(Math.cos(a) * 2.5, 0.05 * Math.sin(a * 5), Math.sin(a) * 2.5); const up = new THREE.Vector3(0, 0.032, 0); place(hub, i, v, O, [0.004, 0.09, 0.004]); place(pan, i * 2, v.clone().add(up), O, [0.055, 0.03, 0.001]); place(pan, i * 2 + 1, v.clone().sub(up), O, [0.055, 0.03, 0.001]); }
@@ -254,6 +269,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     const g = new THREE.Group(); g.add(pan, hub); g.rotation.z = 0.35; mark('solar', g);
   }
 
+  await rest();
   // these stand around the Sun or on other worlds: solar.ts draws them
   const AWAY = ['moon', 'mars', 'swarm', 'sphere', 'ringworld'] as const;
   const want = new Map<LandmarkId, number>();
@@ -536,11 +552,20 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const ro = new ResizeObserver(() => resize()); ro.observe(canvas);
   resize();
   // build the shaders off the main thread where the browser can, so the page never freezes for them
-  solar.bake(renderer);
-  const shown: [THREE.Object3D, boolean][] = []; scene.traverse(o => { shown.push([o, o.visible]); o.visible = true; });
-  const built = await Promise.race([Promise.all([renderer.compileAsync(scene, camera), ground.warm()]).then(() => true, () => false), new Promise<boolean>(r => setTimeout(() => r(false), 15000))]);
-  if (built) { renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); ground.once(() => renderer.render(scene, camera)); renderer.setScissorTest(false); }
+  await solar.bake(renderer);
+  const shown: [THREE.Object3D, boolean][] = [], drawn: THREE.Object3D[] = [];
+  scene.traverse(o => { shown.push([o, o.visible]); o.visible = true; if ((o as THREE.Mesh).isMesh || (o as THREE.Points).isPoints || (o as THREE.Line).isLine) drawn.push(o); });
+  const programs: Promise<unknown>[] = [ground.warm()]; for (const o of drawn) { await rest(); programs.push(renderer.compileAsync(o, camera, scene)); }
+  const built = await Promise.race([Promise.all(programs).then(() => true, () => false), new Promise<boolean>(r => setTimeout(() => r(false), 15000))]);
+  for (const t of Object.values(T)) { await rest(true); renderer.initTexture(t); letGo(t); }
+  // a driver finishes a program, and takes in a shape, only when it is first drawn: one pixel of each thing, one thing at a time
+  if (built) await ground.once(async () => {
+    for (const o of drawn) o.layers.set(1);
+    for (const o of drawn) { await rest(true); o.layers.set(0); renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); renderer.render(scene, camera); renderer.setScissorTest(false); o.layers.set(1); }
+    for (const o of drawn) o.layers.set(0);
+  });
   for (const [o, v] of shown) o.visible = v;
+  await rest(true);
   let maps = false;
 
   const api: EarthScene = {

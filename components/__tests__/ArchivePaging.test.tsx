@@ -47,6 +47,13 @@ describe('Archive paging', () => {
     expect(ids()).toHaveLength(100);
   });
 
+  it('says how many of an era are found, never how many there are', () => {
+    const { container } = open();
+    const eras = Array.from(container.querySelectorAll('#arch-filters .chip-row:last-child .chip'), b => b.textContent ?? '');
+    expect(eras.length).toBeGreaterThan(5);
+    for (const e of eras) expect(e).not.toMatch(/\d\s*\/\s*\d/);
+  });
+
   it('keeps only the rows near the screen on the page', () => {
     near = false;
     const { ids, all, container } = open();

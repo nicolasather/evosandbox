@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { smallCopy } from './quiet';
 import type { Look } from '@/lib/kardashev/deep';
 import { NOISE, SPHERE_VERT } from './shaders';
 import { maskOf, paint, type Mask } from './paleo';
@@ -52,6 +53,7 @@ export interface OldEarth {
   step(dt: number): void;
 }
 export function createOldEarth(geometry: THREE.BufferGeometry, water: THREE.Texture, u: { uSun: { value: THREE.Vector3 }; uCam: { value: THREE.Vector3 }; uTime: { value: number } }, keep: <X extends { dispose(): void }>(x: X) => X): OldEarth {
+  const seas = smallCopy(water, 1024, 512); // now: the page lets go of the map once the card has it. Rows start in the north
   const make = () => { const t = keep(new THREE.DataTexture(new Uint8Array(W * H * 4), W, H)); t.wrapS = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; return t; };
   let now = make(), was = make(), mask: Mask | null = null;
   const v3 = (a: number[]) => new THREE.Vector3(...(a as [number, number, number]));
@@ -61,10 +63,8 @@ export function createOldEarth(geometry: THREE.BufferGeometry, water: THREE.Text
   let want: { age: number; look: Look } | null = null, drawn = '', row = 0, job: { age: number; look: Look; key: string } | null = null;
   const V = new THREE.Vector3();
   function ready(): Mask | null {
-    if (mask) return mask; const img = water.image as CanvasImageSource | undefined; if (!img) return null;
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d', { willReadFrequently: true }); if (!g) return null; g.drawImage(img, 0, 0, 1024, 512);
-    // three.js turns pictures upside down on the way to the card, not here: rows start in the north
-    const d = g.getImageData(0, 0, 1024, 512).data, land = new Uint8Array(1024 * 512); for (let i = 0; i < land.length; i++) land[i] = d[i * 4] < 128 ? 1 : 0;
+    if (mask || !seas) return mask;
+    const d = seas, land = new Uint8Array(1024 * 512); for (let i = 0; i < land.length; i++) land[i] = d[i * 4] < 128 ? 1 : 0;
     return (mask = maskOf(land, 1024, 512, W, H));
   }
   const api: OldEarth = {

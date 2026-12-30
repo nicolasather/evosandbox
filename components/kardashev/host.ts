@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '@/lib/perf';
+import type { Calm } from './quiet';
 import { createEarthScene, type EarthScene, type FrameInfo, type TextureUrls } from './scene';
 
 /* ONE Earth for the whole game: one canvas, one GPU context, one set of maps. The Earth tab and the globe reveal take turns showing
@@ -23,6 +24,10 @@ export interface EarthHost {
 }
 
 let host: EarthHost | null = null;
+/** Is the Earth being built ahead of time, with nobody waiting for it? */
+const calm: Calm = { on: false };
+/** Somebody waits for it now: build the rest in one go. */
+export const hurryEarth = (): void => { calm.on = false; };
 const lostListeners = new Set<() => void>();
 /** Called when the graphics driver dropped the Earth: ask for it again. */
 export function onEarthLost(fn: () => void): () => void { lostListeners.add(fn); return () => { lostListeners.delete(fn); }; }
@@ -34,8 +39,10 @@ function dropHost(h: EarthHost): void {
   lostListeners.forEach(fn => fn());
 }
 
-export function earthHost(): EarthHost {
+/** `ahead`: it is made before anybody asked, so it takes its time. */
+export function earthHost(ahead = false): EarthHost {
   if (host) return host;
+  calm.on = ahead;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   const h: EarthHost = { canvas, scene: null, ready: Promise.resolve(null), loaded: { n: 0, of: 5 }, onFrame: null, onLoad: null, onPick: null, onEdge: null };
@@ -46,7 +53,7 @@ export function earthHost(): EarthHost {
     reducedMotion: prefersReducedMotion(),
     onPick: id => h.onPick?.(id),
     onEdge: (az, el) => h.onEdge?.(az, el),
-    solarMaps: '/kardashev/solar/',
+    solarMaps: '/kardashev/solar/', calm,
   }).then(s => { if (host !== h) { s.dispose(); return null; } h.scene = s; if (process.env.NODE_ENV !== 'production') (window as unknown as { __earth?: unknown }).__earth = s; return s; }).catch(() => { host = null; return null; }); // a later visit may try again
   host = h;
   return h;

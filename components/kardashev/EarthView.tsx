@@ -6,7 +6,7 @@ import { ageAt, AGES, agoText, DEEP_END, DEEP_START, deepPlace, deepYear, eventN
 import { reason } from '@/lib/kardashev/weigh';
 import { liveK, madeBy } from '@/lib/kardashev/live';
 import { giftsOf, horizonAt, nextMilestone } from '@/lib/kardashev/rules';
-import { earthHost, hideEarth, onEarthLost, showEarth } from './host';
+import { earthHost, hideEarth, hurryEarth, onEarthLost, showEarth } from './host';
 import { missingFrom } from '@/lib/kardashev/features';
 import type { FrameInfo } from './scene';
 import { syncEarth } from './sync';
@@ -173,7 +173,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   /* the one shared Earth moves in while the tab is open */
   useEffect(() => {
-    let dead = false, boxAt = 0, textBox: { x: number; y: number } | null = null; const host = earthHost(); const el = box.current!; const cv = host.canvas;
+    let dead = false, boxAt = 0, textBox: { x: number; y: number } | null = null; const host = earthHost(); hurryEarth(); const el = box.current!; const cv = host.canvas;
     const onFrame = (f: FrameInfo) => {
       const far = f.wide > 0.35;
       // the stars are fetched when one is on the way out to them, and put away when one has been back for a while

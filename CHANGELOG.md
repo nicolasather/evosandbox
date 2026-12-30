@@ -1,3 +1,7 @@
+## No stop a few seconds into the game (2026-12-30)
+- The 3D Earth, built ahead of time twelve seconds after one comes in, no longer holds up the page: it is built in small pieces with room between them (`components/kardashev/quiet.ts`), its maps are unpacked on another thread, and nothing waits for the graphics card. Whoever opens the Earth tab before it is ready gets the rest built in one go.
+- The eras in the Archive say how many of their things are found, not how many there are.
+
 ## The Archive opens at once and stays smooth (2026-12-30)
 - The Archive starts with the first 100 entries, oldest first. "Show 100 more" adds the next ones after them. A filter or an era still looks through everything.
 - Each card shows its year, which is what the cards are ordered by, in place of the catalogue number, which jumped about and made the order look broken. The number is still in the exhibit.

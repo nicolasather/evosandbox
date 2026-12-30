@@ -3,6 +3,7 @@ import { BAND, G, PLAN_FRAG } from './land';
 import { earthFrag, PATCH_VERT, THING_FRAG, THING_VERT } from './earthShader';
 import { FULL_VERT } from './solarShaders';
 import { clamp, sstep } from './rig';
+import { smallCopy, type Rest } from './quiet';
 
 /* Close to the ground: a patch of real relief under the eye, and on it the trees, houses and towers of the player's time.
    The graphics card works out a plan of the 256 x 256 cells around the eye (land.ts); the plan is read back without waiting and
@@ -25,8 +26,7 @@ export function gridAt(lat: number, lon: number) {
 }
 /** A small image of a map, for questions the processor asks. */
 function sampler(tex: THREE.Texture, w: number, h: number) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(tex.image as CanvasImageSource, 0, 0, w, h);
-  const d = x.getImageData(0, 0, w, h).data;
+  const d = smallCopy(tex, w, h)!;
   return (lat: number, lon: number): [number, number, number] => {
     const fx = (((lon / (2 * Math.PI) + 0.5) % 1) + 1) % 1 * w - 0.5, fy = clamp((0.5 - lat / Math.PI) * h - 0.5, 0, h - 1.001), x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
     const at = (i: number, j: number, k: number) => d[(Math.min(h - 1, j) * w + ((i % w) + w) % w) * 4 + k] / 255;
@@ -71,13 +71,13 @@ export interface Ground {
   root: THREE.Group;
   /** build the plan's program before it is needed, off the main thread where the browser can */
   warm(): Promise<unknown>;
-  /** run `draw` once with one of everything: a graphics driver finishes a program only when it is first used */
-  once(draw: () => void): void;
+  /** run `draw` with one of everything standing: a graphics driver finishes a program only when it is first used */
+  once(draw: () => Promise<void>): Promise<void>;
 }
 
-export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Texture; water: THREE.Texture; elevation: THREE.Texture; lights: THREE.Texture }, shared: Record<string, THREE.IUniform>, keep: <X extends { dispose(): void }>(x: X) => X): Ground {
+export async function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Texture; water: THREE.Texture; elevation: THREE.Texture; lights: THREE.Texture }, shared: Record<string, THREE.IUniform>, keep: <X extends { dispose(): void }>(x: X) => X, rest: Rest): Promise<Ground> {
   const root = new THREE.Group(); root.matrixAutoUpdate = false;
-  const elev = sampler(T.elevation, 2048, 1024), day = sampler(T.day, 512, 256);
+  await rest(); const elev = sampler(T.elevation, 2048, 1024); await rest(); const day = sampler(T.day, 512, 256); await rest();
   const maps = { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights } };
   const v4 = () => new THREE.Vector4();
 
@@ -86,6 +86,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   for (let i = 0, k = 0; i <= RINGS; i++) for (let j = 0; j <= SPOKES; j++, k += 3) { pos[k] = i / RINGS; pos[k + 1] = (j / SPOKES) * Math.PI * 2; }
   for (let i = 0, k = 0; i < RINGS; i++) for (let j = 0; j < SPOKES; j++) { const a = i * (SPOKES + 1) + j, b = a + SPOKES + 1; idx.set([a, b, a + 1, b, b + 1, a + 1], k); k += 6; }
   const pg = keep(new THREE.BufferGeometry()); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setIndex(new THREE.BufferAttribute(idx, 1));
+  await rest();
   const planTex = keep(new THREE.DataTexture(new Uint8Array(N * N * 4), N, N)); planTex.needsUpdate = true;
   const pu = {
     ...shared, ...maps, uA: { value: new THREE.Vector3() }, uE: { value: new THREE.Vector3() }, uN: { value: new THREE.Vector3() }, uLL: { value: v4() }, uIn: { value: 0 }, uOutR: { value: 0 }, uRise: { value: 0 },
@@ -93,6 +94,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   };
   const patch = new THREE.Mesh(pg, keep(new THREE.ShaderMaterial({ vertexShader: PATCH_VERT, fragmentShader: earthFrag(true), uniforms: pu, side: THREE.DoubleSide }))); patch.frustumCulled = false; patch.matrixAutoUpdate = false; root.add(patch);
 
+  await rest();
   /* what stands on it */
   const tu = { uRise: { value: 0 }, uSunL: { value: new THREE.Vector3(0, 0, 1) }, uTint: { value: new THREE.Vector3() }, uDry: { value: 0 }, uCold: { value: 0 }, uFine: { value: 1 }, ...Object.fromEntries(['uElec', 'uInd', 'uCity', 'uFut', 'uNet'].map(k => [k, shared[k]])) };
   const things = new THREE.Group(); things.matrixAutoUpdate = false; root.add(things);
@@ -102,7 +104,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
     const m = new THREE.Mesh(g, keep(new THREE.ShaderMaterial({ vertexShader: THING_VERT, fragmentShader: THING_FRAG, vertexColors: true, uniforms: { ...tu, uKind: { value: kind } } }))); m.frustumCulled = false; m.renderOrder = -1; things.add(m); // first: the ground behind them need not be worked out
     return { g, at, form, look, n: 0, max, put(p: readonly [number, number, number], rot: number, wide: number, tall: number, seed: number, far: number): boolean { if (this.n >= max) return false; at.setXYZ(this.n, ...p); form.setXYZW(this.n, rot, wide, tall, 0); look.setXYZW(this.n, seed, 0, 0, far); this.n++; return true; }, done() { g.instanceCount = this.n; at.needsUpdate = form.needsUpdate = look.needsUpdate = true; } };
   };
-  const tree = make(0, treeShape(), MAX.tree), wood = make(0, woodShape(), MAX.wood), house = make(1, houseShape(), MAX.house), tower = make(2, towerShape(), MAX.tower);
+  const tree = make(0, treeShape(), MAX.tree); await rest(); const wood = make(0, woodShape(), MAX.wood); await rest(); const house = make(1, houseShape(), MAX.house), tower = make(2, towerShape(), MAX.tower); await rest();
 
   /* the plan */
   const canPlan = !!renderer.extensions.get('EXT_color_buffer_float');
@@ -112,7 +114,9 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
   const quad = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: FULL_VERT, fragmentShader: PLAN_FRAG, uniforms: qu, depthTest: false, depthWrite: false }))); quad.frustumCulled = false; flat.add(quad);
   const buf = new Float32Array(N * N * 4);
   // cells from the middle outwards: when a class is full, only the far ones go without
-  const order = Uint32Array.from({ length: N * N }, (_, i) => i).sort((a, b) => Math.hypot((a % N) - HALF, Math.floor(a / N) - HALF) - Math.hypot((b % N) - HALF, Math.floor(b / N) - HALF));
+  // (one number for each cell, its distance and then its place: numbers alone sort much faster than cells asked in pairs)
+  const byDistance = new Float64Array(N * N); for (let i = 0; i < N * N; i++) byDistance[i] = (((i % N) - HALF) ** 2 + (Math.floor(i / N) - HALF) ** 2) * N * N + i;
+  byDistance.sort(); const order = Uint32Array.from(byDistance, k => k % (N * N)); await rest();
   let made: { lat: number; lon: number; key: string } | null = null, dead = false;
   const key = (lv: GroundLevels) => [lv.Farm, lv.City, lv.Ind, lv.Elec, lv.Ice].map(x => Math.round(x * 25)).join();
 
@@ -156,7 +160,7 @@ export function createGround(renderer: THREE.WebGLRenderer, T: { day: THREE.Text
 
   const api: Ground = {
     root, warm: () => { const was = renderer.getRenderTarget(); renderer.setRenderTarget(rt); const p = renderer.compileAsync(flat, cam); renderer.setRenderTarget(was); return p; },
-    once(draw) { const all = [tree, wood, house, tower]; for (const k of all) k.g.instanceCount = 1; draw(); for (const k of all) k.g.instanceCount = k.n; },
+    async once(draw) { const all = [tree, wood, house, tower]; for (const k of all) k.g.instanceCount = 1; try { await draw(); } finally { for (const k of all) k.g.instanceCount = k.n; } },
     near: false, busy: false, counts: { tree: 0, house: 0, tower: 0 },
     heightAt: (lat, lon) => { const e = elev(lat, lon)[0]; return e * 0.0022 + sstep(0.12, 0.55, e) * 0.0003 + 0.000015; },
     update(lat, lon, h, ahead, sun, lv) {
