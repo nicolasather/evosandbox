@@ -36,7 +36,7 @@ float soft_(float k){return 1.-smoothstep(1.4,1.7,k)+smoothstep(2.4,2.7,k)*(1.-s
 vec2 worn(float dx,float z,vec4 C,float deck,float ahead){float d=abs(dx),w=C.z*6.,k=C.y*8.,e=d-w,pv=paved(k,C.x),old=1.-smoothstep(5.2,5.7,k);vec4 a=soil(vec2(dx,z)*.52+7.,.22),b=soil(vec2(dx*.33,z*.21)+3.,.2);
  float edge=e+b.y*.42*(1.-pv)*old,on=1.-smoothstep(-.12,.2,edge),so=soft_(k),near=1.-smoothstep(34.,70.,ahead);
  float rut=1.-smoothstep(.07,.33,abs(d-w*.46+b.z*.22));float h=-on*rut*mix(.035,.16,so)*step(.5,k)*old-on*(1.-step(.5,k))*.08*(1.-smoothstep(.0,w*1.1,d));
- h+=on*(1.-old)*.05*(1.-min(d*d/(w*w),1.));float bump=a.x*mix(mix(.05,.028,1.-old),.13,so)+b.x*mix(.06,.12,so);h+=on*bump*near;
+ h+=on*(1.-old)*(1.-smoothstep(7.3,7.6,k))*(.07*(1.-min(d*d/(w*w),1.))-.055*(1.-smoothstep(.12,.5,abs(abs(d-w*.5)-.72))));float bump=a.x*mix(mix(.05,.06*(1.-smoothstep(7.3,7.6,k))+.006,1.-old),.13,so)+b.x*mix(.06,.12,so);h+=on*bump*near;
  float free=(1.-on)*(1.-pv*(1.-smoothstep(2.3,2.7,e)))*(1.-smoothstep(5.5,7.,k)*(1.-smoothstep(1.,1.5,e)));h+=free*(a.z*.2+b.z*.24)*near*(1.-.7*C.x);
  return vec2(h*(1.-deck),edge);}`;
 export const AIR = /* glsl */ `uniform vec3 uHaze,uSunW,uTop; uniform float uDay,uSmog,uCity,uAir; vec3 air(vec3 c,float d,float up){float f=smoothstep(mix(170.,40.,uAir),mix(320.,270.,uAir),d)*.95;f*=1.-.55*uAir*smoothstep(12.,60.,up);f=max(f,uSmog*.5*smoothstep(10.,120.,d)*(1.-smoothstep(6.,34.,up)));return mix(c,uHaze,f);}

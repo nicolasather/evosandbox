@@ -16,6 +16,7 @@
 - Road and land lie at two heights: lanes run between banks, highways have a shoulder, a ditch and a bank, streets a kerb and a pavement. The edges throw shadows, grass hangs over them, and stones and fallen leaves lie about.
 - 28 surfaces with a height of their own, drawn by `tools/road-skins/make.py`: earth, turf, stone, brick, tiles, thatch, planks, bark, fur, cloth, metal and more. Houses, trees, animals, clothes and things wear them (`components/timeline3d/skins.ts`, two pictures of 2.4 MB together, kept by the browser).
 - Windows lie back in their walls, with a sill, a frame, and shadow on the glass. Cars were built anew, from the first motor car to the pods. Trees have many small leaves, light and dark.
+- Tarred roads are worn: wheel tracks, cracks that run on, and holes with a broken edge, stones at the bottom and rain water in some.
 - By day the sun stands beside the road instead of straight ahead.
 - The sky is told in parts, one program for each kind of place, so the first opening no longer waits for the skies of far ages.
 - The name plates, the bar of time and the buttons of the Timeline have thickness too, and a small bar shows how much of the road is filled.
