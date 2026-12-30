@@ -15,7 +15,7 @@ import { fitStops, TimeBar } from '@/components/space/TimeBar';
 import { Descent, type Phase } from './Descent';
 import { EarthStory } from './EarthStory';
 import { placeThen } from './paleo';
-import { ofEntry } from './visit';
+import { ofEntry, ofEvent } from './visit';
 import { clockFor, type Visit } from './visit';
 import dynamic from 'next/dynamic';
 import { PlanetPast, PlanetRead } from './PlanetPast';
@@ -256,7 +256,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   }, [playing]);
 
   /* somebody elsewhere in the game asked for a place, a world or an animal (lib/earth/goto) */
-  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; quit(); if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
+  const ask = useRef(() => {}); useEffect(() => { ask.current = () => { const r = takeRequest(); if (!r) return; quit(); if (r.kind === 'entry') { const e = entryOf(r.id); if (e) start(ofEntry(e)); } else if (r.kind === 'planet') goWorld(r.id); else if (r.kind === 'event') { const e = EVENTS.find(q => q.id === r.id); if (e) start(ofEvent(e)); } else { const m = modelOf(r.species); if (m) { setLab(null); setZoo({ first: m.id }); } else { setZoo(null); setLab({ species: r.species }); } } }; });
   useEffect(() => { if (load !== 'ready') return; ask.current(); return onRequest(() => ask.current()); }, [load]);
   // the globe rests while a page lies over it
   useEffect(() => { if (!(lab || zoo || space || paper) || load !== 'ready') return; const t = window.setTimeout(() => earthHost().scene?.stop(), 800); return () => { window.clearTimeout(t); earthHost().scene?.start(); }; }, [lab, zoo, space, paper, load]);

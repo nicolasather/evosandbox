@@ -28,6 +28,10 @@ export interface Race {
   /** This player has made it and is waiting for the referee's word. */
   claiming: boolean;
   error: string | null;
+  /** When this player began to look for somebody, on this device's performance clock. */
+  since: number;
+  /** Looking for anybody at all (not a room, not a friend's code). */
+  seeking: boolean;
 }
 interface Wire {
   error?: string; match?: string; key?: string; status?: 'waiting' | 'playing' | 'done'; reason?: string | null; code?: string | null;
@@ -40,7 +44,7 @@ const KEEP = 'evo.online.seat';
 export const BENCH_KEEP = 'evo.online.bench';
 const EVERY = 900;
 const lobby = (error: string | null = null): Race => ({
-  phase: 'lobby', code: null, target: TARGET, have: START, startAt: 0, theirs: 0, quiet: false, won: null, left: false, them: cleanCard(null), limit: 600_000, took: 0, offline: false, claiming: false, error,
+  phase: 'lobby', code: null, target: TARGET, have: START, startAt: 0, theirs: 0, quiet: false, won: null, left: false, them: cleanCard(null), limit: 600_000, took: 0, offline: false, claiming: false, error, since: 0, seeking: false,
 });
 const SAY: Record<string, string> = {
   no_room: 'No room is open under that code. Check it, or ask for a new one.',
@@ -76,9 +80,9 @@ export class RaceClient {
   join = (code: string) => this.enter({ op: 'join', code: code.trim() });
   again = () => (this.seat ? this.enter({ op: 'again', ...this.seat }) : this.find());
 
-  private async enter(body: object) {
+  private async enter(body: { op: string } & Record<string, unknown>) {
     const turn = this.fresh();
-    this.state = lobby(); this.set({ phase: 'asking' });
+    this.state = lobby(); this.set({ phase: 'asking', since: this.now(), seeking: body.op === 'find' });
     const t0 = this.now();
     try {
       const w = await this.send({ ...body, card: this.card() });
@@ -128,7 +132,7 @@ export class RaceClient {
       this.moves = k.moves;
       const have = [...START, ...k.moves.map(m => m[2])];
       this.fresh();
-      this.set({ phase: 'asking', have, claiming: have.includes(TARGET) });
+      this.set({ phase: 'asking', have, claiming: have.includes(TARGET), since: this.now() });
       this.loop(0);
     } catch { /* storage closed or broken: start from the lobby */ }
   };

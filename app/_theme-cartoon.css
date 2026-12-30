@@ -140,6 +140,7 @@
 /* ============================================================================
    MAIN MENU (landing)
    ========================================================================== */
+:root[data-theme="cartoon"] .landing-title{--cap:.74}
 :root[data-theme="cartoon"] .landing-q{font-family:var(--font-fredoka),sans-serif;font-weight:700}
 :root[data-theme="cartoon"] .landing-q .q-1{color:var(--ct-grape);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 /* inked lettering: paper fill, a thick contour drawn behind it, a tangerine drop */
@@ -151,8 +152,6 @@
 :root[data-theme="cartoon"] .landing-sub{font-family:var(--font-fredoka),sans-serif;font-style:normal;font-weight:600;color:var(--ct-ink)}
 :root[data-theme="cartoon"] .landing-mats{color:var(--ct-tangerine-lo)}
 :root[data-theme="cartoon"] .landing-mats i{color:var(--ct-pink)}
-:root[data-theme="cartoon"] .landing-foot{color:var(--ct-ink);font-weight:600}
-:root[data-theme="cartoon"] .landing-foot .landing-facts span{color:var(--ct-ink)}
 
 :root[data-theme="cartoon"] .begin,:root[data-theme="cartoon"] .begin-alt{
   background:var(--ct-tangerine)!important;color:var(--ct-paper)!important;

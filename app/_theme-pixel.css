@@ -151,12 +151,13 @@
 /* ============================================================================
    MAIN MENU (landing)
    ========================================================================== */
+:root[data-theme="pixel"] .landing-title{--q:clamp(40px,8.2vw,124px);--cap:.86}
 :root[data-theme="pixel"] .landing-q{font-family:var(--font-silkscreen),sans-serif;font-weight:700;text-transform:uppercase;
   -webkit-font-smoothing:none}
 :root[data-theme="pixel"] .landing-q .q-1{font-weight:400;color:var(--px-teal);letter-spacing:.18em;
   text-shadow:var(--px) var(--px) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-q .q-1{font-size:clamp(16px,2.2vw,30px)}
-:root[data-theme="pixel"] .landing-q .q-2{color:var(--px-cream);letter-spacing:.02em;white-space:nowrap;font-size:clamp(40px,8.2vw,124px);line-height:1.05;
+:root[data-theme="pixel"] .landing-q .q-2{color:var(--px-cream);letter-spacing:.02em;white-space:nowrap;line-height:1.05;
   background:none!important;-webkit-text-fill-color:currentColor!important;
   /* a three-step hard extrusion: pink, violet, outline — no blur */
   text-shadow:
@@ -168,8 +169,6 @@
   text-shadow:var(--px2) var(--px2) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-mats{color:var(--px-gold);font-size:12px;text-shadow:var(--px2) var(--px2) 0 var(--px-ol)}
 :root[data-theme="pixel"] .landing-mats i{color:var(--px-pink)}
-:root[data-theme="pixel"] .landing-foot{color:var(--bone-3)}
-:root[data-theme="pixel"] .landing-foot .landing-facts span{color:var(--bone-2)}
 
 /* the Begin / Continue button: an amber block with a bevel and a notched outline */
 :root[data-theme="pixel"] .begin,

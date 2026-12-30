@@ -37,7 +37,7 @@ export function ReactiveLabel({ text, className }: { text: string; className?: s
         const t = Math.max(0, 1 - d / RADIUS);
         c.style.setProperty('--ry', (-t * 3).toFixed(2));
         c.style.setProperty('--rb', t.toFixed(2));
-        c.style.fontWeight = t > 0.08 ? String(Math.round(400 + t * 200)) : '';
+        c.style.fontWeight = t > 0.08 ? String(Math.round(600 + t * 150)) : '';
       });
     };
     const onMove = (e: PointerEvent) => {

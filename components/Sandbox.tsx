@@ -506,7 +506,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         </div>
       )}
 
-      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} />
+      <SandboxHelp open={helpOpen} onClose={() => setHelpOpen(false)} onReplayGuide={replayGuide} made={made} has={unlocks.has} online={online}
+        eraName={id => engine.db.eras.find(e => e.id === id)?.name ?? id} />
 
       {guiding && !attention && (
         <SandboxGuide onFinish={() => setGuideOn(false)} combineKey={s.result?.key ?? 0} lastResult={s.result} made={made} start={guideFrom} />

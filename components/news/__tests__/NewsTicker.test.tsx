@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Engine } from '@/lib/engine';
 import { playDb } from '@/lib/processing';
-import { JUST_IN_MS, NewsTicker, NewsTickerView, ROTATE_MS, ROTATE_OVER } from '../NewsTicker';
+import { EVENTS } from '@/lib/kardashev/deep';
+import { NewsTicker, NewsTickerView, ROTATE_MS, ROTATE_OVER } from '../NewsTicker';
 import type { NewsEvent } from '@/lib/news/types';
 
 const ev = (i: number, kind: NewsEvent['kind'] = 'discovery', extra: Partial<NewsEvent> = {}): NewsEvent => ({ id: `e${i}`, kind, seq: i, headline: `Headline ${i}`, source: 'template', ...extra });
@@ -21,21 +22,32 @@ describe('NewsTickerView', () => {
     expect(container).toBeEmptyDOMElement();
     expect(document.documentElement.style.getPropertyValue('--news-h')).toBe('');
   });
-  it('shows one headline, the newest first, with its kind, and makes room for itself', () => {
+  it('runs the headlines one behind the other, the newest first, and makes room for itself', () => {
     render(<NewsTickerView events={[ev(1), ev(2, 'milestone', { detail: 'A plain fact.' })]} active />);
     expect(screen.getByRole('region', { name: 'World news' })).toBeInTheDocument();
-    expect(screen.getByText('Headline 2')).toBeInTheDocument();
-    expect(screen.getByText('Milestone')).toBeInTheDocument();
-    expect(screen.queryByText('Headline 1')).toBeNull(); expect(screen.queryByText('A plain fact.')).toBeNull(); // the rest is on the card
+    const heads = [...screen.getByTestId('news-run').querySelectorAll('button')].map(b => b.title);
+    expect(heads.slice(0, 2)).toEqual(['Headline 2', 'Headline 1']);
+    expect(screen.getAllByText('Milestone').length).toBeGreaterThan(0);
+    expect(screen.queryByText('A plain fact.')).toBeNull(); // the rest is on the card
     expect(document.documentElement.style.getPropertyValue('--news-h')).not.toBe('');
   });
-  it('holds up what has just happened, then lets it join the line', () => {
+  it('puts what has just happened to the front, marked as just in', () => {
     const { rerender } = render(<NewsTickerView events={[ev(1)]} active />);
     expect(screen.queryByText('Just in')).toBeNull();                      // known on arrival: not news
     rerender(<NewsTickerView events={[ev(1), ev(2)]} active />);
     expect(screen.getByText('Just in').parentElement).toHaveTextContent('Headline 2');
-    act(() => { jest.advanceTimersByTime(JUST_IN_MS); });
-    expect(screen.queryByText('Just in')).toBeNull();
+  });
+  it('an alarm has the band to itself until it is over', () => {
+    still(true);
+    const done = jest.fn(), watch = jest.fn(), toba = EVENTS.find(e => e.n === 'Toba')!;
+    const { rerender } = render(<NewsTickerView events={[ev(1)]} active alarm={toba} onAlarmDone={done} onWatch={watch} />);
+    expect(screen.getByRole('alert')).toHaveTextContent(/Eruption.*Toba/);
+    expect(screen.getByRole('button', { name: 'Breaking news' })).toBeInTheDocument();
+    expect(screen.queryByText('Headline 1')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Watch it from space' })); expect(watch).toHaveBeenCalledWith(toba);
+    act(() => { jest.advanceTimersByTime(14_000); }); expect(done).toHaveBeenCalled();
+    rerender(<NewsTickerView events={[ev(1)]} active />);
+    expect(screen.queryByRole('alert')).toBeNull(); expect(screen.getByText('Headline 1')).toBeInTheDocument();
   });
   it('the label opens everything so far, newest first', () => {
     render(<NewsTickerView events={Array.from({ length: 30 }, (_, i) => ev(i))} active />);
@@ -44,7 +56,8 @@ describe('NewsTickerView', () => {
     expect(items).toHaveLength(30);
     expect(items[0]).toHaveTextContent('Headline 29');
   });
-  it('the headlines change in place, one at a time, only the newest few', () => {
+  it('where nothing may move the headlines change in place, one at a time, only the newest few', () => {
+    still(true);
     render(<NewsTickerView events={Array.from({ length: 50 }, (_, i) => ev(i))} active />);
     expect(screen.getByText('Headline 49')).toBeInTheDocument();
     act(() => { jest.advanceTimersByTime(ROTATE_MS); });

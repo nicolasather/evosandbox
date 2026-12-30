@@ -13,11 +13,12 @@
 /* The opening is always a night museum, whatever theme the game is in. */
 #landing{
   --ink-0:#08080a; --ink-3:#1b1d20; --ink-4:#24272b;
-  --bone:#e9e5dd; --bone-2:#aaa59c; --bone-3:#86817a; --bone-4:#66625c;
+  --bone:#f0ece4; --bone-2:#cfcac0; --bone-3:#b3ada3; --bone-4:#a09a90;
   --line:rgba(233,229,221,.10); --line-2:rgba(233,229,221,.18); --line-3:rgba(233,229,221,.30);
   display:block; background:#08080a; color:var(--bone); overflow:hidden;
   transition:opacity .8s cubic-bezier(.4,0,.2,1),visibility .8s,background .9s ease;
 }
+/* lines about the player's own world: read at a glance, from a chair */
 #landing .intro-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 
 .landing-stage{
@@ -27,10 +28,12 @@
   transition:transform .95s cubic-bezier(.55,0,.85,.3),opacity .85s ease-in,filter .85s ease-in;
 }
 
-.landing-kicker{margin:0 0 clamp(18px,3vw,34px);color:var(--ochre);letter-spacing:.34em;
+.landing-kicker{margin:0 0 clamp(16px,2.6vw,30px);color:#e07a3c;letter-spacing:.2em;font-size:clamp(14px,1.05vw,18px);font-weight:600;
   animation:mIn 1.2s .2s ease-out both}
 
-.landing-q{margin:0 0 clamp(22px,3.6vw,44px);font-family:var(--fs-display);font-weight:400;
+/* --q: how large GET HERE is; everything that sits on it is measured in it. --cap: how high its letters stand */
+.landing-title{position:relative;--q:clamp(54px,14.5vw,232px);--cap:.735;margin:0 0 clamp(22px,3.6vw,44px)}
+.landing-q{margin:0;font-family:var(--fs-display);font-weight:400;
   text-transform:uppercase;line-height:.86;display:flex;flex-direction:column;align-items:center;
   /* default for the withheld-colour reveal below — declared once here (not
      on .q-1/.q-2 themselves) so the inline --reveal Landing.tsx's onMove
@@ -38,7 +41,7 @@
   --reveal:0;
 }
 .landing-q .q-1{
-  font-size:clamp(17px,2.9vw,42px);letter-spacing:.42em;margin-right:-.42em;
+  font-size:clamp(20px,3vw,46px);letter-spacing:.42em;margin-right:-.42em;
   /* muted at rest; warms toward the current theme's own accent as the cursor
      nears (Landing.tsx's onMove sets --reveal 0–1 by distance) — "withheld
      colour" rather than a fixed hover colour, and it follows whichever of
@@ -49,7 +52,7 @@
   transition:color .45s ease,letter-spacing .9s cubic-bezier(.55,0,.85,.3),transform .95s cubic-bezier(.55,0,.85,.3);
 }
 .landing-q .q-2{
-  position:relative;font-size:clamp(54px,14.5vw,232px);letter-spacing:-.025em;
+  position:relative;font-size:var(--q);letter-spacing:-.025em;
   /* a printed, slightly worn surface rather than a flat fill — the surface
      itself is what warms on approach, via background-color (see q-1's
      comment above for why --ochre rather than a fixed colour) */
@@ -72,16 +75,16 @@
 @keyframes qBreath{0%,100%{transform:translateY(0) rotate(0);opacity:1}50%{transform:translateY(-1.5%) rotate(3deg);opacity:.72}}
 
 .landing-sub{margin:0 0 14px;font-family:var(--fs-display);font-style:italic;
-  font-size:clamp(18px,2.1vw,27px);color:var(--bone-2);max-width:none;line-height:1.3;
+  font-size:clamp(21px,2.3vw,32px);color:var(--bone);max-width:none;line-height:1.3;
   opacity:0;animation:mIn 1.2s 1.7s ease-out forwards}
 .landing-mats{margin:0 0 clamp(34px,5.2vw,64px);display:flex;flex-wrap:wrap;justify-content:center;
-  gap:0 .85em;color:var(--bone-3);letter-spacing:.3em;font-size:10.5px;
+  gap:0 .85em;color:var(--bone-2);letter-spacing:.2em;font-size:clamp(14px,1.1vw,18px);font-weight:600;
   /* see .landing-q's --reveal comment above — same reasoning, matsRef is this element */
   --reveal:0;
 }
 .landing-mats span,.landing-mats i{opacity:0;animation:mIn .9s ease-out forwards;font-style:normal}
 .landing-mats span{
-  color:color-mix(in srgb, var(--ochre) calc(var(--reveal) * 70%), var(--bone-3));
+  color:color-mix(in srgb, var(--ochre) calc(var(--reveal) * 70%), var(--bone-2));
   transition:color .45s ease;
 }
 .landing-mats span:nth-of-type(1){animation-delay:2.0s}.landing-mats i:nth-of-type(1){animation-delay:2.1s}
@@ -90,40 +93,45 @@
 .landing-mats span:nth-of-type(4){animation-delay:2.6s}
 .landing-mats i{color:var(--bone-4)}
 
-.landing-return{display:grid;gap:10px;justify-items:center;margin:0 0 clamp(30px,4.6vw,54px);
+.landing-return{display:grid;gap:14px;font-size:clamp(14px,1.08vw,18px);justify-items:center;margin:0 0 clamp(30px,4.6vw,54px);
   opacity:0;animation:mIn 1.1s 1.5s ease-out forwards}
-.landing-last{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 18px;color:var(--bone-4);text-align:left;letter-spacing:.22em}
-.landing-last b{color:var(--bone);font-weight:400;letter-spacing:.1em}
-.landing-recent{margin:0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--bone-3);letter-spacing:.2em}
+.landing-last{margin:0;display:grid;grid-template-columns:auto auto;gap:8px 22px;color:var(--bone-3);text-align:left;letter-spacing:.12em;font-size:inherit}
+.landing-last b{color:#fffaf0;font-weight:700;letter-spacing:.06em}
+.landing-recent{margin:0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--bone-2);letter-spacing:.12em;font-size:inherit}
 .landing-recent span+span::before{content:"·";margin-right:16px;color:var(--bone-4)}
 
 /* BEGIN: an invitation, not a button — a museum label with a line that opens */
 .landing-actions{display:grid;justify-items:center;gap:16px;opacity:0;animation:mIn 1.2s 2.9s ease-out forwards;
   transition:opacity .14s}
-#landing .begin{border:0;background:none;padding:14px 6px;color:var(--bone-2);
-  font-size:12px;letter-spacing:.34em;gap:16px;overflow:visible;cursor:pointer;
+#landing .begin{border:0;background:none;padding:14px 6px;color:var(--bone);
+  font-size:clamp(16px,1.25vw,21px);font-weight:600;letter-spacing:.24em;gap:16px;overflow:visible;cursor:pointer;
   transition:color .35s,letter-spacing .5s cubic-bezier(.2,.7,.2,1)}
 #landing .begin::before{display:none}
 #landing .begin::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--ochre);
   transform:scaleX(.16);transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-#landing .begin:hover,#landing .begin:focus-visible{color:var(--bone);border:0;letter-spacing:.4em}
+#landing .begin:hover,#landing .begin:focus-visible{color:var(--bone);border:0;letter-spacing:.28em}
 #landing .begin:hover::after,#landing .begin:focus-visible::after{transform:scaleX(1)}
 #landing .begin .arrow{transition:transform .5s cubic-bezier(.2,.7,.2,1);color:var(--ochre)}
 #landing .begin:hover .arrow,#landing .begin:focus-visible .arrow{transform:translateX(9px)}
-.begin-alt{color:var(--bone-4);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:8px 10px;transition:color .3s}
-.begin-alt:hover,.begin-alt:focus-visible{color:var(--bone-2)}
+.begin-alt{color:var(--bone-2);font-size:clamp(13px,1vw,16px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;transition:color .3s}
+.begin-alt:hover,.begin-alt:focus-visible{color:#fffaf0}
 
-.landing-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
-  gap:12px 28px;flex-wrap:wrap;padding:0 clamp(20px,4vw,56px) clamp(16px,2.4vw,28px);max-width:none;margin:0;
-  color:var(--bone-4);font-size:10px;letter-spacing:.16em;
-  opacity:0;animation:mIn 1.4s 3.4s ease-out forwards;transition:opacity .4s}
-.landing-facts{display:flex;gap:6px 22px;flex-wrap:wrap}
-.landing-facts b{color:var(--bone-3);font-weight:400}
+/* the crew on the words (components/cinematic/TitleCrew.tsx): each has a letter, and its seat is the top of that letter */
+.title-crew{position:absolute;left:0;right:0;bottom:calc(var(--q) * (var(--cap) + var(--low,.045)));height:0;pointer-events:none;font-size:var(--q);opacity:0;animation:crewArrive .9s 2.1s cubic-bezier(.2,.8,.2,1) forwards}
+.title-seat{position:absolute;left:var(--x);bottom:calc(var(--sit) * -1em);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);pointer-events:auto;cursor:pointer;--s:.57em}
+.title-seat .title-jump{width:100%;height:100%;transform-origin:50% 90%}
+.title-seat .crew-rig,.title-seat .crew-rig svg{width:100%!important;height:100%!important}
+.title-seat[data-seat="kip"]{--x:17.5%;--sit:.118}
+.title-seat[data-seat="vex"]{--x:82.4%;--sit:.163}
+.title-seat[data-seat="orra"]{--x:47.5%;--sit:-.03;animation:orraFloat 5.4s ease-in-out infinite}
+/* the middle place is under the small words: they move up to make room for whoever is there */
+.landing-title:has([data-seat="orra"]) .q-1{margin-bottom:calc(var(--q) * .6)}
+@keyframes crewArrive{from{opacity:0;transform:translateY(-34px)}60%{opacity:1;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes orraFloat{0%,100%{translate:0 0}50%{translate:0 -.035em}}
 
 /* ── the film ────────────────────────────────────────────────────────── */
 /* collapse: the title folds toward the point that is about to open */
 #landing:not([data-phase="idle"]) .landing-actions{opacity:0!important;pointer-events:none;animation:none}
-#landing:not([data-phase="idle"]) .landing-foot{opacity:0!important}
 #landing:not([data-phase="idle"]) .landing-stage{transform:scale(.42);opacity:0;pointer-events:none}
 #landing[data-q="high"]:not([data-phase="idle"]) .landing-stage,
 #landing[data-q="medium"]:not([data-phase="idle"]) .landing-stage{filter:blur(7px)}
@@ -185,26 +193,25 @@
 #landing[data-phase="done"]{background:transparent}
 
 .intro-skip{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(16px,2.6vw,30px);z-index:4;
-  color:var(--bone-3);letter-spacing:.3em;font-size:10px;text-transform:uppercase;padding:10px 6px;
+  color:var(--bone-2);letter-spacing:.2em;font-size:14px;font-weight:600;text-transform:uppercase;padding:10px 6px;
   opacity:0;pointer-events:none;transition:opacity .4s,color .3s}
 #landing[data-phase="collapse"] .intro-skip,#landing[data-phase="tunnel"] .intro-skip,
-#landing[data-phase="slow"] .intro-skip,#landing[data-phase="flash"] .intro-skip{opacity:.5;pointer-events:auto}
+#landing[data-phase="slow"] .intro-skip,#landing[data-phase="flash"] .intro-skip{opacity:.8;pointer-events:auto}
 .intro-skip:hover,.intro-skip:focus-visible{color:var(--bone);opacity:1!important}
 
 @media (max-width:700px){
-  .landing-foot{justify-content:center;text-align:center}
-  .landing-foot>span:first-child{flex:1 1 100%}
-  .landing-facts{justify-content:center}
   .landing-last{grid-template-columns:1fr;text-align:center;gap:2px}
   .landing-last span{margin-top:8px}
-  .landing-mats{letter-spacing:.2em}
-  #landing .begin{padding:18px 10px;font-size:13px}
+  .landing-mats{letter-spacing:.12em}
+  #landing .begin{padding:18px 10px}
+  .title-seat{--s:.62em}
+  .landing-title:has(.title-crew) .q-1{margin-bottom:calc(var(--q) * .55)}
 }
 
 /* reduced motion: the same beats, held still */
 @media (prefers-reduced-motion: reduce){
   .landing-q .q-1,.landing-q .q-2,.landing-sub,.landing-mats span,.landing-mats i,
-  .landing-actions,.landing-foot,.landing-kicker,.landing-return{animation:none!important;opacity:1;clip-path:none}
+  .landing-actions,.landing-kicker,.landing-return,.title-crew,.title-seat{animation:none!important;opacity:1;clip-path:none}
   .landing-q .q-mark{animation:none}
   .intro-stone svg{animation:none}
   #landing[data-phase="slow"] .intro-stone,#landing[data-phase="slow"] .intro-line span{animation:none!important;opacity:1}

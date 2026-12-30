@@ -324,7 +324,9 @@
   #bench .wb-lbl{font-size:13px}
   #bench-foot .trail-item,#bench-foot .trail-lbl,#bench-foot .reach,#bench-foot .sp-v{font-size:12.5px}
   #bench .wb-empty{font-size:13px}
-  #top .tab,#top .mono{font-size:12.5px}
+  #top .mono{font-size:12.5px}
+  #top .tab{font-size:16px}
+  #top .tab .tab-k{font-size:14px}
 }
 
 /* the page of a piece is open: the empty bench says nothing behind it */

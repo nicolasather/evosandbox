@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { detectQuality, qualityPref, setQualityPref, subscribeQuality, type QualityPref } from '@/lib/perf';
+import type { FeatureId } from '@/lib/unlocks/registry';
+import { PlacesHelp } from './PlacesHelp';
 import { SandboxIcon } from './SandboxIcons';
 
 const LEVELS: readonly [QualityPref, string, string][] = [
@@ -28,8 +30,13 @@ function Graphics() {
 
 /* The Help panel: the basics, written once, opened whenever the player asks.
    It names the controls and the parts of the Sandbox; it never lists recipes. */
-export function SandboxHelp({ open, onClose, onReplayGuide }: {
+export function SandboxHelp({ open, onClose, onReplayGuide, made = 0, has = () => false, online = false, eraName = id => id }: {
   open: boolean;
+  /** How far the player is, for what is still to open. */
+  made?: number;
+  has?: (f: FeatureId) => boolean;
+  online?: boolean;
+  eraName?: (id: string) => string;
   onClose: () => void;
   onReplayGuide: () => void;
 }) {
@@ -60,14 +67,7 @@ export function SandboxHelp({ open, onClose, onReplayGuide }: {
 
           <Graphics />
 
-          <h3 className="mono">Places</h3>
-          <ul className="sx-help-places">
-            <li><SandboxIcon id="workspace" size={16} /> <b>Workspace</b>: where you experiment.</li>
-            <li><SandboxIcon id="graph" size={16} /> <b>Graph</b>: how your discoveries connect.</li>
-            <li><SandboxIcon id="archive" size={16} /> <b>Archive</b>: every discovery you have made, searchable.</li>
-            <li><SandboxIcon id="timeline" size={16} /> <b>Timeline</b>: a road through history, with your discoveries beside it.</li>
-            <li><SandboxIcon id="earth" size={16} /> <b>Earth</b>: your own planet. It grows with everything you make.</li>
-          </ul>
+          <PlacesHelp made={made} has={has} online={online} eraName={eraName} />
 
           <div className="sx-help-foot">
             <button type="button" className="chip" onClick={() => { onClose(); onReplayGuide(); }}>

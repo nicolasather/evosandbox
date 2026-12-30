@@ -18,6 +18,7 @@
 
 import { PARTICLE_SCALE, type Quality } from '../perf';
 import type { Sprite, TunnelObject } from './objects';
+import { Warp as Walls } from './warp';
 
 export type FxMode = 'idle' | 'collapse' | 'tunnel' | 'slow' | 'still';
 
@@ -79,6 +80,11 @@ export class IntroFx {
   /** Fires when collapse, tunnel or slow finish on their own. */
   onModeEnd: ((m: FxMode) => void) | null = null;
   private sprites: Map<string, Sprite> | null = null;
+  /** The walls, drawn by the graphics card. Made when the film starts, given back when it is over. */
+  private warpGl: Walls | null = null;
+  private wallsGone = false;
+  /** Told at every picture how far through the tunnel the camera is (0 to 1). */
+  onTravel: ((u: number) => void) | null = null;
 
   constructor(cv: HTMLCanvasElement, o: IntroFxOptions) {
     this.cv = cv;
@@ -103,6 +109,7 @@ export class IntroFx {
     this.cv.width = Math.round(w * this.dpr);
     this.cv.height = Math.round(h * this.dpr);
     this.holeR = Math.min(w, h) * 0.05;
+    this.warpGl?.resize(w, h, window.devicePixelRatio || 1);
     this.buildVignette();
     const want = Math.round(clamp((w * h) / 9000, 36, 230) * PARTICLE_SCALE[this.quality]);
     if (this.dust.length !== want) this.seedDust(want);
@@ -149,8 +156,24 @@ export class IntroFx {
     this.running = false;
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
+    this.dropWalls();
   }
-  destroy() { this.stop(); this.onModeEnd = null; this.sprites = null; }
+  destroy() { this.stop(); this.onModeEnd = null; this.onTravel = null; this.sprites = null; }
+  private dropWalls() { this.warpGl?.dispose(); this.warpGl = null; }
+  /** Ask for the walls: a canvas of their own under this one, for as long as the film runs. */
+  private raiseWalls() {
+    if (this.warpGl || this.lite || this.wallsGone) return;
+    const el = document.createElement('canvas'); el.className = 'intro-canvas intro-walls'; el.setAttribute('aria-hidden', 'true');
+    try { this.warpGl = Walls.make(el, this.quality); } catch { this.warpGl = null; }
+    if (!this.warpGl) { this.wallsGone = true; return; } // refused once: the pen draws them, and nobody asks again
+    this.cv.before(el); this.warpGl.resize(this.w, this.h, window.devicePixelRatio || 1);
+  }
+  /** true: the card draws the walls, and the pen leaves its own out */
+  private drawGl(dt: number, open: number, exit: number, age: number): boolean {
+    const g = this.warpGl; if (!g || g.dead) return false;
+    g.draw({ travel: this.travel, speed: this.speed, bx: this.bx, by: this.by, age, fade: this.fade, glow: this.glowK, open, exit }, dt, window.devicePixelRatio || 1);
+    return true;
+  }
 
   pointer(x: number, y: number) {
     if (!this.hasPointer) { this.sx = x; this.sy = y; }
@@ -160,7 +183,7 @@ export class IntroFx {
   attract(x: number, y: number, s: number) { this.att = { x, y, s }; }
   release() { this.att = null; }
 
-  collapse(ms: number) { this.setMode('collapse', ms); this.att = null; }
+  collapse(ms: number) { this.setMode('collapse', ms); this.att = null; this.raiseWalls(); }
 
   /** Begin the tunnel. `objects` are scheduled across `ms`; lifetimes scale with the length. */
   tunnel(ms: number, objects: TunnelObject[]) {
@@ -220,7 +243,7 @@ export class IntroFx {
   }
 
   slow(ms: number) { this.frozenSpeed = this.speed; this.ramp0 = this.ramp; this.setMode('slow', ms); }
-  still() { this.setMode('still', 0); }
+  still() { this.setMode('still', 0); this.warpGl?.clear(); }
   /** Fade the whole canvas to nothing over `ms`. */
   fadeOut(ms: number) {
     const from = performance.now();
@@ -247,7 +270,7 @@ export class IntroFx {
     this.t += dt;
     const g = this.g;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    if ((this.mode === 'tunnel' || this.mode === 'slow') && this.quality !== 'low') {
+    if ((this.mode === 'tunnel' || this.mode === 'slow') && this.quality !== 'low' && !this.warpGl) {
       // persistence: the last frame is not wiped, it fades — streaks leave real motion trails
       g.globalCompositeOperation = 'destination-out';
       g.globalAlpha = this.mode === 'slow' ? 0.4 : 0.26;
@@ -266,7 +289,7 @@ export class IntroFx {
       case 'collapse': this.drawCollapse(dt); break;
       case 'tunnel': this.drawTunnel(dt); break;
       case 'slow': this.drawSlow(dt); break;
-      case 'still': this.hx = this.w / 2; this.hy = this.h / 2; this.bx = 0; this.by = 0; this.drawWarp(0, 0.6); this.drawHole(1); break;
+      case 'still': if (this.warpGl) break; this.hx = this.w / 2; this.hy = this.h / 2; this.bx = 0; this.by = 0; this.drawWarp(0, 0.6); this.drawHole(1); break;
     }
     g.globalAlpha = 1;
   };
@@ -413,6 +436,8 @@ export class IntroFx {
     const T = this.travel;
     this.bx = (Math.sin(T * 1.15) * 0.9 + Math.sin(T * 0.47 + 1.3) * 0.5) * w * 0.22 * ramp + this.lookX * w * 0.2 * (0.35 + 0.65 * ramp);
     this.by = (Math.cos(T * 0.9 + 0.4) * 0.55 + Math.sin(T * 0.31) * 0.25) * h * 0.13 * ramp + this.lookY * h * 0.14 * (0.35 + 0.65 * ramp);
+    // the walls are drawn from the screen inwards: past this the bend would fold back on itself
+    if (this.warpGl) { const most = Math.hypot(w, h) * 0.5 * 0.36, d = Math.hypot(this.bx, this.by), k = d > 1 ? (most * Math.tanh(d / most)) / d : 1; this.bx *= k; this.by *= k; }
     this.hx = w / 2 + this.bx; this.hy = h / 2 + this.by;
     void u;
   }
@@ -434,15 +459,15 @@ export class IntroFx {
     g.translate(this.w / 2, this.h / 2);
     g.rotate((this.bx / this.w) * 0.55 + Math.sin(u * 5.2) * 0.012 * u);
     g.translate(-this.w / 2, -this.h / 2);
-    this.drawWalls(1);
-    this.drawRings(dt, 1);
-    this.drawBokeh(dt, 1);
-    this.drawWarp(dt, 1);
+    // the walls: by the card when there is one, with a pen otherwise. They open out of the point the title fell into.
+    const gl = this.drawGl(dt, easeOut3(clamp(this.t / 1300, 0, 1)) * 1.12, 0, u);
+    this.onTravel?.(u);
+    if (!gl) { this.drawWalls(1); this.drawRings(dt, 1); this.drawBokeh(dt, 1); this.drawWarp(dt, 1); }
     this.drawFlies(u);
     this.drawWarpNear(dt, 1);
     g.restore();
-    this.drawHole(1);
-    if (this.vignette) {
+    if (!gl) this.drawHole(1);
+    if (this.vignette && !gl) {
       this.g.globalAlpha = this.fade * (0.6 + 0.3 * u);
       this.g.drawImage(this.vignette, 0, 0, this.w, this.h);
       this.g.globalAlpha = this.fade;
@@ -509,15 +534,14 @@ export class IntroFx {
     g.translate(this.w / 2, this.h / 2);
     g.rotate((this.bx / this.w) * 0.55);
     g.translate(-this.w / 2, -this.h / 2);
-    this.drawWalls(1 - k);
-    this.drawRings(dt, 1 - k);
-    this.drawBokeh(dt, 1 - k);
-    this.drawWarp(dt, 1 - k * 0.25);
-    this.drawWarpNear(dt, 1 - k * 0.25);
+    // with walls: the camera flies out of the mouth of the tunnel, and the world is there
+    const gl = this.drawGl(dt, 1.12, easeOut3(k), 1);
+    if (!gl) { this.drawWalls(1 - k); this.drawRings(dt, 1 - k); this.drawBokeh(dt, 1 - k); this.drawWarp(dt, 1 - k * 0.25); }
+    this.drawWarpNear(dt, gl ? (1 - k) * 0.6 : 1 - k * 0.25);
     g.restore();
-    this.drawHole(1 - k * 0.4);
+    if (!gl) this.drawHole(1 - k * 0.4);
     // objects vanish at once: they are not part of the stopped world
-    if (this.vignette) {
+    if (this.vignette && !gl) {
       this.g.globalAlpha = this.fade * 0.9;
       this.g.drawImage(this.vignette, 0, 0, this.w, this.h);
       this.g.globalAlpha = this.fade;
@@ -603,11 +627,11 @@ export class IntroFx {
         g.drawImage(f.sprite, -size / 2, -size / 2, size, size);
         g.restore();
         if (i === 0 && f.label && f.life >= 300 && size > 46) {
-          g.globalAlpha = alpha * 0.55 * this.fade;
+          g.globalAlpha = alpha * 0.9 * this.fade;
           g.fillStyle = `rgb(${BONE})`;
-          g.font = '500 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          g.font = '600 13px ui-monospace, SFMono-Regular, Menlo, monospace';
           g.textAlign = 'center';
-          g.fillText(f.label.split('').join(' '), x, y + size / 2 + 16);
+          g.fillText(f.label.split('').join(' '), x, y + size / 2 + 20);
         }
       }
     }

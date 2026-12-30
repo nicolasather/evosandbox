@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Engine } from '@/lib/engine';
 import { useNewsFeed } from '@/lib/news/useNewsFeed';
@@ -9,17 +9,23 @@ import { yearText } from '@/lib/kardashev';
 import { liveK } from '@/lib/kardashev/live';
 import { yearAt } from '@/lib/kardashev';
 import { newsYear, SURE_NAME } from '@/lib/news/chronicle';
+import { EVENTS, eventsAt } from '@/lib/kardashev/deep';
+import { benchLine, between, jokeAt, lookAtBench, smallAlarm, watchBench, type AlarmNews, type BenchWatch } from '@/lib/news/funny';
+import { askEarth } from '@/lib/earth/goto';
 import type { RoomInfo } from './NewsRoom';
 import { MajorNews } from './MajorNews';
+import { Alarm } from './Alarm';
+import { RunningLine, type Passing } from './RunningLine';
 import css from './NewsTicker.module.css';
 
 /* The whole paper, behind the label: loaded when it is opened for the first time. */
 const NewsRoom = dynamic(() => import('./NewsRoom').then(m => m.NewsRoom), { ssr: false });
 
 /* The World News line: a band along the bottom of the game with headlines that never stop running by, right to left, the way a news
-   channel does it. It shows what the single News/Event engine recorded: discoveries, what people do with them, stories of humanity with the
-   Kardashev scale of their time, era changes and world events. Nothing until there is news. A headline that has just happened is held up in front for a few seconds
-   ("Just in") and then joins the line. The line slows to a stop under the pointer. With reduced motion the headlines change in place. */
+   channel does it (owner, 30/12/2026; RunningLine). It shows what the single News/Event engine recorded: discoveries, what people do with them, stories of
+   humanity with the Kardashev scale of their time, era changes and world events, and now and then a joke that fits the year. A headline that has just
+   happened goes to the front. When the Earth erupts, shakes or freezes while one plays, the band turns red and tells only that (Alarm). Nothing until there
+   is news. With reduced motion the headlines change in place, one at a time. */
 
 const KIND_LABEL: Record<NewsKind, string> = {
   milestone: 'Milestone', discovery: 'Discovery', era_open: 'New era', era_complete: 'Era complete', index_milestone: 'Index',
@@ -29,8 +35,42 @@ const KIND_LABEL: Record<NewsKind, string> = {
 export const ROTATE_MS = 7000;
 /** How many of the newest headlines run in the line. */
 export const ROTATE_OVER = 16;
-/** How long a headline that just happened is held up. */
-export const JUST_IN_MS = 5200;
+/** After so many headlines comes a joke. */
+export const JOKE_EVERY = 3;
+/** At least this long between two alarms, and how long the Earth stays quiet when the years do not move on. */
+const ALARM_APART_MS = 45_000, RESTLESS_MS = 240_000;
+/** the first one comes this long after one has begun to play */
+const FIRST_MS = 90_000;
+/** What there is to say about the player's own bench: it is quiet, nothing works, everything works. */
+const useBench = (engine: Engine, version: number, active: boolean): string | null => {
+  const [line, setLine] = useState<string | null>(null), w = useRef<BenchWatch | null>(null), n = useRef(0);
+  const look = useCallback(() => { const now = Date.now(); w.current ??= watchBench(engine.made, engine.stats().failed, now); const r = lookAtBench(w.current, engine.made, engine.stats().failed, now); w.current = r.w; if (r.gag) setLine(benchLine(r.gag, n.current++)); }, [engine]);
+  useEffect(() => { if (active) look(); }, [active, version, look]);
+  useEffect(() => { if (!active) return; const t = window.setInterval(() => { if (!document.hidden) look(); }, 15_000); return () => window.clearInterval(t); }, [active, look]);
+  return line;
+};
+/** What the Earth is doing right now, if it is doing anything: something from the years that have just gone by, or, after a long quiet time, from the years round about. */
+function useAlarm(year: number, active: boolean): { event: AlarmNews | null; turn: number; done: () => void } {
+  const [now, setNow] = useState<{ event: AlarmNews | null; turn: number }>({ event: null, turn: 0 }), last = useRef<number | null>(null), at = useRef(0), told = useRef(new Set<string>()), queue = useRef<AlarmNews[]>([]), seed = useRef(0);
+  useEffect(() => { seed.current = Date.now() % 9973; }, []);
+  useEffect(() => {
+    if (!active) return; at.current ||= Date.now() - RESTLESS_MS + FIRST_MS;
+    if (last.current !== null && year > last.current) queue.current = [...between(EVENTS, last.current, year).slice(0, 2), ...queue.current].slice(0, 2);
+    last.current = year;
+  }, [year, active]);
+  useEffect(() => {
+    if (!active) return;
+    const t = window.setInterval(() => {
+      if (document.hidden || last.current === null || Date.now() - at.current < ALARM_APART_MS) return;
+      let e: AlarmNews | null | undefined = queue.current.shift();
+      if (!e && Date.now() - at.current > RESTLESS_MS) e = eventsAt(last.current, last.current).find(q => !told.current.has(q.id)) ?? smallAlarm(last.current, told.current, seed.current);
+      if (!e || told.current.has(e.id)) return; told.current.add(e.id); at.current = Date.now() + 25_000; const event = e; setNow(o => ({ event, turn: o.turn + 1 }));
+    }, 1500);
+    return () => window.clearInterval(t);
+  }, [active]);
+  const done = useCallback(() => setNow(o => ({ ...o, event: null })), []);
+  return { ...now, done };
+}
 export function NewsTicker({ engine, version, active, shown = true, onOpen, onEarth }: {
   engine: Engine; version: number; active: boolean;
   /** false: the news is already being written down, but the band is not on screen yet (a new player). */
@@ -42,7 +82,9 @@ export function NewsTicker({ engine, version, active, shown = true, onOpen, onEa
   const room = (): RoomInfo => { const l = liveK(engine), y = yearAt(l.model, l.state.k); return { year: y.year, k: l.state.k, held: l.found, nameOf: id => engine.get(id)?.n, onOpen, onEarth }; };
   // a save from before the scale went slower may hold steps of it that this world has not reached yet
   const k = liveK(engine).state.k, events = feed.events.some(e => ahead(e, k)) ? feed.events.filter(e => !ahead(e, k)) : feed.events;
-  return <><NewsTickerView events={events} active={active && shown} room={room} /><MajorNews events={events} active={active && shown} engine={engine} /></>;
+  const live = liveK(engine), year = yearAt(live.model, live.state.k).year, alarm = useAlarm(year, active && shown), bench = useBench(engine, version, active && shown);
+  return <><NewsTickerView events={events} active={active && shown} room={room} year={year} bench={bench} alarm={alarm.event} alarmTurn={alarm.turn} onAlarmDone={alarm.done}
+    onWatch={onEarth ? e => { alarm.done(); askEarth({ kind: 'event', id: e.id }); onEarth(); } : undefined} /><MajorNews events={events} active={active && shown} engine={engine} /></>;
 }
 
 const ahead = (e: NewsEvent, k: number): boolean => { const m = /^scale:([\d.]+)$/.exec(e.id); return !!m && Number(m[1]) > k + 0.002; };
@@ -57,7 +99,7 @@ function Headline({ e }: { e: NewsEvent }) {
   );
 }
 
-/** One headline at a time (owner, 25/12/2026): it stands still long enough to be read, then the next takes its place. A new one comes first. */
+/** Where nothing may move: one headline at a time. It stands still long enough to be read, then the next takes its place. A new one comes first. */
 function One({ events, paused, onPick }: { events: readonly NewsEvent[]; paused: boolean; onPick?: (e: NewsEvent) => void }) {
   const [pos, setPos] = useState({ i: 0, newest: events[0]?.id });
   if (pos.newest !== events[0]?.id) setPos({ i: 0, newest: events[0]?.id });
@@ -78,22 +120,39 @@ export function mix(newestFirst: readonly NewsEvent[]): NewsEvent[] {
   return out;
 }
 
+const calmNow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const Quip = ({ label, text }: { label: string; text: string }) => <><span className={css.kind} data-kind="joke">{label}</span><span className={css.topic}><i>A joke</i></span><span className={css.head}>{text}</span></>;
+
 /** The band itself, driven by a list of events (also used directly by tests). */
-export function NewsTickerView({ events, active, room }: { events: readonly NewsEvent[]; active: boolean; /** what the whole paper needs to know, asked for when it is opened */ room?: () => RoomInfo }) {
+export function NewsTickerView({ events, active, room, year = 0, bench = null, alarm = null, alarmTurn = 0, onAlarmDone, onWatch }: {
+  events: readonly NewsEvent[]; active: boolean; /** what the whole paper needs to know, asked for when it is opened */ room?: () => RoomInfo;
+  /** the year of the player's world, for jokes that fit it */ year?: number; /** a line about the player's own bench */ bench?: string | null;
+  /** what the Earth is doing right now: nothing else is told meanwhile */ alarm?: AlarmNews | null; alarmTurn?: number; onAlarmDone?: () => void; onWatch?: (e: AlarmNews) => void;
+}) {
   const recent = useMemo(() => mix(events.slice(-ROTATE_OVER).reverse()), [events]);
   const newest = events[events.length - 1];
   const on = active && recent.length > 0;
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
   const [from, setFrom] = useState<NewsEvent | undefined>();
-  /** the headline held up in front, and the last one that was (what was already known on arrival is not "just in") */
-  const [hold, setHold] = useState<{ id: string | undefined; up: boolean }>({ id: newest?.id, up: false });
-  if (on && newest && hold.id !== newest.id) setHold({ id: newest.id, up: hold.id !== undefined && newest.kind !== 'canon' }); // the big ones have the middle of the screen
-  useEffect(() => {
-    if (!hold.up) return;
-    const t = window.setTimeout(() => setHold(h => ({ ...h, up: false })), JUST_IN_MS);
-    return () => window.clearTimeout(t);
-  }, [hold]);
+  const [calm] = useState(calmNow);
+
+  /* the belt asks for one after the other: the newest first, then the rest by turns, and every fourth place is for a joke */
+  const at = useRef({ i: 0, since: 0, jokes: 0, seed: 0 });
+  useEffect(() => { at.current.seed = Date.now() % 9973; at.current.jokes = at.current.seed; }, []);
+  const pick = useCallback((e: NewsEvent) => { setFrom(e); setOpen(true); }, []);
+  const passing = useCallback((e: NewsEvent, fresh = false): Passing => ({ key: e.id, fresh, title: e.headline, onPick: () => pick(e), node: <Headline e={e} /> }), [pick]);
+  const next = useCallback((): Passing | null => {
+    const q = at.current; if (!recent.length) return null;
+    if (year && q.since >= JOKE_EVERY) { const j = jokeAt(year, q.jokes++, q.seed); if (j) { q.since = 0; return { key: `j:${q.jokes}`, node: <Quip label={j.c} text={j.t} /> }; } }
+    q.since++; return passing(recent[q.i++ % recent.length]);
+  }, [recent, year, passing]);
+  /** what was already known on arrival is not "just in"; the big ones have the middle of the screen */
+  const [known, setKnown] = useState(newest?.id), [urgent, setUrgent] = useState<{ e?: NewsEvent; bench?: string } | null>(null), [said, setSaid] = useState(bench);
+  if (on && newest && known !== newest.id) { setKnown(newest.id); if (known !== undefined && newest.kind !== 'canon') setUrgent({ e: newest }); }
+  if (bench !== said) { setSaid(bench); if (bench && on) setUrgent({ bench }); }
+  const rush = useMemo((): Passing | null => (urgent?.e ? passing(urgent.e, true) : urgent?.bench ? { key: `b:${urgent.bench}`, node: <Quip label="From your bench" text={urgent.bench} /> } : null), [urgent, passing]);
+  useEffect(() => { if (urgent?.e) at.current.i = 1; }, [urgent]);
 
   // the rest of the interface stands on the band (see --news-h in the stylesheets)
   useEffect(() => {
@@ -111,17 +170,14 @@ export function NewsTickerView({ events, active, room }: { events: readonly News
 
   if (!on) return null;
   return (
-    <div className={css.ticker} data-open={open || undefined} role="region" aria-label="World news" data-testid="news-ticker" data-wb-avoid="off"
+    <div className={css.ticker} data-open={open || undefined} data-alarm={alarm?.k} role="region" aria-label="World news" data-testid="news-ticker" data-wb-avoid="off"
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
-      <button type="button" className={css.label} data-live={hold.up ? '' : undefined} aria-expanded={open} title="Read the news, one by one" onClick={() => { setFrom(undefined); setOpen(o => !o); }}>
-        <i aria-hidden="true" />World news
+      <button type="button" className={css.label} data-alarm={alarm ? '' : undefined} aria-expanded={open} title="Read the news, one by one" onClick={() => { setFrom(undefined); setOpen(o => !o); }}>
+        <i aria-hidden="true" />{alarm ? 'Breaking news' : 'World news'}
       </button>
-      <One events={recent} paused={paused || open} onPick={e => { setFrom(e); setOpen(true); }} />
-      {hold.up && newest && (
-        <div className={css.just} key={newest.id} role="status">
-          <b>Just in</b><span className={css.car}><Headline e={newest} /></span>
-        </div>
-      )}
+      {alarm ? <Alarm key={`${alarm.id}${alarmTurn}`} event={alarm} turn={alarmTurn} paused={paused || open} onDone={() => onAlarmDone?.()} onWatch={onWatch && !alarm.guess ? () => onWatch(alarm) : undefined} />
+        : calm ? <One events={recent} paused={paused || open} onPick={pick} />
+          : <RunningLine next={next} urgent={rush} paused={paused || open} />}
       {open && room && <NewsRoom key={from?.id ?? 'all'} first={from} info={room} onClose={() => setOpen(false)} />}
       {open && !room && (
         <div className={css.past} role="dialog" aria-label="World news so far">

@@ -2,7 +2,9 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { heroStone, svg as glyphSvg } from '@/lib/glyphs';
+import { TitleCrew } from './cinematic/TitleCrew';
 import { IntroFx } from '@/lib/intro/fx';
+import { yearOnTheWay, yearWords } from '@/lib/intro/warp';
 import { itemOf } from '@/lib/recipe-index';
 import { TUNNEL_OBJECTS, loadTunnelSprites, shortDate } from '@/lib/intro/objects';
 import { getQuality, isPhone, prefersReducedMotion, tunnelDuration } from '@/lib/perf';
@@ -102,6 +104,7 @@ export function Landing({
   const stoneRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const matsRef = useRef<HTMLParagraphElement>(null);
+  const yearRef = useRef<HTMLParagraphElement>(null);
   const fxRef = useRef<IntroFx | null>(null);
   const spritesReady = useRef<Promise<void>>(Promise.resolve());
   const timers = useRef<number[]>([]);
@@ -124,6 +127,8 @@ export function Landing({
     let fx: IntroFx;
     try { fx = new IntroFx(cv, { quality: getQuality(), lite: isPhone() }); } catch { return; }
     fxRef.current = fx;
+    // the year runs along with the camera, written straight into the page
+    fx.onTravel = u => { const el = yearRef.current; if (!el) return; const t = yearWords(yearOnTheWay(u)); if (el.textContent !== t) el.textContent = t; };
     fx.start();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => fx.resize()) : null;
     ro?.observe(cv);
@@ -359,9 +364,6 @@ export function Landing({
 
   const mats = ['Stone', 'Wood', 'Bone', 'Fibre'];
   const showReturn = resumedCount > 0 && !!returning;
-  const facts = [
-    [db.counts.hidden, 'hidden finds'], [db.eras.length, 'ages'], [Object.keys(db.sources).length, 'cited sources'],
-  ] as const;
 
   return (
     <section
@@ -380,10 +382,13 @@ export function Landing({
         {showReturn && (
           <p className="landing-kicker mono" role="status">You left the world here.</p>
         )}
-        <h1 className="landing-q" ref={titleRef}>
-          <span className="q-1">How did we</span>
-          <span className="q-2">get here<i className="q-mark">?</i></span>
-        </h1>
+        <div className="landing-title">
+          <h1 className="landing-q" ref={titleRef}>
+            <span className="q-1">How did we</span>
+            <span className="q-2">get here<i className="q-mark">?</i></span>
+          </h1>
+          {!gone && (phase === 'idle' || phase === 'collapse') && <TitleCrew />}
+        </div>
 
         {showReturn && returning ? (
           <div className="landing-return">
@@ -430,13 +435,6 @@ export function Landing({
         </div>
       </div>
 
-      <div className="landing-foot mono">
-        <span>No account. No tutorial. Nothing to read first.</span>
-        <span className="landing-facts">
-          {facts.map(([n, l]) => <span key={l}><b>{n}</b> {l}</span>)}
-        </span>
-      </div>
-
       {/* reduced motion: the journey as a still strip, oldest first */}
       <ol className="intro-strip" aria-label="A journey through time, oldest first" aria-hidden={phase !== 'reduced'}>
         {strip.map((n, i) => (
@@ -456,6 +454,7 @@ export function Landing({
           <span>almost nothing.</span>
         </p>
       </div>
+      <p ref={yearRef} className="tunnel-year" data-on={phase === 'tunnel' || undefined} aria-hidden="true" />
       {cap && <p key={cap.n} className="tunnel-line" aria-live="polite">{cap.text}</p>}
       <button
         type="button" className="intro-skip mono"
