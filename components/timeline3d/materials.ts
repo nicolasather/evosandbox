@@ -317,6 +317,7 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
 #endif
 
  /* a roof lies so flat to the eye that it would show nothing but sky: it keeps its own colour */ bool roof=m!=9&&pbr.y<.3&&fin<9&&G.y>.22&&G.y<.96;if(roof||m!=9&&(fin==3||fin==4||fin==5||fin==1)){gleam=roof?.5:.75;f0_=.05;pbr.x=max(pbr.x,fin==1?.26:.3);}
+ /* a rough wall does not glitter: the further a grain leans, the wider its light spreads */ if(m!=9&&pbr.y<.3&&fin<9&&abs(G.y)<=.22)pbr.x=max(pbr.x,min(.63,.3+length(N-G)*1.1));
  float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
  {/* a clear coat over it all: lacquer on cars, paint and porcelain, water on roofs, stone and wood */
 #ifdef FAR
