@@ -35,7 +35,12 @@ export function createFlatStage(box: HTMLElement, frame: (t: number, dt: number)
   return api;
 }
 
-export function createStage(box: HTMLElement, frame: (t: number, dt: number) => void, opts: { onLost?: () => void; clear?: string; label: string; /** which view it is: its sharpness is remembered while the page is open */ name?: string; /** asked first when the picture is too slow: drop something costly and say true, or false to have it drawn less sharply */ ease?: (sharp: number) => boolean; /** asked after a long quiet time at full sharpness: take something back and say true */ more?: () => boolean }): Stage | null {
+/** A graphics part inside the processor: it can draw the 3D views, but not at full size with everything on. */
+export function smallCard(gl: WebGL2RenderingContext): boolean {
+  try { const x = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); return /U?HD Graphics|Iris|Vega|Radeon\(TM\) Graphics|Mali|Adreno|PowerVR|SwiftShader|Basic Render/i.test(name); } catch { return false; }
+}
+
+export function createStage(box: HTMLElement, frame: (t: number, dt: number) => void, opts: { onLost?: () => void; clear?: string; label: string; /** which view it is: its sharpness is remembered while the page is open */ name?: string; /** begin less sharp on a small graphics card; what it then shows it can do is remembered */ gentle?: boolean; /** asked first when the picture is too slow: drop something costly and say true, or false to have it drawn less sharply */ ease?: (sharp: number) => boolean; /** asked after a long quiet time at full sharpness: take something back and say true */ more?: () => boolean }): Stage | null {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
   const gl = contextOf(canvas); if (!gl) return null;
@@ -48,7 +53,7 @@ export function createStage(box: HTMLElement, frame: (t: number, dt: number) => 
   const trash: { dispose(): void }[] = [], size = { w: 1, h: 1 };
   const top = lowDetail() ? 0.67 : 1; // low detail starts less sharp and stays so
   // what this machine managed last time: a slow one does not have to stumble again every time a view opens
-  const memo = `evo.sharp.${opts.name ?? 'view'}`, known = (() => { try { return Number(sessionStorage.getItem(memo)) || 1; } catch { return 1; } })();
+  const memo = `evo.sharp.${opts.name ?? 'view'}`, known = (() => { try { return Number(sessionStorage.getItem(memo)) || (opts.gentle && smallCard(gl) ? 0.55 : 1); } catch { return 1; } })();
   let scale = Math.min(top, Math.max(0.45, known / 0.82 /* one step better than it ended: what was slow may be over */)), raf = 0, last = 0;
   const pace = new Pace(opts.ease ? 30 : 26);
   /* One picture at a time: the next is begun when the card has finished the last. Otherwise a slow card is handed several, and then

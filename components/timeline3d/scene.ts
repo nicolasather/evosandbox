@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, createStage, Glide, reducedMotion } from '@/components/space/stage';
+import { clamp, createStage, Glide, reducedMotion, smallCard } from '@/components/space/stage';
 import { getQuality, lowDetail } from '@/lib/perf';
 import { sstep } from '@/components/kardashev/rig';
 import { hash3 } from '@/components/kardashev/ground';
@@ -12,6 +12,7 @@ import { covered, plinth, showOf } from './shows';
 import { RAIN_FRAG, RAIN_VERT, RIVER_FRAG, RIVER_VERT } from './water';
 import { periodAt, PLACES, standsOn, type Period, type Place } from './periods';
 import { SCENERY, type Thing, type Zone } from './scenery';
+import { grainTexture, leafTexture } from './grain';
 import { finely, Kit } from './shapes';
 
 /* A road through time. The land, the road, the light and everything that stands beside it belong to the year reached: periods.ts says
@@ -44,11 +45,11 @@ const copy = (l: Look): Look => ({ ...l, a: [...l.a], b: [...l.b], haze: [...l.h
 const RES = 4; // samples per unit of road
 
 export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): void; idle(): void; /** the walk began or ended */ walk?(on: boolean): void }): TimeScene | null {
-  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, name: 'road', label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.7)) return false; level--; note(); return true; }, more: () => { if (pinned || level >= best) return false; level++; note(); return true; } });
+  const stage = createStage(box, (t, dt) => frame(t, dt), { onLost: on.lost, name: 'road', gentle: true, label: 'A road through time. Scroll or drag to travel.', ease: sharp => { if (pinned || document.querySelector('.cg')) return true; /* the opening covers it: what is slow now is not the road */ if (level < 1 || (level < 3 && sharp > 0.56)) return false; level--; note(); return true; }, more: () => { if (pinned || level >= best) return false; level++; note(); return true; } });
   if (!stage) return null;
   /* 3 everything, 2 without focus and sun shafts and with simpler shadows, 1 without shadows, 0 the plain picture. It steps down by itself
      when the machine is slow: first to 2, then somewhat less sharp, only then further */
-  const best = lowDetail() ? 1 : getQuality() === 'medium' ? 2 : 3; let level = best, pinned = false;
+  const best = lowDetail() ? 1 : getQuality() === 'medium' ? 2 : 3; let level = smallCard(stage.renderer.getContext() as WebGL2RenderingContext) ? Math.min(best, 2) : best, pinned = false;
   // what this machine managed last time it was here
   const note = () => { try { sessionStorage.setItem('evo.road.level', String(level)); } catch { /* storage blocked */ } };
   try { const had = sessionStorage.getItem('evo.road.level'); if (had !== null) level = clamp(Number(had) || 0, 0, best); } catch { /* storage blocked */ }
@@ -57,7 +58,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
   let road: Road = { stops: [], ahead: [], gates: [], marks: [], length: 10, end: 0, years: [], signs: [] }, looks: Look[] = [lookOf(periodAt(-3e6))], dates: number[] = [-3e6], wheres: Place[] = ['earth'];
   const TW = 4096, bedTex = keep(new THREE.DataTexture(new Uint16Array(TW * 4), TW, 1, THREE.RGBAFormat, THREE.HalfFloatType)); bedTex.magFilter = bedTex.minFilter = THREE.LinearFilter; const tex = keep(new THREE.DataTexture(new Uint8Array(TW * 4 * 4), TW, 4)); tex.magFilter = tex.minFilter = THREE.LinearFilter;
-  const time = { value: 0 }, u = { uZ: { value: 0 }, tBed: { value: bedTex }, uClock: time, uAloft: { value: new THREE.Vector4() }, tSeen: { value: null as THREE.Texture | null }, uLook: { value: new THREE.Vector2(1, 1) }, uView: { value: new THREE.Matrix4() }, uProj: { value: new THREE.Matrix4() }, uSee: { value: 0 }, uNear: { value: 5 }, uAir: { value: 1 }, uNearby: { value: new THREE.Vector4() }, uBelow: { value: new THREE.Vector4() }, uInside: { value: new THREE.Vector4() }, uOut: { value: new THREE.Vector4() }, uWarm: { value: 0 }, uAt: { value: new THREE.Vector2() }, tAge: { value: tex }, uLen: { value: 1 }, uTime: time, uSunW: { value: new THREE.Vector3(0.3, 0.3, -1).normalize() }, uHaze: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uDay: { value: 1 }, uSmog: { value: 0 }, uCold: { value: 0 }, uRing: { value: 0 }, uCity: { value: 0 }, uPx: { value: 500 }, uEye: { value: new THREE.Vector3() }, uWild: { value: 0 }, tShade: { value: null as THREE.Texture | null }, uLight: { value: new THREE.Matrix4() }, uShade: { value: 0 }, uTaps: { value: 12 } };
+  const time = { value: 0 }, u = { uZ: { value: 0 }, tBed: { value: bedTex }, uClock: time, uAloft: { value: new THREE.Vector4() }, tSeen: { value: null as THREE.Texture | null }, uLook: { value: new THREE.Vector2(1, 1) }, uView: { value: new THREE.Matrix4() }, uProj: { value: new THREE.Matrix4() }, uSee: { value: 0 }, uNear: { value: 5 }, uAir: { value: 1 }, uNearby: { value: new THREE.Vector4() }, uBelow: { value: new THREE.Vector4() }, uInside: { value: new THREE.Vector4() }, uOut: { value: new THREE.Vector4() }, uWarm: { value: 0 }, uAt: { value: new THREE.Vector2() }, tAge: { value: tex }, uLen: { value: 1 }, uTime: time, uSunW: { value: new THREE.Vector3(0.3, 0.3, -1).normalize() }, uHaze: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uDay: { value: 1 }, uSmog: { value: 0 }, uCold: { value: 0 }, uRing: { value: 0 }, uCity: { value: 0 }, uPx: { value: 500 }, uEye: { value: new THREE.Vector3() }, uWild: { value: 0 }, tShade: { value: null as THREE.Texture | null }, uLight: { value: new THREE.Matrix4() }, uShade: { value: 0 }, uTaps: { value: 12 }, tGrain: { value: keep(grainTexture()) }, tLeaf: { value: keep(leafTexture(renderer)).texture } };
   const film = keep(createFilm(renderer, u));
   // the sun's own view of the land round the traveller: what it cannot see lies in shadow
   const DARK = 2048, WIDE = 66, shadow = keep(new THREE.WebGLRenderTarget(DARK, DARK, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })), sunCam = new THREE.OrthographicCamera(-WIDE, WIDE, WIDE, -WIDE, 1, 640); shadow.depthTexture = keep(new THREE.DepthTexture(DARK, DARK, THREE.UnsignedIntType)); u.tShade.value = shadow.depthTexture; sunCam.layers.set(1);

@@ -3,6 +3,11 @@ import { NOISE } from '@/components/kardashev/shaders';
 /* THE LOOK OF THINGS on the road of time: the programs the graphics card runs. scene.ts decides what stands where, film.ts develops the
    picture (bloom, focus, colour). Lengths are those of model.ts; the year along the road comes from the small picture `tAge`. */
 
+/* The unevenness of the ground, ready made (grain.ts). soil: p in features (16 to a picture), px = how much of a feature one point of the screen covers */
+const GRAIN = /* glsl */ `uniform sampler2D tGrain;
+vec4 soil(vec2 p,float px){float l=max(log2(px*16.),0.);vec2 q=p*16.,i=floor(q),f=fract(q);f=mix(f*f*(3.-2.*f),f,min(l,1.));return textureLod(tGrain,(i+f+.5)/256.,l);}`;
+const PICK = /* glsl */ `float h13(ivec3 v){return texelFetch(tGrain,ivec2(v.x+v.z*73,v.y+v.z*29+(v.x>>8)*57)&255,0).a;}
+float n2_(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(tGrain,(i+f+.5)/256.,0.).a;}`;
 export const LAND = /* glsl */ `
 uniform sampler2D tAge; uniform float uLen;
 /* tBed: the river on the right (how far its middle lies from the road, half its width), how high the road has climbed, how much shines at night */
@@ -47,9 +52,9 @@ vec3 bump(vec3 P,vec3 N,float h){vec3 sx=dFdx(P),sy=dFdy(P),a=cross(sy,N),b=cros
 vec3 bumpG(vec3 P,vec3 N,float h){vec3 sx=dFdx(P),sy=dFdy(P),a=cross(sy,N),b=cross(N,sx);float d=dot(sx,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);float L=length(g),m=abs(d)*.26;if(L>m)g*=m/L;return normalize(abs(d)*N-g);}`;
 export const GROUND_VERT = /* glsl */ `out vec3 vW; out float vD; ${LAND} uniform vec2 uAt; void main(){vec3 p=vec3(position.x+uAt.x,0.,position.y+uAt.y);p.y=hy(p.x,p.z);vW=p;vD=p.z-uZ;p.y-=bend(p.z);p.z=-p.z;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 export const GROUND_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vW; in float vD; uniform float uTime;
-${NOISE} ${LAND} ${AIR} ${PBR}
+${GRAIN} ${PICK} ${LAND} ${AIR} ${PBR}
 /* paving: cells of a size, their joints dark; x = shade of the stone, y = 1 on the stone. gH height, gR roughness, gE what shines of itself, gV where one looks from */
-float gH=0.,gR=.9;vec3 gleam=vec3(0.),gE=vec3(0.),gV=vec3(0.,1.,0.);float n2_(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h13(ivec3(ivec2(i),77)),b=h13(ivec3(ivec2(i)+ivec2(1,0),77)),c=h13(ivec3(ivec2(i)+ivec2(0,1),77)),d=h13(ivec3(ivec2(i)+ivec2(1,1),77));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float gH=0.,gR=.9;vec3 gleam=vec3(0.),gE=vec3(0.),gV=vec3(0.,1.,0.);
 vec2 pave(vec2 q,float gap,float px,int id){float row=floor(q.y);q.x+=mod(row,2.)*.5+h13(ivec3(int(row),id,3))*.3;vec2 c=floor(q),f=abs(fract(q)-.5);float e=.5-gap;float on=1.-smoothstep(e-px,e+px,max(f.x,f.y));gH=on*(1.-dot(f,f)*1.7);return vec2(h13(ivec3(ivec2(c),id)),on);}
 /* stones as they come, fitted together: x = which one, y = how far from its joint, z = how far from its middle */
 vec3 cells(vec2 q,int id){ivec2 c=ivec2(floor(q));float a=9.,b=9.,k=0.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ivec2 i=c+ivec2(x,y);float h=h13(ivec3(i,id)),g=h13(ivec3(i,id+7));vec2 v=q-vec2(i)-.15-.7*vec2(h,g);float l=dot(v,v);if(l<a){b=a;a=l;k=fract(h*7.3+g*3.1);}else if(l<b)b=l;}return vec3(k,sqrt(b)-sqrt(a),sqrt(a));}
@@ -84,7 +89,7 @@ vec3 surface(int t,float x,float z,float d,float w,vec3 c,vec4 f,float px){
 /* craters of a size: x = height, y = how fresh */
 float pits(vec2 q,int id){float h=0.;ivec2 c=ivec2(floor(q));for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ivec2 i=c+ivec2(x,y);float a=h13(ivec3(i,id)),b=h13(ivec3(i,id+7));float r=.14+.3*a*a;float l=length(q-vec2(i)-vec2(a,b)*.8-.1)/r;h+=(l<1.?-(1.-l*l)*.9:0.)+exp(-pow((l-1.05)*4.5,2.))*.42;h*=1.;}return h;}
 void main(){vec3 p=vW;float px=length(fwidth(p.xz));float deck=age(p.z,3.).z,dust=age(p.z,3.).w;if(deck>.5&&abs(p.x-rx(p.z))>10.4)discard;vec4 A=age(p.z,0.),B=age(p.z,1.),C=age(p.z,2.),D=age(p.z,3.);float snowy=A.w,field=B.w,yard=C.x,kind=C.y*8.,w=C.z*6.,lamps=C.w,rail=D.x;
- float dx=p.x-rx(p.z),d=abs(dx);int fine=uTaps<5.?2:4;vec4 n=fbm(vec3(p.x,0.,p.z),.045,fine+1,px);vec4 f=fbm(vec3(p.x,3.,p.z),.6,fine,px);
+ float dx=p.x-rx(p.z),d=abs(dx);vec4 n=soil(p.xz*.045,px*.045)*vec4(1.,.17,.17,0.),f=soil(p.zx*.6+5.3,px*.6)*vec4(1.,2.1,2.1,0.);
  vec3 c=mix(B.rgb*B.rgb,A.rgb*A.rgb,smoothstep(-.4,.5,n.x+f.x*.4))*(1.+f.x*.55);
 
  float wildH=0.;{float close=1.-smoothstep(.05,.22,px),rockA=D.w+D.z;if(close>.01&&rockA<.5&&uTaps>5.){float a=n2_(p.xz*2.3+n.xy*2.),b=n2_(p.xz*vec2(11.,9.)+a*3.),g=n2_(vec2(p.x*46.+b*4.,p.z*17.))*(1.-smoothstep(.01,.05,px));vec3 lush=B.rgb*B.rgb*vec3(.7,.92,.5)+vec3(.004,.012,.0),dryc=A.rgb*A.rgb*vec3(1.2,1.04,.78);vec3 t=mix(c,mix(lush,dryc,smoothstep(.35,.8,a+f.x*.3)),.45);t*=.62+.5*b+.36*g;t=mix(t,vec3(.17,.125,.08)*(.7+.6*b),smoothstep(.62,.8,n2_(p.xz*.5+9.)+f.x*.25)*.55);c=mix(c,t,close*(1.-snowy)*(1.-rockA));wildH=(a*.09+b*.05+g*.03)*close*(1.-snowy*.6)*(1.-rockA);}}
@@ -116,7 +121,7 @@ void main(){vec3 p=vW;float px=length(fwidth(p.xz));float deck=age(p.z,3.).z,dus
  #include <colorspace_fragment>
 }`;
 export const SKY_FRAG = /* glsl */ `precision highp float; precision highp int; in vec3 vP; uniform float uTime,uCold,uRing,uZ; /* mirrors round the Sun, ships, a second Moon, towns on the Moon */ uniform vec4 uAloft; /* the Earth below, the Earth in the sky, a great world with rings, a near Sun */ uniform vec4 uNearby; /* a sea of cloud below, dust in the air, a cloud of stars */ uniform vec4 uBelow; uniform vec3 uEye;
-/* inside a turning cylinder, on a turning ring, between shells of machines, under a sky of lamps */ uniform vec4 uInside; /* a black hole, the galaxy from outside, the open sea, a red sun */ uniform vec4 uOut; /* how much of the galaxy glows with used power */ uniform float uWarm; ${AIR} ${NOISE}
+/* inside a turning cylinder, on a turning ring, between shells of machines, under a sky of lamps */ uniform vec4 uInside; /* a black hole, the galaxy from outside, the open sea, a red sun */ uniform vec4 uOut; /* how much of the galaxy glows with used power */ uniform float uWarm; ${AIR} ${NOISE} ${GRAIN}
 /* a world seen from outside: 0 the Earth, 1 a giant of gas. r = how large it stands in the sky (radians; more than 1: close below) */
 vec3 globe(vec3 d,vec3 at,float r,int kind,vec3 back){float D=1./sin(min(r,1.45)),b=dot(d,at)*D,q=b*b-D*D+1.;float rim=sqrt(max(D*D-b*b,0.));vec3 blue=kind==0?vec3(.25,.55,1.):vec3(.9,.7,.5);float day_;if(q<0.||b<0.){vec3 near=normalize(d*max(b,0.)-at*D);day_=smoothstep(-.35,.5,dot(near,uSunW));return back+blue*exp(-(rim-1.)*(r>1.?70.:16.))*(.1+1.1*day_)*step(0.,b);}
  vec3 n=d*(b-sqrt(q))-at*D;day_=smoothstep(-.12,.35,dot(n,uSunW));vec3 s=n;float a=uTime*.004+(r>1.?uZ*.00004:0.);s.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*s.xz;vec3 c;
@@ -141,7 +146,7 @@ vec4 shell(vec2 q,vec3 hot,float k){const vec2 S=vec2(1.,1.7320508);vec2 A=mod(q
 vec3 shells(vec3 d,float day){vec3 hot=mix(vec3(.2,.5,1.25),vec3(1.7,.55,.15),smoothstep(.2,.45,day));vec2 q=vec2(atan(d.x,-d.z),asin(clamp(d.y,-1.,1.)));float far=1.-abs(d.y)*.3;
  vec4 a=shell(q*vec2(4.1,4.1)+vec2(uTime*.004,0.),hot,1.),b=shell(q*9.3+vec2(-uTime*.006,3.3),hot*.7,2.);vec3 deep_=hot*(.35+.5*exp(-dot(q-vec2(.25,.2),q-vec2(.25,.2))*2.2));vec3 c=mix(deep_,b.rgb*.7+hot*.05,b.a);return mix(c*.75,a.rgb*far,a.a);}
 void main(){vec3 d=normalize(vP);float y=max(d.y,0.),night=1.-uDay,/* where the Sun we know is not in the sky */ lone=clamp(1.-uInside.x-uInside.z-uInside.w-uOut.x-uOut.y-uOut.w,0.,1.);vec3 c=mix(uHaze,uTop,1.-exp(-y*4.6));float s=max(dot(d,uSunW),0.);vec3 warm=mix(vec3(1.,.45,.18),vec3(1.,.86,.62),smoothstep(.2,.6,uSunW.y));c+=warm*lone*((pow(s,7.)*.26+pow(s,60.)*.35)*uAir+(1.-uAir)*pow(s,900.)*.6+smoothstep(.9994,.9998,s)*4.)*smoothstep(.02,.35,uDay);
- vec4 n=fbm(vec3(d.xz/(y+.13)*1.1+uTime*.006,2.),1.,5,.004);float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y)*uAir;vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
+ vec2 high=d.xz/(y+.13)*1.1+uTime*.006;float thin=.0016/((y+.13)*(y+.13));vec4 n=soil(high,thin);n.x+=soil(high.yx*3.7,thin*3.7).y*.16;float cl=smoothstep(.02,.62,n.x)*smoothstep(0.,.14,y)*uAir;vec3 lit=mix(vec3(.05,.06,.09)+uHaze*.35,mix(vec3(1.,.62,.42),vec3(1.,.97,.93),smoothstep(.45,.95,uDay))*(.55+.4*s),smoothstep(.0,.5,uDay));c=mix(c,lit,cl*(1.-y*.55)*(.72+.2*uSmog));
  vec3 g=floor(d*230.);float st=h13(ivec3(g));c+=vec3(.85,.9,1.)*step(.9972,st)*smoothstep(.48,.12,length(fract(d*230.)-.5))*1.5*max(smoothstep(.35,.9,night),1.-uAir)*(1.-cl)*max(smoothstep(.05,.3,y),1.-uAir)*(.35+.65*fract(st*911.))*(1.-uCity*.65)*(.75+.25*sin(uTime*2.+st*900.));
  /* the milky way on nights without lamps, and northern lights in the cold ages */
  float band=exp(-pow(dot(d,normalize(vec3(.5,.42,.75)))*4.2,2.));c+=vec3(.16,.17,.23)*band*(.35+.8*max(n.x+.25,0.))*max(night*(1.-uCity),(1.-uAir)*.8)*(1.-cl)*(1.+uBelow.z*2.4);if(uBelow.z>.01){vec4 m=fbm(d*2.2+3.,1.,6,.004),m2=fbm(d*3.3+m.x*.5+7.,1.,5,.004);c+=(mix(vec3(.05,.12,.42),vec3(.62,.12,.36),smoothstep(-.2,.35,m2.x))*smoothstep(-.05,.55,m.x)+vec3(1.,.62,.3)*pow(max(m2.x+.1,0.),3.)*2.2)*.42*uBelow.z;}
@@ -195,7 +200,7 @@ void gait(int limb,float ph,float amp,inout vec3 l,inout vec3 m){float swing=.44
  if(limb==0||limb==3||limb==4){float up=max(l.z-.95,0.),tw=amp*.1*sin(ph)*smoothstep(1.,1.42,l.z)*smoothstep(1.62,1.5,l.z);l.xy=mat2(cos(tw),-sin(tw),sin(tw),cos(tw))*l.xy;l.y-=up*(.035*amp+max(amp-1.,0.)*.32);}
  l.x+=.016*amp*sin(ph)*smoothstep(0.,.9,l.z);l.z-=.88*(1.-cos(swing*sin(ph)));l.z+=max(amp-1.,0.)*.22*abs(cos(ph));}`;
 /* one leaf after another on a card: 0 broad, 1 needles, 2 long leaflets on a stem, 3 small round ones, 4 blossom. x = there is leaf here, y = its shade */
-const LEAF = /* glsl */ `
+export const LEAF = /* glsl */ `
 float lh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453);}
 vec2 leafy(vec2 uv,float id){float kind=floor(uv.x*.5+.1);vec2 q=vec2(uv.x-kind*2.,uv.y),p=q*2.-1.;float on=0.,sh=1.;
  if(kind<.5){for(int i=0;i<7;i++){float t=float(i),s=mod(t,2.)<.5?1.:-1.,a=i==6?0.:s*(.95-.05*t),L=.82-.05*abs(t-2.5);vec2 o=vec2(0.,-.95+t*.21),d=p-o,e=vec2(sin(a),cos(a));float x=dot(d,e)/L,y=dot(d,vec2(e.y,-e.x));float w=.235*sin(3.14159*clamp(pow(clamp(x,0.,1.),.8),0.,1.));if(x>0.&&x<1.&&abs(y)<w){on=1.;sh=.8+.28*lh(vec2(t,id))-.22*smoothstep(.02,.0,abs(y))+.12*y/w;}}if(abs(p.x)<.025&&p.y<.4){on=1.;sh=.5;}}
@@ -203,6 +208,8 @@ vec2 leafy(vec2 uv,float id){float kind=floor(uv.x*.5+.1);vec2 q=vec2(uv.x-kind*
  else if(kind<2.5){float w=.96*pow(sin(3.14159*(q.y*.86+.1)),.55),x=abs(p.x),a=fract(q.y*11.-x*1.7);on=x<w&&abs(a-.5)<.33*(1.-.55*x/w)?1.:0.;sh=.78+.3*x;if(x<.04){on=1.;sh=.7;}}
  else{vec2 g=p*1.9+3.,i=floor(g);for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){vec2 c=i+vec2(float(x),float(y));float h=lh(c+id*7.);vec2 d=g-c-.5-(vec2(h,lh(c.yx+id*3.))-.5)*.9;float a=atan(d.y,d.x),r=length(d),R=kind>3.5?.36+.12*cos(a*5.+h*20.):.3+.17*abs(cos(a*.5+h*12.));if(r<R*(.7+.5*h)&&length(c+.5-3.)<2.05){on=1.;sh=.76+.36*h+(kind>3.5?.3*(1.-r/R):0.);}}}
  return vec2(on,sh);}`;
+/* the same from the picture of them (grain.ts). w = how much of a card one point of the screen covers; thin leaves must not vanish in the distance */
+const LEAVES = /* glsl */ `uniform sampler2D tLeaf; vec2 leafy(vec2 uv,float id,vec2 w){float kind=floor(uv.x*.5+.1),l=max(log2(max(w.x>1.?0.:w.x,w.y)*256.+.001),0.);vec2 t=textureLod(tLeaf,(vec2(kind,mod(id,3.))+clamp(vec2(uv.x-kind*2.,uv.y),.012,.988))/vec2(5.,3.),min(l,5.)).rg;return vec2(t.x+min(l,5.)*.05,t.y*1.5);}`;
 export const THING = /* glsl */ `out vec2 vU; ${GAIT} in vec3 tint; in vec3 mat; in vec3 at; in vec4 form; in vec4 run; out vec3 vN; out vec3 vC; out vec3 vB; out vec3 vP; out vec2 vR; flat out vec3 vS; flat out vec4 vL; flat out float vG; flat out float vG_; out float vD; out float vUp; uniform float uTime; uniform vec3 uEye; ${LAND} ${RUN}
 #define PACE 4.194
 void main(){float s=form.y,H=form.y*form.z;vec3 l=position,m=normal;vU=mat.yz;
@@ -221,7 +228,7 @@ void main(){float s=form.y,H=form.y*form.z;vec3 l=position,m=normal;vU=mat.yz;
  if((mat.x>6.5&&mat.x<7.5)||(mat.x>13.5&&mat.x<14.5)){float w=smoothstep(0.,4.,q.z)*.09;q.x+=sin(uTime*1.3+at.x*.4+at.z*.23+q.z*.5)*w+sin(uTime*4.1+l.x*5.+l.y*7.+form.w*9.)*.018;q.y+=cos(uTime*1.1+at.z*.3)*w*.6;}
  vec3 p=vec3(x+q.x,y+q.z,z+q.y);vD=p.z-uZ;vUp=vB.z;vR=vec2(p.x-rx(p.z),p.z);p.y-=bend(p.z);p.z=-p.z;vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
  /* nothing drives or walks through the lens */ if(run.x!=0.&&distance(vec2(x,-z),uEye.xz)<(mat.x>39.5?.9:3.6*s))gl_Position=vec4(2.,2.,2.,1.);}`;
-export const SHADE_FRAG = /* glsl */ `precision highp float; flat in vec3 vS; in vec2 vU; ${LEAF} void main(){if(vS.y>13.5&&vS.y<14.5&&leafy(vU,floor(vS.x*97.)).x<.5)discard;gl_FragColor=vec4(1.);}`;
+export const SHADE_FRAG = /* glsl */ `precision highp float; flat in vec3 vS; in vec2 vU; ${LEAVES} void main(){vec2 w=fwidth(vU);if(vS.y>13.5&&vS.y<14.5&&leafy(vU,floor(vS.x*97.),w).x<.5)discard;gl_FragColor=vec4(1.);}`;
 const THING_IN = /* glsl */ `precision highp float; in vec3 vN; in vec3 vC; in vec3 vB; in vec3 vP; in vec2 vR; in vec2 vU; flat in vec3 vS; flat in vec4 vL; flat in float vG; flat in float vG_; in float vD; in float vUp; uniform float uTime; ${AIR} ${PBR}
 float hs(float x){return fract(sin(x*127.1)*43758.5453);} float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
@@ -233,7 +240,7 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(dot(N,V)<0.)N
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
-export const THING_FRAG = /* glsl */ `${THING_IN} ${LEAF}
+export const THING_FRAG = /* glsl */ `${THING_IN} ${LEAVES}
 /* roughness, metal; the order is FINISH in shapes.ts */
 const vec2 MADE[22]=vec2[22](vec2(.82,0.),vec2(.72,0.),vec2(.86,0.),vec2(.84,0.),vec2(.62,0.),vec2(.45,0.),vec2(.93,0.),vec2(.8,0.),vec2(.38,.85),vec2(.22,0.),vec2(.26,1.),vec2(.96,0.),vec2(.16,0.),vec2(.5,0.),vec2(.2,.1),vec2(.11,0.),vec2(.3,1.),vec2(.1,1.),vec2(.9,0.),vec2(.5,0.),vec2(.9,0.),vec2(.4,0.));
 /* stones in a bond: x = shade of the stone, y = relief */
@@ -242,7 +249,7 @@ vec2 bond(vec2 q,float gap){float row=floor(q.y);q.x+=mod(row,2.)*.5;vec2 f=abs(
 vec3 room(vec2 p,vec2 size,vec3 d,float id,float on){vec3 inv=1./max(abs(d),vec3(1e-3));float deep=size.x*1.3;vec3 t=vec3((d.x>0.?size.x*.5-p.x:p.x+size.x*.5)*inv.x,(d.y>0.?size.y*.5-p.y:p.y+size.y*.5)*inv.y,deep*inv.z);float k=min(t.x,min(t.y,t.z));vec3 h=vec3(p,0.)+d*k;vec3 wall=mix(vec3(.42,.34,.25),mix(vec3(.5,.24,.18),vec3(.25,.34,.36),hs(id*3.1)),.45);vec3 c=k==t.y?(d.y>0.?vec3(.6):vec3(.2,.13,.08)):wall*(k==t.x?.75:1.);
  if(k==t.z){float q=hs(id*7.7)-.5;if(abs(h.x-q*size.x*.5)<size.x*.15&&h.y<size.y*(.02+.2*hs(id*1.7)))c=vec3(.11,.075,.05);if(abs(h.x+q*size.x*.6)<size.x*.09&&abs(h.y-size.y*.12)<size.y*.09)c=vec3(.3,.36,.3);}
  float lamp=1./(1.+2.4*dot(h-vec3(0.,size.y*.3,deep*.5),h-vec3(0.,size.y*.3,deep*.5)));return c*(on*vec3(1.,.72,.42)*(.5+2.2*lamp)+uDay*.22*exp(-h.z*1.1)*mix(vec3(1.),uHaze,.5));}
-void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);bool spray=vS.y>13.5&&vS.y<14.5;if(!gl_FrontFacing&&!spray)N=-N;float night=1.-uDay,up=step(abs(N.y),.5),near=uTaps<5.?1.-smoothstep(14.,30.,vD):1.-smoothstep(34.,68.,vD),id=vS.x;int m=int(vS.y+.5),fin=int(vS.z+.5);vec2 lf=vec2(1.);if(spray){fin=0;vec2 w=fwidth(vU);float far=smoothstep(.10,.34,max(w.x>1.?0.:w.x,w.y));lf=leafy(vU,floor(id*97.));lf=mix(lf,vec2(step(h2(floor(gl_FragCoord.xy)+floor(id*91.)),.62),.92),far>h2(gl_FragCoord.yx)?1.:0.);if(lf.x<.5)discard;}if(m>=40)m=0;
+void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);bool spray=vS.y>13.5&&vS.y<14.5;if(!gl_FrontFacing&&!spray)N=-N;float night=1.-uDay,up=step(abs(N.y),.5),near=uTaps<5.?1.-smoothstep(14.,30.,vD):1.-smoothstep(34.,68.,vD),id=vS.x;int m=int(vS.y+.5),fin=int(vS.z+.5);vec2 lf=vec2(1.);if(spray){fin=0;vec2 w=fwidth(vU);float far=smoothstep(.10,.34,max(w.x>1.?0.:w.x,w.y));lf=leafy(vU,floor(id*97.),w);lf=mix(lf,vec2(step(h2(floor(gl_FragCoord.xy)+floor(id*91.)),.62),.92),far>h2(gl_FragCoord.yx)?1.:0.);if(lf.x<.5)discard;}if(m>=40)m=0;
  vec3 c=vC*(.84+.32*hs(floor(id*53.)+1.)),e=vec3(0.);vec2 pbr=MADE[fin];float high=0.,ao=mix(1.,.45+.55*smoothstep(-.3,1.8,vUp),smoothstep(-2.6,-1.4,vUp)),clear=0.;
  /* the coordinate that runs along this wall, and which way it runs */
  vec2 wx=fwidth(vB.xy);bool alongX=wx.x>wx.y;float s=alongX?vB.x:vB.y;vec3 T=normalize(vec3(-N.z,0.,N.x)+1e-5);float way=sign(dFdx(s)*dFdx(dot(vP,T))+dFdy(s)*dFdy(dot(vP,T)));vec2 w=vec2(s,vB.z);
