@@ -134,13 +134,6 @@ export function slopes(lift: readonly number[], step: number, steep = 0.4): numb
   return edge.map((_, i) => { const a = Math.max(0, i - reach), b = Math.min(n, i + reach + 1); return (sum[b] - sum[a]) / (b - a); });
 }
 export const roadY = (z: number): number => 2.4 * Math.sin(z * 0.0117) + 1.3 * Math.sin(z * 0.0273 + 2) + climbed(z);
-/** THE CROSS-SECTION: how much higher than the road the land beside it lies, `d` from its middle. The same as `verge` in materials.ts. */
-export function verge(d: number, l: { w: number; road: number; yard: number; deck: number }): number {
-  const up = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a: number, b: number, k: number) => a + (b - a) * k, e = d - l.w, k = l.road;
-  let h = mix(0.24 * up(-0.4, 0.6, e), 0.5 * up(0.02, 0.85, e), up(0.2, 0.8, k)); h = mix(h, 0.36 * up(0, 0.55, e), up(1.4, 1.7, k) * (1 - up(2.3, 2.6, k)) + up(3.4, 3.7, k) * (1 - up(4.3, 4.6, k)));
-  h = mix(h, -0.3 * up(1.3, 1.75, e) + 0.72 * up(1.95, 2.9, e), up(5.4, 5.7, k) * (1 - up(7.4, 7.7, k))); h = mix(h, 0.14 * up(0, 0.04, e) + 0.2 * up(1.6, 2.6, e), up(7.4, 7.7, k));
-  h = mix(h, 0.17 * up(0, 0.035, e) + 0.1 * up(2.36, 2.62, e), up(0.42, 0.72, l.yard) * up(3.3, 4, k)); return mix(h, 0.16 * up(0, 0.035, e), up(0.3, 0.7, l.deck));
-}
 /** A river runs along on the right: how far its middle lies from the road, and half its width. The water stands 0.8 below the road (water.ts). */
 export interface River { off: number; half: number }
 /** `rise`: how much of the hills is left here, 0..1; they lie flat round the famous buildings. */

@@ -141,11 +141,10 @@ export function TimelineView({
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{says}</p>}
-        {!flat && <button type="button" className={css.go} aria-pressed={walk} onClick={() => { setTouched(true); scene.current?.stroll(!walk); }}>{walk ? 'Stop walking' : 'Walk'}{!touch && <kbd aria-hidden="true">W</kbd>}</button>}
-        {found > 0 && !flat && <span className={css.meter} aria-hidden="true"><u style={{ width: `${(found / Math.max(1, all)) * 100}%` }} /></span>}
-        <p>{found ? <Count key={found} text={`${found} of ${all} great finds stand beside the road.`} run={active} /> : 'Make something great, and it will take its place beside the road.'}</p>
+        {!flat && <button type="button" className={css.go} aria-pressed={walk} onClick={() => { setTouched(true); scene.current?.stroll(!walk); }}>{walk ? 'Stop walking' : 'Walk'}</button>}
+        <p>{found ? <Count key={found} text={`${found} of ${all} great finds of humanity on the road so far.`} run={active} /> : 'Make something great, and it will take its place beside the road.'}</p>
       </header>
-      {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away solid bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
+      {!flat && <TimeBar value={x} stops={stops} first="The beginning" last="Latest" away bubble={year} label="Travel along the road of time" valueText={`${year}. ${gate?.name ?? ''}`} onChange={v => { setTouched(true); scene.current?.travel(v * span); }} />}
       {!flat && <p className={css.hint} data-off={touched || undefined}>{touch ? 'Swipe to travel through time. Tap a card to open it.' : 'Scroll to travel through time. Click a card to open it.'}</p>}
     </section>
   );

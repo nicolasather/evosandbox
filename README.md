@@ -260,7 +260,6 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
 - `heat.ts` (waste heat: one bar, no rule; the 7,000 TW are an estimate), `barrow.ts` + `barrow-items.ts` (the scale that goes inward), `quiet.ts` + `Quiet.tsx` (why the sky is
   silent), `lib/galaxy/homes.ts` + `Homes.tsx` (homes in space at one scale).
 - How to add vital finds, backgrounds or buildings to the Timeline: `data/timeline/README.md`.
-- The surfaces of the road of time (stone, brick, bark, tar ...): `python3 tools/road-skins/make.py` draws them anew into `public/world/road-skins-*.webp` (needs numpy and Pillow, about a minute); `components/timeline3d/skins.ts` says how large and how deep each one is.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
 - The graph without a graphics card: `components/graph3d/flat.ts` draws it with a pen from the same numbers, `again.ts` says when 3D is asked for again. `components/GraphView.tsx` changes from one to the other.
