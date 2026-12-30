@@ -4,6 +4,14 @@
 - Two of them meet now and then, every few minutes, and have a word. They no longer do things for two when they stand far apart.
 - Fixed: Orra could get stuck in a movement that never ended. Creatures marched on the spot after they had arrived, walked through each other, and were thrown to another place when the window, the ground or the inventory changed.
 
+## The road of time has depth (2026-12-30)
+- The road is no longer a painted sheet. Ruts, puddles, setts, slabs, cracks and grains stand up and lie down, and light falls on them from the side. All of it is there on the lowest level of the picture too.
+- Road and land lie at two heights: lanes run between banks, highways have a shoulder, a ditch and a bank, streets a kerb and a pavement. The edges throw shadows, grass hangs over them, and stones and fallen leaves lie about.
+- 28 surfaces with a height of their own, drawn by `tools/road-skins/make.py`: earth, turf, stone, brick, tiles, thatch, planks, bark, fur, cloth, metal and more. Houses, trees, animals, clothes and things wear them (`components/timeline3d/skins.ts`, two pictures of 2.4 MB together, kept by the browser).
+- Windows lie back in their walls, with a sill, a frame, and shadow on the glass. Cars were built anew, from the first motor car to the pods. Trees have many small leaves, light and dark.
+- By day the sun stands beside the road instead of straight ahead.
+- The name plates, the bar of time and the buttons of the Timeline have thickness too, and a small bar shows how much of the road is filled.
+
 ## One beginning, life up to Type III, a road that shines (2026-12-29)
 - A game begins at the first stone again. The world of times to come can still be looked at by everybody, on the bar of the Earth tab and on the road of time, which now runs to its end for every player. What cannot be made yet is not on the road at all; what can be made and is not found stands under a cloth. Games of the other three beginnings stay in the browser and go into "Save to a file".
 - The Laboratory is gone.
