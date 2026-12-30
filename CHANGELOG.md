@@ -13,6 +13,10 @@
 - Buttons beside the globe have a row of their own under the words.
 - The road of time: Roman roads of fitted stones, cobbles with depth, broken stone, tar with grains, cracks, patches, lids and crossings, and roads of glass one looks into. Cars are lacquered, every mirror shows clouds and the line of roofs, the air is lit towards the sun, corners are darker, the turf is thicker, and fences, jars, casks, bollards, hydrants, bins, flowers and glowing posts stand along the way. Low and Medium leave the costly parts out.
 
+- The road is lighter to draw: a corner is kept once, what is out of sight is left out, only one picture is under way at a time, and leaves and the unevenness of the ground come from two pictures made when the road opens. On an Intel UHD 730 the first opening takes 6 s instead of 32 s.
+- Small graphics cards see shadows, grass and full trees near the road too.
+- Beside the Earth the name and the tabs stay in sight while one reads on. "Your game" has clear buttons.
+
 ## Beginnings, and the ages ahead (2026-12-29)
 - A game can begin at the first stone, today (2026), at Type I (2371) or at Type II (5118). Each has its own bag, scale and save; old games are where they were. In the later ones old things come out of a storehouse when they are needed.
 - Thirteen ages after 2026, up to the whole galaxy, with 47 great finds made from items that were in the game. All are guesses, and say so.

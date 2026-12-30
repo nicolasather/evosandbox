@@ -139,7 +139,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
       for (let i = 0; i < many && pn < PUFFS; i++) { pa.set([x + px * size, y + pz * size, z + py * size], pn * 3); pr.set(run ?? [0, 0, 0, 0], pn * 4); pw.set([kd, (i + hash3(Math.round(x), Math.round(z), i)) / many], pn * 2); pn++; }
     };
     const put = (t: Thing, x: number, y: number, z: number, rot: number, seed: number, tall = 1, run?: readonly number[]) => {
-      const k = kind(t).lots[t.zone === 'mark' || (level > 0 && (run ? hereNow < z0 + 74 + Math.abs(run[0]) * 3 : Math.hypot(x - roadX(z0), z - z0) < (t.zone === 'tall' ? 80 : 70))) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
+      const k = kind(t).lots[t.zone === 'mark' || (run ? level > 0 && hereNow < z0 + 74 + Math.abs(run[0]) * 3 : Math.hypot(x - roadX(z0), z - z0) < (level < 1 ? 30 : t.zone === 'tall' ? 80 : 70)) ? 1 : 0]; if (k.n >= k.max) return; const size = (t.size ?? 1) * (1 + (t.vary ?? 0) * (hash3(Math.round(seed * 9999), 3, 5) - 0.5));
       k.at.setXYZ(k.n, x, y, z); k.form.setXYZW(k.n, rot, size, tall, seed); if (run) k.run.setXYZW(k.n, run[0], run[1], run[2], run[3]); else k.run.setXYZW(k.n, 0, 0, 0, 0); k.n++; puff(t, x, y, z, size, run);
     };
     /* where the road is a deck, things hang beside it at any height */
@@ -230,15 +230,15 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     if (seen > 8 && later.length) kind(later.pop()!); // one thing in each frame, so that none is built in a hurry when its years come
     if (++seen > 4 && seen % 12 && document.querySelector('.cg:not([data-phase=leave])')) return; // behind the opening a picture now and then is enough
     // the sun is asked first; the frame it looks at moves in whole points, so that shadows do not crawl
-    const sunlit = level > 1 ? sstep(0.12, 0.34, day) : 0; u.uShade.value = sunlit * (1 - 0.45 * now.smog) * 0.96;
-    // the sun stands still and people walk slowly: its look is taken again every second or third picture
-    if (sunlit > 0 && (!u.tShade.value || dt >= 1 || dusk !== sunlit > 0 || ++looks_ % (level > 2 ? 2 : 3) === 0)) {
+    const sunlit = sstep(0.12, 0.34, day); u.uShade.value = sunlit * (1 - 0.45 * now.smog) * 0.96;
+    // the sun stands still and people walk slowly: its look is taken again every second, third or fourth picture
+    if (sunlit > 0 && (!u.tShade.value || dt >= 1 || dusk !== sunlit > 0 || ++looks_ % (level > 2 ? 2 : level > 1 ? 3 : 4) === 0)) {
       const mid = v.set(roadX(cz + 42), roadY(cz + 42), -(cz + 42)), s = u.uSunW.value; sunCam.position.copy(mid).addScaledVector(s, 330); sunCam.up.set(0, 1, 0); sunCam.lookAt(mid); sunCam.updateMatrixWorld(); const grain = (2 * WIDE) / DARK, o = sunCam.position, a = sunCam.matrixWorld.elements, x = o.x * a[0] + o.y * a[1] + o.z * a[2], y = o.x * a[4] + o.y * a[5] + o.z * a[6], dx = Math.round(x / grain) * grain - x, dy = Math.round(y / grain) * grain - y;
       o.set(o.x + a[0] * dx + a[4] * dy, o.y + a[1] * dx + a[5] * dy, o.z + a[2] * dx + a[6] * dy); sunCam.updateMatrixWorld(); u.uLight.value.multiplyMatrices(sunCam.projectionMatrix, sunCam.matrixWorldInverse);
       u.tShade.value = null; scene.overrideMaterial = dark; renderer.setRenderTarget(shadow); renderer.render(scene, sunCam); scene.overrideMaterial = null; u.tShade.value = shadow.depthTexture;
     }
     dusk = sunlit > 0;
-    tufts.visible = level > 0; tufts.geometry.instanceCount = level > 2 ? 22000 : level > 1 ? 11000 : 5200; film.render(scene, camera, level); if (canvas.dataset.quality !== String(level)) canvas.dataset.quality = String(level); on.frame();
+    tufts.geometry.instanceCount = level > 2 ? 22000 : level > 1 ? 11000 : 5200; film.render(scene, camera, level); if (canvas.dataset.quality !== String(level)) canvas.dataset.quality = String(level); on.frame();
   }
   // `grow`: a sign further away shrinks more slowly than the land, so it can be read in good time
   const project = (x: number, y: number, z: number, out: Placed, grow = false): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; const big = grow ? Math.max(1, depth / 9) ** 0.42 : 1; out.scale = (px / depth / 62) * big; out.stem = (y * 62) / big; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };
