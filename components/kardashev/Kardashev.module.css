@@ -43,6 +43,8 @@
 .words { display: contents; }
 .going { position: absolute; z-index: 5; left: 50%; bottom: 200px; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: rgba(8, 8, 10, .78); font-size: 15px; color: #fffaf0; }
 /* out among the stars: the words of the solar system rest */
+/* the list of the search box needs the room of the words above it */
+.root[data-space]:has([data-g='found']:not([hidden])) .read > :not(h2):not(.k) { visibility: hidden; }
 .root[data-space] .credit, .root[data-space] .hint, .root[data-space] .next { display: none; }
 
 .ago { font: 400 clamp(20px, 2vw, 27px)/1.1 var(--fs-display); color: #f3cf9d; margin-top: -10px !important; }
