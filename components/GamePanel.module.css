@@ -2,6 +2,11 @@
 .box h3{margin:18px 0 8px;font:400 20px/1.2 var(--fs-display);color:var(--bone)}
 .box h3:first-of-type{margin-top:4px}
 .note{margin:0 0 10px;color:var(--bone-3);font-size:13px;line-height:1.55}
-.row{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.main,.but{min-height:42px;padding:9px 18px;font:600 14.5px/1.2 var(--fs-ui);color:var(--bone);background:none;border:1px solid var(--line-2);border-radius:9px;cursor:pointer;transition:background .18s,border-color .18s}
+.main{color:var(--ink-2);background:var(--bone);border-color:var(--bone)}
+.but:hover{border-color:var(--ochre)}.main:hover{background:var(--ochre);border-color:var(--ochre)}
+.main:focus-visible,.but:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.main:disabled,.but:disabled{opacity:.5;cursor:default}
 .bad{margin:12px 0 0;padding:10px 12px;border-left:2px solid var(--ochre);background:var(--ink-3);font-size:13px;line-height:1.55;color:var(--bone-2)}
 .bad b{display:block;color:var(--bone)}

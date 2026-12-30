@@ -36,9 +36,9 @@ export function GamePanel({ open, engine, onClose }: { open: boolean; engine: En
         <h3>A copy of your game</h3>
         <p className={css.note}>{made} {made === 1 ? 'find' : 'finds'} so far, kept in this browser only. Save it to a file to keep it safe, or to go on playing on another computer.</p>
         <div className={css.row}>
-          <button type="button" className="chip" id="save-out" disabled={busy} onClick={() => void save()}>Save to a file</button>
-          <button type="button" className="chip" id="save-in" disabled={busy} onClick={() => pick.current?.click()}>Open a file</button>
-          {aside && <button type="button" className="chip" disabled={busy} onClick={() => { setBusy(true); void bringBack().then(done); }}>Bring back the game from before</button>}
+          <button type="button" className={css.main} id="save-out" disabled={busy} onClick={() => void save()}>Save to a file</button>
+          <button type="button" className={css.but} id="save-in" disabled={busy} onClick={() => pick.current?.click()}>Open a file</button>
+          {aside && <button type="button" className={css.but} disabled={busy} onClick={() => { setBusy(true); void bringBack().then(done); }}>Bring back the game from before</button>}
           <input ref={pick} type="file" accept=".json,application/json" hidden aria-label="A saved game" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setBusy(true); setBad(null); void f.text().then(openFile).then(done); }} />
         </div>
         {bad && <p className={css.bad} role="alert"><b>{bad.title}</b>{bad.cause} {bad.fix}</p>}

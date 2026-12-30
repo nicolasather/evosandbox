@@ -81,8 +81,10 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
       {touch && <button type="button" className={css.pull} aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Back to the globe' : `The world ${now ? 'today' : deep ? when : `in ${when}`}`}</button>}
       {away && !touch && <button type="button" className={css.aside} aria-expanded={!shut} onClick={() => setShut(o => !o)}>{shut ? `Life around ${when}` : 'Hide'}</button>}
       <div className={css.in}>
+        <div className={css.head}>
         <h3>{now ? 'The world today' : deep ? `The world ${when}` : y > 2030 ? `The world around ${when}` : `The world in ${when}`}</h3>
         <div className={css.tabs} role="tablist" aria-label="What to read about">{tabs.map(([id, name]) => <button key={id} type="button" role="tab" aria-selected={on === id} onClick={() => setTab(id)}>{name}{id === 'nature' && news && <i role="img" aria-label="new" />}</button>)}</div>
+        </div>
         <div className={css.group} role="tabpanel" aria-label="Figures" hidden={on !== 'now'}>
         {f && (
           <section className={css.fact} data-testid="earth-fact">
