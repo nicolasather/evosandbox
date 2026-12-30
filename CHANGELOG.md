@@ -1,5 +1,6 @@
 ## The road: no white dots, real sails, lamps that stand (2026-12-30)
 - Walls no longer glitter under a low sun or in the lamplight: a rough grain spreads its light, and none flashes on its own.
+- Drops flash on grass only, and the joints between flagstones no longer end in rows of dots: wet pavements mirror the houses more clearly.
 - A windmill has sails with a frame, laths and cloth. The lamps at the rocket's pad stand on three legs. An engine house keeps its coal heap beside it, and no longer inside the house next door.
 
 ## No stop a few seconds into the game (2026-12-30)
