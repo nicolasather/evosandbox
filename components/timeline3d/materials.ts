@@ -316,12 +316,13 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
  gleam=1.8+film_*.5;
 #endif
 
+ /* a roof lies so flat to the eye that it would show nothing but sky: it keeps its own colour */ bool roof=m!=9&&pbr.y<.3&&fin<9&&G.y>.22&&G.y<.96;if(roof||m!=9&&(fin==3||fin==4||fin==5||fin==1)){gleam=roof?.5:.75;f0_=.05;pbr.x=max(pbr.x,fin==1?.26:.3);}
  float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
  {/* a clear coat over it all: lacquer on cars, paint and porcelain, water on roofs, stone and wood */
 #ifdef FAR
   film_=0.;
 #endif
-  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.46)*(1.-pbr.y)*smoothstep(.12,.6,G.y);if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.18:.1)+.9*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
+  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(roof?0.:.46)*(1.-pbr.y)*smoothstep(.12,.6,G.y);if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.18:.1)+.9*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
  /* what stands on a plinth, and the traveller a little, are lit from where one looks */
  {float show=abs(id-.37)<.001?1.:abs(id-.13)<.001?.22:0.;if(show>0.){vec3 K=normalize(V+vec3(.35,.7,0.));float kd=max(dot(N,K),0.),ks=pow(max(dot(N,normalize(K+V)),0.),mix(160.,14.,pbr.x))*mix(1.4,.12,pbr.x);o+=(c*(1.-pbr.y*.55)*kd*(.42+.5*uDay)+mix(vec3(.04),c,pbr.y)*ks*2.4+env(reflect(-V,N),pbr.x)*pow(1.-max(dot(N,V),0.),3.)*(1.-pbr.x)*.5)*vec3(1.,.95,.87)*show;}}
  if(fin==19)o+=c*vec3(.55,.16,.08)*sunny()*max(.45-abs(dot(N,uSunW)),0.)*sh; /* and a little through skin */
