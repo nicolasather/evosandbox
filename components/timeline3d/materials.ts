@@ -45,6 +45,14 @@ export const AIR = /* glsl */ `uniform vec3 uHaze,uSunW,uTop; uniform float uDay
    shadows that grow softer the further they fall. Everything is in linear light, brighter than 1 where it is bright (film.ts develops it). */
 export const PBR = /* glsl */ `${GRAIN} ${SHOW}
 uniform highp sampler2DShadow tShade; uniform mat4 uLight; uniform float uShade,uTaps,uClock;
+/* THE GLOSS. The last picture is kept (tPast, with smaller and smaller copies of itself: the rougher a surface, the smaller the copy it asks).
+   What a surface mirrors is looked up there: the look goes on until it meets the houses and trees that stand along the road, and that place is
+   found again in the last picture. So a wet road mirrors what really stands beside it, for the price of one look.
+   uPastOn = how far it can be trusted, uCur = where the middle of the road runs (x = a + b*s + c*s*s, s from w), uWet = how wet the land is after rain */
+uniform sampler2D tPast; uniform mat4 uPast; uniform float uPastOn,uWet; uniform vec4 uCur; uniform vec3 uGlare;
+vec3 at_=vec3(0.);float mirrors=0.,f0_=.04,gleam=1.;
+vec4 past(vec3 P,vec3 R,float r){if(uPastOn*mirrors<.01||R.z>-.03)return vec4(0.);float s=-P.z-uCur.w,mid=uCur.x+s*(uCur.y+s*uCur.z),t=clamp((14.-sign(R.x)*(P.x-mid))/max(abs(R.x+R.z*(uCur.y+2.*s*uCur.z)),1e-3),3.,170.);
+ vec4 q=uPast*vec4(P+R*t,1.);if(q.w<.5)return vec4(0.);vec2 u=q.xy/q.w*.5+.5;float e=smoothstep(0.,.07,u.x)*smoothstep(0.,.07,1.-u.x)*smoothstep(1.,.84,u.y)*smoothstep(-.03,.03,R.y);if(e<.01)return vec4(0.);vec3 c=pow(textureLod(tPast,u,min(r*9.,5.)).rgb,vec3(1.9));return vec4(c/(1.05-c)*.52,e*uPastOn);}
 vec3 sunny(){return mix(vec3(1.,.5,.26),vec3(1.,.95,.86),smoothstep(.12,.45,uSunW.y))*2.9*smoothstep(.02,.4,uDay);}
 float spin(){return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;}
 /* first how far away the thing is that throws the shadow, then as wide a blur as that asks for */
@@ -65,13 +73,16 @@ float shade(vec3 P,vec3 N){return thrown(P,N)*cloud(P);}
 vec3 env(vec3 R,float r){vec3 sky=mix(uHaze,uTop,smoothstep(0.,.75,R.y+r*.1));float sharp=1.-smoothstep(.12,.45,r);
  if(sharp>.01){float y=max(R.y,0.);vec2 q=R.xz/(y+.16)*1.25+uClock*.012;float n=soil(q*.8,.02).x;sky=mix(sky,mix(uHaze*.5,vec3(1.,.97,.93),smoothstep(.2,.8,uDay))*(.12+uDay*.95),smoothstep(-.04,.34,n)*smoothstep(.02,.2,y)*uAir*.62*sharp);
   float a=atan(R.x,-R.z),far=.05+uCity*.1*fract(sin(floor(a*26.)*12.99)*437.5)*step(.4,fract(sin(floor(a*26.)*78.2)*437.5));sky=mix(sky,uHaze*.42+uTop*.06,smoothstep(far+.01+r*.1,far-.01-r*.1,R.y)*.75*sharp*uAir);}
- vec3 c=mix(uHaze*mix(.34,.16,uCity)+vec3(.012),sky,smoothstep(-.06-r*.5,.06+r*.5,R.y));float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,mix(90.,4.,r))*mix(.7,.05,r));return c+vec3(1.,.66,.36)*uCity*(1.-uDay)*.22*exp(-abs(R.y)*7.);}
+ sky*=mix(1.,1.3,sharp*uDay);sky+=sunny()*uAir*.24*pow(max(dot(R,uGlare),0.),mix(26.,6.,r));vec3 c=mix(uHaze*mix(.26,.14,uCity)+vec3(.012),sky,smoothstep(-.06-r*.5,.06+r*.5,R.y));float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,mix(90.,4.,r))*mix(.7,.05,r));return c+vec3(1.,.66,.36)*uCity*(1.-uDay)*.22*exp(-abs(R.y)*7.);}
+vec3 mirror(vec3 R,float r){vec3 c=env(R,r);if(r<.6){vec4 m=past(at_,R,r);c=mix(c,m.rgb,m.a*(1.-smoothstep(.42,.6,r)));}return c;}
+vec3 glare(vec3 N,vec3 V,float rough,vec3 F0){vec3 H=normalize(uGlare+V);float nh=max(dot(N,H),0.),a=rough*rough+.02,a2=a*a,D=a2/pow(nh*nh*(a2-1.)+1.,2.);return (F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*min(D*.075,3.)*max(dot(N,uGlare),0.)*mix(vec3(.5,.62,.9)*.25,sunny(),uDay)*mix(.4,1.,uAir)*gleam;}
 vec3 lit(vec3 base,vec3 N,vec3 V,float rough,float metal,float sh,float ao){
  vec3 L=uSunW,H=normalize(L+V);float nl=max(dot(N,L),0.),nv=max(dot(N,V),.04),nh=max(dot(N,H),0.),vh=max(dot(V,H),0.),a=rough*rough,a2=a*a;
- vec3 F0=mix(vec3(.04),base,metal),F=F0+(1.-F0)*pow(1.-vh,5.);float D=a2/pow(nh*nh*(a2-1.)+1.,2.),G=.25/mix(nl*nv,.5*(nl+nv),a+.02);
+ vec3 F0=mix(vec3(f0_),base,metal),F=F0+(1.-F0)*pow(1.-vh,5.);float D=a2/pow(nh*nh*(a2-1.)+1.,2.),G=.25/mix(nl*nv,.5*(nl+nv),a+.02);
  vec3 dif=base*(1.-metal),direct=(dif*(1.-F)+min(D*G*F,vec3(12.)))*nl*sunny()*sh;
  vec3 round_=mix(vec3(.05,.065,.12),vec3(.34,.39,.48),uDay)*mix(.34,1.,uAir)*(.74+.26*N.y)+uHaze*.12*(1.-abs(N.y));
- vec3 Fr=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);return direct+(dif*round_+env(reflect(-V,N),rough)*Fr*(1.-rough*.55))*ao;}
+ vec3 Fr=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);return direct+(dif*round_+mirror(reflect(-V,N),rough)*Fr*gleam*(1.-rough*.55))*ao
+ /* the bright sky at the end of the road draws long streaks over whatever is smooth */ +glare(N,V,rough,F0)*ao*(.4+.6*sh);}
 /* relief from a height, by how it changes from one point of the screen to the next */
 vec3 bump(vec3 P,vec3 N,float h){vec3 sx=dFdx(P),sy=dFdy(P),a=cross(sy,N),b=cross(N,sx);float d=dot(sx,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*N-g);}`;
 /* The sky is told in parts. The great bodies, the inside of a cylinder and the like each stand between #ifdef and #endif, and a program holds only
@@ -228,14 +239,15 @@ float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 float tiny(vec2 w){vec2 d=fwidth(w);return smoothstep(.3,.85,max(d.x,d.y));}`;
 export const GLASS_FRAG = /* glsl */ `${THING_IN}
 /* thin glass: what is behind it stays visible, less at a flat angle, where it mirrors the sky instead */
-void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(dot(N,V)<0.)N=-N;float f=.05+.95*pow(1.-max(dot(N,V),0.),5.),night=1.-uDay;vec3 R=reflect(-V,N);vec3 c=env(R,.03)*f;float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,900.)*9.+pow(s,60.)*.12)*shade(vP,N);c+=vC*mix(.012,.06,uDay)*(.4+.6*n2(vB.xz*3.+vB.y*2.));
+void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(dot(N,V)<0.)N=-N;float f=.05+.95*pow(1.-max(dot(N,V),0.),5.),night=1.-uDay;vec3 R=reflect(-V,N);at_=vP;mirrors=1.;f=min(f*1.5+.05,1.);vec3 c=mirror(R,.03)*f*1.25;float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,900.)*9.+pow(s,60.)*.12)*shade(vP,N);c+=vC*mix(.012,.06,uDay)*(.4+.6*n2(vB.xz*3.+vB.y*2.));
  float through=(1.-f)*dot(vC,vec3(.33))*1.12;c+=vec3(1.,.7,.38)*vL.x*night*.05;through=clamp(through,0.,.94);c=air(c,vD,vUp);float far=smoothstep(40.,270.,vD)*.95;gl_FragColor=vec4(c,through*(1.-far));gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 const LEAF_LIGHT = /* glsl */ `/* the street lamps light what stands beside the road */
 vec3 lamps(vec3 c,vec3 G,float night){if(vL.x*night<.02)return vec3(0.);float gap=vL.w<5.5?15.:18.,lz=abs(fract(vR.y/gap+.5)-.5)*gap,dx=abs(vR.x)-vL.z-.3;float glow=exp(-(dx*dx*.35+lz*lz)*.045)*exp(-max(vUp-4.5,0.)*.4)*vL.x*night;return (c+.02)*vec3(1.,.68,.36)*glow*(.5+.5*clamp(-sign(vR.x)*G.x+.3,0.,1.))*2.;}
 /* A crown of leaves: light falls on it from outside, comes through the leaves on the far side, and hardly reaches in between */
 vec3 leaves(vec3 N,vec3 V,float id,vec2 lf,float night){vec3 c=vC*(.84+.32*hs(floor(id*53.)+1.))*mix(.5,.95,lf.y);c=mix(c,vec3(dot(c,vec3(.35,.5,.15))),.16);c=mix(c,c*vec3(1.32,1.03,.62),.4*hs(id*17.));c=mix(c,vec3(.44,.49,.56),smoothstep(.25,.7,N.y)*smoothstep(.3,.75,vL.y)*.92);
  float nl=dot(N,uSunW),sh=shade(vP,N),front=max(nl*.8+.2,0.),back=max(-nl,0.)*.32+.3*pow(max(dot(-V,uSunW),0.),4.);vec3 amb=mix(vec3(.05,.065,.12),vec3(.36,.44,.5),uDay)*mix(.34,1.,uAir)*(.52+.5*N.y)+uHaze*.05;float in_=.5+.5*smoothstep(-.8,.5,N.y);
- return c*((front+back*vec3(1.1,1.,.35))*sunny()*sh*in_*(.7+.3*lf.y)+amb*in_)+lamps(c,N,night)+vC*pow(lf.y,3.)*vG_*night*2.6*(.5+.5*sin(uTime*.7+vP.x*.6+vP.z*.4));}`;
+ /* leaves are waxy, and wet: each turns its shine another way */ float wax=max(dot(normalize(N+vec3(lf.y-.8,.0,.8-lf.y)*.9),normalize(uSunW+V)),0.),wag=max(dot(N,normalize(uGlare+V)),0.),edge_=pow(1.-max(dot(N,V),0.),3.);vec3 wax_=sunny()*(vC*1.5+.06)*(pow(wax,26.)*2.2*sh+pow(wag,20.)*.8*uAir)*smoothstep(.78,1.08,lf.y)*(.4+.6*uWet)+(uHaze+uTop*.5)*(vC*1.2+.02)*edge_*.9*in_;
+ return c*((front+back*vec3(1.1,1.,.35))*sunny()*sh*in_*(.7+.3*lf.y)+amb*in_)+wax_+lamps(c,N,night)+vC*pow(lf.y,3.)*vG_*night*2.6*(.5+.5*sin(uTime*.7+vP.x*.6+vP.z*.4));}`;
 /** cards of leaves: a small program of their own, because only they have holes, and a card that may have holes cannot hide what is behind it early */
 export const LEAF_FRAG = /* glsl */ `
 #define FAR
@@ -243,7 +255,7 @@ ${THING_IN} ${LEAVES} ${LEAF_LIGHT}
 void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-uDay,id=vS.x;vec2 w=fwidth(vU);float far=smoothstep(.10,.34,max(w.x>1.?0.:w.x,w.y));vec2 lf=leafy(vU,floor(id*97.),w);lf=mix(lf,vec2(step(h2(floor(gl_FragCoord.xy)+floor(id*91.)),.62),.92),far>h2(gl_FragCoord.yx)?1.:0.);if(lf.x<.5)discard;gl_FragColor=vec4(air(leaves(N,V,id,lf,night),vD,vUp),1.);
  gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 /** what each FINISH (shapes.ts) looks like close by: roughness, metal, which surface of skins.ts lies on it (-1: none), how strongly */
-const L = SKIN, MADE: readonly (readonly [number, number, number, number])[] = [[0.82, 0, L.plaster, 0.5], [0.72, 0, L.planks, 1], [0.86, 0, L.ashlar, 1], [0.84, 0, L.brick, 1], [0.62, 0, L.tiles, 1], [0.45, 0, L.slate, 1], [0.93, 0, L.plaster, 1], [0.8, 0, L.concrete, 1], [0.38, 0.85, L.metal, 1], [0.24, 0, L.metal, 0.35], [0.26, 1, L.metal, 0.5], [0.96, 0, L.thatch, 1], [0.16, 0, L.marble, 0.8], [0.45, 0, L.marble, 1], [0.2, 0.1, -1, 0], [0.11, 0, -1, 0], [0.3, 1, L.metal, 0.7], [0.1, 1, -1, 0], [0.9, 0, L.weave, 1], [0.5, 0, -1, 0], [0.9, 0, L.weave, 1], [0.4, 0, -1, 0], [0.92, 0, L.bark, 1], [0.88, 0, L.fur, 1], [0.36, 0.6, L.plates, 1], [0.86, 0, L.rock, 1]];
+const L = SKIN, MADE: readonly (readonly [number, number, number, number])[] = [[0.62, 0, L.plaster, 0.5], [0.4, 0, L.planks, 1], [0.6, 0, L.ashlar, 1], [0.62, 0, L.brick, 1], [0.34, 0, L.tiles, 1], [0.26, 0, L.slate, 1], [0.7, 0, L.plaster, 1], [0.5, 0, L.concrete, 1], [0.24, 0.9, L.metal, 1], [0.14, 0, L.metal, 0.35], [0.16, 1, L.metal, 0.5], [0.8, 0, L.thatch, 1], [0.07, 0, L.marble, 0.8], [0.16, 0, L.marble, 1], [0.12, 0.15, -1, 0], [0.06, 0, -1, 0], [0.2, 1, L.metal, 0.7], [0.05, 1, -1, 0], [0.62, 0, L.weave, 1], [0.38, 0, -1, 0], [0.62, 0, L.weave, 1], [0.2, 0, -1, 0], [0.66, 0, L.bark, 1], [0.5, 0, L.fur, 1], [0.17, 0.75, L.plates, 1], [0.6, 0, L.rock, 1]];
 export const THING_FRAG = /* glsl */ `${THING_IN} ${LEAF_LIGHT} ${SKINS}
 const vec4 MADE[${MADE.length}]=vec4[${MADE.length}](${MADE.map(m => `vec4(${m.map(x => x.toFixed(2)).join(',')})`).join(',')});
 /* the room behind a window: walls, floor and ceiling where the look really meets them */
@@ -294,20 +306,30 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
 #ifndef FAR
     if(near>.01){vec3 in_=room(h,cell,vec3(-D.x,-D.y,D.z),k*91.+id*13.,on);if(hs(k*57.)<.34&&m==1){float fold=.7+.3*sin(h.x*46.);in_=mix(in_,mix(vec3(.5,.42,.32),vec3(.42,.16,.13),step(.5,hs(k*9.)))*fold*(on*.9+uDay*.14),step(.35,abs(h.x)/half_.x));}seen=mix(seen,in_*1.25,near);}
 #endif
-    if(m==3)seen*=.7;float gl=win*(1.-bars);c=mix(c,vec3(.0),win);c=mix(c,vC*.35+vec3(.3,.28,.25),win*bars);e+=seen*gl;/* old panes are never quite flat: each mirrors another piece of the sky */ N=normalize(mix(N,G+T*(k-.5)*.09+U*(hs(k*31.)-.5)*.07,win));pbr=mix(pbr,vec2(glazed?.06:.95,0.),gl);if(m==3){c=mix(c,vC*.45+.12,gl);pbr.y=mix(pbr.y,.62,gl);}self*=1.-.75*dim*win*(m==3?.35:1.);ao*=mix(1.,.8,win);}}}
+    if(m==3)seen*=.7;float gl=win*(1.-bars);c=mix(c,vec3(.0),win);c=mix(c,vC*.35+vec3(.3,.28,.25),win*bars);e+=seen*gl*(1.-.35*uDay);/* old panes are never quite flat: each mirrors another piece of the sky */ N=normalize(mix(N,G+T*(k-.5)*.09+U*(hs(k*31.)-.5)*.07,win));pbr=mix(pbr,vec2(glazed?.06:.95,0.),gl);if(m==3){c=mix(c,vC*.45+.12,gl);pbr.y=mix(pbr.y,.62,gl);}self*=1.-.75*dim*win*(m==3?.35:1.);ao*=mix(1.,.8,win);}}}
  else if(m==4){e=vC*(.2+night*3.8)*clamp(vL.x*1.5,.08,1.);} else if(m==5){float fl=.8+.25*sin(uTime*11.+id*40.)+.18*sin(uTime*17.+id*9.+vUp*4.);e=mix(vec3(3.4,.75,.1),vec3(5.,3.1,1.1),smoothstep(1.4,.1,vUp))*fl;c*=0.;} else if(m==6){e=vC*(.3+night*2.7);c*=.45;}
  else if(m==9){vec2 g=vec2(vB.x*1.1,vB.y*1.7),f=abs(fract(g)-.5);float line=step(.46,max(f.x,f.y))*(1.-tiny(g));c=mix(vec3(.012,.02,.05),vec3(.55,.6,.66),line);pbr=vec2(.12,0.);} else if(m==10){vec3 k=.5+.5*cos(6.283*(id+vec3(0.,.33,.67)));vec2 q=w*vec2(1.8,2.1),i=floor(q*vec2(4.,1.)),u=fract(q*vec2(4.,1.));float ink=step(.24,u.y)*step(u.y,.8)*step(.14,u.x)*step(.3,h2(i+id*9.))*(1.-.8*step(.42,u.y)*step(u.y,.58)*step(.5,h2(i.yx+3.))*step(.35,u.x)*step(u.x,.75));e=k*night*vL.x*mix(.7,3.6,ink);c=mix(mix(c,k*.4,.5),vec3(.7),ink*.6);}
  float sn=smoothstep(.25,.7,N.y)*smoothstep(.3,.75,vL.y)*(m==5||m==4||vS.y>39.5?0.:.92);c=mix(c,vec3(.44,.49,.56),sn);pbr=mix(pbr,vec2(.6,0.),sn);
+ /* after the rain: a film of water on whatever is hard, most where it looks up */
+ at_=vP;mirrors=1.;float hard=m==5||m==4||fin==18||fin==19||fin==20||fin==21||fin==23||fin==11?0.:1.,film_=uWet*hard*(1.-sn)*mix(.55,1.,smoothstep(-.1,.6,G.y));pbr.x*=mix(1.,.62,film_);if(hard>.5&&fin!=14&&fin!=9)c*=mix(1.,.84,film_*(1.-pbr.y));f0_=.05;gleam=1.5;
+#ifdef FAR
+ gleam=1.5+film_*.6;
+#endif
+
  float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
- {float coat=fin==14?1.:fin==9||fin==12?.5:fin==21?.35:0.;if(coat>0.){float f0=.045+.955*pow(1.-max(dot(G,V),0.),5.);vec3 q=reflect(-V,G);o=o*(1.-f0*coat)+env(q,.02)*f0*coat*ao*1.25;float hs_=max(dot(G,normalize(uSunW+V)),0.);o+=sunny()*coat*min(pow(hs_,900.)*5.+pow(hs_,90.)*.1,6.)*sh;}}
+ {/* a clear coat over it all: lacquer on cars, paint and porcelain, water on roofs, stone and wood */
+#ifdef FAR
+  film_=0.;
+#endif
+  float coat=fin==14?1.:fin==9||fin==12||fin==15?.8:fin==21?.35:film_*(fin==4?.2:.42)*(1.-pbr.y)*mix(.6,1.,smoothstep(.0,.6,G.y));if(coat>0.){vec3 K=fin==14||fin==9||fin==12||fin==15?G:normalize(mix(G,N,.4));float f0=(fin==14?.1:.055)+.945*pow(1.-max(dot(K,V),0.),fin==14?4.:5.);vec3 q=reflect(-V,K);o=o*(1.-f0*coat)+mirror(q,fin==14?.02:.1)*f0*coat*ao*1.7;float hs_=max(dot(K,normalize(uSunW+V)),0.),hg=max(dot(K,normalize(uGlare+V)),0.);o+=sunny()*coat*(min(pow(hs_,900.)*9.+pow(hs_,80.)*.4,9.)*sh+(pow(hg,300.)*1.1+pow(hg,40.)*.12)*uAir);}}
  /* what stands on a plinth, and the traveller a little, are lit from where one looks */
  {float show=abs(id-.37)<.001?1.:abs(id-.13)<.001?.22:0.;if(show>0.){vec3 K=normalize(V+vec3(.35,.7,0.));float kd=max(dot(N,K),0.),ks=pow(max(dot(N,normalize(K+V)),0.),mix(160.,14.,pbr.x))*mix(1.4,.12,pbr.x);o+=(c*(1.-pbr.y*.55)*kd*(.42+.5*uDay)+mix(vec3(.04),c,pbr.y)*ks*2.4+env(reflect(-V,N),pbr.x)*pow(1.-max(dot(N,V),0.),3.)*(1.-pbr.x)*.5)*vec3(1.,.95,.87)*show;}}
  if(fin==19)o+=c*vec3(.55,.16,.08)*sunny()*max(.45-abs(dot(N,uSunW)),0.)*sh; /* and a little through skin */
- if(fin==18||fin==20||fin==11||fin==23){float rim=pow(1.-max(dot(G,V),0.),3.);o+=c*rim*(uHaze*.8+sunny()*.22*sh);}
+ if(fin==18||fin==20||fin==11||fin==23||fin==19){float rim=pow(1.-max(dot(G,V),0.),2.6),hs_=max(dot(N,normalize(uSunW+V)),0.),hg=max(dot(N,normalize(uGlare+V)),0.);o+=(c*1.3+.05)*rim*(uHaze*1.2+sunny()*.4*sh)+(c*.6+.05)*sunny()*(pow(hs_,fin==23?26.:18.)*.55*sh+pow(hg,14.)*.2);}
  o+=lamps(c,G,night)+e;o=air(o,vD,vUp);gl_FragColor=vec4(o,1.);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 /* grass, reeds and flowers along the road: every blade finds its own place in the land as it comes near */
 /* The sun's share goes to the fragments apart (`vSun`), with where to look for shadow (`vAt`): graphics drivers stop when corners ask a shadow map. */
-export const TUFT_VERT = /* glsl */ `in float id; uniform float uTime; uniform vec2 uAt; uniform mat4 uLight; ${LAND} ${AIR} ${GRAIN} ${SHAPE} out vec3 vC,vSun,vAt;
+export const TUFT_VERT = /* glsl */ `in float id; uniform float uTime,uWet; uniform vec3 uGlare; uniform vec2 uAt; uniform mat4 uLight; ${LAND} ${AIR} ${GRAIN} ${SHAPE} out vec3 vC,vSun,vAt;
 float h1(float x){return fract(sin(x*78.233)*43758.5453);}
 void main(){vec2 box=vec2(44.,48.);float a=h1(id),b=h1(id+.37),k=h1(id+.71);vec2 o=vec2(uAt.x-22.,uZ-3.);vec2 q=o+mod(vec2(a,b)*box-o,box);vec4 A=age(q.y,0.),B=age(q.y,1.),C=age(q.y,2.),D=age(q.y,3.);float w=C.z*6.,near_=h1(id+.55);/* half of it grows along the edge of the road and hangs over it */ if(near_<.5){float t=fract(a*2.);q.x=rx(q.y)+(a<.5?-1.:1.)*(w+.12+t*t*3.4+(C.y>.68?.5:0.));}float d=abs(q.x-rx(q.y));gl_Position=vec4(2.,2.,2.,1.);if(D.z>.12||D.w>.3)return;
  float far=q.y-uZ,open=(1.-smoothstep(.12,.55,C.x))*(1.-smoothstep(.25,.6,A.w));if(h1(id+.13)>open*.95+.02||d<w+.1||far<1.||(D.x>.3&&abs(q.x-rx(q.y)+w+8.5)<2.2))return;
@@ -316,7 +338,7 @@ void main(){vec2 box=vec2(44.,48.);float a=h1(id),b=h1(id+.37),k=h1(id+.71);vec2
  vec3 P=vec3(q.x+p.x,hy(q.x,q.y)+vergeAt(d,q.y)+worn(q.x-rx(q.y),q.y,C,0.,far).x+p.y-.03,q.y+p.z);P.y-=bend(P.z);P.z=-P.z;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
  vAt=(uLight*vec4(P+vec3(0.,.25,0.),1.)).xyz*.5+.5;vAt.z-=.001;
  float gap=C.y*8.<5.5?15.:18.;vec3 c=mix(B.rgb*B.rgb,A.rgb*A.rgb,.25+.75*h1(id+.5))*mix(.55,1.5,position.y*2.);float fl=step(.955,h1(id+.21))*smoothstep(.3,.45,position.y);c=mix(c,h1(id+.3)>.6?vec3(.75,.55,.08):h1(id+.3)>.3?vec3(.72,.7,.66):vec3(.42,.12,.35),fl);
- vec3 sun=mix(vec3(1.,.5,.26),vec3(1.,.95,.86),smoothstep(.12,.5,uSunW.y))*smoothstep(.02,.4,uDay);vec3 lit_=c*sun*(.75+position.y*1.6)*mix(.6,1.,uSunW.y)*1.5;c*=mix(vec3(.05,.065,.12),vec3(.4,.45,.54),uDay)*.9+vec3(1.,.68,.36)*exp(-(pow(d-w-.3,2.)*.7+pow(abs(fract(q.y/gap+.5)-.5)*gap,2.))*.05)*C.w*(1.-uDay)*2.4;{vec3 V=normalize(cameraPosition-P);lit_+=sun*pow(max(dot(normalize(vec3(p.x*.4,1.,p.z*.4)),normalize(uSunW+V)),0.),24.)*position.y*.7;lit_+=lit_*vec3(1.1,1.,.3)*pow(max(dot(-V,uSunW),0.),4.)*position.y*2.4;}vC=air(c,far,0.);vSun=lit_*(air(vec3(1.),far,0.)-air(vec3(0.),far,0.));}`;
+ vec3 sun=mix(vec3(1.,.5,.26),vec3(1.,.95,.86),smoothstep(.12,.5,uSunW.y))*smoothstep(.02,.4,uDay);vec3 lit_=c*sun*(.75+position.y*1.6)*mix(.6,1.,uSunW.y)*1.5;c*=mix(vec3(.05,.065,.12),vec3(.4,.45,.54),uDay)*.9+vec3(1.,.68,.36)*exp(-(pow(d-w-.3,2.)*.7+pow(abs(fract(q.y/gap+.5)-.5)*gap,2.))*.05)*C.w*(1.-uDay)*2.4;{vec3 V=normalize(cameraPosition-P);lit_+=sun*pow(max(dot(normalize(vec3(p.x*.4,1.,p.z*.4)),normalize(uSunW+V)),0.),16.)*position.y*(1.6+1.6*uWet)*step(.35,h1(id+.61));lit_+=sun*pow(max(dot(normalize(vec3(p.x*.6,1.,p.z*.6)),normalize(uGlare+V)),0.),10.)*position.y*.9;lit_+=lit_*vec3(1.1,1.,.3)*pow(max(dot(-V,uSunW),0.),4.)*position.y*2.4;}vC=air(c,far,0.);vSun=lit_*(air(vec3(1.),far,0.)-air(vec3(0.),far,0.));}`;
 export const TUFT_FRAG = /* glsl */ `precision highp float; in vec3 vC,vSun,vAt; uniform highp sampler2DShadow tShade; uniform float uShade; ${SHOW} void main(){vec2 b=abs(vAt.xy-.5);float sh=max(b.x,b.y)<.48?mix(1.,textureLod(tShade,vAt,0.),uShade):1.;gl_FragColor=vec4(vC+vSun*sh,1.);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 /* smoke, steam and sparks */
 export const PUFF_VERT = /* glsl */ `in vec3 at; in vec4 run; in vec2 what; uniform float uTime,uPx; out vec4 vC; ${LAND} ${AIR} ${RUN}

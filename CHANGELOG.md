@@ -11,6 +11,12 @@
 - Two of them meet now and then, every few minutes, and have a word. They no longer do things for two when they stand far apart.
 - Fixed: Orra could get stuck in a movement that never ended. Creatures marched on the spot after they had arrived, walked through each other, and were thrown to another place when the window, the ground or the inventory changed.
 
+## Everything on the road shines (2026-12-30)
+- It has just stopped raining. Tar, setts, slabs and glass roads mirror the houses, trees, lamps and sky that really stand beside them; water runs together in hollows, gutters and between the stones, and the tops of the stones shine.
+- What is mirrored is looked up in the last picture (`tPast`, `materials.ts`: THE GLOSS), so it costs one look for each point and no second picture of the scene.
+- Cars have a clear coat, panes mirror the sky, roofs and stone are wet, leaves and grass are waxy, drops flash in the grass, clothes and coats have a soft edge of light. Where it snows, or where there is no rain, the ground stays dry.
+- Name plates, buttons and the bar of time are polished.
+
 ## The road of time has depth (2026-12-30)
 - The road is no longer a painted sheet. Ruts, puddles, setts, slabs, cracks and grains stand up and lie down, and light falls on them from the side. All of it is there on the lowest level of the picture too.
 - Road and land lie at two heights: lanes run between banks, highways have a shoulder, a ditch and a bank, streets a kerb and a pavement. The edges throw shadows, grass hangs over them, and stones and fallen leaves lie about.
