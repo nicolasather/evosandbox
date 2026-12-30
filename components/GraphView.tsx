@@ -30,7 +30,7 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
 const RAR = { common: 0, uncommon: 1, rare: 2, hidden: 3 } as const;
 const names = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-const STARS = 'evo.graph.stars';
+const STARS = 'evo.graph.stars', NO_ROUTES: ReturnType<typeof usedRoutes> = new Map();
 
 export function GraphView({
   engine, version, active, fitSignal, focusId, onTrace, onOpen,
@@ -56,7 +56,8 @@ export function GraphView({
   /** Whether the unfound show as points of light. */
   const [stars, setStars] = useState(() => { try { return localStorage.getItem(STARS) === '1'; } catch { return false; } });
   const space = useMemo(() => spaceOf(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const routes = useMemo(() => usedRoutes(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  // worked out when it is looked at, not at every craft elsewhere: with a full collection it takes a second
+  const routes = useMemo(() => (active ? usedRoutes(engine) : NO_ROUTES), [engine, active, active ? version : 0]); // eslint-disable-line react-hooks/exhaustive-deps
   const uses = useMemo(() => usesOf(routes), [routes]);
   /** What the player chose here; the open exhibit until then. Null = nothing traced. */
   const [picked, setPicked] = useState<string | null>(focusId);
@@ -104,7 +105,7 @@ export function GraphView({
   }, [active, engine, space, how]);
 
   useEffect(() => {
-    const ready = new Set(engine.makeable().filter(n => !n.hidden).map(n => n.id));
+    if (!scene.current) return; const ready = new Set(engine.makeable().filter(n => !n.hidden).map(n => n.id));
     const s = scene.current; if (!s) return;
     s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true); } // first look: what the player has
   }, [engine, version, routes, space, how]);
@@ -131,6 +132,7 @@ export function GraphView({
           <>
             <p>{from.length ? <>Made from <em>{names(from)}</em></> : 'One of the things you started with, or that came by itself'}</p>
             <p>{trace.into.length ? <>Used directly in <strong>{trace.into.length} {trace.into.length === 1 ? 'find' : 'finds'}</strong>{trace.down.size > trace.into.length && `, and behind ${trace.down.size.toLocaleString('en-US')} in all`}</> : 'Nothing has been made from it yet'}</p>
+            {trace.cut && <p>A long story stands behind it. The nearest part is lit, and one thread all the way back.</p>}
           </>
         ) : (
           <p>The first materials stand in the middle and time runs outwards. {touch ? 'Pinch to fly in and the crafting lines light up. Tap a find to see its story.' : 'Scroll to fly in and the crafting lines light up. Click a find to see its story.'}</p>

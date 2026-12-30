@@ -5,13 +5,14 @@ import type { Discovery } from '@/lib/types';
 /* THE GRAPH IN SPACE, as numbers. Time runs outwards: the first materials stand in the middle and every ring is a little later.
    Inside a ring a thing stands as near as it can to what it is made from, so crafting lines run outwards instead of across. */
 
-export const GAP = 1.6;
+/** room between two things: wide, so that a full graph is a country one flies over and not a carpet (owner, 30/12/2026; it was 1.6) */
+export const GAP = 3;
 export interface Spot { id: string; x: number; y: number; z: number; r: number; a: number }
 export interface Space { nodes: readonly Discovery[]; at: Pick<ReadonlyMap<string, number>, 'get' | 'has'>; spots: readonly Spot[]; radius: number; eras: readonly { id: string; name: string; r: number }[] }
 
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 4294967296; };
-/** How high the bowl stands at a distance from the middle. */
-export const bowl = (r: number): number => 0.0021 * r * r;
+/** How high the bowl stands at a distance from the middle: round in the middle, a gentle slope far out. */
+export const bowl = (r: number): number => (0.0021 * r * r) / (1 + r / 150);
 
 export function buildSpace(nodes0: readonly Discovery[], eras: readonly { id: string; name: string }[], isMajor: (id: string) => boolean): Space {
   const nodes = sortDiscoveries([...nodes0]), at = new Map(nodes.map((n, k) => [n.id, k]));
@@ -72,11 +73,16 @@ export function usedRoutes(engine: Engine): Map<string, readonly string[]> {
   }
   return out;
 }
-export interface Trace { up: Set<string>; down: Set<string>; from: readonly string[]; into: readonly string[] }
-/** Everything a find came from, and everything it went on to make. */
-export function traceOf(id: string, routes: ReadonlyMap<string, readonly string[]>, uses: ReadonlyMap<string, readonly string[]>): Trace {
-  const walk = (next: ReadonlyMap<string, readonly string[]>) => { const seen = new Set<string>(), todo = [id]; while (todo.length) for (const x of next.get(todo.pop()!) ?? []) if (x !== id && !seen.has(x)) { seen.add(x); todo.push(x); } return seen; };
-  return { up: walk(routes), down: walk(uses), from: routes.get(id) ?? [], into: uses.get(id) ?? [] };
+export interface Trace { up: Set<string>; down: Set<string>; from: readonly string[]; into: readonly string[]; /** there is more behind it than is lit */ cut?: boolean }
+/** Finds lit behind a chosen one, and after it. A late invention stands on ten thousand others: all of them lit is a white blot, and no machine draws it smoothly. */
+export const LIT_UP = 220, LIT_DOWN = 140;
+/** Everything a find came from, the nearest first and no more than `most`, with one thread that runs all the way back to the first materials; and everything it went on to make. */
+export function traceOf(id: string, routes: ReadonlyMap<string, readonly string[]>, uses: ReadonlyMap<string, readonly string[]>, most = LIT_UP): Trace {
+  let cut = false;
+  const walk = (next: ReadonlyMap<string, readonly string[]>, most: number) => { const seen = new Set<string>(), todo = [id]; for (let k = 0; k < todo.length; k++) for (const x of next.get(todo[k]) ?? []) if (x !== id && !seen.has(x)) { if (seen.size >= most) { cut = true; return seen; } seen.add(x); todo.push(x); } return seen; };
+  const down = walk(uses, Infinity), up = walk(routes, most);
+  if (cut) { const thread = new Set([id]); for (let at: string | undefined = id; at && thread.size < 400;) { at = routes.get(at)?.find(x => !thread.has(x)); if (at) { thread.add(at); up.add(at); } } }
+  return { up, down, from: routes.get(id) ?? [], into: uses.get(id) ?? [], cut };
 }
 export function usesOf(routes: ReadonlyMap<string, readonly string[]>): Map<string, string[]> {
   const out = new Map<string, string[]>();
