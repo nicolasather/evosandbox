@@ -5,6 +5,7 @@
    Commit 813d9c1 (2026-08-31). MIT licence — see ./LICENSE.
 
    Changes from upstream, all local to this copy:
+   - the 100px margin is kept above and below only: a number near the left edge of the page was never "in view" and stayed at 0;
    - with prefers-reduced-motion the number is shown as-is, never counted;
    - also exported by name, to match the other components here. */
 
@@ -30,7 +31,7 @@ export default function StatsCounter({
   className,
 }: StatsCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-100px 0px" });
   const reduceMotion = useReducedMotion();
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { duration: duration * 1000, bounce: 0 });
