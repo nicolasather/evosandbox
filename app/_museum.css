@@ -482,13 +482,15 @@
 /* ============================================================================
    7b. ARCHIVE — a catalogue of specimen cards.
    ========================================================================== */
-.arch-grid{gap:10px;background:transparent;border-bottom:0;padding:16px clamp(18px,4vw,44px) 8px;margin-top:0;
-  grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
+/* the cards stand in groups of whole rows (components/archive/CardGrid.tsx); every group lays its columns out the same way */
+.arch-grid{display:block;background:transparent;border-bottom:0;padding:16px clamp(18px,4vw,44px) 8px;margin-top:0}
+.arch-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));margin-bottom:10px;align-content:start}
+.arch-ruler{height:0;margin:0;visibility:hidden}
 .arch-grid .card{position:relative;border:1px solid var(--line-2);background:
     linear-gradient(170deg,color-mix(in srgb,var(--bone) 5%,var(--ink-1)),var(--ink-1));
   padding:16px 14px 13px;min-height:190px;
-  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,background .2s,box-shadow .3s;
-  animation:cardIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 24ms)}
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,background .2s,box-shadow .3s}
+.arch-grid.entering .card{animation:cardIn .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 18ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .arch-grid .card::before{content:"";position:absolute;left:6px;top:6px;width:9px;height:9px;pointer-events:none;
   border-left:1px solid var(--line-3);border-top:1px solid var(--line-3)}
@@ -508,7 +510,7 @@
 .arch-grid .card.mystery .g{filter:blur(2.5px) brightness(.7)}
 .card-flag{position:absolute;right:8px;top:7px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--bone-4);border:1px solid var(--line-2);padding:1px 5px}
-@media (prefers-reduced-motion:reduce){.arch-grid .card{animation:none}}
+@media (prefers-reduced-motion:reduce){.arch-grid.entering .card{animation:none}}
 
 /* near-discovery: one quiet line, never a name */
 .oc-near{margin:4px 0 0;color:var(--bone-3);font-size:11px;letter-spacing:.06em;text-transform:none;font-style:italic;

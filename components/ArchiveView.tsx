@@ -7,16 +7,16 @@ import { LineHoverLink } from './vengeance/line-hover-link';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/lib/format';
 import { dailyPick } from '@/lib/daily';
-import { catalogueInOrder } from '@/lib/chronology';
+import { ARCHIVE_PAGE, archiveList, eraTotals, type ArchiveFilter } from '@/lib/archive';
+import { CardGrid } from './archive/CardGrid';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
-import type { Discovery, StoneAgeTier } from '@/lib/types';
+import type { StoneAgeTier } from '@/lib/types';
 import { emitHere } from '@/lib/characters/bus';
 
-type Filter = 'all' | 'found' | 'missing' | 'reach' | 'routes' | 'rare' | 'hidden' | 'req';
+type Filter = ArchiveFilter;
 type Tab = 'collection' | 'history' | 'world';
-/** Cards rendered per page in the Archive grid. */
-const PAGE = 120;
+const PAGE = ARCHIVE_PAGE;
 const STAGES: StoneAgeTier[] = ['olduvai', 'middle', 'late'];
 
 function Stages({ engine }: { engine: Engine }) {
@@ -71,7 +71,7 @@ export function ArchiveView({
   const [tab, setTab] = useState<Tab>('collection');
   const [filter, setFilter] = useState<Filter>('all');
   const [era, setEra] = useState<string | null>(null);
-  // the grid renders a page of cards at a time: every discovery is still listed, just not all as DOM at once
+  // the first entries, then more each time the player asks; the filters always look through the whole catalogue
   const [limit, setLimit] = useState(PAGE);
   const s = engine.stats();
   void version;
@@ -79,24 +79,9 @@ export function ArchiveView({
   // derived from the engine only when it changes (`version`), not on every render
   const reach = useMemo(() => { void version; return new Set(engine.withinReach().map(n => n.id)); }, [engine, version]);
 
-  // the filtered, sorted collection is rebuilt only when the engine changes or a filter does
-  const list = useMemo(() => {
-    void version;
-    let list = catalogueInOrder(engine.db.nodes) as Discovery[];
-  if (era) list = list.filter(n => n.era === era);
-  if (filter === 'found') list = list.filter(n => engine.has(n.id));
-  else if (filter === 'missing') list = list.filter(n => !engine.has(n.id));
-  else if (filter === 'reach') list = list.filter(n => reach.has(n.id));
-  else if (filter === 'routes') list = list.filter(n => { const r = engine.routeCount(n.id); return engine.has(n.id) && r.found < r.total; });
-  else if (filter === 'rare') list = list.filter(n => n.rar === 'rare' && engine.has(n.id));
-  else if (filter === 'hidden') list = list.filter(n => n.hidden && engine.has(n.id));
-  else if (filter === 'req') list = list.filter(n => n.src.includes('source_required') && engine.has(n.id));
-  // default (and every filter's) order is now historical, oldest to newest —
-  // filters narrow the collection, they never reorder it. `no` (catalogue
-  // number) is still the tie-break inside the central comparator, so this is
-  // a superset of the old behaviour, not a replacement for it.
-    return list;
-  }, [engine, version, era, filter, reach]);
+  // looked through again only when the engine changes or a filter does; oldest first, whatever the filter
+  const list = useMemo(() => { void version; return archiveList(engine, filter, era, reach); }, [engine, version, era, filter, reach]);
+  const eraNames = useMemo(() => new Map<string, string>(engine.db.eras.map(e => [e.id, e.name])), [engine]);
 
   const stats: [string, React.ReactNode][] = [
     ['discoveries', <StatsCounter key="c" value={s.core} />],
@@ -112,16 +97,20 @@ export function ArchiveView({
     ['rare', 'Rare'], ['hidden', 'Hidden'], ['req', 'Source required'],
   ];
 
-  const history = engine.history().slice().reverse();
+  const history = useMemo(() => { void version; return engine.history().slice().reverse(); }, [engine, version]);
   const worldSum = engine.worldSummary();
-  // one pass over the catalogue, grouped by era, instead of a full filter per era on every render
-  const totals = useMemo(() => { const m = new Map<string, number>(); for (const n of engine.db.nodes) if (!n.hidden) m.set(n.era, (m.get(n.era) ?? 0) + 1); return m; }, [engine]);
   const eraProgress = useMemo(() => {
     void version;
-    const byEra = new Map<string, { have: number; total: number }>(Array.from(totals, ([e, total]) => [e, { have: 0, total }]));
+    const byEra = new Map<string, { have: number; total: number }>(Array.from(eraTotals(engine.db.nodes), ([e, total]) => [e, { have: 0, total }]));
     for (const id of engine.found) { const n = engine.get(id), t = n && !n.hidden && !n.aiGenerated ? byEra.get(n.era) : undefined; if (t) t.have += 1; }
     return engine.db.eras.map(e => ({ e, have: byEra.get(e.id)?.have ?? 0, total: byEra.get(e.id)?.total ?? 0 }));
-  }, [engine, version, totals]);
+  }, [engine, version]);
+
+  const more = (length: number) => (
+    <button type="button" className="chip arch-more" onClick={() => setLimit(l => l + PAGE)}>
+      Show {Math.min(PAGE, length - limit)} more
+    </button>
+  );
 
   return (
     <section className={'view' + (active ? ' on' : '')} id="v-arch" role="tabpanel" aria-label="Archive">
@@ -140,9 +129,9 @@ export function ArchiveView({
 
       <div className="arch-filters" id="arch-filters">
         <div className="arch-tabs" role="tablist" aria-label="Archive sections">
-          <button role="tab" className="chip" aria-selected={tab === 'collection'} onClick={() => setTab('collection')}>Collection</button>
-          <button role="tab" className="chip" aria-selected={tab === 'history'} onClick={() => setTab('history')}>Your history · {history.length}</button>
-          <button role="tab" className="chip" data-tab="world" aria-selected={tab === 'world'} onClick={() => setTab('world')}>
+          <button role="tab" className="chip" aria-selected={tab === 'collection'} onClick={() => { setTab('collection'); setLimit(PAGE); }}>Collection</button>
+          <button role="tab" className="chip" aria-selected={tab === 'history'} onClick={() => { setTab('history'); setLimit(PAGE); }}>Your history · {history.length}</button>
+          <button role="tab" className="chip" data-tab="world" aria-selected={tab === 'world'} onClick={() => { setTab('world'); setLimit(PAGE); }}>
             World origins · {worldSum.found}/{worldSum.total}
           </button>
         </div>
@@ -168,42 +157,14 @@ export function ArchiveView({
       {tab === 'world' ? (
         <WorldOrigins engine={engine} onOpen={onOpen} />
       ) : tab === 'collection' ? (
-        <div className="arch-grid" id="arch-grid">
+        <CardGrid engine={engine} version={version} list={list} limit={limit} reach={reach} eras={eraNames} onOpen={onOpen}>
           {list.length === 0 && <p className="arch-note mono">Nothing here yet.</p>}
-          {list.slice(0, limit).map((n, i) => {
-            const known = engine.has(n.id);
-            const r = engine.routeCount(n.id);
-            // a hidden find stays a mystery: no number, no name, no era until it is found
-            const mystery = !!n.hidden && !known;
-            return (
-              <button
-                key={n.id}
-                className={cn('card', !known && 'locked', reach.has(n.id) && 'reach', mystery && 'mystery', known && n.rar === 'rare' && 'rare')}
-                data-id={n.id}
-                style={{ ['--i' as string]: Math.min(i, 30) }}
-                onClick={() => onOpen(n.id)}
-              >
-                <Glyph node={n} locked={!known} />
-                <span className="cm mono">NO. {mystery ? '???' : String(n.no).padStart(3, '0')}</span>
-                <span className="cn">{known ? n.n : mystery ? '?????????' : reach.has(n.id) ? 'Within reach' : '—'}</span>
-                <span className="cm mono">
-                  {mystery ? 'Unknown' : engine.db.eras.find(e => e.id === n.era)?.name}
-                  {known && r.total > 1 && <> · {r.found}/{r.total} routes</>}
-                </span>
-                {known && n.src.includes('source_required') && <span className="card-flag mono">Source needed</span>}
-              </button>
-            );
-          })}
-          {list.length > limit && (
-            <button type="button" className="chip arch-more" onClick={() => setLimit(l => l + PAGE)}>
-              Show {Math.min(PAGE, list.length - limit)} more · {list.length - limit} left
-            </button>
-          )}
-        </div>
+          {list.length > limit && more(list.length)}
+        </CardGrid>
       ) : (
         <ol className="history">
           {history.length === 0 && <li className="arch-note mono">Nothing yet. Your first discovery will appear here.</li>}
-          {history.map(st => {
+          {history.slice(0, limit).map(st => {
             const r = engine.get(st.r)!, a = engine.get(st.a)!, b = engine.get(st.b)!;
             const t = engine.foundAt(st.r);
             return (
@@ -217,6 +178,7 @@ export function ArchiveView({
               </li>
             );
           })}
+          {history.length > limit && <li>{more(history.length)}</li>}
         </ol>
       )}
 

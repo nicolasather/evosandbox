@@ -1,3 +1,9 @@
+## The Archive opens at once and stays smooth (2026-12-30)
+- The Archive starts with the first 100 entries, oldest first. "Show 100 more" adds the next ones after them. A filter or an era still looks through everything.
+- Each card shows its year, which is what the cards are ordered by, in place of the catalogue number, which jumped about and made the order look broken. The number is still in the exhibit.
+- Only the rows near the screen are really on the page, so it stays as smooth after many "Show more" as at the start.
+- The catalogue is put in order about twice as fast, "Routes left to find" asks only about what is found, and "Your history" shows 100 at a time too.
+
 ## The graph always opens, and the crew has character (2026-12-29)
 - The Graph is always there. When the browser gives no 3D for a moment (the driver was reset, too many pictures are open, hardware acceleration is off) the same graph is drawn by hand on a plain canvas, with the same places, names, clicks and traces, and the 3D picture comes back by itself where the player was looking. Before, one refusal meant an error message until the page was loaded again.
 - Kip, the crab, is the sensible one: he walks, and climbs the walls on either side. Vex, the red one, is funny and full of energy, and jumps: along the ground, from piece to piece, off the walls. Orra, the blue one, is a nerd: she always floats, goes up to pieces and takes notes.
