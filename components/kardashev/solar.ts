@@ -4,6 +4,8 @@ import type { LandmarkId } from '@/lib/kardashev/features';
 import { AIR_FRAG, SPHERE_VERT } from './shaders';
 import { BODY_FRAG, BODY_VERT, COMET_FRAG, COMET_VERT, CORONA_FRAG, CORONA_VERT, DUST_FRAG, DUST_VERT, FULL_VERT, GALAXY_FRAG, MIST_BAKE, MIST_FRAG, MIST_VERT, RING_FRAG, RING_VERT, RINGWORLD_FRAG, RINGWORLD_VERT, ROCK_FRAG, ROCK_VERT, SHELL_FRAG, SHIP_FRAG, SHIP_VERT, SKY_FRAG, SUN_FRAG, SWARM_FRAG, SWARM_VERT } from './solarShaders';
 import { sstep } from './rig';
+import { letGo, loadMap, type Rest } from './quiet';
+import { sphere } from './sphere';
 import { orbitAt, WORLDS, type World } from './worlds';
 import type { PastLook } from '@/lib/planets';
 
@@ -51,18 +53,18 @@ export interface Solar {
   setTaken(x: number): void;
   loadMaps(base: string): void;
   /** paint what never changes, once */
-  bake(renderer: THREE.WebGLRenderer): void;
+  bake(renderer: THREE.WebGLRenderer): Promise<void>;
   dpr: { value: number };
   /** how much larger the worlds are drawn just now */
   grow: number;
   dispose(): void;
 }
 
-export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): Solar {
+export async function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X, rest: Rest): Promise<Solar> {
   const root = new THREE.Group();
   const bodies = new Map<string, Body>();
   const R = rng(11);
-  const hi = keep(new THREE.SphereGeometry(1, 220, 140)), lo = keep(new THREE.SphereGeometry(1, 56, 36));
+  const hi = keep(sphere(220, 140)), lo = keep(sphere(56, 36));
   const time = { value: 0 }, orbitT = { value: 0 }, dpr = { value: 1 }, wide = { value: 0 };
   const blank = keep(new THREE.DataTexture(new Uint8Array([120, 112, 104, 255]), 1, 1)); blank.needsUpdate = true;
   const mat = (vertexShader: string, fragmentShader: string, uniforms: Record<string, THREE.IUniform>, extra: THREE.ShaderMaterialParameters = {}) => keep(new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, ...extra }));
@@ -85,6 +87,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     const st = never(new THREE.Points(g, skyDots)); st.renderOrder = -9; sky.add(st);
   }
 
+  await rest();
   /* ── the bodies ── */
   for (const w of WORLDS) {
     const group = new THREE.Group(); root.add(group);
@@ -113,6 +116,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
       const ring = new THREE.Mesh(keep(new THREE.RingGeometry(span[0] - 0.01, span[1] + 0.02, 256, 1)), mat(RING_VERT, RING_FRAG, b.ring, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); ring.renderOrder = 4; ring.name = 'ring'; ring.visible = b.ring.uHow.value > 0; b.mesh.add(ring);
     }
   }
+  await rest();
   const sunB = bodies.get('sun')!, sunU = sunB.u!;
   const coronaU = { uTime: time, uSize: { value: 62 }, uDim: { value: 0 } };
   const corona = never(new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), mat(CORONA_VERT, CORONA_FRAG, coronaU, glass))); corona.renderOrder = 6; sunB.group.add(corona);
@@ -129,6 +133,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     const m = keep(orbitMat.clone()); m.uniforms.uWide = wide; m.uniforms.uHead = { value: 0 }; plane.add(never(new THREE.Line(g, m))); orbits.push({ b, head: m.uniforms.uHead });
   }
 
+  await rest();
   /* ── rocks and dust ── */
   let rocks: THREE.Mesh;
   const rate = (d: number) => (Math.PI * 2) / (260 * Math.pow(d / 130, 1.4));
@@ -148,8 +153,8 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); g.setAttribute('orb', new THREE.BufferAttribute(orb, 4)); g.setAttribute('tone', new THREE.BufferAttribute(tone, 2));
     plane.add(never(new THREE.Points(g, mat(DUST_VERT, DUST_FRAG, { uT: orbitT, uDpr: dpr, uShow: wide, uTint: { value: new THREE.Color(tint) } }, { transparent: true, depthWrite: false }))));
   };
-  dust(15000, 233, 34, 22, '#8d7d6b');
-  dust(11000, 690, 90, 70, '#76818f');
+  await rest(); dust(15000, 233, 34, 22, '#8d7d6b');
+  await rest(); dust(11000, 690, 90, 70, '#76818f'); await rest();
   { // Jupiter's two companies of rocks, before and behind it
     const N = 1800, orb = new Float32Array(N * 4), tone = new Float32Array(N * 2); const j = WORLDS.find(w => w.id === 'jupiter')!;
     for (let i = 0; i < N; i++) { const s = i % 2 ? 1 : -1; orb.set([300 + (R() + R() - 1) * 12, -(j.at * RAD) + s * (Math.PI / 3) + (R() + R() + R() - 1.5) * 0.22, (R() - 0.5) * 26, -(Math.PI * 2) / j.period], i * 4); tone.set([Math.pow(R(), 2), 0.4 + R()], i * 2); }
@@ -157,6 +162,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     plane.add(never(new THREE.Points(g, mat(DUST_VERT, DUST_FRAG, { uT: orbitT, uDpr: dpr, uShow: wide, uTint: { value: new THREE.Color('#8b8073') } }, { transparent: true, depthWrite: false }))));
   }
 
+  await rest();
   /* ── mist ── */
   const mistEye = { value: new THREE.Vector3() }; const mist = new THREE.Group(); plane.add(mist);
   [-5, 0, 5].forEach((y, i) => { const m = never(new THREE.Mesh(keep(new THREE.RingGeometry(9, 770, 160, 12)), mat(MIST_VERT, MIST_FRAG, { tMist, uTime: time, uShow: wide, uLayer: { value: i }, uEye: mistEye }, { ...glass, side: THREE.DoubleSide }))); m.position.y = y; m.renderOrder = 5; mist.add(m); });
@@ -169,6 +175,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     comet.add(never(new THREE.Points(g, mat(COMET_VERT, COMET_FRAG, cometU, glass))));
   }
 
+  await rest();
   /* ── what a Type II civilization builds ── */
   const amount: Record<LandmarkId, number> = { station: 0, elevator: 0, ring: 0, solar: 0, moon: 0, mars: 0, swarm: 0, sphere: 0, ringworld: 0 };
   let system = 0;
@@ -181,6 +188,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     g.setAttribute('orb', new THREE.InstancedBufferAttribute(orb, 4)); g.setAttribute('way', new THREE.InstancedBufferAttribute(way, 3));
     swarm = never(new THREE.Mesh(g, mat(SWARM_VERT, SWARM_FRAG, swarmU))); swarm.visible = false; plane.add(swarm);
   }
+  await rest();
   const shellU = { uCover: { value: 0 }, uTime: time, uCam: { value: new THREE.Vector3() } };
   const shell = new THREE.Mesh(hi, mat(BODY_VERT, SHELL_FRAG, shellU, { side: THREE.DoubleSide })); shell.scale.setScalar(12.4); shell.visible = false; plane.add(shell);
   const rwU = { uTime: time, uAmt: { value: 0 } };
@@ -194,6 +202,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     ships = never(new THREE.Points(g, mat(SHIP_VERT, SHIP_FRAG, shipU, { transparent: true, depthWrite: false }))); ships.visible = false; root.add(ships);
   }
 
+  await rest();
   /* a planet in another age: the wish, and how far the picture has come */
   const NONE: PastLook = { melt: 0, wet: 0, haze: 0, craters: 0, lava: 0, ice: 0, ring: 0, dim: 0, swell: 0 };
   let pastOf: string | null = null, swell = 0; const goalPast = { ...NONE }, isPast = { ...NONE }; const restRing = (id: string) => (id === 'saturn' || id === 'uranus' ? 1 : 0);
@@ -267,6 +276,7 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     for (const id of ['mercury', 'ceres', 'ganymede', 'callisto', 'titan', 'europa', 'rhea', 'titania', 'triton', 'pluto', 'iapetus', 'io']) set(id, system * 0.9);
   }
 
+  let gone = false;
   const api: Solar = {
     root, bodies, dpr, update, move, grow: 1,
     setPast(id, look, instant) {
@@ -280,21 +290,26 @@ export function buildSolar(keep: <X extends { dispose(): void }>(x: X) => X): So
     },
     setAmounts(sys, marks) { for (const id of Object.keys(amount) as LandmarkId[]) amount[id] = marks.get(id) ?? 0; system = sys; },
     setTaken(x) { uTaken.value = x; skyDots.color.setRGB(1 - 0.5 * x, 1 - 0.86 * x, 1 - 0.94 * x); },
-    bake(renderer) {
+    async bake(renderer) {
       const cube = keep(new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, depthBuffer: false }));
       const flat = keep(new THREE.WebGLRenderTarget(2048, 2048, { type: THREE.HalfFloatType, depthBuffer: false }));
-      const one = new THREE.Scene(), was = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping;
-      one.add(new THREE.Mesh(lo, mat(BODY_VERT, GALAXY_FRAG, { uShow: { value: 1 } }, { side: THREE.BackSide })));
-      new THREE.CubeCamera(0.1, 10, cube).update(renderer, one); one.clear();
-      one.add(never(new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), mat(FULL_VERT, MIST_BAKE, {}, { depthTest: false }))));
-      renderer.setRenderTarget(flat); renderer.render(one, new THREE.Camera()); renderer.setRenderTarget(null); renderer.toneMapping = was;
+      /** with the renderer set up for one of these pictures, and back as it was: the page may do other things between two of them */
+      const on = <X>(to: THREE.WebGLRenderTarget, side: number, work: () => X): X => {
+        const was = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; renderer.setRenderTarget(to, side);
+        try { return work(); } finally { renderer.setRenderTarget(null); renderer.toneMapping = was; }
+      };
+      const stars = new THREE.Scene(); stars.add(new THREE.Mesh(lo, mat(BODY_VERT, GALAXY_FRAG, { uShow: { value: 1 } }, { side: THREE.BackSide })));
+      const veil = new THREE.Scene(); veil.add(never(new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), mat(FULL_VERT, MIST_BAKE, {}, { depthTest: false }))));
+      const eyes = new THREE.CubeCamera(0.1, 10, cube), plain = new THREE.Camera(); eyes.coordinateSystem = renderer.coordinateSystem; eyes.updateCoordinateSystem();
+      await Promise.race([Promise.all([on(cube, 0, () => renderer.compileAsync(stars, eyes.children[0] as THREE.PerspectiveCamera)), on(flat, 0, () => renderer.compileAsync(veil, plain))]), new Promise(r => setTimeout(r, 8000))]);
+      for (let i = 0; i < 6; i++) { await rest(true); on(cube, i, () => renderer.render(stars, eyes.children[i] as THREE.PerspectiveCamera)); }
+      await rest(true); on(flat, 0, () => renderer.render(veil, plain)); await rest(true);
       tSky.value = cube.texture; tMist.value = flat.texture;
     },
     loadMaps(base) {
-      const loader = new THREE.TextureLoader();
-      for (const b of bodies.values()) if (b.w.map && b.u) loader.load(`${base}${b.w.map}.jpg`, tx => { keep(tx); tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8; b.u!.tMap.value = tx; }); // read as it is; the shader brings it to light itself
+      for (const b of bodies.values()) if (b.w.map && b.u) void loadMap(`${base}${b.w.map}.jpg`).then(tx => { if (gone) { letGo(tx); tx.dispose(); return; } keep(tx); tx.onUpdate = () => letGo(tx); tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8; b.u!.tMap.value = tx; }, () => undefined); // read as it is; the shader brings it to light itself
     },
-    dispose() { root.clear(); },
+    dispose() { gone = true; root.clear(); },
   };
   return api;
 }

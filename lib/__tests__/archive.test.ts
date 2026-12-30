@@ -1,4 +1,4 @@
-import { archiveList, cardYear, eraTotals } from '@/lib/archive';
+import { archiveList, cardYear } from '@/lib/archive';
 import { catalogueInOrder, compareChronological, sortDiscoveries } from '@/lib/chronology';
 import type { Engine } from '@/lib/engine';
 import type { Discovery } from '@/lib/types';
@@ -42,11 +42,6 @@ describe('what the Archive lists', () => {
     const nodes = catalogue(), [a, b] = nodes, engine = engineOf(nodes, [a.id, b.id], { [a.id]: { found: 1, total: 4 }, [b.id]: { found: 2, total: 2 } });
     expect(archiveList(engine, 'routes', null, new Set())).toEqual([a]);
     expect(engine.routeCount).toHaveBeenCalledTimes(2);
-  });
-  it('counts each era once, hidden finds left out', () => {
-    const nodes = [entry('a', -5, 0, 1), entry('b', -4, 0, 2, { hidden: true }), entry('c', 1900, 0, 3)];
-    expect([...eraTotals(nodes)]).toEqual([['origins', 1], ['industry', 1]]);
-    expect(eraTotals(nodes)).toBe(eraTotals(nodes));
   });
   it('writes the year a card stands at', () => {
     expect([-3_300_000, -12_000, -500, 44, 1957, 765_118].map(cardYear)).toEqual(['≈ 3.3 million BCE', '≈ 12,000 BCE', '≈ 500 BCE', '≈ 44 CE', '1957', '765,118']);

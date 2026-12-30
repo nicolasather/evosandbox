@@ -7,7 +7,7 @@ import { LineHoverLink } from './vengeance/line-hover-link';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/lib/format';
 import { dailyPick } from '@/lib/daily';
-import { ARCHIVE_PAGE, archiveList, eraTotals, type ArchiveFilter } from '@/lib/archive';
+import { ARCHIVE_PAGE, archiveList, type ArchiveFilter } from '@/lib/archive';
 import { CardGrid } from './archive/CardGrid';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
@@ -99,11 +99,12 @@ export function ArchiveView({
 
   const history = useMemo(() => { void version; return engine.history().slice().reverse(); }, [engine, version]);
   const worldSum = engine.worldSummary();
-  const eraProgress = useMemo(() => {
+  // how many of each era are found; how many there are is not told
+  const eraFinds = useMemo(() => {
     void version;
-    const byEra = new Map<string, { have: number; total: number }>(Array.from(eraTotals(engine.db.nodes), ([e, total]) => [e, { have: 0, total }]));
-    for (const id of engine.found) { const n = engine.get(id), t = n && !n.hidden && !n.aiGenerated ? byEra.get(n.era) : undefined; if (t) t.have += 1; }
-    return engine.db.eras.map(e => ({ e, have: byEra.get(e.id)?.have ?? 0, total: byEra.get(e.id)?.total ?? 0 }));
+    const byEra = new Map<string, number>();
+    for (const id of engine.found) { const n = engine.get(id); if (n && !n.hidden && !n.aiGenerated) byEra.set(n.era, (byEra.get(n.era) ?? 0) + 1); }
+    return engine.db.eras.map(e => ({ e, have: byEra.get(e.id) ?? 0 }));
   }, [engine, version]);
 
   const more = (length: number) => (
@@ -144,9 +145,9 @@ export function ArchiveView({
             </div>
             <div className="chip-row">
               <button className="chip" aria-pressed={!era} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(null); setLimit(PAGE); }}>Every era</button>
-              {eraProgress.map(({ e, have, total }) => (
+              {eraFinds.map(({ e, have }) => (
                 <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(e.id); setLimit(PAGE); }}>
-                  {e.name} <span className="num" style={{ opacity: 0.7 }}>{have}/{total}</span>
+                  {e.name}{have > 0 && <> <span className="num" style={{ opacity: 0.7 }}>{have}</span></>}
                 </button>
               ))}
             </div>

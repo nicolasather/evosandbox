@@ -5,7 +5,7 @@ import { playDb } from '@/lib/processing';
 import { EarthView } from '../EarthView';
 
 /* The tab without a graphics card: the words, the bar and the pages have to work alone. */
-jest.mock('../host', () => ({ earthHost: () => ({ canvas: { focus: () => {}, removeEventListener: () => {} }, scene: null, ready: Promise.resolve(null) }), hideEarth: () => {}, showEarth: () => {}, onEarthLost: () => () => {} }));
+jest.mock('../host', () => ({ earthHost: () => ({ canvas: { focus: () => {}, removeEventListener: () => {} }, scene: null, ready: Promise.resolve(null) }), hideEarth: () => {}, hurryEarth: () => {}, showEarth: () => {}, onEarthLost: () => () => {} }));
 
 const key = (k: string, n = 1) => { const bar = screen.getByRole('slider'); for (let i = 0; i < n; i++) fireEvent.keyDown(bar, { key: k }); };
 describe('the Earth tab', () => {

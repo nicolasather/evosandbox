@@ -28,17 +28,6 @@ export function archiveList(engine: Engine, filter: ArchiveFilter, era: string |
   return all.filter(era ? n => n.era === era && ask(n) : ask);
 }
 
-const totals = new WeakMap<readonly unknown[], { size: number; byEra: ReadonlyMap<string, number> }>();
-/** How many entries each era lists (hidden finds left out). Counted once: the catalogue does not change while one plays. */
-export function eraTotals(nodes: readonly Discovery[]): ReadonlyMap<string, number> {
-  const had = totals.get(nodes);
-  if (had && had.size === nodes.length) return had.byEra;
-  const byEra = new Map<string, number>();
-  for (const n of nodes) if (!n.hidden) byEra.set(n.era, (byEra.get(n.era) ?? 0) + 1);
-  totals.set(nodes, { size: nodes.length, byEra });
-  return byEra;
-}
-
 /** The year on a card, which is also what the cards are ordered by: "≈ 3.3 million BCE", "1957", "765,118". Before the year 1000 it is
  *  the entry's place in the order, told as about; what is known of its date is in the exhibit. */
 export const cardYear = (ds: number): string =>
