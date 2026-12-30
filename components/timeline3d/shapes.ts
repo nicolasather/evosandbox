@@ -166,6 +166,12 @@ export class Kit {
     const h = this.hub; this.hub = z; for (let i = 0; i < k; i++) { const a = (i / k) * 6.2832, c = Math.cos(a), s = Math.sin(a), P = (t: number, w: number): V => [c * t - s * w, y, z + s * t + c * w]; this.quad(P(r * 0.06, -wide / 2), P(r * 0.3, -wide * 0.7), P(r, -wide * 0.12), P(r * 0.06, wide / 2), col, M.blade); }
     this.hub = h; return this;
   }
+  /** the four sails of a mill: a stock of dark wood, and on one side of it a frame of laths with cloth in it */
+  sails(y: number, z: number, r: number, wide: number, cloth: string, wood: string) {
+    const h = this.hub; this.hub = z; for (let i = 0; i < 4; i++) { const a = (i / 4) * 6.2832 + 0.4, c = Math.cos(a), s = Math.sin(a), Q = (t0: number, t1: number, w0: number, w1: number, d: number, col: string) => { const P = (t: number, w: number): V => [c * t - s * w, y + d, z + s * t + c * w]; this.quad(P(t0, w0), P(t1, w0), P(t1, w1), P(t0, w1), col, M.blade); };
+      Q(r * 0.2, r, 0.05, wide, 0, cloth); for (const d of [-0.05, 0.05]) { Q(0, r, -0.1, 0.1, d * 1.2, wood); Q(r * 0.2, r, wide - 0.09, wide, d, wood); for (let k = 0; k < 7; k++) { const t = r * (0.2 + k * 0.133) - 0.035; Q(t, t + 0.07, 0.05, wide, d, wood); } } }
+    this.hub = h; return this;
+  }
   /** a wall pierced by round arches, along x or y */
   arcade(x: number, y: number, z: number, len: number, d: number, h: number, bays: number, col: string, along: 'x' | 'y' = 'y') {
     const w = len / bays, R = w * 0.36, put = (u: number, zz: number, a: number, hh: number) => (along === 'y' ? this.box(x, y + u, zz, d, a, hh, col) : this.box(x + u, y, zz, a, d, hh, col)), spring = h - R - w * 0.16, many = fine ? 9 : 6;

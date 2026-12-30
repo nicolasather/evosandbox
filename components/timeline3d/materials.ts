@@ -75,11 +75,12 @@ vec3 env(vec3 R,float r){vec3 sky=mix(uHaze,uTop,smoothstep(0.,.75,R.y+r*.1));fl
   float a=atan(R.x,-R.z),far=.05+uCity*.1*fract(sin(floor(a*26.)*12.99)*437.5)*step(.4,fract(sin(floor(a*26.)*78.2)*437.5));sky=mix(sky,uHaze*.42+uTop*.06,smoothstep(far+.01+r*.1,far-.01-r*.1,R.y)*.75*sharp*uAir);}
  sky*=mix(1.,1.3,sharp*uDay);sky+=sunny()*uAir*.24*pow(max(dot(R,uGlare),0.),mix(26.,6.,r));vec3 c=mix(uHaze*mix(.26,.14,uCity)+vec3(.012),sky,smoothstep(-.06-r*.5,.06+r*.5,R.y));float s=max(dot(R,uSunW),0.);c+=sunny()*(pow(s,mix(90.,4.,r))*mix(.7,.05,r));return c+vec3(1.,.66,.36)*uCity*(1.-uDay)*.22*exp(-abs(R.y)*7.);}
 vec3 mirror(vec3 R,float r){vec3 c=env(R,r);if(r<.44){vec4 m=past(at_,R,r);c=mix(c,m.rgb,m.a*(1.-smoothstep(.3,.44,r)));}return c;}
-vec3 glare(vec3 N,vec3 V,float rough,vec3 F0){if(rough>.62)return vec3(0.);vec3 H=normalize(uGlare+V);float nh=max(dot(N,H),0.),a=rough*rough+.02,a2=a*a,D=a2/pow(nh*nh*(a2-1.)+1.,2.);return (F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*min(D*.075,3.)*max(dot(N,uGlare),0.)*mix(vec3(.5,.62,.9)*.25,sunny(),uDay)*mix(.4,1.,uAir)*gleam;}
+/* how bright one grain may flash in the sun, and how far it may turn from the eye: a grain seen edge on would be a white dot */ float flash=12.,edge_=.04;
+vec3 glare(vec3 N,vec3 V,float rough,vec3 F0){if(rough>.62)return vec3(0.);vec3 H=normalize(uGlare+V);/* ends softly: a grain is not either dark or bright */ float soft_=smoothstep(.62,.34,rough);float nh=max(dot(N,H),0.),a=rough*rough+.02,a2=a*a,D=a2/pow(nh*nh*(a2-1.)+1.,2.);return (F0+(1.-F0)*pow(1.-max(dot(V,H),0.),5.))*min(D*.075,flash*.25)*max(dot(N,uGlare),0.)*mix(vec3(.5,.62,.9)*.25,sunny(),uDay)*mix(.4,1.,uAir)*gleam*soft_;}
 vec3 lit(vec3 base,vec3 N,vec3 V,float rough,float metal,float sh,float ao){
- vec3 L=uSunW,H=normalize(L+V);float nl=max(dot(N,L),0.),nv=max(dot(N,V),.04),nh=max(dot(N,H),0.),vh=max(dot(V,H),0.),a=rough*rough,a2=a*a;
+ vec3 L=uSunW,H=normalize(L+V);float nl=max(dot(N,L),0.),nv=max(dot(N,V),edge_),nh=max(dot(N,H),0.),vh=max(dot(V,H),0.),a=rough*rough,a2=a*a;
  vec3 F0=mix(vec3(f0_),base,metal),F=F0+(1.-F0)*pow(1.-vh,5.);float D=a2/pow(nh*nh*(a2-1.)+1.,2.),G=.25/mix(nl*nv,.5*(nl+nv),a+.02);
- vec3 dif=base*(1.-metal),direct=(dif*(1.-F)+min(D*G*F,vec3(12.)))*nl*sunny()*sh;
+ vec3 dif=base*(1.-metal),direct=(dif*(1.-F)+min(D*G*F,vec3(flash)))*nl*sunny()*sh;
  vec3 round_=mix(vec3(.05,.065,.12),vec3(.34,.39,.48),uDay)*mix(.34,1.,uAir)*(.74+.26*N.y)+uHaze*.12*(1.-abs(N.y));
  vec3 Fr=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);return direct+(dif*round_+mirror(reflect(-V,N),rough)*Fr*gleam*(1.-rough*.55))*ao
  /* the bright sky at the end of the road draws long streaks over whatever is smooth */ +glare(N,V,rough,F0)*ao*(.4+.6*sh);}
@@ -317,8 +318,9 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float night=1.-u
 #endif
 
  /* a roof lies so flat to the eye that it would show nothing but sky: it keeps its own colour */ bool roof=m!=9&&pbr.y<.3&&fin<9&&G.y>.22&&G.y<.96;if(roof||m!=9&&(fin==3||fin==4||fin==5||fin==1)){gleam=roof?.5:.75;f0_=.05;pbr.x=max(pbr.x,fin==1?.26:.3);}
- /* a rough wall does not glitter: the further a grain leans, the wider its light spreads */ if(m!=9&&pbr.y<.3&&fin<9&&abs(G.y)<=.22)pbr.x=max(pbr.x,min(.63,.3+length(N-G)*1.1));
- float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
+ /* a rough wall does not glitter: the further a grain leans, the wider its light spreads */ if(m!=9&&pbr.y<.3&&(fin<10||fin==13||fin==16)&&abs(G.y)<=.22&&abs(id-.37)>.001){flash=.8;mirrors=0.;edge_=max(.04,dot(G,V)*.75);pbr.x=max(pbr.x,min(.63,.3+length(N-G)*1.1));}
+ if(m!=9&&pbr.y<.3&&(fin<10||fin==13)&&G.y>=.96&&vUp>.4&&abs(id-.37)>.001){/* sills and slats are thinner than a point of the screen from here */ flash=1.2;edge_=.3;film_*=.3;}
+ /* a wall that looks away from a low sun has no bright grains on it, whatever its bumps say */ float sh=fin==19||dot(G,uSunW)>-.2?shade(vP,G)*self:0.;if(fin<10||fin==13||fin==16||fin>23)sh*=smoothstep(.0,.16,dot(G,uSunW));vec3 o=lit(c,N,V,clamp(pbr.x,.05,1.),pbr.y,sh,ao);
  {/* a clear coat over it all: lacquer on cars, paint and porcelain, water on roofs, stone and wood */
 #ifdef FAR
   film_=0.;
@@ -355,6 +357,6 @@ export const FLAKE_VERT = /* glsl */ `uniform vec3 uEye; uniform float uTime,uPx
  if(snow){gl_PointSize=clamp(.07*uPx/max(-v.z,.2),1.,9.);vC=vec4(vec3(.35+.75*uDay),cold*near*.8);}
  else if(leaf){gl_PointSize=clamp(.1*uPx/max(-v.z,.2),1.,9.);vC=vec4(mix(vec3(.42,.2,.04),vec3(.3,.3,.07),fract(k*77.))*(.12+uDay*1.5),near*uWild*.9);}
  else if(night>.45){float on=pow(max(sin(uTime*(1.+k)+k*90.),0.),6.);gl_PointSize=clamp(.1*uPx/max(-v.z,.2),1.5,9.);vC=vec4(vec3(1.7,2.6,.45)*2.,on*near*uWild*(1.-uCity)*smoothstep(.45,.75,night)*step(k,.4)*(1.-smoothstep(-1.,2.5,up)));}
- else{gl_PointSize=clamp(.035*uPx/max(-v.z,.2),1.,5.);float sun=pow(max(dot(normalize(p-uEye),uSunW),0.),2.);vC=vec4(vec3(1.,.93,.75)*(.7+2.2*sun),near*(.25+.75*sun)*.6*smoothstep(.4,.7,uDay)*(.25+.75*uWild));}
+ else{/* a mote smaller than a point of the screen is fainter, not a white dot */ float s_=.035*uPx/max(-v.z,.2);gl_PointSize=clamp(s_,1.,5.);float sun=pow(max(dot(normalize(p-uEye),uSunW),0.),2.);vC=vec4(vec3(1.,.93,.75)*(.7+2.2*sun),smoothstep(1.4,3.6,s_)*near*(.25+.75*sun)*.6*smoothstep(.4,.7,uDay)*(.25+.75*uWild));}
  if(vC.a<.01)gl_Position=vec4(2.,2.,2.,1.);}`;
 export const FLAKE_FRAG = /* glsl */ `precision highp float; in vec4 vC; ${SHOW} void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragColor=vec4(vC.rgb,vC.a*(1.-r));gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
