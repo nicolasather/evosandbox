@@ -286,15 +286,16 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
      graphics card, and close to the ground the picture is drawn again in full 4K the moment it rests. */
   const LADDER = [3840, 3072, 2560, 2048, 1600, 1280, 960];
   const BUDGET = 7.5; // ms of graphics time a frame may take: enough for a 120 Hz screen
-  let level = 2, long = 0, size = { w: 0, h: 0 }, rested = false, stillAt = 0, changed = 0, interval = 16, cost = 0;
+  let level = 2, long = 0, size = { w: 1, h: 1 }, rested = false, stillAt = 0, changed = 0, interval = 16, cost = 0;
   const times: number[] = [];
   function fit(wish: number) {
     const target = lowDetail() ? Math.min(wish, 1600) : wish;
-    const w = canvas.clientWidth || 1, hh = canvas.clientHeight || 1;
+    const w = canvas.clientWidth, hh = canvas.clientHeight;
+    if (!w || !hh) return; // nobody sees it (built ahead of time, or its tab was left): the picture keeps the size it has
     if (target === long && w === size.w && hh === size.h) return;
     long = target; size = { w, h: hh };
     const ratio = target / Math.max(w, hh);
-    renderer.setPixelRatio(ratio); renderer.setSize(w, hh, false);
+    renderer.setDrawingBufferSize(w, hh, ratio); // both at once: each new size costs the page a fifth of a second
     solar.dpr.value = ratio;
   }
   const resize = () => { rested = false; dirtyUntil = performance.now() + 400; fit(LADDER[level]); };
