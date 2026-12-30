@@ -105,19 +105,19 @@ function byCount(places: Int32Array, value: Int32Array, most: number): Int32Arra
  *  each keeping the order before it. Only plain numbers are sorted, which is several times faster than asking hundreds of thousands of
  *  entries in pairs. Null when an entry does not fit (no depth, a year that is not whole); the comparator then does it. */
 function sortByNumbers(nodes: readonly Discovery[]): Discovery[] | null {
-  const n = nodes.length, ds = new Float64Array(n), depth = new Int32Array(n), no = new Int32Array(n);
+  const n = nodes.length, ds = new Float64Array(n), depth = new Int32Array(n), no = new Int32Array(n), asIs = new Int32Array(n);
   let deepest = 0, last = 0, from = Infinity, to = -Infinity;
   for (let i = 0; i < n; i++) {
     const node = nodes[i], y = node.ds, d = node.depth, k = node.no;
     if (!Number.isInteger(y) || d == null || !Number.isInteger(d) || d < 0 || d > 1e6 || !Number.isInteger(k) || k < 0 || k > 1e7) return null;
-    ds[i] = y; depth[i] = d; no[i] = k;
+    ds[i] = y; depth[i] = d; no[i] = k; asIs[i] = i;
     if (d > deepest) deepest = d;
     if (k > last) last = k;
     if (y < from) from = y;
     if (y > to) to = y;
   }
   if (!n || (to - from + 1) * n > Number.MAX_SAFE_INTEGER) return null;
-  let order = byCount(Int32Array.from({ length: n }, (_, i) => i), no, last);
+  let order = byCount(asIs, no, last);
   for (let i = 0; i < n;) { // the few that share a number: by id
     let j = i + 1;
     while (j < n && no[order[j]] === no[order[i]]) j++;
