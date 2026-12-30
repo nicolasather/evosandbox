@@ -64,7 +64,7 @@ export function shadowAt(a: Pt, b: Pt, k: { x: number; y: number }, f: number): 
 
 /** Flying: through the points on a smooth line at an even speed, easing in and out, leaning into the way it goes and bobbing a little
  *  on its rotor. `ms` comes out of the length, so a long way takes longer. */
-export function flyPath(points: readonly Pt[], speed: number, n = 160): { keys: Key[]; ms: number } {
+export function flyPath(points: readonly Pt[], speed: number, n = 160, /** px and ms of its bobbing */ bob: readonly [number, number] = [3, 130]): { keys: Key[]; ms: number } {
   const P = (i: number) => points[Math.max(0, Math.min(points.length - 1, i))], segs = points.length - 1, line: { x: number; y: number; d: number }[] = [];
   const cr = (a: number, b: number, c: number, d: number, t: number) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
   for (let k = 0; k <= segs * 40; k++) {
@@ -78,7 +78,7 @@ export function flyPath(points: readonly Pt[], speed: number, n = 160): { keys: 
   const keys = at.map((q, i) => {
     const vx = ((at[Math.min(n, i + 1)].x - at[Math.max(0, i - 1)].x) / (2 * dt)) || 0; bank += (Math.max(-20, Math.min(20, vx * 0.042)) - bank) * 0.14;
     const f = i / n, soft = Math.min(1, f * 6, (1 - f) * 6);
-    return { offset: f, x: q.x, y: q.y + Math.sin((f * ms) / 130) * 3 * soft, rot: bank * Math.min(1, (1 - f) * 5) };
+    return { offset: f, x: q.x, y: q.y + Math.sin((f * ms) / bob[1]) * bob[0] * soft, rot: bank * Math.min(1, (1 - f) * 5) };
   });
   return { keys, ms };
 }

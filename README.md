@@ -262,6 +262,7 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
 - How to add vital finds, backgrounds or buildings to the Timeline: `data/timeline/README.md`.
 - `components/graph3d` and `components/timeline3d`: `model.ts` is the pure, tested layout, `scene.ts` draws it. `components/space`
   holds what they share: the WebGL stage, the easing and the bar of time.
+- The graph without a graphics card: `components/graph3d/flat.ts` draws it with a pen from the same numbers, `again.ts` says when 3D is asked for again. `components/GraphView.tsx` changes from one to the other.
 - `components/scene3d`: the living background of the bench. `places.ts` says what stands where, `marks.ts` what appears there because the
   player made it (plots per place), `looks.ts` how each theme draws and lights it, `world.ts` and `glsl.ts` build and draw. To add a place:
   an entry in `places.ts` with the id of a scene in `data/scenes.json`, and the id in `ids.ts`. It draws about 30 pictures a second, gets
@@ -297,7 +298,7 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   both are shown under every picture. File names in `tools/earth/pictures.txt`. Without a connection the words stand alone.
 - Speed of the scale: `spread` (1 = full differences between items, 0 = all the same) and `keyShare` in `config.json`.
 - Scale: `ceiling` in `config.json` (3) is what every item together makes; `horizon` in `rules.json` was moved to fit.
-- The crew: `lib/characters/scenes.ts` has the programme (who likes to do what, and how often), `legs.ts` the walking, `rope.ts` the rope, `soil.ts` the ground that can be dug, `float.ts` and `air.ts` what they do off the ground.
+- The crew: `lib/characters/scenes.ts` has the programme (who likes to do what, and how often), `legs.ts` the walking, `rope.ts` the rope, `soil.ts` the ground that can be dug, `float.ts` and `air.ts` what they do off the ground, `gait.ts` how each of them gets about (Kip walks and climbs, Vex jumps, Orra floats), `meetings.ts` what two of them say when they meet, every few minutes.
 - `lib/sandbox/stages.ts`: after how many finds each part of the bench appears. `SWITCHED_OFF` in `lib/unlocks/registry.ts`: parts of the
   game that are off for now (Museum, Trade, Scenarios, Visitors).
 - `data/expansion/removed.json`: items taken out of the game without touching the catalogue files.

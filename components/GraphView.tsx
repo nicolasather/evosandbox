@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { svg } from '@/lib/glyphs';
-import { createGraphScene, type GraphScene, type GraphTag } from './graph3d/scene';
+import { createGraphScene, type GraphEye, type GraphScene, type GraphTag } from './graph3d/scene';
+import { nextTry, UNSTEADY_MS } from './graph3d/again';
+import { canDraw3D } from './space/stage';
 import { spaceOf, traceOf, usedRoutes, usesOf } from './graph3d/model';
 import css from './graph3d/Graph.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
@@ -18,6 +20,11 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
    A button lights up everything still to be found, as nameless points and
    without lines. Entries that are not found are never named. The engine is only read.
+
+   The graph is always there. When the browser has no 3D to give (the driver was
+   reset, too many pictures are open, hardware acceleration is off) the same graph
+   is drawn with a pen (graph3d/flat.ts), and the 3D picture is asked for again and
+   again (graph3d/again.ts) until it comes back, with the eye where it was.
    ========================================================================== */
 
 const RAR = { common: 0, uncommon: 1, rare: 2, hidden: 3 } as const;
@@ -40,10 +47,12 @@ export function GraphView({
   onTrace?: () => void;
   onOpen: (id: string) => void;
 }) {
-  const box = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), scene = useRef<GraphScene | null>(null), fresh = useRef(true);
+  const box = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), scene = useRef<GraphScene | null>(null), fresh = useRef(true), /** made anew under the player's eyes: the view does not move */ stay = useRef(false);
   const touch = useCoarsePointer();
-  const [state, setState] = useState<'ready' | 'none'>('ready');
-  const [take, setTake] = useState(0);
+  /** how it is drawn: by the graphics card or by hand. A new object = the picture is made anew. */
+  const [how, setHow] = useState<{ byHand: boolean }>({ byHand: false });
+  /** when the picture was lost, how often 3D was asked for in vain, and where the eye was */
+  const luck = useRef<{ lost: number[]; tries: number; eye: GraphEye | null }>({ lost: [], tries: 0, eye: null });
   /** Whether the unfound show as points of light. */
   const [stars, setStars] = useState(() => { try { return localStorage.getItem(STARS) === '1'; } catch { return false; } });
   const space = useMemo(() => spaceOf(engine), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -82,21 +91,25 @@ export function GraphView({
       tags,
       hover: (id, x, y) => { const el = tip.current; if (!el) return; const show = id && !engine.has(id); el.style.display = show ? 'block' : 'none'; if (show) { el.style.transform = `translate3d(${x + 14}px, ${y + 14}px, 0)`; el.textContent = `Not found yet. ${engine.db.eras.find(e => e.id === engine.get(id)?.era)?.name ?? ''}`; } },
       pick: id => { setPicked(id); if (id) open.current(id); },
-      lost: () => window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 600),
-    });
-    if (!s) { setState('none'); return; }
-    scene.current = s; fresh.current = true; s.start();
+      lost: () => { const l = luck.current; l.lost.push(Date.now()); l.eye = scene.current?.eye() ?? l.eye; setHow({ byHand: true }); },
+    }, how.byHand);
+    // no 3D this time: by hand, then
+    if (!s) { if (!how.byHand) queueMicrotask(() => setHow(h => (h === how ? { byHand: true } : h))); return; }
+    scene.current = s; const l = luck.current; fresh.current = !l.eye; stay.current = !!l.eye; if (l.eye) s.look(l.eye); l.eye = null; s.start();
     if (process.env.NODE_ENV !== 'production') (window as unknown as { __graph?: unknown }).__graph = s;
-    return () => { scene.current = null; s.dispose(); host.replaceChildren(); };
-  }, [active, engine, space, take]);
+    // by hand: ask for the 3D picture again after a while, sooner when the player comes back to the page. In 3D: after a steady while all is forgiven
+    let clock = 0; const again = () => { window.clearTimeout(clock); if (document.hidden) return; if (canDraw3D()) { l.eye = s.eye(); setHow({ byHand: false }); } else { l.tries++; wait(); } }, wait = () => { clock = window.setTimeout(again, nextTry(l.tries, l.lost, Date.now())); }, back = () => { if (!document.hidden) { window.clearTimeout(clock); l.tries = 0; wait(); } };
+    if (how.byHand) { wait(); document.addEventListener('visibilitychange', back); } else clock = window.setTimeout(() => { l.tries = 0; l.lost = []; }, UNSTEADY_MS);
+    return () => { window.clearTimeout(clock); document.removeEventListener('visibilitychange', back); scene.current = null; s.dispose(); host.replaceChildren(); };
+  }, [active, engine, space, how]);
 
   useEffect(() => {
     const ready = new Set(engine.makeable().filter(n => !n.hidden).map(n => n.id));
     const s = scene.current; if (!s) return;
     s.setFound(engine.found, routes, ready); if (fresh.current) { fresh.current = false; s.fit(false, true); } // first look: what the player has
-  }, [engine, version, routes, space, take]);
-  useEffect(() => { scene.current?.setTrace(chosen, trace); if (chosen) scene.current?.flyTo(chosen); }, [chosen, trace, space, take]);
-  useEffect(() => { scene.current?.setStars(stars); try { localStorage.setItem(STARS, stars ? '1' : '0'); } catch { /* private window: it simply is not remembered */ } }, [stars, active, space, take]);
+  }, [engine, version, routes, space, how]);
+  useEffect(() => { scene.current?.setTrace(chosen, trace); if (chosen && !stay.current) scene.current?.flyTo(chosen); stay.current = false; }, [chosen, trace, space, how]);
+  useEffect(() => { scene.current?.setStars(stars); try { localStorage.setItem(STARS, stars ? '1' : '0'); } catch { /* private window: it simply is not remembered */ } }, [stars, active, space, how]);
   useEffect(() => { if (fitSignal) scene.current?.fit(); }, [fitSignal]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicked(null); };
@@ -110,7 +123,7 @@ export function GraphView({
       <div ref={box} className={css.stage} />
       <div ref={layer} className={css.tags} aria-hidden="true" />
       <div ref={tip} className={css.tip} />
-      {state === 'none' && <p className={css.none} role="alert">The 3D graph could not start. Turn on hardware acceleration in your browser settings, then reload the page. Your finds are safe, and the Archive lists them all.</p>}
+      {how.byHand && <p className={css.plain} role="status">Drawn by hand for now. The 3D picture comes back by itself.</p>}
 
       <div className={css.read} aria-live="polite">
         <h2>{n ? n.n : 'Your graph'}</h2>

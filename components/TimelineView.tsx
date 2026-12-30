@@ -68,6 +68,7 @@ export function TimelineView({
   const touch = useCoarsePointer();
   const [at, setAt] = useState(() => Math.max(0, road.end - 5));
   const [flat, setFlat] = useState(false);
+  const losses = useRef(0);
   const [take, setTake] = useState(0);
   const [touched, setTouched] = useState(false);
   const [drawn, setDrawn] = useState(false);
@@ -99,7 +100,7 @@ export function TimelineView({
     let last = -1e9; setDrawn(false);
     const s = createTimeScene(box.current, {
       frame: () => { if (last < -1e8) setDrawn(true); placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
-      lost: () => window.setTimeout(() => setTake(t => (t < 3 ? t + 1 : t)), 600),
+      lost: () => window.setTimeout(() => { if (++losses.current > 3) setFlat(true); else setTake(t => t + 1); }, 600), // lost again and again: the plain list, not a dead picture
       idle: () => setTouched(true), walk: setWalk,
     });
     if (!s) { setFlat(true); return; }

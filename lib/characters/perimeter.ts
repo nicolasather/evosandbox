@@ -13,6 +13,8 @@ interface Seg { len: number; x0: number; y0: number; x1: number; y1: number; r0:
 export interface Geo {
   W: number;
   H: number;
+  /** where the left wall stands: the edge of the inventory, or of the screen */
+  L: number;
   /** a margin kept clear of the screen edge, so a limb or a tail that reaches past its box still stays on screen */
   ins: number;
   /** creature size (the box is S x S) and half of it */
@@ -28,9 +30,9 @@ export interface Geo {
   starts: number[];
 }
 
-export const makeGeo = (W: number, H: number, S: number, ins = 0): Geo => {
+export const makeGeo = (W: number, H: number, S: number, ins = 0, L = 0): Geo => {
   // the loop is drawn inside a screen shrunk by `ins` on every side; feetOn() moves it back out to the real screen
-  const w = W - 2 * ins, hh = H - 2 * ins;
+  const w = W - L - 2 * ins, hh = H - 2 * ins;
   const h = S / 2;
   const A = Math.max(1, w - S), V = Math.max(1, hh - S), Q = (h * Math.PI) / 2;
   const segs: Seg[] = [
@@ -46,7 +48,7 @@ export const makeGeo = (W: number, H: number, S: number, ins = 0): Geo => {
   const starts: number[] = [];
   let acc = 0;
   for (const sg of segs) { starts.push(acc); acc += sg.len; }
-  return { W, H, ins, S, h, A, V, P: acc, segs, starts };
+  return { W, H, L, ins, S, h, A, V, P: acc, segs, starts };
 };
 
 const mod = (v: number, m: number) => ((v % m) + m) % m;
@@ -61,9 +63,9 @@ function locate(g: Geo, u: number): { i: number; f: number } {
 
 /** where the feet are on a segment, `f` of the way along it (0..1) */
 function feetOn(g: Geo, sg: Seg, f: number): { x: number; y: number } {
-  if (sg.cx === undefined || sg.cy === undefined) return { x: g.ins + sg.x0 + (sg.x1 - sg.x0) * f, y: g.ins + sg.y0 + (sg.y1 - sg.y0) * f };
+  if (sg.cx === undefined || sg.cy === undefined) return { x: g.L + g.ins + sg.x0 + (sg.x1 - sg.x0) * f, y: g.ins + sg.y0 + (sg.y1 - sg.y0) * f };
   const r = ((sg.r0 + (sg.r1 - sg.r0) * f) * Math.PI) / 180;
-  return { x: g.ins + sg.cx - g.h * Math.sin(r), y: g.ins + sg.cy + g.h * Math.cos(r) };
+  return { x: g.L + g.ins + sg.cx - g.h * Math.sin(r), y: g.ins + sg.cy + g.h * Math.cos(r) };
 }
 
 /** the feet's place on the loop for `s`, and the edge it is on */
@@ -135,7 +137,7 @@ export function nearestS(g: Geo, x: number, y: number, near: number): number {
       // a straight run: the exact foot of the perpendicular, held to the run's ends
       const vx = sg.x1 - sg.x0, vy = sg.y1 - sg.y0;
       const len2 = vx * vx + vy * vy || 1;
-      const f = Math.max(0, Math.min(1, ((x - g.ins - sg.x0) * vx + (y - g.ins - sg.y0) * vy) / len2));
+      const f = Math.max(0, Math.min(1, ((x - g.L - g.ins - sg.x0) * vx + (y - g.ins - sg.y0) * vy) / len2));
       const p = feetOn(g, sg, f);
       const d = Math.hypot(x - p.x, y - p.y);
       if (d < best.d) best = { d, s: g.starts[i] + f * sg.len };
@@ -152,6 +154,6 @@ export function nearestS(g: Geo, x: number, y: number, near: number): number {
 
 /** The closest `s` to `near` that puts the feet on the floor at horizontal position x (for walking to a thing on the ground). */
 export function bottomS(g: Geo, x: number, near: number): number {
-  const u = Math.max(0, Math.min(g.A, x - g.ins - g.h));
+  const u = Math.max(0, Math.min(g.A, x - g.L - g.ins - g.h));
   return u + g.P * Math.round((near - u) / g.P);
 }

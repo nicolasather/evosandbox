@@ -64,6 +64,12 @@ describe('animator', () => {
     const dur = (animate: jest.Mock) => animate.mock.calls.map(c => (c as unknown as [unknown, { duration: number }])[1].duration);
     expect(Math.max(...dur(root.animate as unknown as jest.Mock))).toBeLessThanOrEqual(240);
   });
+  it('a clip that goes round for ever ends after its rounds when it is played as one thing among others (Orra used to be stuck in it for good)', async () => {
+    const once = rigDom(), p = playClip(once.root, getClip('idle-tail-sway')!, { char: 'orra', unit: 84, rounds: 2 });
+    const turns = (m: jest.Mock) => m.mock.calls.map(c => (c as unknown as [unknown, { iterations: number }])[1].iterations); expect(turns(once.animate).every(n => n === 2)).toBe(true);
+    once.made.forEach(a => a.resolve()); await expect(p.finished).resolves.toBe('done');
+    const ever = rigDom(); playClip(ever.root, getClip('idle-breathe')!, { char: 'orra', unit: 84 }); expect(turns(ever.animate).every(n => n === Infinity)).toBe(true);
+  });
   it('retargets one clip differently for each creature', () => {
     const a = rigDom(); const b = rigDom();
     playClip(a.root, getClip('jump-big')!, { char: 'vex', unit: 80 }); playClip(b.root, getClip('jump-big')!, { char: 'orra', unit: 80 });

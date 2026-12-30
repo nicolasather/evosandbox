@@ -39,8 +39,8 @@ class Pieces {
 }
 
 const WORDS: Record<'pop' | 'hot' | 'wet' | 'cling' | 'tickle' | 'glass' | 'burst', Record<'kip' | 'vex' | 'orra', string>> = {
-  pop: { kip: 'Oh no oh no oh nooo!', vex: 'Who left that there?!', orra: 'Sudden loss of pressure!' }, hot: { kip: 'Warm! Going up!', vex: 'Hot air. Naturally.', orra: 'Warm air rises. Confirmed.' }, wet: { kip: 'Glub. Heavy.', vex: 'I am dripping.', orra: 'Ballast taken on.' },
-  cling: { kip: 'It likes me!', vex: 'Get off me.', orra: 'Static. How charming.' }, tickle: { kip: 'Hihi! That tickles!', vex: 'Stop. Hah. Stop.', orra: 'Ha! Noted: ticklish.' }, glass: { kip: 'Careful, careful…', vex: 'Nobody breathe.', orra: 'Fragile. Very slowly.' }, burst: { kip: 'My bubble!', vex: 'Rude.', orra: 'Surface tension exceeded.' },
+  pop: { kip: 'Ah. That was sharp.', vex: 'WHEEEEEE!', orra: 'Sudden loss of pressure!' }, hot: { kip: 'Warm. Going up.', vex: 'Up! Up! UP!', orra: 'Warm air rises. Confirmed.' }, wet: { kip: 'Getting heavy.', vex: 'Splish splash!', orra: 'Ballast taken on.' },
+  cling: { kip: 'It sticks. Hello.', vex: 'New best friend!', orra: 'Static. How charming.' }, tickle: { kip: 'That tickles.', vex: 'Hahaha! Tickly!', orra: 'Ha! Noted: ticklish.' }, glass: { kip: 'Careful, careful…', vex: 'Shhh! Tiny bounces only!', orra: 'Fragile. Very slowly.' }, burst: { kip: 'There it goes.', vex: 'Pop! Best part!', orra: 'Surface tension exceeded.' },
 };
 
 /** Three deep breaths. Little strokes of air run into its mouth, and each breath makes it rounder. */

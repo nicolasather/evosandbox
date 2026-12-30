@@ -41,19 +41,19 @@ export const TRICKS: readonly TrickDef[] = [
   T('pointer-orbit', 'Circles the pointer like a moon', 'any', [1.8, 1.2, 2], 'You are my planet!', 'Dizzy yet?', 'Stable orbit.'),
   T('rewind', 'Falls flat, then runs the film backwards', 'any', [1.4, 1.8, 1.6], 'Undo! Undo!', 'That never happened.', 'Reversing.'),
   T('tilt-stomp', 'Lands so hard that the picture leans', 'any', [1.8, 1.8, 0.3], 'Was that me?', 'Heavy metal.', 'Seismic.', 100_000),
-  T('item-parkour', 'Hops across the bench from piece to piece', ['work'], [3, 3, 1.2], 'The floor is lava!', 'Too easy.', 'Stepping stones.'),
-  T('item-tow', 'Ropes a piece and tows it', ['work'], [2.4, 2, 1], 'Yee-haw!', 'Come here, you.', 'Retrieving sample.'),
+  T('item-parkour', 'Hops across the bench from piece to piece', ['work'], [3, 3, 1.2], 'One at a time.', 'The floor is LAVA!', 'Stepping stones.'),
+  T('item-tow', 'Ropes a piece and tows it', ['work'], [2.4, 2, 1], 'Come along, you.', 'Yee-haw! Giddy up!', 'Retrieving sample.'),
   T('graph-swing', 'Swings from find to find on a thread', ['graph'], [4, 4.4, 2.4], 'Wheeee!', 'Webs are easy.', 'Following the links.'),
   T('graph-stars', 'Joins the finds into a star picture', ['graph'], [3, 2.4, 4.4], 'I made a crab!', 'Looks like me.', 'The Great Archivist.'),
-  T('card-flip', 'Runs along the cards and flips each one', ['arch'], [4, 3.6, 2], 'Flip flip flip!', 'Checking for me.', 'Verso inspected.'),
+  T('card-flip', 'Runs along the cards and flips each one', ['arch'], [4, 3.6, 2], 'Just having a look.', 'Flip! Flip! FLIP!', 'Verso inspected.'),
   T('card-domino', 'Tips one card and they all go', ['arch'], [3.4, 4.4, 1], 'Timber!', 'Beautiful.', 'Order will return.'),
-  T('card-peek', 'Hides behind the cards and pops up', ['arch'], [4, 3.4, 2], 'Peekaboo!', 'Not here.', 'Filed under O.'),
+  T('card-peek', 'Hides behind the cards and pops up', ['arch'], [4, 3.4, 2], 'Only me.', 'Peekaboo! Got you!', 'Filed under O.'),
   T('time-ride', 'Rides a card down the road', ['time'], [4, 3.6, 2.4], 'Next stop: now!', 'Drive faster.', 'Through the ages.', 40_000),
   T('time-horizon', 'Runs off to the horizon and back', ['time'], [3.4, 3.4, 2], 'I saw the past!', 'Been there.', 'A brief excursion.', 50_000),
   T('museum-statue', 'Stands still as an exhibit', ['museum'], [3.4, 3, 4], 'Shh. I am art.', 'Priceless.', 'Do not touch.', 50_000),
   T('museum-lasers', 'Gets past the museum’s laser beams', ['museum'], [3, 4.6, 1.4], 'Tiptoe, tiptoe.', 'Child’s play.', 'Security adequate.', 50_000),
   T('museum-portrait', 'Has its portrait hung', ['museum'], [3, 3.4, 3], 'My good side!', 'Hang it higher.', 'A fair likeness.', 50_000),
-  T('earth-moon', 'Goes round the world like a moon', ['kardashev'], [4, 3.4, 5], 'I am the moon!', 'Smaller than I thought.', 'Period: six seconds.', 40_000),
+  T('earth-moon', 'Goes round the world like a moon', ['kardashev'], [4, 3.4, 5], 'Round we go.', 'I am the moon! Wheee!', 'Period: six seconds.', 40_000),
   T('earth-meteor', 'Comes down like a meteor', ['kardashev'], [4, 4.6, 1], 'Incomiiing!', 'Impact is my style.', 'Small extinction.', 40_000),
   // really stuck: it stays there, asking for help, until the player has clicked it free (or it has had enough and gets out by itself)
   T('stuck-floor', 'Goes through the floor and gets wedged', 'any', [2, 1.4, 0.6], 'Stuck! Pull me out!', 'Pull. Now. Please.', 'Assistance required.', 90_000),
@@ -78,20 +78,23 @@ export const TRICKS: readonly TrickDef[] = [
   T('time-age', 'Lives a whole life in eight seconds', ['time'], [3, 2.6, 3], 'I grew up so fast!', 'I got better with age.', 'A complete life cycle.', 70_000),
   T('museum-heist', 'Comes down from the ceiling on a rope', ['museum'], [2.4, 4, 1.4], 'Nobody saw me, right?', 'In and out.', 'A quiet inspection.', 70_000),
   // on the ground, with something that is really there (scenes.ts)
-  T('burrow', 'Digs itself in here and comes up over there', ['work'], [3, 2, 0.4], 'Back in a minute!', 'Below. Quicker.', 'Subsoil survey.', 150_000),
-  T('sand-drawing', 'Draws in the sand with a stick', ['work'], [2.4, 1.4, 2.4], 'Hold still, sand!', 'My best side.', 'A field sketch.', 150_000),
-  T('pebble', 'Kicks a pebble along', ['work'], [3, 2.4, 0.4], 'My pebble!', 'Watch this.', 'Friction, demonstrated.', 150_000),
-  T('stargaze', 'Finds itself among the stars', ['work'], [1.4, 0.8, 2.4], 'That one looks like me!', 'Obviously, that is me.', 'I shall name it.', 200_000),
-  T('nap', 'Has a nap where it stands', ['work'], [1.2, 1.4, 1], 'Just five minutes.', 'Do not touch anything.', 'Resting my eyes.', 240_000),
-  T('field-study', 'Looks closely at the nearest piece', ['work'], [1.6, 1, 3], 'Ooh, what is it?', 'I have seen better.', 'Fascinating.', 120_000),
-  T('high-five', 'Walks over for a high five', ['work'], [2, 1, 1], 'Up here!', 'Fine. Once.', 'Contact.', 150_000),
-  T('dust-off', 'Shakes the dust out of its shell', ['work'], [1.4, 1.8, 1], 'So much sand.', 'Dust. Everywhere.', 'Better.', 150_000),
+  T('burrow', 'Digs itself in here and comes up over there', ['work'], [3, 2, 0.4], 'Back in a minute.', 'Secret tunnel!', 'Subsoil survey.', 150_000),
+  T('sand-drawing', 'Draws in the sand with a stick', ['work'], [2.4, 1.4, 2.4], 'I like drawing.', 'Ta-da! Masterpiece!', 'Figure one. A sketch.', 150_000),
+  T('pebble', 'Kicks a pebble along', ['work'], [3, 2.4, 0.4], 'My pebble.', 'GOOOAL!', 'Friction, demonstrated.', 150_000),
+  T('stargaze', 'Finds itself among the stars', ['work'], [1.4, 0.8, 2.4], 'That one looks like me.', 'I could jump there!', 'I know their names.', 200_000),
+  T('nap', 'Has a nap where it stands', ['work'], [1.2, 1.4, 1], 'Just five minutes.', 'Out of battery. Zzz.', 'Resting my eyes.', 240_000),
+  T('field-study', 'Looks closely at the nearest piece', ['work'], [1.6, 1, 3], 'Hm, what is this?', 'Ooh! Shiny!', 'Fascinating.', 120_000),
+  T('high-five', 'Walks over for a high five', ['work'], [2, 1, 1], 'Up here.', 'High five! Higher!', 'Contact.', 150_000),
+  T('dust-off', 'Shakes the dust out of its shell', ['work'], [1.4, 1.8, 1], 'So much sand.', 'Shake it! Shake it!', 'Better.', 150_000),
   // off the ground, among the pieces that float there (float.ts)
-  T('balloon', 'Blows itself up like a balloon and floats off', ['work'], [2.6, 1.8, 1], 'Deep breath!', 'I am not inflated. Usually.', 'Displacing some air.', 240_000),
-  T('bubble-ride', 'Goes up in a soap bubble and runs in it', ['work'], [1.2, 0.8, 1], 'Look, I am rolling!', 'My private sphere.', 'A closed environment.', 300_000),
-  T('moon-hop', 'Hops from piece to piece, light as on the moon', ['work'], [1.4, 1.4, 0], 'Boing… boing…', 'One small step.', 'One sixth gravity.', 240_000),
-  T('string-lift', 'Is taken up by a piece on a string', ['work'], [1.2, 1.2, 0.4], 'Take me up!', 'Taxi.', 'An aerial survey.', 240_000),
-  T('jelly-swim', 'Swims through the air between the pieces', ['work'], [0, 0, 2.6], 'Swim, swim!', 'I do not swim.', 'The air is lovely.', 180_000),
+  T('balloon', 'Blows itself up like a balloon and floats off', ['work'], [2.6, 1.8, 1], 'Deep breath.', 'Watch me go BIG!', 'Displacing some air.', 240_000),
+  T('bubble-ride', 'Goes up in a soap bubble and runs in it', ['work'], [1.2, 0.8, 1], 'Oh, it rolls.', 'Hamster ball!', 'A closed environment.', 300_000),
+  T('moon-hop', 'Hops from piece to piece, light as on the moon', ['work'], [1.4, 1.4, 0], 'Slowly does it.', 'Moon boots!', 'One sixth gravity.', 240_000),
+  T('string-lift', 'Is taken up by a piece on a string', ['work'], [1.2, 1.2, 0.4], 'Going up.', 'Taxi! Up, please!', 'An aerial survey.', 240_000),
+  T('jelly-swim', 'Swims through the air between the pieces', ['work'], [0, 0, 2.6], 'I would rather walk.', 'Swim? I bounce!', 'The air is lovely.', 180_000),
+  // each in its own way (gait.ts): the red one jumps from thing to thing, the blue one floats up to one and studies it
+  T('spring-tour', 'Jumps from piece to piece, and off the walls', ['work'], [0, 3, 0], 'I will take the stairs.', 'Boing! Boing! BOING!', 'Elastic potential. Charming.', 40_000),
+  T('hover-study', 'Floats up to a piece and takes notes', ['work'], [0, 0, 3], 'What does it say?', 'Boring! Bouncy, though?', 'Hold still, please. Science.', 45_000),
   T('earth-comet', 'Rides a rock past the planet', ['kardashev'], [3, 3, 2], 'Hold on tight!', 'Make a wish.', 'Period: nine seconds.', 60_000),
 ];
 /** These take the whole picture with them: the lights go out, a heading loses its letters, the page leans. Good to look up at, bad to be
@@ -559,7 +562,7 @@ export async function runTrick(id: TrickId, p: TrickPort): Promise<void> {
       return;
     }
     case 'item-tow': return lasso(p, say);
-    case 'burrow': case 'sand-drawing': case 'pebble': case 'stargaze': case 'nap': case 'field-study': case 'high-five': case 'dust-off': return runScene(id, p, say);
+    case 'burrow': case 'sand-drawing': case 'pebble': case 'stargaze': case 'nap': case 'field-study': case 'high-five': case 'dust-off': case 'spring-tour': case 'hover-study': return runScene(id, p, say);
     case 'balloon': case 'bubble-ride': case 'moon-hop': case 'string-lift': case 'jelly-swim': return roomToFloat(p) ? runFloat(id, p, say) : runScene('dust-off', p, () => p.say(trickOf('dust-off')!.say[p.c]));
 
     /* ── the graph ── */

@@ -34,8 +34,8 @@ function fake(clips: string[], tab: Tab, roll: number, seen: Pose[], stopAt = In
 
 describe('tricks with the screen', () => {
   const tabs: Tab[] = ['work', 'graph', 'arch', 'time', 'museum', 'kardashev', 'panel'];
-  it('there are sixty-six, and every tab has some of its own', () => {
-    expect(new Set(TRICKS.map(t => t.id)).size).toBe(66); expect(TRICKS).toHaveLength(66);
+  it('there are sixty-eight, and every tab has some of its own', () => {
+    expect(new Set(TRICKS.map(t => t.id)).size).toBe(68); expect(TRICKS).toHaveLength(68);
     for (const tab of tabs) expect(TRICKS.filter(t => t.tabs !== 'any' && t.tabs.includes(tab)).length).toBeGreaterThanOrEqual(2);
     for (const t of TRICKS) for (const who of CHARACTER_IDS) expect(t.say[who].split(' ').length).toBeLessThanOrEqual(6);
   });
