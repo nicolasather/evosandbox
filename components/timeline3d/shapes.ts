@@ -10,7 +10,7 @@ export const M = { plain: 0, house: 1, office: 2, glass: 3, lamp: 4, fire: 5, co
 /** what is on a card of leaves; the same numbers are in materials.ts */
 export const SPRAY = { broad: 0, needle: 1, frond: 2, small: 3, blossom: 4 } as const;
 /** the same numbers are in materials.ts, with roughness, metal and pattern */
-export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14, porcelain: 15, bronze: 16, chrome: 17, /** clothes: matt, with a soft edge of light */ fabric: 18, skin: 19, /** clothes in a colour of the wearer's own */ dyed: 20, /** shines by itself, more at night */ glow: 21 } as const;
+export const FINISH = { plain: 0, wood: 1, stone: 2, brick: 3, tile: 4, slate: 5, plaster: 6, concrete: 7, metal: 8, paint: 9, gold: 10, straw: 11, ice: 12, marble: 13, /** cars: each has a colour of its own */ body: 14, porcelain: 15, bronze: 16, chrome: 17, /** clothes: matt, with a soft edge of light */ fabric: 18, skin: 19, /** clothes in a colour of the wearer's own */ dyed: 20, /** shines by itself, more at night */ glow: 21, bark: 22, /** the coat of an animal */ fur: 23, /** plates of a hull, bolted together */ plates: 24, /** living rock */ rock: 25 } as const;
 const MADE: Record<string, readonly string[]> = {
   wood: ['#6f5238', '#46362a', '#77543c', '#7c6242', '#6b4a3c', '#6b4a34', '#54483d', '#33241a', '#2c2017'], stone: ['#a9a294', '#8c867a', '#d2bd94', '#c4b184', '#b9ae97', '#d2bb88', '#d5c39c'], marble: ['#d8d2c2', '#e6e2d6', '#e6e4da', '#dedcd4'],
   brick: ['#8d4a35', '#74402f'], tile: ['#a5512f'], slate: ['#4d5158'], plaster: ['#cfc3a4', '#b08c5c', '#9a784c', '#a47c4e', '#8f7046'], concrete: ['#9d9a93', '#c9c6bd', '#d9d7cf', '#4a4d50', '#30353a'], metal: ['#3e4146', '#8d949b', '#a0442f', '#8d9194', '#22252a', '#c9cdce', '#33373b'], gold: ['#b99a4d'], straw: ['#a88d4e', '#7d6a3c', '#a98860', '#7d7440', '#6a6a38'], ice: ['#cfe4f2', '#b4d3e8', '#eef6fb'], paint: ['#e8e6df', '#e4e6e6', '#e4e6e4', '#e8eeee'],
@@ -181,13 +181,13 @@ export class Kit {
   geometry(): THREE.InstancedBufferGeometry {
     const from = [this.p, this.n, this.c, this.m], count = this.p.length / 3, all = new Float32Array(count * 12), bits = new Int32Array(all.buffer);
     for (let i = 0; i < count; i++) for (let a = 0; a < 4; a++) for (let k = 0; k < 3; k++) all[i * 12 + a * 3 + k] = from[a][i * 3 + k] + 0;
-    let size = 64; while (size < count * 2) size *= 2; const table = new Int32Array(size).fill(-1), solid: number[] = [], clear: number[] = []; let many = 0;
+    let size = 64; while (size < count * 2) size *= 2; const table = new Int32Array(size).fill(-1), solid: number[] = [], clear: number[] = [], spray: number[] = []; let many = 0;
     for (let i = 0; i < count; i++) {
       const o = i * 12; let h = 2166136261; for (let k = 0; k < 12; k++) h = Math.imul(h ^ bits[o + k], 16777619) ^ (h >>> 13); let at = (h ^ (h >>> 15)) & (size - 1);
       for (; ; at = (at + 1) & (size - 1)) { const j = table[at]; if (j < 0) { table[at] = many; if (many !== i) bits.copyWithin(many * 12, o, o + 12); many++; break; } let same = true; for (let k = 0; k < 12 && same; k++) same = bits[j * 12 + k] === bits[o + k]; if (same) break; }
-      (this.m[i * 3] === M.clear ? clear : solid).push(table[at]);
+      (this.m[i * 3] === M.clear ? clear : this.m[i * 3] === M.spray ? spray : solid).push(table[at]);
     }
     const g = new THREE.InstancedBufferGeometry(), part = (a: number) => { const x = new Float32Array(many * 3); for (let i = 0; i < many; i++) for (let k = 0; k < 3; k++) x[i * 3 + k] = all[i * 12 + a * 3 + k]; return new THREE.BufferAttribute(x, 3); };
-    g.setAttribute('position', part(0)); g.setAttribute('normal', part(1)); g.setAttribute('tint', part(2)); g.setAttribute('mat', part(3)); g.setIndex(solid); if (clear.length) g.userData.clear = clear; return g;
+    g.setAttribute('position', part(0)); g.setAttribute('normal', part(1)); g.setAttribute('tint', part(2)); g.setAttribute('mat', part(3)); g.setIndex(solid); if (clear.length) g.userData.clear = clear; if (spray.length) g.userData.spray = spray; return g;
   }
 }

@@ -39,10 +39,7 @@ void main(){vec3 p=vW,P=vec3(p.x,p.y-bend(p.z),-p.z),V=normalize(cameraPosition-
  float froth=wn(q*4.3+vec2(0.,-uTime*.7))*.6+wn(q*9.+vec2(uTime*.3,-uTime))*.4,line=smoothstep(.34,.0,deep-.1*sin(uTime*.8+p.z*.6+froth*3.));float foam=line*smoothstep(.38,.72,froth+.25*line)*(1.-cold);c=mix(c,vec3(.72,.76,.76)*(.1+uDay*(.45+.55*sh)),foam*.75*fine);
  /* ice: milky, with cracks, still a mirror at a flat angle */
  if(cold>.01){float cr=min(abs(wn(q*.5)-.5),abs(wn(q*1.1+9.)-.5));vec3 ice=mix(vec3(.36,.46,.54),vec3(.6,.67,.72),wn(q*.35))*(.1+uDay*(.5+.6*sh));ice=mix(ice,vec3(.75,.82,.88)*(.1+uDay),smoothstep(.02,.0,cr)*.6);ice=mix(ice,back,F*.7+.05);c=mix(c,ice,cold*.88);}
- c=air(c,vD,0.);gl_FragColor=vec4(c,uSee>.5?1.:clamp(.35+F+(1.-lose.g)*.9,0.,1.));
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
-}`;
+ c=air(c,vD,0.);gl_FragColor=vec4(c,uSee>.5?1.:clamp(.35+F+(1.-lose.g)*.9,0.,1.));gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;
 
 /** the road once more, a hair higher: only where it is wet is there anything of it to see */
 export const RAIN_VERT = /* glsl */ `out vec3 vW; out float vD,vE; ${LAND} uniform vec2 uAt; void main(){float z=uAt.y+position.y*60.+pow(position.y,3.)*150.-10.;float w=age(z,2.).z*6.+2.2;vec3 p=vec3(rx(z)+position.x*w,0.,z);p.y=ry(z)+.035+.0009*max(z-uZ,0.);vE=position.x*w;vW=p;vD=z-uZ;p.y-=bend(p.z);p.z=-p.z;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
@@ -57,7 +54,4 @@ void main(){vec3 p=vW;vec4 C=age(p.z,2.);float kind=C.y*8.,w=C.z*6.,snow=age(p.z
  vec3 P=vec3(p.x,p.y-bend(p.z),-p.z),V=normalize(cameraPosition-P);float rough=(1.-smoothstep(.55,.66,pool))*(1.-light);vec2 g=(vec2(wn(p.xz*vec2(26.,9.)),wn(p.xz*vec2(24.,8.)+5.))-.5)*mix(.012,.12,rough)*(1.-.92*light);vec3 N=normalize(vec3(g.x,1.,g.y)),R=reflect(-V,N);R.y=abs(R.y)+.003;R=normalize(R);
  float F=.03+.97*pow(1.-max(dot(N,V),.02),4.),jit=.5;vec4 m=mirror(P+vec3(0.,.03,0.),R,jit);vec3 c=mix(env(R,.08+.2*rough),m.rgb,m.a);
  vec3 H=normalize(uSunW+V);c+=sunny()*min(pow(max(dot(N,H),0.),700.)*4.,5.)*(1.-.55*light)*shade(P,vec3(0.,1.,0.));
- c=air(c,vD,0.);gl_FragColor=vec4(c,clamp(F*mix(1.6,1.9,light)+.06,0.,1.)*wet*.95);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
-}`;
+ c=air(c,vD,0.);gl_FragColor=vec4(c,clamp(F*mix(1.6,1.9,light)+.06,0.,1.)*wet*.95);gl_FragColor.rgb=shown(gl_FragColor.rgb);}`;

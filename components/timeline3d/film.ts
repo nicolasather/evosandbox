@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { FILM } from './materials';
 
 /* THE DEVELOPING OF THE PICTURE. The scene is drawn in linear light into a picture that can be brighter than white; from there:
      bloom         what is brighter than white runs over into its surroundings
@@ -39,17 +40,15 @@ export function createFilm(renderer: THREE.WebGLRenderer, u: { tSeen: THREE.IUni
  float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,s=0.,R=clamp(1.6/(-p.z*uHalf.y),.006,.22);for(int i=0;i<12;i++){float r=(float(i)+.5)/12.;a+=2.39996;vec2 q=vUv+vec2(cos(a)*uHalf.y/uHalf.x,sin(a))*r*R*.5;vec3 v=at(q)-p;float l=length(v);s+=max(dot(v,n)/(l+1e-4)-.09-.0012*-p.z,0.)*smoothstep(2.6,.5,l);}
  gl_FragColor=vec4(vec3(mix(clamp(1.-s*.25,.08,1.),1.,smoothstep(50.,95.,-p.z))),1.);}`, { tDepth: depth, uLens: lens, uHalf: { value: new THREE.Vector2(1, 1) } });
   const dim = pass('void main(){float s=0.;for(int x=0;x<2;x++)for(int y=0;y<2;y++)s+=textureLod(tMap,vUv+(vec2(float(x),float(y))*2.-1.)*uStep,0.).r;s*=.25;gl_FragColor=vec4(mix(vec3(1.),vec3(s,s*1.01,min(s*1.04,1.)),.92),1.);}', {}); Object.assign(dim, { blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, transparent: true });
-  const finish = pass(`${DEPTH} uniform sampler2D tBloom,tSoft,tRays; uniform vec3 uHaze,uSunW; uniform float uDay,uTime,uFull,uSunny,uGlow,uCrisp,uAir; uniform vec3 uSun;
+  const finish = pass(`${DEPTH} ${FILM} uniform sampler2D tBloom,tSoft,tRays; uniform vec3 uHaze,uSunW; uniform float uDay,uTime,uFull,uSunny,uGlow,uCrisp,uAir; uniform vec3 uSun;
 void main(){vec3 c=textureLod(tMap,vUv,0.).rgb;if(uCrisp>.5){vec3 m=min(c,vec3(4.)),b=(min(textureLod(tMap,vUv+vec2(uStep.x,0.),0.).rgb,vec3(4.))+min(textureLod(tMap,vUv-vec2(uStep.x,0.),0.).rgb,vec3(4.))+min(textureLod(tMap,vUv+vec2(0.,uStep.y),0.).rgb,vec3(4.))+min(textureLod(tMap,vUv-vec2(0.,uStep.y),0.).rgb,vec3(4.)))*.25;c=max(c+(m-b)*.42,c*.55);}if(uFull>.5){vec4 s=textureLod(tSoft,vUv,0.);c=mix(c,s.rgb,smoothstep(.1,.5,max(s.a,abs(soft(dist(vUv))))));}
  c+=textureLod(tBloom,vUv,0.).rgb*uGlow;vec3 warm=mix(vec3(1.,.5,.24),vec3(1.,.88,.68),smoothstep(.12,.5,uSunW.y));if(uFull>.5)c+=warm*textureLod(tRays,vUv,0.).r*uSunny;
  /* the air between here and there is lit too, most towards the sun */ if(uCrisp>.5){float z=dist(vUv),f=1.-exp(-min(z,420.)*.0042);vec2 q=(vUv-uSun.xy)*vec2(1.5,1.);c+=warm*f*uAir*(uSun.z*exp(-dot(q,q)*2.6)*.15+.008)*smoothstep(.1,.5,uDay)*(z>uLens.y*.98?.35:1.);}
  vec2 e=(vUv-.5)*vec2(1.,.86);c*=1.-dot(e,e)*.62;gl_FragColor=vec4(c,1.);
- #include <tonemapping_fragment>
- c=gl_FragColor.rgb;float l=dot(c,vec3(.2126,.7152,.0722));vec3 air=uHaze/max(max(uHaze.r,max(uHaze.g,uHaze.b)),.02);
+ c=film(c);float l=dot(c,vec3(.2126,.7152,.0722));vec3 air=uHaze/max(max(uHaze.r,max(uHaze.g,uHaze.b)),.02);
  c=mix(vec3(l),c,1.12);c*=mix(mix(vec3(.9,.98,1.13),vec3(.86,.96,1.2),1.-uDay),mix(vec3(1.),air*1.06+.02,.32),smoothstep(.0,.42,l));c=mix(c,c*c*(3.-2.*c),.22);gl_FragColor=vec4(max(c,0.),1.);
- #include <colorspace_fragment>
+ gl_FragColor.rgb=screen(gl_FragColor.rgb);
  float g=fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor.rgb+=g*(.022-.012*l);}`, { tDepth: depth, uLens: lens, tBloom: { value: null }, tSoft: { value: focus.texture }, tRays: { value: rays.texture }, uFull: { value: 1 }, uSunny: { value: 0 }, uGlow: { value: 0.5 }, uCrisp: { value: 1 }, uAir: u.uAir, uSun: { value: new THREE.Vector3() }, uHaze: u.uHaze, uSunW: u.uSunW, uDay: u.uDay, uTime: u.uTime });
-  finish.toneMapped = true;
   const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
   const sheet = new THREE.Mesh(tri, finish), flat = new THREE.Scene(), eye = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); sheet.frustumCulled = false; flat.add(sheet);
   const run = (m: THREE.ShaderMaterial, from: THREE.Texture, to: THREE.WebGLRenderTarget | null, w: number, h: number) => { m.uniforms.tMap.value = from; m.uniforms.uStep.value.set(1 / w, 1 / h); sheet.material = m; renderer.setRenderTarget(to); renderer.render(flat, eye); };

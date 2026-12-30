@@ -20,7 +20,7 @@ export interface Species {
 }
 export function tree(o: Species, seed = 1): Kit {
   const b = new Kit(), r = dice(seed), near = isFine(), kind = o.kind ?? SPRAY.broad, lean: V = [(r() - 0.5) * (o.bend ?? 0.3), (r() - 0.5) * (o.bend ?? 0.3), 0], fork: V = [lean[0], lean[1], o.trunk];
-  b.as('wood');
+  b.as('bark');
   if (near) { const mid: V = [lean[0] * 0.3, lean[1] * 0.3, o.trunk * 0.5]; b.bar([0, 0, -0.25], mid, o.thick * 1.25, o.bark, 0, o.thick * 0.86).bar(mid, fork, o.thick * 0.86, o.bark, 0, o.thick * 0.7); for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(); b.bar([Math.cos(a) * o.thick * 1.25, Math.sin(a) * o.thick * 1.25, -0.2], [Math.cos(a) * o.thick * 0.2, Math.sin(a) * o.thick * 0.2, o.thick * 1.5], o.thick * 0.5, o.bark, 0, o.thick * 0.24); } }
   else b.bar([0, 0, -0.2], fork, o.thick * 1.2, o.bark, 0, o.thick * 0.75);
   // boughs reach for places in the crown; around those the leaves are thickest
@@ -46,7 +46,7 @@ export function tree(o: Species, seed = 1): Kit {
 }
 /** needles in tiers, each hanging a little */
 export function conifer(bark: string, leaf: readonly string[], h: number, r: number, tiers: number, seed = 1, from = 0.14): Kit {
-  const b = new Kit(), q = dice(seed), near = isFine(), many = near ? tiers : Math.round(tiers * 0.5); b.as('wood').bar([0, 0, -0.2], [0, 0, h * 0.94], r * 0.17, bark, 0, 0.03).as();
+  const b = new Kit(), q = dice(seed), near = isFine(), many = near ? tiers : Math.round(tiers * 0.5); b.as('bark').bar([0, 0, -0.2], [0, 0, h * 0.94], r * 0.17, bark, 0, 0.03).as();
   for (let i = 0; i < many; i++) {
     const t = i / (many - 1), z = h * (from + (0.97 - from) * t), R = r * (1 - t) ** 0.86 + 0.07, n = Math.max(3, Math.round((near ? 9 : 5) * (0.35 + 0.65 * (1 - t))));
     for (let j = 0; j < n; j++) {
@@ -59,7 +59,7 @@ export function conifer(bark: string, leaf: readonly string[], h: number, r: num
 }
 /** a bare stem with a head of long leaves */
 export function palm(bark: string, leaf: readonly string[], h: number, L: number, seed = 1): Kit {
-  const b = new Kit(), q = dice(seed), near = isFine(), n = near ? 7 : 3; b.as('wood'); let p: V = [0, 0, -0.2]; const top: V = [0.55, 0.12, h];
+  const b = new Kit(), q = dice(seed), near = isFine(), n = near ? 7 : 3; b.as('bark'); let p: V = [0, 0, -0.2]; const top: V = [0.55, 0.12, h];
   for (let i = 1; i <= n; i++) { const t = i / n, c: V = [top[0] * t * t, top[1] * t, h * t]; b.bar(p, c, 0.3 - 0.1 * t, bark, 0, 0.27 - 0.1 * t); p = c; } b.as();
   const m = near ? 17 : 9; for (let i = 0; i < m; i++) {
     const a = i * GOLD, up = 0.75 - (i / m) * 1.15, d: V = [Math.cos(a), Math.sin(a), 0], w = L * 0.24, col = shade(leaf[i % leaf.length], 0.8 + 0.3 * q()); let at: V = top, dir = unit([d[0], d[1], up]); const parts = near ? 4 : 2, len = L / parts;
