@@ -27,10 +27,9 @@ export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...o
       <p data-g="hint">Drag to turn, scroll to zoom. Click a name or a star to go there.</p>
       <div data-g="foot">
         <div data-g="row">
-          <button data-g="play" type="button" onClick={onPlayPress}>{playing ? 'Pause' : 'Play the road to 3'}</button>
+          {/* one box to go anywhere; a click into it offers well-known places, and what is known and what is a guess */}
           <div data-g="ask"><input data-g="find" type="search" placeholder="Find a star, planet or nebula" aria-label="Find a star, planet or nebula" autoComplete="off" spellCheck={false} /><div data-g="found" hidden /></div>
-          <nav data-g="go" aria-label="Places"><button data-g="all" type="button" disabled>Whole galaxy</button></nav>
-          <button data-g="how" className="how" type="button" aria-expanded="false">What is a guess?</button>
+          {playing && <button data-g="play" type="button" onClick={onPlayPress}>Pause</button>}
         </div>
       </div>
       <section data-g="why" hidden>

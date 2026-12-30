@@ -53,12 +53,16 @@
 .root[data-visit='down'] .read, .root[data-visit='down'] .scale, .root[data-visit='down'] .credit { display: none; }
 
 .root { --edge: clamp(20px, 3vw, 44px); }
-.root[data-doors] { --turn-x: 122px; } .root[data-doors='run'] { --turn-x: 214px; }
+.root[data-doors] { --turn-x: 316px; } .root[data-doors='run'] { --turn-x: 408px; }
+/* the heat map needs the room under the scale */
+.root[data-crowd] .read > :not(h2):not(.k):not(.lead):not(.year), .root[data-crowd] .next, .root[data-crowd] .hint { display: none; }
 /* one door to every other place of the tab; it opens upwards, and the list says what each is */
 .doors { position: absolute; z-index: 6; left: var(--edge); bottom: 150px; display: flex; gap: 8px; }
 .doors > button { min-height: 40px; padding: 7px 16px; font: 700 15.5px var(--fs-ui); color: #1a1409; background: #f3cf9d; border: 1px solid #f3cf9d; cursor: pointer; }
 .doors > button:first-of-type { width: 112px; padding-inline: 0; }
 .doors > button + button { width: 84px; padding-inline: 0; color: #fffaf0; background: rgba(14, 14, 17, .92); }
+.doors > button.wide { width: 186px; }
+.doors > button[aria-pressed='true'] { color: #1a1409; background: #f3cf9d; }
 .doors > button:hover { background: #ffe2b8; color: #1a1409; }
 .doors ul { position: absolute; left: 0; bottom: 48px; width: min(350px, calc(100vw - 40px)); margin: 0; padding: 6px 0; list-style: none; background: rgba(12, 12, 15, .97); border: 1px solid rgba(243, 207, 157, .6); animation: rise .22s ease-out both; }
 .doors li button { display: block; width: 100%; padding: 10px 18px 11px; text-align: left; font: 500 14.5px/1.35 var(--fs-ui); color: #ebe6dc; background: none; border: 0; cursor: pointer; }
@@ -83,7 +87,7 @@
 :global(:root.immersive.top-show) .read { transform: translateY(var(--top)); } .read { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
 
 /* out among the stars the page beside the sky ends above the galaxy's own buttons, and a star's card makes room for it */
-.root[data-space] [data-testid='earth-story'] { bottom: 252px; }
+.root[data-space] [data-testid='earth-story'] { bottom: 136px; }
 .root[data-space] [data-testid='earth-story']::before { inset: 0 0 -26px -90px; -webkit-mask-image: linear-gradient(#000 calc(100% - 60px), transparent); mask-image: linear-gradient(#000 calc(100% - 60px), transparent); }
 @media (min-width: 761px) { .root[data-space]:has([data-testid='earth-story'][data-on]:not([data-shut])) [data-g='card'] { right: calc(min(420px, 36vw) + 30px); } }
 @media (max-width: 720px) { .root[data-space] [data-testid='earth-story'] { bottom: 330px; } }

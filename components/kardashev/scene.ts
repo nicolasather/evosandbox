@@ -63,6 +63,8 @@ export interface EarthScene {
   leave(): void;
   /** back from the galaxy: stand at the edge of the solar system, seen from this side, and come in, to a world if one is named */
   comeIn(az: number, el: number, id?: string): void;
+  /** where people live, as heat over the globe (lib/earth/crowd: two bytes for each half degree); null puts the map away */
+  setCrowd(map: { data: Uint8Array<ArrayBuffer>; w: number; h: number; towns: number } | null): void;
   /** the share of the stars in the sky that are taken, 0 to 1 */
   setTaken(x: number): void;
   resize(): void;
@@ -77,6 +79,8 @@ export interface EarthScene {
 export interface SceneOptions {
   onFrame?: (f: FrameInfo) => void;
   onLoad?: (done: number, total: number) => void;
+  /** the hand points at a place on the Earth while the map of people is on; null = at nothing */
+  onPoint?: (at: { lat: number; lon: number; x: number; y: number } | null) => void;
   /** a mark on the ground was clicked */
   onPick?: (origin: string) => void;
   /** the hand goes on outwards at the edge of the solar system; the angles are those of the eye, in the plane of the planets */
@@ -126,11 +130,13 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const lv: Record<string, { value: number }> = Object.fromEntries(['Ice', 'Fire', 'Farm', 'City', 'Ind', 'Elec', 'Net', 'Fut', 'Sys'].map(k => [k, { value: k === 'Ice' ? 1 : 0 }]));
   const goal: Record<string, number> = { Ice: 1, Fire: 0, Farm: 0, City: 0, Ind: 0, Elec: 0, Net: 0, Fut: 0, Sys: 0 };
   const uPulse = { value: new THREE.Vector4(0, 1, 0, 0) };
+  /* the map of people: its picture is made when it is asked for the first time */
+  const uHeat = { value: 0 }, uTowns = { value: 0 }, uPoint = { value: new THREE.Vector4(0, 1, 0, 0) }, tCrowd = { value: keep(new THREE.DataTexture(new Uint8Array(2), 1, 1, THREE.RGFormat)) as THREE.DataTexture }; tCrowd.value.needsUpdate = true; let heatTo = 0, heat = 0;
 
   /* Earth, clouds, air */
   const ball = keep(sphere(512, 256)); await rest();
   const ballLo = keep(sphere(96, 64));
-  const surface = { uSun, uCam, uTime: time, uPulse, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
+  const surface = { uSun, uCam, uTime: time, uPulse, uHeat, uTowns, uPoint, tCrowd, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
   const earth = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({
     vertexShader: SPHERE_VERT, fragmentShader: earthFrag(false),
     uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, ...surface },
@@ -346,6 +352,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     solar.setAmounts(lv.Sys.value, grown);
     marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008;
     marks.get('elevator')!.obj.getObjectByName('cars')!.children.forEach((c, i) => c.position.copy(dir(0, -60, P)).multiplyScalar(1.01 + ((t * 0.02 + i / 7) % 1) * 2.15));
+    heat += (heatTo - heat) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(heatTo - heat) < 0.004) heat = heatTo;
     old.step(dt); solar.easePast(dt); nature.step(dt, solar.dpr.value); uSky.value.copy(SKY).lerp(old.haze, old.amount * 0.85);
     if (pulseT > 0) { pulseT += dt / 2.6; if (pulseT >= 1) pulseT = 0; uPulse.value.w = pulseT; }
   }
@@ -357,11 +364,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     uCamStill.value.copy(eye).sub(home.group.position).divideScalar(solar.grow); uCam.value.copy(uCamStill.value).applyAxisAngle(YUP, -turn);
     sunLight.position.copy(uSunStill.value).multiplyScalar(50);
     earth.geometry = h > 14 ? ballLo : ball; clouds.geometry = earth.geometry;
-    uFade.value = sstep(0.022, 0.11, h) * (1 - 0.12 * lv.Ind.value); clouds.visible = uFade.value > 0.01;
+    uHeat.value = heat * (1 - old.amount) * sstep(0.012, 0.045, h); // down on the ground there are houses to look at
+    uFade.value = sstep(0.022, 0.11, h) * (1 - 0.12 * lv.Ind.value) * (1 - uHeat.value); clouds.visible = uFade.value > 0.01;
     const then = 1 - old.amount; earth.renderOrder = 0; old.mesh.geometry = earth.geometry;
     if (old.amount > 0) { uFade.value *= 1 - old.amount * (old.thick > 0.7 ? 0.25 : old.thick > 0.5 ? 0.9 : 0.2); clouds.visible = uFade.value > 0.01; }
-    uAmt.value = then * clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1) * (1 - sstep(9, 24, h)); sats.visible = uAmt.value > 0.001;
-    uArc.value.set(lv.Elec.value * 0.9 * then, lv.Net.value * 0.7 * then, sstep(0.05, 0.5, h) * (1 - sstep(6, 14, h))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
+    uAmt.value = then * (1 - uHeat.value) * clamp(lv.Net.value * 0.75 + lv.Fut.value * 0.5, 0, 1) * (1 - sstep(9, 24, h)); sats.visible = uAmt.value > 0.001;
+    uArc.value.set(lv.Elec.value * 0.9 * then * (1 - uHeat.value), lv.Net.value * 0.7 * then * (1 - uHeat.value), sstep(0.05, 0.5, h) * (1 - sstep(6, 14, h))); arcs.visible = uArc.value.z > 0.01 && uArc.value.x + uArc.value.y > 0.01;
     home.group.visible = h < 900;
   }
 
@@ -395,7 +403,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     camera.near = clamp(up * 0.2 * here.r, 0.00002, 4); camera.far = 9000;
     camera.position.copy(eye); camera.up.copy(YUP).applyQuaternion(Q); camera.lookAt(0, 0, 0); camera.rotateX(tilt);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    uShow.value = (1 - sstep(5, 9, h)) * sstep(NO_LIGHTS, NO_LIGHTS * 2.2, h); originPts.visible = uShow.value > 0.01;
+    uShow.value = (1 - uHeat.value) * (1 - sstep(5, 9, h)) * sstep(NO_LIGHTS, NO_LIGHTS * 2.2, h); originPts.visible = uShow.value > 0.01;
     draw();
     if (opts.onFrame) opts.onFrame({ focus: here.id, height: up, wide, out: dist / EDGE, km: viewKm(BY_ID.get(here.id)!, Math.tan((camera.fov * RAD) / 2) * camera.aspect * here.r * (Math.max(up, 1e-5) / Math.cos(tilt) + sstep(0.5, 6, up))), labels: labels(h) });
   }
@@ -469,7 +477,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     if (document.hidden) { last = now; return; }
     const real = now - last; last = now;
     // close to the ground nothing but the hand moves the picture: once it rests, one frame in full 4K, and the card may rest too
-    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && !old.busy && !solar.changing && !nature.active && spinTo === null && now > dirtyUntil) {
+    if (rig.still && rig.focus.id === 'earth' && rig.height < 0.6 && !ground.busy && pulseT === 0 && !old.busy && !solar.changing && !nature.active && spinTo === null && heat === heatTo && now > dirtyUntil) {
       if (rested) return;
       // a heavy one waits until the hand has really stopped, and stays below what would hold up the whole screen
       if (cost > 40) { stillAt ||= now; if (now - stillAt < 500) return; }
@@ -508,7 +516,10 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     for (const b of boxes) { if (!BY_ID.has(b.id)) continue; const inText = b.w > 0 && x > b.x - 8 && x < b.x + b.w && Math.abs(y - b.y) < 13; const dd = Math.hypot(b.x - x, b.y - y) - b.r; if (inText || dd < 14) { const s = inText ? 0 : Math.max(0, dd); if (s < bd) { bd = s; best = b.id; } } }
     return best && (best !== rig.focus.id || wide > 0.02) ? { body: best } : null;
   };
-  const hover = (e: PointerEvent) => { const p = local(e), hit = pick(p.x, p.y); canvas.style.cursor = hit ? 'pointer' : ''; const o = hit?.origin ?? null; if (o !== hoverOrigin) { hoverOrigin = o; dirtyUntil = performance.now() + 150; } };
+  /** the map of people is on: say what is under the hand */
+  const point = (e: PointerEvent | null) => { if (!opts.onPoint) return; const p = e && heatTo && rig.focus.id === 'earth' && rig.flight >= 1 ? local(e) : null, g = p && groundAt(p.x, p.y); if (!g || !p) { if (uPoint.value.w) { uPoint.value.w = 0; opts.onPoint(null); dirtyUntil = performance.now() + 150; } return; } const lat = g[1] / RAD, lon = wrap(g[0] - spin) / RAD; dir(lat, lon, B); uPoint.value.set(B.x, B.y, B.z, 1); dirtyUntil = performance.now() + 150; opts.onPoint({ lat, lon, x: p.x, y: p.y }); };
+  const away = () => point(null);
+  const hover = (e: PointerEvent) => { point(e); const p = local(e), hit = pick(p.x, p.y); canvas.style.cursor = hit ? 'pointer' : ''; const o = hit?.origin ?? null; if (o !== hoverOrigin) { hoverOrigin = o; dirtyUntil = performance.now() + 150; } };
   const goTo = (id = 'earth', height = STOP[id] ?? 2.6) => {
     spinTo = null; outward = false;
     if (!BY_ID.has(id)) return; touch();
@@ -549,7 +560,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     e.preventDefault(); e.stopPropagation(); touch();
   };
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', key); canvas.addEventListener('dblclick', twice);
+  canvas.addEventListener('pointerleave', away); canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', key); canvas.addEventListener('dblclick', twice);
   const ro = new ResizeObserver(() => resize()); ro.observe(canvas);
   resize();
   // build the shaders off the main thread where the browser can, so the page never freezes for them
@@ -605,6 +616,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       spinTo = null; outward = false; if (rig.focus.id !== 'sun') rig.go(focusOf('sun'), EDGE, 1); rig.aim(az, el); rig.zoomTo(EDGE); rig.snap(); jumping = false; jump.set(0, 0, 0); upright = 1; wide = 1; touch();
       if (id) goTo(id); else rig.zoomTo((EDGE * 0.7) / rig.focus.r);
     },
+    setCrowd(map) {
+      heatTo = map ? 1 : 0; dirtyUntil = performance.now() + 400; if (!map) { uPoint.value.w = 0; return; }
+      const t0 = tCrowd.value; uTowns.value = map.towns;
+      if (t0.image.width === map.w && t0.image.data === map.data) { t0.needsUpdate = true; return; }
+      const t = new THREE.DataTexture(map.data, map.w, map.h, THREE.RGFormat); t.wrapS = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; tCrowd.value = t; t0.dispose();
+    },
     setTaken(x) { solar.setTaken(x); dirtyUntil = performance.now() + 300; },
     goTo, zoomBy(f) { rig.zoom(f); touch(); },
     resize, frame, reveal,
@@ -615,7 +632,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
     stop() { cancelAnimationFrame(raf); raf = 0; },
     dispose() {
       api.stop(); ro.disconnect(); canvas.removeEventListener('webglcontextlost', lost);
-      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('keydown', key); canvas.removeEventListener('dblclick', twice);
+      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('pointerleave', away); tCrowd.value.dispose(); canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('keydown', key); canvas.removeEventListener('dblclick', twice);
       solar.dispose(); for (const x of trash) x.dispose(); for (const t of Object.values(T)) t.dispose(); renderer.dispose();
     },
   };

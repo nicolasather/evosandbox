@@ -12,6 +12,7 @@ import type { FrameInfo } from './scene';
 import { syncEarth } from './sync';
 import { BY_ID, spanText } from './worlds';
 import { fitStops, TimeBar } from '@/components/space/TimeBar';
+import { Crowd } from './Crowd';
 import { Descent, type Phase } from './Descent';
 import { EarthStory } from './EarthStory';
 import { placeThen } from './paleo';
@@ -72,7 +73,7 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ places, road, onRoad }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void }) {
+function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
@@ -81,6 +82,7 @@ function Doors({ places, road, onRoad }: { places: readonly (readonly [string, s
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
       <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
+      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
       {road && <button type="button" onClick={onRoad}>Pause</button>}
       {open && <ul>{places.map(([n, line, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><b>{n}</b>{line}</button></li>)}</ul>}
     </nav>
@@ -109,6 +111,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   /** the world whose own past is on the page; the Earth only when it is asked for, for its bar tells the player's past */
   const [far, setFar] = useState<string | null>(null), farNow = useRef<string | null>(null), ownEarth = useRef(false), /** the moment to arrive at */ wish = useRef(0), [moment, setMoment] = useState(0), [playing, setPlaying] = useState(false);
   /** a page of paper over the globe: homes in space at one scale, or the silent sky */ const [paper, setPaper] = useState<'homes' | 'quiet' | null>(null);
+  /** the map of where people live lies over the globe */
+  const [crowd, setCrowd] = useState(false);
   const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
   /** the eye is out among the stars; the stars are there to be shown; on the way there while they load */
   const [space, setSpace] = useState(false), [sky, setSky] = useState(false), [wait, setWait] = useState<'' | 'loading' | 'failed'>('');
@@ -298,9 +302,12 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? world.events.map(e => ({ id: `${e.at}${e.n}`, at: placeOf(e.at), text: e.n })) : []), [world]);
   const yearLine = year.forecast ? `Around ${yearText(year.year)}, ${k < 1 ? 'if Type I comes in 2371, as one study reckons' : k < 2 ? 'if a whole star takes some 3,200 years from 1964, as Kardashev reckoned' : 'a guess: a galaxy may take 100,000 to a million years'}` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
+  /* where people live: from the first of them on, on the Earth, and not while something else is being shown */
+  const crowdYear = ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y, mayCrowd = load === 'ready' && deep === null && !visit && !world && !lab && !zoo && !space && !paper, crowded = crowd && mayCrowd;
+  const pressCrowd = () => { setTouched(true); setCrowd(o => !o); if (!crowd) { ownEarth.current = false; earthHost().scene?.goTo('earth', 1.9); } };
   const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space && !paper;
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors ? (road ? 'run' : '') : undefined}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors ? (road ? 'run' : '') : undefined} data-crowd={crowded || undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
@@ -343,7 +350,8 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
-      {doors && <Doors road={road !== ''} onRoad={pressPlay} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Family tree, food webs, how they change', () => setLab({})], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay], ['Homes in space', 'How large they are, beside Hanoi and Vietnam', () => setPaper('homes')], ['Why is it so quiet?', 'Five ideas about the silent sky, and two real searches', () => setPaper('quiet')]]} />}
+      {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
+      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Family tree, food webs, how they change', () => setLab({})], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay], ['Homes in space', 'How large they are, beside Hanoi and Vietnam', () => setPaper('homes')], ['Why is it so quiet?', 'Five ideas about the silent sky, and two real searches', () => setPaper('quiet')]]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
       {paper === 'homes' && <Homes onClose={() => setPaper(null)} />}
       {paper === 'quiet' && <Quiet engine={engine} onOpen={onOpen} onClose={() => setPaper(null)} />}

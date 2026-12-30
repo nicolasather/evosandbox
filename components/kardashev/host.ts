@@ -21,6 +21,8 @@ export interface EarthHost {
   onPick: ((origin: string) => void) | null;
   /** going out past the edge of the solar system */
   onEdge: ((az: number, el: number) => void) | null;
+  /** what the hand points at on the map of people */
+  onPoint: ((at: { lat: number; lon: number; x: number; y: number } | null) => void) | null;
 }
 
 let host: EarthHost | null = null;
@@ -45,7 +47,7 @@ export function earthHost(ahead = false): EarthHost {
   calm.on = ahead;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
-  const h: EarthHost = { canvas, scene: null, ready: Promise.resolve(null), loaded: { n: 0, of: 5 }, onFrame: null, onLoad: null, onPick: null, onEdge: null };
+  const h: EarthHost = { canvas, scene: null, ready: Promise.resolve(null), loaded: { n: 0, of: 5 }, onFrame: null, onLoad: null, onPick: null, onEdge: null, onPoint: null };
   h.ready = createEarthScene(canvas, EARTH_TEXTURES, {
     onFrame: f => h.onFrame?.(f),
     onLoad: (n, of) => { h.loaded = { n, of }; h.onLoad?.(n, of); },
@@ -53,6 +55,7 @@ export function earthHost(ahead = false): EarthHost {
     reducedMotion: prefersReducedMotion(),
     onPick: id => h.onPick?.(id),
     onEdge: (az, el) => h.onEdge?.(az, el),
+    onPoint: at => h.onPoint?.(at),
     solarMaps: '/kardashev/solar/', calm,
   }).then(s => { if (host !== h) { s.dispose(); return null; } h.scene = s; if (process.env.NODE_ENV !== 'production') (window as unknown as { __earth?: unknown }).__earth = s; return s; }).catch(() => { host = null; return null; }); // a later visit may try again
   host = h;

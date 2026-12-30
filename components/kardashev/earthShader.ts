@@ -24,7 +24,7 @@ export const earthFrag = (near: boolean) => /* glsl */ `
 precision highp float; precision highp int;
 in vec3 vP; in vec3 vW; ${near ? 'in vec2 vL; uniform vec4 uLL; uniform ivec4 uCol; uniform vec4 uColF,uCos; uniform int uBand0,uRow; uniform float uRowF; uniform sampler2D tPlan; uniform ivec4 uPlanCol; uniform int uPlanRow,uPlanBand; uniform float uPlan;' : ''}
 uniform sampler2D tDay,tWater,tElev,tLights; uniform vec3 uSun,uCam; uniform float uTime;
-uniform float uIce,uFire,uFarm,uCity,uInd,uElec,uNet,uFut; uniform vec4 uPulse;
+uniform float uIce,uFire,uFarm,uCity,uInd,uElec,uNet,uFut; uniform vec4 uPulse; uniform sampler2D tCrowd; uniform float uHeat,uTowns; uniform vec4 uPoint;
 ${NOISE}
 ${LAND}
 /* smooth enlargement: a plain texture shows its squares once zoomed past its own detail */
@@ -163,6 +163,17 @@ void main(){
  c=mix(c,vec3(.24,.45,.85)*max(sd+.12,0.)*1.25,clamp(air*(.3+.4*haze)+.02,0.,.8)*dayA);
  ${near ? 'float away=distance(p,uCam)/max(alt,3e-4); c=mix(c,vec3(.3,.42,.6)*max(sd+.1,0.)*1.1*dayA+vec3(.004,.006,.012)*nightA,smoothstep(2.2,9.,away)*.62*smoothstep(.02,.006,alt));' : ''}
  c+=vec3(1.,.36,.12)*exp(-pow((sd-.015)/.055,2.))*air*.35;
+ /* where people live, as heat: how many to a square kilometre (lib/earth/crowd.ts). The Earth under it goes dark and plain, by day and by night */
+ if(uHeat>.003){vec2 cu=uv+vec2(n0.x,n1.x-n0.x*.6)*.016*vec2(1./max(cl,.3),1.)*.5; /* no country is a circle */ vec2 cr=textureLod(tCrowd,cu,0.).rg*.92+(textureLod(tCrowd,cu+vec2(.0012,.0),0.).rg+textureLod(tCrowd,cu-vec2(.0012,.0),0.).rg)*.04;
+  /* in our own time people crowd where the lights are; before, along good land */
+  float near_=clamp(nb*1.3+nl*.9,0.,2.6);float k=mix(mix(1.,.35+gr*.9,.5),.07+2.3*near_*near_,uTowns)*exp(clamp(n0.x*1.6+n1.x*1.1,-1.6,1.6))*(1.-mount*.72)*(1.-dry*.45*(1.-smoothstep(.1,.5,nb)));
+  float hv=max(cr.r>.004?(cr.r+log(max(k,.02))/2.302585/6.4771)*land:0.,cr.g*(1.-land));hv=clamp(hv*(1.-ice),0.,1.);
+  float grey=dot(alb,vec3(.35,.45,.2));vec3 plain=mix(vec3(.004,.007,.012),vec3(.02,.021,.024)+grey*.16+max(dot(nL,normalize(vec3(-.4,.7,.5)*.4+p)),0.)*.022,land)+vec3(.05,.055,.06)*edge*(1.-ice)*.5;
+  vec3 hc=mix(vec3(.07,.012,.02),vec3(.26,.022,.02),smoothstep(.1,.44,hv));hc=mix(hc,vec3(.8,.1,.02),smoothstep(.44,.63,hv));hc=mix(hc,vec3(1.35,.5,.05),smoothstep(.63,.78,hv));hc=mix(hc,vec3(1.8,1.62,1.1),smoothstep(.79,.95,hv));
+  float st=hv*6.4771,sl=max(fwidth(st),1e-4),iso=(1.-smoothstep(.0,1.3,abs(fract(st+.5)-.5)/sl))*step(.6,st)*(1.-smoothstep(.12,.5,sl)); /* a line at every ten times as many */
+  vec3 hm=mix(plain,hc,smoothstep(.04,.3,hv)*(.6+.4*smoothstep(.2,.5,hv)))+hc*iso*.22;
+  if(uPoint.w>0.){float a=acos(clamp(dot(p,uPoint.xyz),-1.,1.));hm+=vec3(.95,.93,.88)*exp(-pow((a-.03)/max(px*1.4,.0016),2.))*uPoint.w;}
+  c=mix(c,hm,uHeat);}
  /* the ripple of a new discovery */
  if(uPulse.w>0.){float a=acos(clamp(dot(p,uPulse.xyz),-1.,1.)); float t=uPulse.w; c+=vec3(.93,.9,.84)*(exp(-pow((a-t*1.5)/.013,2.))*.75+exp(-pow(a/.03,2.))*.9)*(1.-t);}
  gl_FragColor=vec4(c,1.);
