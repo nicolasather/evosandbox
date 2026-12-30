@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import world from '@/data/earth/world.json';
 import { yearText } from '@/lib/kardashev';
 import { agoText, deepAnimalsAt, deepFactsAt, deepRows, eventsAt, type WorldEvent } from '@/lib/kardashev/deep';
-import { animalsAt, countText, factsAt, folkAt, futureAt, goneText, kinAt, livesAt, mightAt, rareAt, rowsAt, SOURCES, untilUs, type Animal, type Row, type Side } from '@/lib/kardashev/story';
+import { animalsAt, countText, factsAt, folkAt, futureAt, goneText, kinAt, livesAt, mightAt, moreAt, rareAt, rowsAt, SOURCES, untilUs, type Animal, type Row, type Side, type Told } from '@/lib/kardashev/story';
 import { hasPicture, picture, type Picture } from '@/lib/earth/pictures';
 import { Count } from '@/components/Count';
 import { ofAnimal, ofCity, ofEvent, ofFact, ofFuture, ofKin, type Visit } from './visit';
@@ -45,6 +45,8 @@ function Way({ s }: { s: Side }) {
     </div>
   );
 }
+/** Groups of figures, one under the other (data/earth/more.json). */
+const Groups = ({ list, id }: { list: readonly Told[]; id: string }) => <>{list.map(g => <section key={g.name} className={css.folk} data-testid={id}><h4>{g.name}<span>{g.sides.every(q => q.guess) ? 'guesses and forecasts' : ''}</span></h4><dl className={css.rows}>{g.sides.map(q => <Way key={q.id} s={q} />)}</dl></section>)}</>;
 function Thumb({ a }: { a: Animal }) {
   const [p, setP] = useState<Picture | null>(null); useEffect(() => { let off = false; if (hasPicture(a.w)) void picture(a.w).then(x => { if (!off) setP(x); }); return () => { off = true; }; }, [a.w]);
   // eslint-disable-next-line @next/next/no-img-element -- lies on Wikimedia Commons, which already sends a small copy
@@ -63,7 +65,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
   const y = Math.round(year);
   const rows = useMemo(() => (deep ? deepRows(y) : rowsAt(y, k)), [y, k, deep]), facts = useMemo(() => (deep ? deepFactsAt(y) : factsAt(y, near)), [y, near, deep]), zoo = useMemo(() => (deep ? deepAnimalsAt(y) : animalsAt(y)), [y, deep]), rare = useMemo(() => (deep ? [] : rareAt(y)), [y, deep]);
   const kin = useMemo(() => (deep ? [] : kinAt(y)), [y, deep]), events = useMemo(() => eventsAt(y, until), [y, until]);
-  const soon = useMemo(() => (deep ? [] : futureAt(y)), [y, deep]), lives = useMemo(() => (deep ? [] : livesAt(y)), [y, deep]), might = useMemo(() => (deep ? null : mightAt(y)), [y, deep]), folk = useMemo(() => (deep ? [] : folkAt(y)), [y, deep]), [turn, setTurn] = useState(0);
+  const soon = useMemo(() => (deep ? [] : futureAt(y)), [y, deep]), lives = useMemo(() => (deep ? [] : livesAt(y)), [y, deep]), might = useMemo(() => (deep ? null : mightAt(y)), [y, deep]), folk = useMemo(() => (deep ? [] : folkAt(y)), [y, deep]), more = useMemo(() => ({ now: moreAt('figures', y), people: moreAt('people', y), nature: moreAt('nature', y), animals: moreAt('animals', y) }), [y]), [turn, setTurn] = useState(0);
   const [fact, setFact] = useState(0), [beast, setBeast] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(false), [shut, setShut] = useState(false), [run, setRun] = useState(0), [tab, setTab] = useState<Tab>('now'), [all, setAll] = useState(false);
   const [was, setWas] = useState({ y, near, shown: false }); if (was.near !== near || was.shown !== shown || Math.abs(was.y - y) > Math.max(2, Math.abs(2026 - y) * 0.02)) { if (shown && !was.shown) setRun(n => n + 1); if (was.near !== near || Math.abs(was.y - y) > 2) { setFact(0); setBeast(0); setTurn(0); } setWas({ y, near, shown }); }
   useEffect(() => { if (!shown || hold || reduced()) return; const t = window.setInterval(() => setFact(i => i + 1), TURN_MS); return () => window.clearInterval(t); }, [shown, hold, fact]);
@@ -71,7 +73,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
   const gone = zoo.alive.length > 0, list = gone ? zoo.alive : zoo.lost, page = 3, pages = Math.max(1, Math.ceil(list.length / page)), some = list.slice((beast % pages) * page, (beast % pages) * page + page);
   const now = !deep && y >= 2020 && y <= 2030, wait = untilUs(y), when = deep ? agoText(y) : yearText(y);
   /* one subject at a time; a subject with nothing to say at this time has no tab */
-  const tabs = ([['now', 'Figures', true], ['people', 'People', folk.length > 0 || !!might || lives.length > 0 || (kin.length > 0 && y < 1950)], ['nature', 'Nature', events.length > 0], ['animals', 'Animals', some.length > 0 || rare.length > 0 || soon.length > 0]] as const).filter(t => t[2]);
+  const tabs = ([['now', 'Figures', true], ['people', 'People', folk.length > 0 || more.people.length > 0 || !!might || lives.length > 0 || (kin.length > 0 && y < 1950)], ['nature', 'Nature', events.length > 0 || more.nature.length > 0], ['animals', 'Animals', more.animals.length > 0 || some.length > 0 || rare.length > 0 || soon.length > 0]] as const).filter(t => t[2]);
   const on: Tab = tabs.some(t => t[0] === tab) ? tab : 'now', news = !!fresh?.size && events.some(e => fresh.has(e.id));
   const go = (v: Visit | null) => (onVisit && v ? () => { setOpen(false); onVisit(v); } : undefined);
   const eventWhen = (e: WorldEvent) => (e.y < -3_300_000 ? agoText(e.y) : yearText(e.y));
@@ -98,6 +100,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
         )}
         <dl className={css.rows}>{(all ? rows : rows.slice(0, FIRST_ROWS)).map(r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; })}</dl>
         {rows.length > FIRST_ROWS && <div className={css.acts}><button type="button" className={css.wide} aria-expanded={all} onClick={() => setAll(o => !o)}>{all ? 'Fewer figures' : `All ${rows.length} figures`}</button></div>}
+        <Groups list={more.now} id="earth-more" />
         <details className={css.src}><summary>Where the figures come from</summary><ul>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul></details>
         </div>
         <div className={css.group} role="tabpanel" aria-label="People" hidden={on !== 'people'}>
@@ -114,6 +117,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
             <dl className={css.rows}>{g.sides.map(q => <Way key={q.id} s={q} />)}</dl>
           </section>
         ))}
+        <Groups list={more.people} id="earth-more" />
         {lives.length > 0 && (
           <section className={css.might} data-testid="earth-lives">
             <h4>How long they live<span>{lives.every(l => l.guess) ? 'all a guess' : ''}</span></h4>
@@ -136,6 +140,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
             <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i><p>{e.t}</p>{onVisit && <div className={css.acts}><button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button></div>}</li>)}</ul>
           </section>
         )}
+        <Groups list={more.nature} id="earth-more" />
         </div>
         <div className={css.group} role="tabpanel" aria-label="Animals" hidden={on !== 'animals'}>
         {some.length > 0 && (
@@ -145,6 +150,7 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
             {pages > 1 && <div className={css.acts}><button type="button" className={css.wide} onClick={() => setBeast(i => i + 1)}>More animals</button></div>}
           </section>
         )}
+        <Groups list={more.animals} id="earth-more" />
         {rare.length > 0 && <section className={css.zoo}><h4>Nearly gone</h4><ul>{rare.map(a => <li key={a.n}><b>{a.n}</b><i>{a.where}.</i><p>{a.t}</p></li>)}</ul></section>}
         {soon.length > 0 && (
           <section className={css.zoo} data-testid="earth-future">

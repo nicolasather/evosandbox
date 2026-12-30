@@ -1,5 +1,6 @@
 import file from '@/data/earth/story.json';
 import folkFile from '@/data/earth/folk.json';
+import moreFile from '@/data/earth/more.json';
 import humanity from '@/data/news/humanity.json';
 import world from '@/data/earth/world.json';
 import { wattsOf, yearText } from './index';
@@ -20,7 +21,7 @@ export interface Rare { n: string; where: string; t: string }
 export interface Fact { t: string; when?: string; d?: string; at: 'planet' | 'street'; place?: Place; /** the year to turn the clock to, when it is another one */ y?: number }
 
 const W = world as unknown as { zoo: Record<string, Beast>; animals: Animal[]; kin: Omit<Kin, 'from' | 'to'>[]; facts: Place[]; tales: Place[]; today: Record<string, number> } & Record<'temp' | 'farm' | 'read' | 'child' | 'iceland', Line> & { fast: [number, number, string][]; word: [number, string][]; cities: Record<string, [number, number]>; deepSources: string[]; future: Animal[] };
-export const SOURCES: readonly string[] = [...file.sources, ...folkFile.sources, ...world.deepSources];
+export const SOURCES: readonly string[] = [...file.sources, ...folkFile.sources, ...moreFile.sources, ...world.deepSources];
 export const ANIMALS: readonly Animal[] = [...file.animals.map(a => ({ ...a, ...W.zoo[a.n] })), ...W.animals].sort((a, b) => a.gone - b.gone);
 /** animals and robots of times to come: every one a guess */
 export const FUTURE: readonly Animal[] = W.future;
@@ -133,11 +134,18 @@ export function factsAt(year: number, near: boolean): Fact[] {
 export interface Side { id: string; label: string; value: string; note?: string; guess: boolean; bar?: { then: number; now: number } }
 interface Topic { id: string; label: string; unit?: string; digits?: number; sure?: number; note?: string; line?: [number, number][]; steps?: [number, string, string?][] }
 /** How people live in a year, group by group (data/earth/folk.json): measured or known for the past, a guess after today. */
-export function folkAt(year: number): { name: string; sides: Side[] }[] {
+export const folkAt = (year: number): Told[] => tell(folkFile.groups as unknown as Group[], year);
+/** More figures for one of the four tabs, group by group (data/earth/more.json). */
+export const moreAt = (tab: 'figures' | 'people' | 'nature' | 'animals', year: number): Told[] => tell((moreFile.groups as unknown as (Group & { tab: string })[]).filter(g => g.tab === tab), year);
+interface Group { name: string; topics: Topic[] }
+export interface Told { name: string; sides: Side[] }
+/** a figure as it is read: 3 = 0.001, 0 = whole, -2 = to the hundred */
+const figure = (v: number, digits: number): string => { if (digits < 0) { const e = 10 ** -digits; if (v < e * 10) return v < 10 ? v.toFixed(v < 1 ? 2 : 0) : String(Math.round(v)); v = Math.round(v / e) * e; } return Number(v.toFixed(Math.max(0, digits))).toLocaleString('en-US', { maximumFractionDigits: Math.max(0, digits) }); };
+function tell(groups: Group[], year: number): Told[] {
   const y = Math.round(year);
-  return (folkFile.groups as unknown as { name: string; topics: Topic[] }[]).map(g => ({ name: g.name, sides: g.topics.flatMap((t): Side[] => {
+  return groups.map(g => ({ name: g.name, sides: g.topics.flatMap((t): Side[] => {
     const v = t.line && y <= t.sure! ? on(t.line, y) : null;
-    if (v !== null) { const most = Math.max(...t.line!.map(q => q[1])); return [{ id: t.id, label: t.label, value: t.unit!.replace('{}', v < 1 && !t.digits ? 'less than one' : v.toFixed(t.digits).replace(/\.0$/, '')).replace(/^1 years/, '1 year'), note: t.note, guess: false, bar: { then: v / most, now: t.line![t.line!.length - 1][1] / most } }]; }
+    if (v !== null) { const most = Math.max(...t.line!.map(q => q[1])); return [{ id: t.id, label: t.label, value: t.unit!.replace('{}', v < 1 && !t.digits ? 'less than one' : figure(v, t.digits ?? 0)).replace(/^1 years/, '1 year'), note: t.note, guess: false, bar: { then: v / most, now: t.line![t.line!.length - 1][1] / most } }]; }
     const q = t.steps && last(t.steps, y); return q ? [{ id: t.id, label: t.label, value: q[1], note: q[2], guess: y > TODAY + 1 }] : [];
   }) })).filter(g => g.sides.length);
 }
