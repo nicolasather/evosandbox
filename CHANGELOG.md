@@ -1,5 +1,6 @@
 ## No stop a few seconds into the game (2026-12-30)
 - The 3D Earth, built ahead of time twelve seconds after one comes in, no longer holds up the page: it is built in small pieces with room between them (`components/kardashev/quiet.ts`), its maps are unpacked on another thread, and nothing waits for the graphics card. Whoever opens the Earth tab before it is ready gets the rest built in one go.
+- The Earth's canvas gets its size once, and only when the Earth is on the page. Before, it was made 2560 x 2560 ahead of time for nobody, and again, four times over, when the tab was opened.
 - The eras in the Archive say how many of their things are found, not how many there are.
 
 ## The Archive opens at once and stays smooth (2026-12-30)
