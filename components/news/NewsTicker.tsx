@@ -16,6 +16,7 @@ import type { RoomInfo } from './NewsRoom';
 import { MajorNews } from './MajorNews';
 import { Alarm } from './Alarm';
 import { RunningLine, type Passing } from './RunningLine';
+import { plain } from '@/lib/words/plain';
 import css from './NewsTicker.module.css';
 
 /* The whole paper, behind the label: loaded when it is opened for the first time. */
@@ -94,7 +95,7 @@ function Headline({ e }: { e: NewsEvent }) {
     <>
       <span className={css.kind} data-kind={e.kind} data-can={e.can || undefined}>{e.kind === 'chronicle' && e.y !== undefined ? newsYear(e.y) : e.kind === 'humanity' && e.y !== undefined ? yearText(e.y) : e.can ? 'New for people' : KIND_LABEL[e.kind]}</span>
       {e.sure && SURE_NAME[e.sure] && <span className={css.topic}><i data-sure={e.sure}>{SURE_NAME[e.sure]}</i></span>}
-      <span className={css.head}>{e.headline}</span>
+      <span className={css.head}>{plain(e.headline)}</span>
     </>
   );
 }
@@ -122,7 +123,7 @@ export function mix(newestFirst: readonly NewsEvent[]): NewsEvent[] {
 
 const byKeyboard = (el: Element): boolean => { try { return el.matches(':focus-visible'); } catch { return true; } };
 const calmNow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const Quip = ({ label, text }: { label: string; text: string }) => <><span className={css.kind} data-kind="joke">{label}</span><span className={css.topic}><i>A joke</i></span><span className={css.head}>{text}</span></>;
+const Quip = ({ label, text }: { label: string; text: string }) => <><span className={css.kind} data-kind="joke">{label}</span><span className={css.head}>{text}</span></>;
 
 /** The band itself, driven by a list of events (also used directly by tests). */
 export function NewsTickerView({ events, active, room, year = 0, bench = null, alarm = null, alarmTurn = 0, onAlarmDone, onWatch }: {

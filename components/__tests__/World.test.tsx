@@ -182,14 +182,11 @@ describe('WorldOrigins', () => {
     expect(closed.textContent).not.toContain(e.world.get('stone_flake')!.region);
   });
 
-  it('shows a hidden major only as a mystery, until it is found', () => {
+  it('shows every major with its name: nothing is hidden any more', () => {
     const e = fresh();
     render(<WorldOrigins engine={e} onOpen={() => {}} />);
-    const hiddenId = e.world.majors.find(m => m.hidden)!.id;
-    const card = document.querySelector(`[data-id="${hiddenId}"]`) as HTMLElement;
-    expect(card).toHaveClass('mystery');
-    expect(card.textContent).toContain('Hidden major');
-    expect(card.textContent).not.toContain(e.world.get(hiddenId)!.name);
+    expect(e.world.majors.some(m => m.hidden)).toBe(false);
+    expect(document.querySelector('.mystery')).toBeNull();
   });
 
   it('says which are required, and how far each era is', () => {

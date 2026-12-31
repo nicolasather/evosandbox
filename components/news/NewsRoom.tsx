@@ -4,19 +4,20 @@ import { yearText } from '@/lib/kardashev';
 import { askEarth } from '@/lib/earth/goto';
 import { archiveOf, editionOf, entryOf, newsYear, statesAt, SURE_NAME, TOPIC_NAME, type Entry } from '@/lib/news/chronicle';
 import type { NewsEvent, NewsSure, NewsTopic } from '@/lib/news/types';
+import { NOTICE, plain } from '@/lib/words/plain';
 import css from './NewsRoom.module.css';
 
 /* WORLD NEWS, ONE STORY AT A TIME (owner, 25/12/2026: no overload, one by one). A card with one headline, one sentence and one way on. "Next" brings
-   the next one. What is only claimed, worked out or made up says so on the card. */
+   the next one. What is debated says so on the card; what is worked out, made up or a joke is told once, on the notice page (owner, 31/12/2026). */
 
 export interface RoomInfo { year: number; k: number; held: ReadonlySet<string>; nameOf: (id: string) => string | undefined; onOpen?: (id: string) => void; onEarth?: () => void }
 type Shelf = 'all' | NewsTopic | 'states';
 const SHELVES: readonly [Shelf, string][] = [['all', 'Everything'], ['people', TOPIC_NAME.people], ['climate', TOPIC_NAME.climate], ['disaster', 'Disasters'], ['animal', TOPIC_NAME.animal], ['science', TOPIC_NAME.science], ['tech', TOPIC_NAME.tech], ['states', 'Who rules now']];
-const SURE_NOTE: Record<NewsSure, string> = { known: '', debated: 'Researchers do not agree on this.', forecast: 'Worked out by scientists. It has not happened yet.', guess: 'Made up for this game. Nobody knows.' };
+const SURE_NOTE: Record<NewsSure, string> = { known: '', debated: 'Researchers do not agree on this.', forecast: '', guess: '' };
 
 interface Card { id: string; topic?: NewsTopic; about?: string; when: string; at?: string; sure?: NewsSure; head: string; fact?: string; items?: readonly string[]; entry?: Entry }
-const ofStory = (e: Entry): Card => ({ id: e.id, topic: e.k, about: TOPIC_NAME[e.k], when: newsYear(e.y), at: e.at, sure: e.s, head: e.t, fact: e.d, items: e.items, entry: e });
-const ofNews = (e: NewsEvent): Card => { const x = e.id.startsWith('c:') ? entryOf(e.id.slice(2)) : undefined; return x ? ofStory(x) : { id: e.id, when: e.y !== undefined ? yearText(e.y) : 'Your world', sure: e.sure, head: e.headline, fact: e.detail, items: e.about ?? (e.itemId ? [e.itemId] : undefined) }; };
+const ofStory = (e: Entry): Card => ({ id: e.id, topic: e.k, about: TOPIC_NAME[e.k], when: newsYear(e.y), at: e.at, sure: e.s, head: plain(e.t), fact: plain(e.d), items: e.items, entry: e });
+const ofNews = (e: NewsEvent): Card => { const x = e.id.startsWith('c:') ? entryOf(e.id.slice(2)) : undefined; return x ? ofStory(x) : { id: e.id, when: e.y !== undefined ? yearText(e.y) : 'Your world', sure: e.sure, head: plain(e.headline), fact: plain(e.detail), items: e.about ?? (e.itemId ? [e.itemId] : undefined) }; };
 const nobody = (y: number): string => (y > 2030 ? 'Nobody can say which states there will be.' : y < -3500 ? 'Nobody rules. People live in families and bands, and there is no king anywhere.' : 'Towns and villages, each for itself.');
 
 export function NewsRoom({ first, info: ask, onClose }: { /** the headline that was on the line */ first?: NewsEvent; info: () => RoomInfo; onClose: () => void }) {
@@ -34,6 +35,7 @@ export function NewsRoom({ first, info: ask, onClose }: { /** the headline that 
     <div className={css.room} role="dialog" aria-label="World news" data-testid="news-room">
       <header className={css.head}>
         <label><span>News of {year > 2030 ? `the year ${yearText(year)}` : yearText(year)}</span><select value={shelf} aria-label="What about" onChange={e => { setShelf(e.target.value as Shelf); setN(0); }}>{SHELVES.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+        <a className={css.about} href={NOTICE} target="_blank" rel="noopener">Fact and play</a>
         <button type="button" className={css.close} onClick={onClose}>Close</button>
       </header>
       {c ? (

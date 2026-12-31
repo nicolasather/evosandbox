@@ -257,8 +257,13 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   `@planet` and `@star` and go into "Save to a file" with the rest (`lib/save/file.ts`), but nothing plays them any more. The code is in the history before the commit "One beginning again".
 - Where people live, as a heat map: `lib/earth/crowd.ts` (pure), `components/kardashev/Crowd.tsx`, `tools/earth/build_crowd.py`. The colours (green, yellow, red) are in `earthShader.ts` and once more in the legend of `Crowd.module.css`.
 - The Earth behind the title: `lib/intro/limb.ts`, `components/cinematic/TitleEarth.tsx`. The hand of the bench: `components/fx/hand.ts`. The place in the world of the warm-up: op `pace` in `lib/online/server.ts`, `supabase/online/0003_pace.sql`.
+- The journey through all sizes: `lib/scale/things.ts` (things, sizes, facts, where each stands), `components/scale`: `kit.ts` (surfaces and bodies the models are made of), `small.ts` and `large.ts` (the models), `packs.ts` (what is downloaded, with its size; kept in the browser's Cache), `journey.ts` (the picture), `Scale.tsx` (loading page, card, rail). A new thing needs an entry in `things.ts` in the order of size and a model under the same id.
+- Homes in space: `lib/galaxy/homes.ts` (words, sizes), `lib/galaxy/outlines.ts` (Hanoi, Vietnam, France in km, from Natural Earth, the largest piece of land only), `components/kardashev/homes` (`models.ts`, `hall.ts` for one at a time, `Sizes.tsx` for all at one scale).
+- The silent sky: `lib/kardashev/quiet.ts`, `components/kardashev/Quiet.tsx`, `quietsky/Sky.tsx` (the galaxy that plays each answer, plain canvas).
+- More about the animals: `lib/life/more.ts`. Near and far relatives: `components/kardashev/life/Kin.tsx`.
+- What is fact and what is play: `app/notice`. The data keeps its marks ("A guess: ..."); `lib/words/plain.ts` takes them off wherever a line is shown.
 - More figures for all four tabs: `tools/earth/more.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/more.json`; `moreAt` in `story.ts`.
-- How people live, in the People tab: `tools/earth/folk.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/folk.json`; `folkAt` in `story.ts`. What stands after 2025 is a guess and shown as one.
+- How people live, in the People tab: `tools/earth/folk.txt`, built by `python3 tools/earth/build_folk.py` into `data/earth/folk.json`; `folkAt` in `story.ts`. What stands after 2025 is a guess; `/notice` says so.
 - The four dangers between today and Type I: `data/kardashev/trials.json`, `lib/kardashev/trials.ts`. The scale waits at each until enough safeguards are held; nothing is lost.
 - `heat.ts` (waste heat: one bar, no rule; the 7,000 TW are an estimate), `barrow.ts` + `barrow-items.ts` (the scale that goes inward), `quiet.ts` + `Quiet.tsx` (why the sky is
   silent), `lib/galaxy/homes.ts` + `Homes.tsx` (homes in space at one scale).

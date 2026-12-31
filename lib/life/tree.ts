@@ -24,7 +24,8 @@ export function line(id: string): Branch[] { const out: Branch[] = []; for (let 
 /** The nearest branch that both come from, and about when their ways parted: no later than the older of the two next branches. */
 export function shared(a: string, b: string): { at: Branch; mya: number } | null {
   if (a === b) return null; const la = line(a), lb = line(b), ids = new Set(lb.map(x => x.id)), at = la.find(x => ids.has(x.id)); if (!at) return null;
-  const na = la[la.indexOf(at) - 1], nb = lb[lb.findIndex(x => x.id === at.id) - 1]; return { at, mya: Math.max(na?.from ?? 0, nb?.from ?? 0) || at.from };
+  const na = la[la.indexOf(at) - 1], nb = lb[lb.findIndex(x => x.id === at.id) - 1]; const mya = Math.max(na?.from ?? 0, nb?.from ?? 0) || at.from;
+  return { at, mya: at.id === 'placentals' ? Math.max(90, mya) : mya }; // the great branches of the placentals all parted within a few million years, about 90 million years ago
 }
 export const aliveAt = (b: Branch, mya: number): boolean => b.from >= mya && mya >= b.to;
 /** every branch under one, itself first, in the order they are drawn */

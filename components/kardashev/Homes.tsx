@@ -1,47 +1,38 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { placed } from '@/lib/galaxy/homes';
-import css from './Paper.module.css';
+import { useEffect, useRef, useState } from 'react';
+import { HOMES, KINDS } from '@/lib/galaxy/homes';
+import { pair } from '@/lib/life/more';
+import { createHomesHall, type HomesHall } from './homes/hall';
+import { MODELS } from './homes/models';
+import { Sizes } from './homes/Sizes';
+import css from './homes/Homes.module.css';
 
-/* HOMES IN SPACE (owner, 29/12/2026): every plan at one scale, beside Hanoi and the length of Vietnam. One slider moves back from a view 30 km wide to one of
-   8,600 km. Drawn with plain shapes: nothing is loaded and nothing runs. */
-const NEAR = 30, FAR = 8600, clamp = (x: number) => Math.min(1, Math.max(0, x));
+/* HOMES IN SPACE (owner, 29/12/2026; made much larger 31/12/2026). One at a time as a model one can turn, with what there is to know beside it; or all of them at
+   one scale, beside Hanoi and Vietnam in their real outlines. Words and figures: lib/galaxy/homes. */
+type Part = 'facts' | 'live' | 'told';
+const PARTS: readonly [Part, string][] = [['facts', 'In figures'], ['live', 'How it would be to live there'], ['told', 'Did you know']];
 
 export function Homes({ onClose }: { onClose: () => void }) {
-  const box = useRef<HTMLDivElement>(null), close = useRef<HTMLButtonElement>(null), all = useMemo(() => placed(), []);
-  const [size, setSize] = useState({ w: 1200, h: 520 }), [z, setZ] = useState(0), [on, setOn] = useState('torus');
-  useEffect(() => { close.current?.focus({ preventScroll: true }); const el = box.current; if (!el || typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(() => setSize({ w: el.clientWidth || 1, h: el.clientHeight || 1 })); o.observe(el); return () => o.disconnect(); }, []);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
-  /** kilometres that the page is wide, and dots to a kilometre */
-  const wide = NEAR * (FAR / NEAR) ** z, s = Math.min(size.w / wide, size.h / (wide * 0.62)), floor = size.h - 34;
-  const show = (id: string) => { const h = all.find(q => q.id === id)!; setOn(id); const need = Math.max(h.x + h.w * 1.15, h.h / 0.55, NEAR); setZ(clamp(Math.log(need / NEAR) / Math.log(FAR / NEAR))); };
-  const now = all.find(h => h.id === on)!, bar = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].filter(k => k * s < size.w * 0.22).pop() ?? 1;
+  const box = useRef<HTMLDivElement>(null), hall = useRef<HomesHall | null>(null), close = useRef<HTMLButtonElement>(null), [on, setOn] = useState('torus'), [all, setAll] = useState(false), [part, setPart] = useState<Part | null>('facts'), [flat, setFlat] = useState(false);
+  const now = HOMES.find(h => h.id === on)!, list = HOMES.filter(h => MODELS[h.id]), i = list.findIndex(h => h.id === on);
+  const pick = (id: string) => { setOn(id); if (!MODELS[id]) setAll(true); };
+  useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { if (all || !box.current) return; const h = createHomesHall(box.current, () => setFlat(true)); hall.current = h; if (!h) { const t = window.setTimeout(() => { setFlat(true); setAll(true); }, 0); return () => window.clearTimeout(t); } return () => { h.dispose(); hall.current = null; }; }, [all]);
+  useEffect(() => { if (!all) hall.current?.show(on); }, [on, all]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target instanceof HTMLInputElement)) setOn(list[(Math.max(0, i) + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length].id); }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose, i, list]);
   return (
-    <div className={css.paper} role="dialog" aria-label="Homes in space" data-testid="homes">
-      <header><h2>Homes in space, at one scale</h2><p>Plans on paper. Nobody has built one.</p></header>
+    <div className={css.homes} role="dialog" aria-label="Homes in space" data-testid="homes" data-all={all || undefined}>
+      {all ? <Sizes on={on} onPick={setOn} /> : <div ref={box} className={css.stage} key="stage" />}
+      <header className={css.name}><h2 key={now.id}>{now.n}</h2><p>{now.size}</p></header>
+      <div className={css.ways}><button type="button" aria-pressed={!all} disabled={flat} onClick={() => { if (!MODELS[on]) setOn('torus'); setAll(false); }}>One by one</button><button type="button" aria-pressed={all} onClick={() => setAll(true)}>All at one scale</button></div>
       <button ref={close} type="button" className={css.close} onClick={onClose}>Back to the Earth</button>
-      <div ref={box} className={css.scene}>
-        <svg width={size.w} height={size.h} aria-hidden="true">
-          {all.map(h => {
-            const w = h.w * s, t = h.h * s, x = h.x * s + 14, y = floor - t; if (x > size.w || w < 0.4) return null;
-            const p = { className: h.real ? css.real : css.plan, 'data-on': h.id === on || undefined, onClick: () => show(h.id) };
-            return <g key={h.id} {...p}>
-              {h.shape === 'ring' ? <><circle cx={x + w / 2} cy={floor - w / 2} r={w * 0.47} fill="none" strokeWidth={Math.max(1.5, w * 0.07)} /><circle cx={x + w / 2} cy={floor - w / 2} r={w * 0.09} /><path d={`M${x + w * 0.06} ${floor - w / 2}H${x + w * 0.94}M${x + w / 2} ${floor - w * 0.94}V${floor - w * 0.06}`} strokeWidth={Math.max(1, w * 0.02)} /></>
-                : h.shape === 'tube' ? <><path d={`M${x} ${y + w * 0.16}V${floor - w * 0.16}A${w / 2} ${w * 0.16} 0 0 0 ${x + w} ${floor - w * 0.16}V${y + w * 0.16}`} /><ellipse cx={x + w / 2} cy={y + w * 0.16} rx={w / 2} ry={w * 0.16} />{[0.28, 0.72].map(q => <path key={q} d={`M${x + w * q} ${y + w * 0.3}V${floor - w * 0.03}`} />)}</>
-                : h.shape === 'band' ? <><ellipse cx={x + w / 2} cy={y - w * 0.13} rx={w / 2} ry={w * 0.13} /><path d={`M${x} ${y - w * 0.13}V${floor - w * 0.13}A${w / 2} ${w * 0.13} 0 0 0 ${x + w} ${floor - w * 0.13}V${y - w * 0.13}`} /></>
-                : h.shape === 'disc' ? <circle cx={x + w / 2} cy={floor - w / 2} r={w / 2} /> : <><path d={`M${x + w / 2} ${floor}V${y}M${x + w / 2 - 9} ${y}h18M${x + w / 2 - 9} ${floor}h18`} strokeWidth="3" /></>}
-              <rect x={x} y={Math.max(0, y)} width={Math.max(12, w)} height={Math.min(floor, t)} fill="transparent" stroke="none" />
-              {(w > 26 || t > 60) && <text x={Math.min(Math.max(x + (w > 60 ? w / 2 : 8), 60), size.w - 60)} y={Math.max(20, y - (h.shape === 'band' ? w * 0.26 : 0) - 9)} textAnchor={w > 60 ? 'middle' : 'start'}>{h.n}</text>}
-            </g>;
-          })}
-          <path className={css.ground} d={`M0 ${floor}H${size.w}`} />
-          <g className={css.ruler}><path d={`M${size.w - bar * s - 20} 16v8h${bar * s}v-8`} /><text x={size.w - 20} y={42} textAnchor="end">{bar.toLocaleString('en-US')} km</text></g>
-        </svg>
-      </div>
-      <label className={css.zoom}><span>Near</span><input type="range" min={0} max={1} step={0.002} value={z} aria-label="How far back you stand" aria-valuetext={`${Math.round(wide).toLocaleString('en-US')} km across`} onChange={e => setZ(Number(e.target.value))} /><span>Far</span></label>
-      <nav className={css.names}>{all.map(h => <button key={h.id} type="button" aria-pressed={h.id === on} data-real={h.real} onClick={() => show(h.id)}>{h.n}</button>)}</nav>
-      <section className={css.about} aria-live="polite"><h3>{now.n}</h3><p><b>{now.size}</b></p><p>{now.t}</p></section>
-      <p className={css.foot}>Birch World would not fit on any page like this: a floor round the black hole in the middle of the galaxy, some 7,600 million km out, where it pulls as hard as the Earth does. That is further than Neptune.</p>
+      <aside className={css.more} key={now.id} aria-live="polite">
+        <p className={css.lead}>{now.t}</p>
+        {PARTS.filter(([p]) => now[p].length > 0).map(([p, n]) => <section key={p} data-open={part === p || undefined}><h3><button type="button" aria-expanded={part === p} onClick={() => setPart(o => (o === p ? null : p))}>{n}</button></h3>
+          {part === p && (p === 'facts' ? <dl>{now.facts.map(pair).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl> : <ul>{now[p].map(t => <li key={t}>{t}</li>)}</ul>)}</section>)}
+      </aside>
+      <nav className={css.names} aria-label="Homes">{KINDS.map(([k, n]) => <div key={k}><b>{n}</b><p>{HOMES.filter(h => h.kind === k).map(h => <button key={h.id} type="button" aria-pressed={h.id === on} onClick={() => pick(h.id)}>{h.n}</button>)}</p></div>)}
+        {all && <div data-real=""><b>For the size</b><p>{HOMES.filter(h => h.kind === 'beside').map(h => <button key={h.id} type="button" aria-pressed={h.id === on} onClick={() => pick(h.id)}>{h.n}</button>)}</p></div>}</nav>
     </div>
   );
 }

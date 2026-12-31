@@ -148,7 +148,7 @@ describe('the era lock can always be played through', () => {
     for (const era of playDb.eras) expect(e.eraProgress(era.id).open).toBe(true);
   });
 
-  it('completes every era from its required majors alone, without a single hidden discovery', () => {
+  it('completes every era from its required majors alone, and nothing in it is hidden any more', () => {
     const e = play(id => !!nodesOf.get(id)?.hidden);
     for (const era of playDb.eras) {
       const p = e.eraProgress(era.id);
@@ -158,6 +158,6 @@ describe('the era lock can always be played through', () => {
     // the last era was reached without waiving anything, and no hidden major was needed to get there
     expect(e.isEraOpen(playDb.eras[playDb.eras.length - 1].id)).toBe(true);
     expect(e.worldSummary().requiredFound).toBe(e.worldSummary().requiredTotal);
-    expect(e.worldSummary().hiddenLeft).toBeGreaterThan(0);
+    expect(e.worldSummary().hiddenLeft).toBe(0); // owner, 31/12/2026: hidden finds are open
   });
 });

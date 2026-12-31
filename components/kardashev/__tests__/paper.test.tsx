@@ -1,30 +1,34 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Engine } from '@/lib/engine';
-import { placed } from '@/lib/galaxy/homes';
-import { CLUES } from '@/lib/kardashev/quiet';
+import { HOMES, placed } from '@/lib/galaxy/homes';
+import { HANOI, VIETNAM } from '@/lib/galaxy/outlines';
+import { drake, IDEAS, nearest, SEARCHES, VIEWS } from '@/lib/kardashev/quiet';
 import { HeatSign, RoadRead } from '@/components/galaxy/Road';
 import { Homes } from '../Homes';
 import { Quiet } from '../Quiet';
 
 const engine = (found: string[]) => ({ has: (id: string) => found.includes(id), get: () => ({ ds: 2017 }) }) as unknown as Engine;
+jest.mock('../homes/hall', () => ({ createHomesHall: () => null }));
+jest.mock('../quietsky/Sky', () => ({ Sky: () => null }));
 
 describe('why it is so quiet', () => {
   beforeEach(() => window.localStorage.clear());
-  it('shows only a question where nothing was found, and no name', () => {
-    render(<Quiet engine={engine(['kd_great_filter'])} onClose={() => {}} />);
-    expect(screen.getByText('The Great Filter')).toBeTruthy(); expect(screen.queryByText('The Dark Forest')).toBeNull(); expect(screen.queryByRole('button', { name: /Believe/ })).toBeNull(); expect(screen.getByText(/1 of 7 open/)).toBeTruthy();
+  it('has every answer open from the beginning, with what speaks for it and against it', () => {
+    render(<Quiet engine={engine([])} onClose={() => {}} />); expect(IDEAS.length).toBe(15); for (const q of IDEAS) { fireEvent.click(screen.getByRole('button', { name: q.n })); expect(screen.getByText(q.pro)).toBeTruthy(); expect(screen.getByText(q.con)).toBeTruthy(); }
   });
-  it('lets one say what one believes when all are open, and remembers it', () => {
-    const all = engine(CLUES.map(c => c.item)), { unmount } = render(<Quiet engine={all} onClose={() => {}} />);
-    const b = screen.getAllByRole('button', { name: 'Believe this one' }); expect(b).toHaveLength(5); fireEvent.click(b[2]); unmount();
-    render(<Quiet engine={all} onClose={() => {}} />); expect(screen.getAllByRole('button', { name: 'I believe this one' })).toHaveLength(1);
+  it('lets one say what one believes, and remembers it', () => {
+    const { unmount } = render(<Quiet engine={engine([])} onClose={() => {}} />); fireEvent.click(screen.getByRole('button', { name: 'The Zoo' })); fireEvent.click(screen.getByRole('button', { name: 'Believe this one' })); unmount();
+    render(<Quiet engine={engine([])} onClose={() => {}} />); expect(screen.getByRole('button', { name: 'I believe this one' })).toBeTruthy(); expect(screen.getByRole('heading', { name: 'The Zoo' })).toBeTruthy();
   });
+  it('multiplies as Drake did', () => { expect(Math.round(drake(VIEWS[0].d))).toBe(2000); expect(drake(VIEWS[2].d)).toBeLessThan(1); expect(nearest(0.2)).toBe(Infinity); expect(nearest(2000)).toBeGreaterThan(900); expect(nearest(2000)).toBeLessThan(1100); });
+  it('tells what was heard, one at a time', () => { render(<Quiet engine={engine([])} onClose={() => {}} />); fireEvent.click(screen.getByRole('button', { name: 'What we have heard' })); const all = screen.getAllByRole('button', { expanded: true }); expect(all).toHaveLength(1); expect(screen.getAllByRole('button', { expanded: false })).toHaveLength(SEARCHES.length - 1); });
 });
 describe('homes in space', () => {
-  it('stand side by side, none over another', () => { const l = placed(); for (let i = 1; i < l.length; i++) expect(l[i].x).toBeGreaterThan(l[i - 1].x + l[i - 1].w); });
-  it('goes to the one that is chosen, and closes with Escape', () => {
-    const close = jest.fn(); render(<Homes onClose={close} />); fireEvent.click(screen.getByRole('button', { name: 'McKendree cylinder' }));
-    expect(screen.getByText('920 km across, 4,600 km long')).toBeTruthy(); fireEvent.keyDown(window, { key: 'Escape' }); expect(close).toHaveBeenCalled();
+  it('stand side by side, none over another, with much to tell of each', () => { const l = placed(); for (let i = 1; i < l.length; i++) expect(l[i].x).toBeGreaterThan(l[i - 1].x + l[i - 1].w); expect(HOMES.filter(h => h.kind !== 'beside').length).toBe(15); for (const h of HOMES) { for (const f of h.facts) expect(f).toMatch(/^[^|]+\|[^|]+$/); if (h.kind !== 'beside') { expect(h.facts.length).toBeGreaterThan(4); expect(h.told.length).toBeGreaterThan(1); } } });
+  it('draws Hanoi and Vietnam in their real outlines', () => { for (const o of [HANOI, VIETNAM]) expect(o.d.split('L').length).toBeGreaterThan(80); });
+  it('goes to the one that is chosen, and closes with Escape', async () => {
+    const close = jest.fn(); render(<Homes onClose={close} />); await waitFor(() => expect(screen.getByTestId('homes-sizes')).toBeTruthy()); fireEvent.click(screen.getByRole('button', { name: 'McKendree cylinder' }));
+    expect(screen.getByText('920 km across, 4,600 km long')).toBeTruthy(); fireEvent.click(screen.getByRole('button', { name: 'Hanoi' })); expect(screen.getByText('3,359 square km')).toBeTruthy(); fireEvent.keyDown(window, { key: 'Escape' }); expect(close).toHaveBeenCalled();
   });
 });
 describe('the words of the road ahead', () => {

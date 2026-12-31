@@ -1,6 +1,6 @@
 import recipesJson from '@/data/era/recipes.json';
 import datesJson from '@/data/era/dates.json';
-import { EXPANSION_ENABLED, EXPANSION_IDS, NOTE_ESTIMATE, NOTE_FUTURE } from '../expansion';
+import { EXPANSION_ENABLED, EXPANSION_IDS, NOTE_ESTIMATE } from '../expansion';
 import { computeDepths, multiKey } from '../processing/overlay';
 import { applyRecipeCards, RECIPE_CARDS_ENABLED } from '../recipe-cards';
 import { applySourceRule } from '../source-rule';
@@ -50,8 +50,8 @@ export function withEraDates(db: Db): Db {
     nodes: db.nodes.map(n => {
       const year = YEARS[n.id], era = STAGES[n.id];
       if (year === undefined && !era) return n;
-      // the player's note says "a guess about the future" only for what is ahead of today
-      const caution = year !== undefined && EXPANSION_IDS.has(n.id) ? (year > 2026 ? NOTE_FUTURE : NOTE_ESTIMATE) : n.caution;
+      // what lies ahead of today carries no note of its own: the page /notice speaks for all of it
+      const caution = year !== undefined && EXPANSION_IDS.has(n.id) ? (year > 2026 ? undefined : NOTE_ESTIMATE) : n.caution;
       return { ...n, ...(era ? { era } : {}), ...(year === undefined ? {} : { ds: year, date: label(year), caution }) };
     }),
   };

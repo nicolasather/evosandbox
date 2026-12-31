@@ -1,4 +1,5 @@
 'use client';
+import { NOTICE, plain } from '@/lib/words/plain';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import world from '@/data/earth/world.json';
 import { yearText } from '@/lib/kardashev';
@@ -35,18 +36,18 @@ function Figure({ r, run, onCity }: { r: Row; run: number; onCity?: () => void }
         <strong><Count key={r.value} text={r.value} run={run} /></strong>
         {v && <em data-way={v.way}>{v.text}</em>}
         {v?.then !== undefined && v.now !== undefined && v.way !== 'same' && <i className={css.bars} aria-hidden="true"><u style={{ width: `${Math.max(0.6, v.then * 100)}%` }} data-way={v.way} /><u style={{ width: `${Math.max(0.6, v.now * 100)}%` }} /></i>}
-        {r.note && <small>{r.note}</small>}
+        {plain(r.note) && <small>{plain(r.note)}</small>}
         {onCity && <span className={css.acts}><button type="button" onClick={onCity}>Go there</button></span>}
       </dd>
     </div>
   );
 }
-/** One side of how people live: the words, a bar beside today's when it is a figure, and a sign when it is a guess. */
+/** One side of how people live: the words, a bar beside today's when it is a figure. */
 function Way({ s }: { s: Side }) {
   return (
     <div data-id={s.id} data-guess={s.guess || undefined}>
       <dt>{s.label}</dt>
-      <dd><strong>{s.value}</strong>{s.bar && <i className={css.bars} aria-hidden="true"><u style={{ width: `${Math.max(0.6, s.bar.then * 100)}%` }} data-way={s.bar.then > s.bar.now ? 'more' : 'less'} /><u style={{ width: `${Math.max(0.6, s.bar.now * 100)}%` }} /></i>}{s.note && <small>{s.note}</small>}</dd>
+      <dd><strong>{s.value}</strong>{s.bar && <i className={css.bars} aria-hidden="true"><u style={{ width: `${Math.max(0.6, s.bar.then * 100)}%` }} data-way={s.bar.then > s.bar.now ? 'more' : 'less'} /><u style={{ width: `${Math.max(0.6, s.bar.now * 100)}%` }} /></i>}{plain(s.note) && <small>{plain(s.note)}</small>}</dd>
     </div>
   );
 }
@@ -55,7 +56,7 @@ function Figures<T extends { id: string }>({ list, each, first }: { list: readon
   const [at, setAt] = useState(0), n = list.length <= HAND + 1 ? 1 : Math.ceil(list.length / HAND), i = at % n, some = n === 1 ? list : list.slice(i * HAND, i * HAND + HAND);
   return <><dl key={i} className={css.rows} data-first={first || undefined}>{some.map(each)}</dl>{n > 1 && <div className={css.acts}><button type="button" className={css.wide} onClick={() => setAt(i + 1)}>{i + 1 < n ? 'More figures' : 'Back to the first'}<span>{i + 1} of {n}</span></button></div>}</>;
 }
-const told = (list: readonly Told[], guess: string): Part[] => list.map(g => ({ id: g.name, name: g.name, note: g.sides.every(q => q.guess) ? guess : '', body: <Figures list={g.sides} each={q => <Way key={q.id} s={q} />} /> }));
+const told = (list: readonly Told[]): Part[] => list.map(g => ({ id: g.name, name: g.name, body: <Figures list={g.sides} each={q => <Way key={q.id} s={q} />} /> }));
 function Thumb({ a }: { a: Animal }) {
   const [p, setP] = useState<Picture | null>(null); useEffect(() => { let off = false; if (hasPicture(a.w)) void picture(a.w).then(x => { if (!off) setP(x); }); return () => { off = true; }; }, [a.w]);
   // eslint-disable-next-line @next/next/no-img-element -- lies on Wikimedia Commons, which already sends a small copy
@@ -90,27 +91,26 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
     { id: 'numbers', name: 'In numbers', body: <Figures first list={rows} each={r => { const at = r.id === 'city' ? (world.cities as unknown as Record<string, [number, number]>)[r.value] : undefined; return <Figure key={r.id} r={r} run={run} onCity={at && go(ofCity(r, at, y))} />; }} /> },
     ...(f ? [{ id: 'fact', name: near ? 'Down there' : 'Did you know', body: (
       <div className={css.fact} data-testid="earth-fact">
-        <p key={`${fact}-${f.t}`}>{f.when && <b>{f.when}</b>}{f.t}{f.d && <small>{f.d}</small>}</p>
+        <p key={`${fact}-${f.t}`}>{f.when && <b>{f.when}</b>}{plain(f.t)}{plain(f.d) && <small>{plain(f.d)}</small>}</p>
         <div className={css.acts}>
           {onVisit && trip && <button type="button" className={css.go} onClick={go(trip)}>Find out more</button>}
           {facts.length > 1 && <button type="button" onClick={() => setFact(i => i + 1)}>Another one</button>}
         </div>
       </div>) }] : []),
-    ...told(more.now, 'guesses and forecasts'),
-    { id: 'sources', name: 'Where the figures come from', body: <ul className={css.src}>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul> },
+    ...told(more.now),
+    { id: 'sources', name: 'Where the figures come from', body: <ul className={css.src}><li><a href={NOTICE} target="_blank" rel="noopener">What is fact and what is play in this game</a></li>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul> },
   ] : on === 'people' ? [
     ...(kin.length > 0 && y < 1950 ? [{ id: 'kin', name: kin.length > 1 ? 'Kinds of humans' : 'One kind of human is left', note: kin.length > 1 ? countText(kin.length) : '', body: (
       <div className={css.kin} data-testid="earth-kin">
         <ul>{kin.map(h => <li key={h.n} data-role={h.role}><b>{h.n}</b><em>{h.tag}</em><p>{h.t}</p>{onVisit && <div className={css.acts}><button type="button" onClick={go(ofKin(h))}>{h.role === 'us' ? 'Meet us' : 'Meet them'}</button></div>}</li>)}</ul>
         {wait && <p className={css.wait}>{wait}</p>}
       </div>) }] : []),
-    ...told(folk, 'all a guess'), ...told(more.people, 'guesses and forecasts'),
-    ...(lives.length > 0 ? [{ id: 'lives', name: 'How long they live', note: lives.every(l => l.guess) ? 'all a guess' : '', body: (
+    ...told(folk), ...told(more.people),
+    ...(lives.length > 0 ? [{ id: 'lives', name: 'How long they live', body: (
       <div className={css.might} data-testid="earth-lives">
-        <ol>{lives.map(l => <li key={l.n}><span>{l.n}</span><i aria-hidden="true"><u style={{ width: `${Math.max(1.5, l.share * 100)}%` }} data-guess={l.guess || undefined} /></i><em>{l.years < 20 ? +l.years.toFixed(1) : Math.round(l.years)} years{l.guess && ' ?'}</em></li>)}</ol>
-        {lives.some(l => l.guess) && <small>With a question mark: a guess. People to 2100: a forecast of the United Nations.</small>}
+        <ol>{lives.map(l => <li key={l.n}><span>{l.n}</span><i aria-hidden="true"><u style={{ width: `${Math.max(1.5, l.share * 100)}%` }} data-guess={l.guess || undefined} /></i><em>{l.years < 20 ? +l.years.toFixed(1) : Math.round(l.years)} years</em></li>)}</ol>
       </div>) }] : []),
-    ...(might ? [{ id: 'might', name: y > 2075 ? 'Perhaps the strongest' : y > 2030 ? 'Largest economies to come' : 'The strongest of its time', note: y > 2075 ? 'a guess' : '', body: (
+    ...(might ? [{ id: 'might', name: y > 2075 ? 'Perhaps the strongest' : y > 2030 ? 'Largest economies to come' : 'The strongest of its time', body: (
       <div className={css.might} data-testid="earth-might">
         {might.who && <p className={css.who}><b>{might.who}</b>{might.why}</p>}
         {might.rows.length > 0 && <><ol>{might.rows.map(r => <li key={r.n}><span>{r.n}</span><i aria-hidden="true"><u style={{ width: `${r.share * 100}%` }} /></i><em>{r.pct}%</em></li>)}</ol><small>Share of all that the world makes. {might.about}. Rounded.</small></>}
@@ -118,18 +118,18 @@ export function EarthStory({ year, k, shown, near, touch, away = false, deep = f
   ] : on === 'nature' ? [
     ...(events.length > 0 ? [{ id: 'events', name: y > 2030 ? 'What the Earth may do' : 'What the Earth did', note: news ? 'new' : '', body: (
       <div className={css.zoo} data-testid="earth-events">
-        <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i><p>{e.t}</p>{onVisit && <div className={css.acts}><button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button></div>}</li>)}</ul>
+        <ul>{events.map(e => <li key={e.id} data-fresh={fresh?.has(e.id) || undefined}><b>{e.n}</b><i>{e.at}, {eventWhen(e)}.{fresh?.has(e.id) && ' New since your last look.'}</i><p>{plain(e.t)}</p>{onVisit && <div className={css.acts}><button type="button" className={css.go} onClick={go(ofEvent(e))}>Watch it</button></div>}</li>)}</ul>
       </div>) }] : []),
-    ...told(more.nature, 'guesses and forecasts'),
+    ...told(more.nature),
   ] : [
     ...(some.length > 0 ? [{ id: 'gone', name: gone ? 'Alive then, gone today' : now ? 'Gone within living memory' : 'Lately gone', note: pages > 1 ? `${(beast % pages) + 1} of ${pages}` : '', body: (
       <div className={css.zoo} data-testid="earth-zoo">
         <ul>{some.map(a => <li key={a.n}>{shown && <Thumb a={a} />}<b>{a.n}</b><i>{a.where}. {a.gone < -3_300_000 ? `Gone since ${agoText(a.gone).replace(' ago', '')}` : goneText(a)}.</i><p>{a.t}</p>{(onVisit || (onStudy && KIN_OF[a.n])) && <div className={css.acts}>{onVisit && <button type="button" className={css.go} onClick={go(ofAnimal(a))}>Find out</button>}{onStudy && KIN_OF[a.n] && <button type="button" onClick={() => onStudy(KIN_OF[a.n])}>Its family tree</button>}</div>}</li>)}</ul>
         {pages > 1 && <div className={css.acts}><button type="button" className={css.wide} onClick={() => setBeast(i => i + 1)}>More animals</button></div>}
       </div>) }] : []),
-    ...told(more.animals, 'guesses and forecasts'),
+    ...told(more.animals),
     ...(rare.length > 0 ? [{ id: 'rare', name: 'Nearly gone', body: <div className={css.zoo}><ul>{rare.map(a => <li key={a.n}><b>{a.n}</b><i>{a.where}.</i><p>{a.t}</p></li>)}</ul></div> }] : []),
-    ...(soon.length > 0 ? [{ id: 'soon', name: 'Perhaps about then', note: `a guess${soon.length > 3 ? `, ${(turn % Math.ceil(soon.length / 3)) + 1} of ${Math.ceil(soon.length / 3)}` : ''}`, body: (
+    ...(soon.length > 0 ? [{ id: 'soon', name: 'Perhaps about then', note: `${soon.length > 3 ? `${(turn % Math.ceil(soon.length / 3)) + 1} of ${Math.ceil(soon.length / 3)}` : ''}`, body: (
       <div className={css.zoo} data-testid="earth-future">
         <ul>{soon.slice((turn % Math.ceil(soon.length / 3)) * 3, (turn % Math.ceil(soon.length / 3)) * 3 + 3).map(a => <li key={a.n}><b>{a.n}</b><i>{a.robot ? 'Robot' : 'Animal'}. {a.where}.</i><p>{a.t}</p>{onVisit && <div className={css.acts}><button type="button" className={css.go} onClick={go(ofFuture(a))}>Go and see</button></div>}</li>)}</ul>
         {soon.length > 3 && <div className={css.acts}><button type="button" className={css.wide} onClick={() => setTurn(i => i + 1)}>More of them</button></div>}

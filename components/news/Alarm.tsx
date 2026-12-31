@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { newsYear } from '@/lib/news/chronicle';
 import { ALARM, remarkOn, type AlarmNews } from '@/lib/news/funny';
 import { sound } from '@/lib/sound';
+import { plain } from '@/lib/words/plain';
 import css from './NewsTicker.module.css';
 
 /* THE ALARM: the Earth does something while the player is at the bench. The whole band turns red and tells of nothing else until it has been read. Each
@@ -36,7 +37,7 @@ export function Alarm({ event, turn, paused, onDone, onWatch }: { event: AlarmNe
       <span className={css.bits} aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ '--i': i, left: `${(i * 37 + 9) % 100}%` } as React.CSSProperties} />)}</span>
       <div className={css.lane}>
         <div ref={words} className={css.shout}>
-          <b>{ALARM[event.k]}</b><em>{event.guess ? 'Just now. A guess' : newsYear(event.y)}</em><strong>{event.n}, {event.at}.</strong><span>{event.t}</span>{remark && <span className={css.quip}>{remark}</span>}
+          <b>{ALARM[event.k]}</b><em>{event.guess ? 'Just now' : newsYear(event.y)}</em><strong>{event.n}, {event.at}.</strong><span>{plain(event.t)}</span>{remark && <span className={css.quip}>{remark}</span>}
         </div>
       </div>
       {onWatch && <button type="button" className={css.watch} onClick={onWatch}>Watch it from space</button>}

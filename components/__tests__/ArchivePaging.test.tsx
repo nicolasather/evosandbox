@@ -59,7 +59,7 @@ describe('Archive paging', () => {
   it('shows no choices until asked, and one list of them at a time', () => {
     const { container, getByText, queryByText } = open(), n = () => container.querySelectorAll('#arch-choices .chip').length;
     expect(n()).toBe(0);
-    fireEvent.click(getByText('Type')); expect(n()).toBe(8); fireEvent.click(getByText('Rare'));
+    fireEvent.click(getByText('Type')); expect(n()).toBe(7); fireEvent.click(getByText('Rare'));
     fireEvent.click(getByText('Era')); expect(n()).toBeGreaterThan(8); expect(queryByText('Hidden')).toBeNull();
     fireEvent.click(getByText('Era')); expect(n()).toBe(0);
     expect(getByText('Rare')).toBeTruthy(); fireEvent.click(getByText('Clear')); expect(queryByText('Rare')).toBeNull();

@@ -1,16 +1,30 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BEASTS } from '@/lib/life/animals';
+import { MORE, pair } from '@/lib/life/more';
 import { createHall, type Hall, type Mark } from './stage3d';
 import css from './AnimalHall.module.css';
 
 /* THE ANIMALS (owner, 25/12/2026): a place of their own. One animal fills the page; the numbers on it are questions, and one answer is on the page at
-   a time. The arrows go to the next animal. All words are in lib/life/animals, the picture in stage3d. */
+   a time. The arrows go to the next animal. On the right lies what else there is to know (lib/life/more), one subject open at a time. The words of the
+   points are in lib/life/animals, the picture in stage3d. */
+
+type Subject = 'body' | 'life' | 'can' | 'we' | 'told' | 'beside' | 'kin';
+const SUBJECTS: readonly [Subject, string][] = [['told', 'Did you know'], ['body', 'Its body in figures'], ['life', 'How a life goes'], ['can', 'What it can do'], ['we', 'It and we'], ['beside', 'Beside the others'], ['kin', 'Its family']];
+const SCALES = [['kg', 'Weight', (v: number) => (v >= 1000 ? `${+(v / 1000).toFixed(1)} t` : v >= 1 ? `${v} kg` : `${+(v * 1000).toFixed(1)} g`)], ['kmh', 'Best speed', (v: number) => `${v} km/h`], ['years', 'How old it gets', (v: number) => (v < 1 ? '8 months' : `${v} years`)]] as const;
+/** All of them on one scale, the heaviest, fastest or oldest first. A person stands among them. Weights differ so much that each step of that scale is ten times the last. */
+function Beside({ id, onGo }: { id: string; onGo: (id: string) => void }) {
+  const [k, setK] = useState(0), [key, , say] = SCALES[k], all = [...BEASTS.map(b => ({ id: b.id, n: b.n.replace(', the bones', ''), v: MORE[b.id][key] })), { id: '', n: 'You, perhaps', v: { kg: 65, kmh: 25, years: 80 }[key] }].sort((a, b) => b.v - a.v), top = all[0].v, low = all[all.length - 1].v;
+  const wide = (v: number) => (key === 'kg' ? 4 + (Math.log(v / low) / Math.log(top / low)) * 96 : Math.max(1.5, (v / top) * 100));
+  return <><p className={css.scales}>{SCALES.map(([q, n], i) => <button key={q} type="button" aria-pressed={i === k} onClick={() => setK(i)}>{n}</button>)}</p>
+    <ol className={css.bars}>{all.map(a => <li key={a.id} data-on={a.id === id || undefined} data-you={a.id ? undefined : ''}>{a.id ? <button type="button" onClick={() => onGo(a.id)}>{a.n}</button> : <span>{a.n}</span>}<i aria-hidden="true"><u style={{ width: `${wide(a.v)}%` }} /></i><em>{say(a.v)}</em></li>)}</ol>
+    {key === 'kg' && <small>Every fifth of the bar is about twenty-five times heavier.</small>}</>;
+}
 
 export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFamily: (life: string) => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), dots = useRef<HTMLDivElement>(null), hall = useRef<Hall | null>(null), close = useRef<HTMLButtonElement>(null), strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
-  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [kin, setKin] = useState(false);
+  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>('told'), more = MORE[b.id];
 
   useEffect(() => {
     const marks = (m: readonly Mark[]) => { const el = dots.current; if (!el) return; m.forEach((k, i) => { const n = el.children[i] as HTMLElement | undefined; if (!n) return; n.style.transform = `translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0)`; const off = k.show ? '' : '1'; if ((n.dataset.off ?? '') !== off) { if (off) n.dataset.off = '1'; else delete n.dataset.off; } }); };
@@ -19,7 +33,7 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
   }, []);
   useEffect(() => { let off = false; const h = hall.current; if (!h) return; void h.load(b).then(ok => { if (!off) setState(ok ? 'ready' : 'failed'); }); const row = strip.current, one = row?.children[at] as HTMLElement | undefined; if (row && one) row.scrollLeft = one.offsetLeft - row.offsetLeft - (row.clientWidth - one.clientWidth) / 2; return () => { off = true; }; }, [b, at]);
 
-  const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); setKin(false); hall.current?.person(false); }, []);
+  const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); hall.current?.person(false); }, []);
   const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
@@ -48,11 +62,21 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
           <div className={css.acts}>
             {b.size[1] > 0.3 && <button type="button" aria-pressed={person} onClick={() => { hall.current?.person(!person); setPerson(!person); }}>Beside a person</button>}
             {b.clips?.map(([id, word]) => <button key={id} type="button" aria-pressed={clip === id} onClick={() => { const n = clip === id ? null : id; setClip(n); hall.current?.play(n); }}>{word}</button>)}
-            <button type="button" aria-expanded={kin} aria-pressed={kin} onClick={() => setKin(o => !o)}>Its family</button>
-            {kin && <div className={css.kin}><p>{b.kin}</p>{b.life && <button type="button" onClick={() => onFamily(b.life!)}>Its family tree</button>}</div>}
           </div>
         </section>
       )}
+
+      <aside className={css.more} aria-label={`More about the ${b.n.toLowerCase()}`} data-testid="animal-more">
+        {SUBJECTS.map(([id, name]) => <section key={id} data-open={sub === id || undefined}>
+          <h3><button type="button" aria-expanded={sub === id} onClick={() => setSub(o => (o === id ? null : id))}>{name}</button></h3>
+          {sub === id && <div className={css.inner} key={b.id}>
+            {id === 'told' ? <ul>{more.told.map(t => <li key={t}>{t}</li>)}</ul>
+              : id === 'beside' ? <Beside id={b.id} onGo={q => go(BEASTS.findIndex(x => x.id === q))} />
+                : id === 'kin' ? <><p>{b.kin}</p>{b.life && <button type="button" className={css.tree} onClick={() => onFamily(b.life!)}>Its family tree</button>}</>
+                  : <dl>{more[id].map(pair).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          </div>}
+        </section>)}
+      </aside>
 
       {state === 'loading' && <p className={css.wait} role="status">Fetching the {b.n.toLowerCase()}</p>}
       {state === 'failed' && <p className={css.wait} role="alert">The model could not be fetched. <button type="button" onClick={() => { setState('loading'); void hall.current?.load(b).then(ok => setState(ok ? 'ready' : 'failed')); }}>Try again</button></p>}

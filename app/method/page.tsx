@@ -72,7 +72,7 @@ export default function MethodPage() {
           others, <a href="https://doi.org/10.3390/galaxies10030068">Galaxies, 2022</a>) and Type II about 3,200 years
           after 1964, as Kardashev himself reckoned. The way to Type III is worked out from a border that moves out at a
           tenth of the speed of light. It ends about the year 765,000, inside the 100,000 to a million years that Michio
-          Kaku names. Texts say whether something is known, a prediction or imagined.
+          Kaku names. What is known, what is a prediction and what is imagined is said on <DocLink href="/notice">one page for the whole game</DocLink>.
         </p>
         <p>
           The Earth is made from NASA imagery. Planet and Moon maps are by{' '}
@@ -83,7 +83,7 @@ export default function MethodPage() {
         <p>
           The galaxy is at true size. Its stars come from the AT-HYG 3.2 catalogue by David Nash,{' '}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, its nebulae, planets and pulsars from
-          Stellarium and its open clusters from the Unified Cluster Catalogue. The road from 2 to 3 is a guess.
+          Stellarium and its open clusters from the Unified Cluster Catalogue. The road from 2 to 3 is imagined.
         </p>
       </section>
 
@@ -91,7 +91,6 @@ export default function MethodPage() {
         <h2>What the numbers are</h2>
         <table className="w-full border-collapse text-[13.5px]">
           <tbody>
-            <tr><td className={TD}>Hidden finds</td><td className={NUM}>{DB.counts.hidden}</td></tr>
             <tr><td className={TD}>Combinations that produce something</td><td className={NUM}>{recipes}</td></tr>
             <tr><td className={TD}>Discoveries reachable by more than one route</td><td className={NUM}>{alt}</td></tr>
             <tr><td className={TD}>Entries carrying an explicit scientific caution</td><td className={NUM}>{cautions}</td></tr>

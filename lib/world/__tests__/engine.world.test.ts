@@ -159,13 +159,13 @@ describe('the era lock (hard)', () => {
 });
 
 describe('world progress numbers', () => {
-  it('counts what is found, what is required and what is still hidden', () => {
+  it('counts what is found, what is required, and that nothing is hidden', () => {
     const e = fresh();
     const s0 = e.worldSummary();
     expect(s0.found).toBe(0);
     expect(s0.total).toBe(e.world.size);
     expect(s0.requiredTotal).toBe(e.world.requiredTotal);
-    expect(s0.hiddenLeft).toBeGreaterThan(0);
+    expect(s0.hiddenLeft).toBe(0);
     e.combine('stone', 'stone');
     const s1 = e.worldSummary();
     expect(s1.found).toBe(1);

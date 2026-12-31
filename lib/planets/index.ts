@@ -44,6 +44,6 @@ export const eventAt = (p: Planet, at: number): PlanetEvent | null => { const e 
 const amount = (m: number): string => (m >= 1000 ? `${+(m / 1000).toFixed(m >= 4500 && m < 4570 ? 2 : 1)} billion years` : m >= 1 ? `${m >= 100 ? Math.round(m / 5) * 5 : Math.round(m)} million years` : m >= 0.001 ? `${(Math.round(m * 1000) * 1000).toLocaleString('en-US')} years` : `${Math.max(1, Math.round(m * 1e6))} years`);
 export const momentText = (at: number): string => (Math.abs(at) < 1e-9 ? 'Today' : at < 0 ? `${amount(-at)} ago` : `In ${amount(at)}`);
 /** what a date rests on */
-export const SURE_WORDS: Readonly<Record<NewsSure, string>> = { known: 'Well established', debated: 'A hypothesis, debated', forecast: 'Worked out for the future', guess: 'A guess' };
+export const SURE_WORDS: Readonly<Record<NewsSure, string>> = { known: 'Well established', debated: 'A hypothesis, debated', forecast: '', guess: '' };
 /** The Earth's own model of its past (lib/kardashev/deep) knows these ages of the Earth; what lies ahead has only a stand-in. */
 export const earthLook = (at: number): 'lava' | 'bare' | 'dry' | null => (at < 100 ? null : at < 900 ? 'dry' : at < 6500 ? 'bare' : 'lava');

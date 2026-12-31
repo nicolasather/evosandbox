@@ -5,7 +5,7 @@ process.env.NEXT_PUBLIC_EXPANSION_3255 = 'on'; process.env.NEXT_PUBLIC_ERA_RULE 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { AGE_MAJORS, AGES } = require('@/lib/ages') as typeof import('@/lib/ages');
 const { STEPS } = require('@/lib/kardashev/barrow') as typeof import('@/lib/kardashev/barrow');
-const { CLUES } = require('@/lib/kardashev/quiet') as typeof import('@/lib/kardashev/quiet');
+const { IDEAS, SEARCHES } = require('@/lib/kardashev/quiet') as typeof import('@/lib/kardashev/quiet');
 const { TRIALS } = require('@/lib/kardashev/trials') as typeof import('@/lib/kardashev/trials');
 const { playDb } = require('@/lib/processing') as typeof import('@/lib/processing');
 
@@ -18,5 +18,5 @@ describe('lists that name things of the game', () => {
     AGES.forEach((a, i) => { const next = AGES[i + 1]?.from ?? Infinity; for (const m of a.great) { const n = ids.get(m)!; expect(n && n.era === a.id && n.ds >= a.from && n.ds < next).toBe(true); expect(n.rec!.length).toBeGreaterThanOrEqual(4); } });
   });
   it('dangers have enough safeguards', () => { for (const t of TRIALS) { expect(t.items.filter(i => ids.has(i)).length).toBe(t.items.length); expect(t.items.length).toBeGreaterThan(t.need + 2); } });
-  it('the inward scale and the silent sky point at real entries', () => { for (const s of STEPS) for (const i of s.items) expect(ids.has(i)).toBe(true); for (const c of CLUES) expect(ids.has(c.item) && !raw.has(c.item)).toBe(true); });
+  it('the inward scale and the silent sky point at real entries', () => { for (const s of STEPS) for (const i of s.items) expect(ids.has(i)).toBe(true); for (const c of [...IDEAS, ...SEARCHES]) if (c.item) expect(ids.has(c.item) && !raw.has(c.item)).toBe(true); });
 });

@@ -1,4 +1,5 @@
 'use client';
+import { plain } from '@/lib/words/plain';
 import { Count } from './Count';
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -51,7 +52,7 @@ const Veil = memo(function Veil({ p, keep }: { p: Stop; keep: Keep }) {
 });
 
 const Told = memo(function Told({ p, keep }: { p: Sign; keep: Keep }) {
-  return <div className={css.card} data-sign="true" ref={el => keep(p.id, el)}><span className={css.face}><i>{p.year}</i>{p.name && <b>{p.name}</b>}<q>{p.text}</q>{p.guess && <small>A guess</small>}</span></div>;
+  return <div className={css.card} data-sign="true" ref={el => keep(p.id, el)}><span className={css.face}><i>{p.year}</i>{p.name && <b>{p.name}</b>}<q>{p.text}</q></span></div>;
 });
 
 export function TimelineView({
@@ -109,7 +110,7 @@ export function TimelineView({
   useEffect(() => { const p = focusId ? byId.get(focusId) : undefined; if (active && p) scene.current?.travel(Math.max(0, p.s - 2.4)); }, [active, focusId]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new exhibit moves the traveller
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
-  const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = periodAt(date).says;
+  const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = plain(periodAt(date).says);
   const found = road.stops.length, all = found + road.ahead.length;
   const gate = [...road.gates].reverse().find(g => g.s <= here) ?? road.gates[0];
   useLayoutEffect(() => { const el = head.current; if (!el) return; const read = () => { const t = el.querySelector('h2')!, r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect?.().width ?? 0; quiet.current = { x: el.offsetLeft + Math.max(w, Math.min(330, el.offsetWidth)) + 8, y: el.offsetTop + el.offsetHeight + 4 }; }; read(); window.addEventListener('resize', read); return () => window.removeEventListener('resize', read); }, [gate?.era, says, active, found]);

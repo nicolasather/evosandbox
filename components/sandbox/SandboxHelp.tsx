@@ -1,5 +1,6 @@
 'use client';
 
+import { NOTICE } from '@/lib/words/plain';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { detectQuality, qualityPref, setQualityPref, subscribeQuality, type QualityPref } from '@/lib/perf';
 import type { FeatureId } from '@/lib/unlocks/registry';
@@ -70,6 +71,7 @@ export function SandboxHelp({ open, onClose, onReplayGuide, made = 0, has = () =
           <PlacesHelp made={made} has={has} online={online} eraName={eraName} />
 
           <div className="sx-help-foot">
+            <a className="chip" href={NOTICE} target="_blank" rel="noopener">What is fact and what is play</a>
             <button type="button" className="chip" onClick={() => { onClose(); onReplayGuide(); }}>
               <SandboxIcon id="replay" size={14} /> Replay the introduction
             </button>

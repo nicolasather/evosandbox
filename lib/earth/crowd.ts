@@ -70,4 +70,4 @@ export function crowdWords(data: Uint8Array, lat: number, lon: number, few = fal
   return d >= 1 ? `About ${people(d)} ${d < 1.5 ? 'person' : 'people'} to a square kilometre` : `About one person in ${people(1 / d)} square kilometres`;
 }
 /** How sure one can be of the map of a year. */
-export const crowdSure = (y: number): string => (y > FORECAST ? 'A guess' : y > COUNTED + 1 ? 'A forecast, after the United Nations' : y >= 1950 ? 'Counted, and rounded' : y >= 1500 ? 'An estimate' : y > -10_000 ? 'A rough estimate' : 'A sketch: bones and stone tools say where people were, not how many');
+export const crowdSure = (y: number): string => (y > COUNTED + 1 ? '' : y >= 1950 ? 'Counted, and rounded' : y >= 1500 ? 'An estimate' : y > -10_000 ? 'A rough estimate' : 'A sketch: bones and stone tools say where people were, not how many');

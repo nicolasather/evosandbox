@@ -7,7 +7,7 @@
 .root::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgba(5, 5, 6, .8), transparent 34%), linear-gradient(270deg, rgba(5, 5, 6, .6), transparent 16%); }
 .labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .labels span { position: absolute; left: -3.5px; top: -8px; height: 16px; will-change: transform; display: flex; align-items: center; gap: 9px; font: 700 13.5px var(--fs-ui); color: #fffaf0; white-space: nowrap; opacity: 0; transition: opacity .25s; text-shadow: 0 0 5px #000, 0 0 2px #000; }
-.labels span::before { content: ''; width: 7px; height: 7px; border: 1px solid #cfcac0; }
+.labels span::before { content: ''; width: 5px; height: 5px; margin: 0 1px; border-radius: 50%; background: #cfcac0; }
 .labels span[data-kind='origin'] { left: 11px; color: #f3cf9d; }
 .labels span[data-kind='origin']::before { display: none; }
 .loading { position: absolute; z-index: 3; left: 50%; top: 48%; transform: translate(-50%, -50%); margin: 0; max-width: 42ch; text-align: center; color: #cfc9be; line-height: 1.6; }

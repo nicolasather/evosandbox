@@ -15,9 +15,9 @@ describe('NewsRoom', () => {
     fireEvent.keyDown(window, { key: 'ArrowLeft' }); expect(screen.getByRole('heading').textContent).toBe(was);
   });
   it('begins with the headline one clicked on', () => { render(<NewsRoom first={{ id: 'discovery:x', kind: 'discovery', seq: 1, headline: 'Somebody made a wheel.', source: 'template' }} info={() => ({ ...info, year: 1850 })} onClose={() => {}} />); expect(screen.getByRole('heading')).toHaveTextContent('Somebody made a wheel.'); });
-  it('marks the future as such, and goes to a place', () => {
+  it('puts no label on the future, points to the page about fact and play, and goes to a place', () => {
     const onEarth = jest.fn(); render(<NewsRoom info={() => ({ ...info, year: 2400, onEarth })} onClose={() => {}} />);
-    expect(screen.getByTestId('news-story').textContent).toMatch(/Forecast|A guess/); fireEvent.click(screen.getByRole('button', { name: 'See the place' })); expect(onEarth).toHaveBeenCalled(); expect(takeRequest()?.kind).toBe('entry'); expect(takeRequest()).toBeNull();
+    expect(screen.getByTestId('news-story').textContent).not.toMatch(/Forecast|A guess|A prediction|A joke/); expect(document.querySelector('a[href="/notice"]')).toBeTruthy(); fireEvent.click(screen.getByRole('button', { name: 'See the place' })); expect(onEarth).toHaveBeenCalled(); expect(takeRequest()?.kind).toBe('entry'); expect(takeRequest()).toBeNull();
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'states' } }); expect(screen.getByRole('dialog').textContent).toMatch(/Nobody can say/);
   });
   it('one topic, one ruler', () => {

@@ -1,3 +1,15 @@
+## All sizes on one line, homes one can walk round, a fuller silent sky (2026-12-31, third round)
+- New in the Earth tab, under Explore: **The smallest and the largest**, a journey through 57 things from the Planck length to other universes, all on one line and at their real sizes. Every one is a 3D model; 53 are built by code on the player's computer, four are the animals of the hall. A page first shows what is loaded (9.6 MB, kept for the next visit) and how far it is.
+- Homes in space: fifteen homes as 3D models, cut open so that one sees where people would live, each with figures, life there and things worth telling. "All at one scale" lays them beside the real outlines of Hanoi and mainland Vietnam (Natural Earth, public domain), the Earth and the Sun.
+- Why is it so quiet: open for everybody. Fifteen answers with what speaks for and against each, played with lights on a galaxy; Drake's equation with seven sliders; how far our own voice has got; fifteen real searches and alarms and what became of them.
+- The animals: some 25 more facts for each of the eighteen, by subject, and all of them compared by weight, speed and age.
+- Life on Earth begins with four questions. New: who is how near to you, from the chimpanzee to a bacterium, and what you still have in common. The tree, the food webs and the arm show fewer things at once.
+- Earth and planets from near: the ringed discs on the sea and the squares in the deserts were "sea cities" and "solar fields" drawn by the ground shader; they are gone. Lights on settled planets are a soft glow, no longer cut off in blocks. Satellites are soft points and stay off the globe.
+- Timeline: one turn of the wheel goes to the next board and stops where it can be read (`READ_FROM`, `Turns`). Dragging is slower, and a board never grows larger than the screen can show.
+- The top bar goes as soon as the pointer leaves it. Before, every move of the mouse started its clock again.
+- No more labels such as "A joke", "A guess" or "Prediction" on news, figures, items and places. One page, `/notice`, "What is fact and what is play", says it for the whole game; it is linked from the news, the Earth, Help, the FAQ and the foot of every static page.
+- Hidden finds are ordinary rare things now, with their name from the beginning.
+
 ## An opening over the Earth, a quiet screen, switches that come back (2026-12-31)
 - Opening screen: the title stands over the edge of the Earth before sunrise, seen from above Southeast Asia (`lib/intro/limb.ts`). The creatures sit in the letters and take the light of the dawn. The way through time runs from 2026 back to the beginning.
 - The hand on the bench is drawn in the line of the things around it, with five fingers that bend one by one (`components/fx/hand.ts`). It stays closed as long as it carries something, and what it carries is no longer pale.

@@ -53,7 +53,6 @@ export function Descent({ visit, phase, when, year, life, onDown, onBack }: { vi
         )}
         {pic === undefined && article && hasPicture(article) && <p className={css.wait} role="status">Fetching the picture</p>}
         {pic === null && <p className={css.wait}>The picture could not be fetched. It needs a connection to Wikimedia Commons.</p>}
-        {visit.guess && <p className={css.guess}>A guess about the future</p>}
         {(visit.lines || life) && <ul className={css.lines}>{visit.lines?.map(l => <li key={l}>{l}</li>)}{life && <li>{life}</li>}</ul>}
         <p className={css.text}>{visit.text}</p>
         {visit.fig && <p className={css.fig}><b>{metres(visit.fig.m)}</b>{visit.fig.l}</p>}
@@ -63,7 +62,7 @@ export function Descent({ visit, phase, when, year, life, onDown, onBack }: { vi
           {phase === 'down' && far && <button type="button" aria-pressed={whole} onClick={() => setWhole(v => !v)}>{whole ? 'Stand beside it' : 'See all of it'}</button>}
           <button ref={back} type="button" className={css.back} onClick={onBack}>Back to the Earth</button>
         </div>
-        {phase === 'down' && <p className={css.note}>{visit.guess ? 'A drawing of what might be. Nobody knows.' : 'A drawing of what the place may have looked like, not a photograph.'}</p>}
+        {phase === 'down' && <p className={css.note}>{'A drawing of what the place may have looked like, not a photograph.'}</p>}
       </div>
     </div>
   );

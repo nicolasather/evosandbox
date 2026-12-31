@@ -85,4 +85,4 @@
 270000|North becomes south|storm|The whole Earth|65,100|2||A compass turns round by itself every few hundred thousand years. That it happens just now is a guess. Birds find their way all the same.|
 420000|A stone of ten kilometres|impact|High above the Pacific|0,-150|2||Such a one comes every hundred million years or so. If one does, somebody is there now to push it aside. That is a guess, and a hope.|
 640000|Yellowstone, as gentle as ever|eruption|North America|44.5,-110.5|2||It has had a great eruption some three times in two million years. A guess: people have let out the steam for so long that it has forgotten how.|
-760000|Rain on an old, blue planet|flood|The Earth|21,105.8|2||A guess, and the easiest one of all.|
+760000|Rain on an old, blue planet|flood|The Earth|21,105.8|2||A guess: it rains, and that is the easiest thing of all to foresee.|

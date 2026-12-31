@@ -90,26 +90,30 @@ const DESKTOP = '(min-width: 901px) and (hover: hover) and (pointer: fine)';
  *  pointer reaches the top edge (or keyboard focus enters it). */
 /** How long the pointer has to rest at the top edge before the bar comes down (owner, 25/12/2026; it was 2000, then 1000): passing by does not open it. A click there does, at once. */
 export const TOP_DWELL_MS = 500;
+/** How long it stays once the pointer has left it. */
+export const TOP_LEAVE_MS = 140;
 export function installImmersiveTop(): () => void {
   const root = document.documentElement;
   if (typeof window.matchMedia !== 'function') return () => {};
   const mq = window.matchMedia(DESKTOP);
   let hideTimer = 0, dwell = 0;
   const top = () => document.getElementById('top');
-  const show = () => { window.clearTimeout(hideTimer); root.classList.add('top-show'); };
+  let over = false;
+  const show = () => { window.clearTimeout(hideTimer); hideTimer = 0; root.classList.add('top-show'); };
   const disarm = () => { window.clearTimeout(dwell); dwell = 0; root.classList.remove('top-arming'); };
   const arm = () => {
     if (dwell || root.classList.contains('top-show')) { if (!dwell) show(); return; }
     root.classList.add('top-arming');
     dwell = window.setTimeout(() => { disarm(); show(); }, TOP_DWELL_MS);
   };
-  const hideSoon = (ms = 420) => {
-    window.clearTimeout(hideTimer);
-    hideTimer = window.setTimeout(() => {
-      const t = top();
-      if (t && (t.contains(document.activeElement) || t.matches(':hover'))) return;
-      root.classList.remove('top-show');
-    }, ms);
+  /* How the last thing in the bar was reached. A button that was only clicked keeps the focus: that must not hold the bar down once the mouse has left
+     (owner, 31/12/2026). Whoever came with the keyboard, or is typing in the search box, keeps it. */
+  let keys = false;
+  const held = (t: HTMLElement) => { const a = document.activeElement as HTMLElement | null; return !!a && t.contains(a) && (keys || a.matches('input,textarea,select')); };
+  const hide = () => { window.clearTimeout(hideTimer); hideTimer = 0; root.classList.remove('top-show'); };
+  const hideSoon = (ms = TOP_LEAVE_MS) => {
+    if (hideTimer) return; // it is on its way out already: moving on must not put it off
+    hideTimer = window.setTimeout(() => { hideTimer = 0; const t = top(); if (t && (held(t) || over)) return; hide(); }, ms);
   };
   const apply = () => {
     root.classList.toggle('immersive', mq.matches);
@@ -119,25 +123,27 @@ export function installImmersiveTop(): () => void {
     if (!mq.matches || e.pointerType !== 'mouse') return;
     const h = top()?.offsetHeight ?? 52;
     if (e.clientY <= 8) arm(); else if (dwell && e.clientY > 14) disarm();
-    if (e.clientY <= 8) return;
-    if (root.classList.contains('top-show') && e.clientY > h + 28) hideSoon();
+    over = e.clientY <= h + 10; keys = false;
+    if (over) { window.clearTimeout(hideTimer); hideTimer = 0; } else if (root.classList.contains('top-show')) hideSoon();
   };
-  const onFocusIn = (e: FocusEvent) => { if (top()?.contains(e.target as Node)) show(); };
-  const onFocusOut = () => hideSoon(600);
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Tab') keys = true; };
+  const onFocusIn = (e: FocusEvent) => { if (keys && top()?.contains(e.target as Node)) show(); };
+  const onFocusOut = () => { if (!over) hideSoon(); };
   // out over the top edge of the window: the pointer is still up there
-  const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && mq.matches) arm(); };
+  const onLeave = (e: MouseEvent) => { if (!mq.matches) return; if (e.clientY <= 0) arm(); else { over = false; hideSoon(); } };
   const onDown = (e: PointerEvent) => { if (mq.matches && e.clientY <= 8 && !root.classList.contains('top-show')) { disarm(); show(); } };
 
   apply();
   mq.addEventListener?.('change', apply);
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('pointerdown', onDown, { passive: true });
+  window.addEventListener('keydown', onKey, true);
   document.addEventListener('focusin', onFocusIn);
   document.addEventListener('focusout', onFocusOut);
   document.documentElement.addEventListener('mouseleave', onLeave);
   return () => {
     window.clearTimeout(hideTimer); disarm();
-    window.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointerdown', onDown); window.removeEventListener('keydown', onKey, true);
     mq.removeEventListener?.('change', apply);
     window.removeEventListener('pointermove', onMove);
     document.removeEventListener('focusin', onFocusIn);

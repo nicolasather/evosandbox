@@ -4,4 +4,3 @@ export const EXPANSION_ENABLED: boolean = process.env.NEXT_PUBLIC_EXPANSION_3255
   || (process.env.NEXT_PUBLIC_EXPANSION_3255 !== 'off' && process.env.NODE_ENV !== 'test');
 
 export const NOTE_ESTIMATE = 'The date is an estimate.';
-export const NOTE_FUTURE = 'This is a guess about the future.';

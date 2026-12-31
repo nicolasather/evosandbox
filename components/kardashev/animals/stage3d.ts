@@ -82,7 +82,7 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
     // a picked point is followed while the animal moves
     if (picked !== null && now?.at[picked]) { const a = now.at[picked]; a.node.localToWorld(scratch.copy(a.p)); tx.to = scratch.x; ty.to = scratch.y; tz.to = scratch.z; }
     const cy = tilt.step(dt), ya = yaw.step(dt), d = dist.step(dt), cx = tx.step(dt), ch = ty.step(dt), cz = tz.step(dt);
-    cam.aspect = size.w / size.h; const wide = size.w > 860; cam.setViewOffset(size.w, size.h, wide ? size.w * -0.09 : 0, wide ? size.h * 0.045 : size.h * 0.13, size.w, size.h); cam.updateProjectionMatrix();
+    cam.aspect = size.w / size.h; const wide = size.w > 860; cam.setViewOffset(size.w, size.h, wide ? size.w * 0.045 : 0, wide ? size.h * 0.045 : size.h * 0.13, size.w, size.h); cam.updateProjectionMatrix();
     cam.position.set(cx + Math.sin(ya) * Math.cos(cy) * d, ch + Math.sin(cy) * d, cz + Math.cos(ya) * Math.cos(cy) * d); if (!skyU.sea.value) cam.position.y = Math.max(0.012, cam.position.y); cam.lookAt(cx, ch, cz); man.rotation.y = ya; dome.position.copy(cam.position);
     renderer.render(scene, cam);
     if (now) { const eye = cam.position; on.marks(now.at.map(a => { a.node.localToWorld(scratch.copy(a.p)); const far = scratch.distanceTo(eye), dir = scratch.clone().sub(eye).normalize(), q = scratch.clone().project(cam); const away = scratch.clone().sub(now!.box.getCenter(new THREE.Vector3())); away.y *= 0.3; return { x: (q.x * 0.5 + 0.5) * size.w, y: (-q.y * 0.5 + 0.5) * size.h, show: far > 0.01 && q.z < 1 && a.n.dot(dir) < 0.35 + (now!.b.air === 'hall' ? 0.4 : 0) }; })); }

@@ -63,6 +63,11 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Gợi ý, lời hướng dẫn: tự đóng sau 3 giây, chuột phải đóng ngay. Thanh trên: giữ chuột 0,5 giây mới mở (đổi 25/12/2026).
 
 - Yêu cầu của anh Tuấn 31/12/2026: KHÔNG đặt câu hướng dẫn ngắn lên màn hình (kiểu "Scroll to travel through time. Click a card to open it."); hướng dẫn chỉ nằm trong Help. Đường hầm mở đầu chạy từ 2026 VỀ khởi đầu. Timeline không có nút Walk. Tab Earth: mỗi lúc chỉ mở một nhóm số liệu, tối đa 5 số. Archive: bộ lọc thu gọn, mỗi lúc mở một danh sách. Tin chạy một tốc độ (`PACE`), không bao giờ nhanh hơn.
+- Yêu cầu của anh Tuấn 31/12/2026 (vòng 3): KHÔNG hiện nhãn "a joke", "a guess", "a prediction" ở tin, số liệu Earth hay khi xem món. Dữ liệu vẫn ghi mức chắc chắn; `plain()` trong `lib/words/plain.ts` bỏ nhãn lúc hiện. Trang `/notice` nói một lần cho cả game: thêm loại nội dung mới thì kiểm tra trang đó còn đúng không. Dòng này thay mọi dòng cũ bảo ghi "A guess" trên màn hình.
+- Món ẩn (hidden) đã mở hết (`inTheOpen` trong `lib/expansion/assemble.ts`). Không thêm lại.
+- Timeline: mỗi nấc cuộn đi đúng một bảng và dừng ở chỗ đọc được. Không đổi lại kiểu cuộn trôi tự do.
+- Tab Earth, mục Explore: "The smallest and the largest" (`components/scale`), "Homes in space" (`components/kardashev/homes`), "Why is it so quiet" (`quietsky`). Bản đồ Hà Nội, Việt Nam chỉ là hình phần đất liền để so kích thước; không gọi là bản đồ.
+- Không vẽ lại "sea cities" và "solar fields" trong `earthShader.ts` (chính là các vòng tròn đồng tâm và ô vuông anh Tuấn báo lỗi).
 - Hạng "Top x%" ở trò khởi động (Online) tính từ `supabase/online/0003_pace.sql`; không có trả lời của server thì hiện dấu gạch, không bịa số.
 - Giao diện: phải xem ảnh cỡ thật trước khi báo xong.
 

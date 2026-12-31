@@ -204,13 +204,6 @@ export function TopBar({
         </span>
       )}
 
-      {has('archive') && (
-        <div className="top-slot" id="slot-hidden" title="Hidden discoveries">
-          <span className="mono" style={{ color: 'var(--bone-4)' }} aria-hidden="true">HIDDEN</span>
-          <span className="num" style={{ fontSize: 12 }} aria-label={`${s.hidden} hidden items found out of ${s.hiddenTotal}`}>{s.hidden}/{s.hiddenTotal}</span>
-        </div>
-      )}
-
       <nav className="tabs top-spacer" id="tabs" role="tablist" aria-label="Views">
         {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => !v.feature || has(v.feature)).map(v => (
           <button

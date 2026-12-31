@@ -114,11 +114,6 @@ void main(){
   shade=max(shade,(1.-smoothstep(-.06,.06+cp,best))*s.w);}
  shade*=mix(1.,.4,smoothstep(.06,.35,cp))*uPlan*(1.-smoothstep(.35,.7,cp));` : 'float shade=0.;'}
 
- /* future: solar fields in the deserts */
- vec2 sq0=vec2(C)/14.; ivec2 sid=ivec2(floor(sq0)); vec2 sff=fract(sq0)+cf/14.; float son=step(hh(sid,21),uFut*.75)*step(.45,dry)*step(.02,uFut); float cs=cp/14.;
- float pan=son*step(.12,sff.x)*step(.12,sff.y); float pf=line(sff.x*16.,.05,cs*16.*1.3)*.5+line(sff.y*16.,.05,cs*16.*1.3)*.5;
- {float k=smoothstep(.12,.5,cs);pan=mix(pan,uFut*.42*smoothstep(.4,.6,dry)*smoothstep(-.3,.3,n0.x+.1),k);}
- ground=mix(ground,vec3(.018,.026,.055)+pf*.1*(1.-smoothstep(.2,.8,cs*16.)),pan*.9);
 
  vec3 nL=normalize(p-g-gd*(.0005+.0004*n0.x+.0023*mount)*(.3+.7*mag)*(1.-tn*.8)*(1.-det*.45*(1.-mount))-gf*(.000016+.00005*canopy+.00004*rock)*(1.-max(tn,till*.9))*smoothstep(2e-5,5e-6,px));
 
@@ -152,9 +147,6 @@ void main(){
  c+=lampC*rd*land*nightA*smoothstep(.2,.7,uElec)*(.05+.5*smoothstep(.2,.0,abs(fract(float((C.x+C.y)&3)*.25+(cf.x+cf.y)*.25)-.5)-.38)*(1.-smoothstep(.5,2.,cp)));
  float nv=smoothstep(.06,.62,nr); float lit=smoothstep(1.03-uElec*.98,1.18-uElec*.72,nv+n1.x*.4*mag+.02)*step(.004,uElec); float glowN=pow(nv,1.7)*1.7+nv*.1; c+=lampC*lit*glowN*nightA*(.35+.65*uElec)*(1.-ice)*mix(1.,.022,det)*mix(1.,land,mag); c+=lampC*smoothstep(.05,.9,nb)*.07*uElec*nightA*land*(1.-ice)*(1.-det*.8);
  float grow=smoothstep(1.-uFut*.8,1.35-uFut*.8,suit*.75+n0.x*.3+.1)*land*uFut; c+=vec3(.85,.88,.92)*grow*(.05+.3*streets)*nightA;
- /* future: sea cities along the shelves */
- vec3 op=p*70.; ivec3 oc=ivec3(floor(op)); vec3 oj=normalize((vec3(oc)+.5)/70.); float oh=h13(oc+5); float od=distance(p,oj)/.0032;
- float osea=step(oh,uFut*.09)*(1.-land)*step(.004,uFut); float hexr=smoothstep(1.,.92,od)*(.35+.65*smoothstep(.07,.0,abs(fract(od*4.)-.5)-.35)); c=mix(c,vec3(.45,.44,.42)*(dl*2.6*dayA+.02)+vec3(.95,.9,.8)*nightA*.7,osea*hexr*.9);
 
  /* industrial haze */
  c=mix(c,vec3(.36,.31,.25)*dayA*max(sd,.0)*1.5,clamp(nb*.8,0.,1.)*uInd*.16*land);

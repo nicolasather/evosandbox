@@ -29,7 +29,7 @@ export const newsYear = (y: number): string => (y >= 1000 ? String(y) : y > 0 ? 
 /** News about people and what they find out; the rest is about the Earth and its animals. */
 export const HUMAN_TOPICS: ReadonlySet<NewsTopic> = new Set<NewsTopic>(['people', 'science', 'tech']);
 export const TOPIC_NAME: Readonly<Record<NewsTopic, string>> = { people: 'People and states', climate: 'Climate', disaster: 'Disaster', animal: 'Animals', science: 'Science', tech: 'Inventions' };
-export const SURE_NAME: Readonly<Record<NewsSure, string>> = { known: '', debated: 'Debated', forecast: 'Forecast', guess: 'A guess' };
+export const SURE_NAME: Readonly<Record<NewsSure, string>> = { known: '', debated: 'Debated', forecast: '', guess: '' };
 
 const holds = (e: Entry, held: ReadonlySet<string>) => !e.needs || e.needs.every(id => held.has(id));
 /** How far apart two years feel: a century matters in 1900 and is nothing in the Stone Age. */

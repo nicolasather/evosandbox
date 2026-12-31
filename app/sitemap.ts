@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/method`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${site}/faq`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${site}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${site}/notice`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${site}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

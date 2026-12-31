@@ -179,11 +179,11 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   satGeo.setAttribute('orb', new THREE.BufferAttribute(orb, 4)); satGeo.setAttribute('orb2', new THREE.BufferAttribute(orb2, 2));
   const uAmt = { value: 0 }; const uDpr = solar.dpr;
   const sats = new THREE.Points(satGeo, keep(new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { uTime: time, uAmt, uDpr, uSun: uSunStill },
-    vertexShader: `attribute vec4 orb; attribute vec2 orb2; uniform float uTime,uAmt,uDpr; uniform vec3 uSun; varying float vA;
+    transparent: true, depthWrite: false, uniforms: { uTime: time, uAmt, uDpr, uSun: uSunStill, uCam: uCamStill },
+    vertexShader: `attribute vec4 orb; attribute vec2 orb2; uniform float uTime,uAmt,uDpr; uniform vec3 uSun,uCam; varying float vA;
       void main(){ float a=orb.w+uTime*orb2.y; vec3 q=vec3(cos(a),0.,sin(a))*orb.x; float ci=cos(orb.y),si=sin(orb.y); q=vec3(q.x,-q.z*si,q.z*ci); float c=cos(orb.z),s=sin(orb.z); q=vec3(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);
-      float sh=dot(q,uSun); float lit=sh>0.||length(q-uSun*sh)>1.?1.:.22; vA=step(orb2.x,uAmt)*lit; vec4 v=modelViewMatrix*vec4(q,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uDpr*4.2/-v.z,uDpr*.9,uDpr*2.2); }`,
-    fragmentShader: `varying float vA; void main(){ if(vA<.01)discard; gl_FragColor=vec4(.93,.91,.86,vA*.85); }`,
+      float sh=dot(q,uSun); float lit=sh>0.||length(q-uSun*sh)>1.?1.:.22; vec3 look=normalize(q-uCam); float past=length(uCam-look*dot(uCam,look)); /* in front of the Earth or behind it they are only specks on the picture: they belong to the rim */ vA=step(orb2.x,uAmt)*lit*smoothstep(1.,1.012,past)*smoothstep(.35,.9,length(q-uCam)); vec4 v=modelViewMatrix*vec4(q,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uDpr*5.2/-v.z,uDpr*1.3,uDpr*2.6); }`,
+    fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=vA*.85*smoothstep(1.,.25,d); if(a<.01)discard; gl_FragColor=vec4(.93,.91,.86,a); }`,
   })));
   sats.frustumCulled = false;
   still.add(sats);
@@ -221,9 +221,9 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   oGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ORIGINS * 3), 3)); oGeo.setAttribute('big', new THREE.BufferAttribute(new Float32Array(ORIGINS), 1)); oGeo.setDrawRange(0, 0);
   const uShow = { value: 1 };
   const originPts = new THREE.Points(oGeo, keep(new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { uDpr, uShow },
-    vertexShader: 'attribute float big; uniform float uDpr; varying float vB; void main(){ vB=big; vec4 v=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*v; gl_PointSize=uDpr*(big>.5?15.:9.); }',
-    fragmentShader: 'uniform float uShow; varying float vB; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=exp(-r*r*(vB>.5?5.:6.))*.7+exp(-r*r*40.)*.6; a*=smoothstep(1.,.7,r); if(a<.02)discard; gl_FragColor=vec4(mix(vec3(1.,.72,.4),vec3(1.,.95,.85),exp(-r*r*26.)),a*uShow*(vB>.5?1.:.8)); }',
+    transparent: true, depthWrite: false, uniforms: { uDpr, uShow, uSun },
+    vertexShader: 'attribute float big; uniform float uDpr; uniform vec3 uSun; varying float vB; varying float vN; void main(){ vB=big; vN=big>.5?1.:smoothstep(.12,-.12,dot(normalize(position),uSun)); /* by day a lamp is not seen; only the newest place is */ vec4 v=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*v; gl_PointSize=uDpr*(big>.5?15.:9.); }',
+    fragmentShader: 'uniform float uShow; varying float vB; varying float vN; void main(){ if(vN<.01)discard; float r=length(gl_PointCoord-.5)*2.; float a=exp(-r*r*(vB>.5?5.:6.))*.7+exp(-r*r*40.)*.6; a*=smoothstep(1.,.7,r); if(a<.02)discard; gl_FragColor=vec4(mix(vec3(1.,.72,.4),vec3(1.,.95,.85),exp(-r*r*26.)),a*vN*uShow*(vB>.5?1.:.8)); }',
   })));
   originPts.frustumCulled = false; originPts.renderOrder = 5;
   turning.add(originPts);
@@ -350,7 +350,7 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       if (id === 'elevator' || id === 'station') m.obj.scale.setScalar(Math.min(1, 0.3 + g));
     }
     solar.setAmounts(lv.Sys.value, grown);
-    marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008;
+    marks.get('station')!.obj.rotation.y = t * 0.068; marks.get('ring')!.obj.rotation.z = t * 0.01; marks.get('solar')!.obj.rotation.y = t * 0.008; if (rig.focus.id === 'earth' && rig.height < 2.1 && wide < 0.02) marks.get('solar')!.obj.visible = false; /* from inside their circle they only fly past the eye as squares */
     marks.get('elevator')!.obj.getObjectByName('cars')!.children.forEach((c, i) => c.position.copy(dir(0, -60, P)).multiplyScalar(1.01 + ((t * 0.02 + i / 7) % 1) * 2.15));
     heat += (heatTo - heat) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(heatTo - heat) < 0.004) heat = heatTo;
     old.step(dt); solar.easePast(dt); nature.step(dt, solar.dpr.value); uSky.value.copy(SKY).lerp(old.haze, old.amount * 0.85);

@@ -2,7 +2,7 @@
 import '../envOn';   // must be the first import: the layer reads the flag when it loads
 import '../envEraOff';   // this suite checks the layer alone: no recipe rewritten, no year corrected
 import rawDb from '@/data/db.json';
-import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE, NOTE_ESTIMATE, NOTE_FUTURE } from '..';
+import { EXPANSION_IDS, REMOVED_IDS, EXPANSION_RECIPE_STATE, NOTE_ESTIMATE } from '..';
 import { playDb } from '@/lib/processing';
 import { multiKey } from '@/lib/processing/overlay';
 import { buildGraph } from '@/lib/minpath/graph';
@@ -91,7 +91,7 @@ describe('expansion layer (on)', () => {
   it('records, for every new item, whether its recipe was authored or auto-generated', () => {
     for (const n of playDb.nodes.filter(n => EXPANSION_IDS.has(n.id))) {
       expect(['authored', 'no_recipe', 'generated']).toContain(EXPANSION_RECIPE_STATE[n.id]);
-      expect(n.caution).toBe((n as { future?: boolean }).future || n.ds > 2026 ? NOTE_FUTURE : NOTE_ESTIMATE);
+      expect(n.caution).toBe((n as { future?: boolean }).future || n.ds > 2026 ? undefined : NOTE_ESTIMATE);
       expect(n.src).toEqual(['source_required']);
     }
     expect(Object.values(EXPANSION_RECIPE_STATE).filter(s => s === 'authored').length).toBeGreaterThan(50);

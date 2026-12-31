@@ -51,6 +51,7 @@ export function StaticPage({
           <nav className="flex gap-[18px]" aria-label="Pages">
             <LineHoverLink href="/method" variant="slide" className="hover:text-ochre">Method</LineHoverLink>
             <LineHoverLink href="/faq" variant="slide" className="hover:text-ochre">FAQ</LineHoverLink>
+            <LineHoverLink href="/notice" variant="slide" className="hover:text-ochre">Fact and play</LineHoverLink>
             <LineHoverLink href="/privacy" variant="slide" className="hover:text-ochre">Privacy</LineHoverLink>
             <LineHoverLink href="/terms" variant="slide" className="hover:text-ochre">Terms</LineHoverLink>
           </nav>

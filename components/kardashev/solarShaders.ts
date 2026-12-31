@@ -59,8 +59,10 @@ void main(){
  if(uKind==1)col*=.45+.55*pow(max(dot(p,V),0.),.45);
  col+=max(glow,0.);
  /* lights of the people who moved in */
- if(uLights>0.){float night=1.-smoothstep(-.12,.06,sd);vec3 q=p*46.;ivec3 z=ivec3(floor(q));vec3 o=normalize((vec3(z)+.3+.4*vec3(h13(z+1),h13(z+2),h13(z+3)))/46.);float on=step(h13(z+7),.2*uLights)*smoothstep(-.2,.3,fbm(p,2.4,3,px).x+uLights*.35);
-  float r=distance(p,o);col+=vec3(1.,.8,.55)*on*(exp(-pow(r/max(px*1.25,.0016),2.))*1.6+exp(-r/.006)*.16)*night*smoothstep(.12,.4,dot(p,V));}
+ /* from afar one soft glow where they live; single towns only when one is near enough to see them round */
+ if(uLights>0.){float night=1.-smoothstep(-.12,.06,sd);float home=smoothstep(.0,.38,fbm(p,2.4,3,px).x+uLights*.3-.16)*uLights;float web=pow(max(0.,1.-abs(fbm(p+5.,11.,4,px).x)*4.5),3.);
+  vec3 q=p*46.;ivec3 z=ivec3(floor(q));vec3 o=normalize((vec3(z)+.35+.3*vec3(h13(z+1),h13(z+2),h13(z+3)))/46.);float near=1.-smoothstep(.0009,.0022,px);float r=distance(p,o);float town=step(h13(z+7),.3)*exp(-pow(r/.0021,2.))*near;
+  col+=vec3(1.,.76,.48)*home*(web*.16+.012+town*1.3)*night*smoothstep(.05,.4,dot(p,V));}
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -196,8 +198,8 @@ export const RINGWORLD_VERT = /* glsl */ `out vec3 vP; out vec2 vR; void main(){
 export const SHIP_VERT = /* glsl */ `
 in vec3 run; out float vA; uniform vec3 uFrom[10],uTo[10]; uniform float uT,uAmt,uDpr;
 void main(){int l=int(run.x);float t=fract(run.y+uT*(.02+.02*run.z));if(run.z>.5)t=1.-t;vec3 a=uFrom[l],b=uTo[l];float L=distance(a,b);vec3 side=normalize(cross(b-a,vec3(0.,1.,0.))+1e-4);vec3 c=mix(a,b,t)+(side*(run.z-.5)*.16+vec3(0.,.05*sin(run.y*40.),0.))*L*sin(3.14159*t);
- vA=step(fract(run.y*17.3),uAmt)*smoothstep(0.,.04,t)*smoothstep(1.,.96,t);vec4 v=modelViewMatrix*vec4(c,1.);gl_Position=projectionMatrix*v;gl_PointSize=uDpr*clamp(60./-v.z,1.1,2.4);}`;
-export const SHIP_FRAG = /* glsl */ `precision highp float; in float vA; void main(){if(vA<.02)discard;gl_FragColor=vec4(1.,.9,.72,vA*.85);}`;
+ vA=step(fract(run.y*17.3),uAmt)*smoothstep(0.,.04,t)*smoothstep(1.,.96,t);vec4 v=modelViewMatrix*vec4(c,1.);gl_Position=projectionMatrix*v;gl_PointSize=uDpr*clamp(60./-v.z,1.4,2.8);}`;
+export const SHIP_FRAG = /* glsl */ `precision highp float; in float vA; void main(){float a=vA*.85*smoothstep(1.,.25,length(gl_PointCoord-.5)*2.);if(a<.02)discard;gl_FragColor=vec4(1.,.9,.72,a);}`;
 
 export const COMET_VERT = /* glsl */ `
 in vec3 seed; out float vA; out float vI; uniform vec3 uAway,uDrift; uniform float uT,uDpr,uLen;

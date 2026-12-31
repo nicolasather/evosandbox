@@ -7,7 +7,7 @@ import css from './PlanetPast.module.css';
    the model itself follow the same moment. "Side by side" lays the time of all worlds under one another. */
 
 const MARK: Record<PlanetEvent['s'], string> = { known: 'known', debated: 'debated', forecast: 'forecast', guess: 'guess' };
-export function Badge({ s }: { s: PlanetEvent['s'] }) { return <span className={css.badge} data-sure={s}><i aria-hidden="true" data-sure={s} />{SURE_WORDS[s]}</span>; }
+export function Badge({ s }: { s: PlanetEvent['s'] }) { return !SURE_WORDS[s] ? null : <span className={css.badge} data-sure={s}><i aria-hidden="true" data-sure={s} />{SURE_WORDS[s]}</span>; }
 
 /** The large words on the left: which world, when, and what it was like. */
 export function PlanetRead({ p, at }: { p: Planet; at: number }) {
@@ -39,7 +39,7 @@ function Lanes({ now, at, onGo }: { now: string; at: number; onGo: (id: string, 
             {p.events.map(e => <button key={`${e.at}${e.n}`} type="button" className={css.dot} data-sure={MARK[e.s]} style={{ left: `${placeOf(e.at) * 100}%` }} aria-label={`${PLANET_NAME[p.id]}, ${momentText(e.at)}: ${e.n}`} onPointerEnter={() => setTip({ id: p.id, e })} onFocus={() => setTip({ id: p.id, e })} onClick={() => onGo(p.id, e.at)} />)}</div>
         </li>))}</ul>
       <p className={css.tip} aria-live="polite">{tip ? <><b>{PLANET_NAME[tip.id]}, {momentText(tip.e.at).toLowerCase()}: {tip.e.n}.</b> {tip.e.t}</> : null}</p>
-      <p className={css.legend}>{(['known', 'debated', 'forecast', 'guess'] as const).map(s => <Badge key={s} s={s} />)}</p>
+      <p className={css.legend}>{(['known', 'debated'] as const).map(s => <Badge key={s} s={s} />)}</p>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import css from './Life.module.css';
    they settle. The model is small and says so; beside it stands what people have really seen there. */
 
 const LEVEL = ['Plants and algae', 'Plant-eaters', 'Hunters', 'Top of the web'];
+const LEVEL_ONE = ['makes its own food', 'eats plants', 'hunter', 'hunter at the top'];
 /** steps of the model for each second on the screen */
 const PACE = 5.2, KEEP = 260;
 const calm = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -18,7 +19,7 @@ function spots(w: Web): Map<string, [number, number]> {
   for (const r of rows) { if (!r.length) continue; const y = 0.86 - (row / Math.max(1, used.length - 1)) * 0.71; r.forEach((k, i) => out.set(k.id, [(i + 1) / (r.length + 1) + (row % 2 ? 0.035 : -0.035) * (r.length > 1 ? 1 : 2.2), y])); row++; } return out;
 }
 
-function Net({ w, x, gone, pick, onPick }: { w: Web; x: Readonly<Record<string, number>>; gone: ReadonlySet<string>; pick: string; onPick: (id: string) => void }) {
+function Net({ w, x, gone, pick, still, onPick }: { still: boolean; w: Web; x: Readonly<Record<string, number>>; gone: ReadonlySet<string>; pick: string; onPick: (id: string) => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 720, h: 470 }), at = useMemo(() => spots(w), [w]);
   useEffect(() => { const el = box.current; if (!el) return; const set = () => setSize({ w: Math.max(300, el.clientWidth), h: Math.max(380, el.clientHeight) }); set(); if (typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(set); o.observe(el); return () => o.disconnect(); }, []);
   const R = Math.min(size.w / 13, size.h / 10.5, 46), P = (id: string): [number, number] => { const [a, b] = at.get(id)!; return [a * size.w, b * size.h]; }, r = (id: string) => 9 + R * Math.sqrt(Math.min(TOP, x[id] ?? 0)) * 0.86;
@@ -32,7 +33,7 @@ function Net({ w, x, gone, pick, onPick }: { w: Web; x: Readonly<Record<string, 
       {w.kinds.map(k => { const [a, b] = P(k.id), v = x[k.id] ?? 0, q = r(k.id), out = gone.has(k.id) || v < RARE; return (
         <button key={k.id} type="button" className={css.kind} data-level={k.level} data-out={out || undefined} aria-pressed={pick === k.id} style={{ left: a, top: b }} onClick={() => onPick(k.id)} aria-label={`${k.n}: ${amount(v)}`}>
           <i style={{ width: q * 2, height: q * 2 }} aria-hidden="true" /><Shape shape={k.shape} size={k.size} w={Math.round(R * 1.7)} h={Math.round(R * 1.35)} className={css.kindShape} />
-          <span>{k.n}<em data-way={v > 1.18 ? 'more' : v < 0.85 ? 'less' : undefined}>{amount(v)}</em></span>
+          <span>{k.n}<em data-way={v > 1.18 ? 'more' : v < 0.85 ? 'less' : undefined}>{still ? LEVEL_ONE[k.level] : amount(v)}</em></span>
         </button>); })}
     </div>
   );
@@ -65,20 +66,19 @@ export function Webs({ first, onVisit, onTree }: { first?: string; onVisit: (v: 
       <section className={css.crown}>
         <nav className={css.places} aria-label="Places">{WEBS.map(q => <button key={q.id} type="button" aria-current={q.id === w.id || undefined} onClick={() => turn(q.id)}>{q.n}</button>)}</nav>
         <p className={css.placeLine}><b>{w.at}.</b> {w.line}</p>
-        <Net w={w} x={now} gone={gone} pick={k.id} onPick={setPick} />
-        <p className={css.fine}>The arrow points from the eaten to the eater. A dashed line: one makes room for the other, or takes it. {LEVEL.join(', ').toLowerCase().replace(/^./, c => c.toUpperCase())}, from bottom to top.</p>
+        <Net still={!touched && past.length < 3} w={w} x={now} gone={gone} pick={k.id} onPick={setPick} />
+        <p className={css.key}>{LEVEL.map((n, i) => w.kinds.some(q => q.level === i) && <span key={n} data-level={i}><i aria-hidden="true" />{n}</span>)}<span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H25" /><path d="M24 0L34 5L24 10z" /></svg>is eaten by</span>{!!w.helps?.length && <span data-help><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H34" strokeDasharray="3 5" /></svg>makes or takes room</span>}</p>
       </section>
       <section className={css.card} data-testid="web-card">
         <h3>{k.n}</h3>
         <p className={css.lead}>{k.t}</p>
         <p className={css.eats}>{eats.length ? <>Eats {eats.map(name).join(', ')}. </> : k.level === 0 ? 'Lives on light. ' : ''}{eaters.length ? <>Is eaten by {eaters.map(name).join(', ')}. </> : k.level > 0 ? 'Nobody here hunts it. ' : ''}{helps.map(([a, b, m]) => <span key={a + b}>{a === k.id ? (m > 0 ? `Makes room for ${name(b)}. ` : `Takes room from ${name(b)}. `) : m > 0 ? `Lives better where there is ${name(a)}. ` : `Loses room to ${name(a)}. `}</span>)}</p>
         <p className={css.links}><button type="button" className={css.main} aria-pressed={out} onClick={() => setGone(g => flip(g, k.id))}>{out ? `Bring ${name(k.id)} back` : `Take ${name(k.id)} out`}</button>{k.life && <button type="button" onClick={() => onTree(k.life!)}>In the family tree</button>}</p>
-        <h4>Change the place</h4>
-        <ul className={css.changes}>{w.changes.map(c => <li key={c.id}><button type="button" aria-pressed={on.has(c.id)} onClick={() => setOn(s => flip(s, c.id))}><b>{c.n}</b><span>{c.t}</span></button></li>)}</ul>
+        <h4>Or change the place</h4>
+        <ul className={css.changes}>{w.changes.map(c => <li key={c.id}><button type="button" aria-pressed={on.has(c.id)} onClick={() => setOn(s => flip(s, c.id))}><b>{c.n}</b>{on.has(c.id) && <span>{c.t}</span>}</button></li>)}</ul>
         {past.length > 2 && <><Lines past={past} kinds={w.kinds} pick={k.id} /><p className={css.fine}>Numbers since you began. The bright line is {name(k.id)}, the level line is how it was.</p></>}
         {(touched || past.length > 2) && <p className={css.links}><button type="button" onClick={() => calmDown()}>Put everything back</button></p>}
-        <h4>What was really seen</h4>
-        {w.seen.map(s => <p key={s.t} className={css.seen}>{s.sure === 'debated' && <b>Debated. </b>}{s.t}<small>{s.src}</small></p>)}
+        <details className={css.more}><summary>What was really seen</summary>{w.seen.map(s => <p key={s.t} className={css.seen}>{s.sure === 'debated' && <b>Debated. </b>}{s.t}<small>{s.src}</small></p>)}</details>
         <p className={css.links}><button type="button" onClick={() => onVisit({ key: `w:${w.id}`, title: w.n, at: w.at, p: w.p, scene: ({ kelp: 'sea', savanna: 'savanna', wolves: 'forest', arctic: 'ice', reef: 'sea', steppe: 'snow', hellcreek: 'forest' } as Record<string, string>)[w.id], text: w.line, more: w.seen[0].t, ...(w.id === 'steppe' ? { from: -40000, to: -28000 } : w.id === 'hellcreek' ? { from: -68e6, to: -66.05e6 } : {}) })}>Go there</button></p>
         <p className={css.fine}>A small model with made-up strengths. It shows which way things go, not by how much.</p>
       </section>

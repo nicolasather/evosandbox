@@ -1,4 +1,5 @@
 import layerJson from '@/data/expansion/merge/layer.json';
+import { plain } from '../words/plain';
 import artJson from '@/data/expansion/art_merged.json';
 import craftNodesJson from '@/data/expansion/merge/craft_nodes.json';
 import craftArtJson from '@/data/expansion/craft_art.json';
@@ -27,7 +28,7 @@ import { SPREE7_ART_REF, SPREE7_NODES } from './spree7';
 import { SPREE8_ART_REF, SPREE8_NODES } from './spree8';
 import { SPAN_ART_REF, SPAN_NODES } from './span120k';
 import type { Db, Discovery } from '../types';
-import { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE } from './flags';
+import { EXPANSION_ENABLED, NOTE_ESTIMATE } from './flags';
 
 /* ============================================================================
    Expansion layer — the 3,255 catalogue items (data/expansion/items_3255.json) folded into the game's
@@ -44,7 +45,7 @@ import { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE } from './flags';
 
 /** On in the shipped game. Off under Jest unless NEXT_PUBLIC_EXPANSION_3255=on: the existing suites pin the 2,998-item base
  *  (counts, ids, one pair = one answer), and the expansion has its own suite (lib/expansion/__tests__). */
-export { EXPANSION_ENABLED, NOTE_ESTIMATE, NOTE_FUTURE };
+export { EXPANSION_ENABLED, NOTE_ESTIMATE };
 
 /** NEXT_PUBLIC_ERA_RULE=off gives the old game back, and with it everything taken out or added on 27/12/2026. */
 const OLD_GAME = process.env.NEXT_PUBLIC_ERA_RULE === 'off';
@@ -110,10 +111,18 @@ export const EXPANSION_RECIPE_STATE: Readonly<Record<string, 'authored' | 'no_re
 
 /** What the player reads under "Careful here" for an added item. The `caution` in the data files is a working note
  *  (how the item was made and checked) and must never be shown, so it is replaced here for every added item. */
-const visibleNote = (n: Discovery): string => ((n as { future?: boolean }).future || n.ds > 2026 ? NOTE_FUTURE : NOTE_ESTIMATE);
+const visibleNote = (n: Discovery): string | undefined => ((n as { future?: boolean }).future || n.ds > 2026 ? undefined : NOTE_ESTIMATE); // of the future the notice page speaks, once
+
+/** No find is hidden any more (owner, 31/12/2026): the sixteen that were are rare finds like others, counted, listed and hinted at like them. The data file
+ *  keeps its flag; only here is it taken off. */
+export const inTheOpen = (db: Db): Db => ({
+  ...db, counts: { ...db.counts, core: db.counts.core + db.counts.hidden, hidden: 0 },
+  nodes: db.nodes.map(n => { if (!n.hidden) return n; const { hidden: _, ...open } = n; void _; return { ...open, rar: 'rare' as const }; }),
+});
 
 /** The base db plus the expansion nodes. An id that already exists in the base is never replaced. */
-export function withExpansion(base: Db): Db {
+export function withExpansion(raw: Db): Db {
+  const base = inTheOpen(raw);
   if (!EXPANSION_ENABLED) return base;
   const have = new Set(base.nodes.map(n => n.id));
   const fill = new Map<string, string[][]>();
@@ -129,10 +138,10 @@ export function withExpansion(base: Db): Db {
   };
   const extra = layer.nodes.filter(n => !have.has(n.id)).map(n => {
     const t = ITEM_TEXT[n.id];
-    return { ...n, ...(t ? { l1: t.a, l2: t.b || second(n.id) } : n.l2 ? {} : { l2: second(n.id) }), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: visibleNote(n) };
+    return { ...n, ...(t ? { l1: plain(t.a), l2: plain(t.b) || second(n.id) } : { l1: plain(n.l1), l2: plain(n.l2) || second(n.id) }), rec: [...n.rec.map(r => r.slice()), ...(fill.get(n.id) ?? [])], tags: n.tags.slice(), src: n.src.slice(), caution: visibleNote(n) };
   });
   // base items that only carried a template sentence get their written text too; ids, dates and recipes are untouched
-  const nodes = base.nodes.map(n => { const t = ITEM_TEXT[n.id]; return t ? { ...n, l1: t.a, l2: t.b || second(n.id) } : n; });
+  const nodes = base.nodes.map(n => { const t = ITEM_TEXT[n.id]; return t ? { ...n, l1: plain(t.a), l2: plain(t.b) || second(n.id) } : n; });
   // the totals the player sees ("N of M discoveries") count the added items too
   const hidden = extra.filter(n => n.hidden).length;
   const counts = { ...base.counts, total: base.counts.total + extra.length, core: base.counts.core + extra.length - hidden, hidden: base.counts.hidden + hidden };

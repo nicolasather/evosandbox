@@ -24,8 +24,9 @@ const QA: { q: string; a: string; more?: { href: string; label: string } }[] = [
     a: 'No. Most pairs produce nothing — that is what makes the ones that work worth finding. The failure message tells you roughly why: how far apart the two things sit, or that a step in between is still missing. Dead ends are counted in the archive; they are part of the record, not a penalty.',
   },
   {
-    q: 'What are the hidden discoveries?',
-    a: 'Sixteen entries that are only reachable by experimenting — things like music, glass, printing, money, the compass, and satellite positioning. They are not required to finish anything. They are there because the graph should reward curiosity, and because several of them are quietly load-bearing: without glass there is no lens, and without lenses there are no spectacles and no refracting telescope.',
+    q: 'Is the news in the game real?',
+    a: 'The great events of the past are. The small stories of everyday life, the jokes and everything after today are made up. It is a game, not a news service, and one page says in full what is what.',
+    more: { href: '/notice', label: 'What is fact and what is play →' },
   },
   {
     q: 'Is GTA VI the point of this?',

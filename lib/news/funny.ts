@@ -2,7 +2,7 @@ import file from '@/data/news/funny.json';
 import type { WorldEvent } from '@/lib/kardashev/deep';
 
 /* THE FUNNY SIDE OF THE NEWS (owner, 30/12/2026). Three kinds: jokes that run between the headlines and fit the year; a remark after an alarm; and lines
-   about the player's own bench. They are never written into the feed, never claim a real event, and carry the sign "A joke". Where people died nothing
+   about the player's own bench. They are never written into the feed, never claim a real event; the notice page says that they are jokes. Where people died nothing
    is made fun of: such an alarm has its facts and no more. Pure; the words are in data/news/funny.json. */
 
 export interface Joke { a: number; z: number; c: string; t: string }

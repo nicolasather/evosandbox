@@ -91,7 +91,6 @@ export function ArchiveView({
   const n = (v: number) => v.toLocaleString('en-US');
   const stats: [string, string][] = [
     ['discoveries', `${n(s.core)}`],
-    ['hidden finds', `${n(s.hidden)} / ${n(s.hiddenTotal)}`],
     ['routes found', `${n(s.routesFound)} / ${n(s.routesTotal)}`],
     ['within reach', `${n(reach.size)}`],
     ['eras reached', `${n(s.eras)} / ${n(s.eraTotal)}`],
@@ -100,7 +99,7 @@ export function ArchiveView({
   const filters: [Filter, string][] = [
     ['all', 'Everything'], ['found', 'Found'], ['missing', 'Not found'],
     ['reach', `Within reach · ${reach.size}`], ['routes', 'Routes left to find'],
-    ['rare', 'Rare'], ['hidden', 'Hidden'], ['req', 'Source required'],
+    ['rare', 'Rare'], ['req', 'Source required'],
   ];
 
   const history = useMemo(() => { void version; return engine.history().slice().reverse(); }, [engine, version]);

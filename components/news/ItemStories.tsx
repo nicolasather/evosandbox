@@ -1,4 +1,5 @@
 'use client';
+import { plain } from '@/lib/words/plain';
 import type { Engine } from '@/lib/engine';
 import { askEarth, type EarthRequest } from '@/lib/earth/goto';
 import { yearAt } from '@/lib/kardashev';
@@ -20,7 +21,7 @@ export function ItemStories({ engine, id, onEarth }: { engine: Engine; id: strin
   return (
     <section className="sec" data-testid="item-stories">
       <h3>In the world news</h3>
-      {stories.map(e => <p key={e.id} style={{ marginBottom: 10 }}><b>{newsYear(e.y)}, {e.at}{SURE_NAME[e.s] && ` (${SURE_NAME[e.s].toLowerCase()})`}.</b> {e.t}{onEarth && <>{' '}<button type="button" className="chip" onClick={() => go({ kind: 'entry', id: e.id })}>See the place</button></>}</p>)}
+      {stories.map(e => <p key={e.id} style={{ marginBottom: 10 }}><b>{newsYear(e.y)}, {e.at}{SURE_NAME[e.s] && ` (${SURE_NAME[e.s].toLowerCase()})`}.</b> {plain(e.t)}{onEarth && <>{' '}<button type="button" className="chip" onClick={() => go({ kind: 'entry', id: e.id })}>See the place</button></>}</p>)}
       {ways.length > 0 && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>{ways.map(w => <button key={w.k} type="button" className="chip" onClick={() => go(w.r)}>{w.n}</button>)}</div>}
     </section>
   );

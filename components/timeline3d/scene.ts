@@ -7,7 +7,7 @@ import { FLAKE_FRAG, FLAKE_VERT, PUFF_FRAG, PUFF_VERT, SHADE_FRAG, GLASS_FRAG, L
 import { GROUND_FRAG, GROUND_VERT, LINES, LITTER_VERT } from './ground';
 import { createSkins } from './skins';
 import { createFilm } from './film';
-import { hillY, roadX, roadY, setClimb, slopes, STEP, verge, yearAtRoad, type River, type Road, type Stop } from './model';
+import { hillY, nextRest, restsOf, roadX, roadY, setClimb, slopes, STEP, Turns, verge, yearAtRoad, type River, type Road, type Stop } from './model';
 import { HAND, shotAt, sway, type Shot } from './camera';
 import { SUITED, somebody, WARDROBE, wornIn } from './folk';
 import { covered, plinth, showOf } from './shows';
@@ -133,6 +133,8 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     }
     [[feet, n], [cloths, c]].forEach(([L, k]) => (L as Lot[]).forEach((l, i) => { const m = (k as number[])[i]; l.g.instanceCount = m; for (const q of l.shown) q.visible = m > 0; if (m) l.at.needsUpdate = l.form.needsUpdate = true; }));
   }
+  /** where one stops to read (model.ts), and whether the hand has just let go */
+  let rests: number[] = [0], settle = false;
   const go = new Glide(0, 0.34), tilt = new Glide(0, 0.5), mx = new Glide(0, 0.5), my = new Glide(0, 0.5), eye = new THREE.Vector3(), v = new THREE.Vector3(), now = copy(looks[0]); const later = [...SCENERY]; let built = 1e9, seen = 0, cz = 0, fling = 0, ring = 0;
   const lookAt = (s: number): Look => looks[clamp(Math.round(s * RES), 0, looks.length - 1)], placeHere = (s: number): Place => wheres[clamp(Math.round(s * RES), 0, wheres.length - 1)] ?? 'earth', yearHere = (s: number): number => dates[clamp(Math.round(s * RES), 0, dates.length - 1)];
   let climbOf: (z: number) => number = () => 0;
@@ -235,7 +237,8 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   let looks_ = 0, dusk = false;
   function frame(t: number, dt: number) {
     if (walking && !held) { const f = near.p ? sstep(9, 3, Math.abs(near.p.s * STEP - cz - AHEAD - 4)) * 0.45 : 0; go.time = 0.5; go.to = Math.min(road.length, Math.max(go.to, go.x) + (dt * WALK * (1 - f)) / STEP); if (go.to >= road.length) setWalk(false); }
-    if (fling && !held) { go.to = clamp(go.to + fling * dt, 0, road.length); fling *= Math.exp(-dt * 2.6); if (Math.abs(fling) < 0.01) fling = 0; }
+    if (fling && !held) { go.to = clamp(go.to + fling * dt, 0, road.length); fling *= Math.exp(-dt * 2.6); if (Math.abs(fling) < 0.25) fling = 0; }
+    if (settle && !fling && !held) { settle = false; const to = rests.reduce((a, b) => (Math.abs(b - go.to) < Math.abs(a - go.to) ? b : a), rests[0]); if (Math.abs(to - go.to) < 1.6) { go.time = 0.5; go.to = to; } }
     go.step(dt); cz = go.x * STEP; u.uZ.value = cz; u.uTime.value = still ? 0 : t; u.uAt.value.set(roadX(cz), cz);
     // the light changes with the year, a little ahead of the traveller, and never all at once
     const e = dt >= 1 ? 1 : 1 - Math.exp(-dt * 1.7); blend(now, lookAt(go.x + 1.5), e); ring += ((yearHere(go.x + 2) >= 2220 ? 1 : 0) - ring) * e; const up = (y: number) => { const a = aloft.get(y) ?? 0, b = a + ((yearHere(go.x + 2) >= y ? 1 : 0) - a) * e; aloft.set(y, b); return b; }; const day = now.day, low = sstep(0.62, 0.3, day), /* by day the sun stands beside the road, so that everything has a light and a dark side; low in the evening it stands ahead */ dim = 0.16 + 0.84 * sstep(0, 0.5, day), top = 0.35 + 0.5 * day;
@@ -272,22 +275,30 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     u.uPast.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); u.uPastOn.value = Math.abs(cz - keptAt) < 12 ? Math.min(1, u.uPastOn.value + 0.25) : 0.25; keptAt = cz; u.tPast.value = kept;
   };
   // `grow`: a sign further away shrinks more slowly than the land, so it can be read in good time
-  const project = (x: number, y: number, z: number, out: Placed, grow = false): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; const big = grow ? Math.max(1, depth / 9) ** 0.42 : 1; out.scale = (px / depth / 62) * big; out.stem = (y * 62) / big; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };
+  const project = (x: number, y: number, z: number, out: Placed, grow = false): boolean => { const d = z - cz; if (d < 2.4 || d > 175) return false; const g = ground(x, z), b = Math.max(d, 0) ** 2 * 0.00052, px = size.h / (2 * Math.tan((camera.fov * Math.PI) / 360)); v.set(x, g + y - b, -z).applyMatrix4(camera.matrixWorldInverse); const depth = -v.z; if (depth < 1.5) return false; out.x = size.w / 2 + (v.x * px) / depth; out.y = size.h / 2 - (v.y * px) / depth; const big = grow ? Math.max(1, depth / 9) ** 0.42 : 1; out.scale = Math.min(1.45, (px / depth / 62) * big); /* close by it stays a board to read, not a wall */ out.stem = (y * 62) / big; out.near = depth; out.alpha = sstep(2.4, 6, d) * (1 - sstep(95, 170, d)); return true; };
 
   /* the hand */
   let held = false, ly = 0, lx = 0, lt = 0;
   const local = (e: PointerEvent) => { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const wheel = (e: WheelEvent) => { e.preventDefault(); setWalk(false); fling = 0; go.time = 0.34; const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY; go.to = clamp(go.to + clamp(dd * (e.deltaMode === 1 ? 33 : 1), -240, 240) * 0.02, 0, road.length); on.idle?.(); };
-  const down = (e: PointerEvent) => { if ((e.target as HTMLElement).closest('button,[role=slider]')) return; held = true; setWalk(false); fling = 0; const p = local(e); lx = p.x; ly = p.y; lt = performance.now(); canvas.setPointerCapture?.(e.pointerId); on.idle?.(); };
-  const move = (e: PointerEvent) => { const p = local(e); mx.to = (p.x / size.w) * 2 - 1; my.to = (p.y / size.h) * 2 - 1; if (!held) return; const d = ((p.y - ly) + (lx - p.x) * 0.6) * 0.018; go.to = clamp(go.to + d, 0, road.length); const n = performance.now(); fling = fling * 0.6 + (d / Math.max(0.008, (n - lt) / 1000)) * 0.4; lx = p.x; ly = p.y; lt = n; };
-  const up = () => { if (held && performance.now() - lt > 90) fling = 0; fling = clamp(fling, -30, 30); held = false; };
-  const key = (e: KeyboardEvent) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 8, PageDown: -8 }[e.key]; if (d) go.to = clamp(go.to + d, 0, road.length); else if (e.key === 'Home') go.to = 0; else if (e.key === 'End') go.to = road.end; else return; setWalk(false); fling = 0; e.preventDefault(); e.stopPropagation(); on.idle?.(); };
+  /* THE WHEEL GOES FROM BOARD TO BOARD (owner, 31/12/2026: a short scroll went too far, a board was too distant and then already past). One turn of the
+     wheel brings the next board to the place where it is read, never past it; pushing on goes on, one board after the other, and only after a while by
+     several at a time. What a touchpad sends after the fingers have left it counts for little. */
+  const turns = new Turns();
+  const step = (way: number, many = 1) => { let to = go.to; for (let k = 0; k < many; k++) to = nextRest(rests, to, way) ?? (way > 0 ? Math.max(to, rests[rests.length - 1] ?? road.length) : 0); go.time = clamp(0.42 + Math.abs(to - go.x) * 0.045, 0.42, 0.95); go.to = clamp(to, 0, road.length); };
+  const wheel = (e: WheelEvent) => {
+    e.preventDefault(); setWalk(false); fling = 0; on.idle?.();
+    const n = turns.turn((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1), e.timeStamp); if (n) step(Math.sign(n), Math.abs(n));
+  };
+  const down = (e: PointerEvent) => { settle = false; if ((e.target as HTMLElement).closest('button,[role=slider]')) return; held = true; setWalk(false); fling = 0; const p = local(e); lx = p.x; ly = p.y; lt = performance.now(); canvas.setPointerCapture?.(e.pointerId); on.idle?.(); };
+  const move = (e: PointerEvent) => { const p = local(e); mx.to = (p.x / size.w) * 2 - 1; my.to = (p.y / size.h) * 2 - 1; if (!held) return; const d = ((p.y - ly) + (lx - p.x) * 0.6) * 0.011; go.to = clamp(go.to + d, 0, road.length); const n = performance.now(); fling = fling * 0.6 + (d / Math.max(0.008, (n - lt) / 1000)) * 0.4; lx = p.x; ly = p.y; lt = n; };
+  const up = () => { if (held && performance.now() - lt > 90) fling = 0; fling = clamp(fling, -7, 7); if (held) settle = true; held = false; };
+  const key = (e: KeyboardEvent) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (d) step(Math.sign(d), Math.abs(d)); else if (e.key === 'Home') go.to = 0; else if (e.key === 'End') go.to = road.end; else return; setWalk(false); fling = 0; e.preventDefault(); e.stopPropagation(); on.idle?.(); };
   box.addEventListener('wheel', wheel, { passive: false }); box.addEventListener('pointerdown', down); box.addEventListener('pointermove', move); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
 
   let ready = false, over = false, warming: Promise<void> | null = null; for (const m of [glass, dark]) never(new THREE.Mesh(tufts.geometry, m)).visible = false; // so that `warm` finds them
   const api: TimeScene = {
     setRoad(r) {
-      road = r; u.uLen.value = r.length * STEP; const n = Math.ceil(r.length * RES) + 1, raw: Look[] = []; dates = []; wheres = []; for (let i = 0; i < n; i++) { const y = yearAtRoad(r, i / RES); dates.push(y); wheres.push(periodAt(y).place ?? 'earth'); raw.push(lookOf(periodAt(y))); }
+      road = r; rests = restsOf(r); u.uLen.value = r.length * STEP; const n = Math.ceil(r.length * RES) + 1, raw: Look[] = []; dates = []; wheres = []; for (let i = 0; i < n; i++) { const y = yearAtRoad(r, i / RES); dates.push(y); wheres.push(periodAt(y).place ?? 'earth'); raw.push(lookOf(periodAt(y))); }
       // open country between the towns, and before each famous building, so that it can be seen: 0 = open, 1 = town
       const country = (x: number): number => { let k = sstep(-0.5, -0.05, Math.sin(x * 0.29 + 0.6) + 0.35 * Math.sin(x * 0.113)); for (const m of r.marks) k = Math.min(k, Math.max(sstep(9, 13, m.s - x), sstep(1.5, 4, x - m.s))); return k; };
       // one land runs into the next over a few steps; only the kind of road changes at once

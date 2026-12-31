@@ -111,7 +111,6 @@ export function MilestonesPanel({
           <dl className="ms-stats">
             <div><dt className="mono">Eras reached</dt><dd className="num">{stats.eras} / {stats.eraTotal}</dd></div>
             <div><dt className="mono">Major inventions</dt><dd className="num">{world.requiredFound} / {world.requiredTotal}</dd></div>
-            <div><dt className="mono">Hidden found</dt><dd className="num">{stats.hidden} / {stats.hiddenTotal}</dd></div>
           </dl>
         </section>
 

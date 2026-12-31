@@ -1,4 +1,5 @@
 import { EVENTS, type WorldEvent } from '@/lib/kardashev/deep';
+import { plain } from '@/lib/words/plain';
 import { newsYear, type Entry } from '@/lib/news/chronicle';
 import { ANIMALS } from '@/lib/kardashev/story';
 import type { Animal, Beast, Fact, Kin, Place, Row } from '@/lib/kardashev/story';
@@ -20,8 +21,8 @@ export function clockFor(v: Visit, now: number): number | null {
   return now < v.from ? v.from + (v.to - v.from) * 0.05 : Math.max(v.from, v.to - Math.max(2, Math.min((v.to - v.from) * 0.3, (2026 - v.to) * 0.05)));
 }
 const GROUND: Record<WorldEvent['k'], string> = { eruption: 'ash', impact: 'lava', quake: 'town', wave: 'wave', flood: 'flood', lava: 'lava', freeze: 'ice', storm: 'night', drought: 'desert', fire: 'lava', field: 'night' };
-export const ofFact = (f: Fact): Visit | null => (f.place ? { key: `f:${f.t}`, title: f.place.at, at: f.place.at, p: f.place.p, scene: f.place.s, text: f.t, more: [f.d, f.place.m].filter(Boolean).join(' ') || undefined, fig: f.place.f, guess: /^A guess/.test(f.t) || /^A guess/.test(f.d ?? '') || undefined, ...(f.y !== undefined ? { from: f.y, to: f.y + 1 } : {}) } : null);
-export const ofEvent = (e: WorldEvent): Visit => ({ key: e.id, title: e.n, at: e.at, p: e.p, scene: GROUND[e.k], text: e.t, more: e.m, fig: e.f, guess: e.t.startsWith('A guess') || undefined, from: e.y, to: e.y + Math.max(1, Math.abs(2026 - e.y) * 0.004), event: e });
+export const ofFact = (f: Fact): Visit | null => (f.place ? { key: `f:${f.t}`, title: f.place.at, at: f.place.at, p: f.place.p, scene: f.place.s, text: plain(f.t), more: [plain(f.d), f.place.m].filter(Boolean).join(' ') || undefined, fig: f.place.f, guess: /^A guess/.test(f.t) || /^A guess/.test(f.d ?? '') || undefined, ...(f.y !== undefined ? { from: f.y, to: f.y + 1 } : {}) } : null);
+export const ofEvent = (e: WorldEvent): Visit => ({ key: e.id, title: e.n, at: e.at, p: e.p, scene: GROUND[e.k], text: plain(e.t), more: plain(e.m), fig: e.f, guess: e.t.startsWith('A guess') || undefined, from: e.y, to: e.y + Math.max(1, Math.abs(2026 - e.y) * 0.004), event: e });
 export const weight = (kg: number): string => (kg >= 1000 ? `${+(kg / 1000).toFixed(1)} tonnes` : kg >= 1 ? `${Math.round(kg)} kg` : `${Math.round(kg * 1000)} g`);
 /** "2.9 m to the shoulder", and beside a person of 70 kg */
 export function bodyLines(b: Beast): string[] {

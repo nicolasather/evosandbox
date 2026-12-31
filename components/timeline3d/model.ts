@@ -109,6 +109,20 @@ export function buildRoad(nodes: readonly Discovery[], has: (id: string) => bool
   if (years[years.length - 1].year < END) { years.push({ s, year: END }); }
   return { stops, ahead, signs: told, gates, marks, length: s + 2, end: stops.length ? stops[stops.length - 1].s : 0, years };
 }
+/** From here one reads what stands at s: so far before it. */
+export const READ_FROM = 2.15;
+/** Where the traveller comes to rest: before every board, sign and gate; and where there is nothing for long, now and then. In order, none closer than 0.9. */
+export function restsOf(r: Pick<Road, 'stops' | 'ahead' | 'signs' | 'gates' | 'length'>, wide = 6): number[] {
+  const at = [...r.stops, ...r.ahead, ...r.signs].map(p => p.s - READ_FROM).concat(r.gates.map(g => g.s - 3.2)).map(s => Math.min(r.length, Math.max(0, s))).sort((a, b) => a - b), out = [0];
+  for (const s of at) { let last = out[out.length - 1]; if (s - last < 0.9) continue; for (const n = Math.ceil((s - last) / wide), gap = (s - last) / n; s - last > gap * 1.01; ) out.push(last += gap); out.push(s); }
+  return out;
+}
+/** The next one that way, or null at the end. */
+export function nextRest(rests: readonly number[], from: number, way: number): number | null {
+  if (way > 0) { for (const s of rests) if (s > from + 0.25) return s; } else for (let i = rests.length - 1; i >= 0; i--) if (rests[i] < from - 0.25) return rests[i];
+  return null;
+}
+export { Turns } from '@/components/space/turns';
 /** The date reached at a point of the road. */
 export function yearAtRoad(r: Road, s: number): number {
   let lo = 0, hi = r.years.length - 1; if (hi < 0) return 0;

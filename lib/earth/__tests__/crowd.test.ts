@@ -16,5 +16,5 @@ describe('the map of where people live', () => {
   });
   it('has nobody living on the sea before the guesses begin', () => { for (const y of [-2_000_000, 1500, 2025, 2099]) expect(partsAt(y).find(p => p.id === 'sea')?.people).toBe(0); expect(partsAt(2400).find(p => p.id === 'sea')?.people).toBeGreaterThan(1e6); });
   it('reads its own colours back, on both scales', () => { for (const few of [false, true]) for (const v of [0.01, 1, 20]) expect(ofHeat(toHeat(v, few), few)).toBeCloseTo(v, 6); expect(fewAt(-10_000)).toBe(true); expect(fewAt(1)).toBe(false); });
-  it('says how sure it is, and never sells the future as known', () => { expect(crowdSure(2300)).toBe('A guess'); expect(crowdSure(2060)).toMatch(/forecast/); expect(crowdSure(-50_000)).toMatch(/sketch/); expect(townsAt(-10_000)).toBe(0); expect(townsAt(2025)).toBe(1); });
+  it('says how sure it is about the past', () => { expect(crowdSure(2300)).toBe(''); expect(crowdSure(2060)).toBe(''); /* the page about fact and play says it for all of them */ expect(crowdSure(-50_000)).toMatch(/sketch/); expect(townsAt(-10_000)).toBe(0); expect(townsAt(2025)).toBe(1); });
 });

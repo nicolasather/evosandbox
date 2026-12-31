@@ -38,13 +38,12 @@ function Arm({ a, b, t, hot, onHot }: { a: Limb; b: Limb; t: number; hot: Bone |
 }
 
 export function Bodies({ onTree }: { onTree: (id: string) => void }) {
-  const [from, setFrom] = useState('human'), [to, setTo] = useState('bat'), [t, setT] = useState(0), [hot, setHot] = useState<Bone | null>(null), goal = useRef(0), raf = useRef(0);
+  const [from, setFrom] = useState('human'), [to, setTo] = useState('whale'), [t, setT] = useState(0), [hot, setHot] = useState<Bone | null>(null), goal = useRef(0), raf = useRef(0);
   const a = limb(from), b = limb(to), now = t < 0.5 ? a : b;
   const run = (g: number) => { goal.current = g; cancelAnimationFrame(raf.current); if (still()) { setT(g); return; } let last = 0; const step = (ms: number) => { const dt = last ? Math.min(60, ms - last) : 16; last = ms; setT(v => { const d = goal.current - v; if (Math.abs(d) < 0.004) { cancelAnimationFrame(raf.current); return goal.current; } return v + Math.sign(d) * Math.min(Math.abs(d), dt / 1500); }); raf.current = requestAnimationFrame(step); }; raf.current = requestAnimationFrame(step); };
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   /** the one on the page becomes the beginning, the new one the end */
   const become = (id: string) => { if (id === now.id) return; const cur = now.id; setFrom(cur); setTo(id); setT(0); run(1); };
-  useEffect(() => { const first = window.setTimeout(() => run(1), 900); return () => window.clearTimeout(first); }, []);
   return (
     <div className={css.bodies}>
       <section className={css.stageArm}>
