@@ -1,0 +1,212 @@
+# LANGUAGES WITH A STORY. One line each:
+# iso | its own name | how many speak it, or since when nobody does | hello | how to say that | one two three | water | code for the voice of the browser | what is worth telling
+# An empty field: not known, or not certain enough to print. Numbers of speakers are rounded and count those who learned it later, too.
+eng|English|1.5 billion|Hello|heh-LOH|one two three|water|en-GB|Three of four who speak it learned it later. It took more than half of its words from French and Latin, and kept the small ones: eat, sleep, home.
+cmn|普通话 Pǔtōnghuà|1.2 billion|你好|nee how|一 二 三|水 shuǐ|zh-CN|The pitch of a syllable is part of the word: mā is mother and mǎ is horse. Its script is read by people who could not understand one another aloud.
+hin|हिन्दी Hindī|600 million|नमस्ते namaste|nuh-muh-STAY|एक दो तीन|पानी pānī|hi-IN|In the street it is one language with Urdu. In writing it runs from left to right, and Urdu from right to left.
+spa|español|560 million|Hola|OH-la|uno dos tres|agua|es-ES|More people speak it in Mexico than in Spain, and nearly as many in the United States.
+arb|العربية al-ʿarabiyya|330 million|مرحبا marḥaban|MAR-ha-ban|واحد اثنان ثلاثة|ماء māʾ|ar-SA|Nobody speaks the written form at home. From Morocco to Iraq each has a mother tongue of his own, and all share this one for books and news.
+fra|français|310 million|Bonjour|bon-ZHOOR|un deux trois|eau|fr-FR|Water was aqua in Latin. In French nothing is left of it but one sound: o. Most who speak it today live in Africa.
+ben|বাংলা Bāṅlā|280 million|নমস্কার nomoshkar|no-mosh-KAR|এক দুই তিন|জল jol, পানি pani|bn-BD|On 21 February 1952 students died for the right to use it. That day is now the day of the mother tongue all over the world.
+por|português|270 million|Olá|oh-LAH|um dois três|água|pt-BR|There are twenty times as many speakers in Brazil as in Portugal.
+rus|русский russkiy|250 million|Здравствуйте zdravstvuyte|ZDRAST-vooy-tye|один два три|вода vodá|ru-RU|Vodka means "little water". Its word for "I am" is hardly ever used: one says "I doctor".
+ind|bahasa Indonesia|250 million|Halo, selamat pagi|suh-LAH-mat PAH-gee|satu dua tiga|air|id-ID|Chosen in 1928 for a country of 700 languages because it belonged to no large group. To say something twice is the plural: orang, orang-orang.
+urd|اُردُو Urdū|240 million|السلام علیکم assalām-o-alaikum|as-sa-LAAM-o a-LAY-kum|ایک دو تین|پانی pānī|ur-PK|A language of poets. In Pakistan it belongs to everyone and is the mother tongue of fewer than one in ten.
+deu|Deutsch|130 million|Hallo, guten Tag|GOO-ten tahk|eins zwei drei|Wasser|de-DE|It writes every noun with a capital letter and glues words together as long as it likes. Until 2013 a law had a name of 63 letters.
+jpn|日本語 Nihongo|125 million|こんにちは konnichiwa|kon-nee-chee-wah|一 二 三 ichi ni san|水 mizu|ja-JP|Three scripts in one sentence. One counts flat things, long things and small animals with different words.
+vie|tiếng Việt|100 million|Xin chào|sin chow|một hai ba|nước|vi-VN|Six tones: ma, má, mà, mả, mã and mạ are six words. "Nước" is water, and also country.
+swh|Kiswahili|100 million|Jambo, habari|JAM-bo|moja mbili tatu|maji|sw-KE|The day begins at sunrise, so seven in the morning is "one o'clock". Safari is its word for a journey.
+tur|Türkçe|90 million|Merhaba|mer-ha-BAH|bir iki üç|su|tr-TR|In 1928 it changed from Arabic to Latin letters within three months. One long word can be a whole sentence.
+tam|தமிழ் Tamiḻ|85 million|வணக்கம் vaṇakkam|va-NAK-kam|ஒன்று இரண்டு மூன்று|தண்ணீர் taṇṇīr|ta-IN|Poems of two thousand years ago can still be read in school. Few languages in daily use have been written for so long.
+kor|한국어 Hangugeo|82 million|안녕하세요 annyeonghaseyo|an-nyong-ha-seh-yo|하나 둘 셋|물 mul|ko-KR|A king had its alphabet invented in 1443, so that everybody could learn to read. The letters are drawn after the mouth that makes them.
+tel|తెలుగు Telugu|96 million|నమస్కారం namaskāram|na-mas-KAA-ram|ఒకటి రెండు మూడు|నీరు nīru|te-IN|Nearly every word ends in a vowel. Travellers called it the Italian of the East.
+mar|मराठी Marāṭhī|99 million|नमस्कार namaskār|na-mas-KAAR|एक दोन तीन|पाणी pāṇī|mr-IN|The first films of India were made where it is spoken.
+yue|廣東話 Gwóngdūng wá|86 million|你好 néih hóu|nay hoh|一 二 三 yāt yih sāam|水 séui|zh-HK|It has at least six tones and keeps endings that Mandarin lost. Old poems still rhyme in it.
+ita|italiano|68 million|Ciao|chow|uno due tre|acqua|it-IT|"Ciao" comes from Venice and once meant "I am your slave". When Italy was united in 1861 perhaps one in ten could speak Italian.
+tha|ภาษาไทย phasa thai|61 million|สวัสดี sawatdee|sa-wat-DEE|หนึ่ง สอง สาม|น้ำ nám|th-TH|No spaces between the words. The full name of Bangkok has 168 letters.
+guj|ગુજરાતી Gujarātī|62 million|નમસ્તે namaste|nuh-mus-TAY|એક બે ત્રણ|પાણી pāṇī|gu-IN|The mother tongue of Gandhi. It is Hindi's script without the line on top.
+pol|polski|40 million|Cześć|cheshch|jeden dwa trzy|woda|pl-PL|It counts differently for two men, two women, two children and a mixed pair.
+ukr|українська ukrayinska|39 million|Привіт pryvit|pry-VEET|один два три|вода vodá|uk-UA|It calls the months after nature: July is the month of the lime tree, November the one of falling leaves.
+pes|فارسی Fārsī|80 million|سلام salām|sa-LAAM|یک دو سه|آب āb|fa-IR|It is a cousin of English: mādar, barādar, dokhtar. It changed so little that Iranians read poems a thousand years old.
+amh|አማርኛ Amarəñña|60 million|ሰላም selam|suh-LAAM|አንድ ሁለት ሦስት|ውሃ wuha|am-ET|Each sign is a consonant with its vowel built on. Ethiopia never gave its script up, and has a calendar of its own as well.
+hau|Hausa|90 million|Sannu|SAN-noo|ɗaya biyu uku|ruwa|ha-NG|Its word for water is also the word for rain. Traders carried it across the whole Sahel.
+yor|Yorùbá|47 million|Báwo ni|BAH-woh nee|ọ̀kan èjì ẹ̀ta|omi|yo-NG|Drums can speak it, for they can play its three tones. It counts by twenties, and takes away: 45 is "five from ten from three twenties".
+ibo|Igbo|31 million|Ndewo|n-DAY-woh|otu abụọ atọ|mmiri|ig-NG|A speech without proverbs is thought poor. Chinua Achebe called them the palm oil with which words are eaten.
+zul|isiZulu|28 million|Sawubona|sa-woo-BOH-na|kunye kubili kuthathu|amanzi|zu-ZA|Hello means "I see you". It took its three clicks from the hunters who lived there before.
+xho|isiXhosa|19 million|Molo|MOH-law|nye mbini ntathu|amanzi|xh-ZA|Its own name begins with a click at the side of the tongue. It was the mother tongue of Nelson Mandela.
+som|Soomaaliga|24 million|Iska warran|IS-ka WAR-ran|kow laba saddex|biyo|so-SO|A nation of poets that wrote its language down officially only in 1972. It has dozens of words for camels.
+mya|မြန်မာဘာသာ myanma bhasa|43 million|မင်္ဂလာပါ mingalaba|MIN-ga-la-ba|တစ် နှစ် သုံး|ရေ ye|my-MM|Its letters are round, for they were once scratched in palm leaves, and straight lines would have torn them.
+khm|ភាសាខ្មែរ phéasa khmêr|18 million|សួស្តី suostei|soo-uh-s'day|មួយ ពីរ បី|ទឹក tœ̆k|km-KH|It has the longest alphabet of all, with some 74 signs, and no tones, though nearly all its neighbours have them.
+lao|ພາສາລາວ phasa lao|30 million|ສະບາຍດີ sabaidee|sa-bye-DEE|ໜຶ່ງ ສອງ ສາມ|ນ້ຳ nam|lo-LA|More speakers live in Thailand than in Laos.
+tgl|Tagalog|87 million|Kumusta|koo-moos-TAH|isa dalawa tatlo|tubig|fil-PH|"Kumusta" is the Spanish "cómo está". It has a "we" with you and a "we" without you.
+jav|basa Jawa|68 million|Sugeng rawuh|SOO-geng RAH-wooh|siji loro telu|banyu|jv-ID|It has whole sets of words for speaking up, down and level. One must know who stands where before one can ask for rice.
+zsm|bahasa Melayu|77 million|Apa khabar|AH-pa KAH-bar|satu dua tiga|air|ms-MY|"Orangutan" comes from it: person of the forest.
+nld|Nederlands|25 million|Hallo|HAH-loh|een twee drie|water|nl-NL|Cookie, boss, yacht and Santa Claus came into English from it.
+ell|ελληνικά elliniká|13 million|Γεια σου yia sou|YAH soo|ένα δύο τρία|νερό neró|el-GR|It has been written for 3,400 years. Its first script, Linear B, was read again only in 1952, by an architect.
+heb|עברית ivrit|9 million|שלום shalom|sha-LOHM|אחת שתיים שלוש|מים máyim|he-IL|For some 1,700 years nobody spoke it at home. Around 1882 a boy in Jerusalem became the first to grow up with it again.
+swe|svenska|11 million|Hej|hay|ett två tre|vatten|sv-SE|It sings: two melodies tell anden, the duck, from anden, the spirit.
+fin|suomi|5.5 million|Hei, terve|hay|yksi kaksi kolme|vesi|fi-FI|Fifteen cases and no word for "the", no "he" and "she", and no future. The Finns get along very well.
+hun|magyar|13 million|Szia|SEE-ya|egy kettő három|víz|hu-HU|Surrounded by strangers: its nearest kin live beyond the Ural, three thousand kilometres away.
+ekk|eesti keel|1.1 million|Tere|TEH-reh|üks kaks kolm|vesi|et-EE|It has three lengths of a sound: lina, linna and "linna" said longer are three words.
+isl|íslenska|370,000|Halló, góðan daginn|GOH-than DIE-in|einn tveir þrír|vatn|is-IS|Children can read stories of 800 years ago. New things get old words: a computer is a "number prophetess".
+gle|Gaeilge|1.9 million, few of them every day|Dia dhuit|DEE-a gwit|a haon a dó a trí|uisce|ga-IE|Hello means "God to you", and the answer is "God and Mary to you". Whiskey is "uisce beatha", water of life.
+cym|Cymraeg|850,000|Helo, bore da|BOR-eh dah|un dau tri|dŵr|cy-GB|A village on Anglesey has a name of 58 letters. The number of children who learn it at school is growing.
+eus|euskara|900,000|Kaixo|KYE-sho|bat bi hiru|ur|eu-ES|It has no relative anywhere. It was there before Latin, and before the forefathers of nearly all other languages of Europe.
+cat|català|9 million|Hola, bon dia|bon DEE-a|un dos tres|aigua|ca-ES|Under Franco it was banned from schools and offices for almost forty years. Grandmothers kept it.
+ron|română|25 million|Bună|BOO-nuh|unu doi trei|apă|ro-RO|Latin that stayed behind in the east. It puts "the" at the end, like its neighbours.
+hye|հայերեն hayeren|5 million|Բարև barev|ba-REV|մեկ երկու երեք|ջուր jur|hy-AM|A monk made its alphabet around the year 405. There is a monument to the letters, each one taller than a man.
+kat|ქართული kartuli|4 million|გამარჯობა gamarjoba|ga-MAR-jo-ba|ერთი ორი სამი|წყალი ts'qali|ka-GE|Hello means "victory". Mother is deda and father is mama. One word begins with eight consonants: gvbrdgvnit.
+kaz|қазақ тілі qazaq tili|16 million|Сәлем sälem|sa-LEM|бір екі үш|су su|kk-KZ|It has been written in three alphabets within a hundred years and is moving to the next.
+khk|монгол хэл mongol khel|6 million|Сайн байна уу sain baina uu|sain BAI-na oo|нэг хоёр гурав|ус us|mn-MN|Its old script runs from top to bottom, so that a rider can read it, as they say, with a nod.
+bod|བོད་སྐད bod skad|6 million|བཀྲ་ཤིས་བདེ་ལེགས tashi delek|TA-shee de-LEK|གཅིག གཉིས གསུམ|ཆུ chu|bo-CN|One writes it as it sounded a thousand years ago: "brgyad", eight, is said "gyay".
+npi|नेपाली Nepālī|32 million|नमस्ते namaste|nuh-muh-STAY|एक दुई तीन|पानी pānī|ne-NP|The common tongue of more than 120 peoples between the plain and Everest.
+sin|සිංහල Siṁhala|17 million|ආයුබෝවන් āyubōvan|aa-yu-BOH-van|එක දෙක තුන|වතුර vatura|si-LK|Hello means "may you live long". An island language: its nearest cousins live far away in the north of India.
+quz|Runasimi, Quechua|7 million, all kinds together|Allinllachu|al-yin-YA-choo|huk iskay kimsa|unu||The language of the Incas. The potato is "papa" in it, and so it is in Spanish today. It also gave us condor, puma, llama and jerky.
+gug|avañe'ẽ, Guaraní|6.5 million|Mba'éichapa|m-ba-AY-cha-pa|peteĩ mokõi mbohapy|y||In Paraguay most people speak it, whoever their forefathers were. Jaguar, toucan and piranha come from it or its sister Tupi.
+ayr|aymar aru|1.7 million|Kamisaki|ka-mee-SAH-kee|maya paya kimsa|uma||The past lies in front, for one can see it. The future is behind one's back.
+nav|Diné bizaad, Navajo|170,000|Yáʼátʼééh|YAH-at-eh|tʼááłáʼí naaki tááʼ|tó||In the Second World War its speakers sent messages by radio that the enemy never understood.
+chr|ᏣᎳᎩ Tsalagi, Cherokee|2,000|ᎣᏏᏲ osiyo|oh-SEE-yo|ᏌᏊ ᏔᎵ ᏦᎢ|ᎠᎹ ama||Sequoyah could not read, but he saw that others did. By 1821 he had made a script of 85 signs, and within years most of his people could read.
+kal|kalaallisut, Greenlandic|57,000|Aluu, kutaa|a-LOO|ataaseq marluk pingasut|imeq|kl-GL|A word is built like a train. A single one can hold what takes us a sentence. "Kayak" and "anorak" come from here and nearby.
+ike|ᐃᓄᒃᑎᑐᑦ Inuktitut|40,000|ᐊᐃ ai|eye|atausiq marruuk pingasut|imiq|iu-CA|No, not a hundred words for snow, but as many as it likes to build. "Igloo" just means house.
+haw|ʻŌlelo Hawaiʻi|2,000 from birth, some 20,000 more learned it|Aloha|a-LOH-ha|ʻekahi ʻelua ʻekolu|wai||Eight consonants are enough. In 1983 some fifty children were left who spoke it. Then parents founded nursery schools.
+mri|te reo Māori|190,000|Kia ora|kee-a OR-a|tahi rua toru|wai|mi-NZ|Hello means "be well". Weather reports on the radio end in it, and a hill has the longest name on Earth, with 85 letters.
+smo|Gagana Sāmoa|500,000|Tālofa|ta-LOH-fa|tasi lua tolu|vai|sm-WS|It has two ways to speak: one for church and guests, one for home, and in it every t becomes k.
+rap|vananga Rapa Nui|3,000|ʻIorana|ee-oh-RAH-na|tahi rua toru|vai||Easter Island had a script, rongorongo. Raiders took away those who could read it, and nobody has read it since.
+plt|Malagasy|25 million|Manao ahoana|MAN-ow a-HOH-na|iray roa telo|rano|mg-MG|It is spoken beside Africa, and its nearest kin on Borneo. Its people crossed 7,000 kilometres of open sea.
+wol|Wolof|12 million|Na nga def|na nga def|benn ñaar ñett|ndox|wo-SN|It counts by fives: six is "five one". The verb stays as it is; what changes is the word for I and you.
+nmn|ǃXóõ|2,500|||||‖|It has more than a hundred sounds, over eighty of them clicks. No other language is known to have so many. Its speakers often have a small lump on the voice box from it.
+hts|Hadza|1,000|||||‖|A language of clicks with no known relative, spoken by hunters in Tanzania. They call a dead zebra by another word than a living one.
+myp|xapaitíiso, Pirahã|400||||||Perhaps no words for numbers, only for "less" and "more", and no colours. It can be whistled or hummed, and linguists quarrel about it.
+gsw|Schwiizerdütsch|5 million|Grüezi|GRÜ-et-see|eis zwei drü|Wasser||Everybody speaks it and nearly nobody writes it, except in messages on the phone.
+bar|Boarisch|14 million|Servus|SAIR-voos|oans zwoa drei|Wossa||"Servus" is Latin for slave, and today it is what one says to friends.
+ydd|ייִדיש yidish|1 million|שלום־עליכם sholem aleichem|SHOH-lem a-LAY-khem|איינס צוויי דרייַ|וואַסער vaser|yi|A German of the Middle Ages, written with Hebrew letters. Before 1939 it had eleven million speakers. Most of them were murdered.
+rmy|romani čhib|3.5 million|Lačho djes|LA-cho jes|jekh duj trin|pani||Its words told where the Roma came from: "pani" is water here and in India.
+ase|American Sign Language|500,000 and more||||||Not English with the hands. Its grammar lies in the face and in space, and its nearest relative is the one of France, not of Britain.
+ncs|Idioma de Señas de Nicaragua|3,000||||||Deaf children who had never been taught any language met at a school around 1980. They made one of their own, and each new class made it richer. Linguists could watch.
+epo|Esperanto|100,000 to 2 million|Saluton|sa-LOO-ton|unu du tri|akvo|eo|An eye doctor published it in 1887 so that nobody would have to learn the language of the stronger. It has sixteen rules without exceptions, and some families speak it at home.
+tpi|Tok Pisin|4 million|Gude|goo-DAY|wan tu tri|wara||Born on plantations, now spoken in parliament. A piano was once "a big box, you hit him, he cries".
+hat|kreyòl ayisyen|12 million|Bonjou|bon-ZHOO|en de twa|dlo|ht-HT|Slaves from many peoples made it out of French within two generations. It is now the language of a free state.
+afr|Afrikaans|17 million|Hallo|HAH-loh|een twee drie|water|af-ZA|Dutch that forgot its endings in the south. The oldest books in it were written in Arabic letters.
+cop|ⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ Coptic|silent at home since about 1700; still sung in church|||ⲟⲩⲁ ⲥⲛⲁⲩ ϣⲟⲙⲛⲧ|ⲙⲟⲟⲩ moou||The last form of the language of the pharaohs, written in Greek letters. Champollion knew it, and that is how he could read the hieroglyphs.
+egy|𓂋𓈖𓆎𓅓𓏏𓊖 rn kmt, Egyptian|silent; written for more than 3,000 years||||𓈗 mw||Its last hieroglyphs were cut on 24 August 394. Then nobody could read them for 1,400 years.
+sux|𒅴𒂠 eme-gir, Sumerian|silent for 4,000 years|||diš min eš|𒀀 a||Perhaps the first language ever written, and related to none. Priests went on learning it for two thousand years after the last child had spoken it.
+akk|𒀝𒅗𒁺𒌑 akkadû, Akkadian|silent for some 2,000 years|||ištēn šina šalāš|mû||The language of Babylon. A clay tablet of 1750 BC holds a complaint about bad copper: the oldest angry letter from a customer.
+hit|𒉈𒅆𒇷 nešili, Hittite|silent for 3,200 years||||watar||When it was read in 1915, one sentence gave it away: "now you eat bread, and you drink water", and the word for water was watar.
+xto|Tocharian A|silent for more than 1,000 years||||wär||Found on paper in the desert of western China, and a cousin of Irish and Latin. Nobody had thought that they went so far east.
+lat|Latina|silent at home for some 1,300 years; still written|Salve|SAL-way|unus duo tres|aqua|la|It did not die. It changed its name: into Italian, Spanish, French, Portuguese and Romanian.
+grc|Ἑλληνική Ancient Greek|became the Greek of today|Χαῖρε khaire|KHY-reh|εἷς δύο τρεῖς|ὕδωρ hýdōr||It had a pitch, not a stress. Homer was not spoken but sung.
+san|संस्कृतम् saṃskṛtam|some 25,000 in India say that they speak it|नमस्ते namaste|nuh-muh-STAY|एकम् द्वे त्रीणि|जलम् jalam|sa|Pāṇini described it around 400 BC in some 4,000 short rules, so exactly that people who build computer languages study him.
+got|gutiska razda, Gothic|silent; last heard on the Crimea before 1800|||ains twai þreis|wato||A bishop made up an alphabet and translated the Bible. He is said to have left out the Books of Kings, for the Goths needed no more war stories.
+ang|Ænglisc, Old English|became English after 1066|Wes hāl|wes haal|ān twā þrīe|wæter||Your own language 1,000 years ago, and you would not understand it. "Wes hāl", be well, became wassail.
+non|dǫnsk tunga, Old Norse|became Icelandic, Norwegian, Danish and Swedish|Heill|hayl|einn tveir þrír|vatn||The language of the Vikings. It gave English sky, egg, knife, window, and even "they".
+chu|словѣньскъ, Old Church Slavonic|silent; still sung in churches|||ѥдинъ дъва триѥ|вода voda||Two brothers from Greece, Cyril and Methodius, made it a written language in 863.
+prg|prūsiskan, Old Prussian|silent since about 1710||||unds, wundan||A plague and hard winters took its last speakers. The Germans who moved in took over even their name.
+xcl|գրաբար Classical Armenian|became Armenian|||մի երկու երեք|ջուր ǰur||Some lost Greek books are known only because an Armenian had translated them.
+phn|𐤃𐤁𐤓𐤉𐤌 𐤊𐤍𐤏𐤍𐤉𐤌 Phoenician|silent for some 2,000 years||||mym||Its merchants needed a quick script and made 22 letters. Greek, Latin, Arabic, Hebrew and the letters of India come from them, and so does this line.
+ett|mekh rasnal, Etruscan|silent for 2,000 years|||θu zal ci|neri||We can read every letter, and understand only some hundred words. An emperor of Rome, Claudius, married into it and wrote its history in twenty books. They are lost.
+gez|ግዕዝ Gəʿəz|silent at home for 1,000 years; still sung in church|||አሐዱ ክልኤቱ ሠለስቱ|ማይ māy||The Book of Enoch is preserved whole only in it.
+ave|Avestan|silent; still prayed||||āp||Learned by heart for a thousand years before it was written down. For that an alphabet was made with 53 letters, so that no sound would be lost.
+pli|पालि Pāli|silent; still recited|||eka dve tīṇi|udaka||The oldest sayings of the Buddha were handed down in it.
+txg|𗼇𗟲 Tangut|silent since about 1500||||||An emperor had some 6,000 signs invented in three years, as hard as possible. Then Genghis Khan came.
+xpu|Punic|silent since about 500||||mym||The language of Hannibal. Rome burned the libraries of Carthage and kept one book: on farming.
+dlm|veklisun, Dalmatian|silent since 10 June 1898|||join doi tra|jakva||Its last speaker was Tuone Udaina. A linguist wrote down what he remembered. He was deaf, had no teeth and had not spoken it for twenty years. Then a mine killed him.
+cor|Kernewek, Cornish|silent after 1800; brought back, some hundreds speak it|Dydh da|dith DAH|onan dew tri|dowr|kw|Dolly Pentreath, who died in 1777, is said to have cursed in it at the end. In 1904 a book began to bring it back, and now there are children again who grow up with it.
+glv|Gaelg, Manx|last native speaker 1974; about 2,000 speak it again|Moghrey mie|MOR-a my|nane jees tree|ushtey|gv|Ned Maddrell, a fisherman, was the last who grew up with it. He had let students record him. A school on the island now teaches in it.
+uby|tʷaχəbza, Ubykh|silent since 7 October 1992|||za tʼqʷʼa ʃa|bzə||It had 84 consonants and only two vowels. Tevfik Esenç worked with linguists for thirty years. He wished to have on his stone that he was the last.
+eya|I.yaaq, Eyak|silent since 21 January 2008||||giyah||Marie Smith Jones of Alaska was the last. Two years later a boy in France wrote that he had taught it to himself from a film and a dictionary.
+liv|līvõ kēļ, Livonian|last native speaker 2013|Tēriņtš|TEH-rintsh|ikš kakš kuolm|vež||Grizelda Kristiņa died in Canada at the age of 103. A girl was born in 2020 whose parents speak it with her.
+xas|Kamassian|silent since 20 September 1989||||bü||Klavdiya Plotnikova, the last of her people in Siberia, had for twenty years nobody to speak it with but God.
+yag|Yágan|silent since 16 February 2022||||||Spoken at the southern tip of America. "Mamihlapinatapai" is its famous word: the look between two who both hope that the other will begin. Cristina Calderón left a dictionary.
+akj|Aka-Jeru, Great Andamanese|perhaps three||||||In 2010 Boa Sr died, the last who spoke its sister Aka-Bo. In her last years she talked to the birds, for she said they were her forefathers and understood her.
+ynn|Yana|silent since 1916||||||A man came out of the hills of California in 1911, the last of his people. He would not say his name, for that was not done. They called him Ishi, which means man.
+wam|Wôpanâak, Wampanoag|silent for 150 years; children speak it again|Wunee keesuq|WUH-nee KEE-suk||||The first Bible printed in America, in 1663, was in it. In 1993 Jessie Little Doe Baird began to learn it from such books. Her daughter became the first native speaker in seven generations.
+xpi|Pictish|silent for some 1,100 years||||||The painted people of Scotland. They left stones with a beast that nobody can name, and hardly a sentence.
+nrn|Norn|silent since about 1850||||||The Viking tongue of Shetland. Walter Sutherland, in the northernmost house of Britain, is said to have been the last.
+pox|Polabian|silent since 1756|||jadån dåvo tåri|vådă||A farmer named Johann Parum Schultze wrote it down in his diary: "When I and three others are gone, nobody will know what a dog is called."
+bjb|Barngarla|silent since 1964; coming back||||kapi, kawi||A missionary's word list of 1844 became an app. Grandchildren who had been taken from their families use it to learn what their grandparents were forbidden to say.
+nci|nāhuatlahtōlli, Classical Nahuatl|lives on in the Nahuatl of 1.7 million|||ce ōme yēi|ātl||The language of the Aztecs. Chocolate, tomato, avocado and coyote come from it.
+yua|maayaʼ tʼàan, Yucatec Maya|800,000|Baʼax ka waʼalik|bash ka WAA-leek|jun-pʼéel ka'a-pʼéel óox-pʼéel|jaʼ||Its forefathers wrote whole books in glyphs. A bishop burned them in 1562, and only four are left. "Hurricane" may come from one of their gods.
+tnq|Taino|silent for some 400 years||||||The first language that Columbus heard in the new world. The people died, and hammock, canoe, barbecue and tobacco stayed.
+aii|ܣܘܪܝܬ Assyrian Aramaic|600,000|ܫܠܡܐ shlama|shla-MA|kha tre ṭla|miyya||Aramaic was the tongue of an empire and of Jesus. A few villages still speak it.
+ain|アイヌ・イタㇰ Aynu itak|a handful, all old|イランカラㇷ゚テ irankarapte|ee-ran-ka-RAP-te|sine tu re|wakka||The people of the north of Japan. "Irankarapte" is said to mean "let me softly touch your heart".
+bsk|بروشسکی Burushaski|130,000|||hin alto usko|tsil||Three valleys below K2, and no relative in the world.
+gmy|Mycenaean Greek|silent for 3,200 years||||||Read in 1952, its clay tablets are lists: sheep, wheels, bronze. They survived only because the palaces burned and baked them.
+kan|ಕನ್ನಡ Kannaḍa|59 million|ನಮಸ್ಕಾರ namaskāra|na-mas-KAA-ra|ಒಂದು ಎರಡು ಮೂರು|ನೀರು nīru|kn-IN|Its letters and those of Telugu are sisters. A Greek play found in Egypt may hold whole lines of its oldest form.
+mal|മലയാളം Malayāḷam|37 million|നമസ്കാരം namaskāram|na-mas-KAA-ram|ഒന്ന് രണ്ട് മൂന്ന്|വെള്ളം veḷḷam|ml-IN|Its name reads the same backwards in our letters.
+pan|ਪੰਜਾਬੀ Pañjābī|150 million|ਸਤ ਸ੍ਰੀ ਅਕਾਲ sat srī akāl|sut sree a-KAAL|ਇੱਕ ਦੋ ਤਿੰਨ|ਪਾਣੀ pāṇī|pa-IN|One of the very few languages of its family with tones. It is written in two scripts, one on each side of the border.
+ory|ଓଡ଼ିଆ Oḍiā|40 million|ନମସ୍କାର namaskāra|na-mas-KAA-ra|ଏକ ଦୁଇ ତିନି|ପାଣି pāṇi||Its letters have round hats, for a straight line on top would have split the palm leaf.
+asm|অসমীয়া Ôxômiya|24 million|নমস্কাৰ nomoskar|no-mos-KAR|এক দুই তিনি|পানী pani||It has a sound like the German "ch" that none of its sisters has.
+snd|سنڌي Sindhī|34 million|||هڪ ٻه ٽي|پاڻي pāṇī||It has four sounds that one makes by drawing the air in.
+pbu|پښتو Pax̌tō|50 million|سلام salām|sa-LAAM|يو دوه درې|اوبه obə|ps-AF|Water is always plural in it.
+ces|čeština|13 million|Ahoj|a-HOY|jeden dva tři|voda|cs-CZ|"Robot" is a Czech word, from a play of 1920. The sound ř is said to be the hardest of Europe, and Czech children learn it last.
+slk|slovenčina|7 million|Ahoj|a-HOY|jeden dva tri|voda|sk-SK|A country without a coast that says ahoy.
+hrv|hrvatski, srpski, bosanski|21 million|Zdravo|ZDRA-vo|jedan dva tri|voda|hr-HR|One language or four? People who understand one another perfectly do not agree.
+bul|български bŭlgarski|8 million|Здравей zdravey|zdra-VAY|едно две три|вода vodá|bg-BG|The Cyrillic letters were born here. Its verb can say that one was not there oneself but only heard of it.
+slv|slovenščina|2.5 million|Živjo|ZHEE-vyo|ena dva tri|voda|sl-SI|It has a form just for two, which lovers find handy.
+mkd|македонски makedonski|2 million|Здраво zdravo|ZDRA-vo|еден два три|вода voda|mk-MK|It has three words for "the": for what is near me, near you, and far from both.
+bel|беларуская biełaruskaja|5 million|Прывітанне pryvitanne|pry-vee-TAN-nye|адзін два тры|вада vada||It writes as one speaks. Fewer and fewer people use it at home.
+lit|lietuvių kalba|3 million|Labas|LAH-bas|vienas du trys|vanduo|lt-LT|Of all the living it is nearest to what the forefathers of nearly all Europeans spoke 6,000 years ago.
+lvs|latviešu valoda|2 million|Sveiki|SVAY-kee|viens divi trīs|ūdens|lv-LV|It has over a million folk songs of four lines, about half a one for each speaker.
+als|shqip, Albanian|7 million|Përshëndetje|pur-shun-DET-yuh|një dy tre|ujë|sq-AL|A branch of its own on the great tree. It shakes its head for yes.
+dan|dansk|6 million|Hej|hi|en to tre|vand|da-DK|Fifty is "half third times twenty". Danish children need longer than others until they catch words in all the soft sounds.
+nob|norsk|5 million|Hei|hi|en to tre|vann|nb-NO|It has two written forms, and everyone writes and speaks his own dialect as well, even on television.
+fao|føroyskt|70,000|Góðan dag|GOH-an day|ein tvey trý|vatn||Some 70,000 people, and a newspaper, novels and an opera. The Danish church forbade it in school until the 1930s.
+fry|Frysk|450,000|Goeie|GOO-yuh|ien twa trije|wetter||The nearest relative of English on the mainland: "bread, butter and green cheese is good English and good Fries".
+ltz|Lëtzebuergesch|400,000|Moien|MOY-en|eent zwee dräi|Waasser|lb-LU|People here change between three languages in one evening.
+bre|brezhoneg|200,000|Demat|day-MAHT|unan daou tri|dour||A Celtic tongue that went the wrong way: from Britain to France, in boats.
+gla|Gàidhlig|57,000|Halò|ha-LOH|aon dhà trì|uisge|gd-GB|There are more people who learn it with an app than people who speak it.
+oci|occitan|500,000|Adieu|a-DYEW|un dos tres|aiga||The troubadours sang in it, and all Europe learned from them how to write of love.
+glg|galego|2.4 million|Ola|OH-la|un dous tres|auga|gl-ES|Portuguese was born from it. A king of Castile wrote his songs in it, for his own language did not seem fine enough.
+src|sardu|1 million|Salude|sa-LOO-de|unu duos tres|abba||Of all the children of Latin it stayed nearest to the mother.
+mlt|Malti|570,000|Bonġu|BON-joo|wieħed tnejn tlieta|ilma|mt-MT|An Arabic tongue in Latin letters, half full of Italian words. It is an official language of the European Union.
+sme|davvisámegiella, Northern Sami|25,000|Bures|BOO-res|okta guokte golbma|čáhci||It has hundreds of words for reindeer: by age, colour, antlers and temper.
+azj|azərbaycan dili|24 million|Salam|sa-LAAM|bir iki üç|su|az-AZ|A Turk and an Azerbaijani understand one another, mostly, and laugh at the rest.
+uzn|oʻzbekcha|35 million|Salom|sa-LOM|bir ikki uch|suv|uz-UZ|The language of Samarkand and Bukhara. Within a hundred years it was written in Arabic, Latin, Cyrillic and Latin again.
+uig|ئۇيغۇرچە Uyghurche|11 million|ياخشىمۇسىز yaxshimusiz|yakh-shi-moo-SIZ|بىر ئىككى ئۈچ|سۇ su||The Mongols took their script from it, and Manchu from the Mongols.
+tat|татар теле tatar tele|4 million|Сәлам sälam|sa-LAM|бер ике өч|су su||The Volga runs through its country. Many Russian words for money and trade came from it.
+kmr|kurmancî, Kurdish|16 million|Rojbaş|rozh-BASH|yek du sê|av|ku|In Turkey even its letters q, w and x were forbidden for a long time.
+sun|basa Sunda|32 million|Sampurasun|sam-poo-RA-soon|hiji dua tilu|cai|su-ID|The answer to "sampurasun" is "rampes". It has a song for everything, also for boiling rice.
+ceb|Binisaya, Cebuano|20 million|Kumusta|koo-moos-TAH|usa duha tulo|tubig||More people of the Philippines grew up with it than with Tagalog in former days, and it is hardly taught in school.
+mad|bhâsa Madhurâ|14 million|||sèttong duwâ' tello'|aèng||The people of an island of bull races, and of the salt that Java eats.
+ban|basa Bali|3.3 million|Om swastiastu|om swas-ti-AS-too|besik dua telu|yèh||One has to ask a stranger where he stands before one knows which words to use.
+fij|vosa Vakaviti|540,000|Bula|MBOO-la|dua rua tolu|wai||Hello means "life". It has "we two", "we few" and "we many", each with you or without you.
+ton|lea fakatonga|190,000|Mālō e lelei|MAH-loh eh leh-LAY|taha ua tolu|vai|to-TO|"Tapu", forbidden and holy, went round the world from here as taboo.
+tah|reo Tahiti|68,000|ʻIa ora na|ee-a oh-RA na|hōʻē piti toru|pape, vai||"Tattoo" comes from it or from its sisters.
+gil|taetae ni Kiribati|120,000|Mauri|MOW-ree|teuana uoua teniua|ran||The only country that lies in all four halves of the Earth. A t before an i is said like s, and so Christmas Island is Kiritimati.
+mww|Hmoob, White Hmong|3 million|Nyob zoo|nyaw zhong|ib ob peb|dej||The last letter of a word is not spoken: it tells the tone. The script was made in 1953.
+zyb|Vahcuengh, Zhuang|16 million|||it ngeih sam|raemx||The largest minority of China. For a time it wrote its tones with figures inside the word.
+iii|ꆈꌠꉙ Nuosu|2 million|||ꋍ ꑍ ꌕ|||Its script has 1,165 signs, one for each syllable with its tone.
+sat|ᱥᱟᱱᱛᱟᱲᱤ Santali|7.6 million|ᱡᱚᱦᱟᱨ johar|jo-HAR|mit' bar pe|dak'||In 1925 a teacher invented an alphabet for it. Its nearest great relative is Vietnamese.
+dzo|རྫོང་ཁ Dzongkha|640,000|སྐུ་གཟུགས་བཟང་པོ kuzu zangpo|KOO-zoo ZANG-po|གཅིག གཉིས གསུམ|ཆུ chhu||The language of the fortresses of Bhutan.
+new|नेपाल भाषा Nepāl bhāṣā, Newar|860,000|ज्वजलपा jwajalapa|jwa-ja-la-PA||लः laḥ||The old language of Kathmandu, of temples and masks.
+che|нохчийн мотт noxçiyn mott|2 million|Маршалла marşalla|mar-SHAL-la|цхьаъ шиъ кхоъ|хи xi||Mountains made it: in the Caucasus some forty languages live side by side, and one valley does not understand the next.
+abk|аԥсуа аҧсшәа apsua|190,000|||акы ҩба хԥа|аӡы aʒə||Up to 60 consonants and two vowels.
+ckt|ԓыгъоравэтԓьэн Chukchi|3,000||||||Men and women speak it differently: where he says r, she says ts.
+sah|саха тыла Sakha|450,000|Дорообо doroobo|do-RO-bo|биир икки үс|уу uu||A Turkic people in the coldest place where people live. Its great song, the Olonkho, takes seven nights.
+tyv|тыва дыл Tuvan|280,000|Экии ekii|e-KEE|бир ийи үш|суг sug||Its singers sing two notes at once, like wind and river together.
+mnc|ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ manju gisun|fewer than twenty|||emu juwe ilan|muke||The rulers of China spoke it for 270 years. Millions of pages in the palace wait for somebody who can read them.
+gaz|Afaan Oromoo|45 million|Akkam|AK-kam|tokko lama sadii|bishaan|om-ET|The most spoken language of Ethiopia by birth. Writing it was forbidden until 1974.
+tir|ትግርኛ Təgrəñña|9 million|ሰላም selam|se-LAAM|ሓደ ክልተ ሰለስተ|ማይ may|ti-ER|The nearest living relative of Geʽez, together with its neighbour Tigre.
+kab|Taqbaylit, Kabyle|7 million|Azul|a-ZOOL|yiwen sin kraḍ|aman||One of the Berber languages. Their letters are painted on rocks of the Sahara and stand on road signs today.
+fuf|Pular, Fula|5 million here, 40 million with its sisters|Jarama|ja-RA-ma|goʼo ɗiɗi tati|ndiyam|ff-SN|Two brothers, ten and fourteen years old, invented an alphabet for it in 1989 behind closed doors. Now it is on every phone.
+twi|Twi, Akan|18 million|Maakye|maa-CHEH|baako mmienu mmiɛnsa|nsuo|ak-GH|Children get the name of the day on which they were born: Kofi is a Friday.
+ewe|Eʋegbe|5 million|Ŋdi|ng-DEE|ɖeka eve etɔ̃|tsi||It can say two sounds at once with the lips: gb and kp.
+lin|lingála|20 million|Mbote|m-BOH-teh|mɔ̌kɔ́ míbalé mísáto|mái||It grew up on river boats of the Congo, and all Africa dances to it.
+kin|Ikinyarwanda|15 million|Muraho|moo-RA-ho|rimwe kabiri gatatu|amazi|rw-RW|One of the few countries of Africa where everybody has the same mother tongue.
+lug|Luganda|11 million|Oli otya|oh-lee OH-tya|emu bbiri ssatu|amazzi|lg-UG|A greeting takes minutes: one asks after the night, the house and the work.
+sna|chiShona|11 million|Mhoro|m-HO-ro|motsi piri tatu|mvura|sn-ZW|Its name for the great falls: "Mosi-oa-Tunya", the smoke that thunders, comes from a neighbour. Its own great word is Zimbabwe: houses of stone.
+sot|Sesotho|14 million|Dumela|doo-MEH-la|nngwe pedi tharo|metsi|st-ZA|One of twelve official languages of South Africa. It has a click, one only.
+naq|Khoekhoegowab, Nama|200,000|ǃGâi tsēs||ǀgui ǀgam ǃnona|ǁgami||Four clicks are written like punctuation: ǀ ǁ ǃ ǂ. They are taught on the radio.
+luo|Dholuo|5 million|Ber|bear|achiel ariyo adek|pi||A Nile language on Lake Victoria. The father of Barack Obama grew up with it.
+mas|ɔl Maa, Maasai|1.5 million|Sopa|SO-pa|nabo are uni|enkare||"Nairobi" is its word for cool water.
+nhe|mēxihcacopa, Nahuatl of the Huasteca|1 million|Piyali|pi-YA-li|ce ome eyi|atl||What became of the language of the Aztecs. In the villages it is a daily tongue.
+arn|mapudungun, Mapuche|250,000|Mari mari|MA-ree MA-ree|kiñe epu küla|ko||The Incas could not conquer its people, nor could Spain for 300 years.
+lkt|Lakȟótiyapi, Lakota|2,000|Háu|how|waŋží núŋpa yámni|mní||"How" of the old films is real, and only men say it.
+crk|nēhiyawēwin, Plains Cree|34,000|tânisi|TAAN-si|pêyak nîso nisto|nipiy||The word for a car is "the thing that moves by itself". The verb asks whether a thing is alive: a stone can be, and so can a pipe.
+ojg|Anishinaabemowin, Ojibwe|50,000 with its sisters|Boozhoo|boo-ZHOO|bezhig niizh niswi|nibi||"Mississippi" is its word: great river. "Totem" is another.
+hop|Hopilàvayi|6,000|||suukyaʼ lööyöm paayom|kuuyi||A linguist claimed that it had no words for time. Another then filled 677 pages with them.
+wbp|Warlpiri|3,000|||jinta jirrama|ngapa||The order of the words is quite free. The old ones also have a language of signs, for a widow may be silent for a year.
+pjt|Pitjantjatjara|3,000|Palya|PAL-ya|kutju kutjara mankurpa|kapi||Its people own Uluru. With "north" and "south" they tell where the salt stands on the table.
+gup|Bininj Kunwok|2,000||||kukku||One verb can hold the whole sentence: "I cooked the wrong meat for them again."
+tcs|Yumplatok, Torres Strait Creole|25,000|||wan tu tri|wata||It says "yumi" for you and me, and "mipla" for us without you.
+aer|Arrernte|4,500|Werte|WER-ta||kwatye||The town of Alice Springs stands on its land. It has words for cousins that we would need a drawing for.

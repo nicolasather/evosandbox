@@ -28,6 +28,8 @@ export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: str
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
   const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>('told'), more = MORE[b.id];
 
+  const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
+  const asked = useRef(ask); useEffect(() => { asked.current = ask; });
   useEffect(() => {
     const marks = (m: readonly Mark[]) => { const el = dots.current; if (!el) return; m.forEach((k, i) => { const n = el.children[i] as HTMLElement | undefined; if (!n) return; n.style.transform = `translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0)`; const off = k.show ? '' : '1'; if ((n.dataset.off ?? '') !== off) { if (off) n.dataset.off = '1'; else delete n.dataset.off; } }); };
     const h = createHall(box.current!, { marks, touched: () => setTouched(true), lost: () => setState('failed'), part: i => asked.current(i) });
@@ -35,10 +37,7 @@ export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: str
   }, []);
   useEffect(() => { let off = false; const h = hall.current; if (!h) return; void h.load(b).then(ok => { if (!off) setState(ok ? 'ready' : 'failed'); }); const row = strip.current, one = row?.children[at] as HTMLElement | undefined; if (row && one) row.scrollLeft = one.offsetLeft - row.offsetLeft - (row.clientWidth - one.clientWidth) / 2; return () => { off = true; }; }, [b, at]);
 
-  const asked = useRef<(i: number) => void>(() => undefined);
   const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); hall.current?.person(false); }, []);
-  const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
-  useEffect(() => { asked.current = i => ask(i); }, [ask]);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); if (pick !== null) ask(null); else onClose(); } else if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1); };

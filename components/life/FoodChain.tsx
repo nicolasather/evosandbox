@@ -24,7 +24,7 @@ const line = (a: Spot, b: Spot, r: number): string => { const flat = Math.abs(a.
 
 function Net({ c, pick, gone, onPick }: { c: Chain; pick: string | null; gone: ReadonlySet<string>; onPick: (id: string | null) => void }) {
   const box = useRef<HTMLDivElement>(null), [z, setZ] = useState({ w: 900, h: 560 }); useEffect(() => { const el = box.current!, set = () => setZ({ w: Math.max(300, el.clientWidth), h: Math.max(360, el.clientHeight) }); set(); const o = new ResizeObserver(set); o.observe(el); return () => o.disconnect(); }, []);
-  const { at, rows, size } = useMemo(() => layout(c, z.w, z.h), [c, z]), all = useMemo(() => links(c), [c]), via = pick ?? undefined, way = useMemo(() => oneWay(c, via), [c, via]), after = useMemo(() => without(c, gone), [c, gone]), out = (id: string) => gone.has(id) || after.starve.has(id);
+  const { at, rows, size } = useMemo(() => layout(c, z.w, z.h), [c, z]), all = useMemo(() => links(c), [c]), via = pick ?? undefined, way = oneWay(c, via), after = without(c, gone), out = (id: string) => gone.has(id) || after.starve.has(id);
   const food = new Set(pick ? foodIn(c, pick) : []), foe = new Set(pick ? eatersIn(c, pick) : []), onWay = (a: string, b: string) => { const i = way.indexOf(b); return i >= 0 && way[i + 1] === a; }, r = size / 2 + 3;
   return (
     <div ref={box} className={own.net} data-testid="food-net" onClick={e => { if (e.target === e.currentTarget) onPick(null); }}>
