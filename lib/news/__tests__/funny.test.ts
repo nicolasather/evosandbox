@@ -1,12 +1,17 @@
 import { EVENTS } from '@/lib/kardashev/deep';
-import { ALARM, between, JOKES, jokeAt, lookAtBench, mayJoke, remarkOn, smallAlarm, watchBench } from '../funny';
+import { ALARM, between, JOKES, freshJoke, jokeAt, lookAtBench, mayJoke, remarkOn, smallAlarm, watchBench } from '../funny';
 
 test('a joke fits the year, and all of them come before one comes twice', () => {
   for (const year of [-3_300_000, -2_000_000, -300_000, -40_000, -9000, -3000, -500, 200, 1200, 1700, 1850, 1930, 1990, 2026, 2300, 6000, 700_000]) {
-    const pool = JOKES.filter(j => j.a <= year && year <= j.z); expect(pool.length).toBeGreaterThan(1);
+    const pool = JOKES.filter(j => j.a <= year && year <= j.z); expect(pool.length).toBeGreaterThan(14);
     const seen = new Set(pool.map((_, i) => jokeAt(year, i, 5)!.t)); expect(seen.size).toBe(pool.length);
   }
   for (const j of JOKES) { expect(j.a).toBeLessThan(j.z); expect(j.t.length).toBeLessThan(170); }
+});
+test('none is told twice while the years move on, and every time has its own', () => {
+  const told = new Set<string>(), seen: string[] = []; for (let y = -3000; y < 2030; y += 75) seen.push(freshJoke(y, told, 3)!.t);
+  expect(new Set(seen).size).toBe(seen.length); expect(JOKES.length).toBeGreaterThan(600);
+  const now = JOKES.filter(j => j.a <= 1000 && 1000 <= j.z).length, one = new Set<string>(); for (let i = 0; i < now + 3; i++) expect(freshJoke(1000, one, 1)).toBeTruthy();
 });
 test('nothing is made fun of where people died', () => {
   for (const n of ['Vesuvius', 'Lisbon', 'The Shaanxi earthquake', 'The Indian Ocean wave', 'The Tōhoku wave', 'Krakatoa', 'Mount Pelée', 'Tambora']) {
