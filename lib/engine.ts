@@ -540,8 +540,9 @@ export class Engine {
       }
     }
   }
-  /** How many things the player has found: not what one starts with. */
-  get made(): number { return Math.max(0, this.found.size - this.db.primitives.length); }
+  /** How many things the player has made: everything on the bench but what one starts with. A stone that was struck or a stick that was charred is one too:
+   *  they used to be left out here though the bench shows them, so ten finds were counted as seven (owner, 31/12/2026). */
+  get made(): number { return Math.max(0, this.found.size + this.states.size - this.db.primitives.length); }
   /** Things that would set the scale free where it waits; empty when it does not. */
   wanted(): readonly string[] { return this.scale?.wanted?.(this.found) ?? []; }
   /** Milestones reached since the last call, for the interface to announce. */

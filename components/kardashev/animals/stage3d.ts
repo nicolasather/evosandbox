@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { bringPerson, free as freePerson, TALL } from '@/components/people/person';
 import { MeshoptDecoder } from './meshoptDecoder';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, createStage, Glide, reducedMotion, type Stage } from '@/components/space/stage';
@@ -19,15 +20,6 @@ const AIR: Record<Beast3d['air'], { top: string; low: string; floor: string; key
   hall: { top: '#0b0b0d', low: '#3a3632', floor: '#57504a', key: '#fff2de', sky: '#8d8a86', fog: 0.03, dust: 'motes' },
 };
 const FOV = 28, MAN = 1.75;
-
-/** a standing person as a flat dark shape, for the size */
-function personPicture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = 220; c.height = 512; const g = c.getContext('2d')!; g.fillStyle = '#f3cf9d'; g.strokeStyle = '#f3cf9d'; g.lineCap = g.lineJoin = 'round';
-  const line = (w: number, ...p: number[]) => { g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
-  g.beginPath(); g.ellipse(110, 38, 27, 34, 0, 0, 7); g.fill(); line(24, 110, 66, 110, 92); g.beginPath(); g.moveTo(66, 104); g.quadraticCurveTo(110, 82, 154, 104); g.quadraticCurveTo(150, 190, 142, 262); g.lineTo(78, 262); g.quadraticCurveTo(70, 190, 66, 104); g.fill();
-  line(24, 66, 112, 50, 190, 46, 262); line(24, 154, 112, 170, 190, 174, 262); line(37, 92, 258, 88, 370, 86, 484); line(37, 128, 258, 132, 370, 134, 484); line(20, 84, 498, 66, 501); line(20, 136, 498, 154, 501);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
 
 export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) => void; touched: () => void; lost: () => void }): Hall | null {
   let hall: { frame(t: number, dt: number): void } | null = null;
@@ -52,7 +44,8 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   const N = low ? 90 : 260, pos = new Float32Array(N * 3), seed = (i: number) => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); }; for (let i = 0; i < N; i++) { pos[i * 3] = (seed(i) - 0.5) * 3.4; pos[i * 3 + 1] = seed(i + 0.3) * 1.7 - 0.2; pos[i * 3 + 2] = (seed(i + 0.7) - 0.5) * 3.4; }
   const dustG = keep(new THREE.BufferGeometry()); dustG.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const dustM = keep(new THREE.PointsMaterial({ size: 0.006, color: '#fff', transparent: true, opacity: 0.4, depthWrite: false })); const dust = new THREE.Points(dustG, dustM); scene.add(dust); let fall = 0;
   // the person
-  const manT = keep(personPicture()), man = new THREE.Mesh(keep(new THREE.PlaneGeometry(220 / 512, 1)), keep(new THREE.MeshBasicMaterial({ map: manT, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }))); man.visible = false; scene.add(man); const manOn = new Glide(0, 0.25);
+  const man = new THREE.Group(); man.visible = false; scene.add(man); const manOn = new Glide(0, 0.25); let asked = false, gone = false; const cloth: THREE.Material[] = [];
+  const askMan = () => { if (asked) return; asked = true; void bringPerson('man').then(m => { if (gone) { freePerson(m); return; } m.scale.setScalar(1 / TALL.man); m.traverse(o => { const q = o as THREE.Mesh; if (!q.isMesh) return; q.receiveShadow = true; cloth.push(q.material as THREE.Material); }); man.add(m); }, () => { asked = false; }); };
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); let run = 0, now: { b: Beast3d; root: THREE.Group; mix?: THREE.AnimationMixer; clips: Map<string, THREE.AnimationAction>; metre: number; h: number; box: THREE.Box3; at: { node: THREE.Object3D; p: THREE.Vector3; n: THREE.Vector3; near: number }[] } | null = null, acting: THREE.AnimationAction | null = null, held: THREE.AnimationAction | null = null;
   const yaw = new Glide(0.75, 0.22), tilt = new Glide(0.16, 0.22), dist = new Glide(2.6, 0.26), tx = new Glide(0, 0.24), ty = new Glide(0.35, 0.24), tz = new Glide(0, 0.24); let spin = !calm, picked: number | null = null, home = 2.6;
@@ -77,13 +70,13 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   hall = { frame(t, dt) {
     skyU.t.value = t; if (now?.mix && (acting || now.b.clips)) now.mix.update(dt);
     if (spin && picked === null && now) yaw.to = yaw.x = yaw.x + dt * 0.16;
-    const m = manOn.step(dt); man.visible = m > 0.01; (man.material as THREE.MeshBasicMaterial).opacity = m * 0.92;
+    const m = manOn.step(dt); man.visible = m > 0.01; for (const q of cloth) { const a = m < 0.99; if (q.transparent !== a) { q.transparent = a; q.needsUpdate = true; } q.opacity = m; }
     const p = dustG.attributes.position as THREE.BufferAttribute; for (let i = 0; i < N; i++) { let y = p.getY(i) - fall * dt * (0.6 + seed(i + 0.1)); if (y < -0.2) y += 1.7; if (y > 1.5) y -= 1.7; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t * 0.5 + i) * dt * 0.008); } p.needsUpdate = true;
     // a picked point is followed while the animal moves
     if (picked !== null && now?.at[picked]) { const a = now.at[picked]; a.node.localToWorld(scratch.copy(a.p)); tx.to = scratch.x; ty.to = scratch.y; tz.to = scratch.z; }
     const cy = tilt.step(dt), ya = yaw.step(dt), d = dist.step(dt), cx = tx.step(dt), ch = ty.step(dt), cz = tz.step(dt);
     cam.aspect = size.w / size.h; const wide = size.w > 860; cam.setViewOffset(size.w, size.h, wide ? size.w * 0.045 : 0, wide ? size.h * 0.045 : size.h * 0.13, size.w, size.h); cam.updateProjectionMatrix();
-    cam.position.set(cx + Math.sin(ya) * Math.cos(cy) * d, ch + Math.sin(cy) * d, cz + Math.cos(ya) * Math.cos(cy) * d); if (!skyU.sea.value) cam.position.y = Math.max(0.012, cam.position.y); cam.lookAt(cx, ch, cz); man.rotation.y = ya; dome.position.copy(cam.position);
+    cam.position.set(cx + Math.sin(ya) * Math.cos(cy) * d, ch + Math.sin(cy) * d, cz + Math.cos(ya) * Math.cos(cy) * d); if (!skyU.sea.value) cam.position.y = Math.max(0.012, cam.position.y); cam.lookAt(cx, ch, cz); man.rotation.y = Math.PI * 0.12; dome.position.copy(cam.position);
     renderer.render(scene, cam);
     if (now) { const eye = cam.position; on.marks(now.at.map(a => { a.node.localToWorld(scratch.copy(a.p)); const far = scratch.distanceTo(eye), dir = scratch.clone().sub(eye).normalize(), q = scratch.clone().project(cam); const away = scratch.clone().sub(now!.box.getCenter(new THREE.Vector3())); away.y *= 0.3; return { x: (q.x * 0.5 + 0.5) * size.w, y: (-q.y * 0.5 + 0.5) * size.h, show: far > 0.01 && q.z < 1 && a.n.dot(dir) < 0.35 + (now!.b.air === 'hall' ? 0.4 : 0) }; })); }
   } };
@@ -109,11 +102,11 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
       root.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.castShadow = m.receiveShadow = !low; m.frustumCulled = false; const mat = m.material as THREE.MeshStandardMaterial; if (mat.map) mat.map.anisotropy = 8; if (mat.normalMap) mat.normalMap.anisotropy = 8; mat.envMapIntensity = 0.75; if (b.id === 'mammoth') { mat.color.set('#c9b594'); mat.roughness = 0.85; mat.metalness = 0; } });
       scene.add(root); const bb = boxOf(root), a = AIR[b.air]; now = { b, root, mix, clips, metre, h: bb.max.y, box: bb, at: [] }; now.at = b.points.map(p => pin(root, bb, p));
       skyU.a.value.set(a.top); skyU.b.value.set(a.low); skyU.sea.value = sea ? 1 : 0; floorU.c.value.set(a.floor); floor.visible = shade.visible = under.visible = !deep; { const u = bb.getSize(new THREE.Vector3()), m = bb.getCenter(new THREE.Vector3()); under.scale.set(u.x * 1.75 + 0.12, u.z * 1.4 + 0.08, 1); under.position.x = m.x; under.position.z = m.z; } key.color.set(a.key); rim.color.set(a.sky); scene.fog = new THREE.FogExp2(a.low, a.fog); dustM.opacity = a.dust === 'snow' ? 0.8 : a.dust === 'sea' ? 0.35 : 0.22; dustM.size = a.dust === 'snow' ? 0.008 : 0.0045; fall = a.dust === 'snow' ? 0.09 : a.dust === 'sea' ? 0.012 : -0.008;
-      const mh = MAN * metre; man.scale.setScalar(mh); man.position.set(bb.getCenter(new THREE.Vector3()).x, lift ? bb.getCenter(new THREE.Vector3()).y : mh / 2, bb.max.z + mh * 0.3 + 0.03); goHome(); yaw.x = yaw.to = 0.8; tilt.x = tilt.to = deep ? 0.1 : 0.13; dist.x = home * 1.35; tx.x = tx.to; ty.x = ty.to; tz.x = tz.to; spin = !calm; return true;
+      const mh = MAN * metre; man.scale.setScalar(mh); man.position.set(bb.getCenter(new THREE.Vector3()).x, lift ? bb.getCenter(new THREE.Vector3()).y - mh / 2 : 0, bb.max.z + mh * 0.3 + 0.03); goHome(); yaw.x = yaw.to = 0.8; tilt.x = tilt.to = deep ? 0.1 : 0.13; dist.x = home * 1.35; tx.x = tx.to; ty.x = ty.to; tz.x = tz.to; spin = !calm; return true;
     },
     look(i) { picked = i; spin = false; if (i === null || !now?.at[i]) { goHome(); tilt.to = 0.13; return; } const a = now.at[i], s = now.b.points[i]; yaw.to += Math.atan2(Math.sin((s.on === 's' ? 1.12 : 0.32) - yaw.to), Math.cos((s.on === 's' ? 1.12 : 0.32) - yaw.to)); tilt.to = 0.1; dist.to = home * 0.4 / a.near; },
-    person(onNow) { manOn.to = onNow ? 1 : 0; picked = null; spin = false; if (onNow) { yaw.to += Math.atan2(Math.sin(0.95 - yaw.to), Math.cos(0.95 - yaw.to)); tilt.to = 0.06; } goHome(); },
+    person(onNow) { if (onNow) askMan(); manOn.to = onNow ? 1 : 0; picked = null; spin = false; if (onNow) { yaw.to += Math.atan2(Math.sin(0.95 - yaw.to), Math.cos(0.95 - yaw.to)); tilt.to = 0.06; } goHome(); },
     play(clip) { setClip(clip); },
-    dispose() { run++; canvas.removeEventListener('wheel', wheel); if (now) { now.mix?.stopAllAction(); free(now.root); } stage.dispose(); },
+    dispose() { run++; gone = true; freePerson(man); canvas.removeEventListener('wheel', wheel); if (now) { now.mix?.stopAllAction(); free(now.root); } stage.dispose(); },
   };
 }

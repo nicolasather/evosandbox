@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { drawnBody, linear } from '@/components/people/folk';
 import { isCoarse, Kit, M } from '@/components/timeline3d/shapes';
 
 /* What moves in the living background is built out of the same solids as the Timeline (timeline3d/shapes), with one thing added: a part can
@@ -78,14 +79,20 @@ export const sheep = () => beast({ body: '#ddd4c0', belly: '#3a322b', len: 1.05,
 export const camel = () => beast({ body: '#c39a62', len: 2, wide: 0.6, tall: 0.85, leg: 1.25, foot: 0.085, neck: [0.85, 0.95, 0.24], head: 0.36, hump: 0.42, tail: [0.6, 0.06] });
 
 /** somebody. `cloth` takes the colour the place gives it; `tool` is what is in the hand. */
+function real(skin: string, tool?: string, hat?: string): Model | null {
+  const b = drawnBody(hat === 'top' ? 'suitM' : hat === 'helmet' || hat === 'cap' ? 'jacketM' : tool === 'spear' && !hat ? 'hideM' : 'tunicM'); if (!b) return null; const P = new Model(), tone = linear(skin), hair = linear('#231a14'), FLAT: Record<number, number[]> = { 2: [1, 1, 1], 3: linear('#4a4f5c'), 4: linear('#7d6242'), 6: linear('#6b4a32') };
+  for (const i of b.i) { const j = i * 3, k = b.k[i], l = b.l[i], s = l === 1 || l === 3 ? 1 : -1; /* turned round: here they look to +y */ P.p.push(-b.p[j] / 8000, -b.p[j + 1] / 8000, b.p[j + 2] / 8000); P.n.push(-b.n[j] / 127, -b.n[j + 1] / 127, b.n[j + 2] / 127); P.c.push(...(FLAT[k] ?? (k === 1 ? hair : tone))); /* one colour for each cloth: this is a drawing, and every change of colour would be a line */ P.m.push(k === 2 || (k === 4 && l !== 0) ? OWN.cloth : 0, 0, 0);
+    if (l === 1 || l === 2) P.l.push(LIMB.leg + (s > 0 ? 0.45 : 0), s * 0.09, 0, 0.93); else if (l === 3 || (l === 4 && !tool)) P.l.push(LIMB.leg + (s > 0 ? 0 : 0.45), s * 0.19, 0, 1.4); else P.l.push(0, 0, 0, 0); }
+  return P;
+}
 export function person(skin = '#8a5a3c', tool?: 'spear' | 'hoe' | 'staff' | 'pole' | 'case', hat?: 'straw' | 'top' | 'cap' | 'helmet'): Model {
-  const c = '#ffffff', P = new Model(), b = tube(k(), [[0, 0, 0.62, 0.21, 0.17], [0, 0, 0.95, 0.165, 0.125], [0, 0.01, 1.2, 0.2, 0.125], [0, 0, 1.37, 0.14, 0.095], [0, 0, 1.42, 0.05, 0.05]], c, OWN.cloth, 12); tube(b, [[0, 0, 1.38, 0.05], [0, 0.005, 1.48, 0.05], [0, 0.015, 1.54, 0.085, 0.1], [0, 0.01, 1.64, 0.108, 0.125], [0, 0, 1.74, 0.07, 0.08], [0, 0, 1.765, 0.01]], skin, 0, 11);
+  const body = real(skin, tool, hat), c = '#ffffff', P = body ?? new Model(), b = body ? k() : tube(k(), [[0, 0, 0.62, 0.21, 0.17], [0, 0, 0.95, 0.165, 0.125], [0, 0.01, 1.2, 0.2, 0.125], [0, 0, 1.37, 0.14, 0.095], [0, 0, 1.42, 0.05, 0.05]], c, OWN.cloth, 12); if (!body) tube(b, [[0, 0, 1.38, 0.05], [0, 0.005, 1.48, 0.05], [0, 0.015, 1.54, 0.085, 0.1], [0, 0.01, 1.64, 0.108, 0.125], [0, 0, 1.74, 0.07, 0.08], [0, 0, 1.765, 0.01]], skin, 0, 11);
   if (hat === 'straw') b.cyl(0, 0, 1.68, 0.34, 0.03, 0.17, '#c9a860', 0, 18); if (hat === 'top') b.cyl(0, 0, 1.66, 0.22, 0.22, 0.03, '#1d1b1b', 0, 10).cyl(0, 0, 1.69, 0.14, 0.15, 0.24, '#1d1b1b', 0, 10);
   if (hat === 'cap') b.cyl(0, 0, 1.66, 0.17, 0.12, 0.09, '#3d3a38', 0, 9).box(0, 0.16, 1.66, 0.2, 0.12, 0.03, '#3d3a38'); if (hat === 'helmet') b.dome(0, 0, 1.6, 0.18, 0.18, '#e8b23a', 0, 10, 3);
   P.add(b);
-  for (const s of [-1, 1]) P.add(tube(k(), [[s * 0.09, 0, 0.82, 0.085], [s * 0.1, 0.02, 0.46, 0.055], [s * 0.1, -0.01, 0.12, 0.038], [s * 0.1, 0.03, 0.03, 0.045], [s * 0.1, 0.14, 0.02, 0.03, 0.02]], hat ? '#4a3f38' : skin, 0, 8), LIMB.leg, [s * 0.09, 0, 0.78], s > 0 ? 0.45 : 0);
-  P.add(tube(k(), [[-0.17, 0, 1.32, 0.05], [-0.235, 0, 1.08, 0.042], [-0.25, 0.05, 0.84, 0.03], [-0.25, 0.07, 0.76, 0.035]], skin, 0, 7), LIMB.leg, [-0.17, 0, 1.3], 0.45);
-  const arm = tube(k(), [[0.17, 0, 1.32, 0.05], [0.25, 0.02, 1.1, 0.042], [0.27, 0.14, 0.93, 0.034], [0.28, 0.18, 0.9, 0.035]], skin, 0, 7);
+  if (!body) for (const s of [-1, 1]) P.add(tube(k(), [[s * 0.09, 0, 0.82, 0.085], [s * 0.1, 0.02, 0.46, 0.055], [s * 0.1, -0.01, 0.12, 0.038], [s * 0.1, 0.03, 0.03, 0.045], [s * 0.1, 0.14, 0.02, 0.03, 0.02]], hat ? '#4a3f38' : skin, 0, 8), LIMB.leg, [s * 0.09, 0, 0.78], s > 0 ? 0.45 : 0);
+  if (!body) P.add(tube(k(), [[-0.17, 0, 1.32, 0.05], [-0.235, 0, 1.08, 0.042], [-0.25, 0.05, 0.84, 0.03], [-0.25, 0.07, 0.76, 0.035]], skin, 0, 7), LIMB.leg, [-0.17, 0, 1.3], 0.45);
+  const arm = body ? k() : tube(k(), [[0.17, 0, 1.32, 0.05], [0.25, 0.02, 1.1, 0.042], [0.27, 0.14, 0.93, 0.034], [0.28, 0.18, 0.9, 0.035]], skin, 0, 7);
   if (tool === 'spear') arm.bar([0.29, 0.16, 0.05], [0.29, 0.2, 2.15], 0.035, '#6b4a2c').bar([0.29, 0.2, 2.15], [0.29, 0.205, 2.4], 0.09, '#c9c3b4', 0, 0.01); if (tool === 'staff') arm.bar([0.29, 0.18, 0.02], [0.29, 0.2, 1.75], 0.045, '#6b4a2c');
   if (tool === 'hoe') arm.bar([0.27, 0.12, 0.95], [0.27, 0.8, 0.12], 0.04, '#6b4a2c').box(0.27, 0.8, 0.02, 0.2, 0.06, 0.16, '#4c4a48'); if (tool === 'pole') arm.bar([0.27, 0.12, 0.9], [0.27, 1.9, 1.95], 0.03, '#6b4a2c', 0, 0.012); if (tool === 'case') arm.box(0.28, 0.12, 0.5, 0.09, 0.36, 0.26, '#5a3a22');
   return P.add(arm, tool === 'hoe' || tool === 'pole' ? LIMB.arm : LIMB.leg, [0.2, 0, 1.28], 0);

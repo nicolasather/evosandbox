@@ -9,6 +9,7 @@ import { createSkins } from './skins';
 import { createFilm } from './film';
 import { hillY, nextRest, restsOf, roadX, roadY, setClimb, slopes, STEP, Turns, verge, yearAtRoad, type River, type Road, type Stop } from './model';
 import { HAND, shotAt, sway, type Shot } from './camera';
+import { bringClose, bringFolk, type Wear } from '@/components/people/folk';
 import { SUITED, somebody, WARDROBE, wornIn } from './folk';
 import { covered, plinth, showOf } from './shows';
 import { RIVER_FRAG, RIVER_VERT } from './water';
@@ -111,8 +112,10 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const gates = lot(finely(() => { const k = new Kit(), stone = '#b9ae97'; for (const x of [-6.4, 6.4]) k.box(x, 0, -1, 1.9, 1.9, 1.7, stone).box(x, 0, 0.7, 1.3, 1.3, 6.9, stone).box(x, 0, 7.6, 1.7, 1.7, 0.45, stone).box(x, 0, 8.05, 1.4, 1.5, 0.5, stone); return k.box(0, 0, 8.55, 15.4, 1.6, 1.1, stone).box(0, 0, 9.65, 16, 1.9, 0.3, stone); }), 40);
 
   /* the traveller: one suit of clothes for each age, made when it is first worn */
-  const suits = new Map<number, Lot>(); let worn = -1, phase = 0, about = 0, amp = 0;
-  const suit = (i: number): Lot => { let k = suits.get(i); if (!k) { k = lot(finely(() => somebody({ ...(WARDROBE[i]?.look ?? SUITED), close: true })), 1); k.g.instanceCount = 1; suits.set(i, k); } return k; };
+  const suits = new Map<number, Lot>(), closer = new Set<number>(); let worn = -1, phase = 0, about = 0, amp = 0;
+  const suit = (i: number): Lot => { let k = suits.get(i); if (!k) { const o = WARDROBE[i]?.look ?? SUITED; k = lot(finely(() => somebody({ ...o, close: true })), 1); k.g.instanceCount = 1; suits.set(i, k);
+    // first the light body, then the one for a close look, once its file is here
+    if (!closer.has(i)) { closer.add(i); void bringClose(`${o.wears}${o.long ? 'F' : 'M'}` as Wear).then(ok => { const old = suits.get(i); if (!ok || over || !old) return; for (const m of old.shown) { scene.remove(m); m.geometry.dispose(); } suits.delete(i); if (worn === i) worn = -1; }); } } return k; };
   /* the finds, as things on plinths: made one at a time as they come into sight, thrown away when they are far behind */
   interface Show { p: Stop; lot: Lot | null; x: number; z: number; y: number; turn: number }
   const shows = new Map<string, Show>(), feet = (['stone', 'marble', 'white'] as const).map(a => lot(finely(() => plinth(a)), 24)), cloths = [0, 1, 2].map(i => lot(covered(i * 1.7 + 1), 12)); let gazing: Show | null = null;
@@ -218,7 +221,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
   const AHEAD = 8; // the traveller, before the place the year is read at
   function traveller(dt: number) {
     const z = cz + AHEAD, l = lookAt(z / STEP), v = go.v * STEP, k = sstep(5.2, 6.2, l.road), lat = Math.min(0.85, l.w * 0.42) * (1 - k) + (l.w + 0.55) * k, x = roadX(z) + lat, i = PLACES[placeHere(z / STEP)].suit ? WARDROBE.length : wornIn(yearHere(z / STEP));
-    if (i !== worn) { if (worn >= 0) for (const m of suits.get(worn)!.shown) m.visible = false; worn = i; const o = suit(i); for (const m of o.shown) m.visible = true; }
+    if (i !== worn) { if (worn >= 0) for (const m of suits.get(worn)?.shown ?? []) m.visible = false; worn = i; const o = suit(i); for (const m of o.shown) m.visible = true; }
     const o = suit(worn), fast = Math.abs(v), want = still ? 0 : sstep(0.08, 1.1, fast) + 0.62 * sstep(3, 8, fast); amp += (want - amp) * (1 - Math.exp(-dt * 7)); about += ((v < -0.25 ? Math.PI : v > 0.05 ? 0 : about > 1.57 ? Math.PI : 0) - about) * (1 - Math.exp(-dt * 6));
     phase = (phase + Math.min(fast * 4.194 / (1 + 0.55 * sstep(2, 7, fast)), 19) * dt) % (Math.PI * 200); const g = Math.atan((roadX(z + 1) - roadX(z - 1)) / 2);
     o.at.setXYZ(0, x, 0.01 + ground(x, z), z); o.form.setXYZW(0, Math.PI - g + about, 1.04, 1, 0.13); o.run.setXYZW(0, 0, phase, amp, 0); o.at.needsUpdate = o.form.needsUpdate = o.run.needsUpdate = true; return { x, y: ground(x, z), z };
@@ -331,7 +334,7 @@ export function createTimeScene(box: HTMLElement, on: { frame(): void; lost(): v
     gate: (s, out) => { const z = s * STEP; const ok = project(roadX(z), 10.6, z, out); return ok; },
     get at() { return go.x; },
     // the programs are made ready first, beside the page where the browser can do that, so that nothing freezes on the first look
-    start() { if (ready) stage.start(); else warming ??= (() => { const at = IN_SKY[placeHere(go.x + 1.6)], first = skyOf(at ? SKY_PARTS[at] : ''); sky.material = first.m; first.made = true; })() ?? Promise.all([film.warm(scene, camera), skins.ready]).then(() => { ready = true; if (over) stage.dispose(); else stage.start(); }); }, stop: stage.stop,
+    start() { if (ready) stage.start(); else warming ??= (() => { const at = IN_SKY[placeHere(go.x + 1.6)], first = skyOf(at ? SKY_PARTS[at] : ''); sky.material = first.m; first.made = true; })() ?? bringFolk().then(() => Promise.all([film.warm(scene, camera), skins.ready])).then(() => { ready = true; if (over) stage.dispose(); else stage.start(); }); }, stop: stage.stop,
     dispose() { over = true; kept?.dispose(); for (const o of shows.values()) o.lot?.g.dispose(); box.removeEventListener('wheel', wheel); box.removeEventListener('pointerdown', down); box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); if (warming && !ready) canvas.remove(); /* programs under way cannot be thrown away; it ends when they are done */ else stage.dispose(); },
   };
   if (process.env.NODE_ENV !== 'production') (window as unknown as { __time?: unknown }).__time = Object.assign(api, { toYear: (y: number) => api.travel(Math.max(0, dates.findIndex(x => x >= y) / RES - 2), true), info: () => renderer.info.render, /** draw one picture at a time of our choosing */ shot: (t: number, dt = 1) => { stage.stop(); renderer.info.autoReset = false; frame(t, dt); frame(t, dt); for (let i = 0; i < 16; i++) { making = 0; exhibit(0.02); } renderer.info.reset(); frame(t, 0.016); }, /** hold one quality, for looking at it */ level: (n: number) => { level = n; pinned = true; }, quality: () => level, skins: () => skins.ready, /** what costs most: id, how many, thousand triangles */ heavy: () => [...kinds.values()].flatMap(k => k.lots.map((l, i) => [k.t.id + (i ? '+' : ''), l.n, Math.round((l.n * l.g.getAttribute('position').count) / 3000)] as const)).filter(x => x[2]).sort((a, b) => b[2] - a[2]).slice(0, 14), stops: () => road.stops.map(p => [p.id, +p.s.toFixed(2), Math.round(p.year)]), /** some seconds into a walk */ film: (sec: number) => { setWalk(true); walked = sec; near = { p: null, k: 0 }; } });

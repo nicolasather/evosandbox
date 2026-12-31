@@ -12,9 +12,5 @@ export function madeDiscoveries(engine: Engine): Discovery[] {
   }
   return out;
 }
-export function personalCount(engine: Engine): number {
-  const prim = new Set(engine.db.primitives);
-  let c = 0;
-  for (const id of engine.order) { const n = engine.get(id); if (n && !n.state && !prim.has(id)) c++; }
-  return c;
-}
+/** How many things the player has made: the one number that the whole game goes by (engine.made). */
+export function personalCount(engine: Engine): number { return engine.made; }
