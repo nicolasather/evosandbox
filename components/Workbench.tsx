@@ -1081,6 +1081,8 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
         // the second tap lands beside the first and closes the gap on its own
         const side = pairWith.x > world.w / 2 ? -1 : 1;
         pos = { x: pairWith.x + side * world.unit * 2.9, y: pairWith.y + (Math.random() - 0.5) * world.unit * 0.6 };
+        // in a race the two that were chosen are the two that meet: what lies in their way goes back to the shelf
+        if (guest) for (const q of loose) if (q !== pairWith && Math.min(Math.hypot(q.x - pos.x, q.y - pos.y), Math.hypot(q.x - pairWith.x, q.y - pairWith.y)) < world.unit * 3.4) world.remove(q, true);
       }
       const b = world.spawn(id, pos.x, pos.y, { z: 70 + Math.random() * 24, pop: true });
       if (!b) return false;
