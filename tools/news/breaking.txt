@@ -1,0 +1,228 @@
+# Breaking news: little alarms for the time between the great events of the Earth, all of them made up, from every part of the world.
+# "@ from to" opens a time; below it: kind | headline | where | what. Kinds: eruption lava impact quake wave flood freeze storm drought fire field herd sky just.
+# Nobody is hurt in them, no real person and no people is laughed at. Then: python3 tools/news/build_funny.py
+@ -3300000 -300000
+herd | Baboons have taken the good rock | the shore of Lake Turkana | They took it at sunrise. Talks have begun. The baboons are not listening.
+herd | An elephant is sitting on the path | the Olduvai Gorge | There is another path. The elephant's sister is sitting on that one.
+fire | The bush is on fire, slowly | the Afar plain | Roasted roots have been found afterwards. Opinion: much better.
+storm | It has rained for nine days | the forest edge in the south | Everybody has moved under one tree. The tree is full.
+sky | The Moon has gone red | above the whole savanna | Shouting at it helped. After two hours it came back.
+just | Somebody has stood on two legs all day | the high plain in the east | Witnesses speak of a fine view and a sore back.
+just | A stone has been hit with another stone | a dry river in Ethiopia | A third stone came out of it, and it is sharp. Several people have now cut a finger.
+just | The leopard has moved house | the third tree on the left | It is now the tree that everybody sleeps in.
+herd | Hippos have closed the river | the whole width of it | No reason was given. Nobody has asked for one.
+drought | The lake is a pond | the great rift | The flamingos are standing very close together and are not speaking.
+quake | The valley is a hand wider | the great rift | It has been getting wider for a while. Give it ten million years, and there will be a sea.
+wave | A log with a monkey on it has left the coast | the Atlantic side | It was waving. We hope that it was waving.
+just | Honey has been found | inside a tree, with the owners at home | Three people went. Three people are now sitting in the river.
+eruption | Ash on the footpath | Laetoli | Three walkers have left footprints in it. They have been told that somebody will look at those one day.
+@ -1800000 -200000
+just | People have been seen outside Africa | the hills of the Caucasus | They say that they were only following the food.
+herd | Giant hyenas at the back door | a cave in Spain | They would like to know whether the bone is still needed.
+just | The fire has gone out again | a cave in China | It was somebody's turn to watch it. Everybody is looking at Somebody.
+freeze | The river has a lid | the middle of Europe | One can walk on it. One can also walk through it. Go slowly.
+sky | A new star, very bright | above the southern hills | It was not there yesterday. The old people say that it was. The old people are twenty-nine.
+herd | Small elephants have been reported | the island of Flores | As high as a table. The people there are not much higher, and nobody finds it odd.
+wave | The coast has moved inland | the plains of Java | It was a walk to the sea. Now it is a wade to the hill.
+just | A hand axe has been made that is far too large to use | the north of Europe | It is beautiful. Nobody knows what it is for. The maker is very quiet.
+flood | Hippos in the Thames | the place where London will be | They like it. It is warm this year, and there is no traffic.
+@ -300000 -45000
+just | Shells with holes in them are the fashion | the caves on the south coast of Africa | Those without holes are now called breakfast.
+just | Two groups have met | the Levant | They looked different, they laughed at the same thing, and one of them has stayed for dinner.
+fire | The great plain is alight | the north of Australia | The kites are carrying burning sticks about. This is either an accident or a plan.
+herd | Ostriches on the move | the Kalahari | They wish to have their eggs back. Somebody has already painted on them.
+freeze | Snow | the edge of the Sahara | It lay for one morning. The camels have asked to speak to somebody in charge.
+just | Somebody has crossed the water | the Red Sea, at the narrow end | It took a day. She has shouted back that the shells are bigger there.
+storm | A wind with sand in it | the whole of Arabia | The tents are fine. They are in India.
+sky | Stones falling with tails of fire | above the Cape | Hundreds of them in one night. Everybody wished for the same thing: meat.
+herd | A rhinoceros has fallen in love with a bush | the Rhine | The bush has not answered. The rhinoceros can wait.
+@ -45000 -11000
+just | There are bulls on the wall | a cave in the south of France | The painter denies it and has red hands.
+just | A pig has been painted | a cave on Sulawesi | It is a very good pig. The pig next door says that it looks nothing like him.
+herd | A mammoth is stuck in the mud | the plains of Ukraine | It has been pulled out by eleven people. It did not say thank you.
+freeze | The ice has reached the good camping place | the north of Germany | The camping place has been moved to Italy.
+herd | Forty reindeer went through the camp | the Dordogne | They took the washing with them. It suits the third one.
+just | Somebody has walked to America | the land bridge in the north | He did not notice. He thought that it was still Tuesday.
+herd | A giant sloth is in the way | the middle of Chile | It is moving. It will have moved by the evening.
+just | A dog has been seen that sits when it is told | Siberia | Last year it was a wolf. It says that the food is better.
+storm | A blizzard | everywhere north of the Alps | Indoors it is story night. The story about the bear again, by general request.
+just | Needles have an eye now | the caves of the Altai | Trousers have been announced for the spring.
+sky | Curtains of green light | above the whole of the steppe | They hung there all night. The oldest woman says that they need a wash.
+herd | A cave bear has come home early | a cave in Romania | The painters have left their brushes and will fetch them in April.
+flood | A lake has got out | the mountains of Montana | It had been held by a plug of ice. The plug is on its way to the sea.
+just | A flute has been carved from a wing | the Swabian Jura | The vulture has no comment. The neighbours have several.
+wave | The sea has drowned the short cut | between England and the rest | One can still walk across at low tide, if one is quick and does not mind eels.
+just | Pots | an island in Japan | They are made of mud and hold soup. Soup has been told, and has agreed.
+@ -11000 -3000
+herd | Sheep have been counted | the hills of Zagros | Everybody fell asleep. It will be tried again tomorrow.
+just | The first town wall is up | Jericho | It keeps out floods and neighbours. It has kept out the man with the key.
+flood | The Nile has come to visit | every field in Egypt | It has left mud on everything, as it does each year. Thank you.
+just | A cat has moved in | a granary on Cyprus | Nobody invited it. It says that it owns the place.
+drought | The Sahara has less grass than last year | the lakes in the middle of it | The hippos have begun to ask about flights.
+just | Milk has been left out for a week | a hut in Poland | It has turned into something that one can slice. A brave man has tried it.
+herd | Llamas on strike | the high Andes | They sat down half way. They do that when the load is a kilo too heavy, and they can weigh.
+just | A circle of large stones is being planned | the plain near Salisbury | The stones are two hundred kilometres away. The planner is very popular today.
+storm | Hail | the rice terraces on the Yangtze | The ducks have been put inside. The ducks have asked to be put outside again.
+wave | The Black Sea is larger | the whole shore | The old village has a fine view of the fish. The fish have a fine view of the old village.
+just | The wheel is rolling | a hill in Slovakia | That was the news of this morning. At noon we learned that nobody has invented the brake.
+sky | The Sun went out for four minutes | a valley in Ireland | The man who said that it would is suddenly very important.
+just | Maize is now as long as a thumb | the south of Mexico | The growers are proud. They speak of a finger by the end of the millennium.
+quake | The new temple is crooked | Malta | It was crooked before, says the builder. Nobody remembers it so.
+herd | Buffalo in the rice | the delta of the Red River | They are not stealing. They are helping. They have been asked to help less.
+@ -3000 -500
+just | The pyramid is finished | Giza | The last stone fitted at the first try. The scaffolding is being looked for.
+quake | A small shake | the palace of Knossos | Four hundred jars of oil are on the floor, and nobody can stand up to clean it.
+flood | The river has moved to the next town | the plain of the Indus | The first town has a fine harbour and no water. Letters have been written, in signs that nobody will ever read.
+just | A clay tablet with a complaint has arrived | Ur | The copper is said to be bad. The merchant has kept the letter, so somebody will find it.
+storm | The fleet is late | the Aegean | The wind is from the wrong side again. The captains are looking for somebody to blame it on.
+herd | A crocodile is in the bath | Thebes | It is a holy one, so it has to be asked politely.
+just | Chocolate has been drunk | the coast of the Gulf of Mexico | It is bitter, it is brown, and there is none left.
+just | There is a word for zero jars | Babylon | The tax office has already asked how much tax there is on them.
+herd | An elephant has eaten the parade | the banks of the Ganges | The flowers were laid out beautifully. The elephant agrees.
+fire | The oven of the iron maker | the hills of Nigeria | It has been hot for three days. The first knife has cut the table, the bench and the record.
+sky | Two planets are kissing | above the Yellow River | The court has written it down. Astronomers three thousand years from now say thank you.
+eruption | The mountain on the horizon is smoking | the Bay of Naples | The locals say that it always does that, and that the soil is excellent.
+just | Somebody has sailed to an island with nothing on it | the middle of the Pacific | He looked at one bird, turned round and fetched his whole family.
+herd | Goats have found the vineyard | Crete | The goats are singing.
+@ -500 500
+just | There is a wall | the north of China | It is very long. Somebody at the other end has asked whether it was meant to have a door.
+just | The oracle has answered | Delphi | The answer can be read in two ways. Both have been tried. Both were wrong.
+quake | The statue has moved a little to the left | Rhodes | It is still a statue. It has asked for a chair.
+wave | High water in the library | Alexandria | Only the lower shelf. It was poetry, and the poets say that it was the best one.
+herd | Elephants in the Alps | a narrow pass | They came round the corner. The marmots have gone in and closed the door.
+flood | The Tiber is in the cellar | Rome | The cellar owner says that it can stay if it pays rent.
+just | A straight road has met a hill | Gaul | It has not turned. Nobody has told it that it may.
+sky | A star with a beard | above half the world | One half says that it means luck, the other half says that it means trouble. It says nothing.
+storm | Snow on the camels | the Silk Road, the high part | The silk is dry. The drivers are wearing it.
+just | A very large drawing of a monkey has been found | the desert at Nazca | It was found by the person who fell over its tail.
+drought | The well has an echo now | Petra | It says everything twice, but it gives no water.
+just | The chess players do not come home | the north of India | The game has been out for a week. Dinner has been cold for six days.
+freeze | The Black Sea has frozen at the edge | the coast of Crimea | Carts are driving to the boats. The boats are not driving anywhere.
+herd | Geese have raised the alarm | the Capitol in Rome | It was the baker. Better too early than too late, say the geese.
+just | Paper | Luoyang | It is light, white and cheap. Forms have been invented the same afternoon.
+@ 500 1400
+just | Somebody has landed on a new coast and called it Greenland | far in the north-west | It is white. The name was his idea.
+storm | A wind has taken the kites | the Sea of Japan | Forty kites are on their way to Korea. Forty kites from Korea have just come in.
+just | The tower leans | Pisa | The builder says that it will right itself. He is leaving town.
+herd | A giraffe has arrived | the court in Beijing | It has come by ship from Africa. It has seen everything over the wall and would like to stay.
+flood | The canal has been let into the kitchen | Angkor | The cooks have caught two fish without getting up.
+just | A stone head has been walked to the beach | Easter Island | It took a hundred people and three ropes. It is looking the wrong way.
+drought | The canoe is standing on the lake floor | Chaco, the edge of it | It was a good canoe. It is now a good bench.
+just | Coffee | the hills of Ethiopia | A goatherd saw his goats dancing. He has tried it, and he has not slept since. Neither have the goats.
+sky | A second sun was seen by day | above Baghdad, Cairo and Kaifeng | It is a star that has burst. It will be seen for two years, and then it will be a very fine cloud.
+herd | The bishop's pigs have been to church | York | They came in during the singing and left during the sermon.
+eruption | The mountain has thrown its hat off | Iceland | The sheep have been brought down. One sheep has been brought down three times.
+just | The richest traveller of all is in town | Cairo | He has given away so much gold that bread now costs a lump of it. The bakers wish him a long stay and a short one.
+storm | Lightning has hit the only tree | the Mongolian steppe | It was a landmark. It still is.
+quake | The bells rang by themselves | Kyoto | All of them, and in tune. The bell ringer has asked for the day off.
+just | A clock has struck thirteen | Prague | Everybody has stayed in bed for the extra hour.
+@ 1400 1800
+just | Potatoes have arrived | Spain | The gardener has served the leaves. He will do it differently next time.
+just | A man says that the Earth goes round the Sun | Poland | Everybody has looked down. It did not seem to move.
+just | There are no more tulips | Amsterdam | One bulb costs a house. The man who ate his by mistake, with herring, is lying down.
+storm | The harbour is full of oranges | Lisbon | A ship has lost its load. The town smells wonderful, and the children have not been to school.
+herd | A rhinoceros has been posted to the king | Lisbon to Rome | It has been drawn by somebody who never saw it. It has armour in the picture and is flattered.
+just | The coffee house is full | Istanbul | It is full of people who only wanted one cup, in the year before last.
+freeze | There is a fair on the Thames | London, in the middle of the river | Roast meat, nine-pins and a printing press. Everybody is invited until it begins to creak.
+just | The new telescope shows spots | on the Sun | It has been cleaned twice. The spots are on the Sun.
+herd | Bees have swarmed onto the general | a parade in Vienna | He did not move for an hour. He has been promoted.
+eruption | A new island has come up | off the Azores | Three flags have been put on it. It has gone down again with all three.
+just | The Taj Mahal is finished | Agra | The scaffolding was made of bricks. People may take it home if they carry it. It was gone by the morning.
+flood | The dyke has a small hole | Holland | A boy has his finger in it. He has asked what the plan is.
+quake | The wine has jumped out of the barrels | Lima | The street is red. No one is in a hurry to clean it.
+just | A balloon with a sheep, a duck and a cock in it has flown | Versailles | They landed well. The duck was not impressed.
+sky | It rains stars | above the Andes | The astronomer has slept through it. His wife has drawn everything, and rather better.
+herd | Kangaroos have looked at a ship | the east coast of Australia | It was the ship that was hopped away from. No, the other way round.
+just | Tea has been drunk with milk | London | The rest of the world has been told, and is sitting down.
+drought | The mill has stopped | the south of Portugal | No water, no wind. The miller has read a book. He would like it to go on.
+@ 1800 1914
+just | The first train has arrived | Liverpool | It was late. It is a proper railway.
+herd | A herd of bison has stopped the train | Nebraska | It took six hours to pass. The passengers know all the songs of one another now.
+just | The camel is in fashion as a mailman | the middle of Australia | It bites the letters it does not like. They are mostly bills.
+storm | Four hundred umbrellas are in the canal | Venice | Gondolas have been hired to fetch them. There is not one left for the gondoliers.
+just | The tower is ugly, say three hundred artists | Paris | It will be taken down in twenty years. Everybody has promised.
+freeze | The mail is ice-cold | the Klondike | A love letter has been thawed on the stove. It has gone up in flames. She said yes anyway.
+quake | A tremor | Tokyo | The paper walls are fine. The stone bank has fallen into the goldfish pond. The goldfish are now rich.
+just | Somebody has said "hello" into a box | Boston | Somebody in the next room has answered. They could also have opened the door.
+herd | Ostriches have run off with the mail cart | the Karoo | They are ahead of the timetable for the first time.
+flood | Frogs in the opera | Manaus, in the rain forest | They came in the second act. They have stayed for the third, and have sung.
+sky | The tail of a comet touches the Earth | everywhere at once | Comet pills have been sold out. They worked. Nothing has happened.
+fire | A heat wave | Buenos Aires | The ice man has been followed home by the whole street.
+just | A horse has overtaken the motor car | the road to Mannheim | The horse did not run. The motor car was being pushed.
+@ 1914 1990
+just | A cat has sat on the switch | a radio station in Montevideo | The country has heard purring for forty minutes. Letters ask for more of it.
+herd | Penguins have inspected the expedition | the Ross Sea | They walked round the tents twice. They have taken one glove.
+just | The escalator has stopped | a department store in London | Forty people were stuck on it for an hour, until somebody walked.
+storm | A gale has turned all the road signs | Brittany | A bus with a choir in it has reached Spain.
+just | A cow has been milked in an aeroplane | above Missouri | The milk came down by parachute. The cow came down by ladder.
+fire | It was so hot that the rails have bent | the Punjab | The train has gone round the corner that was not there. Everybody was given tea.
+just | The new bridge is open | Sydney | A man on a horse has cut the ribbon before the minister could. The ribbon has been tied again.
+sky | Something round has been seen above the hill | New Mexico | It was a plate. Somebody's grandmother has a strong arm.
+herd | The elephant has got off the hanging railway | Wuppertal | It jumped out into the river, is well, and does not wish to talk about it.
+freeze | The lagoon has frozen | Venice | The gondoliers are pushing. The pigeons are sliding.
+just | The computer has a moth in it | Harvard | It has been taken out and stuck into the book. It is the first real bug.
+wave | A message in a bottle has arrived | a beach in Tasmania | It reads: wish you were here. It was written on the next beach.
+drought | They have made rain with a drum | a village fair in Bavaria | It took three days of drumming. It rained on the drum.
+just | A dog has found the World Cup | a hedge in London | He has been invited to the dinner and allowed to lick the plates.
+quake | All the pianos have moved to the left | San Francisco | The concert went on. The pianist followed.
+field | All the televisions show snow | Lima | The people have gone outside. They have met their neighbours. One of them is called Carlos.
+just | Two astronauts have left their boots behind | the Sea of Tranquility | They had to make room for the stones. Lost property is open day and night, one after the other, fourteen days each.
+@ 1990 2030
+herd | Goats are on the roof of the bank | Coonoor, South India | They came up the fire stairs. The queue for the lift was too long, they say.
+just | A parrot has ordered strawberries | a flat in Oxfordshire | It spoke to the loudspeaker in the kitchen. Also ordered: a kettle, a light bulb and a kite.
+freeze | Snow on the pyramids | near Cairo | A camel has been photographed eleven thousand times. It has asked for a hat.
+just | The whole country is on one swing | Hanoi, West Lake | It is a very long one. The line for it goes once round the lake.
+herd | Wild boars have taken a laptop | a lake in Berlin | The owner ran after them with no clothes on. The boars had the better start.
+storm | Trampolines are flying south | all of England | They do so every autumn. Nobody has yet found where they spend the winter.
+just | A robot vacuum cleaner has left the hotel | Cambridge | It went out of the door in the morning. It was found under a hedge, cleaning.
+wave | Rubber ducks have landed | the coast of Alaska | They went overboard long ago and have been all round the Pacific. They are well, and pale.
+herd | Sheep have broken into the self-service laundry | Wales | They went in white and came out white. They were two sizes smaller.
+flood | A canoe has parked in the garage | Kerala | It is in the space of the manager. The manager has come by boat.
+eruption | The volcano is quiet, the name is not | Iceland | Reporters round the world have been asked to say it. The flights are late, and so are the reporters.
+just | The penguins have a new king | a zoo in Edinburgh | He has been made a major general as well. He inspected the guard and stole a bootlace.
+sky | A balloon in the shape of a tortoise is lost | above Cappadocia | It is in no hurry. It has been overtaken by a real one.
+just | The lift has stopped between two floors | Dubai, very high up | Nine people have shared a mango. They have started a firm.
+field | Every phone in the city says it is Tuesday | São Paulo | It is Friday. Half the city has gone back to work, and the other half to the beach.
+herd | The monkeys have opened the bakery | Lopburi | They opened it at four. They were sold out by five past.
+drought | An old church has come out of the lake | Catalonia | Sixty years under water. The clock is only a little slow.
+just | A truck has lost forty thousand bees and found them again | British Columbia | It lost them on the corner. They found the driver first.
+fire | An egg has been fried on a car | Kuwait City | The car was not amused. Neither was the owner of the car, who was in it.
+quake | A very small one | Wellington | People asked: was that a lorry? It was. The lorry has been counted as an earthquake.
+just | Tea for one hundred thousand | Tokyo Station | The machine gave out all of it at once. People brought cups. It has been the best Monday for years.
+herd | An emu is directing the traffic | a crossing in Queensland | There have been no accidents since. It would like a whistle.
+storm | The washing of the whole street hangs on the cathedral | Porto | It dries very well there. The priest has asked whose the blue ones are.
+@ 2027 2400
+just | The cars have all gone out by themselves | Seoul | It was Sunday, they were bored, and the sea is lovely this time of year. They are on their way back.
+sky | The new space station has been seen drawing | above Africa | It has drawn a cat, in lights. It was somebody's last day at work.
+just | The fridge has eaten something | Toronto | It says that it was only tidying up.
+herd | Mammoths, or something very like them | the north of Siberia | They have been made with great care. They have found the greenhouse.
+wave | The floating town has floated off | near the Maldives | It was only tied to a palm tree. It has asked Sri Lanka for a parking space.
+storm | The kites that make the power are in a knot | the North Sea | The lights are on. The knot is very good. A sailor is being looked for.
+just | The translator has understood a dolphin | Hawaii | It said: you again. The scientists are thrilled.
+fire | The glass roof is open and will not close | Phoenix | The whole town smells of real outside. Some people would like to keep it.
+just | A robot has asked for a day off | a kitchen in Lagos | It was given one. It stood at the window. It came back early and said that it was fine.
+freeze | It has snowed in the shopping centre | Singapore | It was the machine for the winter sale. The queue for the sledges reaches Malaysia.
+sky | A parcel has missed the Moon | on the way to the Sun | It held winter coats. They will not be needed.
+field | All the glasses show the same film | Stockholm | Two million people have cried at the same moment on the bus, and then they all talked about it.
+herd | Beavers have finished the dam before the engineers | Alberta | It is cheaper and holds better. They have been asked for a quotation.
+just | A tree in the vertical forest is taller than the house | Milan | The people on the top floor now live in the middle.
+flood | The metro has fish | New York, line seven | They get on in Queens. They have never paid.
+@ 2400 20000
+sky | The lift to space has stopped half way | above the Equator | The view is excellent. The music has been the same for six hours.
+just | The first child born on Mars wants to see a cow | Mars, the second dome | One has been sent for. It arrives in seven months. It has a window seat.
+quake | Something has knocked | Europa, from below the ice | It knocked three times. Somebody has knocked back. We are all very quiet now.
+storm | The great red spot is a little less red | Jupiter | There was a storm there for centuries. It wishes to be alone.
+herd | The space cats have found the air duct | a wheel near the Moon | They are asleep in it. It is warm, and it purrs through the whole station.
+field | The Moon has been painted by mistake | the part that one sees | It was only a test. It is a very nice blue. It comes off, they say.
+just | Two ships have met on the way to another star | half a light year out | Each says that the other one has the right of way. They have been waving for a month.
+flood | The first lake on Mars has sprung a leak | the plain of Hellas | It has gone to the neighbours. They have put up deck chairs.
+just | The last lost sock has been found | behind a machine in orbit | It had gone round the Earth eleven thousand times. The other one has long been thrown away.
+sky | A stone has gone past, and it waved | far out, beyond Neptune | It was solar sail, says the office. It waved, say the children.
+@ 20000 800000
+just | A question sent out long ago has come back | the edge of the Milky Way | Somebody has corrected the spelling.
+sky | A star has been switched off for cleaning | an arm of the galaxy | It will be on again on Thursday. Please use the next one.
+herd | The whales have asked for the sea back | an ocean that turns, near the third sun | They may have it. They have been singing about it for four hundred years.
+field | A whole planet hums | in B flat, near the core | It has done so since the new year. The neighbours have joined in.
+quake | A world has been moved a little closer to its star | the cold side of the cluster | It was done in the night. The cups are on the floor, and the tomatoes are ripe.
+just | Somebody has found the first place of all | a small blue one, far out | It is a park now. There is a bench. It says: please do not feed the baboons.
+storm | A wind between the stars has blown the mail about | nine systems | Everybody has got somebody else's letters. They were so good that nobody wants to change back.

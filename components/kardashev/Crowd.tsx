@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { people } from '@/lib/kardashev/story';
 import { yearText } from '@/lib/kardashev';
-import { aliveAt, crowdSure, crowdWords, fewAt, H, paintCrowd, shareAt, toHeat, townsAt, W } from '@/lib/earth/crowd';
+import { aliveAt, crowdSure, crowdWords, fewAt, H, paintCrowd, shareAt, spreadAt, toHeat, townsAt, W } from '@/lib/earth/crowd';
 import { earthHost } from './host';
 import css from './Crowd.module.css';
 
@@ -13,18 +13,20 @@ const MARKS: readonly [string, number][] = [['1 in 100', 0.01], ['1', 1], ['10',
 /** a year this near to the last one is not painted again (the bar is slid through many of them) */
 const same = (a: number, b: number) => a === b || Math.abs(a - b) < Math.max(0.6, Math.abs(2030 - b) * 0.0015);
 
+const wordsAt = (data: Uint8Array, at: { lat: number; lon: number }, year: number): string => crowdWords(data, at.lat, at.lon, fewAt(year), spreadAt(year), earthHost().scene?.landAt(at.lat, at.lon) ?? undefined);
+
 export function Crowd({ year, ready, onClose }: { year: number; /** the Earth can be drawn on */ ready: boolean; onClose: () => void }) {
-  const [data] = useState(() => new Uint8Array(W * H * 2)), painted = useRef<number | null>(null), tip = useRef<HTMLParagraphElement>(null), spot = useRef<{ lat: number; lon: number } | null>(null);
+  const [data] = useState(() => new Uint8Array(W * H * 2)), painted = useRef<number | null>(null), year0 = useRef(year), tip = useRef<HTMLParagraphElement>(null), spot = useRef<{ lat: number; lon: number } | null>(null);
   const share = useMemo(() => shareAt(year), [year]), all = useMemo(() => aliveAt(year), [year]), few = fewAt(year);
   useEffect(() => {
     if (!ready || (painted.current !== null && same(painted.current, year))) return;
     // one painting for each picture on the screen at most
-    const raf = requestAnimationFrame(() => { painted.current = year; paintCrowd(year, data); if (spot.current && tip.current) tip.current.textContent = crowdWords(data, spot.current.lat, spot.current.lon, fewAt(year)); earthHost().scene?.setCrowd({ data, w: W, h: H, towns: townsAt(year) }); });
+    const raf = requestAnimationFrame(() => { painted.current = year; paintCrowd(year, data); if (spot.current && tip.current) tip.current.textContent = wordsAt(data, spot.current, year); earthHost().scene?.setCrowd({ data, w: W, h: H, towns: townsAt(year), spread: spreadAt(year) }); });
     return () => cancelAnimationFrame(raf);
   }, [year, ready, data]);
   useEffect(() => {
     if (!ready) return; const host = earthHost();
-    host.onPoint = at => { spot.current = at; const el = tip.current; if (!el) return; if (!at) { el.style.opacity = '0'; return; } el.textContent = crowdWords(data, at.lat, at.lon, painted.current !== null && fewAt(painted.current)); el.style.opacity = '1'; el.style.transform = `translate3d(${at.x.toFixed(0)}px, ${at.y.toFixed(0)}px, 0)`; };
+    host.onPoint = at => { spot.current = at; const el = tip.current; if (!el) return; if (!at) { el.style.opacity = '0'; return; } el.textContent = wordsAt(data, at, painted.current ?? year0.current); el.style.opacity = '1'; el.style.transform = `translate3d(${at.x.toFixed(0)}px, ${at.y.toFixed(0)}px, 0)`; };
     return () => { host.onPoint = null; host.scene?.setCrowd(null); painted.current = null; };
   }, [ready, data]);
   return (

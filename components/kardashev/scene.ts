@@ -64,7 +64,9 @@ export interface EarthScene {
   /** back from the galaxy: stand at the edge of the solar system, seen from this side, and come in, to a world if one is named */
   comeIn(az: number, el: number, id?: string): void;
   /** where people live, as heat over the globe (lib/earth/crowd: two bytes for each half degree); null puts the map away */
-  setCrowd(map: { data: Uint8Array<ArrayBuffer>; w: number; h: number; towns: number } | null): void;
+  setCrowd(map: { data: Uint8Array<ArrayBuffer>; w: number; h: number; towns: number; /** 1 = people live everywhere: no grey on the land */ spread: number } | null): void;
+  /** what lies at a spot of today's Earth; null while the maps are on their way */
+  landAt(lat: number, lon: number): 'land' | 'sea' | null;
   /** the share of the stars in the sky that are taken, 0 to 1 */
   setTaken(x: number): void;
   resize(): void;
@@ -131,12 +133,12 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
   const goal: Record<string, number> = { Ice: 1, Fire: 0, Farm: 0, City: 0, Ind: 0, Elec: 0, Net: 0, Fut: 0, Sys: 0 };
   const uPulse = { value: new THREE.Vector4(0, 1, 0, 0) };
   /* the map of people: its picture is made when it is asked for the first time */
-  const uHeat = { value: 0 }, uTowns = { value: 0 }, uPoint = { value: new THREE.Vector4(0, 1, 0, 0) }, tCrowd = { value: keep(new THREE.DataTexture(new Uint8Array(2), 1, 1, THREE.RGFormat)) as THREE.DataTexture }; tCrowd.value.needsUpdate = true; let heatTo = 0, heat = 0;
+  const uHeat = { value: 0 }, uTowns = { value: 0 }, uSpread = { value: 0 }, uPoint = { value: new THREE.Vector4(0, 1, 0, 0) }, tCrowd = { value: keep(new THREE.DataTexture(new Uint8Array(2), 1, 1, THREE.RGFormat)) as THREE.DataTexture }; tCrowd.value.needsUpdate = true; let heatTo = 0, heat = 0;
 
   /* Earth, clouds, air */
   const ball = keep(sphere(512, 256)); await rest();
   const ballLo = keep(sphere(96, 64));
-  const surface = { uSun, uCam, uTime: time, uPulse, uHeat, uTowns, uPoint, tCrowd, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
+  const surface = { uSun, uCam, uTime: time, uPulse, uHeat, uTowns, uSpread, uPoint, tCrowd, ...Object.fromEntries(Object.entries(lv).map(([k, v]) => [`u${k}`, v])) };
   const earth = new THREE.Mesh(ball, keep(new THREE.ShaderMaterial({
     vertexShader: SPHERE_VERT, fragmentShader: earthFrag(false),
     uniforms: { tDay: { value: T.day }, tWater: { value: T.water }, tElev: { value: T.elevation }, tLights: { value: T.lights }, ...surface },
@@ -616,9 +618,10 @@ export async function createEarthScene(canvas: HTMLCanvasElement, urls: TextureU
       spinTo = null; outward = false; if (rig.focus.id !== 'sun') rig.go(focusOf('sun'), EDGE, 1); rig.aim(az, el); rig.zoomTo(EDGE); rig.snap(); jumping = false; jump.set(0, 0, 0); upright = 1; wide = 1; touch();
       if (id) goTo(id); else rig.zoomTo((EDGE * 0.7) / rig.focus.r);
     },
+    landAt: (lat, lon) => old.landAt(lat, lon),
     setCrowd(map) {
       heatTo = map ? 1 : 0; dirtyUntil = performance.now() + 400; if (!map) { uPoint.value.w = 0; return; }
-      const t0 = tCrowd.value; uTowns.value = map.towns;
+      const t0 = tCrowd.value; uTowns.value = map.towns; uSpread.value = map.spread;
       if (t0.image.width === map.w && t0.image.data === map.data) { t0.needsUpdate = true; return; }
       const t = new THREE.DataTexture(map.data, map.w, map.h, THREE.RGFormat); t.wrapS = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; tCrowd.value = t; t0.dispose();
     },

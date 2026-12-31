@@ -1,4 +1,5 @@
 import cfg from '@/data/kardashev/config.json';
+import { REAL_YEAR, TODAY } from '@/lib/galaxy/bar';
 import { FROM, reach, SPEED } from '@/lib/galaxy/scale';
 import { yearAt, yearText, type KModel } from '@/lib/kardashev';
 import { heatOf } from '@/lib/kardashev/heat';
@@ -6,7 +7,7 @@ import { STAGES } from './places';
 
 /* What the number says between today and 3: the same words beside the Earth and out in the galaxy. */
 const BEFORE = [
-  [0.73, 'Today', 'People use some twenty million million watts. Most of it still comes from burning things.'],
+  [0.73, 'The real world today', 'People use some twenty million million watts. Most of it still comes from burning things.'],
   [0.76, 'The teenage years', 'Strong enough to hurt itself, not yet used to being strong: so Carl Sagan saw a civilization on its way to Type I.'],
   [0.9, 'One world', 'Power from the Sun, the wind and the making of helium goes round the whole planet, day side to night side.'],
   [1, 'Type I, a whole planet', 'More heat than this the Earth could hardly bear. From here on the new power is made and used in space.'],
@@ -21,7 +22,7 @@ const YEARS = { todayK: cfg.todayK, history: [], forecast: cfg.forecast } as unk
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const about = (x: number): string => { const e = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1); return x < 10 ? String(+x.toPrecision(2)) : (Math.round(x / e) * e).toLocaleString('en-US'); };
 const many = (x: number) => (x >= 1e9 ? `${+(x / 1e9).toPrecision(2)} billion` : x >= 1e6 ? `${+(x / 1e6).toPrecision(2)} million` : about(x));
-export const roadYear = (k: number): string => { if (k < 2) return Math.abs(k - 1) < 0.004 ? '2371' : yearText(yearAt(YEARS, k).year); const y = k < 2.012 ? FROM : FROM + reach(k) / SPEED; return y < 10000 ? (k < 2.012 ? String(FROM) : String(Math.round(y / 10) * 10)) : about(y); };
+export const roadYear = (k: number): string => { if (k < TODAY + 0.002) return String(REAL_YEAR); if (k < 2) return Math.abs(k - 1) < 0.004 ? '2371' : yearText(yearAt(YEARS, k).year); const y = k < 2.012 ? FROM : FROM + reach(k) / SPEED; return y < 10000 ? (k < 2.012 ? String(FROM) : String(Math.round(y / 10) * 10)) : about(y); };
 export function roadAt(k: number) {
   const list = k < 2 ? BEFORE : STAGES; let i = list.length - 1; while (i && list[i][0] > k + 1e-6) i--;
   const x = 10 * k + 6, e = Math.floor(x + 1e-9);
@@ -37,9 +38,9 @@ export function RoadRead({ k, css }: { k: number; css: Record<string, string> })
   const r = roadAt(k);
   return (
     <div className={css.read} data-testid="road-read" data-read="">
-      <h2>Kardashev scale, one possible future</h2>
+      <h2>{k < TODAY + 0.002 ? 'Kardashev scale, all of us together' : 'Kardashev scale, one possible future'}</h2>
       <p className={css.k}>{k.toFixed(3)}</p>
-      <p className={css.year}>Around the year {roadYear(k)}</p>
+      <p className={css.year}>{k < TODAY + 0.002 ? 'The year' : 'Around the year'} {roadYear(k)}</p>
       <p className={css.sub}>{r.watts}</p>
       <p className={css.age}>{r.name}</p>
       <p className={css.sub}>{r.line}</p>

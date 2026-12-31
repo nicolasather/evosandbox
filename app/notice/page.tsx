@@ -29,7 +29,7 @@ export default function NoticePage() {
           <li><b>Real events</b> of the past are told in our own words, after sources. Dates of early times are estimates, and some are debated.</li>
           <li><b>Small stories of everyday life</b>, such as a child who eats too many figs, are made up. They show how life may have been. No find tells of that very day.</li>
           <li><b>Jokes</b> run between the headlines, in every age. They are jokes, also when something real is behind them.</li>
-          <li><b>Alarms</b> about the Earth are either great events that are known, or small ones made up for the time in between.</li>
+          <li><b>Breaking news</b> is either a great event of the Earth that is known, or a small one about animals, weather or people, made up for the time in between.</li>
           <li><b>News of the future</b> is made up.</li>
         </ul>
         <p>None of it is current news. Please do not share a headline from this game as if it were.</p>

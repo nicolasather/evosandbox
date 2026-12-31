@@ -457,8 +457,6 @@
 .hud-ring .trk{stroke:var(--line-2)}
 .hud-ring .val{stroke:var(--ochre);stroke-linecap:butt;transition:stroke-dasharray 1s cubic-bezier(.2,.7,.2,1)}
 #slot-routes .num{font-size:12px;font-family:var(--fs-mono)}
-#sound-toggle[aria-pressed="false"]{color:var(--bone-4)}
-#sound-toggle[aria-pressed="true"]{color:var(--bone-2)}
 @media (max-width:1180px){#slot-routes{display:none}}
 
 /* ERA SHIFT — P0's "era-transition ceremony": stretched from a 1.7s sting to

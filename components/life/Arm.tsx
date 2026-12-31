@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LAYERS, limbLength, tell, type Layer } from '@/lib/life/armWords';
 import { limb, LIMBS } from '@/lib/life/limbs';
+import { isNerve, saysMove } from '@/lib/life/moves';
 import { Bodies } from '../kardashev/life/Bodies';
 import { createArm, type ArmStage, type Touched } from './arm3d';
 import { Fold } from '../kardashev/Fold';
@@ -25,10 +26,10 @@ export function Arm({ onTree }: { onTree: (id: string) => void }) {
     <div className={css.room} data-testid="arm" data-state={state} data-animal={now.id}>
       <div ref={box} className={css.stage} data-on={state === 'go' || undefined} />
       <div className={css.row} role="group" aria-label="Whose limb">{LIMBS.map(l => <button key={l.id} type="button" aria-pressed={pair[1] === l.id} onClick={() => become(l.id)}>{l.n}</button>)}</div>
-      <div className={css.folds}><Fold label="Move it" up keep><div className={css.orders} role="group" aria-label="Send an order through a nerve">{NERVES.map(([g, n]) => <button key={g} type="button" onClick={() => { if (!on.has('nerve')) setOn(new Set([...on, 'nerve'])); setHot({ layer: 'nerve', g, name: g }); stage.current?.send(g); }} aria-pressed={hot?.layer === 'nerve' && hot.g === g}>{n}</button>)}</div></Fold>
+      <div className={css.folds}><Fold label="Move it" up keep><div className={css.orders} role="group" aria-label="Send an order through a nerve">{NERVES.map(([g, n]) => <button key={g} type="button" onClick={() => { if (hot?.layer === 'nerve' && hot.g === g) { setHot(null); return; } setOn(new Set<Layer>([...on, 'nerve', 'muscle'])); setHot({ layer: 'nerve', g, name: g }); }} aria-pressed={hot?.layer === 'nerve' && hot.g === g}>{n}</button>)}</div></Fold>
         <Fold label="What to show" up keep><div className={css.peel} role="group" aria-label="What to show">{LAYERS.map(l => <button key={l.id} type="button" aria-pressed={on.has(l.id)} onClick={() => flip(l.id)}>{l.n}</button>)}</div></Fold></div>
       <section className={css.card} aria-live="polite" data-testid="arm-card" key={hot ? `${hot.layer}${hot.g}${hot.name}${now.id}` : now.id}>
-        {say ? <><button type="button" className={css.shut} onClick={() => setHot(null)} aria-label="Close">×</button><h3>{say.n}</h3>{say.kind.toLowerCase() !== say.n.toLowerCase() && <p className={css.kind}>{say.kind}</p>}<p className={css.lead}>{say.t}</p>{say.more.map(x => <p key={x}>{x}</p>)}{say.here && <div className={css.here}><b>{now.id === 'human' ? 'In you' : now.id === 'tiktaalik' ? 'In Tiktaalik' : `In a ${now.n.toLowerCase()}`}</b><p>{say.here}</p></div>}</>
+        {say ? <><button type="button" className={css.shut} onClick={() => setHot(null)} aria-label="Close">×</button><h3>{say.n}</h3>{say.kind.toLowerCase() !== say.n.toLowerCase() && <p className={css.kind}>{say.kind}</p>}<p className={css.lead}>{say.t}</p>{hot?.layer === 'nerve' && isNerve(hot.g) && <p className={css.does}>{saysMove(now.id, hot.g)}</p>}{say.more.map(x => <p key={x}>{x}</p>)}{say.here && <div className={css.here}><b>{now.id === 'human' ? 'In you' : now.id === 'tiktaalik' ? 'In Tiktaalik' : `In a ${now.n.toLowerCase()}`}</b><p>{say.here}</p></div>}</>
           : <><h3>{now.n === 'You' ? 'Your arm' : now.n}</h3><p className={css.kind}>{now.job}</p><p className={css.lead}>{now.t}</p><p>{m >= 1 ? `${m} metres` : `${Math.round(m * 100)} centimetres`} long in {now.id === 'human' ? 'a grown person' : now.id === 'tiktaalik' ? 'a large one' : now.id === 'whale' ? 'a humpback' : 'a grown one'}. Here all are drawn at one size.</p><p className={css.links}><button type="button" onClick={() => onTree(now.life)}>In the family tree</button></p></>}
       </section>
       {state === 'wait' && <p className={css.wait} role="status">Bringing the arm</p>}

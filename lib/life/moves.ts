@@ -1,0 +1,30 @@
+/* WHAT AN ORDER THROUGH A NERVE DOES to the limb of each animal: how far the shoulder, the elbow, the wrist and the fingers turn, in degrees, and which
+   muscles do it. A hand closes towards its palm, out of the page; a wing folds and a leg swings in the page. Where a limb has nothing left to bend, it says so. */
+export type Nerve = 'median' | 'radial' | 'ulnar' | 'musculocutaneous' | 'axillary';
+/** turns at their full: lift and elbow; the wrist (+ towards the palm); the three joints of a finger; and to the side, thumb first */
+export interface Turn { lift?: number; elbow?: number; wrist?: number; curl?: readonly [number, number, number]; thumb?: readonly [number, number, number]; side?: readonly [number, number, number, number, number] }
+interface Move { /** in the page, like a wing, not towards the palm */ flat?: true; to: Record<Nerve, Turn>; /** what one sees, where it is not what a hand does */ say?: Partial<Record<Nerve, string>> }
+const HAND: Move = { to: { median: { wrist: 8, curl: [72, 92, 55], thumb: [30, 34, 40] }, radial: { wrist: -42, curl: [-14, -4, -2], thumb: [-16, -8, -8], side: [10, 3, 0, -3, -6] }, ulnar: { side: [26, 14, 2, -11, -23] }, musculocutaneous: { elbow: 112 }, axillary: { lift: 42 } } };
+export const MOVES: Record<string, Move> = {
+  human: HAND,
+  tiktaalik: { to: { median: { wrist: 24 }, radial: { wrist: -20 }, ulnar: {}, musculocutaneous: { elbow: 30 }, axillary: { lift: 24 } }, say: { median: 'It has no fingers yet. The whole fin bends at the wrist, and that was enough to push itself up.', radial: 'The fin bends back at the wrist.', ulnar: 'There is nothing to spread yet: thin rays instead of fingers.', musculocutaneous: 'The elbow gives a little. No fish before it could do that.' } },
+  bat: { flat: true, to: { median: { side: [-20, -58, -50, -22, 6] }, radial: { side: [6, 5, 3, 0, -4] }, ulnar: { side: [10, 12, 6, -6, -12] }, musculocutaneous: { elbow: 62 }, axillary: { lift: 26 } }, say: { median: 'The fingers fold together, and the wing shuts like an umbrella.', radial: 'The fingers open, and the skin between them is stretched.', musculocutaneous: 'The elbow folds and draws the wing to the body.' } },
+  bird: { flat: true, to: { median: { side: [-10, -26, -26, 0, 0] }, radial: { side: [16, 8, 8, 0, 0] }, ulnar: { side: [24, 0, 0, 0, 0] }, musculocutaneous: { elbow: 48 }, axillary: { lift: 26 } }, say: { median: 'What is left of the hand swings in, with the long feathers on it.', ulnar: 'Only the thumb moves. It carries a little wing of its own, for slow flight.', musculocutaneous: 'The elbow folds, and the wing with it.' } },
+  whale: { flat: true, to: { median: {}, radial: {}, ulnar: {}, musculocutaneous: {}, axillary: { lift: 24 } }, say: { median: 'The order arrives, but nothing bends. Tough fibres hold all the fingers in one stiff paddle.', radial: 'Nothing opens. The hand is one stiff paddle.', ulnar: 'Nothing spreads. The fingers lie in one glove.', musculocutaneous: 'The elbow of a whale does not bend. All steering is done from the shoulder.', axillary: 'This is the joint that still moves: the whole fin turns at the shoulder.' } },
+  horse: { flat: true, to: { median: { wrist: -34, side: [0, 0, -52, 0, 0] }, radial: { side: [0, 0, 14, 0, 0] }, ulnar: {}, musculocutaneous: { elbow: 44 }, axillary: { lift: 22 } }, say: { median: 'The one finger folds back, as before every stride.', radial: 'The one finger is stretched, and the hoof reaches forward.', ulnar: 'One finger cannot be spread.', musculocutaneous: 'The elbow bends and lifts the leg.' } },
+  mole: { to: { median: { wrist: 10, curl: [16, 18, 20], thumb: [10, 12, 12] }, radial: { wrist: -14, curl: [-6, -4, 0] }, ulnar: { side: [12, 7, 0, -7, -13] }, musculocutaneous: { elbow: 34 }, axillary: { lift: 24 } }, say: { median: 'The claws close a little. The hand is a shovel and stays nearly straight.', axillary: 'The strongest pull of the whole animal: this is how it digs.' } },
+};
+/** the muscles that carry out the order: their work and their nerve, as in public/life/arm.bin */
+export const WORKERS: Record<Nerve, readonly string[]> = { median: ['closers|median', 'hand|median'], radial: ['openers|radial'], ulnar: ['hand|ulnar', 'closers|ulnar'], musculocutaneous: ['biceps|musculocutaneous'], axillary: ['shoulder|axillary'] };
+const SAY: Record<Nerve, string> = { median: 'The hand closes. What pulls lies in the lower arm; only the thumb is moved from the palm.', radial: 'The hand opens and bends back. Its muscles lie on the back of the lower arm.', ulnar: 'The fingers spread. Small muscles between the bones of the palm do it.', musculocutaneous: 'The elbow bends. The biceps grows thick, for it grows short.', axillary: 'The arm is lifted from the shoulder.' };
+export const isNerve = (g: string): g is Nerve => g in WORKERS;
+export const saysMove = (animal: string, n: Nerve): string => MOVES[animal]?.say?.[n] ?? SAY[n];
+/** how far along the order is, 0 to 1, `t` seconds after it was given: the message runs first, then the muscles pull, hold and let go, and again while one looks on */
+export const PERIOD = 4.6;
+export function pull(t: number, still = false): number { const q = still ? Math.min(t, 2.2) : t % PERIOD, s = (a: number, b: number) => { const x = Math.min(1, Math.max(0, (q - a) / (b - a))); return x * x * (3 - 2 * x); }; return s(0.75, 1.75) * (1 - s(3.3, 4.2)); }
+/** all turns at once: `at` = how far each order is */
+export function pose(animal: string, at: Partial<Record<Nerve, number>>): Required<Turn> & { flat: boolean } {
+  const m = MOVES[animal] ?? HAND, out = { lift: 0, elbow: 0, wrist: 0, curl: [0, 0, 0], thumb: [0, 0, 0], side: [0, 0, 0, 0, 0] };
+  for (const [n, k] of Object.entries(at) as [Nerve, number][]) { const t = m.to[n]; out.lift += (t.lift ?? 0) * k; out.elbow += (t.elbow ?? 0) * k; out.wrist += (t.wrist ?? 0) * k; t.curl?.forEach((v, i) => { out.curl[i] += v * k; }); t.thumb?.forEach((v, i) => { out.thumb[i] += v * k; }); t.side?.forEach((v, i) => { out.side[i] += v * k; }); }
+  return { ...out, flat: !!m.flat } as unknown as Required<Turn> & { flat: boolean };
+}

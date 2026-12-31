@@ -6,10 +6,9 @@ import { AnimatedCount } from './vengeance/animated-count';
 import { Kbd } from './vengeance/kbd';
 import { Glyph } from './Glyph';
 import { ReactiveLabel } from './fx/ReactiveLabel';
-import { ThemeToggle } from './ThemeToggle';
-import { FullscreenButton } from './FullscreenButton';
+import { SettingsMenu } from './SettingsMenu';
+import { useSystemTheme } from './ThemeToggle';
 import { WorldChip } from './world/WorldChip';
-import { sound } from '@/lib/sound';
 import { museumStore } from '@/lib/museum/history/store';
 import { liveK } from '@/lib/kardashev/live';
 import type { Engine } from '@/lib/engine';
@@ -27,26 +26,6 @@ const VIEWS: { id: ViewId; label: string; feature?: FeatureId }[] = [
 ];
 /** On trial: only with ?online=1 (lib/online/flag.ts). */
 const ONLINE: (typeof VIEWS)[number] = { id: 'online', label: 'Online' };
-
-/** SOUND ON / OFF — the one switch for every sound in the game. */
-function SoundButton() {
-  const on = useSyncExternalStore(sound.subscribe, sound.enabled, () => true);
-  return (
-    <button
-      className="icon-btn"
-      id="sound-toggle"
-      aria-pressed={on}
-      aria-label={on ? 'Sound on' : 'Sound off'}
-      title={on ? 'Sound on — click to mute' : 'Sound off — click to unmute'}
-      onClick={() => { sound.unlock(); sound.set(!on); if (!on) sound.sfx('select'); }}
-    >
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-        <path d="M2 6h2.5L8 3v10L4.5 10H2z" />
-        {on ? <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.4 3.6a6 6 0 0 1 0 8.8" /> : <path d="M11 6l4 4M15 6l-4 4" />}
-      </svg>
-    </button>
-  );
-}
 
 type Tone = 'minpath' | 'museum' | 'trade' | 'journal' | 'milestones' | 'collection';
 
@@ -153,6 +132,7 @@ export function TopBar({
   unlocks?: Pick<Unlocks, 'has' | 'fresh' | 'opened'>;
   online?: boolean;
 }) {
+  useSystemTheme();
   const s = engine.stats(), made = engine.made;
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -297,21 +277,7 @@ export function TopBar({
             className="max-[900px]:hidden" onClick={go('journal', onJournal)} />}
         </div>
         <div className="util">
-          <SoundButton />
-          <ThemeToggle />
-          <FullscreenButton />
-          {onGame && (
-            <button className="icon-btn" id="game-open" aria-label="Your game: a copy of your save" title="Your game" onClick={onGame}>
-              <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
-                <path d="M2 13V3h4.5l1.5 2h6v8z" /><path d="M8 7.5v3.5M6.3 9.3 8 11l1.7-1.7" />
-              </svg>
-            </button>
-          )}
-          <button className="icon-btn" id="reset" aria-label="Start over (Reset progress)" title="Start over" onClick={onReset}>
-            <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
-              <path d="M14 8A6 6 0 1 1 8 2c2 0 3.7 1 4.7 2.5" /><path d="M13 1v4h-4" />
-            </svg>
-          </button>
+          <SettingsMenu onGame={onGame} onReset={onReset} />
         </div>
       </div>
     </header>

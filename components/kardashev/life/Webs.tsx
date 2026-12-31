@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { amount, eatenBy, modelOf, pushOf, RARE, step, TOP, WEBS, whoEats, type Kind, type Web } from '@/lib/life/webs';
+import { amount, eatenBy, modelOf, pushOf, RARE, step, TOP, WEBS, welcome, whoEats, type Kind, type Web } from '@/lib/life/webs';
 import type { Visit } from '../visit';
 import { Shape } from './Shape';
 import css from './Life.module.css';
@@ -60,6 +60,8 @@ export function Webs({ first, onVisit, onTree }: { first?: string; onVisit: (v: 
     raf = requestAnimationFrame(run); return () => cancelAnimationFrame(raf);
   }, [gone, on, model, w, touched]);
   const now = Object.fromEntries(model.ids.map((k, i) => [k, x[i] ?? 1])), k = w.kinds.find(q => q.id === pick) ?? w.kinds[0], name = (q: string) => w.kinds.find(v => v.id === q)!.n.toLowerCase(), out = gone.has(k.id), flip = (s: ReadonlySet<string>, v: string) => { const n = new Set(s); if (n.has(v)) n.delete(v); else n.add(v); return n; };
+  /** out it goes, or a few of them are let in again; the others that went with it come back as well */
+  const takeOut = (id: string) => { const next = flip(gone, id); setGone(next); if (!next.has(id)) set(welcome(model, xs.current, next)); };
   const eats = eatenBy(w, k.id), eaters = whoEats(w, k.id), helps = (w.helps ?? []).filter(h => h[0] === k.id || h[1] === k.id);
   return (
     <div className={css.split}>
@@ -73,9 +75,9 @@ export function Webs({ first, onVisit, onTree }: { first?: string; onVisit: (v: 
         <h3>{k.n}</h3>
         <p className={css.lead}>{k.t}</p>
         <p className={css.eats}>{eats.length ? <>Eats {eats.map(name).join(', ')}. </> : k.level === 0 ? 'Lives on light. ' : ''}{eaters.length ? <>Is eaten by {eaters.map(name).join(', ')}. </> : k.level > 0 ? 'Nobody here hunts it. ' : ''}{helps.map(([a, b, m]) => <span key={a + b}>{a === k.id ? (m > 0 ? `Makes room for ${name(b)}. ` : `Takes room from ${name(b)}. `) : m > 0 ? `Lives better where there is ${name(a)}. ` : `Loses room to ${name(a)}. `}</span>)}</p>
-        <p className={css.links}><button type="button" className={css.main} aria-pressed={out} onClick={() => setGone(g => flip(g, k.id))}>{out ? `Bring ${name(k.id)} back` : `Take ${name(k.id)} out`}</button>{k.life && <button type="button" onClick={() => onTree(k.life!)}>In the family tree</button>}</p>
+        <p className={css.links}><button type="button" className={css.main} aria-pressed={out} onClick={() => takeOut(k.id)}>{out ? `Bring ${name(k.id)} back` : `Take ${name(k.id)} out`}</button>{k.life && <button type="button" onClick={() => onTree(k.life!)}>In the family tree</button>}</p>
         <h4>Or change the place</h4>
-        <ul className={css.changes}>{w.changes.map(c => <li key={c.id}><button type="button" aria-pressed={on.has(c.id)} onClick={() => setOn(s => flip(s, c.id))}><b>{c.n}</b>{on.has(c.id) && <span>{c.t}</span>}</button></li>)}</ul>
+        <ul className={css.changes}>{w.changes.map(c => <li key={c.id}><button type="button" aria-pressed={on.has(c.id)} onClick={() => { const next = flip(on, c.id); setOn(next); if (next.size < on.size) set(welcome(model, xs.current, gone)); }}><b>{c.n}</b>{on.has(c.id) && <span>{c.t}</span>}</button></li>)}</ul>
         {past.length > 2 && <><Lines past={past} kinds={w.kinds} pick={k.id} /><p className={css.fine}>Numbers since you began. The bright line is {name(k.id)}, the level line is how it was.</p></>}
         {(touched || past.length > 2) && <p className={css.links}><button type="button" onClick={() => calmDown()}>Put everything back</button></p>}
         <details className={css.more}><summary>What was really seen</summary>{w.seen.map(s => <p key={s.t} className={css.seen}>{s.sure === 'debated' && <b>Debated. </b>}{s.t}<small>{s.src}</small></p>)}</details>

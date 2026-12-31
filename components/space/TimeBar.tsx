@@ -8,7 +8,7 @@ import css from './TimeBar.module.css';
 export interface TimeStop { at: number; text: string; /** the age it marks */ era?: string }
 /** a moment marked above the track; a click goes there */
 export interface TimeMark { id: string; at: number; text: string }
-export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn, hush, home, solid }: {
+export function TimeBar({ value, stops, first, last, bubble, away, label, valueText, onChange, band, marks, turn, hush, home, solid, skip }: {
   value: number; stops: readonly TimeStop[]; first: string; last: string;
   /** the large letters over the handle */
   bubble: string;
@@ -18,6 +18,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   marks?: readonly TimeMark[];
   /** the way to the other half of time */ turn?: { text: string; onClick: () => void };
   /** where the present stands when the bar goes on beyond it; else it is the end */ home?: number;
+  /** a stretch where nothing lies: the arrow keys step over it */ skip?: readonly [number, number] | null;
   /** it lies in a groove and has a knob to take hold of: the Timeline */ solid?: boolean;
   /** on a narrow screen it makes room for what is looked at */ hush?: boolean;
 }) {
@@ -26,8 +27,8 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   const names = px > 0 && px < 1050 ? fitStops(stops, first, last, px) : stops;
   const pick = (e: React.PointerEvent) => { const r = bar.current!.getBoundingClientRect(); onChange(Math.min(1, Math.max(0, (e.clientX - r.left) / (r.width || 1)))); };
   const onKey = (e: React.KeyboardEvent) => {
-    const to = { ArrowLeft: value - 0.01, ArrowDown: value - 0.01, ArrowRight: value + 0.01, ArrowUp: value + 0.01, PageDown: value - 0.1, PageUp: value + 0.1, Home: 0, End: 1 }[e.key] ?? (e.key === 'Escape' && away ? home ?? 1 : undefined);
-    if (to === undefined) return;
+    let to = { ArrowLeft: value - 0.01, ArrowDown: value - 0.01, ArrowRight: value + 0.01, ArrowUp: value + 0.01, PageDown: value - 0.1, PageUp: value + 0.1, Home: 0, End: 1 }[e.key] ?? (e.key === 'Escape' && away ? home ?? 1 : undefined);
+    if (to === undefined) return; if (skip && to > skip[0] + 1e-6 && to < skip[1] - 1e-6) to = to > value ? skip[1] : skip[0];
     onChange(Math.min(1, Math.max(0, to))); e.preventDefault(); e.stopPropagation();
   };
   const x = `${value * 100}%`;

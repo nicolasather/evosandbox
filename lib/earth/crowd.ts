@@ -63,10 +63,14 @@ export function paintCrowd(y: number, out: Uint8Array = new Uint8Array(W * H * 2
 /** How much people crowd into towns: 0 = spread over the land, 1 = as today. */
 export const townsAt = (y: number): number => Math.min(1, Math.max(0, y < -3000 ? 0 : y < 1800 ? ((y + 3000) / 4800) * 0.25 : 0.25 + ((y - 1800) / 200) * 0.75));
 
-/** What the map says about a spot, in words. */
-export function crowdWords(data: Uint8Array, lat: number, lon: number, few = false): string {
+/** From when on nobody's map has an empty land any more: 0 = whole countries without anybody, 1 = people everywhere, thickly or far apart. Then there is no
+    grey left on the land: green is where they are scattered, red where they crowd (owner, 31/12/2026). */
+export const spreadAt = (y: number): number => Math.min(1, Math.max(0, (y - 1800) / 150));
+
+/** What the map says about a spot, in words. `where`: what lies there, as far as the globe knows it. */
+export function crowdWords(data: Uint8Array, lat: number, lon: number, few = false, spread = 0, where?: 'land' | 'sea'): string {
   const j = Math.min(H - 1, Math.max(0, Math.floor((lat + 90) * 2))), i = (((Math.floor((lon + 180) * 2)) % W) + W) % W, d = ofHeat(Math.max(data[(j * W + i) * 2], data[(j * W + i) * 2 + 1]) / 255, few);
-  if (d < (few ? 0.000012 : 0.0012)) return 'Nobody lives here';
+  if (d < (few ? 0.000012 : 0.0012)) return where === 'sea' ? 'Open sea' : spread < 0.5 || !where ? 'Nobody lives here' : lat < -60 ? 'Only a few researchers on the ice' : 'Only a few people, scattered far apart';
   return d >= 1 ? `About ${people(d)} ${d < 1.5 ? 'person' : 'people'} to a square kilometre` : `About one person in ${people(1 / d)} square kilometres`;
 }
 /** How sure one can be of the map of a year. */

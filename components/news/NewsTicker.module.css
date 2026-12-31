@@ -54,7 +54,7 @@
 /* each kind in its own manner */
 .alarm:is([data-kind=eruption],[data-kind=lava],[data-kind=fire]) .bits i{display:block;bottom:-8px;width:5px;height:5px;background:#ffb347;animation:tkEmber calc(1.6s + var(--i)*.13s) linear calc(var(--i)*-.31s) infinite}
 @keyframes tkEmber{to{transform:translate(26px,-64px) rotate(200deg);opacity:0}}
-.alarm:is([data-kind=freeze],[data-kind=storm]) .bits i{display:block;top:-8px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.85;animation:tkSnow calc(2.4s + var(--i)*.17s) linear calc(var(--i)*-.4s) infinite}
+.alarm:is([data-kind=freeze],[data-kind=storm],[data-kind=sky]) .bits i{display:block;top:-8px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.85;animation:tkSnow calc(2.4s + var(--i)*.17s) linear calc(var(--i)*-.4s) infinite}
 @keyframes tkSnow{to{transform:translate(-40px,66px)}}
 .alarm[data-kind=storm] .bits i{animation-duration:.8s;width:14px;height:2px;border-radius:0}
 .alarm:is([data-kind=flood],[data-kind=wave])::before{content:"";position:absolute;z-index:1;inset:42% -80px -4px;background:rgba(120,190,230,.42);border-radius:38% 62% 0 0/22px;animation:tkSea 2.6s ease-in-out infinite alternate}

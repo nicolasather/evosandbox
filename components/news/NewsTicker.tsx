@@ -10,7 +10,7 @@ import { liveK } from '@/lib/kardashev/live';
 import { yearAt } from '@/lib/kardashev';
 import { newsYear, SURE_NAME } from '@/lib/news/chronicle';
 import { EVENTS, eventsAt } from '@/lib/kardashev/deep';
-import { benchLine, between, freshJoke, lookAtBench, smallAlarm, watchBench, type AlarmNews, type BenchWatch } from '@/lib/news/funny';
+import { benchLine, between, freshJoke, lookAtBench, freshAlarm, watchBench, type AlarmNews, type BenchWatch } from '@/lib/news/funny';
 import { askEarth } from '@/lib/earth/goto';
 import type { RoomInfo } from './NewsRoom';
 import { MajorNews } from './MajorNews';
@@ -39,9 +39,9 @@ export const ROTATE_OVER = 16;
 /** After so many headlines comes a joke. */
 export const JOKE_EVERY = 2;
 /** At least this long between two alarms, and how long the Earth stays quiet when the years do not move on. */
-const ALARM_APART_MS = 45_000, RESTLESS_MS = 240_000;
+const ALARM_APART_MS = 45_000, RESTLESS_MS = 105_000;
 /** the first one comes this long after one has begun to play */
-const FIRST_MS = 90_000;
+const FIRST_MS = 50_000;
 /** What there is to say about the player's own bench: it is quiet, nothing works, everything works. */
 const useBench = (engine: Engine, version: number, active: boolean): string | null => {
   const [line, setLine] = useState<string | null>(null), w = useRef<BenchWatch | null>(null), n = useRef(0);
@@ -64,7 +64,7 @@ function useAlarm(year: number, active: boolean): { event: AlarmNews | null; tur
     const t = window.setInterval(() => {
       if (document.hidden || last.current === null || Date.now() - at.current < ALARM_APART_MS) return;
       let e: AlarmNews | null | undefined = queue.current.shift();
-      if (!e && Date.now() - at.current > RESTLESS_MS) e = eventsAt(last.current, last.current).find(q => !told.current.has(q.id)) ?? smallAlarm(last.current, told.current, seed.current);
+      if (!e && Date.now() - at.current > RESTLESS_MS) e = eventsAt(last.current, last.current).find(q => !told.current.has(q.id)) ?? freshAlarm(last.current, told.current, seed.current);
       if (!e || told.current.has(e.id)) return; told.current.add(e.id); at.current = Date.now() + 25_000; const event = e; setNow(o => ({ event, turn: o.turn + 1 }));
     }, 1500);
     return () => window.clearInterval(t);

@@ -149,6 +149,10 @@ export const RARE = 0.04;
 export function step(m: Model, x: readonly number[], f: Forces, dt: number): number[] {
   return x.map((v, i) => { const id = m.ids[i]; if (f.gone?.has(id)) return Math.max(0, v - v * dt * 3); const g = m.r[i] + (f.push?.[id] ?? 0) + m.a[i].reduce((s, q, j) => s + q * x[j], 0); return Math.min(TOP, Math.max(0, v + v * g * dt + (v < 1e-3 && g > 0 ? 2e-4 * dt : 0))); });
 }
+/** Something is let in again, or the pressure is off: whatever may live here and is as good as gone comes back as a small band, not out of thin air one by one
+    (from nothing the numbers grow so slowly at first that the page took them for settled, and nobody ever came back). */
+export const BAND = 0.14;
+export const welcome = (m: Model, x: readonly number[], gone: ReadonlySet<string>): number[] => x.map((v, i) => (gone.has(m.ids[i]) ? v : Math.max(v, BAND)));
 /** Where it all comes to rest. */
 export function settle(w: Web, f: Forces, time = 90, dt = 0.05): Record<string, number> { const m = modelOf(w); let x = m.ids.map(() => 1); for (let t = 0; t < time; t += dt) x = step(m, x, f, dt); return Object.fromEntries(m.ids.map((id, i) => [id, x[i]])); }
 export const pushOf = (w: Web, on: ReadonlySet<string>): Record<string, number> => { const out: Record<string, number> = {}; for (const c of w.changes) if (on.has(c.id)) for (const [id, v] of Object.entries(c.push)) out[id] = (out[id] ?? 0) + v; return out; };

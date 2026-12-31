@@ -1,4 +1,4 @@
-import { aheadFrom, aheadPlace, NOW_AT, TODAY, onBar, pastPlace } from '../bar';
+import { aheadFrom, between, aheadPlace, NOW_AT, TODAY, onBar, pastPlace } from '../bar';
 
 describe('the bar from 0 to 3', () => {
   it('ends at 3, starts at the first people, and has "Now" where it says', () => {
@@ -14,4 +14,8 @@ describe('the bar from 0 to 3', () => {
   });
   it('one press of an arrow key leaves "Now" on either side', () => { expect(onBar(NOW_AT + 0.01, 1).ahead).not.toBeNull(); expect(onBar(NOW_AT - 0.01, 1).past).not.toBeNull(); });
   it('a world with nothing found yet has no past to look at', () => { expect(onBar(0.3, 0)).toEqual({ past: null, ahead: null }); });
+  it('sets the real people of 2027 apart from the world of the player, while that is behind them', () => {
+    const [a, b] = between(0.05)!; expect(a).toBe(NOW_AT); expect(b).toBeCloseTo(aheadPlace(TODAY, 0.05), 9); expect(b - a).toBeGreaterThan(0.06);
+    expect(onBar(a + 0.02, 0.05)).toEqual({ past: null, ahead: null }); expect(onBar(b - 0.02, 0.05)).toEqual({ past: null, ahead: TODAY }); expect(between(0.9)).toBeNull();
+  });
 });

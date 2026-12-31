@@ -6,8 +6,8 @@ import type { WorldEvent } from '@/lib/kardashev/deep';
    is made fun of: such an alarm has its facts and no more. Pure; the words are in data/news/funny.json, most of them from tools/news/funny.txt. */
 
 export interface Joke { a: number; z: number; c: string; t: string }
-/** what an alarm can look like: the Earth's own ways, and animals that are where they should not be */
-type Kind = WorldEvent['k'] | 'herd';
+/** what an alarm can look like: the Earth's own ways, animals that are where they should not be, something in the sky, and people */
+type Kind = WorldEvent['k'] | 'herd' | 'sky' | 'just';
 /** Something that has the whole band to itself. A great event of the Earth (it can be gone to), or a little one made up for the time in between. */
 export interface AlarmNews { id: string; k: Kind; y: number; n: string; at: string; t: string; /** made up */ guess?: boolean }
 interface Small { a: number; z: number; k: Kind; n: string; at: string; t: string }
@@ -37,12 +37,16 @@ export const remarkOn = (e: AlarmNews, n: number): string | null => { const l = 
 export const benchLine = (g: BenchGag, n: number): string => F.bench[g][n % F.bench[g].length];
 
 /** What the alarm is called, for the red label */
-export const ALARM: Readonly<Record<Kind, string>> = { eruption: 'Eruption', lava: 'Lava', impact: 'Impact', quake: 'Earthquake', wave: 'Giant wave', flood: 'Flood', freeze: 'Deep freeze', storm: 'Storm', drought: 'Drought', fire: 'Heat', field: 'Strange lights', herd: 'Stampede' };
+export const ALARM: Readonly<Record<Kind, string>> = { eruption: 'Eruption', lava: 'Lava', impact: 'Impact', quake: 'Earthquake', wave: 'Giant wave', flood: 'Flood', freeze: 'Deep freeze', storm: 'Storm', drought: 'Drought', fire: 'Heat', field: 'Strange lights', herd: 'Animals at large', sky: 'In the sky', just: 'Just in' };
 export const SMALL: readonly Small[] = F.small;
 /** A little alarm for a quiet time in that year, one that has not been told. */
 export function smallAlarm(year: number, told: ReadonlySet<string>, seed: number): AlarmNews | null {
   const pool = SMALL.filter(s => s.a <= year && year <= s.z && !told.has(`small:${s.n}`)).sort((p, q) => mark(`${seed}${p.n}`) - mark(`${seed}${q.n}`)), s = pool[0];
   return s ? { id: `small:${s.n}`, k: s.k, y: year, n: s.n, at: s.at, t: s.t, guess: true } : null;
+}
+/** The same, and when all that fit the year have been told they begin again. `told` is written to. */
+export function freshAlarm(year: number, told: Set<string>, seed: number): AlarmNews | null {
+  const e = smallAlarm(year, told, seed); if (e) return e; for (const s of SMALL) if (s.a <= year && year <= s.z) told.delete(`small:${s.n}`); return smallAlarm(year, told, seed + 1);
 }
 
 /** What the Earth did between two looks at the clock, the last one first. */

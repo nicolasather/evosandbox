@@ -12,6 +12,7 @@
 .card{position:absolute;z-index:4;top:18px;right:clamp(16px,2.6vw,38px);width:min(420px,33vw);max-height:calc(100% - 44px);overflow:auto;padding:22px 24px;scrollbar-width:thin;scrollbar-color:rgba(243,207,157,.6) transparent;background:rgba(10,9,11,.86);border:1px solid rgba(243,207,157,.32);animation:in .32s both}
 .room .card h3{padding-right:34px;font:400 clamp(27px,2.6vw,38px)/1.05 var(--fs-display,serif);color:#f3cf9d}.room .kind{margin-top:6px;font-weight:700;color:#8fd0ee}
 .room .lead{margin:13px 0 2px;font-size:17.5px;font-weight:650;line-height:1.42}.room .card p+p{margin-top:9px}
+.room .card .does{margin-top:13px;padding:12px 14px;font-weight:650;color:#1a1409;background:#f3cf9d}
 .here{margin-top:16px;padding:13px 0 0;border-top:1px solid rgba(255,250,240,.2)}.here b{color:#b9d08b}.room .here p{margin-top:4px}
 .room .shut{position:absolute;top:14px;right:14px;width:38px;height:38px;font-size:22px;line-height:1;background:none;border:1px solid var(--sl);border-radius:50%}.room .shut:hover{border-color:#f3cf9d}
 .room .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}

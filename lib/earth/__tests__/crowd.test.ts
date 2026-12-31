@@ -1,4 +1,4 @@
-import { aliveAt, crowdSure, crowdWords, fewAt, H, ofHeat, paintCrowd, partsAt, shareAt, toHeat, townsAt, W, YEARS } from '../crowd';
+import { aliveAt, crowdSure, crowdWords, fewAt, H, ofHeat, paintCrowd, partsAt, shareAt, spreadAt, toHeat, townsAt, W, YEARS } from '../crowd';
 
 const at = (d: Uint8Array, lat: number, lon: number) => d[(Math.floor((lat + 90) * 2) * W + Math.floor((lon + 180) * 2)) * 2];
 describe('the map of where people live', () => {
@@ -17,4 +17,9 @@ describe('the map of where people live', () => {
   it('has nobody living on the sea before the guesses begin', () => { for (const y of [-2_000_000, 1500, 2025, 2099]) expect(partsAt(y).find(p => p.id === 'sea')?.people).toBe(0); expect(partsAt(2400).find(p => p.id === 'sea')?.people).toBeGreaterThan(1e6); });
   it('reads its own colours back, on both scales', () => { for (const few of [false, true]) for (const v of [0.01, 1, 20]) expect(ofHeat(toHeat(v, few), few)).toBeCloseTo(v, 6); expect(fewAt(-10_000)).toBe(true); expect(fewAt(1)).toBe(false); });
   it('says how sure it is about the past', () => { expect(crowdSure(2300)).toBe(''); expect(crowdSure(2060)).toBe(''); /* the page about fact and play says it for all of them */ expect(crowdSure(-50_000)).toMatch(/sketch/); expect(townsAt(-10_000)).toBe(0); expect(townsAt(2025)).toBe(1); });
+  it('calls no land empty once people live everywhere', () => {
+    expect(spreadAt(1000)).toBe(0); expect(spreadAt(2025)).toBe(1); expect(spreadAt(2850)).toBe(1); const d = paintCrowd(2850), gobi = [43, 105] as const, none = new Uint8Array(d.length);
+    expect(crowdWords(d, ...gobi, false, spreadAt(2850), 'land')).not.toMatch(/Nobody/); expect(crowdWords(none, ...gobi, false, 1, 'land')).toBe('Only a few people, scattered far apart');
+    expect(crowdWords(none, 0, -140, false, 1, 'sea')).toBe('Open sea'); expect(crowdWords(none, 45, -100, true, spreadAt(-1_900_000), 'land')).toBe('Nobody lives here');
+  });
 });

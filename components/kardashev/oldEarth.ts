@@ -42,6 +42,8 @@ void main(){ vec3 p=normalize(vP); float px=max(length(dFdx(p)),length(dFdy(p)))
 }`;
 
 export interface OldEarth {
+  /** what lies at a spot today; null when the map was not to be read */
+  landAt(lat: number, lon: number): 'land' | 'sea' | null;
   mesh: THREE.Mesh;
   /** 0 = the Earth of people, 1 = this one */
   amount: number;
@@ -70,6 +72,7 @@ export function createOldEarth(geometry: THREE.BufferGeometry, water: THREE.Text
   const api: OldEarth = {
     mesh, amount: 0, haze: new THREE.Color().setRGB(...STYLE.green.haze), thick: 0.4, busy: false,
     set(view, instant) { want = view; if (instant) { api.amount = view ? 1 : 0; if (view) { const s = STYLE[view.look]; un.uHot.value = s.hot; } } },
+    landAt: (lat, lon) => (seas ? (seas[(Math.min(511, Math.max(0, Math.floor(((90 - lat) / 180) * 512))) * 1024 + (((Math.floor(((lon + 180) / 360) * 1024) % 1024) + 1024) % 1024)) * 4] < 128 ? 'land' : 'sea') : null),
     step(dt) {
       const go = dt >= 1 ? 1 : 1 - Math.exp(-dt * 3), to = want ? 1 : 0; let moving = Math.abs(api.amount - to) > 0.002;
       if (want) {

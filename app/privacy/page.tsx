@@ -28,8 +28,8 @@ export default function PrivacyPage() {
         <p>
           That data stays on the device you are using. It is not sent to a server, it does not
           follow you to another browser or another machine, and nobody else can read it. Clearing
-          your site data, or using a private window, removes it. The <b>Start over</b> control in
-          the top bar deletes the game you are in after you confirm. <b>Your game</b> writes everything into a file on your
+          your site data, or using a private window, removes it. <b>Start over</b>, under Settings in
+          the top bar, deletes the game you are in after you confirm. <b>Your game</b> writes everything into a file on your
           own computer when you ask for it, and reads such a file back. The file goes nowhere else.
         </p>
       </section>

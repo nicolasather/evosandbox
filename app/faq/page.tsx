@@ -39,7 +39,7 @@ const QA: { q: string; a: string; more?: { href: string; label: string } }[] = [
   },
   {
     q: 'Does it save my progress?',
-    a: 'In your own browser, yes, on the device you are using. It does not follow you to another device by itself, and clearing site data or using a private window will lose it. The button "Your game" in the top bar saves everything to a file, and opens such a file again on any computer. There is no account, and your game is not sent anywhere.',
+    a: 'In your own browser, yes, on the device you are using. It does not follow you to another device by itself, and clearing site data or using a private window will lose it. "Your game", under Settings in the top bar, saves everything to a file, and opens such a file again on any computer. There is no account, and your game is not sent anywhere.',
     more: { href: '/privacy', label: 'What is stored, exactly →' },
   },
 ];

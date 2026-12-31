@@ -1,3 +1,13 @@
+## An arm that obeys, things side by side, breaking news from everywhere (2026-12-31, night)
+- One arm: an order moves the joints. The message runs down the nerve, the muscles that do the work swell, glow and get a gold edge, everything else goes dark, and the eye turns to where it is seen best. Each of the seven limbs moves in its own way, or says why it cannot (`lib/life/moves.ts`). The muscles that open the hand had been left out of the model by mistake (a filter for "tensor" also caught "extensor"); they are there now.
+- One goes missing: whoever is brought back comes back, with those that went with it. The numbers had grown so slowly from nothing that the page took them for settled and stopped.
+- Scale: **Compare**. Two things side by side at one scale, up to four; put others beside them, take them away, drag them over one another, press a name to come near (`lib/scale/beside.ts`).
+- Breaking news: 237 little alarms instead of 27, from every age and part of the world, with two new kinds, "In the sky" and "Just in" (`tools/news/breaking.txt`). They come about every two minutes when nothing else happens; when all of an age are told they begin again.
+- The bar of the Earth tab shows the player's world and the real people of 2027 as two places.
+- Heat map: once people live everywhere (from 1950 on) no land is grey. Scattered is green, crowded is red, and the words at the pointer say so. Open sea is called that.
+- People in the drawn places are drawn too: plain colours, three steps of light, the light of the place on them, seen from behind as they look at what is there (`tools/people/flat.py`).
+- Top bar: one button, Settings, for sound, full screen, colours, the copy of the game and starting over. Explore shows names only; five places tell what they are once, on the first visit (`components/kardashev/Once.tsx`).
+
 ## Fewer things at once in the Earth tab (2026-12-31, evening)
 - Inside a body: the part one picks gets a gold edge and its name, the eye goes to it and the rest fades. The parts are behind one button (`components/kardashev/Fold.tsx`), as are the choices of One arm, Food chains and Homes.
 - Relatives: branches open where they stand and spread out; what one came through stays in sight. Drag, scroll, + and - move the eye (`life/spread.ts`).

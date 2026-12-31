@@ -141,28 +141,40 @@ function fire(g: G, x: number, y: number, s: number, t: number): void {
   for (const [c, k] of [['#ff7a24', 1], ['#ffb347', 0.68], ['#fff0b8', 0.36]] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(x - s * 0.32 * k, y - s * 0.08); g.quadraticCurveTo(x - s * 0.36 * k, y - s * 0.5 * k, x + Math.sin(t * 7 + k) * s * 0.08, y - s * k * (1 + 0.12 * Math.sin(t * 11 + k * 5))); g.quadraticCurveTo(x + s * 0.38 * k, y - s * 0.45 * k, x + s * 0.32 * k, y - s * 0.08); g.fill(); }
 }
 
-/* PEOPLE, in pictures made from real bodies (tools/people: MakeHuman, CC0; the spacesuit is NASA's). In a strip the pictures stand side by side; `m` = metres
+/* PEOPLE, real bodies drawn in the manner of the places, one colour for each piece of clothing and three steps of light (tools/people/flat.py: MakeHuman, CC0; the
+   spacesuit is NASA's). The light of the place is laid over them here, so that nobody looks glued on. In a strip the pictures stand side by side; `m` = metres
    from the top edge to the bottom edge, `foot` = where the ground is, as a share of the height. */
-const SHOTS = { stand: { n: 6, m: 1.98, foot: 0.963, w: 0.625 }, early: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, ape: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, astronaut: { n: 1, m: 2.08, foot: 0.965, w: 1 }, diver: { n: 8, m: 1.1, foot: 0.5, w: 2.1333 }, hand: { n: 1, m: 0.208, foot: 0.985, w: 0.65625 } } as const;
+const SHOTS = { stand: { n: 6, m: 1.98, foot: 0.985, w: 0.8125 }, early: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, ape: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, astronaut: { n: 1, m: 2.08, foot: 0.965, w: 1 }, diver: { n: 8, m: 1.1, foot: 0.5, w: 2.1333 }, hand: { n: 1, m: 0.208, foot: 0.985, w: 0.65625 } } as const;
 type Shot = keyof typeof SHOTS; const shots = new Map<Shot, HTMLImageElement>();
 /** the picture, once it is here; asked for when it is first wanted */
 function shot(k: Shot): HTMLImageElement | null { let i = shots.get(k); if (!i) { if (typeof Image === 'undefined') return null; i = new Image(); i.decoding = 'async'; i.src = `/people/${k}.webp`; shots.set(k, i); } return i.complete && i.naturalWidth > 0 ? i : null; }
+/** the same picture in the light of a place: its colours take on that of the air, and its right edge, where the sun or the fire is, is lit. Made once for each place */
+const lit = new Map<string, HTMLCanvasElement>();
+function inLight(k: Shot, name: SceneName): CanvasImageSource & { width: number; height: number } | null {
+  const i = shot(k); if (!i) return null; const id = `${k}:${name}`, had = lit.get(id); if (had) return had; const W = i.naturalWidth, H = i.naturalHeight, c = document.createElement('canvas'), e = document.createElement('canvas'); c.width = e.width = W; c.height = e.height = H; const g = c.getContext('2d'), q = e.getContext('2d'); if (!g || !q) return i;
+  const s = S[name], dark = GLOW[name] ?? 0, over = (op: GlobalCompositeOperation, fill: string, a: number) => { g.globalCompositeOperation = op; g.globalAlpha = a; g.fillStyle = fill; g.fillRect(0, 0, W, H); };
+  g.drawImage(i, 0, 0); over('multiply', name === 'space' ? '#e8eefa' : mix(s.low, '#ffffff', 0.3), 0.55 + 0.3 * dark); over('multiply', mix(s.top, '#ffffff', 0.35), 0.5 * dark); if (name !== 'space') over('source-over', mix(s.far, s.low, 0.5), 0.05 + 0.05 * dark); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(i, 0, 0);
+  const d = H * 0.0085; q.drawImage(i, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(i, -d, d * 0.35); q.globalCompositeOperation = 'source-in'; q.fillStyle = LAMP[name] ?? s.sun ?? mix(s.low, '#ffffff', 0.4); q.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.5 + 0.35 * dark; g.drawImage(e, 0, 0); g.globalAlpha = 1;
+  if (lit.size > 24) lit.clear(); lit.set(id, c); return c;
+}
+/** how dark a place is, and what shines there */
+const GLOW: Partial<Record<SceneName, number>> = { camp: 1, cave: 1, ash: 0.75, room: 0.7, night: 1, lava: 1, storm: 0.5, sea: 0.5 }, LAMP: Partial<Record<SceneName, string>> = { camp: '#ffa552', cave: '#ff9a45', ash: '#ff9a55', lava: '#ff7a2c', room: '#ffc480', night: '#a9c4f0', space: '#ffffff', sea: '#9be4ee' };
 /** draws picture `f` of a strip with its foot (or its middle) at x, y */
-function put(g: G, k: Shot, f: number, x: number, y: number, u: number, grow = 1): boolean {
-  const i = shot(k), q = SHOTS[k]; if (!i) return false; const h = q.m * u * grow, w = h * q.w, sw = i.naturalWidth / q.n; g.imageSmoothingQuality = 'high'; g.drawImage(i, sw * (f % q.n), 0, sw, i.naturalHeight, x - w * (k === 'stand' || k === 'early' || k === 'ape' ? 0.565 : 0.5), y - h * q.foot, w, h); return true;
+function put(g: G, k: Shot, f: number, x: number, y: number, u: number, name: SceneName, grow = 1): boolean {
+  const i = inLight(k, name), q = SHOTS[k]; if (!i) return false; const h = q.m * u * grow, w = h * q.w, sw = i.width / q.n; g.imageSmoothingQuality = 'high'; g.drawImage(i, sw * (f % q.n), 0, sw, i.height, x - w * (k === 'stand' ? 0.42 : k === 'early' || k === 'ape' ? 0.565 : 0.5), y - h * q.foot, w, h); return true;
 }
 /** a person, 1.75 m: `u` = pixels to a metre. `kin`: one of our early relatives, `tall` metres high; those who walked like us from below, and wore something, look otherwise than the first ones */
 function person(g: G, x: number, y: number, u: number, t: number, name: SceneName, tall = MAN, kin?: 'early' | 'ape'): void {
   const H = tall * u; if (H < 9) { g.fillStyle = kin ? '#8a5c40' : '#f3cf9d'; g.fillRect(x - Math.max(1, H * 0.13), y - Math.max(2, H), Math.max(2, H * 0.26), Math.max(2, H)); return; }
-  if (name === 'sea' && !kin) { put(g, 'diver', Math.floor(t * 5) % 8, x, y - H * 0.5 + Math.sin(t) * H * 0.04, u); return; }
+  if (name === 'sea' && !kin) { put(g, 'diver', Math.floor(t * 5) % 8, x, y - H * 0.5 + Math.sin(t) * H * 0.04, u, name); return; }
   g.fillStyle = 'rgba(0,0,0,.26)'; g.beginPath(); g.ellipse(x + H * 0.04, y, H * 0.19, H * 0.026, 0, 0, 6.283); g.fill();
-  if (kin) { put(g, kin, 0, x, y, u, tall / 1.7); return; }
-  if (name === 'space' || name === 'lava') { put(g, 'astronaut', 0, x, y, u); return; }
-  // now and then he lifts an arm and waves
-  const c = (t + 6) % 17, f = c < 2.6 ? (c < 0.16 ? 1 : c < 0.32 ? 2 : c > 2.44 ? 1 : c > 2.28 ? 2 : [3, 4, 5, 4][Math.floor(c * 7) % 4]) : 0; put(g, 'stand', f, x, y, u);
+  if (kin) { put(g, kin, 0, x, y, u, name, tall / 1.7); return; }
+  if (name === 'space' || name === 'lava') { put(g, 'astronaut', 0, x, y, u, name); return; }
+  // one looks at what there is to see; now and then one turns one's head, or points at it
+  const c = (t + 6) % 19, f = c < 2.8 ? (c < 0.14 ? 2 : c < 0.28 ? 3 : c > 2.66 ? 2 : c > 2.52 ? 3 : 4) : c > 10 && c < 11.6 ? 1 : 0; put(g, 'stand', f, x, y, u, name);
 }
 /** a hand, 18 cm, for what is smaller than a hand */
-const hand = (g: G, x: number, y: number, u: number): void => { put(g, 'hand', 0, x, y, u); };
+const hand = (g: G, x: number, y: number, u: number, name: SceneName): void => { put(g, 'hand', 0, x, y, u, name); };
 
 function measure(g: G, d: string, x: number, y: number, s: number): number {
   g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = 'rgba(20,26,36,.62)'; let w = s * 0.4; g.lineJoin = 'round';
@@ -212,7 +224,7 @@ export function createGround2d(canvas: HTMLCanvasElement, free: () => { x0: numb
           if (name !== 'sea') { g.fillStyle = `rgba(0,0,0,${up ? 0.13 : 0.24})`; g.beginPath(); g.ellipse(x + iw * 0.5, gy + h * 0.012, iw * 0.44, Math.min(h * 0.012, iw * 0.08), 0, 0, 6.283); g.fill(); }
           if (pic) g.drawImage(pic.canvas, x, y, iw, ih); else drawShape(g, q.shape, x, y + ih, q.scale * u, t); ruler(x, x + iw, y, y + ih); } }
       function ruler(a: number, b: number, top: number, low: number) { const [kind, v] = what.beast!.s, flat = kind === 'l' || kind === 'w', words = `${metres(v)} ${kind === 's' ? 'to the shoulder' : kind === 't' ? 'tall' : kind === 'w' ? (what.beast!.shape === 'drone' ? 'wide' : 'from wing to wing') : 'long'}`; g.strokeStyle = '#f3cf9d'; g.lineWidth = 2.5; g.beginPath(); if (flat) { const y = top - 14; g.moveTo(a, y - 6); g.lineTo(a, y + 6); g.moveTo(a, y); g.lineTo(b, y); g.moveTo(b, y - 6); g.lineTo(b, y + 6); g.stroke(); text(words, (a + b) / 2, y - 12, 18, 'center', '#f3cf9d', true); } else { const x = a - 10, y = low - Math.abs(v * u); g.moveTo(x - 6, low); g.lineTo(x + 6, low); g.moveTo(x, low); g.lineTo(x, y); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.stroke(); text(words, x - 4, y - 12, 18, 'left', '#f3cf9d', true); } }
-      if (small && what.beast) { const b = what.beast, v = b.s[1], cx = x0 + wide * 0.52, q = bodyOf(b), flat = b.s[0] === 'l' || b.s[0] === 'w', pic = b.img && flat && b.img.height / b.img.width < (q.h / q.w) * 2.1 ? b.img : undefined, iw = pic ? v * u : q.w * u, ih = pic ? (iw * pic.height) / pic.width : q.h * u; g.fillStyle = 'rgba(8,10,14,.35)'; g.fillRect(0, 0, w, h); hand(g, x0 + wide * 0.26, gy, u); text('Your hand', x0 + wide * 0.26, gy + 24, 16, 'center'); if (pic) g.drawImage(pic.canvas, cx, gy - ih, iw, ih); else drawShape(g, q.shape, cx, gy, q.scale * u, t); ruler(cx, cx + iw, gy - ih, gy); }
+      if (small && what.beast) { const b = what.beast, v = b.s[1], cx = x0 + wide * 0.52, q = bodyOf(b), flat = b.s[0] === 'l' || b.s[0] === 'w', pic = b.img && flat && b.img.height / b.img.width < (q.h / q.w) * 2.1 ? b.img : undefined, iw = pic ? v * u : q.w * u, ih = pic ? (iw * pic.height) / pic.width : q.h * u; g.fillStyle = 'rgba(8,10,14,.35)'; g.fillRect(0, 0, w, h); hand(g, x0 + wide * 0.26, gy, u, name); text('Your hand', x0 + wide * 0.26, gy + 24, 16, 'center'); if (pic) g.drawImage(pic.canvas, cx, gy - ih, iw, ih); else drawShape(g, q.shape, cx, gy, q.scale * u, t); ruler(cx, cx + iw, gy - ih, gy); }
       else {
         // what everybody knows the height of
         if (fig && fig.k !== 'crater' && fig.m > 6 && !(fig.k === 'thing' && ['l', 'w'].includes(thingShape(fig.l)?.kind ?? ''))) { const all = beside(fig.m), list = wide < 460 ? all.slice(-1) : all, a = smooth((whole - 0.35) / 0.5); if (a > 0) { g.save(); g.globalAlpha = a; let x = x0 + wide * 0.24; list.forEach((q, i) => { const px = q.m * u, half = { mount: 1.15, pyramid: 0.8, house: 0.52, oak: 0.4, giraffe: 0.35, liberty: 0.17, eiffel: 0.2, burj: 0.12, plane: 0, balloon: 0 }[q.d]! * px; const room = Math.max(half, 46); if ((i || fig.k === 'thing') && x + room * 1.3 > (fig.k === 'thing' ? x0 + wide * 0.56 : x1)) return; const cx = Math.min(x1 - Math.min(room, wide * 0.3), x + room); measure(g, q.d, cx, gy, px); const line = `${q.n}, ${metres(q.m)}`; g.font = '600 15px ui-sans-serif, system-ui, sans-serif'; const half2 = g.measureText(line).width / 2 + 4; text(line, Math.max(x0 + half2, Math.min(x1 - half2, cx)), Math.max(24, gy - px - 12 - (i % 2) * 2), 15, 'center'); x = cx + room + 8; }); g.restore(); } }

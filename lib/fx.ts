@@ -109,7 +109,8 @@ export function installImmersiveTop(): () => void {
   /* How the last thing in the bar was reached. A button that was only clicked keeps the focus: that must not hold the bar down once the mouse has left
      (owner, 31/12/2026). Whoever came with the keyboard, or is typing in the search box, keeps it. */
   let keys = false;
-  const held = (t: HTMLElement) => { const a = document.activeElement as HTMLElement | null; return !!a && t.contains(a) && (keys || a.matches('input,textarea,select')); };
+  /* an open list of settings holds it too, for its pointer is then below the bar */
+  const held = (t: HTMLElement) => { if (t.querySelector('[data-holds-top]')) return true; const a = document.activeElement as HTMLElement | null; return !!a && t.contains(a) && (keys || a.matches('input,textarea,select')); };
   const hide = () => { window.clearTimeout(hideTimer); hideTimer = 0; root.classList.remove('top-show'); };
   const hideSoon = (ms = TOP_LEAVE_MS) => {
     if (hideTimer) return; // it is on its way out already: moving on must not put it off

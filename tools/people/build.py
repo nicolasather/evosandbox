@@ -198,7 +198,7 @@ def stage(who):
     for m in ms: m.v[:, 1] -= lo
     blend_in(ms, k); bpy.ops.export_scene.gltf(filepath=f'{TMP}/{who}.glb', export_format='GLB', export_yup=True, export_image_format='WEBP', export_image_quality=86, export_apply=True); print(who, os.path.getsize(f'{TMP}/{who}.glb') // 1024, 'KB', sum(len(m.f) for m in ms), 'faces')
 
-# ---- pictures for the drawn scenes (components/kardashev/ground2d.ts): rendered from the bodies above and from NASA's spacesuit ----
+# ---- pictures for the drawn scenes (since 31/12/2026 flat.py draws them anew in the manner of the scenes: run it afterwards): rendered from the bodies above and from NASA's spacesuit ----
 def light(w, h, samples=20):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = samples; s.cycles.use_denoising = True; s.render.resolution_x, s.render.resolution_y = w, h; s.render.film_transparent = True; s.view_settings.view_transform = 'Standard'; wd = bpy.data.worlds.new('w'); s.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes['Background']; bg.inputs[0].default_value = (.8, .87, 1, 1); bg.inputs[1].default_value = .75
     for e, rx, rz, c in ((2.7, .85, .75, (1, .95, .87)), (.9, 1.2, -2.5, (.75, .85, 1))): l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.angle = .15; l.color = c; o = bpy.data.objects.new('s', l); o.rotation_euler = (rx, 0, rz); s.collection.objects.link(o)

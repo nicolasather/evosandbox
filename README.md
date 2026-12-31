@@ -305,7 +305,8 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
 - Languages: `tools/language/stories.txt` and `build.py` -> `public/language/all.bin`, `data/language/stories.json`; page in `components/language`.
 - Why is it so quiet: `lib/kardashev/quiet.ts` (words), `components/kardashev/quietsky/plays.ts` (what happens on the galaxy, and the one thing one can turn in each).
   It is a guest of `components/galaxy/engine.js` (`guest`, `bare`): it draws among the stars at true distances. `Sky.tsx` is the flat stand-in without WebGL.
-- Funny news: `tools/news/funny.txt`, then `python3 tools/news/build_funny.py`. The first 64 lines and the alarms are edited in `data/news/funny.json` itself.
+- People in the drawn places (`components/kardashev/ground2d.ts`): `python3 tools/people/flat.py` (after `build.py pictures`, whose photographs it replaces). The arm and its movements: `tools/life/arm.py`, `lib/life/moves.ts`.
+- Funny news: `tools/news/funny.txt`, then `python3 tools/news/build_funny.py`. The small alarms (breaking news): `tools/news/breaking.txt`, same command. The first 64 lines, the first 27 alarms and the remarks are edited in `data/news/funny.json` itself.
 - `lib/earth/goto.ts`: the way into the Earth tab from elsewhere in the game (a place in the news, an animal, a planet).
 - `data/earth/world.json`: the rest of it, built by `python3 tools/earth/build.py` from the text files beside it (change those, never the
   json): the place, ground and size behind every fact and animal, kinds of humans and who they are to us, the time before people
