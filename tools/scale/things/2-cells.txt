@@ -1,0 +1,137 @@
+Insulin|3e-9|protein:blob,51,#7fc8ff|It tells your cells to open the door for sugar.|In 1922 it woke dying children from a coma within minutes.
+Egg white: lysozyme|4e-9|protein:blob,129,#ffd98a|It cuts open the walls of bacteria. It is in tears, too.|Alexander Fleming found it when a drop from his nose fell on a dish.
+The glow of a jellyfish|4.2e-9|protein:barrel,238,#6dff9a|A barrel with a lamp in it. Today it lights up whatever biologists want to see.|It got a Nobel prize in 2008.
+Adrenaline's lock on a cell|5e-9|protein:bundle,7,#c89bff|Seven coils through the wall of a cell. A third of all medicines act on such locks.|Smell, taste and sight use the same design.
+A microtubule's brick|8e-9|protein:blob,440,#8fe0c0|Two of these snap together, thousands in a row, and make the rails in your cells.|Taxol, from the yew tree, freezes them, and so stops cancer cells from dividing.
+A vault|7e-8|protein:cage,39,#d0b070|A hollow barrel in nearly all your cells. Nobody knows what it is for.|It was seen for the first time in 1986.
+An antibody|1.2e-8|protein:y,1300,#ff9fb0|A Y with two hands. It grips one kind of intruder and no other.|You can make some trillion different ones.
+The wheel of life: ATP synthase|2e-8|protein:motor,20,#ffb86b|A turbine in the wall of your power stations. It turns over 100 times a second.|It makes three units of fuel with each turn.
+The iron store: ferritin|1.2e-8|protein:cage,24,#c98a5a|A hollow ball that holds up to 4,500 atoms of iron.|It keeps iron from rusting you from inside.
+A walking motor: kinesin|6e-8|protein:walker,2,#7fd0ff|It walks on two feet along a rail and pulls a sack a thousand times its size.|A hundred steps a second, each eight millionths of a millimetre.
+The gene scissors: CRISPR|1.5e-8|protein:blob,1368,#9b8bff|It reads twenty letters and cuts exactly there.|Since 2023 it has healed people of sickle cells.
+The cell's shredder|1.7e-8|protein:barrel,28,#ff8f8f|What is broken goes in at one end and comes out as crumbs.|It tears up its own weight in protein every few minutes.
+A bead on the string: nucleosome|1.1e-8|protein:spool,8,#ffcf6b|DNA is wound on it almost twice. You have some 30 million of them in each cell.|How tightly it is wound decides which genes are read.
+The leaf's worker: RuBisCO|1.3e-8|protein:cage,16,#7ac943|It takes carbon out of the air. It is the most common protein on Earth.|It is slow, and one time in four it grabs the wrong gas.
+Collagen|3e-7|protein:rope,3,#ffe3d0|Three strands in a rope. It holds together your skin, bones and teeth.|A third of the protein in you is this one. Boiled, it is jelly.
+A thread of muscle: actin|3.6e-8|protein:helixrod,14,#ff7a6b|Muscles pull by climbing along such threads.|The same threads let an amoeba crawl.
+A drop of fat in milk|3e-6|cell:drop,#fff3cf|Milk is white because such drops scatter the light.|Shaken long enough they join, and that is butter.
+A pit on a CD|8e-7|chip:pits|One dent in five kilometres of track.|A disc for music holds some six billion places like this.
+A modern memory cell|2e-8|chip:cell|A few electrons in a trap: one bit.|On a card like a fingernail there are trillions.
+A transistor of 1971|1e-5|chip:old|The first processor had 2,300 of them. A red blood cell would cover one.|A new one has fifty million times as many.
+Smoke from a cigarette|3e-7|grain:puff,#9a9a9a|So small that it hangs in the air for hours.|It holds more than 7,000 substances.
+Soot|1e-6|grain:puff,#2a2a2c|Balls of carbon that stuck together in a flame.|It darkens snow, and the snow melts sooner.
+The virus of polio|3e-8|virus:ico,3,#e8a86b|A bare box with 7,500 letters of text. It once made 20,000 children lame every year in the US alone.|Two of its three kinds are gone for ever.
+A cold: rhinovirus|3e-8|virus:ico,3,#8fb7ff|It likes 33 degrees, the warmth of your nose.|There are at least 160 kinds, so you never finish with it.
+Hepatitis B|4.2e-8|virus:coat,#ffd27a,#d98a4a,60,.05|One of the smallest viruses with a coat of its own.|The vaccine against it was the first against a cancer.
+The stomach bug: norovirus|3.8e-8|virus:ico,3,#b9e07a|Fewer than twenty are enough to make you ill.|Alcohol gel does not harm it. Soap washes it off.
+Yellow fever, dengue, Zika|5e-8|virus:coat,#e6c35a,#b88a2a,90,.02|Smooth balls that ride in mosquitoes.|Dengue is called breakbone fever.
+HPV, the wart virus|5.5e-8|virus:ico,7,#e59ac0|Nearly everybody meets it. Some kinds cause cancer years later.|Where girls are vaccinated, that cancer almost disappears.
+Rotavirus|7.5e-8|virus:wheel,#a8c8ff|It looks like a wheel, and so it got its name.|Before the vaccine it killed half a million children a year.
+Rubella|7e-8|virus:coat,#c9b6ff,#8f6ad8,80,.06|Mild for children, terrible for the unborn.|The Americas have been free of it since 2015.
+An adenovirus|9e-8|virus:ico,25,#ffc46b,fibre|Twenty sides, and a feeler at each corner.|Emptied and refilled, it carried vaccines against COVID-19.
+Influenza|1e-7|virus:coat,#ff9d7a,#ffe08a,150,.12|Two kinds of spikes: one to get in, one to get out. H1N1 is their number.|It mixes its genes in pigs and birds, and so comes back every year.
+HIV|1.2e-7|virus:coat,#9fd08a,#ff6b7a,14,.1|It writes itself into the genes of the very cells that should fight it.|With today's pills people with it live as long as others, and pass it to nobody.
+Herpes|2e-7|virus:coat,#d8c0ff,#8a78c8,160,.06|It hides in your nerves for life and waits for a bad day.|Two of three people carry it.
+Measles|1.8e-7|virus:coat,#ffb0a0,#c85a4a,200,.07|One ill person infects up to 18 others.|It makes the body forget what it had learned about other germs.
+Rabies|1.8e-7|virus:bullet,#e8d08a|Shaped like a bullet. It climbs along the nerves to the brain.|Vaccinated in time, even after the bite, nearly everybody lives.
+Tobacco mosaic virus|3e-7|virus:rod,#a8e08a|The first virus ever found, in 1892. It spots the leaves of tobacco.|It can be dried to crystals and still be infectious.
+Smallpox|3.5e-7|virus:brick,#c8a070|It killed 300 million people in the twentieth century alone. In 1980 it was gone.|It is the only human disease that people have wiped out.
+Ebola|9.7e-7|virus:worm,#ff8a5a|A thread with a crook at its end.|It seems to live quietly in fruit bats.
+A virus as a thread: M13|9e-7|virus:hair,#9fe0ff|It makes bacteria spin it out without killing them.|People have built batteries with it.
+A giant virus: Mimivirus|7.5e-7|virus:giant,#c0a8ff|So large that it was taken for a bacterium for eleven years.|It has viruses of its own that make it ill.
+Pandoravirus|1e-6|virus:jar,#b0b8c8|A jar with an opening. Nine tenths of its genes are like nothing else known.|One was woken after 48,500 years in frozen soil.
+The smallest life: Mycoplasma|3e-7|germ:blob,#e8b0d0|Barely 500 genes and no wall. It could hardly be smaller and still live.|In 2016 people built one with even fewer.
+A nanobe-sized archaeon|4e-7|germ:ball,#ffd08a|It rides on another microbe in boiling water.|Archaea look like bacteria, but are closer to you.
+Violet light, one wave|4e-7|wave:#8a4dff,2|The shortest that we can see. Bees see further.|Some flowers have landing marks that only they can see.
+Red light, one wave|7e-7|wave:#ff3b2f,2|The longest that we can see. It passes through your hand.|Hold a torch to your fingers and you see it.
+Bluetooth-warm: infrared|1e-5|wave:#c23a2a,2|You shine in it all the time. Snakes can see you by it.|All the warmth of your body leaves as such waves.
+Staphylococcus|1e-6|germ:bunch,#ffc857|It sits on one skin in three and mostly does nothing.|Some have learned to survive nearly every antibiotic.
+Streptococcus|6e-6|germ:chain,#7fc4ff|Balls in a chain. They give sore throats, and holes in cheese.|One of them eats your teeth, if you feed it sugar.
+Yoghurt's maker|4e-6|germ:rod,#fff0d0,0|Lactobacillus turns milk sugar into acid, and milk becomes thick.|A spoon holds more of them than there are people.
+The ulcer germ: Helicobacter|3e-6|germ:spiral,#b8d88a,6|It lives in the acid of the stomach. Barry Marshall drank a glass of it to prove that it makes ulcers.|He fell ill, cured himself, and got the Nobel prize.
+Cholera|2.5e-6|germ:comma,#e0c090,1|A comma with one tail. In 1854 John Snow stopped it by taking off the handle of a pump.|It killed Tchaikovsky, as is generally believed.
+Tuberculosis|3e-6|germ:rod,#d8b0a0,0|A slow germ in a coat of wax. It has killed about a billion people in 200 years.|A quarter of all people carry it asleep.
+Anthrax|5e-6|germ:chain,#c8b8a0,rod|It waits in the soil as a spore for decades.|Louis Pasteur vaccinated sheep against it before a crowd, and won.
+Legionella|2e-6|germ:rod,#c0e0c8,1|It lives in warm water pipes and rides on the mist of showers.|It was found after a meeting of old soldiers in 1976.
+Plague|2e-6|germ:rod,#e09080,0|It killed a third of Europe in five years. It rode on fleas.|Today simple antibiotics cure it.
+Syphilis|1e-5|germ:screw,#e8d8ff|A corkscrew that bores through skin.|Nobody can grow it in a dish for long.
+Salmonella|2.5e-6|germ:rod,#ffb48a,9|It sits in raw eggs and chicken. Seventy degrees kill it.|Some are bred to hunt cancer.
+A bacterium with a compass|2.5e-6|germ:rod,#b0c8e8,2,chain|It has a chain of iron crystals in it and always knows where north is.|That tells it which way is down in the mud.
+The maker of our air|5e-6|germ:chain,#4fc46a|Blue-green algae invented the trick with light and filled the air with oxygen.|They are still there in every leaf: the green grains are their children.
+The hidden sea star: SAR11|7e-7|germ:comma,#a0d8ff,0|Perhaps the most common living thing of all: some 10^28 of them in the sea.|Nobody noticed it until 1990.
+A spore|1e-6|germ:spore,#d8c8a0|A bacterium in its bunker. It outlasts boiling, drying and space.|Some were woken after millions of years, or so it is claimed.
+The boiling-water bug|6e-6|germ:rod,#ff9a6b,0|From a hot spring in Yellowstone. Its enzyme copies DNA in every laboratory.|Without it there would be no PCR test.
+A yeast cell|5e-6|cell:bud,#f0dcae|It makes bread rise and beer foam, with a bud on its side.|Its genes and ours are a third alike.
+A blood platelet|2.5e-6|cell:platelet,#ffd0b0|It has no core. When a vessel tears, it grows arms and shuts the hole.|You make a hundred billion a day.
+A mitochondrion|2e-6|cell:mito,#ff8a5a|The power station of the cell. It was a bacterium once, and moved in.|You have it from your mother alone.
+A chloroplast|6e-6|cell:chloro,#5cc24a|The green grain that eats light.|A sea slug steals them from algae and lives off the sun for months.
+The core of a cell|6e-6|cell:core,#8a7aff|The library. Everything you are is written here, in two metres of thread.|It has some 2,000 gates.
+The Y chromosome|2.5e-6|cell:chromy,#ff9ac0|Small, and it has lost most of its genes.|It passes from father to son almost unchanged for 200,000 years.
+The X chromosome|7e-6|cell:chrom,#8ab0ff|Women have two and switch one off in each cell.|A tortoiseshell cat shows which: the patches are the choice.
+Talcum powder|1e-5|grain:flake,#f4f0ea|Flakes that slide over each other. The softest mineral.|You can scratch it with a fingernail.
+Clay|2e-6|grain:flake,#c08a5a|Plates so thin that water makes them slide. That is why clay can be shaped.|Bricks, cups and the first writing were made of it.
+A drop in a cloud|1.5e-5|drop:cloud|It falls so slowly that a breath holds it up.|A million of them make one drop of rain.
+A drop of a sneeze|1e-4|drop:clear|A sneeze throws out some 40,000 of them.|The large ones fall within two metres.
+Fine dust|2.5e-6|grain:rough,#8a8378|Small enough to reach the bottom of your lungs.|Tyres and brakes make more of it today than exhausts do.
+Dust from the Sahara|2e-5|grain:rough,#c98a4a|It crosses the Atlantic and feeds the Amazon forest.|About 180 million tonnes leave Africa each year.
+A grain of silt|3e-5|grain:rough,#a08a6a|What makes the Red River red.|Floods of it made the fields that fed the first cities.
+A white blood cell|1.2e-5|cell:white,#e8e0ff|It crawls after bacteria and swallows them.|A drop of blood holds some hundreds of thousands.
+A big eater: macrophage|2.1e-5|cell:amoeba,#d0c0ff|It eats dead cells, dirt and germs, up to a hundred bacteria.|A tattoo stays because these hold the ink.
+A sperm cell|5.5e-5|cell:sperm,#e8f4ff|A head, a motor and a tail. The journey is a thousand times its own length.|Two or three hundred million start. One arrives.
+A cell of the liver|2.5e-5|cell:hex,#c87a5a|It does some 500 different jobs.|Cut away two thirds of a liver, and it grows back in weeks.
+A cell of the skin|3e-5|cell:flat,#e8b898|Flat, dry and dead: your outer wall.|You lose some 30,000 every minute.
+The body of a nerve cell|2e-5|cell:neuron,#ffd27a|One of 86 billion. It listens to thousands of others and then says yes or no.|Some have a thread a metre long.
+A rod in your eye|5e-5|cell:rod,#b088ff|One single grain of light is enough for it.|You have 120 million of these, and six million for colour.
+A hair cell of the ear|3e-5|cell:haircell,#9fd8c8|A tuft of hairs that bends by the width of an atom, and you hear a whisper.|They never grow back. Loud music breaks them.
+A taste bud|5e-5|cell:bud2,#ff9a8a|Fifty to a hundred cells in an onion shape. You have some 5,000.|Catfish have them all over their skin.
+A cell of fat|1e-4|cell:fat,#ffe08a|One big drop with a thin skin. When you lose weight they do not go, they shrink.|Each lives for about ten years.
+A leaf's mouth|4e-5|cell:stoma,#6fc05a|Two cells that open and close. Here the leaf breathes in and water goes out.|About a tenth of all water in the air came out of such holes.
+A cell of an onion|2.5e-4|cell:brick,#d8c0e8|The first cells that most pupils see.|The gas that makes you cry is made only when it breaks.
+A grain of starch|5e-5|grain:egg,#f8f4e8|Sugar in store. Rice, bread and noodles are full of them.|Heated in water they burst, and the sauce gets thick.
+A forget-me-not's pollen|6e-6|pollen:peanut,#f0e6a0|One of the smallest there are.|It lasts for thousands of years in mud and tells what once grew there.
+Birch pollen|2.2e-5|pollen:three,#f0d880|One catkin throws five million of them into the air.|One in five people sneezes because of it.
+Sunflower pollen|3.5e-5|pollen:spiky,#ffc02e|Spikes, so that it holds fast in the fur of a bee.|A bee carries it home in baskets on its legs.
+Pine pollen|6e-5|pollen:wings,#f0e0a0|With two balloons. It flies for hundreds of kilometres.|In spring it lies as yellow powder on puddles.
+Pumpkin pollen|2e-4|pollen:big,#f8b830|One of the largest. You can just see a single grain.|Only bees can carry it. The wind cannot.
+A spore of a mushroom|1e-5|pollen:smooth,#8a6a4a|A mushroom drops billions in a few days.|They can start rain: drops form on them.
+A round diatom|1e-4|diatom:round,#d8e8b0|An alga in a box of glass. Every fifth breath comes from such.|Dynamite was made safe with their shells.
+A long diatom|1.5e-4|diatom:boat,#e0d890|It glides through the water like a ship without oars.|Victorian gentlemen laid pictures out of them under the microscope.
+A star of diatoms|9e-5|diatom:star,#c8e0a0|Glass needles that hold together at the ends.|When they die they rain down to the sea floor.
+The makers of chalk|1e-5|diatom:wheels,#f8f8f4|Algae with shields of chalk. The white cliffs of Dover are made of them.|Their blooms can be seen from space.
+A radiolarian|2e-4|diatom:cage,#e8f0ff|A lattice of glass round one cell. Ernst Haeckel drew hundreds.|A chandelier in Monaco was made after one.
+A foraminifer|5e-4|diatom:chambers,#f0e4d0|A shell with room after room. The pyramids are built of their larger cousins.|From them we know how cold the ice ages were.
+Star sand|1.5e-3|diatom:starsand,#f4e8d0|On some Japanese beaches the sand is little stars. Each was one living cell.|The tale says they are children of the North Star.
+Euglena|5e-5|protist:euglena,#6fc850|Half plant, half animal: it eats light by day and swims after food at night.|It has a red eye spot.
+Chlamydomonas|1e-5|protist:chlamy,#7ad060|A green ball that swims breaststroke.|Some of its genes gave a blind man back a little sight.
+Volvox|5e-4|protist:volvox,#7fd860|A ball of up to 50,000 cells that roll through the pond together.|Some only swim, some only have children: the beginning of a body.
+Stentor, the trumpet|1e-3|protist:trumpet,#5fa8d8|One cell, a millimetre tall. Cut it up and each piece grows whole again.|It learns to ignore what does not hurt it.
+A bell animal|1.5e-4|protist:bell,#d8e8f0|It sits on a stalk that snaps back like a spring, faster than a blink.|Van Leeuwenhoek watched them for hours.
+An amoeba|5e-4|cell:amoeba,#c8d8e8|It flows. Where it wants to go it grows a foot.|One kind has 200 times as much DNA as you.
+The malaria parasite|1.5e-6|cell:drop,#b89aff|It changes its coat again and again so that the body never knows it.|It still kills over half a million people a year.
+Sleeping sickness|2.5e-5|protist:ribbon,#a8a0e8|A ribbon that swims between blood cells. The tsetse fly brings it.|It turns night and day round.
+The sun animal|2e-4|protist:sun,#f0f4e0|A ball with rays. What touches one sticks.|The rays are stiff and still flow.
+A placozoan|1e-3|protist:flat,#e8e8f0|The simplest animal: a flat crumb without mouth, nerves or front.|It was found on the glass of an aquarium in 1883.
+A thread of spider silk|4e-6|thread:smooth,#f0f0e8|Weight for weight stronger than steel, and it stretches.|A thread round the Earth would weigh as much as a bar of soap.
+A thread of silk|1.2e-5|thread:smooth,#fff4e0|One cocoon is a single thread of up to a kilometre.|China kept the secret for 3,000 years.
+A thread of cotton|1.8e-5|thread:twist,#fbf8f0|A dead, twisted tube. Because it is hollow it soaks up water.|One boll has half a million.
+A thread of wool|2.5e-5|thread:scales,#f0e6d4|Scales like roof tiles. They hook together when washed too hot.|A Merino sheep grows 8,000 km of it a year.
+A thread of nylon|2e-5|thread:smooth,#d8e4f4|Coal, air and water, said the advertisement in 1938.|In the first year women bought 64 million pairs of stockings made of it.
+A glass fibre for the internet|1.25e-4|thread:glass,#a8d8ff|Light runs through it round the world. One hair of glass can carry a hundred million calls.|Its core is only 9 thousandths of a millimetre wide.
+A sheet of paper, on edge|1e-4|thread:paper,#f8f4ea|Fold it 42 times, and it would reach the Moon.|The record is twelve folds.
+The edge of a razor|5e-7|tool:edge|Sharp means thin: here only a few thousand atoms.|A flake of obsidian can be even thinner. Surgeons have used it.
+The tip of a pin|1e-4|tool:pin|To a bacterium it is a mountain.|A million of them would have room on it.
+A point of a screen|2.5e-4|chip:pixel|Red, green and blue. Put a drop of water on it and you see them.|All colours are made in your head out of these three.
+A grain of ink from a laser printer|7e-6|grain:rough,#1d1d22|Plastic powder that is melted onto the paper.|That is why pages come out warm.
+A grain of moon dust|7e-5|grain:rough,#77736c|Sharp as glass, because no wind ever rounded it.|Apollo's astronauts said it smells of gunpowder.
+A micrometeorite|3e-4|grain:melt,#3a3632|Dust from space, melted to a ball in the air. It lies on every roof.|Some 5,000 tonnes come down each year.
+A grain of fine sugar|3e-4|grain:cube,#ffffff,clear|Clear as glass. It only looks white because there are many.|One spoon has more than ten thousand.
+A grain of salt|3e-4|grain:cube,#f8fbff,clear|A cube, because its atoms sit in cubes.|Roman soldiers were given money for it: that is where salary comes from.
+A dust mite|3e-4|spider:mite,#e8dcc0|It eats the skin that you lose, and lives in your pillow.|What people are allergic to is what it leaves behind.
+The mite in your eyelashes|2.5e-4|spider:demodex,#e8d4b8|It lives head down beside the hairs of nearly every adult.|It comes out at night to walk, at a centimetre an hour.
+A rotifer|3e-4|protist:rotifer,#d0e4e8|A wheel of hairs brings the food in. One kind has had no males for 50 million years.|One woke up after 24,000 years in frozen soil.
+The smallest insect|1.4e-4|bug:fairyfly,#8a6a3a|A wasp smaller than a slipper animal. The male has neither eyes nor wings.|A cousin of it manages with 7,400 nerve cells, nearly all without a core.
+A worm that science loves|1e-3|worm:thin,#f0ece0|C. elegans has exactly 959 cells, and we know every one.|Some lived through the crash of the space shuttle Columbia.
+The first seconds of you: eight cells|1.3e-4|cell:morula,#ffd8c8|Three days after the beginning. Each of the eight could still become a whole person.|Twins are made about now, or a little later.
+An embryo at five days|2e-4|cell:blasto,#ffd0c0|A hollow ball. The heap inside will be you, the wall the placenta.|Now it hatches out of its shell.
+The largest bacterium|1e-2|germ:giantthread,#f4f0e0|You can pick it up with tweezers. It was found on mangrove leaves in the Caribbean.|It is as if you met a person as tall as Everest.
+The sulphur pearl|5e-4|germ:pearls,#e8f4ff|A bacterium as large as a full stop, with sulphur that shines like pearls.|It holds its breath with a store of nitrate.

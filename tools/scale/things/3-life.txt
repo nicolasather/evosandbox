@@ -1,0 +1,159 @@
+A flea|3e-3|bug:flea|It jumps a hundred times its own length, thrown by a spring of rubber in its legs.|It speeds up faster than a rocket.
+A head louse|3e-3|bug:louse|Its claws fit exactly round a human hair.|Our lice tell when people began to wear clothes: some 100,000 years ago.
+A bed bug|5e-3|bug:bedbug|It smells your breath in the dark and comes.|It can wait for a meal for months.
+A tick|3e-3|spider:tick,#5a2e22|It waits on a blade of grass, for years if it must, for something warm.|Full of blood it is a hundred times as heavy.
+A springtail|2e-3|bug:springtail|It has a fork under its belly and shoots itself away with it.|There are more of them under your feet than people on Earth.
+A water flea|2e-3|sea:daphnia|Clear as glass: you can watch its heart beat.|In bad times it makes sons. In good times it does without.
+A copepod|1.5e-3|sea:copepod|Perhaps the most common animal in the sea. Fish and whales live on it.|Every night they swim up hundreds of metres, and down again before dawn.
+A fruit fly|2.5e-3|bug:fly,#b8844a,#c8301e|It has helped to win six Nobel prizes.|Three in four genes behind our illnesses have a cousin in it.
+An aphid|2.5e-3|bug:aphid|It is born pregnant with daughters who are pregnant.|Ants keep them like cows and milk them for sugar.
+A mosquito|6e-3|bug:mosquito|The most dangerous animal to people. Only the females bite.|It finds you by your breath, from thirty metres off.
+A termite|6e-3|bug:termite|Blind, soft, and it builds towers of eight metres with air conditioning.|A queen lays an egg every three seconds, for years.
+A ladybird|7e-3|bug:beetle,#d62a1e,spots|It eats 5,000 aphids in its life.|When it is scared it bleeds a bitter yellow from its knees.
+A firefly|1e-2|bug:beetle,#4a3a2a,glow|A cold light: hardly any of the energy becomes heat.|Each kind has its own flashing code, and some lie.
+A house fly|7e-3|bug:fly,#5a5a5e,#7a2018|It sees four times as fast as you. To it you move in slow motion.|It tastes with its feet.
+A honey bee|1.3e-2|bug:bee|It dances to tell the others where the flowers are.|One spoon of honey is the life's work of twelve of them.
+A bumblebee|2.2e-2|bug:bumble|It was said that it could not fly by the laws of physics. Nobody had asked the bumblebee.|It can fly higher than Everest, in a test chamber.
+A hornet|3.5e-2|bug:wasp,#e8a020|The Asian giant hornet can kill a hive in hours.|Japanese bees ball up round it and cook it.
+A dragonfly|7e-2|bug:dragonfly,#2fa0c8|It catches 95 of 100 flies it goes for. No lion comes near that.|It lived before the dinosaurs.
+The dragonfly of the coal age|6.5e-1|bug:dragonfly,#8a6a3a|As wide as a seagull, 300 million years ago.|There was more oxygen in the air then, and so insects could grow large.
+A grasshopper|5e-2|bug:hopper,#7ab03a|It hears with its belly.|In swarms of billions they eat as much a day as a large city.
+A cricket|2.5e-2|bug:hopper,#4a3222|Count its chirps, and you know the temperature.|In Vietnam boys keep them in boxes to fight.
+A praying mantis|7.5e-2|bug:mantis|It can turn its head and look over its shoulder.|She sometimes eats him while he is still busy.
+A cockroach|3e-2|bug:roach|It can live for a week without its head.|It was here long before the dinosaurs.
+A stag beetle|7e-2|bug:beetle,#4a1e14,stag|Its horns are for wrestling. With them it cannot even bite.|It was a grub in rotten wood for five years.
+The Hercules beetle|1.7e-1|bug:beetle,#a8a03a,horn|Longer than your hand with its horn.|Its colour changes with the damp in the air.
+A stick insect|6.4e-1|bug:stick|The longest insect of all: 64 centimetres. It was found in China in 2014.|Nobody had seen it before.
+The atlas moth|2.5e-1|bug:moth,#b8602a|Its wing tips look like the heads of snakes.|It has no mouth. It lives for a week on what it ate as a caterpillar.
+A cabbage white|5e-2|bug:moth,#f4f4ea|It tastes with its feet whether a leaf is cabbage.|Millions of them cross Europe each year.
+A caterpillar|5e-2|worm:cater,#7ac04a|It has 4,000 muscles. You have about 650.|In the cocoon it melts almost to soup, and still remembers.
+A jumping spider|1e-2|spider:jump,#4a4a50|It sees in colour, and it dances for her.|It plans its way and walks round corners to reach its prey.
+A garden spider|2e-2|spider:web,#a8703a|It makes a new web every night and eats the old one.|It feels by the trembling what has flown in.
+A tarantula|2.8e-1|spider:big,#4a2e22|The goliath of the rainforest: as wide as a plate.|It throws its hairs at you. They itch terribly.
+A scorpion|1e-1|spider:scorpion,#3a2a1e|It glows blue-green under black light, and nobody knows why.|It can live for a year on one insect.
+The Japanese spider crab|3.7e0|sea:spidercrab|Legs of nearly four metres from claw to claw.|It may live for a hundred years.
+A centipede|3e-1|worm:centi,#8a2e1e|The largest hang from cave roofs and catch bats.|It never has exactly a hundred legs, for the pairs are always odd.
+The giant millipede of old|2.5e0|worm:milli,#6a4a3a|Arthropleura, 2.5 metres long, crawled through the coal forests.|It was the largest creature with a shell on legs that ever lived on land.
+A garden snail|4e-2|shell:snail|It has 14,000 teeth on its tongue.|If it is dry it sleeps for three years.
+A giant clam|1.2e0|shell:clam|200 kilograms. Algae live in its lips and feed it with light.|It never trapped a diver, whatever the films say.
+A nautilus|2e-1|shell:nautilus|It adds a room each month and floats with the old ones.|It has looked like this for 500 million years, nearly.
+An ammonite|2e0|shell:ammonite|The largest was as wide as a door is high.|They all died with the dinosaurs.
+An earthworm|2e-1|worm:earth,#c87a6a|It has five pairs of hearts and no lungs.|Darwin studied them for forty years and played them the piano.
+A leech|1e-1|worm:leech,#3a3a2a|Doctors use it again to save sewn-on fingers.|It bites with three jaws and 300 teeth, and you feel nothing.
+The giant earthworm|3e0|worm:earth,#8a7a9a|In Australia. You can hear it gurgle under your feet.|It lives for ten years or more.
+The bootlace worm|5.5e1|worm:thin,#4a3a3a|One washed up in 1864 was measured at 55 metres. It would be the longest animal of all.|Maybe it was stretched a little.
+A moon jellyfish|3e-1|jelly:moon,#c8d8ff|No heart, no brain, no bones, and older than trees.|One kind can grow young again and start over.
+The lion's mane jellyfish|3.7e1|jelly:mane,#e08a4a|With its threads longer than a blue whale.|Even in pieces it stings.
+The box jellyfish|3e0|jelly:box,#b8e0ff|It has 24 eyes and kills in minutes.|It swims where it wants to, unlike the others.
+A Portuguese man-of-war|3e1|jelly:war,#8a7aff|Not one animal but a crowd that has shared out the work.|A bladder full of gas is its sail.
+A sea anemone|3e-1|sea:anemone,#e0608a|It looks like a flower and eats fish.|Some live for more than a hundred years.
+A coral polyp|3e-3|sea:polyp,#ffb08a|Tiny, soft, and it built the largest thing that living beings have ever made.|When the water gets too warm it throws out its algae and turns white.
+A starfish|2.5e-1|sea:star,#e8703a|It turns its stomach out to eat.|From one arm a whole new one can grow.
+A sea urchin|1e-1|sea:urchin,#4a3a5a|It walks on its spines and chews stone.|Its mouth is called Aristotle's lantern.
+A seahorse|1.5e-1|sea:horse,#e0a84a|He has the children. Up to two thousand at once.|It swims so badly that it can die of tiredness.
+A krill|6e-2|sea:shrimp,#ff9a7a|Together they weigh about as much as all people.|A blue whale eats four tonnes of them a day.
+A mantis shrimp|2e-1|sea:shrimp,#3ac08a|Its club speeds up like a bullet, so that the water boils.|It sees colours for which we have no names.
+A lobster|6e-1|sea:lobster,#8a2e1a|It grows all its life. It smells with its legs.|Alive it is blue-black. Only the pot makes it red.
+A horseshoe crab|5e-1|sea:horseshoe,#6a5a3a|Its blue blood tests every vaccine that you were ever given.|It came through all five great dyings.
+A trilobite|7e-2|sea:trilobite,#5a5048|It ruled the sea for 270 million years.|It had the first real eyes, with lenses of stone.
+Anomalocaris|4e-1|sea:anomalo,#c87a6a|The first great hunter, 500 million years ago.|Its parts were first taken for three different animals.
+A sea scorpion|2.5e0|sea:eurypterid,#6a5a48|Longer than a man, with claws like garden shears.|It lived in rivers when there were hardly any animals on land.
+A guppy|4e-2|fish:small,#ff9a3a|It bears living young, up to a hundred.|When there are no hunters about, the males grow bright within a few years.
+A clownfish|1e-1|fish:clown,#ff7a1e|All are born male. The largest becomes the mother.|It lives between stings that would kill others.
+A goldfish|2e-1|fish:round,#ff8a1e|It remembers for months, not for three seconds.|It sees colours that you cannot.
+A piranha|2.5e-1|fish:round,#8a8a92|Mostly it is afraid. It swims in crowds so as not to be eaten.|Some kinds eat only plants.
+A flying fish|3e-1|fish:fly,#5a8ac8|It glides for up to 45 seconds and 400 metres.|It flees from the sea into the air, and there wait the birds.
+An eel|8e-1|worm:eel,#4a4a3a|It swims from Europe to the Sargasso Sea to have its children. Nobody has ever seen that.|Aristotle thought they came out of mud.
+A salmon|8e-1|fish:long,#b8a8a0|It finds the brook where it was born by its smell.|It climbs waterfalls three metres high.
+A coelacanth|1.8e0|fish:lobe,#4a5a8a|It was thought to have died out with the dinosaurs. In 1938 one lay on a fish market.|It is closer to you than to a trout.
+A pangasius from the Mekong|2.7e0|fish:cat,#8a9098|The giant catfish of the Mekong: 293 kilograms.|There are only a few hundred left.
+A tuna|2.5e0|fish:tuna,#2a4a7a|Warm blood and 70 km/h. It never stops swimming, or it suffocates.|One was sold in Tokyo for three million dollars.
+A sunfish|3e0|fish:sun,#9aa0a8|A head that swims. Over two tonnes of it.|It lays 300 million eggs.
+An ocean manta|7e0|fish:manta,#2a2e3a|Seven metres from tip to tip and quite harmless.|It has the largest brain of all fish.
+A great barracuda|1.5e0|fish:long,#a8b0b8|It shoots out at 45 km/h.|What glitters looks like prey to it: better take off your watch.
+A swordfish|4e0|fish:sword,#4a5a7a|It heats its eyes, to see better when it hunts deep down.|Swords have been found in the hulls of ships.
+A hammerhead shark|4e0|fish:hammer,#7a8a92|With eyes that far apart it sees in front, behind, above and below.|It feels the current of a heart under the sand.
+A Greenland shark|5e0|fish:shark,#6a6660|It may live for 400 years. Some alive today swam when Galileo looked at Jupiter.|It becomes grown up at about 150.
+A whale shark|1.2e1|fish:whaleshark,#4a5a6a|The largest fish of all eats the smallest things.|Its spots are like a fingerprint. A program for star maps tells them apart.
+Megalodon|1.6e1|fish:shark,#5a666e|Teeth as large as your hand. It ate whales.|It died out 3.6 million years ago, before there were people.
+Dunkleosteus|4.1e0|fish:armour,#6a5e50|A fish in armour. It bit with plates of bone in place of teeth.|It snapped its mouth open so fast that it sucked its prey in.
+A giant squid|1.3e1|squid:giant,#c85a4a|Eyes as large as dinner plates. It fights with sperm whales in the dark.|Nobody filmed one alive in the deep before 2012.
+A dolphin|2.5e0|fish:dolphin,#8a98a8|It sleeps with one half of its brain and calls the others by name.|It sees with sound, even into a pregnant belly.
+An orca|7e0|fish:orca,#1a1c22|The largest dolphin. Grandmothers lead the family and share what they know.|Each family has its own dialect.
+A narwhal|5e0|fish:narwhal,#a8b0b4|The tusk is a tooth that grows through the lip. It was sold as the horn of a unicorn.|It has ten million nerve ends in it.
+A sperm whale|1.6e1|fish:sperm,#5a5e66|The loudest animal, and the largest brain. It dives two kilometres deep.|It sleeps standing on its tail.
+A blue whale|3e1|fish:blue,#5a7a92|The largest animal that has ever lived, as far as anybody knows for sure. Its tongue weighs as much as an elephant.|Its heart beats twice a minute when it dives.
+The heart of a blue whale|1.5e0|organ:heart|As large as a small car, 180 kilograms. You can hear it three kilometres off.|A child could not crawl through its vessels, though people say so.
+A siphonophore|4.7e1|jelly:spiral,#ffb0a0|A chain of thousands of animals that live as one. It was filmed off Australia in 2020.|That ring alone was measured at 47 metres.
+A poison dart frog|2.5e-2|frog:#1e7ae0|Its skin could kill ten people. In a zoo it is harmless, for the poison comes from its food.|He carries the tadpoles on his back.
+The smallest frog|7.7e-3|frog:#8a5a3a|Seven millimetres. It would sit on your fingernail. It lives in New Guinea.|Years later a smaller one still was found, in Brazil.
+An axolotl|2.5e-1|quad:newt,#f0c8d0|It never grows up. It grows back legs, heart and parts of the brain.|In the wild there are fewer than a thousand.
+A gecko|1.5e-1|quad:gecko,#7ac04a|Half a million hairs on each foot, and it walks across the ceiling.|It holds on with the force between single molecules.
+A chameleon|3e-1|quad:chameleon,#5ab04a|It looks with one eye to the front and with the other behind.|Its tongue is out in a hundredth of a second.
+An iguana|1.5e0|quad:iguana,#7a9a4a|It has a third eye on its head that sees only shadows.|It floated to its islands on tree trunks.
+A Komodo dragon|3e0|quad:monitor,#6a6048|The largest lizard. It smells a dead deer from kilometres off.|Females can have young without any male.
+A king cobra|5.5e0|worm:cobra,#6a6a3a|The longest snake with poison. It eats other snakes.|It is the only one that builds a nest.
+A reticulated python|7.7e0|worm:python,#a8803a|The longest snake that was ever measured with care.|It feels warmth with pits in its lips.
+Titanoboa|1.3e1|worm:python,#5a5a3a|Heavier than a car, 58 million years ago in Colombia.|It could only get so large because it was hotter then.
+The Galápagos tortoise|1.5e0|quad:tortoise,#6a6250|It can go without water for a year.|A cousin of it called Jonathan hatched around 1832 and lived to see the internet.
+A hummingbird|6e-2|bird:hummer,#2fc08a|It beats its wings 80 times a second and can fly backwards.|Every night it goes cold, almost dead, to save strength.
+A hummingbird's egg|1e-2|egg:#fbfbf6|As large as a coffee bean. The nest is held by spider silk.|It is an eighth of the mother's weight.
+A sparrow|1.5e-1|bird:perch,#8a6a4a|It lives where people live, and has for 10,000 years.|In 1958 China drove them out, and the locusts came.
+A swallow|1.8e-1|bird:fly,#2a3a6a|It flies to Africa and back and finds the same nest.|It drinks in flight.
+A pigeon|3.3e-1|bird:perch,#7a8494|It finds home from a thousand kilometres.|It can learn to tell Monet from Picasso.
+A chicken|4.5e-1|bird:hen,#c87a3a|There are more than 25 billion, more than of any other bird.|It is one of the nearest relatives of Tyrannosaurus.
+A chicken's egg|5.7e-2|egg:#f4dcc0|One single cell to begin with, and it can carry 50 kilograms if you press it at its ends.|The egg was there before the chicken: reptiles laid it.
+An ostrich's egg|1.5e-1|egg:#f4ecd8|As much as 24 hen's eggs. It takes an hour and a half to boil.|People in Africa carried water in them 60,000 years ago.
+The egg of the elephant bird|3.4e-1|egg:#e8dcc0|The largest egg ever, ten litres. Madagascar's giant laid it.|The bird itself was gone about a thousand years ago.
+An owl|4e-1|bird:owl,#a8845a|You do not hear it. Its feathers comb the air.|It turns its head by 270 degrees.
+A flamingo|1.3e0|bird:wade,#ff8a9a|Pink because of the shrimps it eats.|It stands on one leg without using a single muscle.
+A bald eagle|2.1e0|bird:soar,#4a3626|It sees a rabbit from three kilometres.|One nest weighed almost three tonnes.
+A wandering albatross|3.5e0|bird:soar,#f0f0f0|The widest wings alive. It can fly for hours without beating them.|Some have gone round the Earth in 46 days.
+An ostrich|2.7e0|bird:ostrich,#2a2624|70 km/h on two toes. Its eye is larger than its brain.|It does not put its head in the sand.
+A dodo|1e0|bird:dodo,#8a8a8a|It had no enemies and so no fear. Eighty years after the sailors came it was gone.|It was a pigeon.
+The terror bird|2.5e0|bird:terror,#6a4a32|With a beak like an axe it hunted in South America after the dinosaurs.|It could not fly, and did not need to.
+Pteranodon|6.5e0|bird:ptero,#a8886a|Six and a half metres of wing, and no heavier than a child.|It was not a dinosaur, and not a bird.
+Quetzalcoatlus|1.05e1|bird:ptero,#b89a7a|As tall as a giraffe, and it flew.|It took off with a leap from all fours.
+Archaeopteryx|5e-1|bird:fly,#2a2a2e|Half dinosaur, half bird: feathers, teeth and a tail of bone.|It was found two years after Darwin's book.
+The smallest mammal: a bumblebee bat|3e-2|bird:bat,#8a6a5a|It weighs two grams and lives in caves of Thailand and Myanmar.|Some say a shrew is smaller, as it is lighter.
+The flying fox|1.7e0|bird:bat,#5a3a2a|The largest bat, as wide as a tall man is high. It eats fruit.|Without it there would be fewer durians.
+A mouse|9e-2|quad:mouse,#8a7a6a|Its heart beats 600 times a minute.|It sings to her, too high for us to hear.
+A naked mole-rat|1e-1|quad:mole,#e8b0a0|It has a queen like the bees, feels no acid, and hardly ever gets cancer.|It lives for thirty years or more. A mouse lives for three.
+A hedgehog|2.3e-1|quad:hedgehog,#8a7050|7,000 spines that are hollow hairs.|In winter its heart beats only eight times a minute.
+A squirrel|2.2e-1|quad:squirrel,#c0602a|It forgets where it hid many of its nuts. That is how forests grow.|It pretends to bury some when others watch.
+A rabbit|4e-1|quad:rabbit,#a08a70|It eats its food twice.|24 of them were let loose in Australia in 1859. They became ten billion.
+A cat|4.6e-1|quad:cat,#c88a4a|It moved in by itself when people began to store grain.|It meows at people, hardly ever at other cats.
+A dog|1e0|quad:dog,#b08a5a|A wolf that decided for us, at least 15,000 years ago.|It smells what time it is.
+A fox|7e-1|quad:fox,#d8702a|It jumps on mice under the snow, best when it faces north-east.|It has moved into the cities.
+A red panda|6e-1|quad:redpanda,#b84a22|It is no panda and no bear. It has a family of its own.|It stands up and lifts its arms when it is afraid.
+A koala|7.5e-1|quad:koala,#9aa0a4|It sleeps for twenty hours, for its leaves are poison and hard work.|Its fingerprints look like ours.
+A kangaroo|1.8e0|quad:roo,#b07a4a|The faster it hops, the less strength it needs.|The young one is as large as a bean when it is born.
+A wolf|1.5e0|quad:wolf,#7a7670|It can eat ten kilograms at a time and then nothing for two weeks.|Each has a voice that the others know.
+A giant panda|1.7e0|quad:panda|A bear that eats grass: 14 hours of bamboo a day.|A newborn is as large as a pencil.
+A gorilla|1.7e0|quad:gorilla,#2a2a2e|As strong as several men, and it eats salad.|It beats its chest with open hands, and you hear it a kilometre off.
+A saola|1.5e0|quad:antelope,#7a4a30|It lives only in the mountains between Vietnam and Laos, and was found in 1992.|Hardly a scientist has ever seen one in the wild.
+A water buffalo|2.7e0|quad:buffalo,#4a4a4c|It pulled the ploughs of Asia for 5,000 years.|It knows the voice of its farmer.
+A tiger|2.8e0|quad:tiger|Each has its own stripes, on the skin too.|There are more in American cages than in the forests of Asia.
+A lion|2.7e0|quad:lion|You can hear him from eight kilometres.|He sleeps for twenty hours. She hunts.
+Smilodon, the sabre-tooth|2.2e0|quad:sabre,#b08a5a|Teeth like daggers, up to 28 centimetres long.|Healed bones show that they looked after their sick.
+A hippopotamus|3.8e0|quad:hippo,#7a6468|It cannot swim. It walks on the ground of the river.|Its nearest relatives are the whales.
+A moose|3e0|quad:moose,#4a3626|His antlers grow by two centimetres a day.|It dives six metres for water plants.
+Paraceratherium|7.4e0|quad:giantrhino,#8a7a68|The largest mammal that ever walked: as heavy as three elephants.|It could look into a second-floor window.
+A Velociraptor|1.9e0|dino:raptor,#a87a4a|No larger than a turkey, with feathers.|One was found with its claw in the neck of another dinosaur.
+Compsognathus|8e-1|dino:raptor,#7a8a4a|A dinosaur as light as a chicken.|In its belly lay a lizard.
+Stegosaurus|7e0|dino:stego,#7a8a4a|A brain like a lime, and plates like kitchen boards.|The spikes on its tail are called thagomizer, after a joke in a comic.
+Ankylosaurus|7e0|dino:ankylo,#8a7a58|A tank with a club at its tail that could break bones.|Even its eyelids had armour.
+Parasaurolophus|9.5e0|dino:duck,#8a9a5a|The horn on its head was a trombone.|Computers have blown it: it sounds like a ship.
+Spinosaurus|1.4e1|dino:spino,#7a6a4a|Longer than Tyrannosaurus, with a sail and the tail of a newt.|It caught fish.
+Diplodocus|2.6e1|dino:sauropod,#8a8a6a|It could crack its tail like a whip, faster than sound.|Its teeth were new every month.
+Brachiosaurus|2.2e1|dino:brachio,#7a8068|It fed at the height of a fourth floor.|It weighed as much as eight elephants or so.
+Argentinosaurus|3.5e1|dino:sauropod,#6a6a5a|Perhaps the heaviest animal that ever walked: 70 tonnes.|It hatched from an egg no larger than a football.
+A human skull|2.2e-1|real:skull|22 bones, most of them grown together.|Its holes are for eyes, nerves and air. The rest is you.
+A human heart|1.2e-1|organ:heart|It beats three billion times in a life and never takes a day off.|It has a beat of its own. It goes on for a while even outside.
+A human brain|1.7e-1|organ:brain|1.4 kilograms with the power of a dim lamp, 20 watts.|It feels no pain itself.
+A human eye|2.4e-2|organ:eye|As large at three as at ninety, nearly.|Everything lands upside down in it.
+The smallest bone in you|3e-3|organ:stirrup|The stirrup in your ear. It is as large as it was when you were born.|It hands on every sound that you hear.
+The inner ear|3.5e-2|organ:cochlea|A snail with two and three quarter turns, and three rings that tell you which way is up.|Spin round, and its water goes on turning: that is giddiness.
+A tooth|2.2e-2|organ:tooth|The hardest thing in your body, and the only one that cannot mend itself.|It shows what you ate as a child.
+A baby|5e-1|organ:baby|It has some 100 bones more than you. They grow together later.|It knows its mother's voice from before.
+The tallest man|2.72e0|person:tall|Robert Wadlow, 2.72 metres, at only 22 years. He never stopped growing.|His shoes were 47 centimetres long.

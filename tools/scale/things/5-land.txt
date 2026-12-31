@@ -1,0 +1,94 @@
+A dandelion|3e-1|plant:dandelion|What we call one flower is about 200.|Its parachutes make a ring of air above them, a way to fly that nobody knew before 2018.
+A red mushroom with white spots|1.5e-1|plant:amanita|The fairy tale one. It is poisonous.|Reindeer look for it.
+A rose|8e-2|plant:rose,#d8203a|There are some 30,000 kinds, all from a few wild ones.|It has no thorns. Botanists insist on prickles.
+A sunflower|3e-1|plant:sunflower|Its seeds follow Fibonacci's numbers: 34 one way, 55 the other.|Young ones follow the Sun. Old ones look east: warm flowers get more bees.
+A lotus|2.5e-1|plant:lotus,#ff9ac0|It grows out of mud and never gets dirty.|A seed of 1,300 years came up.
+A Venus flytrap|1e-1|plant:flytrap|It counts: two touches, and it shuts. Five, and it eats.|In the wild it grows only around one town in Carolina.
+Rafflesia|1e0|plant:rafflesia|The largest flower. It smells of rotten meat.|It has no leaves, no stem and no roots.
+The giant water lily|3e0|plant:victoria|A leaf that can carry a child.|Its ribs gave the idea for the Crystal Palace.
+The titan arum|3e0|plant:titan|It flowers for two days, after ten years, and stinks like a dead rat.|Hundreds queue up to smell it.
+A saguaro cactus|1.2e1|plant:cactus|It grows its first arm at about 75.|Owls live in it.
+A bamboo|2.5e1|plant:bamboo|It can grow 90 centimetres in a day. You can hear it.|It is a grass, and flowers once in a hundred years, everywhere at once.
+A banana plant|5e0|plant:banana|Not a tree but a giant herb.|All the bananas in the shop are the same plant, cut and planted on.
+A coconut palm|2.5e1|plant:palm|Its nuts cross oceans and sprout on the far beach.|It gives water, oil, rope, roof and drink.
+A cherry tree|8e0|plant:tree,#ffc0d4|Japan has written down when it blooms for 1,200 years.|It blooms earlier now than ever before.
+An oak|2.5e1|plant:tree,#4a7a30|2,000 other kinds live on one.|It grows for 300 years, lives for 300, and dies for 300.
+A baobab|2.3e1|plant:baobab|It keeps 100,000 litres of water in its trunk.|One was so wide that there was a bar in it.
+A dragon blood tree|9e0|plant:dragon|An umbrella that combs water out of the fog.|Its red sap was sold as dragon's blood.
+A banyan|1.5e2|plant:banyan|One tree that looks like a wood. The great one in Kolkata has over 3,000 trunks.|It begins as a seed on another tree.
+Methuselah|1.2e1|plant:bristle|A pine in California, more than 4,800 years old: older than the pyramids at Giza.|Where it stands is a secret.
+General Sherman|8.38e1|plant:sequoia|The heaviest tree: about 1,900 tonnes.|In fires it is wrapped in foil.
+Hyperion|1.16e2|plant:redwood|The tallest living thing, found in 2006.|It drinks fog, because it can hardly pump water so high.
+Pando|1.1e3|plant:pando|47,000 trunks, one root: a single aspen in Utah.|It is many thousands of years old, and deer are eating its young.
+The largest mushroom|3.8e3|plant:fungus|Under a wood in Oregon, almost ten square kilometres, and one single being.|It is killing the trees.
+A meadow of one sea grass|1.8e5|plant:seagrass|In Shark Bay in Australia: one plant, 180 kilometres long.|It has been spreading for 4,500 years.
+A termite hill|8e0|land:termite|If termites were as large as we are, it would be two kilometres tall.|It breathes: the air changes with the day.
+A dune|4e2|land:dune|Some of them sing when the sand slides, like an organ.|They walk by some metres a year.
+An iceberg|2e2|land:iceberg|Nine tenths of it are below.|If you listen it fizzes: old air is getting out.
+The largest iceberg|2.95e5|land:bergtable|B-15 broke off in 2000: larger than Jamaica.|Pieces of it were still floating twenty years later.
+A tornado|2e3|land:tornado|The widest was over four kilometres.|The wind in it can drive straw into wood.
+A thundercloud|1.2e4|land:cumulo|It weighs as much as some thousand jumbo jets and floats.|It sends out more energy than a small atom bomb.
+A bolt of lightning|5e3|land:lightning|As thick as a finger and five times as hot as the Sun's face.|It strikes somewhere fifty times a second.
+A lightning of record length|8.29e5|land:lightlong|From Texas almost to Kansas City in 2017, in one flash.|It took over seven seconds.
+A rainbow|2e3|land:rainbow|It is a full ring. The ground hides the rest.|Everybody sees their own.
+A sea wave at Nazaré|2.6e1|land:wave|As tall as eight floors, and somebody rode it.|A canyon under the sea makes them.
+A tsunami in Alaska|5.24e2|land:bigwave|In 1958 a mountain fell into a bay. The wave tore out trees at 524 metres.|A father and his son rode it in a boat and lived.
+Angel Falls|9.79e2|land:falls|So high that the water becomes mist before it lands.|It is named after a pilot who crashed on top of it.
+Niagara Falls|1.2e3|land:niagara|In 1969 it was switched off to look at the rock.|The first to go down in a barrel was a teacher, on her 63rd birthday.
+Halong Bay|5e4|land:halong|Nearly 2,000 islands. A dragon came down, says the tale, and spat jewels.|It is a mountain range that drowned.
+Hoan Kiem Lake|7e2|land:hoankiem|In the middle of Hanoi. A king gave a turtle back its sword here.|The last great turtle in the lake died in 2016.
+The Rock: Uluru|3.6e3|land:uluru|One stone, and most of it is under the ground.|It is grey inside. The red is rust.
+Fansipan|3.147e3|land:peak,#6a7a5a|The roof of Indochina. It snows there now and then.|It grows by a few millimetres a year.
+Mount Fuji|3.776e3|land:fuji|It last broke out in 1707, and ash fell on Tokyo for two weeks.|It belongs to a shrine.
+Mount Kilimanjaro|5.895e3|land:kili|From the rainforest to the ice in five days.|Its ice will be gone within decades.
+Vesuvius|1.28e3|land:volcano|In a day and a night it buried Pompeii.|Some 700,000 people live in its red zone today.
+Krakatoa|9e3|land:caldera|In 1883 it was heard 4,800 kilometres away. It was the loudest sound in history.|The wave of air went round the Earth at least three times.
+Mauna Kea, from its foot|1.02e4|land:mauna|Taller than Everest, but its feet are under the sea.|There is snow on Hawaii.
+The Mariana Trench|1.09e4|land:trench|Everest would fit in, with two kilometres of water on top.|Even down there someone found a plastic bag.
+The deepest hole|1.226e4|land:borehole|The Russians drilled for twenty years on Kola. It is as wide as a plate.|It is only a third of the way through the crust.
+The Grand Canyon|2.9e4|land:canyon|Two billion years lie open in its walls.|There are fossils of sea lilies at the rim.
+The Dead Sea|5e4|land:deadsea|You cannot sink in it. It drops by a metre a year.|It lies more than 430 metres below the sea.
+The eye of the Sahara|4e4|land:richat|Rings of stone that astronauts use to find their way.|It is not a crater, and it is not Atlantis.
+Meteor Crater in Arizona|1.2e3|land:crater|A lump of iron as large as a tennis hall made it in ten seconds.|Astronauts trained there for the Moon.
+The crater of the dinosaurs|1.8e5|land:chicxulub|Under Mexico, half in the sea. In some minutes the rock splashed like water.|Its rim is marked by a ring of wells.
+A comet: 67P|4.3e3|real:casa,comet|Shaped like a rubber duck. It is blacker than coal.|It smells of rotten eggs and bitter almonds.
+Manhattan|2.16e4|isle:manhattan|Bought in 1626 for goods worth 60 guilders, as the story goes.|Its rock carries the towers.
+Phu Quoc|4.9e4|isle:phuquoc|Vietnam's largest island: pepper, pearls and fish sauce.|It has a dog of its own with a ridge along its back.
+Singapore|5e4|isle:singapore|It has grown by a quarter since 1960, with sand.|You can drive across it in 45 minutes.
+Olympus Mons, its height|2.19e4|land:olympush|As tall as two and a half Everests, on Mars.|It is so wide that from its top you could not see where it ends.
+Bermuda|2.4e4|isle:bermuda|Ships go missing there as often as elsewhere, says the insurance.|It rains on the roofs, and that is all the water they have.
+Hong Kong Island|1.5e4|isle:hongkong|The name means fragrant harbour.|It has more skyscrapers than any other city.
+Bali|1.45e5|isle:bali|On one day a year it is quite dark and still, even the airport.|It has thousands of temples.
+Jamaica|2.35e5|isle:jamaica|Small, and it runs faster than anyone.|Its bobsleigh team is real.
+Taiwan|3.94e5|isle:taiwan|Most of the best chips in the world come from here.|More than 200 of its peaks are over 3,000 metres.
+Iceland|5e5|isle:iceland|Two plates part here, by two centimetres a year.|A road was once moved so as not to disturb the elves.
+Cuba|1.25e6|isle:cuba|The smallest bird of all lives here.|The cars are from the fifties.
+Great Britain|9.66e5|isle:britain|The coast gets longer the more closely you measure it.|No place is more than about 113 kilometres from the sea.
+Madagascar|1.58e6|isle:madagascar|Nine in ten of its creatures live nowhere else.|Its first people came from Borneo, across an ocean.
+Borneo|1.3e6|isle:borneo|Three countries share it. Its forest is older than the Amazon.|Its snakes fly, or at least fall well.
+Sumatra|1.7e6|isle:sumatra|Tiger, elephant, rhino and orangutan, all in one forest.|A volcano here almost ended us 74,000 years ago, some say.
+Honshu|1.3e6|isle:honshu|103 million people on one island.|It jumped by 2.4 metres in the quake of 2011.
+New Guinea|2.4e6|isle:newguinea|More than 800 languages, a seventh or so of all there are.|There are glaciers on it, almost at the equator.
+Greenland|2.67e6|isle:greenland|If its ice melts, the sea rises by seven metres.|Erik the Red chose the name, to bring people there.
+Italy|1.2e6|isle:italy|The boot. It has more world heritage than any other country.|Two countries lie inside it.
+France|1.0e6|isle:france|It has the most time zones of all: twelve.|Its longest border is with Brazil.
+Japan|2.4e6|isle:japan|14,125 islands. They counted again in 2023 and found twice as many.|The ground shakes there some 1,500 times a year.
+India|3.2e6|isle:india|An island once, that crashed into Asia. The Himalaya is the dent.|It is still pushing.
+Australia|4e6|isle:australia|Wider than the Moon.|It drifts north by seven centimetres a year. Maps had to be moved.
+The United States, without Alaska|4.5e6|isle:usa|Four time zones from coast to coast.|You can drive it in about 45 hours.
+China|5.2e6|isle:china|One time for all. In the west the Sun rises at ten.|It has one of the oldest writings that is still in use.
+Africa|8e6|isle:africa|China, India, the US and most of Europe would fit in together.|All of us come from there.
+South America|7.6e6|isle:samerica|Its bulge fits into Africa. In 1912 somebody took that seriously.|The largest river, the longest mountains, the driest desert.
+Antarctica|5.7e6|isle:antarctica|The largest desert. Nobody owns it.|Under the ice are lakes and mountains as large as the Alps.
+Russia|8.2e6|isle:russia|Eleven time zones. It has more ground than the whole of Pluto.|The train across it takes a week.
+The Amazon|6.4e6|land:amazon|It carries more water than the next seven rivers together.|There is no bridge over the river itself.
+The Nile|6.65e6|land:nile|It flows north through the desert, and there was Egypt.|Its flood came from rain in Ethiopia, and for ages nobody in Egypt knew why it came.
+The Great Wall|8.85e6|land:wall|You cannot see it from the Moon. You can hardly see it from orbit.|There is sticky rice in its mortar.
+The Mekong|4.35e6|land:mekong|From Tibet through six countries to its nine dragons in Vietnam.|Its largest fish weigh as much as four people.
+The Silk Road|7e6|land:silkroad|Silk went west. Paper, apples, religions and plague went along.|Hardly anybody ever walked all of it.
+The Great Barrier Reef|2.3e6|land:reef|Built by animals as large as a grain of rice, and to be seen from space.|Half of its coral has died since 1995.
+The Himalaya|2.4e6|land:himalaya|There are shells of the sea on its top.|It still grows by a centimetre a year or so.
+The Mediterranean|3.8e6|land:med|It dried up once, six million years ago. Then the Atlantic broke in.|A third of all sea travel crosses it.
+The Pacific|1.9e7|land:pacific|Larger than all land together.|At its loneliest spot the nearest people are often those in the space station.
+A hurricane|1.5e6|land:hurricane|It is a machine that runs on warm water.|The eye is calm, and birds are caught in it.
+Hurricane Katrina|6.4e5|real:katrina|In 2005 it drowned New Orleans. Over a thousand people died.|This is its real shape, measured from above.

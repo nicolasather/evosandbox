@@ -1,0 +1,132 @@
+A grain of rice|7e-3|made:rice|Half of all people eat it every day.|One plant gives more than a thousand.
+A sesame seed|3e-3|made:seed,#f0e0b8|Two of them side by side are a staple.|Open sesame: the ripe pod bursts at a touch.
+A poppy seed|1e-3|made:seed,#3a3e4e|A pound of them has over a million.|Too much poppy cake can fail a drug test.
+An apple pip|8e-3|made:seed,#5a3018|Plant it, and you get quite another apple. Good kinds must be grafted.|It holds a trace of something that becomes cyanide.
+The smallest flower|8e-4|plant:wolffia,#6fc04a|A duckweed without roots or leaves. A dozen fit on a pinhead.|In Thailand people eat it.
+A drop of rain|2e-3|drop:rain|It is not shaped like a tear, but like a bun.|It lands at about 25 km/h.
+A hailstone|2e-1|drop:hail|The largest that was ever measured fell in South Dakota in 2010: 20 centimetres.|Inside it has rings, one for each trip up through the cloud.
+A match|4.5e-2|made:match|Found by accident in 1826, when a stick caught fire on the floor.|The lighter was invented three years earlier.
+A ruby on a ring|6e-3|made:gem,#e0103a|The same mineral as a sapphire, with a little chromium.|The first laser was made of one.
+The Hope Diamond|2.56e-2|made:gem,#3a5ad8|Blue from a trace of boron. Under black light it goes on glowing red.|The story of its curse helped to sell it.
+A coin|2.4e-2|made:coin,#d8b048|The first were struck in Lydia some 2,600 years ago.|The edge has notches because people used to file off silver.
+A marble|1.6e-2|made:ball,#3a8ae0|Children in Egypt played with them 5,000 years ago.|If the Earth were this large, the Moon would be a peppercorn half a metre off.
+A die|1.6e-2|made:die|The spots on two facing sides always make seven.|Loaded ones were found in Pompeii.
+A microchip|1.5e-2|chip:die|A hundred kilometres of wire, in layers, on a thumbnail.|It is made in rooms ten thousand times as clean as a hospital.
+A button cell|1.16e-2|made:coin,#c0c4c8|It runs a watch for two years.|Swallowed, it burns within hours: keep it away from small children.
+A bee's cell|5.4e-3|made:comb|Six sides, for so the least wax holds the most honey.|It was a guess for 2,000 years and was proved only in 1999.
+A pill|1.2e-2|made:pill|Half of them may be only filler, so that you can pick it up.|Red ones wake people up better than blue ones, even when both are empty.
+A key|6e-2|made:key,#c8a850|The Egyptians had wooden ones as long as an arm.|There may be only a few thousand different ones of one make.
+A pencil|1.9e-1|made:pencil|It could draw a line of about 50 kilometres.|There never was any lead in it.
+An avocado|1.1e-1|real:avocado|Its stone was made to be swallowed by giant sloths. They are gone.|Botanists call it a berry.
+A teacup|1.1e-1|real:teacup|After water nothing is drunk more than tea.|Ice in it makes it cooler; a hot cup cools you better if you can sweat.
+A bottle of water|2.2e-1|real:bottle|It lasts for some hundreds of years. You drink it in five minutes.|A million are bought every minute.
+A football|2.2e-1|made:football|32 patches in the classic one, like the ball of carbon far below.|If it were the Sun, the Earth would be a grain two millimetres wide, 24 metres off.
+A tennis ball|6.7e-2|made:ball,#d8f03a|Yellow only since 1972, for television.|Dogs prefer them used.
+A bowling ball|2.18e-1|made:ball,#2a1a4a|A neutron star's crumb as heavy as a mountain would be smaller than its finger holes.|Some float.
+A record|3e-1|made:record|One single groove, half a kilometre long.|Two copies in gold are on their way to the stars, on Voyager.
+A smartphone|1.5e-1|made:phone|It counts millions of times faster than the computer that took people to the Moon.|It holds some sixty different elements.
+A mobile phone of 2000|1.13e-1|made:oldphone|Its battery lasted for a week, and it had a snake.|126 million of them were sold.
+A bicycle|1.8e0|made:bicycle,#2a7ad8|Nothing alive or made moves with less effort.|There are over a billion.
+A violin|6e-1|made:violin|About seventy pieces of wood, and one little stick inside that the French call its soul.|Those of Stradivari sell for millions, but in blind tests players often prefer new ones.
+A guitar|1e0|made:guitar|Six strings since about 1800.|One has gone round the Earth in the space station.
+A grand piano|2.7e0|made:piano|230 strings pull with twenty tonnes.|It has 88 keys, and more than 12,000 parts.
+An old camera|3.2e-1|real:camera|It needs light, time and patience.|The first photograph took hours, perhaps days.
+A lantern|3.5e-1|real:lantern|Before the electric light, an hour of reading cost hours of work.|Whales were hunted for the oil.
+A chair|9e-1|real:chair|For most of history chairs were for kings. Everybody else sat on the floor.|You will spend about a third of your waking life on one.
+A door|2e0|made:door|It is the size of a person, and so is the world behind it.|One found under Zurich is 5,000 years old, and still has its hinge.
+A telephone box|2.5e0|made:box,#c8181e|Red, so that nobody could miss it.|Many are now libraries, or hold a machine that restarts hearts.
+A sword|1e0|made:sword|It weighed little more than a kilogram. The films lie.|A good one was flexible, soft inside and hard outside.
+A bow|1.8e0|made:bow|The English longbow: a boy began to train at seven.|You can see it in their skeletons.
+A hand axe|1.4e-1|made:handaxe|The longest running thing that people ever made: a million and a half years without a change.|Some are too large to use. Perhaps they were made to be admired.
+A Greek vase|4.5e-1|real:vase|Half of what we know about Greek life was painted on pots.|In them were wine, oil, and the ashes of the dead.
+A cat of bronze from Egypt|4.2e-1|made:egyptcat|Whoever killed a cat in Egypt was in trouble, even by accident.|The family shaved its eyebrows when one died.
+The mask of Tutankhamun|5.4e-1|made:mask|Ten kilograms of gold for a boy of about nineteen.|Its beard fell off in 2014 and was glued back, badly.
+The Rosetta Stone|1.12e0|made:stele|The same text three times. One was Greek, and so the pictures could be read again.|It is about taxes.
+Lucy|1.1e0|person:ape|Our relative of 3.2 million years ago, as tall as a child of five.|She is named after a song that was playing in the camp.
+A Homo erectus|1.8e0|person:early|The first to walk out of Africa, and the first to live round a fire.|They lasted nine times as long as we have so far.
+A knight's suit of armour|1.8e0|made:armour|25 kilograms, and one could run in it and get onto a horse.|A soldier's pack today weighs more.
+A terracotta soldier|1.9e0|person:clay|There are some 8,000, and no two faces are alike.|They were painted in bright colours, which curled off within minutes of digging.
+A wheel of a cart|1.2e0|made:wheel|People had cloth, pots and boats long before they had wheels.|The hard part is the axle.
+A shopping cart|1e0|made:cart|When it was new nobody wanted one. The inventor hired people to push them about.|It is still thought to have a will of its own.
+A motorbike|2e0|made:motorbike|In Vietnam there are some 70 million of them.|One has carried a fridge. Many have carried a family.
+A toy car|1.2e-1|real:toycar|More toy cars are made each year than real ones.|The largest maker of tyres in the world makes toy bricks.
+A car|4.5e0|made:car,#c8202a|30,000 parts. It stands still for 95 per cent of its life.|There are about one and a half billion.
+A Formula 1 car|5.5e0|made:f1|At speed it presses down so hard that it could drive on the ceiling.|A change of all four wheels took 1.8 seconds.
+A cyclo|2.5e0|made:cyclo|The passenger sits in front and sees the traffic first.|A Frenchman built it in 1939 and, as the story goes, had it ridden from Phnom Penh to Saigon.
+A bus|1.2e1|made:bus,#e0a820|Full, it keeps fifty cars off the street.|London's red ones once jumped over an opening bridge: in 1952.
+A digger|1e1|made:digger|One of these digs in a day what a hundred people did in a week.|It is steered with two sticks and patience.
+A lorry|1.65e1|made:lorry|Nearly everything around you has been on one.|It needs the length of a football pitch to stop.
+The largest dump truck|2e1|made:dumper|It carries 450 tonnes. The driver cannot see a car beside him.|A tyre is four metres tall and costs as much as a car.
+A tank|7e0|made:tank|The first were sent to the front in crates marked "tank", for water.|60 tonnes, and it can jump.
+A steam engine|2.2e1|made:steam|It wrote the time of the world: before railways every town had its own noon.|People feared one could not breathe at 50 km/h.
+A bullet train|2.5e1|made:bullet|The first car of it. Its beak was copied from a kingfisher.|In Japan it is late by less than a minute, on average.
+A hot-air balloon|2.5e1|made:balloon|The first passengers were a sheep, a duck and a rooster, in 1783.|They landed well, except that the sheep had kicked the rooster.
+The first aeroplane|1.23e1|made:wright|Twelve seconds in the air, shorter than the cabin of a jumbo.|66 years later people stood on the Moon.
+A fighter of the first war|5.8e0|made:triplane|Three wings, wood and cloth. The Red Baron flew one for his last nineteen wins.|New pilots lived for a few weeks.
+A helicopter|1.2e1|made:heli,#d83a2a|Without the small rotor behind, it would spin itself.|Leonardo drew one, but it would not have flown.
+Concorde|6.2e1|made:concorde|London to New York in three and a half hours. The Sun rose in the west for its passengers.|It grew by twenty centimetres in flight from the heat.
+A jumbo jet|7.1e1|made:jumbo|Six million parts. Half of them hold the other half together.|Together they have carried more than three billion passengers.
+The Hindenburg|2.45e2|made:zeppelin|It had a dining room and a piano of aluminium, under a balloon of hydrogen.|It burned in half a minute in 1937. Two thirds of the people came out alive.
+A canoe|5e0|made:canoe|With boats like this people found every island of the Pacific.|They read the waves lying on their backs.
+A junk|3e1|made:junk|Watertight rooms in the hull, a thousand years before Europe.|You can see them in Ha Long Bay.
+A Viking ship|2.4e1|made:viking|It sailed over the ocean, and could be carried over land.|It reached America 500 years before Columbus.
+The Santa María|1.9e1|made:caravel|Columbus's flagship was as long as a tennis court. It ran aground on Christmas Day.|A boy was at the helm.
+The Titanic|2.69e2|made:titanic|Its fourth funnel was mostly for show.|It was found in 1985, during a secret search for submarines.
+An aircraft carrier|3.33e2|made:carrier|A town of 5,000 with its own airport. It needs new fuel once in 25 years.|It has its own post code.
+The largest ship|4e2|made:container|24,000 boxes. Put end to end they would reach 146 kilometres.|One got stuck in 2021, and a tenth of world trade stood still.
+A submarine|1.7e2|made:sub|It can stay down until the food runs out.|The crew lives a day of 18 or 24 hours that has nothing to do with the Sun.
+The boat to the deepest place|9e0|made:trieste|In 1960 two men sat in the ball under it and went down eleven kilometres.|A window cracked on the way. They went on.
+The rover Perseverance|3e0|real:perseverance|It drives on Mars and collects stones for a later flight.|It carries a piece of a Martian meteorite back home.
+The helicopter on Mars|1.2e0|real:ingenuity|It was to fly five times and flew 72.|Under its panel is a snippet of cloth from the first aeroplane.
+Voyager|1.3e1|real:voyager|The farthest thing that people ever made. It left in 1977.|A radio signal needs almost a day to get there.
+A satellite for schools|1e-1|real:cubesat|A cube of ten centimetres. Pupils have built some.|One from Vietnam was called PicoDragon.
+Hubble|1.32e1|real:hubble|Its mirror was ground to the wrong shape, by a fiftieth of a hair. Astronauts gave it glasses.|It has made over a million and a half pictures or measurements.
+The James Webb telescope|2.1e1|real:webb|It unfolded itself in space, with 344 ways to go wrong.|One side is hot enough to cook on, the other minus 230 degrees.
+Cassini|6.8e0|real:cassini|It circled Saturn for 13 years, then was steered into it.|So as not to dirty a moon where something might live.
+Juno|2.01e1|real:juno|It runs on sunlight near Jupiter, where there is 25 times less of it.|Three little figures of Lego ride on it.
+The Parker probe|3e0|real:parker|The fastest thing that people ever made: 690,000 km/h.|It has flown through the air of the Sun.
+Rosetta|3.2e1|real:rosetta|It flew ten years to a comet and put a lander on it. It bounced twice.|It found glycine there, a brick of life.
+A space suit|1.9e0|real:suit|A spaceship for one. It takes hours to put on.|They really do wear nappies in it.
+The Moon lander|9.4e0|real:lander|Its walls were in places as thin as kitchen foil.|Its computer had about four kilobytes of working memory.
+The space shuttle|3.72e1|real:shuttle|The first ship that came back like a plane.|A woodpecker once delayed it by making 200 holes.
+The Moon rocket: Saturn V|1.11e2|real:saturnv|It burned 13 tonnes of fuel a second.|All of them that flew worked.
+Starship|1.23e2|made:starship|The largest rocket so far. It is caught by the arms of its own tower.|It has twice the push of the Moon rocket.
+Mir|3.1e1|real:mir|One man stayed there for 437 days without a break.|Another left the Soviet Union and came back to Russia.
+Skylab|3.6e1|real:skylab|When it fell in 1979 a town in Australia fined NASA 400 dollars for littering.|A radio host paid it, thirty years later.
+The great dish at Goldstone|7e1|real:dish70|It hears Voyager's whisper: a billionth of a billionth of a watt.|The dish weighs 2,700 tonnes and turns on a film of oil.
+The FAST telescope|5e2|made:fast|The largest dish of all, in a valley in China.|All the energy that radio telescopes ever caught would not melt a snowflake.
+The ring at CERN|8.6e3|made:ring|27 kilometres round. Protons run through it 11,000 times a second.|It is colder than space in there. A bird once stopped it with a piece of bread.
+A house|1e1|made:house|The usual size of our days.|The oldest that still stands is about as old as farming.
+A stilt house of the Ede|3e1|made:longhouse|In the highlands of Vietnam. When a daughter marries, a piece is built on.|The longest were over 100 metres.
+The One Pillar Pagoda|1.2e1|made:pagoda1|Built in Hanoi in 1049, after an emperor's dream, on a single trunk like a lotus.|It was blown up in 1954 and built again.
+A tube house in Hanoi|2e1|made:tubehouse|Four metres wide and very deep, because the street front was taxed.|There may be a family on every floor.
+A windmill|2.5e1|made:windmill|With mills like this the Dutch pumped a third of their land dry.|The position of the sails told of births and deaths.
+A lighthouse|3.5e1|made:lighthouse|Its lens catches light so well that an oil lamp could be seen at 30 km.|The one at Alexandria was over 100 metres tall.
+The Moai of Easter Island|1e1|made:moai|Nearly a thousand, and they have bodies under the ground.|They walked, says the legend, and with three ropes they do.
+Stonehenge|3e1|made:stonehenge|Some of the stones came from 700 kilometres away.|It stands on the line of the first Sun of summer.
+The Sphinx|7.3e1|made:sphinx|Cut from one rock. It was up to its neck in sand for most of its life.|Its nose was knocked off with chisels, and not by Napoleon.
+The Statue of Liberty|9.3e1|made:liberty|Brown like a coin when new. The green came with the rain.|The same Eiffel built the frame in it.
+Christ the Redeemer|3.8e1|made:cristo|Lightning strikes it several times a year.|It is covered with six million small tiles.
+The Parthenon|7e1|made:parthenon|Hardly a line in it is straight, so that it looks straight.|It was painted. In 1687 it was full of gunpowder.
+The Colosseum|1.89e2|made:colosseum|50,000 people could leave it in minutes. We have not got much better.|It could be flooded for sea battles, at the start.
+Angkor Wat|1.02e3|made:angkor|The largest temple of all. It is on the flag of Cambodia.|The moat keeps it from sinking.
+The Taj Mahal|7.3e1|made:taj|An emperor built it for his wife. 20,000 people worked for twenty years.|The towers lean outward, so that they would fall away from her.
+Notre-Dame|1.28e2|made:cathedral|Built for almost 200 years by people who knew they would not see it done.|It burned in 2019 and opened again five years later.
+The Leaning Tower of Pisa|5.6e1|made:pisa|It began to lean at the third floor. They built on, and bent it.|Engineers straightened it by 45 centimetres, not more: who would come?
+Big Ben|9.6e1|made:bigben|The clock is kept right with old pennies on its pendulum.|One penny is 0.4 seconds a day.
+The Temple of Kukulcán|5.5e1|made:kukulcan|On two days a year a snake of shadow creeps down its stairs.|Clap your hands before it, and it chirps like a quetzal.
+The Golden Gate Bridge|2.74e3|made:bridge|Painters never finish. The colour is that of the first coat of rust guard.|They wanted it black and yellow, like a bee.
+The Golden Bridge at Da Nang|1.5e2|made:hands|Two hands of stone hold it up. They are not stone, but glass fibre over steel.|It was opened in 2018, and looks a thousand years old.
+The Sydney Opera House|1.83e2|made:opera|It cost fourteen times what was planned and took ten years longer.|All its shells are cut out of one and the same ball.
+The Empire State Building|4.43e2|made:empire|Built in 410 days. The mast was meant for airships to tie up.|Lightning strikes it about twenty times a year.
+Landmark 81|4.61e2|made:landmark|The tallest building in Vietnam, in Ho Chi Minh City. It is a bundle, like bamboo.|The 81 floors were built in under four years.
+The Burj Khalifa|8.28e2|made:burj|You can see the Sun set from the ground, take the lift, and see it again.|At its foot it is ten degrees warmer than at its top.
+A skyscraper a mile high|1.6e3|made:mile|Frank Lloyd Wright drew it in 1956. It has not been built.|The hard thing is not the height. It is the lifts.
+A football pitch|1.05e2|made:pitch|The field is larger than the rules need, and smaller than the news believes.|Everything large is measured in them.
+The hall for rockets|2.18e2|real:vab|So large that clouds can form in it.|Its doors take 45 minutes to open.
+The crawler that carries rockets|4e1|real:crawler|1.6 kilometres an hour, and one litre of fuel for some metres.|It was built in 1965 and still runs.
+A solar farm|7e3|made:solar|In an hour the Sun sends the Earth as much energy as people use in a year.|Sheep like to graze under it.
+A wind turbine|2.6e2|made:turbine|A single turn of the largest runs a house for a day or two.|A blade is longer than the wing of any aeroplane.
+The Three Gorges Dam|2.34e3|made:dam|It holds so much water that it slows the turning of the Earth by 0.06 millionths of a second.|Over a million people had to move for it.
+An oil platform|4.72e2|made:oilrig|Most of it is under water. This one was the tallest thing ever moved.|A singer once gave a concert at the bottom of a leg.
+Son Doong Cave|9e3|land:cave|The largest cave of all, in Quang Binh. A street of skyscrapers would fit in.|It has its own forest and its own clouds. Ho Khanh found it in 1990, and again in 2008.
