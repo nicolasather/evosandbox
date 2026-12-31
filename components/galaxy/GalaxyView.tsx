@@ -12,15 +12,16 @@ export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...o
   useEffect(() => { now.current = { opts, onHandle, onFail }; });
   useEffect(() => {
     const el = box.current; if (!el) return; let h: GalaxyHandle | undefined; const o = () => now.current.opts, fail = () => queueMicrotask(() => now.current.onFail());
-    try {
+    /* one turn later, so that a mount which is undone at once (React's strict mode) never takes the canvas and gives its context back */
+    const begin = setTimeout(() => { try {
       h = mountGalaxy(el, { k: o().k, lights: o().lights, onReady: () => { now.current.onHandle(h!); o().onReady?.(); }, onHome: (az, e, id) => o().onHome(az, e, id), onScale: k => o().onScale?.(k), onPlay: on => o().onPlay?.(on), onSpan: t => o().onSpan?.(t),
-        beside: () => o().beside?.() ?? [], onLost: fail, test: window.location.hash === '#galaxy-test' });
-    } catch (e) { console.error(e); fail(); }
-    return () => { h?.stop(); now.current.onHandle(null); };
+        beside: () => o().beside?.() ?? [], guest: o().guest, bare: o().bare, onLost: fail, test: window.location.hash === '#galaxy-test' });
+    } catch (e) { console.error(e); fail(); } });
+    return () => { clearTimeout(begin); h?.stop(); now.current.onHandle(null); };
   }, []);
   useEffect(() => { if (shown) box.current?.focus({ preventScroll: true }); }, [shown]);
   return (
-    <div ref={box} className="gx" role="region" aria-label="The galaxy" data-testid="galaxy" data-shown={shown || undefined} aria-hidden={!shown} inert={!shown} tabIndex={-1}>
+    <div ref={box} className="gx" role="region" aria-label="The galaxy" data-testid="galaxy" data-shown={shown || undefined} data-bare={opts.bare || undefined} aria-hidden={!shown} inert={!shown} tabIndex={-1}>
       <canvas data-g="sky" tabIndex={0} role="application" aria-label="3D model of the Milky Way. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, 0 shows the whole galaxy, slash goes to the search box, Escape goes back to the Earth." />
       <div data-g="names" aria-hidden="true" />
       <section data-g="card" hidden><h2 data-g="n" /><p data-g="also" /><p data-g="d" /><p data-g="s" /><p data-g="t" /></section>

@@ -10,7 +10,7 @@ import { liveK } from '@/lib/kardashev/live';
 import { yearAt } from '@/lib/kardashev';
 import { newsYear, SURE_NAME } from '@/lib/news/chronicle';
 import { EVENTS, eventsAt } from '@/lib/kardashev/deep';
-import { benchLine, between, jokeAt, lookAtBench, smallAlarm, watchBench, type AlarmNews, type BenchWatch } from '@/lib/news/funny';
+import { benchLine, between, freshJoke, lookAtBench, smallAlarm, watchBench, type AlarmNews, type BenchWatch } from '@/lib/news/funny';
 import { askEarth } from '@/lib/earth/goto';
 import type { RoomInfo } from './NewsRoom';
 import { MajorNews } from './MajorNews';
@@ -37,7 +37,7 @@ export const ROTATE_MS = 7000;
 /** How many of the newest headlines run in the line. */
 export const ROTATE_OVER = 16;
 /** After so many headlines comes a joke. */
-export const JOKE_EVERY = 3;
+export const JOKE_EVERY = 2;
 /** At least this long between two alarms, and how long the Earth stays quiet when the years do not move on. */
 const ALARM_APART_MS = 45_000, RESTLESS_MS = 240_000;
 /** the first one comes this long after one has begun to play */
@@ -143,13 +143,13 @@ export function NewsTickerView({ events, active, room, year = 0, bench = null, a
   const [calm] = useState(calmNow);
 
   /* the belt asks for one after the other: the newest first, then the rest by turns, and every fourth place is for a joke */
-  const at = useRef({ i: 0, since: 0, jokes: 0, seed: 0 });
+  const at = useRef({ i: 0, since: 0, jokes: 0, seed: 0, told: new Set<string>() });
   useEffect(() => { at.current.seed = Date.now() % 9973; at.current.jokes = at.current.seed; }, []);
   const pick = useCallback((e: NewsEvent) => { setFrom(e); setOpen(true); }, []);
   const passing = useCallback((e: NewsEvent, fresh = false): Passing => ({ key: e.id, fresh, title: e.headline, onPick: () => pick(e), node: <Headline e={e} /> }), [pick]);
   const next = useCallback((): Passing | null => {
     const q = at.current; if (!recent.length) return null;
-    if (year && q.since >= JOKE_EVERY) { const j = jokeAt(year, q.jokes++, q.seed); if (j) { q.since = 0; return { key: `j:${q.jokes}`, node: <Quip label={j.c} text={j.t} /> }; } }
+    if (year && q.since >= JOKE_EVERY) { const j = freshJoke(year, q.told, q.seed); if (j) { q.jokes++; q.since = 0; return { key: `j:${q.jokes}`, node: <Quip label={j.c} text={j.t} /> }; } }
     q.since++; return passing(recent[q.i++ % recent.length]);
   }, [recent, year, passing]);
   /** what was already known on arrival is not "just in"; the big ones have the middle of the screen */

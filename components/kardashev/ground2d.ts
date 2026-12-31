@@ -141,27 +141,28 @@ function fire(g: G, x: number, y: number, s: number, t: number): void {
   for (const [c, k] of [['#ff7a24', 1], ['#ffb347', 0.68], ['#fff0b8', 0.36]] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(x - s * 0.32 * k, y - s * 0.08); g.quadraticCurveTo(x - s * 0.36 * k, y - s * 0.5 * k, x + Math.sin(t * 7 + k) * s * 0.08, y - s * k * (1 + 0.12 * Math.sin(t * 11 + k * 5))); g.quadraticCurveTo(x + s * 0.38 * k, y - s * 0.45 * k, x + s * 0.32 * k, y - s * 0.08); g.fill(); }
 }
 
-/** a person, 1.75 m: `u` = pixels to a metre */
-function person(g: G, x: number, y: number, u: number, t: number, name: SceneName, tall = MAN, bare?: string): void {
-  const H = tall * u, coat = bare ?? '#f3cf9d', dark = bare ? bare : name === 'night' || name === 'space' || name === 'camp' || name === 'cave' || name === 'ash' || name === 'lava' ? '#2f3140' : '#1d2431';
-  if (H < 14) { g.fillStyle = coat; g.fillRect(x - Math.max(1, H * 0.13), y - Math.max(2, H), Math.max(2, H * 0.26), Math.max(2, H)); return; }
-  g.save(); g.translate(x, y); g.lineCap = g.lineJoin = 'round'; const b = Math.sin(t * 1.6) * 0.006 * H;
-  g.fillStyle = 'rgba(0,0,0,.24)'; g.beginPath(); g.ellipse(H * 0.05, 0, H * 0.2, H * 0.028, 0, 0, 6.283); g.fill();
-  if (name === 'sea') { g.translate(0, -H * 0.5); g.rotate(1.15 + Math.sin(t * 0.7) * 0.04); g.translate(0, H * 0.5 + Math.sin(t) * H * 0.03); }
-  const leg = Math.sin(t * (name === 'sea' ? 3.4 : 0)) * 0.05 * H;
-  g.strokeStyle = dark; g.lineWidth = H * 0.088; g.beginPath(); g.moveTo(-H * 0.035, -H * 0.47); g.lineTo(-H * 0.055 - leg, -H * 0.03); g.moveTo(H * 0.035, -H * 0.47); g.lineTo(H * 0.06 + leg, -H * 0.03); g.stroke();
-  if (name === 'sea') { g.lineWidth = H * 0.05; g.strokeStyle = '#d7573b'; g.beginPath(); g.moveTo(-H * 0.055 - leg, -H * 0.03); g.lineTo(-H * 0.06 - leg * 1.6, H * 0.13); g.moveTo(H * 0.06 + leg, -H * 0.03); g.lineTo(H * 0.07 + leg * 1.6, H * 0.13); g.stroke(); }
-  g.fillStyle = coat; g.beginPath(); g.moveTo(-H * 0.1, -H * 0.81 + b); g.quadraticCurveTo(0, -H * 0.85 + b, H * 0.1, -H * 0.81 + b); g.lineTo(H * 0.09, -H * 0.44); g.quadraticCurveTo(0, -H * 0.42, -H * 0.09, -H * 0.44); g.closePath(); g.fill(); g.fillStyle = 'rgba(120,70,20,.25)'; g.beginPath(); g.moveTo(H * 0.02, -H * 0.83 + b); g.lineTo(H * 0.1, -H * 0.81 + b); g.lineTo(H * 0.09, -H * 0.44); g.lineTo(H * 0.02, -H * 0.43); g.fill();
-  const up = Math.max(0, Math.sin(t * 0.45)) ** 6, w1 = up * Math.sin(t * 7) * 0.05; g.strokeStyle = coat; g.lineWidth = H * 0.062; g.beginPath(); g.moveTo(-H * 0.09, -H * 0.77 + b); g.lineTo(-H * 0.135, -H * 0.6); g.lineTo(-H * 0.11, -H * 0.45); g.moveTo(H * 0.09, -H * 0.77 + b); g.lineTo(H * (0.135 + up * 0.05), -H * (0.6 + up * 0.17)); g.lineTo(H * (0.11 + up * (0.08 + w1)), -H * (0.45 + up * 0.52)); g.stroke();
-  if (bare) { g.fillStyle = '#3d2a1c'; g.beginPath(); g.moveTo(-H * 0.105, -H * 0.53); g.lineTo(H * 0.105, -H * 0.55); g.lineTo(H * 0.13, -H * 0.34); g.lineTo(H * 0.04, -H * 0.37); g.lineTo(-H * 0.03, -H * 0.32); g.lineTo(-H * 0.12, -H * 0.36); g.closePath(); g.fill(); }
-  g.fillStyle = bare ? '#8d6246' : '#c98f66'; g.beginPath(); g.arc(0, -H * 0.925 + b, H * (bare ? 0.074 : 0.068), 0, 6.283); g.fill(); g.fillRect(-H * 0.022, -H * 0.88 + b, H * 0.044, H * 0.06); g.fillStyle = bare ? '#22160f' : dark; g.beginPath(); g.arc(0, -H * 0.937 + b, H * (bare ? 0.079 : 0.071), Math.PI * 0.95, Math.PI * 2.05); g.fill();
-  if (name === 'space' || name === 'sea' || name === 'lava') { g.strokeStyle = 'rgba(235,245,255,.75)'; g.lineWidth = Math.max(1, H * 0.012); g.beginPath(); g.arc(0, -H * 0.925 + b, H * 0.105, 0, 6.283); g.stroke(); g.fillStyle = 'rgba(200,230,255,.16)'; g.fill(); }
-  g.restore();
+/* PEOPLE, in pictures made from real bodies (tools/people: MakeHuman, CC0; the spacesuit is NASA's). In a strip the pictures stand side by side; `m` = metres
+   from the top edge to the bottom edge, `foot` = where the ground is, as a share of the height. */
+const SHOTS = { stand: { n: 6, m: 1.98, foot: 0.963, w: 0.625 }, early: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, ape: { n: 1, m: 1.98, foot: 0.963, w: 0.625 }, astronaut: { n: 1, m: 2.08, foot: 0.965, w: 1 }, diver: { n: 8, m: 1.1, foot: 0.5, w: 2.1333 }, hand: { n: 1, m: 0.208, foot: 0.985, w: 0.65625 } } as const;
+type Shot = keyof typeof SHOTS; const shots = new Map<Shot, HTMLImageElement>();
+/** the picture, once it is here; asked for when it is first wanted */
+function shot(k: Shot): HTMLImageElement | null { let i = shots.get(k); if (!i) { if (typeof Image === 'undefined') return null; i = new Image(); i.decoding = 'async'; i.src = `/people/${k}.webp`; shots.set(k, i); } return i.complete && i.naturalWidth > 0 ? i : null; }
+/** draws picture `f` of a strip with its foot (or its middle) at x, y */
+function put(g: G, k: Shot, f: number, x: number, y: number, u: number, grow = 1): boolean {
+  const i = shot(k), q = SHOTS[k]; if (!i) return false; const h = q.m * u * grow, w = h * q.w, sw = i.naturalWidth / q.n; g.imageSmoothingQuality = 'high'; g.drawImage(i, sw * (f % q.n), 0, sw, i.naturalHeight, x - w * (k === 'stand' || k === 'early' || k === 'ape' ? 0.565 : 0.5), y - h * q.foot, w, h); return true;
+}
+/** a person, 1.75 m: `u` = pixels to a metre. `kin`: one of our early relatives, `tall` metres high; those who walked like us from below, and wore something, look otherwise than the first ones */
+function person(g: G, x: number, y: number, u: number, t: number, name: SceneName, tall = MAN, kin?: 'early' | 'ape'): void {
+  const H = tall * u; if (H < 9) { g.fillStyle = kin ? '#8a5c40' : '#f3cf9d'; g.fillRect(x - Math.max(1, H * 0.13), y - Math.max(2, H), Math.max(2, H * 0.26), Math.max(2, H)); return; }
+  if (name === 'sea' && !kin) { put(g, 'diver', Math.floor(t * 5) % 8, x, y - H * 0.5 + Math.sin(t) * H * 0.04, u); return; }
+  g.fillStyle = 'rgba(0,0,0,.26)'; g.beginPath(); g.ellipse(x + H * 0.04, y, H * 0.19, H * 0.026, 0, 0, 6.283); g.fill();
+  if (kin) { put(g, kin, 0, x, y, u, tall / 1.7); return; }
+  if (name === 'space' || name === 'lava') { put(g, 'astronaut', 0, x, y, u); return; }
+  // now and then he lifts an arm and waves
+  const c = (t + 6) % 17, f = c < 2.6 ? (c < 0.16 ? 1 : c < 0.32 ? 2 : c > 2.44 ? 1 : c > 2.28 ? 2 : [3, 4, 5, 4][Math.floor(c * 7) % 4]) : 0; put(g, 'stand', f, x, y, u);
 }
 /** a hand, 18 cm, for what is smaller than a hand */
-function hand(g: G, x: number, y: number, u: number): void {
-  const s = 0.18 * u; g.save(); g.translate(x, y); g.fillStyle = '#c98f66'; g.strokeStyle = '#c98f66'; g.lineCap = 'round'; g.beginPath(); g.roundRect(-s * 0.23, -s * 0.55, s * 0.46, s * 0.55, s * 0.12); g.fill(); g.lineWidth = s * 0.105; const f: [number, number, number][] = [[-0.17, 0.86, -0.03], [-0.06, 0.96, -0.01], [0.055, 0.93, 0.01], [0.165, 0.79, 0.04]]; for (const [a, l, d] of f) { g.beginPath(); g.moveTo(a * s, -s * 0.5); g.lineTo((a + d) * s, -s * l); g.stroke(); } g.lineWidth = s * 0.12; g.beginPath(); g.moveTo(-s * 0.18, -s * 0.2); g.lineTo(-s * 0.4, -s * 0.5); g.stroke(); g.restore();
-}
+const hand = (g: G, x: number, y: number, u: number): void => { put(g, 'hand', 0, x, y, u); };
 
 function measure(g: G, d: string, x: number, y: number, s: number): number {
   g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = 'rgba(20,26,36,.62)'; let w = s * 0.4; g.lineJoin = 'round';
@@ -204,7 +205,7 @@ export function createGround2d(canvas: HTMLCanvasElement, free: () => { x0: numb
       else if (fig?.k === 'wave') { const come = 0.5 + 0.5 * Math.sin(t * 0.35), crest = x0 + wide * (0.47 + 0.1 * (1 - come)), top = gy - H; const c = g.createLinearGradient(0, top, 0, gy); c.addColorStop(0, '#9fd3d8'); c.addColorStop(0.25, '#3d94a5'); c.addColorStop(1, '#0c3d55'); g.fillStyle = c; g.beginPath(); g.moveTo(w + 20, gy + 3); g.lineTo(w + 20, top + H * 0.36); g.bezierCurveTo(crest + H * 1.2, top + H * 0.12, crest + H * 0.7, top, crest + H * 0.22, top); g.bezierCurveTo(crest - H * 0.1, top, crest - H * 0.34, top + H * 0.18, crest - H * 0.38, top + H * 0.42); g.bezierCurveTo(crest - H * 0.16, top + H * 0.2, crest + H * 0.04, top + H * 0.36, crest + H * 0.03, gy - H * 0.26); g.quadraticCurveTo(crest, gy - H * 0.04, crest - H * 0.26, gy + 3); g.closePath(); g.fill(); g.save(); g.clip(); g.strokeStyle = 'rgba(225,248,250,.36)'; g.lineWidth = Math.max(1, H * 0.008); for (let i = 0; i < 13; i++) { g.beginPath(); g.moveTo(crest + H * (0.1 + i * 0.12), top - 4); g.quadraticCurveTo(crest + H * (0.12 + i * 0.12), top + H * 0.5, crest + H * (-0.2 + i * 0.13), gy); g.stroke(); } g.restore(); g.fillStyle = 'rgba(250,254,255,.92)'; for (let i = 0; i < 46; i++) { const q = i / 45, a = Math.PI * (1.02 - q * 0.62), x = crest + H * 0.1 + Math.cos(a) * H * 0.48, y = top + H * 0.42 - Math.sin(a) * H * 0.43 + Math.sin(t * 5 + i) * H * 0.012; g.beginPath(); g.arc(x, y, H * (0.012 + rnd(i) * 0.034), 0, 6.283); g.fill(); } }
       else if (fig?.k === 'crater') note = 'crater';
       if (what.beast && !small) { const b = what.beast, [kind, v] = b.s, img = b.img, cx = x0 + wide * 0.2, room = v * u; let iw = 0, ih = 0;
-        if (b.kin) { const kinX = x0 + wide * (wide < 460 ? 0.62 : 0.45); person(g, kinX, gy + h * 0.012, u, t * 0.9 + 2, name, v, '#6b4530'); text(b.n, kinX, gy - v * u - 34, 18, 'center', '#f3cf9d', true); text(`${metres(v)} tall`, kinX, gy - v * u - 13, 16, 'center'); }
+        if (b.kin) { const kinX = x0 + wide * (wide < 460 ? 0.62 : 0.45); person(g, kinX, gy + h * 0.012, u, t, name, v, /Australo|Paranthropus|habilis/.test(b.n) ? 'ape' : 'early'); text(b.n, kinX, gy - v * u - 34, 18, 'center', '#f3cf9d', true); text(`${metres(v)} tall`, kinX, gy - v * u - 13, 16, 'center'); }
         else { const q = bodyOf(b), up = floats(q.shape), r = img ? img.width / img.height : 0; let size = { w: q.w * u, h: q.h * u }, pic = img;
           if (img) { size = kind === 'l' || kind === 'w' ? { w: room, h: room / r } : { h: q.h * u, w: q.h * u * r }; if (size.h > q.h * u * 2.1 || size.w > q.w * u * 2.1) { pic = undefined; size = { w: q.w * u, h: q.h * u }; } } // seen from the front, or folded up: it would come out far too large
           iw = size.w; ih = size.h; const x = cx + Math.max(0, (x1 - cx - iw) * 0.4), y = name === 'sea' ? gy - ih - tall * 0.16 + Math.sin(t * 0.8) * 7 : up ? Math.max(h * 0.1 + 40, gy - ih - Math.max(MAN * u * 0.55, 30) + Math.sin(t * 1.1) * 5) : gy - ih + h * 0.012;

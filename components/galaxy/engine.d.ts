@@ -1,4 +1,9 @@
+import type { PerspectiveCamera, Scene, Vector3 } from 'three';
+/** something that draws among the stars. Places are in light-years from the Sun; y is up out of the disc, its middle lies at z = -centre */
+export interface Guest { init(o: { scene: Scene; stars: Float32Array; centre: number }): void; frame(o: { t: number; dt: number; focus: Vector3; d: number; cam: PerspectiveCamera; w: number; h: number; dpr: number }): void; hover(p: Vector3 | null): void; press(p: Vector3): void }
 export interface GalaxyOptions {
+  /** a guest among the stars */ guest?: Guest;
+  /** only the stars: no search, no cards, no way home; a press belongs to the guest */ bare?: boolean;
   /** where the player's world stands on the scale */
   k: number;
   /** how bright the night side of the player's Earth is, 0 to 1 */
@@ -24,6 +29,7 @@ export interface GalaxyHandle {
   enter(from: { az: number; el: number; far?: boolean; play?: boolean }): void;
   /** nobody looks: stop drawing */
   rest(): void;
+  /** look at our Sun from `ly` light-years, `el` above the disc */ from(ly: number, el: number, quick?: boolean): void;
   whole(): void; play(): void; pause(): void;
   /** 2 to 3; null = the player's own present */
   setScale(k: number | null): void;

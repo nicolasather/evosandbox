@@ -88,6 +88,18 @@ export default function MethodPage() {
       </section>
 
       <section>
+        <h2>Whose work is in the models and the globes</h2>
+        <p>Much of what one sees is drawn by code on your own computer. These parts rest on the work of others, changed to fit the game:</p>
+        <ul>
+          <li>Bones, muscles, vessels and organs: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Made lighter, and bent into the bodies of other animals. In small creatures the inside is simplified.</li>
+          <li>Languages: <a href="https://glottolog.org">Glottolog 5.4</a> (Hammarström, Forkel, Haspelmath and Bank) for names, places, families and whether anybody still speaks them; <a href="https://asjp.clld.org">ASJP 21</a> (Wichmann, Holman and Brown) for the words, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The short stories are our own words.</li>
+          <li>Climates: the Köppen-Geiger map of Kottek and others, 2006. Countries and coasts: Natural Earth. Time zones: tz-lookup. Which animals live in a place is simplified to a few chains for each climate.</li>
+          <li>People: bodies and clothes from MakeHuman (CC0), changed. Spacecraft, asteroids and craters: NASA. Some objects: the glTF samples of the Khronos Group (CC0).</li>
+          <li>Animals in the hall: the name of the maker stands under each.</li>
+        </ul>
+      </section>
+
+      <section>
         <h2>What the numbers are</h2>
         <table className="w-full border-collapse text-[13.5px]">
           <tbody>

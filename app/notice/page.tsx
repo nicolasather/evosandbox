@@ -28,7 +28,7 @@ export default function NoticePage() {
         <ul>
           <li><b>Real events</b> of the past are told in our own words, after sources. Dates of early times are estimates, and some are debated.</li>
           <li><b>Small stories of everyday life</b>, such as a child who eats too many figs, are made up. They show how life may have been. No find tells of that very day.</li>
-          <li><b>Jokes</b> run between the headlines. They are jokes.</li>
+          <li><b>Jokes</b> run between the headlines, in every age. They are jokes, also when something real is behind them.</li>
           <li><b>Alarms</b> about the Earth are either great events that are known, or small ones made up for the time in between.</li>
           <li><b>News of the future</b> is made up.</li>
         </ul>
@@ -41,7 +41,11 @@ export default function NoticePage() {
           show what they may have looked like. Beyond what has been measured, such as the inside of particles, what lies outside the
           universe that can be seen, or the homes that people may build in space, they show ideas, not observations.
         </p>
-        <p>How the sources were chosen is on <DocLink href="/method">the method page</DocLink>.</p>
+        <p>
+          The insides of animals are fitted from real organs of one body and simplified, and so are the food chains: a living forest has
+          thousands of kinds. The lights on the galaxy in &ldquo;Why is it so quiet?&rdquo; are ideas at play. Nobody has found anybody there.
+        </p>
+        <p>How the sources were chosen, and whose work is in the models, is on <DocLink href="/method">the method page</DocLink>.</p>
       </section>
       <section>
         <h2>Not advice</h2>

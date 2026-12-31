@@ -296,6 +296,16 @@ player; "do not track" is respected. `app/privacy` says the same: change both to
   `tools/animals/sculpt`: animals made from formulas (`<name>.c` shape and skin, `<name>.py` teeth and eyes): `python3 tools/animals/sculpt/sculpt.py shark <folder>`.
 - The planets through time: `tools/earth/planets.txt` + `build_planets.py` -> `data/earth/planets.json`; `lib/planets` (the bar, the looks),
   `components/kardashev/PlanetPast.tsx`, and `setPast` in `solar.ts` with `solarShaders.ts` for what a world looks like at that time.
+- The Scale (`components/scale`, words in `tools/scale/things/*.txt`, built by `node tools/scale/build.mjs`): 883 things. `files.ts` fetches what comes from
+  outside in the background as soon as somebody plays; models are built near the eye only. `public/scale/models.bin` is packed by `tools/scale/models.py`.
+- One arm (`components/life/arm3d.ts`) and bodies that open (`body3d.ts`, words in `lib/life/body.ts`): real shapes in `public/life/arm.bin` and `organs.bin`,
+  built by `tools/life/arm.py` and `organs.py`. The clay families in `components/scale/fam` say where head, chest and belly are (`Frame`).
+- Food chains: `tools/life/creatures.txt` (296) and `chains.txt` (38), built by `python3 tools/life/build_food.py`; the same with three arguments also builds the globe
+  of climates (`public/life/climate.bin`). Small portraits: `tools/life/looks.py`.
+- Languages: `tools/language/stories.txt` and `build.py` -> `public/language/all.bin`, `data/language/stories.json`; page in `components/language`.
+- Why is it so quiet: `lib/kardashev/quiet.ts` (words), `components/kardashev/quietsky/plays.ts` (what happens on the galaxy, and the one thing one can turn in each).
+  It is a guest of `components/galaxy/engine.js` (`guest`, `bare`): it draws among the stars at true distances. `Sky.tsx` is the flat stand-in without WebGL.
+- Funny news: `tools/news/funny.txt`, then `python3 tools/news/build_funny.py`. The first 64 lines and the alarms are edited in `data/news/funny.json` itself.
 - `lib/earth/goto.ts`: the way into the Earth tab from elsewhere in the game (a place in the news, an animal, a planet).
 - `data/earth/world.json`: the rest of it, built by `python3 tools/earth/build.py` from the text files beside it (change those, never the
   json): the place, ground and size behind every fact and animal, kinds of humans and who they are to us, the time before people

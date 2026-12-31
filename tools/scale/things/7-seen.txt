@@ -1,0 +1,19 @@
+# animals that were scanned or modelled after life (public/animals), and a few things from the glTF samples
+A giraffe|5.5e0|own:giraffe|Its heart has to push blood two metres up to the brain, so its blood pressure is twice ours.|It has seven bones in its neck, just like you. Each is as long as your forearm.
+A cheetah|2e0|own:cheetah|From standing to 100 km/h in three seconds, and after half a minute it must stop or it overheats.|Its claws stay out like the spikes of running shoes, and its long tail steers.
+A black rhinoceros|3.7e0|own:rhino|Its horn is made of the same stuff as your fingernails.|It sees badly beyond thirty metres, but its ears turn like two radio dishes.
+A horse|2.4e0|own:horse|It stands on the nail of one single toe on each foot.|It was tamed on the steppe some 5,500 years ago, and distance was never the same again.
+A dromedary camel|3e0|own:camel|The hump holds fat, not water. When it is hungry the hump goes limp and falls to one side.|It can drink more than 100 litres in ten minutes.
+A Nile crocodile|5e0|own:crocodile|It has kept nearly the same shape since the time of the dinosaurs.|It bites harder than any other animal alive that was measured, yet a strip of tape can hold its mouth shut.
+A polar bear|2.5e0|own:polarbear|Under the white fur its skin is black.|It smells a seal through a metre of snow and ice.
+An emperor penguin|1.15e0|own:penguin|The father stands for two months in the dark at 40 below zero, with the egg on his feet, and eats nothing.|It dives deeper than 500 metres.
+A great white shark|4.6e0|own:shark|It feels the electricity of a beating heart in the water.|It loses thousands of teeth in its life. New ones stand ready in rows behind.
+A green sea turtle|1.2e0|own:turtle|After thirty years at sea it comes back to the beach where it hatched to lay its eggs.|Whether an egg becomes a male or a female depends on how warm the sand is.
+A giant Pacific octopus|4.3e0|own:octopus|Three hearts, blue blood, and most of its brain is in its arms.|It can squeeze through a hole no larger than its beak.
+A red-eyed tree frog|6e-2|own:frog|By day it folds everything bright away and looks like a leaf. When it wakes, the red eyes startle a hunter for a moment.|Its feet stick to wet leaves with pads built of tiny six-sided pillars.
+The bones of a mammoth|5e0|own:mammoth|The last ones lived on an island in the Arctic when the pyramids were already standing.|The tusks have rings like a tree, one for every day.
+The bones of a Triceratops|8e0|own:triceratops|Its skull alone is as long as a car is wide, and larger.|Its teeth stood in batteries: worn ones were pushed out by up to 800 others in a lifetime.
+A pilot's helmet from 1940|3.5e-1|real:helmet|Leather, wool and glass: at 9,000 metres in an open turret it was 40 below zero.|The mask brought oxygen, and the microphone sat in it.
+A boombox|5e-1|real:boombox|Two loudspeakers, a tape deck, a radio, and up to ten large batteries that lasted one evening.|In 1977 the two Voyagers went to the stars with a record of our music. People on Earth had it on tape.
+A barramundi|1.2e0|real:barramundi|It begins its life as a male, and turns into a female when it is about five years old.|It hatches in the sea and moves up the rivers.
+Stardust, the probe that caught a comet|1.7e0|real:stardust|It flew through the tail of the comet Wild 2 in 2004 with a racket full of aerogel, a solid that is almost only air.|Volunteers searched the pictures at home for the few grains of dust from between the stars.

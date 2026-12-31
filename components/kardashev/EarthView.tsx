@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from './icons';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { kardashev, scaleAt, stateAt, wattsOf, yearAt, yearText } from '@/lib/kardashev';
@@ -41,6 +42,7 @@ const GalaxyView = dynamic(() => import('@/components/galaxy/GalaxyView').then(m
 const Homes = dynamic(() => import('./Homes').then(m => m.Homes), { ssr: false });
 const Quiet = dynamic(() => import('./Quiet').then(m => m.Quiet), { ssr: false });
 const Scale = dynamic(() => import('../scale/Scale').then(m => m.Scale), { ssr: false });
+const Languages = dynamic(() => import('../language/Languages').then(m => m.Languages), { ssr: false });
 const LifeLab = dynamic(() => import('./life/LifeLab').then(m => m.LifeLab), { ssr: false });
 /** how long a planet's whole time takes to run by */
 const RUN_MS = 48_000;
@@ -74,7 +76,7 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
+function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void, string])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
@@ -82,10 +84,10 @@ function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (rea
   }, [open]);
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
-      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
-      {road && <button type="button" onClick={onRoad}>Pause</button>}
-      {open && <ul>{places.map(([n, line, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><b>{n}</b>{line}</button></li>)}</ul>}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}><Icon n="explore" />Explore</button>
+      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}><Icon n="people" />{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
+      {road && <button type="button" onClick={onRoad}><Icon n="pause" />Pause</button>}
+      {open && <ul>{places.map(([n, line, go, icon]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><i><Icon n={icon} /></i><b>{n}</b><span>{line}</span></button></li>)}</ul>}
     </nav>
   );
 }
@@ -111,10 +113,10 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const open = useRef(onOpen); useEffect(() => { open.current = onOpen; }, [onOpen]);
   /** the world whose own past is on the page; the Earth only when it is asked for, for its bar tells the player's past */
   const [far, setFar] = useState<string | null>(null), farNow = useRef<string | null>(null), ownEarth = useRef(false), /** the moment to arrive at */ wish = useRef(0), [moment, setMoment] = useState(0), [playing, setPlaying] = useState(false);
-  /** a page over the globe: homes in space, the silent sky, or the journey through all sizes */ const [paper, setPaper] = useState<'homes' | 'quiet' | 'scale' | null>(null);
+  /** a page over the globe: homes in space, the silent sky, or the journey through all sizes */ const [paper, setPaper] = useState<'homes' | 'quiet' | 'scale' | 'languages' | null>(null);
   /** the map of where people live lies over the globe */
   const [crowd, setCrowd] = useState(false);
-  const [lab, setLab] = useState<{ species?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
+  const [lab, setLab] = useState<{ species?: string; body?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
   /** the eye is out among the stars; the stars are there to be shown; on the way there while they load */
   const [space, setSpace] = useState(false), [sky, setSky] = useState(false), [wait, setWait] = useState<'' | 'loading' | 'failed'>('');
   /** the road from today to 3: where on it, null = the player's own world; and whether it runs by itself (near: up to 2, beside the Earth) */
@@ -352,12 +354,13 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
       {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
-      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Your cousins, one arm, food webs, change', () => setLab({})], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale')], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes')], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet')]]} />}
-      {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
+      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({}), 'animals'], ['Life on Earth', 'Food chains, bodies that open, your cousins', () => setLab({}), 'life'], ['Languages', 'Nearly eight thousand, living and silent', () => setPaper('languages'), 'words'], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars'), 'planets'], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true }), 'galaxy'], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay, 'road'], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale'), 'scale'], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes'), 'homes'], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet'), 'quiet']]} />}
+      {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onInside={id => { setZoo(null); setLab({ body: id }); }} onClose={() => setZoo(null)} />}
+      {paper === 'languages' && <Languages onClose={() => setPaper(null)} />}
       {paper === 'homes' && <Homes onClose={() => setPaper(null)} />}
       {paper === 'scale' && <Scale onClose={() => setPaper(null)} />}
       {paper === 'quiet' && <Quiet engine={engine} onOpen={onOpen} onClose={() => setPaper(null)} />}
-      {lab && <LifeLab engine={engine} species={lab.species} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
+      {lab && <LifeLab engine={engine} species={lab.species} body={lab.body} year={y} onOpen={onOpen} onVisit={start} onModel={id => { setLab(null); setZoo({ first: id }); }} onClose={() => setLab(null)} />}
       {visit && <Descent key={visit.key} visit={visit} phase={phase} when={when} year={y} life={life} onDown={() => setPhase('down')} onBack={() => leave()} />}
 
       {world ? (

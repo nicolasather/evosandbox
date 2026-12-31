@@ -1,0 +1,645 @@
+# The funny side of the news. "@ from to" opens a time; below it "Heading | line". The older 64 lines stand in data/news/funny.json by hand and stay there.
+# No real person who can be recognised is laughed at, nothing where people died, under 170 letters. Then: python3 tools/news/build_funny.py
+@ -3300000 -2000000
+Traffic | Two groups met at the water hole. Right of way went to the hippo.
+Sport | Tree climbing: the leopard came second and was not pleased.
+Weather | Sun. It fell down again in the evening and has not yet been found.
+Food | Today: roots. The kitchen also recommends the roots.
+Health | Walking on two legs is bad for the back, say all who still have a good one.
+Science | A stone let go falls down. Tried with nine stones. The tenth is being fetched.
+Property | Tree, third branch, sea view if one climbs higher. Shared with a snake.
+Wanted | Somebody who scratches where I cannot reach. I offer the same.
+Opinion | Hands: what are they for now that we no longer walk on them? A reader has put his in his mouth.
+Correction | The grass did not move by itself. Our reporter will not be writing for some time.
+Fashion | Hair all over remains the thing to wear. It cannot be taken off.
+Lost and found | Lost: tail. Must have been a long time ago. Nobody noticed when.
+Food | Termites on a stick: the cook will not say how he got the idea. The chimpanzee next door will.
+Technology | Sharp stone cuts meat. It also cuts the one who holds it. A handle is being discussed.
+Office | No work today. The word has not been invented.
+@ -2000000 -800000
+Technology | The hand axe is out in a new model. It looks like the last one, but it is new.
+Technology | Hand axe, model of this year: same shape, same stone, same queue.
+Travel | Group walks north. Asked why, they point south, where the others are.
+Food | Elephant for dinner. And for dinner tomorrow. And for dinner until it walks off by itself.
+Science | Fire comes from the sky, says one school. From the other fire, says another. Both have singed eyebrows.
+Letters | "The stones of today do not last." The writer is standing on 4,000 old ones.
+Sport | Staring at the lion: the lion wins for the eleventh time.
+Property | Cave to share. Quiet neighbours, mostly bones.
+Consumer advice | Left hand or right hand? Our test: whichever one is not holding the snake.
+Correction | It was not thunder. It was uncle.
+Health | Berry, red: good. Berry, other red: we ask for the patience of our readers.
+Weather | Wet. The whole valley complains, apart from the frog.
+Culture | First hum heard at the fire. By the third evening everybody had it stuck in the head.
+Travel | Are we there yet? Asked for the first time on the way out of Africa. The answer was no for 60,000 years.
+@ -800000 -300000
+Food | Cooked roots: softer, warmer, and suddenly everybody comes to visit.
+Safety | Who left the fire on? Nobody owns up. Three hills are gone.
+Sport | Throwing the spear: a new record, and an apology to the man at the other end.
+Office | Guarding the fire at night: worst shift of all, says the man who let it go out.
+Property | Hut of branches. Lets in air, rain, and the neighbour.
+Science | The shadow follows everybody. A man who tried to lose his has come home tired.
+Pets | Hyena wants to come in. No.
+Fashion | Bear skin, worn once, by a bear.
+Opinion | Must everything be hit with a stone? A plea for hitting it with a stick.
+Food | The meat fell into the fire. The cook says that he meant it.
+Lost and found | Found: footprints. They stop in front of our cave. Please come and get them.
+Travel | The ice has moved closer again. We were here first, and it does not care.
+Health | Splinter removed. The patient has told the story eleven times, and it is a tree now.
+Letters | To the person who snores in the back of the cave: the bear has moved out.
+@ -300000 -100000
+Science | Man asks why. The camp looks at him for a long time.
+Fashion | Shell on a string: useless, says father. Mother has six.
+Technology | Glue made from birch bark holds stone to wood, and also the inventor to the tree.
+Culture | First joke told. It was about a man who fell over. It still is.
+Food | Mussels: one opens them, looks inside, and has to be very hungry.
+Weather | Dry. Then very dry. Rain is spoken of like a cousin who moved away.
+Travel | Shortcut through the swamp. The search party took it too.
+Office | Meeting about the mammoth: all agreed that somebody should do something.
+Sport | Long run after an antelope. After six hours both were asked whether it was worth it.
+Property | Neanderthal neighbours: strong, quiet, and they never return the hand axe.
+Consumer advice | Red earth or yellow earth for the face? Red. For the wall also red.
+Opinion | The young people only sit there and make plans.
+Correction | The drawing in yesterday's sand showed the way to the water. The tide came. We are sorry.
+@ -100000 -40000
+Fashion | The needle has arrived. Trousers follow, and with them the question where they have gone.
+Travel | Raft leaves for the land behind the horizon. It is not yet known whether there is one. Tickets one way.
+Art | Lines scratched in a stone. Is it a map, a prayer or a bored Tuesday?
+Food | Giant bird lays egg for ten. The bird would like to be asked.
+Culture | Names are handy, it turns out. Before, everybody turned round.
+Science | The Moon gets thinner, then fatter. Nobody has seen it eat.
+Family | He has his mother's brow and his father's brow, and it is the same brow. A Neanderthal birth.
+Property | Tent of mammoth bones: needs 95 mammoths. Two rooms.
+Sport | Kangaroo wins the long jump without having entered.
+Technology | The bow: one kills from far away and is still blamed.
+Letters | "Who has drawn on the wall?" The artist was four and is now considered a genius.
+Safety | The volcano smokes. The elders say it is only thinking.
+Weather | Cold. Those who moved here for the hunting would like a word with those who said so.
+@ -40000 -20000
+Art | Forty hands on the cave wall. The cleaning is on Thursday.
+Art | Cave painting shown by torch light. Visitors ask why all the animals look to the left. That is where the exit is.
+Art | A small fat lady of ivory causes a stir. The carver says that he was hungry.
+Fashion | Ten thousand beads on one jacket. Its owner cannot sit down.
+Food | Mammoth again. Children ask for reindeer. There is no reindeer. There is mammoth.
+Pets | Wolf puppy taken in for one night. That was eleven years ago.
+Music | Bone flute, bone drum, bone rattle. The band is looking for a singer who is not bones.
+Property | Cave with paintings, slightly used. The bison stay.
+Office | Mammoth hunters want a share of the back, not only the ear. Talks go on.
+Science | A stick with 29 notches is a calendar, says its owner. He was late anyway.
+Travel | The land bridge is open. Bring your own bridge home.
+Consumer advice | Spear thrower: throws the spear three times as far. Fetching it takes three times as long.
+Weather | A mild spell. Three people have taken off the second fur.
+Culture | The storyteller has been asked to say how it ends. He does not know either.
+@ -20000 -10000
+Weather | The ice is going back. It has not said where.
+Travel | The path to the island is under water. It was a fine path this morning.
+Pets | The dog has learned to give its paw. In return it has got the sofa, which will be invented for it.
+Food | Beer discovered in a bowl of old porridge. Nobody asks any more why the porridge was old.
+Technology | Fish hook: works on fish, thumbs, and grandfather's beard.
+Property | Seaside home for sale. Quickly.
+Science | Seeds dropped by the hut have come up by the hut. A coincidence, says the gatherer.
+Fashion | Shoes of bark: they squeak, they pinch, everybody wants them.
+Letters | "The mammoths used to come by every autumn." Dear reader, we have a suspicion.
+Sport | Fishing with the hand. The fish leads by nineteen to one.
+Building | Pillars with foxes on them set up on a hill in Anatolia. The architect says it will be clear later. It is not.
+Health | Man drinks the milk of a goat. The goat and he have agreed never to speak of it.
+Opinion | Bread is only porridge that got out of hand.
+@ -10000 -6000
+Farming | Sheep counted for the first time. The counter has fallen asleep.
+Farming | Wheat needs water, weeding, guarding and carrying. Who has tamed whom, asks a farmer lying down.
+Farming | The cow gives milk. She was not asked, and looks at you while you do it.
+Food | Porridge. The paper apologises to those who had hoped for the hunt to come back.
+Property | Walls round Jericho finished. Now it has to be found out what is outside.
+Neighbours | Living in a village: one knows everybody, and they know about the goat.
+Pets | The cat has moved in. It was not a request.
+Pets | The cat catches mice in the grain store and lays them on the pillow. It thinks we cannot hunt.
+Office | Whose field is it up to where? The stone in the middle has moved again, by night.
+Technology | The mud brick: earth, water, straw and a foot. The foot is included.
+Health | Toothache is on the rise. The honey has no comment.
+Fashion | Linen: scratches on the first day, and on the others.
+Science | The potter says the clay went hard by itself. The oven says nothing.
+Letters | "Ever since we have had a store, we have had cousins." A reader from Çatalhöyük.
+Sport | Pig race. All of them are still out there.
+Food | Cheese: somebody forgot the milk and was brave.
+@ -6000 -3500
+Technology | Copper: green stone goes into the fire, shiny stone comes out. The potter wants his oven back.
+Farming | Man yokes the ox to the plough. The ox had thought they were friends.
+Travel | Horse tamed. It took one man, one rope, and eleven other men.
+Food | Chilli eaten for the first time. The village heard about it at once.
+Food | Wine: the jar stood too long and was very sorry, and then nobody was.
+Building | Big stones moved over the hill by 200 people. The one who had the idea walked beside them.
+Office | Marks on clay show how many sheep are owed. For the first time in history somebody is out by one.
+Culture | The first mayor promises rain, grain and shorter meetings.
+Property | House on stilts in the lake: dry feet, wet stairs.
+Fashion | Copper bracelet. It turns the arm green, which also counts as a colour.
+Travel | The sail: wind does the work. Rowers ask what to do with their arms.
+Pets | The donkey refuses. Talks have been going on since the morning.
+Science | Priest foretells the flood of the river. It comes each year. He is paid each year.
+Weather | Flood. As foretold. As every year. Everybody is surprised.
+@ -3500 -2000
+Office | The school for scribes: the first thing written by a pupil is that school is boring.
+Office | A tablet from Ur asks where the copper is. The answer has been on its way for a while.
+Office | Taxes are to be paid in barley, beer or excuses. Excuses are no longer accepted.
+Technology | The wheel is round now. Buyers of the first model may bring it back.
+Traffic | Ox cart parked across the gate of Uruk. The owner is asked to come. The ox too.
+Building | Stonehenge: the stones have come. The instructions are missing. There is one stone left over.
+Building | The pyramid gets a fifth side, says the brother-in-law. He has been sent for more ramps.
+Building | Pyramid for sale: one bedroom, no windows, very safe.
+Food | Workers at the pyramid get bread, onions and four litres of beer. That explains the steepness.
+Pets | Cat walks over wet papyrus. The scribe has had to call it a new sign.
+Fashion | Wigs in Egypt: cooler in summer, and one can send them to the feast alone.
+Law | The first law says who pays when a house falls down. All builders are suddenly out of town.
+Science | The year has 365 days. What to do with the bit left over is left to the grandchildren.
+Health | Doctor of the king's left eye seeks doctor of the right eye for an exchange of views.
+Letters | "To my son at the school of scribes: you write only when you need barley."
+Property | House in Mohenjo-daro with its own drain. The neighbours come to look at it. And to use it.
+Sport | Bull leaping in Crete. The bull was not told the rules.
+@ -2000 -1000
+Office | A letter in cuneiform begins "I hope this tablet finds you well". It found him on the foot.
+Technology | Bronze needs copper from here and tin from the end of the world. Who thinks of such a thing?
+Technology | The alphabet needs only 22 signs. Scribes with 700 of them speak of falling standards.
+Travel | Sailors in the Pacific find an island by watching a bird. The bird had wanted to be alone.
+Food | Chocolate is drunk bitter, with chilli. Sugar and it have not yet met.
+Fashion | The trousers have been invented on horseback, and one can see why.
+Palace | The palace at Knossos has 1,300 rooms. The guest who asked for the bathroom is still expected.
+Law | An eye for an eye: opticians watch with interest.
+Office | The harvest accounts show a gap the size of an uncle.
+Culture | Gilgamesh looks for eternal life, finds a snake, and goes home. 12 tablets. Readers call it gripping.
+Trade | Merchant swears by the gods that the cloth will not shrink. He did not say which gods.
+Weather | The god of storms has been given a new temple. Tomorrow: storms.
+Property | Tomb in the Valley of the Kings, sealed, quiet. The last tenant is still in.
+Pets | Horse gets its own training book of 184 days. Its rider gets no book.
+Letters | "Your messenger has eaten the figs. He says that there were no figs."
+@ -1000 -500
+Technology | Iron rusts, says the bronze dealer, who has been standing before an empty shop for a year.
+Money | Coins: small, round, and already behind the couch.
+Money | The first coin has a lion on it. The second already has a different lion, and is not real.
+Sport | First games at Olympia: one race, 192 metres. The way there took three weeks.
+Sport | Olympia: runners are to wear nothing. Nobody has asked about pockets.
+Culture | Poet sings 15,000 lines by heart. He has forgotten where he put his stick.
+Travel | Phoenician sailors have rounded Africa and report the sun on the wrong side. Nobody believes the one thing that is true.
+Building | Nineveh gets a library of 30,000 tablets. Returning one takes two men.
+Science | Everything is made of water, says Thales. His roof is made of water today.
+Science | Thinker looks at the stars and falls into a well. He reports that they can be seen from there too.
+Office | Aqueduct opened. The first letter complains of the noise of the water.
+Fashion | Purple costs 10,000 snails a cloak. The snails advise white.
+Law | Laws are now hung up where all can read them. Now all have to learn to read.
+Food | Rice with fish, left standing for a year. Some call it off, others will call it sushi.
+Letters | "Our youth has bad manners and contradicts its parents." Name and century known to the editor.
+@ -500 -100
+Philosophy | One cannot step into the same river twice, says the thinker. The bather would like his sandals back.
+Philosophy | Man lives in a jar and says that he needs nothing. The potter needs the jar.
+Philosophy | School of Athens walks up and down while it thinks. Shoemakers praise the method.
+Theatre | Tragedy lasts all day. In the end nobody is left but the choir, and it knew from the start.
+Science | Man leaps out of the bath and shouts that he has it. The neighbours ask him also to have a towel.
+Science | The Earth is round, 40,000 kilometres, measured with a stick and a well. The stick wants to be named.
+Building | Great Wall: the plans say "keep going".
+Building | The Colossus of Rhodes is up. It has not yet been thought through what earthquakes do.
+Office | Elections by lot in Athens. The winner tried to hide.
+Office | Clay soldiers, 8,000 of them, each with a face of its own. The man who made the noses has been given leave.
+Travel | Elephants over the Alps. Not one of them had asked for it.
+Sport | A discus has left the stadium. Its owner may ask at the butcher's.
+Health | Doctor swears an oath to do no harm. The patients ask what it was before.
+Food | Spartan soup is black. The visitor from Sybaris now understands why they are not afraid to die.
+Technology | A box of 30 bronze wheels shows the Moon, the stars and the date of the games. It cannot make calls.
+Money | Interest invented in the shade of a temple. It has not slept since.
+@ -100 300
+Building | Roman road: straight, straight, straight. The hill has been informed.
+Building | Heated floor in the villa. The dog has not moved since October.
+Building | Colosseum: 80 doors, and all want to go out through the one with the food.
+Office | The year now has 365 and a quarter days. The quarter will be paid out every four years.
+Office | July is named after one, August after another. The rest of the months would like to speak to somebody.
+Food | Fish sauce: left in the sun for two months, then on everything.
+Food | Dormouse in honey. Those who came for the salad are asked to stay calm.
+Graffiti | "Gaius was here." Gaius says that it was somebody else of that name.
+Graffiti | On a wall in Rome: "I wonder, wall, that you have not collapsed under so much nonsense."
+Fashion | Toga: six metres of wool, one hand for ever busy. Who invented this had servants.
+Technology | Steam makes a ball spin in Alexandria. Very pretty, say all, and go back to carrying water.
+Technology | Machine gives holy water for a coin. It also takes buttons.
+Trade | Silk comes from trees, writes a Roman scholar. The caterpillar lets it stand.
+Office | The census asks where everybody lives. Everybody was on the way to the census.
+Sport | Chariot race: the Greens lost because of the Blues, the horses, the sand and the sun, say the Greens.
+Travel | Milestone says 12 to Rome. It said so an hour ago.
+Technology | The wheelbarrow has been invented in China. In Europe four men are still carrying one basket.
+Health | Public baths: warm, tepid, cold, and the uncle who tells the story of his knee.
+@ 300 800
+Office | Rome has fallen, reads the notice. The offices stay open until four.
+Office | The clerk has copied the book and found no mistake. He has also copied the note "find mistakes".
+Building | Hagia Sophia finished in under six years. All builders since then ask not to be reminded.
+Science | Zero invented. At first sight there is nothing to it.
+Science | India sends numbers, ten of them. With them one can write how many problems one has.
+Food | Tea keeps monks awake. That was the idea. The others have now stopped sleeping too.
+Office | China puts officials to an examination. Three days in a cell, and the ink costs extra.
+Trade | Two monks smuggle silkworms in hollow sticks. The sticks have since been eaten.
+Property | House in the desert at Petra: solid rock, one wall, big entrance.
+Sport | Ball game of the Maya: the hip only. The physician sits in the front row.
+Fashion | The beard is in. The beard is out. The beard has not been asked, and grows.
+Travel | Irish monk goes to sea in a leather boat and lands on an island. It dives.
+Law | Bees that settle on the neighbour's tree: whose bees? The judge has been stung and leaves the matter open.
+Technology | The stirrup: at last one may also stay on.
+Culture | Riddle of the year: what has four legs in the morning? The table. It has been asked too often.
+@ 800 1200
+Travel | Vikings on a visit. They took the silver, the bell and the recipe for porridge. They brought back the recipe.
+Travel | Green land found, says the man who wants to sell it. Bring a coat.
+Travel | Land with wild grapes found far in the west. We went home again. It was a long way for grapes.
+Office | Monk writes in the margin: "It is cold, the ink is thin, thank God it will soon be dark."
+Office | Monk paints a knight who fights a snail. Asked why, he paints another.
+Technology | Black powder was meant to make one live for ever. The house is gone, and the eyebrows.
+Money | Paper money in China: lighter, easier, and the dog ate a cow's worth.
+Science | House of Wisdom in Baghdad seeks somebody who knows where the book on order is.
+Science | Al-jabr: one looks for x. It has been missing since.
+Food | The fork comes to Venice with a princess. The guests ask what it is that she has against her fingers.
+Property | Castle on a hill: safe from enemies, wood, water and visitors.
+Law | Knight lost his horse, his armour and the tournament. He keeps the spoon.
+Culture | Book with a thousand pages by a lady at the court of Japan. The court asks to be left out of the next one.
+Sport | Falconry: the falcon came back. The glove did not.
+Health | Doctor recommends bleeding. The patient recommends another doctor.
+Building | The tower at Pisa has a lean. It adds character, says the builder, looking the other way.
+@ 1200 1450
+Building | Cathedral will be ready in 200 years. The client has asked for a small change.
+Building | Tower of the cathedral is now the tallest in the world. The village next door has ordered more stone.
+Travel | Man returns from China after 24 years. Nobody at home believes him, apart from what he says about noodles.
+Technology | Spectacles: the scholar sees his handwriting for the first time and apologises.
+Technology | The clock on the town hall strikes. From today on one can be late.
+Fashion | Ladies' hats have grown by another ell. The doors ask for understanding.
+Fashion | Buttons: somebody has finally thought of the hole.
+Law | Pig before the court for eating a hat. It has a lawyer. The hat has none.
+Law | King signs a great charter with 63 points. He has read two of them.
+Office | The guild of bakers has tested the bread. The thirteenth roll in the dozen is now a law of nature.
+Sport | Football between two villages. No rules, 400 players, one ball, three weeks.
+Food | Pepper is worth its weight in silver. The host shows it round, then puts it away.
+Science | Scholar asks how many angels fit on a pin. The tailor asks for his pin back.
+Money | Bank opened on a bench in Florence. When it goes broke, one breaks the bench. The bench asks why.
+Property | Island in the middle of a lake, 1325: eagle, snake, cactus. Room for a capital city, says an optimist.
+Letters | "My neighbour's rooster knows no hours." The town clock has been set by it.
+@ 1450 1600
+Media | Printed book: a hundred copies in one week, all with the same mistake.
+Media | First index in a book. Reader now reads only the index.
+Art | Painter needs four years for a smile. The sitter has long since stopped.
+Art | Ceiling finished. The artist cannot look straight ahead for months, and holds letters over his head.
+Art | David is of marble, five metres tall, and has nothing to wear.
+Science | The Earth goes round the Sun. The Earth had not noticed anything.
+Food | The potato has arrived. First it was eaten with the leaves, and then with less trust.
+Food | The tomato: beautiful, and surely poisonous, say all who have not yet had pizza.
+Food | Turkey is not from Turkey. In Turkey they say it is from India. The bird has stopped listening.
+Travel | Round the world in three years. Of the clothes, the socks came back.
+Travel | The map shows a sea monster where the mapmaker had run out of coast.
+Fashion | The ruff now measures half a metre. Its wearer has not seen his soup since Easter.
+Office | Pope's calendar takes out ten days. Landlords want the rent for them all the same.
+Theatre | The play has a ghost, a duel, poison and a wall. The wall got the best reviews.
+Property | Palace in France with 77 stairs and 282 fireplaces. Who carries the wood was not on the plan.
+Science | Flying machine drawn up: looks good on paper. It was asked to stay there.
+@ 1600 1700
+Science | With the new tube one can see moons round Jupiter, and what the neighbour has for dinner.
+Science | Dutch draper looks at a drop of water. He has stopped drinking water.
+Money | A tulip bulb for the price of a house. It has been eaten by a sailor, with herring.
+Money | A tulip bulb for the price of a tulip bulb. Amsterdam does not want to talk about it.
+Food | Coffee house opens in London. Talk has become faster, longer and more certain.
+Food | Coffee is of the devil, says one. The next one has ordered a second cup to be sure.
+Fashion | The wig of the king is higher this year. The court has grown accordingly.
+Theatre | Play performed about a man who only thinks that he is ill. He has gone home with a cough.
+Science | Man sits in a barrel to test the weight of the air. The air sits outside and waits.
+Science | Two half balls with nothing between them: sixteen horses cannot pull them apart. The horses would like to see the nothing.
+Property | Versailles: 700 rooms. As for the toilets, please ask at a tree.
+Travel | Coach from London to Oxford takes two days, and longer if one wants to get there.
+Office | Society of scholars founded in London. First motion: take nobody's word for it. A member has asked for proof.
+Letters | "Sir, I had no time to write a short letter, so here is a long one." A reader from France.
+Technology | Calculating machine of brass can add and carry. It cannot say what it was for.
+Pets | The dodo is not afraid of anything. That is its good side.
+@ 1700 1800
+Science | Man flies a kite in a thunderstorm. His son held the bucket and the opinion.
+Science | Swedish botanist has given names to everything that grows. A weed was named after a critic.
+Technology | Hot air balloon carries a sheep, a duck and a rooster. The duck does not see what is so special.
+Technology | The balloon came down in a village. Farmers fought it with pitchforks and won.
+Technology | Machine plays chess and wins. Nobody asks why it smells of tobacco.
+Food | Lord will not leave the card table and asks for meat between two slices of bread. The bread was there first.
+Fashion | Hair with a model ship in it. The lady travels kneeling in the coach.
+Office | Encyclopaedia, 28 volumes. The seller has a foot in the door and volume one under his arm.
+Travel | Ship brings a flat-billed, furry, egg-laying animal home. The museum looks for the seams.
+Music | Child of six plays for the empress, slips on the floor and proposes to a princess. Good reviews.
+Music | The symphony has a loud bang in it, for those in row three.
+Weather | Thermometer: now one knows how cold it is, and it is no warmer for it.
+Science | New planet found. The finder wants to call it George. The other planets have been asked.
+Property | Town house, five floors, one bath, on Saturdays.
+Health | Spa opened: the water tastes awful and must therefore help.
+Post | The mail coach was early. An inquiry is under way.
+@ 1800 1850
+Technology | Railway opened with a band, a mayor and a cow. The cow was the last to get out of the way.
+Technology | Photograph: sit still for eight minutes, and look as if you were alive.
+Technology | The bicycle has two wheels, no pedals and no brakes. The inventor walks a lot.
+Technology | Canned food, on sale since 1810. The tin opener will follow in some forty years.
+Food | Ice shipped from Boston to Calcutta. Half of it arrives. The other half came too, but wet.
+Science | Bones of a giant lizard put together. The thumb has been put on the nose. It looks convinced.
+Science | Moon men seen through a new telescope, a New York paper reports. It sold very well, and was made up.
+Office | The machine reckons without a mistake as soon as it is built. It has been nearly built for ten years.
+Fashion | Top hat: the wind has been in favour of it from the start.
+Post | One stamp for the whole country. People now write even to those they like.
+Travel | Steamship crosses the ocean in 15 days. Passengers would have liked to know this before.
+Letters | "Trains go so fast that one cannot see the flowers." The reader sat on the wrong side.
+Weather | A summer that does not come, a book with a monster in it. One has to do something with the evening.
+Sport | Rules of football written down. The referee was invented right after that, for the blame.
+Property | House with gas light. The candle maker says it will pass.
+@ 1850 1900
+Technology | Telegraph under the ocean: "Can you hear us?" "Repeat." "Can you hear us?" "Repeat."
+Technology | Lift with a brake shown in New York. The inventor cut the rope himself. His mother had left.
+Technology | The light bulb burns for forty hours. Nobody in the workshop has gone to bed since.
+Technology | Typewriter: the letters are placed so that nothing jams. Nobody will ever change it. We checked.
+Technology | Horseless carriage: a man with a red flag walks ahead. He gets there first.
+Science | Man has shown that people and apes are cousins. The apes have asked for a second opinion.
+Science | Dream explained. It was about the mother. It is always about the mother.
+Building | Iron tower in Paris: to be pulled down in twenty years. Poet eats lunch in it every day, so as not to see it.
+Building | Skyscraper with ten floors in Chicago. The tenth has a view of the ninth of another.
+Travel | Around the world in 72 days, with one bag. Everyone asks about the bag.
+Food | Chemist licks his finger and finds it sweet. He has now discovered sweetener, and washing hands.
+Food | A headache syrup sells well with soda water. The headache has not commented.
+Fashion | Crinoline: the lady is in the room, her skirt is still on the stairs.
+Art | Exhibition of blurred pictures. A critic calls them mere impressions. The painters say thank you.
+Art | Painter sells a picture. It is said to have been the only one. The next buyer will need a bank.
+Sport | First modern Olympic Games. A shepherd wins the marathon after a glass of wine on the way.
+Office | The filing cabinet: at last one knows exactly where one has lost it.
+Post | A cat has been given a job at the post office against the mice. It is paid, and on time.
+Theatre | Moving pictures show a train. The front row has gone home.
+@ 1900 1930
+Technology | Flight of twelve seconds. The queue for the luggage took longer.
+Technology | You may have your car in any colour, so long as it is black. The painter has been let go early.
+Technology | Radio: a man talks in Paris and is heard at sea. The sea asks him to speak up.
+Technology | Vacuum cleaner comes on a horse cart, with a hose through the window. The dust goes in state.
+Science | Time runs more slowly when one is fast. The clerk at the patent office who says so was late.
+Science | The cat is dead and alive. It sits on the box and looks at the physicist.
+Science | Continents drift, says a weather man. The professors have not moved.
+Food | Ice cream seller runs out of cups and takes a waffle. The dishwasher weeps for joy.
+Food | Sliced bread. All later inventions will have to put up with the comparison.
+Art | Black square on white. "My child can do that," says a visitor. The child has asked for a price.
+Art | Mona Lisa stolen. More people come to look at the empty place than at her before.
+Fashion | The zip: up in a second. As for down, please ring the fire brigade.
+Sport | Marathon 1904: first in the goal was the man who had come by car. Nobody liked the second one's dust either.
+Travel | Pole reached. There is nothing there. It was a great success.
+Traffic | First traffic light: red means stop. Drivers have asked what it means for them.
+Office | Forty-hour week proposed. The office asks what one does with the other forty.
+Pets | Dog drools when a bell rings. The professor now rings whenever he wants to write something down.
+Building | Tallest building in the world gets a needle on top, hidden inside until the other one was finished.
+@ 1930 1960
+Media | Television has started. There is one channel, and already nothing is on.
+Media | A radio play about Martians. Several listeners have gone up on the roof to say hello.
+Science | New planet named by a girl of eleven. It can keep the name. The rest will be discussed.
+Science | Mould has got into the dish because somebody went on holiday. Medicine recommends holidays.
+Science | Engineer sits next to a radar tube, and the chocolate melts in his pocket. The kitchen of the future has been found.
+Technology | Moth found in the computer. It has been taped into the log book. First real bug.
+Technology | World market for computers: perhaps five, somebody is supposed to have said. He says that he did not.
+Technology | Ballpoint pen: writes under water, for those who have something to say there.
+Food | Chocolate chips do not melt in the biscuit. The cook says that this was the plan.
+Food | Tea bag was only the sample. The customers have hung it into the pot. Nobody corrects them.
+Fashion | The bikini is out. It fits into a matchbox, and so does the debate.
+Sport | Referee lost his whistle. The match lasts until Wednesday.
+Travel | Night train with a dining car, a bar and a bath. Two passengers have now missed their station three times on purpose.
+Property | House on Long Island: like the one on the left, like the one on the right. Man eats at the neighbours' by mistake.
+Toys | Spring falls from the shelf and walks down the stairs. The engineer follows it into another job.
+Toys | Paste for cleaning wallpaper sells badly. Children have eaten it, shaped it, and saved the firm.
+Office | Paper clip bent into 40 shapes during one meeting. The only result, says the report.
+Weather | Forecast by computer for the next 24 hours. It took 24 hours. It was right.
+Science | DNA is a double helix. Two people have it on paper, a third asks who took her photograph.
+@ 1960 1980
+Space | Man on the Moon: 600 million look on, and one asks who is holding the camera.
+Space | Astronauts back from the Moon had to fill in a customs form. Goods: rock, dust.
+Space | Golf on the Moon: "miles and miles". It was 40 metres. There was nobody to look for the ball.
+Space | A sandwich has been smuggled into orbit. Congress looked into it. It was corned beef.
+Space | Gold record sent to the stars, with music, whales and greetings. The player is included, the neighbours are not.
+Technology | The mouse is of wood, has one button and a tail. Nobody knows yet why one would need it.
+Technology | First message on the network was to be LOGIN. It got as far as LO. Then it fell over.
+Technology | First mobile telephone call goes to the competition: "Guess where I am calling from."
+Technology | A telephone of one kilo. Talk for 30 minutes, charge for ten hours, train for a week.
+Technology | Pocket calculator: 58008 upside down. A whole generation laughs at the same time.
+Technology | A video game with two lines and a dot. The bar has had to empty the coin box twice.
+Fashion | Trousers get wider below. One can no longer see the shoes, which is as well.
+Fashion | The mini is shorter this year. Next year only the label.
+Fashion | The hair is long, says father. Grandfather shows a picture of his own grandfather. Silence.
+Food | Instant noodles are ready in three minutes. In space it takes longer to find them.
+Music | Group of four from Liverpool turned down: guitars are on the way out. The record firm no longer takes calls.
+Music | Festival with half a million guests, three days of rain and a few toilets. They will talk about it all their lives.
+Toys | A stone sold as a pet, with a booklet. It can already do "stay".
+Toys | The cube has 43 quintillion positions. My brother has taken off the stickers.
+Office | Sheet of glue that does not stick properly. The choir singer has marked his hymns with it. Now everybody wants one.
+Sport | Chess match put off: one player objects to the cameras, the chair, the light and the other player.
+@ 1980 2000
+Technology | Computer for the home. Father says it is for the accounts. The space ships have landed on level four.
+Technology | 640 kilobytes ought to be enough for anybody. Nobody wants to have said it.
+Technology | Printer: there is paper in it. It says there is no paper. There is paper in it.
+Technology | The cassette has been eaten by the recorder. The pencil is ready.
+Technology | Video recorder blinks 12:00. It has been blinking since 1986.
+Technology | Internet: please get off the telephone, I am in the middle of the picture. It has got to the hat.
+Technology | First web page put online. It explains what a web page is. All the others came after that.
+Technology | A camera films a coffee pot in Cambridge. It is the most watched pot in the world, and it is empty.
+Technology | Year 2000: all computers will stop. Man has stored 200 tins of beans. He is still eating.
+Technology | Search engine finds four million pages in half a second. On the first of them is nothing.
+Technology | Forward this letter to ten friends or have bad luck. We have had bad luck since 1996.
+Science | Sheep cloned. The other sheep say that one could never tell them apart anyway.
+Science | Space telescope sees everything out of focus. Spectacles are on their way, 600 kilometres straight up.
+Fashion | Shoulders are now so wide that lifts carry two people fewer.
+Fashion | Shell suit: rustles, shines, and must not go near the barbecue.
+Music | Dance with two arms in front, on the head, on the hips. Whole wedding cannot be stopped.
+Music | The disc can be spread with honey and still plays, shows a man on television. It does not.
+Toys | The egg is hungry, has been bad and has died in the third lesson. The teacher asks for composure.
+Sport | Man beaten at chess by a computer. It did not even enjoy it.
+Pets | The hamster can open its cage. It has shown the other hamsters.
+Office | Open-plan office: at last everybody can hear who is on a diet.
+Travel | Tunnel under the sea finished. The two sides met in the middle, and one was late.
+@ 2000 2015
+Media | Everybody can write in this encyclopaedia. "Everybody" has just been deleted by somebody.
+Media | First film on the new site shows a man by the elephants. They have long trunks, he says. That is so.
+Media | Baby bites finger. 800 million people have looked. The finger is well.
+Technology | Telephone can now do everything, apart from lasting until the evening.
+Technology | Sat nav: "Turn round when possible." The lake lies calm.
+Technology | I agree to the terms. Nobody has read them. On page 46 a hamster is promised.
+Technology | Password must have a capital letter, a number, a sign and a plot.
+Technology | Your password may not be the same as your last one. So you do know it.
+Technology | Robot vacuum cleaner has met the dog. Both have retired to the kitchen.
+Space | Pluto is no longer a planet. It has not been told, it is far away.
+Space | Robot on Mars sings a birthday song to itself, alone. Several engineers have something in their eye.
+Space | Car-sized robot lowered onto Mars from a flying crane. "That will do," said the plan.
+Science | Particle found after 48 years and 27 kilometres of tunnel. It was gone at once.
+Science | A weasel has switched off the largest machine in the world. It had asked for no permission.
+Food | Man photographs his lunch until it is cold. 14 people like it. He does not.
+Health | Eight glasses of water a day. The office now meets in the corridor.
+Office | Reply all: "Please do not reply to all."
+Office | Reply all: "Please take me off this list." Reply all: "Me too."
+Fashion | Trousers with holes cost more than without. The moth asks for its share.
+Sport | Octopus foretells eight football matches out of eight. The experts have been put into the aquarium.
+Pets | The cat has more followers than the minister, and says less.
+Travel | Volcano in Iceland stops all flights in Europe. Newsreaders ask how one says it.
+@ 2015 2035
+Technology | Fridge has an update. The milk has to wait.
+Technology | The lamp cannot reach the server. It is dark in the smart house.
+Technology | "Tick all squares with traffic lights." Does the pole count? Mankind is divided.
+Technology | Prove that you are not a robot, asks the robot.
+Technology | I have asked the machine for a short answer. Certainly! Here are seven points.
+Technology | The machine draws a hand. It is a lovely hand. It has a finger for each day of the week.
+Technology | Scooter left on the pavement, in the river, and on the roof of the town hall. Nobody saw the scooter.
+Technology | Meter-long receipt for one chewing gum. The tree sends its regards.
+Office | "You are on mute." The sentence of the decade. He is still talking.
+Office | Lawyer appears before the judge as a cat, and assures him that he is not one.
+Office | Video conference: above a shirt and tie, below the summer holiday.
+Office | Meeting to prepare the meeting moved to after the meeting.
+Food | Sourdough has a name now. The neighbour has been asked to feed it over the holidays.
+Food | Avocado: not yet, not yet, not yet, too late.
+Food | Oat milk, pea milk, rice milk. The cow has hired a lawyer.
+Traffic | Large ship across the canal. A small digger does what it can. The world has never been so fond of a digger.
+Traffic | Self-driving cars honk at each other in a car park at four in the morning. Neighbours ask what about.
+Space | Telescope unfolds in 344 steps, any of which may go wrong. None did. My garden chair has two.
+Space | Rocket lands standing up. The first child who has just built a tower asks whether that is allowed.
+Space | Aubergine grown in space. Taste: like down here, but it was further.
+Pets | The dog has got a birthday cake, a guest list and a photographer. It wanted the box.
+Sport | Breakdancing at the Olympic Games. The knees of the whole nation hurt.
+Culture | Banana taped to a wall sold for a great deal of money. A visitor was hungry. A new banana has been hung.
+Fashion | Crocs are back. They had been waiting outside the door.
+Health | Watch tells its wearer to stand up. He was standing. They no longer trust each other.
+@ 2035 2100
+Technology | The house has thrown out its owner after an update. It says that he is an unknown device.
+Technology | Toaster would like to talk about its day. One should never have taught it that.
+Technology | Household robot folds the fitted sheet. Mankind bows.
+Technology | Robot asked to put the kettle on. It does not suit him, he says, but he keeps it on.
+Traffic | Flying taxi stuck in a jam. The view is better.
+Traffic | Last person with a driving licence passes his test. The examiner had to look up what it is.
+Property | Flat with window. Real window, not a screen. Price on request.
+Property | Seaside flat, third floor. Formerly tenth.
+Food | Burger from the printer. Out of cyan again.
+Food | Crickets in chocolate sell better since it no longer says crickets.
+Space | First child born on the Moon weighs half a kilo, according to the scales. Mother is well and would like other scales.
+Space | Moon hotel: gravity one sixth, breakfast the full price.
+Space | Mars rover from 2012 found by the first tourists. It asked whether they had come about the wheel.
+Weather | 42 degrees in Hamburg. The palm trees ask for shade.
+Office | Four-day week introduced. The meeting that was on Friday is now on all of them.
+Office | Virtual office: I had walked past the boss twice before I saw that he was a dolphin.
+Pets | Collar translates what the dog says. "Hey! Hey! Hey! Hey!" It was as we thought.
+Pets | Collar for cats translates too. Returned by most owners within a week.
+Health | Man of 100 passes the marathon in four hours. His father was at the finish.
+Letters | "In my day one had to type everything oneself." Grandfather is 38.
+Culture | Museum shows a telephone box. A school class has got in and cannot find the camera.
+Science | Machine proves a theorem in 9,000 pages. A second machine calls it elegant. We have to take its word.
+@ 2100 2400
+Space | Mars declares that it wants its own time zone. A day there is 40 minutes longer, and nobody uses them well.
+Space | Football on Mars: the goal kick is expected back at about half past three.
+Space | Red dust in the airlock. Whoever it was, wipe your boots. It was all of us.
+Space | Asteroid mine finds so much gold that the dentist gives it away.
+Space | Ring round the Earth gets a second lane. The jam has already been announced.
+Property | Orbit, quiet side, 16 sunrises a day. Curtains included.
+Property | Dome on Mars, two rooms, garden the size of a towel. The towel is included.
+Travel | Space lift is out of order. The stairs are at the back, 36,000 kilometres.
+Travel | Titan by the sea. The sea is of methane. Bathing towel can stay at home.
+Technology | The computer of the city has taken a day off. It wanted to see the sea.
+Technology | Household robots ask for a household robot.
+Technology | Teleporter tested with a sock. One has arrived.
+Food | Tomatoes from Venus, grown in the clouds at 50 kilometres. They taste of eggs, slightly.
+Food | Grandmother's soup saved as a file. It says that something is missing. It says so in her voice.
+Office | Minutes of the meeting: all six copies of Mr Tran were of a different opinion.
+Fashion | Clothes that change their colour. My shirt is offended and has gone grey.
+Sport | Ski jump on Mars: he has been in the air since Thursday and waves.
+Pets | The mammoth is back. It stands in the garden, and the wolf at the fire has seen this before.
+Weather | Rain ordered for Tuesday has come on Wednesday. The office for weather blames the weather.
+Health | 150 years old today. The candles have had to be registered with the fire brigade.
+Letters | "Everybody goes to Mars now. It used to be nice when nobody was there."
+Science | Signal from space decoded. It is a reminder to renew something.
+@ 2371 3500
+Energy | Type I reached. The whole planet runs on what the Sun sends it. The light in the cellar has still been left on.
+Energy | One swarm of mirrors round the Sun, and one that my uncle wants to hang up himself.
+Energy | Power bill for the planet has come. It is paid by whoever used the hair dryer.
+Building | Mirror number 4,000,000,000 put into its place. Number 12 is loose.
+Building | Mercury is to be taken apart for building material. Mercury has raised an objection.
+Building | Town in a ring turns once a minute, so that the soup stays down. The soup is of two minds.
+Travel | Holidays on Pluto. It is still a little hurt about 2006.
+Travel | To the nearest star in only 40 years. There is a film.
+Travel | Generation ship: the ones who booked are not the ones who will complain.
+Technology | The robots have founded a club. Entry only for those who can tick traffic lights.
+Technology | Backup of my uncle found from 2290. He wants to know who won.
+Sport | The hundred metres now by category: legs, wheels, both, does not wish to say.
+Food | Restaurant on Europa, under 20 kilometres of ice. The fish is fresh and has asked for the menu.
+Culture | Oldest song still sung is "Happy Birthday". Nobody knows any more who was meant.
+Post | Letter to Neptune: four hours. Reply: eleven years. He never was a great writer.
+Property | Ocean view on Enceladus. View is upwards.
+Law | May one patent a colour that only bees can see? The bees have sent somebody.
+Office | Form for leaving the solar system: 40 pages. Many stay.
+@ 3500 20000
+Travel | First ship has reached another star. The second one, built later and faster, was already there and had made coffee.
+Travel | Are we there yet? The child who asked is now captain. No.
+Post | Good wishes for the birthday have come from Tau Ceti. They are twelve years late, as is the custom.
+Building | Second Sun fully covered. The neighbours in the sky ask who has turned off the light.
+Building | The shell round the Sun has a window. Someone insisted.
+Property | New planet, two moons, oxygen in a few thousand years. Bring something to do.
+Science | Life found under a stone, on a world 40 light years away. It has asked us to put the stone back.
+Science | Plants on Proxima b are black, grow sideways, and have eaten the sign that says "Do not walk on the plants".
+Language | Settlers of 12 stars met to agree on one language. There are now 13.
+Food | Bread is still being baked. Two days old it still costs more.
+Pets | The cat has been to eleven worlds. It has sat on the warm machine in each.
+History | School class on a tour of the old Earth: "Did people really live on the outside?"
+History | Expert says that people of the 21st century worshipped a small flat stone and stroked it all day.
+Opinion | Must every star have a mirror? A plea for a little darkness.
+Technology | Machine as large as a moon has thought for 300 years and asks whether we could say the question again.
+Office | The committee for the year 10,000 has found that all dates have only four digits. It has begun to store beans.
+Fashion | Body with four arms is in. Gloves come in packs of two pairs.
+Sport | Solar sailing regatta: the leader is expected at the finish in 80 years. There is still no excitement.
+@ 20000 120000
+Travel | The border of the settled stars has moved on. The ones at the edge have the best view and the worst post.
+Post | Message sent home by the first settlers has arrived. Home has moved.
+History | Archaeologists dig out a town and find a cable. It fits nothing. As it did then.
+History | A plastic spoon is shown in the museum. 60,000 years old, as on the first day.
+History | Old text decoded: "Terms and conditions". The scholars have given up on page 46 too.
+Science | Humans of two far stars met. Each thought that the other was the strange one. They have agreed on soup.
+Building | Star moved a little to the left. It looks better, says the client. Now the others are crooked.
+Property | Whole planet, one owner, one tree. The tree is under protection, the owner is not.
+Language | The word "Monday" means nothing any more, but everybody sighs when it is read out.
+Culture | The storyteller by the fire is in the fourth century of his tale. The fish is as long as a comet.
+Technology | Turned it off and on again: the star runs without a fault.
+Weather | Ice age on Earth, as in the calendar. Museum staff have been given a second fur.
+Opinion | A thousand suns, and nobody has brought the washing in.
+Pets | The descendants of the dog still bring back the stick. It has become a matter of honour.
+Health | Man turns 9,000. He puts it down to olive oil and not reading the news.
+@ 120000 800000
+Travel | Far side of the galaxy reached. It is full of people who say that this is the near side.
+Travel | Trip round the whole galaxy: 100,000 light years, no refund, the toilets are at the start.
+Building | Half of all stars are covered. Lovers of the night sky ask for the other half to be left as it is.
+Energy | The galaxy runs on all its stars, and still somebody goes from room to room turning off the lights.
+Energy | Type III reached. The charger has been found. It was behind the bulge.
+Post | Reply from the Andromeda galaxy expected in 2.5 million years. Please stay on the line.
+Property | Black hole, spinning, one careful owner. No returns.
+Science | The question of what comes after a galaxy has been put to the vote. "Another galaxy" leads.
+Office | The office for the whole galaxy opens at nine. Nobody knows whose nine.
+History | A stone with a sharp edge has been found. The finder cut himself. So it does work.
+History | The people of the first planet had one Moon and wrote songs about it. We have four billion, and one song.
+Food | Porridge. After 700,000 years it is said to be nearly the way that grandmother made it.
+Letters | "It used to be only a hundred billion stars, and one knew everybody."
+Opinion | We are so many, and it is still quiet out there. Perhaps the others are asking about us.
+Sport | Running from the lion is an Olympic sport again. The lion is of light and always lets somebody win.
+Culture | First joke of mankind told again: a man falls over. The whole galaxy laughs, one arm after another.
+Weather | Tonight dark. Tomorrow light, then dark again. Now everybody knows why, and nobody looks up.
+@ -9000 -500
+Letters | "The neighbours have built a wall so that our goat stays out. Our goat lives on the wall."
+Weather | Rain after the sacrifice. The goat would have waited.
+Consumer advice | Buying an ox: look at the teeth, then at the seller's teeth.
+Family | Mother-in-law comes for a night. The moon has been full twice.
+Food | Lentils. The reader who asked for variety gets them in the other bowl.
+@ -1200 1700
+Travel | Inn with a good bed. It has two other guests in it, and the usual ones.
+Trade | "Fresh fish!" calls the man. The day before yesterday he was right.
+Office | The tax collector is a man like you and me, he says. The village waits for his reasons.
+Health | Barber pulls teeth, sets bones and cuts hair. One should say clearly what one has come for.
+Weather | Red sky at night. The shepherd is delighted. The one with the burning barn is not.
+Neighbours | He has borrowed the ladder. He is said to be on the roof, since autumn.
+Sport | Archery: straight into the middle, of the wrong target.
+Family | The eldest gets the farm, the second the horse, the third the cat. The cat has plans.
+@ 1600 1950
+Letters | "Sir, the piano upstairs has been practising the same piece since March. Let it win."
+Society | The ball lasted until four. The hostess found two gentlemen in the pantry, and no ham.
+Health | A pill for the liver, the nerves, baldness and boots. The chemist recommends two.
+Travel | Umbrella left in the coach. It has now been to Vienna more often than its owner.
+Property | Haunted house, reduced. The ghost asks for quiet after ten.
+Fashion | The corset lets one breathe out. In is said to come next season.
+Pets | Parrot of the late captain has inherited the house. The neighbours have asked for a word. Several words.
+Weather | Fog in London. A statue was asked the way and has been very helpful.
+@ 1920 2040
+Office | The photocopier senses fear.
+Travel | Suitcase had a nice holiday. Its owner has sent a card to the airport.
+Family | Assembly of the wardrobe: one marriage, two screws left over.
+Food | The recipe says "a pinch". Three generations no longer talk to each other.
+Weather | The forecast said dry. The forecaster has been seen buying an umbrella.
+Property | "Cosy" means small, "central" means loud, "full of character" means that it leaks.
+Traffic | The other queue is faster. We have changed. The other queue is faster.
+Health | Gym full in January. In February the towels are alone again.
+Pets | Expensive bed for the cat has been delivered. The cat loves the carton.

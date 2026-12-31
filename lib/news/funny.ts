@@ -3,7 +3,7 @@ import type { WorldEvent } from '@/lib/kardashev/deep';
 
 /* THE FUNNY SIDE OF THE NEWS (owner, 30/12/2026). Three kinds: jokes that run between the headlines and fit the year; a remark after an alarm; and lines
    about the player's own bench. They are never written into the feed, never claim a real event; the notice page says that they are jokes. Where people died nothing
-   is made fun of: such an alarm has its facts and no more. Pure; the words are in data/news/funny.json. */
+   is made fun of: such an alarm has its facts and no more. Pure; the words are in data/news/funny.json, most of them from tools/news/funny.txt. */
 
 export interface Joke { a: number; z: number; c: string; t: string }
 /** what an alarm can look like: the Earth's own ways, and animals that are where they should not be */
@@ -21,6 +21,13 @@ const mark = (s: string): number => { let h = 0x811c9dc5; for (let i = 0; i < s.
 export function jokeAt(year: number, n: number, seed = 0): Joke | null {
   const pool = JOKES.filter(j => j.a <= year && year <= j.z); if (!pool.length) return null;
   return [...pool].sort((p, q) => mark(`${seed}${p.t}`) - mark(`${seed}${q.t}`))[n % pool.length];
+}
+
+/** One that fits the year and has not been told yet, also when the years move on between two of them. When all are told it begins again. `told` is written to. */
+export function freshJoke(year: number, told: Set<string>, seed = 0): Joke | null {
+  const pool = JOKES.filter(j => j.a <= year && year <= j.z); let left = pool.filter(j => !told.has(j.t));
+  if (!left.length) { for (const j of pool) told.delete(j.t); left = pool; }
+  const j = left.reduce<Joke | null>((a, b) => (!a || mark(`${seed}${b.t}`) < mark(`${seed}${a.t}`) ? b : a), null); if (j) told.add(j.t); return j;
 }
 
 /** events of written times that hurt nobody, or hardly: only these may be smiled at */

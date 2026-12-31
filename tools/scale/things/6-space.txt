@@ -1,0 +1,179 @@
+The Gemini capsule|5.6e0|real:gemini|Two men sat in it for two weeks, as in the front seats of a small car.|One smuggled a corned beef sandwich aboard.
+Viking on Mars|3e0|real:viking|In 1976 it looked for life in the soil. The answer is still argued about.|It was baked for days before the flight, so as not to bring germs.
+Pioneer 10|2.9e0|real:pioneer|The first through the belt of asteroids. It carries a picture of a man and a woman.|It is silent now and flies towards Aldebaran, two million years away.
+Messenger at Mercury|6e0|real:messenger|It circled Mercury behind a shade of cloth, 4,000 times.|Then it ran out of fuel and made a crater of its own.
+Ulysses|3.2e0|real:ulysses|It flew over the poles of the Sun. To get there it had to go by Jupiter first.|It worked for almost four times as long as planned.
+An unmanned scout: Global Hawk|3.98e1|real:globalhawk|It has crossed the Pacific with nobody aboard.|NASA flies it over hurricanes.
+The electric plane X-57|1.15e1|real:x57|Fourteen propellers in its last design. It never flew.|What was learned with it now flies in others.
+A glove for space|2.6e-1|real:glove|Fingertips have heaters. Astronauts still lose fingernails.|A man who sewed at his kitchen table won NASA's contest for a better one.
+A black hole as heavy as the Earth|1.8e-2|hole:small|As large as a marble. All of the Earth would have to fit in.|Nobody knows how to make one, luckily.
+A crumb of a neutron star|1e-3|rock:ball,#dfe8ff,glow|As large as a grain of sand, it weighs some 400,000 tonnes: a large tanker.|Taken away from its star, it would fly apart at once.
+A shooting star|3e-3|rock:meteor|Most of them are as large as a grain of sand or a pea.|What shines is the air.
+The meteorite Hoba|2.7e0|rock:slab,#5a4638|The heaviest one, 60 tonnes of iron. It never moved from the field in Namibia where it fell.|It left no crater.
+Chelyabinsk's stone|1.9e1|rock:lump,#5a544c|In 2013 it burst over Russia with the force of thirty Hiroshimas.|1,500 people were hurt, most by windows they had run to.
+The stone of Tunguska|6e1|rock:lump,#6a5e50|In 1908 it burst over Siberia and laid down 80 million trees.|If it had come five hours later, it might have hit Saint Petersburg.
+Apophis|3.7e2|real:toutatis|On 13 April 2029 it will pass closer than our TV satellites.|It will miss. You will be able to see it without a telescope.
+Dimorphos|1.6e2|rock:pile,#8a8680|In 2022 people hit it on purpose and moved it. It was the first time we moved a thing in the sky.|Its year is now 33 minutes shorter.
+Bennu|4.9e2|real:bennu|A heap of rubble. A probe sank into it as into a box of plastic balls.|Pieces of it are on Earth now, with salts and the building blocks of life.
+Itokawa|5.35e2|rock:peanut,#8d8072|A Japanese probe brought back 1,500 grains of it.|It is named after the father of Japan's rockets.
+'Oumuamua|1.6e2|rock:cigar,#8a4a38|The first visitor from another star that we ever saw, in 2017.|It was already on its way out.
+Mithra|2.3e3|real:mithra|Two lumps that touch.|It is one of the asteroids that come near us.
+Geographos|5e3|real:geographos|One of the longest bodies for its width.|A probe was sent there and lost its way.
+Eros|3.4e4|rock:saddle,#a58a6c|The first asteroid to be circled, and landed on, in 2001.|It holds more gold than was ever mined, if somebody could get it.
+Kleopatra|2.7e5|real:kleopatra|A dog's bone of metal, with two moons.|They are called Alexhelios and Cleoselene, after her children.
+Vesta|5.25e5|real:vesta|A planet that did not get done. One in sixteen stones that fall on us came from it.|A blow tore out a crater almost as wide as itself.
+Ceres|9.4e5|planet:ceres|It was a planet for fifty years, then an asteroid, now a dwarf planet.|White spots shine on it: salt from a sea below.
+A magnetar|2e4|star:magnetar|Its pull would wipe a bank card from half way to the Moon.|In 2004 a flash from one, far across the galaxy, shook our upper air.
+A black hole of ten suns|6e4|hole:disc|As wide as a city, as heavy as ten suns.|The nearest that we know is some 1,560 light years from here.
+The first black hole that we heard|3.6e5|hole:naked|Two holes met 1.3 billion years ago. In 2015 the shaking reached us.|It stretched the Earth by less than the width of an atom's core.
+Phobos|2.7e4|rock:potato,#7a6a60|A moon of Mars that comes closer every year. In fifty million years it will break.|You could throw a ball off it.
+Deimos|1.5e4|rock:potato,#9a8a78|So small that you could jump off it, nearly.|Seen from Mars it looks like a bright star.
+A comet's head: Halley|1.5e4|rock:comet|It comes every 76 years. Mark Twain came and went with it.|Next: summer of 2061.
+A comet's tail|1e11|rock:tail|The tail can be longer than from here to the Sun, and there is almost nothing in it.|It always points away from the Sun, even when the comet leaves.
+The crater Victoria|7.3e2|real:victoria|A rover drove round it for two years on Mars.|It was meant to last for 90 days. It lasted for 14 years.
+The crater Gale|1.54e5|real:gale|There was a lake here once. Curiosity has climbed its mountain since 2012.|On its first birthday the rover hummed itself a song.
+The Mariner Valley|4e6|real:valles|A crack in Mars as long as the United States are wide.|Seven kilometres deep in places. Clouds fill it in the morning.
+The crater Tycho|8.5e4|real:tycho|You can see it with bare eyes: the white spot with rays, low on the full Moon.|It is as young as the late dinosaurs.
+The crater Copernicus|9.3e4|real:copernicus|Apollo 12 brought back dust from one of its rays.|Its walls have come down in steps.
+Enceladus|5e5|planet:enceladus|White as snow, with an ocean inside that sprays out at the south.|Molecules of life were found in the spray.
+Mimas|4e5|planet:mimas|It looks like a certain space station from the cinema. The film came first.|There seems to be a young sea in it.
+Hyperion, the sponge|2.7e5|rock:sponge,#a8906a|It tumbles, and nobody can tell which way it will face next month.|Half of it is empty.
+Miranda|4.7e5|planet:miranda|A patchwork moon with a cliff of twenty kilometres.|A stone would fall for about twelve minutes.
+Triton|2.7e6|planet:triton|It circles Neptune the wrong way round. It was caught.|It blows out nitrogen like steam.
+Pluto|2.38e6|planet:pluto|It has a heart of frozen nitrogen. Children wrote angry letters when it was demoted.|It has not gone round the Sun once since it was found.
+Charon|1.21e6|planet:charon|Pluto's moon, half as large as itself. They circle face to face.|A canyon goes across it like a seam.
+Eris|2.33e6|planet:eris|It was the reason why Pluto is no planet any more.|It is named after the goddess of quarrels.
+Haumea|2.3e6|planet:haumea|It spins so fast that it has become an egg.|It has a ring.
+Sedna|1e6|planet:sedna|One of the reddest things out there. Its year takes about 11,000 of ours.|The last time it came near, people were learning to farm.
+Europa|3.1e6|planet:europa|Under the ice there is twice as much water as in all our seas.|A probe is on its way and arrives in 2030.
+Io|3.6e6|planet:io|Four hundred volcanoes and no water. Jupiter kneads it.|It smells of matches, we suppose.
+Titan|5.15e6|planet:titan|It has rain, rivers and seas, all of natural gas.|A person with wings on the arms could fly there.
+Ganymede|5.27e6|planet:ganymede|The largest moon, larger than Mercury.|It is the only moon with a magnetic field of its own.
+Callisto|4.8e6|planet:callisto|The most battered face we know: hardly room for a new crater.|If people ever live near Jupiter, it will be here.
+Mercury|4.88e6|planet:mercury|A year takes 88 days, and one day 176. A birthday every half a day.|There is ice on it, in craters where the Sun never shines.
+Mars|6.78e6|planet:mars|The only planet that has only robots on it.|Its sunsets are blue.
+Olympus Mons|6e5|land:olympus|As wide as Poland. It is a volcano, the tallest there is.|Its cliffs at the edge are eight kilometres high.
+Venus|1.21e7|planet:venus|Hot enough to melt lead, under clouds of acid.|It turns the wrong way, and so slowly that you could walk along with the Sun.
+Neptune|4.95e7|planet:neptune|It was found with a pencil: somebody worked out where it must be.|Winds of 2,000 kilometres an hour.
+Uranus|5.1e7|planet:uranus|It lies on its side. Each pole has 42 years of light, then 42 of dark.|It was nearly called George.
+Saturn|1.2e8|planet:saturn0|It would float, if there were a bath that size.|Every fifteen years its rings seem to vanish.
+The rings of Saturn|2.8e8|planet:saturn|As wide as three quarters of the way to the Moon, and as thick as a house is high.|They may be younger than the first sharks. They are raining away.
+The Great Red Spot|1.6e7|planet:spot|A storm larger than the Earth, for at least 190 years.|It is shrinking.
+A super-Earth: 55 Cancri e|2.4e7|planet:lava|A year lasts for 18 hours. Its ground is melted.|It was once said to be made of diamond. Probably not.
+Kepler-186f|1.5e7|planet:k186|The first planet as large as ours that was found where water could be.|Its plants, if there are any, might be black or red.
+TRAPPIST-1e|1.17e7|planet:trap|One of seven worlds round one little red star. From each you would see the others like moons.|They circle in a rhythm like a tune.
+Proxima b|1.4e7|planet:proxb|The nearest world beyond the Sun: 4.2 light years.|A plane would take five million years.
+GJ 1214 b|3.5e7|planet:mist|A world of steam or haze, without any ground to stand on.|There is nothing like it round our Sun.
+A hot Jupiter: 51 Pegasi b|1.7e8|planet:hot|The first planet found at a star like ours, in 1995. Nobody had expected it so close.|Its finders got the Nobel prize.
+HD 189733 b|1.6e8|planet:blue|A lovely blue. It rains glass there, sideways.|The wind is seven times as fast as sound.
+The planet blacker than coal|1.8e8|planet:black|TrES-2 b throws back less than one per cent of the light.|Nobody quite knows why.
+A puffy planet|2.6e8|planet:puff|WASP-17 b is twice as wide as Jupiter and half as heavy.|It goes round its star the wrong way.
+The planet with the widest rings|1.8e11|planet:j1407|Its rings would fill our sky, if it were where Saturn is.|Nobody has seen it since 2007.
+From the Earth to the Moon|3.84e8|gap:moon|All the other planets would fit in between, just.|Light takes 1.3 seconds.
+Proxima Centauri|2.1e8|star:3000,#ff6a3a|The nearest star beyond the Sun, and too faint for your eyes.|It will shine for four trillion years.
+TRAPPIST-1|1.66e8|star:2500,#ff4a22|Hardly larger than Jupiter, and 90 times as heavy.|It is older than our Sun.
+Barnard's Star|2.6e8|star:3100,#ff7a44|The fastest in our sky: in a human life it moves by half a Moon.|It is coming nearer.
+A brown dwarf|1.3e8|star:1200,#a83a5a|Too heavy for a planet, too light to burn. It glows like an iron.|On some it rains iron.
+The coldest star: a Y dwarf|1.2e8|star:300,#4a2a3a|WISE 0855 is colder than ice. You could touch it, if you could stand.|It is only 7.4 light years from here, and we found it in 2014.
+A white dwarf: Sirius B|1.17e7|star:25000,#dbe6ff|As large as the Earth, as heavy as the Sun. So our Sun will end.|A teaspoon of it would weigh as much as a small truck.
+Two suns that touch|3.5e9|star:pair|Two stars in one skin. They go round each other in a few hours.|One day they will be one.
+Alpha Centauri A|1.7e9|star:5800,#fff2d8|The nearest star like ours. It has a companion.|From there our Sun is a bright star in Cassiopeia.
+Sirius|2.4e9|star:9900,#cfe0ff|The brightest in our night. When it rose with the Sun, the Nile came up.|The days of it are the dog days.
+Vega|3.8e9|star:9600,#d6e4ff,flat|It spins so fast that it bulges. In 12,000 years it will be the pole star.|It was the first star that was ever photographed, after the Sun.
+Altair|2.8e9|star:7700,#eef2ff,flat|One turn takes nine hours. Ours takes 25 days.|In Vietnam's tale he is the herdsman Ngưu Lang, and she, Vega, the weaver Chức Nữ.
+Arcturus|3.5e10|star:4300,#ffb060|An orange giant from the old crowd of the Milky Way.|Its light switched on the world's fair of Chicago in 1933.
+Aldebaran|6.2e10|star:3900,#ff9048|The red eye of the Bull.|Our Sun will look like this one day.
+Polaris|6.4e10|star:6000,#fff0c8|It stands almost still while all the others turn.|It breathes, a little, every four days.
+Pistol Star|4.3e11|star:12000,#c8d8ff|In 20 seconds it sends out as much light as our Sun in a year.|It hides behind the dust in the middle of the galaxy.
+Rigel|1.1e11|star:12000,#bcd2ff|Orion's foot. It shines as brightly as 100,000 suns.|It is eight or ten million years old: a child.
+Deneb|2.8e11|star:8500,#e2ecff|The farthest of the bright ones. The light you see set out long ago, perhaps when Rome was young.|It shines like 200,000 suns.
+R136a1|5.5e10|star:46000,#9cc0ff|Perhaps the heaviest star of all: some 200 suns.|It burns itself up within two or three million years.
+Antares|9.5e11|star:3600,#ff6a38|The rival of Mars, says its name. Mars's whole path would fit inside.|It will burst within a million years or so.
+Mu Cephei|1.4e12|star:3500,#ff4a28|Herschel called it the garnet star.|Put in the Sun's place, it would reach almost to Jupiter.
+VY Canis Majoris|2e12|star:3400,#ff5a30|It throws off as much stuff in a year as thirty Earths.|An airliner would take about 800 years to fly round it.
+UY Scuti|1.26e12|star:3400,#ff6034|For years it was called the largest. Better measuring made it smaller.|It is still 900 times as wide as the Sun.
+Stephenson 2-18|3e12|star:3200,#ff4422|Perhaps the largest star, and perhaps too large to be true.|Light would take almost nine hours to go round it.
+From the Earth to the Sun|1.5e11|gap:sun|Eight minutes and twenty seconds for light. A car would take 170 years.|All of astronomy is measured with this stick.
+The path of Mars|4.56e11|gap:orbit,#e07a4a,4|The way there takes some seven months.|The door opens every 26 months.
+The path of Jupiter|1.56e12|gap:orbit,#e0b080,5|Twelve of our years for one of its own.|It has caught more than ten thousand asteroids on its way.
+The Kuiper belt|1.5e13|gap:belt|A ring of ice behind Neptune. Pluto lives there.|Many comets come from there.
+Where the Sun's wind ends|3.6e13|gap:bubble|Voyager crossed it in 2012 and heard the sound of the space between the stars.|Outside it is denser than inside.
+The farthest that a thing of ours has gone|2.6e13|gap:voyager|Voyager 1 is one light day from here.|In 40,000 years it will pass by another star.
+The disk where planets are born|3e13|nebula:disk|Round the star HL Tauri, with dark rings in it: there they grow.|The first sharp picture made astronomers think it was a drawing.
+M87's black hole|3.8e13|hole:m87|The first that was ever seen, in 2019, by telescopes on four continents as one.|It is 6.5 billion suns heavy.
+The black hole Phoenix A|6e14|hole:disc2|It may weigh a hundred billion suns. Light would need three weeks to cross it.|Whether it is so heavy is not sure.
+One light day|2.59e13|gap:light|So far does light go while you live one day.|A plane would take over three thousand years.
+One light year|9.46e15|gap:light|Ten trillion kilometres, nearly.|You see the stars as they were.
+One parsec|3.09e16|gap:light|The stick of astronomers: 3.26 light years.|In a famous film it is used as if it were a time.
+The way to the nearest star|4.02e16|gap:stars|If the Sun were a cherry in Hanoi, it would be a peppercorn some 580 kilometres off.|There is nothing in between, almost.
+The Homunculus|1.6e16|real:homunculus|In 1843 Eta Carinae threw this off and was the second brightest star for a while.|It should have died. It did not.
+Supernova 1987A|1.2e16|real:sn1987a|The nearest star death since the telescope was invented.|25 neutrinos of it were caught, out of 10^58.
+The Cat's Eye|3e15|nebula:cat|A dying star, shell in shell, one every 1,500 years.|What looks like a flower is a farewell.
+The Ring Nebula|2.2e16|nebula:ring,#4ad0ff,#ff8a4a|Our Sun will make one like it, in five billion years.|It is a tunnel that we look into.
+The Helix|5.4e16|nebula:helix|People call it the eye of God.|It is 650 light years off, one of the nearest of its kind.
+The Butterfly Nebula|3e16|nebula:butterfly|Its star is one of the hottest: 220,000 degrees.|The wings fly apart at 950,000 km/h.
+The Red Rectangle|1.2e16|nebula:rectangle|Straight lines and corners, in the sky.|It is two cones, seen from the side.
+The Boomerang|1.9e16|nebula:boomerang|The coldest place we know: one degree above nothing at all.|It is colder than the empty space around it.
+Kepler's star of 1604|1.3e17|nebula:burst,#ff8a5a,#6ab0ff|The last star death in our galaxy that people saw with bare eyes.|Kepler wrote a book about it.
+Tycho's star of 1572|2.2e17|nebula:burst,#5a9aff,#ffd07a|A new star, in a sky that was thought to be for ever. That changed the world.|You could see it by day.
+Cassiopeia A|9.5e16|nebula:burst,#7affc8,#ff6ad0|It burst some 340 years ago, and hardly anybody noticed.|It throws out enough oxygen for a million Earths.
+The Bubble Nebula|7e16|nebula:bubble|One star blows it, like a child with soap.|It is still growing.
+The Horsehead|3.3e16|nebula:horse|A cloud of dust before a red glow. It is as tall as the way to the nearest star, nearly.|In five million years it will be gone.
+The Pillars of Creation|4.7e16|nebula:pillars|Fingers of gas, light years long, with new stars in their tips.|They may have fallen long ago. The light has not told us yet.
+The Dumbbell|2.7e16|nebula:dumbbell|The first of its kind that was found, in 1764.|A good pair of binoculars shows it.
+The Trapezium|1.4e16|cluster:open,5,#a8c8ff|Four bright stars that light up the whole of Orion's cloud.|They are perhaps 300,000 years old: younger than our kind.
+The Pleiades|1.65e17|cluster:pleiades|Seven sisters in tales from Greece to Australia. Most people see six.|That tale may be 100,000 years old.
+The Hyades|1.5e17|cluster:open,120,#fff0d0|The nearest cluster. It makes the face of the Bull.|Its stars are all of one age, about 650 million years.
+The Orion Nebula|2.3e17|nebula:orion|You can see it with bare eyes: the sword of Orion. Stars are born there.|It is about 1,340 light years from here.
+The Lagoon|1.05e18|nebula:cloud,#ff6a8a,#7ab0ff|You can just see it from a dark place.|It has twisters in it that are half a light year long.
+The Rosette|1.23e18|nebula:rose|A rose of gas as wide as 130 light years.|The young stars in the middle blew the hole.
+The Eagle Nebula|6.6e17|nebula:cloud,#ffb07a,#5ac8b0|The Pillars of Creation stand in it.|It is only five million years old.
+The North America Nebula|9.5e17|nebula:cloud,#ff5a6a,#ffb0a0|It has a Gulf of Mexico, too.|It is larger in the sky than the Moon, and too faint for the eye.
+The Carina Nebula|4.4e18|nebula:cloud,#ff9a7a,#8ab8ff|Four times as large as Orion's and brighter, but only the south can see it well.|The Homunculus sits in the middle.
+The Cygnus Loop|1.2e18|nebula:veil|A star died here about 20,000 years ago. People saw it, and we do not know what they thought.|It is six times as wide as the Moon in the sky.
+The cloud that we are in|2.8e17|nebula:cloud,#7a8ab0,#4a5a80|The Sun has been flying through this wisp for thousands of years.|It is thinner than the best vacuum we can make.
+The Local Bubble|9.5e18|gap:bubble2|We live in a hole that dead stars blew into the gas.|On its skin the new stars near us are born.
+M13 in Hercules|1.4e18|cluster:globe,#ffe4b8|300,000 stars. In 1974 people sent it a radio message.|It will arrive in 25,000 years. The cluster will have moved on.
+47 Tucanae|1.1e18|cluster:globe,#ffd8a0|The second brightest ball of stars. It looks like a fuzzy star.|In the middle they are a hundred times closer together than here.
+The Tarantula|9e18|nebula:tarantula|If it were as near as Orion's, it would throw shadows at night.|It lies in another galaxy.
+Barnard's Loop|2.8e18|nebula:loop|A ring round the whole of Orion, seen only in long pictures.|A star that burst two million years ago may have made it.
+Segue 2|6.5e17|galaxy:dwarf,#ffe0c0|The lightest galaxy we know: a thousand stars or so.|Dark matter holds it together.
+A galaxy without dark matter|2e20|galaxy:ghost|As large as ours, with 200 times fewer stars. You can see through it.|Nobody knows how it lost what holds all the others.
+The Small Magellanic Cloud|1.8e20|galaxy:irregular,#c8d8ff|In it Henrietta Leavitt found how to measure the universe.|It is falling apart.
+The Large Magellanic Cloud|3e20|galaxy:irregular,#ffe0d0|Sailors of the south steered by it.|It will hit us in two billion years or so.
+The middle bar of our galaxy|2.5e20|galaxy:bar,#ffd49a|The Milky Way is not a plain whirl: it has a bar.|We found that out only in the 1990s, from inside.
+The Fermi bubbles|4.7e20|galaxy:fermi|Two balloons over the middle of our galaxy. Our black hole blew them.|They were found in 2010.
+The Triangulum Galaxy|5.7e20|galaxy:spiral,#cfe0ff,3|The third of our group. Some people see it with bare eyes.|There, new stars come faster than here.
+The Cigar|3.8e20|galaxy:cigar|It makes stars ten times as fast as ours, and it blows itself out.|A neighbour stirred it up.
+The Sombrero|4.7e20|galaxy:sombrero|A hat with a brim of dust.|It has ten times as many balls of stars as we do.
+The Whirlpool|7.2e20|galaxy:whirlpool|The first whirl that anybody saw, in 1845 through a telescope as long as a house is tall.|The small one at its side has flown through it.
+Centaurus A|5.7e20|galaxy:cena|A ball of old stars that has swallowed a disc.|Its radio lobes are twenty times as wide as the Moon in the sky.
+The Pinwheel|1.6e21|galaxy:spiral,#bcd4ff,5|Almost twice as wide as ours, and lopsided.|A star burst in it in 2023, and people with small telescopes saw it.
+Hoag's Object|1.1e21|galaxy:hoag|A perfect ring of blue stars round a yellow ball, and nothing in between.|And through the gap one sees another ring.
+The Cartwheel|1.4e21|galaxy:cartwheel|A small galaxy flew through a large one, and it rang like water.|The ring still runs outwards.
+The Antennae|3.5e21|galaxy:antennae|Two galaxies on the way to being one. So we and Andromeda may look.|Hardly any stars hit each other in it.
+The Tadpole|2.7e21|galaxy:tadpole|It has a tail of stars 280,000 light years long.|The tail will break up into small galaxies.
+Stephan's Quintet|5e21|galaxy:quintet|Five galaxies, and only four belong together. The fifth is in front.|They play in a Christmas film.
+M87|1.2e21|galaxy:m87|A ball of a trillion stars and more. Out of its middle shoots a jet.|The jet seems to be faster than light. It only looks so.
+The giant whirl: UGC 2885|4.4e21|galaxy:spiral,#ffe8cc,4|More than twice as wide as ours.|It is named after Vera Rubin, who found the dark matter in it.
+IC 1101|5.7e21|galaxy:ellipse,#ffd8a8|One of the largest. A hundred trillion stars, perhaps.|It has eaten many others.
+Hercules A|1.4e22|galaxy:jets|You see a plain ball. A radio telescope sees two jets a hundred times as large.|A black hole of billions of suns does that.
+Alcyoneus|1.54e23|galaxy:jets2|Radio clouds 16 million light years long, from one galaxy.|For some time it was the largest thing of its kind.
+Porphyrion|2.2e23|galaxy:jets3|Two jets 23 million light years long: 140 Milky Ways in a row, or more.|A black hole did it when the universe was half as old.
+The way to Andromeda|2.4e22|gap:andromeda|2.5 million light years. The light you see set out when we made our first stone tools.|It is the farthest thing most of us ever see with bare eyes.
+The Virgo Cluster|1.4e23|web:cluster|Over a thousand galaxies. We feel its pull.|M87 sits in the middle.
+The Coma Cluster|1.9e23|web:cluster2|In 1933 Fritz Zwicky saw that it is too fast to hold. So he spoke of dark matter.|For forty years hardly anybody listened.
+The Bullet Cluster|5e22|web:bullet|Two clusters flew through each other. The gas stuck, the dark matter did not.|It is the best picture we have of a thing that cannot be seen.
+A lens made of galaxies: El Gordo|7e22|web:lens|So heavy that it bends the light of what is behind into arcs.|Einstein worked it out and thought nobody would ever see it.
+The Virgo Supercluster|1e24|web:super|We thought it was our home, until 2014, when it turned out to be a corner.|Our address got one line longer.
+The Local Void|1.4e24|web:void|Next to us is a great nothing. It pushes us away, in effect.|Hardly a galaxy lives there.
+The Great Attractor|2.8e24|web:attractor|Something pulls us at 600 km a second. It hides behind the Milky Way.|We are running towards it, and will never arrive.
+The Boötes Void|3.1e24|web:void2|If we lived in its middle, we would have learned of other galaxies only in the 1960s.|About sixty galaxies live where there should be two thousand.
+The Shapley Supercluster|6.2e24|web:super2|The heaviest gathering near us.|It pulls at us too, from 650 million light years.
+A ripple from the beginning|4.6e24|web:shell|Sound ran through the young universe and stopped. The rings are still there: 490 million light years.|We use it as a ruler.
+The Sloan Great Wall|1.3e25|web:wall|A wall of galaxies more than a billion light years long.|It was found in 2003.
+The Giant Arc|3.1e25|web:arc|Found by a student in 2021. It is larger than theory likes.|A great ring lies near it.
+The Eridanus Supervoid|1.7e25|web:void3|Perhaps the largest hole there is, and perhaps the reason for a cold spot in the oldest light.|Somebody asked whether it was a bruise from another universe.
+The Great Wall of Hercules|9.5e25|web:wall2|Ten billion light years long, if it is real.|It was seen in the flashes of dying stars.
+How far light has gone since the beginning|1.3e26|gap:hubble|13.8 billion light years.|The universe has grown in the meantime, and so its edge is farther.
+The oldest light|8.6e26|web:cmb|It comes from all sides, 380,000 years after the beginning.|One per cent of the snow on old televisions was this.

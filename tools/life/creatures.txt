@@ -1,0 +1,310 @@
+# WHO IS IN THE FOOD CHAINS. One line each:
+# id | name | body plan | model | size: metres + l long, t tall, s at the shoulder, w wings | kg, a large grown one | years, when things go well | eats | what is worth telling
+# eats: ids of others, "sun" for makers, "vent" for those that live from the heat of the Earth, "dead" for what is left over. Figures are rounded.
+# ---- makers
+grass|Grass|plant|wild:grass,#6a9a3a|0.6t|0.01|5|sun|It grows from below, not from the tip. So it does not mind being eaten.
+drygrass|Savanna grass|plant|wild:grass,#c8a850|1.5t|0.05|5|sun|It burns in the dry season and is back within days of the first rain.
+steppegrass|Feather grass|plant|wild:grass,#b8b078|0.8t|0.02|10|sun|Most of it is under the ground, where neither frost nor teeth can reach.
+spinifex|Spinifex|plant|wild:grass,#b0a060|0.6t|1|30|sun|Its blades are needles of glass and wood. Hardly anyone eats it but termites.
+alpine|Mountain meadow|plant|wild:shrub,#7a9a4a|0.1t|0.01|30|sun|Low cushions hug the ground. A few centimetres up, the wind is far colder.
+moss|Moss and lichen|fungus|wild:moss|0.05t|0.01|100|sun|A lichen is a fungus that keeps algae as a farmer keeps cows. It grows a few millimetres a year.
+willow|Dwarf willow|plant|wild:shrub,#6a8a3a|0.1t|0.05|80|sun|A tree as tall as your thumb. It creeps along the ground because the wind would kill it.
+berry|Berry bush|plant|wild:shrub,#4a7a34|0.4t|0.3|40|sun|It pays with sweet fruit for having its seeds carried away.
+oak|Oak|tree|plant:tree,#4a7a30|30t|20000|600|sun|More than two thousand kinds of living things use one old oak. In some years all oaks drop far more acorns than anyone can eat.
+beech|Fallen leaves|plant|wild:leaves|0.05t|1|2|sun|A forest floor gets some three tonnes of leaves on each hectare every autumn. By summer most of it is gone.
+maple|Maple|tree|plant:tree,#c8682a|30t|15000|300|sun|In spring its sap runs sweet. In autumn it takes the green back out of its leaves before it lets them fall.
+spruce|Spruce|tree|wild:spruce,#2e5238|40t|5000|300|sun|Its shape lets the snow slide off. Its needles hold little water that could freeze.
+birch|Birch|tree|wild:birch|20t|1000|100|sun|The first tree to come after a fire. White bark keeps the winter sun from cracking it.
+bamboo|Bamboo|plant|plant:bamboo|8t|50|60|sun|A grass. Some kinds flower once in a lifetime, all together, and then die.
+olive|Olive and holm oak|tree|plant:tree,#7a8a5a|10t|2000|1000|sun|Small leaves, hard as leather, that lose little water in a summer without rain.
+datepalm|Date palm|tree|plant:palm|20t|1000|100|sun|Feet in the water, head in the fire: so the Arabs say it likes to stand.
+desertbush|Desert shrub|plant|wild:shrub,#9a9a68|0.8t|3|60|sun|Its roots go down many metres. Others lie as seeds for years and wait for one rain.
+saguaro|Saguaro cactus|plant|plant:cactus|12t|3000|150|sun|After one good rain it can take in hundreds of litres. Its first arm comes at about 60.
+acacia|Acacia|tree|wild:acacia|8t|1500|100|sun|Thorns against large mouths, and ants against small ones. The ants are paid in sugar.
+baobab|Baobab|tree|plant:baobab|20t|80000|1500|sun|It stores thousands of litres of water in its trunk. Bats visit its flowers at night.
+fig|Fig tree|tree|plant:banyan|30t|15000|300|sun|It has fruit when others have none, and feeds more kinds of animals than any other tree.
+kapok|Kapok and vines|tree|plant:tree,#3a7a34|60t|30000|300|sun|It stands above the roof of the forest. Whole gardens grow on its branches and never touch the ground.
+rainleaf|Forest leaves|plant|plant:banana|5t|50|20|sun|Only about two of a hundred parts of the light reach the ground. Those who live there have large leaves.
+bromeliad|Nuts and fruit|plant|wild:fruit,#d86a2a|0.1t|0.1|1|sun|Colour says: ready. Many trees of the rainforest need an animal to carry their seeds.
+eucalypt|Eucalyptus|tree|wild:gum|50t|20000|300|sun|Its leaves are full of oil that poisons most animals and burns like petrol. After the fire it sprouts anew.
+fern|Tree fern|plant|wild:fern|8t|100|200|sun|Ferns stood here before there was any flower in the world.
+rice|Rice|plant|wild:rice|1t|0.05|1|sun|A swamp grass that feeds half of mankind. The water keeps the weeds down.
+azolla|Duckweed and algae|plant|plant:wolffia,#6fc04a|0.002t|0.000001|0.1|sun|The smallest flowering plants. With warmth they double in two days.
+lotus|Water plants|plant|plant:lotus,#ff9ac0|1.5t|1|100|sun|The stems are pipes. They carry air down to the roots in the mud.
+seedgrain|Crumbs and rubbish|plant|wild:crumbs|0.01t|0.01|1|sun|In a city the food chain starts at a field far away. It arrives by lorry.
+phyto|Plant plankton|cell|diatom:star,#c8e0a0|0.0001l|0.0000001|0.02|sun|Too small to see, and it makes about half of the oxygen on Earth.
+icealgae|Ice algae|cell|diatom:boat,#e0d890|0.0001l|0.0000001|0.1|sun|They grow on the lower side of the ice, a meadow hanging upside down.
+kelp|Giant kelp|alga|wild:kelp|30t|50|7|sun|Not a plant but a brown alga. It can grow half a metre in a day.
+seagrass|Seagrass|plant|plant:seagrass|0.5t|0.05|10|sun|The only flowering plants in the sea. Their forefathers lived on land.
+coralalga|Algae in the coral|cell|protist:volvox,#c8a850|0.00001l|0.000000001|0.1|sun|They live inside the coral and give it most of its food, and all of its colour.
+turf|Algae on the reef|alga|wild:moss|0.01t|0.001|1|sun|A green film that would smother the coral, were it not for those who mow it.
+ventgerm|Bacteria of the vents|cell|germ:rod,#ffd88a,0|0.000002l|0.0000000000001|0.01|vent|No light ever comes here. They live from the sulphur in hot water out of the rock.
+snow|Sea snow|cell|wild:snow|0.005l|0.000001|0.1|sun|Crumbs of everything that dies above. A flake may sink for weeks.
+cycad|Cycads and ferns|plant|wild:fern,#4a7a3a|3t|80|300|sun|Tough and full of poison. Some still grow today, much as they did then.
+conifer|Conifers|tree|plant:redwood|40t|20000|800|sun|Relatives of the redwood stood all over the world then.
+flowers|The first flowering trees|tree|plant:tree,#ffc0d4|15t|3000|100|sun|New at the time, and taking over. Magnolias are left from those days.
+steppeherb|Herbs of the cold steppe|plant|wild:shrub,#a8a860|0.3t|0.02|10|sun|A dry, sunny and rich meadow from Spain to Canada. Nothing like it is left.
+scaletree|Scale tree|tree|wild:lepido|35t|5000|15|sun|A relative of tiny club mosses. Our coal is mostly made of its bark.
+seafilm|Mats of microbes|cell|germ:chain,#4fc46a|0.01t|0.001|1|sun|They covered the sea floor like a carpet, until animals began to dig.
+# ---- cleaners
+earthworm|Earthworm|worm|worm:earth,#c87a6a|0.2l|0.005|8|dead,beech|It pulls leaves into the ground at night. Darwin studied it for forty years.
+fungi|Mushrooms|fungus|plant:amanita|0.2t|0.2|20|dead|What we see is only the fruit. The body is a web of threads in the ground.
+dungbeetle|Dung beetle|insect|bug:beetle,#2a2a3a|0.03l|0.002|2|dead|It rolls its ball in a straight line and steers by the Milky Way.
+termite|Termites|insect|bug:termite|0.008l|0.00001|20|dead,drygrass,spinifex|Together they weigh more than all wild mammals. They build towers with air conditioning.
+leafcutter|Leafcutter ants|insect|wild:ant,#a8502a|0.01l|0.00001|15|rainleaf,kapok|They do not eat the leaves. They feed a fungus with them, and eat the fungus.
+woodlouse|Woodlice and millipedes|insect|worm:milli,#6a4a3a|0.03l|0.0005|3|dead,beech|A woodlouse is a crab that went on land. It still breathes with a kind of gill.
+vulture|Vulture|bird|wild:hawk,#5a4636|2.2w|8|30|dead|It clears a dead wildebeest within hours. Its stomach kills germs that would kill us.
+beardvulture|Bearded vulture|bird|wild:hawk,#b8783a|2.8w|7|40|dead|It eats bones. The large ones it drops on rocks until they break.
+condor|Andean condor|bird|wild:hawk,#1e1c20|3.2w|14|60|dead|It can glide for five hours without one beat of its wings.
+hagfish|Hagfish|fish|worm:eel,#b88a80|0.5l|0.5|30|dead|It ties itself in a knot, and makes a bucket of slime when someone bites it.
+seacucumber|Sea cucumber|star|wild:cucumber|0.3l|0.5|10|dead,snow|It eats mud and leaves it clean. Some throw out their gut at an enemy and grow a new one.
+isopod|Giant isopod|crab|bug:roach,#c8b8a8|0.4l|1.5|20|dead|A woodlouse as large as a cat. One in Japan ate nothing for five years.
+bonefish|Shrimps and small crabs|crab|sea:spidercrab|0.1l|0.02|3|dead,turf|The night shift of the sea floor.
+# ---- insects and other small ones
+plantlice|Aphids|insect|bug:aphid|0.002l|0.000001|0.1|oak,maple,berry|They have daughters without fathers, and the daughters are born with daughters inside.
+ladybird|Ladybird|insect|bug:beetle,#d62a1e,spots|0.008l|0.00004|1|plantlice|It eats some 5,000 aphids in its life. It is red to say: I taste horrible.
+caterpillar|Caterpillars|insect|worm:cater,#7ac04a|0.04l|0.002|0.2|oak,maple,birch,rainleaf,olive,eucalypt,fern,fig,kapok,bamboo|One family of tits brings ten thousand of them home in a spring.
+bee|Bees|insect|bug:bee|0.013l|0.0001|0.1|berry,oak,alpine,flowers,saguaro,desertbush,grass,kapok|Three of four crops need them or other insects. For one jar of honey they fly round the Earth, more than once.
+locust|Grasshoppers|insect|bug:hopper,#7ab03a|0.05l|0.002|0.5|grass,drygrass,steppegrass,desertbush,spinifex,rice,rainleaf|When there are too many of them, some kinds change colour, meet and march. Then they are called locusts.
+mosquito|Mosquitoes|insect|bug:mosquito|0.006l|0.000003|0.1|moss,azolla,lotus,grass,rainleaf,berry,steppegrass,spinifex,rice,drygrass|Only the females bite, for their eggs. In the tundra they drive whole herds into the wind.
+hopperbrown|Brown planthopper|insect|bug:hopper,#8a5a2a|0.003l|0.000002|0.1|rice|It drinks the sap until the field turns brown. Spraying kills its enemies first, and makes it worse.
+dragonfly|Dragonfly|insect|bug:dragonfly,#2fa0c8|0.07l|0.001|3|mosquito,hopperbrown,fly|It catches more than nine of ten that it goes for. A lion gets one of four.
+fly|Flies|insect|bug:fly,#5a5a5e,#7a2018|0.008l|0.00001|0.1|dead,seedgrain|It tastes with its feet.
+roach|Cockroach|insect|bug:roach|0.04l|0.003|2|seedgrain,dead|It runs fifty of its own lengths in a second and can live for a week without its head.
+mantis|Praying mantis|insect|bug:mantis|0.07l|0.004|1|locust,fly,caterpillar,bee|The only insect that can look over its shoulder.
+stickinsect|Stick insect|insect|bug:stick|0.3l|0.01|2|rainleaf,eucalypt|It sways like a twig in the wind, even when there is none.
+weta|Weta|insect|bug:hopper,#7a5a34|0.08l|0.03|2|fern,moss|A cricket as heavy as a sparrow. It took the place of mice, for there were none.
+gardenspider|Orb spider|spider|spider:web,#a8703a|0.015l|0.001|1|fly,bee,mosquito,locust,hopperbrown,ladybird|It eats its web in the evening and spins a new one from it.
+wolfspider|Hunting spider|spider|spider:jump,#4a4a50|0.01l|0.0005|1|hopperbrown,fly,locust,termite|No web. It jumps, on legs that are driven by pressure and not by muscle.
+tarantula|Tarantula|spider|spider:big,#4a2e22|0.25l|0.1|20|locust,stickinsect,treefrog,mouse|It throws hairs that itch. Its bite is mostly no worse than a bee's.
+scorpion|Scorpion|spider|spider:scorpion,#3a2a1e|0.1l|0.02|15|locust,termite,fly,roach|It glows in ultraviolet light, and nobody is sure why.
+antlionant|Ants|insect|wild:ant,#2a1a14|0.008l|0.00001|15|dead,locust,caterpillar,termite|They find home by counting their steps.
+snail|Snails|shell|shell:snail|0.04l|0.02|5|beech,berry,fern,rice,azolla,rainleaf|Its tongue is a file with thousands of teeth.
+# ---- frogs, snakes, lizards
+rainfrog|Pond frog|amphi|frog:#6a8a3a|0.08l|0.05|8|mosquito,hopperbrown,fly,snail,locust,dragonfly,wolfspider,gardenspider|It drinks through its skin, and pushes its food down with its eyes.
+treefrog|Tree frog|amphi|own:frog|0.07l|0.01|5|fly,mosquito,caterpillar,locust,roach|By day a green leaf. Disturbed, it opens red eyes and wins a second.
+dartfrog|Poison frog|amphi|frog:#1e7ae0|0.03l|0.002|10|leafcutter,termite,antlionant|It takes the poison from the ants it eats. In a terrarium it becomes harmless.
+adder|Adder|snake|wild:snake,#8a7a68|0.7l|0.15|20|mouse,vole,rainfrog,lizard|The only snake that lives north of the Arctic Circle. It bears its young alive, for eggs would freeze.
+hornviper|Horned viper|snake|wild:snake,#d0a870|0.6l|0.3|15|jerboa,lizard,mouse|It goes sideways, so that the hot sand touches it as little as possible.
+rattler|Rattlesnake|snake|wild:snake,#a88a5c|1.5l|3|20|kangaroorat,packrabbit,mouse,lizard|Two pits in its face see warmth. It strikes a mouse in full darkness.
+python|Python|snake|worm:python,#a8803a|6l|60|25|muntjac,boar,macaque,capybara,wallaby,rat,fruitbat,gecko,mouse|After a large meal its heart grows by almost half. Then it eats nothing for months.
+anaconda|Green anaconda|snake|wild:snake,#5a6a34|6l|100|10|capybara,caiman,egret,peccary|The heaviest snake. It waits in the water with only its eyes above.
+kingcobra|King cobra|snake|worm:cobra,#6a6a3a|4l|7|20|ratsnake,lizard,python|It eats other snakes. It is the only one that builds a nest for its eggs.
+ratsnake|Rat snake|snake|wild:snake,#8a7038|2l|1.5|15|rat,mouse,rainfrog,sparrow,treefrog,gecko|No poison, and a farmer's best friend.
+mamba|Boomslang and mambas|snake|wild:snake,#5a9a3a|1.8l|1|12|weaver,lizard,chameleon,mouse,treefrog,gecko|It lives in trees and takes eggs and birds.
+lizard|Lizards|reptile|wild:lizard,#8a7a4a|0.2l|0.02|6|locust,fly,antlionant,termite,wolfspider,mantis,stickinsect,bee|When it is caught it drops its tail, and the tail goes on dancing.
+gecko|Gecko|reptile|quad:gecko,#7ac04a|0.15l|0.03|10|mosquito,fly,roach,caterpillar|It holds on to glass by the pull between atoms, with millions of fine hairs.
+thornydevil|Thorny devil|reptile|wild:thorny|0.2l|0.07|15|antlionant|It eats a thousand ants at a meal, one by one. Its skin drinks dew and leads it to the mouth.
+chameleon|Chameleon|reptile|quad:chameleon,#5ab04a|0.4l|0.15|5|locust,fly,mantis,stickinsect|Its tongue is twice as long as its body. It changes colour to talk, not to hide.
+monitor|Monitor lizard|reptile|quad:monitor,#6a6048|2l|15|15|rat,rainfrog,snail,egret,lizard,dead,gecko|It smells in stereo with its forked tongue.
+tortoise|Desert tortoise|reptile|quad:tortoise,#8a7a50|0.3l|5|70|desertbush,grass|It keeps water for a year in its bladder. Never lift one up: it would lose it in fright.
+turtle|Green sea turtle|reptile|own:turtle|1.2l|180|70|seagrass,turf|It returns after thirty years to lay eggs on the beach where it was born.
+crocodile|Nile crocodile|reptile|own:crocodile|5l|700|70|catfish,wildebeest,zebra,gazelle,monitor|It cries while it eats. That is the origin of crocodile tears.
+saltcroc|Crocodile|reptile|own:crocodile|5l|600|70|boar,wallaby,catfish,monitor,macaque,muntjac|It has the hardest bite that was ever measured. A rubber band can hold its mouth shut.
+caiman|Caiman|reptile|own:crocodile|2.5l|60|40|piranha,capybara,egret,snail|Butterflies drink its tears, for the salt.
+# ---- birds
+sparrow|Sparrow|bird|bird:perch,#8a6a4a|0.24w|0.03|5|seedgrain,rice,fly,caterpillar,grass|In 1958 China drove out its sparrows. With nobody to eat them the locusts multiplied, and that made a great famine worse.
+tit|Great tit|bird|bird:perch,#c8b83a|0.24w|0.018|5|caterpillar,plantlice,gardenspider,mantis|It learned to open milk bottles, and its neighbours learned it from watching.
+woodpecker|Woodpecker|bird|wild:crow,#1e1e24|0.45w|0.3|10|antlionant,caterpillar,woodlouse,termite|Its tongue goes round the skull and is anchored near the nose.
+weaver|Weaver bird|bird|bird:perch,#e8c02a|0.24w|0.03|8|drygrass,locust,termite|He knots a nest from grass. She pulls at it, and if it is poor work, she leaves.
+parrot|Macaw|bird|wild:parrot,#d82a1e|1w|1|50|bromeliad,kapok|It eats clay from the river bank, which may take the poison out of unripe fruit.
+cockatoo|Cockatoo|bird|wild:parrot,#f4f0e8|1w|0.8|60|eucalypt,spinifex|In Sydney they learned to open rubbish bins, and it spread from suburb to suburb.
+toucan|Toucan|bird|wild:toucan,#1c1c20|1.1w|0.7|20|bromeliad,treefrog,stickinsect|The large bill is a radiator. The bird cools itself with it.
+hornbill|Hornbill|bird|wild:toucan,#2a2622|1.6w|3|35|fig,lizard,stickinsect|The mother walls herself in with the eggs. The father feeds her through a slit.
+hummingbird|Hummingbird|bird|bird:hummer,#2fc08a|0.11w|0.004|5|rainleaf,bromeliad|Its heart beats up to 1,200 times a minute. At night it nearly switches itself off.
+peacock|Peacock|bird|wild:peacock|1.5w|5|20|grass,locust,ratsnake,termite|The blue is no dye. It is light broken by tiny rods in the feather.
+grouse|Grouse and ptarmigan|bird|bird:hen,#c8b8a8|0.6w|0.6|5|berry,willow,birch,spruce,alpine,caterpillar|In winter it grows feathers on its feet and sleeps in a hole in the snow.
+turkey|Wild turkey|bird|bird:hen,#5a4030|1.4w|8|10|oak,berry,locust,maple|It sleeps in trees.
+roadrunner|Roadrunner|bird|bird:perch,#7a6a50|0.6w|0.4|8|lizard,scorpion,rattler,locust,tarantula|It runs 30 kilometres an hour and kills rattlesnakes. It never met a coyote with rockets.
+cassowary|Cassowary|bird|wild:cassowary|1.8t|60|40|fig,snail|It carries a dagger on each foot. The father raises the young.
+rhea|Rhea|bird|wild:rhea|1.5t|30|12|grass,locust|A father sits on the eggs of up to a dozen mothers.
+ostrich|Ostrich|bird|bird:ostrich,#2a2624|2.6t|130|40|drygrass,locust,desertbush|Its eye is larger than its brain. It runs 70 kilometres an hour.
+kiwi|Kiwi|bird|wild:kiwi|0.4t|3|40|earthworm,weta,caterpillar|The only bird with its nostrils at the tip of the bill. Its egg is a fifth of its weight.
+kea|Kea|bird|wild:parrot,#6a7a3a|0.9w|0.9|20|fern,berry,weta|A parrot of the snow. It takes cars apart for fun.
+duck|Duck|bird|wild:duck|0.9w|1.2|15|azolla,snail,lotus,rice,hopperbrown|It sleeps with one half of its brain and one eye open.
+egret|Egret|bird|wild:egret|1.4w|1|15|rainfrog,catfish,locust,smallfish,snail,carp,ratsnake|It walks behind the buffalo and catches what flees from its feet.
+kingfisher|Kingfisher|bird|bird:perch,#1e8ac8|0.25w|0.04|7|smallfish|The Japanese bullet train has its nose after the kingfisher's bill, so that it is quiet in tunnels.
+pigeon|Pigeon|bird|bird:perch,#7a8494|0.7w|0.35|15|seedgrain|It finds home over 1,000 kilometres. In a laboratory it learned to tell Monet from Picasso.
+gull|Gulls|bird|bird:soar,#f0f0f0|1.3w|1|25|herring,seedgrain,bonefish,dead,mussel,seastar|It drinks sea water and sneezes out the salt.
+puffin|Puffins and auks|bird|wild:puffin|0.55w|0.5|30|herring,krill,arcticcod|It carries ten fish at once, crosswise. Under water it flies.
+albatross|Wandering albatross|bird|bird:soar,#f0f0f0|3.3w|10|60|squid,herring,krill|It goes round the world without beating its wings much, and sleeps on the way.
+penguin|Emperor penguin|bird|own:penguin|1.1t|35|20|icefish,krill,squid|The father stands two months in the dark at 50 below with an egg on his feet.
+owl|Owl|bird|bird:owl,#a8845a|1.1w|0.6|15|mouse,vole,rat,sparrow,squirrel,kangaroorat,tit,bat,weasel,gecko,jerboa,scorpion,hedgehog,ratsnake,woodpecker|It hears a mouse under the snow, and the mouse does not hear it.
+snowowl|Snowy owl|bird|bird:owl,#f4f4f0|1.5w|2.5|12|lemming,grouse,weasel|When there are no lemmings it lays no eggs at all.
+eagle|Golden eagle|bird|wild:hawk,#5a3a20|2.2w|5|30|marmot,packrabbit,fox,grouse,hare,pika,hyrax,jackal,gazelle,owl,weasel,ferret,rattler,adder,hornviper,fennec,hedgehog,scorpion|It sees a hare from three kilometres away.
+seaeagle|Fish eagle|bird|bird:soar,#4a3626|2.2w|5|30|salmon,catfish,herring,duck,smallfish,carp|It lives where there are large fish near the surface, on every continent but two.
+wedgetail|Wedge-tailed eagle|bird|wild:hawk,#2a2018|2.3w|5|25|wallaby,packrabbit,lizard,dead,cockatoo,fruitbat,thornydevil|Where kangaroos lie beside the road, it comes down and becomes a vulture.
+harpy|Harpy eagle|bird|wild:hawk,#7a7a80|2w|9|35|sloth,howler,macaque,toucan,parrot|Claws as long as those of a bear. It picks sloths from the trees.
+falcon|Peregrine falcon|bird|wild:hawk,#5a6474|1.1w|1|15|pigeon,sparrow,duck,gull|The fastest animal of all: over 300 kilometres an hour in a dive. It nests on skyscrapers now.
+raven|Raven|bird|wild:crow,#18181c|1.3w|1.2|20|dead,mouse,berry,lemming,vole|It plans ahead, plays in the snow and leads wolves to their prey.
+# ---- mammals, small
+mouse|Mouse|mammal|quad:mouse,#8a7a6a|0.09l|0.02|2|grass,oak,drygrass,seedgrain,maple,locust,desertbush,berry,weta,bromeliad|A pair could have thousands of descendants in a year. Nearly everyone eats them, and so it does not happen.
+vole|Vole|mammal|wild:rodent,#7a5a40|0.1l|0.04|2|grass,alpine,steppegrass,birch,beech|Kestrels see the traces of its urine, for they can see ultraviolet.
+lemming|Lemming|mammal|wild:rodent,#a8703a|0.13l|0.08|2|moss,grass,willow|They do not jump off cliffs. A film crew pushed them, in 1958.
+rat|Rat|mammal|quad:mouse,#6a5a4c|0.24l|0.3|3|seedgrain,rice,roach,dead,bromeliad|It laughs when it is tickled, too high for our ears.
+kangaroorat|Kangaroo rat|mammal|quad:mouse,#c8a070|0.12l|0.07|8|desertbush,saguaro|It never drinks in its whole life. It makes its water out of dry seeds.
+jerboa|Jerboa|mammal|quad:roo,#d8b080|0.12l|0.06|6|desertbush,steppegrass,locust|It leaps two metres on legs like a tiny kangaroo.
+squirrel|Squirrel|mammal|quad:squirrel,#c0602a|0.22l|0.35|7|oak,spruce,maple,fungi|It forgets some of its nuts, and so it plants forests.
+hedgehog|Hedgehog|mammal|quad:hedgehog,#8a7050|0.25l|1|7|earthworm,snail,caterpillar,woodlouse,adder,ladybird|In winter its heart goes down from 190 beats a minute to about 20.
+bat|Insect-eating bats|mammal|bird:bat,#5a3a2a|0.25w|0.01|25|mosquito,caterpillar,fly|It catches several hundred mosquitoes in an hour and hears where they are.
+fruitbat|Flying fox|mammal|bird:bat,#6a4a30|1.4w|1|20|fig,bromeliad,eucalypt,baobab|It carries more seeds and pollen, and farther, than any bird.
+hare|Hare|mammal|quad:rabbit,#a08a70|0.55l|4|8|grass,birch,willow,alpine,berry,drygrass,desertbush|In Canada its numbers rise and fall every ten years, and those of the lynx follow.
+packrabbit|Rabbit|mammal|quad:rabbit,#8a7a60|0.4l|2|8|grass,desertbush,olive,spinifex,steppegrass|In 1859 thirteen of them were set free in Australia. Seventy years later there were ten billion.
+pika|Pika|mammal|wild:rodent,#a08a68|0.2l|0.2|5|alpine|It dries hay in summer and stores it under rocks for the winter.
+marmot|Marmot|mammal|wild:rodent,#a07a4a|0.55l|6|14|alpine,steppegrass|It sleeps more than half of the year. Then it takes three breaths a minute.
+prairiedog|Prairie dog|mammal|wild:rodent,#c09a68|0.35l|1|7|grass|It has calls for hawk, coyote and man, and one for the colour of his shirt.
+hyrax|Hyrax|mammal|wild:rodent,#7a6048|0.5l|4|11|grass,drygrass,acacia|It looks like a guinea pig. Its nearest kin is the elephant.
+capybara|Capybara|mammal|wild:rodent,#9a6a3a|1.2l|55|10|grass,lotus|The largest rodent. Birds, monkeys and turtles like to sit on it.
+beaver|Beaver|mammal|wild:beaver|1l|25|15|birch,willow,maple,lotus|Its longest dam, in Canada, is 850 metres long and can be seen from space.
+pangolin|Pangolin|mammal|wild:pangolin|0.8l|7|20|antlionant,termite|The only mammal with scales. It is caught and traded more than any other wild one.
+anteater|Giant anteater|mammal|wild:anteater|2l|40|15|termite,leafcutter|No teeth. Its tongue is 60 centimetres long and goes in and out 150 times a minute.
+sloth|Sloth|mammal|wild:sloth|0.6l|5|30|rainleaf,kapok|It is so slow that algae grow in its fur. It comes down once a week.
+koala|Koala|mammal|quad:koala,#9aa0a4|0.75l|10|15|eucalypt|It eats poison and sleeps it off, 20 hours a day.
+# ---- monkeys and people
+howler|Howler monkey|mammal|wild:monkey,#7a3a1c|0.6l|7|18|rainleaf,fig,bromeliad|One hears it five kilometres away. It shouts so that it need not fight.
+macaque|Macaque|mammal|wild:monkey,#8a7a60|0.55l|9|25|fig,bromeliad,rice,bamboo,roach|In Japan they sit in hot springs and wash their potatoes in the sea.
+langur|Langur|mammal|wild:monkey,#b8b4ac|0.65l|12|25|fig,rainleaf,bamboo|It drops leaves for the deer below, and the deer warn it of the tiger.
+orangutan|Orangutan|mammal|quad:gorilla,#b0501e|1.3t|90|50|fig,bromeliad,termite,rainleaf|It builds a new bed every evening, and a roof when it rains.
+gorilla|Gorilla|mammal|quad:gorilla,#2a2a2e|1.7t|180|40|rainleaf,fig,bromeliad,antlionant|A mountain of muscle made of leaves. It eats up to 30 kilograms a day.
+chimp|Chimpanzee|mammal|quad:gorilla,#2a211c|1.2t|50|45|fig,bromeliad,termite,duiker|It fishes for termites with a stick, and mothers show their children how.
+lemur|Lemur|mammal|wild:lemur|0.4l|3|18|fig,baobab,rainleaf|In the morning it sits in the sun like someone doing yoga.
+human|Humans|mammal|person:you|1.7t|70|80|rice,cattle,duck,catfish,smallfish,seedgrain,herring,hen,carp,buffalo|We eat on every step of the chain at once. Our own weight and that of our animals is over nine tenths of all mammals.
+earlyhuman|People of the ice age|mammal|person:early|1.7t|65|50|mammoth,horse,reindeer,steppebison,berry|A few thousand of them, with needles, dogs and spears. Then the large animals went.
+# ---- mammals that graze and browse
+gazelle|Gazelle|hoof|wild:deer,#c89a60,lyre|0.7s|25|12|drygrass,acacia,desertbush|It leaps high when it sees a cheetah. That says: do not bother, I am fit.
+wildebeest|Wildebeest|hoof|wild:gnu|1.4s|250|20|drygrass|One and a half million of them walk in a circle after the rain. A calf runs within minutes.
+zebra|Zebra|hoofone|wild:zebra|1.35s|350|25|drygrass|Flies find it hard to land on stripes. That may be what they are for.
+giraffe|Giraffe|hoof|own:giraffe|5t|1200|25|acacia|Its heart weighs 11 kilograms and pushes the blood up two metres of neck.
+elephant|Elephant|mammal|wild:elephant,#8a8480|3.2s|6000|65|drygrass,acacia,bamboo,fig,baobab|It digs for water in dry river beds, and everybody drinks there afterwards.
+rhino|Rhinoceros|hoofone|own:rhino|1.7s|2000|45|drygrass,acacia|Its horn is made of the same stuff as your nails.
+hippo|Hippopotamus|hoof|quad:hippo,#7a6468|1.5s|2500|45|drygrass|It eats on land and leaves its dung in the water. Fish live from that.
+buffalo|Water buffalo|hoof|quad:buffalo,#4a4a4c|1.6s|700|25|grass,rice,lotus|Its broad hooves carry it through mud where a tractor sinks.
+cattle|Cattle|hoof|quad:buffalo,#a8703a|1.4s|600|20|grass,drygrass,alpine|Their forefather, the aurochs, died out in Poland in 1627.
+hen|Chickens|bird|bird:hen,#c87a3a|0.4t|2|8|rice,seedgrain,earthworm,locust|There are more than twenty billion of them, more than of any other bird. They come from the jungles of southeast Asia.
+bison|Bison|hoof|wild:bison|1.8s|900|20|grass|Thirty million walked the prairie in 1800. In 1889 about a thousand were left.
+pronghorn|Pronghorn|hoof|wild:deer,#c88a50,prong|0.9s|50|12|grass,desertbush|It runs 90 kilometres an hour. The cat it ran from died out long ago.
+reindeer|Reindeer|hoof|wild:deer,#8a7a6a,big|1.2s|150|15|moss,grass,willow|The only deer whose females carry antlers. Its eyes turn from gold to blue in winter.
+moose|Moose|hoof|quad:moose,#4a3626|2.1s|600|18|birch,willow,lotus,spruce|It dives for water plants, five metres deep.
+reddeer|Red deer|hoof|wild:deer,#9a5a30,big|1.3s|200|18|grass,beech,oak,birch,maple|He grows new antlers every year, up to two centimetres a day.
+whitetail|White-tailed deer|hoof|wild:deer,#a8784a,small|1s|90|12|maple,oak,grass,berry|Hunting them to nearly nothing and then sparing them made thirty million. Now they eat the young forest.
+muntjac|Muntjac|hoof|wild:deer,#a8602a,tiny|0.5s|20|15|rainleaf,bamboo,fig,grass|It barks like a dog, for an hour if it must.
+chital|Spotted deer|hoof|wild:deer,#b86a30,spots|0.9s|75|12|grass,fig,bamboo|It keeps its white spots all its life. Other deer lose them.
+saola|Saola|hoof|quad:antelope,#7a4a30|0.85s|90|10|rainleaf,fern|Found in 1992 in the mountains of Vietnam and Laos. No scientist has ever met one in the wild.
+duiker|Duiker|hoof|wild:deer,#8a5230,tiny|0.45s|15|12|bromeliad,rainleaf,fungi|It walks below the monkeys and eats what they let fall.
+saiga|Saiga|hoof|wild:deer,#d0b080,lyre|0.75s|40|10|steppegrass|Its nose warms the air in winter and filters the dust in summer. In 2015 a germ killed 200,000 in three weeks.
+wildhorse|Wild horse|hoofone|wild:horse,#c89a60|1.35s|300|25|steppegrass,grass|Przewalski's horse lived only in zoos in 1970. Now it runs in Mongolia again.
+camel|Camel|hoof|own:camel|1.9s|500|40|desertbush,datepalm|The hump is fat, not water. After weeks without a drink it takes 100 litres in ten minutes.
+oryx|Oryx|hoof|wild:deer,#e8e0d0,long|1.1s|100|20|desertbush,steppegrass|It lets its body warm up to 45 degrees rather than waste water on sweat.
+ibex|Ibex|hoof|wild:goat,#8a7058|0.9s|100|17|alpine,olive|It climbs a dam that is nearly upright to lick salt from the stones.
+bluesheep|Blue sheep|hoof|wild:goat,#8a8a88|0.85s|60|15|alpine|When danger comes it stands still and becomes a rock.
+yak|Yak|hoof|quad:buffalo,#2a2422|1.8s|800|22|alpine|It has three times as many red blood cells as a cow, and small ones.
+vicuna|Vicuña|hoof|wild:llama|0.85s|45|15|alpine|The finest wool in the world. The Incas caught it, sheared it and let it go.
+boar|Wild boar|hoof|wild:boar,#4a3c34|0.9s|120|12|oak,beech,earthworm,rice,fig,olive,fungi|It ploughs the forest floor, and some seeds wait for just that.
+peccary|Peccary|hoof|wild:boar,#5a5250|0.5s|30|15|bromeliad,rainleaf,saguaro|Its herd makes mud holes, and frogs lay their eggs in them.
+tapir|Tapir|hoofone|wild:tapir|1s|220|30|rainleaf,bromeliad,lotus|It looks like a pig and is related to the horse. It has looked so for 20 million years.
+wallaby|Kangaroo|mammal|quad:roo,#b07a4a|1.5t|60|15|grass,spinifex,eucalypt|It cannot well walk backwards. The faster it hops, the less strength it needs.
+panda|Giant panda|mammal|quad:panda|0.8s|110|20|bamboo|A bear with the gut of a hunter that eats grass. So it eats for 14 hours a day.
+redpanda|Red panda|mammal|quad:redpanda,#b84a22|0.55l|5|14|bamboo,berry|The first to be called panda. The large one got its name from it.
+# ---- hunters on land
+weasel|Weasels and stoats|mammal|wild:weasel,#a86a3a|0.25l|0.2|6|mouse,vole,hare,lemming,packrabbit,pika,kiwi,tit,woodpecker,rat|It follows mice into their holes. In New Zealand people set it free, and the birds paid.
+ferret|Black-footed ferret|mammal|wild:weasel,#d8c0a0|0.45l|1|5|prairiedog|In 1981 a farm dog brought one home when all thought it was gone. All of today come from seven.
+fox|Red fox|mammal|quad:fox,#d8702a|0.4s|7|8|mouse,vole,hare,packrabbit,berry,earthworm,grouse,seedgrain,jerboa,lizard,turkey|It hears a mouse under the snow, and jumps more often towards the north-east.
+arcticfox|Arctic fox|mammal|quad:fox,#f4f4f4|0.3s|4|7|lemming,grouse,dead,puffin,gull|It does not shiver until it is minus 70. It walks behind the polar bear for scraps.
+fennec|Fennec|mammal|quad:fox,#e8c890|0.2s|1.3|10|locust,jerboa,lizard,desertbush,scorpion|Its ears are 15 centimetres long. They hear beetles under the sand and give off heat.
+jackal|Jackal|mammal|quad:wolf,#b08a5a|0.4s|9|12|gazelle,mouse,dead,locust,hare,packrabbit|A pair stays together for life and shares the nursery.
+coyote|Coyote|mammal|quad:wolf,#a08a6a|0.55s|15|12|packrabbit,kangaroorat,prairiedog,mouse,saguaro,peccary,pronghorn,roadrunner,tortoise,turkey|It was hunted for 200 years and now lives everywhere, even in New York.
+wolf|Grey wolf|mammal|quad:wolf,#7a7670|0.75s|45|10|reddeer,moose,reindeer,boar,hare,saiga,wildhorse,beaver,whitetail,bluesheep,bison,fox,arcticfox,camel,pronghorn,ibex,yak|It hunts in a family: two parents and their children.
+dingo|Dingo|mammal|quad:dog,#d08a48|0.55s|18|10|wallaby,packrabbit,lizard,koala,mouse|A dog that came with sailors over 3,000 years ago and went wild. A fence of 5,600 kilometres keeps it out.
+wilddog|Dhole|mammal|quad:fox,#b8502a|0.5s|17|12|chital,muntjac,boar,macaque|It whistles to its pack.
+hyena|Spotted hyena|mammal|wild:hyena|0.85s|65|20|wildebeest,zebra,gazelle,dead|It kills most of its food itself. More often the lion steals from it than the other way round.
+lion|Lion|mammal|quad:lion|1.1s|190|15|wildebeest,zebra,giraffe,gazelle,boar|The only cat that lives in a family. It sleeps up to 20 hours a day.
+cheetah|Cheetah|mammal|own:cheetah|0.8s|50|12|gazelle,hare,hyrax|In three seconds from nothing to 100. After 30 seconds it is too hot to go on.
+leopard|Leopard|mammal|wild:cat,#d8a050,rose|0.65s|60|15|gazelle,muntjac,macaque,langur,duiker,boar,chital,bluesheep,hyrax,pangolin,monitor,peacock,panda,redpanda|It lifts a prey heavier than itself up into a tree.
+jaguar|Jaguar|mammal|wild:cat,#d89a40,rose|0.7s|90|13|capybara,caiman,peccary,tapir,anteater,howler,armadillo|It bites through the skull, and through the shell of a turtle.
+puma|Puma|mammal|wild:cat,#b88a5a|0.7s|70|12|whitetail,vicuna,rhea,packrabbit,beaver,peccary,armadillo,tortoise|It lives from Canada to the tip of Chile. It cannot roar, so it purrs.
+tiger|Tiger|mammal|quad:tiger|1s|220|18|chital,boar,muntjac,buffalo,langur,tapir,peacock|No two have the same stripes. They are on the skin too.
+snowleopard|Snow leopard|mammal|wild:cat,#d0ccc4,rose|0.6s|50|12|bluesheep,marmot,pika,ibex|It jumps up to nine metres far, and wraps its tail round its nose to sleep.
+lynx|Lynx|mammal|wild:cat,#b89a78,dots|0.65s|25|14|hare,packrabbit,grouse,squirrel|Its paws are snowshoes. In Spain there were 94 left in 2002, now over two thousand.
+cat|Cat|mammal|quad:cat,#c88a4a|0.25s|4.5|16|mouse,rat,sparrow,pigeon,lizard,gecko,bat|It chose us, not we it. It came for the mice in the first barns.
+fossa|Fossa|mammal|wild:cat,#8a5a34|0.35s|9|18|lemur,chameleon,mouse,gecko,fruitbat|It looks like a cat and is a cousin of the mongoose. It climbs down trees head first.
+brownbear|Brown bear|mammal|wild:bear,#6a4a30|1.1s|300|25|berry,salmon,grass,reddeer,moose,dead,marmot|It puts on 150 kilograms in autumn. While it sleeps the cubs are born.
+blackbear|Black bear|mammal|wild:bear,#1e1c1e|0.9s|130|20|berry,oak,bee,bamboo,antlionant|It eats acorns, honey and ants, and climbs better than you.
+polarbear|Polar bear|mammal|own:polarbear|1.4s|450|25|seal,dead|Its fur is not white but clear. The skin below is black.
+otter|Sea otter|mammal|wild:otter|1.3l|30|15|urchin,mussel,bonefish,seastar,octopus|It has the thickest fur of all and holds hands while it sleeps, so as not to drift away.
+riverotter|Otter|mammal|wild:otter|0.8l|8|12|smallfish,catfish,rainfrog,carp|Its whiskers feel the wave that a fleeing fish leaves behind.
+# ---- in the water
+zooplankton|Animal plankton|crab|sea:copepod|0.003l|0.000001|0.5|phyto,icealgae,snow|Every evening it rises and every morning it sinks: the largest migration on Earth, twice a day.
+krill|Krill|crab|sea:shrimp,#ff9a7a|0.06l|0.001|6|phyto,icealgae|All of them together weigh about as much as all people.
+herring|Herring and sardines|fish|wild:minnow,#8ab0c8|0.25l|0.2|15|zooplankton,krill|A shoal can be billions strong. It turns as one, without a leader.
+arcticcod|Polar cod|fish|fish:long,#8a8a78|0.25l|0.1|7|zooplankton,krill|It has antifreeze in its blood and hides in the cracks of the ice.
+icefish|Icefish|fish|fish:long,#c8d4dc|0.4l|1|15|krill,zooplankton|The only animal with a backbone whose blood is clear as water.
+squid|Squid|octo|squid:giant,#d88a7a|0.6l|2|1|herring,krill,lanternfish|Three hearts, blue blood, and ink. It lives about a year.
+smallfish|Small river fish|fish|wild:minnow,#b8b088|0.1l|0.01|3|azolla,mosquito,snail,phyto|When the rice field is flooded they come in and grow fat on insects.
+catfish|Catfish|fish|fish:cat,#8a9098|1.2l|20|20|smallfish,snail,azolla,dead|It tastes with its whole skin. A giant of the Mekong weighed 293 kilograms.
+carp|Carp|fish|fish:round,#b89a5a|0.6l|8|30|azolla,snail,lotus,mosquito|In a rice field it eats weeds and pests, and leaves dung for the rice.
+piranha|Piranha|fish|fish:round,#8a8a92|0.25l|1|10|bromeliad,smallfish,dead|Mostly it nibbles fins and eats fruit. The wild feasts are rare.
+salmon|Salmon|fish|fish:long,#b8a8a0|0.8l|10|7|krill,herring,mosquito|It smells its way home, climbs waterfalls and dies. The bears carry the sea into the forest.
+tuna|Tuna|fish|fish:tuna,#2a4a7a|2.5l|250|30|herring,squid,flyingfish|It never stops swimming, for otherwise it would suffocate.
+flyingfish|Flying fish|fish|fish:fly,#5a8ac8|0.3l|0.3|5|zooplankton|It flies up to 45 seconds. Then a bird may get it instead.
+swordfish|Swordfish|fish|fish:sword,#4a5a7a|3l|300|9|tuna,squid,herring|It warms its eyes and brain, so that it sees quickly in cold water.
+sunfish|Ocean sunfish|fish|fish:sun,#9aa0a8|2.5l|1000|20|moonjelly,squid|It lies on its side at the surface to warm up. A mother has 300 million eggs.
+whaleshark|Whale shark|shark|fish:whaleshark,#4a5a6a|10l|12000|100|zooplankton,krill,herring|The largest fish. Its mouth is as wide as a door, and it eats what is smaller than a finger.
+manta|Manta ray|shark|fish:manta,#2a2e3a|5w|1500|40|zooplankton,krill|The largest brain of any fish. It goes to a cleaning station and waits its turn.
+reefshark|Reef shark|shark|fish:shark,#7a7a74|1.8l|50|25|parrotfish,grouper,octopus,turtle|It feels the electricity of a beating heart under the sand.
+whiteshark|Great white shark|shark|own:shark|4.5l|1100|70|seal,tuna,dead,otter,dolphin|Fewer than ten people a year die by sharks. We kill some hundred million of them.
+moonjelly|Jellyfish|jelly|jelly:moon,#c8d8ff|0.3l|0.5|1|zooplankton,herring|No brain, no heart, no blood, and 500 million years of success.
+dolphin|Dolphins|whale|fish:dolphin,#8a98a8|2.5l|200|45|herring,squid,arcticcod,smallfish|Each has a name of its own, a whistle, and the others call it by that.
+humpback|Humpback whale|whale|fish:blue,#4a5a66|14l|30000|80|krill,herring|It blows a net of bubbles round the fish and comes up through the middle.
+bluewhale|Blue whale|whale|fish:blue,#5a7a92|27l|140000|90|krill|Only one step from plankton to the largest animal of all time. That is why it can be so large.
+spermwhale|Sperm whale|whale|fish:sperm,#5a5e66|16l|45000|70|squid,giantsquid,anglerfish|It dives two kilometres deep for an hour and a half, and clicks louder than a jet.
+orca|Orca|whale|fish:orca,#1a1c22|7l|6000|80|seal,salmon,herring,otter,penguin,bluewhale,dolphin,whiteshark|Grandmothers lead the family. Each family has its own dialect and its own dishes.
+narwhal|Narwhal|whale|fish:narwhal,#a8b0b4|4.5l|1200|90|arcticcod,squid|The tusk is a tooth with ten million nerve ends. It grows through the lip.
+seal|Seals|seal|wild:seal,#7a7a80|1.6l|100|30|arcticcod,icefish,herring,squid,krill,salmon|It can hold its breath for an hour, and half of its brain stays awake while it sleeps.
+leopardseal|Leopard seal|seal|wild:seal,#5a6068|3.2l|400|25|penguin,krill,seal|One of them tried for days to feed a photographer with penguins.
+coral|Coral|jelly|wild:coral|0.5t|5|500|coralalga,zooplankton|An animal that is a plant by day and builds rocks. A reef can be seen from space.
+parrotfish|Parrotfish|fish|fish:clown,#3ab0a8|0.5l|3|10|turf,coral|It bites off coral and leaves sand, up to hundreds of kilograms a year. You have lain on it.
+clownfish|Clownfish|fish|fish:clown,#ff7a1e|0.1l|0.02|10|zooplankton,turf|All are born male. When the mother dies, the father becomes the mother.
+crownstar|Crown-of-thorns starfish|star|sea:star,#8a4a8a|0.4l|2|15|coral|It pushes its stomach out and digests the coral outside.
+triton|Triton snail|shell|shell:snail,#c89a70|0.4l|2|20|crownstar,urchin|It is almost the only one that eats the thorny star. Its shell was collected for bathrooms.
+urchin|Sea urchin|star|sea:urchin,#4a3a5a|0.08l|0.1|30|kelp,turf,seagrass|Five teeth, which sharpen themselves. When it is hungry it leaves its hole and marches.
+mussel|Mussels|shell|wild:mussels|0.08l|0.03|20|phyto|Each one filters some 20 litres of water a day. Its glue holds under water.
+seastar|Starfish|star|sea:star,#e8703a|0.3l|0.5|15|mussel,urchin|When one was taken away from a rock, mussels covered all. So the word "keystone" was found.
+octopus|Octopus|octo|own:octopus|1l|5|3|bonefish,mussel,clownfish|Eight arms that think for themselves. It opens jars, also from the inside.
+grouper|Grouper|fish|fish:round,#8a5a3a|1.2l|60|40|clownfish,octopus,bonefish,parrotfish|It nods to the moray: come, there is a fish in that hole.
+moray|Moray eel|fish|worm:eel,#7a6a2a|1.5l|15|30|bonefish,octopus,clownfish|It has a second pair of jaws in its throat, which come forward and pull.
+lanternfish|Lanternfish|fish|wild:minnow,#3a4a6a|0.08l|0.01|4|zooplankton,snow|There may be more of them than of any other animal with a backbone.
+anglerfish|Anglerfish|fish|wild:angler|0.2l|0.5|25|lanternfish,zooplankton|She fishes with a lamp full of bacteria. He is tiny, bites himself fast and grows into her.
+giantsquid|Giant squid|octo|squid:giant,#c85a4a|12l|250|5|lanternfish,squid,hagfish|Its eye is as large as a football. Nobody filmed one alive in the deep until 2012.
+tubeworm|Giant tube worm|worm|wild:tube|2t|0.6|250|ventgerm|No mouth and no gut. Bacteria live in it and do the cooking.
+ventcrab|Vent crab|crab|sea:spidercrab|0.12l|0.1|10|tubeworm,ventgerm,ventmussel|It stands where the water is 350 degrees hot on one side and 2 on the other.
+ventmussel|Vent mussels|shell|wild:mussels|0.2l|0.2|20|ventgerm|When the vent goes out, all die. Their young must find another one in the dark.
+# ---- long ago
+triceratops|Triceratops|dino|wild:trike|9l|7000|30|cycad,conifer,flowers|Its horns were for quarrels with its own kind. Scars on the skulls show it.
+duckbill|Edmontosaurus|dino|dino:duck,#8a9a5a|11l|5000|25|conifer,cycad,flowers|One was found with its skin on. It had hundreds of teeth, one behind the other.
+ankylosaur|Ankylosaurus|dino|dino:ankylo,#8a7a58|7l|5000|30|cycad,flowers|Even its eyelids were armoured.
+trex|Tyrannosaurus|dino|wild:trex|12l|8000|30|triceratops,duckbill,ankylosaur|It bit through bone. We live nearer to it in time than it did to Stegosaurus.
+smalldino|Small feathered hunters|dino|dino:raptor,#a87a4a|2l|15|15|smallmammal,oldlizard,dragonflyold|With feathers, warm and quick. From such as these the birds are left.
+smallmammal|Small mammals|mammal|quad:mouse,#6a5a4a|0.15l|0.1|3|flowers,dragonflyold,cycad|They came out at night. Without the asteroid they might still be small.
+oldlizard|Lizards|reptile|wild:lizard,#7a7a4a|0.3l|0.1|8|dragonflyold|Many kinds of them died too.
+dragonflyold|Insects|insect|bug:dragonfly,#8a6a3a|0.1l|0.002|1|flowers,cycad|Some of them began to visit flowers. Both sides did well out of it.
+quetzal|Quetzalcoatlus|dino|bird:ptero,#b89a7a|10.5w|200|30|smallmammal,smalldino,oldlizard|As tall as a giraffe, and it flew. It walked through the meadow like a stork.
+mammoth|Woolly mammoth|mammal|wild:mammoth|3s|6000|60|steppeherb,grass,willow|The last ones lived on an island near Siberia while the pyramids stood in Egypt.
+woolrhino|Woolly rhinoceros|hoofone|own:rhino|1.8s|2500|40|steppeherb,grass|A puppy from the ice still had a piece of one in its stomach.
+steppebison|Steppe bison|hoof|wild:bison|2s|900|20|steppeherb,grass|It is painted on the ceiling of the cave of Altamira.
+horse|Ice age horse|hoofone|wild:horse,#b8844a|1.4s|350|25|steppeherb,grass|The animal that was painted most of all in the caves.
+cavelion|Cave lion|mammal|quad:lion|1.2s|250|15|horse,reindeer,steppebison|Two cubs were found in Siberia with whiskers and fur, 28,000 and 44,000 years old.
+sabretooth|Sabre-toothed cat|mammal|quad:sabre,#b08a5a|1s|200|15|steppebison,horse,mammoth|Teeth as long as a hand. It held the prey down first, for they broke easily.
+cavehyena|Cave hyena|mammal|wild:hyena|0.95s|85|20|dead,horse,woolrhino|It carried bones into caves, and so it filled our museums.
+trilobite|Trilobite|crab|sea:trilobite,#5a5048|0.06l|0.03|5|seafilm,dead|The first eyes that we can look into. Their lenses were of stone.
+hallucigenia|Hallucigenia|worm|wild:halluci|0.03l|0.001|2|spongeold,dead|Science first drew it upside down and back to front.
+spongeold|Sponges|jelly|wild:sponge|0.2t|0.1|50|phyto,dead|Animals without anything: no mouth, no nerves, no muscles. They are still here.
+pikaia|Pikaia|worm|worm:eel,#c8a8a0|0.05l|0.002|2|seafilm,phyto|A small swimming ribbon with a rod in its back. Such a one stands near the root of our family.
+anomalocaris|Anomalocaris|crab|sea:anomalo,#c87a6a|0.4l|1|5|trilobite,pikaia,hallucigenia|The first large hunter. Its mouth was found first and taken for a jellyfish.
+arthropleura|Arthropleura|insect|worm:milli,#7a4a34|2.5l|50|10|scaletree,fernold,dead|A millipede as long as a car. There was more oxygen in the air.
+fernold|Seed ferns|plant|wild:fern,#5a8a3a|5t|50|50|sun|They looked like ferns and had seeds. None is left.
+meganeura|Meganeura|insect|bug:dragonfly,#8a6a3a|0.7w|0.15|3|roachold,hylonomus|A dragonfly with the wings of a crow.
+roachold|Ancient cockroaches|insect|bug:roach,#5a3a20|0.06l|0.004|2|scaletree,fernold,dead|They have changed so little that one would step on them today without surprise.
+hylonomus|Hylonomus|reptile|wild:lizard,#6a5a3a|0.25l|0.05|5|roachold,meganeura|One of the first with eggs that need no water. It was found in hollow tree trunks.
+amphibold|Giant amphibians|amphi|wild:salamander,#4a5a4a|2.5l|100|20|hylonomus,fishold,arthropleura|They lay in the water like crocodiles.
+fishold|Lobe-finned fish|fish|fish:lobe,#4a5a8a|1.5l|40|20|dead,roachold|Cousins of theirs had walked out on land long before.
+armadillo|Armadillo|mammal|wild:armadillo|0.4l|5|12|termite,antlionant,locust,snail|One kind always bears four at once, and all four are copies of one another.

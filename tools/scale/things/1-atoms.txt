@@ -1,0 +1,108 @@
+# name | metres | model | in one sentence | one thing more
+Grand unification scale|2e-32|glow:#8a5cff,#ff7ad9,9|At this size three of the four forces may once have been one.|A ring that could test it would be longer than the way to the nearest star.
+A neutrino, as a target|1e-24|glow:#8fd0ff,#ffffff,1|So small a target that it flies through the whole Earth and hits nothing.|Some 100 trillion of them pass through you every second, most from the Sun.
+A top quark|1e-22|glow:#ff5a3c,#ffd27a,3|The heaviest particle known: as heavy as an atom of gold, and gone at once.|It lasts 5 x 10^-25 seconds, too short to join up with anything.
+The reach of the Higgs field|1.6e-18|glow:#ffd98a,#7a5cff,12|This is how far the Higgs particle reaches before it is gone. It gives the others their weight.|It took 48 years and a ring of 27 km to find it, in 2012.
+The reach of the weak force|2.5e-18|glow:#7affc2,#2f6bff,6|The force that lets the Sun burn reaches a thousandth of the width of a proton.|Because it is so weak, the Sun lasts ten billion years and not a few seconds.
+A gluon tube|1e-16|glow:#ff4d6a,#ffe08a,5|The string of force between two quarks. It holds with the weight of some 16 tonnes.|Pull at it and it snaps into new quarks.
+A pion|1.3e-15|quarks:2|A quark and an antiquark. Such pairs carry the glue between protons and neutrons.|They rain down from the upper air all the time, where cosmic rays strike.
+A neutron|1.68e-15|quarks:udd|Like a proton, but without charge. Alone it falls apart in about 15 minutes.|Inside a core it can last for ever.
+A deuteron|4.2e-15|nucleus:1,1|One proton and one neutron, the core of heavy hydrogen.|All of it was made in the first twenty minutes of the universe.
+The core of helium|3.4e-15|nucleus:2,2|Two protons, two neutrons, and very hard to break.|Rocks throw these out as alpha rays. A sheet of paper stops them.
+The core of lithium|4.8e-15|nucleus:3,4|The third element. It is in your phone, and in stars there is less of it than there should be.|Nobody knows where the rest went.
+A halo core: lithium 11|7e-15|nucleus:3,8,halo|Two of its neutrons float so far outside that it is as wide as a core of lead.|It lives for less than a hundredth of a second.
+The core of carbon|5e-15|nucleus:6,6|Six and six. Made in old stars out of three helium cores.|The energies fit so narrowly that Fred Hoyle foretold a state of it from the fact that he existed.
+The core of oxygen|5.4e-15|nucleus:8,8|The most common core in your body by weight.|You carry about 10^27 of them.
+The core of iron|7.4e-15|nucleus:26,30|Nothing gains energy from an iron core. When a great star has made one, it dies.|That is why iron is so common and gold so rare.
+The core of silver|9.4e-15|nucleus:47,61|Made in seconds, when stars crash or burst.|No metal leads electricity better.
+The core of gold|1.4e-14|nucleus:79,118|In 1909 helium cores were shot at gold leaf in Rutherford's laboratory, and some came straight back.|He said it was as if a shell had bounced off paper.
+The core of lead|1.42e-14|nucleus:82,126|The heaviest core that lasts for ever, as far as anybody knows.|At CERN such cores are smashed together to make the soup of the first microsecond.
+The core of oganesson|1.6e-14|nucleus:118,176|The heaviest element ever made. Only a handful of its atoms have existed.|Each lasted less than a thousandth of a second.
+A gamma ray|1e-12|wave:#c58aff,3|Light with waves thinner than an atom. It comes out of falling-apart cores.|It takes centimetres of lead to stop it.
+The electron's own wavelength|2.4e-12|wave:#7ad7ff,2|Look closer at an electron than this and new particles appear.|Arthur Compton found it in 1923 by bouncing X-rays off electrons.
+A muonic hydrogen atom|5.7e-13|atom:1,small|Hydrogen with a muon in the electron's place. It is 200 times smaller.|With it the proton was measured, and found smaller than thought.
+A helium atom|6.2e-11|atom:2|The smallest atom of all: two protons pull its two electrons in tightly.|It was seen in the light of the Sun before anybody found it on Earth.
+A neon atom|7.6e-11|atom:10|All its places are taken, so it wants nothing from anybody.|A tube of it glows red: that is what a neon sign is.
+A fluorine atom|8.4e-11|atom:9|One electron short, and it takes it from almost anything.|Several chemists were hurt or killed trying to set it free.
+An oxygen atom|9.6e-11|atom:8|It burns things, rusts things, and keeps you going.|On its own it is so eager that it is always found in company.
+A nitrogen atom|1.12e-10|atom:7|Most of the air is nitrogen, in pairs that hardly anything can part.|A few bacteria can, and all life lives off them.
+An argon atom|1.42e-10|atom:18|A hundredth of the air is argon. Its name means lazy.|Each breath of yours holds some that Caesar once breathed.
+A chlorine atom|1.58e-10|atom:17|A poison gas alone, and half of kitchen salt.|One atom from an old fridge can destroy thousands of molecules of ozone.
+A sulphur atom|1.76e-10|atom:16|Yellow, from volcanoes. It holds your hair in shape.|Curly hair has more sulphur bridges at a slant.
+A silicon atom|2.22e-10|atom:14|The stuff of sand, glass and chips.|After oxygen it is the most common atom in the ground.
+A titanium atom|2.8e-10|atom:22|As strong as steel, not much more than half as heavy.|Bone grows onto it, so new hips are made of it.
+An iron atom|2.5e-10|atom:26|It turns red when it rusts, on roofs and in your blood.|You have about four grams of it, a nail's worth.
+A copper atom|2.56e-10|atom:29|The first metal that people worked. It lets electrons walk through.|The Statue of Liberty wears about 30 tonnes of it.
+A gold atom|2.88e-10|atom:79|Its inner electrons move at more than half the speed of light. That is why gold is yellow.|All the gold ever mined would make a cube of about 22 metres.
+A lead atom|3.5e-10|atom:82|Heavy and soft. Romans made pipes of it.|Lead in petrol cost a whole generation some of its wits.
+A uranium atom|3.1e-10|atom:92|The heaviest atom that is still common in the ground.|Its slow decay keeps the inside of the Earth warm.
+A sodium atom|3.72e-10|atom:11|One loose electron makes it explode in water.|Street lamps glow orange with it.
+A potassium atom|4.54e-10|atom:19|It makes your nerves fire, and bananas very slightly radioactive.|About 4,000 of them fall apart in your body each second.
+A caesium atom|5.3e-10|atom:55|One of the largest atoms. It keeps the time for the world.|A second is 9,192,631,770 swings of it.
+An X-ray|1e-10|wave:#a88aff,3|Its waves are as long as an atom is wide, and so it can show how atoms are placed.|The first picture was of the hand of Mrs Röntgen, with her ring.
+Atoms moved by hand|1.43e-8|crystal:corral|In 1993 people set 48 iron atoms in a ring and saw waves of electrons inside.|The needle that did it ends in a single atom.
+A hydrogen molecule|1.9e-10|mol:hydrogen_gas|The lightest gas. Two protons share two electrons.|At room temperature it flies faster than any aeroplane.
+Carbon monoxide|3e-10|mol:co|It takes the place of oxygen in the blood, and one falls asleep without noticing.|Out in space it shows where new stars are born.
+Oxygen, as we breathe it|3.3e-10|mol:oxygen|Two atoms, held together. Every breath takes in about 10^22 of them.|For the first half of the Earth's life there was hardly any.
+Nitrogen, as in the air|3.7e-10|mol:nitrogen|Three bonds hold it together, one of the strongest ties there is.|Breaking it to make fertilizer feeds about half of all people.
+Laughing gas|4.6e-10|mol:nitrous|It takes away pain and makes people giggle.|It once served as an evening's entertainment before a dentist tried it.
+Ozone|4.7e-10|mol:ozone|Three oxygens. High above it shields us; down here it hurts the lungs.|You smell it after lightning.
+Ammonia|3.6e-10|mol:ammonia|A little pyramid that turns inside out 24 billion times a second.|The first atomic clock ran on that.
+Methane|3.8e-10|mol:methane|Swamps, cows and gas stoves. On Titan it rains.|It warms the air some 80 times as much as carbon dioxide over 20 years.
+Carbon dioxide|5e-10|mol:co2|You breathe out a kilogram of it a day. Trees are built of it.|There is half as much again in the air as 250 years ago.
+Hydrogen peroxide|4.6e-10|mol:peroxide|Water with one oxygen too many. It bleaches hair and kills germs.|A beetle mixes it in its belly and shoots it at enemies, boiling hot.
+Chloroform|5e-10|mol:chloroform|Sweet, heavy, and it puts one to sleep. Queen Victoria took it when giving birth.|Too much of it stops the heart, so nobody uses it any more.
+The gas of old fridges|5.1e-10|mol:freon|A safe, clever gas, until it reached the ozone.|It was banned in 1987, and the hole is closing.
+Alcohol|5.3e-10|mol:ethanol|Yeast makes it from sugar to kill its rivals.|A cloud in space holds enough of it for 400 trillion trillion glasses of beer.
+Vinegar|6e-10|mol:vinegar|What becomes of wine when air gets in.|Hippocrates washed wounds with it.
+Urea|6.1e-10|mol:urea|In 1828 it was made in a glass, without a kidney. Until then people thought life needed a special force.|It is in urine, in skin cream and in fertilizer.
+A propane molecule|6.5e-10|mol:propane|The gas in camping bottles.|It can also cool a fridge.
+Acetone|6.5e-10|mol:acetone|It takes off nail varnish. Your body makes a little when you fast.|Styrofoam melts away in it.
+Glycine, the simplest building block of life|6.7e-10|mol:glycine|The smallest of the twenty parts that all proteins are made of.|It has been found on a comet.
+A benzene ring|7.1e-10|mol:benzene|Six carbons in a ring that share their electrons.|Kekulé said he saw it in a dream: a snake that bit its own tail.
+Milk acid|7.3e-10|mol:lactic|It makes yoghurt sour. It is not to blame for sore muscles, as people thought.|The heart likes it as fuel.
+C, a letter of DNA|7.8e-10|mol:cytosine|It pairs with G. Now and then it turns into another letter by itself.|Each of your cells mends that a hundred times a day.
+T, a letter of DNA|8.2e-10|mol:thymine|It pairs with A. Sunlight can glue two of them together, and that is how sunburn harms.|RNA uses another letter in its place.
+A, a letter of DNA|8.4e-10|mol:adenine|One of four letters that write every living thing.|The same ring is in your body's fuel.
+Sweetener|8.8e-10|mol:saccharin|300 times sweeter than sugar. It was found because a chemist did not wash his hands.|The body does not use it at all.
+Naphthalene|8.9e-10|mol:naphthalene|Two rings, side by side: the smell of moth balls.|It goes straight from solid to gas.
+The smell of rain|9.4e-10|mol:geosmin|Made by bacteria in the soil. Drops throw it into the air.|We smell five parts in a trillion, better than a shark smells blood.
+Vanilla|9.5e-10|mol:vanillin|The taste of an orchid's pod. Old books smell a little of it too.|Most of it today is made from wood or oil.
+G, a letter of DNA|9.6e-10|mol:guanine|It pairs with C by three bridges. Fish scales shine with crystals of it.|It has its name from bird droppings.
+Caffeine|9.6e-10|mol:caffeine|It sits where tiredness would sit, and so you do not feel it.|Plants make it as a poison for insects.
+Dopamine|9.7e-10|mol:dopamine|It is about wanting, more than about liking.|People with Parkinson's disease have too little of it.
+Sugar from grapes|9.7e-10|mol:glucose|The fuel of your brain: about 120 grams of it a day.|It is the ring that wood, cotton and starch are chained from.
+Theobromine|9.8e-10|mol:theobromine|The mild lift in chocolate. Its name means food of the gods.|Dogs cannot break it down, so chocolate can kill them.
+Vitamin C|9.8e-10|mol:vitamin_c|Nearly all animals make their own. We lost the gene some 60 million years ago.|Without it old wounds open again: that was scurvy.
+Aspirin|1.02e-9|mol:aspirin|From willow bark, made milder in 1897.|People swallow tens of thousands of tonnes of it a year.
+Orange peel|1.05e-9|mol:limonene|The smell of oranges. Squeeze a peel at a candle and it burns.|Its mirror image smells of turpentine.
+Mint|1.06e-9|mol:menthol|It does not cool. It only presses the nerve that says cold.|Chilli does the same with the nerve for heat.
+Cinnamon|1.08e-9|mol:cinnamal|The bark's own weapon against fungi.|In ancient Rome it was worth more than silver.
+Garlic|1.09e-9|mol:allicin|It forms only when the clove is cut: an alarm of the plant.|It kills bacteria, and conversations.
+Paracetamol|1.11e-9|mol:paracetamol|It takes fever and pain, and nobody knows exactly how.|More than the dose on the packet harms the liver.
+Serotonin|1.11e-9|mol:serotonin|Nine tenths of it work in your gut, not in your head.|Lobsters use it too, to decide who is boss.
+Adrenaline|1.12e-9|mol:adrenaline|Heart faster, eyes wide, no pain: ready to run in a second.|It was the first hormone that people caught in a bottle.
+The non-stick pan|1.11e-9|mol:teflon|Fluorine wraps the carbon so tightly that nothing can hold on.|A gecko can walk on glass, but not on this.
+Melatonin|1.15e-9|mol:melatonin|It tells your body that it is night.|The light of a phone tells it otherwise.
+Table sugar|1.17e-9|mol:sucrose|Two rings, joined. Cane and beet store sunlight in it.|It glows blue when crushed in the dark.
+DDT|1.21e-9|mol:ddt|It saved millions from malaria, and thinned the eggs of eagles.|It is still found in penguins.
+Petrol: octane|1.21e-9|mol:octane|Eight carbons and all the sunshine of an old sea.|The number at the pump says how well it waits before it burns.
+Testosterone|1.22e-9|mol:testosterone|Four rings, made of cholesterol.|Women have it too, and need it.
+Penicillin|1.25e-9|mol:penicillin|A mould on a dirty dish in 1928. It bursts the walls of bacteria.|The first patient got better, until there was no more of it.
+Estradiol|1.43e-9|mol:estradiol|One ring apart from testosterone.|Boys need it as well, for their bones to stop growing.
+The red of wine|1.43e-9|mol:resveratrol|A plant's answer to fungus.|One would need hundreds of bottles a day for the good it is said to do.
+Blue jeans: indigo|1.48e-9|mol:indigo|It only sits on the thread, so jeans fade where you bend.|It was made of plants for 6,000 years.
+Quinine|1.54e-9|mol:quinine|From the bark of a tree in the Andes. It held malaria back for 300 years.|Tonic water glows blue under black light because of it.
+Vitamin A, at work|1.74e-9|mol:retinal|Light straightens its bent tail. That is the first step of all seeing.|It takes a thousandth of a billionth of a second.
+Chilli|1.75e-9|mol:capsaicin|It says "hot" to your nerves, though nothing burns.|Birds do not feel it, and so they carry the seeds away.
+Olive oil|1.79e-9|mol:oleic|A long tail with one bend. The bend keeps it liquid.|Butter has straight tails, and so it is hard.
+The body's fuel: ATP|1.84e-9|mol:atp|Every move and every thought is paid with it.|You have 50 grams, and use each one over a thousand times a day.
+Cholesterol|2.01e-9|mol:cholesterol|It keeps the walls of your cells supple, and becomes hormones.|Your body makes most of it itself.
+A piece of plastic: polythene|2.42e-9|mol:polythene|Carbon after carbon, thousands in a row.|Found by accident, twice, because a flask leaked.
+The orange of carrots|3.13e-9|mol:carotene|A long chain that swallows blue light, and so looks orange.|Eat very many carrots, and you turn a little orange yourself.
+A cell of kitchen salt|5.6e-10|crystal:salt|Sodium and chlorine take turns in a perfect cube.|A grain of salt has more atoms than there are stars in all galaxies you could name.
+A cell of diamond|3.6e-10|crystal:diamond|Each carbon holds four others. Nothing natural is harder.|At normal pressure it very slowly wants to become pencil lead.
+Ice, a few molecules of it|1.4e-9|crystal:ice|Six-sided rings with holes in them. That is why it floats.|There are at least twenty kinds of ice.
+Graphene|2.4e-9|crystal:graphene|A sheet one atom thick, two hundred times as strong as steel.|It was first made with sticky tape and a pencil.
+Quartz, close up|1.5e-9|crystal:quartz|Press it and it gives a spark; give it current and it swings.|It swings 32,768 times a second in a watch.
+A carbon nanotube|1.4e-9|crystal:tube|A sheet of carbon rolled up. A cable of it might one day hold a lift to space.|Damascus swords from the Middle Ages had some in them, by accident.
