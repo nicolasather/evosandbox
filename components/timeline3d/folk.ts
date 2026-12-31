@@ -1,6 +1,6 @@
 import { tube, type Joint } from '@/components/scene3d/kit';
 import { bodyOf, hueOf, linear, MADE_OF } from '@/components/people/folk';
-import { FINISH, Kit, M } from './shapes';
+import { FINISH, isFine, Kit, M } from './shapes';
 
 /* PEOPLE ON THE ROAD, and the traveller among them. One body, 1.76 high, dressed as its age dressed. It looks towards -y, as everything
    that moves here does. Legs, arms and robes are marked (M.folk + limb); the graphics card walks them (GAIT in materials.ts): the hip
@@ -14,7 +14,7 @@ const SKIN = ['#8a5a3c', '#a8765a', '#6b4430', '#c09070'], WHITE = '#e9e4d8';
 
 /** A real body in these clothes (components/people), marked for walking; null until the file with them is here. */
 function real(o: Look): Kit | null {
-  const b = bodyOf(o.wears + (o.long ? 'F' : 'M'), o.close) ?? bodyOf(o.wears + (o.long ? 'M' : 'F'), o.close); // `long`: a woman's body, with long hair
+  const far = !o.close && !isFine(), b = bodyOf(o.wears + (o.long ? 'F' : 'M'), o.close, far) ?? bodyOf(o.wears + (o.long ? 'M' : 'F'), o.close, far); // `long`: a woman's body, with long hair
    if (!b) return null;
   const K = new Kit(), skin = linear(o.skin ?? SKIN[0]), hair = linear(o.hair ?? '#231a14'), c = [0, 0, 0], made = MADE_OF.map(k => FINISH[k === 'hair' ? 'straw' : k === 'eye' || k === 'shoe' ? 'fabric' : k]);
   for (const i of b.i) { const j = i * 3; K.p.push(b.p[j] / 8000, b.p[j + 1] / 8000, b.p[j + 2] / 8000); K.n.push(b.n[j] / 127, b.n[j + 1] / 127, b.n[j + 2] / 127); hueOf(b, i, skin, hair, c); K.c.push(c[0], c[1], c[2]); K.m.push(M.folk + b.l[i], 0, made[b.k[i]]); }

@@ -268,7 +268,7 @@ if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True); what = sys.argv[1]
     if what == 'folk':
         only = sys.argv[2:] or ALL; far = {}
-        for n in only: far[n] = build(n, 2900); print(n, len(far[n][0]), len(far[n][5]))
+        for n in only: far[n] = build(n, 2900); far[n + '.'] = build(n, 950); print(n, len(far[n][0]), len(far[n + '.'][0]))
         pack(far, f'{ROOT}/public/people/folk.bin')
         for n in only: pack({n: build(n, 11000)}, f'{ROOT}/public/people/close/{n}.bin')
     if what == 'stage':

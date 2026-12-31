@@ -12,7 +12,11 @@ vec4 nd(vec3 x){ivec3 i=ivec3(floor(x));vec3 w=fract(x);vec3 u=w*w*w*(w*(w*6.-15
   2.*du*vec3(k1+k4*u.y+k6*u.z+k7*u.y*u.z,k2+k5*u.z+k4*u.x+k7*u.z*u.x,k3+k6*u.x+k5*u.y+k7*u.x*u.y));}
 const mat3 RM=mat3(0.,.8,.6,-.8,.36,-.48,-.6,-.48,.64);
 /* x = value, yzw = gradient. Octaves thinner than a pixel are left out, so it never shimmers. */
-vec4 fbm(vec3 p,float f,int oct,float px){vec4 s=vec4(0.);float a=.5;mat3 R=mat3(1.);
+vec4 fbm(vec3 p,float f,int oct,float px){vec4 s=vec4(0.);
+#ifdef LITE
+ oct=min(oct,3);
+#endif
+ float a=.5;mat3 R=mat3(1.);
  for(int i=0;i<oct;i++){float k=1.-smoothstep(.22,.55,f*px);if(k<=0.)break;vec4 n=nd((R*p)*f+float(i)*17.3);s.x+=a*k*n.x;s.yzw+=a*k*f*(transpose(R)*n.yzw);R=RM*R;f*=2.03;a*=.5;}return s;}
 `;
 

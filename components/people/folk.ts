@@ -23,7 +23,8 @@ export const bringDrawn = (): Promise<boolean> => (lines ??= bring('/people/draw
 export const drawnBody = (w: string): Body | null => inLines.get(w) ?? null;
 /** one outfit for a close look */
 export const bringClose = (w: Wear): Promise<boolean> => { let q = asked.get(w); if (!q) asked.set(w, q = bring(`/people/close/${w}.bin`, near).then(ok => { if (!ok) asked.delete(w); return ok; })); return q; };
-export const bodyOf = (w: string, close = false): Body | null => (close ? near.get(w) : null) ?? far.get(w) ?? null;
+/** for a close look, for the street, or `small`: a third of that, for those further off */
+export const bodyOf = (w: string, close = false, small = false): Body | null => (close ? near.get(w) : small ? far.get(`${w}.`) : null) ?? far.get(w) ?? null;
 /** for tests and tools */
 export const _put = (m: Map<string, Body>) => { for (const [k, v] of m) far.set(k, v); };
 
