@@ -1,6 +1,7 @@
 /* ONLINE RACE, the browser's side: one seat in one match. Asks the referee (/api/online) what is happening about once a second,
    keeps the start on the server's clock, and never touches the solo save. The seat lives in sessionStorage so a reload comes back to it.
    The number of things still to be made, and what a hint says, are worked out here, from what this player holds (lib/online/path.ts). */
+import { alone, outcomeIn, pauseFor, pointsIn, type Player } from './crowd';
 import type { Guide } from './guide';
 import { FACE_MS, hintSteps, rungById, SHELF, USUAL, worth, type Rung } from './ladder';
 import { FIRST_TRIES, NEXT_TRIES, type Step } from './path';
@@ -76,12 +77,24 @@ export interface Race {
   since: number;
   /** Looking for anybody at all (not a room, not a friend's code). */
   seeking: boolean;
+  /** A race of three and more. Null: two. */
+  crowd: Crowd | null;
+}
+export interface Crowd {
+  /** this player's own number, and whether it is they who start the race */
+  seat: number; host: boolean;
+  /** so many fit; when it starts by itself, on this device's performance clock (null: not yet) */
+  most: number; opensAt: number | null;
+  players: readonly Player[];
+  /** the others are still at it */
+  on: boolean;
 }
 interface Wire {
   error?: string; match?: string; key?: string; status?: 'waiting' | 'playing' | 'done'; reason?: string | null; code?: string | null;
   target?: number | null; kit?: number[]; rung?: Rung['id']; round?: number; won?: boolean | null; theirs?: number; theirLeft?: number | null; quiet?: boolean; startsIn?: number | null; took?: number | null;
   them?: unknown; limit?: number; place?: number; of?: number; hints?: number; hintMine?: boolean | null; hintIn?: number | null; swapMine?: boolean; swapTheirs?: boolean; refused?: boolean;
   face?: number | null; faceFor?: number | null;
+  crowd?: boolean; seat?: number; host?: boolean; most?: number; opensIn?: number | null; players?: Player[];
 }
 export type Send = (body: object) => Promise<Wire>;
 /** A step that was uncovered. */
@@ -92,10 +105,12 @@ export const BENCH_KEEP = 'evo.online.bench';
 const EVERY = 900;
 const lobby = (error: string | null = null): Race => ({
   phase: 'lobby', code: null, target: null, rung: null, round: 1, kit: [], have: [], next: null, went: null, face: null, faceUntil: 0, timeUp: false, made: 0, points: 0, series: { w: 0, l: 0, d: 0 }, way: [], path: null, left: null, theirLeft: null, hints: [], hintAt: Infinity, hinted: 0, hintMine: false, swapMine: false, swapTheirs: false,
-  startAt: 0, theirs: 0, quiet: false, won: null, gone: false, them: cleanCard(null), limit: 600_000, took: 0, offline: false, claiming: false, error, since: 0, seeking: false,
+  startAt: 0, theirs: 0, quiet: false, won: null, gone: false, them: cleanCard(null), limit: 600_000, took: 0, offline: false, claiming: false, error, since: 0, seeking: false, crowd: null,
 });
 const SAY: Record<string, string> = {
   no_room: 'No room is open under that code. Check it, or ask for a new one.',
+  begun: 'That race has begun already. Ask for the next one.',
+  packed: 'That room is full.',
   full: 'Every seat is taken right now. Try again in a minute.',
   gone: 'That race has closed. Start a new one.',
   old: 'The game has been updated. Reload the page to race.',
@@ -113,7 +128,8 @@ const post: Send = async body => {
 
 export class RaceClient {
   state: Race = lobby();
-  private seat: { match: string; key: string } | null = null;
+  private seat: { match: string; key: string; crowd?: true } | null = null;
+  private over = false; // the referee has said the last word
   moves: Move[] = [];
   private guide: Guide | null = null;
   /** The target, the kit and everything made, as places in the catalogue. */
@@ -142,8 +158,8 @@ export class RaceClient {
   private set(p: Partial<Race>) { this.state = { ...this.state, ...p }; this.subs.forEach(f => f()); }
 
   /** `rung`: how long a race. */
-  find = (rung: Rung['id'] = this.asked) => this.enter({ op: 'find', rung });
-  room = (rung: Rung['id'] = this.asked) => this.enter({ op: 'room', rung });
+  find = (rung: Rung['id'] = this.asked, crowd = !!this.state.crowd) => this.enter({ op: 'find', rung, crowd });
+  room = (rung: Rung['id'] = this.asked, crowd = false) => this.enter({ op: 'room', rung, crowd });
   join = (code: string) => this.enter({ op: 'join', code: code.trim() });
   again = () => (this.seat ? this.enter({ op: 'again', ...this.seat }) : this.find());
 
@@ -158,7 +174,7 @@ export class RaceClient {
       const t0 = this.now(), w = await this.send({ ...body, v: this.guide.v, card: this.card() });
       if (turn !== this.turn) { if (w.match) void this.send({ op: 'leave', match: w.match, key: w.key }).catch(() => {}); return; }
       if (w.error || !w.match || !w.key) { this.seat = null; this.keep(); this.state = lobby(sorry(w.error)); this.set({}); return; }
-      this.seat = { match: w.match, key: w.key };
+      this.seat = { match: w.match, key: w.key, ...(w.crowd && { crowd: true as const }) }; this.over = false;
       this.goal = -1; this.moves = [];
       this.clearBench();
       this.take(w, this.now() - t0);
@@ -192,7 +208,9 @@ export class RaceClient {
   private faced = -Infinity;
   /** Make a face at the other one; not more than one every two seconds. */
   makeFace = (face: number): boolean => { if (this.state.phase !== 'racing' || this.now() - this.faced < 2100) return false; this.faced = this.now(); this.say('face', { face }); return true; };
-  private say(op: 'hint' | 'swap' | 'face', more: object = {}) {
+  /** The room is full enough: start (only whoever opened it). */
+  start = () => { if (this.state.crowd?.host && this.state.phase === 'waiting') this.say('begin'); };
+  private say(op: 'hint' | 'swap' | 'face' | 'begin', more: object = {}) {
     const turn = this.turn, t0 = this.now(); if (!this.seat || !this.guide) return;
     this.send({ op, ...this.seat, v: this.guide.v, ...more }).then(w => { if (turn === this.turn && !w.error) this.take(w, this.now() - t0); }, () => { if (turn === this.turn) this.set({ offline: true, ...(op === 'hint' ? { hintAt: this.now() } : op === 'swap' ? { swapMine: false } : {}) }); });
   }
@@ -267,10 +285,10 @@ export class RaceClient {
   /** After a reload: sit down again in the race this browser tab was in. */
   resume = async () => {
     if (this.seat || this.state.phase !== 'lobby') return;
-    let k: { match: string; key: string; v: string; round: number; goal: number; kit: number[]; moves: Move[]; open: Open[]; seen: number; series: Race['series']; counted?: string; asked: Rung['id'] } | null = null;
+    let k: { match: string; key: string; crowd?: true; v: string; round: number; goal: number; kit: number[]; moves: Move[]; open: Open[]; seen: number; series: Race['series']; counted?: string; asked: Rung['id'] } | null = null;
     try { k = JSON.parse(window.sessionStorage.getItem(KEEP) ?? 'null'); } catch { /* storage closed or broken: start from the lobby */ }
     if (!k?.match || !k.key || !Array.isArray(k.moves) || !Array.isArray(k.kit)) return;
-    const turn = this.fresh(); this.seat = { match: k.match, key: k.key }; this.series = k.series ?? this.series; this.counted = k.counted ?? ''; this.asked = rungById(k.asked)?.id ?? USUAL;
+    const turn = this.fresh(); this.seat = { match: k.match, key: k.key, ...(k.crowd && { crowd: true as const }) }; this.over = false; this.series = k.series ?? this.series; this.counted = k.counted ?? ''; this.asked = rungById(k.asked)?.id ?? USUAL;
     this.set({ phase: 'asking', since: this.now() });
     try {
       this.guide ??= await this.fetchGuide(); if (turn !== this.turn) return;
@@ -307,9 +325,12 @@ export class RaceClient {
         if (w.error || w.refused) { this.fresh(); this.seat = null; this.keep(); this.state = lobby(sorry(w.error)); this.set({}); return; }
         this.take(w, this.now() - t0);
       } catch { if (turn !== this.turn) return; this.set({ offline: true }); }
-      if (this.state.phase !== 'done') this.loop(this.state.claiming ? 250 : EVERY);
+      if (!this.over) this.loop(this.state.claiming ? 250 : this.pause());
     }, after);
   }
+
+  /** In a crowd everybody asks less often, and least of all whoever has arrived and only watches. */
+  private pause(): number { const c = this.state.crowd; return !c ? EVERY : this.state.phase === 'done' ? 3000 : pauseFor(c.players.length); }
 
   private take(w: Wire, trip: number) {
     if (w.match && w.key && this.seat && w.match !== this.seat.match) { this.seat = { match: w.match, key: w.key }; this.keep(); } // the referee has put two together who were both looking
@@ -319,6 +340,12 @@ export class RaceClient {
     if (moved) { this.bestTrip = Infinity; this.clearBench(); }
     if (w.target != null && (moved || this.goal !== w.target)) { this.state = { ...this.state, round }; this.begin(w.target, w.kit ?? [], []); this.keep(); }
     const p: Partial<Race> = { offline: false, code: w.code ?? null, rung: w.rung ?? null, round, theirs: w.theirs ?? 0, theirLeft: w.theirLeft ?? null, quiet: !!w.quiet, them: cleanCard(w.them), limit: w.limit ?? 600_000, swapMine: !!w.swapMine, swapTheirs: !!w.swapTheirs, series: this.series };
+    const all = w.players?.map(x => ({ ...x, card: cleanCard(x.card) })), mine = all?.find(x => x.no === w.seat);
+    if (all && mine) {
+      const rest = all.filter(x => x !== mine && x.left !== null).map(x => x.left!);
+      p.crowd = { seat: mine.no, host: !!w.host, most: w.most ?? all.length, opensAt: w.opensIn == null ? null : this.now() - trip / 2 + w.opensIn, players: all, on: w.status === 'playing' };
+      p.theirLeft = rest.length ? Math.min(...rest) : null; p.swapTheirs = all.some(x => x !== mine && x.swap && !x.gone);
+    }
     if (w.faceFor != null && w.faceFor < FACE_MS && w.face != null) { p.face = w.face; p.faceUntil = this.now() - trip / 2 + FACE_MS - w.faceFor; }
     if (w.startsIn != null && trip < this.bestTrip) { // the quickest answer tells the server's clock best
       this.bestTrip = trip;
@@ -333,7 +360,14 @@ export class RaceClient {
     }
     if (w.status === 'waiting') p.phase = 'waiting';
     if (w.status === 'playing') p.phase = 'racing';
-    if (w.status === 'done') {
+    if (all && mine && (w.status === 'done' || mine.took != null)) {
+      this.over = w.status === 'done';
+      const o = outcomeIn(all, mine), points = pointsIn(rungById(w.rung), all, mine);
+      if (this.seat) record.add(o, this.seat.key, points, this.state.target);
+      this.keep();
+      Object.assign(p, { phase: 'done', won: o === 'd' ? null : o === 'w', gone: alone(all, mine), timeUp: mine.took == null, points, took: w.took ?? 0, claiming: false });
+    } else if (w.status === 'done') {
+      this.over = true;
       const o = w.won == null ? 'd' : w.won ? 'w' : 'l', left = w.reason === 'left', points = worth(rungById(w.rung), o, left);
       if (this.seat) record.add(o, this.seat.key, points, left ? null : this.state.target);
       if (this.seat && this.counted !== this.seat.match) { this.counted = this.seat.match; this.series = { ...this.series, [o]: this.series[o] + 1 }; }

@@ -61,31 +61,34 @@ export async function referee(text: string, rpc: Rpc, books: Books): Promise<{ s
   const seated = typeof q.match === 'string' && UUID.test(q.match) && typeof q.key === 'string' && UUID.test(q.key);
   const ask = async (fn: string, args: Record<string, unknown>) => ({ status: 200, body: await rpc(fn, args) });
   const book = async (v: unknown) => (typeof v === 'string' && VERSION.test(v) ? books(v) : null);
+  /** three and more have rows and functions of their own (supabase/online/0007_crowd.sql) */
+  const crowd = q.crowd === true, of = (f: string) => (crowd ? `online_crowd_${f}` : `online_${f}`);
   const p_card = cleanCard(q.card), whole = (x: unknown) => (Number.isInteger(x) ? x as number : null);
   switch (q.op) {
-    case 'find': { const b = await book(q.v); return b ? ask('online_find', { p_goal: draw(b, q.rung), p_v: q.v, p_card }) : old; }
-    case 'room': { const b = await book(q.v); return b ? ask('online_room', { p_goal: draw(b, q.rung), p_v: q.v, p_card }) : old; }
-    case 'join': return typeof q.v !== 'string' || !VERSION.test(q.v) ? old : typeof q.code === 'string' && /^[a-z0-9]{5}$/i.test(q.code) ? ask('online_join', { p_code: q.code, p_v: q.v, p_card }) : { status: 200, body: { error: 'no_room' } };
-    case 'tick': return seated ? ask('online_tick', { ...seat, p_made: whole(q.made) ?? 0, p_left: whole(q.left) }) : bad;
-    case 'hint': return seated ? ask('online_hint', seat) : bad;
-    case 'face': return seated && whole(q.face) !== null && (q.face as number) >= 0 && (q.face as number) < FACES ? ask('online_face', { ...seat, p_face: q.face }) : bad;
+    case 'find': { const b = await book(q.v); return b ? ask(crowd ? 'online_crowd_find' : 'online_find', { p_goal: draw(b, q.rung), p_v: q.v, p_card }) : old; }
+    case 'room': { const b = await book(q.v); return b ? ask(crowd ? 'online_crowd_room' : 'online_room', { p_goal: draw(b, q.rung), p_v: q.v, p_card }) : old; }
+    case 'join': return typeof q.v !== 'string' || !VERSION.test(q.v) ? old : typeof q.code === 'string' && /^[a-z0-9]{5}$/i.test(q.code) ? ask('online_enter', { p_code: q.code, p_v: q.v, p_card }) : { status: 200, body: { error: 'no_room' } };
+    case 'tick': return seated ? ask(of('tick'), { ...seat, p_made: whole(q.made) ?? 0, p_left: whole(q.left) }) : bad;
+    case 'hint': return seated ? ask(of('hint'), seat) : bad;
+    case 'begin': return seated && crowd ? ask('online_crowd_begin', seat) : bad;
+    case 'face': return seated && !crowd && whole(q.face) !== null && (q.face as number) >= 0 && (q.face as number) < FACES ? ask('online_face', { ...seat, p_face: q.face }) : bad;
     case 'swap': {
       if (!seated) return bad; const b = await book(q.v); if (!b) return old;
-      const { rung } = await rpc('online_asked', seat) as { rung: unknown }; return ask('online_swap', { ...seat, p_goal: draw(b, rung) }); // as long as the one before
+      const { rung } = await rpc(of('asked'), seat) as { rung: unknown }; return ask(of('swap'), { ...seat, p_goal: draw(b, rung) }); // as long as the one before
     }
     case 'claim': case 'final': {
       if (!seated) return bad;
-      const m = await rpc(q.op === 'claim' ? 'online_look' : 'online_peek', seat) as { error?: string; v: string; goal: Goal; round: number; }; if (m.error) return { status: 200, body: m };
+      const m = await (crowd ? rpc('online_crowd_look', { ...seat, p_claim: q.op === 'claim' }) : rpc(q.op === 'claim' ? 'online_look' : 'online_peek', seat)) as { error?: string; v: string; goal: Goal; round: number; }; if (m.error) return { status: 200, body: m };
       const b = await book(m.v); if (!b) return old;
       const p_round = whole(q.round) ?? 1;
-      if (q.op === 'final') return ask('online_final', { ...seat, p_round, p_left: provesLeft(b, m.goal, q.moves, q.rest) });
-      return ask('online_claim', { ...seat, p_made: Array.isArray(q.moves) ? q.moves.filter(x => Array.isArray(x) && x.length > 2).length : 0, p_round, p_true: provesGoal(b, m.goal, q.moves) });
+      if (q.op === 'final') return ask(of('final'), { ...seat, p_round, p_left: provesLeft(b, m.goal, q.moves, q.rest) });
+      return ask(of('claim'), { ...seat, p_made: Array.isArray(q.moves) ? q.moves.filter(x => Array.isArray(x) && x.length > 2).length : 0, p_round, p_true: provesGoal(b, m.goal, q.moves) });
     }
-    case 'leave': return seated ? ask('online_leave', seat) : bad;
-    case 'pace': return seated && Number.isInteger(q.ms) && (q.ms as number) >= 100 && (q.ms as number) <= 3000 ? ask('online_pace', { ...seat, p_ms: q.ms }) : bad;
+    case 'leave': return seated ? ask(of('leave'), seat) : bad;
+    case 'pace': return seated && Number.isInteger(q.ms) && (q.ms as number) >= 100 && (q.ms as number) <= 3000 ? ask(of('pace'), { ...seat, p_ms: q.ms }) : bad;
     case 'again': {
       if (!seated) return bad; const b = await book(q.v); if (!b) return old;
-      const { rung } = await rpc('online_asked', seat) as { rung: unknown }; return ask('online_again', { ...seat, p_goal: draw(b, rung), p_v: q.v, p_card });
+      const { rung } = await rpc(of('asked'), seat) as { rung: unknown }; return ask(of('again'), { ...seat, p_goal: draw(b, rung), p_v: q.v, p_card });
     }
     default: return bad;
   }

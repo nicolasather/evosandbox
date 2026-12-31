@@ -468,7 +468,7 @@ institutions that hold them and are linked, not reproduced.
 
 Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set values there (`.env*` is gitignored).
 
-## Tab Online (đua 2 người, đang thử)
+## Tab Online (đua 2 người hoặc từ 3 người, đang thử)
 
 - **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
 - **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong).
@@ -484,6 +484,13 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 - **Mặt cười:** 5 khuôn mặt gửi cho đối thủ, không có chữ.
 - **Đổi món:** trong 30 giây đầu, cả hai cùng bấm thì đổi sang món khác cùng độ dài, một lần mỗi trận.
 - **Sau trận:** điểm cộng, tỷ số của hai người, và một đường ghép mẫu. Món thắng được hiện ở mục "Won by you". Điểm cho ra danh xưng (`TITLES`).
+- **Từ 3 người (31/12/2026, anh Tuấn yêu cầu):** cùng luật với trận 2 người, thêm:
+  - Người lạ: vào chung trận cùng độ dài, tối đa 8 người, bắt đầu 15 giây sau khi có người thứ 3 (đủ 8 thì chạy ngay). Bạn bè, lớp học: phòng bằng mã, tối đa 30 người, người mở phòng bấm bắt đầu khi có từ 3 người; người đó đi thì số nhỏ kế tiếp được bấm.
+  - Xếp hạng: ai làm ra món thì có hạng ngay, người khác đua tiếp tới hết giờ. Hết giờ thì xếp theo số bước còn lại (trọng tài kiểm), bằng nhau thì chung hạng.
+  - W/D/L: nhất là thắng, bét là thua, ở giữa hoặc chung hạng là hòa, bỏ cuộc là thua. Điểm: nhất gấp đôi điểm của trận, nhì đủ điểm, ba một nửa, bét 0 (`lib/online/crowd.ts`).
+  - Gợi ý: một người xin thì cả phòng cùng có, 15 giây một lần tính từ lần xin trước của bất kỳ ai. Đổi món: hơn một nửa bấm trong 30 giây đầu.
+  - Mất mạng quá 30 giây thì coi như đã rời. Chơi lại: tự chạy khi mọi người đua tới cùng đã quay lại.
+  - Mỗi người chỉ là một con số; không có mặt cười. Trình duyệt hỏi máy chủ 0,9 tới 3 giây một lần, càng đông càng thưa; cùng lúc tối đa 300 chỗ ngồi. Máy chủ: `supabase/online/0007_crowd.sql` (bảng `online_crowds`, `online_crowd_seats`, hàm `online_crowd_*`, `online_enter`).
 - **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng với toàn bộ món (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
 - **W/D/L, điểm, món đã thắng:** lưu trong trình duyệt của người chơi (`evo.online.record`), nên người chơi xóa hoặc sửa được; W/D/L, điểm và thang Kardashev được gửi cho đối thủ xem trong trận.
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
@@ -492,5 +499,5 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 - **Đổi luật ở máy chủ:** sửa `lib/online/server.ts`, chạy `npx tsx tools/online/build.ts`, triển khai `supabase/functions/online/index.js` (tắt verify JWT). Đổi bảng: thêm file vào `supabase/online/`.
 - **Chạy thử trên máy:** `npx tsx tools/online/dev-server.ts`, cửa sổ khác: `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`.
 - **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
-- **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches` và các hàm `online_*`.
+- **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches`, `online_crowds`, `online_crowd_seats` và các hàm `online_*`.
 - **Chưa mở công khai:** chờ xác định giấy phép theo Nghị định 147/2024/NĐ-CP.

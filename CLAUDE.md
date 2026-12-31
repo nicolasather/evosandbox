@@ -72,7 +72,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Tin vui: sửa ở `tools/news/funny.txt` rồi chạy `python3 tools/news/build_funny.py`; phải trải khắp mọi thời, không trùng, không đùa chuyện có người chết.
 - Nguồn CC BY (BodyParts3D, Glottolog, ASJP) phải được ghi ở `/method`; thêm nguồn mới thì ghi thêm vào đó.
 - Hạng "Top x%" ở trò khởi động (Online) tính từ `supabase/online/0003_pace.sql`; không có trả lời của server thì hiện dấu gạch, không bịa số.
-- Online (31/12/2026, anh Tuấn yêu cầu): món đích ngẫu nhiên trong mọi món cần từ 3 lần ghép; số lần ghép còn lại nằm giữa mép trên; luật, độ dài trận, điểm, kho 20 món, gợi ý ở README mục "Tab Online". Thêm hoặc đổi nhiều cách ghép thì tính lại bảng theo `tools/online/paths/README.md`. Tab vẫn chỉ hiện với `?online=1`.
+- Online (31/12/2026, anh Tuấn yêu cầu; 2 người hoặc từ 3 người): món đích ngẫu nhiên trong mọi món cần từ 3 lần ghép; số lần ghép còn lại nằm giữa mép trên; luật, độ dài trận, điểm, kho 20 món, gợi ý ở README mục "Tab Online". Thêm hoặc đổi nhiều cách ghép thì tính lại bảng theo `tools/online/paths/README.md`. Tab vẫn chỉ hiện với `?online=1`.
 - Giao diện: phải xem ảnh cỡ thật trước khi báo xong.
 
 ## Lệnh kiểm tra
