@@ -1704,7 +1704,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
 
   return (
     <>
-      <div className="crew-lane" ref={laneRef} data-tucked={!ready ? '1' : tucked || undefined} data-mode={mode}>
+      <div className="crew-lane" ref={laneRef} data-tucked={!ready ? '1' : tucked || undefined} data-gate={gate || undefined} data-mode={mode}>
         <canvas ref={soilBack} className="crew-soil" aria-hidden="true" hidden /><canvas ref={soilFront} className="crew-soil crew-soil-front" aria-hidden="true" hidden />
         {visible.map(c => <div key={`${c.id}-ground`} className="crew-ground" aria-hidden="true" ref={el => { grounds.current[c.id] = el; }} />)}
         {visible.map(c => (
