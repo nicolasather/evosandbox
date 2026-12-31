@@ -93,18 +93,29 @@ test('leaving, or 30 seconds of silence, gives the race to the other', async () 
   expect(await ask({ op: 'tick', ...seat(d), made: 0 })).toMatchObject({ status: 'done', won: true, reason: 'left' });
 });
 
-test('one asks, both get the hint; each may ask again after thirty seconds', async () => {
+test('one asks, both get the hint; each may ask again after a minute', async () => {
   const [a, c] = await pair(); await begin(10);
-  expect(await ask({ op: 'hint', ...seat(a) })).toMatchObject({ hints: 0 }); // not in the first thirty seconds
-  await begin(31);
+  expect(await ask({ op: 'hint', ...seat(a) })).toMatchObject({ hints: 0 }); // not in the first minute
+  await begin(58); expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(0); await begin(61);
   expect(await ask({ op: 'hint', ...seat(a) })).toMatchObject({ hints: 1, hintMine: true });
   expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(1);
   const other = await ask({ op: 'tick', ...seat(c), made: 0, left: 5 });
   expect(other).toMatchObject({ hints: 1, hintMine: false, hintIn: 0 });
   expect(await ask({ op: 'hint', ...seat(c) })).toMatchObject({ hints: 2, hintMine: true });
-  await db.exec("update online_matches set hint1 = now() - interval '30 seconds'");
+  await db.exec("update online_matches set hint1 = now() - interval '58 seconds'");
+  expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(2);
+  await db.exec("update online_matches set hint1 = now() - interval '60 seconds'");
   expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(3);
 });
+
+test('ten minutes, both ask whenever they may: nine times each, eighteen hints for each of them', async () => {
+  const [a, c] = await pair(); await begin(0); await db.exec("update online_matches set goal = goal || '{\"s\":600}'"); let by = [0, 0], all = 0;
+  for (let s = 0; s < 599; s++) {
+    await db.exec("update online_matches set starts_at = starts_at - interval '1 second', hint1 = hint1 - interval '1 second', hint2 = hint2 - interval '1 second', seen1 = now(), seen2 = now()");
+    for (const [i, x] of [a, c].entries()) { const n = (await ask({ op: 'hint', ...seat(x) })).hints; by = by.map((y, k) => (k === i ? y + n - all : y)); all = n; }
+  }
+  expect(by).toEqual([9, 9]);
+}, 60_000);
 
 test('another item only when both want it, once, in the first thirty seconds, and as hard as the first one', async () => {
   const [a, c] = await pair(); await begin(5); await ask({ op: 'tick', ...seat(a), made: 2, left: 1 });

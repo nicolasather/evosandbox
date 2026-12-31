@@ -3,12 +3,12 @@
 
 export interface Rung { id: 'm3' | 'm5' | 'm8' | 'm10'; minutes: number; /** shortest path in this length */ from: number; /** the most crafts one starts with in front of oneself */ steps: number; /** what winning is worth */ points: number }
 
-/** With hints alone (both ask whenever they may) every one of them can be won in about half its time. */
+/** `steps` is a promise: tools/online/paths/keep.ts leaves out whatever would take more. */
 export const LADDER: readonly Rung[] = [
   { id: 'm3', minutes: 3, from: 3, steps: 9, points: 1 },
   { id: 'm5', minutes: 5, from: 10, steps: 14, points: 2 },
   { id: 'm8', minutes: 8, from: 20, steps: 16, points: 4 },
-  { id: 'm10', minutes: 10, from: 60, steps: 18, points: 6 },
+  { id: 'm10', minutes: 10, from: 60, steps: 20, points: 6 },
 ];
 export const USUAL: Rung['id'] = 'm5';
 export const rungById = (id: unknown): Rung | null => LADDER.find(r => r.id === id) ?? null;
@@ -20,13 +20,14 @@ export const NEAR = 15;
 /** The kit leaves room on the shelf. */
 export const KIT_MOST = 14;
 /** How many of the last things a kit may leave to be made: the first that works out. */
-export const leftTries = (path: number): number[] => (path < 20 ? [13, 11, 9] : path < 60 ? [16, 14, 12] : [18, 16, 14, 12, 10]);
+export const leftTries = (path: number): number[] => (path < 20 ? [13, 11, 9] : path < 60 ? [16, 14, 12] : [20, 18, 16, 14, 12, 10]);
 
 /** Which length a path belongs to; -1: too short for a race. */
 export function rungOf(path: number): number { let k = -1; LADDER.forEach((r, i) => { if (path >= r.from) k = i; }); return k; }
 
-/** Hints: each player may ask once in this long, and both get one. */
-export const HINT_MS = 30_000;
+/** Hints: each player may ask once in this long, the first time this long after the start, and both get one: in ten minutes nine at most for each, and
+ *  eighteen to be had (the referee's clock: supabase/online/0008_a_hint_a_minute.sql). */
+export const HINT_MS = 60_000;
 /** So many steps behind, a hint shows two steps. */
 export const BEHIND = 4;
 /** For so long after the start both may agree on another item. */

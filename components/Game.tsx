@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { Sandbox } from './Sandbox';
 import { IntroVisitProvider } from './cinematic/IntroVisit';
 import { CharacterStage } from './characters/CharacterStage';
-import { raceStage } from '@/lib/online/stage';
+import { onlineStage } from '@/lib/online/stage';
 
 /* ============================================================================
    GAME — the site is a Merging-only game: it mounts the Sandbox (Merging)
@@ -23,12 +23,12 @@ const DevConsole = (process.env.NEXT_PUBLIC_ENABLE_DEV_TOOLS === 'true' && proce
 
 export function Game() {
   /* The "which openings have played" record lives above the game, so it starts empty again on a fresh page load (a new visit). */
-  /* nobody walks about in an online race */
-  const racing = useSyncExternalStore(raceStage.subscribe, raceStage.get, raceStage.server);
+  /* nobody walks about on the Online tab */
+  const online = useSyncExternalStore(onlineStage.subscribe, onlineStage.get, onlineStage.server);
   return (
     <IntroVisitProvider>
       <Sandbox />
-      <CharacterStage mode="main-evolution" gate={racing} />
+      <CharacterStage mode="main-evolution" gate={online} />
       {DevConsole && <DevConsole mode="main-evolution" />}
     </IntroVisitProvider>
   );

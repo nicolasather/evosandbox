@@ -58,7 +58,7 @@ if (part >= 0) {
     if (steps >= NEAR) for (const n of leftTries(steps)) { // a kit that leaves a race worth the name
       const kit = headStart(table, i, n); if (kit.length > KIT_MOST) continue;
       have = new Set([...four, ...kit]); plan = finder.plan(i, have, null, 8);
-      if (plan && plan.length >= Math.min(9, n - 2) && plan.length <= n + 2 && fits(finder, plan, have)) { left = n; break; }
+      if (plan && plan.length >= Math.min(9, n - 2) && plan.length <= LADDER[rungOf(steps)].steps && fits(finder, plan, have)) { left = n; break; }
     }
     out.push([i, whole, steps, items, left, plan?.length ?? 0]);
   }

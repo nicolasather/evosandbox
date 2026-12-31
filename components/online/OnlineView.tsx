@@ -22,7 +22,7 @@ import { CROWD_HINT_MS, FEWEST, ordinal } from '@/lib/online/crowd';
 import { RaceClient, type Crowd, type Hint, type Race } from '@/lib/online/race';
 import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
-import { raceStage } from '@/lib/online/stage';
+import { onlineStage, raceStage } from '@/lib/online/stage';
 import type { Engine } from '@/lib/engine';
 
 /* ONLINE — two players, the same pieces, one item to make. First there wins; when the time of its class is up it is a draw.
@@ -79,7 +79,7 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
       <div className="on-hud-side">
         <div className="on-hud-who"><b>You</b><span className="num">{short(me)}</span></div>
         <div className="on-hud-do">
-          <button type="button" className="on-btn on-hint" disabled={wait > 0 || r.claiming} onClick={race.ask} style={{ '--full': `${Math.max(0, 1 - wait / (c ? CROWD_HINT_MS : HINT_MS)) * 100}%` } as React.CSSProperties}>
+          <button type="button" className="on-btn on-hint" disabled={wait > 0 || r.claiming} onClick={race.ask} style={{ '--full': `${Math.max(0, 1 - wait / (c && r.hinted && !r.hintMine ? CROWD_HINT_MS : HINT_MS)) * 100}%` } as React.CSSProperties}>
             {wait > 0 ? <>Hint in <span className="num">{Math.ceil(wait / 1000)}</span></> : c ? 'Hint for all' : 'Hint for both'}
           </button>
         </div>
@@ -147,8 +147,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     const t = window.setInterval(tick, 200);
     return () => window.clearInterval(t);
   }, [racing, seeking]);
-  // while a race is on the screen, the news and the crew stay away from it
-  useEffect(() => { raceStage.set(active && racing); return () => raceStage.set(false); }, [active, racing]);
+  // the crew does not walk about on this tab, nothing may stand on a button here; while a race is on, the news stays away as well
+  useEffect(() => { onlineStage.set(active); raceStage.set(active && racing); return () => { onlineStage.set(false); raceStage.set(false); }; }, [active, racing]);
   /** how long one has been waiting; cancelling is held back for the first five seconds */
   const waited = seeking && now ? Math.max(0, now - r.since) : 0, held = holdLeft(waited), seed = Math.floor(r.since) % 97;
   // the name of the browser tab keeps the time for whoever has gone to look at something else, and calls them back
