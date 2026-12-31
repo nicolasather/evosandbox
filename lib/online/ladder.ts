@@ -27,22 +27,14 @@ export function rungOf(path: number): number { let k = -1; LADDER.forEach((r, i)
 
 /** Hints: each player may ask once in this long, and both get one. */
 export const HINT_MS = 30_000;
-/** So many steps behind, a hint shows two steps, and there is dust to throw once more. */
+/** So many steps behind, a hint shows two steps. */
 export const BEHIND = 4;
 /** For so long after the start both may agree on another item. */
 export const SWAP_MS = 30_000;
 /** The last stretch: the clock says so. */
-export const LAST_MS = 30_000;
-/** Dust: it can be thrown from here on (when the item is settled), and so long the other one's shelf is covered. */
-export const DUST_FROM_MS = SWAP_MS, DUST_MS = 8_000;
+export const LAST_MS = 30_000, FINAL_MS = 10_000;
 /** How long a face is shown to the other one. */
 export const FACE_MS = 4_000;
-/** Crates come up when so much of the time has gone by. */
-export const CRATES_AT: readonly number[] = [0.2, 0.45];
-
-/** Nothing in a crate may spare more crafts than this. */
-export const CRATE_MOST = 4;
-
 /** How many steps a hint uncovers for this player. */
 export const hintSteps = (mine: number, theirs: number | null): number => (theirs !== null && mine - theirs >= BEHIND ? 2 : 1);
 /** What a finished race adds to the points: winning the full worth, a draw half of it, and one point when the other one simply left. */

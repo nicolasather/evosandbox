@@ -19,14 +19,15 @@ const TOOLS: Stages = new Set<StageId>(['undo', 'volume']);
 const GROUND = { key: BENCH_KEEP, area: () => window.sessionStorage };
 const CARD_MS = 2200;
 
-type Made = Extract<CombineResult, { status: 'new' | 'known' }> & { key: number };
+type Made = Extract<CombineResult, { status: 'new' | 'known' }> & { key: number; closer: boolean; out: string | null };
 
-export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: RaceClient; /** what is on the shelf */ have: readonly string[]; /** what goes when there is no room left */ next: string | null; /** seconds for which the shelf is still under dust */ dusty: number; hud: ReactNode }) {
+export function RaceBoard({ db, race, have, next, hinted, hud }: { db: Db; race: RaceClient; /** what is on the shelf */ have: readonly string[]; /** what goes when there is no room left */ next: string | null; /** the pieces of the hint that can be followed now */ hinted: readonly string[]; hud: ReactNode }) {
   const [engine] = useState(() => raceEngine(db, race.state.have));
   useSyncExternalStore(engine.subscribe, engine.getVersion, engine.getVersion);
-  // the race says what is on the shelf: what went from it leaves the bench too, what came out of a crate is there
+  // the race says what is on the shelf: what went from it leaves the bench too
   useEffect(() => { const gone = engine.hold(have); if (gone.length) benchReturnItems(gone); }, [engine, have]);
   const [made, setMade] = useState<Made | null>(null);
+  const [latest, setLatest] = useState<string | null>(null);
   const seq = useRef(0);
   useEffect(() => {
     if (!made) return;
@@ -37,8 +38,9 @@ export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: 
   const combine = useCallback((ids: string[], opts?: { player?: boolean }) => {
     const res = engine.combineMany(ids, opts);
     if (res.status === 'new' || res.status === 'known') {
-      if (res.status === 'new') race.combine(...ids);
-      setMade({ ...res, key: ++seq.current });
+      const step = res.status === 'new' ? race.combine(...ids) : null;
+      if (step) setLatest(step.id);
+      setMade({ ...res, key: ++seq.current, closer: !!step?.closer, out: step?.out ?? null });
     }
     return res;
   }, [engine, race]);
@@ -46,7 +48,7 @@ export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: 
   const nothing = useCallback(() => {}, []);
 
   return (
-    <section className="view on" id="v-work" aria-label="Race bench" data-dusty={dusty > 0 || undefined}>
+    <section className="view on" id="v-work" aria-label="Race bench">
       <div id="bench">
         <div id="bench-stage">
           {hud}
@@ -54,13 +56,13 @@ export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: 
           <div id="outcome" aria-live="polite">
             <AnimatePresence mode="popLayout" initial={false}>
               {made && (
-                <motion.div key={made.key} className="oc oc-win" role="status"
+                <motion.div key={made.key} className="oc oc-win" role="status" data-closer={made.closer || undefined}
                   initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
                   <div className="oc-art"><Glyph node={made.node} /></div>
                   <div className="oc-text">
-                    <span className="oc-tag mono">{made.status === 'new' ? 'New' : 'Already made'}</span>
+                    <span className="oc-tag mono">{made.closer ? 'One step closer' : made.status === 'new' ? 'New, but not a step closer' : 'You have it already'}</span>
                     <span className="oc-name">{made.node.n}</span>
-                    <span className="oc-route mono">{(made.items ?? [made.a, made.b]).map(n => n.n).join(' + ')}</span>
+                    {made.out && <span className="oc-route mono">{engine.get(made.out)?.n} is gone</span>}
                   </div>
                 </motion.div>
               )}
@@ -68,8 +70,7 @@ export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: 
           </div>
         </div>
       </div>
-      {dusty > 0 && <p className="on-dusty" role="status">Dust! <b className="num">{dusty}</b></p>}
-      <InventoryRail engine={engine} slotA={null} slotB={null} cap={SHELF} goes={next} stages={TOOLS} onPick={id => { benchSpawn(id); }}
+      <InventoryRail engine={engine} slotA={null} slotB={null} cap={SHELF} goes={next} order={have} latest={latest} highlightIds={hinted} stages={TOOLS} onPick={id => { benchSpawn(id, { tap: true }); }}
         onDrop={nothing} onBenchDrop={(id, x, y) => { benchSpawn(id, { clientX: x, clientY: y }); }} onContextMenu={nothing} onInspect={nothing} />
     </section>
   );

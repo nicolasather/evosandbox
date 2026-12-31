@@ -6,8 +6,8 @@ import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { RecipeIndex } from '../../../lib/recipe-index';
-import { CRATE_MOST, KIT_MOST, LADDER, leftTries, NEAR, rungOf, SHELF } from '../../../lib/online/ladder';
-import { FIRST_TRIES, giftsOf, headStart, PathFinder, type Gift, type Step } from '../../../lib/online/path';
+import { KIT_MOST, LADDER, leftTries, NEAR, rungOf, SHELF } from '../../../lib/online/ladder';
+import { FIRST_TRIES, headStart, PathFinder, type Step } from '../../../lib/online/path';
 import { fitPaths, keepPaths } from '../../../lib/online/table';
 
 const dir = process.argv[2], part = process.argv[3] ? Number(process.argv[3]) : -1, parts = Math.max(1, cpus().length);
@@ -18,8 +18,8 @@ const rows = readFileSync(join(dir, 'way.txt'), 'utf8').trim().split('\n').map(l
 const num = Uint16Array.from(rows, r => Math.min(r[1], 65535)), way = Uint8Array.from(rows, r => (r[2] < 0 ? 255 : r[2]));
 /** For these the whole best way is known; for what is further away the table's recipes are the best way. */
 const FAR = 60;
-/** item, whole way needed, steps, the way, how many of the last things the kit leaves, steps after it, what a crate may hold */
-type Row = [number, number, number, number[] | undefined, number, number, Gift[] | undefined, number];
+/** item, whole way needed, steps, the way, how many of the last things the kit leaves, steps after it */
+type Row = [number, number, number, number[] | undefined, number, number];
 const four = readFileSync(join(dir, 'prim.txt'), 'utf8').trim().split(' ').map(Number);
 /** the whole ways of the short ones */
 function shortPlans(): Map<number, number[]> {
@@ -60,11 +60,7 @@ if (part >= 0) {
       have = new Set([...four, ...kit]); plan = finder.plan(i, have, null, 8);
       if (plan && plan.length >= Math.min(9, n - 2) && plan.length <= n + 2 && fits(finder, plan, have)) { left = n; break; }
     }
-    let gifts: Gift[] | undefined;
-    if (steps < FAR && plan && (left || steps < NEAR)) { const all = plan; gifts = all.filter(s => s.item !== i).map(s => ({ item: s.item, saves: all.length - finder.plan(i, new Set([...have, s.item]), all, 12)!.length })).sort((a, b) => a.saves - b.saves || a.item - b.item); }
-    let strong = 0; // too good for a crate: with it in hand a short cut opens that the table does not know
-    if (steps >= FAR && left && plan) { const all = plan; giftsOf(table, i, [...have].filter(x => !four.includes(x))).forEach((g, k) => { if (k < 32 && (g.saves > CRATE_MOST || all.length - finder.plan(i, new Set([...have, g.item]), all, 3)!.length > CRATE_MOST)) strong |= 1 << k; }); }
-    out.push([i, whole, steps, items, left, plan?.length ?? 0, gifts, strong >>> 0]);
+    out.push([i, whole, steps, items, left, plan?.length ?? 0]);
   }
   process.send!(out, () => process.exit(0));
 } else void (async () => {
@@ -72,14 +68,13 @@ if (part >= 0) {
     let out: Row[] | null = null;
     fork(process.argv[1], [dir, String(k)], { serialization: 'advanced' }).on('message', m => { out = m as typeof out; }).on('exit', c => (out ? ok(out) : no(new Error(`part ${k}: ${c}`))));
   })))).flat();
-  const plans = new Map<number, number[]>(), gifts = new Map<number, Gift[]>(), left = new Uint8Array(t.items), strong = new Uint32Array(t.items), spread: Record<string, Record<string, number>> = {}; let unfit = 0, shorter = 0;
-  for (const [i, whole, steps, items, kit, after, crate, bits] of got) {
+  const plans = new Map<number, number[]>(), left = new Uint8Array(t.items), spread: Record<string, Record<string, number>> = {}; let unfit = 0, shorter = 0;
+  for (const [i, whole, steps, items, kit, after] of got) {
     if (steps < num[i]) { shorter++; num[i] = steps; }
     if (whole) plans.set(i, items!);
-    if (crate) gifts.set(i, crate);
-    strong[i] = bits; left[i] = kit; if (steps >= NEAR && !kit) unfit++; else { const k = LADDER[rungOf(steps)].id, l = (spread[k] ??= {}); l[after] = (l[after] ?? 0) + 1; }
+    left[i] = kit; if (steps >= NEAR && !kit) unfit++; else { const k = LADDER[rungOf(steps)].id, l = (spread[k] ??= {}); l[after] = (l[after] ?? 0) + 1; }
   }
-  const bytes = keepPaths(t, { way, num, plans, gifts, left, strong }), fit = fitPaths(t, four.map(i => ids[i]), bytes);
+  const bytes = keepPaths(t, { way, num, plans, left }), fit = fitPaths(t, four.map(i => ids[i]), bytes);
   writeFileSync('data/online/paths.bin.gz', gzipSync(bytes, { level: 9 }));
   console.log(JSON.stringify({ items: t.items, numbered: num.filter(n => n > 0).length, plansKept: plans.size, foundShorter: shorter, noKitFits: unfit, stepsAtTheStart: spread, lost: fit.lost, bytes: bytes.length }));
 })();

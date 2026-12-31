@@ -23,7 +23,7 @@ test('two strangers looking at the same instant meet and race for the same thing
   expect(d).toMatchObject({ status: 'waiting', target: null, path: null, kit: [] });
   const t = await ask({ op: 'tick', ...seat(a), made: 0 });
   expect([t.target, t.path, t.kit, t.rung, t.limit]).toEqual([c.target, c.path, c.kit, c.rung, c.limit]);
-  expect(c.path).toBe(paths.num[c.target]); expect(c.path).toBeGreaterThanOrEqual(3); expect([t.crates, t.gift]).toEqual([c.crates, []]); expect(d.crates).toEqual([]);
+  expect(c.path).toBe(paths.num[c.target]); expect(c.path).toBeGreaterThanOrEqual(3);
 });
 
 test('different versions of the catalogue never meet; an unknown one is told', async () => {
@@ -162,23 +162,16 @@ test('whoever has a like record comes first; the longer one waits the less it ma
   expect((await db.query('select 1 from online_matches')).rows).toHaveLength(2);
 });
 
-test('dust once, from the thirtieth second on; once more for whoever is four behind; the other one is told, and sees a face', async () => {
-  const [a, c] = await pair(); await begin(10); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(0);
-  await begin(31); expect(await ask({ op: 'dust', ...seat(a) })).toMatchObject({ dust: 1 }); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(1);
-  const seen = await ask({ op: 'tick', ...seat(c), made: 0, left: 3 }); expect(seen).toMatchObject({ dusted: 1, dust: 0 }); expect(seen.dustedFor).toBeLessThan(3000);
-  await ask({ op: 'tick', ...seat(a), made: 0, left: 7 }); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(2); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(2);
+test('a face reaches the other one', async () => {
+  const [a, c] = await pair(); await begin(10);
   await ask({ op: 'face', ...seat(a), face: 3 }); expect(await ask({ op: 'tick', ...seat(c), made: 0 })).toMatchObject({ face: 3 });
   for (const face of [-1, 99, 'x', null]) expect(await ask({ op: 'face', ...seat(a), face })).toEqual({ error: 'bad_request' });
+  expect(await ask({ op: 'dust', ...seat(a) })).toEqual({ error: 'bad_request' });
 });
 
-test('whoever lost finds a gift in the next race, the other one does not', async () => {
-  const host = await ask({ op: 'room', rung: 'm10' }), guest = await ask({ op: 'join', code: host.code }); await begin();
-  await ask({ op: 'claim', ...seat(host), moves: way(guest), round: 1 });
-  const x = await ask({ op: 'again', ...seat(guest) }), y = await ask({ op: 'again', ...seat(host) }), z = await ask({ op: 'tick', ...seat(x), made: 0 });
-  expect(y.gift).toEqual([]); expect(z.gift.length).toBeGreaterThan(1); expect(z.crates).toHaveLength(2);
-  // it may be used in a claim by the one who has it only
-  await begin(); const took = [[9, z.gift[0]]], rest = wayTo(g, z.target, [...z.kit, z.gift[0]]);
-  expect(await ask({ op: 'claim', ...seat(y), moves: [...took, ...rest], round: 1 })).toMatchObject({ refused: true }); expect(await ask({ op: 'claim', ...seat(z), moves: [...took, ...rest], round: 1 })).toMatchObject({ won: true });
+test('whoever is handed pieces to start with gets ten seconds to look at them, anybody else six', async () => {
+  const kit = await ask({ op: 'room', rung: 'm10' }), a = await ask({ op: 'join', code: kit.code }); expect(a.kit.length).toBeGreaterThan(0); expect(a.startsIn).toBeGreaterThan(9500); expect(a.startsIn).toBeLessThanOrEqual(10_000);
+  const none = await ask({ op: 'room', rung: 'm3' }), c = await ask({ op: 'join', code: none.code }); expect(c.kit).toEqual([]); expect(c.startsIn).toBeLessThanOrEqual(6000);
 });
 
 test('each player is shown the other one\'s record and scale; rubbish becomes zeros', async () => {

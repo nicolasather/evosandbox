@@ -53,7 +53,7 @@ const setOpenStored = (v: boolean) => {
 const NONE: readonly string[] = [];
 
 export function InventoryRail({
-  engine, slotA, slotB, cap, goes, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
+  engine, slotA, slotB, cap, goes, order, latest, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
 }: {
   engine: Engine;
   slotA: string | null;
@@ -64,6 +64,10 @@ export function InventoryRail({
   cap?: number;
   /** What goes next when there is no room left (a race). */
   goes?: string | null;
+  /** Every item in its own place, all on one sheet (a race). Left out: by age, the oldest first. */
+  order?: readonly string[];
+  /** What was made last (a race). */
+  latest?: string | null;
   /** Which parts of the inventory are on screen yet. Left out: all of them. */
   stages?: Stages;
   onPick: (id: string) => void;
@@ -130,6 +134,46 @@ export function InventoryRail({
     groups.get(n.era)!.push(n);
   });
 
+  const tile = (n: Discovery) => {
+      const p = potential.get(n.id);
+      return (
+        <div key={n.id} className="item-wrap">
+        <button
+          data-id={n.id}
+          className={cn(
+            'item',
+            engine.isFresh(n.id) && 'is-new',
+            (slotA === n.id || slotB === n.id) && 'picked',
+            p === 'done' && 'is-done',
+            highlightIds.includes(n.id) && 'hinted',
+            goes === n.id && 'goes',
+            latest === n.id && 'latest',
+          )}
+          style={{ touchAction: 'none' }}
+          onPointerDown={ev => { emitHere('inventory-drag-item', { itemId: n.id }, 'ui'); armItemDrag(ev, {
+            id: n.id,
+            originEl: ev.currentTarget,
+            engine,
+            getSlots: () => slots.current,
+            onDrop,
+            onBenchDrop,
+            onLongPress: (x, y) => { if (stages.has('inspect')) onContextMenu(x, y, n.id); },
+          }); }}
+          onClick={() => { emitHere('inventory-pick-item', { itemId: n.id }, 'ui'); onPick(n.id); }}
+          onContextMenu={ev => { ev.preventDefault(); if (stages.has('inspect')) onContextMenu(ev.clientX, ev.clientY, n.id); }}
+          aria-label={`${n.n}. ${RARITY_LABEL[n.rar]}.${p === 'done' ? ' Used up.' : ''}${goes === n.id ? ' Goes next.' : ''} Put on the bench.`}
+        >
+          <Glyph node={n} />
+          <span className="nm">{n.n}</span>
+          {stages.has('inspect') && <span className={`dot r-${n.rar}`} aria-hidden="true" />}
+        </button>
+        {stages.has('inspect') && <button type="button" className="item-i mono" onClick={() => onInspect(n.id)}
+          aria-label={`Inspect ${n.n}`} title="Inspect: read about it">i</button>}
+        </div>
+      );
+  };
+  const sheet = order?.map(id => engine.get(id)).filter((n): n is Discovery => !!n);
+
   return (
     <>
     {!open && (
@@ -180,50 +224,14 @@ export function InventoryRail({
             {showAll ? `Show fewer` : `Show all ${all.length} · ${hiddenCount} more`}
           </button>
         )}
-        {engine.db.eras.map(e => {
+        {sheet ? <div className="inv-items inv-sheet">{sheet.map(tile)}</div> : engine.db.eras.map(e => {
           const g = groups.get(e.id);
           if (!g?.length) return null;
           return (
             <div key={e.id} className="inv-group">
               {stages.has('filters') && <div className="inv-era mono">{e.name} · {inEra.get(e.id)}</div>}
               <div className="inv-items">
-                {g.map(n => {
-                  const p = potential.get(n.id);
-                  return (
-                    <div key={n.id} className="item-wrap">
-                    <button
-                      data-id={n.id}
-                      className={cn(
-                        'item',
-                        engine.isFresh(n.id) && 'is-new',
-                        (slotA === n.id || slotB === n.id) && 'picked',
-                        p === 'done' && 'is-done',
-                        highlightIds.includes(n.id) && 'hinted',
-                        goes === n.id && 'goes',
-                      )}
-                      style={{ touchAction: 'none' }}
-                      onPointerDown={ev => { emitHere('inventory-drag-item', { itemId: n.id }, 'ui'); armItemDrag(ev, {
-                        id: n.id,
-                        originEl: ev.currentTarget,
-                        engine,
-                        getSlots: () => slots.current,
-                        onDrop,
-                        onBenchDrop,
-                        onLongPress: (x, y) => { if (stages.has('inspect')) onContextMenu(x, y, n.id); },
-                      }); }}
-                      onClick={() => { emitHere('inventory-pick-item', { itemId: n.id }, 'ui'); onPick(n.id); }}
-                      onContextMenu={ev => { ev.preventDefault(); if (stages.has('inspect')) onContextMenu(ev.clientX, ev.clientY, n.id); }}
-                      aria-label={`${n.n}. ${RARITY_LABEL[n.rar]}.${p === 'done' ? ' Used up.' : ''}${goes === n.id ? ' Goes next.' : ''} Put on the bench.`}
-                    >
-                      <Glyph node={n} />
-                      <span className="nm">{n.n}</span>
-                      {stages.has('inspect') && <span className={`dot r-${n.rar}`} aria-hidden="true" />}
-                    </button>
-                    {stages.has('inspect') && <button type="button" className="item-i mono" onClick={() => onInspect(n.id)}
-                      aria-label={`Inspect ${n.n}`} title="Inspect: read about it">i</button>}
-                    </div>
-                  );
-                })}
+                {g.map(tile)}
               </div>
             </div>
           );

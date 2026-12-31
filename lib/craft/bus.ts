@@ -12,6 +12,8 @@ export interface SpawnOptions {
   clientY?: number;
   /** A tap: a second tap soon after brings the two together on its own. */
   tap?: boolean;
+  /** The first of two: whatever happens to lie there is left alone. */
+  first?: boolean;
 }
 
 /** A piece in a creature's claws. Every call is safe after the piece is gone or the player has taken it back. */

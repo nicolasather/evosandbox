@@ -19,4 +19,4 @@ cd - && npx tsx tools/online/paths/keep.ts $W   # thử lại bằng đúng code
 ```
 
 - **Đúng tới đâu:** tới khoảng 20 lần ghép thì gần như mọi món đã được chứng minh là ngắn nhất. Dài hơn thì số là đường ngắn nhất tìm được, có thể còn đường ngắn hơn. Trong trận, nếu trình duyệt tìm ra đường ngắn hơn thì số giảm theo, không bao giờ tăng.
-- **Món từ 15 lần ghép:** cả hai người được phát cùng một bộ đồ (tối đa 14 món), chỉ còn những lần ghép cuối (`leftTries` trong `lib/online/ladder.ts`). `keep.ts` thử từng món: bộ đồ phải vừa kho 20 món theo thứ tự ghép nào cũng được, và đánh dấu món nào quá mạnh để bỏ vào thùng đồ. Bước này chạy khoảng 15 phút.
+- **Món từ 15 lần ghép:** cả hai người được phát cùng một bộ đồ (tối đa 14 món), chỉ còn những lần ghép cuối (`leftTries` trong `lib/online/ladder.ts`). `keep.ts` thử từng món: bộ đồ phải vừa kho 20 món theo thứ tự ghép nào cũng được. Bước này chạy khoảng 15 phút.

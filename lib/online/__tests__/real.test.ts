@@ -25,16 +25,13 @@ test.each(LADDER.map((r, k) => [r.id, k] as const))('%s: two dozen items drawn a
     const goal = draw(book, id, dice), shelf = new Set([...g.start, ...goal.kit]), moves: number[][] = [], basics = new Set(g.start), e = n ? null : raceEngine(playDb, [...shelf].map(g.id));
     let plan = g.plan(goal.t, shelf)!, left = plan.length;
     expect(rungOf(goal.n)).toBe(k); expect(goal.kit.length).toBeLessThanOrEqual(KIT_MOST); expect(left).toBeLessThanOrEqual(LADDER[k].steps + 2); expect(left).toBeGreaterThanOrEqual(k ? 7 : 3);
-    if (goal.n >= 6) expect(goal.crates.length).toBe(2);
     const take = (m: number[]) => {
-      const made = m[m.length - 1]; if (e && m.length > 2) expect(e.combineMany(m.slice(0, -1).map(g.id))).toMatchObject({ status: 'new', node: { id: g.id(made) } }); // the bench says the same
+      const made = m[m.length - 1]; if (e) expect(e.combineMany(m.slice(0, -1).map(g.id))).toMatchObject({ status: 'new', node: { id: g.id(made) } }); // the bench says the same
       moves.push(m); shelf.add(made); plan = g.plan(goal.t, shelf, plan, 14)!;
       if (shelf.size > SHELF && made !== goal.t) { const out = g.spare(goal.t, [...shelf], plan, new Set([...basics, made])); expect(plan.some(s => g.pieces(s.row).includes(out))).toBe(false); shelf.delete(out); moves.push([out]); }
       e?.hold([...shelf].map(g.id)); expect(plan.length).toBeLessThanOrEqual(left - 1); left = plan.length;
     };
-    for (let i = 0; left; i++) {
-      const box = i === 2 ? goal.crates[0] : undefined, good = box?.of.find(x => !shelf.has(x) && plan.some(s => s.item === x));
-      if (good !== undefined) { take([0, good]); continue; }
+    while (left) {
       const s = plan.find(x => g.pieces(x.row).every(p => shelf.has(p)))!; expect(g.make(g.pieces(s.row))).toBe(s.item); take([...g.pieces(s.row), s.item]);
     }
     expect(provesGoal(book, goal, moves)).toBe(true); if (e) expect(e.found.has(g.id(goal.t))).toBe(true);

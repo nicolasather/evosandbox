@@ -14,10 +14,10 @@ import { START } from '@/lib/online/arena';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import { liveK } from '@/lib/kardashev/live';
-import { BEHIND, DUST_FROM_MS, HINT_MS, LADDER, LAST_MS, rungById, SWAP_MS, USUAL, type Rung } from '@/lib/online/ladder';
+import { BEHIND, FINAL_MS, HINT_MS, LADDER, LAST_MS, rungById, SWAP_MS, USUAL, type Rung } from '@/lib/online/ladder';
 import { FACE_LIST } from '@/lib/online/faces';
 import { fetchGuide } from '@/lib/online/fetchGuide';
-import { RaceClient, type Box, type Race } from '@/lib/online/race';
+import { RaceClient, type Hint, type Race } from '@/lib/online/race';
 import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
 import type { Engine } from '@/lib/engine';
@@ -56,6 +56,8 @@ function Faces({ race }: { race: RaceClient }) {
   useEffect(() => { if (mine < 0) return; const t = window.setTimeout(() => setMine(-1), 2100); return () => window.clearTimeout(t); }, [mine]);
   return <div className="on-faces" role="group" aria-label="Make a face" data-wb-avoid>{FACE_LIST.map((f, i) => <button key={f.name} type="button" title={f.name} aria-label={f.name} aria-pressed={mine === i} disabled={mine >= 0 && mine !== i} onClick={() => { if (race.makeFace(i)) setMine(i); }}><Face n={i} /></button>)}</div>;
 }
+/** A hint is pressed: its two pieces come together by themselves; of three the player puts the last one in. */
+const follow = (h: Hint) => { const two = h.pieces.length === 2; h.pieces.forEach((p, i) => benchSpawn(p, two ? { tap: true, first: !i } : undefined)); };
 /** How far both have come, as two marks on one line. */
 function Track({ r }: { r: Race }) {
   const at = (left: number | null) => (r.path && left !== null ? Math.min(100, Math.max(0, (1 - left / r.path) * 100)) : 0);
@@ -65,12 +67,11 @@ function Track({ r }: { r: Race }) {
 /** The strip over the bench: you, the thing to be made with the number of steps left in the middle, the other one. */
 function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
   const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
-  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND, dust = past >= DUST_FROM_MS && (r.dust === 0 || (r.dust === 1 && behind));
-  const crate: Box | undefined = r.crates.find(c => !c.open && past >= c.at && !r.claiming && c.of.some(id => !r.have.includes(id))), series = r.series.w + r.series.l + r.series.d > 0;
+  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND, series = r.series.w + r.series.l + r.series.d > 0;
   return (
     <header className="on-hud" data-wb-avoid>
       <div className="on-hud-side">
-        <div className="on-hud-who"><b>You</b><span className="num">{short(me)}</span><span className="num">K {me.k.toFixed(3)}</span></div>
+        <div className="on-hud-who"><b>You</b><span className="num">{short(me)}</span></div>
         <div className="on-hud-do">
           <button type="button" className="on-btn on-hint" disabled={wait > 0 || r.claiming} onClick={race.ask} style={{ '--full': `${Math.min(1, 1 - wait / HINT_MS) * 100}%` } as React.CSSProperties}>
             {wait > 0 ? <>Hint in <span className="num">{Math.ceil(wait / 1000)}</span></> : 'Hint for both'}
@@ -80,39 +81,34 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
       <div className="on-hud-mid">
         <div className="on-hud-goal"><div><p>{pts(worthOf(r.rung))}</p><h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
         <p className="on-hud-left" data-testid="race-left" aria-label={`${r.left ?? 'Unknown number of'} steps left`}><b className="num" key={r.left}>{r.left ?? '?'}</b><span>{r.left === 1 ? 'step left' : 'steps left'}</span></p>
-        <p className="on-hud-time num" role="timer" data-last={over <= LAST_MS || undefined}>{clock(over)}</p>
+        <p className="on-hud-time num" role="timer" data-last={over <= FINAL_MS ? 'final' : over <= LAST_MS || undefined}>{clock(over)}</p>
       </div>
       <div className="on-hud-side" data-side="right">
         <div className="on-hud-who">
           {r.face !== null && now < r.faceUntil && <span className="on-said" role="status" aria-label={`They say: ${FACE_LIST[r.face]?.name}`} key={r.faceUntil}><Face n={r.face} /></span>}
-          <b>Them</b><span className="num">{short(r.them)}</span><span className="num">K {r.them.k.toFixed(3)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></div>
+          <b>Them</b><span className="num">{short(r.them)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></div>
         <div className="on-hud-do">
           {series && <span className="on-series num" title="Races with this player">{r.series.w} : {r.series.l}</span>}
-          {dust && <button type="button" className="on-btn" disabled={r.claiming} onClick={race.throwDust}>Throw dust</button>}
           {swapping && <button type="button" className="on-btn" data-call={r.swapTheirs || undefined} disabled={r.swapMine} onClick={race.swap}>{r.swapMine ? 'Asked for another item' : r.swapTheirs ? 'They want another item. Agree' : 'Another item'}</button>}
           <button type="button" className="on-btn quiet" onClick={race.leave}>Give up</button>
         </div>
       </div>
-      {crate && (
-        <div className="on-hints on-crate" aria-live="polite" data-testid="race-crate" key={`crate${crate.k}`}>
-          <p>Crate. Take one</p>
-          <ul>{crate.of.map(id => { const had = r.have.includes(id); return <li key={id}><button type="button" disabled={had} onClick={() => { if (race.pick(crate.k, id)) sound.sfx('discovery', 0.6); }}><span className="on-piece">{item(id)}<em>{name(id)}</em></span>{had && <small>Have it</small>}</button></li>; })}</ul>
-        </div>
-      )}
+      <div className="on-under-strip">
       {r.hints.length > 0 && (
         <div className="on-hints" aria-live="polite" data-testid="race-hints">
           <p key={r.hinted}>{r.hintMine ? 'Your hint' : 'They asked. Your hint'}{behind ? ', two steps' : ''}</p>
           <ul>{r.hints.slice(0, HINTS_SHOWN).map(h => (
             <li key={h.made + (h.half ? '?' : '')}>
-              <button type="button" onClick={() => h.pieces.forEach(p => benchSpawn(p))}>
+              <button type="button" onClick={() => follow(h)}>
                 {h.pieces.map((p, i) => <span key={i} className="on-piece">{item(p)}<em>{name(p)}</em></span>)}{h.half && <span className="on-piece on-what"><i aria-hidden="true">?</i><em>something</em></span>}
               </button>
             </li>
           ))}{r.hints.length > HINTS_SHOWN && <li className="more">and {r.hints.length - HINTS_SHOWN} more</li>}</ul>
         </div>
       )}
-      <Track r={r} />
       {line && <p className="on-hud-line" role="status" key={line}>{line}</p>}
+      </div>
+      <Track r={r} />
     </header>
   );
 }
@@ -131,10 +127,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const [rung, setRung] = useState<Rung['id']>(USUAL);
   useEffect(() => { queueMicrotask(() => setRung(keptLength())); }, []);
   const choose = (id: Rung['id']) => { setRung(id); try { window.localStorage.setItem(LENGTH_KEY, id); } catch { /* for this visit */ } };
-  // what went from the full shelf is said for a moment
-  const [wentSeen, setWentSeen] = useState({ n: 0, until: 0 });
-  if (r.went && r.went.n !== wentSeen.n) setWentSeen({ n: r.went.n, until: now + 3500 });
-  if (!r.went && wentSeen.n) setWentSeen({ n: 0, until: 0 });
+  /** the first hint whose pieces are all on the shelf: they are lit there */
+  const ready = useMemo(() => r.hints.find(h => h.pieces.every(p => r.have.includes(p)))?.pieces ?? [], [r.hints, r.have]);
   const racing = r.phase === 'racing', seeking = r.phase === 'waiting' || r.phase === 'asking';
   useEffect(() => {
     if (!racing && !seeking) return;
@@ -173,11 +167,10 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     const line = r.claiming ? 'You made it. Checking who was first.'
       : r.offline ? 'Connection lost. Keep going, it is trying again.'
         : r.quiet ? 'Your opponent has gone quiet. If they are gone for 30 seconds, you win.'
-          : r.went && now < wentSeen.until ? `Out of room. ${name(r.went.id)} is gone.`
             : null;
     return (
       <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
-        {active && <RaceBoard key={r.round} db={engine.db} race={race} have={r.have} next={r.next} dusty={Math.max(0, Math.ceil((r.dustUntil - now) / 1000))} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
+        {active && <RaceBoard key={r.round} db={engine.db} race={race} have={r.have} next={r.next} hinted={ready} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
         {active && <Faces race={race} />}
       </div>
     );
@@ -220,7 +213,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         </div>
 
         {counting && r.kit.length > 0 && (
-          <div className="on-kit"><h3>Both of you also start with</h3><ul>{r.kit.map(id => <li key={id} title={name(id)}>{item(id)}</li>)}</ul></div>
+          <div className="on-kit on-named"><h3>Both of you also start with</h3><ul>{r.kit.map(id => <li key={id}>{item(id)}<span>{name(id)}</span></li>)}</ul></div>
         )}
 
         {lobby && (

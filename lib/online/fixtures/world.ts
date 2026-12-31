@@ -30,8 +30,6 @@ export const paths: Paths = {
   num: Uint16Array.from(ids, id => NUM[id] ?? (id.startsWith('far') ? Number(id.slice(3)) : id.startsWith('junk') ? Number(id.slice(4)) + 1 : 0)),
   plans: new Map([[at('boat'), ['rope', 'plank', 'cloth', 'sail', 'raft', 'boat'].map(at)]]),
   left: Uint8Array.from(ids, id => ((id.startsWith('far') && Number(id.slice(3)) >= 15) || (id.startsWith('junk') && Number(id.slice(4)) >= 14) ? 12 : 0)),
-  strong: new Uint32Array(ids.length),
-  gifts: new Map([[at('boat'), [{ item: at('rope'), saves: 1 }, { item: at('plank'), saves: 1 }, { item: at('cloth'), saves: 1 }, { item: at('sail'), saves: 2 }, { item: at('raft'), saves: 5 }]]]),
 };
 export const guide = (): Guide => guideOf(db, V, packPaths(paths));
 export const book = (): Book => new Book(packReferee(recipeIndex(db), db.primitives, paths));

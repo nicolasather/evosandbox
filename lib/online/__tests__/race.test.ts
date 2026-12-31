@@ -3,7 +3,7 @@ import { record } from '../record';
 import { at, guide, ids, V, wayTo } from '../fixtures/world';
 
 const g = guide(), flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
-const base = { match: 'm', key: 'k', status: 'playing' as const, target: at('boat'), kit: [] as number[], rung: 'm3' as const, round: 1, theirs: 0, crates: [] as { at: number; of: number[] }[], hints: 0, hintIn: 0, limit: 180_000 };
+const base = { match: 'm', key: 'k', status: 'playing' as const, target: at('boat'), kit: [] as number[], rung: 'm3' as const, round: 1, theirs: 0, hints: 0, hintIn: 0, limit: 180_000 };
 beforeEach(() => { jest.useFakeTimers(); window.sessionStorage.clear(); window.localStorage.clear(); record.forget(); });
 afterEach(() => jest.useRealTimers());
 
@@ -14,7 +14,7 @@ test('the number goes down by one with every right craft, and stays where it is 
   const { c, at: clock } = make(async () => ({ ...base, startsIn: -10 }));
   void c.find(); await flush(); clock(10);
   expect(c.state).toMatchObject({ phase: 'racing', target: 'boat', path: 6, left: 6, rung: 'm3' });
-  expect(c.combine('stone', 'bone')).toEqual({ id: 'knife', isNew: true }); // not needed
+  expect(c.combine('stone', 'bone')).toMatchObject({ id: 'knife', isNew: true, closer: false }); // not needed
   expect(c.state.left).toBe(6);
   expect(c.combine('stone', 'fiber')).toBeNull();
   let left = 6;
@@ -52,7 +52,7 @@ test('a hint is a craft that takes one off, for where this player stands; it goe
   c.ask(); await flush(); expect(ops.filter(o => o === 'hint')).toHaveLength(1); // not again so soon
   const h = c.state.hints[0], before = c.state.left!;
   expect(h.half).toBe(false);
-  expect(c.combine(...h.pieces)).toEqual({ id: h.made, isNew: true });
+  expect(c.combine(...h.pieces)).toMatchObject({ id: h.made, isNew: true, closer: true });
   expect(c.state).toMatchObject({ left: before - 1, hints: [] });
   // the other one asks: this player gets one as well; two when they are far behind
   theirLeft = 0; hints++; await jest.advanceTimersByTimeAsync(900); await flush();
@@ -125,23 +125,21 @@ test('with twenty things on the shelf the next one pushes out what is of least u
   const again = make(async () => ({ ...base, startsIn: -10 })); void again.c.resume(); await flush(); expect(again.c.state.have).toEqual(c.state.have); c.stop();
 });
 
-test('a crate comes up in its time and gives one thing; the gift is there from the start', async () => {
-  const crates = [{ at: 60, of: [at('sail'), at('plank'), at('rope')] }], { c, at: clock } = make(async () => ({ ...base, startsIn: 0, crates, gift: [at('cloth'), at('knife')] }));
-  void c.find(); await flush(); clock(10);
-  expect(c.state.crates.map(x => [x.k, x.at, x.open])).toEqual([[9, 0, false], [0, 60_000, false]]);
-  expect(c.pick(0, 'sail')).toBe(false); expect(c.pick(9, 'sail')).toBe(false);
-  expect(c.pick(9, 'cloth')).toBe(true); expect(c.pick(9, 'knife')).toBe(false); expect(c.state.left).toBe(5);
-  clock(60_001); expect(c.pick(0, 'sail')).toBe(true); expect(c.state).toMatchObject({ left: 3, made: 0 }); // plank, raft, boat
-  expect(c.moves).toEqual([[9, at('cloth')], [0, at('sail')]]);
+test('a face from the other side is shown for a while; one can make one every two seconds', async () => {
+  const ops: string[] = [], { c, at: clock } = make(async b => { ops.push((b as { op: string }).op); return { ...base, startsIn: 0, face: 2, faceFor: 500 }; });
+  void c.find(); await flush(); clock(1000); expect(c.state).toMatchObject({ face: 2, faceUntil: 3500 });
+  expect([c.makeFace(1), c.makeFace(2)]).toEqual([true, false]); await flush(); expect(ops.filter(o => o === 'face')).toHaveLength(1);
 });
 
-test('dust once, and once more only for whoever is far behind; what comes from the other side covers the shelf for a while', async () => {
-  let theirLeft = 6, dust = 0; const ops: string[] = [], { c, at: clock } = make(async b => { const { op } = b as { op: string }; ops.push(op); if (op === 'dust') dust++; return { ...base, startsIn: 0, theirLeft, dust, dusted: 1, dustedFor: 1000, face: 2, faceFor: 500 }; });
-  void c.find(); await flush(); clock(1000); c.throwDust(); expect(dust).toBe(0);
-  expect(c.state).toMatchObject({ dustUntil: 7000, face: 2, faceUntil: 3500 });
-  clock(31_000); c.throwDust(); await flush(); c.throwDust(); await flush(); expect(dust).toBe(1);
-  theirLeft = 2; await jest.advanceTimersByTimeAsync(900); await flush(); c.throwDust(); await flush(); c.throwDust(); await flush(); expect(dust).toBe(2);
-  expect([c.makeFace(1), c.makeFace(2)]).toEqual([true, false]); await flush(); expect(ops.filter(o => o === 'face')).toHaveLength(1);
+test('a craft says whether it helped and what had to go; everything on the shelf keeps its place, the new thing lies where the old one was', async () => {
+  const { c, at: clock } = make(async () => ({ ...base, startsIn: -10 })); void c.find(); await flush(); clock(10);
+  expect(c.combine('fiber', 'fiber')).toEqual({ id: 'rope', isNew: true, closer: true, out: null });
+  expect(c.combine('stone', 'bone')).toEqual({ id: 'knife', isNew: true, closer: false, out: null });
+  for (let i = 0; i < 14; i++) c.combine(i ? `junk${i - 1}` : 'bone', 'bone');
+  const before = c.state.have; expect(before).toHaveLength(20);
+  const x = c.combine('junk13', 'bone')!; expect(x).toMatchObject({ closer: false, out: 'knife' });
+  expect(c.state.have).toEqual(before.map(id => (id === 'knife' ? 'junk14' : id)));
+  const again = make(async () => ({ ...base, startsIn: -10 })); void again.c.resume(); await flush(); expect(again.c.state.have).toEqual(c.state.have); c.stop();
 });
 
 test('when the time is up the way that was left is shown to the referee; who was closer wins the points', async () => {

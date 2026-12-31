@@ -159,11 +159,3 @@ export function headStart(t: Table, target: number, left: number): number[] {
   }
   return [...open].sort((a, b) => a - b);
 }
-
-/** One of the last things on the way, and how many crafts whoever is handed it is spared. */
-export interface Gift { item: number; saves: number }
-/** The same for something with a head start, from the table alone. */
-export function giftsOf(t: Table, target: number, kit: readonly number[]): Gift[] {
-  const have = new Set(kit), reach = (without: number) => { const seen = new Set([target]); for (const i of seen) for (const p of t.pieces(i)) if (p !== without && t.num[p] > 0 && !have.has(p)) seen.add(p); return seen; };
-  const all = reach(-1); return [...all].filter(i => i !== target).map(item => ({ item, saves: all.size - reach(item).size })).sort((a, b) => a.saves - b.saves || a.item - b.item);
-}

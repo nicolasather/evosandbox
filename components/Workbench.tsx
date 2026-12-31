@@ -85,6 +85,8 @@ interface Props {
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 /** How long a word from the bench stays (owner, 24/12/2026: three seconds; a right click sends it away sooner). */
 const TIP_MS = 3000;
+/** How long two pieces take to become one on a race's bench, seconds (up to 2.2 where one plays alone). */
+const RACE_CRAFT = 0.36;
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 
 /** A group of bodies that are touching, directly or through each other. */
@@ -506,6 +508,8 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       if (rid && node && !tooEarly) {
         const known = eng.hasRouteOf(rid, ids);
         const eraIndex = Math.max(0, eng.db.eras.findIndex(e => e.id === node.era));
+        // in a race the clock runs: the pieces just draw together, with no show around it
+        if (guest) { beginResolve(c, 'quick', RACE_CRAFT); return; }
         let tier: Tier;
         if (c.length === 2) {
           const A = eng.get(ids[0])!, B = eng.get(ids[1])!;
@@ -699,7 +703,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       if (fresh && tier === 'major') fx.flash(0.9);
       /* Retention: a fresh discovery gets one of 48 authored finishes (plus the equipped effect's signature);
          known results stay quiet. Cosmetic only; skipped under reduced motion or when switched off. */
-      if (fresh && retention.get().prefs.successFx && !mq.matches) {
+      if (fresh && !guest && retention.get().prefs.successFx && !mq.matches) {
         arbiter.request('success', 1800); arbiter.hush(1600);
         const def = selectSuccess(res.node.id, res.node.era, bs[0].material);
         const rs = res.node.rar === 'hidden' ? 1.35 : res.node.rar === 'rare' ? 1.2 : res.node.rar === 'uncommon' ? 1.08 : 1;
@@ -1069,7 +1073,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
       else pos = freeSpot();
       // a tap tries the new piece with the one chosen or tapped just before; failing that, with the only thing lying on the ground
       const loose = o.tap ? world.bodies.filter(q => !q.temp && !q.outside && !q.locked && !q.held && !q.carried) : [];
-      const pairWith = !o.tap ? null
+      const pairWith = !o.tap || o.first ? null
         : lastTap && world.bodies.includes(lastTap.body) && !lastTap.body.held && performance.now() - lastTap.at < 9000 ? lastTap.body
           : sel && loose.includes(sel) ? sel
             : loose.length === 1 ? loose[0] : null;
