@@ -39,10 +39,10 @@ test('a crowd: every call says so; whoever arrives is told their place, it is co
   expect(c.state).toMatchObject({ phase: 'done', won: true, crowd: { on: false } }); expect(record.get().w).toBe(1); await jest.advanceTimersByTimeAsync(9000); expect(sent.length).toBe(n + 1);
   await c.again(); expect(sent[n + 1]).toMatchObject({ op: 'again', crowd: true });
 });
-test('a crowd that waits: only whoever opened the room can start it; a reload comes back to it; far behind the best a hint shows two steps', async () => {
+test('a crowd that waits: only whoever opened the room can start it; a reload comes back to it; far behind the best a hint is still one step', async () => {
   const ops: unknown[] = []; let w: object = { ...base, status: 'waiting', code: 'ABCDE', target: null, seat: 1, host: true, opensIn: null, players: [p(1, 1), p(2, 1), p(3, 1)] };
   const answer: Send = async b => { ops.push((b as { op: string }).op); return w; }, one = make(answer); void one.c.room('m3', true); await flush(); expect(one.c.state).toMatchObject({ phase: 'waiting', code: 'ABCDE', crowd: { host: true, opensAt: null } });
   one.c.start(); await flush(); expect(ops).toContain('begin'); w = { ...w, host: false }; await jest.advanceTimersByTimeAsync(900); await flush(); one.c.start(); expect(ops.filter(o => o === 'begin')).toHaveLength(1); one.c.stop();
   w = { ...base, target: at('boat'), seat: 1, hints: 1, players: [p(1, 2), p(2, 1, { left: 0, took: 5 }), p(3, 3)] }; const two = make(answer); void two.c.resume(); await flush(); await jest.advanceTimersByTimeAsync(1); await flush();
-  expect(two.c.state).toMatchObject({ phase: 'racing', crowd: { seat: 1 }, theirLeft: 0 }); expect(two.c.state.hints).toHaveLength(2); two.c.leave(); expect(record.get().l).toBe(1);
+  expect(two.c.state).toMatchObject({ phase: 'racing', crowd: { seat: 1 }, theirLeft: 0 }); expect(two.c.state.hints).toHaveLength(1); two.c.leave(); expect(record.get().l).toBe(1);
 });

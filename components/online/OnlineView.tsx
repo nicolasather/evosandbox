@@ -15,7 +15,7 @@ import { START } from '@/lib/online/arena';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import { liveK } from '@/lib/kardashev/live';
-import { BEHIND, FINAL_MS, HINT_MS, LADDER, LAST_MS, rungById, SWAP_MS, USUAL, type Rung } from '@/lib/online/ladder';
+import { FINAL_MS, HINT_MS, LADDER, LAST_MS, rungById, SWAP_MS, USUAL, type Rung } from '@/lib/online/ladder';
 import { FACE_LIST } from '@/lib/online/faces';
 import { fetchGuide } from '@/lib/online/fetchGuide';
 import { CROWD_HINT_MS, FEWEST, ordinal } from '@/lib/online/crowd';
@@ -73,7 +73,7 @@ function Track({ r }: { r: Race }) {
 function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
   const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
   const c = r.crowd, mine = c?.players.find(p => p.no === c.seat), there = c?.players.filter(p => !p.gone) ?? [], want = there.filter(p => p.swap).length, need = Math.floor(there.length / 2) + 1, home = c?.players.filter(p => p.took !== null).length ?? 0;
-  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND, series = r.series.w + r.series.l + r.series.d > 0;
+  const series = r.series.w + r.series.l + r.series.d > 0;
   return (
     <header className="on-hud" data-wb-avoid>
       <div className="on-hud-side">
@@ -103,7 +103,7 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
       <div className="on-under-strip">
       {r.hints.length > 0 && (
         <div className="on-hints" aria-live="polite" data-testid="race-hints">
-          <p key={r.hinted}>{r.hintMine ? 'Your hint' : c ? 'Somebody asked. Your hint' : 'They asked. Your hint'}{behind ? ', two steps' : ''}</p>
+          <p key={r.hinted}>{r.hintMine ? 'Your hint' : c ? 'Somebody asked. Your hint' : 'They asked. Your hint'}</p>
           <ul>{r.hints.slice(0, HINTS_SHOWN).map(h => (
             <li key={h.made + (h.half ? '?' : '')}>
               <button type="button" onClick={() => follow(h)}>

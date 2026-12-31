@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import { headStart } from '../path';
-import { hintSteps, KIT_MOST, LADDER, rungOf, SHELF, titleOf, worth } from '../ladder';
+import { KIT_MOST, LADDER, rungOf, SHELF, titleOf, worth } from '../ladder';
 import { draw, provesGoal, provesLeft } from '../server';
 import { fitPaths, keepPaths, nameMark } from '../table';
 import { recipeIndex } from '@/lib/recipe-index';
@@ -50,7 +50,6 @@ test('the lengths one can choose, and what they are worth', () => {
   for (let i = 1; i < LADDER.length; i++) { const [a, b] = [LADDER[i - 1], LADDER[i]]; expect(b.points / b.minutes).toBeGreaterThan(a.points / a.minutes); expect(b.steps).toBeGreaterThan(a.steps); }
   expect([worth(LADDER[2], 'w'), worth(LADDER[2], 'd'), worth(LADDER[2], 'l'), worth(LADDER[2], 'w', true), worth(null, 'w')]).toEqual([4, 2, 0, 1, 0]);
   expect([0, 4, 5, 500].map(titleOf)).toEqual(['Gatherer', 'Gatherer', 'Toolmaker', 'Star sailor']);
-  expect([hintSteps(9, 5), hintSteps(9, 6), hintSteps(5, 9), hintSteps(5, null)]).toEqual([2, 1, 1, 1]);
 });
 
 const seeded = () => { let n = 0.017; return () => (n = (n * 9301 + 0.4929) % 1); };

@@ -54,9 +54,9 @@ test('a hint is a craft that takes one off, for where this player stands; it goe
   expect(h.half).toBe(false);
   expect(c.combine(...h.pieces)).toMatchObject({ id: h.made, isNew: true, closer: true });
   expect(c.state).toMatchObject({ left: before - 1, hints: [] });
-  // the other one asks: this player gets one as well; two when they are far behind
+  // the other one asks: this player gets one as well, and no more than one however far behind
   theirLeft = 0; hints++; await jest.advanceTimersByTimeAsync(900); await flush();
-  expect(c.state.hints).toHaveLength(2);
+  expect(c.state.hints).toHaveLength(1);
 });
 
 test('the last step comes in two halves', async () => {

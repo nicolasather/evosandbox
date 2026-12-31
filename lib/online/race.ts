@@ -3,7 +3,7 @@
    The number of things still to be made, and what a hint says, are worked out here, from what this player holds (lib/online/path.ts). */
 import { alone, outcomeIn, pauseFor, pointsIn, type Player } from './crowd';
 import type { Guide } from './guide';
-import { FACE_MS, HINT_MS, hintSteps, rungById, SHELF, USUAL, worth, type Rung } from './ladder';
+import { FACE_MS, HINT_MS, rungById, SHELF, USUAL, worth, type Rung } from './ladder';
 import { FIRST_TRIES, NEXT_TRIES, type Step } from './path';
 import { cleanCard, record, type Card } from './record';
 
@@ -357,7 +357,7 @@ export class RaceClient {
     if (w.hintIn != null) { const at = this.now() - trip / 2 + w.hintIn; if (!(Math.abs(at - this.state.hintAt) < 500)) p.hintAt = at; }
     const given = w.hints ?? 0;
     if (given > this.seen && this.plan) {
-      for (; this.seen < given; this.seen++) for (let i = hintSteps(this.plan.length, p.theirLeft ?? null); i > 0; i--) this.uncover();
+      for (; this.seen < given; this.seen++) this.uncover();
       Object.assign(p, { hinted: given, hintMine: !!w.hintMine }, this.shown());
       this.keep();
     }
