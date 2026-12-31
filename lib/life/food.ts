@@ -48,3 +48,10 @@ export const weightOf = (kg: number): string => (kg >= 1000 ? `${few(kg / 1000)}
 export const yearsOf = (y: number): string => (y >= 2 ? `${few(y)} years` : y >= 0.9 ? 'a year or so' : y >= 0.08 ? `${Math.round(y * 12)} ${Math.round(y * 12) === 1 ? 'month' : 'months'}` : `${Math.max(1, Math.round(y * 365))} days`);
 /** where its portrait is on the sheets of public/life/look */
 export const lookAt = (id: string): { sheet: number; x: number; y: number; cols: number } | null => { const i = (looks.at as Record<string, number>)[id]; if (i === undefined) return null; const per = looks.cols * looks.cols, q = i % per; return { sheet: Math.floor(i / per), x: q % looks.cols, y: Math.floor(q / looks.cols), cols: looks.cols }; };
+
+/* ---- all of them together ---- */
+export const KINDS: readonly { id: string; n: string; of: (c: Creature) => boolean }[] = [
+  { id: 'fur', n: 'Mammals', of: c => ['mammal', 'hoof', 'hoofone', 'seal', 'whale'].includes(c.plan) && !past.has(c.id) }, { id: 'bird', n: 'Birds', of: c => c.plan === 'bird' }, { id: 'cold', n: 'Snakes, lizards, frogs', of: c => ['snake', 'reptile', 'amphi'].includes(c.plan) && !past.has(c.id) }, { id: 'fish', n: 'Fish and sharks', of: c => (c.plan === 'fish' || c.plan === 'shark') && !past.has(c.id) },
+  { id: 'small', n: 'Insects and spiders', of: c => (c.plan === 'insect' || c.plan === 'spider') && !past.has(c.id) }, { id: 'odd', n: 'Without a backbone', of: c => ['crab', 'octo', 'shell', 'star', 'jelly', 'worm'].includes(c.plan) && !past.has(c.id) }, { id: 'green', n: 'Plants, fungi, cells', of: c => ['plant', 'tree', 'alga', 'fungus', 'cell'].includes(c.plan) }, { id: 'past', n: 'Long gone', of: c => past.has(c.id) },
+];
+const past: ReadonlySet<string> = new Set(data.creatures.map(c => c.id).filter(id => { const l = CHAINS.filter(c => c.who.some(w => w[0] === id)); return l.length > 0 && l.every(c => c.belt === 'past'); }));

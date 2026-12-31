@@ -21,7 +21,7 @@ const AIR: Record<Beast3d['air'], { top: string; low: string; floor: string; key
 };
 const FOV = 28, MAN = 1.75;
 
-export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) => void; touched: () => void; lost: () => void }): Hall | null {
+export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) => void; touched: () => void; lost: () => void; /** one of its parts was pressed */ part?: (i: number) => void }): Hall | null {
   let hall: { frame(t: number, dt: number): void } | null = null;
   const stage: Stage | null = createStage(box, (t, dt) => hall?.frame(t, dt), { label: 'The animal in 3D. Drag to turn it, scroll to come nearer.', onLost: on.lost }); if (!stage) return null;
   const { renderer, canvas, size, keep } = stage, calm = reducedMotion(), low = lowDetail();
@@ -85,7 +85,10 @@ export function createHall(box: HTMLElement, on: { marks: (m: readonly Mark[]) =
   const ptr = new Map<number, { x: number; y: number }>(); let pinch = 0;
   const down = (e: PointerEvent) => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); spin = false; on.touched(); if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } };
   const move = (e: PointerEvent) => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; if (ptr.size === 2) { const [a, b] = [...ptr.values()], q = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) dist.to = clamp(dist.to * (pinch / q), home * 0.12, home * 1.6); pinch = q; return; } yaw.to -= dx * 0.0062; tilt.to = clamp(tilt.to + dy * 0.0045, skyU.sea.value ? -0.9 : -0.04, 1.25); };
-  const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; };
+  /** pressed, not dragged: which of the points lies next to the part that was pressed */
+  const press = new THREE.Raycaster(), partAt = (e: PointerEvent): number | null => { if (!now?.at.length) return null; const r = canvas.getBoundingClientRect(); press.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), cam); const h = press.intersectObject(now.root, true)[0]; if (!h) return null; let best = -1, near = Infinity; now.at.forEach((a, i) => { const d = a.node.localToWorld(scratch.copy(a.p)).distanceTo(h.point); if (d < near) { near = d; best = i; } }); return best < 0 ? null : best; };
+  let pressed: { x: number; y: number } | null = null; const mark0 = (e: PointerEvent) => { pressed = { x: e.clientX, y: e.clientY }; }; canvas.addEventListener('pointerdown', mark0);
+  const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; if (e.type === 'pointerup' && pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) { const i = partAt(e); if (i !== null) on.part?.(i); } pressed = null; };
   const wheel = (e: WheelEvent) => { e.preventDefault(); spin = false; on.touched(); dist.to = clamp(dist.to * Math.exp(e.deltaY * 0.0011), home * 0.12, home * 1.6); };
   const keyd = (e: KeyboardEvent) => { const k: Record<string, () => void> = { a: () => { yaw.to -= 0.25; }, d: () => { yaw.to += 0.25; }, '+': () => { dist.to *= 0.85; }, '-': () => { dist.to *= 1.18; } }; if (k[e.key]) { spin = false; k[e.key](); } };
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('keydown', keyd);

@@ -1,5 +1,5 @@
 /* The 3D rooms of Life on Earth: the arm, the inside of an animal, the food chain. */
-.room{position:relative;flex:1;min-height:0;overflow:hidden;color:#fffaf0;font:500 15.5px/1.45 var(--fs-ui)}
+.room{position:relative;flex:1;height:100%;min-height:0;overflow:hidden;color:#fffaf0;font:500 15.5px/1.45 var(--fs-ui)}
 .room p,.room h3,.room h4,.room ul,.room ol,.room dl,.room dd{margin:0;padding:0;list-style:none}.room button{font:700 15px/1.2 var(--fs-ui);color:#fffaf0;cursor:pointer}.room button:focus-visible{outline:2px solid #fffaf0;outline-offset:2px}
 .stage{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(70% 80% at 36% 50%,#2a2420 0,#0d0b0b 75%)}.stage[data-on]{opacity:1}
 .room .row button,.room .peel button,.room .orders button,.room .links button,.room .main{min-height:40px;padding:8px 15px;background:var(--sb);border:1px solid var(--sl);border-radius:99px;box-shadow:var(--ss);transition:background .18s,border-color .18s}

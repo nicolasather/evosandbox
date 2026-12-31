@@ -18,13 +18,13 @@ function layout(c: Chain, w: number, h: number): { at: Map<string, Spot>; rows: 
   const rows = ROWS.map(l => ({ l, ids: c.who.filter(q => q[1] === l).map(q => q[0]) })).filter(r => r.ids.length), at = new Map<string, Spot>(), left = 112, step = h / rows.length, most = Math.max(...rows.map(r => r.ids.length)), size = Math.max(34, Math.min(78, step - 46, ((w - left) / most) * 0.8));
   const near = new Map(c.who.map(([id]) => [id, [...foodIn(c, id), ...eatersIn(c, id)]])), order = rows.map(r => [...r.ids]), pos = new Map<string, number>(), mark = () => order.forEach(r => r.forEach((id, i) => pos.set(id, (i + 1) / (r.length + 1)))); mark();
   for (let k = 0; k < 14; k++) { const r = order[k % order.length], want = new Map(r.map(id => { const n = near.get(id)!.filter(q => !r.includes(q)); return [id, n.length ? n.reduce((s, q) => s + pos.get(q)!, 0) / n.length : pos.get(id)!]; })); r.sort((a, b) => want.get(a)! - want.get(b)!); mark(); }
-  order.forEach((r, i) => { const gap = Math.min((w - left - 8) / r.length, size * 1.9), x0 = left + (w - left) / 2 - (gap * (r.length - 1)) / 2; r.forEach((id, j) => at.set(id, { x: x0 + j * gap, y: step * (i + 0.5) - 12 })); }); return { at, rows: rows.map((r, i) => ({ l: r.l, y: step * (i + 0.5) - 12 })), size };
+  order.forEach((r, i) => { const gap = Math.min((w - left - 8) / r.length, size * 2.3), x0 = left + (w - left) / 2 - (gap * (r.length - 1)) / 2; r.forEach((id, j) => at.set(id, { x: x0 + j * gap, y: step * (i + 0.5) - 12 })); }); return { at, rows: rows.map((r, i) => ({ l: r.l, y: step * (i + 0.5) - 12 })), size };
 }
 const line = (a: Spot, b: Spot, r: number): string => { const flat = Math.abs(a.y - b.y) < 4, d = Math.hypot(b.x - a.x, b.y - a.y) || 1, q = r / d, x0 = a.x + (b.x - a.x) * q, y0 = a.y + (b.y - a.y) * q, x1 = b.x - (b.x - a.x) * q, y1 = b.y - (b.y - a.y) * q; return flat ? `M${a.x} ${a.y - r}Q${(a.x + b.x) / 2} ${a.y - r - 34 - d * 0.06} ${b.x} ${b.y - r - 3}` : `M${x0} ${y0}C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`; };
 
 function Net({ c, pick, gone, onPick }: { c: Chain; pick: string | null; gone: ReadonlySet<string>; onPick: (id: string | null) => void }) {
   const box = useRef<HTMLDivElement>(null), [z, setZ] = useState({ w: 900, h: 560 }); useEffect(() => { const el = box.current!, set = () => setZ({ w: Math.max(300, el.clientWidth), h: Math.max(360, el.clientHeight) }); set(); const o = new ResizeObserver(set); o.observe(el); return () => o.disconnect(); }, []);
-  const { at, rows, size } = useMemo(() => layout(c, z.w, z.h), [c, z]), all = useMemo(() => links(c), [c]), way = useMemo(() => oneWay(c, pick ?? undefined), [c, pick]), after = useMemo(() => without(c, gone), [c, gone]), out = (id: string) => gone.has(id) || after.starve.has(id);
+  const { at, rows, size } = useMemo(() => layout(c, z.w, z.h), [c, z]), all = useMemo(() => links(c), [c]), via = pick ?? undefined, way = useMemo(() => oneWay(c, via), [c, via]), after = useMemo(() => without(c, gone), [c, gone]), out = (id: string) => gone.has(id) || after.starve.has(id);
   const food = new Set(pick ? foodIn(c, pick) : []), foe = new Set(pick ? eatersIn(c, pick) : []), onWay = (a: string, b: string) => { const i = way.indexOf(b); return i >= 0 && way[i + 1] === a; }, r = size / 2 + 3;
   return (
     <div ref={box} className={own.net} data-testid="food-net" onClick={e => { if (e.target === e.currentTarget) onPick(null); }}>
@@ -56,7 +56,7 @@ function Card({ id, c, gone, onGone, onPick, onChain, onBody, onClose }: { id: s
     </section>);
 }
 
-export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit: (v: Visit) => void; onBody: (id: string) => void }) {
+export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit: (v: Visit) => void; onBody: (id: string, chain: string) => void }) {
   const box = useRef<HTMLDivElement>(null), globe = useRef<Globe | null>(null), cl = useRef<Climate | null>(null), [ready, setReady] = useState<'wait' | 'go' | 'none'>('wait');
   const [id, setId] = useState(() => (CHAINS.some(c => c.id === first) ? first! : 'annam')), c = chainOf(id), [spot, setSpot] = useState<{ p: readonly [number, number]; country: string; tz: string } | null>(null), [pick, setPick] = useState<string | null>(null), [gone, setGone] = useState<ReadonlySet<string>>(new Set()), [now, setNow] = useState(() => new Date());
   useEffect(() => { const t = window.setInterval(() => setNow(new Date()), 20000); return () => window.clearInterval(t); }, []);
@@ -77,7 +77,7 @@ export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit:
         <Net c={c} pick={pick} gone={gone} onPick={setPick} />
         <p className={own.way} data-gone={gone.size > 0 || undefined}>{gone.size > 0 ? <><b>Without {[...gone].map(q => CREATURES.get(q)!.n.toLowerCase()).join(' and ')}:</b> {names.length ? `${names.join(', ')} ${names.length === 1 ? 'finds' : 'find'} nothing left to eat here.` : 'everybody else still finds something to eat, though perhaps less.'} <button type="button" onClick={() => setGone(new Set())}>Put everything back</button></> : way.map((q, i) => <span key={q}>{i > 0 && <i aria-hidden="true">→</i>}<button type="button" onClick={() => setPick(q)}>{CREATURES.get(q)!.n}</button></span>)}</p>
       </section>
-      {pick && <Card id={pick} c={c} gone={gone} onGone={q => setGone(s => { const n = new Set(s); if (n.has(q)) n.delete(q); else n.add(q); return n; })} onPick={setPick} onChain={go} onBody={() => onBody(pick)} onClose={() => setPick(null)} key={pick} />}
+      {pick && <Card id={pick} c={c} gone={gone} onGone={q => setGone(s => { const n = new Set(s); if (n.has(q)) n.delete(q); else n.add(q); return n; })} onPick={setPick} onChain={go} onBody={() => onBody(pick, id)} onClose={() => setPick(null)} key={pick} />}
     </div>);
 }
 const SCENE: Record<string, string> = { polar: 'ice', cold: 'snow', temperate: 'forest', dry: 'desert', tropical: 'forest', monsoon: 'forest', mountain: 'snow', sea: 'sea', water: 'forest', savanna: 'savanna', cerrado: 'savanna', prairie: 'savanna', steppe: 'savanna', city: 'town' };

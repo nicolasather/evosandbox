@@ -9,7 +9,7 @@ import own from './Body.module.css';
 
 /* One creature, to open. Press any part of it, outside or inside, and a box tells what it does. */
 const WAYS: readonly [Way, string][] = [['whole', 'Whole'], ['cut', 'Cut open'], ['through', 'See through']];
-export function Body({ id, onBack }: { id: string; onBack: () => void }) {
+export function Body({ id, back = 'All creatures', onBack }: { id: string; back?: string; onBack: () => void }) {
   const c = CREATURES.get(id)!, box = useRef<HTMLDivElement>(null), stage = useRef<BodyStage | null>(null), [state, setState] = useState<'wait' | 'go' | 'none'>('wait'), [opens, setOpens] = useState(true), [way, setWay] = useState<Way>('whole'), [part, setPart] = useState<Part | null>(null), parts = partsOf(c), [sl, sv] = sizeOf(c);
   useEffect(() => { let off = false, s: BodyStage | null = null, t = 0; const k = CREATURES.get(id)!; void createBody(box.current!, k, { touch: (p, side) => setPart(p ? partsOf(k).find(q => q.id === p)! : side ? outside(k, side) : null), lost: () => setState('none') }).then(b => { if (off) { b?.dispose(); return; } s = stage.current = b; setState(b ? 'go' : 'none'); if (b) { setOpens(b.opens); if (b.opens) t = window.setTimeout(() => setWay(curled(k) ? 'through' : 'cut'), 900); } }, () => { if (!off) setState('none'); }); return () => { off = true; window.clearTimeout(t); s?.dispose(); stage.current = null; }; }, [id]);
   useEffect(() => { stage.current?.way(way); }, [way, state]); useEffect(() => { stage.current?.mark(part?.id ?? null); }, [part, state]);
@@ -17,7 +17,7 @@ export function Body({ id, onBack }: { id: string; onBack: () => void }) {
   return (
     <div className={css.room} data-testid="body" data-state={state} data-way={way}>
       <div ref={box} className={css.stage} data-on={state === 'go' || undefined} />
-      <div className={css.row}><button type="button" onClick={onBack}>Back to the food chain</button></div>
+      <div className={css.row}><button type="button" onClick={onBack}>{back}</button></div>
       {opens && state !== 'none' && <div className={own.ways} role="group" aria-label="How to see it">{WAYS.filter(w => w[0] !== 'cut' || !curled(c)).map(([w, n]) => <button key={w} type="button" aria-pressed={way === w} onClick={() => setWay(w)}>{n}</button>)}</div>}
       <div className={own.parts} role="group" aria-label="Parts">{parts.map(p => <button key={p.id} type="button" data-layer={p.layer} aria-pressed={part?.id === p.id} onClick={() => choose(p)}>{p.n}</button>)}</div>
       <section className={css.card} aria-live="polite" data-testid="body-card" key={part?.id ?? ''}>

@@ -21,20 +21,24 @@ function Beside({ id, onGo }: { id: string; onGo: (id: string) => void }) {
     {key === 'kg' && <small>Every fifth of the bar is about twenty-five times heavier.</small>}</>;
 }
 
-export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFamily: (life: string) => void; onClose: () => void }) {
+/** the same animal among the bodies that open (lib/life/food) */
+const INSIDE: Readonly<Record<string, string>> = { horse: 'wildhorse', shark: 'whiteshark', frog: 'treefrog', monarch: 'caterpillar' };
+export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: string; onFamily: (life: string) => void; onInside?: (id: string) => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), dots = useRef<HTMLDivElement>(null), hall = useRef<Hall | null>(null), close = useRef<HTMLButtonElement>(null), strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
   const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>('told'), more = MORE[b.id];
 
   useEffect(() => {
     const marks = (m: readonly Mark[]) => { const el = dots.current; if (!el) return; m.forEach((k, i) => { const n = el.children[i] as HTMLElement | undefined; if (!n) return; n.style.transform = `translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0)`; const off = k.show ? '' : '1'; if ((n.dataset.off ?? '') !== off) { if (off) n.dataset.off = '1'; else delete n.dataset.off; } }); };
-    const h = createHall(box.current!, { marks, touched: () => setTouched(true), lost: () => setState('failed') });
+    const h = createHall(box.current!, { marks, touched: () => setTouched(true), lost: () => setState('failed'), part: i => asked.current(i) });
     hall.current = h; if (!h) { setState('no3d'); return; } return () => { h.dispose(); hall.current = null; };
   }, []);
   useEffect(() => { let off = false; const h = hall.current; if (!h) return; void h.load(b).then(ok => { if (!off) setState(ok ? 'ready' : 'failed'); }); const row = strip.current, one = row?.children[at] as HTMLElement | undefined; if (row && one) row.scrollLeft = one.offsetLeft - row.offsetLeft - (row.clientWidth - one.clientWidth) / 2; return () => { off = true; }; }, [b, at]);
 
+  const asked = useRef<(i: number) => void>(() => undefined);
   const go = useCallback((i: number) => { setAt((i + BEASTS.length) % BEASTS.length); setState(s => (s === 'no3d' ? s : 'loading')); setPick(null); setPerson(false); setClip(null); hall.current?.person(false); }, []);
   const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
+  useEffect(() => { asked.current = i => ask(i); }, [ask]);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); if (pick !== null) ask(null); else onClose(); } else if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1); };
@@ -60,6 +64,7 @@ export function AnimalHall({ first, onFamily, onClose }: { first?: string; onFam
         <section className={css.about} key={`${b.id}about`}>
           <dl>{b.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           <div className={css.acts}>
+            {onInside && b.id !== 'monarch' && <button type="button" onClick={() => onInside(INSIDE[b.id] ?? b.id)}>Look inside its body</button>}
             {b.size[1] > 0.3 && <button type="button" aria-pressed={person} onClick={() => { hall.current?.person(!person); setPerson(!person); }}>Beside a person</button>}
             {b.clips?.map(([id, word]) => <button key={id} type="button" aria-pressed={clip === id} onClick={() => { const n = clip === id ? null : id; setClip(n); hall.current?.play(n); }}>{word}</button>)}
           </div>
