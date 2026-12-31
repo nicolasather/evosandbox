@@ -8,7 +8,7 @@ export type LookKey = 'melt' | 'wet' | 'haze' | 'craters' | 'lava' | 'ice' | 'ri
 export type PastLook = Readonly<Record<LookKey, number>>;
 export interface PlanetAge { at: number; n: string; t: string; air: string; temp: string; look: Partial<Record<LookKey, number>> }
 export interface PlanetEvent { at: number; s: NewsSure; k: string; n: string; t: string }
-export interface Planet { id: string; line: string; open: string; ages: PlanetAge[]; events: PlanetEvent[]; seen: { y: number; needs: string[]; t: string }[]; src: string }
+export interface Planet { id: string; line: string; open: string; ages: PlanetAge[]; events: PlanetEvent[]; seen: { y: number; needs: string[]; t: string }[]; /** true of it today */ facts: string[]; src: string }
 
 export const PLANETS: readonly Planet[] = (file as unknown as { planets: Planet[] }).planets;
 export const PLANET_NAME: Readonly<Record<string, string>> = { mercury: 'Mercury', venus: 'Venus', earth: 'Earth', moon: 'Moon', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn', uranus: 'Uranus', neptune: 'Neptune' };
@@ -40,6 +40,11 @@ export function lookAt(p: Planet, at: number): PastLook {
 export const eventsNear = (p: Planet, at: number, n = 3): PlanetEvent[] => { const x = placeOf(at); return [...p.events].sort((a, b) => Math.abs(placeOf(a.at) - x) - Math.abs(placeOf(b.at) - x)).slice(0, n).sort((a, b) => a.at - b.at); };
 /** The event one is standing on, if any. */
 export const eventAt = (p: Planet, at: number): PlanetEvent | null => { const e = eventsNear(p, at, 1)[0]; return e && Math.abs(placeOf(e.at) - placeOf(at)) < 0.012 ? e : null; };
+
+/** The events as they stand on the bar: those that are too close to be pressed one by one share a point. */
+export function pointsOf(p: Planet): PlanetEvent[][] { const out: PlanetEvent[][] = []; for (const e of p.events) { const g = out[out.length - 1]; if (g && placeOf(e.at) - placeOf(g[0].at) < 0.007) g.push(e); else out.push([e]); } return out; }
+/** what stands at the point of the bar where one is */
+export function pointAt(p: Planet, at: number): PlanetEvent[] { const x = placeOf(at), far = (g: PlanetEvent[]) => Math.min(...g.map(e => Math.abs(placeOf(e.at) - x))), g = pointsOf(p).sort((a, b) => far(a) - far(b))[0]; return g && far(g) < 0.012 ? g : []; }
 
 const amount = (m: number): string => (m >= 1000 ? `${+(m / 1000).toFixed(m >= 4500 && m < 4570 ? 2 : 1)} billion years` : m >= 1 ? `${m >= 100 ? Math.round(m / 5) * 5 : Math.round(m)} million years` : m >= 0.001 ? `${(Math.round(m * 1000) * 1000).toLocaleString('en-US')} years` : `${Math.max(1, Math.round(m * 1e6))} years`);
 export const momentText = (at: number): string => (Math.abs(at) < 1e-9 ? 'Today' : at < 0 ? `${amount(-at)} ago` : `In ${amount(at)}`);

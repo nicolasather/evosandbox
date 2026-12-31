@@ -4,6 +4,7 @@ import { bringClimate, clockAt, place, type Climate } from '@/lib/life/climate';
 import { alsoIn, BELTS, beltOf, CHAINS, chainOf, clearsUp, CREATURES, eatersIn, foodIn, LEVELS, lightEater, links, oneWay, sizeOf, weightOf, without, yearsOf, type Chain, type Level } from '@/lib/life/food';
 import type { Visit } from '../kardashev/visit';
 import { createGlobe, type Globe } from './globe3d';
+import { Fold } from '../kardashev/Fold';
 import { Look } from './Look';
 import css from './Life3.module.css';
 import own from './Food.module.css';
@@ -69,8 +70,8 @@ export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit:
       <aside className={own.side}>
         {ready !== 'none' && <div ref={box} className={own.globe} data-on={ready === 'go' || undefined} />}
         {spot && <p className={own.here}><b>{spot.country || 'The sea'}</b>{place(spot.p[0], spot.p[1])}{time && <span>{time} there now</span>}</p>}{c.when && <p className={own.here}><b>{c.when}</b></p>}
-        <div className={own.belts} role="group" aria-label="Climate">{BELTS.map(b => <button key={b.id} type="button" aria-pressed={b.id === belt} onClick={() => { if (b.id !== belt) go(CHAINS.find(q => beltOf(q) === b.id)!.id); }}>{b.n}</button>)}</div>
-        <ul className={own.places}>{list.map(q => <li key={q.id}><button type="button" aria-current={q.id === id || undefined} onClick={() => go(q.id)}>{q.n}</button></li>)}</ul>
+        <Fold label="Choose another place" keep flow><div className={own.belts} role="group" aria-label="Climate">{BELTS.map(b => <button key={b.id} type="button" aria-pressed={b.id === belt} onClick={() => { if (b.id !== belt) go(CHAINS.find(q => beltOf(q) === b.id)!.id); }}>{b.n}</button>)}</div>
+        <ul className={own.places}>{list.map(q => <li key={q.id}><button type="button" aria-current={q.id === id || undefined} onClick={() => go(q.id)}>{q.n}</button></li>)}</ul></Fold>
       </aside>
       <section className={own.main}>
         <header className={own.head}><div><h3>{c.n}</h3><p>{c.climate}</p><p className={own.where}>{c.where}</p></div><p className={own.worth}>{c.t}{c.belt !== 'past' && <button type="button" onClick={() => onVisit({ key: `fc:${c.id}`, title: c.n, at: c.where, p: spot?.p ?? c.p, scene: SCENE[c.id] ?? SCENE[c.belt] ?? 'forest', text: c.climate, more: c.t })}>Go there</button>}</p></header>

@@ -10,15 +10,14 @@ import css from './AnimalHall.module.css';
    points are in lib/life/animals, the picture in stage3d. */
 
 type Subject = 'body' | 'life' | 'can' | 'we' | 'told' | 'beside' | 'kin';
-const SUBJECTS: readonly [Subject, string][] = [['told', 'Did you know'], ['body', 'Its body in figures'], ['life', 'How a life goes'], ['can', 'What it can do'], ['we', 'It and we'], ['beside', 'Beside the others'], ['kin', 'Its family']];
+const SUBJECTS: readonly [Subject, string][] = [['told', 'Did you know'], ['body', 'Its body in figures'], ['life', 'How a life goes'], ['can', 'What it can do'], ['we', 'It and we'], ['beside', 'Compare it'], ['kin', 'Its family']];
 const SCALES = [['kg', 'Weight', (v: number) => (v >= 1000 ? `${+(v / 1000).toFixed(1)} t` : v >= 1 ? `${v} kg` : `${+(v * 1000).toFixed(1)} g`)], ['kmh', 'Best speed', (v: number) => `${v} km/h`], ['years', 'How old it gets', (v: number) => (v < 1 ? '8 months' : `${v} years`)]] as const;
-/** All of them on one scale, the heaviest, fastest or oldest first. A person stands among them. Weights differ so much that each step of that scale is ten times the last. */
-function Beside({ id, onGo }: { id: string; onGo: (id: string) => void }) {
-  const [k, setK] = useState(0), [key, , say] = SCALES[k], all = [...BEASTS.map(b => ({ id: b.id, n: b.n.replace(', the bones', ''), v: MORE[b.id][key] })), { id: '', n: 'You, perhaps', v: { kg: 65, kmh: 25, years: 80 }[key] }].sort((a, b) => b.v - a.v), top = all[0].v, low = all[all.length - 1].v;
-  const wide = (v: number) => (key === 'kg' ? 4 + (Math.log(v / low) / Math.log(top / low)) * 96 : Math.max(1.5, (v / top) * 100));
-  return <><p className={css.scales}>{SCALES.map(([q, n], i) => <button key={q} type="button" aria-pressed={i === k} onClick={() => setK(i)}>{n}</button>)}</p>
-    <ol className={css.bars}>{all.map(a => <li key={a.id} data-on={a.id === id || undefined} data-you={a.id ? undefined : ''}>{a.id ? <button type="button" onClick={() => onGo(a.id)}>{a.n}</button> : <span>{a.n}</span>}<i aria-hidden="true"><u style={{ width: `${wide(a.v)}%` }} /></i><em>{say(a.v)}</em></li>)}</ol>
-    {key === 'kg' && <small>Every fifth of the bar is about twenty-five times heavier.</small>}</>;
+const PERSON = { kg: 65, kmh: 25, years: 80 };
+/** This one beside a person, or beside another animal that one picks: two at a time, so that one sees the difference. */
+function Beside({ id }: { id: string }) {
+  const [mate, setMate] = useState(''), nm = (q: string) => (q ? BEASTS.find(b => b.id === q)!.n.replace(', the bones', '') : 'You'), two = [id, mate === id ? '' : mate];
+  return <><label className={css.mate}>Beside<select value={two[1]} onChange={e => setMate(e.target.value)}><option value="">a person</option>{BEASTS.filter(b => b.id !== id).map(b => <option key={b.id} value={b.id}>{nm(b.id)}</option>)}</select></label>
+    {SCALES.map(([key, n, say]) => { const v = two.map(q => (q ? MORE[q][key] : PERSON[key])), top = Math.max(...v), r = top / Math.min(...v); return <div key={key} className={css.duel}><b>{n}</b><ol className={css.bars}>{two.map((q, i) => <li key={q || 'you'} data-on={i === 0 || undefined}><span>{nm(q)}</span><i aria-hidden="true"><u style={{ width: `${Math.max(1, (v[i] / top) * 100)}%` }} /></i><em>{say(v[i])}</em></li>)}</ol>{r >= 1.15 && <small>{r >= 10 ? Math.round(+r.toPrecision(2)).toLocaleString('en-US') : +r.toFixed(1)} times as much</small>}</div>; })}</>;
 }
 
 /** the same animal among the bodies that open (lib/life/food) */
@@ -26,7 +25,7 @@ const INSIDE: Readonly<Record<string, string>> = { horse: 'wildhorse', shark: 'w
 export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: string; onFamily: (life: string) => void; onInside?: (id: string) => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), dots = useRef<HTMLDivElement>(null), hall = useRef<Hall | null>(null), close = useRef<HTMLButtonElement>(null), strip = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
-  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>('told'), more = MORE[b.id];
+  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>(null), more = MORE[b.id];
 
   const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
   const asked = useRef(ask); useEffect(() => { asked.current = ask; });
@@ -75,7 +74,7 @@ export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: str
           <h3><button type="button" aria-expanded={sub === id} onClick={() => setSub(o => (o === id ? null : id))}>{name}</button></h3>
           {sub === id && <div className={css.inner} key={b.id}>
             {id === 'told' ? <ul>{more.told.map(t => <li key={t}>{t}</li>)}</ul>
-              : id === 'beside' ? <Beside id={b.id} onGo={q => go(BEASTS.findIndex(x => x.id === q))} />
+              : id === 'beside' ? <Beside id={b.id} />
                 : id === 'kin' ? <><p>{b.kin}</p>{b.life && <button type="button" className={css.tree} onClick={() => onFamily(b.life!)}>Its family tree</button>}</>
                   : <dl>{more[id].map(pair).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           </div>}

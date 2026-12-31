@@ -33,14 +33,6 @@
 .acts .go:hover{background:var(--sg2)}
 .side h3{margin:0 0 16px;font:400 clamp(21px,1.9vw,27px)/1.18 var(--fs-display,serif);color:#f3cf9d;text-wrap:balance}
 .side h4{margin:0 0 6px;font:700 14px/1.3 var(--fs-ui);color:#f3cf9d}
-.events{margin:0;padding:0;list-style:none}
-.events li{position:relative;padding:11px 0 12px 16px;border-top:1px solid rgba(233,229,221,.16)}
-.events li[data-now]{background:rgba(243,207,157,.13);box-shadow:inset 4px 0 #f3cf9d}
-.events button{display:block;width:100%;padding:0;text-align:left;background:none;border:0}
-.events button span{display:block;font-size:14px;color:#ebe6dc;font-variant-numeric:tabular-nums}
-.events button b{display:block;font-size:17px;line-height:1.3;color:#fffaf0}
-.events button:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.events p{margin:5px 0 0;font-size:15px;line-height:1.48;color:#f4f0e8}
 .badge{display:inline-flex;align-items:center;gap:7px;margin-top:5px;font-size:13.5px;font-weight:700;color:#ebe6dc}
 .badge i,.dot{--c:#f3cf9d}
 .badge i[data-sure=debated],.dot[data-sure=debated]{--c:#ffab73}
@@ -51,12 +43,6 @@
 .badge i[data-sure=debated]{border-radius:50%}
 .badge i[data-sure=forecast]{rotate:45deg;scale:.86}
 .badge i[data-sure=guess]{border-style:dotted}
-.open,.seen{margin-top:24px;padding-top:14px;border-top:2px solid rgba(243,207,157,.55)}
-.open p,.seen p{margin:0;font-size:15px;line-height:1.5}
-.seen ol{margin:0;padding:0;list-style:none}
-.seen li{padding:7px 0;font-size:15px;line-height:1.45;color:#f4f0e8}
-.seen li b{display:inline-block;min-width:52px;color:#fffaf0;font-variant-numeric:tabular-nums}
-.seen li + li{border-top:1px solid rgba(233,229,221,.12)}
 .src{margin:22px 0 0;font-size:13.5px;line-height:1.5;color:#cfc9be}
 .lanes{padding-top:4px}
 .axis{position:relative;height:18px;margin-left:86px;font-size:13px;color:#cfc9be}
@@ -81,7 +67,6 @@
 .dot:hover,.dot:focus-visible{scale:1.45;z-index:2}
 .tip{min-height:5.4em;margin:14px 0 0;font-size:15px;line-height:1.5}
 .tip b{color:#fffaf0}
-.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 0}
 @keyframes ppIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @media (max-width:720px){
   .read{top:14px;width:auto;right:16px}.big{font-size:42px}.read dl,.line{display:none}
@@ -96,3 +81,9 @@
   .axis span:nth-child(2),.axis span:nth-child(4),.axis span:nth-child(6){display:none}
 }
 @media (prefers-reduced-motion:reduce){.side{animation:none;transition:none}}
+
+.event span{font-size:16px;font-weight:700;color:#f3cf9d}.side .event h3{margin:5px 0 6px;font-size:clamp(28px,2.7vw,40px);line-height:1.06}.event p{margin:14px 0 0;padding-left:15px;border-left:4px solid #f3cf9d;font-size:18px;font-weight:600;line-height:1.46}.event{animation:ppIn .35s ease-out both}
+.facts{margin:0 0 24px;padding:0;list-style:none}.facts li{padding:11px 0;font-size:16px;line-height:1.46;border-top:1px solid rgba(233,229,221,.18)}
+.few{margin:0 0 20px;padding:0;list-style:none}.few li{border-top:1px solid rgba(233,229,221,.18)}.few button{display:block;width:100%;padding:10px 0;text-align:left;background:none;border:0}.few span{display:block;font-size:14px;color:#ebe6dc}.few b{font-size:17px}.few button:hover b{text-decoration:underline;text-underline-offset:3px}.few p{margin:0 0 14px;padding-left:13px;border-left:3px solid #f3cf9d;font-size:16px;line-height:1.46}
+.rest{border-top:1px solid rgba(233,229,221,.24)}.rest summary{padding:12px 0;font-size:16px;font-weight:700;color:#f3cf9d;cursor:pointer}.rest p,.rest ol{margin:0 0 14px;padding:0;list-style:none;font-size:15.5px;line-height:1.48}.rest li{padding:6px 0}.rest li b{display:inline-block;min-width:52px}
+.pickWorlds{display:flex;flex-wrap:wrap;gap:7px}.pickWorlds button{min-height:36px;padding:6px 13px;font-size:14.5px;font-weight:700;background:var(--sb);border:1px solid var(--sl);border-radius:99px}.pickWorlds button[aria-pressed=true]{color:#1a1409;background:var(--sg);border-color:transparent}

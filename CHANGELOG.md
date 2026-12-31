@@ -1,3 +1,10 @@
+## Fewer things at once in the Earth tab (2026-12-31, evening)
+- Inside a body: the part one picks gets a gold edge and its name, the eye goes to it and the rest fades. The parts are behind one button (`components/kardashev/Fold.tsx`), as are the choices of One arm, Food chains and Homes.
+- Relatives: branches open where they stand and spread out; what one came through stays in sight. Drag, scroll, + and - move the eye (`life/spread.ts`).
+- Change: each case is one question, two things to do, one number before and after, and why. Life on Earth has no second menu above its pages.
+- Compare: homes lie on a field, two at first, up to four, to be dragged over one another; animals are compared two at a time; worlds side by side are the ones one picks.
+- Planets: a point on the bar tells only what happened there. Forty more events, past and ahead, and four facts of today for each world. Why is it so quiet: one panel, the rest on request. No icons in the Explore menu.
+
 ## Bodies that open, food chains of the world, languages, a galaxy one can touch (2026-12-31, fourth round)
 - Scale: 883 things instead of 57. They are built as one comes near, on fewer triangles where the graphics card is small. Everything it needs from outside loads in the background from the first moment of play.
 - People have real bodies and the clothes of their age, in every part of the game: timeline, Earth, homes in space, Scale, workbench art and small icons.

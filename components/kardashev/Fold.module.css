@@ -1,0 +1,7 @@
+.fold{position:relative;display:inline-block}
+.fold>button{min-height:40px;padding:8px 17px;font:700 15px/1.2 var(--fs-ui);color:#fffaf0;background:var(--sb);border:1px solid var(--sl);border-radius:99px;box-shadow:var(--ss);cursor:pointer;transition:background .18s,border-color .18s}.fold>button:hover{background:var(--sb2);border-color:var(--sl2)}.fold>button[aria-expanded=true]{border-color:#f3cf9d}
+.panel{position:absolute;z-index:9;left:0;top:calc(100% + 9px);width:max-content;max-width:min(520px,86vw);max-height:min(56vh,470px);padding:14px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(243,207,157,.5) transparent;background:#101116;border:1px solid var(--sl);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:foIn .2s ease-out both}
+.fold[data-up] .panel{top:auto;bottom:calc(100% + 9px)}
+.fold[data-flow]{display:block}.fold[data-flow] .panel{position:static;width:auto;max-height:none;margin-top:9px;padding:0;background:none;border:0;box-shadow:none}
+@keyframes foIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}

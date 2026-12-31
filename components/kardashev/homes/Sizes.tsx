@@ -1,14 +1,13 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { placed, type Home } from '@/lib/galaxy/homes';
+import { useEffect, useRef, useState } from 'react';
+import { HOMES, KINDS, type Home } from '@/lib/galaxy/homes';
 import { HANOI, VIETNAM } from '@/lib/galaxy/outlines';
 import { sizeWords } from '@/lib/scale/words';
+import { Fold } from '../Fold';
 import css from './Homes.module.css';
 
-/* ALL AT ONE SCALE: every home beside the real Hanoi, the real Vietnam, the Earth and the Sun, standing on one line. The slider moves back, from a view a few hundred
-   metres wide to one of billions of kilometres. Drawn flat, so that one can compare. */
-const ALL = placed(), FAR = (() => { const l = ALL[ALL.length - 1]; return (l.x + l.w) * 1.06; })(), NEAR = 0.24, clamp = (x: number) => Math.min(1, Math.max(0, x)), wideAt = (z: number) => NEAR * (FAR / NEAR) ** z;
-export const viewOf = (h: { x: number; w: number; h: number }): number => clamp(Math.log(Math.max(h.w * 2.4, h.h * 2.5, NEAR) / NEAR) / Math.log(FAR / NEAR));
+/* A FIELD TO COMPARE ON (owner, 31/12/2026: all of them on one line were too many to see a difference). It begins with two; one puts others down beside them, takes them away,
+   and drags one over another. All that lie there are always at one scale, and the field is as wide as they need. Drawn flat. */
 type On = Home & { x: number };
 
 function Drawn({ h, x, floor, s }: { h: On; x: number; floor: number; s: number }) {
@@ -27,24 +26,39 @@ function Drawn({ h, x, floor, s }: { h: On; x: number; floor: number; s: number 
   return <circle className={h.id === 'sun' ? css.sun : undefined} cx={mx} cy={floor - w / 2} r={w / 2} />;
 }
 
+const MOST = 4, FLAT = (h: Home): number => (h.shape === 'hoop' ? h.w * 0.34 : h.shape === 'ring' || h.shape === 'world' ? h.w : h.h);
+/** how many times wider or taller, in words */
+export function against(a: Home, b: Home): string { const [l, s] = Math.max(a.w, a.h) >= Math.max(b.w, b.h) ? [a, b] : [b, a], q = Math.max(l.w, l.h) / Math.max(s.w, s.h), the = (h: Home) => h.n; return q < 1.05 ? `${the(l)} and ${the(s)} are about the same size.` : `${the(l)} is ${q >= 1e6 ? `${+(q / 1e6).toPrecision(2)} million` : q >= 10 ? Math.round(+q.toPrecision(2)).toLocaleString('en-US') : +q.toFixed(1)} times as large as ${the(s)}.`; }
+interface Lies { id: string; x: number }
+const line = (ids: readonly string[]): Lies[] => { let x = 0; const top = Math.max(...ids.map(i => HOMES.find(h => h.id === i)!.w)); return ids.map(id => { const h = HOMES.find(q => q.id === id)!, at = x; x += h.w + top * 0.12; return { id, x: at }; }); };
+
+/** what it lies beside at first: the one nearest to it in size, so that both can be seen */
+const nextTo = (id: string): string => { const big = (h: Home) => Math.log(Math.max(h.w, h.h)), me = HOMES.find(h => h.id === id)!; return [...HOMES].filter(h => h.id !== id && Math.abs(big(h) - big(me)) > 0.25).sort((a, b) => Math.abs(big(a) - big(me)) - Math.abs(big(b) - big(me)))[0].id; };
 export function Sizes({ on, onPick }: { on: string; onPick: (id: string) => void }) {
-  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 1200, h: 520 }), first = ALL.find(h => h.id === on)!, [z, setZ] = useState(() => viewOf(first)), [last, setLast] = useState(on); if (last !== on) { setLast(on); setZ(viewOf(ALL.find(h => h.id === on)!)); }
-  const [at, setAt] = useState(() => ({ wide: wideAt(z), mid: first.x + first.w / 2 })), aim = useMemo(() => ALL.find(h => h.id === on)!, [on]);
+  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 1200, h: 520 }), [lie, setLie] = useState<Lies[]>(() => line([on, nextTo(on)])), [last, setLast] = useState(on);
+  if (last !== on) { setLast(on); if (!lie.some(l => l.id === on)) setLie(line([...lie.map(l => l.id).slice(-(MOST - 1)), on])); }
+  const all = lie.map(l => ({ ...HOMES.find(h => h.id === l.id)!, x: l.x })), x0 = Math.min(...all.map(h => h.x)), x1 = Math.max(...all.map(h => h.x + h.w)), tall = Math.max(...all.map(FLAT)), wide = Math.max((x1 - x0) * 1.12, (tall * 1.28 * size.w) / Math.max(1, size.h - 70)), [at, setAt] = useState({ wide, mid: (x0 + x1) / 2 }), hold = useRef<{ id: string; x: number; from: number; s: number; far: number } | null>(null), [held, setHeld] = useState(false);
   useEffect(() => { const el = box.current; if (!el || typeof ResizeObserver === 'undefined') return; const o = new ResizeObserver(() => setSize({ w: el.clientWidth || 1, h: el.clientHeight || 1 })); o.observe(el); return () => o.disconnect(); }, []);
-  // the eye glides: first back, then on, so that one sees how far it is
-  useEffect(() => { const to = wideAt(z), mid = aim.x + aim.w / 2, calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; let raf = 0; const step = () => { setAt(a => { const lw = Math.log(a.wide) + (Math.log(to) - Math.log(a.wide)) * (calm ? 1 : 0.13), wide = Math.exp(lw), k = Math.min(1, calm ? 1 : 0.13 + 0.3 * Math.max(0, 1 - Math.abs(mid - a.mid) / wide)), m = a.mid + (mid - a.mid) * k, near = Math.abs(lw - Math.log(to)) < 0.002 && Math.abs(m - mid) < wide * 0.001; if (near) return a.wide === to && a.mid === mid ? a : { wide: to, mid }; raf = requestAnimationFrame(step); return { wide, mid: m }; }); }; raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf); }, [z, aim]);
-  const s = Math.min(size.w / at.wide, size.h / (at.wide * 0.5)), floor = size.h - 40, left = at.mid - size.w / 2 / s, unit = [1, 2, 5].flatMap(a => Array.from({ length: 14 }, (_, e) => a * 10 ** (e - 3))).sort((a, b) => a - b).filter(q => q * s < size.w * 0.2).pop() ?? 0.001;
-  const wheel = (e: React.WheelEvent) => setZ(v => clamp(v + e.deltaY * (e.deltaMode ? 33 : 1) * 0.00022));
+  const mid = (x0 + x1) / 2; useEffect(() => { if (held) return; const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; let raf = 0; const step = () => { let more = false; setAt(a => { const w = Math.exp(Math.log(a.wide) + (Math.log(wide) - Math.log(a.wide)) * (calm ? 1 : 0.12)), k = calm ? 1 : Math.min(1, 0.12 + 0.3 * Math.max(0, 1 - Math.abs(mid - a.mid) / w)), m = a.mid + (mid - a.mid) * k; if (Math.abs(Math.log(w / wide)) < 0.002 && Math.abs(m - mid) < wide * 0.001) return a.wide === wide && a.mid === mid ? a : { wide, mid }; more = true; return { wide: w, mid: m }; }); raf = requestAnimationFrame(() => { if (more) step(); }); }; raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf); }, [wide, mid, held]);
+  const s = size.w / at.wide, floor = size.h - 44, left = at.mid - at.wide / 2, unit = [1, 2, 5].flatMap(a => Array.from({ length: 14 }, (_, e) => a * 10 ** (e - 3))).sort((a, b) => a - b).filter(q => q * s < size.w * 0.2).pop() ?? 0.001;
+  const away = (id: string) => { if (lie.length < 2) return; const rest = lie.filter(l => l.id !== id); setLie(line(rest.map(l => l.id))); if (id === on) onPick(rest[rest.length - 1].id); };
+  const other = [...all].reverse().find(h => h.id !== on), me = all.find(h => h.id === on);
   return (
     <div className={css.sizes} data-testid="homes-sizes">
-      <div ref={box} className={css.scene} onWheel={wheel}>
-        <svg width={size.w} height={size.h} aria-hidden="true">
-          {ALL.map(h => { const x = (h.x - left) * s, w = h.w * s, t = h.h * s; if (x > size.w + 20 || x + w < -20 || Math.max(w, t) < 1.6 || w > size.w * 60) return null; const tall = h.shape === 'hoop' ? w * 0.34 : h.shape === 'ring' || h.shape === 'world' ? w : t + (h.shape === 'band' ? w * 0.24 : 0); return <g key={h.id} className={h.kind === 'beside' ? css.realShape : css.plan} data-on={h.id === on || undefined} onClick={() => onPick(h.id)}><Drawn h={h} x={x} floor={floor} s={s} /><rect x={x - 6} y={Math.max(0, floor - tall)} width={Math.max(16, w) + 12} height={Math.min(floor, Math.max(16, tall))} fill="transparent" stroke="none" />{(w > 34 || t > 60 || h.id === on) && (h.id === on || Math.min(size.w, x + w) - Math.max(0, x) > Math.min(size.w, w) * 0.4) && <text x={Math.min(Math.max(x + w / 2, 70), size.w - 70)} y={Math.max(20, floor - tall - 11)} textAnchor="middle">{h.n}</text>}</g>; })}
+      {me && other && <p className={css.against} aria-live="polite">{against(me, other)}</p>}
+      <div ref={box} className={css.scene}>
+        <svg width={size.w} height={size.h} aria-hidden="true" onPointerMove={e => { const h = hold.current; if (!h) return; h.far += 1; const x = h.from + (e.clientX - h.x) / h.s; setLie(l => l.map(q => (q.id === h.id ? { ...q, x } : q))); }} onPointerUp={() => { hold.current = null; setHeld(false); }} onPointerCancel={() => { hold.current = null; setHeld(false); }}>
           <path className={css.ground} d={`M0 ${floor}H${size.w}`} />
+          {[...all].sort((a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h)).map(h => { const x = (h.x - left) * s, w = h.w * s, t = FLAT(h) * s, tiny = Math.max(w, t) < 5, cx = Math.min(Math.max(x + w / 2, 60), size.w - 60); return <g key={h.id} className={h.kind === 'beside' ? css.realShape : css.plan} data-on={h.id === on || undefined} data-lies={h.id} onPointerDown={e => { (e.currentTarget.ownerSVGElement as SVGSVGElement).setPointerCapture?.(e.pointerId); onPick(h.id); hold.current = { id: h.id, x: e.clientX, from: h.x, s, far: 0 }; setHeld(true); }}>
+            {tiny ? <><circle cx={x + w / 2} cy={floor - 2} r={2.4} /><path d={`M${x + w / 2} ${floor - 9}V${floor - 44}`} /></> : <Drawn h={h} x={x} floor={floor} s={s} />}
+            <rect x={x - 8} y={Math.max(0, floor - Math.max(t, 60))} width={Math.max(24, w) + 16} height={Math.min(floor, Math.max(60, t))} fill="transparent" stroke="none" /><text x={cx} y={Math.max(18, floor - (tiny ? 52 : t + 11))} textAnchor="middle">{h.n}</text></g>; })}
           <g className={css.ruler}><path d={`M20 ${size.h - 22}v7h${unit * s}v-7`} /><text x={28 + unit * s} y={size.h - 13}>{unit >= 1 ? sizeWords(unit * 1000).replace(/^1000 km$/, '1,000 km') : `${Math.round(unit * 1000)} m`}</text></g>
         </svg>
       </div>
-      <label className={css.zoom}><span>Near</span><input type="range" min={0} max={1} step={0.001} value={z} aria-label="How far back you stand" aria-valuetext={`${Math.round(at.wide).toLocaleString('en-US')} km across`} onChange={e => setZ(Number(e.target.value))} /><span>Far</span></label>
+      <div className={css.field}>
+        <Fold label="Put something beside it" up><div className={css.pickOne}>{KINDS.concat([['beside', 'For the size']]).map(([k, n]) => <div key={k}><b>{n}</b><p>{HOMES.filter(h => h.kind === k && !lie.some(l => l.id === h.id)).map(h => <button key={h.id} type="button" onClick={() => onPick(h.id)}>{h.n}</button>)}</p></div>)}</div></Fold>
+        {lie.map(l => <span key={l.id} className={css.lies} data-on={l.id === on || undefined}><button type="button" onClick={() => onPick(l.id)}>{HOMES.find(h => h.id === l.id)!.n}</button>{lie.length > 1 && <button type="button" aria-label={`Take away ${HOMES.find(h => h.id === l.id)!.n}`} onClick={() => away(l.id)}>&times;</button>}</span>)}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { playDb } from '@/lib/processing';
-import { ACROSS, ageOf, END, eventAt, lookAt, momentAt, momentText, NOW, placeOf, PLANET_NAME, PLANETS, planet, START } from '..';
+import { ACROSS, ageOf, END, eventAt, lookAt, momentAt, momentText, NOW, placeOf, PLANET_NAME, PLANETS, planet, pointAt, pointsOf, START } from '..';
 
 const ids = new Set(playDb.nodes.map(i => i.id));
 it('nine worlds, each from the birth of the Sun to its end, in order', () => {
@@ -11,3 +11,4 @@ it('today looks like the photographs', () => { for (const p of PLANETS) { const 
 it('looks change without a jump and stay between 0 and 1', () => { for (const p of PLANETS) { let was = lookAt(p, momentAt(0)); for (let i = 1; i <= 400; i++) { const l = lookAt(p, momentAt(i / 400)); for (const k of Object.keys(l) as (keyof typeof l)[]) { expect(l[k]).toBeGreaterThanOrEqual(0); expect(l[k]).toBeLessThanOrEqual(1); } was = l; } expect(was).toBeTruthy(); } });
 it('the bar goes both ways and says when', () => { for (const m of [START, -4100, -541, 0, 250, 5000, END]) expect(momentAt(placeOf(m))).toBeCloseTo(m, 3); expect(placeOf(0)).toBe(NOW); expect(momentText(0)).toBe('Today'); expect(momentText(-4500)).toBe('4.5 billion years ago'); expect(momentText(250)).toBe('In 250 million years'); });
 it('knows the age and the event one stands on', () => { const m = planet('mars')!; expect(ageOf(m, START).at).toBe(m.ages[0].at); const e = m.events[2]; expect(eventAt(m, e.at)).toBeTruthy(); });
+it('every event can be reached from a point of the bar, and today has something to tell', () => { for (const p of PLANETS) { const g = pointsOf(p); expect(g.flat().length).toBe(p.events.length); for (const l of g) expect(pointAt(p, l[0].at)).toEqual(l); for (let i = 1; i < g.length; i++) expect(placeOf(g[i][0].at) - placeOf(g[i - 1][0].at)).toBeGreaterThan(0.006); expect(p.facts.length).toBeGreaterThan(3); expect(p.events.some(e => e.at > 0)).toBe(true); } });

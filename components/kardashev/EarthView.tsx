@@ -1,5 +1,4 @@
 'use client';
-import { Icon } from './icons';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { kardashev, scaleAt, stateAt, wattsOf, yearAt, yearText } from '@/lib/kardashev';
@@ -21,7 +20,7 @@ import { ofEntry, ofEvent } from './visit';
 import { clockFor, type Visit } from './visit';
 import dynamic from 'next/dynamic';
 import { PlanetPast, PlanetRead } from './PlanetPast';
-import { ACROSS, ageOf, earthLook, END, lookAt, momentAt, momentText, NOW as TODAY_AT, placeOf, planet as planetOf, PLANET_NAME, START } from '@/lib/planets';
+import { ACROSS, ageOf, earthLook, END, lookAt, momentAt, momentText, NOW as TODAY_AT, placeOf, pointsOf, planet as planetOf, PLANET_NAME, START } from '@/lib/planets';
 import { onRequest, takeRequest } from '@/lib/earth/goto';
 import { modelOf } from '@/lib/life/animals';
 import { entryOf } from '@/lib/news/chronicle';
@@ -76,7 +75,7 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void, string])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
+function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
@@ -84,10 +83,10 @@ function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (rea
   }, [open]);
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}><Icon n="explore" />Explore</button>
-      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}><Icon n="people" />{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
-      {road && <button type="button" onClick={onRoad}><Icon n="pause" />Pause</button>}
-      {open && <ul>{places.map(([n, line, go, icon]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><i><Icon n={icon} /></i><b>{n}</b><span>{line}</span></button></li>)}</ul>}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
+      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
+      {road && <button type="button" onClick={onRoad}>Pause</button>}
+      {open && <ul>{places.map(([n, line, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><b>{n}</b><span>{line}</span></button></li>)}</ul>}
     </nav>
   );
 }
@@ -302,7 +301,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const age = deep !== null ? ageAt(deep) : null, when = deep !== null ? agoText(deep) : yearText(y), [big, ...rest] = when.split(' ');
   const whenText = (q: number) => (q < DEEP_END ? agoText(q) : yearText(q)), life = visit?.beast && visit.from !== undefined && visit.to !== undefined && !visit.guess ? (visit.to > 2025 ? `Alive since ${whenText(visit.from)}` : `Lived from ${whenText(visit.from)} to ${whenText(visit.to)}`) : undefined;
   const name = lastId ? engine.get(lastId)?.n : undefined;
-  const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? world.events.map(e => ({ id: `${e.at}${e.n}`, at: placeOf(e.at), text: e.n })) : []), [world]);
+  const world = far && !visit ? planetOf(far) ?? null : null, planetStops = useMemo(() => (world ? fitStops([{ at: TODAY_AT, text: 'Today' }, ...world.ages.slice(1).filter(a => a.at !== 0).map(a => ({ at: placeOf(a.at), text: a.n }))], 'Birth of the Sun', 'End of the Sun') : []), [world]), planetMarks = useMemo(() => (world ? pointsOf(world).map(g => ({ id: `${g[0].at}${g[0].n}`, at: placeOf(g[0].at), text: g.map(e => e.n).join(', ') })) : []), [world]);
   const yearLine = year.forecast ? `Around ${yearText(year.year)}, ${k < 1 ? 'if Type I comes in 2371, as one study reckons' : k < 2 ? 'if a whole star takes some 3,200 years from 1964, as Kardashev reckoned' : 'a galaxy may take 100,000 to a million years'}` : !past && now >= model.todayK - 1e-9 ? 'The real world today' : `Like the real world around ${yearText(year.year)}`;
 
   /* where people live: from the first of them on, on the Earth, and not while something else is being shown */
@@ -352,9 +351,9 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       </div>
 
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
-      {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
+      {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
       {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
-      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({}), 'animals'], ['Life on Earth', 'Food chains, bodies that open, your cousins', () => setLab({}), 'life'], ['Languages', 'Nearly eight thousand, living and silent', () => setPaper('languages'), 'words'], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars'), 'planets'], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true }), 'galaxy'], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay, 'road'], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale'), 'scale'], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes'), 'homes'], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet'), 'quiet']]} />}
+      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Food chains, bodies that open, your cousins', () => setLab({})], ['Languages', 'Nearly eight thousand, living and silent', () => setPaper('languages')], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale')], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes')], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet')]]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onInside={id => { setZoo(null); setLab({ body: id }); }} onClose={() => setZoo(null)} />}
       {paper === 'languages' && <Languages onClose={() => setPaper(null)} />}
       {paper === 'homes' && <Homes onClose={() => setPaper(null)} />}

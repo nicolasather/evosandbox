@@ -84,3 +84,4 @@
 }
 @media (max-height:680px) and (min-width:861px){.name h2{font-size:44px}.about,.card{bottom:132px}}
 @media (prefers-reduced-motion:reduce){.hall,.name,.about,.card,.wait,.hint,.inner{animation:none}}
+.mate{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}.mate select{flex:1;min-height:36px;padding:4px 9px;font:inherit;color:#fffaf0;background:#17171a;border:1px solid rgba(233,229,221,.4)}.duel{margin-top:14px}.duel>b{display:block;margin-bottom:4px;color:#f3cf9d}.duel small{display:block;margin-top:4px;font-size:14px;font-weight:700}

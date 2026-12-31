@@ -14,7 +14,7 @@ import { Webs } from './Webs';
 import { Change } from './Change';
 import css from './Life.module.css';
 
-/* LIFE ON EARTH: a page over the globe. It begins with six doors, each with its name, its picture and one sentence; one opens at a time. The food chains by climate, the
+/* LIFE ON EARTH: a page over the globe. It begins with six doors, each with its name, its picture and one sentence; one opens at a time, and the way to another leads back over the doors. The food chains by climate, the
    bodies that open, one arm in many animals, relatives and the tree, a place where one kind is taken out, and change. The words are in lib/life; nothing here writes to the game. */
 export type LabPage = 'start' | 'food' | 'inside' | 'body' | 'tree' | 'web' | 'change';
 const PAGES: readonly [Exclude<LabPage, 'start'>, string, string, readonly string[]][] = [
@@ -40,8 +40,8 @@ export function LifeLab({ engine, species, body, year, onOpen, onVisit, onModel,
   return (
     <div ref={root} className={css.lab} role="dialog" aria-label="Life on Earth" data-testid="life-lab">
       <header className={css.top}>
-        <h2>{page === 'start' ? 'Life on Earth' : <button type="button" onClick={() => goTo('start')}>Life on Earth</button>}</h2>
-        <nav aria-label="Pages" hidden={page === 'start'}>{PAGES.map(([id, n]) => <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => goTo(id)}>{n}</button>)}</nav>
+        <h2>{page === 'start' ? 'Life on Earth' : PAGES.find(p => p[0] === page)![1]}</h2>
+        {page !== 'start' && <button type="button" className={css.home} onClick={() => goTo('start')}>All of Life on Earth</button>}
         <button ref={back} type="button" className={css.close} onClick={onClose}>Back to the Earth</button>
       </header>
       <div className={css.page} key={page + (open ?? '')}>
@@ -52,7 +52,7 @@ export function LifeLab({ engine, species, body, year, onOpen, onVisit, onModel,
           {whole ? <Tree pick={pick} onPick={setPick} year={year} chips={chips} onVisit={onVisit} onModel={onModel} onWeb={id => { setWeb(id); setPage('web'); }} /> : <Kin me={me} onMe={setMe} onTree={toTree} />}</div>}
         {page === 'body' && <Arm onTree={toTree} />}
         {page === 'web' && <Webs first={web} onVisit={onVisit} onTree={toTree} />}
-        {page === 'change' && <Change chips={chips} />}
+        {page === 'change' && <Change />}
       </div>
     </div>
   );
