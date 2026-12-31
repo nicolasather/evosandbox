@@ -33,6 +33,8 @@ const SHAPES = new Map<string, THREE.BufferGeometry>(), shape = (key: string, ma
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(), P3 = vec(0, 0, 0), S3 = vec(1, 1, 1), UP = vec(0, 1, 0), A = vec(0, 0, 0), B = vec(0, 0, 0), D = vec(0, 0, 0);
 type Turn = readonly [number, number, number];
 
+/** the lie of a body: the middle line of the trunk from the rear to the front, half its depth there, half its width, the head, the limbs */
+export interface Frame { mid: V3[]; r: number[]; w: number; head: V3; hr: number; nose: V3; neck?: V3[]; legs?: V3[][]; tail?: V3[]; wings?: V3[][] }
 export class Clay {
   private p: number[] = []; private nn: number[] = []; private c: number[] = []; private rm: number[] = []; private ix: number[] = [];
   private readonly nest: THREE.Matrix4[] = []; private base: THREE.Matrix4 | null = null;
@@ -79,6 +81,8 @@ export class Clay {
   net(pos: number[], ix: number[], c: Paint): this { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); this.add(g, null, c); g.dispose(); return this; }
   /** one small blade, lit as if it pointed along (nx, ny, nz) */
   blade(a: V3, b: V3, e: V3, n: V3, c: string): this { const i = this.mark, d = dye(c); this.p.push(...a, ...b, ...e); for (let j = 0; j < 3; j++) { this.nn.push(n[0], n[1], n[2]); this.c.push(d.r, d.g, d.b); this.rm.push(d.ro, d.me, d.em); } this.ix.push(i, i + 1, i + 2); return this; }
+  /** where the body has its parts, for those who want to look inside (components/life/body3d); told in the same measures as the clay */
+  frame?: Frame;
   /** how many corners there are so far: marks where a pelt begins */
   get mark(): number { return this.p.length / 3; }
   /** Fur or feathers on everything built since `from`: thin blades that lie back along `flow`, with the colour of the skin under them. `wide` = how broad a
@@ -98,7 +102,7 @@ export class Clay {
     const g = this.k.keep(new THREE.BufferGeometry()), n = this.p.length / 3, pos = new Float32Array(this.p), box = new THREE.Box3().setFromArray(pos), z = box.getSize(vec(0, 0, 0)), s = o.keep ? 1 : 1 / Math.max(z.x, z.y, z.z, 1e-9), c = o.keep ? vec(0, 0, 0) : box.getCenter(vec(0, 0, 0)); for (let i = 0; i < n; i++) { pos[i * 3] = (pos[i * 3] - c.x) * s; pos[i * 3 + 1] = (pos[i * 3 + 1] - c.y) * s; pos[i * 3 + 2] = (pos[i * 3 + 2] - c.z) * s; }
     const nor = new Int8Array(n * 3), col = new Uint16Array(n * 3), rm = new Uint8Array(n * 3); for (let i = 0; i < n * 3; i++) { nor[i] = Math.round(this.nn[i] * 127); col[i] = Math.round(this.c[i] * 65535); rm[i] = Math.round(this.rm[i] * 255); }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true)); g.setAttribute('color', new THREE.BufferAttribute(col, 3, true)); g.setAttribute('rm', new THREE.BufferAttribute(rm, 3, true)); g.setIndex(n > 65535 ? new THREE.BufferAttribute(new Uint32Array(this.ix), 1) : new THREE.BufferAttribute(new Uint16Array(this.ix), 1)); this.p = []; this.nn = []; this.c = []; this.rm = []; this.ix = [];
-    return new THREE.Mesh(g, clayStuff(this.k, o.grain ?? 22, o.bump ?? 0.18, o.tint ?? 0.22));
+    const m = new THREE.Mesh(g, clayStuff(this.k, o.grain ?? 22, o.bump ?? 0.18, o.tint ?? 0.22)); if (this.frame) { const q = (v: V3): V3 => [(v[0] - c.x) * s, (v[1] - c.y) * s, (v[2] - c.z) * s], F = this.frame; m.userData.frame = { ...F, mid: F.mid.map(q), head: q(F.head), nose: q(F.nose), neck: F.neck?.map(q), legs: F.legs?.map(l => l.map(q)), tail: F.tail?.map(q), wings: F.wings?.map(l => l.map(q)), r: F.r.map(v => v * s), w: F.w * s, hr: F.hr * s } satisfies Frame; } return m;
   }
   /** the piece on its own, turning a little to and fro so that all sides are seen */
   model(o: { grain?: number; bump?: number; tint?: number; turn?: number; swing?: number; tilt?: number; spin?: number; more?: readonly THREE.Object3D[]; tick?: Model['tick'] } = {}): Model { const root = new THREE.Group(), hold = new THREE.Group(); hold.add(this.mesh(o)); if (o.more?.length) hold.add(...o.more); hold.rotation.x = o.tilt ?? 0; root.add(hold); return { root, tick: q => { hold.rotation.y = o.spin ? (o.turn ?? 0) + q.t * o.spin : (o.turn ?? 0.6) + (o.swing ?? 0.4) * Math.sin(q.t * 0.22); o.tick?.(q); } }; }
