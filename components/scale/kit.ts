@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Body } from '@/components/people/folk';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { NOISE } from '@/components/kardashev/shaders';
 
@@ -7,7 +8,7 @@ import { NOISE } from '@/components/kardashev/shaders';
 export interface Tick { t: number; dt: number; /** where the eye is, seen from the model */ eye: THREE.Vector3; /** where the light comes from, seen from the model */ sun: THREE.Vector3 }
 export interface Model { root: THREE.Group; tick?: (q: Tick) => void }
 export type V3 = readonly [number, number, number];
-export interface Stock { pic(name: string): THREE.Texture | null; animal(name: string): THREE.Group | null }
+export interface Stock { pic(name: string): THREE.Texture | null; animal(name: string): THREE.Group | null; /** a shape from outside: 'hubble', 'skull', or a person: 'ape' */ body?(name: string): Body | null }
 
 export const rng = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const hash = (x: number, y: number, z: number) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 2147483648 - 1; };
@@ -22,9 +23,10 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 export class Kit {
   readonly trash: { dispose(): void }[] = [];
-  /** pixels that one unit covers at a distance of one */ readonly px = { value: 800 };
-  readonly time = { value: 0 };
-  constructor(readonly low: boolean, readonly stock: Stock) {}
+  /** pixels that one unit covers at a distance of one */ readonly px: { value: number };
+  readonly time: { value: number };
+  /** `of`: a workshop whose clock and sharpness this one shares */
+  constructor(readonly low: boolean, readonly stock: Stock, of?: Kit) { this.px = of?.px ?? { value: 800 }; this.time = of?.time ?? { value: 0 }; }
   keep = <X extends { dispose(): void }>(x: X): X => { this.trash.push(x); return x; };
   dispose(): void { for (const x of this.trash) x.dispose(); this.trash.length = 0; }
   n(high: number): number { return Math.round(this.low ? high * 0.45 : high); }

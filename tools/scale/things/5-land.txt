@@ -51,7 +51,7 @@ The Dead Sea|5e4|land:deadsea|You cannot sink in it. It drops by a metre a year.
 The eye of the Sahara|4e4|land:richat|Rings of stone that astronauts use to find their way.|It is not a crater, and it is not Atlantis.
 Meteor Crater in Arizona|1.2e3|land:crater|A lump of iron as large as a tennis hall made it in ten seconds.|Astronauts trained there for the Moon.
 The crater of the dinosaurs|1.8e5|land:chicxulub|Under Mexico, half in the sea. In some minutes the rock splashed like water.|Its rim is marked by a ring of wells.
-A comet: 67P|4.3e3|real:casa,comet|Shaped like a rubber duck. It is blacker than coal.|It smells of rotten eggs and bitter almonds.
+A comet: 67P|4.3e3|rock:comet|Shaped like a rubber duck. It is blacker than coal.|It smells of rotten eggs and bitter almonds.
 Manhattan|2.16e4|isle:manhattan|Bought in 1626 for goods worth 60 guilders, as the story goes.|Its rock carries the towers.
 Phu Quoc|4.9e4|isle:phuquoc|Vietnam's largest island: pepper, pearls and fish sauce.|It has a dog of its own with a ridge along its back.
 Singapore|5e4|isle:singapore|It has grown by a quarter since 1960, with sand.|You can drive across it in 45 minutes.
@@ -91,4 +91,4 @@ The Himalaya|2.4e6|land:himalaya|There are shells of the sea on its top.|It stil
 The Mediterranean|3.8e6|land:med|It dried up once, six million years ago. Then the Atlantic broke in.|A third of all sea travel crosses it.
 The Pacific|1.9e7|land:pacific|Larger than all land together.|At its loneliest spot the nearest people are often those in the space station.
 A hurricane|1.5e6|land:hurricane|It is a machine that runs on warm water.|The eye is calm, and birds are caught in it.
-Hurricane Katrina|6.4e5|real:katrina|In 2005 it drowned New Orleans. Over a thousand people died.|This is its real shape, measured from above.
+Hurricane Katrina|6.4e5|land:hurricane|In 2005 it drowned New Orleans. Over a thousand people died.|This is its real shape, measured from above.

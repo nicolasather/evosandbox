@@ -15,11 +15,11 @@ The stone of Tunguska|6e1|rock:lump,#6a5e50|In 1908 it burst over Siberia and la
 Apophis|3.7e2|real:toutatis|On 13 April 2029 it will pass closer than our TV satellites.|It will miss. You will be able to see it without a telescope.
 Dimorphos|1.6e2|rock:pile,#8a8680|In 2022 people hit it on purpose and moved it. It was the first time we moved a thing in the sky.|Its year is now 33 minutes shorter.
 Bennu|4.9e2|real:bennu|A heap of rubble. A probe sank into it as into a box of plastic balls.|Pieces of it are on Earth now, with salts and the building blocks of life.
-Itokawa|5.35e2|real:itokawa|A Japanese probe brought back 1,500 grains of it.|It is named after the father of Japan's rockets.
+Itokawa|5.35e2|rock:peanut,#8d8072|A Japanese probe brought back 1,500 grains of it.|It is named after the father of Japan's rockets.
 'Oumuamua|1.6e2|rock:cigar,#8a4a38|The first visitor from another star that we ever saw, in 2017.|It was already on its way out.
 Mithra|2.3e3|real:mithra|Two lumps that touch.|It is one of the asteroids that come near us.
 Geographos|5e3|real:geographos|One of the longest bodies for its width.|A probe was sent there and lost its way.
-Eros|3.4e4|real:eros|The first asteroid to be circled, and landed on, in 2001.|It holds more gold than was ever mined, if somebody could get it.
+Eros|3.4e4|rock:saddle,#a58a6c|The first asteroid to be circled, and landed on, in 2001.|It holds more gold than was ever mined, if somebody could get it.
 Kleopatra|2.7e5|real:kleopatra|A dog's bone of metal, with two moons.|They are called Alexhelios and Cleoselene, after her children.
 Vesta|5.25e5|real:vesta|A planet that did not get done. One in sixteen stones that fall on us came from it.|A blow tore out a crater almost as wide as itself.
 Ceres|9.4e5|planet:ceres|It was a planet for fifty years, then an asteroid, now a dwarf planet.|White spots shine on it: salt from a sea below.
@@ -96,7 +96,6 @@ Stephenson 2-18|3e12|star:3200,#ff4422|Perhaps the largest star, and perhaps too
 From the Earth to the Sun|1.5e11|gap:sun|Eight minutes and twenty seconds for light. A car would take 170 years.|All of astronomy is measured with this stick.
 The path of Mars|4.56e11|gap:orbit,#e07a4a,4|The way there takes some seven months.|The door opens every 26 months.
 The path of Jupiter|1.56e12|gap:orbit,#e0b080,5|Twelve of our years for one of its own.|It has caught more than ten thousand asteroids on its way.
-The path of Neptune|9e12|gap:orbit,#5a8aff,8|One year there is 165 of ours. It has had one birthday since we found it.|Sunlight needs over four hours to get there.
 The Kuiper belt|1.5e13|gap:belt|A ring of ice behind Neptune. Pluto lives there.|Many comets come from there.
 Where the Sun's wind ends|3.6e13|gap:bubble|Voyager crossed it in 2012 and heard the sound of the space between the stars.|Outside it is denser than inside.
 The farthest that a thing of ours has gone|2.6e13|gap:voyager|Voyager 1 is one light day from here.|In 40,000 years it will pass by another star.
@@ -116,22 +115,22 @@ The Butterfly Nebula|3e16|nebula:butterfly|Its star is one of the hottest: 220,0
 The Red Rectangle|1.2e16|nebula:rectangle|Straight lines and corners, in the sky.|It is two cones, seen from the side.
 The Boomerang|1.9e16|nebula:boomerang|The coldest place we know: one degree above nothing at all.|It is colder than the empty space around it.
 Kepler's star of 1604|1.3e17|nebula:burst,#ff8a5a,#6ab0ff|The last star death in our galaxy that people saw with bare eyes.|Kepler wrote a book about it.
-Tycho's star of 1572|2.2e17|real:tychosnr|A new star, in a sky that was thought to be for ever. That changed the world.|You could see it by day.
+Tycho's star of 1572|2.2e17|nebula:burst,#5a9aff,#ffd07a|A new star, in a sky that was thought to be for ever. That changed the world.|You could see it by day.
 Cassiopeia A|9.5e16|nebula:burst,#7affc8,#ff6ad0|It burst some 340 years ago, and hardly anybody noticed.|It throws out enough oxygen for a million Earths.
 The Bubble Nebula|7e16|nebula:bubble|One star blows it, like a child with soap.|It is still growing.
 The Horsehead|3.3e16|nebula:horse|A cloud of dust before a red glow. It is as tall as the way to the nearest star, nearly.|In five million years it will be gone.
-The Pillars of Creation|4.7e16|real:pillars|Fingers of gas, light years long, with new stars in their tips.|They may have fallen long ago. The light has not told us yet.
+The Pillars of Creation|4.7e16|nebula:pillars|Fingers of gas, light years long, with new stars in their tips.|They may have fallen long ago. The light has not told us yet.
 The Dumbbell|2.7e16|nebula:dumbbell|The first of its kind that was found, in 1764.|A good pair of binoculars shows it.
 The Trapezium|1.4e16|cluster:open,5,#a8c8ff|Four bright stars that light up the whole of Orion's cloud.|They are perhaps 300,000 years old: younger than our kind.
 The Pleiades|1.65e17|cluster:pleiades|Seven sisters in tales from Greece to Australia. Most people see six.|That tale may be 100,000 years old.
 The Hyades|1.5e17|cluster:open,120,#fff0d0|The nearest cluster. It makes the face of the Bull.|Its stars are all of one age, about 650 million years.
-The Orion Nebula|2.3e17|real:orion|You can see it with bare eyes: the sword of Orion. Stars are born there.|It is about 1,340 light years from here.
+The Orion Nebula|2.3e17|nebula:orion|You can see it with bare eyes: the sword of Orion. Stars are born there.|It is about 1,340 light years from here.
 The Lagoon|1.05e18|nebula:cloud,#ff6a8a,#7ab0ff|You can just see it from a dark place.|It has twisters in it that are half a light year long.
 The Rosette|1.23e18|nebula:rose|A rose of gas as wide as 130 light years.|The young stars in the middle blew the hole.
 The Eagle Nebula|6.6e17|nebula:cloud,#ffb07a,#5ac8b0|The Pillars of Creation stand in it.|It is only five million years old.
 The North America Nebula|9.5e17|nebula:cloud,#ff5a6a,#ffb0a0|It has a Gulf of Mexico, too.|It is larger in the sky than the Moon, and too faint for the eye.
 The Carina Nebula|4.4e18|nebula:cloud,#ff9a7a,#8ab8ff|Four times as large as Orion's and brighter, but only the south can see it well.|The Homunculus sits in the middle.
-The Cygnus Loop|1.2e18|real:cygnusloop|A star died here about 20,000 years ago. People saw it, and we do not know what they thought.|It is six times as wide as the Moon in the sky.
+The Cygnus Loop|1.2e18|nebula:veil|A star died here about 20,000 years ago. People saw it, and we do not know what they thought.|It is six times as wide as the Moon in the sky.
 The cloud that we are in|2.8e17|nebula:cloud,#7a8ab0,#4a5a80|The Sun has been flying through this wisp for thousands of years.|It is thinner than the best vacuum we can make.
 The Local Bubble|9.5e18|gap:bubble2|We live in a hole that dead stars blew into the gas.|On its skin the new stars near us are born.
 M13 in Hercules|1.4e18|cluster:globe,#ffe4b8|300,000 stars. In 1974 people sent it a radio message.|It will arrive in 25,000 years. The cluster will have moved on.

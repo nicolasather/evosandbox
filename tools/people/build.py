@@ -118,8 +118,13 @@ def limbs(m, name):
     """body 0, legs 1 2, arms 3 4, what hangs 5; the game's traveller has his left at x < 0"""
     if m.name in ('skirt', 'cloak') or (m.name == 'belt'): return np.full(len(m.v), 5 if m.name != 'belt' else 0)
     w = np.c_[1e-3 + 0 * m.w[:, 0], m.w[:, LEG['R']].sum(1), m.w[:, LEG['L']].sum(1), m.w[:, ARM['R']].sum(1), m.w[:, ARM['L']].sum(1)]; rest = 1 - w[:, 1:].sum(1); w[:, 0] = rest; return w.argmax(1)
+def walker(kind):
+    """the ape on two legs and the first of our kind, as they stand in the Scale"""
+    ms = early(kind); lo = min(m.v[:, 1].min() for m in ms)
+    for m in ms: m.v[:, 1] -= lo; m.kind = 'fabric' if m.kind == 'fur' else m.kind
+    return ape(shape('male', (1, 0, 0)), 1.0 if kind == 'ape' else 0.42), ms, lo
 def build(name, budget):
-    V, ms, lo = outfit(name); J = joints(V); top_ = max(m.v[:, 1].max() for m in ms if m.kind != 'hair' and m.name == 'body'); knee, hip, sh = J['lowerleg01.L____head'][1] - lo, J['upperleg01.L____head'][1] - lo, J['upperarm01.L____head'][1] - lo
+    V, ms, lo = walker(name) if name in ('ape', 'early') else outfit(name); J = joints(V); top_ = max(m.v[:, 1].max() for m in ms if m.kind != 'hair' and m.name == 'body'); knee, hip, sh = J['lowerleg01.L____head'][1] - lo, J['upperleg01.L____head'][1] - lo, J['upperarm01.L____head'][1] - lo
     tri = [sum(len(f) - 2 for f in m.f) for m in ms]; P, N, C, K, L, I, at = [], [], [], [], [], [], 0
     share = {}; tot = sum(t * (2.2 if m.name == 'body' else 0.9 if m.kind == 'hair' else 1) for t, m in zip(tri, ms))
     crown = next((m for m in ms if m.kind == 'hair' and m.name != 'eyebrow001'), None)
@@ -134,6 +139,7 @@ def build(name, budget):
         near = [kd.find_n(p, 3) for p in v]; w = [np.array([1 / (d + 0.02) ** 2 for _, _, d in q]) for q in near]; ix = [[i for _, i, _ in q] for q in near]
         C.append(np.array([(c[i] * q[:, None]).sum(0) / q.sum() for i, q in zip(ix, w)])); K.append(k[[i[0] for i in ix]]); L.append(l[[i[0] for i in ix]]); P.append(v); N.append(n); I.append(T + at); at += len(v)
     P, N, C, K, L, I = map(np.concatenate, (P, N, C, K, L, I))
+    if name in ('ape', 'early'): s = 1.755 / top_; return np.c_[P[:, 0] * s, -P[:, 2] * s, P[:, 1] * s], np.c_[N[:, 0], -N[:, 2], N[:, 1]], C, K, L, I
     y = np.interp(P[:, 1], [0, knee, hip, sh, top_, top_ + 5], [0, 0.515, 0.95, 1.435, 1.755, 2.25]); s = 1.76 / 17.4; pos = np.c_[P[:, 0] * s, -(P[:, 2]) * s, y]; nor = np.c_[N[:, 0], -N[:, 2], N[:, 1]]
     return pos, nor, C, K, L, I
 def drawn(name, budget=900):
@@ -271,6 +277,7 @@ if __name__ == '__main__':
         for n in only: far[n] = build(n, 2900); far[n + '.'] = build(n, 950); print(n, len(far[n][0]), len(far[n + '.'][0]))
         pack(far, f'{ROOT}/public/people/folk.bin')
         for n in only: pack({n: build(n, 11000)}, f'{ROOT}/public/people/close/{n}.bin')
+    if what == 'walkers': [pack({n: build(n, 11000)}, f'{ROOT}/public/people/close/{n}.bin') for n in ('ape', 'early')]
     if what == 'stage':
         for w in ('man', 'woman'): stage(w)
     if what == 'drawn': pack({n: drawn(n) for n in ('hideM', 'tunicM', 'suitM', 'jacketM', 'gownF')}, f'{ROOT}/public/people/drawn.bin')

@@ -54,7 +54,7 @@ def one(name):
         else:
             if src[0] != 'khr': out = f'{TMP}/{name}.glb'; subprocess.run(['npx', '-y', '@gltf-transform/cli', 'optimize', f, out, '--compress', 'false', '--texture-compress', 'false', '--simplify', 'false', '--instance', 'false', '--palette', 'false', '--join', 'false', '--weld', 'false', '--flatten', 'false'], capture_output=True, check=True); f = out
             bpy.ops.import_scene.gltf(filepath=f)
-    dg = bpy.context.evaluated_depsgraph_get(); obs = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_get()]; full = sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons)
+    dg = bpy.context.evaluated_depsgraph_get(); obs = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_get() and not o.name.startswith('Icosphere')]; full = sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons)
     for o in obs:
         me = o.evaluated_get(dg).to_mesh(); me.transform(o.matrix_world); n = len(me.vertices); v = np.empty(n * 3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get('vertices', t); t = t.reshape(-1, 3)
         if not len(t): continue

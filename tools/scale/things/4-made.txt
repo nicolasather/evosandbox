@@ -38,7 +38,7 @@ A telephone box|2.5e0|made:box,#c8181e|Red, so that nobody could miss it.|Many a
 A sword|1e0|made:sword|It weighed little more than a kilogram. The films lie.|A good one was flexible, soft inside and hard outside.
 A bow|1.8e0|made:bow|The English longbow: a boy began to train at seven.|You can see it in their skeletons.
 A hand axe|1.4e-1|made:handaxe|The longest running thing that people ever made: a million and a half years without a change.|Some are too large to use. Perhaps they were made to be admired.
-A Greek vase|4.5e-1|real:vase|Half of what we know about Greek life was painted on pots.|In them were wine, oil, and the ashes of the dead.
+A Greek vase|4.5e-1|made:amphora|Half of what we know about Greek life was painted on pots.|In them were wine, oil, and the ashes of the dead.
 A cat of bronze from Egypt|4.2e-1|made:egyptcat|Whoever killed a cat in Egypt was in trouble, even by accident.|The family shaved its eyebrows when one died.
 The mask of Tutankhamun|5.4e-1|made:mask|Ten kilograms of gold for a boy of about nineteen.|Its beard fell off in 2014 and was glued back, badly.
 The Rosetta Stone|1.12e0|made:stele|The same text three times. One was Greek, and so the pictures could be read again.|It is about taxes.

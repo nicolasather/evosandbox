@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { placed, type Home } from '@/lib/galaxy/homes';
 import { HANOI, VIETNAM } from '@/lib/galaxy/outlines';
-import { sizeWords } from '@/lib/scale/things';
+import { sizeWords } from '@/lib/scale/words';
 import css from './Homes.module.css';
 
 /* ALL AT ONE SCALE: every home beside the real Hanoi, the real Vietnam, the Earth and the Sun, standing on one line. The slider moves back, from a view a few hundred
