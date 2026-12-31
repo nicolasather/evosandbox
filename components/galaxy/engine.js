@@ -145,7 +145,7 @@ function close(sys, p, d) { // every body has its own scene, measured in its own
   nearBy = sys.bodies; return fade; }
 
 /* ───────── each frame ───────── */
-let W = 0, H = 0, dpr = 1, most = 2, quality = touch ? .4 : .5, slow = 0, last = performance.now(), T = 0, dirty = true, thingsM = [], roads = null, dotsT = null, awake = false, raf = 0, alive = false, held = false, dead = false, started = false;
+let W = 0, H = 0, dpr = 1, most = 2, quality = touch ? .4 : opts.bare ? .3 : .5, slow = 0, last = performance.now(), T = 0, dirty = true, thingsM = [], roads = null, dotsT = null, awake = false, raf = 0, alive = false, held = false, dead = false, started = false;
 /* a slow machine first gets a smaller picture of the gas, then fewer dots a side; only the second makes the browser build a new canvas, which takes a moment */
 function sizeGas() { const a = Math.max(2, Math.round(W * dpr * quality)), b = Math.max(2, Math.round(H * dpr * quality)); volT.setSize(a, b); dustT.setSize(a, b); endM.uniforms.uPx.value.set(1 / a, 1 / b); }
 function size() { W = Math.max(2, root.clientWidth); H = Math.max(2, root.clientHeight); dpr = Math.min(devicePixelRatio || 1, most); gl.setPixelRatio(dpr); gl.setSize(W, H, false); sizeGas(); cam.aspect = bcam.aspect = W / H; cam.fov = bcam.fov = W / H < 1 ? 56 : 42; dirty = scan.dirty = true; for (const x of arms) x.w = 0; }
