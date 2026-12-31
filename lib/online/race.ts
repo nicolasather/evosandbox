@@ -115,7 +115,7 @@ const sorry = (e?: string) => SAY[e ?? ''] ?? 'The race server did not answer. C
 /** Now and then the server never answers one call (its worker was just closing). The next one gets through, so the calls a race lives on do not wait long. */
 const PATIENCE: Readonly<Record<string, number>> = { tick: 3000, claim: 4000, final: 4000 };
 const post: Send = async body => {
-  const r = await fetch('/api/online', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(PATIENCE[body.op as string] ?? 8000) });
+  const r = await fetch('/api/online', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(PATIENCE[(body as { op?: string }).op ?? ''] ?? 8000) });
   if (r.status >= 500) throw new Error(`online ${r.status}`);
   return r.json();
 };
