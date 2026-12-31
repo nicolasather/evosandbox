@@ -68,6 +68,9 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Timeline: mỗi nấc cuộn đi đúng một bảng và dừng ở chỗ đọc được. Không đổi lại kiểu cuộn trôi tự do.
 - Tab Earth, mục Explore: "The smallest and the largest" (`components/scale`), "Homes in space" (`components/kardashev/homes`), "Why is it so quiet" (`quietsky`). Bản đồ Hà Nội, Việt Nam chỉ là hình phần đất liền để so kích thước; không gọi là bản đồ.
 - Không vẽ lại "sea cities" và "solar fields" trong `earthShader.ts` (chính là các vòng tròn đồng tâm và ô vuông anh Tuấn báo lỗi).
+- Vòng 4 (31/12/2026, anh Tuấn yêu cầu): Scale 883 món, tải ngầm ngay từ đầu (`components/scale/files.ts`); người phải là thân thật ở mọi nơi (`components/people`), không vẽ que. "Who eats whom" nay tên là "Food chain", chia theo vùng khí hậu; mỗi sinh vật có thẻ và mô hình mở được. Bấm bộ phận nào của con vật cũng phải ra ô thông tin. Mục Languages. "Why is it so quiet" diễn thẳng trên dải Ngân Hà 3D (`quietsky/plays.ts`). Cách dựng dữ liệu: README mục Architecture.
+- Tin vui: sửa ở `tools/news/funny.txt` rồi chạy `python3 tools/news/build_funny.py`; phải trải khắp mọi thời, không trùng, không đùa chuyện có người chết.
+- Nguồn CC BY (BodyParts3D, Glottolog, ASJP) phải được ghi ở `/method`; thêm nguồn mới thì ghi thêm vào đó.
 - Hạng "Top x%" ở trò khởi động (Online) tính từ `supabase/online/0003_pace.sql`; không có trả lời của server thì hiện dấu gạch, không bịa số.
 - Giao diện: phải xem ảnh cỡ thật trước khi báo xong.
 

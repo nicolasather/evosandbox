@@ -1,3 +1,14 @@
+## Bodies that open, food chains of the world, languages, a galaxy one can touch (2026-12-31, fourth round)
+- Scale: 883 things instead of 57. They are built as one comes near, on fewer triangles where the graphics card is small. Everything it needs from outside loads in the background from the first moment of play.
+- People have real bodies and the clothes of their age, in every part of the game: timeline, Earth, homes in space, Scale, workbench art and small icons.
+- Life on Earth begins with six doors. **Food chain** (was "Who eats whom"): the globe divided by climate, with countries and their time; 38 chains, 296 creatures, a card and a model for each. **Look inside a body**: whole, cut open, or seen through; every part can be pressed. **One arm** is a real one, with muscles, vessels and nerves, turned into seven limbs. In the hall of animals any part of an animal can be pressed.
+- New: **Languages**. All 7,973 known ones on the globe, by family, alive or silent, and one word in all of them. 209 have a story, many of them extinct.
+- Why is it so quiet: the fifteen answers are played on the real 3D galaxy. Press a place to begin one there, turn the one thing the answer hangs on, and read what came of it.
+- News: 605 more funny lines, for every age from the first stone to the year 800,000. None is told twice in one sitting.
+- Finds are counted one way everywhere: the bench, the top bar and what opens next.
+- Buttons over the sky are round dark glass, with icons in the menu.
+- Credits for models, languages and climates are on `/method`.
+
 ## All sizes on one line, homes one can walk round, a fuller silent sky (2026-12-31, third round)
 - New in the Earth tab, under Explore: **The smallest and the largest**, a journey through 57 things from the Planck length to other universes, all on one line and at their real sizes. Every one is a 3D model; 53 are built by code on the player's computer, four are the animals of the hall. A page first shows what is loaded (9.6 MB, kept for the next visit) and how far it is.
 - Homes in space: fifteen homes as 3D models, cut open so that one sees where people would live, each with figures, life there and things worth telling. "All at one scale" lays them beside the real outlines of Hanoi and mainland Vietnam (Natural Earth, public domain), the Earth and the Sun.

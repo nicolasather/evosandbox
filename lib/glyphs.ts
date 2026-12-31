@@ -330,7 +330,7 @@ const P: Record<string, (o?: O) => string> = {
   },
   person(o: O = {}) {
     const x = o.cx || 50, y = o.cy || 50, s = o.s || 1;
-    return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-16" r="6" fill="none"/><path d="M0 -10v14M-9 14L0 4l9 10M-8 -4h16" fill="none"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-19" rx="4" ry="5" fill="none"/><path d="M-4 -20.5c1.6 -.2 3.6 -1.2 4.6 -2.6c.8 1.4 2 2.2 3.4 2.4" fill="none"/><path d="M-1.7 -14.3v2.3c-3.6 1 -6.6 1.4 -7.3 4.4l-2.3 10.2c-.5 2.2 2.1 2.8 2.7 .8l3.1 -9.4l.6 6.4c-1.3 6 -1.5 12 -1.3 17.4h-1.6c-1 0 -1.2 1.6 0 1.6h4.4l1.3 -9.4l2.1 -7l2.1 7l1.3 9.4h4.4c1.2 0 1 -1.6 0 -1.6h-1.6c.2 -5.4 0 -11.4 -1.3 -17.4l.6 -6.4l3.1 9.4c.6 2 3.2 1.4 2.7 -.8l-2.3 -10.2c-.7 -3 -3.7 -3.4 -7.3 -4.4v-2.3" fill="none"/></g>`;
   },
   ticks(o: O = {}) {
     const n = o.n || 9;

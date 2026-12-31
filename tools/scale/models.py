@@ -19,6 +19,8 @@ L = {
  'avocado': (K('Avocado'), 4000), 'bottle': (K('WaterBottle'), 5000), 'boombox': (K('BoomBox'), 6000), 'barramundi': (K('BarramundiFish'), 6000), 'camera': (K('AntiqueCamera'), 9000), 'corset': (K('Corset'), 6000), 'lantern': (K('Lantern'), 5000), 'toycar': (K('ToyCar'), 9000), 'skull': (K('ScatteringSkull'), 9000), 'helmet': (K('FlightHelmet'), 10000), 'vase': (K('GlassVaseFlowers'), 8000), 'teacup': (K('DiffuseTransmissionTeacup'), 6000), 'chair': (K('SheenChair'), 7000),
  **{n: (A(n), 14000) for n in 'giraffe cheetah rhino horse camel crocodile polarbear penguin shark turtle octopus frog mammoth triceratops'.split()},
 }
+# not shown anywhere so far, so not packed
+for n in 'tdrs ladee casa cygnusloop itokawa eros golevka pillars katrina orion tychosnr corset vase'.split(): del L[n]
 def fetch(src):
     kind, path = src
     if kind == 'own': return [f'{ROOT}/{path}']

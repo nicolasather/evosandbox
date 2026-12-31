@@ -24,9 +24,9 @@ export function shape(k: Kit, b: Body, o: { people?: boolean; metres?: boolean; 
 interface How { turn?: number; tilt?: number; spin?: number; roll?: number; grain?: number; bump?: number; lie?: boolean; /** without the ground it stands on */ bare?: boolean; gas?: readonly [string, string, number, number]; also?: (k: Kit, r: () => number) => THREE.Object3D[] }
 const ROCK: How = { spin: 0.14, tilt: 0.2, grain: 16, bump: 0.7 }, SLAB: How = { tilt: 0.75, spin: 0.08, grain: 30, bump: 0.08 }, FREE: How = { tilt: 0.25, spin: 0.12 };
 const HOW: Record<string, How> = {
-  skull: { turn: 0.3 }, avocado: { tilt: 0.3, spin: 0.2 }, bottle: { spin: 0.2 }, vase: { spin: 0.15 }, toycar: { tilt: 0.3, turn: 0.8 }, teacup: { tilt: 0.3 }, dish70: { turn: -0.5 }, vab: { tilt: 0.15 }, crawler: { tilt: 0.2 }, perseverance: { tilt: 0.2, bare: true }, lander: { tilt: 0.1 }, viking: FREE, saturnv: { spin: 0.15 }, shuttle: { spin: 0.15 }, suit: { turn: 0.2 },
+  skull: { turn: 0.3 }, avocado: { tilt: 0.3, spin: 0.2 }, bottle: { spin: 0.2 }, toycar: { tilt: 0.3, turn: 0.8 }, teacup: { tilt: 0.3 }, dish70: { turn: -0.5 }, vab: { tilt: 0.15 }, crawler: { tilt: 0.2 }, perseverance: { tilt: 0.2, bare: true }, lander: { tilt: 0.1 }, viking: FREE, saturnv: { spin: 0.15 }, shuttle: { spin: 0.15 }, suit: { turn: 0.2 },
   hubble: { roll: 0.3, tilt: 0.2, spin: 0.12 }, webb: FREE, cassini: FREE, juno: { tilt: 0.6, spin: 0.12 }, voyager: FREE, pioneer: FREE, parker: FREE, rosetta: FREE, messenger: FREE, ulysses: FREE, mir: FREE, skylab: FREE, gemini: { roll: 0.3 }, globalhawk: { tilt: 0.35 }, x57: { tilt: 0.3 }, cubesat: FREE,
-  toutatis: ROCK, bennu: ROCK, itokawa: ROCK, mithra: ROCK, geographos: ROCK, eros: ROCK, kleopatra: ROCK, vesta: ROCK, gale: SLAB, valles: { ...SLAB, lie: true }, victoria: SLAB, tycho: SLAB, copernicus: SLAB,
+  toutatis: ROCK, bennu: ROCK, mithra: ROCK, geographos: ROCK, kleopatra: ROCK, vesta: ROCK, gale: SLAB, valles: { ...SLAB, lie: true }, victoria: SLAB, tycho: SLAB, copernicus: SLAB,
   homunculus: { spin: 0.12, roll: 0.7, gas: ['#c8502a', '#ffb070', 0.1, 0.4], also: k => [k.glow('#ffa060', 1.5, 0.3), k.glow('#ffffff', 0.16, 1.4)] },
   sn1987a: { tilt: 0.7, spin: 0.14, gas: ['#ff5a4a', '#ffd0a0', 0.55, 1.1], also: k => [k.glow('#8ab8ff', 0.4, 0.9), k.glow('#ff8a6a', 1.3, 0.25)] },
 };
