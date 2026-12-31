@@ -23,7 +23,7 @@ test('two strangers looking at the same instant meet and race for the same thing
   expect(d).toMatchObject({ status: 'waiting', target: null, path: null, kit: [] });
   const t = await ask({ op: 'tick', ...seat(a), made: 0 });
   expect([t.target, t.path, t.kit, t.rung, t.limit]).toEqual([c.target, c.path, c.kit, c.rung, c.limit]);
-  expect(c.path).toBe(paths.num[c.target]); expect(c.path).toBeGreaterThanOrEqual(3);
+  expect(c.path).toBe(paths.num[c.target]); expect(c.path).toBeGreaterThanOrEqual(3); expect([t.crates, t.gift]).toEqual([c.crates, []]); expect(d.crates).toEqual([]);
 });
 
 test('different versions of the catalogue never meet; an unknown one is told', async () => {
@@ -43,16 +43,16 @@ test('someone who stopped looking is not matched', async () => {
 });
 
 test('a room is private, opens with its code once, and is as hard as was asked for, again too', async () => {
-  const host = await ask({ op: 'room', rung: 'legend' });
+  const host = await ask({ op: 'room', rung: 'm10' });
   expect(host.code).toMatch(/^[A-Z2-9]{5}$/);
   expect((await ask({ op: 'find' })).match).not.toBe(host.match);
   const guest = await ask({ op: 'join', code: host.code.toLowerCase() });
-  expect(guest).toMatchObject({ match: host.match, rung: 'legend', limit: 720_000 }); expect(guest.kit).toHaveLength(1);
+  expect(guest).toMatchObject({ match: host.match, rung: 'm10', limit: 600_000 }); expect(guest.kit).toHaveLength(1);
   expect(await ask({ op: 'join', code: host.code })).toEqual({ error: 'no_room' });
   expect(await ask({ op: 'join', code: 'ZZZZZ' })).toEqual({ error: 'no_room' });
   await ask({ op: 'leave', ...seat(host) });
   const [x, y] = await Promise.all([ask({ op: 'again', ...seat(guest) }), ask({ op: 'again', ...seat(host) })]);
-  expect(x.match).toBe(y.match); expect(x.match).not.toBe(host.match); expect(y).toMatchObject({ status: 'playing', rung: 'legend' });
+  expect(x.match).toBe(y.match); expect(x.match).not.toBe(host.match); expect(y).toMatchObject({ status: 'playing', rung: 'm10' });
 });
 
 test('first claim wins, the second is told; neither counts before the start', async () => {
@@ -119,20 +119,72 @@ test('another item only when both want it, once, in the first thirty seconds, an
   expect(await ask({ op: 'swap', ...seat(e) })).toMatchObject({ round: 1, swapMine: false });
 });
 
-test('when the time of the class is up it is a draw, for a late claim too', async () => {
-  for (const op of ['tick', 'claim']) {
+/** the way to the target as one player has it: so many crafts done, the rest still to do */
+const part = (r: Record<string, any>, n: number) => { const all = way(r); return { moves: all.slice(0, n), rest: all.slice(n), round: 1 }; };
+test('when the time is up whoever has fewer crafts left wins, as soon as both have shown it; level is a draw', async () => {
+  for (const [mine, theirs, won] of [[2, 1, true], [1, 2, false], [1, 1, null]] as const) {
     const [a, c] = await pair(), s = a.limit / 1000;
-    await begin(s - 1); expect((await ask({ op: 'tick', ...seat(a), made: 0 })).status).toBe('playing');
-    await begin(s + 1);
-    expect(await ask({ op, ...seat(a), made: 1, moves: way(a), round: 1 })).toMatchObject({ status: 'done', reason: 'time', won: null, took: a.limit });
-    expect(await ask({ op: 'claim', ...seat(c), moves: way(a), round: 1 })).toMatchObject({ status: 'done', reason: 'time', won: null });
+    await begin(s - 1); expect((await ask({ op: 'final', ...seat(a), ...part(a, mine) })).status).toBe('playing');
+    await begin(s + 1); expect((await ask({ op: 'tick', ...seat(a), made: 0 })).status).toBe('playing');
+    expect((await ask({ op: 'final', ...seat(a), ...part(a, mine) })).status).toBe('playing');
+    expect(await ask({ op: 'final', ...seat(c), ...part(c, theirs) })).toMatchObject({ status: 'done', reason: 'time', won: won === null ? null : !won, took: a.limit, theirLeft: way(a).length - mine });
+    expect(await ask({ op: 'tick', ...seat(a), made: 0 })).toMatchObject({ status: 'done', won });
   }
 });
 
+test('nobody has to be waited for: six seconds after the end it is decided; what cannot be shown does not count, a claim a moment late does', async () => {
+  const [a] = await pair(), s = a.limit / 1000; await begin(s + 1); await ask({ op: 'final', ...seat(a), ...part(a, 0) });
+  await begin(s + 7); expect(await ask({ op: 'tick', ...seat(a), made: 0 })).toMatchObject({ status: 'done', reason: 'time', won: true });
+  const [d, e] = await pair(); await begin(s + 1); await ask({ op: 'final', ...seat(d), moves: [], rest: [], round: 1 });
+  expect(await ask({ op: 'final', ...seat(e), ...part(e, 1) })).toMatchObject({ status: 'done', won: true });
+  const [f, h] = await pair(); await begin(s + 1); await ask({ op: 'final', ...seat(f), ...part(f, 2) });
+  expect(await ask({ op: 'claim', ...seat(h), moves: way(h), round: 1 })).toMatchObject({ status: 'done', reason: 'time', won: true, theirLeft: way(f).length - 2 });
+  const [i, j] = await pair(); await begin(s + 7); expect(await ask({ op: 'tick', ...seat(i), made: 0 })).toMatchObject({ status: 'done', won: null }); expect(j.status).toBe('playing');
+});
+
+test('only who chose the same length meet', async () => {
+  await ask({ op: 'find', rung: 'm3' }); expect((await ask({ op: 'find', rung: 'm8' })).status).toBe('waiting');
+  expect(await ask({ op: 'find', rung: 'm8' })).toMatchObject({ status: 'playing', rung: 'm8' }); expect(await ask({ op: 'find', rung: 'm3' })).toMatchObject({ status: 'playing', rung: 'm3' });
+});
+
+test('whoever has a like record comes first; the longer one waits the less it matters, and somebody new stands in the middle', async () => {
+  const good = { w: 40, d: 0, l: 4 }, poor = { w: 4, d: 0, l: 40 }, fair = { w: 9, d: 2, l: 10 };
+  const [x, y, z] = [await ask({ op: 'find', card: good }), await ask({ op: 'find', card: poor }), await ask({ op: 'find', card: fair })];
+  expect([x, y, z].map(r => r.status)).toEqual(['waiting', 'waiting', 'waiting']);
+  expect((await ask({ op: 'find' })).match).toBe(z.match); // new, beside the fair one
+  // the two that are left are far apart: not yet …
+  expect((await ask({ op: 'tick', ...seat(x), made: 0 })).status).toBe('waiting');
+  await db.exec("update online_matches set created_at = now() - interval '9 seconds' where status = 'waiting'"); expect((await ask({ op: 'tick', ...seat(x), made: 0 })).status).toBe('waiting');
+  // … but after twenty seconds of waiting they are put together: one of them changes the seat
+  await db.exec("update online_matches set created_at = now() - interval '20 seconds' where status = 'waiting'");
+  const moved = await ask({ op: 'tick', ...seat(x), made: 0 }); expect(moved).toMatchObject({ status: 'playing', match: y.match, them: { w: 4, l: 40 } }); expect(moved.key).not.toBe(x.key);
+  expect(await ask({ op: 'tick', ...seat(y), made: 0 })).toMatchObject({ status: 'playing', target: moved.target, them: { w: 40, l: 4 } });
+  expect((await db.query('select 1 from online_matches')).rows).toHaveLength(2);
+});
+
+test('dust once, from the thirtieth second on; once more for whoever is four behind; the other one is told, and sees a face', async () => {
+  const [a, c] = await pair(); await begin(10); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(0);
+  await begin(31); expect(await ask({ op: 'dust', ...seat(a) })).toMatchObject({ dust: 1 }); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(1);
+  const seen = await ask({ op: 'tick', ...seat(c), made: 0, left: 3 }); expect(seen).toMatchObject({ dusted: 1, dust: 0 }); expect(seen.dustedFor).toBeLessThan(3000);
+  await ask({ op: 'tick', ...seat(a), made: 0, left: 7 }); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(2); expect((await ask({ op: 'dust', ...seat(a) })).dust).toBe(2);
+  await ask({ op: 'face', ...seat(a), face: 3 }); expect(await ask({ op: 'tick', ...seat(c), made: 0 })).toMatchObject({ face: 3 });
+  for (const face of [-1, 99, 'x', null]) expect(await ask({ op: 'face', ...seat(a), face })).toEqual({ error: 'bad_request' });
+});
+
+test('whoever lost finds a gift in the next race, the other one does not', async () => {
+  const host = await ask({ op: 'room', rung: 'm10' }), guest = await ask({ op: 'join', code: host.code }); await begin();
+  await ask({ op: 'claim', ...seat(host), moves: way(guest), round: 1 });
+  const x = await ask({ op: 'again', ...seat(guest) }), y = await ask({ op: 'again', ...seat(host) }), z = await ask({ op: 'tick', ...seat(x), made: 0 });
+  expect(y.gift).toEqual([]); expect(z.gift.length).toBeGreaterThan(1); expect(z.crates).toHaveLength(2);
+  // it may be used in a claim by the one who has it only
+  await begin(); const took = [[9, z.gift[0]]], rest = wayTo(g, z.target, [...z.kit, z.gift[0]]);
+  expect(await ask({ op: 'claim', ...seat(y), moves: [...took, ...rest], round: 1 })).toMatchObject({ refused: true }); expect(await ask({ op: 'claim', ...seat(z), moves: [...took, ...rest], round: 1 })).toMatchObject({ won: true });
+});
+
 test('each player is shown the other one\'s record and scale; rubbish becomes zeros', async () => {
-  const a = await ask({ op: 'find', card: { k: 0.51234, w: 3, d: 1, l: 2 } });
-  expect((await ask({ op: 'find', card: { k: 'x', w: -4, d: 1.5, name: 'Bob' } })).them).toEqual({ k: 0.512, w: 3, d: 1, l: 2 });
-  expect((await ask({ op: 'tick', ...seat(a), made: 0 })).them).toEqual({ k: 0, w: 0, d: 0, l: 0 });
+  const a = await ask({ op: 'find', card: { k: 0.51234, w: 3, d: 1, l: 2, p: 7 } });
+  expect((await ask({ op: 'find', card: { k: 'x', w: -4, d: 1.5, name: 'Bob' } })).them).toEqual({ k: 0.512, w: 3, d: 1, l: 2, p: 7 });
+  expect((await ask({ op: 'tick', ...seat(a), made: 0 })).them).toEqual({ k: 0, w: 0, d: 0, l: 0, p: 0 });
 });
 
 test('at most 100 open matches', async () => {
@@ -160,4 +212,4 @@ test('a hand is ranked among all that were counted, once for each seat', async (
   for (const ms of [5, 99999, 'x', null, 800.5]) expect(await ask({ op: 'pace', ...seat(a), ms })).toEqual({ error: 'bad_request' });
 });
 
-test('every thing of three steps or more can come up', () => { expect(ids.filter(id => paths.num[at(id)] >= 3).length).toBe(b.size(0) + b.size(1) + b.size(2) + b.size(3) + b.size(4)); });
+test('every thing of three steps or more can come up', () => { expect(ids.filter(id => paths.num[at(id)] >= 3).length).toBe([0, 1, 2, 3].reduce((n, k) => n + b.size(k), 0)); });

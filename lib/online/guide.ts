@@ -15,6 +15,8 @@ export interface Guide {
   make: (pieces: readonly number[]) => number;
   pieces: (row: number) => number[];
   plan: (target: number, have: ReadonlySet<number>, from?: readonly Step[] | null, tries?: number) => Step[] | null;
+  /** what of a full shelf is of least use; -1: nothing can go */
+  spare: (target: number, shelf: readonly number[], plan: readonly Step[] | null, keep: ReadonlySet<number>) => number;
   /** crafts from the four pieces, as the table has it */
   num: (i: number) => number;
 }
@@ -26,5 +28,6 @@ export function guideOf(db: Db, v: string, paths: Uint8Array): Guide {
     make: pieces => { const row = t.find(pieces.map(i => t.ids[i])); return row < 0 ? -1 : t.makes[row]; },
     pieces: row => Array.from(t.piece.subarray(t.start[row], t.start[row + 1])),
     plan: (target, have, from, tries) => finder.plan(target, have, from, tries),
+    spare: (target, shelf, plan, keep) => finder.spare(target, shelf, plan, keep),
   };
 }

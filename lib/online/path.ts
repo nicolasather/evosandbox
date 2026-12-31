@@ -113,6 +113,21 @@ export class PathFinder {
     return good ? this.settle(target, have, done) : null;
   }
 
+  /** The shelf is full: which of these is of least use? What the way ahead does not need goes first, of that what the things ahead can least be made of
+   *  in any other way, then what has lain there longest. When all of it is needed: whatever costs the fewest crafts to have again. */
+  spare(target: number, shelf: readonly number[], plan: readonly Step[] | null, keep: ReadonlySet<number>): number {
+    const can = shelf.filter(i => !keep.has(i) && i !== target); if (!can.length) return -1;
+    const need = new Set(plan?.flatMap(s => this.pieces(s.row))), free = can.filter(i => !need.has(i)), { first, start, piece } = this.t;
+    if (free.length) {
+      const uses = new Map<number, number>(free.map(i => [i, 0]));
+      for (const s of plan ?? []) for (let p = start[first[s.item]]; p < start[first[s.item + 1]]; p++) { const n = uses.get(piece[p]); if (n !== undefined) uses.set(piece[p], n + 1); }
+      return free.reduce((a, b) => (uses.get(b)! < uses.get(a)! ? b : a));
+    }
+    let out = can[0], least = Infinity;
+    for (const i of can) { const n = this.plan(target, new Set(shelf.filter(x => x !== i)), plan, 2)?.length ?? Infinity; if (n < least) { least = n; out = i; } }
+    return out;
+  }
+
   /** The shortest way to the target from this shelf that can be found quickly, never longer than `from`. */
   plan(target: number, have: ReadonlySet<number>, from: readonly Step[] | null = null, tries = FIRST_TRIES): Step[] | null {
     if (have.has(target)) return [];
@@ -130,14 +145,25 @@ export class PathFinder {
 /** Both sides look at the same table: the four pieces everybody has, and for things that are too far away the pieces one is handed with them. */
 export interface Table { num: Uint16Array; /** the pieces of the best known way */ pieces: (i: number) => readonly number[] }
 
-/** A head start: the last `left` things of the way stay to be made, everything they are made of lies ready. */
+/** A head start: the last `left` things of the way stay to be made, what they are made of lies ready. Always taken apart next is what adds least to
+ *  the kit, so that the kit stays small. */
 export function headStart(t: Table, target: number, left: number): number[] {
-  const make = new Set<number>(), open = new Set([target]);
-  while (make.size < left) {
-    let far = -1; for (const i of open) if (far < 0 || t.num[i] > t.num[far] || (t.num[i] === t.num[far] && i > far)) far = i;
-    if (far < 0 || t.num[far] === 0) break;
-    open.delete(far); make.add(far);
-    for (const p of t.pieces(far)) if (!make.has(p)) open.add(p);
+  const parts = (i: number) => [...new Set(t.pieces(i))].filter(p => t.num[p] > 0), make = new Set([target]), open = new Set(parts(target));
+  while (make.size < left && open.size) {
+    let by = -1, least = Infinity;
+    for (const i of open) {
+      let more = 0; for (const p of parts(i)) if (!make.has(p) && !open.has(p)) more++;
+      if (more < least || (more === least && (t.num[i] > t.num[by] || (t.num[i] === t.num[by] && i > by)))) { least = more; by = i; }
+    }
+    open.delete(by); make.add(by); for (const p of parts(by)) if (!make.has(p)) open.add(p);
   }
-  return [...open].filter(i => t.num[i] > 0).sort((a, b) => a - b);
+  return [...open].sort((a, b) => a - b);
+}
+
+/** One of the last things on the way, and how many crafts whoever is handed it is spared. */
+export interface Gift { item: number; saves: number }
+/** The same for something with a head start, from the table alone. */
+export function giftsOf(t: Table, target: number, kit: readonly number[]): Gift[] {
+  const have = new Set(kit), reach = (without: number) => { const seen = new Set([target]); for (const i of seen) for (const p of t.pieces(i)) if (p !== without && t.num[p] > 0 && !have.has(p)) seen.add(p); return seen; };
+  const all = reach(-1); return [...all].filter(i => i !== target).map(item => ({ item, saves: all.size - reach(item).size })).sort((a, b) => a.saves - b.saves || a.item - b.item);
 }

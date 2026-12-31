@@ -14,9 +14,10 @@ import { START } from '@/lib/online/arena';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import { liveK } from '@/lib/kardashev/live';
-import { BEHIND, HINT_MS, LADDER, LAST_MS, SWAP_MS, type Rung } from '@/lib/online/ladder';
+import { BEHIND, DUST_FROM_MS, HINT_MS, LADDER, LAST_MS, rungById, SWAP_MS, USUAL, type Rung } from '@/lib/online/ladder';
+import { FACE_LIST } from '@/lib/online/faces';
 import { fetchGuide } from '@/lib/online/fetchGuide';
-import { RaceClient, type Race } from '@/lib/online/race';
+import { RaceClient, type Box, type Race } from '@/lib/online/race';
 import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
 import type { Engine } from '@/lib/engine';
@@ -40,12 +41,32 @@ function Meanwhile({ waited, seed, room }: { waited: number; seed: number; room?
 const short = (c: Card) => `${c.w}W ${c.d}D ${c.l}L`;
 /** the next few that can be made; the others follow as these are done */
 const HINTS_SHOWN = 3;
-const rungName = (id: Rung['id'] | null) => LADDER.find(r => r.id === id)?.name ?? '';
+const pts = (n: number) => `${n} ${n === 1 ? 'point' : 'points'}`;
+const worthOf = (id: Rung['id'] | null) => rungById(id)?.points ?? 0;
+/** the length somebody chose last, kept for the next time */
+const LENGTH_KEY = 'evo.online.length';
+const keptLength = (): Rung['id'] => { try { return rungById(window.localStorage.getItem(LENGTH_KEY))?.id ?? USUAL; } catch { return USUAL; } };
+
+function Face({ n }: { n: number }) {
+  return <svg className="on-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d={FACE_LIST[n]?.d} /></svg>;
+}
+/** The five faces one can make at the other one, at the foot of the bench. */
+function Faces({ race }: { race: RaceClient }) {
+  const [mine, setMine] = useState(-1);
+  useEffect(() => { if (mine < 0) return; const t = window.setTimeout(() => setMine(-1), 2100); return () => window.clearTimeout(t); }, [mine]);
+  return <div className="on-faces" role="group" aria-label="Make a face" data-wb-avoid>{FACE_LIST.map((f, i) => <button key={f.name} type="button" title={f.name} aria-label={f.name} aria-pressed={mine === i} disabled={mine >= 0 && mine !== i} onClick={() => { if (race.makeFace(i)) setMine(i); }}><Face n={i} /></button>)}</div>;
+}
+/** How far both have come, as two marks on one line. */
+function Track({ r }: { r: Race }) {
+  const at = (left: number | null) => (r.path && left !== null ? Math.min(100, Math.max(0, (1 - left / r.path) * 100)) : 0);
+  return <div className="on-track" aria-hidden="true"><i data-who="them" style={{ left: `${at(r.theirLeft)}%` }} /><i data-who="you" style={{ left: `${at(r.left)}%` }} /></div>;
+}
 
 /** The strip over the bench: you, the thing to be made with the number of steps left in the middle, the other one. */
 function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
   const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
-  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND;
+  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND, dust = past >= DUST_FROM_MS && (r.dust === 0 || (r.dust === 1 && behind));
+  const crate: Box | undefined = r.crates.find(c => !c.open && past >= c.at && !r.claiming), series = r.series.w + r.series.l + r.series.d > 0;
   return (
     <header className="on-hud" data-wb-avoid>
       <div className="on-hud-side">
@@ -57,17 +78,27 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
         </div>
       </div>
       <div className="on-hud-mid">
-        <div className="on-hud-goal"><div><p>{rungName(r.rung)}</p><h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
+        <div className="on-hud-goal"><div><p>{pts(worthOf(r.rung))}</p><h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
         <p className="on-hud-left" data-testid="race-left" aria-label={`${r.left ?? 'Unknown number of'} steps left`}><b className="num" key={r.left}>{r.left ?? '?'}</b><span>{r.left === 1 ? 'step left' : 'steps left'}</span></p>
         <p className="on-hud-time num" role="timer" data-last={over <= LAST_MS || undefined}>{clock(over)}</p>
       </div>
       <div className="on-hud-side" data-side="right">
-        <div className="on-hud-who"><b>Them</b><span className="num">{short(r.them)}</span><span className="num">K {r.them.k.toFixed(3)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></div>
+        <div className="on-hud-who">
+          {r.face !== null && now < r.faceUntil && <span className="on-said" role="status" aria-label={`They say: ${FACE_LIST[r.face]?.name}`} key={r.faceUntil}><Face n={r.face} /></span>}
+          <b>Them</b><span className="num">{short(r.them)}</span><span className="num">K {r.them.k.toFixed(3)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></div>
         <div className="on-hud-do">
+          {series && <span className="on-series num" title="Races with this player">{r.series.w} : {r.series.l}</span>}
+          {dust && <button type="button" className="on-btn" disabled={r.claiming} onClick={race.throwDust}>Throw dust</button>}
           {swapping && <button type="button" className="on-btn" data-call={r.swapTheirs || undefined} disabled={r.swapMine} onClick={race.swap}>{r.swapMine ? 'Asked for another item' : r.swapTheirs ? 'They want another item. Agree' : 'Another item'}</button>}
           <button type="button" className="on-btn quiet" onClick={race.leave}>Give up</button>
         </div>
       </div>
+      {crate && (
+        <div className="on-hints on-crate" aria-live="polite" data-testid="race-crate" key={`crate${crate.k}`}>
+          <p>Crate. Take one</p>
+          <ul>{crate.of.map(id => { const had = r.have.includes(id); return <li key={id}><button type="button" disabled={had} onClick={() => { if (race.pick(crate.k, id)) sound.sfx('discovery', 0.6); }}><span className="on-piece">{item(id)}<em>{name(id)}</em></span>{had && <small>Have it</small>}</button></li>; })}</ul>
+        </div>
+      )}
       {r.hints.length > 0 && (
         <div className="on-hints" aria-live="polite" data-testid="race-hints">
           <p key={r.hinted}>{r.hintMine ? 'Your hint' : 'They asked. Your hint'}{behind ? ', two steps' : ''}</p>
@@ -80,7 +111,8 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
           ))}{r.hints.length > HINTS_SHOWN && <li className="more">and {r.hints.length - HINTS_SHOWN} more</li>}</ul>
         </div>
       )}
-      {line && <p className="on-hud-line" role="status">{line}</p>}
+      <Track r={r} />
+      {line && <p className="on-hud-line" role="status" key={line}>{line}</p>}
     </header>
   );
 }
@@ -88,15 +120,21 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
 export function OnlineView({ engine, active }: { engine: Engine; active: boolean }) {
   const kept = useSyncExternalStore(record.subscribe, record.get, record.server);
   const k = liveK(engine).state.k;
-  const me = useMemo<Card>(() => ({ k, w: kept.w, d: kept.d, l: kept.l }), [k, kept]);
-  const [race] = useState(() => new RaceClient(() => fetchGuide(engine.db), undefined, undefined, () => { const r = record.get(); return { k: liveK(engine).state.k, w: r.w, d: r.d, l: r.l }; }));
+  const me = useMemo<Card>(() => ({ k, w: kept.w, d: kept.d, l: kept.l, p: kept.p }), [k, kept]);
+  const [race] = useState(() => new RaceClient(() => fetchGuide(engine.db), undefined, undefined, () => { const r = record.get(); return { k: liveK(engine).state.k, w: r.w, d: r.d, l: r.l, p: r.p }; }));
   const r = useSyncExternalStore(race.subscribe, race.get, race.get);
   const [now, setNow] = useState(0);
   const [code, setCode] = useState('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => { void race.resume(); return race.stop; }, [race]);
-  const [rung, setRung] = useState<Rung['id'] | ''>('');
+  const [rung, setRung] = useState<Rung['id']>(USUAL);
+  useEffect(() => { queueMicrotask(() => setRung(keptLength())); }, []);
+  const choose = (id: Rung['id']) => { setRung(id); try { window.localStorage.setItem(LENGTH_KEY, id); } catch { /* for this visit */ } };
+  // what went from the full shelf is said for a moment
+  const [wentSeen, setWentSeen] = useState({ n: 0, until: 0 });
+  if (r.went && r.went.n !== wentSeen.n) setWentSeen({ n: r.went.n, until: now + 3500 });
+  if (!r.went && wentSeen.n) setWentSeen({ n: 0, until: 0 });
   const racing = r.phase === 'racing', seeking = r.phase === 'waiting' || r.phase === 'asking';
   useEffect(() => {
     if (!racing && !seeking) return;
@@ -128,7 +166,6 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
 
   const toGo = r.startAt - now;
   const counting = racing && (now === 0 || toGo > 0);
-  const mine = r.have.length - START.length - r.kit.length;
   const copy = () => { navigator.clipboard?.writeText(r.code ?? '').then(() => setCopied(true), () => {}); };
   const joinRoom = (e: FormEvent) => { e.preventDefault(); void race.join(code); };
 
@@ -136,10 +173,12 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     const line = r.claiming ? 'You made it. Checking who was first.'
       : r.offline ? 'Connection lost. Keep going, it is trying again.'
         : r.quiet ? 'Your opponent has gone quiet. If they are gone for 30 seconds, you win.'
-          : null;
+          : r.went && now < wentSeen.until ? `Out of room. ${name(r.went.id)} is gone.`
+            : null;
     return (
       <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
-        {active && <RaceBoard key={r.round} db={engine.db} race={race} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
+        {active && <RaceBoard key={r.round} db={engine.db} race={race} have={r.have} next={r.next} dusty={Math.max(0, Math.ceil((r.dustUntil - now) / 1000))} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
+        {active && <Faces race={race} />}
       </div>
     );
   }
@@ -161,11 +200,12 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         {counting && <header className="on-top"><h2>Get ready</h2></header>}
         {r.phase === 'done' && (
           <header className="on-top" role="status">
-            <h2>{r.won === null ? 'A draw' : r.won ? (r.gone ? 'They left. You win.' : 'You made it first') : 'They made it first'}</h2>
+            <h2>{r.won === null ? 'A draw' : r.gone ? 'They left. You win.' : r.timeUp ? (r.won ? 'Time is up. You were closer' : 'Time is up. They were closer') : r.won ? 'You made it first' : 'They made it first'}</h2>
             {!r.gone && <p className="on-lead">
-              {r.won === null ? `${Math.round(r.limit / 60_000)} minutes are up and nobody made ${name(r.target ?? '')}.` : <>{name(r.target ?? '')}, in <span className="num">{took(r.took)}</span>.</>}
-              {' '}You made {mine} {mine === 1 ? 'item' : 'items'}{r.left ? <> and had <span className="num">{r.left}</span> {r.left === 1 ? 'step' : 'steps'} to go</> : ''}, they made {r.theirs}{r.theirLeft ? <> and had <span className="num">{r.theirLeft}</span> to go</> : ''}.
+              {r.timeUp ? `${Math.round(r.limit / 60_000)} minutes, and nobody made ${name(r.target ?? '')}.` : <>{name(r.target ?? '')}, in <span className="num">{took(r.took)}</span>.</>}
+              {' '}You made {r.made} {r.made === 1 ? 'item' : 'items'}{r.left ? <> and had <span className="num">{r.left}</span> {r.left === 1 ? 'step' : 'steps'} to go</> : ''}, they made {r.theirs}{r.theirLeft ? <> and had <span className="num">{r.theirLeft}</span> to go</> : ''}.
             </p>}
+            {(r.points > 0 || r.series.w + r.series.l + r.series.d > 1) && <p className="on-won">{r.points > 0 && <b className="num">+{pts(r.points)}</b>}{r.series.w + r.series.l + r.series.d > 1 && <span className="num">You {r.series.w}, them {r.series.l}{r.series.d ? `, level ${r.series.d}` : ''}</span>}</p>}
           </header>
         )}
 
@@ -174,8 +214,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
           {lobby ? <Dial engine={engine} target={null} />
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />
-                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><b>{rungName(r.rung)}</b><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span></p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
-                  : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><b>{rungName(r.rung)}</b><span className="num">{r.path ?? '?'} steps</span></p></Dial>}
+                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span><b className="num">{pts(worthOf(r.rung))}</b></p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
+                  : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span></p></Dial>}
           <Seat side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Somebody'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />
         </div>
 
@@ -186,15 +226,22 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         {lobby && (
           <>
             {r.error && <p className="on-error" role="alert">{r.error}</p>}
+            <fieldset className="on-length">
+              <legend>How long</legend>
+              {LADDER.map(l => (
+                <label key={l.id} data-on={rung === l.id || undefined}>
+                  <input type="radio" name="on-length" value={l.id} checked={rung === l.id} onChange={() => choose(l.id)} />
+                  <b className="num">{l.minutes} min</b><span>up to {l.steps} steps</span><em className="num">{pts(l.points)}</em>
+                </label>
+              ))}
+            </fieldset>
             <div className="on-start">
-              <button type="button" className="on-btn main" disabled={r.phase === 'asking'} onClick={() => void race.find()}>{r.phase === 'asking' ? 'One moment…' : 'Find an opponent'}</button>
+              <button type="button" className="on-btn main" disabled={r.phase === 'asking'} onClick={() => void race.find(rung)}>{r.phase === 'asking' ? 'One moment…' : 'Find an opponent'}</button>
               <ul className="on-pieces" aria-label="What both of you start with">{START.map(id => <li key={id}>{item(id)}<span>{name(id)}</span></li>)}</ul>
             </div>
             <div className="on-friend">
               <h3>Play a friend</h3>
-              <button type="button" className="on-btn" disabled={r.phase === 'asking'} onClick={() => void race.room(rung || undefined)}>Open a room</button>
-              <label htmlFor="on-rung">How hard</label>
-              <select id="on-rung" value={rung} onChange={e => setRung(e.target.value as Rung['id'] | '')}><option value="">Anything</option>{LADDER.map(l => <option key={l.id} value={l.id}>{l.name}, {l.minutes} min</option>)}</select>
+              <button type="button" className="on-btn" disabled={r.phase === 'asking'} onClick={() => void race.room(rung)}>Open a room</button>
               <form onSubmit={joinRoom}>
                 <label htmlFor="on-code">Room code</label>
                 <input id="on-code" value={code} maxLength={5} autoComplete="off" autoCapitalize="characters" spellCheck={false}
@@ -202,6 +249,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
                 <button type="submit" className="on-btn" disabled={code.length !== 5 || r.phase === 'asking'}>Join</button>
               </form>
             </div>
+            {kept.won.length > 0 && <div className="on-kit on-shelf"><h3>Won by you</h3><ul>{kept.won.slice(-14).reverse().map(id => <li key={id} title={name(id)}>{item(id)}</li>)}</ul></div>}
           </>
         )}
 
@@ -224,6 +272,12 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
             <button type="button" className={cn('on-btn', r.gone && 'main')} onClick={() => void race.find()}>Find a new opponent</button>
             <button type="button" className="on-btn quiet" onClick={race.leave}>Back</button>
           </div>
+        )}
+        {r.phase === 'done' && !r.gone && r.way.length > 0 && (
+          <details className="on-way" open={r.way.length <= 9 || undefined}>
+            <summary>One way to make it, in {r.way.length} {r.way.length === 1 ? 'step' : 'steps'}</summary>
+            <ol>{r.way.map(w => <li key={w.made}>{item(w.made)}<span><b>{name(w.made)}</b>{w.pieces.map(name).join(' + ')}</span></li>)}</ol>
+          </details>
         )}
       </div>
     </section>

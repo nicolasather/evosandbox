@@ -5,9 +5,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Glyph } from '../Glyph';
 import { InventoryRail } from '../InventoryRail';
 import { Workbench } from '../Workbench';
-import { benchSpawn } from '@/lib/craft/bus';
+import { benchReturnItems, benchSpawn } from '@/lib/craft/bus';
 import { BENCH_KEEP, type RaceClient } from '@/lib/online/race';
 import { raceEngine } from '@/lib/online/engine';
+import { SHELF } from '@/lib/online/ladder';
 import type { StageId, Stages } from '@/lib/sandbox/stages';
 import type { CombineResult, Db } from '@/lib/types';
 
@@ -20,9 +21,11 @@ const CARD_MS = 2200;
 
 type Made = Extract<CombineResult, { status: 'new' | 'known' }> & { key: number };
 
-export function RaceBoard({ db, race, hud }: { db: Db; race: RaceClient; hud: ReactNode }) {
-  const [engine] = useState(() => raceEngine(db, race.state.kit, race.crafts()));
+export function RaceBoard({ db, race, have, next, dusty, hud }: { db: Db; race: RaceClient; /** what is on the shelf */ have: readonly string[]; /** what goes when there is no room left */ next: string | null; /** seconds for which the shelf is still under dust */ dusty: number; hud: ReactNode }) {
+  const [engine] = useState(() => raceEngine(db, race.state.have));
   useSyncExternalStore(engine.subscribe, engine.getVersion, engine.getVersion);
+  // the race says what is on the shelf: what went from it leaves the bench too, what came out of a crate is there
+  useEffect(() => { const gone = engine.hold(have); if (gone.length) benchReturnItems(gone); }, [engine, have]);
   const [made, setMade] = useState<Made | null>(null);
   const seq = useRef(0);
   useEffect(() => {
@@ -43,7 +46,7 @@ export function RaceBoard({ db, race, hud }: { db: Db; race: RaceClient; hud: Re
   const nothing = useCallback(() => {}, []);
 
   return (
-    <section className="view on" id="v-work" aria-label="Race bench">
+    <section className="view on" id="v-work" aria-label="Race bench" data-dusty={dusty > 0 || undefined}>
       <div id="bench">
         <div id="bench-stage">
           {hud}
@@ -65,7 +68,8 @@ export function RaceBoard({ db, race, hud }: { db: Db; race: RaceClient; hud: Re
           </div>
         </div>
       </div>
-      <InventoryRail engine={engine} slotA={null} slotB={null} stages={TOOLS} onPick={id => { benchSpawn(id); }}
+      {dusty > 0 && <p className="on-dusty" role="status">Dust! <b className="num">{dusty}</b></p>}
+      <InventoryRail engine={engine} slotA={null} slotB={null} cap={SHELF} goes={next} stages={TOOLS} onPick={id => { benchSpawn(id); }}
         onDrop={nothing} onBenchDrop={(id, x, y) => { benchSpawn(id, { clientX: x, clientY: y }); }} onContextMenu={nothing} onInspect={nothing} />
     </section>
   );

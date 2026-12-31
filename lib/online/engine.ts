@@ -7,13 +7,22 @@ class RaceEngine extends Engine {
   override save() {}
   override load() { return false; }
   override reset() {}
+  /** The shelf of the race says what is held: whatever is not on it goes, whatever is new on it comes. Returns what went. */
+  hold(ids: readonly string[]): string[] {
+    const now = new Set(ids), gone = this.order.filter(id => !now.has(id));
+    if (gone.length) {
+      this.found = new Set(ids.filter(id => this.found.has(id))); this.order = this.order.filter(id => now.has(id)); this.bag = this.bag.filter(id => now.has(id));
+    }
+    if (!this.devGrant(ids) && gone.length) this.refreshGates();
+    return gone;
+  }
 }
 
-/** `kit`: what lies ready besides the four pieces. `moves`: what was made before a reload, piece names first, then the thing. */
-export function raceEngine(db: Db, kit: readonly string[] = [], moves: readonly (readonly string[])[] = []): Engine {
+/** `have`: everything on the shelf, the four pieces first. */
+export function raceEngine(db: Db, have: readonly string[] = db.primitives): RaceEngine {
   const e = new RaceEngine({ ...db, states: [], proc: db.proc && { ...db.proc, unlocks: [] } }, { reactions: false, hands: false, dev: { enabled: () => true, chronology: () => true } });
-  if (kit.length) e.devGrant(kit);
-  for (const m of moves) e.combineMany(m.slice(0, -1));
+  e.devGrant(have);
   e.resumed = true; // the bench may bring back what lay on it
   return e;
 }
+export type { RaceEngine };

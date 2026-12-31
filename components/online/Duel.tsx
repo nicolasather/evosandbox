@@ -6,6 +6,7 @@ import { Glyph } from '../Glyph';
 import type { CharacterId } from '@/lib/characters/types';
 import type { Engine } from '@/lib/engine';
 import { ARENA_IDS } from '@/lib/online/arena';
+import { titleOf } from '@/lib/online/ladder';
 import type { Card } from '@/lib/online/record';
 import { cn } from '@/lib/utils';
 
@@ -24,6 +25,7 @@ function Tally({ card }: { card: Card }) {
         <div data-k="w"><dt>Wins</dt><dd className="num">{card.w}</dd></div><div data-k="d"><dt>Draws</dt><dd className="num">{card.d}</dd></div><div data-k="l"><dt>Losses</dt><dd className="num">{card.l}</dd></div>
       </dl>
       <i className="on-tallybar" aria-hidden="true">{all > 0 && (['w', 'd', 'l'] as const).map(k => card[k] > 0 && <u key={k} data-k={k} style={{ flexGrow: card[k] }} />)}</i>
+      <p className="on-k"><b>{titleOf(card.p)}</b> <span className="num">{card.p}</span> {card.p === 1 ? 'point' : 'points'}</p>
       <p className="on-k">Kardashev <b className="num">{card.k.toFixed(3)}</b></p>
     </>
   );

@@ -461,15 +461,22 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 ## Tab Online (đua 2 người, đang thử)
 
 - **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
-- **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong). Hết giờ mà không ai làm ra thì hòa.
-- **Món đích:** ngẫu nhiên trong mọi món cần từ 3 lần ghép trở lên (31/12/2026, anh Tuấn yêu cầu). Món chưa có đường ghép từ 4 món đầu thì không giao.
-- **Số ở giữa phía trên:** số lần ghép ít nhất còn phải làm, tính từ đồ người đó đang có (`lib/online/path.ts`). Ghép đúng thì giảm 1; ghép món không cần thì giữ nguyên. Đối thủ thấy số của nhau.
-- **Hạng và giờ:** `lib/online/ladder.ts`: Easy 3 tới 9 lần ghép, 3 phút; Medium 10 tới 19, 7 phút; Hard 20 tới 34, 12 phút; Expert 35 tới 59, 20 phút; Legend từ 60, 12 phút. Tìm người lạ thì hạng bốc theo tỷ lệ `share`; mở phòng thì chủ phòng chọn được.
-- **Legend:** món quá xa nên cả hai được phát cùng một bộ đồ, còn 20 tới 34 lần ghép cuối.
+- **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong).
+- **Hết giờ:** ai còn ít bước hơn thì thắng, bằng nhau thì hòa. Trình duyệt gửi các bước còn lại (`op: final`), trọng tài kiểm từng cách ghép; sau 6 giây ai chưa gửi thì coi như thua.
+- **Độ dài trận (31/12/2026, anh Tuấn yêu cầu bỏ hạng, cho người chơi chọn):** `lib/online/ladder.ts`. 3 phút: món cần 3 tới 9 lần ghép, thắng 1 điểm. 5 phút: 10 tới 19, 2 điểm. 8 phút: 20 tới 59, 4 điểm. 10 phút: từ 60, 6 điểm. Hòa được nửa số điểm, thua 0, đối thủ bỏ đi được 1.
+- **Món đích:** ngẫu nhiên trong mọi món cần từ 3 lần ghép trở lên, theo độ dài đã chọn. Món chưa có đường ghép từ 4 món đầu, hoặc không có bộ đồ phát sẵn vừa với kho 20 món, thì không giao.
+- **Đồ phát sẵn:** món cần từ 15 lần ghép thì cả hai được phát cùng một bộ đồ (tối đa 14 món), để trận còn tối đa khoảng 18 bước.
+- **Kho 20 món (anh Tuấn yêu cầu):** ghép ra món thứ 21 thì món ít hữu dụng nhất tự bỏ (`PathFinder.spare`): trước hết là món mà đường còn lại không cần; 4 món đầu, món đích và món vừa làm thì không bỏ. Trọng tài cũng kiểm giới hạn này.
+- **Ghép người (anh Tuấn yêu cầu):** cùng độ dài trận, gần nhau về tỷ lệ thắng, hòa, thua (`online_rate`); người mới đứng ở giữa. Chờ càng lâu thì khoảng cách cho phép càng rộng, sau 20 giây thì ai cũng được.
+- **Số ở giữa phía trên:** số lần ghép ít nhất còn phải làm, tính từ đồ người đó đang có (`lib/online/path.ts`). Ghép đúng thì giảm 1; ghép món không cần thì giữ nguyên. Đối thủ thấy số của nhau, và hai chấm chạy trên vạch dưới thanh cho biết ai đang gần đích hơn.
 - **Gợi ý:** mỗi người xin được 30 giây một lần (lần đầu sau 30 giây); một người xin thì cả hai cùng có, mỗi người một cách ghép hợp với chỗ mình đang đứng. Thua 4 bước trở lên thì gợi ý hiện hai bước. Bước cuối cùng chỉ hiện một món trước, lần xin sau mới hiện đủ.
-- **Đổi món:** trong 30 giây đầu, cả hai cùng bấm thì đổi sang món khác cùng hạng, một lần mỗi trận.
+- **Thùng đồ:** lúc 20% và 45% thời gian, cả hai thấy cùng 3 món nằm trên đường tới đích và mỗi người lấy 1. Không món nào bớt quá 4 bước. Ai thua trận trước (đấu lại cùng người) có thêm một thùng ngay từ đầu.
+- **Ném bụi:** che kho của đối thủ 8 giây; mỗi người 1 lần từ giây 30, thêm 1 lần nếu đang thua từ 4 bước.
+- **Mặt cười:** 5 khuôn mặt gửi cho đối thủ, không có chữ.
+- **Đổi món:** trong 30 giây đầu, cả hai cùng bấm thì đổi sang món khác cùng độ dài, một lần mỗi trận.
+- **Sau trận:** điểm cộng, tỷ số của hai người, và một đường ghép mẫu. Món thắng được hiện ở mục "Won by you". Điểm cho ra danh xưng (`TITLES`).
 - **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng với toàn bộ món (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
-- **W/D/L:** lưu trong trình duyệt của người chơi (`evo.online.record`); W/D/L và thang Kardashev được gửi cho đối thủ xem trong trận.
+- **W/D/L, điểm, món đã thắng:** lưu trong trình duyệt của người chơi (`evo.online.record`), nên người chơi xóa hoặc sửa được; W/D/L, điểm và thang Kardashev được gửi cho đối thủ xem trong trận.
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
 - **Bảng đường ngắn nhất:** `data/online/paths.bin.gz`, cách tính ở `tools/online/paths/README.md`. Lúc build, bảng được khớp với danh sách món hôm đó rồi ghi vào `public/play-data/<phiên bản>/`: `paths` cho người chơi, `referee` cho trọng tài. Edge function tự tải `referee` từ web (đổi địa chỉ bằng biến `ONLINE_SITE`), nên thêm món mới không phải triển khai lại function. Hai người khác phiên bản thì không ghép với nhau.
 - **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, món đích, số món, số bước còn lại, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.

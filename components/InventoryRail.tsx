@@ -53,13 +53,17 @@ const setOpenStored = (v: boolean) => {
 const NONE: readonly string[] = [];
 
 export function InventoryRail({
-  engine, slotA, slotB, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
+  engine, slotA, slotB, cap, goes, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
 }: {
   engine: Engine;
   slotA: string | null;
   slotB: string | null;
   /** Items the next step needs (components/sandbox/useNextMove.ts): they glow, and come to the front of the short list. */
   highlightIds?: readonly string[];
+  /** So many fit (a race). */
+  cap?: number;
+  /** What goes next when there is no room left (a race). */
+  goes?: string | null;
   /** Which parts of the inventory are on screen yet. Left out: all of them. */
   stages?: Stages;
   onPick: (id: string) => void;
@@ -136,7 +140,7 @@ export function InventoryRail({
     )}
     <aside id="rail" aria-label="Your discoveries" data-open={open ? 'true' : 'false'} data-wb-avoid={open ? '' : 'off'}>
       <div className="rail-head">
-        <span className="mono">Inventory · {all.length}</span>
+        <span className="mono" data-full={(cap !== undefined && all.length >= cap) || undefined}>Inventory · {all.length}{cap !== undefined && ` / ${cap}`}</span>
         {stages.has('undo') && <button type="button" className="rail-hide mono" aria-expanded={open} aria-controls="inv"
           onClick={() => { emitHere('inventory-close', undefined, 'ui'); setOpenStored(false); }}>Hide</button>}
       </div>
@@ -195,6 +199,7 @@ export function InventoryRail({
                         (slotA === n.id || slotB === n.id) && 'picked',
                         p === 'done' && 'is-done',
                         highlightIds.includes(n.id) && 'hinted',
+                        goes === n.id && 'goes',
                       )}
                       style={{ touchAction: 'none' }}
                       onPointerDown={ev => { emitHere('inventory-drag-item', { itemId: n.id }, 'ui'); armItemDrag(ev, {
@@ -208,7 +213,7 @@ export function InventoryRail({
                       }); }}
                       onClick={() => { emitHere('inventory-pick-item', { itemId: n.id }, 'ui'); onPick(n.id); }}
                       onContextMenu={ev => { ev.preventDefault(); if (stages.has('inspect')) onContextMenu(ev.clientX, ev.clientY, n.id); }}
-                      aria-label={`${n.n}. ${RARITY_LABEL[n.rar]}.${p === 'done' ? ' Used up.' : ''} Put on the bench.`}
+                      aria-label={`${n.n}. ${RARITY_LABEL[n.rar]}.${p === 'done' ? ' Used up.' : ''}${goes === n.id ? ' Goes next.' : ''} Put on the bench.`}
                     >
                       <Glyph node={n} />
                       <span className="nm">{n.n}</span>
