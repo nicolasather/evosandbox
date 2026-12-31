@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { CAMPS, DIALS, drake, ENDS, IDEAS, nearest, readPick, SEARCHES, starsWithin, VIEWS, VOICE, writePick, type Dials } from '@/lib/kardashev/quiet';
-import { Sky, type Play } from './quietsky/Sky';
+import { KNOBS, knobValue, type Play } from './quietsky/plays';
+import { Sky3 } from './quietsky/Sky3';
 import css from './quietsky/Quiet.module.css';
 
 /* WHY IS IT SO QUIET? (owner, 31/12/2026: "improve it by a lot".) Four pages under one galaxy: the answers people have thought of, each played with lights;
@@ -16,14 +17,15 @@ export function Quiet({ engine, onOpen, onClose }: { engine: Engine; onOpen?: (i
   const close = useRef<HTMLButtonElement>(null), [page, setPage] = useState<Page>('answers'), [pick, setPick] = useState(readPick), [on, setOn] = useState(() => readPick() ?? 'kd_great_filter'), [d, setD] = useState<Dials>(VIEWS[0].d), [year, setYear] = useState(2026), [open, setOpen] = useState(4);
   useEffect(() => { close.current?.focus({ preventScroll: true }); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   const idea = IDEAS.find(q => q.id === on)!, n = drake(d), far = nearest(n), ly = Math.max(0, year - 1895), said = [...VOICE].reverse().find(v => v.y <= year)!;
-  const play: Play = page === 'count' ? { kind: 'count', n } : page === 'voice' ? { kind: 'voice', ly } : { kind: 'idea', show: page === 'heard' ? 'deaf' : idea.show };
+  const show_ = page === 'heard' ? 'deaf' as const : idea.show, play: Play = page === 'count' ? { kind: 'count', n } : page === 'voice' ? { kind: 'voice', ly } : { kind: 'idea', show: show_ }, knob = KNOBS[show_], [turned, setTurned] = useState<Readonly<Record<string, number>>>({}), at = turned[show_] ?? knob.v, value = knobValue(knob, at), [told, setTold] = useState('');
   const more = (id?: string) => id && engine.has(id) && onOpen && <button type="button" onClick={() => onOpen(id)}>Read more</button>;
   return (
     <div className={css.quiet} role="dialog" aria-label="Why is it so quiet?" data-testid="quiet" data-page={page}>
-      <Sky play={play} className={css.sky} />
+      <Sky3 play={play} knob={value} onSay={setTold} className={css.sky} />
       <header className={css.top}><h2>Why is it so quiet?</h2><nav aria-label="Pages">{PAGES.map(([id, t]) => <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => setPage(id)}>{t}</button>)}</nav><button ref={close} type="button" className={css.close} onClick={onClose}>Back to the Earth</button></header>
       {page === 'answers' && <>
         <nav className={css.list} aria-label="Answers">{CAMPS.map(c => <div key={c.id}><b>{c.n}</b>{IDEAS.filter(q => q.camp === c.id).map(q => <button key={q.id} type="button" aria-pressed={q.id === on} data-pick={pick === q.id || undefined} onClick={() => setOn(q.id)}>{q.n}</button>)}</div>)}</nav>
+        <section className={css.turn} data-testid="quiet-turn"><p aria-live="polite">{told}</p><label><span>{knob.n}<b>{knob.say(value)}</b></span><input type="range" min={knob.lo} max={knob.hi} step={knob.step ?? 0.01} value={at} onChange={e => { const v = Number(e.target.value); setTurned(o => ({ ...o, [show_]: v })); }} /></label></section>
         <section className={css.card} key={idea.id} data-testid="quiet-card">
           <h3>{idea.n}</h3><small>{idea.by}</small><p className={css.lead}>{idea.t}</p>
           <dl><div data-for=""><dt>For it</dt><dd>{idea.pro}</dd></div><div data-against=""><dt>Against it</dt><dd>{idea.con}</dd></div><div><dt>How one could find out</dt><dd>{idea.test}</dd></div></dl>
