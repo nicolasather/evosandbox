@@ -1,10 +1,7 @@
 import { Engine } from '@/lib/engine';
-import { changed } from '@/lib/play/codec';
-import { itemOf } from '@/lib/recipe-index';
 import type { Db } from '@/lib/types';
-import { ARENA_IDS, waysTo, type Move } from './arena';
 
-/* The race's own game: the real engine on the arena's few items and recipes, every age open, nothing given for free,
+/* The race's own game: the real engine on the real catalogue, every age open, nothing given for free but what both players are handed,
    nothing written to the solo save. The merge bench runs on it exactly as it runs on the solo game. */
 class RaceEngine extends Engine {
   override save() {}
@@ -12,12 +9,11 @@ class RaceEngine extends Engine {
   override reset() {}
 }
 
-export function raceEngine(db: Db, moves: readonly Move[] = []): Engine {
-  const by = { get: (id: string) => { const n = itemOf(db, id); return n?.state ? undefined : n; } };
-  const nodes = ARENA_IDS.flatMap(id => { const n = by.get(id); return n ? [changed(n, { rec: waysTo(id), via: undefined })] : []; });
-  const e = new RaceEngine({ ...db, nodes, states: [], proc: db.proc && { ...db.proc, unlocks: [] } },
-    { reactions: false, hands: false, dev: { enabled: () => true, chronology: () => true } });
-  for (const [a, b] of moves) e.combineMany([a, b]);
+/** `kit`: what lies ready besides the four pieces. `moves`: what was made before a reload, piece names first, then the thing. */
+export function raceEngine(db: Db, kit: readonly string[] = [], moves: readonly (readonly string[])[] = []): Engine {
+  const e = new RaceEngine({ ...db, states: [], proc: db.proc && { ...db.proc, unlocks: [] } }, { reactions: false, hands: false, dev: { enabled: () => true, chronology: () => true } });
+  if (kit.length) e.devGrant(kit);
+  for (const m of moves) e.combineMany(m.slice(0, -1));
   e.resumed = true; // the bench may bring back what lay on it
   return e;
 }

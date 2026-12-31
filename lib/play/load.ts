@@ -26,7 +26,7 @@ async function whole(stream: ReadableStream<Uint8Array>, tick?: (n: number) => v
 }
 
 /** The files are squeezed (gzip) when the site is built. A browser too old to open them by itself gets the plain copy. */
-async function getFile(name: string, count = false): Promise<Uint8Array> {
+export async function getFile(name: string, count = false): Promise<Uint8Array> {
   const squeezed = typeof DecompressionStream !== 'undefined';
   const res = await fetch(`${BASE}/${name}.bin${squeezed ? '.gz' : ''}`);
   if (!res.ok || !res.body) throw new Error(`${name}: HTTP ${res.status}`);

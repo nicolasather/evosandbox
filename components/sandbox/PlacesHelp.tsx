@@ -46,7 +46,7 @@ export function PlacesHelp({ made, has, online, eraName }: {
       <p>Only the Workspace is there at first. Every new thing you make counts as one discovery, and the tabs open one after the other.</p>
       <ul className="sx-help-places" data-testid="help-places">
         {TABS.map(t => row(t.icon, t.name, t.line, t.feature ? featureOf(t.feature).rule.made ?? 0 : 0, !t.feature || has(t.feature)))}
-        {online && row('online', 'Online', 'a race against somebody else for one item.', 0, true)}
+        {online && row('online', 'Online', 'a race against somebody else for one item. The number at the top is how few things you still have to make; it goes down by one with every right craft. Every 30 seconds each of you can ask for a hint, and both get one: the next craft for you, and theirs for them. Four or more steps behind, a hint shows you two. For the very last step it shows one piece first.', 0, true)}
       </ul>
       <h3 className="mono">What else opens on the way</h3>
       <ul className="sx-help-more">

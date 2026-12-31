@@ -461,13 +461,19 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 ## Tab Online (đua 2 người, đang thử)
 
 - **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
-- **Luật:** cùng 4 món đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng.
-- **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
-- **Hòa:** hết 10 phút mà không ai làm ra. Đổi thời gian: hàm `online_limit()` trên Supabase.
+- **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong). Hết giờ mà không ai làm ra thì hòa.
+- **Món đích:** ngẫu nhiên trong mọi món cần từ 3 lần ghép trở lên (31/12/2026, anh Tuấn yêu cầu). Món chưa có đường ghép từ 4 món đầu thì không giao.
+- **Số ở giữa phía trên:** số lần ghép ít nhất còn phải làm, tính từ đồ người đó đang có (`lib/online/path.ts`). Ghép đúng thì giảm 1; ghép món không cần thì giữ nguyên. Đối thủ thấy số của nhau.
+- **Hạng và giờ:** `lib/online/ladder.ts`: Easy 3 tới 9 lần ghép, 3 phút; Medium 10 tới 19, 7 phút; Hard 20 tới 34, 12 phút; Expert 35 tới 59, 20 phút; Legend từ 60, 12 phút. Tìm người lạ thì hạng bốc theo tỷ lệ `share`; mở phòng thì chủ phòng chọn được.
+- **Legend:** món quá xa nên cả hai được phát cùng một bộ đồ, còn 20 tới 34 lần ghép cuối.
+- **Gợi ý:** mỗi người xin được 30 giây một lần (lần đầu sau 30 giây); một người xin thì cả hai cùng có, mỗi người một cách ghép hợp với chỗ mình đang đứng. Thua 4 bước trở lên thì gợi ý hiện hai bước. Bước cuối cùng chỉ hiện một món trước, lần xin sau mới hiện đủ.
+- **Đổi món:** trong 30 giây đầu, cả hai cùng bấm thì đổi sang món khác cùng hạng, một lần mỗi trận.
+- **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng với toàn bộ món (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
 - **W/D/L:** lưu trong trình duyệt của người chơi (`evo.online.record`); W/D/L và thang Kardashev được gửi cho đối thủ xem trong trận.
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
-- **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, số món, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
-- **Đổi món đích:** `npx tsx tools/online/build.ts <id>` rồi triển khai lại edge function. Chỉ đóng gói lại function: thêm `--function`.
+- **Bảng đường ngắn nhất:** `data/online/paths.bin.gz`, cách tính ở `tools/online/paths/README.md`. Lúc build, bảng được khớp với danh sách món hôm đó rồi ghi vào `public/play-data/<phiên bản>/`: `paths` cho người chơi, `referee` cho trọng tài. Edge function tự tải `referee` từ web (đổi địa chỉ bằng biến `ONLINE_SITE`), nên thêm món mới không phải triển khai lại function. Hai người khác phiên bản thì không ghép với nhau.
+- **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, món đích, số món, số bước còn lại, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
+- **Đổi luật ở máy chủ:** sửa `lib/online/server.ts`, chạy `npx tsx tools/online/build.ts`, triển khai `supabase/functions/online/index.js` (tắt verify JWT). Đổi bảng: thêm file vào `supabase/online/`.
 - **Chạy thử trên máy:** `npx tsx tools/online/dev-server.ts`, cửa sổ khác: `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`.
 - **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
 - **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches` và các hàm `online_*`.

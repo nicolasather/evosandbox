@@ -1,8 +1,8 @@
 /* Packs the finished game database for the browser into public/play-data/<version>/ (see lib/play). Run by `npm run build` and
    `npm run dev`; after changing data under `npm run dev`, run it again. */
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadEnvConfig } from '@next/env';
 
@@ -26,7 +26,8 @@ async function main() {
   const { kardashevModel } = await import('../../lib/kardashev/static');
   const { listWhole } = await import('../../lib/civprog');
   const { staticProgressionData } = await import('../../lib/civprog/static');
-  const { recipeArrays } = await import('../../lib/recipe-index');
+  const { recipeArrays, recipeIndex } = await import('../../lib/recipe-index');
+  const { fitPaths, packPaths, packReferee } = await import('../../lib/online/table');
   const { FIRST_ERAS } = await import('../../lib/play/load');
 
   const first = new Set(playDb.eras.slice(0, FIRST_ERAS).map(e => e.id as string));
@@ -53,6 +54,10 @@ async function main() {
 
   const place = recipeArrays(playDb), { core, text } = packDb(playDb, EXPANSION_IDS, out => packTables(out, playDb.nodes, kardashevModel(), listWhole(staticProgressionData())));
   const files: Record<string, Uint8Array> = { 'core.bin': core, 'text.bin': text, 'art-first.bin': packArt(art.first, place), 'art-later.bin': packArt(art.later, place) };
+  // online races: the shortest known way to everything, for the players and for the referee
+  const recipes = recipeIndex(playDb), paths = fitPaths(recipes, playDb.primitives, new Uint8Array(gunzipSync(readFileSync(join(ROOT, 'data', 'online', 'paths.bin.gz')))));
+  if (paths.lost) console.warn(`online: ${paths.lost} items lost their way since the table of paths was worked out. They are not raced for; tools/online/paths/README.md says how to work it out again.`);
+  files['paths.bin'] = packPaths(paths); files['referee.bin'] = packReferee(recipes, playDb.primitives, paths);
   const hash = createHash('sha256');
   for (const [name, body] of Object.entries(files)) hash.update(name).update(body);
   const version = hash.digest('hex').slice(0, 12);

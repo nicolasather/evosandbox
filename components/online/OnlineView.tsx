@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { Glyph } from '../Glyph';
 import { Dial, Seat } from './Duel';
 import { RaceBoard } from './RaceBoard';
@@ -14,11 +14,14 @@ import { START } from '@/lib/online/arena';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import { liveK } from '@/lib/kardashev/live';
-import { RaceClient } from '@/lib/online/race';
+import { BEHIND, HINT_MS, LADDER, LAST_MS, SWAP_MS, type Rung } from '@/lib/online/ladder';
+import { fetchGuide } from '@/lib/online/fetchGuide';
+import { RaceClient, type Race } from '@/lib/online/race';
+import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
 import type { Engine } from '@/lib/engine';
 
-/* ONLINE — two players, the same four pieces, one item to make. First there wins; after ten minutes it is a draw.
+/* ONLINE — two players, the same pieces, one item to make. First there wins; when the time of its class is up it is a draw.
    Played on the merge tab's bench (RaceBoard). The solo save knows nothing about it. The race itself is lib/online/race.ts. */
 
 const clock = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -35,18 +38,65 @@ function Meanwhile({ waited, seed, room }: { waited: number; seed: number; room?
   );
 }
 const short = (c: Card) => `${c.w}W ${c.d}D ${c.l}L`;
+/** the next few that can be made; the others follow as these are done */
+const HINTS_SHOWN = 3;
+const rungName = (id: Rung['id'] | null) => LADDER.find(r => r.id === id)?.name ?? '';
+
+/** The strip over the bench: you, the thing to be made with the number of steps left in the middle, the other one. */
+function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
+  const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
+  const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND;
+  return (
+    <header className="on-hud" data-wb-avoid>
+      <div className="on-hud-side">
+        <div className="on-hud-who"><b>You</b><span className="num">{short(me)}</span><span className="num">K {me.k.toFixed(3)}</span></div>
+        <div className="on-hud-do">
+          <button type="button" className="on-btn on-hint" disabled={wait > 0 || r.claiming} onClick={race.ask} style={{ '--full': `${Math.min(1, 1 - wait / HINT_MS) * 100}%` } as React.CSSProperties}>
+            {wait > 0 ? <>Hint in <span className="num">{Math.ceil(wait / 1000)}</span></> : 'Hint for both'}
+          </button>
+        </div>
+      </div>
+      <div className="on-hud-mid">
+        <div className="on-hud-goal"><div><p>{rungName(r.rung)}</p><h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
+        <p className="on-hud-left" data-testid="race-left" aria-label={`${r.left ?? 'Unknown number of'} steps left`}><b className="num" key={r.left}>{r.left ?? '?'}</b><span>{r.left === 1 ? 'step left' : 'steps left'}</span></p>
+        <p className="on-hud-time num" role="timer" data-last={over <= LAST_MS || undefined}>{clock(over)}</p>
+      </div>
+      <div className="on-hud-side" data-side="right">
+        <div className="on-hud-who"><b>Them</b><span className="num">{short(r.them)}</span><span className="num">K {r.them.k.toFixed(3)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></div>
+        <div className="on-hud-do">
+          {swapping && <button type="button" className="on-btn" data-call={r.swapTheirs || undefined} disabled={r.swapMine} onClick={race.swap}>{r.swapMine ? 'Asked for another item' : r.swapTheirs ? 'They want another item. Agree' : 'Another item'}</button>}
+          <button type="button" className="on-btn quiet" onClick={race.leave}>Give up</button>
+        </div>
+      </div>
+      {r.hints.length > 0 && (
+        <div className="on-hints" aria-live="polite" data-testid="race-hints">
+          <p key={r.hinted}>{r.hintMine ? 'Your hint' : 'They asked. Your hint'}{behind ? ', two steps' : ''}</p>
+          <ul>{r.hints.slice(0, HINTS_SHOWN).map(h => (
+            <li key={h.made + (h.half ? '?' : '')}>
+              <button type="button" onClick={() => h.pieces.forEach(p => benchSpawn(p))}>
+                {h.pieces.map((p, i) => <span key={i} className="on-piece">{item(p)}<em>{name(p)}</em></span>)}{h.half && <span className="on-piece on-what"><i aria-hidden="true">?</i><em>something</em></span>}
+              </button>
+            </li>
+          ))}{r.hints.length > HINTS_SHOWN && <li className="more">and {r.hints.length - HINTS_SHOWN} more</li>}</ul>
+        </div>
+      )}
+      {line && <p className="on-hud-line" role="status">{line}</p>}
+    </header>
+  );
+}
 
 export function OnlineView({ engine, active }: { engine: Engine; active: boolean }) {
   const kept = useSyncExternalStore(record.subscribe, record.get, record.server);
   const k = liveK(engine).state.k;
   const me = useMemo<Card>(() => ({ k, w: kept.w, d: kept.d, l: kept.l }), [k, kept]);
-  const [race] = useState(() => new RaceClient(undefined, undefined, () => { const r = record.get(); return { k: liveK(engine).state.k, w: r.w, d: r.d, l: r.l }; }));
+  const [race] = useState(() => new RaceClient(() => fetchGuide(engine.db), undefined, undefined, () => { const r = record.get(); return { k: liveK(engine).state.k, w: r.w, d: r.d, l: r.l }; }));
   const r = useSyncExternalStore(race.subscribe, race.get, race.get);
   const [now, setNow] = useState(0);
   const [code, setCode] = useState('');
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => { race.resume(); return race.stop; }, [race]);
+  useEffect(() => { void race.resume(); return race.stop; }, [race]);
+  const [rung, setRung] = useState<Rung['id'] | ''>('');
   const racing = r.phase === 'racing', seeking = r.phase === 'waiting' || r.phase === 'asking';
   useEffect(() => {
     if (!racing && !seeking) return;
@@ -78,7 +128,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
 
   const toGo = r.startAt - now;
   const counting = racing && (now === 0 || toGo > 0);
-  const mine = r.have.length - 4;
+  const mine = r.have.length - START.length - r.kit.length;
   const copy = () => { navigator.clipboard?.writeText(r.code ?? '').then(() => setCopied(true), () => {}); };
   const joinRoom = (e: FormEvent) => { e.preventDefault(); void race.join(code); };
 
@@ -89,17 +139,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
           : null;
     return (
       <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
-        {active && <RaceBoard db={engine.db} race={race} hud={(
-          <header className="on-hud" data-wb-avoid>
-            <div className="on-hud-art">{item(r.target)}</div>
-            <div className="on-hud-goal"><p>Make this first</p><h2>{name(r.target)}</h2></div>
-            <p className="on-hud-time num" role="timer">{clock(toGo + r.limit)}</p>
-            <div className="on-hud-who"><p>You <span className="num">{short(me)}</span> <span className="num">K {me.k.toFixed(3)}</span></p><p>made <b className="num">{mine}</b></p></div>
-            <div className="on-hud-who"><p>Them <span className="num">{short(r.them)}</span> <span className="num">K {r.them.k.toFixed(3)}</span></p><p>made <b className="num">{r.theirs}</b></p></div>
-            <button type="button" className="on-btn quiet" onClick={race.leave}>Give up</button>
-            {line && <p className="on-hud-line" role="status">{line}</p>}
-          </header>
-        )} />}
+        {active && <RaceBoard key={r.round} db={engine.db} race={race} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
       </div>
     );
   }
@@ -113,7 +153,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         {lobby && (
           <header className="on-top">
             <h2>Race to make it first</h2>
-            <p className="on-lead">Same four pieces, same goal, ten minutes</p>
+            <p className="on-lead">Same pieces, same goal</p>
           </header>
         )}
         {looking && <header className="on-top"><h2>Looking for an opponent</h2></header>}
@@ -121,10 +161,10 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         {counting && <header className="on-top"><h2>Get ready</h2></header>}
         {r.phase === 'done' && (
           <header className="on-top" role="status">
-            <h2>{r.won === null ? 'A draw' : r.won ? (r.left ? 'They left. You win.' : 'You made it first') : 'They made it first'}</h2>
-            {!r.left && <p className="on-lead">
-              {r.won === null ? `${Math.round(r.limit / 60_000)} minutes are up and nobody made ${name(r.target)}.` : <>{name(r.target)}, in <span className="num">{took(r.took)}</span>.</>}
-              {' '}You made {mine} {mine === 1 ? 'item' : 'items'}, they made {r.theirs}.
+            <h2>{r.won === null ? 'A draw' : r.won ? (r.gone ? 'They left. You win.' : 'You made it first') : 'They made it first'}</h2>
+            {!r.gone && <p className="on-lead">
+              {r.won === null ? `${Math.round(r.limit / 60_000)} minutes are up and nobody made ${name(r.target ?? '')}.` : <>{name(r.target ?? '')}, in <span className="num">{took(r.took)}</span>.</>}
+              {' '}You made {mine} {mine === 1 ? 'item' : 'items'}{r.left ? <> and had <span className="num">{r.left}</span> {r.left === 1 ? 'step' : 'steps'} to go</> : ''}, they made {r.theirs}{r.theirLeft ? <> and had <span className="num">{r.theirLeft}</span> to go</> : ''}.
             </p>}
           </header>
         )}
@@ -134,10 +174,14 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
           {lobby ? <Dial engine={engine} target={null} />
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />
-                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{name(r.target)}</h3><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
-                  : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{name(r.target)}</h3></Dial>}
+                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><b>{rungName(r.rung)}</b><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span></p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
+                  : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><b>{rungName(r.rung)}</b><span className="num">{r.path ?? '?'} steps</span></p></Dial>}
           <Seat side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Somebody'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />
         </div>
+
+        {counting && r.kit.length > 0 && (
+          <div className="on-kit"><h3>Both of you also start with</h3><ul>{r.kit.map(id => <li key={id} title={name(id)}>{item(id)}</li>)}</ul></div>
+        )}
 
         {lobby && (
           <>
@@ -148,7 +192,9 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
             </div>
             <div className="on-friend">
               <h3>Play a friend</h3>
-              <button type="button" className="on-btn" disabled={r.phase === 'asking'} onClick={() => void race.room()}>Open a room</button>
+              <button type="button" className="on-btn" disabled={r.phase === 'asking'} onClick={() => void race.room(rung || undefined)}>Open a room</button>
+              <label htmlFor="on-rung">How hard</label>
+              <select id="on-rung" value={rung} onChange={e => setRung(e.target.value as Rung['id'] | '')}><option value="">Anything</option>{LADDER.map(l => <option key={l.id} value={l.id}>{l.name}, {l.minutes} min</option>)}</select>
               <form onSubmit={joinRoom}>
                 <label htmlFor="on-code">Room code</label>
                 <input id="on-code" value={code} maxLength={5} autoComplete="off" autoCapitalize="characters" spellCheck={false}
@@ -174,8 +220,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
 
         {r.phase === 'done' && (
           <div className="on-start">
-            {!r.left && <button type="button" className="on-btn main" onClick={() => void race.again()}>Race them again</button>}
-            <button type="button" className={cn('on-btn', r.left && 'main')} onClick={() => void race.find()}>Find a new opponent</button>
+            {!r.gone && <button type="button" className="on-btn main" onClick={() => void race.again()}>Race them again</button>}
+            <button type="button" className={cn('on-btn', r.gone && 'main')} onClick={() => void race.find()}>Find a new opponent</button>
             <button type="button" className="on-btn quiet" onClick={race.leave}>Back</button>
           </div>
         )}

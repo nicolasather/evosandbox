@@ -69,6 +69,7 @@ Cảnh báo từ AGENTS.md: đây là Next.js 16, có thể khác kiến thức 
 - Tab Earth, mục Explore: "The smallest and the largest" (`components/scale`), "Homes in space" (`components/kardashev/homes`), "Why is it so quiet" (`quietsky`). Bản đồ Hà Nội, Việt Nam chỉ là hình phần đất liền để so kích thước; không gọi là bản đồ.
 - Không vẽ lại "sea cities" và "solar fields" trong `earthShader.ts` (chính là các vòng tròn đồng tâm và ô vuông anh Tuấn báo lỗi).
 - Hạng "Top x%" ở trò khởi động (Online) tính từ `supabase/online/0003_pace.sql`; không có trả lời của server thì hiện dấu gạch, không bịa số.
+- Online (31/12/2026, anh Tuấn yêu cầu): món đích ngẫu nhiên trong mọi món cần từ 3 lần ghép; số lần ghép còn lại nằm giữa mép trên; luật, hạng, giờ, gợi ý ở README mục "Tab Online". Thêm hoặc đổi nhiều cách ghép thì tính lại bảng theo `tools/online/paths/README.md`. Tab vẫn chỉ hiện với `?online=1`.
 - Giao diện: phải xem ảnh cỡ thật trước khi báo xong.
 
 ## Lệnh kiểm tra
