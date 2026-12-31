@@ -133,7 +133,7 @@ export class RaceClient {
   private open: Open[] = [];
   private boxes: { at: number; of: number[] }[] = [];
   private gift: number[] = [];
-  private series = { w: 0, l: 0, d: 0 };
+  private series = { w: 0, l: 0, d: 0 }; private counted = ''; // the last race that is in it, so that a reload of the result does not count it again
   private asked: Rung['id'] = USUAL;
   private basics = new Set<number>();
   /** How many hints of this round have been worked out. */
@@ -285,10 +285,10 @@ export class RaceClient {
   /** After a reload: sit down again in the race this browser tab was in. */
   resume = async () => {
     if (this.seat || this.state.phase !== 'lobby') return;
-    let k: { match: string; key: string; v: string; round: number; goal: number; kit: number[]; boxes: { at: number; of: number[] }[]; gift: number[]; moves: Move[]; open: Open[]; seen: number; series: Race['series']; asked: Rung['id'] } | null = null;
+    let k: { match: string; key: string; v: string; round: number; goal: number; kit: number[]; boxes: { at: number; of: number[] }[]; gift: number[]; moves: Move[]; open: Open[]; seen: number; series: Race['series']; counted?: string; asked: Rung['id'] } | null = null;
     try { k = JSON.parse(window.sessionStorage.getItem(KEEP) ?? 'null'); } catch { /* storage closed or broken: start from the lobby */ }
     if (!k?.match || !k.key || !Array.isArray(k.moves) || !Array.isArray(k.kit)) return;
-    const turn = this.fresh(); this.seat = { match: k.match, key: k.key }; this.series = k.series ?? this.series; this.asked = rungById(k.asked)?.id ?? USUAL;
+    const turn = this.fresh(); this.seat = { match: k.match, key: k.key }; this.series = k.series ?? this.series; this.counted = k.counted ?? ''; this.asked = rungById(k.asked)?.id ?? USUAL;
     this.set({ phase: 'asking', since: this.now() });
     try {
       this.guide ??= await this.fetchGuide(); if (turn !== this.turn) return;
@@ -305,7 +305,7 @@ export class RaceClient {
 
   private keep() {
     try {
-      if (this.seat) window.sessionStorage.setItem(KEEP, JSON.stringify({ ...this.seat, v: this.guide?.v, round: this.state.round, goal: this.goal, kit: this.kit, boxes: this.boxes, gift: this.gift, series: this.series, asked: this.asked, moves: this.moves, open: this.open, seen: this.seen }));
+      if (this.seat) window.sessionStorage.setItem(KEEP, JSON.stringify({ ...this.seat, v: this.guide?.v, round: this.state.round, goal: this.goal, kit: this.kit, boxes: this.boxes, gift: this.gift, series: this.series, counted: this.counted, asked: this.asked, moves: this.moves, open: this.open, seen: this.seen }));
       else window.sessionStorage.removeItem(KEEP);
     } catch { /* no storage: a reload loses the seat, nothing else */ }
   }
@@ -356,7 +356,7 @@ export class RaceClient {
     if (w.status === 'done') {
       const o = w.won == null ? 'd' : w.won ? 'w' : 'l', left = w.reason === 'left', points = worth(rungById(w.rung), o, left);
       if (this.seat) record.add(o, this.seat.key, points, left ? null : this.state.target);
-      if (this.state.phase !== 'done') this.series = { ...this.series, [o]: this.series[o] + 1 };
+      if (this.seat && this.counted !== this.seat.match) { this.counted = this.seat.match; this.series = { ...this.series, [o]: this.series[o] + 1 }; }
       this.keep();
       Object.assign(p, { phase: 'done', won: w.won ?? null, gone: left, timeUp: w.reason === 'time', points, series: this.series, took: w.took ?? 0, claiming: false });
     }

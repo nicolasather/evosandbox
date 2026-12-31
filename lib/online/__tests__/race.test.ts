@@ -152,6 +152,9 @@ test('when the time is up the way that was left is shown to the referee; who was
   expect(sent).toMatchObject({ op: 'final', moves: [way[0]] }); expect(sent!.rest).toHaveLength(5);
   expect(c.state).toMatchObject({ phase: 'done', won: true, timeUp: true, points: 1, series: { w: 1, l: 0, d: 0 } });
   expect(record.get()).toMatchObject({ w: 1, p: 1, won: ['boat'] });
+  // a reload of the result does not count the race again
+  const two = make(async () => ({ ...base, status: 'done', won: true, reason: 'time', took: 180_000 })); void two.c.resume(); await flush(); await jest.advanceTimersByTimeAsync(1); await flush();
+  expect(two.c.state).toMatchObject({ phase: 'done', series: { w: 1, l: 0, d: 0 } }); expect(record.get().w).toBe(1);
 });
 
 test('two who were both looking are put together: the seat changes, the race goes on', async () => {
