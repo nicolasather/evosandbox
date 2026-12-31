@@ -81,11 +81,21 @@ test('the last one who is still there has won; whoever comes back within half a 
   await db.exec("update online_crowd_seats set seen = now() - interval '31 seconds' where no = 3"); const x = await tick(a, { left: 3 }); expect(x.status).toBe('done'); expect(x.players.map((p: R) => [p.place, p.gone])).toEqual([[1, false], [2, true], [2, true]]);
 });
 
-test('anybody may ask for a hint and all get it: after thirty seconds, then every fifteen', async () => {
-  const { all: [a, c, d] } = await room(3); await begin(20); expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(0); await begin(31);
-  expect(await ask({ op: 'hint', ...seat(a) })).toMatchObject({ hints: 1, hintMine: true }); const x = await ask({ op: 'hint', ...seat(c) }); expect(x).toMatchObject({ hints: 1, hintMine: false }); expect(x.hintIn).toBeGreaterThan(14_000);
-  await db.exec("update online_crowds set hint_at = now() - interval '15 seconds'"); expect((await ask({ op: 'hint', ...seat(d) })).hints).toBe(2);
+test('anybody may ask for a hint and all get it: after a minute, then another one every half minute, whoever asked last after a minute', async () => {
+  const { all: [a, c, d] } = await room(3); await begin(20); expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(0); await begin(58); expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(0); await begin(61);
+  expect(await ask({ op: 'hint', ...seat(a) })).toMatchObject({ hints: 1, hintMine: true }); const x = await ask({ op: 'hint', ...seat(c) }); expect(x).toMatchObject({ hints: 1, hintMine: false }); expect(x.hintIn).toBeGreaterThan(28_000); expect(x.hintIn).toBeLessThanOrEqual(30_000);
+  await db.exec("update online_crowds set hint_at = now() - interval '30 seconds'"); expect((await ask({ op: 'hint', ...seat(a) })).hints).toBe(1); expect((await ask({ op: 'hint', ...seat(d) })).hints).toBe(2);
+  await db.exec("update online_crowds set hint_at = now() - interval '60 seconds'"); expect((await ask({ op: 'hint', ...seat(d) })).hints).toBe(3);
 });
+
+test('ten minutes in a crowd: nobody asks more than nine times, nobody gets more than eighteen', async () => {
+  const { all: [a, c, d] } = await room(3); await begin(0); await db.exec("update online_crowds set goal = goal || '{\"s\":600}'"); const by = [0, 0, 0]; let all = 0;
+  for (let s = 0; s < 599; s++) {
+    await db.exec("update online_crowds set starts_at = starts_at - interval '1 second', hint_at = hint_at - interval '1 second'"); await db.exec('update online_crowd_seats set seen = now()');
+    for (const [i, x] of [a, c, d].entries()) { const n = (await ask({ op: 'hint', ...seat(x) })).hints; by[i] += n - all; all = n; }
+  }
+  expect(all).toBe(18); for (const n of by) expect(n).toBeLessThanOrEqual(9);
+}, 60_000);
 
 test('another item when more than half want one, once, in the first half minute', async () => {
   const { all: [a, c, d, e], x } = await room(4); await begin(5); await ask({ op: 'swap', ...seat(a) }); expect((await ask({ op: 'swap', ...seat(c) })).round).toBe(1);

@@ -3,7 +3,7 @@
    The number of things still to be made, and what a hint says, are worked out here, from what this player holds (lib/online/path.ts). */
 import { alone, outcomeIn, pauseFor, pointsIn, type Player } from './crowd';
 import type { Guide } from './guide';
-import { FACE_MS, hintSteps, rungById, SHELF, USUAL, worth, type Rung } from './ladder';
+import { FACE_MS, HINT_MS, hintSteps, rungById, SHELF, USUAL, worth, type Rung } from './ladder';
 import { FIRST_TRIES, NEXT_TRIES, type Step } from './path';
 import { cleanCard, record, type Card } from './record';
 
@@ -202,7 +202,7 @@ export class RaceClient {
   private running(): boolean { const s = this.state, t = this.now(); return s.phase === 'racing' && !s.claiming && t >= s.startAt && t < s.startAt + s.limit; }
 
   /** Ask for a hint: both players get one. */
-  ask = () => { if (this.running() && this.now() >= this.state.hintAt) { this.set({ hintAt: this.now() + 30_000 }); this.say('hint'); } };
+  ask = () => { if (this.running() && this.now() >= this.state.hintAt) { this.set({ hintAt: this.now() + HINT_MS }); this.say('hint'); } };
   /** Offer to race for another item. */
   swap = () => { if (this.running() && this.state.round === 1 && !this.state.swapMine) { this.set({ swapMine: true }); this.say('swap'); } };
   private faced = -Infinity;
@@ -247,11 +247,12 @@ export class RaceClient {
   /** Work the number out again from what is on the shelf; steps that were uncovered and are no longer on the way are replaced by others. */
   private count(tries: number) {
     this.plan = this.guide!.plan(this.goal, this.shelf, this.plan, tries);
-    const on = new Set(this.plan?.map(p => p.item)), stale = this.open.filter(o => !this.shelf.has(o.item) && !on.has(o.item)).length;
-    this.open = this.open.filter(o => on.has(o.item));
+    const by = new Map(this.plan?.map(p => [p.item, p.row])), stale = this.open.filter(o => !this.shelf.has(o.item) && !by.has(o.item)).length;
+    this.open = this.open.filter(o => by.has(o.item)).map(o => ({ item: o.item, half: o.half, row: by.get(o.item)! })); // the way may make it out of something else now
     for (let i = 0; i < stale; i++) this.uncover();
   }
-  /** One more step of the way, the next that is not uncovered yet. The very last one is uncovered in two halves. */
+  /** One more step of the way, the next that is not uncovered yet: the plan lists first what can be made of what is held right now. The very last one is
+   *  uncovered in two halves. */
   private uncover() {
     const next = this.plan?.find(p => !this.open.some(o => o.item === p.item && !o.half)); if (!next) return;
     const had = this.open.findIndex(o => o.item === next.item);
@@ -261,22 +262,24 @@ export class RaceClient {
   private shown(): Pick<Race, 'left' | 'hints' | 'have' | 'next' | 'made'> {
     const g = this.guide!;
     const full = this.shelf.size >= SHELF, out = full ? g.spare(this.goal, [...this.shelf], this.plan, this.basics) : -1;
+    const place = (o: Open) => this.plan!.findIndex(p => p.item === o.item); // what can be made now stands first
     return {
       made: this.made(), have: this.places.map(g.id), next: out >= 0 ? g.id(out) : null,
       left: this.plan?.length ?? null,
-      hints: this.open.map(o => { const p = g.pieces(o.row), far = p.reduce((a, b) => (g.num(b) > g.num(a) ? b : a)); return { made: g.id(o.item), pieces: (o.half ? [far] : p).map(g.id), half: o.half }; }),
+      hints: [...this.open].sort((a, b) => place(a) - place(b)).map(o => { const p = g.pieces(o.row), far = p.reduce((a, b) => (g.num(b) > g.num(a) ? b : a)); return { made: g.id(o.item), pieces: (o.half ? [far] : p).map(g.id), half: o.half }; }),
     };
   }
 
   /** The goal of this race (or of the second round) is known: lay out the shelf and count the way. */
-  private begin(goal: number, kit: number[], moves: Move[]) {
+  private begin(goal: number, kit: number[], moves: Move[], was?: { plan?: Step[] | null; open?: Open[] }) {
     const g = this.guide!;
     this.goal = goal; this.kit = kit; this.moves = moves; this.open = []; this.seen = 0; this.basics = new Set(g.start);
     this.shelf = new Set([...g.start, ...kit]); this.places = [...this.shelf];
     this.plan = g.plan(goal, this.shelf, null, FIRST_TRIES);
     const path = this.plan?.length ?? null, way = (this.plan ?? []).map(s => ({ made: g.id(s.item), pieces: g.pieces(s.row).map(g.id) }));
     for (const m of moves) if (m.length === 1) this.drop(m[0]); else { this.shelf.add(m[m.length - 1]); this.places.push(m[m.length - 1]); }
-    if (moves.length) this.count(NEXT_TRIES);
+    if (was) { if (Array.isArray(was.plan)) this.plan = was.plan; if (Array.isArray(was.open)) this.open = was.open; } // after a reload: the way one was on, and what was uncovered of it
+    if (moves.length || was) this.count(NEXT_TRIES);
     this.set({ target: g.id(goal), kit: kit.map(g.id), path, way, claiming: this.shelf.has(goal), hinted: 0, theirLeft: null, went: null, face: null, ...this.shown() });
   }
   /** How many things were made (what went does not count). */
@@ -285,7 +288,7 @@ export class RaceClient {
   /** After a reload: sit down again in the race this browser tab was in. */
   resume = async () => {
     if (this.seat || this.state.phase !== 'lobby') return;
-    let k: { match: string; key: string; crowd?: true; v: string; round: number; goal: number; kit: number[]; moves: Move[]; open: Open[]; seen: number; series: Race['series']; counted?: string; asked: Rung['id'] } | null = null;
+    let k: { match: string; key: string; crowd?: true; v: string; round: number; goal: number; kit: number[]; moves: Move[]; plan?: Step[] | null; open?: Open[]; seen: number; series: Race['series']; counted?: string; asked: Rung['id'] } | null = null;
     try { k = JSON.parse(window.sessionStorage.getItem(KEEP) ?? 'null'); } catch { /* storage closed or broken: start from the lobby */ }
     if (!k?.match || !k.key || !Array.isArray(k.moves) || !Array.isArray(k.kit)) return;
     const turn = this.fresh(); this.seat = { match: k.match, key: k.key, ...(k.crowd && { crowd: true as const }) }; this.over = false; this.series = k.series ?? this.series; this.counted = k.counted ?? ''; this.asked = rungById(k.asked)?.id ?? USUAL;
@@ -293,7 +296,7 @@ export class RaceClient {
     try {
       this.guide ??= await this.fetchGuide(); if (turn !== this.turn) return;
       if (this.guide.v !== k.v) throw new Error('old');
-      if (k.goal >= 0) { this.begin(k.goal, k.kit, k.moves); this.open = Array.isArray(k.open) ? k.open.filter(o => this.plan?.some(p => p.item === o.item)) : []; this.seen = k.seen || 0; this.set({ round: k.round || 1, hinted: this.seen, ...this.shown() }); }
+      if (k.goal >= 0) { this.begin(k.goal, k.kit, k.moves, k); this.seen = k.seen || 0; this.set({ round: k.round || 1, hinted: this.seen, ...this.shown() }); }
       this.loop(0);
     } catch (e) { if (turn === this.turn) { this.seat = null; this.keep(); this.state = lobby(sorry((e as Error).message)); this.set({}); } }
   };
@@ -305,7 +308,7 @@ export class RaceClient {
 
   private keep() {
     try {
-      if (this.seat) window.sessionStorage.setItem(KEEP, JSON.stringify({ ...this.seat, v: this.guide?.v, round: this.state.round, goal: this.goal, kit: this.kit, series: this.series, counted: this.counted, asked: this.asked, moves: this.moves, open: this.open, seen: this.seen }));
+      if (this.seat) window.sessionStorage.setItem(KEEP, JSON.stringify({ ...this.seat, v: this.guide?.v, round: this.state.round, goal: this.goal, kit: this.kit, series: this.series, counted: this.counted, asked: this.asked, moves: this.moves, plan: this.plan, open: this.open, seen: this.seen }));
       else window.sessionStorage.removeItem(KEEP);
     } catch { /* no storage: a reload loses the seat, nothing else */ }
   }

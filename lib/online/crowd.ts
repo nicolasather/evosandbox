@@ -14,8 +14,8 @@ export interface Player {
 }
 /** So few are a crowd. */
 export const FEWEST = 3;
-/** So long after the last hint anybody may ask for the next one, for all. */
-export const CROWD_HINT_MS = 15_000;
+/** So long after the last hint somebody else may ask for the next one, for all; whoever asked last waits a whole HINT_MS. */
+export const CROWD_HINT_MS = 30_000;
 
 /** First is a win, last a loss, everybody between them a draw: so a crowd says as much about someone as a race of two. Sharing a place is a draw. */
 export function outcomeIn(all: readonly Player[], me: Player): Outcome {
