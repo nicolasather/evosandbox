@@ -8,6 +8,7 @@
 - Finds are counted one way everywhere: the bench, the top bar and what opens next.
 - Buttons over the sky are round dark glass, with icons in the menu.
 - Credits for models, languages and climates are on `/method`.
+- Vietnam in Homes in space and in the Scale has its islands now, with Hoàng Sa and Trường Sa, at their true places. The smallest are drawn larger than they are.
 
 ## All sizes on one line, homes one can walk round, a fuller silent sky (2026-12-31, third round)
 - New in the Earth tab, under Explore: **The smallest and the largest**, a journey through 57 things from the Planck length to other universes, all on one line and at their real sizes. Every one is a 3D model; 53 are built by code on the player's computer, four are the animals of the hall. A page first shows what is loaded (9.6 MB, kept for the next visit) and how far it is.

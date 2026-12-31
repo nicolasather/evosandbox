@@ -25,6 +25,7 @@ describe('why it is so quiet', () => {
 });
 describe('homes in space', () => {
   it('stand side by side, none over another, with much to tell of each', () => { const l = placed(); for (let i = 1; i < l.length; i++) expect(l[i].x).toBeGreaterThan(l[i - 1].x + l[i - 1].w); expect(HOMES.filter(h => h.kind !== 'beside').length).toBe(15); for (const h of HOMES) { for (const f of h.facts) expect(f).toMatch(/^[^|]+\|[^|]+$/); if (h.kind !== 'beside') { expect(h.facts.length).toBeGreaterThan(4); expect(h.told.length).toBeGreaterThan(1); } } });
+  it('shows Vietnam with its islands, Hoàng Sa and Trường Sa among them, all inside its box', () => { expect(VIETNAM.names!.map(q => q.n)).toEqual(['Hoàng Sa', 'Trường Sa']); expect(VIETNAM.isles!.split('Z').length).toBeGreaterThan(20); expect(VIETNAM.dots!.length).toBeGreaterThan(25); for (const [x, y] of VIETNAM.dots!) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(VIETNAM.w); expect(y).toBeGreaterThan(0); expect(y).toBeLessThan(VIETNAM.h); } });
   it('draws Hanoi and Vietnam in their real outlines', () => { for (const o of [HANOI, VIETNAM]) expect(o.d.split('L').length).toBeGreaterThan(80); });
   it('goes to the one that is chosen, and closes with Escape', async () => {
     const close = jest.fn(); render(<Homes onClose={close} />); await waitFor(() => expect(screen.getByTestId('homes-sizes')).toBeTruthy()); fireEvent.click(screen.getByRole('button', { name: 'McKendree cylinder' }));
