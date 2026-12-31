@@ -4,7 +4,7 @@
 .stage{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(70% 80% at 36% 50%,#2a2420 0,#0d0b0b 75%)}.stage[data-on]{opacity:1}
 .room .row button,.room .peel button,.room .orders button,.room .links button,.room .main{min-height:40px;padding:8px 15px;background:var(--sb);border:1px solid var(--sl);border-radius:99px;box-shadow:var(--ss);transition:background .18s,border-color .18s}
 .room .row button:hover,.room .peel button:hover,.room .orders button:hover,.room .links button:hover{border-color:#f3cf9d}
-.room .row button[aria-pressed=true],.room .row button[aria-current],.room .orders button[aria-pressed=true],.room .main{color:#1a1409;background:var(--sg);border-color:transparent}
+.room .links .main,.room .row button[aria-pressed=true],.room .row button[aria-current],.room .orders button[aria-pressed=true],.room .main{color:#1a1409;background:var(--sg);border-color:transparent}
 .row{position:absolute;z-index:3;top:18px;left:clamp(16px,2.6vw,38px);right:min(470px,36vw);display:flex;flex-wrap:wrap;gap:8px}
 .peel{position:absolute;z-index:3;left:clamp(16px,2.6vw,38px);bottom:26px;display:flex;flex-wrap:wrap;gap:8px}
 .room .peel button{display:flex;align-items:center;gap:9px}.peel button::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid #cfc8bc}.peel button[aria-pressed=true]::before{background:#f3cf9d;border-color:#f3cf9d}.room .peel button[aria-pressed=false]{color:#cfc8bc}
