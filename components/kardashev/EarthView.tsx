@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from './icons';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { kardashev, scaleAt, stateAt, wattsOf, yearAt, yearText } from '@/lib/kardashev';
@@ -74,7 +75,7 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
+function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, string, () => void, string])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
@@ -82,10 +83,10 @@ function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (rea
   }, [open]);
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
-      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
-      {road && <button type="button" onClick={onRoad}>Pause</button>}
-      {open && <ul>{places.map(([n, line, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><b>{n}</b>{line}</button></li>)}</ul>}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}><Icon n="explore" />Explore</button>
+      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}><Icon n="people" />{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
+      {road && <button type="button" onClick={onRoad}><Icon n="pause" />Pause</button>}
+      {open && <ul>{places.map(([n, line, go, icon]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}><i><Icon n={icon} /></i><b>{n}</b><span>{line}</span></button></li>)}</ul>}
     </nav>
   );
 }
@@ -352,7 +353,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onAt={m => { setPlaying(false); setMoment(m); }} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
       {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
-      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({})], ['Life on Earth', 'Your cousins, one arm, food webs, change', () => setLab({})], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars')], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale')], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes')], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet')]]} />}
+      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', 'Walk round them in 3D', () => setZoo({}), 'animals'], ['Life on Earth', 'Your cousins, one arm, food webs, change', () => setLab({}), 'life'], ['The planets through time', 'From their birth to the end of the Sun', () => goWorld('mars'), 'planets'], ['The galaxy', 'Fly out among the stars', () => flyOut({ far: true }), 'galaxy'], [road ? 'Pause the road to 3' : 'Play the road to 3', now < 2 ? 'From today, by itself: one possible future' : 'One possible future, by itself', pressPlay, 'road'], ['The smallest and the largest', 'From the Planck length to outside the universe', () => setPaper('scale'), 'scale'], ['Homes in space', 'Walk round them, or lay Hanoi and Vietnam beside them', () => setPaper('homes'), 'homes'], ['Why is it so quiet?', 'Where is everybody? The answers, and the searches', () => setPaper('quiet'), 'quiet']]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onClose={() => setZoo(null)} />}
       {paper === 'homes' && <Homes onClose={() => setPaper(null)} />}
       {paper === 'scale' && <Scale onClose={() => setPaper(null)} />}

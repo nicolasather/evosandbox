@@ -19,10 +19,10 @@
 .fig b { flex: none; font: 400 30px/1 var(--fs-display, serif); color: #f3cf9d; }
 .card .more { margin-top: 12px; font-size: 15px; line-height: 1.48; color: #f4f0e8; }
 .acts { position: sticky; bottom: -18px; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px -22px 0; padding: 12px 22px; background: rgb(12, 12, 15); }
-.acts button { min-height: 42px; padding: 8px 15px; font: 700 14.5px var(--fs-ui); color: #1a1409; background: #f3cf9d; border: 1px solid #f3cf9d; cursor: pointer; }
-.acts button:hover { background: #ffe2b8; }
+.acts button { min-height: 42px; padding: 8px 15px; font: 700 14.5px var(--fs-ui); color:#1a1409;background:var(--sg);border-color:transparent;border:1px solid transparent;border-radius:99px;box-shadow:var(--sgs); cursor: pointer; }
+.acts button:hover { background:var(--sg2); }
 .acts .back { color: #fffaf0; background: transparent; border-color: rgba(233, 229, 221, .5); }
-.acts .back:hover { background: rgba(243, 207, 157, .2); border-color: #f3cf9d; }
+.acts .back:hover { background:var(--sb2);border-color:var(--sl2); }
 .acts button:focus-visible, .pic a:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
 .card .note { margin-top: 12px; font-size: 13px; color: #cfc9be; }
 @keyframes come { from { transform: scale(1.35); } to { transform: none; } }

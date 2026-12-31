@@ -660,8 +660,8 @@ html.mode-enter body>:not(script):not(.cg):not(#toasts){animation:modeIn 1.4s cu
        colour for colour's sake. Everything here overrides sections 4–5 above.
    ========================================================================== */
 
-/* ── sharp controls: no round buttons anywhere ─────────────────────────── */
-button:not([class*="slot"]):not([class*="dot"]):not([class*="tick"]),.icon-btn,.btn,.begin,.begin-alt,.intro-skip,input,select,textarea,
+/* ── sharp controls: no round buttons on the bench. Over the sky (the Earth tab and all that opens from it) they are round: _sky.css ── */
+:root:not([data-earth]) button:not([class*="slot"]):not([class*="dot"]):not([class*="tick"]),.icon-btn,.btn,.begin,.begin-alt,.intro-skip,input,select,textarea,
 .hub-range,.searchbox,.dk-btn,.cg-key,.tile,[role="button"]{border-radius:0!important}
 .tile::before,.tile::after,.dock .tile,.util .icon-btn{border-radius:0}
 

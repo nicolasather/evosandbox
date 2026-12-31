@@ -3,7 +3,7 @@
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 .box header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .box h3{margin:0;font:400 25px/1.1 var(--fs-display);color:#f3cf9d}
-.box button{min-height:32px;padding:4px 12px;font:600 14px var(--fs-ui);color:#fffaf0;background:none;border:1px solid rgba(243,207,157,.42);cursor:pointer}
+.box button{min-height:32px;padding:4px 12px;font:600 14px var(--fs-ui);color:#fffaf0;background:var(--sb);border:1px solid var(--sl);border-radius:99px;box-shadow:var(--ss);transition:background .18s,border-color .18s;cursor:pointer}
 .box button:hover{border-color:#f3cf9d}.box button:focus-visible{outline:2px solid #fffaf0;outline-offset:2px}
 .box p{margin:0}
 .year{margin-top:4px!important;font-size:15px;color:#ebe6dc}.year b{color:#fffaf0}
