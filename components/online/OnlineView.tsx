@@ -66,7 +66,7 @@ function Track({ r }: { r: Race }) {
 function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
   const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
   const behind = r.left !== null && r.theirLeft !== null && r.left - r.theirLeft >= BEHIND, dust = past >= DUST_FROM_MS && (r.dust === 0 || (r.dust === 1 && behind));
-  const crate: Box | undefined = r.crates.find(c => !c.open && past >= c.at && !r.claiming), series = r.series.w + r.series.l + r.series.d > 0;
+  const crate: Box | undefined = r.crates.find(c => !c.open && past >= c.at && !r.claiming && c.of.some(id => !r.have.includes(id))), series = r.series.w + r.series.l + r.series.d > 0;
   return (
     <header className="on-hud" data-wb-avoid>
       <div className="on-hud-side">
