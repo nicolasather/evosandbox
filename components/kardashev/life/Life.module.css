@@ -22,6 +22,7 @@
 .links button:hover,.chips button:hover{background:var(--sb2);border-color:var(--sl2)}
 .links .main{color:#1a1409;background:var(--sg);border-color:transparent}
 .links .main:hover{background:var(--sg2)}
+.links .go{padding:6px 16px 7px;color:#1a1409;font-weight:700;background:linear-gradient(#ffe0b4,#eebf83);border:1px solid #f3cf9d;border-radius:9px;box-shadow:inset 0 1px rgba(255,255,255,.55),0 3px 0 #8a6334;cursor:pointer}.links .go::after{content:'→';margin-left:8px;font-weight:400}.links .go:hover{background:linear-gradient(#ffecd0,#f6cd97)}.links .go:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6334}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0 0;font-size:13.5px;color:#ebe6dc}
 .chips button{min-height:30px;padding:3px 10px;font-size:13.5px}
 .chips i{font-style:normal}
