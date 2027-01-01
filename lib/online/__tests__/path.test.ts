@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import { headStart } from '../path';
-import { KIT_MOST, LADDER, rungOf, SHELF, titleOf, worth } from '../ladder';
+import { KIT_MOST, LADDER, nextRank, rankOf, rungOf, SHELF, worth } from '../ladder';
 import { draw, provesGoal, provesLeft } from '../server';
 import { fitPaths, keepPaths, nameMark } from '../table';
 import { recipeIndex } from '@/lib/recipe-index';
@@ -47,9 +47,11 @@ test('something far away: both are handed what the last things are made of, and 
 
 test('the lengths one can choose, and what they are worth', () => {
   expect([2, 3, 9, 10, 19, 20, 59, 60, 5000].map(n => LADDER[rungOf(n)]?.id)).toEqual([undefined, 'm3', 'm3', 'm5', 'm5', 'm8', 'm8', 'm10', 'm10']);
-  for (let i = 1; i < LADDER.length; i++) { const [a, b] = [LADDER[i - 1], LADDER[i]]; expect(b.points / b.minutes).toBeGreaterThan(a.points / a.minutes); expect(b.steps).toBeGreaterThan(a.steps); }
-  expect([worth(LADDER[2], 'w'), worth(LADDER[2], 'd'), worth(LADDER[2], 'l'), worth(LADDER[2], 'w', true), worth(null, 'w')]).toEqual([4, 2, 0, 1, 0]);
-  expect([0, 4, 5, 500].map(titleOf)).toEqual(['Gatherer', 'Gatherer', 'Toolmaker', 'Star sailor']);
+  for (let i = 1; i < LADDER.length; i++) { const [a, b] = [LADDER[i - 1], LADDER[i]]; expect(b.win).toBeGreaterThan(a.win); expect(b.draw).toBeGreaterThan(a.draw); expect(b.loss).toBeGreaterThanOrEqual(a.loss); expect(b.steps).toBeGreaterThan(a.steps); }
+  expect([worth(LADDER[2], 'w'), worth(LADDER[2], 'd'), worth(LADDER[2], 'l'), worth(LADDER[2], 'w', true), worth(null, 'w')]).toEqual([5, 3, -2, 1, 0]);
+  expect(LADDER.map(r => [-r.loss, r.draw, r.win])).toEqual([[-1, 1, 2], [-1, 2, 3], [-2, 3, 5], [-2, 4, 6]]);
+  expect([0, 4, 5, 15, 29, 30, 35, 45, 179, 180, 999].map(p => rankOf(p).full)).toEqual(['Gatherer III', 'Gatherer III', 'Gatherer II', 'Gatherer I', 'Gatherer I', 'Toolmaker III', 'Toolmaker II', 'Toolmaker I', 'Star sailor I', '5 y/o', '5 y/o']);
+  expect([nextRank(15)?.full, nextRank(15)?.from, nextRank(165)?.full, nextRank(180)]).toEqual(['Toolmaker III', 30, '5 y/o', null]);
 });
 
 const seeded = () => { let n = 0.017; return () => (n = (n * 9301 + 0.4929) % 1); };

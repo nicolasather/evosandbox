@@ -365,11 +365,13 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 - **Cho dễ nghĩ (31/12/2026, chủ dự án bỏ thùng đồ và ném bụi, chỉ chỉnh thời gian và hình ảnh):** ghép xong trong 0,36 giây (chơi đơn tới 2,2 giây); bấm hai món thì chúng tự ghép như chơi đơn; bấm gợi ý thì hai món tự ghép; kho là một tờ 7 hàng thấy đủ 20 món, món nào nằm yên chỗ đó, món mới nằm vào chỗ món vừa bỏ; món của gợi ý được gạch chân trong kho; thẻ báo món mới nói luôn có gần đích hơn không; gợi ý hiện dưới thanh trên nên không đẩy bàn; trận có bộ đồ khởi đầu được xem đồ 10 giây; đồng hồ chỉ nháy 10 giây cuối; cảnh nền lùi lại trong lúc đua.
 - **Mặt cười:** 5 khuôn mặt gửi cho đối thủ, không có chữ.
 - **Đổi món:** trong 30 giây đầu, cả hai cùng bấm thì đổi sang món khác cùng độ dài, một lần mỗi trận.
-- **Sau trận:** điểm cộng, tỷ số của hai người, và một đường ghép mẫu. Món thắng được hiện ở mục "Won by you". Điểm cho ra danh xưng (`TITLES`).
+- **Sau trận:** điểm cộng hoặc trừ, tỷ số của hai người, và một đường ghép mẫu. Món thắng được hiện ở mục "Won by you".
+- **Điểm (chủ dự án, 01/01/2027):** thua/hòa/thắng theo độ dài trận: 3 phút -1/1/2, 5 phút -1/2/3, 8 phút -2/3/5, 10 phút -2/4/6 (`lib/online/ladder.ts`). Bỏ cuộc tính là thua; đối thủ bỏ thì người ở lại được 1 điểm. Điểm không xuống dưới 0.
+- **Bậc:** Gatherer, Toolmaker, Farmer, Smith, Engineer, Star sailor, mỗi bậc III, II, I (III lên II 5 điểm, II lên I 10, I lên III của bậc sau 15); trên cùng là "5 y/o" từ 180 điểm, không chia. Huy hiệu (`components/online/Badge.tsx`) hiện khi vào trận, tính từ điểm mà hai bên vốn đã gửi cho nhau.
 - **Từ 3 người (31/12/2026, chủ dự án yêu cầu):** cùng luật với trận 2 người, thêm:
   - Người lạ: vào chung trận cùng độ dài, tối đa 8 người, bắt đầu 15 giây sau khi có người thứ 3 (đủ 8 thì chạy ngay). Bạn bè, lớp học: phòng bằng mã, tối đa 30 người, người mở phòng bấm bắt đầu khi có từ 3 người; người đó đi thì số nhỏ kế tiếp được bấm.
   - Xếp hạng: ai làm ra món thì có hạng ngay, người khác đua tiếp tới hết giờ. Hết giờ thì xếp theo số bước còn lại (trọng tài kiểm), bằng nhau thì chung hạng.
-  - W/D/L: nhất là thắng, bét là thua, ở giữa hoặc chung hạng là hòa, bỏ cuộc là thua. Điểm: nhất gấp đôi điểm của trận, nhì đủ điểm, ba một nửa, bét 0 (`lib/online/crowd.ts`).
+  - W/D/L: nhất là thắng, bét là thua, ở giữa hoặc chung hạng là hòa, bỏ cuộc là thua. Điểm theo đó, cùng bảng với trận 2 người (`lib/online/crowd.ts`).
   - Gợi ý: một người xin thì cả phòng cùng có. Người khác xin tiếp được sau 30 giây, người vừa xin thì chờ đủ 1 phút; trận 10 phút mỗi người cũng xin tối đa 9, nhận tối đa 18. Đổi món: hơn một nửa bấm trong 30 giây đầu.
   - Mất mạng quá 30 giây thì coi như đã rời. Chơi lại: tự chạy khi mọi người đua tới cùng đã quay lại.
   - Mỗi người chỉ là một con số; không có mặt cười. Trình duyệt hỏi máy chủ 0,9 tới 3 giây một lần, càng đông càng thưa; cùng lúc tối đa 300 chỗ ngồi. Máy chủ: `supabase/online/0007_crowd.sql` (bảng `online_crowds`, `online_crowd_seats`, hàm `online_crowd_*`, `online_enter`).

@@ -1,35 +1,29 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Glyph } from '../Glyph';
+import { RankArt } from './Badge';
 import type { Engine } from '@/lib/engine';
 import { fetchGuide } from '@/lib/online/fetchGuide';
-import { LADDER, NEAR, rungOf, TITLES, type Rung } from '@/lib/online/ladder';
+import { LADDER, NEAR, nextRank, rankFrom, rankOf, RANKS, rungOf, type Rung } from '@/lib/online/ladder';
 
 /* The head of the first screen of the Online tab: the ladder of ranks with the player on it, and examples of what a race of the chosen length
    asks for (owner, 01/01/2027: more to look at, no filler lines). Nothing here is sent anywhere. */
 
-/** a thing of the catalogue that stands for each rank, in the order of TITLES */
-const RANK_ART = ['stone', 'handaxe', 'agriculture', 'bronze', 'gear', 'satellite'];
-
 export function Ranks({ engine, points, worth }: { engine: Engine; points: number; /** what winning the chosen race adds */ worth: number }) {
-  const now = TITLES.reduce((k, [from], i) => (points >= from ? i : k), 0), next = TITLES[now + 1];
-  const need = next ? next[0] - points : 0;
+  const now = rankOf(points), next = nextRank(points);
+  const need = next ? next.from - points : 0;
   return (
     <header className="on-top">
       <h2 className="sr-only">Online race</h2>
       <ol className="on-ranks" aria-label="Ranks">
-        {TITLES.map(([from, title], i) => {
-          const node = engine.get(RANK_ART[i]);
-          return (
-            <li key={title} data-at={i < now ? 'passed' : i === now ? 'now' : 'ahead'} aria-current={i === now ? 'step' : undefined}>
-              <span className="on-rank-art">{node && <Glyph node={node} />}</span>
-              <b>{title}</b><small className="num">{from} {from === 1 ? 'point' : 'points'}</small>
-            </li>
-          );
-        })}
+        {RANKS.map((name, i) => (
+          <li key={name} data-rank={i} data-at={i < now.at ? 'passed' : i === now.at ? 'now' : 'ahead'} aria-current={i === now.at ? 'step' : undefined}>
+            <span className="on-rank-art"><RankArt engine={engine} rank={i} /></span>
+            <b>{i === now.at ? now.full : name}</b><small className="num">{rankFrom(i)} {rankFrom(i) === 1 ? 'point' : 'points'}</small>
+          </li>
+        ))}
       </ol>
-      <p className="on-lead">{!next ? 'The highest rank there is' : worth >= need ? <>Win this one to become <b>{next[1]}</b></> : <><b className="num">{need}</b> {need === 1 ? 'point' : 'points'} to <b>{next[1]}</b></>}</p>
+      <p className="on-lead">{!next ? 'The highest rank there is' : worth >= need ? <>Win this one to become <b>{next.full}</b></> : <><b className="num">{need}</b> {need === 1 ? 'point' : 'points'} to <b>{next.full}</b></>}</p>
     </header>
   );
 }

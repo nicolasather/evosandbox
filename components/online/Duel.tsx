@@ -6,7 +6,7 @@ import { Glyph } from '../Glyph';
 import type { CharacterId } from '@/lib/characters/types';
 import type { Engine } from '@/lib/engine';
 import { ARENA_IDS } from '@/lib/online/arena';
-import { titleOf } from '@/lib/online/ladder';
+import { Badge } from './Badge';
 import type { Card } from '@/lib/online/record';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 const REEL_MS = 170;
 
 /** What someone has won so far, as one bar: won, drawn, lost. */
-function Tally({ card, bare }: { card: Card; /** the rank and its points stand elsewhere */ bare?: boolean }) {
+function Tally({ engine, card, bare }: { engine: Engine; card: Card; /** the rank and its points stand elsewhere */ bare?: boolean }) {
   const all = card.w + card.d + card.l;
   return (
     <>
@@ -25,20 +25,20 @@ function Tally({ card, bare }: { card: Card; /** the rank and its points stand e
         <div data-k="w"><dt>Wins</dt><dd className="num">{card.w}</dd></div><div data-k="d"><dt>Draws</dt><dd className="num">{card.d}</dd></div><div data-k="l"><dt>Losses</dt><dd className="num">{card.l}</dd></div>
       </dl>
       <i className="on-tallybar" aria-hidden="true">{all > 0 && (['w', 'd', 'l'] as const).map(k => card[k] > 0 && <u key={k} data-k={k} style={{ flexGrow: card[k] }} />)}</i>
-      {!bare && <p className="on-k"><b>{titleOf(card.p)}</b> <span className="num">{card.p}</span> {card.p === 1 ? 'point' : 'points'}</p>}
+      {!bare && <><Badge engine={engine} points={card.p} /><p className="on-k"><span className="num">{card.p}</span> {card.p === 1 ? 'point' : 'points'}</p></>}
       <p className="on-k">Kardashev <b className="num">{card.k.toFixed(3)}</b></p>
     </>
   );
 }
 
-export function Seat({ who, card, char, mood, side, search, bare }: { bare?: boolean; who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
+export function Seat({ engine, who, card, char, mood, side, search, bare }: { engine: Engine; bare?: boolean; who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
   return (
     <section className="on-seat" data-side={side} data-empty={!card || undefined} data-search={search || undefined} data-mood={mood}>
       <div className="on-stool" ref={el => { const rig = el?.querySelector<HTMLElement>('.crew-rig'); if (!rig) return; if (mood) rig.dataset.face = mood; else delete rig.dataset.face; }}>
         {card ? <CharacterRig id={char} size={150} /> : <span className="on-ghost" aria-hidden="true">?</span>}
       </div>
       <h3>{who}</h3>
-      {card && <Tally card={card} bare={bare} />}
+      {card && <Tally engine={engine} card={card} bare={bare} />}
     </section>
   );
 }

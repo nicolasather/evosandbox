@@ -14,10 +14,10 @@ test('the first wins, the last loses, all between draw; sharing a place is a dra
   const level = [p(1, 1, { ties: 2 }), p(2, 1, { ties: 2 }), p(3, 3)]; expect(level.map(x => outcomeIn(level, x))).toEqual(['d', 'd', 'l']);
   const left = [p(1, 1), p(2, 2), p(3, 3, { gone: true })]; expect(left.map(x => outcomeIn(left, x))).toEqual(['w', 'd', 'l']);
 });
-test('points: twice the worth, the worth, half of it, then nothing; never any for the last; one when everybody else just left', () => {
-  const m10 = LADDER[3], all = [1, 2, 3, 4, 5].map(n => p(n, n)); expect(all.map(x => pointsIn(m10, all, x))).toEqual([12, 6, 3, 0, 0]);
-  const three = [1, 2, 3].map(n => p(n, n)); expect(three.map(x => pointsIn(LADDER[0], three, x))).toEqual([2, 1, 0]);
-  const lone = [p(1, 1), p(2, 2, { gone: true, ties: 2 }), p(3, 2, { gone: true, ties: 2 })]; expect(alone(lone, lone[0])).toBe(true); expect(lone.map(x => pointsIn(m10, lone, x))).toEqual([1, 0, 0]);
+test('points as between two: first has won, last has lost, between is a draw; one when everybody else just left', () => {
+  const m10 = LADDER[3], all = [1, 2, 3, 4, 5].map(n => p(n, n)); expect(all.map(x => pointsIn(m10, all, x))).toEqual([6, 4, 4, 4, -2]);
+  const three = [1, 2, 3].map(n => p(n, n)); expect(three.map(x => pointsIn(LADDER[0], three, x))).toEqual([2, 1, -1]);
+  const lone = [p(1, 1), p(2, 2, { gone: true, ties: 2 }), p(3, 2, { gone: true, ties: 2 })]; expect(alone(lone, lone[0])).toBe(true); expect(lone.map(x => pointsIn(m10, lone, x))).toEqual([1, -2, -2]);
 });
 test('small things: how often is asked, the names of the places, the order', () => {
   expect([2, 3, 8, 30].map(pauseFor)).toEqual([900, 900, 2000, 3000]); expect([1, 2, 3, 4, 11, 12, 21, 22].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '21st', '22nd']);
@@ -45,4 +45,10 @@ test('a crowd that waits: only whoever opened the room can start it; a reload co
   one.c.start(); await flush(); expect(ops).toContain('begin'); w = { ...w, host: false }; await jest.advanceTimersByTimeAsync(900); await flush(); one.c.start(); expect(ops.filter(o => o === 'begin')).toHaveLength(1); one.c.stop();
   w = { ...base, target: at('boat'), seat: 1, hints: 1, players: [p(1, 2), p(2, 1, { left: 0, took: 5 }), p(3, 3)] }; const two = make(answer); void two.c.resume(); await flush(); await jest.advanceTimersByTimeAsync(1); await flush();
   expect(two.c.state).toMatchObject({ phase: 'racing', crowd: { seat: 1 }, theirLeft: 0 }); expect(two.c.state.hints).toHaveLength(1); two.c.leave(); expect(record.get().l).toBe(1);
+});
+
+test('points never go below zero, and a race counted once answers the same again', () => {
+  expect(record.add('l', 'first', -2)).toBe(0); expect(record.get().p).toBe(0);
+  expect(record.add('w', 'second', 3)).toBe(3); expect(record.add('l', 'third', -2)).toBe(-2);
+  expect([record.add('l', 'third', -2), record.get().p, record.get().l]).toEqual([-2, 1, 2]);
 });

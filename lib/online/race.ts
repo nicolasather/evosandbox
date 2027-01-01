@@ -186,7 +186,7 @@ export class RaceClient {
   /** Give up the seat and go back to the start of the tab. */
   leave = () => {
     const seat = this.seat, over = this.state.phase === 'done';
-    if (seat && this.state.phase === 'racing') record.add('l', seat.key);
+    if (seat && this.state.phase === 'racing') record.add('l', seat.key, worth(rungById(this.state.rung), 'l'));
     this.fresh(); this.seat = null; this.keep();
     this.state = lobby(); this.set({});
     if (seat && !over) void this.send({ op: 'leave', ...seat }).catch(() => {});
@@ -365,14 +365,13 @@ export class RaceClient {
     if (w.status === 'playing') p.phase = 'racing';
     if (all && mine && (w.status === 'done' || mine.took != null)) {
       this.over = w.status === 'done';
-      const o = outcomeIn(all, mine), points = pointsIn(rungById(w.rung), all, mine);
-      if (this.seat) record.add(o, this.seat.key, points, this.state.target);
+      const o = outcomeIn(all, mine), raw = pointsIn(rungById(w.rung), all, mine), points = this.seat ? record.add(o, this.seat.key, raw, this.state.target) : raw;
       this.keep();
       Object.assign(p, { phase: 'done', won: o === 'd' ? null : o === 'w', gone: alone(all, mine), timeUp: mine.took == null, points, took: w.took ?? 0, claiming: false });
     } else if (w.status === 'done') {
       this.over = true;
-      const o = w.won == null ? 'd' : w.won ? 'w' : 'l', left = w.reason === 'left', points = worth(rungById(w.rung), o, left);
-      if (this.seat) record.add(o, this.seat.key, points, left ? null : this.state.target);
+      const o = w.won == null ? 'd' : w.won ? 'w' : 'l', left = w.reason === 'left', raw = worth(rungById(w.rung), o, left);
+      const points = this.seat ? record.add(o, this.seat.key, raw, left ? null : this.state.target) : raw;
       if (this.seat && this.counted !== this.seat.match) { this.counted = this.seat.match; this.series = { ...this.series, [o]: this.series[o] + 1 }; }
       this.keep();
       Object.assign(p, { phase: 'done', won: w.won ?? null, gone: left, timeUp: w.reason === 'time', points, series: this.series, took: w.took ?? 0, claiming: false });

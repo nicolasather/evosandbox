@@ -299,7 +299,7 @@
 .on-standing li[data-still]{color:var(--bone-2)}
 .on-hud-who .on-hud-place{font:500 26px/1 var(--fs-display)}
 /* the head of the first screen: the ranks in a row, the player's own one lit (components/online/Lobby.tsx) */
-.on-ranks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,760px);margin:0;padding:0;list-style:none}
+.on-ranks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,760px);margin:0;padding:0;list-style:none}
 .on-top:has(.on-ranks){width:100%;gap:10px}
 .on-ranks li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--bone-3)}
 .on-ranks li::before{content:"";position:absolute;top:28px;right:50%;width:100%;height:2px;background:var(--line-2)}
@@ -318,3 +318,37 @@
 .on-page h3.on-example{min-height:1.1em;max-width:min(320px,80vw);font-size:clamp(20px,2.2vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:onIn .35s ease-out both}
 @media (max-width:820px){.on-ranks small,.on-ranks li:not([data-at=now]) b{display:none}.on-rank-art{width:42px;height:42px}.on-rank-art :is(.glyph-host,svg){width:26px;height:26px}.on-ranks li::before{top:21px}}
 @media (max-height:900px){.on-page[data-phase=lobby]{padding-top:12px}.on-page[data-phase=lobby] .on-dial{width:clamp(140px,21vh,230px)}.on-rank-art{width:46px;height:46px}.on-rank-art :is(.glyph-host,svg){width:30px;height:30px}.on-ranks li::before{top:23px}.on-ranks small{display:none}}
+
+/* the colour of each rank, for the ladder and the badges */
+[data-rank="0"]{--rank:#a89a82}[data-rank="1"]{--rank:#c98a52}[data-rank="2"]{--rank:#6fb35a}[data-rank="3"]{--rank:#8aa4c0}[data-rank="4"]{--rank:#dcab3c}[data-rank="5"]{--rank:#9b87f5}[data-rank="6"]{--rank:#ff6f91}
+.on-ranks li[data-at=now] .on-rank-art{border-color:var(--rank);color:color-mix(in srgb,var(--rank) 80%,var(--bone))}
+/* a badge: a shield in the colour of the rank, the step under it */
+.on-badge{display:inline-grid;justify-items:center;gap:2px;line-height:1.15;vertical-align:middle}
+.on-badge>i{display:grid;width:52px;height:58px;padding:3px;box-sizing:border-box;background:var(--rank);clip-path:polygon(50% 0,100% 16%,100% 66%,50% 100%,0 66%,0 16%)}
+.on-badge>i>span{display:grid;place-items:center;background:var(--ink-1);color:color-mix(in srgb,var(--rank) 70%,var(--bone));clip-path:polygon(50% 0,100% 16%,100% 66%,50% 100%,0 66%,0 16%)}
+.on-badge>i :is(.glyph-host,svg){display:block;width:30px;height:30px}
+.on-badge em{margin-top:-11px;position:relative;z-index:1;padding:0 6px;font:700 12px/1.35 var(--fs-mono);font-style:normal;letter-spacing:.08em;background:var(--rank);color:#17130d}
+.on-badge b{font-size:14px;font-weight:600;color:var(--bone)}
+.on-badge[data-small]>i{width:28px;height:31px;padding:2px}
+.on-badge[data-small]>i :is(.glyph-host,svg){width:17px;height:17px}
+.on-badge[data-small] em{margin-top:-8px;padding:0 3px;font-size:9px}
+.on-hud-who .on-badge{align-self:center}
+.on-group li{position:relative;margin-bottom:22px}
+.on-group li .on-badge{position:absolute;top:calc(100% + 2px);left:50%;translate:-50% 0}
+.on-standing .on-badge{float:left;margin-right:8px}
+/* what a race does to the points: lost in red, drawn in grey, won in green */
+.on-stakes{display:inline-flex;align-items:flex-start;justify-content:center;gap:7px}
+.on-stakes s{text-decoration:none;color:var(--bone-3);font-size:17px}
+.on-stakes>span{display:grid;justify-items:center;line-height:1.15}
+.on-stakes b{font-size:19px;font-weight:700;color:inherit}
+.on-stakes small{font-size:11px;font-weight:500;color:var(--bone-3);font-family:var(--fs-ui)}
+.on-stakes [data-k=l]{color:color-mix(in srgb,#f0504f 82%,var(--bone))}
+.on-stakes [data-k=d]{color:var(--bone-2)}
+.on-stakes [data-k=w]{color:color-mix(in srgb,#35b56a 82%,var(--bone))}
+.on-stakes b{color:inherit!important}
+.on-hud-goal .on-stakes{justify-content:flex-end}
+.on-hud-goal .on-stakes b{font-size:14px}
+.on-hud-goal .on-stakes small{display:none}
+.on-won b[data-k=w]{color:color-mix(in srgb,#35b56a 82%,var(--bone))}
+.on-won b[data-k=l]{color:color-mix(in srgb,#f0504f 82%,var(--bone))}
+@media (max-width:820px){.on-ranks li:not([data-at=now]) .on-rank-art{width:36px;height:36px}.on-stakes small{display:none}}

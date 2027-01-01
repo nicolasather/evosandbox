@@ -1,6 +1,6 @@
 /* A RACE OF THREE AND MORE — who stands where, and what that is worth. The same race as between two (lib/online/race.ts): one item, the same pieces,
    the same hints. Whoever makes it has a place at once, and the others race on for the next one. Pure. */
-import type { Rung } from './ladder';
+import { worth, type Rung } from './ladder';
 import type { Card, Outcome } from './record';
 
 export interface Player {
@@ -25,12 +25,9 @@ export function outcomeIn(all: readonly Player[], me: Player): Outcome {
 }
 /** Everybody else went away before anybody was there. */
 export const alone = (all: readonly Player[], me: Player): boolean => me.took === null && !me.gone && all.every(p => p === me || p.gone);
-/** The first gets twice what the race is worth, the second all of it, the third half, the last nothing. */
+/** The same points as between two: the first has won, the last has lost, everybody between has a draw. */
 export function pointsIn(rung: Rung | null, all: readonly Player[], me: Player): number {
-  if (!rung || me.gone) return 0;
-  if (alone(all, me)) return 1;
-  const at = me.place + me.ties - 1; if (at >= all.length) return 0;
-  return at === 1 ? rung.points * 2 : at === 2 ? rung.points : at === 3 ? Math.floor(rung.points / 2) : 0;
+  return worth(rung, outcomeIn(all, me), alone(all, me));
 }
 /** How often each browser asks: less often the more there are, so that a full room costs the referee little. */
 export const pauseFor = (players: number): number => Math.min(3000, Math.max(900, players * 250));

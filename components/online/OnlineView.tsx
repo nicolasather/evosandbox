@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { Glyph } from '../Glyph';
+import { Badge } from './Badge';
 import { Group, Standing } from './Crowd';
 import { Dial, Seat } from './Duel';
 import { Ranks, useExample } from './Lobby';
 import { RaceBoard } from './RaceBoard';
+import { Stakes } from './Stakes';
 import { WarmUp } from './WarmUp';
 import { crewStore } from '@/lib/characters/store';
 import type { CharacterId } from '@/lib/characters/types';
@@ -46,8 +48,8 @@ function Meanwhile({ waited, seed, room }: { waited: number; seed: number; room?
 const short = (c: Card) => `${c.w}W ${c.d}D ${c.l}L`;
 /** the next few that can be made; the others follow as these are done */
 const HINTS_SHOWN = 3;
-const pts = (n: number) => `${n} ${n === 1 ? 'point' : 'points'}`;
-const worthOf = (id: Rung['id'] | null) => rungById(id)?.points ?? 0;
+const pts = (n: number) => `${n} ${Math.abs(n) === 1 ? 'point' : 'points'}`;
+const winOf = (id: Rung['id'] | null) => rungById(id)?.win ?? 0;
 /** the length somebody chose last, kept for the next time */
 const LENGTH_KEY = 'evo.online.length';
 const MANY_KEY = 'evo.online.many';
@@ -72,14 +74,14 @@ function Track({ r }: { r: Race }) {
 }
 
 /** The strip over the bench: you, the thing to be made with the number of steps left in the middle, the other one. */
-function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
+function Strip({ engine, r, me, now, item, name, race, line }: { engine: Engine; r: Race; me: Card; now: number; item: (id: string) => ReactNode; name: (id: string) => string; race: RaceClient; line: string | null }) {
   const past = now - r.startAt, over = r.limit - past, wait = Math.max(0, r.hintAt - now), swapping = r.round === 1 && past < SWAP_MS;
   const c = r.crowd, mine = c?.players.find(p => p.no === c.seat), there = c?.players.filter(p => !p.gone) ?? [], want = there.filter(p => p.swap).length, need = Math.floor(there.length / 2) + 1, home = c?.players.filter(p => p.took !== null).length ?? 0;
   const series = r.series.w + r.series.l + r.series.d > 0;
   return (
     <header className="on-hud" data-wb-avoid>
       <div className="on-hud-side">
-        <div className="on-hud-who"><b>You</b><span className="num">{short(me)}</span></div>
+        <div className="on-hud-who"><Badge engine={engine} points={me.p} small /><b>You</b><span className="num">{short(me)}</span></div>
         <div className="on-hud-do">
           <button type="button" className="on-btn on-hint" disabled={wait > 0 || r.claiming} onClick={race.ask} style={{ '--full': `${Math.max(0, 1 - wait / (c && r.hinted && !r.hintMine ? CROWD_HINT_MS : HINT_MS)) * 100}%` } as React.CSSProperties}>
             {wait > 0 ? <>Hint in <span className="num">{Math.ceil(wait / 1000)}</span></> : c ? 'Hint for all' : 'Hint for both'}
@@ -87,7 +89,7 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
         </div>
       </div>
       <div className="on-hud-mid">
-        <div className="on-hud-goal"><div><p>{pts(worthOf(r.rung))}</p><h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
+        <div className="on-hud-goal"><div>{rungById(r.rung) && <Stakes rung={rungById(r.rung)!} />}<h2 data-long={(r.target && name(r.target).length > 22) || undefined}>{r.target && name(r.target)}</h2></div><div className="on-hud-art">{r.target && item(r.target)}</div></div>
         <p className="on-hud-left" data-testid="race-left" aria-label={`${r.left ?? 'Unknown number of'} steps left`}><b className="num" key={r.left}>{r.left ?? '?'}</b><span>{r.left === 1 ? 'step left' : 'steps left'}</span></p>
         <p className="on-hud-time num" role="timer" data-last={over <= FINAL_MS ? 'final' : over <= LAST_MS || undefined}>{clock(over)}</p>
       </div>
@@ -95,7 +97,7 @@ function Strip({ r, me, now, item, name, race, line }: { r: Race; me: Card; now:
         <div className="on-hud-who">
           {r.face !== null && now < r.faceUntil && <span className="on-said" role="status" aria-label={`They say: ${FACE_LIST[r.face]?.name}`} key={r.faceUntil}><Face n={r.face} /></span>}
           {c ? <><b className="on-hud-place">{ordinal(mine?.place ?? 1)}</b><span>of {c.players.length}</span><span className="on-hud-theirs">{home > 0 ? <><b className="num" key={home}>{home}</b> made it</> : <>{mine?.place === 1 ? 'next' : 'best'} has <b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</>}</span></>
-            : <><b>Them</b><span className="num">{short(r.them)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></>}</div>
+            : <><Badge engine={engine} points={r.them.p} small /><b>Them</b><span className="num">{short(r.them)}</span><span className="on-hud-theirs"><b className="num" key={r.theirLeft}>{r.theirLeft ?? '?'}</b> left</span></>}</div>
         <div className="on-hud-do">
           {series && <span className="on-series num" title="Races with this player">{r.series.w} : {r.series.l}</span>}
           {swapping && <button type="button" className="on-btn" data-call={r.swapTheirs || undefined} disabled={r.swapMine} onClick={race.swap}>{c ? (r.swapMine ? `Another item, ${want} of ${need} want it` : r.swapTheirs ? `Another item? ${want} of ${need} want it` : 'Another item') : r.swapMine ? 'Asked for another item' : r.swapTheirs ? 'They want another item. Agree' : 'Another item'}</button>}
@@ -187,7 +189,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
             : null;
     return (
       <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
-        {active && <RaceBoard key={r.round} db={engine.db} race={race} have={r.have} next={r.next} hinted={ready} hud={<Strip r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
+        {active && <RaceBoard key={r.round} db={engine.db} race={race} have={r.have} next={r.next} hinted={ready} hud={<Strip engine={engine} r={r} me={me} now={now} item={item} name={name} race={race} line={line} />} />}
         {active && !r.crowd && <Faces race={race} />}
       </div>
     );
@@ -200,7 +202,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   return (
     <section className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
       <div className="on-page" data-phase={looking ? 'looking' : room ? 'room' : counting ? 'meet' : r.phase === 'done' ? 'done' : 'lobby'}>
-        {lobby && <Ranks engine={engine} points={me.p} worth={worthOf(rung)} />}
+        {lobby && <Ranks engine={engine} points={me.p} worth={winOf(rung)} />}
         {looking && <header className="on-top"><h2>{c ? 'Looking for players' : 'Looking for an opponent'}</h2>{c && <p className="on-lead num">{opens === null ? `${c.players.length} here. It starts with ${FEWEST}` : `${c.players.length} here. It starts in ${opens}`}</p>}</header>}
         {room && <header className="on-top"><h2>{c ? 'The room code' : 'Your room code'}</h2></header>}
         {counting && <header className="on-top"><h2>Get ready</h2></header>}
@@ -212,18 +214,18 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
               {r.timeUp ? `${Math.round(r.limit / 60_000)} minutes, and nobody made ${name(r.target ?? '')}.` : <>{name(r.target ?? '')}, in <span className="num">{took(r.took)}</span>.</>}
               {' '}You made {r.made} {r.made === 1 ? 'item' : 'items'}{r.left ? <> and had <span className="num">{r.left}</span> {r.left === 1 ? 'step' : 'steps'} to go</> : ''}, they made {r.theirs}{r.theirLeft ? <> and had <span className="num">{r.theirLeft}</span> to go</> : ''}.
             </p>}
-            {(r.points > 0 || (!c && r.series.w + r.series.l + r.series.d > 1)) && <p className="on-won">{r.points > 0 && <b className="num">+{pts(r.points)}</b>}{!c && r.series.w + r.series.l + r.series.d > 1 && <span className="num">You {r.series.w}, them {r.series.l}{r.series.d ? `, level ${r.series.d}` : ''}</span>}</p>}
+            {(r.points !== 0 || (!c && r.series.w + r.series.l + r.series.d > 1)) && <p className="on-won">{r.points !== 0 && <b className="num" data-k={r.points < 0 ? 'l' : 'w'}>{r.points > 0 && '+'}{pts(r.points)}</b>}{!c && r.series.w + r.series.l + r.series.d > 1 && <span className="num">You {r.series.w}, them {r.series.l}{r.series.d ? `, level ${r.series.d}` : ''}</span>}</p>}
           </header>
         )}
 
         <div className="on-table" ref={table}>
-          <Seat side="left" who="You" bare={lobby} card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
+          <Seat engine={engine} side="left" who="You" bare={lobby} card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
           {lobby ? <Dial engine={engine} target={example} sample>{example && <><p className="on-under">A {rungById(rung)?.minutes} minute race could ask for</p><h3 className="on-goal on-example" key={example}>{name(example)}</h3></>}</Dial>
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />
-                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span><b className="num">{pts(worthOf(r.rung))}</b></p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
+                : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span>{rungById(r.rung) && <Stakes rung={rungById(r.rung)!} />}</p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
                   : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span></p></Dial>}
-          {c ? (r.phase === 'done' ? <Standing crowd={c} on={c.on} took={took} /> : <Group crowd={c} />) : <Seat side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Opponent'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />}
+          {c ? (r.phase === 'done' ? <Standing engine={engine} crowd={c} on={c.on} took={took} /> : <Group engine={engine} crowd={c} />) : <Seat engine={engine} side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Opponent'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />}
         </div>
 
         {counting && r.kit.length > 0 && (
@@ -239,7 +241,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
               {LADDER.map(l => (
                 <label key={l.id} data-on={rung === l.id || undefined}>
                   <input type="radio" name="on-length" value={l.id} checked={rung === l.id} onChange={() => choose(l.id)} />
-                  <b className="num">{l.minutes} min</b><span>up to {l.steps} steps</span><em className="num">{pts(l.points)}</em>
+                  <b className="num">{l.minutes} min</b><span>up to {l.steps} steps</span><Stakes rung={l} />
                 </label>
               ))}
               </div>
