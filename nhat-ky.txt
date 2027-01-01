@@ -82,3 +82,4 @@
 2027-01-01 03:58 | INFO→FIXED | tab Earth | Thử trên bản xem trước: bấm "Go there" khi đang xem năm 2027 thì thanh thời gian nhảy về thế giới của người chơi, thẻ ghi Jakarta 42 triệu người ở 3,1 triệu năm trước (lỗi có từ trước). Nay giữ nguyên năm đang xem. Bỏ vòng sáng lặp che cảnh; nút "Before people" làm nổi khối.
 2027-01-01 04:01 | INFO→FIXED | tab Earth | Thẻ "Go there" của Food chain ghi "3.1 million BCE" trên ảnh và chuyện của ngày nay. Nay ghi "Today" cho nơi đang còn.
 2027-01-01 04:06 | INFO | tab Earth | Nút "Go there" ở Food chain và lưới thức ăn làm nổi khối màu vàng, giống nút ở bảng thế giới.
+2027-01-01 04:20 | INFO→FIXED | tab Earth | Lưới thức ăn rừng tảo ghi quần đảo Aleutian (Alaska) nhưng ảnh chụp cá garibaldi ở vùng biển ấm hơn. Đổi sang ảnh rái cá biển giữa tảo ở Alaska (USFWS, public domain).

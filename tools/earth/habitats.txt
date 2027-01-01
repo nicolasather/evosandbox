@@ -34,7 +34,7 @@ fc:deep|Blacksmoker_in_Atlantic_Ocean.jpg|A hot spring on the floor of the Atlan
 fc:river|Mekong-River-Near-Luang-Prabang.jpg|The Mekong near Luang Prabang, Laos
 fc:paddy|Pana_Banaue_Rice_Terraces_(Cropped).jpg|Rice terraces at Banaue, the Philippines
 fc:city|Hanoi_skyline_with_Ba_Vi_Mountain.jpg|Hanoi, with Ba Vì mountain behind
-w:kelp|Fis01586.jpg|A kelp forest in the Pacific, with an orange garibaldi fish
+w:kelp|Sea_otters_from_the_sky_(52790650631).jpg|Sea otters among the kelp in Alaska, seen from the air
 w:savanna|Serengeti-Landscape-2012.JPG|The Serengeti, Tanzania
 w:wolves|LamarRiver1998.jpg|The Lamar River in Yellowstone
 w:arctic|Arctic_ice.jpg|Sea ice in the Arctic
