@@ -47,7 +47,7 @@ export function Scene3D({ place, active, found, onReady }: { place: string; acti
       } catch { said.current(false); } // no WebGL here: the drawing stays
     };
     void start();
-    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); window.clearTimeout(again); theme.disconnect(); host.removeEventListener('evo:place', change); host.removeEventListener('evo:grown', grown); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; };
+    return () => { gone = true; cancelAnimationFrame(raf); window.clearTimeout(fade); window.clearTimeout(again); theme.disconnect(); host.removeEventListener('evo:place', change); host.removeEventListener('evo:grown', grown); window.removeEventListener('pointermove', move); fits?.disconnect(); sceneState.touch = null; host.classList.remove('on'); /* switched off, the last picture must not stay over the drawings: with it there the player could not see the background change (01/01/2027) */ };
   }, [active]);
 
   useEffect(() => { want.current = place; box.current?.dispatchEvent(new Event('evo:place')); }, [place]);

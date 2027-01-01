@@ -80,6 +80,8 @@ export function InventoryRail({
   const [q, setQ] = useState('');
   const [era, setEra] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  /** the buttons that narrow the list stay put away until they are asked for */
+  const [unfolded, setUnfolded] = useState(false);
   const slots = useRef({ a: slotA, b: slotB });
   useEffect(() => { slots.current = { a: slotA, b: slotB }; }, [slotA, slotB]);
   const [paged, setPaged] = useState({ key: '', pages: 1 });
@@ -113,6 +115,7 @@ export function InventoryRail({
     list = [...list].sort((a, b) => score(a) - score(b)).slice(0, RAIL_LIMIT);
   }
   const hiddenCount = all.length - list.length;
+  const eraName = era ? engine.db.eras.find(e => e.id === era)?.name ?? '' : '';
   const listKey = `${era ?? ''}|${q}|${hideDone}|${showAll}`;
   const shown = RAIL_PAGE * (paged.key === listKey ? paged.pages : 1);
   const waiting = Math.max(0, list.length - shown);
@@ -196,25 +199,33 @@ export function InventoryRail({
             <circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" />
           </svg>
           <input
-            type="search" value={q} placeholder="Filter" aria-label="Filter inventory"
+            type="search" value={q} placeholder="Search" aria-label="Filter inventory"
             autoComplete="off" onChange={e => { emitHere('inventory-filter-change', undefined, 'ui'); setQ(e.target.value); }}
           />
         </div>
-        {doneCount > 0 && (
-          <button className="chip" aria-pressed={hideDone} onClick={toggleDone}
-            title="Items that have nothing left to make">
-            Hide used up · {doneCount}
+        {(doneCount > 0 || engine.erasReached().length > 1) && (
+          <button type="button" className="chip rail-more" aria-expanded={unfolded} aria-controls="rail-filters"
+            data-set={era || hideDone ? '' : undefined} onClick={() => setUnfolded(v => !v)}>
+            Filters{era ? ` · ${eraName}` : hideDone ? ' · on' : ''}
           </button>
         )}
       </div>}
 
-      {stages.has('filters') && engine.erasReached().length > 1 && <div className="rail-filters stage-in">
-        <button className="chip" aria-pressed={!era} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(null); }}>All</button>
-        {engine.erasReached().map(e => (
-          <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(e.id); }}>
-            {e.name}
+      {stages.has('filters') && unfolded && <div className="rail-filters stage-in" id="rail-filters">
+        {doneCount > 0 && (
+          <button className="chip rail-done" aria-pressed={hideDone} onClick={toggleDone}
+            title="Items that have nothing left to make">
+            Hide used up · {doneCount}
           </button>
-        ))}
+        )}
+        {engine.erasReached().length > 1 && <>
+          <button className="chip" aria-pressed={!era} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(null); }}>All</button>
+          {engine.erasReached().map(e => (
+            <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('inventory-filter-change', undefined, 'ui'); setEra(e.id); }}>
+              {e.name}
+            </button>
+          ))}
+        </>}
       </div>}
 
       <div id="inv">

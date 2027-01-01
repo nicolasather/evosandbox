@@ -55,9 +55,9 @@
 .root[data-visit='down'] .read, .root[data-visit='down'] .scale, .root[data-visit='down'] .credit { display: none; }
 
 .root { --edge: clamp(20px, 3vw, 44px); }
-.root[data-doors] { --turn-x: 372px; } .root[data-doors='run'] { --turn-x: 486px; }
+.root[data-doors] { --turn-x: 144px; } .root[data-doors='run'] { --turn-x: 258px; }
 /* before Explore is unlocked its button is not there, and what stands beside the doors moves up */
-.root[data-doors][data-unexplored] { --turn-x: 228px; } .root[data-doors='run'][data-unexplored] { --turn-x: 342px; }
+.root[data-doors='run'][data-unexplored] { --turn-x: 114px; }
 /* the heat map needs the room under the scale */
 .root[data-crowd] .read > :not(h2):not(.k):not(.lead):not(.year), .root[data-crowd] .next, .root[data-crowd] .hint { display: none; }
 /* one door to every other place of the tab; it opens upwards, and the list says what each is */
@@ -65,7 +65,6 @@
 .doors > button { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 104px; height: 46px; padding: 0 20px 1px; font: 700 15.5px var(--fs-ui); color: #fffaf0; background: linear-gradient(180deg, #6a6d7c, #3b3d49); border: 1.5px solid #f3cf9d; border-radius: 12px; box-shadow: inset 0 1px rgba(255, 255, 255, .3), 0 4px 0 #8a6334, 0 10px 18px rgba(0, 0, 0, .45); cursor: pointer; transition: background .15s, box-shadow .1s, transform .1s; }
 .doors svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .doors > button:first-of-type { width: 134px; }
-.doors > button.wide { width: 218px; }
 .doors > button:hover { background: linear-gradient(180deg, #7f8293, #4a4c5a); transform: translateY(-1px); box-shadow: inset 0 1px rgba(255, 255, 255, .35), 0 5px 0 #8a6334, 0 12px 22px rgba(0, 0, 0, .5); }
 .doors > button[aria-pressed='true'], .doors > button[aria-expanded='true'] { color: #1d1408; background: var(--sg); }
 .doors > button:active { transform: translateY(3px); box-shadow: inset 0 1px rgba(255, 255, 255, .25), 0 1px 0 #8a6334, 0 4px 8px rgba(0, 0, 0, .4); }
@@ -86,7 +85,7 @@
 @media (max-width: 720px) {
   .read { top: 14px; } .read .k { font-size: 48px; }
   .more { margin-top: 8px; font-size: 14px; } .gone { font-size: 15px; }
-  .doors { bottom: 192px; left: 20px; gap: 7px; } .doors > button, .doors > button:first-of-type, .doors > button.wide { width: auto; min-width: 0; height: 42px; padding: 0 14px; font-size: 14.5px; gap: 7px; } .scale { display: none; } .credit { bottom: 42px; left: 20px; right: auto; max-width: 80vw; } .hint { bottom: 244px; font-size: 12.5px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+  .doors { bottom: 192px; left: 20px; gap: 7px; } .doors > button, .doors > button:first-of-type { width: auto; min-width: 0; height: 42px; padding: 0 14px; font-size: 14.5px; gap: 7px; } .scale { display: none; } .credit { bottom: 42px; left: 20px; right: auto; max-width: 80vw; } .hint { bottom: 244px; font-size: 12.5px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 }
 @media (max-width: 720px) { .read .year, .lead { font-size: 16px; } .lead .next { font-size: 14.5px; } .root:has([data-testid='earth-story'][data-open]) .doors { display: none; } }
 @media (prefers-reduced-motion: reduce) { .doors ul { animation: none; } }

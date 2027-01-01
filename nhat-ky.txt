@@ -85,3 +85,5 @@
 2027-01-01 04:20 | INFO→FIXED | tab Earth | Lưới thức ăn rừng tảo ghi quần đảo Aleutian (Alaska) nhưng ảnh chụp cá garibaldi ở vùng biển ấm hơn. Đổi sang ảnh rái cá biển giữa tảo ở Alaska (USFWS, public domain).
 2027-01-01 04:31 | INFO | đưa lên web | Anh Tuấn đồng ý. Nhánh fix/go-there-and-buttons (đã thử trên bản xem trước) vào main.
 2027-01-01 05:05 | INFO | mở khóa | Anh Tuấn yêu cầu: Help ghi mốc mở Online (50 món); nút Explore mở riêng (40 món), Earth vẫn mở ở 5 món. Tab Online hiện cho mọi người chơi khi đủ mốc. Nhánh thử, chưa lên web.
+2027-01-01 05:58 | INFO | góp ý 01/01 | Sửa lỗi nền (tranh 3D cũ che cảnh sau khi tắt 3D); Online bỏ bảng tin, làm lại đầu sảnh; Inventory gom nút lọc; Archive lịch sử dạng lịch kèm biểu đồ tròn; Timeline mở chỗ đang dở; bản đồ nhiệt vào Explore; nút Before people nhỏ, bên trái thanh thời gian. Chưa chạy npm ci nên CHƯA thử trong game, chưa đẩy.
+2027-01-01 06:22 | INFO | góp ý 01/01 | Đã npm ci; tsc đạt; eslint còn 1 lỗi có sẵn (lib/save/__tests__/store.test.ts); jest phần liên quan: 50 bộ đạt (TopBar chạy lại riêng vì hết bộ nhớ). Đẩy nhánh claude/gop-y-0101, chưa đụng main.

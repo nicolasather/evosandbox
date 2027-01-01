@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Glyph } from '../Glyph';
 import { Group, Standing } from './Crowd';
 import { Dial, Seat } from './Duel';
+import { Ranks, useExample } from './Lobby';
 import { RaceBoard } from './RaceBoard';
 import { WarmUp } from './WarmUp';
 import { crewStore } from '@/lib/characters/store';
@@ -22,7 +23,7 @@ import { CROWD_HINT_MS, FEWEST, ordinal } from '@/lib/online/crowd';
 import { RaceClient, type Crowd, type Hint, type Race } from '@/lib/online/race';
 import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
-import { onlineStage, raceStage } from '@/lib/online/stage';
+import { onlineStage } from '@/lib/online/stage';
 import type { Engine } from '@/lib/engine';
 
 /* ONLINE — two players, the same pieces, one item to make. First there wins; when the time of its class is up it is a draw.
@@ -148,7 +149,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     return () => window.clearInterval(t);
   }, [racing, seeking]);
   // the crew does not walk about on this tab, nothing may stand on a button here; while a race is on, the news stays away as well
-  useEffect(() => { onlineStage.set(active); raceStage.set(active && racing); return () => { onlineStage.set(false); raceStage.set(false); }; }, [active, racing]);
+  useEffect(() => { onlineStage.set(active); return () => { onlineStage.set(false); }; }, [active]);
   /** how long one has been waiting; cancelling is held back for the first five seconds */
   const waited = seeking && now ? Math.max(0, now - r.since) : 0, held = holdLeft(waited), seed = Math.floor(r.since) % 97;
   // the name of the browser tab keeps the time for whoever has gone to look at something else, and calls them back
@@ -171,6 +172,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const item = (id: string) => { const n = engine.get(id); return n && <Glyph node={n} />; };
 
   const toGo = r.startAt - now;
+  const example = useExample(engine, rung, active && r.phase === 'lobby');
   const counting = racing && (now === 0 || toGo > 0);
   const copy = () => { navigator.clipboard?.writeText(r.code ?? '').then(() => setCopied(true), () => {}); };
   const joinRoom = (e: FormEvent) => { e.preventDefault(); void race.join(code); };
@@ -197,12 +199,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   return (
     <section className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
       <div className="on-page" data-phase={looking ? 'looking' : room ? 'room' : counting ? 'meet' : r.phase === 'done' ? 'done' : 'lobby'}>
-        {lobby && (
-          <header className="on-top">
-            <h2>Race to make it first</h2>
-            <p className="on-lead">Same pieces, same goal</p>
-          </header>
-        )}
+        {lobby && <Ranks engine={engine} points={me.p} worth={worthOf(rung)} />}
         {looking && <header className="on-top"><h2>{c ? 'Looking for players' : 'Looking for an opponent'}</h2>{c && <p className="on-lead num">{opens === null ? `${c.players.length} here. It starts with ${FEWEST}` : `${c.players.length} here. It starts in ${opens}`}</p>}</header>}
         {room && <header className="on-top"><h2>{c ? 'The room code' : 'Your room code'}</h2></header>}
         {counting && <header className="on-top"><h2>Get ready</h2></header>}
@@ -219,13 +216,13 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         )}
 
         <div className="on-table" ref={table}>
-          <Seat side="left" who="You" card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
-          {lobby ? <Dial engine={engine} target={null} />
+          <Seat side="left" who="You" bare={lobby} card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
+          {lobby ? <Dial engine={engine} target={example} sample>{example && <><p className="on-under">A {rungById(rung)?.minutes} minute race could ask for</p><h3 className="on-goal on-example" key={example}>{name(example)}</h3></>}</Dial>
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />
                 : counting ? <Dial engine={engine} target={r.target} turn="still"><p className="on-under">First to make</p><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span><span className="num">{Math.round(r.limit / 60_000)} minutes</span><b className="num">{pts(worthOf(r.rung))}</b></p><p className="on-count num" role="timer" key={Math.ceil(toGo / 1000)}>{now === 0 ? '' : Math.max(1, Math.ceil(toGo / 1000))}</p></Dial>
                   : <Dial engine={engine} target={r.target} turn="still"><h3 className="on-goal">{r.target && name(r.target)}</h3><p className="on-rung"><span className="num">{r.path ?? '?'} steps</span></p></Dial>}
-          {c ? (r.phase === 'done' ? <Standing crowd={c} on={c.on} took={took} /> : <Group crowd={c} />) : <Seat side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Somebody'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />}
+          {c ? (r.phase === 'done' ? <Standing crowd={c} on={c.on} took={took} /> : <Group crowd={c} />) : <Seat side="right" who={them ? 'Your opponent' : looking || room ? 'Not here yet' : 'Opponent'} card={them} char={theirChar} search={looking || room} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'cry' : 'happy') : undefined} />}
         </div>
 
         {counting && r.kit.length > 0 && (

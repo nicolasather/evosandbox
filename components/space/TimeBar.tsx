@@ -16,7 +16,7 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   away: boolean; label: string; valueText: string; onChange: (v: number) => void;
   /** a stretch of time: when an animal lived */ band?: { from: number; to: number; text: string };
   marks?: readonly TimeMark[];
-  /** the way to the other half of time */ turn?: { text: string; onClick: () => void };
+  /** the way to the other half of time; `lead`: small, at the left end of the bar, where the earlier time lies */ turn?: { text: string; onClick: () => void; lead?: boolean };
   /** where the present stands when the bar goes on beyond it; else it is the end */ home?: number;
   /** a stretch where nothing lies: the arrow keys step over it */ skip?: readonly [number, number] | null;
   /** it lies in a groove and has a knob to take hold of: the Timeline */ solid?: boolean;
@@ -33,8 +33,8 @@ export function TimeBar({ value, stops, first, last, bubble, away, label, valueT
   };
   const x = `${value * 100}%`;
   return (
-    <div className={css.time} data-away={away || undefined} data-hush={hush || undefined} data-solid={solid || undefined}>
-      {turn && <button type="button" className={css.turn} data-turn="" onClick={turn.onClick}>{turn.text}</button>}
+    <div className={css.time} data-away={away || undefined} data-hush={hush || undefined} data-solid={solid || undefined} data-lead={turn?.lead || undefined}>
+      {turn && <button type="button" className={turn.lead ? css.lead : css.turn} data-turn="" onClick={turn.onClick}>{turn.text}</button>}
       <div ref={bar} className={css.bar} role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)} aria-valuetext={valueText}
         onPointerDown={e => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; pick(e); }} onPointerMove={e => { if (held.current) pick(e); }}
         onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }} onKeyDown={onKey}>

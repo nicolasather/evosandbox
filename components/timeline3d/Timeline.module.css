@@ -44,6 +44,7 @@
 .read p { transition: opacity .6s; } .root[data-walk] .read { top: calc(6.5vh + 22px); } .root[data-walk] .read p:last-child { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .stage::before, .stage::after, .read p { transition: none; } }
 .wait { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; margin: 0; font: 400 clamp(24px, 3vw, 38px)/1.2 var(--fs-display); color: #d3cdc1; pointer-events: none; animation: wait 1.2s .5s both; } @keyframes wait { from { opacity: 0; } }
+.wait[data-back] { animation: wait .4s 1.5s both; }
 /* no 3D: the same cards, simply in order */
 .root[data-flat] .stage { overflow: auto; cursor: auto; } .root[data-flat] .cards { position: static; display: flex; flex-wrap: wrap; gap: 14px; padding: 150px 24px 60px; pointer-events: auto; }
 .root[data-flat] .card { position: static; width: auto; height: auto; } .root[data-flat] .card::before, .root[data-flat] .gate { display: none; } .root[data-flat] .face { position: static; }

@@ -56,7 +56,6 @@ import { cn } from '@/lib/utils';
 import { GamePanel } from './GamePanel';
 import { countReach } from '@/lib/reach';
 import { neverChanges, onlineOn } from '@/lib/online/flag';
-import { raceStage } from '@/lib/online/stage';
 import type { ViewId } from '@/lib/types';
 
 const GraphView = dynamic(() => import('./GraphView').then(mod => mod.GraphView), { ssr: false });
@@ -141,7 +140,6 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
   const onlineAsked = useSyncExternalStore(neverChanges, onlineOn, () => false);
   const online = onlineAsked || unlocks.has('online');
-  const racing = useSyncExternalStore(raceStage.subscribe, raceStage.get, raceStage.server);
   const oneTab = !online && !unlocks.has('earth') && !unlocks.has('archive');
   useEffect(() => {
     const c = document.documentElement.classList;
@@ -576,7 +574,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
         busy={panelOpen || !!s.ending || confirmOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen} view={view} advanced={unlocks.has('companion')} />
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
-      <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news') && view !== 'time' /* the timeline tells the news of its own year */ && !racing} onOpen={openExhibit} onEarth={unlocks.has('earth') ? () => showView('kardashev') : undefined} />
+      <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news') && view !== 'time' /* the timeline tells the news of its own year */ && view !== 'online' /* the Online tab has no news band (owner, 01/01/2027) */} onOpen={openExhibit} onEarth={unlocks.has('earth') ? () => showView('kardashev') : undefined} />
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} onReplay={replayJourney} />
 

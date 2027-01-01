@@ -29,6 +29,30 @@ import css from './timeline3d/Timeline.module.css';
    ========================================================================== */
 
 const BEHIND = 0.4, SEEN = 21.6;
+/* WHERE THE PLAYER LEFT THE ROAD (owner, 01/01/2027): the tab opens there, not at the start and without gliding. Kept as a place beside a find, which stays
+   right when new finds lengthen the road; nothing is kept while the player is at the latest end, so that they stay there as the road grows. */
+const AT_KEY = 'evo.time.at';
+type Road = ReturnType<typeof buildRoad>;
+const latestOf = (road: Road) => Math.max(0, road.end - 5);
+export function keepPlace(road: Road, s: number) {
+  let best: Stop | null = null;
+  if (s < latestOf(road) - 0.75 || s > latestOf(road) + 0.75) for (const list of [road.stops, road.ahead]) for (const p of list) if (!best || Math.abs(p.s - s) < Math.abs(best.s - s)) best = p;
+  try { if (best) window.localStorage.setItem(AT_KEY, JSON.stringify({ id: best.id, d: Math.round((s - best.s) * 100) / 100 })); else window.localStorage.removeItem(AT_KEY); } catch { /* storage blocked: the road opens at its latest end */ }
+}
+export function keptPlace(road: Road): number {
+  try {
+    const k = JSON.parse(window.localStorage.getItem(AT_KEY) ?? 'null') as { id?: unknown; d?: unknown } | null;
+    const p = k && typeof k.d === 'number' ? road.stops.find(x => x.id === k.id) ?? road.ahead.find(x => x.id === k.id) : undefined;
+    if (p) return Math.min(road.length, Math.max(0, p.s + (k!.d as number)));
+  } catch { /* unreadable: the latest end */ }
+  return latestOf(road);
+}
+/** the road of the last visit: laying it out again takes a moment, and nothing on it has changed unless the finds or the reach have */
+let laid: { engine: Engine; version: number; reach: number; road: Road } | null = null;
+function layRoad(engine: Engine, version: number, reach: number): Road {
+  if (!laid || laid.engine !== engine || laid.version !== version || laid.reach !== reach) laid = { engine, version, reach, road: buildRoad(engine.db.nodes, id => engine.has(id), engine.db.eras, reach) };
+  return laid.road;
+}
 /** The year on the road: exact where history is, rounder the further back. */
 const yearOn = (y: number) => (y >= 1400 ? y >= 10000 ? Math.floor(y).toLocaleString('en-US') : String(Math.floor(y)) : y >= -1000 ? yearText(Math.round(y / 10) * 10 || 1) : yearText(y));
 /** The recorded date when it is a real one and fits on a card, else the year it stands at. */
@@ -38,6 +62,7 @@ const dateOf = (p: Stop) => (sureDate(p.node) && p.node.date.length <= 44 ? p.no
 const put = (el: HTMLElement, k: 'opacity' | 'zIndex' | 'visibility', v: string) => { if (el.style[k] !== v) el.style[k] = v; };
 const move = (el: HTMLElement, o: Placed) => { el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) scale(${o.scale.toFixed(4)})`; };
 const stem = (el: HTMLElement, px: number) => { const v = `${px.toFixed(0)}px`; if (el.dataset.stem !== v) { el.dataset.stem = v; el.style.setProperty('--stem', v); } };
+const seenBefore = new WeakSet<Engine>();
 type Keep = (id: string, el: HTMLElement | null) => void;
 /* memo: while travelling the page redraws many times a second, but a card in sight stays the same card */
 const Card = memo(function Card({ p, major, sel, keep, onOpen }: { p: Stop; major: boolean; sel: boolean; keep: Keep; onOpen: (id: string) => void }) {
@@ -61,11 +86,12 @@ export function TimelineView({
   engine: Engine; version: number; active: boolean; focusId: string | null; onOpen: (id: string) => void;
 }) {
   const reach = useMemo(() => horizonAt(liveK(engine).state.k), [engine, version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const road = useMemo(() => buildRoad(engine.db.nodes, id => engine.has(id), engine.db.eras, reach),
-    // version: the road fills in as the player finds more
-    [engine, version, reach]); // eslint-disable-line react-hooks/exhaustive-deps
-  const box = useRef<HTMLDivElement>(null), scene = useRef<TimeScene | null>(null), cards = useRef(new Map<string, HTMLElement>()), gates = useRef(new Map<string, HTMLElement>()), roadNow = useRef(road), head = useRef<HTMLElement>(null), /* cards passing behind the heading step back */ quiet = useRef({ x: 0, y: 0 }), first = useRef(true);
-  const [at, setAt] = useState(() => Math.max(0, road.end - 5));
+  // version: the road fills in as the player finds more
+  const road = useMemo(() => layRoad(engine, version, reach), [engine, version, reach]);
+  const box = useRef<HTMLDivElement>(null), scene = useRef<TimeScene | null>(null), cards = useRef(new Map<string, HTMLElement>()), gates = useRef(new Map<string, HTMLElement>()), roadNow = useRef(road), head = useRef<HTMLElement>(null), /* cards passing behind the heading step back */ quiet = useRef({ x: 0, y: 0 }), heard = useRef(focusId);
+  const [at, setAt] = useState(() => keptPlace(road));
+  /** back on the road in this visit of the site: no words while it is drawn again, unless that takes long */
+  const [back] = useState(() => seenBefore.has(engine));
   const [flat, setFlat] = useState(false);
   const losses = useRef(0);
   const [take, setTake] = useState(0);
@@ -100,14 +126,17 @@ export function TimelineView({
       lost: () => window.setTimeout(() => { if (++losses.current > 3) setFlat(true); else setTake(t => t + 1); }, 600), // lost again and again: the plain list, not a dead picture
     });
     if (!s) { setFlat(true); return; }
-    scene.current = s; s.setRoad(roadNow.current); const end = roadNow.current.end;
-    s.travel(Math.max(0, end - 9), true); if (first.current) { first.current = false; s.travel(Math.max(0, end - 5)); }
+    scene.current = s; s.setRoad(roadNow.current); seenBefore.add(engine);
+    s.travel(keptPlace(roadNow.current), true);
     s.start();
-    return () => { scene.current = null; s.dispose(); };
-  }, [active, take]);
+    const keepIt = () => keepPlace(roadNow.current, s.at);
+    window.addEventListener('pagehide', keepIt);
+    return () => { window.removeEventListener('pagehide', keepIt); keepIt(); scene.current = null; s.dispose(); };
+  }, [active, take, engine]);
   useEffect(() => { roadNow.current = road; scene.current?.setRoad(road); }, [road]);
   // opening an exhibit from elsewhere travels to it
-  useEffect(() => { const p = focusId ? byId.get(focusId) : undefined; if (active && p) scene.current?.travel(Math.max(0, p.s - 2.4)); }, [active, focusId]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new exhibit moves the traveller
+  // not on arrival: the last thing made on the bench is often a very old one, and the player would be pushed back to the start each time
+  useEffect(() => { if (heard.current === focusId) return; heard.current = focusId; const p = focusId ? byId.get(focusId) : undefined; if (active && p) scene.current?.travel(Math.max(0, p.s - 2.4)); }, [active, focusId]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new exhibit moves the traveller
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
   const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = plain(periodAt(date).says);
@@ -126,7 +155,7 @@ export function TimelineView({
           {shown.map(p => <Card key={p.id} p={p} major={engine.isMajor(p.id)} sel={p.id === focusId} keep={keep} onOpen={open} />)}
         </div>
       </div>
-      {!flat && !drawn && <p className={css.wait} role="status">Laying out three million years…</p>}
+      {!flat && !drawn && <p className={css.wait} role="status" data-back={back || undefined}>Laying out three million years…</p>}
       <header ref={head} className={css.read}>
         <h2>{gate?.name ?? 'Timeline'}</h2>
         {!flat && <p className={css.says}>{says}</p>}

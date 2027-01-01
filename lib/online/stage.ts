@@ -1,6 +1,5 @@
 /* What is on the screen of the Online tab, for the rest of the game to leave alone. `onlineStage`: the tab is open, so none of the crew walks over its
-   buttons (Game). `raceStage`: this player is racing, from "Get ready" until they are done, so there is no news band either (Sandbox). Only OnlineView
-   says so; while the tab is still locked both stay false. Kept tiny: the main page reads it on every visit. */
+   buttons (Game). Only OnlineView says so; while the tab is still locked it stays false. Kept tiny: the main page reads it on every visit. */
 function stage() {
   let on = false;
   const ears = new Set<() => void>();
@@ -11,4 +10,4 @@ function stage() {
     subscribe(f: () => void): () => void { ears.add(f); return () => { ears.delete(f); }; },
   };
 }
-export const onlineStage = stage(), raceStage = stage();
+export const onlineStage = stage();

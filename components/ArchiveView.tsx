@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/format';
 import { dailyPick } from '@/lib/daily';
 import { ARCHIVE_PAGE, archiveList, type ArchiveFilter } from '@/lib/archive';
 import { CardGrid } from './archive/CardGrid';
+import { History } from './archive/History';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
 import type { StoneAgeTier } from '@/lib/types';
@@ -177,24 +178,7 @@ export function ArchiveView({
           {list.length > limit && more(list.length)}
         </CardGrid>
       ) : (
-        <ol className="history">
-          {history.length === 0 && <li className="arch-note mono">Nothing yet</li>}
-          {history.slice(0, limit).map(st => {
-            const r = engine.get(st.r)!, a = engine.get(st.a)!, b = engine.get(st.b)!;
-            const t = engine.foundAt(st.r);
-            return (
-              <li key={st.r}>
-                <button className="hist" onClick={() => onOpen(st.r)}>
-                  <Glyph node={r} />
-                  <span className="hist-n">{r.n}</span>
-                  <span className="hist-r mono">{a.n} + {b.n}</span>
-                  {t && <span className="hist-t mono">{new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>}
-                </button>
-              </li>
-            );
-          })}
-          {history.length > limit && <li>{more(history.length)}</li>}
-        </ol>
+        <History engine={engine} steps={history} onOpen={onOpen} />
       )}
 
       <p className="mono arch-note">

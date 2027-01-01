@@ -21,9 +21,9 @@ your first finds.
 |---|---|
 | **Workspace** | Drag two or more things together to combine them. Press I on a piece to read about it, right click to put it away. |
 | **Graph** | See how your finds lead to one another. |
-| **Archive** | Everything you have made. |
-| **Timeline** | A road through time with your great finds beside it. |
-| **Earth** | Your own planet and its place on the Kardashev scale. **Explore** (a button of its own, from 40 finds) leads to the animals, life on Earth, languages, the planets through time, the galaxy, the smallest and the largest things, homes in space, and why the sky is so quiet. |
+| **Archive** | Everything you have made. **Your history** is a calendar of your finds, with a circle showing on which days you did the most. |
+| **Timeline** | A road through time with your great finds beside it. It opens where you left it. |
+| **Earth** | Your own planet and its place on the Kardashev scale. **Explore** (a button of its own, from 40 finds) leads to the animals, life on Earth, languages, the planets through time, the galaxy, the smallest and the largest things, homes in space, why the sky is so quiet, and the heat map of where people live. |
 | **Online** | Race other people to the same item. Opens at 50 finds, or at once after opening the site with `?online=1`. |
 
 Around them: a news line, three small companions, a world map of where the great
@@ -348,6 +348,7 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 ## Tab Online (đua 2 người hoặc từ 3 người, đang thử)
 
 - **Mở:** tab Online tự mở khi người chơi có 50 món (số ở `lib/unlocks/registry.ts`, dòng `online`; Help ghi theo số đó). `/sandbox?online=1` mở ngay để thử, `?online=0` bỏ lối tắt đó. Nút Explore ở tab Earth mở riêng khi có 40 món (dòng `explore`).
+- **Màn đầu (01/01/2027):** thang 6 danh xưng với chỗ của người chơi, và trên mặt đồng hồ là ví dụ những món mà độ dài đang chọn có thể giao (`components/online/Lobby.tsx`; ví dụ lấy từ bảng đường ngắn nhất, nên bảng được tải khi mở tab).
 - **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong).
 - **Hết giờ:** ai còn ít bước hơn thì thắng, bằng nhau thì hòa. Trình duyệt gửi các bước còn lại (`op: final`), trọng tài kiểm từng cách ghép; sau 6 giây ai chưa gửi thì coi như thua.
 - **Độ dài trận (31/12/2026, chủ dự án yêu cầu bỏ hạng, cho người chơi chọn):** `lib/online/ladder.ts`. 3 phút: món cần 3 tới 9 lần ghép, thắng 1 điểm. 5 phút: 10 tới 19, 2 điểm. 8 phút: 20 tới 59, 4 điểm. 10 phút: từ 60, 6 điểm. Hòa được nửa số điểm, thua 0, đối thủ bỏ đi được 1.
@@ -370,7 +371,7 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
   - Mỗi người chỉ là một con số; không có mặt cười. Trình duyệt hỏi máy chủ 0,9 tới 3 giây một lần, càng đông càng thưa; cùng lúc tối đa 300 chỗ ngồi. Máy chủ: `supabase/online/0007_crowd.sql` (bảng `online_crowds`, `online_crowd_seats`, hàm `online_crowd_*`, `online_enter`).
 - **Bàn chơi:** dùng chính Workbench và Inventory của tab Merge (`components/online/RaceBoard.tsx`), chạy trên engine riêng với toàn bộ món (`lib/online/engine.ts`), không ghi vào tiến độ chơi đơn. Khác một điểm: chuột trái vào món thì hiện thêm một món giống vậy.
 - **W/D/L, điểm, món đã thắng:** lưu trong trình duyệt của người chơi (`evo.online.record`), nên người chơi xóa hoặc sửa được; W/D/L, điểm và thang Kardashev được gửi cho đối thủ xem trong trận.
-- **Trong trận không có gì chen vào (chủ dự án yêu cầu 31/12):** từ "Get ready" tới khi mình xong thì không có thanh World news. Nhân vật không đi lại trên cả tab Online, vì hay đứng đè lên nút. Sang tab khác thì cả hai trở lại. Tin vẫn được ghi. Công tắc: `lib/online/stage.ts` (`OnlineView` bật, `Sandbox` và `Game` đọc).
+- **Không có gì chen vào (chủ dự án yêu cầu 31/12 và 01/01/2027):** cả tab Online không có thanh World news. Nhân vật không đi lại trên cả tab Online, vì hay đứng đè lên nút. Sang tab khác thì cả hai trở lại. Tin vẫn được ghi. Công tắc nhân vật: `lib/online/stage.ts` (`OnlineView` bật, `Game` đọc).
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
 - **Bảng đường ngắn nhất:** `data/online/paths.bin.gz`, cách tính ở `tools/online/paths/README.md`. Lúc build, bảng được khớp với danh sách món hôm đó rồi ghi vào `public/play-data/<phiên bản>/`: `paths` cho người chơi, `referee` cho trọng tài. Edge function tự tải `referee` từ web (đổi địa chỉ bằng biến `ONLINE_SITE`), nên thêm món mới không phải triển khai lại function. Hai người khác phiên bản thì không ghép với nhau.
 - **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, món đích, số món, số bước còn lại, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.

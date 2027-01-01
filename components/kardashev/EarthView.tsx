@@ -78,6 +78,8 @@ const STORY_AT = 2.05;
 /** One button to every other place of the tab, so that the globe has the page. */
 function Doors({ explore, places, road, onRoad, crowd, onCrowd }: { /** the button to the other places; without it the Earth, the planets and the stars are still there to watch */ explore: boolean; places: readonly (readonly [string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
+  // the map of where people live is one of the places behind Explore, no button of its own (owner, 01/01/2027)
+  const list = onCrowd ? [[crowd ? 'Hide the heat map' : 'Heat map of people', onCrowd] as const, ...places] : places;
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
     window.addEventListener('pointerdown', away, true); window.addEventListener('keydown', key, true); return () => { window.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', key, true); };
@@ -85,9 +87,8 @@ function Doors({ explore, places, road, onRoad, crowd, onCrowd }: { /** the butt
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
       {explore && <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>}
-      {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
       {road && <button type="button" onClick={onRoad}>Pause</button>}
-      {explore && open && <ul>{places.map(([n, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}>{n}</button></li>)}</ul>}
+      {explore && open && <ul>{list.map(([n, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}>{n}</button></li>)}</ul>}
     </nav>
   );
 }
@@ -312,7 +313,7 @@ export function EarthView({ engine, version, onOpen, explore = true }: { engine:
   const pressCrowd = () => { setTouched(true); setCrowd(o => !o); if (!crowd) { ownEarth.current = false; earthHost().scene?.goTo('earth', 1.9); } };
   const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space && !paper;
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors && (explore || deep === null || road !== '') ? (road ? 'run' : '') : undefined} data-unexplored={!explore || undefined} data-crowd={crowded || undefined}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors && (explore || road !== '') ? (road ? 'run' : '') : undefined} data-unexplored={!explore || undefined} data-crowd={crowded || undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
@@ -373,7 +374,7 @@ export function EarthView({ engine, version, onOpen, explore = true }: { engine:
         <TimeBar value={deepPlace(deep)} stops={deepStops} first="The Earth is born" last="First people" away bubble={when} band={band} marks={marks} hush={!!visit} turn={visit ? undefined : { text: 'Back to the age of people', onClick: () => { setDeep(null); setAt(null); } }}
           label="Look back in time, before there were people. Slide left to go back to the birth of the Earth." valueText={`${when}. ${age!.name}`} onChange={v => { if (visit) leave(true); setTouched(true); setDeep(Math.min(DEEP_END - 1e5, Math.max(DEEP_START, deepYear(v)))); }} />
       ) : (
-        <TimeBar value={ahead !== null ? aheadPlace(ahead, now) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} skip={between(now)} stops={stops} first="First people" last="Type III" away={!!past || ahead !== null} bubble={ahead !== null ? ahead < TODAY + 0.002 ? `The real world, ${REAL_YEAR}` : `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : yearText(year.year)} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
+        <TimeBar value={ahead !== null ? aheadPlace(ahead, now) : at === null || now <= 0 ? NOW_AT : pastPlace(at, now)} home={NOW_AT} skip={between(now)} stops={stops} first="First people" last="Type III" away={!!past || ahead !== null} bubble={ahead !== null ? ahead < TODAY + 0.002 ? `The real world, ${REAL_YEAR}` : `${ahead.toFixed(2)}, year ${roadYear(ahead)}` : yearText(year.year)} band={band} marks={marks} hush={!!visit} turn={visit || space ? undefined : { text: 'Before people', lead: true, onClick: () => { setTouched(true); quit(); setAhead(null); setDeep(-66.4e6); earthHost().scene?.goTo('earth', 1.5); } }}
           label="The scale from 0 to 3. Slide left to see your world as it was. Right of it stand the real people of 2027, and then one possible future, up to a whole galaxy." valueText={ahead !== null ? `One possible future, around the year ${roadYear(ahead)}. ${roadAt(ahead).name}. Scale ${ahead.toFixed(3)}` : `${yearText(year.year)}. Scale ${k.toFixed(3)}`} onChange={v => { if (visit) leave(true); setTouched(true); const q = onBar(v, now); setAt(q.past); look3(q.ahead); }} />
       )}
 

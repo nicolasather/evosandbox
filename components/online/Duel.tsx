@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 const REEL_MS = 170;
 
 /** What someone has won so far, as one bar: won, drawn, lost. */
-function Tally({ card }: { card: Card }) {
+function Tally({ card, bare }: { card: Card; /** the rank and its points stand elsewhere */ bare?: boolean }) {
   const all = card.w + card.d + card.l;
   return (
     <>
@@ -25,20 +25,20 @@ function Tally({ card }: { card: Card }) {
         <div data-k="w"><dt>Wins</dt><dd className="num">{card.w}</dd></div><div data-k="d"><dt>Draws</dt><dd className="num">{card.d}</dd></div><div data-k="l"><dt>Losses</dt><dd className="num">{card.l}</dd></div>
       </dl>
       <i className="on-tallybar" aria-hidden="true">{all > 0 && (['w', 'd', 'l'] as const).map(k => card[k] > 0 && <u key={k} data-k={k} style={{ flexGrow: card[k] }} />)}</i>
-      <p className="on-k"><b>{titleOf(card.p)}</b> <span className="num">{card.p}</span> {card.p === 1 ? 'point' : 'points'}</p>
+      {!bare && <p className="on-k"><b>{titleOf(card.p)}</b> <span className="num">{card.p}</span> {card.p === 1 ? 'point' : 'points'}</p>}
       <p className="on-k">Kardashev <b className="num">{card.k.toFixed(3)}</b></p>
     </>
   );
 }
 
-export function Seat({ who, card, char, mood, side, search }: { who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
+export function Seat({ who, card, char, mood, side, search, bare }: { bare?: boolean; who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
   return (
     <section className="on-seat" data-side={side} data-empty={!card || undefined} data-search={search || undefined} data-mood={mood}>
       <div className="on-stool" ref={el => { const rig = el?.querySelector<HTMLElement>('.crew-rig'); if (!rig) return; if (mood) rig.dataset.face = mood; else delete rig.dataset.face; }}>
         {card ? <CharacterRig id={char} size={150} /> : <span className="on-ghost" aria-hidden="true">?</span>}
       </div>
       <h3>{who}</h3>
-      {card ? <Tally card={card} /> : <p className="on-k">{search ? 'Somebody will sit here.' : 'This seat is empty.'}</p>}
+      {card && <Tally card={card} bare={bare} />}
     </section>
   );
 }
@@ -52,17 +52,17 @@ function Reel({ engine }: { engine: Engine }) {
 }
 
 /** The dial between the two: sixty marks like a clock face, a hand that goes round, and in the middle the thing, or the question which. */
-export function Dial({ engine, target, big, turn = 'slow', children }: { engine: Engine; /** null: not told yet */ target: string | null; /** what stands in the middle instead: a clock, a count */ big?: ReactNode; turn?: 'slow' | 'search' | 'still'; children?: ReactNode }) {
+export function Dial({ engine, target, big, turn = 'slow', sample, children }: { engine: Engine; /** only an example of what may be asked */ sample?: boolean; /** null: not told yet */ target: string | null; /** what stands in the middle instead: a clock, a count */ big?: ReactNode; turn?: 'slow' | 'search' | 'still'; children?: ReactNode }) {
   const n = target ? engine.get(target) : null;
   return (
     <div className="on-dialbox">
-      <div className={cn('on-dial', big !== undefined && 'on-dial-big')} data-turn={turn} data-set={n ? '' : undefined}>
+      <div className={cn('on-dial', big !== undefined && 'on-dial-big')} data-turn={turn} data-set={n && !sample ? '' : undefined}>
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <circle className="rim" cx="100" cy="100" r="97" />
           {Array.from({ length: 60 }, (_, i) => <line key={i} className={i % 5 ? 'min' : 'five'} x1="100" y1={i % 5 ? 9 : 8} x2="100" y2={i % 5 ? 13 : 19} transform={`rotate(${i * 6} 100 100)`} />)}
           <g className="hand"><path className="beam" d="M100 100 L100 6 A94 94 0 0 0 33.500 33.500 Z" /><line x1="100" y1={big === undefined ? 100 : 36} x2="100" y2="6" /></g>
         </svg>
-        <div className="on-dial-in">{big ?? (n ? <span className="on-set"><Glyph node={n} /></span> : <Reel engine={engine} />)}</div>
+        <div className="on-dial-in">{big ?? (n ? <span className="on-set" key={target}><Glyph node={n} /></span> : <Reel engine={engine} />)}</div>
       </div>
       {children}
     </div>

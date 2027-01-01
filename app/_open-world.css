@@ -128,7 +128,10 @@
 .rail-hide{color:var(--bone-3);padding:2px 6px;border:1px solid transparent}
 .rail-hide:hover{color:var(--bone);border-color:var(--line-2)}
 #rail .rail-tools{border-bottom:0;padding:4px 14px 6px}
-#rail .rail-filters{border-bottom:0;padding:4px 12px 8px}
+#rail .rail-filters{border-bottom:0;padding:4px 12px 8px;max-height:38vh;overflow-y:auto;scrollbar-width:thin}
+#rail .rail-more{flex:none;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rail .rail-more[data-set]{color:var(--ochre);border-color:var(--ochre)}
+@media (min-width:901px){#rail .rail-filters .rail-done{flex-basis:100%;text-align:left}}
 #rail-tab{position:absolute;left:10px;top:12px;z-index:9;padding:6px 10px;color:var(--bone-3);
   border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 60%,transparent);
   backdrop-filter:blur(4px);transition:color .18s,border-color .18s}
