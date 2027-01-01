@@ -1,6 +1,6 @@
 import world from '@/data/earth/world.json';
 
-/* Pictures of animals and of early humans. They stay where they are, on Wikimedia Commons; the game asks there for the address of a
+/* Pictures of animals, of early humans and of cities. They stay where they are, on Wikimedia Commons; the game asks there for the address of a
    small copy, for the maker and for the licence, and shows both under the picture. Nothing is sent but the names of the files.
    When there is no connection the words stand alone. */
 
@@ -45,11 +45,15 @@ async function ask(): Promise<void> {
 }
 /** The picture that belongs to an article, or null when there is none or no way to get it. */
 export function picture(article: string): Promise<Picture | null> {
-  const f = FILES[article]; if (!f || typeof window === 'undefined' || typeof fetch === 'undefined') return Promise.resolve(null);
-  let p = known.get(article);
+  const f = FILES[article]; return f ? pictureOfFile(f[0], f[1] === 1) : Promise.resolve(null);
+}
+/** The same for a file named outright, as the photographs of places are. */
+export function pictureOfFile(file: string, free = false): Promise<Picture | null> {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') return Promise.resolve(null);
+  let p = known.get(file);
   if (!p) {
-    p = new Promise<Picture | null>(done => { waiting.push({ file: f[0], free: f[1] === 1, done }); timer ??= setTimeout(ask, 30); }).then(x => { if (!x) known.delete(article); return x; });
-    known.set(article, p);
+    p = new Promise<Picture | null>(done => { waiting.push({ file, free, done }); timer ??= setTimeout(ask, 30); }).then(x => { if (!x) known.delete(file); return x; });
+    known.set(file, p);
   }
   return p;
 }

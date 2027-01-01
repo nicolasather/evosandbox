@@ -3,13 +3,20 @@ import { ANIMALS, factsAt, kinAt } from '@/lib/kardashev/story';
 import { DEEP_ANIMALS, EVENTS } from '@/lib/kardashev/deep';
 import { along, beside, extent, isScene, metres } from '../ground2d';
 import { maskOf, paint, placeThen, plateOf, PLATES } from '../paleo';
-import { bodyLines, clockFor, ofAnimal, ofEvent, ofFact, ofKin } from '../visit';
+import { bodyLines, clockFor, draws, ofAnimal, ofCity, ofEvent, ofFact, ofKin } from '../visit';
 
 describe('places one can go to', () => {
   it('every place has a ground that can be drawn, and lies on the Earth', () => {
     const all = [...[...ANIMALS, ...DEEP_ANIMALS].map(ofAnimal), ...EVENTS.map(ofEvent), ...[-3e6, -2.4e5].flatMap(y => kinAt(y).map(ofKin)), ...[-3e6, -2e4, 100, 1950].flatMap(y => factsAt(y, true).map(f => ofFact(f)!))];
     for (const v of all) { expect({ k: v.key, ok: isScene(v.scene) }).toEqual({ k: v.key, ok: true }); expect(Math.abs(v.p[0])).toBeLessThanOrEqual(90); expect(Math.abs(v.p[1])).toBeLessThanOrEqual(180); expect(v.text.length).toBeGreaterThan(10); }
     for (const f of [...world.facts, ...world.tales, ...world.deepFacts]) expect(isScene(f.s)).toBe(true);
+  });
+  it('never draws a city: it has a photograph, with its file and what it shows', () => {
+    for (const [name, p] of Object.entries(world.cities as unknown as Record<string, [number, number]>)) {
+      const v = ofCity({ id: 'city', label: 'Largest city', value: name, note: 'many people' }, p, 2027);
+      expect({ name, draws: draws(v), photo: !!v.pic?.file && !!v.pic.caption && !!v.more }).toEqual({ name, draws: false, photo: true });
+    }
+    expect(draws(ofAnimal(ANIMALS[0]))).toBe(true);
   });
   it('turns the clock to when an animal lived, and leaves it alone if it lives now', () => {
     const v = ofAnimal(ANIMALS.find(a => a.n === 'Woolly mammoth')!); expect(clockFor(v, -20000)).toBeNull(); const t = clockFor(v, 1900)!; expect(t).toBeGreaterThanOrEqual(v.from!); expect(t).toBeLessThan(v.to!);

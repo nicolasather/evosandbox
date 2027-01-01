@@ -204,7 +204,7 @@ export function createGround2d(canvas: HTMLCanvasElement, free: () => { x0: numb
     draw(t, dt, whole) {
       const f = free(), gy = Math.min(h * 0.8, f.y1 - h * 0.03), x0 = f.x0, x1 = f.x1, wide = x1 - x0, s = S[name], tall = gy - h * 0.1;
       if (Math.abs(gy - floor) > 1) { floor = gy; stale = true; } // the card grew (its picture came) and the ground moved up with it
-      if (stale) { stale = false; back.width = canvas.width; back.height = canvas.height; bg.setTransform(ratio, 0, 0, ratio, 0, 0); backdrop(bg, w, h, gy, name, seed, what.fig?.k !== 'plume' && what.fig?.k !== 'crater'); stands(bg, w, h, gy, name, seed, what.beast ? [x0 + wide * 0.16, x1] : [x0, x1], !!what.beast, what.year ?? 0); }
+      if (stale) { stale = false; back.width = canvas.width; back.height = canvas.height; bg.setTransform(ratio, 0, 0, ratio, 0, 0); backdrop(bg, w, h, gy, name, seed, what.fig?.k !== 'plume' && what.fig?.k !== 'crater'); if (!what.fig) stands(bg, w, h, gy, name, seed, what.beast ? [x0 + wide * 0.16, x1] : [x0, x1], !!what.beast, what.year ?? 0); }
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       const e = extent(what), small = !!what.beast && what.beast.s[1] < 0.25, uMan = Math.min(h * 0.3, tall * 0.66) / MAN, uAll = Math.min((tall * 0.9) / e.h, (wide * 0.94) / e.w), k = smooth(whole);
       const u = small ? uAll : Math.exp(Math.log(uMan) + (Math.log(Math.min(uMan, uAll)) - Math.log(uMan)) * k), out = Math.max(0, Math.log(uMan / u));

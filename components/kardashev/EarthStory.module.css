@@ -3,8 +3,9 @@
 .story[data-on]{opacity:1;transform:none;pointer-events:auto}
 .story::before{content:'';position:absolute;inset:0 0 -136px -90px;z-index:-1;background:linear-gradient(270deg,rgba(5,5,6,.95) 55%,rgba(5,5,6,.7) 78%,transparent);pointer-events:none}
 /* put aside, while one looks ahead: only a small button is left */
-.story .aside{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);top:clamp(20px,5vh,50px);min-height:34px;padding:6px 14px;font:600 13.5px/1.2 var(--fs-ui);color:#f3cf9d;background:rgba(12,12,15,.82);border:1px solid rgba(243,207,157,.42);border-radius:9px;cursor:pointer}
-.story .aside:hover{border-color:#f3cf9d;color:#fffaf0}
+.story .aside{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);top:clamp(20px,5vh,50px);min-height:36px;padding:7px 16px;font:700 13.5px/1.2 var(--fs-ui);color:#fffaf0;background:linear-gradient(#4b4e5c,#2e303b);border:1.5px solid #f3cf9d;border-radius:9px;box-shadow:0 3px 0 #8a6334;cursor:pointer}
+.story .aside:hover{background:linear-gradient(#61647a,#3f4150)}
+.story .aside:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6334}
 .story[data-shut]{pointer-events:none}.story[data-shut]::before,.story[data-shut] .in{display:none}.story[data-shut] .aside{pointer-events:auto}
 .story .aside~.in h3{padding-right:84px}
 .in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,5vh,48px) clamp(16px,2.4vw,36px) 28px 10px;scrollbar-width:thin;scrollbar-color:rgba(233,229,221,.3) transparent;user-select:text;
@@ -12,17 +13,19 @@
 .story h3{margin:0 0 10px;font:400 clamp(25px,2.3vw,33px)/1.08 var(--fs-display,serif);letter-spacing:-.01em;color:#f3cf9d}
 /* the name and the tabs stay in sight while one reads on */
 .head{position:sticky;z-index:1;top:calc(-1 * clamp(18px,5vh,48px));margin:calc(-1 * clamp(18px,5vh,48px)) 0 16px;padding-top:clamp(18px,5vh,48px);background:linear-gradient(rgb(7,7,8) 92%,rgba(7,7,8,.9))}
-.tabs{display:flex;gap:0 20px;margin:0;border-bottom:1px solid rgba(233,229,221,.3)}
-.story .tabs button{min-height:42px;margin:0 0 -1px;padding:0;font:700 16px var(--fs-ui);color:#cfc9be;background:none;border:0;border-bottom:4px solid transparent}
-.story .tabs button:hover{color:#fffaf0;background:none}
-.story .tabs button[aria-selected=true]{color:#fffaf0;border-color:#f3cf9d}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding-bottom:4px}
+.story .tabs button{min-height:38px;margin:0;padding:6px 14px;font:700 15px var(--fs-ui);color:#fffaf0;background:linear-gradient(#3a3c48,#272934);border:1px solid rgba(243,207,157,.55);border-radius:10px;box-shadow:0 3px 0 #5f4526;cursor:pointer}
+.story .tabs button:hover{background:linear-gradient(#525567,#353744);border-color:#f3cf9d}
+.story .tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 #5f4526}
+.story .tabs button[aria-selected=true]{color:#1a1409;background:linear-gradient(#ffe0b4,#eebf83);border-color:#f3cf9d}
 .tabs button i{display:inline-block;width:8px;height:8px;margin-left:7px;background:#f3cf9d;border-radius:50%;vertical-align:middle}
 /* the subjects of a tab: one open, the others only a name */
-.part{border-top:1px solid rgba(233,229,221,.2)}.part:first-child{border-top:0}
+.part{margin-top:9px}.part:first-child{margin-top:0}
 .story h4{margin:0}
-.story h4 button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 0;font:600 16px/1.3 var(--fs-ui);text-align:left;color:#ebe6dc;background:none;border:0;cursor:pointer;transition:color .18s}
+.story h4 button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 13px;font:600 16px/1.3 var(--fs-ui);text-align:left;color:#fffaf0;background:linear-gradient(#33353f,#23252e);border:1px solid rgba(243,207,157,.45);border-radius:10px;box-shadow:0 3px 0 #4c3820;cursor:pointer;transition:background .18s,border-color .18s}
 .story h4 button::after{content:'';flex:none;width:8px;height:8px;margin:0 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
-.story h4 button:hover{color:#ffe2b8}
+.story h4 button:hover{background:linear-gradient(#4b4e5e,#323441);border-color:#f3cf9d}
+.story h4 button:active{transform:translateY(2px);box-shadow:0 1px 0 #4c3820}
 .part[data-open] h4 button{color:#f3cf9d;font-weight:700}.part[data-open] h4 button::after{transform:translateY(2px) rotate(-135deg)}
 .story h4 span{font-weight:400;font-size:14px;color:#cfc9be}
 .body{padding:2px 0 18px;animation:esIn .35s ease-out both}
@@ -80,10 +83,10 @@
 .zoo li i{display:block;font-style:normal;font-size:13.5px;color:#cfc9be;margin:1px 0 3px}
 /* what can be done with it: always a row of its own under the words */
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;clear:both}
-.story .acts button,.story .pull{min-height:38px;margin:0;padding:8px 16px;font:600 14.5px/1.2 var(--fs-ui);color:#fffaf0;background:rgba(243,207,157,.07);border:1px solid rgba(243,207,157,.42);border-radius:9px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.story .acts button:hover{background:rgba(243,207,157,.18);border-color:#f3cf9d}
-.story .acts button:active{transform:translateY(1px)}
-.story .acts .go{color:#1a1409;background:linear-gradient(#ffe0b4,#eebf83);border-color:#f3cf9d;box-shadow:inset 0 1px rgba(255,255,255,.55),0 2px 10px rgba(243,207,157,.16)}
+.story .acts button,.story .pull{min-height:38px;margin:0;padding:8px 16px;font:700 14.5px/1.2 var(--fs-ui);color:#fffaf0;background:linear-gradient(#4b4e5c,#2e303b);border:1.5px solid #f3cf9d;border-radius:9px;box-shadow:0 3px 0 #8a6334;cursor:pointer;transition:background .18s,border-color .18s,transform .1s}
+.story .acts button:hover{background:linear-gradient(#61647a,#3f4150)}
+.story .acts button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6334}
+.story .acts .go{color:#1a1409;background:linear-gradient(#ffe0b4,#eebf83);border-color:#f3cf9d;box-shadow:inset 0 1px rgba(255,255,255,.55),0 3px 0 #8a6334}
 .story .acts .go::after{content:'→';margin-left:9px;font-weight:400}
 .story .acts .go:hover{background:linear-gradient(#ffecd0,#f6cd97)}
 .story .acts .wide{flex:1}.story .acts .wide span{margin-left:10px;font-weight:400;color:#cfc9be}

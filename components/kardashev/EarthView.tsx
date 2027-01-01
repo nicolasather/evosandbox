@@ -17,7 +17,7 @@ import { Descent, type Phase } from './Descent';
 import { EarthStory } from './EarthStory';
 import { placeThen } from './paleo';
 import { ofEntry, ofEvent } from './visit';
-import { clockFor, type Visit } from './visit';
+import { clockFor, draws, type Visit } from './visit';
 import dynamic from 'next/dynamic';
 import { isTold, Once } from './Once';
 import { PlanetPast, PlanetRead } from './PlanetPast';
@@ -70,7 +70,7 @@ const ROAD: readonly [number, string][] = [[2.3, 'A thousand stars'], [2.84, 'An
 /** how long the solar system is shown before the road leads out of it, ms */
 const AT_HOME = 3200;
 /** how high one stops above a place: low over the Earth of people, higher over the old one, whose ground nobody has seen */
-const LOW = 0.055, OVER = 1.05, OLD = 0.5;
+const LOW = 0.055, OVER = 1.05, OLD = 0.5, ABOVE = 0.35;
 
 /** height of the eye, in Earth radii, at which the facts appear (the tab opens at about 2.3) */
 const STORY_AT = 2.05;
@@ -247,9 +247,14 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
     const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
     // on a phone the words cover the lower half: what happens has to stand above them
-    s.visit(v.event && window.innerWidth <= 720 ? lat - 26 : lat, lon, v.event ? OVER : then === null ? LOW : OLD); setVisit(v); setPhase('fly');
+    s.visit(v.event && window.innerWidth <= 720 ? lat - 26 : lat, lon, v.event ? OVER : then !== null ? OLD : draws(v) ? LOW : ABOVE); setVisit(v); setPhase('fly');
   };
-  useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
+  useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event || !draws(visit) ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
+  // staying above a place: a ring goes out from the spot again and again, so that one sees where it is
+  useEffect(() => {
+    if (!visit || phase !== 'above' || visit.event || load !== 'ready') return; const [lat, lon] = deep === null ? visit.p : placeThen(visit.p[0], visit.p[1], -deep / 1e6);
+    const ring = () => earthHost().scene?.pulse(lat, lon); ring(); const t = window.setInterval(ring, 2700); return () => window.clearInterval(t);
+  }, [visit, phase, load, deep]);
   /* a planet through time: the model wears the look of the moment, and the bar can run by itself */
   const goWorld = (id: string, at = 0) => { ownEarth.current = id === 'earth'; wish.current = farNow.current === id ? 0 : at; setTouched(true); setPlaying(false); setMoment(at); setAt(null); setDeep(null); quit(); setAhead(null); earthHost().scene?.goTo(id, id === 'earth' ? 2.2 : id === 'saturn' ? 4.2 : id === 'neptune' || id === 'mars' ? 3.2 : 2.4); };
   const leaveWorld = () => { ownEarth.current = false; setPlaying(false); setMoment(0); earthHost().scene?.goTo(); };

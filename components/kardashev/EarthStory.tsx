@@ -37,7 +37,7 @@ function Figure({ r, run, onCity }: { r: Row; run: number; onCity?: () => void }
         {v && <em data-way={v.way}>{v.text}</em>}
         {v?.then !== undefined && v.now !== undefined && v.way !== 'same' && <i className={css.bars} aria-hidden="true"><u style={{ width: `${Math.max(0.6, v.then * 100)}%` }} data-way={v.way} /><u style={{ width: `${Math.max(0.6, v.now * 100)}%` }} /></i>}
         {plain(r.note) && <small>{plain(r.note)}</small>}
-        {onCity && <span className={css.acts}><button type="button" onClick={onCity}>Go there</button></span>}
+        {onCity && <span className={css.acts}><button type="button" className={css.go} onClick={onCity}>Go there</button></span>}
       </dd>
     </div>
   );

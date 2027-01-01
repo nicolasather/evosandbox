@@ -3,6 +3,7 @@ import { plain } from '@/lib/words/plain';
 import { newsYear, type Entry } from '@/lib/news/chronicle';
 import { ANIMALS } from '@/lib/kardashev/story';
 import type { Animal, Beast, Fact, Kin, Place, Row } from '@/lib/kardashev/story';
+import world from '@/data/earth/world.json';
 import { metres } from './ground2d';
 
 /* Something on the page that one can go and look at: where it is, when it was, and what to say there. Pure. */
@@ -14,12 +15,18 @@ export interface Visit {
   /** when it lived or lasted: the clock is turned into that time if it stands outside; the bar marks it */
   from?: number; to?: number;
   event?: WorldEvent;
+  /** a real photograph of the place: its file on Wikimedia Commons, and what it shows */ pic?: { file: string; caption: string };
 }
+/** A drawing is made only where there is a size to show: an animal, a human or a measured thing beside a person. A place by itself is
+    never drawn, since an invented view under its name would be taken for the place; one stays above it on the globe. */
+export const draws = (v: Visit): boolean => !!(v.beast || v.fig);
 /** Where the clock has to go: nowhere if it already stands in that time, else into it, close to its end, for that is where the story is. */
 export function clockFor(v: Visit, now: number): number | null {
   if (v.from === undefined || v.to === undefined) return null; if (now >= v.from && now < v.to) return null;
   return now < v.from ? v.from + (v.to - v.from) * 0.05 : Math.max(v.from, v.to - Math.max(2, Math.min((v.to - v.from) * 0.3, (2026 - v.to) * 0.05)));
 }
+/** file on Commons, what the photograph shows, and one thing to know (tools/earth/cities.txt) */
+const CITY_VIEWS = world.cityViews as unknown as Record<string, [string, string, string]>;
 const GROUND: Record<WorldEvent['k'], string> = { eruption: 'ash', impact: 'lava', quake: 'town', wave: 'wave', flood: 'flood', lava: 'lava', freeze: 'ice', storm: 'night', drought: 'desert', fire: 'lava', field: 'night' };
 export const ofFact = (f: Fact): Visit | null => (f.place ? { key: `f:${f.t}`, title: f.place.at, at: f.place.at, p: f.place.p, scene: f.place.s, text: plain(f.t), more: [plain(f.d), f.place.m].filter(Boolean).join(' ') || undefined, fig: f.place.f, guess: /^A guess/.test(f.t) || /^A guess/.test(f.d ?? '') || undefined, ...(f.y !== undefined ? { from: f.y, to: f.y + 1 } : {}) } : null);
 export const ofEvent = (e: WorldEvent): Visit => ({ key: e.id, title: e.n, at: e.at, p: e.p, scene: GROUND[e.k], text: plain(e.t), more: plain(e.m), fig: e.f, guess: e.t.startsWith('A guess') || undefined, from: e.y, to: e.y + Math.max(1, Math.abs(2026 - e.y) * 0.004), event: e });
@@ -32,7 +39,10 @@ export function bodyLines(b: Beast): string[] {
 export const ofAnimal = (a: Animal): Visit => ({ key: `a:${a.n}`, title: a.n, at: a.where, p: a.p, scene: a.h ?? 'savanna', text: a.t, beast: a, lines: bodyLines(a), from: a.from, to: a.gone });
 export const ofFuture = (a: Animal): Visit => ({ ...ofAnimal(a), key: `z:${a.n}`, guess: true });
 export const ofKin = (k: Kin): Visit => ({ key: `k:${k.n}`, title: k.n, at: k.tag, p: k.p, scene: k.role === 'us' ? 'camp' : k.p[0] > 40 ? 'cave' : 'savanna', text: k.t, beast: k, lines: bodyLines(k), from: k.from, to: k.to ?? 2030 });
-export const ofCity = (r: Row, p: readonly [number, number], year: number): Visit => ({ key: `c:${r.value}`, title: r.value, at: r.value, p, scene: year > 1880 ? 'city' : 'town', text: `The largest city of its time: ${r.note}.`, more: year < 1800 ? 'A city that size needs grain from far away, and somebody who keeps count of it.' : 'More people live here than lived on the whole Earth for most of our history.' });
+export function ofCity(r: Row, p: readonly [number, number], year: number): Visit {
+  const view = CITY_VIEWS[r.value];
+  return { key: `c:${r.value}`, title: r.value, at: r.value, p, scene: year > 1880 ? 'city' : 'town', text: `The largest city of its time: ${r.note}.`, more: view?.[2], pic: view && { file: view[0], caption: view[1] } };
+}
 /** What grows round a place, roughly: enough not to put an acacia into Manchester. In the ice age the cold reached much farther. */
 export function landAt([lat, lon]: readonly [number, number], y: number): string {
   const a = Math.abs(lat), cold = y < -11700 ? 14 : 0, within = (s: number, n: number, w: number, e: number) => lat >= s && lat <= n && lon >= w && lon <= e;

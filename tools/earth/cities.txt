@@ -1,0 +1,23 @@
+# The largest cities of their times: city|photograph on Wikimedia Commons|what the photograph shows|one thing to know
+# The city names are those of "cities" in data/earth/story.json. Every file was looked at before it was put here: a photograph of the
+# place itself, never a drawing or a map. Of an ancient city it shows what is left today.
+Çatalhöyük|Çatalhöyük, 7400 BC, Konya, Turkey - UNESCO World Heritage Site, 08.jpg|The excavation, under its roof|Its houses stood wall to wall, with no streets: people came in through the roof.
+Uruk|Uruk Ziggurat (30744982822).jpg|What is left of Uruk, today|Some of the oldest writing known was found here, pressed into clay tablets.
+Mohenjo-daro|Mohenjodaro - view of the stupa mound.JPG|Its excavated walls; the round mound on top was added much later|It had wells all over, and covered brick drains along its streets.
+Ur|Ancient ziggurat at Ali Air Base Iraq 2005.jpg|The ziggurat of Ur, partly rebuilt|Its great stepped temple tower was begun some 4,100 years ago.
+Babylon|The historical city of Babylon.jpg|Babylon today, with partly rebuilt walls|This was the city of King Hammurabi and, much later, of Nebuchadnezzar.
+Pi-Ramesses|Kolossalstatue Qantir.JPG|The feet of a giant statue, in the fields at Qantir|Ramesses II built it as his capital. When the river moved, it was left, and its stones were carried away.
+Pataliputra or Alexandria|Kumhrar - Patna (4).jpg|Broken stone pillars at Kumhrar, where Pataliputra stood|Pataliputra, now Patna, was the capital from which the Maurya kings ruled most of India.
+Rome|Rom (IT), Kolosseum -- 2024 -- 0610.jpg|The Colosseum|Aqueducts brought water from far off. One of them still feeds the Trevi Fountain.
+Constantinople|Historical peninsula and modern skyline of Istanbul.jpg|Istanbul today; Hagia Sophia stands behind the Blue Mosque|The great dome of Hagia Sophia was finished in 537 and still stands.
+Chang'an|City wall of Xi'an 51550-Xian (27959363326).jpg|The city walls of Xi'an, built long after Chang'an|It was laid out as a grid, and the roads of the Silk Road ended here.
+Baghdad|5628442718 b10fc2c47f o.jpg|Baghdad and the river Tigris, in our time|It was begun in 762 as a round city, with the caliph's palace in the middle.
+Kaifeng|龙亭公园 - panoramio (2).jpg|The Dragon Pavilion, on the grounds of the old palace|It was the capital of the Song, in whose time China began to use paper money.
+Hangzhou|West Lake Panorama at Dusk.jpg|The West Lake of Hangzhou|Marco Polo called it the finest and noblest city in the world.
+Nanjing|Nanjing City Wall 09.jpg|On the city wall of the Ming|Its wall ran some 35 kilometres, and much of it still stands.
+Beijing|Skyline of Beijing CBD with B-5906 approaching (20211016171955) (1).jpg|Beijing in our time|The Forbidden City, in its middle, was finished in 1420.
+Istanbul|Historical peninsula and modern skyline of Istanbul.jpg|Istanbul today, with the Bosphorus behind|It lies on two continents, Europe on one side of the water and Asia on the other.
+London|London Skyline (125508655).jpeg|Tower Bridge and the Thames, in our time|In 1863 it opened the first underground railway in the world.
+New York|View of Empire State Building from Rockefeller Center New York City dllu (cropped).jpg|The Empire State Building, in our time|The Empire State Building, finished in 1931, was the tallest in the world for almost forty years.
+Tokyo|Skyscrapers of Shinjuku 2009 January.jpg|Shinjuku, with Mount Fuji behind, 2009|It was the largest city in the world from about 1955 until 2025.
+Jakarta|Bundaran Hotel Indonesia (2025) (cropped).jpg|The Hotel Indonesia roundabout, 2025|Parts of the north of the city are sinking, and a sea wall is being built to hold back the water.

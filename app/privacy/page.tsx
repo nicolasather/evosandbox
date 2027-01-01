@@ -62,9 +62,9 @@ export default function PrivacyPage() {
       <section>
         <h2>What is loaded from elsewhere</h2>
         <p>
-          One thing: pictures of extinct animals and early humans in the Earth tab. They are loaded from
-          Wikimedia Commons when the panel beside the globe opens, so Wikimedia sees your IP address, as
-          any site does that you open. No cookie and no address of a page is sent along. Everything else
+          One thing: pictures of extinct animals, early humans and cities in the Earth tab. They are loaded from
+          Wikimedia Commons when the panel beside the globe opens or when you go to a city, so Wikimedia sees
+          your IP address, as any site does that you open. No cookie and no address of a page is sent along. Everything else
           comes from here. The three typefaces are downloaded once, when the site
           is built, and served from here like every other file, so your browser never contacts a
           font service. The discovery database ships with the page.
