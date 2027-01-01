@@ -50,5 +50,7 @@ export interface Rank { /** place in RANKS */ at: number; name: string; /** null
 const STEPS: readonly Rank[] = RANKS.flatMap((name, at): Rank[] => (at === TOP ? [{ at, name, tier: null, from: rankFrom(at), full: name }] : TIERS.map((tier, i) => ({ at, name, tier, from: rankFrom(at) + TIER_AT[i], full: `${name} ${tier}` }))));
 const stepOf = (points: number): number => STEPS.reduce((k, s, i) => (points >= s.from ? i : k), 0);
 export const rankOf = (points: number): Rank => STEPS[stepOf(points)];
+/** the steps of one rank, the lowest first; the highest rank has one */
+export const stepsOf = (rank: number): readonly Rank[] => STEPS.filter(s => s.at === rank);
 /** the step after it; null at the top */
 export const nextRank = (points: number): Rank | null => STEPS[stepOf(points) + 1] ?? null;

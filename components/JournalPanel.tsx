@@ -53,7 +53,7 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
         </div>
         <div className="jr-row">
           <span className="jr-k mono">ROUTES WALKED</span>
-          <span className="jr-v mono">{s.routesFound} / {s.routesTotal}</span>
+          <span className="jr-v mono">{s.routesFound}</span>
         </div>
         <div className="confirm-row" style={{ marginTop: 18 }}>
           <button ref={closeRef} type="button" className="chip" onClick={onClose}>Close</button>

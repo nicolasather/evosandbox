@@ -15,3 +15,7 @@ export function onlineOn(): boolean {
   return on;
 }
 export const neverChanges = () => () => {};
+
+/* THE LEADERBOARD AND "only N% have more". Off: nothing of it is shown or sent. It stays off until the owner has approved the new
+   Privacy and Terms text, supabase/online/0009_board.sql is applied and the edge function is deployed again. */
+export const BOARD_ON: boolean = false;

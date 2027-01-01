@@ -10,6 +10,8 @@ import { dailyPick } from '@/lib/daily';
 import { ARCHIVE_PAGE, archiveList, type ArchiveFilter } from '@/lib/archive';
 import { CardGrid } from './archive/CardGrid';
 import { Pager } from './Pager';
+import { Compare } from './online/Board';
+import { BOARD_ON } from '@/lib/online/flag';
 import { History } from './archive/History';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
@@ -95,8 +97,9 @@ export function ArchiveView({
 
   const n = (v: number) => v.toLocaleString('en-US');
   const stats: [string, string][] = [
-    ['discoveries', `${n(s.core)}`],
-    ['routes found', `${n(s.routesFound)} / ${n(s.routesTotal)}`],
+    // the same number as the top bar's: what the player has made, the raw materials everybody starts with not counted
+    ['discoveries', `${n(engine.made)}`],
+    ['routes found', `${n(s.routesFound)}`],
     ['within reach', `${n(reach.size)}`],
     ['eras reached', `${n(s.eras)} / ${n(s.eraTotal)}`],
   ];
@@ -113,14 +116,16 @@ export function ArchiveView({
   const eraFinds = useMemo(() => {
     void version;
     const byEra = new Map<string, number>();
-    for (const id of engine.found) { const n = engine.get(id); if (n && !n.hidden && !n.aiGenerated) byEra.set(n.era, (byEra.get(n.era) ?? 0) + 1); }
+    // counted only when the list of eras is open: it goes through everything held
+    if (unfold === 'era') for (const id of engine.found) { const n = engine.get(id); if (n && !n.hidden && !n.aiGenerated) byEra.set(n.era, (byEra.get(n.era) ?? 0) + 1); }
     return engine.db.eras.map(e => ({ e, have: byEra.get(e.id) ?? 0 }));
-  }, [engine, version]);
+  }, [engine, version, unfold]);
 
 
   return (
     <section className={'view' + (active ? ' on' : '')} id="v-arch" role="tabpanel" aria-label="Archive">
       <div className="arch-head">
+        {BOARD_ON && <Compare engine={engine} />}
         <h2 className="arch-title">Archive</h2>
         <div className="arch-stats">
           {stats.map(([k, v]) => (

@@ -10,7 +10,7 @@
 :root.immersive #top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;
   transform:translateY(-101%);transition:transform .085s cubic-bezier(.2,.8,.2,1),box-shadow .085s}
 :root.immersive.top-pin #top,:root.immersive.top-show #top{transform:none;box-shadow:0 16px 44px var(--shadow)}
-:root.immersive body:has(#app.on) #top-handle{display:block;position:fixed;top:0;left:50%;z-index:59;
+:root.immersive.app-on #top-handle{display:block;position:fixed;top:0;left:50%;z-index:59;
   width:140px;height:12px;transform:translateX(-50%);pointer-events:none}
 #top-handle i{display:block;width:46px;height:3px;margin:4px auto 0;background:var(--line-3);
   transition:opacity .3s,width .3s;animation:handleHint 3.2s ease-in-out 1.2s 3}
@@ -46,32 +46,38 @@
 :root[data-theme="neon"] #scene{color:var(--plate-line)}
 .scene-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
 .scene-layer.front{opacity:1}
-.scene-layer g[data-depth]{will-change:transform,scale;--d:.5;transform-origin:800px 560px;
+/* THE PICTURE STANDS STILL. Anything moving inside these drawings (a drive forward, drifting clouds, flames) made the browser paint
+   the whole line art again every frame, and that alone held the page under 20 frames a second (measured 01/01/2027). The only
+   movement is the whole picture leaning with the pointer, which costs nothing: it is moved, not painted again. */
+#scene .scene-layer g[data-depth]{--d:.5;opacity:min(1,calc(.55 + var(--d)*.45))}
+#scene .scene-layer{scale:1.04;will-change:transform,opacity}
+
+/* the title screen's picture (components/cinematic/GateArt.tsx) keeps its life: nothing else is going on under it */
+.ga-art g[data-depth]{will-change:transform,scale;--d:.5;transform-origin:800px 560px;
   opacity:min(1,calc(.55 + var(--d)*.45));
   animation:scDolly calc(44s - var(--d)*16s) ease-in-out infinite alternate}
 /* a slow drive forward toward the vanishing point: near layers travel further than far ones */
 @keyframes scDolly{from{translate:0 0;scale:1}to{translate:calc(var(--d)*-14px) calc(var(--d)*6px);scale:calc(1 + var(--d)*.07)}}
-@media (prefers-reduced-motion:reduce){.scene-layer g[data-depth]{animation:none}}
-#scene:not(.on) .scene-layer *,.scene-layer:not(.front) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.ga-art g[data-depth]{animation:none}}
 
-.scene-layer .drift{animation:scDrift 46s ease-in-out infinite alternate}
+.ga-art .drift{animation:scDrift 46s ease-in-out infinite alternate}
 @keyframes scDrift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
-.scene-layer .sway{transform-box:fill-box;transform-origin:50% 100%;animation:scSway 7s ease-in-out infinite alternate}
+.ga-art .sway{transform-box:fill-box;transform-origin:50% 100%;animation:scSway 7s ease-in-out infinite alternate}
 @keyframes scSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.scene-layer .twinkle{animation:scTwinkle 3s ease-in-out infinite}
+.ga-art .twinkle{animation:scTwinkle 3s ease-in-out infinite}
 @keyframes scTwinkle{0%,100%{opacity:1}50%{opacity:.18}}
-.scene-layer .flicker{transform-box:fill-box;transform-origin:50% 100%;animation:scFlicker .9s ease-in-out infinite alternate}
+.ga-art .flicker{transform-box:fill-box;transform-origin:50% 100%;animation:scFlicker .9s ease-in-out infinite alternate}
 @keyframes scFlicker{0%{opacity:.6;transform:scale(.96,.93)}40%{opacity:1;transform:scale(1.03,1.07)}
   70%{opacity:.78;transform:scale(.99,1.01)}100%{opacity:1;transform:scale(1.02,1.09)}}
-.scene-layer .rise{animation:scRise 8s linear infinite}
+.ga-art .rise{animation:scRise 8s linear infinite}
 @keyframes scRise{0%{transform:translateY(14px);opacity:0}18%{opacity:1}100%{transform:translateY(-74px);opacity:0}}
-.scene-layer .flow{animation:scFlow 3s linear infinite}
+.ga-art .flow{animation:scFlow 3s linear infinite}
 @keyframes scFlow{to{stroke-dashoffset:-72}}
-.scene-layer .spin{transform-box:fill-box;transform-origin:center;animation:scSpin 16s linear infinite}
+.ga-art .spin{transform-box:fill-box;transform-origin:center;animation:scSpin 16s linear infinite}
 @keyframes scSpin{to{transform:rotate(360deg)}}
-.scene-layer .blink{animation:scBlink 2.6s steps(1,end) infinite}
+.ga-art .blink{animation:scBlink 2.6s steps(1,end) infinite}
 @keyframes scBlink{0%,58%{opacity:1}60%,100%{opacity:.12}}
-.scene-layer .bob{animation:scBob 4.6s ease-in-out infinite alternate}
+.ga-art .bob{animation:scBob 4.6s ease-in-out infinite alternate}
 @keyframes scBob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
 
 /* scene picker on the bench */

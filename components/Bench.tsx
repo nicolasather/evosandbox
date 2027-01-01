@@ -204,7 +204,7 @@ export function Bench({
     setAmbience(active ? ambienceForEra(eraId) : null);
     return () => setAmbience(null);
   }, [active, eraId]);
-  const trail = engine.path().slice(-26);
+  const trail = engine.order.slice(-26).flatMap(id => engine.get(id) ?? []);
   const reach = stages.has('reach') ? engine.withinReach().length : 0;
   const step = next?.step ?? null;
 
@@ -223,7 +223,7 @@ export function Bench({
 
   return (
     <div id="bench">
-      <div id="bench-stage">
+      <div id="bench-stage" data-wb="" data-win={result && (result.status === 'new' || result.status === 'known') ? '' : undefined}>
         <SceneFx ref={sceneFx} active={active && !sceneOff && !low} />
         <Workbench engine={engine} active={active} onCombine={onCombine} onBegin={onBegin} onInspect={onOpen} stages={stages}
           onScenery={(x, y) => { sceneFx.current?.click(x, y); }}

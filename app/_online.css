@@ -139,7 +139,7 @@
 @keyframes onPop{from{transform:scale(.6);opacity:1}to{transform:translateY(-46px) scale(1.25);opacity:0}}
 
 /* the race: the merge bench, with one strip above it. In the middle of it what is to be made and how many steps are left; you on the left, the other one on the right */
-#v-online:has(#v-work){overflow:clip}   /* not hidden: a button that gets the focus must not push the page aside */
+:root.online-race #v-online{overflow:clip}   /* not hidden: a button that gets the focus must not push the page aside */
 .on-hud{position:absolute;top:0;left:var(--rail-w);right:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 28px;box-sizing:border-box;padding:14px 20px 12px;color:var(--bone);
   background:color-mix(in srgb,var(--ink-0) 86%,transparent);border-bottom:1px solid var(--line-2)}
 .on-hud p{margin:0;font-size:14px;color:var(--bone-2)}
@@ -206,7 +206,7 @@
 @media (max-width:520px){.on-table{grid-template-columns:1fr 1fr}.on-dialbox{grid-column:1/-1;order:-1}.on-dial{width:min(56vw,220px)}}
 @media (prefers-reduced-motion:reduce){.on-page *{animation:none!important}.on-ring circle{stroke-dasharray:none!important}}
 /* before and after a race there are words to read: the scenery steps back */
-:root:has(#v-online.on > .on-page) #scene{opacity:.14!important}
+:root.online-page #scene{opacity:.14!important}
 /* how long a race: four of them side by side, chosen by the players */
 .on-length{width:min(100%,760px);margin:0;padding:0;border:0}
 .on-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -262,7 +262,7 @@
 #v-online #outcome .oc-win[data-closer]{border-top-color:var(--ochre)}
 #v-online #outcome .oc-win[data-closer] .oc-tag{color:var(--ochre);font-weight:600}
 /* while the race is on the picture behind the pieces steps back */
-:root:has(#v-online.on #v-work) #scene{opacity:.4!important}
+:root.online-race #scene{opacity:.4!important}
 @media (max-width:820px){.on-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.on-faces{left:12px}}
 @media (min-width:1400px){.on-track{left:calc(var(--rail-w) + 20px)}}
@@ -298,9 +298,15 @@
 .on-standing li[data-me]{box-shadow:inset 3px 0 0 var(--ochre);font-weight:600}
 .on-standing li[data-still]{color:var(--bone-2)}
 .on-hud-who .on-hud-place{font:500 26px/1 var(--fs-display)}
-/* the head of the first screen: the ranks in a row, the player's own one lit (components/online/Lobby.tsx) */
-.on-ranks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,760px);margin:0;padding:0;list-style:none}
-.on-top:has(.on-ranks){width:100%;gap:10px}
+/* the head of the first screen: the steps of one rank, the player's own lit, a button each side for the other ranks (components/online/Lobby.tsx) */
+.on-ladder{display:flex;align-items:flex-start;justify-content:center;gap:12px;width:min(100%,560px)}
+.on-ranks{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.on-ranks[data-one]{grid-template-columns:1fr}
+.on-turn{flex:none;width:40px;height:40px;margin-top:8px;border:1px solid var(--line-3);border-radius:50%;background:var(--ink-1);color:var(--bone);font-size:24px;line-height:1}
+.on-turn:hover:not(:disabled){border-color:var(--ochre);color:var(--ochre)}
+.on-turn:disabled{opacity:.25;cursor:default}
+.on-mine{font-size:13px;color:var(--ochre);text-decoration:underline;text-underline-offset:3px}
+.on-top.ranks{width:100%;gap:10px}
 .on-ranks li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--bone-3)}
 .on-ranks li::before{content:"";position:absolute;top:28px;right:50%;width:100%;height:2px;background:var(--line-2)}
 .on-ranks li:first-child::before{display:none}
@@ -316,8 +322,8 @@
 .on-ranks small{font-size:13px;color:var(--bone-3)}
 .on-lead b{color:var(--bone)}
 .on-page h3.on-example{min-height:1.1em;max-width:min(320px,80vw);font-size:clamp(20px,2.2vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:onIn .35s ease-out both}
-@media (max-width:820px){.on-ranks small,.on-ranks li:not([data-at=now]) b{display:none}.on-rank-art{width:42px;height:42px}.on-rank-art :is(.glyph-host,svg){width:26px;height:26px}.on-ranks li::before{top:21px}}
-@media (max-height:900px){.on-page[data-phase=lobby]{padding-top:12px}.on-page[data-phase=lobby] .on-dial{width:clamp(140px,21vh,230px)}.on-rank-art{width:46px;height:46px}.on-rank-art :is(.glyph-host,svg){width:30px;height:30px}.on-ranks li::before{top:23px}.on-ranks small{display:none}}
+@media (max-width:820px){.on-ranks b{font-size:13px}.on-rank-art{width:42px;height:42px}.on-rank-art :is(.glyph-host,svg){width:26px;height:26px}.on-ranks li::before{top:21px}}
+@media (max-height:900px){.on-page[data-phase=lobby]{padding-top:12px}.on-page[data-phase=lobby] .on-dial{width:clamp(140px,21vh,230px)}.on-rank-art{width:46px;height:46px}.on-rank-art :is(.glyph-host,svg){width:30px;height:30px}.on-ranks li::before{top:23px}.on-turn{margin-top:3px}}
 
 /* the colour of each rank, for the ladder and the badges */
 [data-rank="0"]{--rank:#a89a82}[data-rank="1"]{--rank:#c98a52}[data-rank="2"]{--rank:#6fb35a}[data-rank="3"]{--rank:#8aa4c0}[data-rank="4"]{--rank:#dcab3c}[data-rank="5"]{--rank:#9b87f5}[data-rank="6"]{--rank:#ff6f91}
@@ -337,18 +343,28 @@
 .on-group li .on-badge{position:absolute;top:calc(100% + 2px);left:50%;translate:-50% 0}
 .on-standing .on-badge{float:left;margin-right:8px}
 /* what a race does to the points: lost in red, drawn in grey, won in green */
-.on-stakes{display:inline-flex;align-items:flex-start;justify-content:center;gap:7px}
+.on-stakes{display:inline-flex;align-items:baseline;justify-content:center;gap:6px}
 .on-stakes s{text-decoration:none;color:var(--bone-3);font-size:17px}
-.on-stakes>span{display:grid;justify-items:center;line-height:1.15}
-.on-stakes b{font-size:19px;font-weight:700;color:inherit}
-.on-stakes small{font-size:11px;font-weight:500;color:var(--bone-3);font-family:var(--fs-ui)}
+.on-stakes b{font-size:19px;font-weight:700}
+.on-stakes small{font-size:12px;font-weight:500;color:var(--bone-3);font-family:var(--fs-ui)}
 .on-stakes [data-k=l]{color:color-mix(in srgb,#f0504f 82%,var(--bone))}
 .on-stakes [data-k=d]{color:var(--bone-2)}
 .on-stakes [data-k=w]{color:color-mix(in srgb,#35b56a 82%,var(--bone))}
-.on-stakes b{color:inherit!important}
 .on-hud-goal .on-stakes{justify-content:flex-end}
 .on-hud-goal .on-stakes b{font-size:14px}
-.on-hud-goal .on-stakes small{display:none}
 .on-won b[data-k=w]{color:color-mix(in srgb,#35b56a 82%,var(--bone))}
 .on-won b[data-k=l]{color:color-mix(in srgb,#f0504f 82%,var(--bone))}
-@media (max-width:820px){.on-ranks li:not([data-at=now]) .on-rank-art{width:36px;height:36px}.on-stakes small{display:none}}
+
+/* the leaderboard (components/online/Board.tsx) */
+.board{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.board-scroll{width:100%;max-height:340px;overflow:auto;border:1px solid var(--line-2)}
+.board table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+.board th,.board td{padding:5px 10px;border-bottom:1px solid var(--line)}
+.board thead th{position:sticky;top:0;background:var(--ink-1);font-weight:600}
+.board :is(th,td):nth-child(2){text-align:left}
+.board tr[data-me]{box-shadow:inset 3px 0 0 var(--ochre);font-weight:700}
+.board-link{font-size:13px;color:var(--ochre);text-decoration:underline;text-underline-offset:3px}
+.arch-compare{float:right;max-width:min(320px,45%);margin-left:16px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:18px;color:var(--bone)}
+.arch-compare p{margin:0}
+.arch-compare b{font-size:34px;font-family:var(--fs-display);color:var(--ochre)}
+.arch-compare small{font-size:13px;color:var(--bone-3)}

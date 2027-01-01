@@ -71,18 +71,36 @@ function blowUp(rig: Element, who: string, p: number, now: number): void {
   });
 }
 
+/** A creature that is standing, breathing or floating is redrawn this often: redrawing it at the monitor's rate cost half the frames. */
+export const IDLE_STEP = 1 / 30;
+/** One that has moved this far since it was last drawn (walking briskly, a leap) is drawn at once. */
+const MOVED_PX = 3;
+/** Where an actor stands, read off the style the stage wrote: no measuring. */
+const spotOf = (actor: Element | null): [number, number, boolean] => {
+  const m = /translate3d\((-?[\d.]+)px, (-?[\d.]+)px/.exec((actor as HTMLElement | null)?.style.transform ?? '');
+  return [m ? Number(m[1]) : 0, m ? Number(m[2]) : 0, !!actor?.hasAttribute('data-air')];
+};
+
 /** Run the springs for every `.crew-rig` under `scope()`. Returns a stop function. */
 export function startSprings(scope: () => readonly Element[], onFrame?: (dt: number) => void, /** a foot has come down */ onDown?: (actor: HTMLElement, p: P, hard: number) => void): () => void {
   if (typeof window === 'undefined' || !window.requestAnimationFrame) return () => {};
   const bodies = new WeakMap<Element, Body>();
-  let raf = 0, last = performance.now();
+  let raf = 0, last = performance.now(), owed = 0;
+  const drawnAt = new WeakMap<Element, [number, number]>();
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(MAX_DT, Math.max(0, (now - last) / 1000));
+    const passed = Math.max(0, (now - last) / 1000);
     last = now;
-    if (!dt) return;
-    onFrame?.(dt);
+    if (!passed) return;
+    onFrame?.(Math.min(MAX_DT, passed));
     const rigs = scope();
+    owed += passed;
+    // a caller that moves things along in `onFrame` is drawn every frame
+    const hurry = !!onFrame || rigs.some(r => { const [x, y, air] = spotOf(r.closest('.crew-actor')), was = drawnAt.get(r); return air || (!!was && Math.hypot(x - was[0], y - was[1]) > MOVED_PX); });
+    if (!hurry && owed < IDLE_STEP - 0.002) return;
+    const dt = Math.min(MAX_DT, owed);
+    owed = 0;
+    for (const r of rigs) { const [x, y] = spotOf(r.closest('.crew-actor')); drawnAt.set(r, [x, y]); }
     // read every position first, then write: no layout thrashing
     const boxes = rigs.map(r => r.getBoundingClientRect());
     const actors = rigs.map(r => r.closest<HTMLElement>('.crew-actor'));

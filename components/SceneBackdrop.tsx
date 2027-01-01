@@ -19,9 +19,8 @@ import { Scene3D } from './scene3d/Scene3D';
    scene follows the furthest era reached; the player can also pick one.
 
    Each scene is stroke-only SVG in the same language as the discovery plates,
-   split into <g data-depth> layers that drift with the mouse (parallax) and
-   small <g class="drift|sway|twinkle|flicker|rise|flow|spin|blink|bob"> groups
-   animated in CSS (app/_fx.css). The JSON is loaded lazily, in its own chunk,
+   split into <g data-depth> layers. The picture is still and leans as a whole
+   with the mouse (app/_fx.css says why). The JSON is loaded lazily, in its own chunk,
    only once the workspace is on screen.
 
    `discovered` (optional — the engine's own found-ids set) adds a second,
@@ -103,21 +102,6 @@ export function sceneForEra(scenes: Scene[], era: EraId): Scene {
   return scenes.find(s => s.eras.includes(era)) ?? (ALL_ERAS.indexOf(era) >= 0 ? scenes.find(s => s.eras.includes(LAST_KNOWN)) : undefined) ?? scenes[0];
 }
 
-/** Deterministic jitter so every animated group runs out of phase. */
-function stagger(root: Element, seed: string) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-  root.querySelectorAll<SVGGElement>('g[class]').forEach((g, i) => {
-    h ^= h << 13; h ^= h >>> 17; h ^= h << 5; h >>>= 0;
-    const r = (h % 1000) / 1000;
-    g.style.animationDelay = `${-(r * 12 + i * 0.37).toFixed(2)}s`;
-    g.style.animationDuration = '';
-    if (g.classList.contains('twinkle') || g.classList.contains('blink')) {
-      g.style.animationDuration = `${(2.2 + r * 3).toFixed(2)}s`;
-    }
-  });
-}
-
 export function SceneBackdrop({ era, active: open, discovered, shown: visible = true }: {
   era: EraId; active: boolean; discovered?: ReadonlySet<string>;
   /** false: the ground is still bare (a new player before the first find). Turning true draws the land in. */
@@ -153,19 +137,15 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
   const targetId = target?.id;
   useEffect(() => { if (targetId) sceneState.id = targetId; }, [targetId]);
 
-  // stagger animations whenever a scene is mounted
+  // depth layers: the far ones are hazier
   useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-    host.querySelectorAll('.scene-layer').forEach(el => stagger(el, el.getAttribute('data-scene') || ''));
-    // depth layers: each gets its own travel speed (near = faster, far = slower + hazier)
-    host.querySelectorAll<SVGGElement>('g[data-depth]').forEach(g => {
+    hostRef.current?.querySelectorAll<SVGGElement>('g[data-depth]').forEach(g => {
       const d = Math.max(0, Math.min(1.5, parseFloat(g.getAttribute('data-depth') || '0') || 0));
       g.style.setProperty('--d', d.toFixed(2));
     });
   }, [shown]);
 
-  // mouse parallax — layers slide by their depth, eased every frame
+  // mouse parallax — the whole picture leans, eased every frame
   useEffect(() => {
     const host = hostRef.current;
     if (!host || !active || low) return;
@@ -181,12 +161,7 @@ export function SceneBackdrop({ era, active: open, discovered, shown: visible = 
       raf = 0;
       x += (tx - x) * 0.08; y += (ty - y) * 0.08;
       sceneState.px = x; sceneState.py = y;
-      host.querySelectorAll<SVGGElement>('g[data-depth]').forEach(g => {
-        const d = parseFloat(g.getAttribute('data-depth') || '0');
-        // moving the pointer up pushes the camera forward: near layers rush past, far ones barely move
-        const push = 1 + d * 0.05 * Math.max(0, -y) + d * 0.02 * Math.abs(x);
-        g.style.transform = `translate(${(-x * d * 26).toFixed(2)}px, ${(-y * d * 12).toFixed(2)}px) scale(${push.toFixed(4)})`;
-      });
+      host.querySelectorAll<SVGSVGElement>('.scene-layer').forEach(el => { el.style.translate = `${(-x * 16).toFixed(1)}px ${(-y * 8).toFixed(1)}px`; });
       if (Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002) raf = requestAnimationFrame(tick);
     };
     if (fine) window.addEventListener('pointermove', onMove, { passive: true });

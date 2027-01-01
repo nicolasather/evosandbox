@@ -121,17 +121,27 @@ export function TimelineView({
   useEffect(() => {
     if (!active || !box.current) return;
     let last = -1e9; setDrawn(false);
-    const s = createTimeScene(box.current, {
-      frame: () => { if (last < -1e8) setDrawn(true); placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
-      lost: () => window.setTimeout(() => { if (++losses.current > 3) setFlat(true); else setTake(t => t + 1); }, 600), // lost again and again: the plain list, not a dead picture
-    });
-    if (!s) { setFlat(true); return; }
-    scene.current = s; s.setRoad(roadNow.current); seenBefore.add(engine);
-    s.travel(keptPlace(roadNow.current), true);
-    s.start();
-    const keepIt = () => keepPlace(roadNow.current, s.at);
-    window.addEventListener('pagehide', keepIt);
-    return () => { window.removeEventListener('pagehide', keepIt); keepIt(); scene.current = null; s.dispose(); };
+    const host = box.current;
+    let off = () => {};
+    // building the 3D road takes a second or more: the tab is shown first, with its words, and the road comes after
+    const build = () => {
+      const s = createTimeScene(host, {
+        frame: () => { if (last < -1e8) setDrawn(true); placeRef.current(); const x = scene.current?.at ?? 0; if (Math.abs(x - last) > 0.5) { last = x; setAt(x); } },
+        lost: () => window.setTimeout(() => { if (++losses.current > 3) setFlat(true); else setTake(t => t + 1); }, 600), // lost again and again: the plain list, not a dead picture
+      });
+      if (!s) { setFlat(true); return; }
+      scene.current = s; s.setRoad(roadNow.current); seenBefore.add(engine);
+      s.travel(keptPlace(roadNow.current), true);
+      s.start();
+      const keepIt = () => keepPlace(roadNow.current, s.at);
+      window.addEventListener('pagehide', keepIt);
+      off = () => { window.removeEventListener('pagehide', keepIt); keepIt(); scene.current = null; s.dispose(); };
+    };
+    let later = 0, raf = 0;
+    // a browser without 3D gets the plain list, and there is nothing to wait for
+    if (typeof WebGL2RenderingContext === 'undefined') build();
+    else raf = requestAnimationFrame(() => { later = window.setTimeout(build, 0); });
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(later); off(); };
   }, [active, take, engine]);
   useEffect(() => { roadNow.current = road; scene.current?.setRoad(road); }, [road]);
   // opening an exhibit from elsewhere travels to it

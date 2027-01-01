@@ -85,6 +85,13 @@ export async function referee(text: string, rpc: Rpc, books: Books): Promise<{ s
       return ask(of('claim'), { ...seat, p_made: Array.isArray(q.moves) ? q.moves.filter(x => Array.isArray(x) && x.length > 2).length : 0, p_round, p_true: provesGoal(b, m.goal, q.moves) });
     }
     case 'leave': return seated ? ask(of('leave'), seat) : bad;
+    // the leaderboard (supabase/online/0009_board.sql): the numbers are the browser's word, only their size is checked
+    case 'board': {
+      const finds = whole(q.finds), points = whole(q.points);
+      return typeof q.id === 'string' && UUID.test(q.id) && finds !== null && finds >= 0 && finds <= 5_000_000 && points !== null && points >= 0 && points <= 99_999
+        ? ask('online_board', { p_id: q.id, p_finds: finds, p_points: points }) : bad;
+    }
+    case 'unboard': return typeof q.id === 'string' && UUID.test(q.id) ? ask('online_unboard', { p_id: q.id }) : bad;
     case 'pace': return seated && Number.isInteger(q.ms) && (q.ms as number) >= 100 && (q.ms as number) <= 3000 ? ask(of('pace'), { ...seat, p_ms: q.ms }) : bad;
     case 'again': {
       if (!seated) return bad; const b = await book(q.v); if (!b) return old;

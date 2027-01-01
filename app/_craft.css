@@ -72,13 +72,13 @@
   backdrop-filter:blur(4px)}
 
 /* stage: the bench takes the slots' place, the outcome sits under it */
-#bench-stage:has(.wb){gap:14px;justify-content:center}
-#bench-stage:has(.wb) #outcome{min-height:96px}
+#bench-stage[data-wb]{gap:14px;justify-content:center}
+#bench-stage[data-wb] #outcome{min-height:96px}
 
 @media (max-width:900px){
   .wb{height:clamp(214px,34vh,290px)}
-  #bench-stage:has(.wb){gap:12px;padding-top:12px}
-  #bench-stage:has(.wb) #outcome{min-height:64px}
+  #bench-stage[data-wb]{gap:12px;padding-top:12px}
+  #bench-stage[data-wb] #outcome{min-height:64px}
   .wb-tools .chip{min-height:34px;padding:5px 11px}
 }
 

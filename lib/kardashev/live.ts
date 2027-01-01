@@ -8,18 +8,21 @@ import { kardashevModel, type GameKModel } from './static';
 
 export interface LiveK { model: GameKModel; state: KState; found: ReadonlySet<string>; /** discoveries, oldest first, without the raw materials everyone starts with */ order: readonly string[] }
 
-const cache = new WeakMap<Engine, { version: number; live: LiveK }>();
+const cache = new WeakMap<Engine, { version: number; order: readonly string[]; length: number; last: string | undefined; live: LiveK }>();
 let shippedModel: GameKModel | null = null;
 
 export function liveK(engine: Engine): LiveK {
   const hit = cache.get(engine);
   if (hit && hit.version === engine.version) return hit.live;
-  const order = engine.order.filter(id => !engine.db.primitives.includes(id));
+  // most changes (a failed try, a hint) leave what is held as it was: counting 300,000 things again takes a fifth of a second
+  if (hit && hit.order === engine.order && hit.length === engine.order.length && hit.last === engine.order[engine.order.length - 1]) { hit.version = engine.version; return hit.live; }
+  const raw = new Set(engine.db.primitives);
+  const order = engine.order.filter(id => !raw.has(id));
   const found = new Set(engine.order);
   const ai = aiItemInfos(found);
   const model = ai.length ? kardashevModel(ai) : (shippedModel ??= kardashevModel());
   const live: LiveK = { model, state: kardashev(model, found), found, order };
-  cache.set(engine, { version: engine.version, live });
+  cache.set(engine, { version: engine.version, order: engine.order, length: engine.order.length, last: engine.order[engine.order.length - 1], live });
   return live;
 }
 

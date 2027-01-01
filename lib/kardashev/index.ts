@@ -189,7 +189,7 @@ export function kardashev(model: KModel, found: Iterable<string>): KState {
   const got = new Map<string, number>();
   let k = model.startK;
   let held = 0;
-  const all = new Set(found);
+  const all = found instanceof Set ? found as Set<string> : new Set(found);
   for (const id of all) {
     const it = model.items.get(id);
     if (!it) continue;

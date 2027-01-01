@@ -112,7 +112,7 @@
 /* no drifting soft lights or perspective grid: flat, hard-edged colour only */
 :root[data-theme="cartoon"] #ground::before,:root[data-theme="cartoon"] #ground::after{display:none}
 /* phones: the sky drawing would sit behind the bench's top-row text, so the bench keeps sky and hills only */
-@media (max-width:900px){:root[data-theme="cartoon"]:has(#app.on) #ground{background:
+@media (max-width:900px){:root[data-theme="cartoon"].app-on #ground{background:
   url("/themes/cartoon-hills.svg") 50% 100%/cover no-repeat,
   linear-gradient(180deg,#ffd9ad 0 30%,#ffe6c4 30% 56%,#fff3da 56% 100%)}}
 :root[data-theme="cartoon"] #grain{display:none}

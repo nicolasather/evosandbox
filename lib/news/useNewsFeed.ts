@@ -13,7 +13,9 @@ import type { ItemInfo } from './types';
 
 let aiRt: ReturnType<typeof createAiRuntime> | null = null;
 export function aiItemInfos(found: ReadonlySet<string>): ItemInfo[] {
-  if (![...found].some(id => id.startsWith('ai-'))) return [];
+  let any = false;
+  for (const id of found) if (id.startsWith('ai-')) { any = true; break; }
+  if (!any) return [];
   aiRt ??= createAiRuntime();
   return aiRt.mirroredItems().filter(i => found.has(i.id)).map(i => ({ id: i.id, name: i.name, itemClass: i.itemClass, ai: true }));
 }

@@ -140,7 +140,7 @@ export class EggEngine {
         if (e.status === 'new') {
           if (this.discoveriesSeen > 0 && now - this.lastDiscoveryAt >= 180_000) env.fire('e33');
           if (eng?.resumed && eraIndex(e.era) > this.startEra) env.fire('e34');
-          if (eng && eng.path().length >= 40) env.fire('e29');
+          if (eng && eng.order.length >= 40) env.fire('e29');
           const d = dayKey();
           retention.bump(`x50:disc:${d}`, 0 || 1);
           this.checkE50();

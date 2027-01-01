@@ -85,8 +85,9 @@ export function startCamera(): void {
       lx = nx * LEAN_AMP_PX * s.active * ampScale;
       ly = ny * LEAN_AMP_PX * 0.6 * s.active * ampScale;
     }
-    set('--cam-x', `${(bx + lx).toFixed(2)}px`);
-    set('--cam-y', `${(by + ly).toFixed(2)}px`);
+    // to half a pixel: a value that has not changed costs nothing, one that creeps is paid for in every frame
+    set('--cam-x', `${Math.round((bx + lx) * 2) / 2}px`);
+    set('--cam-y', `${Math.round((by + ly) * 2) / 2}px`);
   });
 }
 

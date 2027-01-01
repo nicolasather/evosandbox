@@ -20,6 +20,8 @@ const RAIL_LIMIT = 24;
 const RAIL_RECENT = 24;
 /** A long list (a filter, an era, "Show all") is drawn one page of this many at a time: thousands of tiles at once freeze the page. */
 const RAIL_PAGE = 240;
+/** Beyond this many held things the used-up ones are not counted. */
+const COUNT_MOST = 20_000;
 const HIDE_DONE_KEY = 'evo.inv.hideDone';
 const HIDE_DONE_EVENT = 'evo:hide-done';
 
@@ -52,6 +54,28 @@ const setOpenStored = (v: boolean) => {
 };
 
 const NONE: readonly string[] = [];
+
+/** So many held things are looked at for ones that still make something; the rest of the short list is taken as it comes. */
+const LOOK_MOST = 2000;
+/** The short list: hinted, then new finds, then the last used, then the rest; what is used up goes behind. The same order as
+ *  sorting everything, without asking anything of every item. */
+function shortList(list: readonly Discovery[], { hinted, fresh, recent, done, limit }: {
+  hinted: ReadonlySet<string>; fresh: (id: string) => boolean; recent: readonly string[]; done: (id: string) => boolean; limit: number;
+}): Discovery[] {
+  const rank = new Map<string, number>();
+  recent.forEach((id, i) => { if (!rank.has(id)) rank.set(id, i); });
+  const top: Discovery[] = [], news: Discovery[] = [], near: Discovery[] = [], rest: Discovery[] = [], nearDone: Discovery[] = [], restDone: Discovery[] = [];
+  let looked = 0;
+  for (const n of list) {
+    if (hinted.has(n.id)) top.push(n);
+    else if (fresh(n.id)) news.push(n);
+    else if (rank.has(n.id)) (done(n.id) ? nearDone : near).push(n);
+    else if (rest.length < limit && looked < LOOK_MOST) { looked++; if (!done(n.id)) rest.push(n); else if (restDone.length < limit) restDone.push(n); }
+  }
+  const byRank = (a: Discovery, b: Discovery) => rank.get(a.id)! - rank.get(b.id)!;
+  return [...top, ...news, ...near.sort(byRank), ...rest, ...nearDone.sort(byRank), ...restDone].slice(0, limit);
+}
+const countByEra = (list: readonly Discovery[]) => { const m = new Map<string, number>(); for (const n of list) m.set(n.era, (m.get(n.era) ?? 0) + 1); return m; };
 
 export function InventoryRail({
   engine, slotA, slotB, cap, goes, order, latest, highlightIds = NONE, stages = ALL_STAGES, onPick, onDrop, onBenchDrop, onContextMenu, onInspect,
@@ -89,45 +113,51 @@ export function InventoryRail({
   const hideDone = useSyncExternalStore(subscribeHideDone, readHideDone, () => false);
   const toggleDone = () => { emitHere('inventory-hide-used-toggle', { on: !hideDone }, 'ui'); setHideDoneStored(!hideDone); };
   const open = useSyncExternalStore(subscribeOpen, readOpen, () => true);
+  useEffect(() => { document.documentElement.classList.toggle('rail-open', open); return () => document.documentElement.classList.remove('rail-open'); }, [open]);
 
-  // worked out when the game changes, not each time something else on the page is drawn
+  // worked out when the game changes, not each time something else on the page is drawn. Whether a thing is used up is asked
+  // one thing at a time and only for those that need it: asked for all of 300,000 it held the page for half a second
   const { version } = engine;
-  const { all, potential, doneCount } = useMemo(() => {
+  const { all, done } = useMemo(() => {
     void version;
-    const all = engine.inventory(), potential = new Map(all.map(n => [n.id, engine.potential(n.id)]));
-    return { all, potential, doneCount: all.filter(n => potential.get(n.id) === 'done').length };
+    const known = new Map<string, boolean>();
+    const done = (id: string) => { let d = known.get(id); if (d === undefined) known.set(id, d = engine.potential(id) === 'done'); return d; };
+    return { all: engine.inventory(), done };
   }, [engine, version]);
-  let list = all;
-  if (era) list = list.filter(n => n.era === era);
-  if (hideDone) list = list.filter(n => potential.get(n.id) !== 'done');
-  if (q.trim()) {
-    const needle = q.trim().toLowerCase();
-    list = list.filter(n => n.n.toLowerCase().includes(needle) || n.tags?.some(t => t.includes(needle)));
-  }
+  // the number on "Hide used up" is counted only while the filters are open, and not at all for a very large collection
+  const doneCount = useMemo(() => (unfolded && all.length <= COUNT_MOST ? all.reduce((k, n) => k + (done(n.id) ? 1 : 0), 0) : 0), [all, done, unfolded]);
 
   // Unfiltered, the rail shows only the items most worth a look right now: new finds,
   // then what was touched most recently. Everything else waits behind "Show all".
   const filtering = !!era || !!q.trim();
-  const capped = !filtering && !showAll && list.length > RAIL_LIMIT;
-  if (capped) {
-    const rank = new Map<string, number>();
-    engine.path().slice(-RAIL_RECENT).reverse().forEach((n, i) => { if (!rank.has(n.id)) rank.set(n.id, i + 1); });
-    const score = (n: Discovery) => (highlightIds.includes(n.id) ? -1 : engine.isFresh(n.id) ? 0 : (rank.get(n.id) ?? RAIL_RECENT + 1) + (potential.get(n.id) === 'done' ? 1e6 : 0));
-    list = [...list].sort((a, b) => score(a) - score(b)).slice(0, RAIL_LIMIT);
-  }
+  const narrowed = useMemo(() => {
+    let list = all;
+    if (era) list = list.filter(n => n.era === era);
+    if (hideDone) list = list.filter(n => !done(n.id));
+    const needle = q.trim().toLowerCase();
+    // names that match come before items that only match by tag
+    if (needle) {
+      const named: Discovery[] = [], tagged: Discovery[] = [];
+      for (const n of list) { if (n.n.toLowerCase().includes(needle)) named.push(n); else if (n.tags?.some(t => t.includes(needle))) tagged.push(n); }
+      list = named.concat(tagged);
+    }
+    const inEra = new Map<string, number>();
+    for (const n of list) inEra.set(n.era, (inEra.get(n.era) ?? 0) + 1);
+    return { list, inEra };
+  }, [all, done, era, hideDone, q]);
+  const capped = !filtering && !showAll && narrowed.list.length > RAIL_LIMIT;
+  const hinted = highlightIds.join(' ');
+  const short = useMemo(() => (capped ? shortList(narrowed.list, {
+    hinted: new Set(hinted.split(' ')), fresh: id => engine.isFresh(id), recent: engine.order.slice(-RAIL_RECENT).reverse(), done, limit: RAIL_LIMIT,
+  }) : null), [capped, narrowed, hinted, engine, done]);
+  let list = short ?? narrowed.list;
   const hiddenCount = all.length - list.length;
   const eraName = era ? engine.db.eras.find(e => e.id === era)?.name ?? '' : '';
   const listKey = `${era ?? ''}|${q}|${hideDone}|${showAll}`;
   const length = list.length;
   const start = paged.key === listKey && paged.start < length ? paged.start : 0;
-  const inEra = new Map<string, number>();
-  for (const n of list) inEra.set(n.era, (inEra.get(n.era) ?? 0) + 1);
-  if (length > RAIL_PAGE) {
-    // names that match come before items that only match by tag
-    const needle = q.trim().toLowerCase();
-    if (needle) list = [...list.filter(n => n.n.toLowerCase().includes(needle)), ...list.filter(n => !n.n.toLowerCase().includes(needle))];
-    list = list.slice(start, start + RAIL_PAGE);
-  }
+  const inEra = short ? countByEra(short) : narrowed.inEra;
+  if (length > RAIL_PAGE) list = list.slice(start, start + RAIL_PAGE);
 
   // era still groups the rail (a useful chapter heading), but within each
   // group items now read oldest to newest instead of the order they were
@@ -139,7 +169,7 @@ export function InventoryRail({
   });
 
   const tile = (n: Discovery) => {
-      const p = potential.get(n.id);
+      const p = done(n.id) ? 'done' : undefined;
       return (
         <div key={n.id} className="item-wrap">
         <button
@@ -204,7 +234,7 @@ export function InventoryRail({
             autoComplete="off" onChange={e => { emitHere('inventory-filter-change', undefined, 'ui'); setQ(e.target.value); }}
           />
         </div>
-        {(doneCount > 0 || engine.erasReached().length > 1) && (
+        {(engine.erasReached().length > 1 || all.some(n => done(n.id))) && (
           <button type="button" className="chip rail-more" aria-expanded={unfolded} aria-controls="rail-filters"
             data-set={era || hideDone ? '' : undefined} onClick={() => setUnfolded(v => !v)}>
             Filters{era ? ` · ${eraName}` : hideDone ? ' · on' : ''}
@@ -213,10 +243,10 @@ export function InventoryRail({
       </div>}
 
       {stages.has('filters') && unfolded && <div className="rail-filters stage-in" id="rail-filters">
-        {doneCount > 0 && (
+        {(hideDone || doneCount > 0 || all.length > COUNT_MOST) && (
           <button className="chip rail-done" aria-pressed={hideDone} onClick={toggleDone}
             title="Items that have nothing left to make">
-            Hide used up · {doneCount}
+            Hide used up{doneCount > 0 && ` · ${doneCount}`}
           </button>
         )}
         {engine.erasReached().length > 1 && <>

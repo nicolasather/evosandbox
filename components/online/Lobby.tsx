@@ -4,25 +4,40 @@ import { useEffect, useState } from 'react';
 import { RankArt } from './Badge';
 import type { Engine } from '@/lib/engine';
 import { fetchGuide } from '@/lib/online/fetchGuide';
-import { LADDER, NEAR, nextRank, rankFrom, rankOf, RANKS, rungOf, type Rung } from '@/lib/online/ladder';
+import { LADDER, NEAR, nextRank, rankOf, RANKS, rungOf, stepsOf, TOP, type Rung } from '@/lib/online/ladder';
 
-/* The head of the first screen of the Online tab: the ladder of ranks with the player on it, and examples of what a race of the chosen length
-   asks for (owner, 01/01/2027: more to look at, no filler lines). Nothing here is sent anywhere. */
+/* The head of the first screen of the Online tab: the three steps of the player's own rank, the other ranks a press away (owner, 01/01/2027),
+   and examples of what a race of the chosen length asks for. Nothing here is sent anywhere. */
 
 export function Ranks({ engine, points, worth }: { engine: Engine; points: number; /** what winning the chosen race adds */ worth: number }) {
   const now = rankOf(points), next = nextRank(points);
   const need = next ? next.from - points : 0;
+  // the rank looked at: the player's own until they turn to another, and their own again when it changes
+  const [seen, setSeen] = useState(now.at), [was, setWas] = useState(now.at);
+  if (was !== now.at) { setWas(now.at); setSeen(now.at); }
+  const steps = stepsOf(seen);
+  const turn = (to: number, mark: string, word: string) => (
+    <button type="button" className="on-turn" disabled={to < 0 || to > TOP} onClick={() => setSeen(to)} aria-label={RANKS[to] ? `${word}: ${RANKS[to]}` : word}>{mark}</button>
+  );
   return (
-    <header className="on-top">
+    <header className="on-top ranks">
       <h2 className="sr-only">Online race</h2>
-      <ol className="on-ranks" aria-label="Ranks">
-        {RANKS.map((name, i) => (
-          <li key={name} data-rank={i} data-at={i < now.at ? 'passed' : i === now.at ? 'now' : 'ahead'} aria-current={i === now.at ? 'step' : undefined}>
-            <span className="on-rank-art"><RankArt engine={engine} rank={i} /></span>
-            <b>{i === now.at ? now.full : name}</b><small className="num">{rankFrom(i)} {rankFrom(i) === 1 ? 'point' : 'points'}</small>
-          </li>
-        ))}
-      </ol>
+      <div className="on-ladder" data-rank={seen}>
+        {turn(seen - 1, '‹', 'Rank below')}
+        <ol className="on-ranks" data-one={steps.length === 1 || undefined} aria-label={`${RANKS[seen]} ranks`}>
+          {steps.map(step => {
+            const mine = step.full === now.full;
+            return (
+              <li key={step.full} data-rank={seen} data-at={mine ? 'now' : points >= step.from ? 'passed' : 'ahead'} aria-current={mine ? 'step' : undefined}>
+                <span className="on-rank-art"><RankArt engine={engine} rank={seen} /></span>
+                <b>{step.full}</b><small className="num">{step.from} {step.from === 1 ? 'point' : 'points'}</small>
+              </li>
+            );
+          })}
+        </ol>
+        {turn(seen + 1, '›', 'Rank above')}
+      </div>
+      {seen !== now.at && <button type="button" className="on-mine" onClick={() => setSeen(now.at)}>Back to your rank</button>}
       <p className="on-lead">{!next ? 'The highest rank there is' : worth >= need ? <>Win this one to become <b>{next.full}</b></> : <><b className="num">{need}</b> {need === 1 ? 'point' : 'points'} to <b>{next.full}</b></>}</p>
     </header>
   );

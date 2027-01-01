@@ -10,7 +10,14 @@ export const NEWS_SEEN_KEY = 'evo.news.seen.v1';
 
 export interface NewsStorage { getItem(key: string): string | null; setItem(key: string, value: string): void }
 
+/** Past this many, the list is not written out: megabytes on every find, and it does not fit beside the save. It is remembered
+ *  while the page is open; on the next visit what is held then counts as seen. */
+const WRITE_MOST = 20_000;
+const held = new WeakMap<NewsStorage, ReadonlySet<string>>();
+
 function readSeen(storage: NewsStorage): ReadonlySet<string> | null {
+  const kept = held.get(storage);
+  if (kept) return kept;
   try {
     const o = JSON.parse(storage.getItem(NEWS_SEEN_KEY) ?? 'null') as { v?: unknown; ids?: unknown } | null;
     if (o?.v === 1 && Array.isArray(o.ids)) return new Set(o.ids.filter((x): x is string => typeof x === 'string'));
@@ -20,7 +27,8 @@ function readSeen(storage: NewsStorage): ReadonlySet<string> | null {
 function save(storage: NewsStorage, feed: NewsFeed, found: ReadonlySet<string>) {
   try {
     storage.setItem(NEWS_KEY, serializeFeed(feed));
-    storage.setItem(NEWS_SEEN_KEY, JSON.stringify({ v: 1, ids: [...found] }));
+    if (found.size > WRITE_MOST) { held.set(storage, new Set(found)); storage.setItem(NEWS_SEEN_KEY, JSON.stringify({ v: 1, many: found.size })); }
+    else { held.delete(storage); storage.setItem(NEWS_SEEN_KEY, JSON.stringify({ v: 1, ids: [...found] })); }
   } catch { /* storage full or blocked: the news simply is not kept */ }
 }
 

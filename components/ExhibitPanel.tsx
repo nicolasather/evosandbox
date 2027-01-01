@@ -60,7 +60,7 @@ function shareText(node: Discovery, core: number): string {
 function ShareButton({ node, engine }: { node: Discovery; engine: Engine }) {
   const [state, setState] = useState<'idle' | 'copied' | 'shared'>('idle');
   const onShare = async () => {
-    const text = shareText(node, engine.stats().core);
+    const text = shareText(node, engine.made);
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
         await navigator.share({ text, title: 'Evolution Sandbox' });
@@ -191,6 +191,9 @@ export function ExhibitPanel({
     const t = window.setTimeout(() => retentionBus.emit({ t: 'study', id: nodeId }), 6000);
     return () => window.clearTimeout(t);
   }, [open, nodeId, engine]);
+
+  // said on <html>, not found by the style sheet looking inside: a selector that looks inside the page is paid for on every change
+  useEffect(() => { document.documentElement.classList.toggle('panel-open', open); return () => document.documentElement.classList.remove('panel-open'); }, [open]);
 
   /* the crew may dive into the 3D drawing of an item you hold while it is on show (components/characters/DiveLayer) */
   const diveName = open && node && engine.holds(node.id) ? node.n : null;

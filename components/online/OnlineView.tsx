@@ -8,6 +8,8 @@ import { Dial, Seat } from './Duel';
 import { Ranks, useExample } from './Lobby';
 import { RaceBoard } from './RaceBoard';
 import { Stakes } from './Stakes';
+import { Leaderboard } from './Board';
+import { BOARD_ON } from '@/lib/online/flag';
 import { WarmUp } from './WarmUp';
 import { crewStore } from '@/lib/characters/store';
 import type { CharacterId } from '@/lib/characters/types';
@@ -265,6 +267,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
               </form>
             </div>
             {kept.won.length > 0 && <div className="on-kit on-shelf"><h3>Won by you</h3><ul>{kept.won.slice(-14).reverse().map(id => <li key={id} title={name(id)}>{item(id)}</li>)}</ul></div>}
+            {BOARD_ON && active && <Leaderboard engine={engine} />}
           </>
         )}
 

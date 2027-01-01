@@ -28,7 +28,7 @@
 #v-work{right:0}
 #v-work.on{display:block}
 #bench{position:absolute;inset:0;z-index:1;isolation:isolate;display:block;overflow:visible;border:0}
-#bench-stage,#bench-stage:has(.wb){position:absolute;inset:0;display:block;gap:0;padding:0;min-height:0}
+#bench-stage,#bench-stage[data-wb]{position:absolute;inset:0;display:block;gap:0;padding:0;min-height:0}
 #bench .wb{position:absolute;inset:0;width:auto;max-width:none;height:auto;border:0;
   background:transparent;box-shadow:none;overflow:hidden;
   transition:box-shadow .3s}
@@ -73,7 +73,7 @@
 /* the floating outcome */
 #outcome{position:absolute;top:calc(var(--wb-pt,0px) + 46px);left:var(--wb-pl,0px);right:var(--wb-pr,0px);
   width:auto;max-width:none;min-height:0;display:flex;justify-content:center;pointer-events:none;z-index:7}
-#bench-stage:has(.wb) #outcome{min-height:0}
+#bench-stage[data-wb] #outcome{min-height:0}
 #outcome > *{pointer-events:auto;max-width:min(520px,92%)}
 #outcome .oc-msg,#outcome .oc-nudge,#outcome .oc-near{text-shadow:0 0 10px var(--ink-0),0 0 3px var(--ink-0)}
 /* the title bar is down: the card moves out from under it */
@@ -98,7 +98,7 @@
 #bench-foot > *{pointer-events:none}
 @media (min-width:901px){
   /* the foot starts where the inventory ends, so nothing dims it */
-  #v-work:has(#rail[data-open="true"]) #bench-foot{left:var(--rail-w)}
+  :root.rail-open #v-work #bench-foot{left:var(--rail-w)}
 }
 #bench-foot .guide,#bench-foot .bar-right,#bench-foot #trail-items,#bench-foot .trail-lbl{pointer-events:auto}
 #bench-foot .guide,#bench-foot .reach,#bench-foot .trail-lbl,#bench-foot .trail-item,#bench-foot .sp-k,#bench-foot .sp-v,#bench-foot .trail-sep{
@@ -311,7 +311,7 @@
   /* the open row of hands stands where undo, clear and sound were: they move up beside its handle */
 }
 /* a remark of the bench waits under the card of a new find, not across it */
-#v-work:has(#outcome .oc-win) .wb-note{translate:0 104px}
+#bench-stage[data-win] .wb-note{translate:0 104px}
 
 /* behind the inventory the picture is only a hint, right up to the last column; then it opens */
 @media (min-width:901px){.scene-solid #rail:not([data-hidden]){background:linear-gradient(90deg,color-mix(in srgb,var(--ink-0) 93%,transparent),color-mix(in srgb,var(--ink-0) 84%,transparent) 78%,color-mix(in srgb,var(--ink-0) 52%,transparent) 93%,transparent)}}
@@ -331,7 +331,7 @@
 }
 
 /* the page of a piece is open: the empty bench says nothing behind it */
-body:has(#panel.open) #bench .wb-empty{opacity:0}
+:root.panel-open #bench .wb-empty{opacity:0}
 /* over a full picture a remark needs ground of its own to be read */
 .scene-solid #bench .wb-note{padding:9px 16px 10px;border-radius:4px;color:var(--bone);background:color-mix(in srgb,var(--ink-0) 86%,transparent);text-shadow:none}
 .scene-solid #bench .wb-note em{color:var(--bone-2)}

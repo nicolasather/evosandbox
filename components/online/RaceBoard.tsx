@@ -50,7 +50,7 @@ export function RaceBoard({ db, race, have, next, hinted, hud }: { db: Db; race:
   return (
     <section className="view on" id="v-work" aria-label="Race bench">
       <div id="bench">
-        <div id="bench-stage">
+        <div id="bench-stage" data-wb="" data-win={made ? '' : undefined}>
           {hud}
           <Workbench engine={engine} active onCombine={combine} onBegin={clear} onInspect={nothing} stages={TOOLS} guest={GROUND} />
           <div id="outcome" aria-live="polite">

@@ -140,6 +140,9 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
   const onlineAsked = useSyncExternalStore(neverChanges, onlineOn, () => false);
   const online = onlineAsked || unlocks.has('online');
+  // the race page is built the first time it is opened, not with every visit: its dial and figures run on even unseen
+  const [raced, setRaced] = useState(false);
+  if (view === 'online' && !raced) setRaced(true);
   const oneTab = !online && !unlocks.has('earth') && !unlocks.has('archive');
   useEffect(() => {
     const c = document.documentElement.classList;
@@ -158,11 +161,14 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   }, [sceneOff, low]);
 
   const era = engine.currentEra();
+  useEffect(() => { document.documentElement.classList.toggle('app-on', s.entered); return () => document.documentElement.classList.remove('app-on'); }, [s.entered]);
   useEffect(() => { if (s.entered) countReach(made); }, [s.entered, made]);
   const eraProgress = engine.erasReached().length / Math.max(1, engine.db.eras.length);
   useEffect(() => {
-    document.documentElement.style.setProperty('--era-tint', ERA_TINT[era.id] ?? '16,16,17');
-    document.documentElement.style.setProperty('--era-glow', eraProgress.toFixed(3));
+    // on the one layer that reads them: a custom property on <html> makes the browser work out the style of the whole page again
+    const ground = document.getElementById('ground');
+    ground?.style.setProperty('--era-tint', ERA_TINT[era.id] ?? '16,16,17');
+    ground?.style.setProperty('--era-glow', eraProgress.toFixed(3));
   }, [era.id, eraProgress]);
 
   // press bursts everywhere; on a desktop the top bar tucks away until the
@@ -313,8 +319,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const resumed = engine.resumed ? engine.stats().core : 0;
-  const recent = engine.path().slice(-3).reverse().map(n => n.n);
+  const resumed = engine.resumed ? engine.made : 0;
+  const recent = engine.order.slice(-3).reverse().flatMap(id => engine.get(id)?.n ?? []);
   const returning = resumed > 4
     ? { era: engine.currentEra().name, latest: recent[0] ?? '', recent, openWork: engine.openWork() } : null;
   /* a returning player is greeted once, quietly, after the world has loaded in */
@@ -453,7 +459,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
           {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} explore={unlocks.has('explore')} />}
           {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
-          {online && <OnlineView engine={engine} active={view === 'online'} />}
+          {online && raced && <OnlineView engine={engine} active={view === 'online'} />}
           {MinimumPathChallenge && <MinimumPathChallenge engine={engine} active={view === 'minpath'} />}
 
           {/* outside the three views: a column beside the bench, a drawer over the

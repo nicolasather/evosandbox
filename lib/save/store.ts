@@ -11,6 +11,8 @@ export const LOCAL_LIMIT = 4_000_000;
 /** A big save takes a while to write out, so changes close together are written once. */
 const WAIT_MS = 1000;
 const OPEN_MS = 15000;
+/** Writing out a big save holds the page for a good part of a second: it waits until the pointer has been still this long, at most HOLD_MOST. */
+const STILL_MS = 1500, HOLD_MOST_MS = 10_000;
 
 export interface SaveProblem { title: string; cause: string; fix: string }
 
@@ -34,6 +36,7 @@ let unreadable = false;
 let generation = 0;                       // goes up when the save is cleared
 let watching = false;
 let problem: SaveProblem | null = null;
+let held = false, touched = 0, waiting = 0;  // the pointer: down now, when it was last let go; since when a save waits
 const listeners = new Set<() => void>();
 
 export const subscribeSaveProblem = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
@@ -82,7 +85,12 @@ function markBig() {
 
 function schedule(make: () => string, wait: number) {
   pending = make;
-  if (!timer && !writing) timer = setTimeout(() => { void flushSave(); }, wait);
+  if (!timer && !writing) { waiting = Date.now(); timer = setTimeout(whenStill, wait); }
+}
+function whenStill() {
+  const now = Date.now();
+  if (now - waiting < HOLD_MOST_MS && (held || now - touched < STILL_MS)) { timer = setTimeout(whenStill, 500); return; }
+  void flushSave();
 }
 
 /** Write what is waiting, now. */
@@ -117,6 +125,8 @@ export function flushSave(): Promise<void> {
 function watchLeaving() {
   if (watching) return;
   watching = true;
+  window.addEventListener('pointerdown', () => { held = true; }, true);
+  for (const up of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(up, () => { held = false; touched = Date.now(); }, true);
   window.addEventListener('pagehide', () => { void flushSave(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') void flushSave(); });
 }

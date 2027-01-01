@@ -349,10 +349,21 @@ Third-party models and data (for example BodyParts3D, Glottolog, ASJP) are credi
 
 Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set values there (`.env*` is gitignored).
 
+## Giữ cho game mượt (01/01/2027)
+
+Đo với bản lưu đủ hơn 315.000 món. Khi sửa giao diện, giữ các điều sau, mỗi điều từng làm game khựng:
+
+- Không dùng `:has()` trong CSS cho thứ nhìn vào class hay thuộc tính đổi lúc chơi (`.on`, `.open`): mỗi lần đổi, trình duyệt tính lại kiểu của cả trang, khoảng 0,1 giây. Gắn class lên `<html>` hoặc thuộc tính lên đúng phần tử.
+- Không ghi biến CSS lên `<html>` hay `#app`; ghi lên đúng lớp dùng nó.
+- Tranh nền đứng yên, chỉ dịch cả bức theo chuột. Đừng đặt animation vào bên trong SVG của `#scene`.
+- Không tính thứ gì trên toàn bộ món đang có mỗi lần vẽ lại (xem `shortList` trong `components/InventoryRail.tsx`, bộ đệm trong `lib/kardashev/live.ts`).
+- Nhân vật đứng yên được vẽ 30 lần một giây (`IDLE_STEP` trong `lib/characters/physics.ts`).
+- Bản lưu lớn chỉ được ghi khi chuột đã nghỉ 1,5 giây, chậm nhất sau 10 giây (`lib/save/store.ts`). Đóng hoặc ẩn trang thì ghi ngay.
+
 ## Tab Online (đua 2 người hoặc từ 3 người, đang thử)
 
 - **Mở:** tab Online tự mở khi người chơi có 50 món (số ở `lib/unlocks/registry.ts`, dòng `online`; Help ghi theo số đó). `/sandbox?online=1` mở ngay để thử, `?online=0` bỏ lối tắt đó. Nút Explore ở tab Earth mở riêng khi có 40 món (dòng `explore`).
-- **Màn đầu (01/01/2027):** thang 6 danh xưng với chỗ của người chơi, và trên mặt đồng hồ là ví dụ những món mà độ dài đang chọn có thể giao (`components/online/Lobby.tsx`; ví dụ lấy từ bảng đường ngắn nhất, nên bảng được tải khi mở tab).
+- **Màn đầu (01/01/2027):** ba bậc III, II, I của danh xưng người chơi, hai nút ‹ › xem danh xưng khác ("5 y/o" đứng một mình); điểm thắng, hòa, thua phân biệt bằng màu, kèm chữ "points"; trên mặt đồng hồ là ví dụ những món mà độ dài đang chọn có thể giao (`components/online/Lobby.tsx`; ví dụ lấy từ bảng đường ngắn nhất, nên bảng được tải khi mở tab). Trang đua chỉ được dựng khi mở tab lần đầu.
 - **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong).
 - **Hết giờ:** ai còn ít bước hơn thì thắng, bằng nhau thì hòa. Trình duyệt gửi các bước còn lại (`op: final`), trọng tài kiểm từng cách ghép; sau 6 giây ai chưa gửi thì coi như thua.
 - **Độ dài trận (31/12/2026, chủ dự án yêu cầu bỏ hạng, cho người chơi chọn):** `lib/online/ladder.ts`. 3 phút: món cần 3 tới 9 lần ghép, thắng 1 điểm. 5 phút: 10 tới 19, 2 điểm. 8 phút: 20 tới 59, 4 điểm. 10 phút: từ 60, 6 điểm. Hòa được nửa số điểm, thua 0, đối thủ bỏ đi được 1.
@@ -381,6 +392,7 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 - **Đồng bộ:** mỗi trình duyệt hỏi `/api/online` khoảng 0,9 giây một lần; giờ xuất phát tính theo đồng hồ máy chủ. `/api/online` chuyển tiếp tới Supabase edge function (đổi địa chỉ bằng biến `ONLINE_URL`).
 - **Bảng đường ngắn nhất:** `data/online/paths.bin.gz`, cách tính ở `tools/online/paths/README.md`. Lúc build, bảng được khớp với danh sách món hôm đó rồi ghi vào `public/play-data/<phiên bản>/`: `paths` cho người chơi, `referee` cho trọng tài. Edge function tự tải `referee` từ web (đổi địa chỉ bằng biến `ONLINE_SITE`), nên thêm món mới không phải triển khai lại function. Hai người khác phiên bản thì không ghép với nhau.
 - **Dữ liệu lưu:** một dòng cho mỗi trận (mã phòng, món đích, số món, số bước còn lại, giờ, khóa ngẫu nhiên của trận, W/D/L và thang Kardashev của hai bên). Không tên, email, IP. Dòng cũ hơn 2 giờ bị xóa khi có trận mới được mở.
+- **Bảng xếp hạng và "% người chơi có nhiều hơn" (01/01/2027, đang TẮT):** công tắc `BOARD_ON` trong `lib/online/flag.ts`. Code: `components/online/Board.tsx`, `lib/online/board.ts`, bảng `supabase/online/0009_board.sql` (chưa chạy trên Supabase). Chỉ bật sau khi chủ dự án duyệt chữ Privacy/Terms mới; bật thì: đăng chữ, chạy file SQL, triển khai lại function `online`, đổi `BOARD_ON`. Không gửi gì trước khi người chơi bấm tham gia; số do trình duyệt gửi, không kiểm chứng.
 - **Đổi luật ở máy chủ:** sửa `lib/online/server.ts`, chạy `npx tsx tools/online/build.ts`, triển khai `supabase/functions/online/index.js` (tắt verify JWT). Đổi bảng: thêm file vào `supabase/online/`.
 - **Chạy thử trên máy:** `npx tsx tools/online/dev-server.ts`, cửa sổ khác: `ONLINE_URL=http://127.0.0.1:8787/ npm run dev`.
 - **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
