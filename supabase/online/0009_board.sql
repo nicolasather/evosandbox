@@ -1,5 +1,5 @@
 -- The leaderboard of the Online tab and "only N% of players have more" in the Archive.
--- NOT APPLIED until the owner has approved the new Privacy and Terms text (BOARD_ON in lib/online/flag.ts stays false till then).
+-- Applied after the owner approved the new Privacy and Terms text (01/01/2027).
 -- A row is a random id made in the player's browser, how many things they hold, their online points and when they last looked. No names.
 -- Nothing is proved: the numbers are what the browser says they are.
 create table public.online_board (
@@ -29,9 +29,9 @@ begin
   select count(*) + 1 into place from public.online_board b where b.points > p_points or (b.points = p_points and b.finds > p_finds);
   select count(*) into more from public.online_board b where b.finds > p_finds;
   select coalesce(jsonb_agg(jsonb_build_object('place', t.place, 'tag', t.tag, 'points', t.points, 'finds', t.finds, 'me', t.me) order by t.place), '[]'::jsonb) into top
-    from (select rank() over (order by b.points desc, b.finds desc) as place, upper(substr(md5(b.id::text), 1, 4)) as tag, b.points, b.finds, b.id = p_id as me
+    from (select rank() over (order by b.points desc, b.finds desc) as place, upper(translate(substr(md5(b.id::text), 1, 4), '0123456789', 'ghijklmnop')) as tag, b.points, b.finds, b.id = p_id as me
           from public.online_board b order by b.points desc, b.finds desc, b.id limit 100) t;
-  return jsonb_build_object('players', players, 'place', place, 'more', more, 'tag', upper(substr(md5(p_id::text), 1, 4)), 'top', top);
+  return jsonb_build_object('players', players, 'place', place, 'more', more, 'tag', upper(translate(substr(md5(p_id::text), 1, 4), '0123456789', 'ghijklmnop')), 'top', top);
 end $$;
 
 -- "Leave the leaderboard": the row goes.

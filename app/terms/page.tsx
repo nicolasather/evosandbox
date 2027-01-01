@@ -63,6 +63,10 @@ export default function TermsPage() {
           it at any time with the <b>Start over</b> control. The Online tab, which is on trial, does send some data to a
           server; see <DocLink href="/privacy">the privacy page</DocLink> for what is sent and kept.
         </p>
+        <p>
+          The leaderboard shows numbers that players&rsquo; browsers send. They are not proved and may be wrong. A row may
+          be removed, and the board may be emptied or closed, at any time.
+        </p>
       </section>
 
       <p className="pt-[34px]"><DocLink href="/">← Back to the sandbox</DocLink></p>

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           own computer when you ask for it, and reads such a file back. The file goes nowhere else.
         </p>
         <p>
-          The Online tab is the one exception to &ldquo;not sent to a server&rdquo;. What it sends is described below.
+          The Online tab and the leaderboard are the exceptions to &ldquo;not sent to a server&rdquo;. What it sends is described below.
         </p>
       </section>
 
@@ -79,6 +79,20 @@ export default function PrivacyPage() {
       </section>
 
       <section>
+        <h2>The leaderboard</h2>
+        <p>
+          The Online tab has a leaderboard, and the Archive can tell you what share of players hold more finds than you.
+          Neither sends anything until you press &ldquo;Join the leaderboard&rdquo; or &ldquo;See how you compare&rdquo;.
+          From then on your browser keeps a random id and sends it, with your number of finds and your online points, each
+          time you open one of those two places. There is no name: other players see four letters made from the id, your
+          points and your finds. The server keeps one row for you: the id, the two numbers and when you last looked. It stays
+          until you press &ldquo;Leave the leaderboard&rdquo;, which deletes it. If you clear this site&rsquo;s data first,
+          the id is lost and the row stays. It is stored with Supabase in Mumbai, India, like the race records, and the
+          person who runs this site can read it. The numbers are not checked.
+        </p>
+      </section>
+
+      <section>
         <h2>What is counted</h2>
         <p>
           To see which pages work and where people stop playing, visits are counted without cookies by Vercel Web
@@ -99,7 +113,7 @@ export default function PrivacyPage() {
           <li>No tracking pixels or advertising identifiers.</li>
           {!GOOGLE && <li>No cookies.</li>}
           <li>We never ask for your name, address or anything else that says who you are.</li>
-          <li>Nothing about what you find or make in your own game, apart from what the Online tab sends (above).</li>
+          <li>Nothing about what you find or make in your own game, apart from what the Online tab and the leaderboard send (above).</li>
         </ul>
       </section>
 

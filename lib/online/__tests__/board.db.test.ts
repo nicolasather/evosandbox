@@ -16,7 +16,7 @@ test('places players by points, then by finds, and counts who holds more', async
   const me = await board(3, 700, 3);
   expect(me).toMatchObject({ players: 3, place: 1, more: 1 });
   expect(me.top.map(r => [r.place, r.finds, r.me])).toEqual([[1, 700, true], [2, 500, false], [3, 9000, false]]);
-  expect(me.top[0].tag).toMatch(/^[0-9A-F]{4}$/);
+  expect(me.top[0].tag).toMatch(/^[A-P]{4}$/);
   expect(JSON.stringify(me)).not.toContain(id(1)); // nobody else's key leaves the server
   expect(shareWithMore(me)).toBe(33.4);
 });
