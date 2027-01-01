@@ -179,6 +179,13 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const toGo = r.startAt - now;
   const example = useExample(engine, rung, active && r.phase === 'lobby');
   const counting = racing && (now === 0 || toGo > 0);
+  // the scene behind is dimmed on this tab; set on <html>, not asked with :has(), which restyles the whole page at every change of a class
+  useEffect(() => {
+    const root = document.documentElement.classList, onBench = racing && !counting;
+    root.toggle('online-page', active && !onBench);
+    root.toggle('online-race', active && onBench);
+    return () => root.remove('online-page', 'online-race');
+  }, [active, racing, counting]);
   const copy = () => { navigator.clipboard?.writeText(r.code ?? '').then(() => setCopied(true), () => {}); };
   const joinRoom = (e: FormEvent) => { e.preventDefault(); void race.join(code); };
 
