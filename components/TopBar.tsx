@@ -24,8 +24,8 @@ const VIEWS: { id: ViewId; label: string; feature?: FeatureId }[] = [
   { id: 'time', label: 'Timeline', feature: 'timeline' },
   { id: 'kardashev', label: 'Earth', feature: 'earth' },
 ];
-/** On trial: only with ?online=1 (lib/online/flag.ts). */
-const ONLINE: (typeof VIEWS)[number] = { id: 'online', label: 'Online' };
+/** Added only when the tab is open (`online`), which Sandbox decides: its unlock, or ?online=1. `feature` gives it the "new" glow. */
+const ONLINE: (typeof VIEWS)[number] = { id: 'online', label: 'Online', feature: 'online' };
 
 type Tone = 'minpath' | 'museum' | 'trade' | 'journal' | 'milestones' | 'collection';
 
@@ -185,7 +185,7 @@ export function TopBar({
       )}
 
       <nav className="tabs top-spacer" id="tabs" role="tablist" aria-label="Views">
-        {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => !v.feature || has(v.feature)).map(v => (
+        {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => v.id === 'online' || !v.feature || has(v.feature)).map(v => (
           <button
             key={v.id}
             className={'tab' + (v.feature && fresh(v.feature) ? ' unlock-fresh' : '')}

@@ -1,6 +1,6 @@
 /* What is on the screen of the Online tab, for the rest of the game to leave alone. `onlineStage`: the tab is open, so none of the crew walks over its
    buttons (Game). `raceStage`: this player is racing, from "Get ready" until they are done, so there is no news band either (Sandbox). Only OnlineView
-   says so; without ?online=1 both stay false. Kept tiny: the main page reads it on every visit. */
+   says so; while the tab is still locked both stay false. Kept tiny: the main page reads it on every visit. */
 function stage() {
   let on = false;
   const ears = new Set<() => void>();

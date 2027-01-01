@@ -347,7 +347,7 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 
 ## Tab Online (đua 2 người hoặc từ 3 người, đang thử)
 
-- **Mở:** `/sandbox?online=1` trên mỗi máy, chờ vào game rồi bấm tab Online. `?online=0` để ẩn lại. Người chơi khác không thấy tab.
+- **Mở:** tab Online tự mở khi người chơi có 50 món (số ở `lib/unlocks/registry.ts`, dòng `online`; Help ghi theo số đó). `/sandbox?online=1` mở ngay để thử, `?online=0` bỏ lối tắt đó. Nút Explore ở tab Earth mở riêng khi có 40 món (dòng `explore`).
 - **Luật:** cùng đồ lúc đầu, cùng một món đích; máy chủ nhận bằng chứng ghép hợp lệ của ai trước thì người đó thắng (tính lúc gửi, không tính lúc kiểm xong).
 - **Hết giờ:** ai còn ít bước hơn thì thắng, bằng nhau thì hòa. Trình duyệt gửi các bước còn lại (`op: final`), trọng tài kiểm từng cách ghép; sau 6 giây ai chưa gửi thì coi như thua.
 - **Độ dài trận (31/12/2026, chủ dự án yêu cầu bỏ hạng, cho người chơi chọn):** `lib/online/ladder.ts`. 3 phút: món cần 3 tới 9 lần ghép, thắng 1 điểm. 5 phút: 10 tới 19, 2 điểm. 8 phút: 20 tới 59, 4 điểm. 10 phút: từ 60, 6 điểm. Hòa được nửa số điểm, thua 0, đối thủ bỏ đi được 1.

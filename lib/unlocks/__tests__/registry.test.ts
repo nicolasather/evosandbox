@@ -14,7 +14,7 @@ describe('unlock rules', () => {
       expect(at(f.rule.made!).size).toBe(i + 1); // nothing else opens with it
       expect(at(f.rule.made!).has(f.id)).toBe(true);
     });
-    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline']);
+    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline', 'explore', 'online']);
   });
 
   it('the Museum, Trade, Scenarios, Visitors and the questions are switched off: they never open and are nowhere listed', () => {
@@ -25,6 +25,15 @@ describe('unlock rules', () => {
       expect(FEATURES.some(f => f.id === id)).toBe(false);
       expect(ALL_FEATURES.some(f => f.id === id)).toBe(true); // kept, to be switched on again
     }
+  });
+
+  it('gives the Explore button and the Online tab their own doors, well after the Earth', () => {
+    const at = (made: number) => unlockedFor({ made, eraIndex: 0 });
+    expect(at(5).has('earth')).toBe(true);
+    expect(at(39).has('explore')).toBe(false);
+    expect(at(40).has('explore')).toBe(true);
+    expect(at(49).has('online')).toBe(false);
+    expect(at(50).has('online')).toBe(true);
   });
 
   it('keeps the optional layer closed until its milestones', () => {

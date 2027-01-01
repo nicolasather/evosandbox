@@ -84,3 +84,4 @@
 2027-01-01 04:06 | INFO | tab Earth | Nút "Go there" ở Food chain và lưới thức ăn làm nổi khối màu vàng, giống nút ở bảng thế giới.
 2027-01-01 04:20 | INFO→FIXED | tab Earth | Lưới thức ăn rừng tảo ghi quần đảo Aleutian (Alaska) nhưng ảnh chụp cá garibaldi ở vùng biển ấm hơn. Đổi sang ảnh rái cá biển giữa tảo ở Alaska (USFWS, public domain).
 2027-01-01 04:31 | INFO | đưa lên web | Anh Tuấn đồng ý. Nhánh fix/go-there-and-buttons (đã thử trên bản xem trước) vào main.
+2027-01-01 05:05 | INFO | mở khóa | Anh Tuấn yêu cầu: Help ghi mốc mở Online (50 món); nút Explore mở riêng (40 món), Earth vẫn mở ở 5 món. Tab Online hiện cho mọi người chơi khi đủ mốc. Nhánh thử, chưa lên web.

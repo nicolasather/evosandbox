@@ -64,7 +64,7 @@ const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.Time
 const ArchiveView = dynamic(() => import('./ArchiveView').then(mod => mod.ArchiveView), { ssr: false });
 /* The Earth tab: the player's progress as a world and a number (components/kardashev). */
 const EarthView = dynamic(() => import('./kardashev/EarthView').then(mod => mod.EarthView), { ssr: false });
-/* Two players race for one item (components/online); on trial, only with ?online=1. */
+/* Players race for one item (components/online); opens at its own unlock (lib/unlocks/registry), or at once with ?online=1. */
 const OnlineView = dynamic(() => import('./online/OnlineView').then(mod => mod.OnlineView), { ssr: false });
 /* The Museum and Trade are switched off (lib/unlocks/registry.ts, SWITCHED_OFF). Their windows are only loaded, and their background
    work only runs, when they are switched on again. */
@@ -139,7 +139,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // no Earth of one's own yet: finds are told on the discovery page, not on the globe
   const globeOn = unlocks.has('earth');
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
-  const online = useSyncExternalStore(neverChanges, onlineOn, () => false);
+  const onlineAsked = useSyncExternalStore(neverChanges, onlineOn, () => false);
+  const online = onlineAsked || unlocks.has('online');
   const racing = useSyncExternalStore(raceStage.subscribe, raceStage.get, raceStage.server);
   const oneTab = !online && !unlocks.has('earth') && !unlocks.has('archive');
   useEffect(() => {
@@ -452,7 +453,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
-          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} />}
+          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} explore={unlocks.has('explore')} />}
           {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
           {online && <OnlineView engine={engine} active={view === 'online'} />}
           {MinimumPathChallenge && <MinimumPathChallenge engine={engine} active={view === 'minpath'} />}
@@ -488,8 +489,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           ['work', 'Workspace', 'workspace'], ['graph', 'Graph', 'graph'], ['arch', 'Archive', 'archive'], ['time', 'Timeline', 'timeline'], ['kardashev', 'Earth', 'earth'],
           ...(online ? [['online', 'Online', 'online']] : []),
         ] as [ViewId, string, SandboxIconId][]).filter(([id]) => !VIEW_FEATURE[id] || unlocks.has(VIEW_FEATURE[id] as FeatureId)).map(([id, label, icon]) => (
-          <button key={id} aria-pressed={view === id} onClick={() => showView(id)}
-            className={VIEW_FEATURE[id] && unlocks.fresh(VIEW_FEATURE[id] as FeatureId) ? 'unlock-fresh' : undefined}>
+          <button key={id} aria-pressed={view === id} onClick={() => { if (id === 'online') unlocks.opened('online'); showView(id); }}
+            className={(id === 'online' ? unlocks.fresh('online') : VIEW_FEATURE[id] && unlocks.fresh(VIEW_FEATURE[id] as FeatureId)) ? 'unlock-fresh' : undefined}>
             <SandboxIcon id={icon} size={18} />
             <ReactiveLabel text={label} className="mono" />
           </button>

@@ -1,4 +1,5 @@
-/* The Online tab is on trial: it exists only in a browser that opened the site with ?online=1 (?online=0 puts it away again). */
+/* The Online tab opens by its unlock (lib/unlocks/registry). A browser that opened the site with ?online=1 has it from the start
+   (?online=0 takes that shortcut away again). */
 const KEY = 'evo.online.on';
 let on: boolean | null = null;
 

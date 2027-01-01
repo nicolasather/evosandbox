@@ -57,7 +57,12 @@ export function useUnlocks(engine: Engine, version: number, enabled: boolean): U
     const fresh = FEATURES.map(f => f.id).filter(id => earned.has(id) && !before.has(id));
     prev.current = earned;
     if (fresh.length === 0) return;
-    const toTell = fresh.filter(id => !memory.told.includes(id));
+    let toTell = fresh.filter(id => !memory.told.includes(id));
+    // a returning player had the Explore button along with the Earth before it got a door of its own: nothing new to them
+    if (before.size === 0 && toTell.includes('explore') && memory.told.includes('earth')) {
+      unlockMemory.markSeenQuietly(['explore']);
+      toTell = toTell.filter(id => id !== 'explore');
+    }
     if (toTell.length === 0) return;
     if (toTell.length > BULK) {
       // a loaded save (or a first visit after this feature shipped): no fanfare, no glow storm

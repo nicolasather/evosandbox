@@ -76,7 +76,7 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5, ABOVE = 0.35;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (readonly [string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
+function Doors({ explore, places, road, onRoad, crowd, onCrowd }: { /** the button to the other places; without it the Earth, the planets and the stars are still there to watch */ explore: boolean; places: readonly (readonly [string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return; const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }, key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('button')?.focus(); } };
@@ -84,15 +84,15 @@ function Doors({ places, road, onRoad, crowd, onCrowd }: { places: readonly (rea
   }, [open]);
   return (
     <nav ref={box} className={css.doors} aria-label="More about the Earth and its neighbours" data-testid="earth-doors">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>
+      {explore && <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>Explore</button>}
       {onCrowd && <button type="button" className={css.wide} aria-pressed={crowd} onClick={onCrowd}>{crowd ? 'Hide the heat map' : 'Heat map of people'}</button>}
       {road && <button type="button" onClick={onRoad}>Pause</button>}
-      {open && <ul>{places.map(([n, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}>{n}</button></li>)}</ul>}
+      {explore && open && <ul>{places.map(([n, go]) => <li key={n}><button type="button" onClick={() => { setOpen(false); go(); }}>{n}</button></li>)}</ul>}
     </nav>
   );
 }
 
-export function EarthView({ engine, version, onOpen }: { engine: Engine; version: number; onOpen?: (id: string) => void }) {
+export function EarthView({ engine, version, onOpen, explore = true }: { engine: Engine; version: number; onOpen?: (id: string) => void; /** is the Explore button unlocked yet (lib/unlocks) */ explore?: boolean }) {
   const touch = useCoarsePointer();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
   const live = useMemo(() => liveK(engine), [engine, version]);
@@ -312,7 +312,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
   const pressCrowd = () => { setTouched(true); setCrowd(o => !o); if (!crowd) { ownEarth.current = false; earthHost().scene?.goTo('earth', 1.9); } };
   const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space && !paper;
   return (
-    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors ? (road ? 'run' : '') : undefined} data-crowd={crowded || undefined}>
+    <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors && (explore || deep === null || road !== '') ? (road ? 'run' : '') : undefined} data-unexplored={!explore || undefined} data-crowd={crowded || undefined}>
       <div ref={box} className={css.stage} />
       <div ref={labels} className={css.labels} aria-hidden="true" />
       {load === 'loading' && <p className={css.loading} role="status">Loading the Earth, {maps} of 5 maps</p>}
@@ -356,7 +356,7 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
       {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
-      {doors && <Doors road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', () => setZoo({})], ['Life on Earth', () => setLab({})], ['Languages', () => setPaper('languages')], ['The planets through time', () => goWorld('mars')], ['The galaxy', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', pressPlay], ['The smallest and the largest', () => setPaper('scale')], ['Homes in space', () => setPaper('homes')], ['Why is it so quiet?', () => setPaper('quiet')]]} />}
+      {doors && <Doors explore={explore} road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', () => setZoo({})], ['Life on Earth', () => setLab({})], ['Languages', () => setPaper('languages')], ['The planets through time', () => goWorld('mars')], ['The galaxy', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', pressPlay], ['The smallest and the largest', () => setPaper('scale')], ['Homes in space', () => setPaper('homes')], ['Why is it so quiet?', () => setPaper('quiet')]]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onInside={id => { setZoo(null); setLab({ body: id }); }} onClose={() => setZoo(null)} />}
       {paper !== null && paper !== 'languages' && <Once key={paper} id={paper} />}{world && !paper && <Once key="planets" id="planets" />}{road !== '' && !roadTold && <Once key="road" id="road" onClose={() => setRoadTold(true)} />}
       {paper === 'languages' && <Languages onClose={() => setPaper(null)} />}

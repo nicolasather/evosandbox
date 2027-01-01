@@ -56,6 +56,8 @@
 
 .root { --edge: clamp(20px, 3vw, 44px); }
 .root[data-doors] { --turn-x: 372px; } .root[data-doors='run'] { --turn-x: 486px; }
+/* before Explore is unlocked its button is not there, and what stands beside the doors moves up */
+.root[data-doors][data-unexplored] { --turn-x: 228px; } .root[data-doors='run'][data-unexplored] { --turn-x: 342px; }
 /* the heat map needs the room under the scale */
 .root[data-crowd] .read > :not(h2):not(.k):not(.lead):not(.year), .root[data-crowd] .next, .root[data-crowd] .hint { display: none; }
 /* one door to every other place of the tab; it opens upwards, and the list says what each is */

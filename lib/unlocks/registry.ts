@@ -16,7 +16,7 @@ import { ALL_ERAS } from '../ages';
 export type FeatureId =
   | 'earth' | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
   | 'museum' | 'world' | 'trade' | 'minpath'
-  | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'goals';
+  | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'goals' | 'explore' | 'online';
 
 /** What the player has done so far — the only input to the rules. */
 export interface Progress {
@@ -64,6 +64,9 @@ export const ALL_FEATURES: Feature[] = [
   { id: 'collection', label: 'Collection', line: 'Your coins, cosmetics and reactions, kept in one drawer.', where: 'the Collection button, top bar', rule: { made: 22 } },
   { id: 'goals', label: 'Goals', line: 'Three small daily goals and a long list of achievements, for when you want them.', where: 'the Goals tab, Collection drawer', rule: { made: 27 } },
   { id: 'timeline', label: 'Timeline', line: 'A road through time. Your finds stand beside it.',       where: 'the Timeline tab, top bar',  rule: { made: 32 } },
+  // The Explore button of the Earth tab: the Earth itself (and the stars behind it) can be watched from 5 on, the other places come later.
+  { id: 'explore',  label: 'Explore',  line: 'The animals, the languages, other worlds and more, from the Earth tab.', where: 'the Explore button in the Earth tab', rule: { made: 40 } },
+  { id: 'online',   label: 'Online',   line: 'Race somebody else to make one item.',          where: 'the Online tab, top bar',    rule: { made: 50 } },
   { id: 'visitors', label: 'Visitors', line: 'People from history drop by the bench to talk about what they made.', where: 'the bench', rule: { era: 'settlement' } },
   { id: 'museum',   label: 'Museum',   line: 'Everything humanity learned, gathered in one building.', where: 'the Museum button, top bar', rule: { era: 'agriculture' } },
   { id: 'world',    label: 'World',    line: 'The map of where each invention happened.',              where: 'the World chip, top bar',    rule: { era: 'agriculture' } },
