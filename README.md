@@ -23,8 +23,8 @@ your first finds.
 | **Graph** | See how your finds lead to one another. |
 | **Archive** | Everything you have made. |
 | **Timeline** | A road through time with your great finds beside it. |
-| **Earth** | Your own planet and its place on the Kardashev scale. **Explore** leads to the animals, life on Earth, languages, the planets through time, the galaxy, the smallest and the largest things, homes in space, and why the sky is so quiet. |
-| **Online** | Race other people to the same item. On trial: it only shows after opening the site with `?online=1`. |
+| **Earth** | Your own planet and its place on the Kardashev scale. **Explore** (a button of its own, from 40 finds) leads to the animals, life on Earth, languages, the planets through time, the galaxy, the smallest and the largest things, homes in space, and why the sky is so quiet. |
+| **Online** | Race other people to the same item. Opens at 50 finds, or at once after opening the site with `?online=1`. |
 
 Around them: a news line, three small companions, a world map of where the great
 inventions began (an era opens when the required inventions of the one before it
