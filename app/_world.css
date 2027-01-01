@@ -17,56 +17,63 @@
 .wg-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(58% 52% at 50% 42%,rgba(226,163,94,.32),rgba(226,163,94,0) 72%)}
 
-.wg-card{position:absolute;left:0;right:0;bottom:clamp(20px,6vh,58px);margin:0 auto;width:min(468px,calc(100% - 32px));
-  padding:18px 22px 14px;text-align:left;pointer-events:none;will-change:transform,opacity;
-  background:linear-gradient(180deg,rgba(12,13,17,.84),rgba(7,8,11,.93));
-  border:1px solid rgba(233,229,221,.13);border-top:1px solid rgba(226,163,94,.7);
+.wg-card{position:absolute;left:0;right:0;bottom:clamp(20px,6vh,58px);margin:0 auto;width:min(580px,calc(100% - 32px));
+  padding:22px 28px 18px;text-align:left;pointer-events:none;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(12,13,17,.9),rgba(7,8,11,.96));
+  border:1px solid rgba(233,229,221,.24);border-top:3px solid rgb(226,163,94);
   max-height:calc(100% - 104px);overflow:hidden;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:none}
-.wg-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:rgb(226,163,94);letter-spacing:.2em}
-.wg-pip{width:6px;height:6px;border-radius:50%;background:rgb(226,163,94);box-shadow:none;animation:wgPip 1.8s ease-in-out infinite}
-.wg-name{margin:0;font-family:var(--fs-display);font-weight:400;font-size:clamp(34px,5.2vw,46px);line-height:1;letter-spacing:-.01em;color:#f3efe6}
-.wg-where{margin:10px 0 0;color:rgba(233,229,221,.86);letter-spacing:.1em;line-height:1.5}
-.wg-when{margin:3px 0 0;color:rgba(233,229,221,.55);letter-spacing:.1em;line-height:1.5}
-.wg-note{display:inline-block;margin:8px 0 0;padding:2px 7px;border:1px solid rgba(233,229,221,.22);color:rgba(233,229,221,.7);font-size:9px;letter-spacing:.14em}
-.wg-fact{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:rgba(233,229,221,.86);text-wrap:pretty}
-.wg-k{margin:12px 0 0;color:rgba(233,229,221,.86);letter-spacing:.06em}
-.wg-k b{font-weight:400;color:rgb(226,163,94)}
-.wg-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:10px;
-  border-top:1px solid rgba(233,229,221,.1);color:rgba(233,229,221,.5);font-size:9.5px}
-.wg-next{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;color:rgb(226,163,94)}
+.wg-card .mono{font-size:14px}
+.wg-card .wg-kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:rgb(245,185,115);letter-spacing:.18em;font-size:15px;font-weight:700}
+.wg-pip{width:9px;height:9px;border-radius:50%;background:rgb(226,163,94);box-shadow:none;animation:wgPip 1.8s ease-in-out infinite}
+.wg-name{margin:0;font-family:var(--fs-display);font-weight:400;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.01em;color:#fffaf0}
+.wg-card .wg-where{margin:12px 0 0;color:#f3efe6;letter-spacing:.08em;line-height:1.5;font-weight:600}
+.wg-card .wg-when{margin:3px 0 0;color:rgba(243,239,230,.88);letter-spacing:.08em;line-height:1.5}
+.wg-card .wg-note{display:inline-block;margin:10px 0 0;padding:3px 9px;border:1px solid rgba(233,229,221,.4);color:rgba(243,239,230,.9);font-size:12px;letter-spacing:.12em}
+.wg-fact{margin:14px 0 0;font-size:18px;line-height:1.5;color:#f7f3ea;text-wrap:pretty}
+.wg-card .wg-k{margin:14px 0 0;color:#f3efe6;letter-spacing:.06em}
+.wg-k b{font-weight:700;color:rgb(245,185,115)}
+.wg-card .wg-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:12px;
+  border-top:1px solid rgba(233,229,221,.22);color:rgba(243,239,230,.82);font-size:12.5px}
+.wg-card .wg-next{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px auto 0;width:fit-content;padding:10px 20px;
+  background:rgb(226,163,94);color:#17130d;font-size:16px;font-weight:700}
 
-/* an era finishing: centered, larger, lit from within */
-.wg-era{bottom:clamp(28px,9vh,84px);text-align:center;width:min(560px,calc(100% - 32px));padding:22px 26px 14px}
-.wg-era .wg-kicker{justify-content:center}
-.wg-era-name{font-size:clamp(42px,7.4vw,68px)}
-.wg-rule{display:block;height:1px;width:64px;margin:14px auto 0;background:linear-gradient(90deg,transparent,rgba(226,163,94,.9),transparent)}
+/* an era finishing: in the middle of the screen, large, with turning light behind it */
+.wg-card.wg-era{top:0;bottom:0;height:fit-content;margin:auto;text-align:center;width:min(760px,calc(100% - 32px));padding:38px 34px 22px;
+  border:2px solid rgb(226,163,94);overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 6px rgba(226,163,94,.18),0 0 90px 10px rgba(226,163,94,.42)}
+.wg-card.wg-era .wg-kicker{justify-content:center;font-size:clamp(20px,3vw,30px);letter-spacing:.34em}
+.wg-card .wg-era-name{font-size:clamp(58px,10vw,112px);color:#ffe2b0;text-shadow:0 0 34px rgba(226,163,94,.75);animation:wgName .9s cubic-bezier(.2,.9,.25,1.25) both}
+.wg-rule{display:block;height:2px;width:220px;margin:18px auto 0;background:linear-gradient(90deg,transparent,rgb(245,185,115),transparent)}
 .wg-era .wg-fact{max-width:44ch;margin-left:auto;margin-right:auto}
+/* the rays are one painted picture that only turns: nothing is drawn again while it does */
+.wg-rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:-1;pointer-events:none;will-change:transform;
+  background:repeating-conic-gradient(rgba(245,185,115,.2) 0deg 6deg,transparent 6deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 48%);mask-image:radial-gradient(circle,#000 0,transparent 48%);
+  animation:wgRays 40s linear infinite}
+@keyframes wgRays{to{transform:rotate(360deg)}}
+@keyframes wgName{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 
-.wg-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;padding:7px 12px;cursor:pointer;
-  color:rgba(233,229,221,.78);background:rgba(8,9,13,.5);border:1px solid rgba(233,229,221,.22);letter-spacing:.16em}
-.wg-skip:hover,.wg-skip:focus-visible{color:#fff;border-color:rgba(226,163,94,.8)}
 .wg-hint{position:absolute;top:calc(20px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;
-  color:rgba(233,229,221,.8);font-size:9.5px;letter-spacing:.16em;text-shadow:0 0 6px #000,0 0 2px #000}
+  color:#fff;font-size:14px;font-weight:600;letter-spacing:.14em;text-shadow:0 0 6px #000,0 0 2px #000,0 0 2px #000}
 
 @keyframes wgPip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.72)}}
 
 @media (max-width:900px){
   .wg-card{bottom:calc(14px + env(safe-area-inset-bottom));padding:15px 17px 12px}
-  .wg-fact{font-size:13.5px;margin-top:10px}
+  .wg-fact{font-size:15px;margin-top:10px}
   .wg-hint{display:none}
   .wg-skip{min-height:36px}
   .wg-era{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media (max-height:520px){
   .wg-card{bottom:10px;padding:12px 16px 9px}
-  .wg-name{font-size:28px}
-  .wg-era-name{font-size:34px}
-  .wg-fact{font-size:13px;margin-top:7px}
+  .wg-name,.wg-card .wg-name{font-size:28px}
+  .wg-card .wg-era-name{font-size:40px}
+  .wg-fact{font-size:14px;margin-top:7px}
   .wg-foot{margin-top:8px;padding-top:7px}
 }
-@media (prefers-reduced-motion:reduce){.wg-pip{animation:none}}
+@media (prefers-reduced-motion:reduce){.wg-pip,.wg-rays,.wg-card .wg-era-name{animation:none}}
 
 /* the Earth tab carries the Kardashev number */
 .tab-k{margin-left:8px;font-size:13px;color:var(--bone-2)}
@@ -160,3 +167,12 @@
 /* ══ THE TIMELINE AND THE GRAPH ═══════════════════════════════════════ */
 
 .sec-world .lead{color:var(--bone)}
+
+/* how far it is to the next thing that opens (components/NextDoor.tsx), and the same line in the journal */
+.next-door,.jr-next{display:grid;gap:6px;justify-items:center;text-align:center}
+.next-door{position:absolute;top:14px;left:50%;translate:-50% 0;z-index:4;pointer-events:none;width:max-content;max-width:calc(100% - 32px);
+  padding:9px 18px 10px;background:color-mix(in srgb,var(--ink-1) 88%,transparent);border:1px solid var(--ochre)}
+.next-door p,.jr-next p{margin:0;font-size:17px;color:var(--bone)}
+.next-door b,.jr-next b{color:var(--ochre);font-weight:700}
+.next-door i,.jr-next i{display:block;width:100%;height:4px;background:var(--line-2)}
+.next-door u,.jr-next u{display:block;height:100%;background:var(--ochre)}

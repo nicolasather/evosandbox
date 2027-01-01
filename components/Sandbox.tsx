@@ -23,6 +23,8 @@ import { ViewVeil } from './fx/ViewVeil';
 import { EraShift } from './fx/EraShift';
 import { QuestionCard } from './QuestionCard';
 import { UnlockNotice } from './UnlockNotice';
+import { NextDoor } from './NextDoor';
+import { featureOf } from '@/lib/unlocks/registry';
 import { NewsTicker } from './news/NewsTicker';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
 import { useDevOverrides } from '@/lib/dev/overrides';
@@ -335,6 +337,21 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   const covered = panelOpen || !!s.ending || confirmOpen || gameOpen || helpOpen || shortcutsOpen || journalOpen || milestonesOpen || worldOpen || tradeOpen;
   const live = s.entered && reveal >= 6;
   const attention = useAttention();
+  /* THE EXPLORE BUTTON HAS JUST BEEN EARNED: the player is taken to it, with the list open (owner, 01/01/2027). Only when the
+     line was crossed in play, not by opening a save, and only once whatever has the screen is over. */
+  const [madeSeen, setMadeSeen] = useState(made), [toExplore, setToExplore] = useState(false), [exploreNew, setExploreNew] = useState(false);
+  if (made !== madeSeen) {
+    setMadeSeen(made);
+    const at = featureOf('explore').rule.made!;
+    if (s.entered && madeSeen < at && made >= at && made - madeSeen <= 3) setToExplore(true);
+  }
+  if (exploreNew && view !== 'kardashev') setExploreNew(false);
+  const busy = attention || !!s.ending;
+  useEffect(() => {
+    if (!toExplore || busy) return;
+    const t = window.setTimeout(() => { setToExplore(false); setExploreNew(true); showView('kardashev'); }, 2600);
+    return () => window.clearTimeout(t);
+  }, [toExplore, busy, showView]);
   const guiding = guideOn === true && live && view === 'work' && !s.ending && !confirmOpen && !helpOpen;
   const next = useNextMove(engine, { active: inputActive && live && guideOn !== null && view === 'work' && !covered && !attention });
   const nextIds = useMemo(() => next.step?.items.map(n => n.id) ?? [], [next.step]);
@@ -444,6 +461,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               onContextMenu={openContextMenu}
               onInspect={openExhibit}
             />
+            {s.entered && <NextDoor made={made} />}
           </section>}
 
           {view === 'graph' && <GraphView
@@ -457,7 +475,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
           />}
           {view === 'arch' && <ArchiveView engine={engine} version={version} active onOpen={openExhibit} />}
           {view === 'time' && <TimelineView engine={engine} version={version} active focusId={s.focus?.id ?? null} onOpen={openExhibit} />}
-          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} explore={unlocks.has('explore')} />}
+          {view === 'kardashev' && <EarthView engine={engine} version={version} onOpen={openExhibit} explore={unlocks.has('explore')} openExplore={exploreNew} />}
           {MuseumLayer && <MuseumLayer engine={engine} version={version} view={view} entered={live} busy={!!s.ending} onOpen={openExhibit} onVisit={() => showView('museum')} />}
           {online && raced && <OnlineView engine={engine} active={view === 'online'} />}
           {MinimumPathChallenge && <MinimumPathChallenge engine={engine} active={view === 'minpath'} />}

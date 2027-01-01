@@ -1,5 +1,5 @@
 'use client';
-import { memo, type ReactElement, type ReactNode } from 'react';
+import { memo, type ReactElement, type ReactNode, useId } from 'react';
 import type { HeldProp } from '@/lib/characters/looks';
 import { LEGS, type LegDef } from '@/lib/characters/legs';
 import type { CharacterId } from '@/lib/characters/types';
@@ -44,7 +44,9 @@ const Spring = ({ kind, pivot, children, phase }: { kind: string; pivot: [number
    of the shell's own colour close over it. Every expression is those lids in another position (app/_characters.css), so one face
    melts into the next. */
 function Optic({ part, x, y, w, r, lid, edge }: { part: Part; x: number; y: number; w: number; r: number; lid: string; edge: string }) {
-  const clip = `crew-glass-${part}`;
+  // a name of its own for every copy: with one shared name the browser took another copy's mask, and when that copy was hidden
+  // (title screen, Online tab) nothing was cut away: the eyelids showed as a disc on the chest and a box over the head
+  const clip = `crew-glass-${part}-${useId().replace(/[^\w-]/g, '')}`;
   return (
     <g className="optic">
       {mid(part, x, y, w)}
@@ -143,7 +145,7 @@ const StatusFront = ({ top }: { top: number }) => <>{status('wet', 86, 38)}{stat
 /** A leg in three parts, cut from its picture at the joints. Each part keeps the round joint at its upper end, so that however it turns
     there is never a gap. lib/characters/legs says where the joints are, lib/characters/physics puts them there. */
 function BoneLeg({ d }: { d: LegDef }) {
-  const { hip, a, b, ra, rb } = d.px, [x, y, w] = d.at, k = w / SIZE[d.part][0], [W, H] = SIZE[d.part], cut = `crew-cut-${d.id}-${d.part}`, out = Math.sign(a.x - hip.x) || 1, far = out > 0 ? W + 6 : -6, back = out > 0 ? -6 : W + 6;
+  const { hip, a, b, ra, rb } = d.px, [x, y, w] = d.at, k = w / SIZE[d.part][0], [W, H] = SIZE[d.part], cut = `crew-cut-${d.id}-${d.part}-${useId().replace(/[^\w-]/g, '')}`, out = Math.sign(a.x - hip.x) || 1, far = out > 0 ? W + 6 : -6, back = out > 0 ? -6 : W + 6;
   const upper = d.flat ? <polygon points={`${back},-6 ${far},-6 ${far},${a.y} ${a.x},${a.y} ${back},${a.y - 20}`} /> : <polygon points={`${a.x},-6 ${back},-6 ${back},${H} ${a.x},${H * 0.45}`} />;
   const middle = d.flat ? <><circle cx={a.x} cy={a.y} r={ra} /><polygon points={`${far},${a.y} ${a.x},${a.y} ${back},${a.y - 20} ${back},${b.y} ${far},${b.y}`} /></> : <><circle cx={a.x} cy={a.y} r={ra} /><polygon points={`${a.x},-6 ${far},-6 ${far},${b.y} ${b.x - out * 18},${b.y} ${a.x},${a.y + 24}`} /></>;
   const lower = d.flat ? <rect x="-6" y={b.y - 5} width={W + 12} height={H} /> : <><circle cx={b.x} cy={b.y} r={rb} /><rect x="-6" y={b.y} width={W + 12} height={H} /></>;

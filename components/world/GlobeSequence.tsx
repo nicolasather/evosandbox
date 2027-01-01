@@ -312,6 +312,7 @@ function MajorCard({ p, innerRef, scale }: { p: MajorPayload; innerRef: React.Re
 function EraCard({ p, innerRef }: { p: EraPayload; innerRef: React.RefObject<HTMLDivElement | null> }) {
   return (
     <div ref={innerRef} className="wg-card wg-era" style={{ opacity: 0 }}>
+      <i className="wg-rays" aria-hidden="true" />
       <p className="wg-kicker mono"><i className="wg-pip" aria-hidden="true" />Era complete</p>
       <h2 className="wg-name wg-era-name">{p.eraName}</h2>
       <i className="wg-rule" aria-hidden="true" />

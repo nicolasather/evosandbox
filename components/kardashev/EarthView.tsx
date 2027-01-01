@@ -76,8 +76,8 @@ const LOW = 0.055, OVER = 1.05, OLD = 0.5, ABOVE = 0.35;
 const STORY_AT = 2.05;
 
 /** One button to every other place of the tab, so that the globe has the page. */
-function Doors({ explore, places, road, onRoad, crowd, onCrowd }: { /** the button to the other places; without it the Earth, the planets and the stars are still there to watch */ explore: boolean; places: readonly (readonly [string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLElement>(null);
+function Doors({ explore, openNow = false, places, road, onRoad, crowd, onCrowd }: { /** the list is already open: the button was just earned */ openNow?: boolean; /** the button to the other places; without it the Earth, the planets and the stars are still there to watch */ explore: boolean; places: readonly (readonly [string, () => void])[]; road: boolean; onRoad: () => void; /** the map of where people live */ crowd: boolean; onCrowd: (() => void) | null }) {
+  const [open, setOpen] = useState(openNow), box = useRef<HTMLElement>(null);
   // the map of where people live is one of the places behind Explore, no button of its own (owner, 01/01/2027)
   const list = onCrowd ? [[crowd ? 'Hide the heat map' : 'Heat map of people', onCrowd] as const, ...places] : places;
   useEffect(() => {
@@ -93,7 +93,7 @@ function Doors({ explore, places, road, onRoad, crowd, onCrowd }: { /** the butt
   );
 }
 
-export function EarthView({ engine, version, onOpen, explore = true }: { engine: Engine; version: number; onOpen?: (id: string) => void; /** is the Explore button unlocked yet (lib/unlocks) */ explore?: boolean }) {
+export function EarthView({ engine, version, onOpen, explore = true, openExplore = false }: { openExplore?: boolean; engine: Engine; version: number; onOpen?: (id: string) => void; /** is the Explore button unlocked yet (lib/unlocks) */ explore?: boolean }) {
   const touch = useCoarsePointer();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the engine changes in place; `version` says when
   const live = useMemo(() => liveK(engine), [engine, version]);
@@ -357,7 +357,7 @@ export function EarthView({ engine, version, onOpen, explore = true }: { engine:
       <EarthStory year={ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y} k={ahead !== null && ahead >= 2 ? ahead : k} shown={load === 'ready' && !visit && !world && !lab && !zoo && !paper && (ahead !== null || (!space && close !== 'far'))} away={ahead !== null} near={close === 'street' && !space} touch={touch} deep={deep !== null} until={deep !== null || ahead !== null || lens !== null ? Infinity : nowYear} fresh={fresh} onVisit={start} onStudy={id => { const m = modelOf(id); if (m) setZoo({ first: m.id }); else setLab({ species: id }); }} />
       {world && <PlanetPast id={world.id} at={moment} year={nowYear} held={live.found} playing={playing} onGo={goWorld} onPlay={() => setPlaying(v => !v)} onClose={leaveWorld} />}
       {crowded && <Crowd year={crowdYear} ready={load === 'ready'} onClose={() => setCrowd(false)} />}
-      {doors && <Doors explore={explore} road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', () => setZoo({})], ['Life on Earth', () => setLab({})], ['Languages', () => setPaper('languages')], ['The planets through time', () => goWorld('mars')], ['The galaxy', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', pressPlay], ['The smallest and the largest', () => setPaper('scale')], ['Homes in space', () => setPaper('homes')], ['Why is it so quiet?', () => setPaper('quiet')]]} />}
+      {doors && <Doors explore={explore} openNow={openExplore} road={road !== ''} onRoad={pressPlay} crowd={crowded} onCrowd={deep === null ? pressCrowd : null} places={[['The animals', () => setZoo({})], ['Life on Earth', () => setLab({})], ['Languages', () => setPaper('languages')], ['The planets through time', () => goWorld('mars')], ['The galaxy', () => flyOut({ far: true })], [road ? 'Pause the road to 3' : 'Play the road to 3', pressPlay], ['The smallest and the largest', () => setPaper('scale')], ['Homes in space', () => setPaper('homes')], ['Why is it so quiet?', () => setPaper('quiet')]]} />}
       {zoo && <AnimalHall key={zoo.first ?? 'all'} first={zoo.first} onFamily={id => { setZoo(null); setLab({ species: id }); }} onInside={id => { setZoo(null); setLab({ body: id }); }} onClose={() => setZoo(null)} />}
       {paper !== null && paper !== 'languages' && <Once key={paper} id={paper} />}{world && !paper && <Once key="planets" id="planets" />}{road !== '' && !roadTold && <Once key="road" id="road" onClose={() => setRoadTold(true)} />}
       {paper === 'languages' && <Languages onClose={() => setPaper(null)} />}

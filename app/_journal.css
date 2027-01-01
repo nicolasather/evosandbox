@@ -10,3 +10,20 @@
 .jr-k { color: var(--bone-4); flex: none; font-size: 10px; letter-spacing: .08em; }
 .jr-v { display: flex; align-items: center; gap: 6px; color: var(--bone-2); text-align: right; }
 .jr-v svg, .jr-v img { width: 16px; height: 16px; flex: none; }
+
+/* the journal's figures, the week of finds and the latest ones (components/JournalPanel.tsx) */
+#journal .journal-box{width:min(620px,calc(100% - 32px));max-width:none;max-height:calc(100% - 40px);overflow:auto}
+.journal-box h3{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--bone)}
+.jr-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.jr-figures div{padding:10px 12px;border:1px solid var(--line-2)}
+.jr-figures dt{font-size:13px;color:var(--bone-2)}
+.jr-figures dd{margin:2px 0 0;font-size:30px;line-height:1.1;font-weight:700;color:var(--ochre)}
+.jr-figures small{display:block;font-size:12px;color:var(--bone-3)}
+.jr-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;text-align:center}
+.jr-days li{display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--bone-3)}
+.jr-days b{min-height:1.3em;font-size:13px;color:var(--bone)}
+.jr-days i{display:flex;align-items:flex-end;width:100%;max-width:34px;height:70px;border-bottom:1px solid var(--line-3)}
+.jr-days u{display:block;width:100%;background:var(--ochre)}
+.jr-recent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none;text-align:center}
+.jr-recent li{display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--bone-2)}
+.jr-recent :is(svg,img,.glyph-host){width:34px;height:34px}
