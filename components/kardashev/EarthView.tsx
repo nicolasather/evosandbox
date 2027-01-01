@@ -243,18 +243,14 @@ export function EarthView({ engine, version, onOpen }: { engine: Engine; version
 
   /* going somewhere: turn the clock, fly there, then down through the clouds */
   const start = (v: Visit) => {
-    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); quit(); setAhead(null); before.current ??= { at, deep }; setTouched(true);
-    const to = clockFor(v, y); let then = deep; if (to !== null) { if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
+    const s = earthHost().scene; if (!s) return; ownEarth.current = false; setLab(null); setZoo(null); quit(); before.current ??= { at, deep }; setTouched(true);
+    // the clock only moves when the thing was not there in the year on view: Jakarta read under 2027 stays in 2027
+    const to = clockFor(v, y); let then = deep; if (to !== null) { setAhead(null); if (to < DEEP_END) { then = to; setDeep(to); } else { then = null; setDeep(null); setAt(to >= nowYear ? null : scaleAt(model, to, now)); } }
     const [lat, lon] = then === null ? v.p : placeThen(v.p[0], v.p[1], -then / 1e6);
     // on a phone the words cover the lower half: what happens has to stand above them
     s.visit(v.event && window.innerWidth <= 720 ? lat - 26 : lat, lon, v.event ? OVER : then !== null ? OLD : draws(v) ? LOW : ABOVE); setVisit(v); setPhase('fly');
   };
   useEffect(() => { if (!visit || phase !== 'fly') return; const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; const t = window.setTimeout(() => setPhase(visit.event || !draws(visit) ? 'above' : 'down'), calm ? 0 : visit.event ? 900 : 1900); return () => window.clearTimeout(t); }, [visit, phase]);
-  // staying above a place: a ring goes out from the spot again and again, so that one sees where it is
-  useEffect(() => {
-    if (!visit || phase !== 'above' || visit.event || load !== 'ready') return; const [lat, lon] = deep === null ? visit.p : placeThen(visit.p[0], visit.p[1], -deep / 1e6);
-    const ring = () => earthHost().scene?.pulse(lat, lon); ring(); const t = window.setInterval(ring, 2700); return () => window.clearInterval(t);
-  }, [visit, phase, load, deep]);
   /* a planet through time: the model wears the look of the moment, and the bar can run by itself */
   const goWorld = (id: string, at = 0) => { ownEarth.current = id === 'earth'; wish.current = farNow.current === id ? 0 : at; setTouched(true); setPlaying(false); setMoment(at); setAt(null); setDeep(null); quit(); setAhead(null); earthHost().scene?.goTo(id, id === 'earth' ? 2.2 : id === 'saturn' ? 4.2 : id === 'neptune' || id === 'mars' ? 3.2 : 2.4); };
   const leaveWorld = () => { ownEarth.current = false; setPlaying(false); setMoment(0); earthHost().scene?.goTo(); };

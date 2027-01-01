@@ -16,8 +16,9 @@
 .bar b[data-side='end'] { left: auto; right: -4px; transform: none; } .bar b[data-side='start'] { left: -4px; transform: none; }
 .bar:focus-visible em { outline-width: 4px; }
 
-.turn { position: absolute; left: calc(clamp(20px, 3vw, 44px) + var(--turn-x, 0px)); top: -28px; height: 44px; padding: 0 18px 1px; font: 600 15.5px var(--fs-ui); color: #f7f1e6; background: var(--sb); border: 1px solid var(--sl); border-radius: 99px; box-shadow: var(--ss); cursor: pointer; pointer-events: auto; transition: background .18s, border-color .18s; }
-.turn:hover { background: var(--sb2); border-color: var(--sl2); }
+.turn { position: absolute; left: calc(clamp(20px, 3vw, 44px) + var(--turn-x, 0px)); top: -32px; height: 44px; padding: 0 20px 1px; font: 700 15.5px var(--fs-ui); color: #fffaf0; background: linear-gradient(180deg, #6a6d7c, #3b3d49); border: 1.5px solid #f3cf9d; border-radius: 12px; box-shadow: inset 0 1px rgba(255, 255, 255, .3), 0 4px 0 #8a6334, 0 10px 18px rgba(0, 0, 0, .45); cursor: pointer; pointer-events: auto; transition: background .15s, box-shadow .1s, transform .1s; }
+.turn:hover { background: linear-gradient(180deg, #7f8293, #4a4c5a); transform: translateY(-1px); }
+.turn:active { transform: translateY(3px); box-shadow: inset 0 1px rgba(255, 255, 255, .25), 0 1px 0 #8a6334, 0 4px 8px rgba(0, 0, 0, .4); }
 .turn:focus-visible, .mark:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
 .band { position: absolute; top: 6px; height: 24px; background: rgba(243, 207, 157, .42); border: solid #f3cf9d; border-width: 0 2px; text-decoration: none; pointer-events: none; }
 .bar .band b { left: 0; bottom: auto; top: -26px; transform: none; font: 700 15px/1 var(--fs-ui); color: #f3cf9d; display: none; }
