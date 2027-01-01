@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo, type CSSProperties } from 'react';
+import { useMemo, useSyncExternalStore, type CSSProperties } from 'react';
 import { Plate3D } from './Plate3D';
+import { cssVar, THEME_EVENT } from '@/lib/theme';
 import type { Discovery } from '@/lib/types';
 import { markup, type GlyphNode } from '@/lib/glyphs';
 import { familyInfo, familyOf, type ItemLike } from '@/lib/families/classify';
@@ -41,18 +42,22 @@ export function mixHex(a: string, b: string, t: number): string {
   return `#${x.map((v, i) => Math.round(v * t + y[i] * (1 - t)).toString(16).padStart(2, '0')).join('')}`;
 }
 
+/** the theme's text colour, as a hex: what the drawing's lines are mixed toward, so they stand out on a light panel too */
+const onTheme = (changed: () => void) => { window.addEventListener(THEME_EVENT, changed); return () => window.removeEventListener(THEME_EVENT, changed); };
+const inkNow = () => cssVar('--bone', '#E9E5DD');
+
 /** The exhibit picture: the item's own drawing on a blueprint backdrop tinted with its family palette, plus the family label. */
 export function ExhibitArt({ node, known }: { node: Discovery; known: boolean }) {
-  const family = useFamily(node);
+  const family = useFamily(node), ink = useSyncExternalStore(onTheme, inkNow, () => '#E9E5DD');
   const style = known && family.info ? ({ ['--fam-1' as string]: family.info.palette[0]?.hex, ['--fam-2' as string]: family.info.palette[1]?.hex ?? family.info.palette[0]?.hex } as CSSProperties) : undefined;
   // the drawing itself takes the family palette: strokes lean to the second colour, sparks and particles use the first
-  const tint = known && family.info ? ({ ['--plate-line' as string]: mixHex(family.info.palette[1]?.hex ?? family.info.palette[0]?.hex ?? '#E9E5DD', '#E9E5DD', 0.38), ['--plate-spark' as string]: family.info.palette[0]?.hex } as CSSProperties) : undefined;
+  const tint = known && family.info ? ({ ['--plate-line' as string]: mixHex(family.info.palette[1]?.hex ?? family.info.palette[0]?.hex ?? ink, ink, 0.38), ['--plate-spark' as string]: family.info.palette[0]?.hex } as CSSProperties) : undefined;
   return (
     <>
       <div className="exh-art" data-family={known ? family.id : undefined} style={{ ...style, ...tint }}>
         {known && family.fallback
           ? <FamilyFallbackArt sheet={family.fallback.sheet} qx={family.fallback.qx} qy={family.fallback.qy} label={`${node.n}: ${family.fallback.family.name} reference`} />
-          : <Plate3D node={node} locked={!known} label={known ? node.n : 'Undiscovered entry'} />}
+          : <Plate3D key={ink} node={node} locked={!known} label={known ? node.n : 'Undiscovered entry'} />}
       </div>
       {known && family.info && <FamilyBadge id={family.id} name={family.info.name} palette={family.info.palette} />}
     </>

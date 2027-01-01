@@ -71,8 +71,14 @@ describe('InventoryRail (explanations only on request)', () => {
     const { container } = render(<InventoryRail engine={e} slotA={null} slotB={null} onPick={() => {}} onDrop={() => {}} onBenchDrop={() => {}} onContextMenu={() => {}} onInspect={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /^Show all/ }));
     expect(container.querySelectorAll('.item')).toHaveLength(240);
-    fireEvent.click(screen.getByRole('button', { name: /^Show 240 more/ }));
-    expect(container.querySelectorAll('.item')).toHaveLength(480);
+    const first = Array.from(container.querySelectorAll<HTMLElement>('.item'), i => i.dataset.id);
+    // the next batch takes the place of this one: the page never holds more
+    fireEvent.click(screen.getByRole('button', { name: /^Next 240/ }));
+    const second = Array.from(container.querySelectorAll<HTMLElement>('.item'), i => i.dataset.id);
+    expect(second).toHaveLength(240);
+    expect(second.filter(id => first.includes(id))).toEqual([]);
+    fireEvent.click(screen.getByRole('button', { name: /Back$/ }));
+    expect(Array.from(container.querySelectorAll<HTMLElement>('.item'), i => i.dataset.id)).toEqual(first);
     fireEvent.change(screen.getByLabelText('Filter inventory'), { target: { value: 'engineering' } });
     expect(container.querySelector('.item[data-id="engineering"]')).toBeInTheDocument();
     expect(container.querySelectorAll('.item').length).toBeLessThanOrEqual(240);

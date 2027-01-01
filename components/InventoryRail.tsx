@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Glyph } from './Glyph';
+import { Pager } from './Pager';
 import { armItemDrag } from '@/lib/dragcraft';
 import { sortDiscoveries } from '@/lib/chronology';
 import { cn } from '@/lib/utils';
@@ -17,7 +18,7 @@ const RARITY_LABEL: Record<string, string> = {
 const RAIL_LIMIT = 24;
 /** How far back in the path counts as "recently used" for that choice. */
 const RAIL_RECENT = 24;
-/** A long list (a filter, an era, "Show all") is drawn this many at a time: thousands of tiles at once freeze the page. */
+/** A long list (a filter, an era, "Show all") is drawn one page of this many at a time: thousands of tiles at once freeze the page. */
 const RAIL_PAGE = 240;
 const HIDE_DONE_KEY = 'evo.inv.hideDone';
 const HIDE_DONE_EVENT = 'evo:hide-done';
@@ -84,7 +85,7 @@ export function InventoryRail({
   const [unfolded, setUnfolded] = useState(false);
   const slots = useRef({ a: slotA, b: slotB });
   useEffect(() => { slots.current = { a: slotA, b: slotB }; }, [slotA, slotB]);
-  const [paged, setPaged] = useState({ key: '', pages: 1 });
+  const [paged, setPaged] = useState({ key: '', start: 0 });
   const hideDone = useSyncExternalStore(subscribeHideDone, readHideDone, () => false);
   const toggleDone = () => { emitHere('inventory-hide-used-toggle', { on: !hideDone }, 'ui'); setHideDoneStored(!hideDone); };
   const open = useSyncExternalStore(subscribeOpen, readOpen, () => true);
@@ -117,15 +118,15 @@ export function InventoryRail({
   const hiddenCount = all.length - list.length;
   const eraName = era ? engine.db.eras.find(e => e.id === era)?.name ?? '' : '';
   const listKey = `${era ?? ''}|${q}|${hideDone}|${showAll}`;
-  const shown = RAIL_PAGE * (paged.key === listKey ? paged.pages : 1);
-  const waiting = Math.max(0, list.length - shown);
+  const length = list.length;
+  const start = paged.key === listKey && paged.start < length ? paged.start : 0;
   const inEra = new Map<string, number>();
   for (const n of list) inEra.set(n.era, (inEra.get(n.era) ?? 0) + 1);
-  if (waiting) {
+  if (length > RAIL_PAGE) {
     // names that match come before items that only match by tag
     const needle = q.trim().toLowerCase();
     if (needle) list = [...list.filter(n => n.n.toLowerCase().includes(needle)), ...list.filter(n => !n.n.toLowerCase().includes(needle))];
-    list = list.slice(0, shown);
+    list = list.slice(start, start + RAIL_PAGE);
   }
 
   // era still groups the rail (a useful chapter heading), but within each
@@ -247,11 +248,7 @@ export function InventoryRail({
             </div>
           );
         })}
-        {waiting > 0 && (
-          <button type="button" className="inv-more mono" onClick={() => setPaged({ key: listKey, pages: shown / RAIL_PAGE + 1 })}>
-            {`Show ${Math.min(RAIL_PAGE, waiting)} more · ${waiting} left`}
-          </button>
-        )}
+        <Pager start={start} size={RAIL_PAGE} length={length} className="inv-more mono" onStart={to => { setPaged({ key: listKey, start: to }); document.getElementById('inv')?.scrollTo?.({ top: 0 }); }} />
       </div>
     </aside>
     </>

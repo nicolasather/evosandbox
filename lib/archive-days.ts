@@ -34,3 +34,22 @@ export function monthGrid(year: number, month: number): number[][] {
   while (cells.length % 7) cells.push(0);
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
+
+/** A month as one number, so that months can be counted across years. */
+export const monthOf = (key: string): number => { const d = dayDate(key); return d.getFullYear() * 12 + d.getMonth(); };
+/** The months the calendar can be turned between (owner, 01/01/2027): from the first find, or this month, to the end of 2029 at least, and never less than a
+    year past today, so that it does not stop however long the game is played. */
+export function calendarSpan(dated: readonly string[], today: string): readonly [number, number] {
+  const now = monthOf(today), first = dated.length ? monthOf(dated[0]) : now, last = dated.length ? monthOf(dated[dated.length - 1]) : now;
+  return [Math.min(first, now), Math.max(2029 * 12 + 11, now + 12, last)];
+}
+
+export interface Climb { day: string; /** 0 to 1 along the time from the first find to today */ x: number; /** all finds up to the end of that day */ total: number; made: number }
+/** How the finds have added up, day by day. */
+export function climb(days: ReadonlyMap<string, readonly unknown[]>, today: string): Climb[] {
+  const dated = [...days.keys()].filter(Boolean).sort();
+  if (!dated.length) return [];
+  const from = dayDate(dated[0]).getTime(), to = Math.max(dayDate(today).getTime(), dayDate(dated[dated.length - 1]).getTime());
+  let total = 0;
+  return dated.map(day => { const made = days.get(day)!.length; total += made; return { day, x: to > from ? (dayDate(day).getTime() - from) / (to - from) : 1, total, made }; });
+}

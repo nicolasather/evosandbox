@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
+import { ClickCooldown } from './ClickCooldown';
 import { Sandbox } from './Sandbox';
 import { IntroVisitProvider } from './cinematic/IntroVisit';
 import { CharacterStage } from './characters/CharacterStage';
@@ -27,6 +28,7 @@ export function Game() {
   const online = useSyncExternalStore(onlineStage.subscribe, onlineStage.get, onlineStage.server);
   return (
     <IntroVisitProvider>
+      <ClickCooldown />
       <Sandbox />
       <CharacterStage mode="main-evolution" gate={online} />
       {DevConsole && <DevConsole mode="main-evolution" />}

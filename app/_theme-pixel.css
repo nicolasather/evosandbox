@@ -203,8 +203,6 @@
   box-shadow:inset 0 calc(-1 * var(--px)) 0 0 var(--ink-3),0 var(--px) 0 0 var(--px-ol)!important}
 :root[data-theme="pixel"] .top-slot{border-color:var(--ink-2)!important}
 :root[data-theme="pixel"] .counter .big{color:var(--px-gold)}
-:root[data-theme="pixel"] .tick{background:var(--ink-4)}
-:root[data-theme="pixel"] .tick.on{background:var(--px-amber)}
 :root[data-theme="pixel"] .era-now{font-family:var(--fs-mono);color:var(--px-teal)}
 
 /* tabs: the selected one is a lit amber block sitting in the band */

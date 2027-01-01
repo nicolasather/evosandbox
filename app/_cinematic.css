@@ -268,13 +268,15 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
   #top{align-items:center;background:linear-gradient(180deg,color-mix(in srgb,var(--t2) 70%,transparent),var(--glass-top));
     border-bottom:1px solid color-mix(in srgb,var(--t3) 28%,transparent);box-shadow:none}
   #top .top-slot{align-self:stretch}
-  #slot-search{flex:0 1 170px;min-width:0}
+  /* the box never closes up: what is typed has to be seen */
+  #slot-search{flex:0 0 190px;min-width:0}
   .searchbox{min-width:0}
 }
 /* the bar tells one thing: how far you are, and in which era. Routes and hidden finds are counted in the Archive; here only with room to spare */
 @media (max-width:1760px){#slot-routes,#slot-hidden{display:none}}
 @media (max-width:1300px) and (min-width:901px){
-  #slot-era,#slot-hidden,.tick-row{display:none}
+  #slot-era,#slot-hidden{display:none}
+  #slot-search{flex:0 0 150px}
 }
 @media (max-width:1500px) and (min-width:901px){
   .tile{width:62px;height:62px;border-radius:0}
@@ -283,7 +285,7 @@ h1,h2,h3,.exh-name,.era-now,.counter .big{text-shadow:none}
   .dock:has(.tile:nth-child(3)) .tile{width:42px;height:42px}
   .dock:has(.tile:nth-child(3)){gap:6px}
   .dock:has(.tile:nth-child(3)) .tile-art{inset:8px}
-  #top:has(.dock .tile:nth-child(3)) :is(.tab-k,.kbd,.tick-row){display:none}
+  #top:has(.dock .tile:nth-child(3)) :is(.tab-k,.kbd){display:none}
   #top:has(.dock .tile:nth-child(3)) .tab{padding:0 11px}
 }
 @media (max-width:900px){

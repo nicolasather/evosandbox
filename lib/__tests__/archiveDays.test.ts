@@ -1,4 +1,4 @@
-import { byDay, dayKey, monthGrid, shares } from '../archive-days';
+import { byDay, calendarSpan, climb, dayKey, monthGrid, monthOf, shares } from '../archive-days';
 
 const at = (d: number, h = 12) => new Date(2026, 11, d, h).getTime();
 
@@ -26,5 +26,18 @@ describe('history by day', () => {
     expect(dec.flat().filter(Boolean)).toHaveLength(31);
     expect(dec.every(w => w.length === 7)).toBe(true);
     expect(monthGrid(2027, 1).flat().filter(Boolean)).toHaveLength(28);
+  });
+
+  it('the calendar turns to the end of 2029 at least, and never stops short of a year ahead', () => {
+    const [a, b] = calendarSpan(['2026-12-08'], '2027-01-01');
+    expect(a).toBe(monthOf('2026-12-01')); expect(b).toBe(monthOf('2029-12-31'));
+    expect(calendarSpan(['2026-12-08'], '2031-05-02')[1]).toBe(monthOf('2032-05-01'));
+    expect(calendarSpan([], '2027-03-03')[0]).toBe(monthOf('2027-03-01'));
+  });
+
+  it('adds the finds up day by day', () => {
+    const days = new Map([['2026-12-31', [1, 2]], ['2026-12-29', [3]], ['', [4]]]);
+    expect(climb(days, '2027-01-02')).toEqual([{ day: '2026-12-29', x: 0, total: 1, made: 1 }, { day: '2026-12-31', x: 0.5, total: 3, made: 2 }]);
+    expect(climb(new Map(), '2027-01-02')).toEqual([]);
   });
 });

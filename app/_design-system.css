@@ -211,9 +211,6 @@ input{font:inherit;color:inherit}
 .counter .of{font-family:var(--fs-mono);font-size:11px;color:var(--bone-3);white-space:nowrap}
 .era-now{color:var(--bone-2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.tick-row{display:flex;gap:2px;align-items:flex-end;height:17px}
-.tick{width:3px;background:var(--ink-4);transition:background .5s,height .5s}
-.tick.on{background:var(--ochre)}
 
 .tabs{display:flex;height:100%}
 .tab{position:relative;padding:0 17px;display:flex;align-items:center;color:color-mix(in srgb,var(--bone) 82%,var(--bone-3));
@@ -662,7 +659,6 @@ input{font:inherit;color:inherit}
   #tabs,#slot-era,#slot-hidden{display:none}
   #top{overflow:visible}
   .top-slot{min-width:0}
-  .tick-row{display:none}
   #slot-search{flex:1;min-width:0;border-left:1px solid var(--line)}
   #slot-search input{font-size:16px}
   .icon-btn{width:40px;height:40px}

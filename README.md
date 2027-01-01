@@ -21,7 +21,7 @@ your first finds.
 |---|---|
 | **Workspace** | Drag two or more things together to combine them. Press I on a piece to read about it, right click to put it away. |
 | **Graph** | See how your finds lead to one another. |
-| **Archive** | Everything you have made. **Your history** is a calendar of your finds, with a circle showing on which days you did the most. |
+| **Archive** | Everything you have made, a page at a time. **Your history** is a calendar of your finds (open to the end of 2029 and on), with a circle showing on which days you did the most and a chart of how they added up. |
 | **Timeline** | A road through time with your great finds beside it. It opens where you left it. |
 | **Earth** | Your own planet and its place on the Kardashev scale. **Explore** (a button of its own, from 40 finds) leads to the animals, life on Earth, languages, the planets through time, the galaxy, the smallest and the largest things, homes in space, why the sky is so quiet, and the heat map of where people live. |
 | **Online** | Race other people to the same item. Opens at 50 finds, or at once after opening the site with `?online=1`. |
@@ -317,7 +317,9 @@ Two layers, one palette:
 - The plain pages and small parts use Tailwind utilities on the same tokens (`ink-*`, `bone-*`, `line*`,
   `ochre`, declared in `app/globals.css`).
 
-Colours are chosen under Settings in the top bar: follow the system, or one of ten themes (light, dark, neon,
+Long lists (Archive, Inventory, history) are shown one page at a time, and a button cannot be pressed again for a quarter of a second.
+
+Colours are chosen under Settings (the gear in the top bar): follow the system, or one of ten themes (light, dark, neon,
 ember, verdant, glacier, bronze, dusk, pixel, cartoon). See `lib/theme.ts` and `app/_theme-*.css`.
 
 ---

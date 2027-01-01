@@ -181,8 +181,6 @@
   box-shadow:0 4px 0 0 rgba(59,33,66,.12)!important}
 :root[data-theme="cartoon"] .top-slot{border-color:rgba(59,33,66,.16)!important}
 :root[data-theme="cartoon"] .counter .big{color:var(--ct-tangerine)}
-:root[data-theme="cartoon"] .tick{background:#f3c27f;border-radius:2px}
-:root[data-theme="cartoon"] .tick.on{background:var(--ct-tangerine)}
 :root[data-theme="cartoon"] .era-now{font-family:var(--font-fredoka),sans-serif;font-weight:700;color:var(--ct-grape)}
 
 :root[data-theme="cartoon"] .tab{color:var(--bone-3);text-transform:uppercase;letter-spacing:.03em;padding:0 12px;margin:20px 3px;border-radius:var(--ct-pill)!important;

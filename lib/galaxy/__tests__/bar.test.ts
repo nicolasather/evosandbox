@@ -1,4 +1,4 @@
-import { aheadFrom, between, aheadPlace, NOW_AT, TODAY, onBar, pastPlace } from '../bar';
+import { aheadFrom, between, aheadPlace, NOW_AT, nowAt, TODAY, onBar, pastPlace } from '../bar';
 
 describe('the bar from 0 to 3', () => {
   it('ends at 3, starts at the first people, and has "Now" where it says', () => {
@@ -17,5 +17,11 @@ describe('the bar from 0 to 3', () => {
   it('sets the real people of 2027 apart from the world of the player, while that is behind them', () => {
     const [a, b] = between(0.05)!; expect(a).toBe(NOW_AT); expect(b).toBeCloseTo(aheadPlace(TODAY, 0.05), 9); expect(b - a).toBeGreaterThan(0.06);
     expect(onBar(a + 0.02, 0.05)).toEqual({ past: null, ahead: null }); expect(onBar(b - 0.02, 0.05)).toEqual({ past: null, ahead: TODAY }); expect(between(0.9)).toBeNull();
+  });
+  it('moves the world toward the end as it nears 3, and puts it on the end there', () => {
+    expect(nowAt(1.5)).toBe(NOW_AT); expect(nowAt(2)).toBe(NOW_AT); expect(nowAt(2.5)).toBeGreaterThan(0.8); expect(nowAt(3)).toBeCloseTo(1, 9);
+    expect(pastPlace(3, 3)).toBeCloseTo(1, 9); expect(onBar(1, 3)).toEqual({ past: null, ahead: null }); expect(onBar(0.5, 3).past).toBeCloseTo(1.5, 9);
+    for (const k of [0.5, 2.2, 2.6]) expect(onBar(pastPlace(k, 2.8), 2.8).past).toBeCloseTo(k, 9);
+    expect(onBar(aheadPlace(2.9, 2.8), 2.8).ahead).toBeCloseTo(2.9, 9);
   });
 });

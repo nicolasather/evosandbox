@@ -22,6 +22,11 @@
 .turn:focus-visible, .mark:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
 /* the small one stands in the line of the track, left of it, and the track begins after it */
 .time[data-lead] .bar { margin-left: 132px; }
+.time[data-end] .bar { margin-right: 232px; }
+.end { position: absolute; right: 96px; bottom: 51px; height: 38px; padding: 0 16px 1px; font: 700 14px var(--fs-ui); white-space: nowrap; color: #fffaf0; background: linear-gradient(180deg, #6a6d7c, #3b3d49); border: 1.5px solid #f3cf9d; border-radius: 10px; box-shadow: inset 0 1px rgba(255, 255, 255, .3), 0 3px 0 #8a6334, 0 8px 14px rgba(0, 0, 0, .45); cursor: pointer; pointer-events: auto; transition: background .15s, box-shadow .1s, transform .1s; }
+.end:hover { background: linear-gradient(180deg, #7f8293, #4a4c5a); transform: translateY(-1px); }
+.end:active { transform: translateY(2px); box-shadow: inset 0 1px rgba(255, 255, 255, .25), 0 1px 0 #8a6334; }
+.end:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
 .lead { position: absolute; left: clamp(20px, 3vw, 44px); bottom: 55px; width: 118px; height: 30px; padding: 0 0 1px; font: 700 13.5px var(--fs-ui); color: #fffaf0; background: linear-gradient(180deg, #6a6d7c, #3b3d49); border: 1.5px solid #f3cf9d; border-radius: 9px; box-shadow: inset 0 1px rgba(255, 255, 255, .3), 0 3px 0 #8a6334, 0 8px 14px rgba(0, 0, 0, .45); cursor: pointer; pointer-events: auto; transition: background .15s, box-shadow .1s, transform .1s; }
 .lead:hover { background: linear-gradient(180deg, #7f8293, #4a4c5a); transform: translateY(-1px); }
 .lead:active { transform: translateY(2px); box-shadow: inset 0 1px rgba(255, 255, 255, .25), 0 1px 0 #8a6334; }
@@ -44,6 +49,7 @@
   .time[data-hush] { display: none; }
   .turn { top: -34px; }
   .time { padding: 60px 24px 76px 20px; }
+  .time[data-end] .bar { margin-right: 0; } .end { right: 20px; bottom: 118px; }
   .time[data-lead] .bar { margin-left: 108px; } .lead { left: 20px; bottom: 105px; width: 98px; font-size: 12.5px; }
   .bar span:not(.first):not(.last) { display: none; } .bar b { font-size: 24px; } .time[data-away] .bar b { font-size: 30px; }
 }

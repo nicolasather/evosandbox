@@ -139,7 +139,6 @@ export function TopBar({
   const found = q.trim() ? engine.search(q, 10) : { hits: [] as Discovery[], hiddenMatches: 0 };
   const results = found.hits;
   const showList = open && q.trim().length > 0;
-  const reached = new Set(engine.erasReached().map(e => e.id));
   // the Museum's quiet mark: eligible history not yet seen in the halls
   const museumV = useSyncExternalStore(museumStore.subscribe, museumStore.getVersion, () => 0);
   const museumNew = museumV >= 0 && museumStore.unseenCount() > 0;
@@ -153,16 +152,6 @@ export function TopBar({
         <div className="counter">
           <AnimatedCount value={made} pad={3} className="big" />
           <span className="of">{made === 1 ? 'find' : 'finds'}</span>
-        </div>
-        <div className="tick-row" aria-hidden="true">
-          {engine.db.eras.map((e, i) => (
-            <i
-              key={e.id}
-              className={'tick' + (reached.has(e.id) ? ' on' : '')}
-              style={{ height: (reached.has(e.id) ? 8 + (i / engine.db.eras.length) * 10 : 4) + 'px' }}
-              title={e.name}
-            />
-          ))}
         </div>
       </div>
 

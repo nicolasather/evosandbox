@@ -2,8 +2,9 @@
 .page { padding: 18px clamp(18px, 4vw, 44px) 28px; }
 .top { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .calendar, .circle { margin: 0; padding: 16px 18px 18px; border: 1px solid var(--line-2); background: var(--ink-1); }
-.calendar { flex: 1 1 420px; max-width: 560px; }
+.calendar { flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; }
 .calendar header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.calendar header span { display: flex; gap: 6px; }
 .calendar h3, .circle figcaption, .dayhead h3 { margin: 0; font: 600 18px/1.3 var(--fs-ui); color: var(--bone); }
 .calendar header button { width: 34px; height: 34px; font: 600 20px/1 var(--fs-ui); color: var(--bone); background: none; border: 1px solid var(--line-2); cursor: pointer; }
 .calendar header button:hover:not(:disabled) { border-color: var(--ochre); }
@@ -19,7 +20,13 @@
 .calendar td button[data-much='4'] { background: color-mix(in srgb, var(--ochre) 72%, transparent); }
 .calendar td button b { font-size: 16px; font-weight: 700; }
 .calendar td button:hover { border-color: var(--bone-2); }
-.calendar td button[aria-pressed='true'] { border: 2px solid var(--bone); }
+.calendar td button[data-much='0'] { background: none; }
+.calendar td button[aria-current='date'] { border: 1px dashed var(--bone); }
+/* the chosen day stands up and glows (owner, 01/01/2027) */
+.calendar td button[aria-pressed='true'] { position: relative; z-index: 1; border: 2px solid var(--bone); transform: scale(1.12); box-shadow: 0 0 0 2px var(--ochre), 0 0 18px 5px color-mix(in srgb, var(--ochre) 75%, transparent); animation: lit 1.8s ease-in-out 2; }
+@keyframes lit { 50% { box-shadow: 0 0 0 3px var(--ochre), 0 0 28px 10px color-mix(in srgb, var(--ochre) 85%, transparent); } }
+.back { align-self: flex-start; margin-top: 8px; padding: 7px 12px; font: 600 13px var(--fs-ui); color: var(--bone); background: none; border: 1px solid var(--line-2); cursor: pointer; }
+.back:hover { border-color: var(--ochre); }
 
 .circle { flex: 1 1 260px; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .circle figcaption { align-self: flex-start; }
@@ -33,14 +40,16 @@
 .slice[data-rank='2'] { stroke: color-mix(in srgb, var(--ochre) 48%, var(--ink-1)); }
 .slice[data-rank='3'] { stroke: color-mix(in srgb, var(--ochre) 30%, var(--ink-1)); }
 .slice[data-rank='rest'] { stroke: var(--line-2); cursor: default; }
-.slice:hover, .slice[data-on] { stroke-width: 30; }
+.slice:hover { stroke-width: 30; }
+.ring[data-chosen] .slice:not([data-on]) { opacity: .35; }
+.slice[data-on] { stroke-width: 32; stroke: var(--ochre); filter: drop-shadow(0 0 7px var(--ochre)); }
 .sweep { animation: sweep 1.1s cubic-bezier(.3, .7, .2, 1) both; }
 @keyframes sweep { from { stroke-dashoffset: var(--round); } to { stroke-dashoffset: 0; } }
 
 .legend { width: 100%; margin: 0; padding: 0; list-style: none; }
 .legend button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 3.2em; align-items: center; gap: 10px; width: 100%; padding: 6px 4px; font: 500 14px var(--fs-ui); color: var(--bone); text-align: left; background: none; border: 0; border-top: 1px solid var(--line-2); cursor: pointer; }
 .legend button:disabled { cursor: default; }
-.legend button[aria-pressed='true'] { box-shadow: inset 3px 0 0 var(--ochre); padding-left: 8px; }
+.legend button[data-on], .legend button[aria-pressed='true'] { background: color-mix(in srgb, var(--ochre) 24%, transparent); box-shadow: inset 4px 0 0 var(--ochre), 0 0 14px color-mix(in srgb, var(--ochre) 45%, transparent); padding-left: 9px; font-weight: 700; }
 .legend i { width: 12px; height: 12px; background: var(--ochre); }
 .legend i[data-rank='1'] { background: color-mix(in srgb, var(--ochre) 70%, var(--ink-1)); }
 .legend i[data-rank='2'] { background: color-mix(in srgb, var(--ochre) 48%, var(--ink-1)); }
@@ -49,7 +58,24 @@
 .legend small { font-size: 13px; color: var(--bone-2); }
 .legend b { text-align: right; }
 
+/* all the finds adding up: takes whatever room is left beside the other two */
+.climb { flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; margin: 0; padding: 16px 18px 14px; border: 1px solid var(--line-2); background: var(--ink-1); align-self: stretch; }
+.climb figcaption { font: 600 18px/1.3 var(--fs-ui); color: var(--bone); }
+.told { margin: 6px 0 12px; font: 500 14px/1.5 var(--fs-ui); color: var(--bone-2); }
+.told b { color: var(--bone); }
+.plot { position: relative; flex: 1; min-height: 240px; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.area { fill: color-mix(in srgb, var(--ochre) 24%, transparent); animation: rise 1.1s cubic-bezier(.3, .7, .2, 1) both; transform-origin: bottom; }
+.line { fill: none; stroke: var(--ochre); stroke-width: 2.5; stroke-linejoin: round; animation: rise 1.1s cubic-bezier(.3, .7, .2, 1) both; transform-origin: bottom; }
+@keyframes rise { from { transform: scaleY(0); } }
+.dot { position: absolute; width: 11px; height: 11px; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--ink-1); background: var(--ochre); cursor: pointer; }
+.dot:hover { width: 15px; height: 15px; }
+.dot[data-on] { z-index: 1; width: 18px; height: 18px; background: var(--bone); border-color: var(--ochre); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ochre) 45%, transparent), 0 0 22px 8px var(--ochre); }
+.flag { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 18px)); padding: 4px 10px; font: 700 13px var(--fs-ui); white-space: nowrap; color: var(--ink-1); background: var(--bone); pointer-events: none; }
+.flag[data-side='end'] { transform: translate(-100%, calc(-100% - 18px)); } .flag[data-side='start'] { transform: translate(0, calc(-100% - 18px)); }
+.ends { display: flex; justify-content: space-between; margin: 8px 0 0; font: 500 13px var(--fs-ui); color: var(--bone-2); }
+
 .dayhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 900px; margin-top: 22px; }
 .dayhead h3 span { margin-left: 10px; font-weight: 500; font-size: 14px; color: var(--bone-2); }
 .page :global(.history) { padding-left: 0; padding-right: 0; }
-@media (prefers-reduced-motion: reduce) { .sweep { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sweep, .area, .line, .calendar td button[aria-pressed='true'] { animation: none; } }

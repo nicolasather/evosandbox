@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import { Count } from './Count';
 import { LineHoverLink } from './vengeance/line-hover-link';
@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/format';
 import { dailyPick } from '@/lib/daily';
 import { ARCHIVE_PAGE, archiveList, type ArchiveFilter } from '@/lib/archive';
 import { CardGrid } from './archive/CardGrid';
+import { Pager } from './Pager';
 import { History } from './archive/History';
 import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
@@ -77,8 +78,10 @@ export function ArchiveView({
   if (was !== active) { setWas(active); if (active) setOpens(n => n + 1); }
   /** which of the two lists of filters is unfolded: never both, and none until it is asked for */
   const [unfold, setUnfold] = useState<'type' | 'era' | null>(null);
-  // the first entries, then more each time the player asks; the filters always look through the whole catalogue
-  const [limit, setLimit] = useState(PAGE);
+  // one page of entries at a time; the filters always look through the whole catalogue
+  const [start, setStart] = useState(0);
+  const filtersTop = useRef<HTMLDivElement>(null);
+  const turn = (to: number) => { setStart(to); filtersTop.current?.scrollIntoView?.({ block: 'start' }); };
   const s = engine.stats();
   void version;
   const { counts } = engine.db;
@@ -113,11 +116,6 @@ export function ArchiveView({
     return engine.db.eras.map(e => ({ e, have: byEra.get(e.id) ?? 0 }));
   }, [engine, version]);
 
-  const more = (length: number) => (
-    <button type="button" className="chip arch-more" onClick={() => setLimit(l => l + PAGE)}>
-      Show {Math.min(PAGE, length - limit)} more
-    </button>
-  );
 
   return (
     <section className={'view' + (active ? ' on' : '')} id="v-arch" role="tabpanel" aria-label="Archive">
@@ -134,11 +132,11 @@ export function ArchiveView({
         </div>
       </div>
 
-      <div className="arch-filters" id="arch-filters">
+      <div className="arch-filters" id="arch-filters" ref={filtersTop}>
         <div className="arch-tabs" role="tablist" aria-label="Archive sections">
-          <button role="tab" className="chip" aria-selected={tab === 'collection'} onClick={() => { setTab('collection'); setLimit(PAGE); }}>Collection</button>
-          <button role="tab" className="chip" aria-selected={tab === 'history'} onClick={() => { setTab('history'); setLimit(PAGE); }}>Your history · {history.length}</button>
-          <button role="tab" className="chip" data-tab="world" aria-selected={tab === 'world'} onClick={() => { setTab('world'); setLimit(PAGE); }}>
+          <button role="tab" className="chip" aria-selected={tab === 'collection'} onClick={() => { setTab('collection'); setStart(0); }}>Collection</button>
+          <button role="tab" className="chip" aria-selected={tab === 'history'} onClick={() => { setTab('history'); setStart(0); }}>Your history · {history.length}</button>
+          <button role="tab" className="chip" data-tab="world" aria-selected={tab === 'world'} onClick={() => { setTab('world'); setStart(0); }}>
             World origins · {worldSum.found}/{worldSum.total}
           </button>
         </div>
@@ -150,16 +148,16 @@ export function ArchiveView({
                   <span>{name}</span><b>{now}</b>
                 </button>
               ))}
-              {(era || filter !== 'all') && <button type="button" className="arch-clear" onClick={() => { setEra(null); setFilter('all'); setLimit(PAGE); }}>Clear</button>}
+              {(era || filter !== 'all') && <button type="button" className="arch-clear" onClick={() => { setEra(null); setFilter('all'); setStart(0); }}>Clear</button>}
             </div>
             {unfold && (
               <div className="chip-row" id="arch-choices" key={unfold}>
                 {unfold === 'type' ? filters.map(([f, label]) => (
-                  <button key={f} className="chip" data-af={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>{label}</button>
+                  <button key={f} className="chip" data-af={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setStart(0); }}>{label}</button>
                 )) : <>
-                  <button className="chip" aria-pressed={!era} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(null); setLimit(PAGE); }}>Every era</button>
+                  <button className="chip" aria-pressed={!era} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(null); setStart(0); }}>Every era</button>
                   {eraFinds.map(({ e, have }) => (
-                    <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(e.id); setLimit(PAGE); }}>
+                    <button key={e.id} className="chip" aria-pressed={era === e.id} onClick={() => { emitHere('archive-search', undefined, 'ui'); setEra(e.id); setStart(0); }}>
                       {e.name}{have > 0 && <> <span className="num">{have}</span></>}
                     </button>
                   ))}
@@ -173,10 +171,12 @@ export function ArchiveView({
       {tab === 'world' ? (
         <WorldOrigins engine={engine} onOpen={onOpen} />
       ) : tab === 'collection' ? (
-        <CardGrid engine={engine} version={version} list={list} limit={limit} reach={reach} eras={eraNames} onOpen={onOpen}>
-          {list.length === 0 && <p className="arch-note mono">Nothing here yet</p>}
-          {list.length > limit && more(list.length)}
-        </CardGrid>
+        <>
+          <CardGrid engine={engine} version={version} list={list} start={Math.min(start, Math.max(0, list.length - 1))} limit={PAGE} reach={reach} eras={eraNames} onOpen={onOpen}>
+            {list.length === 0 && <p className="arch-note mono">Nothing here yet</p>}
+          </CardGrid>
+          <Pager start={start} size={PAGE} length={list.length} onStart={turn} className="chip arch-more" />
+        </>
       ) : (
         <History engine={engine} steps={history} onOpen={onOpen} />
       )}

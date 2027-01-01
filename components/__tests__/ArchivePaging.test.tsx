@@ -33,16 +33,18 @@ describe('Archive paging', () => {
     return { ...view, ids, all, onOpen };
   };
 
-  it('starts with 100 cards, oldest first, and adds 100 after them on request', () => {
+  it('shows 100 cards, oldest first, and the next 100 in their place on request', () => {
     const { ids, all, getByText, onOpen, container } = open();
     expect(all.length).toBeGreaterThan(300);
     expect(ids()).toEqual(all.slice(0, 100));
-    fireEvent.click(getByText(/^Show 100 more$/));
-    expect(ids()).toEqual(all.slice(0, 200));
-    fireEvent.click(getByText(/^Show 100 more$/));
-    expect(ids()).toEqual(all.slice(0, 300));
-    fireEvent.click(container.querySelectorAll('#arch-grid .card .cn')[150]);
-    expect(onOpen).toHaveBeenCalledWith(all[150]);
+    fireEvent.click(getByText(/^Next 100/));
+    expect(ids()).toEqual(all.slice(100, 200));
+    fireEvent.click(getByText(/^Next 100/));
+    expect(ids()).toEqual(all.slice(200, 300));
+    fireEvent.click(container.querySelectorAll('#arch-grid .card .cn')[50]);
+    expect(onOpen).toHaveBeenCalledWith(all[250]);
+    fireEvent.click(getByText(/Back$/));
+    expect(ids()).toEqual(all.slice(100, 200));
     fireEvent.click(getByText('Type'));
     fireEvent.click(getByText('Not found'));
     expect(ids()).toHaveLength(100);

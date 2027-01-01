@@ -6,7 +6,7 @@ import { catalogueInOrder } from './chronology';
 import { yearText } from './kardashev';
 
 export type ArchiveFilter = 'all' | 'found' | 'missing' | 'reach' | 'routes' | 'rare' | 'hidden' | 'req';
-/** Cards shown at first, and added by each "Show more". */
+/** Cards on one page. */
 export const ARCHIVE_PAGE = 100;
 
 /** Asked of every entry in the catalogue, so what is cheap and rules out most of them comes first. */

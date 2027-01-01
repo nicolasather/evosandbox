@@ -2,7 +2,7 @@
 
 /* The Archive's cards, in the order they are given. However many are listed, only the rows near the screen are really on the page:
    the list is cut into groups of whole rows, and a group far from the screen is an empty box of the same height. That is what keeps
-   the page smooth after many "Show more". Without IntersectionObserver (old browsers, tests) every group is drawn. */
+   the page smooth. Only one batch of cards is listed at a time (components/Pager.tsx). Without IntersectionObserver (old browsers, tests) every group is drawn. */
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Glyph } from '../Glyph';
 import { cn } from '@/lib/utils';
@@ -63,7 +63,7 @@ const Rows = memo(function Rows({ items, rows, first, engine, reach, eras }: Sha
   );
 });
 
-export function CardGrid({ list, limit, onOpen, children, ...shared }: Shared & { list: readonly Discovery[]; limit: number; onOpen: (id: string) => void; children?: React.ReactNode }) {
+export function CardGrid({ list, start = 0, limit, onOpen, children, ...shared }: Shared & { list: readonly Discovery[]; /** the first card shown */ start?: number; /** how many are shown */ limit: number; onOpen: (id: string) => void; children?: React.ReactNode }) {
   const grid = useRef<HTMLDivElement>(null);
   const [columns, setColumns] = useState(0);
   // the cards come in one after another when the page opens, not again when they are scrolled back to
@@ -84,16 +84,16 @@ export function CardGrid({ list, limit, onOpen, children, ...shared }: Shared & 
 
   const groups = useMemo(() => {
     if (!columns) return [];
-    const size = columns * ROWS, end = Math.min(limit, list.length), out: (readonly Discovery[])[] = [];
-    for (let at = 0; at < end; at += size) out.push(list.slice(at, Math.min(at + size, end)));
+    const size = columns * ROWS, end = Math.min(start + limit, list.length), out: (readonly Discovery[])[] = [];
+    for (let at = start; at < end; at += size) out.push(list.slice(at, Math.min(at + size, end)));
     return out;
-  }, [list, limit, columns]);
+  }, [list, start, limit, columns]);
 
   return (
     <div className={cn('arch-grid', entering && 'entering')} id="arch-grid" ref={grid}
       onClick={e => { const id = (e.target as Element).closest<HTMLElement>('.card')?.dataset.id; if (id) onOpen(id); }}>
       <div className="arch-rows arch-ruler" aria-hidden="true" />
-      {groups.map((items, i) => <Rows key={i} items={items} rows={Math.ceil(items.length / columns)} first={i === 0} {...shared} />)}
+      {groups.map((items, i) => <Rows key={`${start}:${i}`} items={items} rows={Math.ceil(items.length / columns)} first={i === 0} {...shared} />)}
       {children}
     </div>
   );
