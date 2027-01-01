@@ -15,7 +15,7 @@ import { MEETINGS, nextMeeting, pickMeeting, type Meeting } from '@/lib/characte
 import { STILL_MS, TAKES_THE_SCREEN, chooseTrick, runTrick, trickOf, type Tab, type TrickId, type TrickPort } from '@/lib/characters/tricks';
 import { headroom, readEarth } from '@/lib/characters/world/earth';
 import { snapshotPose } from '@/lib/characters/animator';
-import { startSprings } from '@/lib/characters/physics';
+import { startSprings, drawTick } from '@/lib/characters/physics';
 import { feltClass } from '@/lib/characters/air';
 import { TRAITS_OF } from '@/lib/characters/world/catalogue';
 import type { RClass } from '@/lib/processing/reactions';
@@ -1085,7 +1085,7 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
       }
       return true;
     });
-    let raf = 0, last = performance.now();
+    let raf = 0, last = performance.now(), bumpTick = -1, bumpAt = last;
     const frame = (now: number) => {
       for (const c of CHARACTER_IDS) { const q = slip.current[c]; if (!q) continue; const k = Math.exp(-Math.min(100, now - last) / 85); q.x *= k; q.y *= k; if (Math.hypot(q.x, q.y) < 0.4) delete slip.current[c]; if (!movers.current[c]) put(c); }
       // Orra goes up and down, and the air moves her: also while something else carries her along
@@ -1095,7 +1095,8 @@ export function CharacterStage({ mode, gate }: { mode: CharacterMode; gate: bool
         const a = air.current, e = Math.min(1, (now - last) / 400); a.x += (x - a.x) * e; a.y += (y - a.y) * e;
         if (!movers.current.orra) { put('orra'); if (Math.abs(h.x - was) > 0.01) { const g = getGeo(), p = st.free ?? pointAt(g, st.s); under(g, p.x, p.y - h.x); } }
       }
-      bodies.frame(CHARACTER_IDS.map(c => actors.current[c]).filter((e): e is HTMLElement => !!e), Math.max(0, now - last));
+      // measuring the pieces costs a layout: 30 times a second is enough to keep out of their way
+      if (drawTick(now) !== bumpTick) { bumpTick = drawTick(now); bodies.frame(CHARACTER_IDS.map(c => actors.current[c]).filter((e): e is HTMLElement => !!e), Math.max(0, now - bumpAt)); bumpAt = now; }
       last = now;
       raf = requestAnimationFrame(frame);
     };
