@@ -349,6 +349,13 @@ Third-party models and data (for example BodyParts3D, Glottolog, ASJP) are credi
 
 Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set values there (`.env*` is gitignored).
 
+## Báo tiến độ cho người chơi (01/01/2027)
+
+- Màn Craft có dòng "còn N lần ghép nữa thì mở ..." (`components/NextDoor.tsx`, mốc lấy từ `lib/unlocks/registry.ts` qua `lib/unlocks/next.ts`). Không nhận cú bấm, không che bàn ghép.
+- Đủ 40 món thì sau màn công bố, game tự đưa người chơi sang Earth và mở Explore.
+- Journal có: số finds (tách món mới và món đã gia công), số cách làm đã tìm (kể cả cách thứ hai), số kỷ nguyên, số lần ghép không ra, mốc mở tiếp theo, 7 ngày gần nhất, món mới nhất.
+- Mỗi bản sao nhân vật dùng mã che (clipPath) riêng; dùng chung mã thì mí mắt hiện thành đĩa tròn trên người.
+
 ## Giữ cho game mượt (01/01/2027)
 
 Đo với bản lưu đủ hơn 315.000 món. Khi sửa giao diện, giữ các điều sau, mỗi điều từng làm game khựng:
