@@ -1,0 +1,71 @@
+/* Buttons that answer the pointer (owner, 01/01/2027: "make many kinds of animation and put it on many button").
+   Imported last, after the themes. One effect for one kind of button; the list is in README.md. With reduced motion
+   the marks still show where the pointer is, nothing travels. */
+
+/* 1 — a mark that follows the pointer along a row of choices (lib/glide.ts) */
+[data-glide]{position:relative}
+[data-glide-kind][data-glide=on]::after,[data-glide-kind][data-glide=rest]::after{content:'';position:absolute;left:0;top:0;box-sizing:border-box;width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy));pointer-events:none;z-index:1}
+[data-glide-kind=box]::after{border:2px solid var(--ochre);background:color-mix(in srgb,var(--ochre) 8%,transparent)}
+[data-glide-kind=wash]::after{background:color-mix(in srgb,var(--ochre) 14%,transparent);opacity:0}
+[data-glide-kind=wash][data-glide=on]::after{opacity:1}
+#tabs[data-glide]::after{height:calc(var(--gh) - 28px);transform:translate(var(--gx),calc(var(--gy) + 14px))}
+/* the mark is the outline now; the chosen one keeps a tint, so that it is still told apart while the mark is away */
+.on-many[data-glide] label[data-on]{box-shadow:none;background:color-mix(in srgb,var(--ochre) 16%,transparent)}
+.on-cards[data-glide] label[data-on]{border-color:var(--line-3);box-shadow:none;background:color-mix(in srgb,var(--ochre) 16%,var(--ink-1))}
+.arch-tabs[data-glide] .chip[aria-selected=true]{border-color:var(--line)}
+
+/* 2 — a light that runs across the main button */
+.on-btn.main,.chip.warm{position:relative;overflow:hidden}
+.on-btn.main::after,.chip.warm::after{content:'';position:absolute;inset:0;pointer-events:none;transform:translateX(-101%);background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%)}
+
+/* 3 — colour that rises from the bottom of the quieter buttons */
+:is(.on-btn:not(.main,.quiet,.on-hint,.on-cancel),.chip-row .chip,.pager .chip,.begin-alt):not(:disabled){background-image:linear-gradient(color-mix(in srgb,var(--ochre) 24%,transparent),color-mix(in srgb,var(--ochre) 24%,transparent));background-repeat:no-repeat;background-position:0 100%;background-size:100% 0}
+:is(.on-btn:not(.main,.quiet,.on-hint,.on-cancel),.chip-row .chip,.pager .chip,.begin-alt):hover:not(:disabled){background-size:100% 100%}
+
+/* 4 — a line that grows under a button with no frame */
+.on-btn.quiet{position:relative}
+.on-btn.quiet:hover{text-decoration:none}
+.on-btn.quiet::after{content:'';position:absolute;left:4px;right:4px;bottom:10px;height:1px;background:currentColor;transform:scaleX(0)}
+.on-btn.quiet:hover::after{transform:scaleX(1)}
+
+/* 5 — arrows that lean the way they lead */
+.pager-arrow{display:inline-block}
+.pager button:hover:not(:disabled) .pager-arrow[data-way=back]{translate:-4px 0}
+.pager button:hover:not(:disabled) .pager-arrow[data-way=next]{translate:4px 0}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-glide-kind]::after{transition:transform .3s cubic-bezier(.3,1.25,.5,1),width .3s,height .3s,opacity .2s,translate .22s}
+  .on-btn.main:hover:not(:disabled)::after,.chip.warm:hover:not(:disabled)::after{transform:translateX(101%);transition:transform .65s ease}
+  :is(.on-btn:not(.main,.quiet,.on-hint,.on-cancel),.chip-row .chip,.pager .chip,.begin-alt):not(:disabled){transition:color .18s,border-color .18s,background-size .25s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .on-btn.quiet::after{transition:transform .25s ease}
+  .pager-arrow{transition:translate .2s cubic-bezier(.34,1.56,.64,1)}
+
+  /* 6 — the cards of the race lengths lift, and the mark with them */
+  .on-cards label{transition:translate .22s cubic-bezier(.34,1.56,.64,1),scale .1s}
+  .on-cards label:hover{translate:0 -4px}
+  .on-cards[data-glide=on]::after{translate:0 -4px}
+
+  /* 7 — every press gives way a little */
+  :is(.on-btn,.pager button,.on-faces button):active:not(:disabled),.on-cards label:active,.on-many label:active{scale:.96}
+
+  /* 8 — the four first pieces hop, one after another, over the button that starts a race */
+  .on-start .on-btn.main:hover:not(:disabled) ~ .on-pieces li{animation:pieceHop .55s cubic-bezier(.3,.7,.3,1) both}
+  .on-start .on-pieces li:nth-child(2){animation-delay:.07s!important}
+  .on-start .on-pieces li:nth-child(3){animation-delay:.14s!important}
+  .on-start .on-pieces li:nth-child(4){animation-delay:.21s!important}
+  .on-faces button:hover:not(:disabled) svg{animation:faceWiggle .5s ease}
+
+  /* 9 — each picture in the top bar moves in its own way */
+  .tile:hover .tile-art{animation:artPop .5s ease}
+  .tile[data-tone=journal]:hover .tile-art{animation:artTilt .7s ease}
+  .tile[data-tone=milestones]:hover .tile-art{animation:artWave .7s ease;transform-origin:20% 90%}
+  .tile[data-tone=collection]:hover .tile-art{animation:artSpin .7s cubic-bezier(.4,0,.2,1)}
+  .tile[data-tone=trade]:hover .tile-art{animation:artWave .7s ease;transform-origin:50% 0}
+}
+
+@keyframes pieceHop{40%{transform:translateY(-10px)}70%{transform:translateY(2px)}}
+@keyframes faceWiggle{25%{transform:rotate(-14deg)}60%{transform:rotate(12deg)}}
+@keyframes artPop{45%{transform:scale(1.18)}}
+@keyframes artTilt{30%{transform:rotateY(35deg) scale(1.08)}65%{transform:rotateY(-18deg)}}
+@keyframes artWave{25%{transform:rotate(-13deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+@keyframes artSpin{to{transform:rotate(360deg)}}

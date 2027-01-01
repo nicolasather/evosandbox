@@ -10,9 +10,9 @@ export function Pager({ start, size, length, onStart, className }: {
   const end = Math.min(start + size, length), n = (v: number) => v.toLocaleString('en-US');
   return (
     <div className="pager mono" role="group" aria-label="More entries">
-      <button type="button" className={className} disabled={start <= 0} onClick={() => onStart(Math.max(0, start - size))}>‹ Back</button>
+      <button type="button" className={className} disabled={start <= 0} onClick={() => onStart(Math.max(0, start - size))}><span className="pager-arrow" data-way="back">‹</span> Back</button>
       <span aria-live="polite">{n(start + 1)}–{n(end)}</span>
-      <button type="button" className={className} disabled={end >= length} onClick={() => onStart(start + size)}>Next {n(Math.max(1, Math.min(size, length - end)))} ›</button>
+      <button type="button" className={className} disabled={end >= length} onClick={() => onStart(start + size)}>Next {n(Math.max(1, Math.min(size, length - end)))} <span className="pager-arrow" data-way="next">›</span></button>
     </div>
   );
 }

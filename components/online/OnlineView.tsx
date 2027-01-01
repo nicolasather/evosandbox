@@ -25,6 +25,7 @@ import { benchSpawn } from '@/lib/craft/bus';
 import { record, type Card } from '@/lib/online/record';
 import { onlineStage } from '@/lib/online/stage';
 import type { Engine } from '@/lib/engine';
+import { attachGlide } from '@/lib/glide';
 
 /* ONLINE — two players, the same pieces, one item to make. First there wins; when the time of its class is up it is a draw.
    Played on the merge tab's bench (RaceBoard). The solo save knows nothing about it. The race itself is lib/online/race.ts. */
@@ -234,14 +235,16 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
             {r.error && <p className="on-error" role="alert">{r.error}</p>}
             <fieldset className="on-length">
               <legend>How long</legend>
+              <div className="on-cards" ref={attachGlide} data-glide-kind="box">
               {LADDER.map(l => (
                 <label key={l.id} data-on={rung === l.id || undefined}>
                   <input type="radio" name="on-length" value={l.id} checked={rung === l.id} onChange={() => choose(l.id)} />
                   <b className="num">{l.minutes} min</b><span>up to {l.steps} steps</span><em className="num">{pts(l.points)}</em>
                 </label>
               ))}
+              </div>
             </fieldset>
-            <fieldset className="on-many">
+            <fieldset className="on-many" ref={attachGlide} data-glide-kind="box">
               <legend className="sr-only">How many</legend>
               {[false, true].map(on => <label key={String(on)} data-on={many === on || undefined}><input type="radio" name="on-many" checked={many === on} onChange={() => chooseMany(on)} />{on ? '3 or more players' : '2 players'}</label>)}
             </fieldset>

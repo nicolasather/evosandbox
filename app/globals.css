@@ -114,6 +114,9 @@
 @import "./_theme-pixel.css" layer(components);
 @import "./_theme-cartoon.css" layer(components);
 
+/* Buttons that answer the pointer: one effect for each kind of button. */
+@import "./_motion.css" layer(components);
+
 /* One palette, two names: these Tailwind theme tokens point at the design
    system's custom properties, so `text-bone-2` in a component and
    `var(--bone-2)` in the stylesheet are the same colour in either theme. */

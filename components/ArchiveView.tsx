@@ -15,6 +15,7 @@ import { WorldOrigins } from './world/WorldOrigins';
 import type { Engine } from '@/lib/engine';
 import type { StoneAgeTier } from '@/lib/types';
 import { emitHere } from '@/lib/characters/bus';
+import { attachGlide } from '@/lib/glide';
 
 type Filter = ArchiveFilter;
 type Tab = 'collection' | 'history' | 'world';
@@ -133,7 +134,7 @@ export function ArchiveView({
       </div>
 
       <div className="arch-filters" id="arch-filters" ref={filtersTop}>
-        <div className="arch-tabs" role="tablist" aria-label="Archive sections">
+        <div className="arch-tabs" role="tablist" aria-label="Archive sections" ref={attachGlide} data-glide-kind="box">
           <button role="tab" className="chip" aria-selected={tab === 'collection'} onClick={() => { setTab('collection'); setStart(0); }}>Collection</button>
           <button role="tab" className="chip" aria-selected={tab === 'history'} onClick={() => { setTab('history'); setStart(0); }}>Your history · {history.length}</button>
           <button role="tab" className="chip" data-tab="world" aria-selected={tab === 'world'} onClick={() => { setTab('world'); setStart(0); }}>

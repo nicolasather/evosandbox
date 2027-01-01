@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { applyTheme, readPref, savePref, THEME_EVENT, THEMES, type Theme, type ThemePref } from '@/lib/theme';
+import { attachGlide } from '@/lib/glide';
 
 /** 'system' first, then light/dark, then the accent skins in the order they were added. */
 const ORDER: ThemePref[] = ['system', ...THEMES];
@@ -56,7 +57,7 @@ const serverSnapshot = (): ThemePref => 'system';
 export function ThemeChoice({ className }: { className?: string }) {
   const pref = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   return (
-    <div className={className} role="radiogroup" aria-label="Colours">
+    <div className={className} role="radiogroup" aria-label="Colours" ref={attachGlide} data-glide-kind="box">
       {ORDER.map(p => <button key={p} type="button" role="radio" aria-checked={p === pref} onClick={() => savePref(p)}><ThemeDot pref={p} />{LABEL[p]}</button>)}
     </div>
   );

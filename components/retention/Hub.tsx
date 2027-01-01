@@ -8,6 +8,7 @@ import { Shop } from './Shop';
 import { CameosTab, EventsTab, GoalsTab, JourneyTab, SettingsTab } from './tabs';
 import { useHubUi, useRetention } from './hooks';
 import { ERA_IDS, type FeatureId } from '@/lib/unlocks/registry';
+import { attachGlide } from '@/lib/glide';
 
 const TABS: [HubTab, string][] = [
   ['shop', 'Collection'], ['goals', 'Goals'], ['events', 'Scenarios'], ['cameos', 'Visitors'], ['journey', 'Journey'], ['settings', 'Settings'],
@@ -59,7 +60,7 @@ export function Hub({ engine, unlocks = { has: () => true } }: { engine: Engine;
           <h2>Your collection <span className="rcoins mono" title="Personal coins, kept only in this browser">◈ {r.coins}</span></h2>
           <button className="chip" onClick={() => hubUi.close()} aria-label="Close">Close</button>
         </header>
-        <nav className="rtabs" role="tablist" aria-label="Sections">
+        <nav className="rtabs" role="tablist" aria-label="Sections" ref={attachGlide} data-glide-kind="wash">
           {TABS.filter(([id]) => tabOpen(id)).map(([id, label]) => <button key={id} role="tab" aria-selected={ui.tab === id} onClick={() => hubUi.tab(id)}>{label}</button>)}
         </nav>
         <div className="rbody">

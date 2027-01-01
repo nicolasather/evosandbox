@@ -319,6 +319,8 @@ Two layers, one palette:
 
 Long lists (Archive, Inventory, history) are shown one page at a time, and a button cannot be pressed again for a quarter of a second.
 
+Buttons answer the pointer: a mark slides along rows of choices (top bar tabs, race length, number of players, Archive sections, colour list), the main button has a running light, quieter ones fill from below, race-length cards lift and top bar pictures move (`app/_motion.css`, `lib/glide.ts`).
+
 Colours are chosen under Settings (the gear in the top bar): follow the system, or one of ten themes (light, dark, neon,
 ember, verdant, glacier, bronze, dusk, pixel, cartoon). See `lib/theme.ts` and `app/_theme-*.css`.
 

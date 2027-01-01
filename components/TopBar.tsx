@@ -15,6 +15,7 @@ import type { Engine } from '@/lib/engine';
 import type { Discovery, ViewId } from '@/lib/types';
 import type { FeatureId } from '@/lib/unlocks/registry';
 import { NO_LOCKS, type Unlocks } from '@/lib/unlocks/useUnlocks';
+import { attachGlide } from '@/lib/glide';
 
 /** `feature` is the unlock that opens the tab; the Workspace is always there. */
 const VIEWS: { id: ViewId; label: string; feature?: FeatureId }[] = [
@@ -173,7 +174,7 @@ export function TopBar({
         </span>
       )}
 
-      <nav className="tabs top-spacer" id="tabs" role="tablist" aria-label="Views">
+      <nav className="tabs top-spacer" id="tabs" role="tablist" aria-label="Views" ref={attachGlide} data-glide-kind="wash">
         {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => v.id === 'online' || !v.feature || has(v.feature)).map(v => (
           <button
             key={v.id}

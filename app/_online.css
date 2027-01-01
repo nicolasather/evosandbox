@@ -208,7 +208,8 @@
 /* before and after a race there are words to read: the scenery steps back */
 :root:has(#v-online.on > .on-page) #scene{opacity:.14!important}
 /* how long a race: four of them side by side, chosen by the players */
-.on-length{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,760px);margin:0;padding:0;border:0}
+.on-length{width:min(100%,760px);margin:0;padding:0;border:0}
+.on-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .on-length legend{padding:0;margin:0 auto 10px;font-size:18px;font-weight:600}
 .on-length label{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px 12px;border:1px solid var(--line-3);background:var(--ink-1);cursor:pointer;font-size:15px;color:var(--bone-2);text-align:center}
 .on-length label:hover{background:var(--ink-3)}
@@ -262,7 +263,7 @@
 #v-online #outcome .oc-win[data-closer] .oc-tag{color:var(--ochre);font-weight:600}
 /* while the race is on the picture behind the pieces steps back */
 :root:has(#v-online.on #v-work) #scene{opacity:.4!important}
-@media (max-width:820px){.on-length{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.on-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.on-faces{left:12px}}
 @media (min-width:1400px){.on-track{left:calc(var(--rail-w) + 20px)}}
 /* the first screen has to show everything one can choose */
