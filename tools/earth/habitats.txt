@@ -1,0 +1,42 @@
+# Photographs for "Go there" on the Food chain page (fc:<chain of data/life/food.json>) and on the food webs (w:<id of lib/life/webs.ts>):
+# key|photograph on Wikimedia Commons|what the photograph shows, and where it was taken. Every file was looked at before it was put here.
+fc:arctic|Arctic_ice.jpg|Sea ice in the Arctic
+fc:antarctic|Corp2401_-_Flickr_-_NOAA_Photo_Library.jpg|The edge of an ice shelf in Antarctica
+fc:tundra|Greenland_scoresby-sydkapp2_hg.jpg|Tundra in autumn, eastern Greenland
+fc:taiga|Jack_London_Lake_by_bartosh.jpg|Jack London Lake, in north-eastern Russia
+fc:euforest|Bialowieza_National_Park_in_Poland0029.JPG|Białowieża Forest, Poland
+fc:naforest|Clifftops4-7-07.jpg|The Great Smoky Mountains, United States
+fc:eaforest|Part_of_Qinling_mountains.jpg|The Qinling mountains, China
+fc:med|Garrigue_2007-09-20.JPG|Mediterranean scrub
+fc:bush|160514-006_Lake_Elizabeth.jpg|Lake Elizabeth, in the Otway forest of Australia
+fc:nz|Rolla_Island_in_front_of_Commander_Peak_and_entrance_to_Hall_Arm_of_Doubtful_Sound.jpg|Doubtful Sound, New Zealand
+fc:steppe|Khustain_Nuruu_National_Park.jpg|Khustain Nuruu National Park, Mongolia
+fc:prairie|Sunset_falls_across_the_beautiful_Flint_Hills_(f0f6c731-1dd8-b71b-0b88-d326127c9973).jpg|The Flint Hills prairie, Kansas
+fc:sahara|Merzouga_Dunes_2011.jpg|Dunes at Merzouga, Morocco
+fc:usdesert|Saguaro_National_Park_-_Flickr_-_Joe_Parks.jpg|Saguaro cactus in Arizona
+fc:outback|Mount_Conner,_August_2003.jpg|The outback and Mount Conner, Australia
+fc:savanna|Serengeti-Landscape-2012.JPG|The Serengeti, Tanzania
+fc:cerrado|Pantanal,_south-central_South_America_5170.jpg|The Pantanal wetland, from the air
+fc:madagascar|Adansonia_grandidieri_Pat_Hooper.jpg|The Avenue of the Baobabs, Madagascar
+fc:amazon|Amazon17_(5641020319).jpg|River and forest in the Amazon, from the air
+fc:congo|Photo_of_the_day_11.10.2015_(21868921339).jpg|A river in the Congo forest, from the air
+fc:borneo|Morning_fog_over_Danum_Valley_(27329938517).jpg|Morning fog over Danum Valley, Borneo
+fc:papua|20170903_Papouasie_Baliem_valley_15.jpg|The Baliem Valley, New Guinea
+fc:india|Tiger_Kanha_National_Park.jpg|A tiger in Kanha National Park, India
+fc:annam|Cat_Tien_National_Park,_Vietnam.jpg|Cát Tiên National Park, Vietnam
+fc:alps|Mont_Blanc_from_air_2019_2.jpg|The Mont Blanc range, from the air
+fc:himalaya|Kangchenjunga_PangPema.JPG|Kangchenjunga and its glacier, in the Himalaya
+fc:andes|Panoramic_view_Andes-Chile.jpg|The Andes of Chile, from the air
+fc:reef|Blue_Linckia_Starfish.JPG|A coral reef with a blue sea star
+fc:kelp|Fis01586.jpg|A kelp forest, with an orange garibaldi fish
+fc:ocean|Moofushi_Kandu_fish.jpg|Fish in open water, off the Maldives
+fc:deep|Blacksmoker_in_Atlantic_Ocean.jpg|A hot spring on the floor of the Atlantic
+fc:river|Mekong-River-Near-Luang-Prabang.jpg|The Mekong near Luang Prabang, Laos
+fc:paddy|Pana_Banaue_Rice_Terraces_(Cropped).jpg|Rice terraces at Banaue, the Philippines
+fc:city|Hanoi_skyline_with_Ba_Vi_Mountain.jpg|Hanoi, with Ba Vì mountain behind
+w:kelp|Fis01586.jpg|A kelp forest in the Pacific, with an orange garibaldi fish
+w:savanna|Serengeti-Landscape-2012.JPG|The Serengeti, Tanzania
+w:wolves|LamarRiver1998.jpg|The Lamar River in Yellowstone
+w:arctic|Arctic_ice.jpg|Sea ice in the Arctic
+w:reef|Elkhorn_coral.jpg|Elkhorn coral, a reef builder of the Caribbean
+w:hellcreek|Hell_Creek.jpg|The rocks at Hell Creek, as they are today

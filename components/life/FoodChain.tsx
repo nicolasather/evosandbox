@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bringClimate, clockAt, place, type Climate } from '@/lib/life/climate';
 import { alsoIn, BELTS, beltOf, CHAINS, chainOf, clearsUp, CREATURES, eatersIn, foodIn, LEVELS, lightEater, links, oneWay, sizeOf, weightOf, without, yearsOf, type Chain, type Level } from '@/lib/life/food';
-import type { Visit } from '../kardashev/visit';
+import { habitatView, type Visit } from '../kardashev/visit';
 import { createGlobe, type Globe } from './globe3d';
 import { Fold } from '../kardashev/Fold';
 import { Look } from './Look';
@@ -74,7 +74,7 @@ export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit:
         <ul className={own.places}>{list.map(q => <li key={q.id}><button type="button" aria-current={q.id === id || undefined} onClick={() => go(q.id)}>{q.n}</button></li>)}</ul></Fold>
       </aside>
       <section className={own.main}>
-        <header className={own.head}><div><h3>{c.n}</h3><p>{c.climate}</p><p className={own.where}>{c.where}</p></div><p className={own.worth}>{c.t}{c.belt !== 'past' && <button type="button" onClick={() => onVisit({ key: `fc:${c.id}`, title: c.n, at: c.where, p: spot?.p ?? c.p, scene: SCENE[c.id] ?? SCENE[c.belt] ?? 'forest', text: c.climate, more: c.t })}>Go there</button>}</p></header>
+        <header className={own.head}><div><h3>{c.n}</h3><p>{c.climate}</p><p className={own.where}>{c.where}</p></div><p className={own.worth}>{c.t}{c.belt !== 'past' && <button type="button" onClick={() => onVisit({ pic: habitatView(`fc:${c.id}`), key: `fc:${c.id}`, title: c.n, at: c.where, p: spot?.p ?? c.p, scene: SCENE[c.id] ?? SCENE[c.belt] ?? 'forest', text: c.climate, more: c.t })}>Go there</button>}</p></header>
         <Net c={c} pick={pick} gone={gone} onPick={setPick} />
         <p className={own.way} data-gone={gone.size > 0 || undefined}>{gone.size > 0 ? <><b>Without {[...gone].map(q => CREATURES.get(q)!.n.toLowerCase()).join(' and ')}:</b> {names.length ? `${names.join(', ')} ${names.length === 1 ? 'finds' : 'find'} nothing left to eat here.` : 'everybody else still finds something to eat, though perhaps less.'} <button type="button" onClick={() => setGone(new Set())}>Put everything back</button></> : way.map((q, i) => <span key={q}>{i > 0 && <i aria-hidden="true">→</i>}<button type="button" onClick={() => setPick(q)}>{CREATURES.get(q)!.n}</button></span>)}</p>
       </section>

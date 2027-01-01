@@ -1,9 +1,10 @@
 import world from '@/data/earth/world.json';
+import food from '@/data/life/food.json';
 import { ANIMALS, factsAt, kinAt } from '@/lib/kardashev/story';
 import { DEEP_ANIMALS, EVENTS } from '@/lib/kardashev/deep';
 import { along, beside, extent, isScene, metres } from '../ground2d';
 import { maskOf, paint, placeThen, plateOf, PLATES } from '../paleo';
-import { bodyLines, clockFor, draws, ofAnimal, ofCity, ofEvent, ofFact, ofKin } from '../visit';
+import { bodyLines, clockFor, draws, habitatView, ofAnimal, ofCity, ofEvent, ofFact, ofKin } from '../visit';
 
 describe('places one can go to', () => {
   it('every place has a ground that can be drawn, and lies on the Earth', () => {
@@ -17,6 +18,11 @@ describe('places one can go to', () => {
       expect({ name, draws: draws(v), photo: !!v.pic?.file && !!v.pic.caption && !!v.more }).toEqual({ name, draws: false, photo: true });
     }
     expect(draws(ofAnimal(ANIMALS[0]))).toBe(true);
+  });
+  it('has a photograph for every place of the food chains and webs that can still be seen', () => {
+    for (const c of food.chains.filter(c => c.belt !== 'past')) expect({ id: c.id, ok: !!habitatView(`fc:${c.id}`)?.file }).toEqual({ id: c.id, ok: true });
+    for (const w of ['kelp', 'savanna', 'wolves', 'arctic', 'reef', 'hellcreek']) expect({ w, ok: !!habitatView(`w:${w}`)?.caption }).toEqual({ w, ok: true });
+    expect(habitatView('w:steppe')).toBeUndefined();
   });
   it('turns the clock to when an animal lived, and leaves it alone if it lives now', () => {
     const v = ofAnimal(ANIMALS.find(a => a.n === 'Woolly mammoth')!); expect(clockFor(v, -20000)).toBeNull(); const t = clockFor(v, 1900)!; expect(t).toBeGreaterThanOrEqual(v.from!); expect(t).toBeLessThan(v.to!);

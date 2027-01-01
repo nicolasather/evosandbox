@@ -27,6 +27,8 @@ export function clockFor(v: Visit, now: number): number | null {
 }
 /** file on Commons, what the photograph shows, and one thing to know (tools/earth/cities.txt) */
 const CITY_VIEWS = world.cityViews as unknown as Record<string, [string, string, string]>;
+/** the photograph for a food chain or a food web (tools/earth/habitats.txt), if there is one */
+export function habitatView(key: string): Visit['pic'] { const v = (world.habitatViews as unknown as Record<string, [string, string] | undefined>)[key]; return v && { file: v[0], caption: v[1] }; }
 const GROUND: Record<WorldEvent['k'], string> = { eruption: 'ash', impact: 'lava', quake: 'town', wave: 'wave', flood: 'flood', lava: 'lava', freeze: 'ice', storm: 'night', drought: 'desert', fire: 'lava', field: 'night' };
 export const ofFact = (f: Fact): Visit | null => (f.place ? { key: `f:${f.t}`, title: f.place.at, at: f.place.at, p: f.place.p, scene: f.place.s, text: plain(f.t), more: [plain(f.d), f.place.m].filter(Boolean).join(' ') || undefined, fig: f.place.f, guess: /^A guess/.test(f.t) || /^A guess/.test(f.d ?? '') || undefined, ...(f.y !== undefined ? { from: f.y, to: f.y + 1 } : {}) } : null);
 export const ofEvent = (e: WorldEvent): Visit => ({ key: e.id, title: e.n, at: e.at, p: e.p, scene: GROUND[e.k], text: plain(e.t), more: plain(e.m), fig: e.f, guess: e.t.startsWith('A guess') || undefined, from: e.y, to: e.y + Math.max(1, Math.abs(2026 - e.y) * 0.004), event: e });

@@ -55,7 +55,10 @@ pics = {w: [f, 1] if c else [f] for w, f, c in rows('pictures.txt', 3)}
 wanted = {a['w'] for a in [*zoo.values(), *new, *deep, *kin]}; print('no picture:', sorted(wanted - set(pics))); assert not set(pics) - wanted, set(pics) - wanted
 cityViews = {n: [f, c, t] for n, f, c, t in rows('cities.txt', 4)}
 assert set(cityViews) == set(story_cities := {c[1] for c in story['cities']}), set(cityViews) ^ story_cities
+habitatViews = {k: [f.replace('_', ' '), c] for k, f, c in rows('habitats.txt', 3)}
+food = json.load(open(os.path.join(ROOT, 'data/life/food.json'), encoding='utf-8'))
+assert {'fc:' + c['id'] for c in food['chains'] if c['belt'] != 'past'} <= set(habitatViews), 'a food chain without its photograph'
 out = {'_note': 'Built by tools/earth/build.py from tools/earth/*.txt and lines.json: change it there. Years: negative = BCE. s = size in metres (s shoulder, t tall, l long, w wings); w = article in the English Wikipedia, pics = the picture of an article on Wikimedia Commons (1 = the animal stands free). Figures and dates are rounded, from general knowledge; the sources of the lines are in lines.json.',
-       **L, 'kin': kin, 'pics': pics, 'zoo': zoo, 'animals': new, 'deepAnimals': deep, 'facts': facts, 'tales': tales, 'deepFacts': deep_facts, 'events': events, 'future': future, 'cityViews': cityViews}
+       **L, 'kin': kin, 'pics': pics, 'zoo': zoo, 'animals': new, 'deepAnimals': deep, 'facts': facts, 'tales': tales, 'deepFacts': deep_facts, 'events': events, 'future': future, 'cityViews': cityViews, 'habitatViews': habitatViews}
 json.dump(out, open(os.path.join(ROOT, 'data/earth/world.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({k: len(v) for k, v in out.items() if hasattr(v, '__len__')})
