@@ -32,6 +32,50 @@ export default function PrivacyPage() {
           the top bar, deletes the game you are in after you confirm. <b>Your game</b> writes everything into a file on your
           own computer when you ask for it, and reads such a file back. The file goes nowhere else.
         </p>
+        <p>
+          The Online tab is the one exception to &ldquo;not sent to a server&rdquo;. What it sends is described below.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Online tab</h2>
+        <p>
+          Online is a race against other people. It is on trial, and you do not need it to play. Nothing is sent to the
+          race server until you look for a race, open a room or join one.
+        </p>
+        <p><b>What is sent</b></p>
+        <ul>
+          <li>Your online wins, draws, losses and points, and the Kardashev number of your own game.</li>
+          <li>What you choose for a race (how long, two players or more, a room code) and which version of the game you have.</li>
+          <li>While you wait and race, about once a second (less often in a large group): that you are still there, how many crafts you have made and how many are left.</li>
+          <li>The crafts you made, when you claim the item or the time is up, so that they can be checked.</li>
+          <li>Your requests for a hint or another item, the faces you press, and how quick your hand was in the warm-up.</li>
+        </ul>
+        <p>
+          <b>Who sees it.</b> The other people in the same race receive your wins, draws, losses, points and Kardashev
+          number, how far you have got, your faces and how you finished. There are no names and no chat. Anyone who has the
+          code of a room can join it while it is waiting. The person who runs this site can read what the servers keep.
+        </p>
+        <p>
+          <b>What the server keeps.</b> A record of each race: the item, the room code, a random key for each seat, the
+          numbers and choices above, who won and the times. The crafts you made are checked and not kept. Warm-up speeds
+          are also added to one total count for all players, with nothing about who they were; that count stays.
+        </p>
+        <p>
+          <b>For how long.</b> A race record is not removed by a timer. Once it is more than two hours old, it is deleted
+          when somebody next opens a new race of the same kind (two players, or a group). If nobody does, it stays longer.
+        </p>
+        <p>
+          <b>Where it goes.</b> It passes through Vercel, which hosts this site, to Supabase, whose database and race
+          server for this game are in Mumbai, India. As with any website, these companies receive your IP address and the
+          kind of browser you use. Supabase writes both into its server logs and keeps them for a limited time. The game
+          does not put them in the race record.
+        </p>
+        <p>
+          <b>What stays in your browser.</b> Your online record (wins, draws, losses, points and the items you won), your
+          best warm-up, your last choices and, while the tab is open, your seat in the race. <b>Start over</b> does not
+          remove your online record. Clearing this site&rsquo;s data does.
+        </p>
       </section>
 
       <section>
@@ -54,8 +98,8 @@ export default function PrivacyPage() {
           <li>No account, sign-in, or email address.</li>
           <li>No tracking pixels or advertising identifiers.</li>
           {!GOOGLE && <li>No cookies.</li>}
-          <li>No name, address or anything else that says who you are.</li>
-          <li>Nothing about what you find or make.</li>
+          <li>We never ask for your name, address or anything else that says who you are.</li>
+          <li>Nothing about what you find or make in your own game, apart from what the Online tab sends (above).</li>
         </ul>
       </section>
 

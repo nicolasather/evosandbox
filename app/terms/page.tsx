@@ -57,12 +57,11 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>No data, so nothing to remove</h2>
+        <h2>Your data</h2>
         <p>
-          There is no account, no server-side storage, and nothing collected about you — see{' '}
-          <DocLink href="/privacy">the privacy page</DocLink> for the full, short version. Your
-          saved progress lives only in your own browser, and you can delete it yourself at any
-          time with the <b>Start over</b> control.
+          There is no account, and we never ask who you are. Your saved game lives in your own browser, and you can delete
+          it at any time with the <b>Start over</b> control. The Online tab, which is on trial, does send some data to a
+          server; see <DocLink href="/privacy">the privacy page</DocLink> for what is sent and kept.
         </p>
       </section>
 
