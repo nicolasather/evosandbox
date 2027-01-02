@@ -13,7 +13,7 @@ import s from './story.module.css';
    it; a six-sided mark in the corner says so. Nobody explains anything here. */
 const THREE = (x: number, y: number, r = 40) => <>{[0, 1, 2].map(i => <circle key={i} className={s.wave} cx={x} cy={y} r={r} data-i={i} />)}</>;
 /** where it lies when the place does not say: parts of the window */
-const AT: Record<string, readonly [number, number]> = { jupiter: [0.37, 0.4], deepsea: [0.52, 0.76], snow: [0.5, 0.52], road: [0.6, 0.66], kalpana: [0.53, 0.52], monarch: [0.5, 0.16], silent: [0.5, 0.5], graph: [0.5, 0.48], ticker: [0.5, 0.97], signal: [0.6, 0.5], tunnel: [0.5, 0.5], quiet: [0.5, 0.5], calendar: [0.5, 0.5] };
+const AT: Record<string, readonly [number, number]> = { jupiter: [0.37, 0.4], deepsea: [0.855, 0.835], snow: [0.5, 0.52], road: [0.6, 0.66], kalpana: [0.53, 0.52], monarch: [0.5, 0.16], silent: [0.5, 0.5], graph: [0.5, 0.48], ticker: [0.5, 0.97], signal: [0.6, 0.5], tunnel: [0.5, 0.5], quiet: [0.5, 0.5], calendar: [0.5, 0.5] };
 /** how long it is there, ms; the rest stay as long as the place does */
 const LAST: Record<string, number> = { tunnel: 800, ticker: 21_000 };
 const NEED: Record<string, number> = { tunnel: 300, ticker: 3000, monarch: 3200 };
@@ -38,16 +38,19 @@ function art(place: string) {
 }
 const SIZE: Record<string, readonly [number, number]> = { jupiter: [190, 107], deepsea: [130, 130], snow: [420, 420], silent: [200, 200], road: [200, 218], kalpana: [120, 120], monarch: [900, 144], graph: [760, 400], quiet: [1000, 600], calendar: [52, 52], signal: [420, 420], tunnel: [300, 350] };
 
+/** a page that is opened for the first time says what it is; until that is read nothing else is shown */
+const waits = () => !!document.querySelector('[data-once]');
+
 function Signal({ place, at }: { place: string; at?: Anchor }) {
   const ref = useRef<HTMLDivElement>(null);
   // it goes with the thing it lies on: calendars turn, globes move
-  useLayoutEffect(() => { const f = () => { const el = ref.current; if (!el || place === 'ticker') return; const r = at?.(), a = AT[place] ?? [0.5, 0.5], [w, h] = SIZE[place] ?? [120, 120], k = place === 'tunnel' ? Math.min(window.innerHeight, window.innerWidth) / 620 : place === 'quiet' || place === 'monarch' || place === 'graph' ? Math.min(1, window.innerWidth / 1100) : 1; el.hidden = !!at && (!r || r.width < 2); if (el.hidden) return; const x = r ? r.left + r.width / 2 : a[0] * window.innerWidth, y = r ? r.top + r.height / 2 : a[1] * window.innerHeight; el.style.width = `${w * k}px`; el.style.height = `${h * k}px`; el.style.transform = `translate(${(x - (w * k) / 2).toFixed(1)}px,${(y - (h * k) / 2).toFixed(1)}px)`; }; f(); const t = window.setInterval(f, 120); return () => window.clearInterval(t); }, [at, place]);
+  useLayoutEffect(() => { const f = () => { const el = ref.current; if (!el) return; if (place === 'ticker') { el.hidden = waits(); return; } const r = at?.(), a = AT[place] ?? [0.5, 0.5], [w, h] = SIZE[place] ?? [120, 120], k = place === 'tunnel' ? Math.min(window.innerHeight, window.innerWidth) / 620 : place === 'quiet' || place === 'monarch' || place === 'graph' ? Math.min(1, window.innerWidth / 1100) : 1; el.hidden = waits() || (!!at && (!r || r.width < 2)); if (el.hidden) return; const x = r ? r.left + r.width / 2 : a[0] * window.innerWidth, y = r ? r.top + r.height / 2 : a[1] * window.innerHeight; el.style.width = `${w * k}px`; el.style.height = `${h * k}px`; el.style.transform = `translate(${(x - (w * k) / 2).toFixed(1)}px,${(y - (h * k) / 2).toFixed(1)}px)`; }; f(); const t = window.setInterval(f, 120); return () => window.clearInterval(t); }, [at, place]);
   return <div ref={ref} className={s.sign} data-place={place} aria-hidden="true">{art(place)}</div>;
 }
 
 /** how long something has been in view; told once when that is long enough */
 function Watch({ id, place, at }: { id: string; place: string; at?: Anchor }) {
-  useEffect(() => { let had = 0; const need = NEED[place] ?? 1500, t = window.setInterval(() => { const r = at?.(), ok = !document.hidden && (!at || (!!r && r.width > 1 && r.bottom > 0 && r.top < window.innerHeight)); if (ok) had += 100; if (had >= need) { window.clearInterval(t); foundClue(id); } }, 100); return () => window.clearInterval(t); }, [at, id, place]);
+  useEffect(() => { let had = 0; const need = NEED[place] ?? 1500, t = window.setInterval(() => { const r = at?.(), ok = !document.hidden && !waits() && (!at || (!!r && r.width > 1 && r.bottom > 0 && r.top < window.innerHeight)); if (ok) had += 100; if (had >= need) { window.clearInterval(t); foundClue(id); } }, 100); return () => window.clearInterval(t); }, [at, id, place]);
   return null;
 }
 

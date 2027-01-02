@@ -22,6 +22,7 @@ import { After, Waiting } from './After';
 import { Doors } from './Doors';
 import css from './story.module.css';
 import { EARTH_TAB, flashTab, Line, Meet } from './Meet';
+import { WAY } from './way';
 import { Sights } from './Sights';
 import { Talk } from './Talk';
 
@@ -37,8 +38,6 @@ const FreePanel = dynamic(() => import('./FreePanel').then(m => m.FreePanel), { 
 const SETTLED = 6000, BREATH = 20_000, CHAT = 240_000, LATE = 600_000;
 export const HINTS = 'evo.story.hints';
 const hintsOn = () => { try { return localStorage.getItem(HINTS) !== 'ask'; } catch { return true; } };
-/** which button of the game leads to where a clue lies */
-const WAY: Record<string, string> = { road: '[data-view="time"]', calendar: '[data-view="arch"]', graph: '[data-view="graph"]', item: '#rail', ticker: '[data-testid="news-ticker"] button', journal: '#journal-open', milestones: '#milestones-open', copy: '#settings-open', tunnel: '#settings-open' };
 type Scene = { k: 'talk'; n: number; rows: readonly Row[]; done: string } | { k: 'meet'; n?: number; clue?: string; rows: readonly Row[]; item?: string; paper?: string } | { k: 'line'; who: string; text: string } | { k: 'wait' };
 
 /** the first thing ever made: what the page says that was written before anybody was here */

@@ -26,7 +26,7 @@ export function Once({ id, onClose }: { id: OnceId; /** it was read */ onClose?:
   }, [open]);
   if (!open) return null;
   return (
-    <div className={css.veil} onClick={shut} data-testid="once">
+    <div className={css.veil} onClick={shut} data-once="" data-testid="once">
       <section role="dialog" aria-modal="true" aria-label={name} className={css.card} onClick={e => e.stopPropagation()}>
         <h2>{name}</h2><p className={css.what}>{what}</p><p>{how}</p>
         <button ref={ok} type="button" onClick={shut}>Got it</button>

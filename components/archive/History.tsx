@@ -1,5 +1,6 @@
 'use client';
 
+import { useStoryFree } from '@/lib/story/free';
 import { useSight } from '@/lib/story/live';
 import { useId, useMemo, useState } from 'react';
 import { Glyph } from '../Glyph';
@@ -104,7 +105,9 @@ export function History({ engine, steps, onOpen }: { engine: Engine; /** the new
   const list = days.get(chosen) ?? [], undated = days.get('')?.length ?? 0;
   const rise = useMemo(() => climb(days, today), [days, today]);
 
-  if (!steps.length) return <p className="arch-note mono">Nothing yet</p>;
+  const free = useStoryFree();
+
+  if (!steps.length && !free) return <p className="arch-note mono">Nothing yet</p>;
   return (
     <div className={css.page}>
       <div className={css.top}>
