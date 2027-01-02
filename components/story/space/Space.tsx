@@ -29,17 +29,19 @@ export interface SpaceProps {
   /** the player's own place on the scale */
   scale: number;
   onClose: () => void;
+  /** the flight has begun: what lies under it is covered from now on */
+  onSeen?: () => void;
   /** pictures per second and sharpness, for the page where it is measured */
   onFps?: (fps: number, sharp: number, what: string) => void;
 }
 
-export function Space({ at, finds, clues, scale, onClose, onFps }: SpaceProps) {
+export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: SpaceProps) {
   const w = WORLDS[at], spots = SPOTS[w.id], save = useSyncExternalStore(story.subscribe, story.get, story.server);
   const way = BUILT.has(w.id) ? wayTo(w, finds, clues, save) : 'strange';
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), stage = useRef<Stage | null>(null);
   const veil = useRef<HTMLDivElement>(null), bar = useRef<HTMLElement>(null), pins = useRef<(HTMLButtonElement | null)[]>([]), art = useRef<HTMLDivElement>(null), rings = useRef<HTMLDivElement>(null), sky = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>('fly'), [sel, setSel] = useState(-1), [say, setSay] = useState(''), [closer, setCloser] = useState(false), [lost, setLost] = useState(false);
-  const now = useRef({ mode, sel, onClose, onFps }); useEffect(() => { now.current = { mode, sel, onClose, onFps }; });
+  const now = useRef({ mode, sel, onClose, onSeen, onFps }); useEffect(() => { now.current = { mode, sel, onClose, onSeen, onFps }; });
   const timers = useRef<number[]>([]);
   const later = useCallback((f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); }, []);
   const clear = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; }, []);
@@ -62,7 +64,8 @@ export function Space({ at, finds, clues, scale, onClose, onFps }: SpaceProps) {
   const fly = useCallback(() => {
     const g = stage.current; if (!g) return; clear(); setSel(-1); put('fly'); g.drifts = false; [g.yaw, g.pit] = VIEW[w.id]; g.yawTo = g.yaw; g.pitTo = g.pit; g.Z = 0; g.F = 0;
     const far = VIEW[w.id][2];
-    g.show('fly', at, () => { g.prepare('orbit', at); g.play(3400, t => { g.Z = ease(Math.min(t / 0.82, 1)); g.F = Math.max(0, (t - 0.68) / 0.32); g.dst = g.dstTo = far + 70 * (1 - g.F) ** 3; }, () => orbit(true)); });
+    // the first time a card needs a moment to make the picture: until then the real galaxy stays in view
+    g.show('fly', at, () => { now.current.onSeen?.(); box.current?.setAttribute('data-seen', ''); g.prepare('orbit', at); g.play(3400, t => { g.Z = ease(Math.min(t / 0.82, 1)); g.F = Math.max(0, (t - 0.68) / 0.32); g.dst = g.dstTo = far + 70 * (1 - g.F) ** 3; }, () => orbit(true)); });
   }, [at, clear, orbit, put, w.id]);
 
   const back = useCallback(() => {
@@ -76,8 +79,9 @@ export function Space({ at, finds, clues, scale, onClose, onFps }: SpaceProps) {
   }, [at, clear, put, spots]);
 
   const enter = useCallback(() => {
-    const g = stage.current; if (!g) return; clear(); setSel(-1); g.drifts = false; g.K = -1; g.E = 0; const d0 = g.dst;
-    g.show('enter', at, () => { put('enter'); play('whoosh', { vol: 0.5, rate: 0.6 });
+    const g = stage.current; if (!g) return; clear(); setSel(-1); g.drifts = false; g.K = -1; g.E = 0; let d0 = g.dst;
+    put('enter'); play('whoosh', { vol: 0.5, rate: 0.6 }); g.dstTo = d0 - 0.8;
+    g.show('enter', at, () => { d0 = g.dst;
       g.play(5200, t => { g.E = t; g.dst = g.dstTo = d0 + (1.5 - d0) * Math.min(1, t / 0.6) ** 2; if (bar.current) bar.current.style.transform = `scaleX(${t})`; }, () => {
         const el = veil.current; if (el && !g.calm) { el.style.background = COLOUR[w.id]; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500, easing: 'ease-out' }); }
         world('enter'); });
@@ -180,7 +184,7 @@ export function Space({ at, finds, clues, scale, onClose, onFps }: SpaceProps) {
   const name = way === 'strange' ? 'Unknown signal' : w.name;
   if (typeof document === 'undefined') return null;
   return createPortal(
-    <div ref={box} className={s.st} data-mode={mode} data-turns={turns || undefined} role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={press}>
+    <div ref={box} className={s.st} data-mode={mode} data-lost={lost || undefined} data-turns={turns || undefined} role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={press}>
       <canvas ref={canvas} className={s.sky} aria-hidden="true" />
       {lost && mode !== 'home' && <p className={s.lost} role="alert">The picture could not be drawn just now. Your game is safe.</p>}
       {(turns || mode === 'ask') && <div className={s.shade} aria-hidden="true" />}

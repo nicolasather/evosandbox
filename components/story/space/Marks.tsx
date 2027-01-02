@@ -30,8 +30,8 @@ export function StoryMarks({ eye, finds, clues, scale, onOpen, onClose }: { eye:
   return (
     <>
       <div className={s.marks}>{WORLDS.map((o, i) => { const way = BUILT.has(o.id) ? wayTo(o, finds, clues, save) : 'strange', name = way === 'strange' ? 'Unknown signal' : o.name;
-        return <button key={o.id} ref={el => { els.current[i] = el; }} type="button" data-way={way} aria-label={name} style={{ ['--late' as string]: `${i * 1.3}s` }} onClick={() => { setAt(i); onOpen(); }}><svg viewBox="0 0 74 74" aria-hidden="true"><polygon className={s.wave} points="37,5 65,21 65,53 37,69 9,53 9,21" /><polygon className={s.hex} points="37,22 50,29.5 50,44.5 37,52 24,44.5 24,29.5" /><circle cx="37" cy="37" r="3.5" /><path className={s.arrow} d="M58 31l9 6-9 6z" />{way === 'seen' && <circle className={s.lamp} cx="52" cy="22" r="4" />}</svg><span>{name}</span></button>; })}</div>
-      {at !== null && <Space at={at} finds={finds} clues={clues} scale={scale} onClose={() => { setAt(null); onClose(); }} />}
+        return <button key={o.id} ref={el => { els.current[i] = el; }} type="button" data-way={way} aria-label={name} style={{ ['--late' as string]: `${i * 1.3}s` }} data-going={at === i || undefined} onClick={() => setAt(i)}><svg viewBox="0 0 74 74" aria-hidden="true"><polygon className={s.wave} points="37,5 65,21 65,53 37,69 9,53 9,21" /><polygon className={s.hex} points="37,22 50,29.5 50,44.5 37,52 24,44.5 24,29.5" /><circle cx="37" cy="37" r="3.5" /><path className={s.arrow} d="M58 31l9 6-9 6z" />{way === 'seen' && <circle className={s.lamp} cx="52" cy="22" r="4" />}</svg><span>{name}</span></button>; })}</div>
+      {at !== null && <Space at={at} finds={finds} clues={clues} scale={scale} onSeen={onOpen} onClose={() => { setAt(null); onClose(); }} />}
     </>
   );
 }

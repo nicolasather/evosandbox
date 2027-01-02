@@ -1,8 +1,9 @@
 /* The space of the story: dark, warm gold for what one can press. #bfefff belongs to the signals of the Creator and to nothing else. */
-.st { position: fixed; inset: 0; z-index: 900; overflow: hidden; background: #05060a; color: #f3ead9; font: 500 17px/1.5 var(--fs-ui); outline: none; touch-action: none; user-select: none; -webkit-user-select: none; animation: in .5s ease-out both; }
+.st { position: fixed; inset: 0; z-index: 900; overflow: hidden; color: #f3ead9; font: 500 17px/1.5 var(--fs-ui); outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+.st[data-seen], .st[data-lost] { background: #05060a; }
 @keyframes in { from { opacity: 0; } }
 .st[data-turns] { cursor: grab; } .st[data-turns]:active { cursor: grabbing; } .st[data-mode='ask'] { cursor: pointer; }
-.sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .45s ease-out; } .st[data-seen] .sky { opacity: 1; }
 .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #05060ae0 0, #05060ab8 24%, transparent 48%), radial-gradient(circle at 100% 100%, #05060acc 0, transparent 300px); animation: in .6s both; }
 .lost { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; }
 
@@ -101,7 +102,8 @@
 .marks polygon { fill: none; stroke: #bfefff; stroke-width: 2; } .marks .hex { fill: #0a1620c0; } .marks circle { fill: #fff; } .marks .arrow { fill: #bfefff; visibility: hidden; transform-origin: 37px 37px; transform: rotate(var(--to, 0rad)); }
 .marks .wave { transform-origin: 50% 50%; animation: knock 4.2s var(--late) infinite backwards; }
 @keyframes knock { 0%, 46%, 100% { transform: scale(.55); opacity: 0; } 4% { transform: scale(.55); opacity: 1; } 17% { transform: scale(1.15); opacity: 0; } 18% { transform: scale(.55); opacity: 1; } 30% { transform: scale(1.1); opacity: 0; } 31% { transform: scale(.55); opacity: 1; } 45% { transform: scale(1.1); opacity: 0; } }
-.marks span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -10px); white-space: nowrap; text-shadow: 0 0 8px #000, 0 0 3px #000, 0 0 2px #000; }
+.marks button[data-going] .wave { animation-duration: 1.3s; animation-delay: 0s; }
+.marks span { position: absolute; left: 50%; top: 100%; padding: 2px 7px; background: #05060ab8; transform: translate(-50%, -12px); white-space: nowrap; text-shadow: 0 0 8px #000, 0 0 3px #000, 0 0 2px #000; }
 .marks button[data-out] .arrow { visibility: visible; } .marks button[data-out] span { visibility: hidden; }
 .marks button:hover .hex { stroke-width: 3; fill: #24404ec0; } .marks button:focus-visible { outline: 2px solid #fff6e0; }
 .marks button:not([data-way='strange']) { color: #ffdca6; } .marks button:not([data-way='strange']) polygon { stroke: #ffdca6; } .marks button:not([data-way='strange']) .arrow, .marks .lamp { fill: #ffdca6; }
