@@ -117,7 +117,7 @@ export class DailyRun {
     this.set({ phase: 'done', won, took, score }); this.keep(); this.onDay(s.day); if (s.ranked) void this.hand();
   }
   private async hand() {
-    const s = this.state; try { this.seen(await this.send({ op: 'day_done', id: dailyId(), v: this.guide!.v, day: s.day, moves: s.won ? this.moves : null, face: this.face() }) as Answer, true); } catch { this.set({ view: null }); }
+    const s = this.state; try { this.seen(await this.send({ op: 'day_done', id: dailyId(), v: this.guide!.v, day: s.day, moves: this.moves, face: this.face() }) as Answer, true); } catch { this.set({ view: null }); }
   }
   board = async () => { const id = dailyId(); if (id && this.state.day) try { this.seen(await this.send({ op: 'day_view', id, day: this.state.day }) as Answer); } catch { /* the board is not there just now */ } };
   private seen(a: Answer, mine = false) { if (a.error || !Array.isArray(a.top) || a.day !== this.state.day) return; this.set({ view: a as DailyView, ...(mine && a.score ? { score: a.score, took: a.took ?? this.state.took } : {}) }); if (mine) this.keep(); }

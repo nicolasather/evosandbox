@@ -1,5 +1,5 @@
 -- THE DAILY ITEM of the Online tab: one item a day, the same for everybody, from 00:00 UTC (data/online/daily.json says which).
--- To be applied only once the owner has approved the words for it on /privacy and /terms.
+-- Applied after the owner approved the words for it on /privacy and /terms (02/01/2027).
 -- A row is one player's first try on one day: a random id made in their browser, when they began, and, once the referee has checked the crafts,
 -- how long it took, how many crafts, the score and the picture they wear. No names. Rows older than 30 days go when somebody next begins a day.
 create table public.online_daily (
