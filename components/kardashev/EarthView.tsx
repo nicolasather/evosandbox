@@ -31,6 +31,8 @@ import { aheadFrom, aheadPlace, between, nowAt, onBar, pastPlace, REAL_YEAR, TOD
 import { barrowOf } from '@/lib/kardashev/barrow';
 import { trialsOf, waitingAt } from '@/lib/kardashev/trials';
 import { lightIn, reach } from '@/lib/galaxy/scale';
+import { newEye } from '@/lib/story/eye';
+import { STORY_SHOWN } from '@/lib/story/worlds';
 import css from './Kardashev.module.css';
 import { useCoarsePointer } from '@/lib/useCoarsePointer';
 
@@ -38,6 +40,7 @@ import { useCoarsePointer } from '@/lib/useCoarsePointer';
 /* The animals in 3D, one at a time. */
 const AnimalHall = dynamic(() => import('./animals/AnimalHall').then(m => m.AnimalHall), { ssr: false });
 /* The whole galaxy at true size: what one sees further out than the solar system. */
+const StoryMarks = dynamic(() => import('@/components/story/space/Marks').then(m => m.StoryMarks), { ssr: false });
 const GalaxyView = dynamic(() => import('@/components/galaxy/GalaxyView').then(m => m.GalaxyView), { ssr: false });
 const Homes = dynamic(() => import('./Homes').then(m => m.Homes), { ssr: false });
 const Quiet = dynamic(() => import('./Quiet').then(m => m.Quiet), { ssr: false });
@@ -120,6 +123,7 @@ export function EarthView({ engine, version, onOpen, explore = true, openExplore
   const [lab, setLab] = useState<{ species?: string; body?: string } | null>(null), [zoo, setZoo] = useState<{ first?: string } | null>(null);
   const [roadTold, setRoadTold] = useState(() => isTold('road'));
   /** the eye is out among the stars; the stars are there to be shown; on the way there while they load */
+  /** the three signals of the story (lib/story): not on the live site yet */ const [signals] = useState(() => (STORY_SHOWN ? newEye() : null));
   const [space, setSpace] = useState(false), [sky, setSky] = useState(false), [wait, setWait] = useState<'' | 'loading' | 'failed'>('');
   /** the road from today to 3: where on it, null = the player's own world; and whether it runs by itself (near: up to 2, beside the Earth) */
   const [ahead, setAhead] = useState<number | null>(null), [road, setRoad] = useState<'' | 'near' | 'home' | 'out'>('');
@@ -320,7 +324,9 @@ export function EarthView({ engine, version, onOpen, explore = true, openExplore
       {load === 'failed' && <p className={css.loading} role="alert">The 3D Earth has stopped and will try again by itself in a moment. If it is still away after five minutes, turn on hardware acceleration in your browser settings and reload the page. Your progress is safe.</p>}
 
       {sky && load === 'ready' && <GalaxyView k={now} lights={Math.min(1, Math.max(0, (now - 0.55) * 5))} shown={space} playing={road !== ''} onHandle={gotStars} onFail={noStars} onPlayPress={pressPlay} onHome={comeHome} onScale={q => setAhead(o => (o === null || Math.abs(o - q) > 0.0012 || q >= 3 ? q : o))} onPlay={on => setRoad(on ? 'out' : '')}
-        onSpan={t => { if (view.current && view.current.textContent !== t) view.current.textContent = t; }} beside={() => [words.current?.firstElementChild as HTMLElement | null, document.querySelector<HTMLElement>('[data-testid=earth-story][data-on]:not([data-shut])')]} />}
+        onSpan={t => { if (view.current && view.current.textContent !== t) view.current.textContent = t; }} beside={() => [words.current?.firstElementChild as HTMLElement | null, document.querySelector<HTMLElement>('[data-testid=earth-story][data-on]:not([data-shut])')]} guest={signals?.guest}>
+        {signals && explore && road === '' && <StoryMarks eye={signals} finds={live.found.size} clues={0} scale={now} onOpen={() => stars.current?.hold(true)} onClose={() => stars.current?.hold(false)} />}
+      </GalaxyView>}
       {wait && <p className={css.going} role={wait === 'failed' ? 'alert' : 'status'}>{wait === 'failed' ? 'The stars could not be drawn just now. Wait a moment and go out again.' : 'Loading the stars'}</p>}
 
       <div ref={words} className={css.words}>

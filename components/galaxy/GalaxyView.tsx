@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { mountGalaxy, type GalaxyHandle, type GalaxyOptions } from './engine';
 import './galaxy.css';
 
@@ -7,7 +7,7 @@ import './galaxy.css';
    It lies over the globe and shows only while the eye is out there. The scale, the reading and the bar are the Earth tab's; this holds the stars, their names,
    the search and the notes. The stars are in public/galaxy, the road from 2 to 3 in lib/galaxy/scale. */
 
-export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...opts }: Omit<GalaxyOptions, 'onLost' | 'test'> & { shown: boolean; playing: boolean; onHandle: (h: GalaxyHandle | null) => void; /** it cannot be drawn, or was taken away */ onFail: () => void; onPlayPress: () => void }) {
+export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, children, ...opts }: Omit<GalaxyOptions, 'onLost' | 'test'> & { /** what a guest lays over the stars */ children?: ReactNode; shown: boolean; playing: boolean; onHandle: (h: GalaxyHandle | null) => void; /** it cannot be drawn, or was taken away */ onFail: () => void; onPlayPress: () => void }) {
   const box = useRef<HTMLDivElement>(null), now = useRef({ opts, onHandle, onFail });
   useEffect(() => { now.current = { opts, onHandle, onFail }; });
   useEffect(() => {
@@ -24,6 +24,7 @@ export function GalaxyView({ shown, playing, onHandle, onFail, onPlayPress, ...o
     <div ref={box} className="gx" role="region" aria-label="The galaxy" data-testid="galaxy" data-shown={shown || undefined} data-bare={opts.bare || undefined} aria-hidden={!shown} inert={!shown} tabIndex={-1}>
       <canvas data-g="sky" tabIndex={0} role="application" aria-label="3D model of the Milky Way. Drag or use the arrow keys to turn, scroll or use plus and minus to zoom, 0 shows the whole galaxy, slash goes to the search box, Escape goes back to the Earth." />
       <div data-g="names" aria-hidden="true" />
+      {children}
       <section data-g="card" hidden><h2 data-g="n" /><p data-g="also" /><p data-g="d" /><p data-g="s" /><p data-g="t" /></section>
       <div data-g="foot">
         <div data-g="row">

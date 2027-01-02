@@ -1,0 +1,71 @@
+/* The small games. Their own palette, the same in every theme: earth, fire, night. */
+.room { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.2vh, 22px); padding: 64px 16px 20px; background: radial-gradient(120% 90% at 50% 42%, #1b1510 0%, #0c0a09 62%, #060505 100%); color: #e9dfce; font-family: var(--fs-ui); outline: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.head { z-index: 4; position: absolute; inset: 0 0 auto 0; display: flex; align-items: center; gap: 18px; height: 60px; padding: 0 20px; }
+.head h2 { margin: 0; font-family: var(--fs-display); font-weight: 400; font-size: 26px; }
+.head p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #a99c87; }
+.leave, .go { --cut: 12px; border: 0; cursor: pointer; font: 600 15px/1 var(--fs-ui); clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%); transition: filter .15s, transform .08s; }
+.leave { margin-left: auto; height: 40px; padding: 0 26px; background: #2b241c; color: #e9dfce; }
+.go { --cut: 18px; position: relative; height: 56px; padding: 0 44px; background: #f0b766; color: #241503; font-size: 18px; overflow: hidden; }
+.go::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%); transform: translateX(-110%); animation: sweep 3.4s ease-in-out infinite; }
+.leave:hover, .go:hover { filter: brightness(1.14); }
+.leave:active, .go:active { transform: translateY(2px); }
+.leave:focus-visible, .go:focus-visible { filter: brightness(1.25); box-shadow: inset 0 0 0 3px #fff6e0; }
+@keyframes sweep { 0%, 55% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+
+.stars { display: inline-flex; gap: 3px; }
+.stars svg { width: 16px; height: 16px; fill: none; stroke: #7a6c56; stroke-width: 1.6; stroke-linejoin: round; }
+.stars svg[data-on] { fill: #f0b766; stroke: #f0b766; }
+.stars[data-big] { gap: 12px; }
+.stars[data-big] svg { width: 46px; height: 46px; animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); } to { transform: none; } }
+.round { position: absolute; left: 50%; bottom: clamp(14px, 4vh, 34px); z-index: 3; display: flex; align-items: center; gap: 30px; transform: translateX(-50%); animation: rise .35s ease-out both; }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* Brush */
+.dig { position: relative; width: min(880px, 94vw, calc((100vh - 290px) * 1.4)); aspect-ratio: 7 / 5; cursor: none; touch-action: none; }
+.dig canvas { display: block; width: 100%; height: 100%; }
+.dig[data-over] { cursor: default; }
+.picks { display: flex; gap: clamp(12px, 2.5vw, 26px); height: 132px; transition: opacity .3s; }
+.pick { width: 124px; height: 124px; padding: 15px; border: 1.5px solid #4b3f31; background: #17120e; color: #e6d9c0; cursor: pointer; transition: border-color .15s, background .15s, transform .12s; touch-action: manipulation; }
+.pick svg { display: block; width: 100%; height: 100%; }
+.pick:hover { border-color: #b99a68; background: #221a13; transform: translateY(-3px); }
+.pick:active { transform: translateY(1px); }
+.pick:focus-visible { outline: 3px solid #f0b766; outline-offset: 3px; }
+.pick[data-was='right'] { border-color: #f0b766; background: #3a2915; color: #fff2d8; }
+.pick[data-was='wrong'] { border-color: #8c3b26; animation: no .4s; }
+.picks[data-over] .pick { cursor: default; transform: none; }
+.picks[data-over] .pick:not([data-was]) { opacity: .3; }
+@keyframes no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+/* Keep the fire */
+.cave { position: absolute; inset: 0; touch-action: none; cursor: default; }
+.cave canvas { display: block; width: 100%; height: 100%; }
+.pile { position: absolute; left: 50%; bottom: clamp(10px, 3vh, 26px); z-index: 2; display: flex; justify-content: center; width: min(900px, 96vw); transform: translateX(-50%); transition: opacity .4s; }
+.pile[data-over] { opacity: 0; pointer-events: none; }
+.log { flex: 1 1 0; min-width: 0; max-width: 84px; height: 78px; margin: 0 -1px; padding: 0; border: 0; background: none; cursor: grab; transition: transform .14s, opacity .18s; touch-action: manipulation; }
+.log svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.log:hover { transform: translateY(-9px) rotate(-3deg); }
+.log:active { cursor: grabbing; }
+.log:focus-visible { outline: 3px solid #f0b766; outline-offset: -2px; }
+.log[data-used] { opacity: 0; pointer-events: none; }
+.log[data-show] { animation: lift 1.5s ease-in-out; }
+@keyframes lift { 30%, 60% { transform: translateY(-26px) rotate(-8deg); } }
+
+/* the page they are tried on */
+.try { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 30px; background: #0c0a09; color: #e9dfce; font-family: var(--fs-ui); }
+.try h1 { margin: 0; font: 400 44px/1.1 var(--fs-display); }
+.try div { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+@media (max-width: 620px) {
+  .picks { height: 96px; }
+  .pick { width: 92px; height: 92px; padding: 10px; }
+  .dig { width: min(94vw, calc((100vh - 250px) * 1.4)); }
+  .log { height: 58px; }
+  .round { gap: 16px; }
+  .stars[data-big] svg { width: 34px; height: 34px; }
+  .go { padding: 0 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go::after, .stars[data-big] svg, .round, .pick[data-was='wrong'], .log[data-show] { animation: none; }
+  .pick, .log { transition: none; }
+}

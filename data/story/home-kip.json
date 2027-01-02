@@ -1,0 +1,220 @@
+{
+ "_note": "The visit to Kip’s home (owner, 02/01/2027). ms = how long the action takes before the words. cue = what the scene does (components/story/space/Home.tsx). {scale} = the player’s own place on the Kardashev scale.",
+ "inside": [
+  {
+   "who": "scene",
+   "ms": 4000,
+   "cue": "hush"
+  },
+  {
+   "who": "kip",
+   "ms": 1750,
+   "clip": "idle-look-left",
+   "say": "It is smaller than I remember.",
+   "cue": "kip-in"
+  },
+  {
+   "who": "vex",
+   "ms": 900,
+   "clip": "jump-big",
+   "say": "It is FREEZING! I love it!",
+   "cue": "vex-in"
+  },
+  {
+   "who": "scene",
+   "ms": 2600,
+   "cue": "knocks"
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "object-tap-test",
+   "say": "Nine thousand and four.",
+   "cue": "tock-away"
+  },
+  {
+   "who": "kip",
+   "ms": 800,
+   "clip": "emotion-shy",
+   "say": "Grandma?"
+  },
+  {
+   "who": "tock",
+   "ms": 2200,
+   "clip": "silly-freeze-statue",
+   "cue": "freeze"
+  },
+  {
+   "who": "tock",
+   "ms": 900,
+   "clip": "idle-look-at-user",
+   "say": "You are late for dinner.",
+   "cue": "tock-turns"
+  },
+  {
+   "who": "kip",
+   "ms": 1800,
+   "clip": "cheer-hug",
+   "cue": "hug"
+  },
+  {
+   "who": "kip",
+   "ms": 0,
+   "clip": "emotion-guilty",
+   "say": "I heard a knock. I went up to look."
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "emote-smile",
+   "say": "Of course you did. I would have gone too."
+  },
+  {
+   "who": "kip",
+   "ms": 0,
+   "clip": "idle-curious-cock",
+   "say": "Was it you?"
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "idle-look-up",
+   "say": "No, little one. I only knock to say goodnight. That evening, something knocked back."
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "guide-offer-hint",
+   "say": "You have hands. Would you?"
+  },
+  {
+   "who": "player",
+   "ms": 5000,
+   "cue": "answer"
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "emotion-awe",
+   "say": "Nine thousand evenings. Nobody ever answered from this side."
+  },
+  {
+   "who": "scene",
+   "ms": 30000,
+   "cue": "objects"
+  },
+  {
+   "who": "orra",
+   "ms": 1900,
+   "clip": "object-measure",
+   "say": "Excuse me. I have been measuring the way here.",
+   "cue": "orra-in"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "act-write",
+   "say": "We are at {scale}. A road like this needs 1.5.",
+   "cue": "scale"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "guide-think-pose",
+   "say": "So who built it?"
+  },
+  {
+   "who": "tock",
+   "ms": 0,
+   "clip": "emote-smile",
+   "say": "Somebody polite. They knocked first."
+  },
+  {
+   "who": "tock",
+   "ms": 800,
+   "clip": "guide-wave-over",
+   "say": "Will you stay for dinner?"
+  },
+  {
+   "who": "kip",
+   "ms": 900,
+   "clip": "emotion-worried",
+   "say": "I want to know who knocked. Then I will come back."
+  },
+  {
+   "who": "tock",
+   "ms": 600,
+   "clip": "object-place-carefully",
+   "say": "Then knock when you get there. Three times. So I know.",
+   "cue": "hammer"
+  },
+  {
+   "who": "kip",
+   "ms": 0,
+   "clip": "guide-nod-correct",
+   "say": "Three times."
+  },
+  {
+   "who": "scene",
+   "ms": 3000,
+   "cue": "leave"
+  }
+ ],
+ "objects": [
+  {
+   "id": "hammer",
+   "x": 1125,
+   "y": 735,
+   "choices": [
+    "To break the ice",
+    "To say goodnight",
+    "To cook"
+   ],
+   "right": "To say goodnight",
+   "say": "Three knocks. It means: everybody is in."
+  },
+  {
+   "id": "lamp",
+   "x": 1400,
+   "y": 700,
+   "choices": [
+    "To read by",
+    "To show somebody is awake",
+    "To keep warm"
+   ],
+   "right": "To show somebody is awake",
+   "say": "One lamp in the window. So nobody swims home in the dark."
+  },
+  {
+   "id": "line",
+   "x": 735,
+   "y": 762,
+   "choices": [
+    "For fishing",
+    "For tying the door",
+    "To pull a small crab back"
+   ],
+   "right": "To pull a small crab back",
+   "say": "Kip always went up. I always held the other end."
+  }
+ ],
+ "again": [
+  {
+   "who": "tock",
+   "say": "Shoes off. I mean all eight."
+  },
+  {
+   "who": "tock",
+   "say": "I still knock. Now I know who hears it."
+  }
+ ],
+ "puzzle": {
+  "line": "That is how she knocks. Now you.",
+  "miss": "Nearly. Long, short, short.",
+  "gaps": [
+   700,
+   350
+  ],
+  "slack": 250
+ }
+}

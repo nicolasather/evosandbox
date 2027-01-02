@@ -1,0 +1,155 @@
+{
+ "_note": "The three worlds of the story (owner, 02/01/2027): names, when the way opens, and the five places of each. star = a trace of the Creator. draw = line drawing in a box of 120.",
+ "worlds": [
+  {
+   "id": "kip",
+   "name": "The Sea Below",
+   "far": "A white moon beside Jupiter.",
+   "finds": 1500,
+   "clues": 10,
+   "home": "Kip’s home",
+   "places": [
+    {
+     "id": "kip-1",
+     "draw": "<path d=\"M40 92l10-44h20l10 44\"/><path d=\"M52 44c-8-14 10-18 2-32M66 44c-6-12 12-16 4-30\" stroke=\"#ffb45a\"/><path d=\"M14 92h92\"/>",
+     "name": "The Warm Chimney",
+     "first": "A hot spring on the sea floor. The first village was built around it.",
+     "closer": "They still keep one house empty, for whoever is cold next.",
+     "star": false
+    },
+    {
+     "id": "kip-2",
+     "draw": "<path d=\"M10 62c18-20 52-24 72-8l20-12-6 20 8 16-22-8c-22 14-56 10-72-8z\"/><path d=\"M30 60h1M44 57h1M58 57h1M72 60h1\" stroke=\"#bfefff\" stroke-width=\"5\"/>",
+     "name": "The Giants’ Road",
+     "first": "They cross once a winter. They are bigger than the village, and they have lights too.",
+     "closer": "The last one always stops and looks up. Nobody knows why.",
+     "star": false
+    },
+    {
+     "id": "kip-3",
+     "draw": "<path d=\"M26 70h68M34 70l8-30 10 30M58 70l8-44 12 44\"/><path d=\"M46 30v-8M66 18v-9M86 34v-8\" stroke=\"#bfefff\"/>",
+     "name": "The Outside Knock",
+     "first": "Three marks in the ice. Every child knows them.",
+     "closer": "They were made from above. From the side where nobody lives.",
+     "star": true
+    },
+    {
+     "id": "kip-4",
+     "draw": "<path d=\"M18 56h84M28 56v34M92 56v34\"/><path d=\"M34 54l6-14 14-4 8 10-4 8zM68 54v-9h26v9\" stroke=\"#ffdca6\"/><path d=\"M14 24l92 76M104 22L18 98\" opacity=\".35\"/>",
+     "name": "The Frozen Table",
+     "first": "Deep in the ice: a stone, and a piece of wood.",
+     "closer": "There are no trees in this sea. Somebody brought it.",
+     "star": true
+    },
+    {
+     "id": "kip-5",
+     "draw": "<path d=\"M44 88h32M50 88l-6-34h32l-6 34M60 54V34\"/><path d=\"M60 34c-12-10-2-16 0-24 4 8 12 14 0 24z\" fill=\"#ffdca6\" stroke=\"#ffdca6\"/>",
+     "name": "The Lamp Nobody Lit",
+     "first": "It has been burning for as long as anyone can remember.",
+     "closer": "It points up. As if it was left on for somebody who had to find the way back.",
+     "star": true
+    }
+   ]
+  },
+  {
+   "id": "vex",
+   "name": "The Turning City",
+   "far": "A wheel the size of a city, around an orange star.",
+   "finds": 4000,
+   "clues": 11,
+   "home": "Vex’s home",
+   "places": [
+    {
+     "id": "vex-1",
+     "draw": "<circle cx=\"60\" cy=\"58\" r=\"40\"/><path d=\"M60 18v80M20 58h80\" opacity=\".4\"/><path d=\"M60 46a12 12 0 1 1-.1 0M60 58h.1\" stroke=\"#ffdca6\"/>",
+     "name": "The Still Point",
+     "first": "The middle of the city. Nothing weighs anything here.",
+     "closer": "Children are told not to jump here. All of them do.",
+     "star": false
+    },
+    {
+     "id": "vex-2",
+     "draw": "<path d=\"M18 92L46 22h28l28 70M30 62h60M38 42h44M60 22v70\"/><path d=\"M46 78h1M74 80h1M50 52h1M70 32h1\" stroke=\"#bfefff\" stroke-width=\"5\"/>",
+     "name": "The Window Mile",
+     "first": "A street made of glass. You walk on the stars.",
+     "closer": "People take their shoes off. Nobody ever told them to.",
+     "star": false
+    },
+    {
+     "id": "vex-3",
+     "draw": "<path d=\"M60 22l32 18v38L60 96 28 78V40z\" stroke=\"#bfefff\"/><circle cx=\"60\" cy=\"59\" r=\"14\"/><path d=\"M12 20h14v14H12zM94 20h14v14H94zM12 84h14v14H12zM94 84h14v14H94z\" opacity=\".5\"/>",
+     "name": "The Odd Bolt",
+     "first": "Forty million bolts hold this city together. They all have four sides.",
+     "closer": "This one has six.",
+     "star": true
+    },
+    {
+     "id": "vex-4",
+     "draw": "<path d=\"M26 92V50l34-26 34 26v42z\"/><path d=\"M50 92V68h20v24\"/><path d=\"M38 54h14M68 54h14\" stroke=\"#ffdca6\" stroke-width=\"5\"/>",
+     "name": "The House Without a Number",
+     "first": "Nobody lives here. The table is set for one.",
+     "closer": "The chair still turns a little, as if somebody just got up.",
+     "star": true
+    },
+    {
+     "id": "vex-5",
+     "draw": "<circle cx=\"60\" cy=\"58\" r=\"40\"/><path d=\"M60 58V30M60 58l-20 12\" stroke=\"#bfefff\"/><path d=\"M60 22v4M60 90v4M24 58h4M92 58h4\"/>",
+     "name": "The Late Clock",
+     "first": "Every clock in the city agrees, except this one.",
+     "closer": "It stopped when Vex jumped. Somebody held it still.",
+     "star": true
+    }
+   ]
+  },
+  {
+   "id": "orra",
+   "name": "The Golden Clouds",
+   "far": "A world with rings, and no ground at all.",
+   "finds": 8000,
+   "clues": 14,
+   "home": "Orra’s home",
+   "places": [
+    {
+     "id": "orra-1",
+     "draw": "<path d=\"M10 24c30 14 70 14 100 0\"/><path d=\"M28 31v18M60 34v24M92 31v14\"/><path d=\"M18 66q0-17 10-17t10 17zM48 78q0-20 12-20t12 20zM83 61q0-16 9-16t9 16z\" stroke=\"#ffdca6\"/>",
+     "name": "The Bell Fields",
+     "first": "Ten thousand bells on strings. You hear a storm a day before it comes.",
+     "closer": "One string has no bell. They kept it, in case it is found.",
+     "star": false
+    },
+    {
+     "id": "orra-2",
+     "draw": "<circle cx=\"60\" cy=\"58\" r=\"20\"/><path d=\"M8 74c26 14 84-8 104-32M14 66C30 74 84 54 102 40\" /><path d=\"M30 76h1M70 68h1M92 54h1\" stroke=\"#ffdca6\" stroke-width=\"5\"/>",
+     "name": "The Ring Walk",
+     "first": "Ice and dust. As wide as a world, and thinner than a house.",
+     "closer": "If you walk it all the way round, you come back older than your mother.",
+     "star": false
+    },
+    {
+     "id": "orra-3",
+     "draw": "<path d=\"M60 58c4-8 16-2 12 8-6 14-32 10-32-10 0-26 42-34 54-6 12 32-20 52-50 42C14 82 10 40 38 22\" /><circle cx=\"60\" cy=\"58\" r=\"3\" stroke=\"#bfefff\"/>",
+     "name": "The Quiet Eye",
+     "first": "The storm that took the last line of the song.",
+     "closer": "In the middle there is no wind. Only somebody humming, badly.",
+     "star": true
+    },
+    {
+     "id": "orra-4",
+     "draw": "<path d=\"M12 40h96M12 52h96M12 64h96M12 76h96\" opacity=\".5\"/><path d=\"M30 72V38M52 64V30M74 76V44\"/><ellipse cx=\"24\" cy=\"72\" rx=\"7\" ry=\"5\"/><ellipse cx=\"46\" cy=\"64\" rx=\"7\" ry=\"5\"/><ellipse cx=\"68\" cy=\"76\" rx=\"7\" ry=\"5\"/><path d=\"M92 40l12 12M104 40L92 52\" stroke=\"#bfefff\"/>",
+     "name": "The Borrowed Song",
+     "first": "A song in the archive that nobody here wrote.",
+     "closer": "It is our tune, with somebody else’s mistakes in it.",
+     "star": true
+    },
+    {
+     "id": "orra-5",
+     "draw": "<path d=\"M8 96a70 60 0 0 1 104 0\"/><path d=\"M50 62V34h3v16h20v22M50 50v22\"/><circle cx=\"92\" cy=\"26\" r=\"12\" stroke=\"#ffdca6\"/>",
+     "name": "The Listening Moon",
+     "first": "A small moon with one chair on it, facing us.",
+     "closer": "From here you can hear everyone sing. Somebody stayed until the end.",
+     "star": true
+    }
+   ]
+  }
+ ]
+}
