@@ -7,4 +7,4 @@ def enc(m): return {str(ix[t]):' '.join('.'.join(str(ix[x]) for x in r) for r in
 out={'about':'Built by tools/era-rule/build.py. Keys and numbers are positions in "ids". add = ways made for the no-time-jump rule; keep = old ways that still jump, kept only because nothing closer in time exists.',
  'ids':ids,'add':enc(o['new']),'keep':enc(o['exceptions'])}
 json.dump(out,open(DATA/'recipes.json','w'),ensure_ascii=False,separators=(',',':'))
-json.dump({'about':'Estimated years for items that carried a placeholder year. Estimates, not sourced.','years':fix,'eras':{**SAVED.get('eras',{}),**MOVED}},open(DATA/'dates.json','w'),separators=(',',':'))
+json.dump({'about':'Estimated years for items that carried a placeholder year. Estimates, not sourced.','years':fix,'eras':{**SAVED.get('eras',{}),**MOVED},'back':SAVED.get('back',{})},open(DATA/'dates.json','w'),separators=(',',':'))

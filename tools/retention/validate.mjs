@@ -73,7 +73,7 @@ if (by('effect').length !== 30) err('shop must hold 30 effects');
 for (const c of ['icon', 'effect', 'skin', 'decoration', 'theme']) if (by(c).length !== 30) err(`shop ${c}: ${by(c).length} != 30`);
 if (J('craft-fx-presets.json').length !== 48) err('48 craft success effects required');
 if (J('failure-effects.json').length < 32) err('32 failure effects required');
-if (J('easter-eggs.json').length !== 50) err('50 easter eggs required');
+if (J('easter-eggs.json').length !== 42) err('42 easter eggs required');
 if (J('achievements.json').length < 60) err('>=60 achievements required');
 if (J('scenes-extra.json').length !== 42) err('42 extra scenes required');
 if (J('global-events.json').length < 14) err('>=14 events required');

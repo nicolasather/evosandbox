@@ -5,7 +5,7 @@ import { CHARACTERS, CREW } from '@/lib/characters/registry';
 import { crewStore } from '@/lib/characters/store';
 import type { CrewSave, CrewSettings } from '@/lib/characters/types';
 
-const UNLOCK_TEXT: Record<string, string> = { vex: 'Arrives after 20 discoveries.', orra: 'Arrives when you reach the Civilization era.' };
+const UNLOCK_TEXT: Record<string, string> = { vex: 'Arrives after 20 discoveries.', orra: 'Arrives after 60 discoveries.' };
 
 function Toggle({ label, hint, checked, onChange, disabled }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   const id = useId();

@@ -328,6 +328,21 @@ describe('saving and loading the world', () => {
     expect(e2.peekWorldEvents()).toBe(0);               // nothing replays on load
   });
 
+  it('an age finished before a major moved into it stays finished: what it had opened stays open', () => {
+    // Controlled Fire belonged to the last age until 02/01/2027; a save of that time finished Fire without it
+    const e = fresh();
+    craft(e, 1, () => e.isEraOpen('settlement'));
+    e.save();
+    const raw = JSON.parse(window.localStorage.getItem('evo.sandbox.v1')!);
+    raw.order = raw.order.filter((i: string) => i !== 'controlled_fire');
+    window.localStorage.setItem('evo.sandbox.v1', JSON.stringify(raw));
+    expect(raw.world.celebrated).toContain('fire');
+    const e2 = reload();
+    expect(e2.has('controlled_fire')).toBe(false);
+    expect(e2.isEraOpen('settlement')).toBe(true);
+    expect(e2.isEraOpen('agriculture')).toBe(false);
+  });
+
   it('a save mid-era loads mid-era, still locked', () => {
     const e = fresh();
     e.combine('stone', 'stone');

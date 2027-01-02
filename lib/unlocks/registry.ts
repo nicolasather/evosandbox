@@ -59,6 +59,8 @@ export const ALL_FEATURES: Feature[] = [
   { id: 'archive',  label: 'Archive',  line: 'Everything you have kept, in one place.',                where: 'the Archive tab, top bar',   rule: { made: 8 } },
   { id: 'graph',    label: 'Graph',    line: 'See how your finds lead to one another.',                   where: 'the Graph tab, top bar',     rule: { made: 12 } },
   { id: 'quiz',     label: 'Questions', line: 'Now and then a small question comes up. A right answer can teach your hands something new.', where: 'the corner of the workspace', rule: { made: 10 } },
+  // the small secrets of the bench (owner, 02/01/2027: from the first minutes, they used to wait for the Trade era)
+  { id: 'eggs',     label: 'Secrets',  line: 'Some things on the bench respond to curiosity.',         where: 'the bench',                  rule: { made: 10 } },
   { id: 'journal',  label: 'Journal',  line: 'The story of your journey so far.',                 where: 'the Journal button, top bar', rule: { made: 14 } },
   { id: 'companion', label: 'Crew tricks', line: 'The crew now lends a hand, and sometimes gets in the way.', where: 'the bench', rule: { made: 17 } },
   { id: 'collection', label: 'Collection', line: 'Your coins, cosmetics and reactions, kept in one drawer.', where: 'the Collection button, top bar', rule: { made: 22 } },
@@ -71,7 +73,6 @@ export const ALL_FEATURES: Feature[] = [
   { id: 'museum',   label: 'Museum',   line: 'Everything humanity learned, gathered in one building.', where: 'the Museum button, top bar', rule: { era: 'agriculture' } },
   { id: 'world',    label: 'World',    line: 'The map of where each invention happened.',              where: 'the World chip, top bar',    rule: { era: 'agriculture' } },
   { id: 'trade',    label: 'Trade',    line: 'Ideas travel further than people ever did.',             where: 'the Trade button, top bar',  rule: { era: 'trade' } },
-  { id: 'eggs',     label: 'Secrets',  line: 'Some things on the bench respond to curiosity.',         where: 'the bench',                  rule: { era: 'trade' } },
   { id: 'events',   label: 'Scenarios', line: 'Occasional fictional scenarios drift past the bench. They never interrupt your work.', where: 'the bench', rule: { made: 50, era: 'science' } },
   { id: 'minpath',  label: 'Minimum Path', line: 'Find the shortest road through the recipes.',         where: 'the Minimum Path button, top bar', rule: { era: 'electric' } },
 ];

@@ -32,6 +32,13 @@ describe('the era rule', () => {
     expect(jumping.length).toBeLessThanOrEqual(STILL_JUMPING);
   });
 
+  it('keeps the things of the Stone Age in the first ages, where their pieces are', () => {
+    const late = playDb.nodes.filter(n => n.era === 'simulation' && n.ds < -10_000).map(n => n.id);
+    expect(late).toEqual([]);
+    for (const id of ['controlled_fire', 'cooking']) expect(playDb.nodes.find(n => n.id === id)!.era).toBe('fire');
+    for (const id of ['hunting', 'campfire', 'flint']) expect(playDb.nodes.find(n => n.id === id)!.era).toBe('origins');
+  });
+
   it('leaves every item four ways, one result to a pair', () => {
     const seen = new Map<string, string>();
     const short: string[] = [], twice: string[] = [];

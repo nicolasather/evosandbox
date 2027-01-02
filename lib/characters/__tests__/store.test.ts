@@ -1,3 +1,4 @@
+import { INTRODUCTIONS, introLines } from '../introductions';
 import { CREW_KEY, DEFAULT_SETTINGS, blankSave, crewStore, sanitize } from '../store';
 import { earnedCrew, ruleHolds, CHARACTERS, ERA_ORDER } from '../registry';
 
@@ -41,7 +42,7 @@ describe('crew save', () => {
 });
 
 describe('unlock rules', () => {
-  it('nobody at first, Kip after the second find, Vex at 20 discoveries, Orra on reaching the Civilization era', () => {
+  it('nobody at first, Kip after the second find, Vex at 20 discoveries, Orra at 60 or on reaching the Civilization era', () => {
     expect(earnedCrew({ made: 1, eraIndex: 0 })).toEqual([]);
     expect(earnedCrew({ made: 2, eraIndex: 0 })).toEqual(['kip']);
     expect(earnedCrew({ made: 19, eraIndex: 3 })).toEqual(['kip']);
@@ -49,6 +50,12 @@ describe('unlock rules', () => {
     const civ = ERA_ORDER.indexOf('civilization');
     expect(earnedCrew({ made: 5, eraIndex: civ })).toEqual(['kip', 'orra']);
     expect(earnedCrew({ made: 30, eraIndex: civ })).toEqual(['kip', 'vex', 'orra']);
-    expect(ruleHolds(CHARACTERS.orra.unlock, { made: 999, eraIndex: civ - 1 })).toBe(false);
+    expect(ruleHolds(CHARACTERS.orra.unlock, { made: 59, eraIndex: civ - 1 })).toBe(false);
+    expect(earnedCrew({ made: 60, eraIndex: 0 })).toEqual(['kip', 'vex', 'orra']);
+  });
+  it('Orra counts sixty things only for somebody who has made about sixty', () => {
+    expect(introLines('orra', 60)[2].text).toContain('sixty');
+    expect(introLines('orra', 3000)[2].text).not.toContain('sixty');
+    expect(introLines('kip', 3000)).toEqual(INTRODUCTIONS.kip.lines);
   });
 });

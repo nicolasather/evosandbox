@@ -1,3 +1,9 @@
+## The crew from early on (2027-01-02)
+- Orra arrives at 60 discoveries instead of waiting for Civilization (somebody who is there already keeps her). Her third line counts what was made.
+- Fifty-two things of the Stone Age, Controlled Fire, Cooked Meal and Campfire among them, had been sorted into the last age and were "too early" for thousands of finds. They are back in the first two (`back` in `data/era/dates.json`). Their ways, and the shortest paths of the online races, are the same.
+- A save that had finished the age of Fire before Controlled Fire came back to it keeps every age it had opened.
+- The secrets of the bench start at 10 discoveries, not at the age of Trade. Eight that could no longer be found are gone; 42 are left, and no goal asks for more than that.
+
 ## An arm that obeys, things side by side, breaking news from everywhere (2026-12-31, night)
 - One arm: an order moves the joints. The message runs down the nerve, the muscles that do the work swell, glow and get a gold edge, everything else goes dark, and the eye turns to where it is seen best. Each of the seven limbs moves in its own way, or says why it cannot (`lib/life/moves.ts`). The muscles that open the hand had been left out of the model by mistake (a filter for "tensor" also caught "extensor"); they are there now.
 - One goes missing: whoever is brought back comes back, with those that went with it. The numbers had grown so slowly from nothing that the page took them for settled and stopped.

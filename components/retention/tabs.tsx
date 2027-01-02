@@ -7,16 +7,18 @@ import { achievementProgress, runtime, snapshot } from '@/lib/retention/runtime'
 import { EVENTS, activeEvent, eventEligible } from '@/lib/retention/events';
 import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
-import { EGGS as ALL_EGGS } from '@/lib/retention/eggs';
+import { EGG_BY_ID, EGGS } from '@/lib/retention/eggs';
 import { SWITCHED_OFF } from '@/lib/unlocks/registry';
-import { offersAchievement, offersEgg } from '@/lib/retention/offered';
+import { offersAchievement } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
 import { RArt } from './RArt';
 import { useRetention } from './hooks';
 import { forceEvent } from './eventBridge';
 
-const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter(offersAchievement), EGGS = ALL_EGGS.filter(offersEgg);
+const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter(offersAchievement);
+/** an older save may hold secrets the game no longer has: they stay in it, but are not counted here */
+const eggsFound = (eggs: Readonly<Record<string, number>>) => Object.keys(eggs).filter(id => EGG_BY_ID[id]).length;
 
 const when = (at: number) => (at > 0 ? new Date(at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Before tracking began');
 
@@ -155,7 +157,7 @@ export function SettingsTab() {
   const [confirm, setConfirm] = useState(false);
   return (
     <div>
-      <p className="rnote mono">All of this is optional and cosmetic. Reduced-motion and mute settings are always respected. {EGGS.length} secrets exist; {Object.keys(r.eggs).length} found.</p>
+      <p className="rnote mono">All of this is optional and cosmetic. Reduced-motion and mute settings are always respected. {EGGS.length} secrets exist; {eggsFound(r.eggs)} found.</p>
       <ul className="rprefs">
         {PREF_ROWS.filter(p => !(p.k === 'npc' && SWITCHED_OFF.has('visitors')) && !(p.k === 'events' && SWITCHED_OFF.has('events'))).map(p => (
           <li key={p.k}>
@@ -164,7 +166,7 @@ export function SettingsTab() {
           </li>
         ))}
       </ul>
-      <h3 className="rh3">Secrets <span className="mono rdim">{Object.keys(r.eggs).length} of {EGGS.length}</span></h3>
+      <h3 className="rh3">Secrets <span className="mono rdim">{eggsFound(r.eggs)} of {EGGS.length}</span></h3>
       <ul className="rsecrets">
         {EGGS.map(e => (
           <li key={e.id} data-found={r.eggs[e.id] !== undefined ? '1' : '0'}>

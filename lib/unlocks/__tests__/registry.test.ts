@@ -14,7 +14,7 @@ describe('unlock rules', () => {
       expect(at(f.rule.made!).size).toBe(i + 1); // nothing else opens with it
       expect(at(f.rule.made!).has(f.id)).toBe(true);
     });
-    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline', 'explore', 'online']);
+    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'eggs', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline', 'explore', 'online']);
   });
 
   it('the Museum, Trade, Scenarios, Visitors and the questions are switched off: they never open and are nowhere listed', () => {
@@ -36,10 +36,9 @@ describe('unlock rules', () => {
     expect(at(50).has('online')).toBe(true);
   });
 
-  it('keeps the optional layer closed until its milestones', () => {
-    expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('trade') }).has('eggs')).toBe(true);
-    expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('metallurgy') }).has('eggs')).toBe(true);
-    expect(unlockedFor({ made: 0, eraIndex: ERA_IDS.indexOf('agriculture') }).has('eggs')).toBe(false);
+  it('opens the secrets of the bench after ten discoveries, whatever the era', () => {
+    expect(unlockedFor({ made: 9, eraIndex: 0 }).has('eggs')).toBe(false);
+    expect(unlockedFor({ made: 10, eraIndex: 0 }).has('eggs')).toBe(true);
   });
 
   it('opens the rest era by era and never earlier', () => {

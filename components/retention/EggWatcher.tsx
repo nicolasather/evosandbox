@@ -64,7 +64,6 @@ export function EggWatcher({ engine, active }: { engine: Engine; active: boolean
     const down = (ev: PointerEvent) => { last.current = { x: ev.clientX, y: ev.clientY }; if (live.current.active) e.pointer('down', ev.clientX, ev.clientY, plain(ev.target, ev.clientX, ev.clientY), readProbe()); };
     const move = (ev: PointerEvent) => { if (ev.pointerType === 'touch') return; last.current = { x: ev.clientX, y: ev.clientY }; if (live.current.active) e.pointer('move', ev.clientX, ev.clientY, plain(ev.target, ev.clientX, ev.clientY), readProbe()); };
     const click = (ev: MouseEvent) => e.click(ev.target instanceof Element ? ev.target : null);
-    const dbl = (ev: MouseEvent) => e.dblclick(ev.target instanceof Element ? ev.target : null);
     const over = (ev: PointerEvent) => e.hover(ev.target instanceof Element ? ev.target : null);
     const key = (ev: KeyboardEvent) => {
       const t = ev.target as HTMLElement | null;
@@ -75,7 +74,6 @@ export function EggWatcher({ engine, active }: { engine: Engine; active: boolean
     window.addEventListener('pointerdown', down, true);
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('click', click, true);
-    window.addEventListener('dblclick', dbl, true);
     window.addEventListener('pointerover', over, { passive: true });
     window.addEventListener('keydown', key, true);
     window.addEventListener('change', input, true);
@@ -88,8 +86,7 @@ export function EggWatcher({ engine, active }: { engine: Engine; active: boolean
     return () => {
       offBus(); window.clearInterval(iv); eng.current = null;
       window.removeEventListener('pointerdown', down, true); window.removeEventListener('pointermove', move);
-      window.removeEventListener('click', click, true); window.removeEventListener('dblclick', dbl, true);
-      window.removeEventListener('pointerover', over); window.removeEventListener('keydown', key, true); window.removeEventListener('change', input, true);
+      window.removeEventListener('click', click, true); window.removeEventListener('pointerover', over); window.removeEventListener('keydown', key, true); window.removeEventListener('change', input, true);
     };
   }, []);
 

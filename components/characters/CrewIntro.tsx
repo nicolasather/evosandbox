@@ -5,8 +5,9 @@ import { createPortal } from 'react-dom';
 import { claimAttention } from '@/lib/attention';
 import { playClip, type Playing } from '@/lib/characters/animator';
 import { getClip } from '@/lib/characters/clips';
-import { INTRODUCTIONS, LETTER_MS } from '@/lib/characters/introductions';
+import { INTRODUCTIONS, introLines, LETTER_MS } from '@/lib/characters/introductions';
 import { startSprings } from '@/lib/characters/physics';
+import { crewProgress } from '@/lib/characters/progress';
 import { CHARACTERS } from '@/lib/characters/registry';
 import type { CharacterId } from '@/lib/characters/types';
 import { sound } from '@/lib/sound';
@@ -30,14 +31,15 @@ export function CrewIntro({ id, reduced, landing, onDone }: {
   onDone: () => void;
 }) {
   const intro = INTRODUCTIONS[id], who = CHARACTERS[id];
+  const [lines] = useState(() => introLines(id, crewProgress.get().made));
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(0);
   const [phase, setPhase] = useState<'enter' | 'talk' | 'leave'>(reduced ? 'talk' : 'enter');
   const actor = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
-  const line = intro.lines[i];
+  const line = lines[i];
   const full = reduced || shown >= line.text.length;
-  const last = i === intro.lines.length - 1;
+  const last = i === lines.length - 1;
   const size = typeof window !== 'undefined' ? Math.round(Math.max(190, Math.min(340, Math.min(window.innerWidth * 0.62, window.innerHeight * 0.4)))) : 280;
 
   useEffect(() => claimAttention('crew-intro'), []);
@@ -154,7 +156,7 @@ export function CrewIntro({ id, reduced, landing, onDone }: {
           {/* the whole line keeps its room, so the bubble does not grow while it is written */}
           <p className="ci-line" aria-live="polite"><span className="sr">{line.text}</span><span aria-hidden="true">{line.text.slice(0, reduced ? undefined : shown)}<i>{reduced ? '' : line.text.slice(shown)}</i></span></p>
           <div className="ci-foot">
-            <span className="ci-dots" aria-hidden="true">{intro.lines.map((_, n) => <i key={n} data-on={n <= i ? '' : undefined} />)}</span>
+            <span className="ci-dots" aria-hidden="true">{lines.map((_, n) => <i key={n} data-on={n <= i ? '' : undefined} />)}</span>
             <button ref={next} type="button" className="ci-next" data-ready={full ? '' : undefined} onClick={e => { e.stopPropagation(); advance(); }}>
               {last ? intro.done : 'Next'}
             </button>

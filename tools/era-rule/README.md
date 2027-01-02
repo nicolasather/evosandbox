@@ -22,7 +22,7 @@ toàn bộ database khi game nạp, nên cách ghép từ bất kỳ file nào c
 
 ## File
 - `data/era/recipes.json`: cách ghép thay thế (`add`) và cách cũ buộc phải giữ (`keep`).
-- `data/era/dates.json`: năm ước tính cho món mang năm giữ chỗ (`years`), và giai đoạn chơi của món bị xếp lệch (`eras`).
+- `data/era/dates.json`: năm ước tính cho món mang năm giữ chỗ (`years`), giai đoạn chơi của món bị xếp lệch (`eras`), và 52 món đồ đá được trả về đúng thời đại sau khi đã ghép xong (`back`; `eras` vẫn giữ tên chúng để cách ghép và đường ngắn nhất của Online không đổi).
 - Tắt luật: đặt `NEXT_PUBLIC_ERA_RULE=off` rồi build lại.
 
 ## Soạn lại cách ghép (sau khi thêm món mới)

@@ -180,18 +180,6 @@
     "reward_animation": "little book flips"
   },
   {
-    "id": "e31",
-    "area": "narrator",
-    "trigger_idea": "Dismiss a narrator quip at the exact end of its display",
-    "reward_animation": "gentle wink portrait"
-  },
-  {
-    "id": "e32",
-    "area": "narrator",
-    "trigger_idea": "Choose rare speech and later resume normal",
-    "reward_animation": "portrait does a respectful salute"
-  },
-  {
     "id": "e33",
     "area": "narrator",
     "trigger_idea": "Trigger a first legitimate discovery following a long quiet spell",
@@ -208,36 +196,6 @@
     "area": "narrator",
     "trigger_idea": "Ask for a hint several minutes after repeated logical attempts",
     "reward_animation": "companion peers through lens"
-  },
-  {
-    "id": "e36",
-    "area": "npc",
-    "trigger_idea": "Revisit an unlocked historical conversation",
-    "reward_animation": "NPC remembers the encounter locally"
-  },
-  {
-    "id": "e37",
-    "area": "npc",
-    "trigger_idea": "Answer a historical NPC question with a cited discovery",
-    "reward_animation": "NPC displays approving animation"
-  },
-  {
-    "id": "e38",
-    "area": "npc",
-    "trigger_idea": "Bring an era-appropriate tool to an unlocked NPC",
-    "reward_animation": "tiny trade flourish"
-  },
-  {
-    "id": "e39",
-    "area": "npc",
-    "trigger_idea": "Inspect an NPC prop without opening dialogue",
-    "reward_animation": "prop reveals a decorative detail"
-  },
-  {
-    "id": "e40",
-    "area": "npc",
-    "trigger_idea": "Finish a historically verified NPC micro-quest",
-    "reward_animation": "unique short farewell"
   },
   {
     "id": "e41",
@@ -292,11 +250,5 @@
     "area": "sharing",
     "trigger_idea": "Preview a share card for a verified first discovery",
     "reward_animation": "stamp animation"
-  },
-  {
-    "id": "e50",
-    "area": "cross-mode",
-    "trigger_idea": "Complete a legitimate, comparable task in two existing modes",
-    "reward_animation": "same symbol appears in both journals"
   }
 ]

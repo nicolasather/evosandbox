@@ -57,6 +57,15 @@ export function withEraDates(db: Db): Db {
   };
 }
 
+/** 52 things of the Stone Age that STAGES had sent to the last age by mistake, and the age they belong to (02/01/2027). */
+const BACK = (datesJson as unknown as { back: Record<string, Discovery['era']> }).back;
+
+/** Put them back. Last of all, once every way is made: the ways, and the shortest paths of the online races, stay as they were. */
+export function withStagesBack(db: Db): Db {
+  if (!ERA_DATES_ENABLED) return db;
+  return { ...db, nodes: db.nodes.map(n => (BACK[n.id] ? { ...n, era: BACK[n.id] } : n)) };
+}
+
 /** Leave out every way that jumps across time, add the replacements, then work out depth and uses again. */
 export function applyEraRule(db: Db): Db {
   if (!ERA_RULE_ENABLED) return db;

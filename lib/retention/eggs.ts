@@ -1,5 +1,5 @@
 /* ============================================================================
-   EASTER EGGS (#14) — fifty small secrets, each with a REAL trigger.
+   EASTER EGGS (#14) — forty-two small secrets, each with a REAL trigger.
 
    A secret is found by doing something the game can actually observe: a gesture on the bench, a pause in a scene, a
    pattern in what you open. Nothing is guessed from a catalogue; a detector either saw it happen or it did not.
@@ -14,8 +14,6 @@ import { materialOf } from '../craft/materials';
 import { G, type GlyphId } from './glyphs';
 import { eraIndex } from './catalog';
 import { regionsFor, pointInPoly, toScene, type Region } from '../scenefx/regions';
-import { retention } from './store';
-import { NPC_BY_ID } from './npc';
 import type { RetentionEvent } from './bus';
 import type { BenchProbe } from './probe';
 
@@ -49,26 +47,19 @@ export const EGGS: readonly EggDef[] = [
   E('e18', 'scenery', 'Rest the pointer on the water for several seconds.', 'rainbow', 'pop', 'pointer', 'A rainbow glints off the water.'),
   E('e19', 'scenery', 'Once cities have risen, tap the far-left cliff edge three times.', 'hand', 'unwind', 'pointer', 'An old painted hand appears on the rock.'),
   E('e20', 'scenery', 'Rest the pointer in the bottom-right corner of the screen.', 'owl', 'peek', 'corner', 'Something small peeks out.'),
-  E('e21', 'museum', 'Open the exhibits of three different tools or machines.', 'tools', 'stamp', 'center', 'A maker’s mark is revealed.'),
-  E('e22', 'museum', 'Open and close the same exhibit twice.', 'hat', 'nod', 'center', 'The curator nods.'),
-  E('e23', 'museum', 'Open three exhibits in a row from the same field.', 'wheel', 'fade', 'center', 'A constellation of connections draws itself.'),
-  E('e24', 'museum', 'Rest the pointer on an exhibit’s date line.', 'clock', 'pulse', 'pointer', 'A tiny clock pulses.'),
-  E('e25', 'museum', 'Stay with the evidence of three different discoveries in one visit.', 'book', 'bow', 'center', 'The archivist nods.'),
+  E('e21', 'exhibits', 'Open the exhibits of three different tools or machines.', 'tools', 'stamp', 'center', 'A maker’s mark is revealed.'),
+  E('e22', 'exhibits', 'Open and close the same exhibit twice.', 'hat', 'nod', 'center', 'The curator nods.'),
+  E('e23', 'exhibits', 'Open three exhibits in a row from the same field.', 'wheel', 'fade', 'center', 'A constellation of connections draws itself.'),
+  E('e24', 'exhibits', 'Rest the pointer on an exhibit’s date line.', 'clock', 'pulse', 'pointer', 'A tiny clock pulses.'),
+  E('e25', 'exhibits', 'Stay with the evidence of three different discoveries in one visit.', 'book', 'bow', 'center', 'The archivist nods.'),
   E('e26', 'archive', 'Try three different filters in the Archive.', 'leaf', 'rise', 'pointer', 'A tiny leaf unfolds.'),
   E('e27', 'archive', 'Press T, A, G, W in that order, quickly: tour the views backwards.', 'scroll', 'unwind', 'center', 'The route line winds backwards.'),
   E('e28', 'archive', 'Open the exhibit of something from a much earlier age than yours.', 'hourglass', 'pulse', 'center', 'Old and new shimmer together.'),
   E('e29', 'archive', 'Reach a long unbroken line of discoveries behind you (forty steps).', 'needle', 'unwind', 'center', 'The thread spool unwinds.'),
   E('e30', 'archive', 'Search by a word that is only a tag of something you hold.', 'book', 'blink', 'pointer', 'A little book flips its pages.'),
-  E('e31', 'narrator', 'Click the narrator’s portrait three times, slowly.', 'eye', 'blink', 'pointer', 'The portrait winks.'),
-  E('e32', 'narrator', 'Double-click the narrator’s portrait.', 'hat', 'bow', 'pointer', 'A respectful salute.'),
   E('e33', 'narrator', 'Make a new discovery after a long quiet spell (three minutes).', 'bird', 'pop', 'center', 'The companion applauds, silently.'),
   E('e34', 'narrator', 'Come back to a saved game and reach a new era.', 'key', 'wobble', 'center', 'A brief welcome gesture.'),
   E('e35', 'narrator', 'Ask for a hint after several failed attempts.', 'lens', 'peek', 'center', 'The companion peers through a lens.'),
-  E('e36', 'npc', 'Meet the same visitor a second time.', 'tablet', 'nod', 'center', 'They remember you.'),
-  E('e37', 'npc', 'Finish the task of a historical figure.', 'scroll', 'pop', 'center', 'They approve.'),
-  E('e38', 'npc', 'Finish a visitor’s task with a tool or machine.', 'tools', 'swap', 'center', 'A tiny trade flourish.'),
-  E('e39', 'npc', 'Tap a visitor’s portrait three times without opening the dialogue.', 'kettle', 'peek', 'pointer', 'A prop reveals a decorative detail.'),
-  E('e40', 'npc', 'Finish your first visitor task.', 'plane', 'bow', 'center', 'A unique short farewell.'),
   E('e41', 'physics', 'Spin an earthen piece twice, then let it stop.', 'pot', 'spin', 'pointer', 'A swirl in the clay slip.'),
   E('e42', 'physics', 'Toss a stone and let it land.', 'clay', 'wobble', 'pointer', 'A small wobble-circle.'),
   E('e43', 'physics', 'Brush one piece three times in short strokes.', 'filings', 'twinkle', 'pointer', 'A subtle sparkle from the grain.'),
@@ -78,7 +69,6 @@ export const EGGS: readonly EggDef[] = [
   E('e47', 'menu', 'Preview several themes, then go back to the default.', 'sprout', 'nod', 'corner', 'A tiny thank-you nod.'),
   E('e48', 'timeline', 'Move slowly across three era markers in the Timeline.', 'star', 'twinkle', 'pointer', 'A timeline star appears.'),
   E('e49', 'sharing', 'Preview the share card for your very first discovery.', 'key', 'stamp', 'center', 'A stamp lands on the card.'),
-  E('e50', 'cross', 'In one day, solve a Minimum Path and make a new discovery.', 'gearwheel', 'pulse', 'center', 'The same symbol appears in both journals.'),
 ];
 export const EGG_BY_ID: Readonly<Record<string, EggDef>> = Object.fromEntries(EGGS.map(e => [e.id, e]));
 export const eggPath = (g: GlyphId) => G[g];
@@ -99,7 +89,6 @@ interface Pt { t: number; x: number; y: number }
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 const within = (arr: number[], now: number, ms: number) => arr.filter(t => now - t <= ms);
 const TAU = Math.PI * 2;
-const dayKey = () => new Date().toISOString().slice(0, 10);
 
 export class EggEngine {
   private taps: Pt[] = [];
@@ -123,7 +112,6 @@ export class EggEngine {
   private chips = new Map<string, number>();
   private eraHover = new Map<string, number>();
   private keyLog: { k: string; t: number }[] = [];
-  private portraitClicks: number[] = [];
   private dateHoverTimer = 0;
   private hubPreviews = 0;
 
@@ -141,15 +129,11 @@ export class EggEngine {
           if (this.discoveriesSeen > 0 && now - this.lastDiscoveryAt >= 180_000) env.fire('e33');
           if (eng?.resumed && eraIndex(e.era) > this.startEra) env.fire('e34');
           if (eng && eng.order.length >= 40) env.fire('e29');
-          const d = dayKey();
-          retention.bump(`x50:disc:${d}`, 0 || 1);
-          this.checkE50();
         }
         this.discoveriesSeen++; this.lastDiscoveryAt = now;
         break;
       }
       case 'attempt-fail': this.lastAct = now; this.fails.push(now); this.fails = within(this.fails, now, 300_000); break;
-      case 'minpath': if (e.solved) { retention.bump(`x50:mp:${dayKey()}`, 1); this.checkE50(); } break;
       case 'inspect': {
         const n = eng?.get(e.id);
         if (!n || !e.owned) break;
@@ -175,15 +159,9 @@ export class EggEngine {
         this.tactileChecks(e.gesture, e.itemId, e.material, now);
         break;
       }
-      case 'npc': this.npcChecks(e); break;
       case 'signal': this.signal(e.name, e.id, now); break;
       default: break;
     }
-  }
-
-  private checkE50() {
-    const d = dayKey();
-    if (retention.counter(`x50:mp:${d}`) > 0 && retention.counter(`x50:disc:${d}`) > 0) this.env.fire('e50');
   }
 
   private tactileChecks(g: string, item: string, mat: string, now: number) {
@@ -201,21 +179,6 @@ export class EggEngine {
     if (g === 'rub' && log.filter(x => x.g === 'rub' && x.item === item && now - x.t <= 4000).length >= 3) env.fire('e43');
   }
 
-  private npcChecks(e: Extract<RetentionEvent, { t: 'npc' }>) {
-    const env = this.env;
-    const def = NPC_BY_ID[e.id];
-    if (e.stage === 'met') {
-      if ((retention.get().npcs[e.id]?.visits ?? 0) >= 2) env.fire('e36');
-    }
-    if (e.stage === 'quest-done') {
-      env.fire('e40');
-      if (def?.kind === 'historical') env.fire('e37');
-      const t = retention.get().npcs[e.id]?.target;
-      const n = t ? env.engine()?.get(t) : null;
-      if (n && (n.cat === 'technology' || n.cat === 'engineering')) env.fire('e38');
-    }
-  }
-
   private signal(name: string, id: string | undefined, now: number) {
     const env = this.env;
     switch (name) {
@@ -231,7 +194,6 @@ export class EggEngine {
         break;
       }
       case 'hint': if (this.fails.length >= 4) env.fire('e35'); break;
-      case 'npc-prop': env.fire('e39'); break;
       case 'hub-close': if (id === 'idle') env.fire('e46'); break;
       case 'hub-preview': this.hubPreviews++; break;
       case 'theme-default': if (this.hubPreviews >= 3) env.fire('e47'); this.hubPreviews = 0; break;
@@ -267,18 +229,7 @@ export class EggEngine {
       const recent = [...this.chips.values()].filter(t => now - t < 20_000).length;
       if (recent >= 3) this.env.fire('e26');
     }
-    if (el?.closest('.nar-portrait')) {
-      this.portraitClicks = within([...this.portraitClicks, now], now, 9000);
-      const p = this.portraitClicks;
-      if (p.length >= 3 && p.slice(-3).every((t, i, a) => i === 0 || (t - a[i - 1] >= 450 && t - a[i - 1] <= 2800))) this.env.fire('e31');
-    }
-    if (el?.closest('[data-npc-portrait]')) {
-      this.npcTaps = within([...this.npcTaps, now], now, 5000);
-      if (this.npcTaps.length >= 3) { this.signal('npc-prop', undefined, now); this.npcTaps = []; }
-    }
   }
-  private npcTaps: number[] = [];
-  dblclick(el: Element | null) { if (el?.closest('.nar-portrait')) this.env.fire('e32'); }
   hover(el: Element | null) {
     const now = this.env.now();
     window.clearTimeout(this.dateHoverTimer);

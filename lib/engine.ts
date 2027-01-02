@@ -105,6 +105,8 @@ export interface RecipeView {
   /** Set for a way of working one thing. */
   action: ActionId | null;
 }
+/** Majors that now belong to an earlier age than they used to (02/01/2027): a save may have finished that age without them. */
+const MAJORS_MOVED = ['controlled_fire'];
 const NO_HINT: HintState = { target: null, custom: false };
 
 /** M5: what Engine.addRuntimeItem needs. The 2D art is registered separately (lib/glyphs registerRuntimeArt). */
@@ -1612,6 +1614,9 @@ export class Engine {
       this.celebrated = new Set((w.celebrated ?? []).filter(e => this.eraIndex[e] !== undefined));
       const f = Number(w.floor);
       this.eraFloor = Number.isFinite(f) ? Math.max(0, Math.min(this.db.eras.length - 1, Math.floor(f))) : 0;
+      // an age finished before a major moved into it stays finished: the ages it had opened stay open
+      const held = new Set(valid), then = new Set([...valid, ...MAJORS_MOVED]);
+      for (const e of this.celebrated) if (!this.world.eraComplete(e, held) && this.world.eraComplete(e, then)) this.eraFloor = Math.max(this.eraFloor, Math.min(this.db.eras.length - 1, this.eraIndex[e] + 1));
       return;
     }
     const held = new Set(valid);

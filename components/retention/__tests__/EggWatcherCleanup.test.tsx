@@ -5,7 +5,7 @@ import { EggWatcher } from '../EggWatcher';
 
 /* The Easter-egg watcher listens to the whole window. Once it leaves the bench, every listener it added must be removed. */
 describe('EggWatcher cleanup', () => {
-  const EVENTS = ['pointerdown', 'pointermove', 'click', 'dblclick', 'pointerover', 'keydown', 'change'];
+  const EVENTS = ['pointerdown', 'pointermove', 'click', 'pointerover', 'keydown', 'change'];
 
   it('removes every window listener it adds when unmounted', () => {
     const add = jest.spyOn(window, 'addEventListener');

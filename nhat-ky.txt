@@ -95,3 +95,4 @@
 2027-01-01 16:50 | INFO→FIXED | lag 01/01 | Đã lên web. Thẻ trạng thái trên <html> thay cho :has() bị thiếu ở tab Online: đã thêm. Nhân vật vẽ và đo 30 lần/giây. Đo trên máy anh: đứng yên thường 45-60 hình/giây (trước 10-12), chưa đạt 120.
 2027-01-01 16:50 | INFO | góp ý 5 ngày 01/01 | Chữ thẻ phát minh và Era complete lớn hơn; dòng còn bao nhiêu lần ghép; đủ 40 món tự sang Explore; Journal đầy hơn; sửa đĩa tròn trên người nhân vật đỏ (mã clipPath trùng). jest 83 bộ, 736 test đạt; tsc đạt.
 2027-01-01 16:50 | INFO | bảng xếp hạng | Anh Tuấn duyệt chữ Privacy/Terms; đăng nguyên văn, bật BOARD_ON. Tên 4 ký tự đổi sang toàn chữ cái cho đúng câu chữ.
+2027-01-02 08:00 | INFO→FIXED | cốt truyện đợt 0 | 52 món đồ đá về đúng thời đại (cách ghép và đường ngắn nhất không đổi), Orra tới ở món 60, easter egg từ món 10, gỡ 8 cái hỏng (còn 42). Save đã qua Fire mà chưa có Controlled Fire vẫn giữ thời đại đã mở.

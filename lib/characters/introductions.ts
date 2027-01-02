@@ -2,7 +2,7 @@
    (components/characters/CrewIntro.tsx), so the lines are short and each one says one thing. `clip` is what it does while it says it. */
 import type { CharacterId } from './types';
 
-export interface IntroLine { text: string; clip: string }
+export interface IntroLine { text: string; clip: string; /** said instead once the player has made more than `late` things */ late?: { over: number; text: string } }
 export interface Introduction {
   /** How it comes on: up over the bottom edge, down from above, or drifting in. */
   enter: 'climb' | 'drop' | 'drift';
@@ -37,12 +37,16 @@ export const INTRODUCTIONS: Record<CharacterId, Introduction> = {
     lines: [
       { text: 'Good evening. Please, do not get up.', clip: 'guide-wave-over' },
       { text: 'I am Orra. I float, I read, and I write everything down. With footnotes.', clip: 'object-inspect-close' },
-      { text: 'You have built cities. Statistically, that is rather rare.', clip: 'emotion-delighted' },
+      { text: 'You have made sixty things. I counted them. Twice.', clip: 'emotion-delighted', late: { over: 69, text: 'You have made a great many things. I counted them. Twice.' } },
       { text: 'Carry on. I shall hover nearby and take notes.', clip: 'cheer-two-arm' },
     ],
     done: 'Nice to meet you, Orra',
   },
 };
+
+/** What it says to a player who has made this many things. */
+export const introLines = (id: CharacterId, made: number): IntroLine[] =>
+  INTRODUCTIONS[id].lines.map(l => (l.late && made > l.late.over ? { ...l, text: l.late.text } : l));
 
 /** How long one letter takes to appear, ms. */
 export const LETTER_MS = 26;

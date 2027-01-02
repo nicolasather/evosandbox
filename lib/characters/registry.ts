@@ -8,6 +8,7 @@ export interface UnlockRule {
   /** 'start' = present from the first playable moment; otherwise a pure function of real progress. */
   kind: 'start' | 'made' | 'era';
   made?: number;
+  /** With 'made': reaching this era is enough as well. */
   era?: string;
 }
 
@@ -53,7 +54,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
   },
   orra: {
     id: 'orra', name: 'Orra', role: 'Researcher', tagline: 'Floats, reads, knows the footnotes.',
-    unlock: { kind: 'era', era: 'civilization' }, home: 0.82,
+    unlock: { kind: 'made', made: 60, era: 'civilization' }, home: 0.82,
     retarget: { ax: 0.7, ay: 0.7, ar: 0.6, as: 0.7, speed: 1.35, easing: 'cubic-bezier(.45,0,.2,1)', base: { y: -4 } },
     affinity: { observe: 1.5, think: 1.5, hint: 1.5, complete: 1.3, locked: 1.2, look: 1.2, 'crew-help': 1.4, progress: 1.2 },
   },
@@ -68,12 +69,12 @@ export interface CrewProgress { made: number; eraIndex: number }
 
 export function ruleHolds(rule: UnlockRule, p: CrewProgress): boolean {
   if (rule.kind === 'start') return true;
-  if (rule.kind === 'made') return p.made >= (rule.made ?? Infinity);
+  if (rule.kind === 'made' && p.made >= (rule.made ?? Infinity)) return true;
   const need = ERA_ORDER.indexOf((rule.era ?? '') as (typeof ERA_ORDER)[number]);
   return need >= 0 && p.eraIndex >= need;
 }
 
-/** Which creatures real progress has earned. Kip after the second find (the first moments belong to the bench alone); Vex at 20 discoveries; Orra on reaching the Civilization era. */
+/** Which creatures real progress has earned. Kip after the second find (the first moments belong to the bench alone); Vex at 20 discoveries; Orra at 60 (owner, 02/01/2027: all three are met early), or on reaching Civilization, as before, so nobody who has met her loses her. */
 export function earnedCrew(p: CrewProgress): CharacterId[] {
   return CREW.filter(c => ruleHolds(c.unlock, p)).map(c => c.id);
 }

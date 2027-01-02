@@ -12,7 +12,7 @@ import { REACTION_STATES } from './reactions';
 import { withExpansion } from '../expansion';
 import { altRoutesFile, type ApprovedAltRoute } from './altRoutes';
 export type { ApprovedAltRoute };
-import { applyEraRule, withEraDates } from '../era-rule';
+import { applyEraRule, withEraDates, withStagesBack } from '../era-rule';
 import { applyNameFix } from '../name-fix';
 import { applyRenamed } from '../name-fix/renamed';
 import { applyEarly } from '../name-fix/early';
@@ -86,4 +86,4 @@ export const processingData: ProcessingData = { ...withFill, states: [...withFil
 /** The database as the game plays it: authored data plus the processing layer. Built once. */
 /** No recipe in it may jump across time (lib/era-rule). */
 /** The ages ahead are told apart at the very end (lib/ages). */
-export const playDb: Db = withAges(applyEarly(applyRenamed(applyNameFix(applyEraRule(applyProcessing(baseDb, processingData))))));
+export const playDb: Db = withAges(withStagesBack(applyEarly(applyRenamed(applyNameFix(applyEraRule(applyProcessing(baseDb, processingData)))))));

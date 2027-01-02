@@ -405,3 +405,11 @@ Secrets: never commit real keys. Copy `.env.example` to `.env.local` and set val
 - **Test:** `npx jest lib/online` và `NODE_OPTIONS=--experimental-vm-modules npx jest -c jest.db.config.js lib/online`.
 - **Gỡ bỏ:** bỏ nhánh `online` trong `components/Sandbox.tsx`, `components/TopBar.tsx`, `next.config.ts`; trên Supabase xóa function `online`, bảng `online_matches`, `online_crowds`, `online_crowd_seats` và các hàm `online_*`.
 - **Chưa mở công khai:** chờ xác định giấy phép theo Nghị định 147/2024/NĐ-CP.
+
+## Cốt truyện (từ 02/01/2027, đang làm theo từng đợt)
+
+Kip, Vex và Orra lần lượt nhờ người chơi tìm đường về nhà, tới món 10.000 thì gặp Creator. Chặng nào chưa xong trọn thì ẩn, người chơi không thấy.
+
+- **Dữ liệu:** `data/story/` (nhịp, lời thoại, manh mối, mốc). **Code:** `lib/story/`, hình ở `components/story/`.
+- **Đợt 0 (đã có):** ba nhân vật tới sớm (Kip món 2, Vex món 20, Orra món 60; `lib/characters/registry.ts`). Easter egg bật từ món 10 (`lib/unlocks/registry.ts`), còn 42 cái. 52 món đồ đá đã về đúng hai thời đại đầu (`back` trong `data/era/dates.json`). Controlled Fire nay thuộc thời đại Fire: save đã qua Fire mà chưa có món này vẫn giữ mọi thời đại đã mở (`MAJORS_MOVED` trong `lib/engine.ts`).
+- **Kiểm:** `npx jest lib/era-rule lib/unlocks lib/characters lib/retention lib/world`
