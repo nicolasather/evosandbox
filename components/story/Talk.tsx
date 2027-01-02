@@ -26,7 +26,7 @@ const HEX = <svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,4 38
 
 export function Talk({ rows, done, marked = false, onDone }: { rows: readonly Row[]; /** the last button */ done: string; /** the six-sided marks were found before */ marked?: boolean; onDone: () => void }) {
   const calm = prefersReducedMotion(), lines = rows.filter(r => r.say), cast = ORDER.filter(c => rows.some(r => r.who === c));
-  const [i, setI] = useState(0), [shown, setShown] = useState(0), [on, setOn] = useState(calm), [leaving, setLeaving] = useState(false), [marks, setMarks] = useState<readonly string[]>(marked ? ORDER : []);
+  const [i, setI] = useState(0), [shown, setShown] = useState(0), [on, setOn] = useState(calm), [leaving, setLeaving] = useState(false), [marks, setMarks] = useState<readonly string[]>(marked ? ['kip'] : []);
   const { els, act, move } = useCast(calm), next = useRef<HTMLButtonElement>(null), over = useRef(false), end = useRef(onDone); useEffect(() => { end.current = onDone; });
   const line = lines[i], text = line?.say ?? '', who = (ORDER.includes(line?.who as CharacterId) ? line.who : 'kip') as CharacterId, full = calm || shown >= text.length, last = i === lines.length - 1;
   const [size] = useState(() => (typeof window === 'undefined' ? 260 : Math.round(Math.max(130, Math.min(cast.length > 1 ? 250 : 320, (window.innerWidth * 0.86) / cast.length, window.innerHeight * 0.38)))));

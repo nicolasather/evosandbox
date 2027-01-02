@@ -95,6 +95,7 @@ export default function MethodPage() {
           <li>Languages: <a href="https://glottolog.org">Glottolog 5.4</a> (Hammarström, Forkel, Haspelmath and Bank) for names, places, families and whether anybody still speaks them; <a href="https://asjp.clld.org">ASJP 21</a> (Wichmann, Holman and Brown) for the words, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The short stories are our own words.</li>
           <li>Climates: the Köppen-Geiger map of Kottek and others, 2006. Countries and coasts: Natural Earth. Time zones: tz-lookup. Which animals live in a place is simplified to a few chains for each climate.</li>
           <li>People: bodies and clothes from MakeHuman (CC0), changed. Spacecraft, asteroids and craters: NASA. Some objects: the glTF samples of the Khronos Group (CC0).</li>
+          <li>Who is more famous: the popularity index of <a href="https://pantheon.world">Pantheon</a> by Datawheel, update of 2020, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shortened to 420 people who are no longer alive.</li>
           <li>Animals in the hall: the name of the maker stands under each.</li>
         </ul>
       </section>

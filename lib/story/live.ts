@@ -48,6 +48,6 @@ export function gameClue(id: GameId, now: boolean): Clue | null {
   const c = dueAt(id, story.get(), live.where()); if (!c) return null; const g = story.game(id);
   return now || (firstOf(c) && (g.best >= 5 || g.wins > 0)) ? c : null;
 }
-export type Talk = 'first' | 'five' | 'ten' | 'twenty' | 'lost' | 'missed' | 'record' | 'won' | 'again' | 'tale';
+export type Talk = 'first' | 'five' | 'ten' | 'twenty' | 'lost' | 'missed' | 'record' | 'won' | 'again' | 'tale' | 'copy';
 /** said by the crew when one is back at the bench; only the last thing counts */
 let back: Talk | null = null; export const talkback = { say: (t: Talk) => { back = t; }, take: () => { const t = back; back = null; return t; }, peek: () => back };

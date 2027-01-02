@@ -16,7 +16,11 @@ import { AMBIENT, beatOf, clueOf, GAME_LINES, GATE_LINES, stretchOf, TALES, type
 import { SHOWS, showRows } from '@/lib/story/shows';
 import { stageOf, story, type WorldId } from '@/lib/story/store';
 import { WORLDS } from '@/lib/story/worlds';
+import { characterBus } from '@/lib/characters/bus';
+import { play as sfx } from '@/lib/craft/audio';
 import { After, Waiting } from './After';
+import { Doors } from './Doors';
+import css from './story.module.css';
 import { EARTH_TAB, flashTab, Line, Meet } from './Meet';
 import { Sights } from './Sights';
 import { Talk } from './Talk';
@@ -99,7 +103,7 @@ export function StoryLayer({ engine, made, playing, view, covered, attention }: 
       // something that was made, or brought out, means something to one of them
       const lying = new Set(readProbe()?.bodies.filter(x => !x.temp).map(x => x.itemId)), q = h && lying.size ? [...lying].map(x => itemClue(x, w)).find(Boolean) : null; if (q && !c.free) { setScene({ k: 'meet', clue: q, rows: rowsOf(q), item: clueOf(q)!.what }); return; }
       if (c.free && lying.size) { const f = [...lying].map(x => itemClue(x, w)).find(Boolean); if (f) { setScene({ k: 'meet', clue: f, rows: rowsOf(f), item: clueOf(f)!.what }); return; } }
-      const game = talkback.take(); if (game) { const g = GAME_LINES[game]; say(g.who, g.say); return; }
+      const game = talkback.take(); if (game) { const g = game === 'copy' ? GATE_LINES.copy : GAME_LINES[game]; say(g.who, g.say); return; }
       // help: the button that leads there knocks; then somebody says a word
       if (h && !c.free && s.hint.id === h.id && s.hint.step >= 1) { if (k.flashed !== h.id) { k.flashed = h.id; flashTab(h.kind === 'look' ? WAY[h.what] ?? EARTH_TAB : h.kind === 'game' ? '#games-btn' : '#rail'); return; } if (s.hint.step >= 2 && !s.told.includes(`hint-${h.id}`) && h.hint && hinted2 !== h.id) { hinted2 = h.id; say({ K: 'kip', V: 'vex', O: 'orra', C: 'orra' }[h.id[0]]!, h.hint); return; } }
       const at = stageOf(s); if (at && !s.ending && !c.free && t - (k.chat ||= t) > CHAT) { k.chat = t; const l = AMBIENT[at], a = l[Math.floor(Math.random() * l.length)]; say(a.who, a.say); }
@@ -112,10 +116,21 @@ export function StoryLayer({ engine, made, playing, view, covered, attention }: 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!broken || !scene) return; if (scene.k === 'meet' && scene.n !== undefined) { const k = String(scene.n), n = (story.get().broken[k] ?? 0) + 1; story.set({ broken: { ...story.get().broken, [k]: n } }); if (n >= 3) after(scene.n, false); } setScene(null); }, [after, broken, scene]);
 
+  // from the eighth scene on Vex and Orra wear the mark too, everywhere
+  const marked = save.beats.includes(8); useEffect(() => { document.documentElement.toggleAttribute('data-six', marked); }, [marked]);
+  // since something knocked back: whoever presses Kip hears the three knocks, and the answer
+  const [back, setBack] = useState<{ x: number; y: number; n: number } | null>(null);
+  useEffect(() => { let t: number[] = []; const off = characterBus.on(e => {
+    if (!/^character-(click|keyboard-activate)$/.test(e.id) || e.payload?.characterId !== 'kip' || !story.get().beats.includes(5) || now.current.scene || now.current.view !== 'work') return;
+    const r = document.querySelector('[data-char="kip"] .crew-hit')?.getBoundingClientRect(); if (!r) return; t.forEach(x => window.clearTimeout(x));
+    setBack({ x: r.left + r.width / 2, y: r.bottom - 4, n: e.at }); t = [0, 700, 1050, 2400, 3100, 3450].map((d, i) => window.setTimeout(() => sfx('knock', { vol: i > 2 ? 0.35 : 0.8, rate: i > 2 ? 0.45 : 0.7 }), d)); t.push(window.setTimeout(() => setBack(null), 4600));
+  }); return () => { off(); t.forEach(x => window.clearTimeout(x)); }; }, []);
+
   const end = useCallback(() => setScene(null), []), close = stageUi.close;
   const beat = act?.k === 'beat' ? beatOf(act.n) : null, tale = act?.k === 'tale' ? TALES[act.i] : null;
   return <>
-    <Sights />
+    <Sights /><Doors finds={made} />
+    {back && <span key={back.n} className={css.back} style={{ left: back.x, top: back.y }} aria-hidden="true">{[0, 700, 1050, 2400, 3100, 3450].map((d, i) => <i key={d} data-far={i > 2 || undefined} style={{ ['--d' as string]: `${d}ms` }} />)}</span>}
     {scene?.k === 'talk' && <Talk key={scene.n} rows={scene.rows} done={scene.done} marked={save.beats.includes(8)} onDone={() => { const n = scene.n; setScene(null); after(n, true); }} />}
     {scene?.k === 'meet' && !broken && <Meet key={scene.clue ?? scene.n} rows={scene.rows} item={scene.item} paper={scene.paper} onFail={end} onDone={() => { const q = scene; setScene(null); if (q.n !== undefined) after(q.n, false); if (q.clue) { story.set({ said: [...story.get().said, q.clue] }); foundClue(q.clue); clock.current.spoke = Date.now(); } }} />}
     {scene?.k === 'line' && !broken && <Line key={scene.text} who={scene.who} text={scene.text} onDone={end} />}

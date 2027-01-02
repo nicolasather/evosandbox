@@ -355,3 +355,5 @@
 :root[data-theme="pixel"] .ci-line{font-size:clamp(17px,2vw,22px);line-height:1.5;min-height:3em}
 /* an open exhibit is read: the crew walks behind it */
 :root.panel-open .crew-lane{z-index:5}
+/* the six-sided mark on Vex and Orra, from the eighth scene of the story on (components/story/StoryLayer.tsx) */
+.crew-six { display: none; fill: #0006; stroke: #ffe3a8; stroke-width: 1; } [data-six] .crew-six { display: inline; }

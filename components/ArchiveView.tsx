@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoors } from '@/lib/story/doors';
 import { useMemo, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import { Count } from './Count';
@@ -77,6 +78,7 @@ export function ArchiveView({
   const [filter, setFilter] = useState<Filter>('all');
   const [era, setEra] = useState<string | null>(null);
   /** the figures at the top run up from nothing each time the tab is opened */
+  useDoors('famous brush', active);
   const [opens, setOpens] = useState(active ? 1 : 0), [was, setWas] = useState(active);
   if (was !== active) { setWas(active); if (active) setOpens(n => n + 1); }
   /** which of the two lists of filters is unfolded: never both, and none until it is asked for */

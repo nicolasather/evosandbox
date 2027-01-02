@@ -1,6 +1,7 @@
 'use client';
 
 import { useSight } from '@/lib/story/live';
+import { useDoors } from '@/lib/story/doors';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { svg } from '@/lib/glyphs';
@@ -59,6 +60,7 @@ export function GraphView({
   const uses = useMemo(() => usesOf(routes), [routes]);
   /** What the player chose here; the open exhibit until then. Null = nothing traced. */
   /** the whole graph was asked for: for a while it is all in view */
+  useDoors('reverse connect', active);
   const [wide, setWide] = useState(0); useEffect(() => { if (!wide) return; const t = window.setTimeout(() => setWide(0), 9000); return () => window.clearTimeout(t); }, [wide]); useSight('graph', active && wide > 0);
   const [picked, setPicked] = useState<string | null>(focusId);
   const [seenFocus, setSeenFocus] = useState(focusId);

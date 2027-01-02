@@ -45,6 +45,10 @@ export default function NoticePage() {
           The insides of animals are fitted from real organs of one body and simplified, and so are the food chains: a living forest has
           thousands of kinds. The lights on the galaxy in &ldquo;Why is it so quiet?&rdquo; are ideas at play. Nobody has found anybody there.
         </p>
+        <p>
+          Kip, Vex and Orra, their homes, their families and whoever sat at the table before you are a story made up for this game. Europa, the
+          rings of a turning city and the clouds of a gas world are real ideas; nobody is known to live there.
+        </p>
         <p>How the sources were chosen, and whose work is in the models, is on <DocLink href="/method">the method page</DocLink>.</p>
       </section>
       <section>

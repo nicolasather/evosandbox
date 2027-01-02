@@ -202,7 +202,7 @@ function Vex() {
         <g data-joint="tail"><Spring kind="tail" pivot={[50, 68]}>{img('v_tail', 49, 38, 31)}</Spring></g>
         <Blow as="armL"><Arm side="L" at={[38, 44]} tip={[30, 71]}>{img('v_armL', 24, 42, 17)}</Arm></Blow>
         <Blow as="armR"><Arm side="R" at={[62, 44]} tip={[70, 71]}>{img('v_armR', 59, 42, 17)}</Arm></Blow>
-        <Bulge fill="#b8323c" edge="#3a0f18" /><Blow as="skin"><g className="skin">{img('v_torso', 38, 37, 24)}</g></Blow>
+        <Bulge fill="#b8323c" edge="#3a0f18" /><Blow as="skin"><g className="skin">{img('v_torso', 38, 37, 24)}<path className="crew-six" d="M50 55l4 2.3v4.6l-4 2.3-4-2.3v-4.6z" /></g></Blow>
         <Blow as="head"><g data-joint="head">
           <Spring kind="coil" pivot={[54, 14]}>{img('v_antenna', 52, -3, 12)}<Rotor x={60} y={-3} /></Spring>
           <g className="skin">{img('v_head', 36, 11, 28)}</g>
@@ -252,7 +252,7 @@ function Orra() {
       <g data-body=""><g data-joint="body">
         <Blow as="armL"><Arm side="L" at={[24, 48.5]} tip={[17, 72]}>{img('o_armL', 13, 47, 12)}</Arm></Blow>
         <Blow as="armR"><Arm side="R" at={[76, 48.5]} tip={[83, 72]}>{img('o_armR', 75, 47, 12)}</Arm></Blow>
-        <Bulge fill="#5fb6c9" edge="#0f3d52" /><Blow as="skin"><g className="skin">{img('o_dome', 21, 21, 58)}</g></Blow>
+        <Bulge fill="#5fb6c9" edge="#0f3d52" /><Blow as="skin"><g className="skin">{img('o_dome', 21, 21, 58)}<path className="crew-six" d="M32 41l4 2.3v4.6l-4 2.3-4-2.3v-4.6z" /></g></Blow>
         <Blow as="head"><g data-joint="head">
           <Spring kind="crown" pivot={[50, 24]}>{img('o_crown', 39, 9, 22)}</Spring>
           <g className="sx sx-cold">{mid('st_cold', 50, 28, 40)}</g>

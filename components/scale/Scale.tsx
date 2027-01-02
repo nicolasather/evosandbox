@@ -8,6 +8,7 @@ import { bringAll } from './files';
 import { createJourney, type Journey, type Tag } from './journey';
 import css from './Scale.module.css';
 import { Store } from './stock';
+import { useDoors } from '@/lib/story/doors';
 
 /* FROM THE PLANCK LENGTH TO WHAT LIES OUTSIDE (owner, 31/12/2026): one thing at a time, with what there is to know beside it. It opens at once: the files have
    come in the background, and each model is built when one comes near it. Words and sizes: tools/scale/things. What is measured and what is only thought: /notice. */
@@ -48,6 +49,7 @@ export function Scale({ onClose }: { onClose: () => void }) {
     const d = ({ ArrowRight: 1, ArrowUp: 1, PageUp: 10, ArrowLeft: -1, ArrowDown: -1, PageDown: -10, Home: -9999, End: 9999 } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); if (!sideNow.current) by(d); } };
     window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [by, onClose, open]);
   useEffect(() => { if (open) look.current?.focus(); }, [open]);
+  useDoors('bigger');
   const said = useDeferredValue(word.trim().toLowerCase()), found = useMemo(() => { if (!open) return []; const l = named(shown, said); return said && l.length < 6 ? [...l, ...shown.filter(n => !l.includes(n) && THINGS[n].t.toLowerCase().includes(said))] : l; }, [open, said, shown]);
   const chosen = side && [...side].sort((a, b) => THINGS[a].m - THINGS[b].m), least = chosen ? THINGS[chosen[0]] : null, pickOne = (n: number) => { if (side) put(n); else go(n); setOpen(false); };
   const t = THINGS[i], at = nearest(shown, i), down = shown[at] < i ? THINGS[shown[at]] : THINGS[shown[at - 1]], next = shown[at] > i ? THINGS[shown[at]] : THINGS[shown[at + 1]];

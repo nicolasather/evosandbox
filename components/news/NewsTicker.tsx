@@ -1,5 +1,6 @@
 'use client';
 import { useSight } from '@/lib/story/live';
+import { useDoors } from '@/lib/story/doors';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Engine } from '@/lib/engine';
@@ -174,6 +175,7 @@ export function NewsTickerView({ events, active, room, year = 0, bench = null, a
     return () => window.removeEventListener('keydown', onKey, true);
   }, [open]);
 
+  useDoors('joke', open);
   useSight('ticker', on && !alarm && !open);
   if (!on) return null;
   return (

@@ -1,5 +1,6 @@
 'use client';
 import { useSight } from '@/lib/story/live';
+import { useDoors } from '@/lib/story/doors';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { aloud, bringAll, colourOf, count, FAMILY, familyName, find, kinOf, landName, PICKS, STATES, STORIES, type All, type State, type Tongue } from '@/lib/language/all';
 import { createTongues, type Globe, type Tag } from './globe3d';
@@ -44,6 +45,7 @@ export function Languages({ onClose }: { onClose: () => void }) {
     g.paint(t => [view === 'state' ? STATES[t.state].c : t.fam >= 0 ? hue[t.fam] : '#f4ecd8', has(t) ? 1 : view === 'word' ? 0 : 0.1]);
     const first = new Map([...PICKS[0].of, ...Object.keys(STORIES)].map((k, i) => [k, i])), rank = (t: Tongue) => (t.story ? (first.get(t.story) ?? 300) : 1000 + ((t.i * 7919) % 5000)); g.wish(a.list.filter(has).sort((p, r) => rank(p) - rank(r)).map(t => t.i), view === 'word');
   }, [a, view, fam, st, word, state]);
+  useDoors('hello echo');
   useSight('silent', view === 'state' && state === 'go', () => box.current?.getBoundingClientRect());
   const hits = useMemo(() => (a ? find(a, q) : []), [a, q]), choose = (t: Tongue) => { setPick(t); setQ(''); }, byStory = useMemo(() => new Map(a?.list.filter(t => t.story).map(t => [t.story, t]) ?? []), [a]), about = fam !== null && a ? a.families[fam] : null;
   return (

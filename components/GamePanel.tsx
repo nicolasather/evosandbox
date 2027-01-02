@@ -1,6 +1,7 @@
 'use client';
 
 import { OtherGame } from '@/components/story/Traces';
+import { talkback } from '@/lib/story/live';
 import { useEffect, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { asideSince, bringBack, fileName, gameAsText, openFile, type FileResult } from '@/lib/save/file';
@@ -27,6 +28,7 @@ export function GamePanel({ open, engine, onClose }: { open: boolean; engine: En
     try {
       const url = URL.createObjectURL(new Blob([await gameAsText()], { type: 'application/json' })), a = document.createElement('a');
       a.href = url; a.download = fileName(); document.body.append(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      talkback.say('copy');
     } catch { setBad({ ok: false, title: 'The file was not saved', cause: 'The browser would not hand over the game or write the file.', fix: 'Allow downloads for this page and try again. Your game itself is safe.' }); }
     setBusy(false);
   };
