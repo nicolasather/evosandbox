@@ -1,5 +1,6 @@
 /* Typed views over the checked-in retention catalogues (data/retention/*.json). Static data only. */
 import achievementsJson from '../../data/retention/achievements.json';
+import storyJson from '../../data/story/achievements.json';
 import shopJson from '../../data/retention/cosmetic-shop.json';
 import dailyJson from '../../data/retention/daily-microgames.json';
 import type { EraId } from '../types';
@@ -11,25 +12,27 @@ export const eraIndex = (e: string) => ERA_ORDER.indexOf(e as EraId);
 
 export type AchievementTrigger =
   | 'unique_discovery' | 'era_reached' | 'unique_route_count' | 'museum_unique_exhibits'
-  | 'daily_unique_dates_completed' | 'easter_unique_count' | 'npc_unique_encounters';
+  | 'daily_unique_dates_completed' | 'easter_unique_count' | 'npc_unique_encounters'
+  /** the story, runs of right answers, rounds won and the tales of the Daily (data/story/achievements.json) */
+  | 'story' | 'streak' | 'round' | 'tales';
 
 export interface AchievementDef {
   id: string; trigger: AchievementTrigger; threshold: number; target?: string;
-  name: string; description: string; coins: number;
+  name: string; description: string;
 }
-export const ACHIEVEMENTS: readonly AchievementDef[] = (achievementsJson as Array<Record<string, unknown>>).map(a => ({
+export const ACHIEVEMENTS: readonly AchievementDef[] = [...achievementsJson as Array<Record<string, unknown>>, ...storyJson as Array<Record<string, unknown>>].map(a => ({
   id: String(a.id), trigger: a.trigger as AchievementTrigger,
   threshold: typeof a.threshold === 'number' ? a.threshold : 1,
   target: typeof a.target === 'string' ? a.target : undefined,
-  name: String(a.name), description: String(a.description), coins: Number(a.coins),
+  name: String(a.name), description: String(a.description),
 }));
 
 export interface CosmeticDef {
-  id: string; category: CosmeticCategory; name: string; cost: number;
+  id: string; category: CosmeticCategory; name: string;
   rarity: 'common' | 'uncommon' | 'rare'; motif: string; defaultUnlocked: boolean;
 }
 export const SHOP: readonly CosmeticDef[] = (shopJson as Array<Record<string, unknown>>).map(c => ({
-  id: String(c.id), category: c.category as CosmeticCategory, name: String(c.name), cost: Number(c.cost),
+  id: String(c.id), category: c.category as CosmeticCategory, name: String(c.name),
   rarity: c.rarity as CosmeticDef['rarity'], motif: String(c.visualMotif), defaultUnlocked: c.defaultUnlocked === true,
 }));
 export const SHOP_BY_ID: Readonly<Record<string, CosmeticDef>> = Object.fromEntries(SHOP.map(c => [c.id, c]));
@@ -39,9 +42,9 @@ export type DailyKind =
   | 'discover-new' | 'visit-museum' | 'new-route' | 'inspect-object' | 'try-technique'
   | 'study-history' | 'change-scene' | 'interact-physics' | 'inspect-npc' | 'solve-small-path';
 
-export interface DailyDef { id: string; kind: DailyKind; name: string; description: string; target: number; coins: number }
+export interface DailyDef { id: string; kind: DailyKind; name: string; description: string; target: number }
 export const DAILY: readonly DailyDef[] = (dailyJson as Array<Record<string, unknown>>).map(d => ({
   id: String(d.id), kind: d.kind as DailyKind, name: String(d.name), description: String(d.description),
-  target: Number(d.progressTarget), coins: Number(d.coinReward),
+  target: Number(d.progressTarget),
 }));
 export const DAILY_BY_ID: Readonly<Record<string, DailyDef>> = Object.fromEntries(DAILY.map(d => [d.id, d]));

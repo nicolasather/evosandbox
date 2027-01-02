@@ -19,7 +19,6 @@ export interface NpcDef {
   /** 'inspect' = open it in the exhibit; 'study' = keep the exhibit open for a few moments and read */
   quest: 'inspect' | 'study';
   notes: readonly [string, string];
-  coins: number;
 }
 
 const ITEMS: Record<string, { items: string[]; notes: [string, string] }> = {
@@ -67,7 +66,7 @@ export const NPCS: readonly NpcDef[] = (roster as unknown as Array<Record<string
   return {
     id: r.id, name: r.name, era: r.era as EraId, kind: r.kind as NpcDef['kind'],
     description: r.description, intro: r.description, disclaimer: r.disclaimer, sourceStatus: r.sourceStatus,
-    items: x?.items ?? [], quest: i % 2 ? 'study' : 'inspect', notes: x?.notes ?? ['', ''], coins: 15 + (eraIndex(r.era) >= 7 ? 10 : 0),
+    items: x?.items ?? [], quest: i % 2 ? 'study' : 'inspect', notes: x?.notes ?? ['', ''],
   } as NpcDef;
 });
 export const NPC_BY_ID: Readonly<Record<string, NpcDef>> = Object.fromEntries(NPCS.map(n => [n.id, n]));

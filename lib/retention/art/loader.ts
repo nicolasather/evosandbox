@@ -1,6 +1,6 @@
 /* Lazy access to the generated engraved-art bundles. Each bundle is its own chunk, fetched the first time something
    of that kind is drawn, so the base game never pays for artwork it is not showing. */
-export type ArtKind = 'npc' | 'companion' | 'stickers' | 'icons' | 'skins' | 'decoration' | 'themes';
+export type ArtKind = 'npc' | 'companion' | 'stickers' | 'icons' | 'skins' | 'decoration' | 'themes' | 'avatars';
 export type Art = { l: string; b: string };
 type Bundle = Readonly<Record<string, Art>>;
 
@@ -12,6 +12,7 @@ const LOAD: Record<ArtKind, () => Promise<{ ART: Bundle }>> = {
   skins: () => import('./skins.generated'),
   decoration: () => import('./decoration.generated'),
   themes: () => import('./themes.generated'),
+  avatars: () => import('./avatars.generated'),
 };
 const cache = new Map<ArtKind, Bundle>();
 const pending = new Map<ArtKind, Promise<Bundle>>();

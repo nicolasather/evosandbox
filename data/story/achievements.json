@@ -1,0 +1,406 @@
+[
+ {
+  "id": "story-kip",
+  "trigger": "story",
+  "target": "kip",
+  "threshold": 1,
+  "name": "Home for dinner",
+  "description": "A part of the story",
+  "art": "tock",
+  "group": "story"
+ },
+ {
+  "id": "story-vex",
+  "trigger": "story",
+  "target": "vex",
+  "threshold": 1,
+  "name": "Ten",
+  "description": "A part of the story",
+  "art": "vox",
+  "group": "story"
+ },
+ {
+  "id": "story-orra",
+  "trigger": "story",
+  "target": "orra",
+  "threshold": 1,
+  "name": "The last line",
+  "description": "A part of the story",
+  "art": "ama",
+  "group": "story"
+ },
+ {
+  "id": "story-creator",
+  "trigger": "story",
+  "target": "creator",
+  "threshold": 1,
+  "name": "The other side of the table",
+  "description": "A part of the story",
+  "art": "chair",
+  "group": "story"
+ },
+ {
+  "id": "story-stars",
+  "trigger": "story",
+  "target": "stars",
+  "threshold": 1,
+  "name": "Somebody is waving",
+  "description": "A part of the story",
+  "art": "hand",
+  "group": "story"
+ },
+ {
+  "id": "streak-joke-5",
+  "trigger": "streak",
+  "target": "joke",
+  "threshold": 5,
+  "name": "Real or joke? 5",
+  "description": "5 right answers in a row in “Real or joke?”",
+  "art": "c_newspaper",
+  "group": "games"
+ },
+ {
+  "id": "streak-joke-10",
+  "trigger": "streak",
+  "target": "joke",
+  "threshold": 10,
+  "name": "Real or joke? 10",
+  "description": "10 right answers in a row in “Real or joke?”",
+  "art": "envelope",
+  "group": "games"
+ },
+ {
+  "id": "streak-joke-20",
+  "trigger": "streak",
+  "target": "joke",
+  "threshold": 20,
+  "name": "Real or joke? 20",
+  "description": "20 right answers in a row in “Real or joke?”",
+  "art": "postage_stamp",
+  "group": "games"
+ },
+ {
+  "id": "streak-reverse-5",
+  "trigger": "streak",
+  "target": "reverse",
+  "threshold": 5,
+  "name": "Reverse Evolution 5",
+  "description": "5 right answers in a row in “Reverse Evolution”",
+  "art": "needle",
+  "group": "games"
+ },
+ {
+  "id": "streak-reverse-10",
+  "trigger": "streak",
+  "target": "reverse",
+  "threshold": 10,
+  "name": "Reverse Evolution 10",
+  "description": "10 right answers in a row in “Reverse Evolution”",
+  "art": "loom",
+  "group": "games"
+ },
+ {
+  "id": "streak-reverse-20",
+  "trigger": "streak",
+  "target": "reverse",
+  "threshold": 20,
+  "name": "Reverse Evolution 20",
+  "description": "20 right answers in a row in “Reverse Evolution”",
+  "art": "gyroscope",
+  "group": "games"
+ },
+ {
+  "id": "streak-famous-5",
+  "trigger": "streak",
+  "target": "famous",
+  "threshold": 5,
+  "name": "Who is more famous? 5",
+  "description": "5 right answers in a row in “Who is more famous?”",
+  "art": "c_book",
+  "group": "games"
+ },
+ {
+  "id": "streak-famous-10",
+  "trigger": "streak",
+  "target": "famous",
+  "threshold": 10,
+  "name": "Who is more famous? 10",
+  "description": "10 right answers in a row in “Who is more famous?”",
+  "art": "c_medal",
+  "group": "games"
+ },
+ {
+  "id": "streak-famous-20",
+  "trigger": "streak",
+  "target": "famous",
+  "threshold": 20,
+  "name": "Who is more famous? 20",
+  "description": "20 right answers in a row in “Who is more famous?”",
+  "art": "c_trophy",
+  "group": "games"
+ },
+ {
+  "id": "streak-when-5",
+  "trigger": "streak",
+  "target": "when",
+  "threshold": 5,
+  "name": "When is this? 5",
+  "description": "5 right answers in a row in “When is this?”",
+  "art": "clay_tablet",
+  "group": "games"
+ },
+ {
+  "id": "streak-when-10",
+  "trigger": "streak",
+  "target": "when",
+  "threshold": 10,
+  "name": "When is this? 10",
+  "description": "10 right answers in a row in “When is this?”",
+  "art": "c_postcard",
+  "group": "games"
+ },
+ {
+  "id": "streak-when-20",
+  "trigger": "streak",
+  "target": "when",
+  "threshold": 20,
+  "name": "When is this? 20",
+  "description": "20 right answers in a row in “When is this?”",
+  "art": "c_star",
+  "group": "games"
+ },
+ {
+  "id": "streak-sudoku-5",
+  "trigger": "streak",
+  "target": "sudoku",
+  "threshold": 5,
+  "name": "Tech Sudoku 5",
+  "description": "5 right answers in a row in “Tech Sudoku”",
+  "art": "abacus",
+  "group": "games"
+ },
+ {
+  "id": "streak-sudoku-10",
+  "trigger": "streak",
+  "target": "sudoku",
+  "threshold": 10,
+  "name": "Tech Sudoku 10",
+  "description": "10 right answers in a row in “Tech Sudoku”",
+  "art": "jigsaw_puzzle",
+  "group": "games"
+ },
+ {
+  "id": "streak-sudoku-20",
+  "trigger": "streak",
+  "target": "sudoku",
+  "threshold": 20,
+  "name": "Tech Sudoku 20",
+  "description": "20 right answers in a row in “Tech Sudoku”",
+  "art": "chess",
+  "group": "games"
+ },
+ {
+  "id": "streak-bigger-5",
+  "trigger": "streak",
+  "target": "bigger",
+  "threshold": 5,
+  "name": "Which is bigger? 5",
+  "description": "5 right answers in a row in “Which is bigger?”",
+  "art": "b0_atom",
+  "group": "games"
+ },
+ {
+  "id": "streak-bigger-10",
+  "trigger": "streak",
+  "target": "bigger",
+  "threshold": 10,
+  "name": "Which is bigger? 10",
+  "description": "10 right answers in a row in “Which is bigger?”",
+  "art": "microscope",
+  "group": "games"
+ },
+ {
+  "id": "streak-bigger-20",
+  "trigger": "streak",
+  "target": "bigger",
+  "threshold": 20,
+  "name": "Which is bigger? 20",
+  "description": "20 right answers in a row in “Which is bigger?”",
+  "art": "lighthouse",
+  "group": "games"
+ },
+ {
+  "id": "streak-bones-5",
+  "trigger": "streak",
+  "target": "bones",
+  "threshold": 5,
+  "name": "Whose bones? 5",
+  "description": "5 right answers in a row in “Whose bones?”",
+  "art": "bone",
+  "group": "games"
+ },
+ {
+  "id": "streak-bones-10",
+  "trigger": "streak",
+  "target": "bones",
+  "threshold": 10,
+  "name": "Whose bones? 10",
+  "description": "10 right answers in a row in “Whose bones?”",
+  "art": "turtle_bone",
+  "group": "games"
+ },
+ {
+  "id": "streak-bones-20",
+  "trigger": "streak",
+  "target": "bones",
+  "threshold": 20,
+  "name": "Whose bones? 20",
+  "description": "20 right answers in a row in “Whose bones?”",
+  "art": "c_horse",
+  "group": "games"
+ },
+ {
+  "id": "streak-hello-5",
+  "trigger": "streak",
+  "target": "hello",
+  "threshold": 5,
+  "name": "Where do they say this? 5",
+  "description": "5 right answers in a row in “Where do they say this?”",
+  "art": "c_bell",
+  "group": "games"
+ },
+ {
+  "id": "streak-hello-10",
+  "trigger": "streak",
+  "target": "hello",
+  "threshold": 10,
+  "name": "Where do they say this? 10",
+  "description": "10 right answers in a row in “Where do they say this?”",
+  "art": "telephone",
+  "group": "games"
+ },
+ {
+  "id": "streak-hello-20",
+  "trigger": "streak",
+  "target": "hello",
+  "threshold": 20,
+  "name": "Where do they say this? 20",
+  "description": "20 right answers in a row in “Where do they say this?”",
+  "art": "radio",
+  "group": "games"
+ },
+ {
+  "id": "round-brush",
+  "trigger": "round",
+  "target": "brush",
+  "threshold": 1,
+  "name": "Brush",
+  "description": "Uncover a thing with three stars",
+  "art": "c_paintbrush",
+  "group": "games"
+ },
+ {
+  "id": "round-fire",
+  "trigger": "round",
+  "target": "fire",
+  "threshold": 1,
+  "name": "Keep the fire",
+  "description": "Bring a fire through the night",
+  "art": "torch",
+  "group": "games"
+ },
+ {
+  "id": "round-spin",
+  "trigger": "round",
+  "target": "spin",
+  "threshold": 1,
+  "name": "Keep it turning",
+  "description": "Balance a city of eight houses",
+  "art": "spinning_top",
+  "group": "games"
+ },
+ {
+  "id": "round-throw",
+  "trigger": "round",
+  "target": "throw",
+  "threshold": 1,
+  "name": "Throw and catch",
+  "description": "Have a ball caught three times out of five",
+  "art": "nb_ball",
+  "group": "games"
+ },
+ {
+  "id": "round-echo",
+  "trigger": "round",
+  "target": "echo",
+  "threshold": 1,
+  "name": "Echo",
+  "description": "Give back a whole tune without a mistake",
+  "art": "flute",
+  "group": "games"
+ },
+ {
+  "id": "round-connect",
+  "trigger": "round",
+  "target": "connect",
+  "threshold": 1,
+  "name": "Connect",
+  "description": "Join three homes",
+  "art": "es_302602",
+  "group": "games"
+ },
+ {
+  "id": "tale-1",
+  "trigger": "tales",
+  "threshold": 5,
+  "name": "Kip and the wall",
+  "description": "Play the Daily on 5 days",
+  "art": "c_castle",
+  "group": "daily"
+ },
+ {
+  "id": "tale-2",
+  "trigger": "tales",
+  "threshold": 10,
+  "name": "Vex tries to sit",
+  "description": "Play the Daily on 10 days",
+  "art": "kite",
+  "group": "daily"
+ },
+ {
+  "id": "tale-3",
+  "trigger": "tales",
+  "threshold": 15,
+  "name": "The longest footnote",
+  "description": "Play the Daily on 15 days",
+  "art": "c_quill",
+  "group": "daily"
+ },
+ {
+  "id": "tale-4",
+  "trigger": "tales",
+  "threshold": 20,
+  "name": "Hide and seek",
+  "description": "Play the Daily on 20 days",
+  "art": "c_lantern",
+  "group": "daily"
+ },
+ {
+  "id": "tale-5",
+  "trigger": "tales",
+  "threshold": 25,
+  "name": "What we would bring",
+  "description": "Play the Daily on 25 days",
+  "art": "stone_oil_lamp",
+  "group": "daily"
+ },
+ {
+  "id": "tale-6",
+  "trigger": "tales",
+  "threshold": 30,
+  "name": "Four cups",
+  "description": "Play the Daily on 30 days",
+  "art": "c_wine",
+  "group": "daily"
+ }
+]

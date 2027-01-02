@@ -1,3 +1,8 @@
+## Pictures in place of coins (2027-01-02)
+- There are no coins any more, nowhere. Every achievement is a picture: a shadow until it is earned, then it can stand for the player in the Online tab. What was earned before is a picture at once, told in one line.
+- The Collection button is called Achievements. Goals are part of it. The 150 looks (icons, effects, skins, decorations, themes) are free, all of them, from the start.
+- Eighteen goals that needed the Museum or the Visitors, both switched off, are not listed; the last secret goal asks for 42, as many as there are.
+
 ## The crew from early on (2027-01-02)
 - Orra arrives at 60 discoveries instead of waiting for Civilization (somebody who is there already keeps her). Her third line counts what was made.
 - Fifty-two things of the Stone Age, Controlled Fire, Cooked Meal and Campfire among them, had been sorted into the last age and were "too early" for thousands of finds. They are back in the first two (`back` in `data/era/dates.json`). Their ways, and the shortest paths of the online races, are the same.

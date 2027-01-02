@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { CharacterRig } from '../characters/CharacterRig';
 import { Glyph } from '../Glyph';
+import { RArt } from '../retention/RArt';
 import type { CharacterId } from '@/lib/characters/types';
 import type { Engine } from '@/lib/engine';
 import { ARENA_IDS } from '@/lib/online/arena';
@@ -31,11 +32,11 @@ function Tally({ engine, card, bare }: { engine: Engine; card: Card; /** the ran
   );
 }
 
-export function Seat({ engine, who, card, char, mood, side, search, bare }: { engine: Engine; bare?: boolean; who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
+export function Seat({ engine, who, card, char, mood, side, search, bare, avatar }: { engine: Engine; bare?: boolean; /** the picture the player picked among the achievements */ avatar?: string | null; who: string; /** null: nobody sits here yet */ card: Card | null; char: CharacterId; mood?: 'happy' | 'cry'; side: 'left' | 'right'; /** somebody is being looked for */ search?: boolean }) {
   return (
     <section className="on-seat" data-side={side} data-empty={!card || undefined} data-search={search || undefined} data-mood={mood}>
       <div className="on-stool" ref={el => { const rig = el?.querySelector<HTMLElement>('.crew-rig'); if (!rig) return; if (mood) rig.dataset.face = mood; else delete rig.dataset.face; }}>
-        {card ? <CharacterRig id={char} size={150} /> : <span className="on-ghost" aria-hidden="true">?</span>}
+        {card ? avatar ? <span className="on-avatar"><RArt kind="avatars" id={avatar} size={96} /></span> : <CharacterRig id={char} size={150} /> : <span className="on-ghost" aria-hidden="true">?</span>}
       </div>
       <h3>{who}</h3>
       {card && <Tally engine={engine} card={card} bare={bare} />}

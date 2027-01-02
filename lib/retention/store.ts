@@ -1,17 +1,14 @@
 /* ============================================================================
    RETENTION STORE — the one additive, versioned save for the optional layer:
-   coins, owned/equipped cosmetics, achievements, daily objectives, easter eggs,
+   equipped cosmetics, achievements and their avatars, daily objectives, easter eggs,
    NPC meetings, scenario results and the player's toggles.
 
    It lives under its own key (`evo.retention.v1`) so it can never damage the
    Main Evolution save or the shared profile, and "Start over" in the game does
-   not erase what the player bought. Everything here is LOCAL to this browser —
-   the wallet is personal, not a global account balance; nothing here may be
-   used as proof of anything on a server.
+   not erase what the player earned. Everything here is LOCAL to this browser.
 
-   Rewards are idempotent: every grant is keyed (`award(key, coins)`), a key can
-   only pay once, so reloads, repeated clicks and failure spam cannot duplicate
-   a payout.
+   There were coins once (until 02/01/2027, asked for by the owner). Older saves still name them and what was bought; both are ignored, and
+   every cosmetic is free. `once(key)` marks a thing as told, so nothing is told twice.
    ========================================================================== */
 
 export type CosmeticCategory = 'icon' | 'effect' | 'skin' | 'decoration' | 'theme';
@@ -47,10 +44,10 @@ export interface EventRecord { at: number; done?: boolean; doneAt?: number }
 export interface RetentionSave {
   v: 1;
   createdAt: number;
-  coins: number;
-  /** award key → epoch ms. Presence means "already paid". */
+  /** key → epoch ms. Presence means "already told". */
   awarded: Record<string, number>;
-  owned: string[];
+  /** the achievement whose picture stands for the player */
+  avatar: string | null;
   equipped: Partial<Record<CosmeticCategory, string>>;
   /** achievement id → epoch ms, or 0 when unlocked from progress that predates tracking. */
   achievements: Record<string, number>;
@@ -76,7 +73,7 @@ export const DEFAULT_PREFS: Prefs = {
 
 function blank(): RetentionSave {
   return {
-    v: 1, createdAt: Date.now(), coins: 0, awarded: {}, owned: [], equipped: {}, achievements: {},
+    v: 1, createdAt: Date.now(), awarded: {}, avatar: null, equipped: {}, achievements: {},
     counters: {}, eggs: {}, npcs: {}, events: {}, daily: {}, dailyDates: [], scenesSeen: [], stickersUsed: {},
     prefs: { ...DEFAULT_PREFS },
   };
@@ -117,8 +114,8 @@ export function sanitize(raw: unknown): RetentionSave | null {
     daily[k] = { picks: strs(v.picks).slice(0, 6), progress: numMap(v.progress), done: strs(v.done), seen: strs(v.seen).slice(0, 200) };
   }
   return {
-    ...b, createdAt: num(raw.createdAt, b.createdAt), coins: Math.max(0, Math.floor(num(raw.coins))),
-    awarded: numMap(raw.awarded), owned: strs(raw.owned), equipped, achievements: numMap(raw.achievements),
+    ...b, createdAt: num(raw.createdAt, b.createdAt),
+    awarded: numMap(raw.awarded), avatar: typeof raw.avatar === 'string' && raw.avatar.length < 60 ? raw.avatar : null, equipped, achievements: numMap(raw.achievements),
     counters: numMap(raw.counters), eggs: numMap(raw.eggs), npcs, events, daily, dailyDates: strs(raw.dailyDates),
     scenesSeen: strs(raw.scenesSeen), stickersUsed: numMap(raw.stickersUsed), prefs: p,
   };
@@ -156,24 +153,13 @@ class RetentionStore {
 
   private commit(next: RetentionSave) { this.data = next; this.persist(); this.notify(); }
 
-  /* ── coins ─────────────────────────────────────────────────────────── */
-
-  /** Pay `coins` once for `key`. A repeated key, a bad amount or an oversized key pays nothing. */
-  award(key: string, coins: number, at = Date.now()): boolean {
-    if (!key || key.length > 160 || !Number.isSafeInteger(coins) || coins <= 0 || coins > 200) return false;
-    if (this.data.awarded[key] !== undefined) return false;
-    this.commit({ ...this.data, coins: this.data.coins + coins, awarded: { ...this.data.awarded, [key]: at } });
+  /** Marks `key`; true only the first time. */
+  once(key: string, at = Date.now()): boolean {
+    if (!key || key.length > 160 || this.data.awarded[key] !== undefined) return false;
+    this.commit({ ...this.data, awarded: { ...this.data.awarded, [key]: at } });
     return true;
   }
-  hasAward(key: string) { return this.data.awarded[key] !== undefined; }
-
-  buy(id: string, cost: number, defaultUnlocked: boolean): boolean {
-    if (this.isOwned(id, defaultUnlocked)) return false;
-    if (!Number.isSafeInteger(cost) || cost < 0 || this.data.coins < cost) return false;
-    this.commit({ ...this.data, coins: this.data.coins - cost, owned: [...this.data.owned, id] });
-    return true;
-  }
-  isOwned(id: string, defaultUnlocked = false) { return defaultUnlocked || this.data.owned.includes(id); }
+  wear(avatar: string | null) { this.commit({ ...this.data, avatar }); }
 
   equip(cat: CosmeticCategory, id: string | null) {
     const equipped = { ...this.data.equipped };
@@ -249,7 +235,7 @@ class RetentionStore {
     this.commit({ ...this.data, prefs: { ...this.data.prefs, [k]: v } });
   }
 
-  /** Clears ONLY this layer (wallet, achievements, eggs…). Not wired to "Start over" on purpose. */
+  /** Clears ONLY this layer (achievements, eggs…). Not wired to "Start over" on purpose. */
   resetAll() {
     this.data = blank();
     if (isBrowser()) { try { window.localStorage.removeItem(KEY); } catch { /* ignore */ } }

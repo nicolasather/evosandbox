@@ -4,28 +4,26 @@ import type { Engine } from '@/lib/engine';
 import { hubUi, type HubTab } from '@/lib/retention/ui';
 import { retention } from '@/lib/retention/store';
 import { retentionBus } from '@/lib/retention/bus';
-import { Shop } from './Shop';
-import { CameosTab, EventsTab, GoalsTab, JourneyTab, SettingsTab } from './tabs';
-import { useHubUi, useRetention } from './hooks';
-import { ERA_IDS, type FeatureId } from '@/lib/unlocks/registry';
+import { Looks } from './Looks';
+import { Achievements } from './Achievements';
+import { CameosTab, EventsTab, JourneyTab, SettingsTab } from './tabs';
+import { useHubUi } from './hooks';
+import type { FeatureId } from '@/lib/unlocks/registry';
 import { attachGlide } from '@/lib/glide';
 
 const TABS: [HubTab, string][] = [
-  ['shop', 'Collection'], ['goals', 'Goals'], ['events', 'Scenarios'], ['cameos', 'Visitors'], ['journey', 'Journey'], ['settings', 'Settings'],
+  ['achievements', 'Achievements'], ['looks', 'Looks'], ['events', 'Scenarios'], ['cameos', 'Visitors'], ['journey', 'Journey'], ['settings', 'Settings'],
 ];
-const sig = () => { const s = retention.get(); return JSON.stringify([s.owned, s.equipped]); };
+const sig = () => { const s = retention.get(); return JSON.stringify([s.avatar, s.equipped]); };
 
 /** The one drawer for the optional layer. Esc or the backdrop closes it. */
 export function Hub({ engine, unlocks = { has: () => true } }: { engine: Engine; unlocks?: { has: (id: FeatureId) => boolean } }) {
-  const eraIdx = ERA_IDS.indexOf(engine.currentEra().id as (typeof ERA_IDS)[number]);
-  // a tab appears only when its feature is open: Goals, Scenarios and Visitors are discovered later, not on first open
+  // a tab appears only when its feature is open: Scenarios and Visitors are discovered later, not on first open
   const tabOpen = (id: HubTab) =>
-    id === 'goals' ? unlocks.has('goals')
-    : id === 'events' ? unlocks.has('events')
+    id === 'events' ? unlocks.has('events')
     : id === 'cameos' ? unlocks.has('visitors')
     : true;
   const ui = useHubUi();
-  const r = useRetention();
   const panel = useRef<HTMLDivElement>(null);
   const opened = useRef('');
 
@@ -55,17 +53,17 @@ export function Hub({ engine, unlocks = { has: () => true } }: { engine: Engine;
   if (!ui.open) return null;
   return (
     <div className="rhub-wrap" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) hubUi.close(); }}>
-      <div className="rhub" ref={panel} role="dialog" aria-modal="true" aria-label="Collection and goals" tabIndex={-1}>
+      <div className="rhub" ref={panel} role="dialog" aria-modal="true" aria-label="Achievements" tabIndex={-1}>
         <header>
-          <h2>Your collection <span className="rcoins mono" title="Personal coins, kept only in this browser">◈ {r.coins}</span></h2>
+          <h2>Achievements</h2>
           <button className="chip" onClick={() => hubUi.close()} aria-label="Close">Close</button>
         </header>
         <nav className="rtabs" role="tablist" aria-label="Sections" ref={attachGlide} data-glide-kind="wash">
           {TABS.filter(([id]) => tabOpen(id)).map(([id, label]) => <button key={id} role="tab" aria-selected={ui.tab === id} onClick={() => hubUi.tab(id)}>{label}</button>)}
         </nav>
         <div className="rbody">
-          {ui.tab === 'shop' && <Shop eraIndex={eraIdx} />}
-          {ui.tab === 'goals' && <GoalsTab engine={engine} />}
+          {ui.tab === 'achievements' && <Achievements engine={engine} />}
+          {ui.tab === 'looks' && <Looks />}
           {ui.tab === 'events' && <EventsTab engine={engine} />}
           {ui.tab === 'cameos' && <CameosTab engine={engine} />}
           {ui.tab === 'journey' && <JourneyTab engine={engine} />}

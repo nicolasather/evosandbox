@@ -34,6 +34,7 @@
 @keyframes onBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.975)}}
 @keyframes onCheer{0%,100%{transform:scale(1.06,.93)}45%{transform:translateY(-22px) scale(.97,1.05)}}
 @keyframes onSlump{0%,100%{transform:rotate(-4deg) scale(1.03,.93)}50%{transform:rotate(-1deg) scale(1.02,.95)}}
+.on-avatar{display:grid;place-items:center;width:116px;height:116px;border:1px solid var(--line-3);background:var(--slot-bg);color:var(--bone)}
 .on-ghost{width:104px;height:104px;display:grid;place-items:center;border:2px dashed var(--line-3);border-radius:50%;font:500 58px/1 var(--fs-display);color:var(--bone-3)}
 .on-seat[data-search] .on-ghost{border-color:var(--ochre);color:var(--ochre);animation:onLook 9s linear infinite}
 .on-seat[data-search] .on-stool::before{content:"";position:absolute;width:104px;height:104px;border-radius:50%;border:2px solid var(--ochre);opacity:0;animation:onCall 2.4s ease-out infinite}

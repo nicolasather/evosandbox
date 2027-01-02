@@ -14,15 +14,12 @@ describe('optional views are not mounted before they are opened', () => {
   });
 });
 
-/* Starting a new journey (a new engine) must not touch personal cosmetics or coins. */
-describe('cosmetics survive a new journey', () => {
-  it('owned items and coins are unchanged when a new engine is created', () => {
-    retention.award('test-award', 50);
-    retention.buy('icon-flint', 25, false);
-    const before = JSON.stringify({ coins: retention.get().coins, owned: retention.get().owned });
+/* Starting a new journey (a new engine) must not touch what the player has earned. */
+describe('achievements survive a new journey', () => {
+  it('pictures and looks are unchanged when a new engine is created', () => {
+    retention.unlockAchievement('discovery-01', 1); retention.wear('discovery-01'); retention.equip('icon', 'icon-flint');
+    const before = JSON.stringify(retention.get());
     createEngine(playDb);
-    const after = JSON.stringify({ coins: retention.get().coins, owned: retention.get().owned });
-    expect(after).toBe(before);
-    expect(retention.isOwned('icon-flint')).toBe(true);
+    expect(JSON.stringify(retention.get())).toBe(before);
   });
 });

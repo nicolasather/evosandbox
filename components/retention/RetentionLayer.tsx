@@ -15,7 +15,7 @@ import { RArt } from './RArt';
 import { SHOP_BY_ID } from '@/lib/retention/catalog';
 
 /** The optional layer on top of the game. Each part mounts ONLY once its unlock holds (conditional mounting, so no timers,
- *  polls or listeners run for locked features). Coins, stickers and the reaction wheel are not drawn on the bench any more:
+ *  polls or listeners run for locked features). Stickers and the reaction wheel are not drawn on the bench any more:
  *  they live in the Collection drawer, opened from the top bar. Transient reward notes stay. */
 export function RetentionLayer({ engine, entered, view, busy, unlocks }: {
   engine: Engine; version: number; entered: boolean; view: string; busy: boolean;
@@ -52,7 +52,7 @@ export function RetentionLayer({ engine, entered, view, busy, unlocks }: {
         <div className="rnotes" aria-live="polite">
           {/* achievements are told once there is a Collection to keep them in: before that they are riddles in a corner */}
           {unlocks.has('collection') && notes.slice(-1).map(n => (
-            <div key={n.key} className={`rnote-i rn-${n.kind}`}><b>{n.title}</b>{n.sub && <span>{n.sub}</span>}{n.coins ? <i className="mono">+{n.coins} ◈</i> : null}</div>
+            <div key={n.key} className={`rnote-i rn-${n.kind}`} data-pic={n.avatar ? '' : undefined}>{n.avatar && <RArt kind="avatars" id={n.avatar} size={40} />}<b>{n.title}</b>{n.sub && <span>{n.sub}</span>}</div>
           ))}
         </div>
       </div>

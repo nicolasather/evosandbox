@@ -125,7 +125,7 @@ export function Workbench({ engine, active, onCombine, onBegin, onInspect, onSce
     const g0 = canvas.getContext('2d');
     if (!g0) return;
     const g: CanvasRenderingContext2D = g0;
-    /** Tell the solo game's goals, coins and keepsakes. Nothing done on a guest bench counts there. */
+    /** Tell the solo game's goals and keepsakes. Nothing done on a guest bench counts there. */
     const tell: typeof retentionBus.emit = e => { if (!guest) retentionBus.emit(e); };
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

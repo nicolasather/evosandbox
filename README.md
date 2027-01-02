@@ -412,4 +412,5 @@ Kip, Vex và Orra lần lượt nhờ người chơi tìm đường về nhà, t
 
 - **Dữ liệu:** `data/story/` (nhịp, lời thoại, manh mối, mốc). **Code:** `lib/story/`, hình ở `components/story/`.
 - **Đợt 0 (đã có):** ba nhân vật tới sớm (Kip món 2, Vex món 20, Orra món 60; `lib/characters/registry.ts`). Easter egg bật từ món 10 (`lib/unlocks/registry.ts`), còn 42 cái. 52 món đồ đá đã về đúng hai thời đại đầu (`back` trong `data/era/dates.json`). Controlled Fire nay thuộc thời đại Fire: save đã qua Fire mà chưa có món này vẫn giữ mọi thời đại đã mở (`MAJORS_MOVED` trong `lib/engine.ts`).
-- **Kiểm:** `npx jest lib/era-rule lib/unlocks lib/characters lib/retention lib/world`
+- **Đợt 3 (đã có):** bỏ xu. Mỗi achievement là một hình (avatar): chưa đạt thì chỉ có bóng, đạt rồi thì chọn được làm hình của mình ở tab Online. 150 đồ trang trí thành miễn phí (tab Looks). Hình vẽ: `npx tsx tools/story/avatars.ts` (`lib/retention/art/avatars.generated.ts`); danh sách: `data/retention/achievements.json` (52 cái có từ trước) và `data/story/achievements.json` (41 cái của truyện và mini game).
+- **Kiểm:** `npx jest lib/era-rule lib/unlocks lib/characters lib/retention lib/world lib/story`

@@ -44,8 +44,7 @@ export function EggWatcher({ engine, active }: { engine: Engine; active: boolean
         const vw = window.innerWidth, vh = window.innerHeight;
         const p = at ?? last.current;
         const place = egg.at === 'sky' ? { x: p.x, y: vh * 0.16 } : egg.at === 'corner' ? { x: vw - 70, y: vh - 150 } : egg.at === 'center' ? { x: vw / 2, y: vh * 0.42 } : egg.at === 'bench' ? { x: p.x || vw / 2, y: p.y || vh / 2 } : p;
-        const paid = retention.award(`egg:${id}`, 10);
-        notices.push({ kind: 'egg', title: 'A secret', sub: egg.note, coins: paid ? 10 : undefined });
+        notices.push({ kind: 'egg', title: 'A secret', sub: egg.note });
         retentionBus.emit({ t: 'egg', id });
         setShown({ key: Date.now(), egg, x: Math.min(vw - 50, Math.max(50, place.x)), y: Math.min(vh - 50, Math.max(60, place.y)) });
       },

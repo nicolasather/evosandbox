@@ -81,7 +81,7 @@ export function EventLayer({ engine, visible }: { engine: Engine; visible: boole
     if (next.length >= live.def.need && !retention.get().events[key]?.done) {
       retention.startEvent(key);
       retention.finishEvent(key);
-      if (retention.award(`event:${key}`, 20)) notices.push({ kind: 'event', title: `${live.def.name}: challenge finished`, sub: 'A fictional scenario — nothing was lost or gained in the real game', coins: 20 });
+      if (retention.once(`event:${key}`)) notices.push({ kind: 'event', title: `${live.def.name}: challenge finished`, sub: 'A fictional scenario — nothing was lost or gained in the real game' });
       retentionBus.emit({ t: 'event', id: live.def.id, stage: 'done' });
     }
   }), [engine, live, key]);

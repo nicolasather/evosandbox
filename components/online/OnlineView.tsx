@@ -11,6 +11,7 @@ import { Stakes } from './Stakes';
 import { Leaderboard } from './Board';
 import { BOARD_ON } from '@/lib/online/flag';
 import { WarmUp } from './WarmUp';
+import { useRetention } from '../retention/hooks';
 import { crewStore } from '@/lib/characters/store';
 import type { CharacterId } from '@/lib/characters/types';
 import { startSprings } from '@/lib/characters/physics';
@@ -164,6 +165,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   useEffect(() => () => { if (plain.current !== null) document.title = plain.current; }, []);
   // one of the crew sits for each of you: the last one you met for you, another one for them
   const crew = useSyncExternalStore(crewStore.subscribe, crewStore.get, crewStore.getServer).unlocked;
+  const avatar = useRetention().avatar;
   const mineChar: CharacterId = crew.orra !== undefined ? 'orra' : crew.vex !== undefined ? 'vex' : 'kip', theirChar: CharacterId = mineChar === 'kip' ? 'vex' : 'kip';
   const [phaseSeen, setPhaseSeen] = useState(r.phase);
   if (phaseSeen !== r.phase) { setPhaseSeen(r.phase); setCopied(false); }
@@ -228,7 +230,7 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
         )}
 
         <div className="on-table" ref={table}>
-          <Seat engine={engine} side="left" who="You" bare={lobby} card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
+          <Seat engine={engine} side="left" who="You" avatar={avatar} bare={lobby} card={me} char={mineChar} mood={r.phase === 'done' && r.won !== null ? (r.won ? 'happy' : 'cry') : counting ? 'happy' : undefined} />
           {lobby ? <Dial engine={engine} target={example} sample>{example && <><p className="on-under">A {rungById(rung)?.minutes} minute race could ask for</p><h3 className="on-goal on-example" key={example}>{name(example)}</h3></>}</Dial>
             : looking ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Waited ${waitClock(waited)}`}>{waitClock(waited)}</span><small>waited</small></>} />
               : room ? <Dial engine={engine} target={null} turn="search" big={<><span className="on-clock num" role="timer" aria-label={`Open for ${waitClock(waited)}`}>{waitClock(waited)}</span><small>open</small></>} />

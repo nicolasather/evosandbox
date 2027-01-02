@@ -1,7 +1,7 @@
-/* A tiny queue of quiet notices (a coin earned, an achievement, a daily done). The HUD shows at most two,
+/* A tiny queue of quiet notices (an achievement, a daily done). The HUD shows at most two,
    briefly, in the corner; nothing blocks, nothing demands a click. */
-export type NoticeKind = 'coin' | 'achievement' | 'daily' | 'egg' | 'npc' | 'event' | 'info';
-export interface Notice { key: number; kind: NoticeKind; title: string; sub?: string; coins?: number }
+export type NoticeKind = 'achievement' | 'daily' | 'egg' | 'npc' | 'event' | 'info';
+export interface Notice { key: number; kind: NoticeKind; title: string; sub?: string; /** an achievement: its picture is shown */ avatar?: string }
 
 let seq = 0;
 let list: Notice[] = [];

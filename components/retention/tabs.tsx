@@ -1,73 +1,19 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { Engine } from '@/lib/engine';
-import { ACHIEVEMENTS as ALL_ACHIEVEMENTS, DAILY_BY_ID } from '@/lib/retention/catalog';
-import { dailyLine, dailyName, todayKey } from '@/lib/retention/daily';
-import { achievementProgress, runtime, snapshot } from '@/lib/retention/runtime';
 import { EVENTS, activeEvent, eventEligible } from '@/lib/retention/events';
 import { NPCS, eligibleNpcs } from '@/lib/retention/npc';
 import { buildJourney, groupJourney } from '@/lib/retention/timeline';
 import { EGG_BY_ID, EGGS } from '@/lib/retention/eggs';
 import { SWITCHED_OFF } from '@/lib/unlocks/registry';
-import { offersAchievement } from '@/lib/retention/offered';
 import { retention, type Prefs } from '@/lib/retention/store';
 import { eraIndex } from '@/lib/retention/catalog';
 import { RArt } from './RArt';
 import { useRetention } from './hooks';
 import { forceEvent } from './eventBridge';
 
-const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter(offersAchievement);
 /** an older save may hold secrets the game no longer has: they stay in it, but are not counted here */
 const eggsFound = (eggs: Readonly<Record<string, number>>) => Object.keys(eggs).filter(id => EGG_BY_ID[id]).length;
-
-const when = (at: number) => (at > 0 ? new Date(at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Before tracking began');
-
-/* ── goals: today's three, and the seventy achievements ─────────────────── */
-export function GoalsTab({ engine }: { engine: Engine }) {
-  const r = useRetention();
-  const day = todayKey();
-  const st = r.daily[day];
-  const sn = snapshot(engine, runtime.currentRoutes);
-  const [only, setOnly] = useState<'all' | 'done' | 'todo'>('all');
-  const rows = ACHIEVEMENTS.map(a => ({ a, p: achievementProgress(a, sn), at: r.achievements[a.id] }));
-  const doneN = rows.filter(x => x.at !== undefined).length;
-  const shown = rows.filter(x => only === 'all' || (only === 'done') === (x.at !== undefined));
-  return (
-    <div className="rgoals">
-      <section>
-        <h3>Today <span className="mono rdim">{day} · resets at midnight UTC · no streaks</span></h3>
-        {!st ? <p className="mono rdim">Make your first discovery and today’s three objectives appear.</p> : (
-          <ul className="rdaily">
-            {st.picks.map(id => {
-              const d = DAILY_BY_ID[id]; if (!d) return null;
-              const have = st.progress[id] ?? 0, done = st.done.includes(id);
-              return (
-                <li key={id} data-done={done ? '1' : '0'}>
-                  <b>{dailyName(d)}</b><span>{dailyLine(d)}</span>
-                  <i className="mono">{done ? `Done · +${d.coins} ◈` : `${have}/${d.target} · ${d.coins} ◈`}</i>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-      <section>
-        <h3>Achievements <span className="mono rdim">{doneN} of {ACHIEVEMENTS.length}</span></h3>
-        <div className="rsub">
-          {(['all', 'todo', 'done'] as const).map(k => <button key={k} className="chip" aria-pressed={only === k} onClick={() => setOnly(k)}>{k === 'all' ? 'All' : k === 'todo' ? 'To do' : 'Earned'}</button>)}
-        </div>
-        <ul className="rach">
-          {shown.map(({ a, p, at }) => (
-            <li key={a.id} data-done={at !== undefined ? '1' : '0'}>
-              <b>{a.name}</b><span>{a.description}</span>
-              <i className="mono">{at !== undefined ? `${when(at)} · +${a.coins} ◈` : `${Math.min(p.have, p.need)}/${p.need} · ${a.coins} ◈`}</i>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  );
-}
 
 /* ── events ───────────────────────────────────────────────────────────── */
 export function EventsTab({ engine }: { engine: Engine }) {
@@ -175,7 +121,7 @@ export function SettingsTab() {
         ))}
       </ul>
       <div className="rdanger">
-        {!confirm ? <button className="chip" onClick={() => setConfirm(true)}>Reset coins, achievements and cosmetics…</button> : (
+        {!confirm ? <button className="chip" onClick={() => setConfirm(true)}>Reset achievements and looks…</button> : (
           <>
             <span className="mono">This clears only this optional layer in this browser. Your game progress is untouched.</span>
             <button className="chip" onClick={() => { retention.resetAll(); setConfirm(false); }}>Yes, reset it</button>

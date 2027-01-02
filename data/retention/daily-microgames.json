@@ -6,7 +6,6 @@
     "description": "Make an unseen reachable discovery",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|1",
     "noStreak": true,
     "mode": "existing"
@@ -18,7 +17,6 @@
     "description": "Visit an exhibit you have unlocked",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|2",
     "noStreak": true,
     "mode": "existing"
@@ -30,7 +28,6 @@
     "description": "Find a valid additional route to an existing invention",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|3",
     "noStreak": true,
     "mode": "existing"
@@ -42,7 +39,6 @@
     "description": "Inspect an object from your unlocked era",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|4",
     "noStreak": true,
     "mode": "existing"
@@ -54,7 +50,6 @@
     "description": "Apply an already learned action to a compatible material",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|5",
     "noStreak": true,
     "mode": "existing"
@@ -66,7 +61,6 @@
     "description": "Read an evidence note from a discovery you own",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|6",
     "noStreak": true,
     "mode": "existing"
@@ -78,7 +72,6 @@
     "description": "Visit a new background within your current era",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|7",
     "noStreak": true,
     "mode": "existing"
@@ -90,7 +83,6 @@
     "description": "Try a physically plausible manipulation of an object",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|8",
     "noStreak": true,
     "mode": "existing"
@@ -102,7 +94,6 @@
     "description": "Encounter a period-appropriate figure",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|9",
     "noStreak": true,
     "mode": "existing"
@@ -114,7 +105,6 @@
     "description": "Complete a valid short minimum-path challenge",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 10,
     "deterministicSeed": "dailyKey|micro|10",
     "noStreak": true,
     "mode": "existing"
@@ -126,7 +116,6 @@
     "description": "Make an unseen reachable discovery",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|11",
     "noStreak": true,
     "mode": "existing"
@@ -138,7 +127,6 @@
     "description": "Visit an exhibit you have unlocked",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|12",
     "noStreak": true,
     "mode": "existing"
@@ -150,7 +138,6 @@
     "description": "Find a valid additional route to an existing invention",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|13",
     "noStreak": true,
     "mode": "existing"
@@ -162,7 +149,6 @@
     "description": "Inspect an object from your unlocked era",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|14",
     "noStreak": true,
     "mode": "existing"
@@ -174,7 +160,6 @@
     "description": "Apply an already learned action to a compatible material",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|15",
     "noStreak": true,
     "mode": "existing"
@@ -186,7 +171,6 @@
     "description": "Read an evidence note from a discovery you own",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|16",
     "noStreak": true,
     "mode": "existing"
@@ -198,7 +182,6 @@
     "description": "Visit a new background within your current era",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|17",
     "noStreak": true,
     "mode": "existing"
@@ -210,7 +193,6 @@
     "description": "Try a physically plausible manipulation of an object",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|18",
     "noStreak": true,
     "mode": "existing"
@@ -222,7 +204,6 @@
     "description": "Encounter a period-appropriate figure",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|19",
     "noStreak": true,
     "mode": "existing"
@@ -234,7 +215,6 @@
     "description": "Complete a valid short minimum-path challenge",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 15,
     "deterministicSeed": "dailyKey|micro|20",
     "noStreak": true,
     "mode": "existing"
@@ -246,7 +226,6 @@
     "description": "Make an unseen reachable discovery",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|21",
     "noStreak": true,
     "mode": "existing"
@@ -258,7 +237,6 @@
     "description": "Visit an exhibit you have unlocked",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|22",
     "noStreak": true,
     "mode": "existing"
@@ -270,7 +248,6 @@
     "description": "Find a valid additional route to an existing invention",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|23",
     "noStreak": true,
     "mode": "existing"
@@ -282,7 +259,6 @@
     "description": "Inspect an object from your unlocked era",
     "requiresUnlocked": true,
     "progressTarget": 2,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|24",
     "noStreak": true,
     "mode": "existing"
@@ -294,7 +270,6 @@
     "description": "Apply an already learned action to a compatible material",
     "requiresUnlocked": true,
     "progressTarget": 2,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|25",
     "noStreak": true,
     "mode": "existing"
@@ -306,7 +281,6 @@
     "description": "Read an evidence note from a discovery you own",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|26",
     "noStreak": true,
     "mode": "existing"
@@ -318,7 +292,6 @@
     "description": "Visit a new background within your current era",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|27",
     "noStreak": true,
     "mode": "existing"
@@ -330,7 +303,6 @@
     "description": "Try a physically plausible manipulation of an object",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|28",
     "noStreak": true,
     "mode": "existing"
@@ -342,7 +314,6 @@
     "description": "Encounter a period-appropriate figure",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|29",
     "noStreak": true,
     "mode": "existing"
@@ -354,7 +325,6 @@
     "description": "Complete a valid short minimum-path challenge",
     "requiresUnlocked": true,
     "progressTarget": 1,
-    "coinReward": 20,
     "deterministicSeed": "dailyKey|micro|30",
     "noStreak": true,
     "mode": "existing"

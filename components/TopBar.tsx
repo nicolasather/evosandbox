@@ -73,9 +73,9 @@ function TileArt({ tone }: { tone: Tone }) {
       )}
       {tone === 'collection' && (
         <>
-          <circle {...P} cx="24" cy="24" r="16" />
-          <path {...P} d="M18 24h12M24 18v12" />
-          <rect className="fill" x="22" y="22" width="4" height="4" />
+          <rect {...P} x="9" y="7" width="30" height="34" />
+          <path {...P} d="M16 32q8-9 16 0M24 24a5 5 0 1 0-.1 0" />
+          <rect className="fill" x="22" y="36" width="4" height="2" />
         </>
       )}
     </svg>
@@ -125,7 +125,7 @@ export function TopBar({
   onMuseum: () => void;
   /** Opens the Milestones page (how far the player has come, which doors are open). Optional: no button without it. */
   onMilestones?: () => void;
-  /** Opens the Collection drawer (coins, cosmetics, reactions). Shown once the Collection feature is unlocked. */
+  /** Opens the Achievements drawer (pictures, looks, settings). Shown once its feature is unlocked. */
   onCollection?: () => void;
   /** Opens the page with a copy of the save. */
   onGame?: () => void;
@@ -261,7 +261,7 @@ export function TopBar({
             className="max-[900px]:hidden" onClick={go('trade', onTrade)} />}
           {onMilestones && has('archive') && <Tile id="milestones-open" tone="milestones" cap="Milestones" label="Milestones — how far you have come"
             onClick={onMilestones} />}
-          {onCollection && has('collection') && <Tile id="collection-open" tone="collection" cap="Collection" label="Collection — coins, cosmetics and reactions" fresh={fresh('collection')}
+          {onCollection && has('collection') && <Tile id="collection-open" tone="collection" cap="Achievements" label="Achievements — pictures, looks and secrets" fresh={fresh('collection')}
             onClick={go('collection', onCollection)} />}
           {has('journal') && <Tile id="journal-open" tone="journal" cap="Journal" label="Your journal" fresh={fresh('journal')}
             className="max-[900px]:hidden" onClick={go('journal', onJournal)} />}

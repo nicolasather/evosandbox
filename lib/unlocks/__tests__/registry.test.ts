@@ -14,7 +14,7 @@ describe('unlock rules', () => {
       expect(at(f.rule.made!).size).toBe(i + 1); // nothing else opens with it
       expect(at(f.rule.made!).has(f.id)).toBe(true);
     });
-    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'eggs', 'graph', 'journal', 'companion', 'collection', 'goals', 'timeline', 'explore', 'online']);
+    expect(order.map(f => f.id)).toEqual(['earth', 'archive', 'eggs', 'graph', 'journal', 'companion', 'collection', 'timeline', 'explore', 'online']);
   });
 
   it('the Museum, Trade, Scenarios, Visitors and the questions are switched off: they never open and are nowhere listed', () => {

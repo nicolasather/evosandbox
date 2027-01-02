@@ -5,7 +5,7 @@
     "threshold": 1,
     "name": "First Spark",
     "description": "Make your first nonprimitive discovery",
-    "coins": 10
+    "art": "stone"
   },
   {
     "id": "discovery-02",
@@ -13,7 +13,7 @@
     "threshold": 10,
     "name": "Ten Steps",
     "description": "Record 10 unique discoveries",
-    "coins": 15
+    "art": "handaxe"
   },
   {
     "id": "discovery-03",
@@ -21,7 +21,7 @@
     "threshold": 25,
     "name": "Twenty-Five Steps",
     "description": "Record 25 unique discoveries",
-    "coins": 20
+    "art": "basket"
   },
   {
     "id": "discovery-04",
@@ -29,7 +29,7 @@
     "threshold": 50,
     "name": "Fifty Steps",
     "description": "Record 50 unique discoveries",
-    "coins": 25
+    "art": "bow"
   },
   {
     "id": "discovery-05",
@@ -37,7 +37,7 @@
     "threshold": 100,
     "name": "One Hundred",
     "description": "Record 100 unique discoveries",
-    "coins": 30
+    "art": "pottery"
   },
   {
     "id": "discovery-06",
@@ -45,7 +45,7 @@
     "threshold": 200,
     "name": "Two Hundred",
     "description": "Record 200 unique discoveries",
-    "coins": 35
+    "art": "wheel"
   },
   {
     "id": "discovery-07",
@@ -53,7 +53,7 @@
     "threshold": 500,
     "name": "Five Hundred",
     "description": "Record 500 unique discoveries",
-    "coins": 40
+    "art": "c_ship"
   },
   {
     "id": "discovery-08",
@@ -61,7 +61,7 @@
     "threshold": 1000,
     "name": "A Thousand Ideas",
     "description": "Record 1,000 unique discoveries",
-    "coins": 45
+    "art": "printing_press"
   },
   {
     "id": "discovery-09",
@@ -69,7 +69,7 @@
     "threshold": 1750,
     "name": "The Great Archive",
     "description": "Record 1,750 unique discoveries",
-    "coins": 50
+    "art": "c_encyclopedia"
   },
   {
     "id": "discovery-10",
@@ -77,7 +77,7 @@
     "threshold": 2500,
     "name": "Humanity Unfolded",
     "description": "Record 2,500 unique discoveries",
-    "coins": 55
+    "art": "c_globe"
   },
   {
     "id": "era-origins",
@@ -85,7 +85,7 @@
     "target": "origins",
     "name": "Arrival: Origins",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "spear"
   },
   {
     "id": "era-fire",
@@ -93,7 +93,7 @@
     "target": "fire",
     "name": "Arrival: Fire",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "campfire"
   },
   {
     "id": "era-settlement",
@@ -101,7 +101,7 @@
     "target": "settlement",
     "name": "Arrival: Settlement",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "tent"
   },
   {
     "id": "era-agriculture",
@@ -109,7 +109,7 @@
     "target": "agriculture",
     "name": "Arrival: Agriculture",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "c_plow"
   },
   {
     "id": "era-civilization",
@@ -117,7 +117,7 @@
     "target": "civilization",
     "name": "Arrival: Civilization",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "c_pyramid"
   },
   {
     "id": "era-trade",
@@ -125,7 +125,7 @@
     "target": "trade",
     "name": "Arrival: Trade",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "compass"
   },
   {
     "id": "era-metallurgy",
@@ -133,7 +133,7 @@
     "target": "metallurgy",
     "name": "Arrival: Metallurgy",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "c_sword"
   },
   {
     "id": "era-science",
@@ -141,7 +141,7 @@
     "target": "science",
     "name": "Arrival: Science",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "telescope"
   },
   {
     "id": "era-industry",
@@ -149,7 +149,7 @@
     "target": "industry",
     "name": "Arrival: Industry",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "steam_engine"
   },
   {
     "id": "era-electric",
@@ -157,7 +157,7 @@
     "target": "electric",
     "name": "Arrival: Electric",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "c_light_bulb"
   },
   {
     "id": "era-computing",
@@ -165,7 +165,7 @@
     "target": "computing",
     "name": "Arrival: Computing",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "computer"
   },
   {
     "id": "era-network",
@@ -173,7 +173,7 @@
     "target": "network",
     "name": "Arrival: Network",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "satellite"
   },
   {
     "id": "era-games",
@@ -181,7 +181,7 @@
     "target": "games",
     "name": "Arrival: Games",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "joystick"
   },
   {
     "id": "era-simulation",
@@ -189,7 +189,7 @@
     "target": "simulation",
     "name": "Arrival: Simulation",
     "description": "Reach this era through normal historical progression",
-    "coins": 35
+    "art": "c_virtual_reality_headset"
   },
   {
     "id": "route-1",
@@ -197,7 +197,7 @@
     "threshold": 1,
     "name": "Paths Recovered 1",
     "description": "Find 1 distinct valid crafting routes",
-    "coins": 15
+    "art": "rope"
   },
   {
     "id": "route-3",
@@ -205,7 +205,7 @@
     "threshold": 3,
     "name": "Paths Recovered 3",
     "description": "Find 3 distinct valid crafting routes",
-    "coins": 23
+    "art": "ladder"
   },
   {
     "id": "route-5",
@@ -213,7 +213,7 @@
     "threshold": 5,
     "name": "Paths Recovered 5",
     "description": "Find 5 distinct valid crafting routes",
-    "coins": 31
+    "art": "raft"
   },
   {
     "id": "route-10",
@@ -221,7 +221,7 @@
     "threshold": 10,
     "name": "Paths Recovered 10",
     "description": "Find 10 distinct valid crafting routes",
-    "coins": 39
+    "art": "cart"
   },
   {
     "id": "route-20",
@@ -229,7 +229,7 @@
     "threshold": 20,
     "name": "Paths Recovered 20",
     "description": "Find 20 distinct valid crafting routes",
-    "coins": 47
+    "art": "sail"
   },
   {
     "id": "route-30",
@@ -237,7 +237,7 @@
     "threshold": 30,
     "name": "Paths Recovered 30",
     "description": "Find 30 distinct valid crafting routes",
-    "coins": 55
+    "art": "bicycle"
   },
   {
     "id": "route-50",
@@ -245,7 +245,7 @@
     "threshold": 50,
     "name": "Paths Recovered 50",
     "description": "Find 50 distinct valid crafting routes",
-    "coins": 63
+    "art": "c_bridge"
   },
   {
     "id": "route-75",
@@ -253,7 +253,7 @@
     "threshold": 75,
     "name": "Paths Recovered 75",
     "description": "Find 75 distinct valid crafting routes",
-    "coins": 71
+    "art": "c_train"
   },
   {
     "id": "route-100",
@@ -261,7 +261,7 @@
     "threshold": 100,
     "name": "Paths Recovered 100",
     "description": "Find 100 distinct valid crafting routes",
-    "coins": 79
+    "art": "hot_air_balloon"
   },
   {
     "id": "route-150",
@@ -269,7 +269,7 @@
     "threshold": 150,
     "name": "Paths Recovered 150",
     "description": "Find 150 distinct valid crafting routes",
-    "coins": 87
+    "art": "submarine"
   },
   {
     "id": "route-200",
@@ -277,7 +277,7 @@
     "threshold": 200,
     "name": "Paths Recovered 200",
     "description": "Find 200 distinct valid crafting routes",
-    "coins": 95
+    "art": "c_airplane"
   },
   {
     "id": "route-300",
@@ -285,87 +285,77 @@
     "threshold": 300,
     "name": "Paths Recovered 300",
     "description": "Find 300 distinct valid crafting routes",
-    "coins": 103
+    "art": "space_station"
   },
   {
     "id": "museum-1",
     "trigger": "museum_unique_exhibits",
     "threshold": 1,
     "name": "Exhibit Keeper 1",
-    "description": "Unlock 1 museum exhibits",
-    "coins": 15
+    "description": "Unlock 1 museum exhibits"
   },
   {
     "id": "museum-3",
     "trigger": "museum_unique_exhibits",
     "threshold": 3,
     "name": "Exhibit Keeper 3",
-    "description": "Unlock 3 museum exhibits",
-    "coins": 22
+    "description": "Unlock 3 museum exhibits"
   },
   {
     "id": "museum-5",
     "trigger": "museum_unique_exhibits",
     "threshold": 5,
     "name": "Exhibit Keeper 5",
-    "description": "Unlock 5 museum exhibits",
-    "coins": 29
+    "description": "Unlock 5 museum exhibits"
   },
   {
     "id": "museum-10",
     "trigger": "museum_unique_exhibits",
     "threshold": 10,
     "name": "Exhibit Keeper 10",
-    "description": "Unlock 10 museum exhibits",
-    "coins": 36
+    "description": "Unlock 10 museum exhibits"
   },
   {
     "id": "museum-15",
     "trigger": "museum_unique_exhibits",
     "threshold": 15,
     "name": "Exhibit Keeper 15",
-    "description": "Unlock 15 museum exhibits",
-    "coins": 43
+    "description": "Unlock 15 museum exhibits"
   },
   {
     "id": "museum-20",
     "trigger": "museum_unique_exhibits",
     "threshold": 20,
     "name": "Exhibit Keeper 20",
-    "description": "Unlock 20 museum exhibits",
-    "coins": 50
+    "description": "Unlock 20 museum exhibits"
   },
   {
     "id": "museum-30",
     "trigger": "museum_unique_exhibits",
     "threshold": 30,
     "name": "Exhibit Keeper 30",
-    "description": "Unlock 30 museum exhibits",
-    "coins": 57
+    "description": "Unlock 30 museum exhibits"
   },
   {
     "id": "museum-40",
     "trigger": "museum_unique_exhibits",
     "threshold": 40,
     "name": "Exhibit Keeper 40",
-    "description": "Unlock 40 museum exhibits",
-    "coins": 64
+    "description": "Unlock 40 museum exhibits"
   },
   {
     "id": "museum-50",
     "trigger": "museum_unique_exhibits",
     "threshold": 50,
     "name": "Exhibit Keeper 50",
-    "description": "Unlock 50 museum exhibits",
-    "coins": 71
+    "description": "Unlock 50 museum exhibits"
   },
   {
     "id": "museum-75",
     "trigger": "museum_unique_exhibits",
     "threshold": 75,
     "name": "Exhibit Keeper 75",
-    "description": "Unlock 75 museum exhibits",
-    "coins": 78
+    "description": "Unlock 75 museum exhibits"
   },
   {
     "id": "daily-1",
@@ -373,7 +363,7 @@
     "threshold": 1,
     "name": "Daily Curiosity 1",
     "description": "Complete a daily activity on 1 unique calendar dates (no streak required)",
-    "coins": 15
+    "art": "sundial"
   },
   {
     "id": "daily-2",
@@ -381,7 +371,7 @@
     "threshold": 2,
     "name": "Daily Curiosity 2",
     "description": "Complete a daily activity on 2 unique calendar dates (no streak required)",
-    "coins": 25
+    "art": "c_candle"
   },
   {
     "id": "daily-3",
@@ -389,7 +379,7 @@
     "threshold": 3,
     "name": "Daily Curiosity 3",
     "description": "Complete a daily activity on 3 unique calendar dates (no streak required)",
-    "coins": 35
+    "art": "exp28_hourglass"
   },
   {
     "id": "daily-5",
@@ -397,7 +387,7 @@
     "threshold": 5,
     "name": "Daily Curiosity 5",
     "description": "Complete a daily activity on 5 unique calendar dates (no streak required)",
-    "coins": 45
+    "art": "calendar"
   },
   {
     "id": "daily-7",
@@ -405,7 +395,7 @@
     "threshold": 7,
     "name": "Daily Curiosity 7",
     "description": "Complete a daily activity on 7 unique calendar dates (no streak required)",
-    "coins": 55
+    "art": "c_moon"
   },
   {
     "id": "daily-10",
@@ -413,7 +403,7 @@
     "threshold": 10,
     "name": "Daily Curiosity 10",
     "description": "Complete a daily activity on 10 unique calendar dates (no streak required)",
-    "coins": 65
+    "art": "pocket_watch"
   },
   {
     "id": "daily-14",
@@ -421,7 +411,7 @@
     "threshold": 14,
     "name": "Daily Curiosity 14",
     "description": "Complete a daily activity on 14 unique calendar dates (no streak required)",
-    "coins": 75
+    "art": "clock"
   },
   {
     "id": "daily-21",
@@ -429,7 +419,7 @@
     "threshold": 21,
     "name": "Daily Curiosity 21",
     "description": "Complete a daily activity on 21 unique calendar dates (no streak required)",
-    "coins": 85
+    "art": "c_sun"
   },
   {
     "id": "egg-1",
@@ -437,7 +427,7 @@
     "threshold": 1,
     "name": "Hidden Marks 1",
     "description": "Find 1 distinct secret engravings",
-    "coins": 10
+    "art": "c_feather"
   },
   {
     "id": "egg-3",
@@ -445,7 +435,7 @@
     "threshold": 3,
     "name": "Hidden Marks 3",
     "description": "Find 3 distinct secret engravings",
-    "coins": 18
+    "art": "b0_shell"
   },
   {
     "id": "egg-5",
@@ -453,7 +443,7 @@
     "threshold": 5,
     "name": "Hidden Marks 5",
     "description": "Find 5 distinct secret engravings",
-    "coins": 26
+    "art": "c_key"
   },
   {
     "id": "egg-10",
@@ -461,7 +451,7 @@
     "threshold": 10,
     "name": "Hidden Marks 10",
     "description": "Find 10 distinct secret engravings",
-    "coins": 34
+    "art": "c_mask"
   },
   {
     "id": "egg-15",
@@ -469,7 +459,7 @@
     "threshold": 15,
     "name": "Hidden Marks 15",
     "description": "Find 15 distinct secret engravings",
-    "coins": 42
+    "art": "c_ring"
   },
   {
     "id": "egg-25",
@@ -477,7 +467,7 @@
     "threshold": 25,
     "name": "Hidden Marks 25",
     "description": "Find 25 distinct secret engravings",
-    "coins": 50
+    "art": "c_mirror"
   },
   {
     "id": "egg-35",
@@ -485,78 +475,70 @@
     "threshold": 35,
     "name": "Hidden Marks 35",
     "description": "Find 35 distinct secret engravings",
-    "coins": 58
+    "art": "c_crown"
   },
   {
     "id": "egg-50",
     "trigger": "easter_unique_count",
-    "threshold": 50,
-    "name": "Hidden Marks 50",
-    "description": "Find 50 distinct secret engravings",
-    "coins": 66
+    "threshold": 42,
+    "name": "Hidden Marks 42",
+    "description": "Find 42 distinct secret engravings",
+    "art": "c_wax_seal"
   },
   {
     "id": "npc-1",
     "trigger": "npc_unique_encounters",
     "threshold": 1,
     "name": "Lives Behind Inventions 1",
-    "description": "Meet 1 distinct historical witnesses or grounded composites",
-    "coins": 15
+    "description": "Meet 1 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-3",
     "trigger": "npc_unique_encounters",
     "threshold": 3,
     "name": "Lives Behind Inventions 3",
-    "description": "Meet 3 distinct historical witnesses or grounded composites",
-    "coins": 25
+    "description": "Meet 3 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-5",
     "trigger": "npc_unique_encounters",
     "threshold": 5,
     "name": "Lives Behind Inventions 5",
-    "description": "Meet 5 distinct historical witnesses or grounded composites",
-    "coins": 35
+    "description": "Meet 5 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-10",
     "trigger": "npc_unique_encounters",
     "threshold": 10,
     "name": "Lives Behind Inventions 10",
-    "description": "Meet 10 distinct historical witnesses or grounded composites",
-    "coins": 45
+    "description": "Meet 10 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-15",
     "trigger": "npc_unique_encounters",
     "threshold": 15,
     "name": "Lives Behind Inventions 15",
-    "description": "Meet 15 distinct historical witnesses or grounded composites",
-    "coins": 55
+    "description": "Meet 15 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-20",
     "trigger": "npc_unique_encounters",
     "threshold": 20,
     "name": "Lives Behind Inventions 20",
-    "description": "Meet 20 distinct historical witnesses or grounded composites",
-    "coins": 65
+    "description": "Meet 20 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-25",
     "trigger": "npc_unique_encounters",
     "threshold": 25,
     "name": "Lives Behind Inventions 25",
-    "description": "Meet 25 distinct historical witnesses or grounded composites",
-    "coins": 75
+    "description": "Meet 25 distinct historical witnesses or grounded composites"
   },
   {
     "id": "npc-30",
     "trigger": "npc_unique_encounters",
     "threshold": 30,
     "name": "Lives Behind Inventions 30",
-    "description": "Meet 30 distinct historical witnesses or grounded composites",
-    "coins": 85
+    "description": "Meet 30 distinct historical witnesses or grounded composites"
   }
 ]

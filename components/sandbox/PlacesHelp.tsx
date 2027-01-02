@@ -14,7 +14,7 @@ const TABS: readonly { icon: SandboxIconId; name: string; line: string; feature?
   { icon: 'graph', name: 'Graph', line: 'how your discoveries connect.', feature: 'graph' },
   { icon: 'timeline', name: 'Timeline', line: 'a road through history, with your discoveries beside it.', feature: 'timeline' },
 ];
-const MORE: readonly FeatureId[] = ['journal', 'companion', 'collection', 'goals', 'explore'];
+const MORE: readonly FeatureId[] = ['journal', 'companion', 'collection', 'explore'];
 /** what the list calls it, where the name of the button alone would not say where it is */
 const MORE_NAME: Partial<Record<FeatureId, string>> = { explore: 'Explore, in Earth' };
 

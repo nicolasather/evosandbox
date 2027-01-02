@@ -16,7 +16,7 @@ import { ALL_ERAS } from '../ages';
 export type FeatureId =
   | 'earth' | 'archive' | 'graph' | 'quiz' | 'journal' | 'timeline'
   | 'museum' | 'world' | 'trade' | 'minpath'
-  | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'goals' | 'explore' | 'online';
+  | 'companion' | 'collection' | 'visitors' | 'eggs' | 'events' | 'explore' | 'online';
 
 /** What the player has done so far — the only input to the rules. */
 export interface Progress {
@@ -63,8 +63,7 @@ export const ALL_FEATURES: Feature[] = [
   { id: 'eggs',     label: 'Secrets',  line: 'Some things on the bench respond to curiosity.',         where: 'the bench',                  rule: { made: 10 } },
   { id: 'journal',  label: 'Journal',  line: 'The story of your journey so far.',                 where: 'the Journal button, top bar', rule: { made: 14 } },
   { id: 'companion', label: 'Crew tricks', line: 'The crew now lends a hand, and sometimes gets in the way.', where: 'the bench', rule: { made: 17 } },
-  { id: 'collection', label: 'Collection', line: 'Your coins, cosmetics and reactions, kept in one drawer.', where: 'the Collection button, top bar', rule: { made: 22 } },
-  { id: 'goals', label: 'Goals', line: 'Three small daily goals and a long list of achievements, for when you want them.', where: 'the Goals tab, Collection drawer', rule: { made: 27 } },
+  { id: 'collection', label: 'Achievements', line: 'A picture for everything you have done. Pick one to stand for you.', where: 'the Achievements button, top bar', rule: { made: 22 } },
   { id: 'timeline', label: 'Timeline', line: 'A road through time. Your finds stand beside it.',       where: 'the Timeline tab, top bar',  rule: { made: 32 } },
   // The Explore button of the Earth tab: the Earth itself (and the stars behind it) can be watched from 5 on, the other places come later.
   { id: 'explore',  label: 'Explore',  line: 'The animals, the languages, other worlds and more, from the Earth tab.', where: 'the Explore button in the Earth tab', rule: { made: 40 } },

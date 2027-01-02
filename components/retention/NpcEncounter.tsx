@@ -86,8 +86,7 @@ export function NpcEncounter({ engine, visible }: { engine: Engine; visible: boo
       const hit = (d.quest === 'inspect' && e.t === 'inspect' && e.id === rec.target && e.owned) || (d.quest === 'study' && e.t === 'study' && e.id === rec.target);
       if (!hit) continue;
       retention.patchNpc(nid, { quest: 'done', doneAt: Date.now() });
-      retention.award(`npc:${nid}`, d.coins);
-      notices.push({ kind: 'npc', title: `${d.name}: task finished`, sub: 'A small thank-you', coins: d.coins });
+      notices.push({ kind: 'npc', title: `${d.name}: task finished`, sub: 'Thank you' });
       retentionBus.emit({ t: 'npc', id: nid, stage: 'quest-done' });
       finished.current = true;
     }
@@ -108,7 +107,7 @@ export function NpcEncounter({ engine, visible }: { engine: Engine; visible: boo
         <ul>{def.notes.filter(Boolean).map(n => <li key={n}>{n}</li>)}</ul>
         {target && (
           <p className="rnpc-quest mono" data-done={done ? '1' : '0'}>
-            {done ? 'Task finished — thank you.' : rec?.quest === 'open' ? `Task: ${verb.toLowerCase()} “${target.n}” (${def.quest === 'inspect' ? 'press Inspect' : 'keep the exhibit open a few moments'}). Reward ${def.coins} ◈.` : `A small task: ${verb.toLowerCase()} “${target.n}”. Reward ${def.coins} ◈.`}
+            {done ? 'Task finished — thank you.' : rec?.quest === 'open' ? `Task: ${verb.toLowerCase()} “${target.n}” (${def.quest === 'inspect' ? 'press Inspect' : 'keep the exhibit open a few moments'}).` : `A small task: ${verb.toLowerCase()} “${target.n}”.`}
           </p>
         )}
         <p className="rnpc-fine mono">{def.disclaimer} Source status: {def.sourceStatus.replace(/_/g, ' ')}.</p>

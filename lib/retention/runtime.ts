@@ -1,10 +1,9 @@
 /* ============================================================================
    RETENTION RUNTIME — wires the engine's authoritative state and the bus events
-   to the store: achievements, daily objectives and coin awards.
+   to the store: achievements (each one is a picture the player may wear) and daily objectives.
 
-   Every payout is keyed (`ach:<id>`, `daily:<day>:<id>`, …) and the store pays a
-   key once, so reloads, repeated clicks and failure spam cannot duplicate a
-   reward. Nothing here writes to the Engine; it only reads.
+   Everything told is keyed (`daily:<day>:<id>`, …) and told once, so reloads, repeated clicks and failure spam cannot repeat it.
+   Nothing here writes to the Engine; it only reads.
    ========================================================================== */
 import type { Engine } from '../engine';
 import { personalCount } from './progress';
@@ -17,6 +16,9 @@ import { dailyLine, dailyName, emptyDay, pickForDay, todayKey } from './daily';
 import { notices } from './notices';
 import { PHYSICAL_GESTURES } from './tactile';
 import { retention } from './store';
+import { offersAchievement } from './offered';
+import { story } from '../story/store';
+import { STARS } from '../story/worlds';
 
 export interface Snapshot { unique: number; routes: number; eraIdx: number; museum: number; dailyDates: number; eggs: number; npcs: number }
 
@@ -41,6 +43,10 @@ export function achievementProgress(a: AchievementDef, sn: Snapshot): { have: nu
     case 'museum_unique_exhibits': return { have: sn.museum, need: a.threshold, done: sn.museum >= a.threshold };
     case 'daily_unique_dates_completed': return { have: sn.dailyDates, need: a.threshold, done: sn.dailyDates >= a.threshold };
     case 'easter_unique_count': return { have: sn.eggs, need: a.threshold, done: sn.eggs >= a.threshold };
+    case 'story': { const s = story.get(), have = a.target === 'creator' ? Number(s.ending !== null) : a.target === 'stars' ? Number(STARS.every(p => s.places.includes(p))) : Number(s.visited.includes(a.target ?? '')); return { have, need: 1, done: have > 0 }; }
+    case 'streak': { const have = story.game(a.target ?? '').best; return { have, need: a.threshold, done: have >= a.threshold }; }
+    case 'round': { const have = Number(story.game(a.target ?? '').clean); return { have, need: 1, done: have > 0 }; }
+    case 'tales': { const have = story.get().days.length; return { have, need: a.threshold, done: have >= a.threshold }; }
     case 'npc_unique_encounters': return { have: sn.npcs, need: a.threshold, done: sn.npcs >= a.threshold };
   }
 }
@@ -60,6 +66,7 @@ class Runtime {
     this.offs.push(engine.subscribe(() => this.sync()));
     this.offs.push(retention.subscribe(() => this.sync()));
     this.offs.push(profile.subscribe(() => this.sync()));
+    this.offs.push(story.subscribe(() => this.sync()));
     this.offs.push(retentionBus.on(e => this.onEvent(e)));
     this.sync();
     return () => this.detach();
@@ -83,14 +90,16 @@ class Runtime {
       const sn = snapshot(engine, this.routes(engine));
       const now = Date.now();
       for (const a of ACHIEVEMENTS) {
-        if (retention.get().achievements[a.id] !== undefined) continue;
+        if (retention.get().achievements[a.id] !== undefined || !offersAchievement(a)) continue;
         if (!achievementProgress(a, sn).done) continue;
         // progress that was already there when tracking began has no honest date: 0 = "before tracking began"
         retention.unlockAchievement(a.id, first ? 0 : now);
-        const paid = retention.award(`ach:${a.id}`, a.coins, first ? 0 : now);
-        if (!first) notices.push({ kind: 'achievement', title: a.name, sub: a.description, coins: paid ? a.coins : undefined });
+        if (!first) notices.push({ kind: 'achievement', title: a.name, sub: a.description, avatar: a.id });
       }
       if (first) retention.bump('baseline', 1);
+      // what was earned before there were pictures is told in one line, not one by one
+      const had = Object.keys(retention.get().achievements).filter(id => ACHIEVEMENTS.some(a => a.id === id && offersAchievement(a)));
+      if (had.length && retention.once('avatars:told') && had.length > 1) notices.push({ kind: 'info', title: `${had.length} pictures are yours`, sub: 'Every achievement is a picture now. Pick one to stand for you.', avatar: had[had.length - 1] });
       this.ensureDay(engine);
     } finally { this.busy = false; }
   }
@@ -118,9 +127,7 @@ class Runtime {
       changed = true;
       if (progress[id] >= def.target) {
         done.push(id);
-        if (retention.award(`daily:${day}:${id}`, def.coins)) {
-          notices.push({ kind: 'daily', title: dailyName(def), sub: dailyLine(def), coins: def.coins });
-        }
+        if (retention.once(`daily:${day}:${id}`)) notices.push({ kind: 'daily', title: dailyName(def), sub: dailyLine(def) });
         retention.markDailyDate(day);
       }
     }
