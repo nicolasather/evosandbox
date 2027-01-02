@@ -79,6 +79,8 @@ export class Stage {
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
     this.dirty = true;
   };
+  /** seconds that go by on top of every second: the city turns faster */
+  fast = 0;
   knock(at?: V3) { if (at) this.Q = at; this.K = 0; }
   play(ms: number, step: (k: number) => void, end: () => void) { this.run = { t: 0, ms: this.calm ? 1 : ms, step, end }; }
   /** jump to the end of what is running */
@@ -120,6 +122,7 @@ export class Stage {
     if (this.dead) return; this.raf = requestAnimationFrame(this.tick);
     const raw = this.last ? t - this.last : 16, dt = Math.min(raw, 100) / 1000; this.last = t;
     if (this.want && this.ready(this.want.scene, this.want.world)) { const { scene, world, then } = this.want; this.scene = scene; this.world = world; this.want = null; this.frames = []; this.dirty = true; then?.(); }
+    if (this.fast) this.born -= dt * 1000 * this.fast;
     if (this.K >= 0) { this.K += dt; if (this.K > 2.6) this.K = -1; this.dirty = true; }
     this.x += (this.mx - this.x) * 0.05; this.y += (this.my - this.y) * 0.05;
     if (!this.run || this.scene === 'enter') {

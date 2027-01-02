@@ -89,11 +89,27 @@
 .thing:hover polygon { fill: #ffdca655; } .thing[data-done] { opacity: .5; } .thing:focus-visible, .who:focus-visible { outline: 2px solid #fff6e0; }
 .who { position: absolute; border: 0; background: none; cursor: pointer; }
 .say { position: absolute; z-index: 2; margin: 0; max-width: min(380px, 84vw); padding: 12px 30px; transform: translate(-50%, -100%); background: #0b0d14eb; font-size: 18px; text-align: center; text-wrap: balance; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); opacity: 0; transition: opacity .2s; pointer-events: none; } .say[data-on] { opacity: 1; }
+.press { position: absolute; width: 130px; height: 130px; margin: -65px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; } .press svg { width: 100%; height: 100%; overflow: visible; } .press polygon { fill: #ffdca622; stroke: #ffdca6; stroke-width: 2; } .press polygon:first-child { fill: none; transform-origin: 50% 50%; animation: call 1.8s ease-out infinite; } .press:focus-visible { outline: none; } .press:focus-visible polygon { stroke: #fff6e0; stroke-width: 3; }
+.press u { position: absolute; left: 15px; right: 15px; bottom: -14px; height: 8px; background: #0b0d14c0; } .press u i { display: block; height: 100%; background: #f0b766; transform-origin: 0 50%; transform: scaleX(0); }
+.wears { position: absolute; inset: 0; pointer-events: none; } .wears svg { position: absolute; overflow: visible; } .actor[data-who='vox'] .wears svg { left: 27%; top: 50%; width: 44%; } .actor[data-who='ama'] .wears svg { left: -32%; top: 30%; width: 164%; }
+.actor[data-who='vox'] > div { filter: hue-rotate(32deg) saturate(1.05) brightness(1.12); } .actor[data-who='ama'] > div { filter: hue-rotate(172deg) saturate(1.5) brightness(1.16); }
+.front :global(.ball) { offset-path: path('M330 560C520 180 960 120 1290 560C960 210 560 250 330 560'); animation: thrown 5.2s linear infinite; } @keyframes thrown { to { offset-distance: 100%; } } .front[data-more] :global(.ball) { animation-play-state: paused; offset-distance: 72%; }
+.front :global(.floats) { animation: float 5s ease-in-out infinite alternate; } .front :global(.sways) { transform-box: fill-box; transform-origin: 50% 0; animation: sways 3s ease-in-out infinite alternate; } @keyframes sways { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.front :global(.name) { transition: fill .2s; } .front :global(.name[data-on]) { fill: #ffe9bd; } .front :global(.last) { opacity: 0; transition: opacity .5s; } .front :global(.last[data-on]) { opacity: 1; fill: #ffe9bd; }
+.front :global(.page) { font: 400 14px/1 var(--fs-display); fill: #4b2a18; stroke: none; opacity: 0; transition: opacity 1.6s; } .front :global(.page[data-on]) { opacity: 1; }
 .ice { position: absolute; left: 50%; top: 24%; width: 130px; height: 130px; margin: -65px; padding: 0; border: 0; background: none; cursor: pointer; } .ice svg { width: 100%; height: 100%; overflow: visible; } .ice polygon { fill: #ffdca622; stroke: #ffdca6; stroke-width: 2; } .ice polygon:first-child { fill: none; transform-origin: 50% 50%; animation: call 1.8s ease-out infinite; } .ice:focus-visible { outline: none; } .ice:focus-visible polygon { stroke: #fff6e0; stroke-width: 3; }
 @keyframes call { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
 .ask { position: absolute; z-index: 3; left: 50%; top: 42%; display: grid; justify-items: center; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 26px 44px 34px; transform: translate(-50%, -50%); background: #0b0d14f2; clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 26px 100%, 0 50%); animation: rise .3s both; }
 .ask svg { width: 120px; height: 120px; fill: none; stroke: #f3ead9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .ask h2 { font-size: 34px; margin: 0; } .ask div { display: grid; gap: 8px; width: 100%; }
 .on { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2; }
+
+/* the two other riddles stand to the right of the words */
+.riddle { position: absolute; right: clamp(16px, 6vw, 110px); top: 50%; transform: translateY(-50%); animation: in .5s both; }
+.throw { display: block; width: min(54vw, 76vh, 620px); height: min(54vw, 76vh, 620px); cursor: grab; touch-action: none; outline: none; border-radius: 50%; } .throw:active { cursor: grabbing; } .throw:focus-visible { outline: 2px solid #fff6e0; }
+.song { display: grid; gap: 30px; } .song > div { display: grid; grid-template-columns: repeat(4, clamp(84px, 11.5vw, 150px)); gap: 10px; } .song .laid { gap: 0; background: #0b0d14c0; }
+.song span { aspect-ratio: 6 / 5; box-shadow: inset 0 0 0 1px #ffdca655; } .song span[data-gone] { box-shadow: none; }
+.song button { aspect-ratio: 6 / 5; padding: 0; border: 0; background: #1a1016e0; cursor: pointer; transition: background .2s, transform .15s; } .song button:hover:not(:disabled) { background: #4a2a22; transform: translateY(-4px); } .song button:focus-visible { outline: 2px solid #fff6e0; } .song .laid button { cursor: default; background: #2a181ae0; }
+.song svg { width: 100%; height: 100%; overflow: visible; } .song path { fill: none; stroke: #ffd28a; stroke-width: 5; } .song circle { fill: #fff0c8; } .laid[data-bad] { animation: shake .4s; } @keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
 
 /* the three marks in the galaxy */
 .marks { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
@@ -111,10 +127,28 @@
 @media (max-width: 700px), (max-aspect-ratio: 23/20) {
   .shade { background: linear-gradient(0deg, #05060af0 0, #05060ac0 34%, transparent 58%); }
   .card { top: auto; bottom: 22px; transform: none; }
+  .riddle { right: auto; left: 50%; top: 36%; transform: translate(-50%, -50%); } .throw { width: min(92vw, 54vh); height: min(92vw, 54vh); } .song > div { grid-template-columns: repeat(4, 22vw); gap: 4px; }
   .zoom { top: 40%; } .hand { width: 104px; top: 70px; bottom: auto; } .art { width: 210px; height: 210px; } .go { padding-inline: 40px; } .ask { padding-inline: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .st, .shade, .card, .enter, .ask, .go i::before, .front :global(.giant), .front :global(.kelp), .actor[data-who='orra'], .thing circle, .pins circle, .marks .wave, .ice polygon:first-child { animation: none !important; }
+  .st, .shade, .card, .enter, .ask, .go i::before, .front :global(.giant), .front :global(.kelp), .front :global(.ball), .front :global(.floats), .front :global(.sways), .press polygon:first-child, .actor[data-who='orra'], .thing circle, .pins circle, .marks .wave, .ice polygon:first-child { animation: none !important; }
   .rings i { animation: still .9s both; } .room { transition: none; }
 }
 @keyframes still { 0%, 80% { transform: scale(2); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+/* the other side of the table */
+.st[data-mode='creator'] { cursor: default; }
+.table { position: absolute; left: 50%; bottom: 0; width: 1600px; height: 900px; transform-origin: 50% 100%; } .table > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lines { fill: none; stroke: #ffe3b4; stroke-width: 2.5; stroke-linejoin: round; } .gift { stroke-width: initial; } .carved { stroke: #fff6e0; stroke-width: 2.6; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 2px #000); }
+.starhand path { stroke: #bfefff; stroke-width: 1.8; opacity: .75; } .starhand circle { fill: #e6fbff; }
+.waves circle { fill: none; stroke: #bfefff; stroke-width: 4; transform-box: fill-box; transform-origin: 50% 50%; animation: wave .9s ease-out forwards; } @keyframes wave { from { transform: scale(.05); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.pull { fill: none; stroke: #ffdca6; stroke-width: 5; stroke-linecap: round; animation: tug 1.3s ease-in-out infinite; } @keyframes tug { 50% { transform: translateX(-22px); } }
+.sitter { position: absolute; transition: opacity 1.4s; } .sitter[data-gone] { opacity: 0; }
+.says { position: absolute; z-index: 2; margin: 0; max-width: 380px; width: max-content; padding: 14px 34px; transform: translate(-50%, -100%); background: #0b0d14eb; font-size: 21px; line-height: 1.35; text-align: center; text-wrap: balance; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); animation: in .2s both; } .says b { display: block; color: #ffdca6; font-size: 15px; }
+.deep { position: absolute; left: 50%; top: 33%; width: min(760px, 88vw); margin: 0; transform: translate(-50%, -50%); font: 400 clamp(26px, 3.4vw, 46px)/1.2 var(--fs-display); color: #f4fbff; text-align: center; text-wrap: balance; text-shadow: 0 2px 24px #000, 0 0 4px #000; animation: in .8s both; }
+.pick { position: absolute; left: 50%; top: 30%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: min(900px, 92vw); transform: translate(-50%, -50%); animation: rise .5s both; }
+.leaveit { position: absolute; left: 50%; top: 31%; display: grid; justify-items: center; gap: 18px; width: min(820px, 94vw); transform: translate(-50%, -50%); animation: rise .5s both; } .leaveit > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tile { width: 96px; height: 96px; padding: 10px; border: 0; background: #14172199; box-shadow: inset 0 0 0 1.5px #ffdca655; cursor: pointer; transition: background .15s, box-shadow .15s; } .tile svg { width: 100%; height: 100%; } .tile[data-small] { width: 58px; height: 58px; padding: 9px; } .tile[data-small] path { fill: none; stroke: #f3ead9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tile:hover { background: #2b2f40; } .tile[aria-pressed='true'] { background: #5a3d1c; box-shadow: inset 0 0 0 3px #f0b766; } .tile:focus-visible { outline: 2px solid #fff6e0; }
+.title { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; margin: 0; padding: 20px; background: #000; color: #f3ead9; font: 400 clamp(38px, 6.4vw, 92px)/1.05 var(--fs-display); text-align: center; text-wrap: balance; animation: in 1.6s both; }
+@media (prefers-reduced-motion: reduce) { .pull, .deep, .title, .pick, .leaveit { animation: none; } .waves circle { animation: still .9s both; } }

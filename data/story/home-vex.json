@@ -1,0 +1,234 @@
+{
+ "_note": "Made by tools/story/build.py from the owner’s story file. Change it there or in that script.",
+ "inside": [
+  {
+   "who": "scene",
+   "ms": 4000,
+   "cue": "hush"
+  },
+  {
+   "who": "vex",
+   "ms": 1150,
+   "clip": "jump-hover",
+   "say": "I forgot! There is no down up here!",
+   "cue": "vex-in"
+  },
+  {
+   "who": "kip",
+   "ms": 1200,
+   "clip": "shell-peek",
+   "say": "I have a down. It is this way.",
+   "cue": "kip-in"
+  },
+  {
+   "who": "scene",
+   "ms": 1500,
+   "cue": "vox-in"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "idle-foot-tap",
+   "say": "Seven. Eight. Nine."
+  },
+  {
+   "who": "vox",
+   "ms": 2600,
+   "clip": "idle-look-up",
+   "say": "One. Two. Three.",
+   "cue": "again"
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "emotion-confused",
+   "say": "Why does he stop at nine?"
+  },
+  {
+   "who": "orra",
+   "ms": 1200,
+   "clip": "guide-gently-correct",
+   "say": "Because you have not landed.",
+   "cue": "orra-in"
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "emotion-worried",
+   "say": "I do not know how."
+  },
+  {
+   "who": "player",
+   "ms": 3000,
+   "cue": "land"
+  },
+  {
+   "who": "vex",
+   "ms": 1400,
+   "clip": "jump-land-heavy",
+   "cue": "fall"
+  },
+  {
+   "who": "scene",
+   "ms": 1800,
+   "cue": "hush"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "idle-look-at-user",
+   "say": "Ten."
+  },
+  {
+   "who": "vox",
+   "ms": 900,
+   "clip": "emote-pout",
+   "say": "You jumped on nine. That is cheating.",
+   "cue": "turns"
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "jump-small",
+   "say": "I was the highest though!"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "emote-smile",
+   "say": "You were. Everybody saw it. People still look up."
+  },
+  {
+   "who": "scene",
+   "ms": 2200,
+   "clip": "cheer-hug",
+   "cue": "hug"
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "emotion-curious",
+   "say": "How long was I up there?"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "guide-shrug-maybe",
+   "say": "I learned to cook."
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "emote-shocked",
+   "say": "THAT long?"
+  },
+  {
+   "who": "scene",
+   "ms": 30000,
+   "cue": "objects"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "idle-look-up",
+   "say": "There was a hand. It caught you, right at the top. It looked worried."
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "clip": "emotion-shy",
+   "say": "Worried? About ME?"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "act-write",
+   "say": "A hand can look worried?"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "guide-nod-correct",
+   "say": "This one did."
+  },
+  {
+   "who": "vox",
+   "ms": 600,
+   "clip": "emote-bounce-excited",
+   "say": "Again?",
+   "cue": "ready"
+  },
+  {
+   "who": "vex",
+   "ms": 700,
+   "clip": "jump-tuck",
+   "say": "I have to ask that hand why. THEN again!"
+  },
+  {
+   "who": "vox",
+   "ms": 0,
+   "clip": "emote-thumbs-up",
+   "say": "I will count slower."
+  },
+  {
+   "who": "scene",
+   "ms": 3000,
+   "clip": "jump-long",
+   "cue": "leave"
+  }
+ ],
+ "objects": [
+  {
+   "id": "ball",
+   "x": 600,
+   "y": 330,
+   "choices": [
+    "A game",
+    "A present",
+    "To check which way is down"
+   ],
+   "right": "To check which way is down",
+   "say": "If it curves, we are still turning. If it goes straight, hold on to something."
+  },
+  {
+   "id": "calendar",
+   "x": 1380,
+   "y": 728,
+   "choices": [
+    "A birthday",
+    "The day of the jump",
+    "Market day"
+   ],
+   "right": "The day of the jump",
+   "say": "We have cake on that day. We leave a piece at the top."
+  },
+  {
+   "id": "chair",
+   "x": 1010,
+   "y": 690,
+   "choices": [
+    "For resting",
+    "To keep a place free",
+    "For guests"
+   ],
+   "right": "To keep a place free",
+   "say": "Right under you. So nobody else would sit where you land."
+  }
+ ],
+ "again": [
+  {
+   "who": "vox",
+   "say": "You are early. I was only at six."
+  },
+  {
+   "who": "vox",
+   "say": "Cake? It is from the top."
+  }
+ ],
+ "puzzle": {
+  "line": "Throw it where he WILL be!",
+  "how": "Pull back from the ball and let go.",
+  "miss": "Lead him! Throw ahead!",
+  "won": "He caught it. He did not turn round."
+ }
+}

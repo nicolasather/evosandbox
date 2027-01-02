@@ -1,0 +1,227 @@
+{
+ "_note": "Made by tools/story/build.py from the owner’s story file. Change it there or in that script.",
+ "inside": [
+  {
+   "who": "scene",
+   "ms": 4000,
+   "cue": "hush"
+  },
+  {
+   "who": "kip",
+   "ms": 1750,
+   "clip": "emotion-worried",
+   "say": "Where is the floor?",
+   "cue": "kip-in"
+  },
+  {
+   "who": "orra",
+   "ms": 1900,
+   "clip": "guide-gently-correct",
+   "say": "There is none. Please hold the rope.",
+   "cue": "orra-in"
+  },
+  {
+   "who": "vex",
+   "ms": 1400,
+   "clip": "jump-triple",
+   "say": "I can jump FOREVER!",
+   "cue": "vex-in"
+  },
+  {
+   "who": "scene",
+   "ms": 3000,
+   "cue": "ama-in"
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "act-read-clue",
+   "say": "Ilo. Senn. Maru. Tavi.",
+   "cue": "names"
+  },
+  {
+   "who": "ama",
+   "ms": 2200,
+   "clip": "idle-listen",
+   "cue": "stop"
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "idle-look-down",
+   "say": "And here we stop. So the place stays open."
+  },
+  {
+   "who": "orra",
+   "ms": 1200,
+   "clip": "emotion-shy",
+   "say": "Mother."
+  },
+  {
+   "who": "ama",
+   "ms": 1800,
+   "clip": "emotion-awe",
+   "cue": "looks"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "act-write",
+   "say": "I have written down everything. Every day. Except this."
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "emote-smile",
+   "say": "You were always writing. You never heard us practise."
+  },
+  {
+   "who": "ama",
+   "ms": 600,
+   "clip": "guide-wave-over",
+   "say": "We kept your line.",
+   "cue": "wave"
+  },
+  {
+   "who": "player",
+   "ms": 3500,
+   "cue": "knot"
+  },
+  {
+   "who": "ama",
+   "ms": 900,
+   "clip": "cheer-quiet-pride",
+   "say": "Orra.",
+   "cue": "sing"
+  },
+  {
+   "who": "scene",
+   "ms": 2000,
+   "cue": "glow"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "emotion-confused",
+   "say": "But that is only my name."
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "emote-smile",
+   "say": "It means: the one who comes back with the story."
+  },
+  {
+   "who": "orra",
+   "ms": 2600,
+   "clip": "act-write",
+   "cue": "page"
+  },
+  {
+   "who": "scene",
+   "ms": 30000,
+   "cue": "objects"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "guide-think-pose",
+   "say": "Who took me?"
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "emote-laugh",
+   "say": "Somebody who heard the gap. They tried to hum the rest. Badly."
+  },
+  {
+   "who": "kip",
+   "ms": 0,
+   "clip": "idle-curious-cock",
+   "say": "They tried to help?"
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "guide-shrug-maybe",
+   "say": "They did not ask. But they tried."
+  },
+  {
+   "who": "ama",
+   "ms": 600,
+   "clip": "guide-wave-over",
+   "say": "Will you stay? Or will you finish your page?"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "clip": "emotion-proud",
+   "say": "Finish it. I dislike a blank page."
+  },
+  {
+   "who": "ama",
+   "ms": 0,
+   "clip": "cheer-hug",
+   "say": "Then we will sing you every evening. You are not lost. You are only late."
+  },
+  {
+   "who": "scene",
+   "ms": 4000,
+   "cue": "leave"
+  }
+ ],
+ "objects": [
+  {
+   "id": "rope",
+   "x": 1162,
+   "y": 601,
+   "choices": [
+    "A rope",
+    "A net",
+    "A letter"
+   ],
+   "right": "A letter",
+   "say": "Each knot is a person. Run your fingers along it and you have met us all."
+  },
+  {
+   "id": "bell",
+   "x": 1480,
+   "y": 790,
+   "choices": [
+    "To make music",
+    "To find home in thick cloud",
+    "To scare birds"
+   ],
+   "right": "To find home in thick cloud",
+   "say": "When you cannot see, listen. Home is where the bell is."
+  },
+  {
+   "id": "paper",
+   "x": 330,
+   "y": 636,
+   "choices": [
+    "A mistake",
+    "A place for what you do not know yet",
+    "Packing paper"
+   ],
+   "right": "A place for what you do not know yet",
+   "say": "Orra left it behind. We did not like to fill it in for her."
+  }
+ ],
+ "again": [
+  {
+   "who": "ama",
+   "say": "Sit anywhere. Nothing stays put anyway."
+  },
+  {
+   "who": "ama",
+   "say": "We sang you last night. You were on time."
+  }
+ ],
+ "puzzle": {
+  "line": "Put them in order.",
+  "how": "Each piece begins where the last one ended.",
+  "miss": "Follow the last note.",
+  "won": "The ring closed."
+ }
+}

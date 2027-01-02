@@ -3,10 +3,13 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { play, unlockAudio } from '@/lib/craft/audio';
-import { story } from '@/lib/story/store';
+import { story, type WorldId } from '@/lib/story/store';
 import { BUILT, COLOUR, HAND, HAND_LINES, knocked, SPOTS, STARS, VIEW, wayTo, WORLDS } from '@/lib/story/worlds';
-import puzzles from '@/data/story/home-kip.json';
+import kipData from '@/data/story/home-kip.json';
+import vexData from '@/data/story/home-vex.json';
+import orraData from '@/data/story/home-orra.json';
 import { Home } from './Home';
+import { SongRiddle, ThrowRiddle } from './Riddles';
 import { Stage } from './Stage';
 import s from './space.module.css';
 
@@ -15,6 +18,7 @@ import s from './space.module.css';
 
 type Mode = 'fly' | 'orbit' | 'ask' | 'enter' | 'world' | 'home';
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+const RIDDLE: Record<WorldId, { line: string; miss: string; won?: string }> = { kip: kipData.puzzle, vex: vexData.puzzle, orra: orraData.puzzle };
 const KNOCKS = [0, 700, 1050];
 const HEX = '22,7 35,14.5 35,29.5 22,37 9,29.5 9,14.5';
 
@@ -109,16 +113,20 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
   const knock3 = useCallback((wait: number, also?: () => void) => { KNOCKS.forEach(t => later(() => { if (now.current.mode === 'ask') ring(); }, wait + t)); if (also) later(also, wait + 1700); }, [later, ring]);
   const show3 = useCallback(() => { clear(); const again = (wait: number) => { knock3(wait); later(() => again(0), wait + 7000); }; again(500); }, [clear, knock3, later]);
   const ask = useCallback(() => {
-    const g = stage.current; if (!g) return; clear(); g.K = -1; g.drifts = false; g.look(spots[0]); g.dstTo = VIEW[w.id][2] - 1.4; taps.current = []; missed.current = 0; solved.current = false; setSay(''); put('ask'); later(show3, 500);
+    const g = stage.current; if (!g) return; clear(); g.K = -1; g.drifts = false; g.look(spots[0]); g.dstTo = VIEW[w.id][2] - 1.4; taps.current = []; missed.current = 0; solved.current = false; setSay(''); setShown(false); put('ask'); if (w.id === 'kip') later(show3, 500);
   }, [clear, later, put, show3, spots, w.id]);
   const won = useCallback((t: string) => { solved.current = true; clear(); setSay(t); story.answer(w.id); stage.current?.knock(spots[0]); later(() => play('chime', { vol: 0.6 }), 250); }, [clear, later, spots, w.id]);
+  /* the two other riddles say when they were missed and when they were done (./Riddles) */
+  const [shown, setShown] = useState(false);
+  const oops = useCallback(() => { missed.current++; if (missed.current < 3) setSay(RIDDLE[w.id].miss); else { setSay('There. Watch how it goes.'); setShown(true); } }, [w.id]);
+  const did = useCallback(() => won(RIDDLE[w.id].won ?? ''), [w.id, won]);
   const tap = useCallback((x?: number, y?: number) => {
-    if (now.current.mode !== 'ask' || solved.current) return; unlockAudio(); const { gaps, slack, miss } = puzzles.puzzle; clear(); ring(x, y); const t = taps.current; t.push(performance.now());
+    if (w.id !== 'kip' || now.current.mode !== 'ask' || solved.current) return; unlockAudio(); const { gaps, slack, miss } = kipData.puzzle; clear(); ring(x, y); const t = taps.current; t.push(performance.now());
     if (t.length < 3) { later(() => { taps.current = []; show3(); }, 2600); return; }
     const ok = knocked(t, gaps, slack); taps.current = []; if (ok) { won('Three knocks came back.'); return; }
     missed.current++; if (missed.current < 3) { setSay(miss); later(show3, 500); return; }
     setSay('There. Watch how it goes.'); solved.current = true; knock3(900, () => won('There. Watch how it goes.'));
-  }, [clear, knock3, later, ring, show3, won]);
+  }, [clear, knock3, later, ring, show3, w.id, won]);
 
   const back1 = useCallback(() => {
     const { mode: m, sel: j } = now.current, g = stage.current;
@@ -140,11 +148,12 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
   }, [clear, fly, spots]);
 
   useEffect(() => { const was = document.activeElement as HTMLElement | null; box.current?.focus({ preventScroll: true }); return () => was?.focus?.({ preventScroll: true }); }, []);
-  useEffect(() => { if (mode === 'home') return; box.current?.querySelector<HTMLElement>('[data-first]')?.focus({ preventScroll: true }); }, [mode, sel, say]);
+  useEffect(() => { if (mode === 'home') return; box.current?.querySelector<HTMLElement>(mode === 'ask' ? 'button[data-first], [data-first]' : '[data-first]')?.focus({ preventScroll: true }); }, [mode, sel, say]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (now.current.mode === 'home') return; const g = stage.current; let used = true;
       if (e.key === 'Escape') { if (!g) now.current.onClose(); else back1(); }
+      else if (now.current.mode === 'ask' && (e.target as HTMLElement).hasAttribute?.('data-keys')) return;
       else if (now.current.mode === 'ask' && (e.key === ' ' || e.key === 'Enter') && !(e.target as HTMLElement).closest?.('button')) { if (!e.repeat) tap(); }
       else if (!g || (now.current.mode !== 'world' && now.current.mode !== 'orbit')) used = e.key === ' ' && !(e.target as HTMLElement).closest?.('button');
       else if (e.key === 'ArrowLeft') { g.yawTo -= 0.16; g.idle = 0; } else if (e.key === 'ArrowRight') { g.yawTo += 0.16; g.idle = 0; }
@@ -197,7 +206,8 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
         <div className={s.acts}>{way === 'strange' ? <Hex aria-disabled="true" data-off="" onClick={() => stage.current?.knock(spots[0])}>No way there yet</Hex>
           : way === 'seen' ? <Hex go data-first="" onClick={enter}>Visit again</Hex> : save.answered.includes(w.id) ? <Hex go data-first="" onClick={enter}>Enter world</Hex> : <Hex go data-first="" onClick={ask}>Answer</Hex>}</div>
       </div>}
-      {mode === 'ask' && <div className={s.card}><h2>{puzzles.puzzle.line}</h2><p className={s.told} role="status">{say}</p>{save.answered.includes(w.id) && <div className={s.acts}><Hex go data-first="" onClick={enter}>Enter world</Hex></div>}</div>}
+      {mode === 'ask' && <div className={s.card}><h2>{RIDDLE[w.id].line}</h2><p className={s.told} role="status">{say}</p>{save.answered.includes(w.id) && <div className={s.acts}><Hex go data-first="" onClick={enter}>Enter world</Hex></div>}</div>}
+      {mode === 'ask' && w.id !== 'kip' && <div className={s.riddle}>{w.id === 'vex' ? <ThrowRiddle onWon={did} onMiss={oops} shown={shown} /> : <SongRiddle onWon={did} onMiss={oops} shown={shown} />}</div>}
       {mode === 'world' && <div className={s.card}>
         {sel < 0 ? <><h1>{w.name}</h1><p>{!seen ? 'One light is on.' : left ? `${left} ${left === 1 ? 'place' : 'places'} left to find.` : 'You have seen all of it. It is still bigger than that.'}</p><div className={s.acts}><Hex go data-first="" onClick={() => pick(0)}>Go to {w.home}</Hex></div></>
           : sel === 0 ? <><h1>{w.home}</h1><p>A light is on.</p><div className={s.acts}><Hex go data-first="" onClick={inside}>Go inside</Hex><Hex onClick={around}>Look around</Hex></div></>
@@ -208,7 +218,7 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
       {mode === 'world' && (seen || stars.length > 0) && <div ref={sky} className={s.hand}><svg viewBox="0 0 134 156" aria-hidden="true"><path d={HAND_LINES} data-on={stars.length === STARS.length || undefined} />{HAND.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={stars.includes(STARS[i]) ? 4.5 : 2.2} data-on={stars.includes(STARS[i]) || undefined} />)}</svg><p>{stars.length === STARS.length ? 'Somebody is waving.' : `${stars.length} of ${STARS.length} stars`}</p></div>}
       {turns && <div className={s.zoom}><Hex aria-label="Closer" onClick={() => zoom(0.72)}>+</Hex><Hex aria-label="Further" onClick={() => zoom(1.39)}>−</Hex></div>}
       {mode !== 'enter' && mode !== 'home' && <div className={s.back}><Hex small onClick={() => { if (!stage.current || mode === 'fly') onClose(); else if (mode === 'world') orbit(false); else back1(); }}>{mode === 'world' ? 'Leave this world' : mode === 'ask' ? 'Not now' : 'Back to the galaxy'}</Hex></div>}
-      {mode === 'home' && <Home stage={stage} first={!seen} scale={scale} onLeave={leaveHome} />}
+      {mode === 'home' && <Home world={w.id} stage={stage} first={!seen} scale={scale} onLeave={leaveHome} />}
       <div ref={veil} className={s.veil} aria-hidden="true" />
       {mode === 'enter' && <div className={s.enter} role="status"><small>Entering world</small><b>{w.name}</b><div><u ref={bar as React.RefObject<HTMLElement>} /></div></div>}
     </div>, document.body);

@@ -1,0 +1,1767 @@
+{
+ "_note": "Made by tools/story/build.py from the owner’s story file. Change it there or in that script.",
+ "beats": [
+  {
+   "n": 1,
+   "finds": 13,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "scene",
+     "ms": 900,
+     "cue": "nudge"
+    },
+    {
+     "who": "kip",
+     "ms": 500,
+     "clip": "idle-curious-cock",
+     "say": "Did you do that?"
+    },
+    {
+     "who": "kip",
+     "ms": 1500,
+     "clip": "idle-look-at-user"
+    },
+    {
+     "who": "kip",
+     "ms": 300,
+     "clip": "guide-shrug-maybe",
+     "say": "Okay. Not me either.",
+     "cue": "step-back"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "finds": 20,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 1150,
+     "clip": "emote-bounce-excited",
+     "say": "BOING! Hi! Hello! Hi!"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "jump-pogo",
+     "say": "I’m Vex! I have springs for legs! SPRINGS!"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "jump-spin",
+     "say": "I can jump from anything to anything. Watch! Are you watching?"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "cheer-spin-burst",
+     "say": "Make more things! I need more things to jump on!"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "emote-scratch-head",
+     "say": "Anyway. How did I get here?"
+    }
+   ],
+   "done": "Hi, Vex"
+  },
+  {
+   "n": 3,
+   "finds": 60,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 1900,
+     "clip": "guide-wave-over",
+     "say": "Good evening. Please, do not get up."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "object-inspect-close",
+     "say": "I am Orra. I float, I read, and I write everything down. With footnotes."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "emotion-delighted",
+     "say": "You have made sixty things. I counted them. Twice."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "cheer-two-arm",
+     "say": "Carry on. I shall hover nearby and take notes."
+    }
+   ],
+   "done": "Nice to meet you, Orra"
+  },
+  {
+   "n": 3.5,
+   "finds": 60,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "act-write",
+     "say": "Question. How did you arrive?",
+     "cue": "near"
+    },
+    {
+     "who": "kip",
+     "ms": 400,
+     "clip": "guide-think-pose",
+     "say": "I was home. Then here."
+    },
+    {
+     "who": "vex",
+     "ms": 700,
+     "clip": "jump-big",
+     "say": "Me too! I was mid-jump!",
+     "cue": "hop-over"
+    },
+    {
+     "who": "orra",
+     "ms": 400,
+     "clip": "idle-look-down",
+     "say": "I was writing. Then, here."
+    },
+    {
+     "who": "scene",
+     "ms": 1800,
+     "clip": "idle-look-up",
+     "cue": "hush"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "idle-curious-cock",
+     "say": "That is a bit strange."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emote-bounce-excited",
+     "say": "Race you to the wall!",
+     "cue": "dash"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "finds": 100,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 900,
+     "clip": "guide-wave-over",
+     "say": "Can I ask you something?"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "guide-shrug-maybe",
+     "say": "I do not know how I got here. None of us do."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "idle-look-up",
+     "say": "I was at home. I heard a knock, so I climbed up to look."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "idle-look-down",
+     "say": "Then I was on your table. Next to a rock."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "emotion-shy",
+     "say": "You are good at making things. Could you help me find home?"
+    }
+   ],
+   "done": "Yes, Kip"
+  },
+  {
+   "n": 4.5,
+   "finds": 100,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "scene",
+     "ms": 2400,
+     "cue": "shake"
+    },
+    {
+     "who": "kip",
+     "ms": 500,
+     "clip": "idle-look-down",
+     "say": "Did the table just knock?"
+    },
+    {
+     "who": "vex",
+     "ms": 600,
+     "clip": "jump-small",
+     "say": "Knock knock! Who is there?",
+     "cue": "edge"
+    },
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "idle-listen",
+     "say": "It came from very far."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "finds": 700,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 2300,
+     "clip": "object-tap-test",
+     "cue": "knock"
+    },
+    {
+     "who": "scene",
+     "ms": 2000,
+     "cue": "hush"
+    },
+    {
+     "who": "scene",
+     "ms": 1500,
+     "cue": "answer"
+    },
+    {
+     "who": "kip",
+     "ms": 400,
+     "clip": "silly-freeze-statue",
+     "say": "Something knocked back."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emotion-suspicious",
+     "say": "That was NOT me!"
+    },
+    {
+     "who": "orra",
+     "ms": 400,
+     "clip": "act-write",
+     "say": "Three knocks. Evenly spaced."
+    },
+    {
+     "who": "kip",
+     "ms": 500,
+     "clip": "idle-look-down",
+     "say": "Grandma counts like that."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "finds": 1500,
+   "kind": "D",
+   "rows": []
+  },
+  {
+   "n": 7,
+   "finds": 1550,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 900,
+     "clip": "emote-bounce-excited",
+     "say": "My turn! My turn! My turn!"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "walk-circle",
+     "say": "My home is round! You live on the INSIDE! The street goes up and over your head!"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "jump-big",
+     "say": "My brother Vox was counting to ten. I wanted to be the highest when he got there."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "jump-hover",
+     "say": "So I jumped. And then I never came down."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "emotion-shy",
+     "say": "He is probably still counting. Can we go and tell him?"
+    }
+   ],
+   "done": "Let’s find Vox"
+  },
+  {
+   "n": 8,
+   "finds": 2700,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "object-measure",
+     "say": "Hold still. Six sides. Exactly six.",
+     "cue": "measure"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "idle-shell-adjust",
+     "say": "It is just my shell."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "emote-jump-surprise",
+     "say": "Hey! I have one too! Under my foot!",
+     "cue": "mark-vex"
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "walk-turn-in-place",
+     "say": "So do I. I had filed it under “scratches”.",
+     "cue": "mark-orra"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "emote-celebrate-wild",
+     "say": "We match! Why do we match?"
+    },
+    {
+     "who": "kip",
+     "ms": 1200,
+     "clip": "idle-look-down",
+     "say": "Am I a crab?"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "cheer-hug",
+     "say": "You are Kip. That is better than a crab."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "act-write",
+     "say": "Somebody marked us. All three. Carefully."
+    }
+   ],
+   "done": "Go on"
+  },
+  {
+   "n": 9,
+   "finds": 4000,
+   "kind": "D",
+   "rows": []
+  },
+  {
+   "n": 10,
+   "finds": 4050,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "guide-wave-over",
+     "say": "I have a question too. I saved it for last."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "idle-look-down",
+     "say": "At home there is no ground. Only cloud. Nothing you put down stays where you put it."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "idle-listen",
+     "say": "So my mother keeps everyone in a song. Every evening she sings all our names."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "emotion-worried",
+     "say": "A storm took the last line. My name was in it."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "act-write",
+     "say": "I have written down everything since. But I never wrote down that."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "emotion-shy",
+     "say": "Would you help me find one line?"
+    }
+   ],
+   "done": "We’ll find it"
+  },
+  {
+   "n": 11,
+   "finds": 6000,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 1200,
+     "clip": "act-read-clue",
+     "say": "My first page. Look.",
+     "cue": "page"
+    },
+    {
+     "who": "kip",
+     "ms": 500,
+     "clip": "act-read-clue",
+     "say": "It says wood and stone."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emotion-curious",
+     "say": "That was the first thing ever!"
+    },
+    {
+     "who": "orra",
+     "ms": 400,
+     "clip": "emotion-confused",
+     "say": "Dated before I arrived."
+    },
+    {
+     "who": "scene",
+     "ms": 1500,
+     "clip": "idle-look-at-user",
+     "cue": "hush"
+    },
+    {
+     "who": "orra",
+     "ms": 500,
+     "clip": "emotion-worried",
+     "say": "This is not my handwriting."
+    },
+    {
+     "who": "vex",
+     "ms": 400,
+     "clip": "act-hide",
+     "say": "Ghost writer. GHOST writer!",
+     "cue": "hide"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "finds": 8000,
+   "kind": "D",
+   "rows": []
+  },
+  {
+   "n": 13,
+   "finds": 8050,
+   "kind": "C",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "act-draw-diagram",
+     "say": "Three homes. I drew them all on one page."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "object-measure",
+     "say": "They are nowhere near each other. Nobody could pass all three by accident."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "guide-think-pose",
+     "say": "But the knocks are the same."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "clip": "jump-pogo",
+     "say": "Long, short, short! Every single time!"
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "guide-aha",
+     "say": "Three homes. One hand."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "clip": "idle-look-at-user",
+     "say": "Somebody came and got us. On purpose."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "clip": "act-connect-evidence",
+     "say": "Connect the three. Then we will know where that somebody was sitting."
+    }
+   ],
+   "done": "Show me"
+  },
+  {
+   "n": 14,
+   "finds": 8600,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 1700,
+     "clip": "jump-pogo",
+     "cue": "notes"
+    },
+    {
+     "who": "kip",
+     "ms": 1700,
+     "clip": "object-tap-test",
+     "cue": "tap"
+    },
+    {
+     "who": "orra",
+     "ms": 1700,
+     "clip": "idle-listen",
+     "cue": "notes2"
+    },
+    {
+     "who": "kip",
+     "ms": 400,
+     "clip": "emotion-confused",
+     "say": "We all know this."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emote-shocked",
+     "say": "Nobody taught me this!"
+    },
+    {
+     "who": "orra",
+     "ms": 300,
+     "clip": "act-write",
+     "say": "Nor me. Curious."
+    },
+    {
+     "who": "kip",
+     "ms": 600,
+     "clip": "idle-look-down",
+     "say": "Somebody hums while working."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "finds": 9000,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 500,
+     "clip": "emote-angry",
+     "say": "Nobody ASKED us!"
+    },
+    {
+     "who": "kip",
+     "ms": 400,
+     "clip": "emotion-worried",
+     "say": "We were alone before."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emotion-frustrated",
+     "say": "I was mid-JUMP!"
+    },
+    {
+     "who": "orra",
+     "ms": 400,
+     "clip": "guide-gently-correct",
+     "say": "Both statements are correct."
+    },
+    {
+     "who": "vex",
+     "ms": 300,
+     "clip": "emote-pout",
+     "say": "Do not footnote me!"
+    },
+    {
+     "who": "scene",
+     "ms": 1600,
+     "clip": "walk-retreat-peek",
+     "cue": "corners"
+    }
+   ]
+  },
+  {
+   "n": 15.5,
+   "finds": 9000,
+   "kind": "B",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 1200,
+     "clip": "guide-nod-correct",
+     "say": "I saved you the wall.",
+     "cue": "to-vex"
+    },
+    {
+     "who": "vex",
+     "ms": 600,
+     "clip": "emote-blush",
+     "say": "Race you?"
+    },
+    {
+     "who": "orra",
+     "ms": 900,
+     "clip": "emotion-apologetic",
+     "say": "Footnote. I am sorry.",
+     "cue": "near"
+    },
+    {
+     "who": "vex",
+     "ms": 400,
+     "clip": "cheer-hug",
+     "say": "Forgiven! Both! All of you!"
+    },
+    {
+     "who": "kip",
+     "ms": 400,
+     "clip": "idle-look-up",
+     "say": "Let us go and ask."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "finds": 10000,
+   "kind": "D",
+   "rows": []
+  }
+ ],
+ "clues": [
+  {
+   "id": "K1",
+   "finds": 150,
+   "kind": "game",
+   "what": "bones",
+   "name": "Whose bones?",
+   "way": "Open Explore. The animals. Play “Whose bones?”. Five right answers in a row.",
+   "hint": "Ask the bones again.",
+   "who": "kip",
+   "say": "I know her cousin."
+  },
+  {
+   "id": "K2",
+   "finds": 250,
+   "kind": "craft",
+   "what": "hammer",
+   "name": "Hammer",
+   "way": "Make a hammer, or put one on the table.",
+   "hint": "Could you make a hammer?",
+   "who": "kip",
+   "say": "Grandma does this."
+  },
+  {
+   "id": "K3",
+   "finds": 350,
+   "kind": "look",
+   "what": "jupiter",
+   "name": "The planets through time",
+   "way": "Open Explore. The planets through time. Jupiter.",
+   "hint": "Jupiter has many moons.",
+   "who": "kip",
+   "say": "That is our knock."
+  },
+  {
+   "id": "K4",
+   "finds": 450,
+   "kind": "game",
+   "what": "brush",
+   "name": "Brush",
+   "way": "Open Games on the workbench. Win a round of Brush.",
+   "hint": "Something is under that dirt.",
+   "who": "kip",
+   "say": "Somebody was knocking here."
+  },
+  {
+   "id": "K5",
+   "finds": 550,
+   "kind": "craft",
+   "what": "turtle_bone",
+   "name": "Turtle Bone",
+   "way": "Make a turtle bone, or put one on the table.",
+   "hint": "Is that a shell bone?",
+   "who": "kip",
+   "say": "Not one of us."
+  },
+  {
+   "id": "K6",
+   "finds": 650,
+   "kind": "look",
+   "what": "deepsea",
+   "name": "Life on Earth",
+   "way": "Open Explore. Life on Earth. Food chains. Choose another place. The sea. The deep sea.",
+   "hint": "Somebody lives in the dark.",
+   "who": "kip",
+   "say": "No sun. Like us."
+  },
+  {
+   "id": "K7",
+   "finds": 750,
+   "kind": "craft",
+   "what": "fishing_line",
+   "name": "Fishing Line",
+   "way": "Make a fishing line, or put one on the table.",
+   "hint": "I need a long line.",
+   "who": "kip",
+   "say": "Home is this way. Up."
+  },
+  {
+   "id": "K8",
+   "finds": 800,
+   "kind": "game",
+   "what": "bigger",
+   "name": "Which is bigger?",
+   "way": "Open Explore. The smallest and the largest. Play “Which is bigger?”. Five right answers in a row.",
+   "hint": "How thick is ice?",
+   "who": "kip",
+   "say": "Grandma knocked through that."
+  },
+  {
+   "id": "K9",
+   "finds": 900,
+   "kind": "craft",
+   "what": "stone_oil_lamp",
+   "name": "Stone Oil Lamp",
+   "way": "Make a stone oil lamp, or put one on the table.",
+   "hint": "It is dark without lamps.",
+   "who": "kip",
+   "say": "We had one light."
+  },
+  {
+   "id": "K10",
+   "finds": 1000,
+   "kind": "craft",
+   "what": "rope",
+   "name": "Rope",
+   "way": "Make a rope, or put one on the table.",
+   "hint": "I could climb a rope.",
+   "who": "kip",
+   "say": "Almost. Not yet."
+  },
+  {
+   "id": "K11",
+   "finds": 1150,
+   "kind": "game",
+   "what": "fire",
+   "name": "Keep the fire",
+   "way": "Open Games on the workbench. Keep the fire until morning.",
+   "hint": "Can you keep it burning?",
+   "who": "kip",
+   "say": "Cold is just home."
+  },
+  {
+   "id": "K12",
+   "finds": 1250,
+   "kind": "look",
+   "what": "quiet",
+   "name": "Why is it so quiet?",
+   "way": "Open Explore. Why is it so quiet? Open “They live under the ice”.",
+   "hint": "Maybe they are under ice.",
+   "who": "kip",
+   "say": "Nobody told us about stars."
+  },
+  {
+   "id": "K13",
+   "finds": 1350,
+   "kind": "game",
+   "what": "bones",
+   "name": "Whose bones?",
+   "way": "Play “Whose bones?” again. Five right answers in a row.",
+   "hint": "Ask the bones again.",
+   "who": "kip",
+   "say": "That is a good hammer."
+  },
+  {
+   "id": "K14",
+   "finds": 1450,
+   "kind": "look",
+   "what": "snow",
+   "name": "Before people",
+   "way": "Open Explore. Before people. Move the time to Snowball Earth.",
+   "hint": "Was it ever all ice?",
+   "who": "kip",
+   "say": "Looks like home."
+  },
+  {
+   "id": "V1",
+   "finds": 1600,
+   "kind": "game",
+   "what": "joke",
+   "name": "Real or joke?",
+   "way": "Open World news. Play “Real or joke?”. Five right answers in a row.",
+   "hint": "The news is being odd!",
+   "who": "vex",
+   "say": "That one is true."
+  },
+  {
+   "id": "V2",
+   "finds": 1750,
+   "kind": "craft",
+   "what": "es_297475",
+   "name": "Hide Mark",
+   "way": "Make a hide mark, or put one on the table.",
+   "hint": "Mark that hide! Do it!",
+   "who": "vex",
+   "say": "Somebody waved at us!"
+  },
+  {
+   "id": "V3",
+   "finds": 1900,
+   "kind": "craft",
+   "what": "tally_stick",
+   "name": "Tally Stick",
+   "way": "Make a tally stick, or put one on the table.",
+   "hint": "Count with me! On wood!",
+   "who": "vex",
+   "say": "Not yet. Not yet."
+  },
+  {
+   "id": "V4",
+   "finds": 2050,
+   "kind": "look",
+   "what": "road",
+   "name": "Timeline",
+   "way": "Open the Timeline. Go to about 25,000 BCE, into the snow.",
+   "hint": "Something is hiding in snow!",
+   "who": "vex",
+   "say": "Nine! Somebody stopped at nine!"
+  },
+  {
+   "id": "V5",
+   "finds": 2150,
+   "kind": "game",
+   "what": "when",
+   "name": "When is this?",
+   "way": "Open the Timeline. Play “When is this?”. Five right answers in a row.",
+   "hint": "Guess some more years!",
+   "who": "vex",
+   "say": "Wait. I know that street!"
+  },
+  {
+   "id": "V6",
+   "finds": 2300,
+   "kind": "craft",
+   "what": "ni_hide_ball",
+   "name": "Hide Ball",
+   "way": "Make a hide ball, or put one on the table.",
+   "hint": "I want a BALL!",
+   "who": "vex",
+   "say": "At home it curves."
+  },
+  {
+   "id": "V7",
+   "finds": 2450,
+   "kind": "look",
+   "what": "kalpana",
+   "name": "Homes in space",
+   "way": "Open Explore. Homes in space. Kalpana One.",
+   "hint": "Some homes spin, you know!",
+   "who": "vex",
+   "say": "That house! That one!"
+  },
+  {
+   "id": "V8",
+   "finds": 2600,
+   "kind": "craft",
+   "what": "ni_thigh_spinning",
+   "name": "Thigh Spinning",
+   "way": "Make thigh spinning, or put it on the table.",
+   "hint": "Spin something! Anything!",
+   "who": "vex",
+   "say": "That is my street!"
+  },
+  {
+   "id": "V9",
+   "finds": 2800,
+   "kind": "game",
+   "what": "throw",
+   "name": "Throw and catch",
+   "way": "Open Games on the workbench. Win a round of Throw and catch.",
+   "hint": "Throw it! Throw it again!",
+   "who": "vex",
+   "say": "He throws left-handed!"
+  },
+  {
+   "id": "V10",
+   "finds": 2950,
+   "kind": "look",
+   "what": "calendar",
+   "name": "Your history",
+   "way": "Open the Archive. Your history. Look at the tenth day.",
+   "hint": "What day is it today?",
+   "who": "vex",
+   "say": "Same day. Every month!"
+  },
+  {
+   "id": "V11",
+   "finds": 3100,
+   "kind": "game",
+   "what": "spin",
+   "name": "Keep it turning",
+   "way": "Open Games on the workbench. Win a round of Keep it turning.",
+   "hint": "Spin the little houses!",
+   "who": "vex",
+   "say": "Do not move that one."
+  },
+  {
+   "id": "V12",
+   "finds": 3250,
+   "kind": "look",
+   "what": "monarch",
+   "name": "The animals",
+   "way": "Open Explore. The animals. Monarch butterfly. How a life goes.",
+   "hint": "Butterflies go SO far!",
+   "who": "vex",
+   "say": "Who gets home, then?"
+  },
+  {
+   "id": "V13",
+   "finds": 3400,
+   "kind": "game",
+   "what": "spin",
+   "name": "Keep it turning",
+   "way": "Win another round of Keep it turning.",
+   "hint": "Spin the little houses!",
+   "who": "vex",
+   "say": "That was me!"
+  },
+  {
+   "id": "V14",
+   "finds": 3550,
+   "kind": "game",
+   "what": "joke",
+   "name": "Real or joke?",
+   "way": "Play “Real or joke?” again. Five right answers in a row.",
+   "hint": "The news is being odd!",
+   "who": "vex",
+   "say": "He is so close!"
+  },
+  {
+   "id": "V15",
+   "finds": 3700,
+   "kind": "craft",
+   "what": "flute",
+   "name": "Flute",
+   "way": "Make a flute, or put one on the table.",
+   "hint": "Can we have music?",
+   "who": "vex",
+   "say": "Where did I learn that?"
+  },
+  {
+   "id": "V16",
+   "finds": 3850,
+   "kind": "game",
+   "what": "throw",
+   "name": "Throw and catch",
+   "way": "Win another round of Throw and catch.",
+   "hint": "Throw it! Throw it again!",
+   "who": "vex",
+   "say": "One more. Just one!"
+  },
+  {
+   "id": "O1",
+   "finds": 4100,
+   "kind": "game",
+   "what": "famous",
+   "name": "Who is more famous?",
+   "way": "Open the Archive. Play “Who is more famous?”. Five right answers in a row.",
+   "hint": "One card has no name.",
+   "who": "orra",
+   "say": "Nobody wrote her down."
+  },
+  {
+   "id": "O2",
+   "finds": 4300,
+   "kind": "craft",
+   "what": "binding",
+   "name": "Knotted Cord",
+   "way": "Make a knotted cord, or put one on the table.",
+   "hint": "Knots can be read.",
+   "who": "orra",
+   "say": "This was a letter."
+  },
+  {
+   "id": "O3",
+   "finds": 4500,
+   "kind": "look",
+   "what": "item",
+   "name": "The last footnote",
+   "way": "Read about anything you have. Look at the very end.",
+   "hint": "Do check the footnotes.",
+   "who": "orra",
+   "say": "I keep that page."
+  },
+  {
+   "id": "O4",
+   "finds": 4700,
+   "kind": "craft",
+   "what": "erav_22070",
+   "name": "Paleolithic storyteller",
+   "way": "Make a Paleolithic storyteller, or put one on the table.",
+   "hint": "I miss a good story.",
+   "who": "orra",
+   "say": "It goes on like this."
+  },
+  {
+   "id": "O5",
+   "finds": 4900,
+   "kind": "look",
+   "what": "silent",
+   "name": "Languages",
+   "way": "Open Explore. Languages. Alive or silent.",
+   "hint": "Some languages fell silent.",
+   "who": "orra",
+   "say": "Somebody should answer."
+  },
+  {
+   "id": "O6",
+   "finds": 5050,
+   "kind": "game",
+   "what": "echo",
+   "name": "Echo",
+   "way": "Open Games on the workbench. Win a round of Echo.",
+   "hint": "Play me that tune again.",
+   "who": "orra",
+   "say": "I know the next one."
+  },
+  {
+   "id": "O7",
+   "finds": 5200,
+   "kind": "game",
+   "what": "hello",
+   "name": "Where do they say this?",
+   "way": "Open Explore. Languages. Play “Where do they say this?”. Five right answers in a row.",
+   "hint": "Listen to the greetings.",
+   "who": "orra",
+   "say": "That is how we greet."
+  },
+  {
+   "id": "O8",
+   "finds": 5400,
+   "kind": "look",
+   "what": "graph",
+   "name": "Graph",
+   "way": "Open the Graph. Press Whole graph.",
+   "hint": "Look at the whole graph.",
+   "who": "orra",
+   "say": "I did not draw that."
+  },
+  {
+   "id": "O9",
+   "finds": 5600,
+   "kind": "craft",
+   "what": "es_282494",
+   "name": "Carved Bell",
+   "way": "Make a carved bell, or put one on the table.",
+   "hint": "A bell would be nice.",
+   "who": "orra",
+   "say": "Wind did this at home."
+  },
+  {
+   "id": "O10",
+   "finds": 5800,
+   "kind": "look",
+   "what": "ticker",
+   "name": "The small ads",
+   "way": "Read the news line at the bottom for a while.",
+   "hint": "Read the small ads.",
+   "who": "orra",
+   "say": "Who placed that?"
+  },
+  {
+   "id": "O11",
+   "finds": 6050,
+   "kind": "craft",
+   "what": "tallies",
+   "name": "Tally Marks",
+   "way": "Make tally marks, or put them on the table.",
+   "hint": "Marks last longer than songs.",
+   "who": "orra",
+   "say": "If only we had this."
+  },
+  {
+   "id": "O12",
+   "finds": 6250,
+   "kind": "game",
+   "what": "famous",
+   "name": "Who is more famous?",
+   "way": "Play “Who is more famous?” again. Five right answers in a row.",
+   "hint": "One card has no name.",
+   "who": "orra",
+   "say": "She looks like me."
+  },
+  {
+   "id": "O13",
+   "finds": 6500,
+   "kind": "game",
+   "what": "echo",
+   "name": "Echo",
+   "way": "Win another round of Echo.",
+   "hint": "Play me that tune again.",
+   "who": "orra",
+   "say": "Cloud. Name. Keep."
+  },
+  {
+   "id": "O14",
+   "finds": 6700,
+   "kind": "craft",
+   "what": "exp26_iron_tannin_ink",
+   "name": "Iron Tannin Ink",
+   "way": "Make iron tannin ink, or put some on the table.",
+   "hint": "I am out of ink.",
+   "who": "orra",
+   "say": "I forgot how it ends."
+  },
+  {
+   "id": "O15",
+   "finds": 6900,
+   "kind": "look",
+   "what": "signal",
+   "name": "The galaxy",
+   "way": "Open Explore. The galaxy. Pick the signal that is farthest away.",
+   "hint": "Try the farthest signal.",
+   "who": "orra",
+   "say": "As far as that?"
+  },
+  {
+   "id": "O16",
+   "finds": 7100,
+   "kind": "craft",
+   "what": "c_feather",
+   "name": "Feather",
+   "way": "Make a feather, or put one on the table.",
+   "hint": "Something light, please.",
+   "who": "orra",
+   "say": "We lived on wind."
+  },
+  {
+   "id": "O17",
+   "finds": 7300,
+   "kind": "game",
+   "what": "hello",
+   "name": "Where do they say this?",
+   "way": "Play “Where do they say this?” again. Five right answers in a row.",
+   "hint": "Listen to the greetings.",
+   "who": "orra",
+   "say": "It is for me."
+  },
+  {
+   "id": "O18",
+   "finds": 7500,
+   "kind": "game",
+   "what": "when",
+   "name": "When is this?",
+   "way": "Play “When is this?” again. Five right answers in a row.",
+   "hint": "Guess some more years!",
+   "who": "orra",
+   "say": "No ground. No years."
+  },
+  {
+   "id": "O19",
+   "finds": 7700,
+   "kind": "look",
+   "what": "journal",
+   "name": "Journal",
+   "way": "Open the Journal. Turn to the song.",
+   "hint": "Your journal has gaps.",
+   "who": "orra",
+   "say": "One line. Only one."
+  },
+  {
+   "id": "O20",
+   "finds": 7850,
+   "kind": "game",
+   "what": "echo",
+   "name": "Echo",
+   "way": "Win one more round of Echo.",
+   "hint": "Play me that tune again.",
+   "who": "orra",
+   "say": "Leave it open."
+  },
+  {
+   "id": "C1",
+   "finds": 8050,
+   "kind": "game",
+   "what": "connect",
+   "name": "Connect",
+   "way": "Open Games on the workbench. Connect the three homes.",
+   "hint": "Connect them once more.",
+   "who": "kip",
+   "say": "We all came here."
+  },
+  {
+   "id": "C2",
+   "finds": 8200,
+   "kind": "craft",
+   "what": "c_honeycomb",
+   "name": "Honeycomb",
+   "way": "Make a honeycomb, or put one on the table.",
+   "hint": "Six sides. Like honeycomb.",
+   "who": "orra",
+   "say": "Same mark. All three."
+  },
+  {
+   "id": "C3",
+   "finds": 8400,
+   "kind": "look",
+   "what": "tunnel",
+   "name": "The journey through time",
+   "way": "Open Settings. Replay the journey through time. Watch the walls.",
+   "hint": "Watch the beginning again.",
+   "who": "vex",
+   "say": "Was that always there?"
+  },
+  {
+   "id": "C4",
+   "finds": 8700,
+   "kind": "game",
+   "what": "bigger",
+   "name": "Which is bigger?",
+   "way": "Play “Which is bigger?” again. Five right answers in a row.",
+   "hint": "How thick is ice?",
+   "who": "orra",
+   "say": "That cannot be right."
+  },
+  {
+   "id": "C5",
+   "finds": 8850,
+   "kind": "craft",
+   "what": "es_312433",
+   "name": "Star Sign",
+   "way": "Make a star sign, or put one on the table.",
+   "hint": "Are those stars a sign?",
+   "who": "kip",
+   "say": "Somebody is calling."
+  },
+  {
+   "id": "C6",
+   "finds": 9100,
+   "kind": "look",
+   "what": "milestones",
+   "name": "Milestones",
+   "way": "Open Milestones. Read the first line.",
+   "hint": "Read the very first line.",
+   "who": "orra",
+   "say": "You were not the first."
+  },
+  {
+   "id": "C7",
+   "finds": 9250,
+   "kind": "game",
+   "what": "brush",
+   "name": "Brush",
+   "way": "Win another round of Brush.",
+   "hint": "Something is under that dirt.",
+   "who": "kip",
+   "say": "Older than ours."
+  },
+  {
+   "id": "C8",
+   "finds": 9400,
+   "kind": "look",
+   "what": "copy",
+   "name": "The saved games",
+   "way": "Open Settings. Your game: save a copy, or open one.",
+   "hint": "Look at the saved games.",
+   "who": "vex",
+   "say": "Whose game is THAT?"
+  },
+  {
+   "id": "C9",
+   "finds": 9600,
+   "kind": "game",
+   "what": "connect",
+   "name": "Connect",
+   "way": "Connect the three homes once more.",
+   "hint": "Connect them once more.",
+   "who": "kip",
+   "say": "One more chair."
+  },
+  {
+   "id": "C10",
+   "finds": 9800,
+   "kind": "look",
+   "what": "landing",
+   "name": "The very first page",
+   "way": "Go back to the very first page, or open the game again.",
+   "hint": ""
+  }
+ ],
+ "gates": {
+  "kip": {
+   "finds": 1500,
+   "clues": 10
+  },
+  "vex": {
+   "finds": 4000,
+   "clues": 11
+  },
+  "orra": {
+   "finds": 8000,
+   "clues": 14
+  },
+  "creator": {
+   "finds": 10000,
+   "traces": 12,
+   "of": 19
+  }
+ },
+ "ambient": {
+  "kip": [
+   {
+    "who": "kip",
+    "say": "It was quieter at home."
+   },
+   {
+    "who": "kip",
+    "say": "Up is a good direction."
+   },
+   {
+    "who": "vex",
+    "say": "Kip, do crabs get homesick?"
+   },
+   {
+    "who": "vex",
+    "say": "Knock knock! Get it? Kip?"
+   },
+   {
+    "who": "orra",
+    "say": "Ice is merely patient water."
+   },
+   {
+    "who": "orra",
+    "say": "I have mapped that knock."
+   }
+  ],
+  "vex": [
+   {
+    "who": "vex",
+    "say": "I bet he is at NINE!"
+   },
+   {
+    "who": "vex",
+    "say": "Ceilings are only other floors!"
+   },
+   {
+    "who": "kip",
+    "say": "Grandma would like you."
+   },
+   {
+    "who": "kip",
+    "say": "Do you ever sit down?"
+   },
+   {
+    "who": "orra",
+    "say": "You are still in mid-jump."
+   },
+   {
+    "who": "orra",
+    "say": "Round streets. How sensible."
+   }
+  ],
+  "orra": [
+   {
+    "who": "orra",
+    "say": "I hum when nobody listens."
+   },
+   {
+    "who": "orra",
+    "say": "A name is a short story."
+   },
+   {
+    "who": "kip",
+    "say": "You never talk about home."
+   },
+   {
+    "who": "kip",
+    "say": "What does cloud taste like?"
+   },
+   {
+    "who": "vex",
+    "say": "Orra! Sing it! SING IT!"
+   },
+   {
+    "who": "vex",
+    "say": "I would fall through your house!"
+   }
+  ],
+  "creator": [
+   {
+    "who": "kip",
+    "say": "Somebody knew our names."
+   },
+   {
+    "who": "kip",
+    "say": "This table is very old."
+   },
+   {
+    "who": "vex",
+    "say": "Hello? Hand? Are you there?"
+   },
+   {
+    "who": "vex",
+    "say": "What if the hand is NICE?"
+   },
+   {
+    "who": "orra",
+    "say": "One chair is missing."
+   },
+   {
+    "who": "orra",
+    "say": "I have questions. Forty-one."
+   }
+  ]
+ },
+ "gameLines": {
+  "first": {
+   "who": "kip",
+   "say": "Ooh. What is this one?"
+  },
+  "five": {
+   "who": "vex",
+   "say": "FIVE! Keep going!"
+  },
+  "ten": {
+   "who": "orra",
+   "say": "Ten. I am taking notes."
+  },
+  "twenty": {
+   "who": "vex",
+   "say": "TWENTY! You are a WIZARD!"
+  },
+  "lost": {
+   "who": "kip",
+   "say": "That was a good run."
+  },
+  "missed": {
+   "who": "vex",
+   "say": "Practice! That was practice!"
+  },
+  "record": {
+   "who": "orra",
+   "say": "A new record. Noted."
+  },
+  "won": {
+   "who": "kip",
+   "say": "Nicely done."
+  },
+  "again": {
+   "who": "kip",
+   "say": "Again? I have time."
+  },
+  "tale": {
+   "who": "orra",
+   "say": "Five days. A story, then."
+  }
+ },
+ "gateLines": {
+  "kip:short": {
+   "who": "kip",
+   "say": "Not yet. We missed something."
+  },
+  "vex:short": {
+   "who": "vex",
+   "say": "Almost! Look around more!"
+  },
+  "orra:short": {
+   "who": "orra",
+   "say": "Our notes are incomplete."
+  },
+  "late": {
+   "who": "kip",
+   "say": "Oh. The way just opened."
+  },
+  "open": {
+   "who": "vex",
+   "say": "It is OPEN! Come on!"
+  },
+  "wait": {
+   "who": "kip",
+   "say": "Home can wait."
+  },
+  "copy": {
+   "who": "kip",
+   "say": "Which one is me?"
+  },
+  "gift": {
+   "who": "kip",
+   "say": "Somebody left you this."
+  }
+ },
+ "revisit": {
+  "tock": [
+   "Shoes off. I mean all eight.",
+   "I still knock. Now I know who hears it."
+  ],
+  "vox": [
+   "You are early. I was only at six.",
+   "Cake? It is from the top."
+  ],
+  "ama": [
+   "Sit anywhere. Nothing stays put anyway.",
+   "We sang you last night. You were on time."
+  ]
+ },
+ "tales": [
+  {
+   "days": 5,
+   "title": "Kip and the wall",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "I climbed every wall here. There are eleven."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "Twelve. You are standing on one."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "This is the floor."
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "From up here, it is a matter of opinion."
+    }
+   ]
+  },
+  {
+   "days": 10,
+   "title": "Vex tries to sit",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "Today I will sit still for one whole minute!"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "That was four seconds."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "And it was the LONGEST minute of my life!"
+    }
+   ]
+  },
+  {
+   "days": 15,
+   "title": "The longest footnote",
+   "rows": [
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "I wrote a footnote about a stone. It is nine pages."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "What does it say?"
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "It says: see also, other stone."
+    }
+   ]
+  },
+  {
+   "days": 20,
+   "title": "Hide and seek",
+   "rows": [
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "Ready or not! Found you!"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "I was not hiding. I was asleep."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "Then you were REALLY good at it!"
+    }
+   ]
+  },
+  {
+   "days": 25,
+   "title": "What we would bring",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "If the table was on fire, what would you save?"
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "The notes."
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "The fire! It is the best part!"
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "I would save you two. Then the lamp."
+    }
+   ]
+  },
+  {
+   "days": 30,
+   "title": "Four cups",
+   "rows": [
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "Who put out four cups?"
+    },
+    {
+     "who": "vex",
+     "ms": 0,
+     "say": "Not me! I only need one! Or none!"
+    },
+    {
+     "who": "orra",
+     "ms": 0,
+     "say": "There are three of us. I have counted repeatedly."
+    },
+    {
+     "who": "kip",
+     "ms": 0,
+     "say": "Leave it there. In case."
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "kip",
+   "ask": "Who knocked?",
+   "lines": [
+    [
+     3,
+     "Somebody under the ice knocks every night."
+    ],
+    [
+     6,
+     "It is how they say goodnight."
+    ],
+    [
+     9,
+     "One night, something else knocked back."
+    ]
+   ]
+  },
+  {
+   "id": "vex",
+   "ask": "Is Vox still counting?",
+   "lines": [
+    [
+     3,
+     "The street there goes up and over."
+    ],
+    [
+     7,
+     "Vex jumped before the count was done."
+    ],
+    [
+     10,
+     "The count has stopped at nine."
+    ]
+   ]
+  },
+  {
+   "id": "orra",
+   "ask": "What is the last line?",
+   "lines": [
+    [
+     4,
+     "Nobody there can write things down."
+    ],
+    [
+     8,
+     "So they sing every name."
+    ],
+    [
+     13,
+     "Only one name is missing."
+    ]
+   ]
+  },
+  {
+   "id": "creator",
+   "ask": "Whose hand was it?",
+   "lines": [
+    [
+     2,
+     "All three carry the same mark."
+    ],
+    [
+     4,
+     "All three know the same tune."
+    ],
+    [
+     6,
+     "Somebody sat at this table before you."
+    ]
+   ]
+  }
+ ],
+ "starLines": {
+  "kip": "Somebody came here, and listened for a long time.",
+  "vex": "Somebody was here when Vex jumped.",
+  "orra": "Somebody stayed until the end of the song."
+ }
+}

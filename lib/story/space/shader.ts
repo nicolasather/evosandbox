@@ -1,9 +1,9 @@
 /* The sky of the story: the three worlds from outside, the way in, and the inside of each home, each drawn by one rule per pixel.
    From the draft of 02/01/2027. Every scene is a program of its own (S and W are constants of it), so a program holds only what it shows
    and the browser has one thing at a time to prepare. */
-export type SceneId = 'fly' | 'orbit' | 'enter' | 'home';
-/** S in the source: 4 the galaxy and the world, 6 the way in, 1 to 3 the homes. */
-const NUMBER: Record<Exclude<SceneId, 'home'>, number> = { fly: 4, orbit: 4, enter: 6 };
+export type SceneId = 'fly' | 'orbit' | 'enter' | 'home' | 'creator';
+/** S in the source: 4 the galaxy and the world, 6 the way in, 1 to 3 the homes, 7 the sky over the table at the end. */
+const NUMBER: Record<Exclude<SceneId, 'home'>, number> = { fly: 4, orbit: 4, enter: 6, creator: 7 };
 export const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
 export function fragment(scene: SceneId, world: number): string {
   return `#define S ${scene === 'home' ? world + 1 : NUMBER[scene]}\n#define W ${world}\n#define FLY ${scene === 'fly' ? 1 : 0}\n${SOURCE}`;
@@ -94,6 +94,7 @@ vec3 ent(vec2 u){float g=E*E*E;vec3 c=orb(u+off()*smoothstep(.5,0.,E));vec3 t=W=
 vec2 wp(){return W==0?vec2(.235,-.115):W==1?vec2(-.235,-.085):vec2(-.2,.205);}
 void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 c;
  if(S==7){vec2 q=u*1.1+T*.0016;c=star(q*.7+5.)*1.25+star(q*1.5+9.)*.5+vec3(.01,.012,.026)+vec3(.1,.15,.3)*pow(f(u*1.5+3.),2.6)+vec3(.3,.16,.07)*exp(-length((u-vec2(0.,-.34))*vec2(1.,2.2))*4.)*.5;}
+ else if(S==7){vec2 q=u*1.1+T*.0016;c=star(q*.7+5.)*1.25+star(q*1.5+9.)*.5+vec3(.01,.012,.026)+vec3(.1,.15,.3)*pow(f(u*1.5+3.),2.6)+vec3(.3,.16,.07)*exp(-length((u-vec2(0.,-.34))*vec2(1.,2.2))*4.)*.5;}
  else if(S==1)c=kip(u);else if(S==2)c=vex(u);else if(S==3)c=orra(u);
  else if(S==6)c=ent(u);
  else if(FLY==0)c=orb(u+off());else{c=vec3(0);if(F<1.)c=gal(u,wp(),Z);if(F>0.)c=mix(c,orb(u+off()*F),smoothstep(0.,.35,F));}

@@ -1,0 +1,248 @@
+{
+ "_note": "Made by tools/story/build.py from the owner’s story file. Change it there or in that script.",
+ "arrive": [
+  {
+   "who": "scene",
+   "ms": 3000
+  },
+  {
+   "who": "kip",
+   "ms": 2300
+  },
+  {
+   "who": "scene",
+   "ms": 2500
+  },
+  {
+   "who": "scene",
+   "ms": 1700
+  },
+  {
+   "who": "scene",
+   "ms": 4500
+  },
+  {
+   "who": "vex",
+   "ms": 0,
+   "say": "That is what it did at the start!"
+  },
+  {
+   "who": "orra",
+   "ms": 0,
+   "say": "It was never a tutorial."
+  },
+  {
+   "who": "scene",
+   "ms": 1500
+  },
+  {
+   "who": "creator",
+   "ms": 0,
+   "say": "I did not want you to start alone."
+  },
+  {
+   "who": "scene",
+   "ms": 2000
+  }
+ ],
+ "questions": [
+  {
+   "q": "Who are you?",
+   "a": [
+    {
+     "who": "creator",
+     "say": "I sat where you sit. I made everything there was to make."
+    },
+    {
+     "who": "creator",
+     "say": "Then it was finished. And very quiet."
+    }
+   ]
+  },
+  {
+   "q": "Why these three?",
+   "a": [
+    {
+     "who": "creator",
+     "say": "One knocked. One jumped. One sang. Nobody answered them."
+    },
+    {
+     "who": "creator",
+     "say": "I could hear all three from here."
+    }
+   ]
+  },
+  {
+   "q": "Why didn’t you ask them?",
+   "a": [
+    {
+     "who": "creator",
+     "say": "I was afraid they would say no."
+    },
+    {
+     "who": "vex",
+     "say": "You should have asked."
+    },
+    {
+     "who": "creator",
+     "say": "Yes."
+    }
+   ]
+  },
+  {
+   "q": "Who was here before you?",
+   "a": [
+    {
+     "who": "creator",
+     "say": "Somebody who left me a stone and a piece of wood."
+    }
+   ]
+  }
+ ],
+ "then": [
+  {
+   "who": "scene",
+   "ms": 3000
+  },
+  {
+   "who": "creator",
+   "ms": 0,
+   "say": "The roads are theirs now. And the table is yours."
+  },
+  {
+   "who": "kip",
+   "ms": 900,
+   "clip": "idle-look-at-user",
+   "say": "So. What do we do?"
+  },
+  {
+   "who": "scene",
+   "ms": 0
+  }
+ ],
+ "endings": [
+  {
+   "id": "stay",
+   "name": "Stay",
+   "say": [
+    {
+     "who": "kip",
+     "say": "Good. I like this wall.",
+     "clip": "emote-smile",
+     "ms": 0
+    },
+    {
+     "who": "vex",
+     "say": "I was going to stay ANYWAY!",
+     "clip": "emote-celebrate-wild",
+     "ms": 0
+    },
+    {
+     "who": "orra",
+     "say": "Then I shall unpack my footnotes.",
+     "clip": "emotion-proud",
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "name": "Go home",
+   "say": [
+    {
+     "who": "kip",
+     "say": "Back before breakfast.",
+     "clip": "guide-wave-over",
+     "ms": 0
+    },
+    {
+     "who": "vex",
+     "say": "Count to ten! I’ll be back!",
+     "clip": "jump-big",
+     "ms": 0
+    },
+    {
+     "who": "orra",
+     "say": "Until tomorrow. I have noted it.",
+     "clip": "act-write",
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "name": "You choose",
+   "say": [
+    {
+     "who": "vex",
+     "say": "You are asking US?",
+     "clip": "emote-shocked",
+     "ms": 0
+    },
+    {
+     "who": "kip",
+     "say": "Nobody ever asked.",
+     "clip": "emotion-shy",
+     "ms": 0
+    },
+    {
+     "who": "orra",
+     "say": "One moment, please.",
+     "clip": "guide-think-pose",
+     "ms": 0
+    },
+    {
+     "who": "kip",
+     "say": "Home at night. Here by day.",
+     "clip": "emote-smile",
+     "ms": 0
+    },
+    {
+     "who": "vex",
+     "say": "Here! Always! Mostly!",
+     "clip": "emote-bounce-excited",
+     "ms": 0
+    },
+    {
+     "who": "orra",
+     "say": "Wherever the questions are.",
+     "clip": "emotion-proud",
+     "ms": 0
+    }
+   ]
+  }
+ ],
+ "gift": [
+  {
+   "who": "scene",
+   "ms": 2500
+  },
+  {
+   "who": "creator",
+   "ms": 0,
+   "say": "Somebody will sit here after you."
+  },
+  {
+   "who": "creator",
+   "ms": 0,
+   "say": "Leave them something."
+  },
+  {
+   "who": "player",
+   "ms": 12000
+  },
+  {
+   "who": "player",
+   "ms": 4000
+  },
+  {
+   "who": "scene",
+   "ms": 5000
+  },
+  {
+   "who": "kip",
+   "ms": 1500,
+   "say": "You did that."
+  }
+ ]
+}
