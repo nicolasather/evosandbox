@@ -29,6 +29,7 @@ export const INTRODUCTIONS: Record<CharacterId, Introduction> = {
       { text: 'I’m Vex! I have springs for legs! SPRINGS!', clip: 'jump-pogo' },
       { text: 'I can jump from anything to anything. Watch! Are you watching?', clip: 'jump-spin' },
       { text: 'Make more things! I need more things to jump on!', clip: 'cheer-spin-burst' },
+      { text: 'Anyway. How did I get here?', clip: 'emote-scratch-head' },
     ],
     done: 'Hi, Vex',
   },

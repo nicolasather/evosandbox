@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useEffect, useRef, useState } from 'react';
 import { HOMES, KINDS } from '@/lib/galaxy/homes';
 import { pair } from '@/lib/life/more';
@@ -15,6 +16,7 @@ const PARTS: readonly [Part, string][] = [['facts', 'In figures'], ['live', 'How
 
 export function Homes({ onClose }: { onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), hall = useRef<HomesHall | null>(null), close = useRef<HTMLButtonElement>(null), [on, setOn] = useState('torus'), [all, setAll] = useState(false), [part, setPart] = useState<Part | null>(null), [flat, setFlat] = useState(false);
+  useSight('kalpana', on === 'kalpana' && !all);
   const now = HOMES.find(h => h.id === on)!, list = HOMES.filter(h => MODELS[h.id]), i = list.findIndex(h => h.id === on);
   const step = (d: number) => setOn(list[(Math.max(0, i) + d + list.length) % list.length].id);
   const pick = (id: string) => { setOn(id); if (!MODELS[id]) setAll(true); };

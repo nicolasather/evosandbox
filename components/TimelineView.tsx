@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { plain } from '@/lib/words/plain';
 import { Count } from './Count';
 
@@ -150,6 +151,7 @@ export function TimelineView({
 
   const span = Math.max(1, road.length - 3), x = Math.min(1, at / span), here = at + 2;
   const date = yearAtRoad(road, Math.min(here, road.length)), year = yearOn(date), says = plain(periodAt(date).says);
+  useSight('road', active && (drawn || flat) && date > -32_000 && date < -19_000);
   const found = road.stops.length, all = found + road.ahead.length;
   const gate = [...road.gates].reverse().find(g => g.s <= here) ?? road.gates[0];
   useLayoutEffect(() => { const el = head.current; if (!el) return; const read = () => { const t = el.querySelector('h2')!, r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect?.().width ?? 0; quiet.current = { x: el.offsetLeft + Math.max(w, Math.min(330, el.offsetWidth)) + 8, y: el.offsetTop + el.offsetHeight + 4 }; }; read(); window.addEventListener('resize', read); return () => window.removeEventListener('resize', read); }, [gate?.era, says, active, found]);

@@ -12,3 +12,6 @@ export function solve(from: readonly [number, number], goal: readonly [number, n
   for (let a = 0; a < 720; a++) { const d = (a / 360) * Math.PI, b: Ball = { x: from[0], y: from[1], vx: Math.cos(d) * speed, vy: Math.sin(d) * speed, t: 0 }; let m = 9; for (let i = 0; i < 400; i++) { const r = throwStep(b, 0.01, goal, 0.001, turn); m = Math.min(m, Math.hypot(b.x - goal[0], b.y - goal[1])); if (r !== 'flies') break; } if (m < near) { near = m; best = [Math.cos(d) * speed, Math.sin(d) * speed]; } }
   return near < 0.05 ? best : null;
 }
+/** Throw and catch: five balls; he stands somewhere else after each catch and his reach gets smaller */
+export const CATCHES: readonly { goal: readonly [number, number]; reach: number }[] = [{ goal: [-0.5, -0.52], reach: 0.22 }, { goal: [0.6, -0.42], reach: 0.17 }, { goal: [-0.74, 0.12], reach: 0.125 }];
+export const BALLS = 5;

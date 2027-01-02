@@ -4,13 +4,15 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import type { Eye } from '@/lib/story/eye';
 import { story } from '@/lib/story/store';
-import { AT, BUILT, wayTo, WORLDS } from '@/lib/story/worlds';
+import { road } from '@/lib/story/rules';
+import { useStoryFree } from '@/lib/story/free';
+import { AT, WORLDS } from '@/lib/story/worlds';
 import s from './space.module.css';
 
 /* Three six-sided marks among the real stars. They are not stars: the search does not know them. A mark that is out of view waits at the edge as an arrow. */
 const Space = dynamic(() => import('./Space').then(m => m.Space), { ssr: false });
-export function StoryMarks({ eye, finds, clues, scale, onOpen, onClose }: { eye: Eye; finds: number; clues: number; scale: number; /** a world is being visited: the stars may rest */ onOpen: () => void; onClose: () => void }) {
-  const els = useRef<(HTMLButtonElement | null)[]>([]), [at, setAt] = useState<number | null>(null), save = useSyncExternalStore(story.subscribe, story.get, story.server);
+export function StoryMarks({ eye, finds, scale, onOpen, onClose }: { eye: Eye; finds: number; scale: number; /** a world is being visited: the stars may rest */ onOpen: () => void; onClose: () => void }) {
+  const els = useRef<(HTMLButtonElement | null)[]>([]), [at, setAt] = useState<number | null>(null), save = useSyncExternalStore(story.subscribe, story.get, story.server), free = useStoryFree();
   useEffect(() => {
     eye.listen(({ focus, d, cam, w, h }) => {
       const P = cam.projectionMatrix.elements, V = cam.matrixWorldInverse.elements, sun = focus.x * focus.x + focus.y * focus.y + focus.z * focus.z;
@@ -29,9 +31,9 @@ export function StoryMarks({ eye, finds, clues, scale, onOpen, onClose }: { eye:
   }, [eye]);
   return (
     <>
-      <div className={s.marks}>{WORLDS.map((o, i) => { const way = BUILT.has(o.id) ? wayTo(o, finds, clues, save) : 'strange', name = way === 'strange' ? 'Unknown signal' : o.name;
+      <div className={s.marks}>{WORLDS.map((o, i) => { const far = road(save, { finds, free, now: 0, crew: [] }, o.id), way = far === 'open' || far === 'seen' ? far : 'strange', name = way === 'strange' ? 'Unknown signal' : o.name;
         return <button key={o.id} ref={el => { els.current[i] = el; }} type="button" data-way={way} aria-label={name} style={{ ['--late' as string]: `${i * 1.3}s` }} data-going={at === i || undefined} onClick={() => setAt(i)}><svg viewBox="0 0 74 74" aria-hidden="true"><polygon className={s.wave} points="37,5 65,21 65,53 37,69 9,53 9,21" /><polygon className={s.hex} points="37,22 50,29.5 50,44.5 37,52 24,44.5 24,29.5" /><circle cx="37" cy="37" r="3.5" /><path className={s.arrow} d="M58 31l9 6-9 6z" />{way === 'seen' && <circle className={s.lamp} cx="52" cy="22" r="4" />}</svg><span>{name}</span></button>; })}</div>
-      {at !== null && <Space at={at} finds={finds} clues={clues} scale={scale} onSeen={onOpen} onClose={() => { setAt(null); onClose(); }} />}
+      {at !== null && <Space at={at} finds={finds} free={free} scale={scale} onSeen={onOpen} onClose={() => { setAt(null); onClose(); }} />}
     </>
   );
 }

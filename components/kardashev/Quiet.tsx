@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useEffect, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { CAMPS, DIALS, drake, ENDS, IDEAS, nearest, readPick, SEARCHES, starsWithin, VIEWS, VOICE, writePick, type Dials } from '@/lib/kardashev/quiet';
@@ -17,6 +18,7 @@ export function Quiet({ engine, onOpen, onClose }: { engine: Engine; onOpen?: (i
   const close = useRef<HTMLButtonElement>(null), [page, setPage] = useState<Page>('answers'), [pick, setPick] = useState(readPick), [on, setOn] = useState(() => readPick() ?? 'kd_great_filter'), [d, setD] = useState<Dials>(VIEWS[0].d), [year, setYear] = useState(2026), [open, setOpen] = useState(4);
   useEffect(() => { close.current?.focus({ preventScroll: true }); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   const idea = IDEAS.find(q => q.id === on)!, n = drake(d), far = nearest(n), ly = Math.max(0, year - 1895), said = [...VOICE].reverse().find(v => v.y <= year)!;
+  useSight('quiet', page === 'answers' && on === 'oceans');
   const show_ = page === 'heard' ? 'deaf' as const : idea.show, play: Play = page === 'count' ? { kind: 'count', n } : page === 'voice' ? { kind: 'voice', ly } : { kind: 'idea', show: show_ }, knob = KNOBS[show_], [turned, setTurned] = useState<Readonly<Record<string, number>>>({}), at = turned[show_] ?? knob.v, value = knobValue(knob, at), [told, setTold] = useState(''), [side, setSide] = useState<'why' | 'list' | null>(null), [touched, setTouched] = useState<string | null>(null), turnedOn = touched === on && !!told, go = (d: number) => setOn(IDEAS[(IDEAS.indexOf(idea) + d + IDEAS.length) % IDEAS.length].id);
   const more = (id?: string) => id && engine.has(id) && onOpen && <button type="button" onClick={() => onOpen(id)}>Read more</button>;
   return (

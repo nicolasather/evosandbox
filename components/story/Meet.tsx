@@ -5,11 +5,13 @@ import { createPortal } from 'react-dom';
 import { CharacterRig } from '@/components/characters/CharacterRig';
 import { Glyph } from '@/components/Glyph';
 import type { CharacterId } from '@/lib/characters/types';
-import { benchElement, benchNudge } from '@/lib/craft/bus';
+import { benchElement, benchNudge, benchSpawn } from '@/lib/craft/bus';
 import { play } from '@/lib/craft/audio';
 import { prefersReducedMotion } from '@/lib/perf';
 import { playDb } from '@/lib/processing';
 import { readProbe } from '@/lib/retention/probe';
+import { MARKS } from '@/lib/story/marks';
+import { story } from '@/lib/story/store';
 import { shortMs, Run } from '@/lib/story/run';
 import type { Row } from '@/lib/story/script';
 import { HAND, HAND_LINES } from '@/lib/story/worlds';
@@ -21,7 +23,7 @@ import s from './story.module.css';
    place exactly where it stood, play what is written, and are put away again. Nothing of it takes the pointer. */
 const ALL: CharacterId[] = ['kip', 'vex', 'orra'];
 interface Spot { x: number; y: number }
-interface Fx { id: number; kind: 'ring' | 'far' | 'note' | 'page'; x: number; y: number; n?: number }
+interface Fx { id: number; kind: 'ring' | 'far' | 'note' | 'page' | 'mark'; x: number; y: number; n?: number }
 const note = (n: number) => play('chime', { vol: 0.4, rate: 0.7 * 2 ** (TUNE8[n] / 12) });
 
 /** tell the page that somebody knocks: the button of the Earth tab answers in the same beat */
@@ -63,6 +65,7 @@ export function Meet({ rows, item, paper, onDone, onFail }: { rows: readonly Row
     const near = (a: CharacterId, b: CharacterId, ms = 900) => { const d = pos.current[a].x < pos.current[b].x ? -1 : 1; go(a, pos.current[b].x + d * 110, ms, 0, a === 'orra' ? floor - 40 : floor); };
     const cue: Record<string, () => void> = {
       nudge: () => { const p = readProbe(), b = p?.bodies.filter(q => !q.held && !q.temp) ?? []; if (!p || !b.length) { r.stop(); ends.current.onFail?.(); return; } const a = b[0], o = b.slice(1).sort((x, y) => Math.hypot(x.x - a.x, x.y - a.y) - Math.hypot(y.x - a.x, y.y - a.y))[0], dx = o ? o.x - a.x : 1, dy = o ? o.y - a.y : 0, l = Math.hypot(dx, dy) || 1, reach = o && l < a.r + o.r + 60 ? 70 : 170; benchNudge(a.itemId, (dx / l) * reach, (dy / l) * reach, 0.4); play('rustle', { vol: 0.4 }); },
+      gift: () => { const q = story.get().gift; if (!q) return; const x = (left + right) / 2, y = floor - 170; benchSpawn(q.item, { clientX: x, clientY: y }); pop('mark', x, y, q.mark, 9000); go('kip', x + 90, 1200); play('chime', { vol: 0.4 }); },
       'step-back': () => go('kip', pos.current.kip.x + (pos.current.kip.x > (left + right) / 2 ? 46 : -46), 500),
       near: () => gather(900), 'hop-over': () => { const k = pos.current.kip.x, v = pos.current.vex.x; go('vex', k + (v < k ? 180 : -180), 760, 150); play('whoosh', { vol: 0.3, rate: 1.5 }); },
       dash: () => { r.later(() => go('vex', pos.current.vex.x > (left + right) / 2 ? left : right, 900), 700); },
@@ -102,7 +105,7 @@ export function Meet({ rows, item, paper, onDone, onFail }: { rows: readonly Row
     <div className={s.meet}>
       {cast.map(c => <div key={c} ref={el => { els.current[c] = el; }} className={s.one} style={{ left: at.out[c].x - at.size / 2, top: at.floor - at.size, width: at.size, height: at.size }}><CharacterRig id={c} size={at.size} /></div>)}
       {q && <div ref={prop} className={s.prop}>{node && <i data-how={q.how}><Glyph node={node} /></i>}{q.glow === 'hex' ? <b data-glow="hex"><svg viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" /></svg></b> : q.glow && glowArt(q.glow) && <b data-glow={q.glow}>{glowArt(q.glow)}</b>}</div>}
-      {fx.map(f => <i key={f.id} className={s.fx} data-kind={f.kind} style={{ left: f.x, top: f.y, ['--n' as string]: f.n ?? 0 }}>{f.kind === 'note' ? <svg viewBox="0 0 24 24"><path d="M9 19V5l10-2v13M9 19a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4zM19 16a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4z" /></svg> : f.kind === 'page' ? <span>{paper}</span> : null}</i>)}
+      {fx.map(f => <i key={f.id} className={s.fx} data-kind={f.kind} style={{ left: f.x, top: f.y, ['--n' as string]: f.n ?? 0 }}>{f.kind === 'note' ? <svg viewBox="0 0 24 24"><path d="M9 19V5l10-2v13M9 19a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4zM19 16a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4z" /></svg> : f.kind === 'page' ? <span>{paper}</span> : f.kind === 'mark' ? <svg viewBox="0 0 40 40"><path d={MARKS[f.n ?? 0].d} /></svg> : null}</i>)}
       {bubble && <p ref={bub} className={s.bubble} data-who={bubble.who} role="status">{bubble.text}</p>}
     </div>, document.body);
 }

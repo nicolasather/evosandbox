@@ -28,6 +28,11 @@ import { featureOf } from '@/lib/unlocks/registry';
 import { NewsTicker } from './news/NewsTicker';
 import { useUnlocks } from '@/lib/unlocks/useUnlocks';
 import { useDevOverrides } from '@/lib/dev/overrides';
+import { useStoryFree } from '@/lib/story/free';
+import { story } from '@/lib/story/store';
+import { STORY_SHOWN } from '@/lib/story/worlds';
+import { GAMES } from '@/lib/story/games/list';
+import { stageUi } from '@/lib/story/live';
 import { SWITCHED_OFF } from '@/lib/unlocks/registry';
 import { unlockMemory } from '@/lib/unlocks/store';
 import { ALL_STAGES, stagesFor } from '@/lib/sandbox/stages';
@@ -62,6 +67,8 @@ import type { ViewId } from '@/lib/types';
 
 const GraphView = dynamic(() => import('./GraphView').then(mod => mod.GraphView), { ssr: false });
 const TimelineView = dynamic(() => import('./TimelineView').then(mod => mod.TimelineView), { ssr: false });
+/* The story of the crew (components/story): its scenes at the bench, its signals in the other views, its small games. */
+const StoryLayer = dynamic(() => import('./story/StoryLayer').then(mod => mod.StoryLayer), { ssr: false });
 const ArchiveView = dynamic(() => import('./ArchiveView').then(mod => mod.ArchiveView), { ssr: false });
 /* The Earth tab: the player's progress as a world and a number (components/kardashev). */
 const EarthView = dynamic(() => import('./kardashev/EarthView').then(mod => mod.EarthView), { ssr: false });
@@ -136,7 +143,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
   // active theme already uses, rather than adding a colour of its own.
   /* Which parts of the workspace are on screen: an empty ground at first, then one new thing at a time (lib/sandbox/stages.ts). */
   const made = engine.made;
-  const stages = useMemo(() => (dev.unlockAll ? ALL_STAGES : stagesFor(made)), [dev.unlockAll, made]);
+  const free = useStoryFree(), stages = useMemo(() => (dev.unlockAll || free ? ALL_STAGES : stagesFor(made)), [dev.unlockAll, free, made]);
   // no Earth of one's own yet: finds are told on the discovery page, not on the globe
   const globeOn = unlocks.has('earth');
   useEffect(() => { holdGlobe(!globeOn); return () => holdGlobe(false); }, [globeOn]);
@@ -249,6 +256,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
   const confirmReset = useCallback(() => {
     setConfirmOpen(false);
+    story.restart(); // the story begins again; what was left for the next one waits on the table
     unlockMemory.reset(); // everything is locked again, so everything is new again
     diveStore.free(); // the item it was stuck in is locked again, so let it out
     crewStore.update(c => ({ ...c, unlocked: {}, ceremonySeen: {} })); // they walk on again, and introduce themselves again
@@ -448,6 +456,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               onUse={id => s.place(id)}
               next={{ ...next, visible: !covered && !attention && !guiding }}
               stages={stages}
+              onGames={STORY_SHOWN && (free || made >= GAMES[0].from) ? () => stageUi.open({ k: 'menu' }) : undefined}
             />
             <InventoryRail
               engine={engine}
@@ -599,6 +608,8 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
 
       {/* World News ticker: one thin strip along the bottom; the single News/Event engine feeds it (lib/news) */}
       <NewsTicker engine={engine} version={version} active={live} shown={stages.has('news') && view !== 'time' /* the timeline tells the news of its own year */ && view !== 'online' /* the Online tab has no news band (owner, 01/01/2027) */} onOpen={openExhibit} onEarth={unlocks.has('earth') ? () => showView('kardashev') : undefined} />
+
+      {STORY_SHOWN && <StoryLayer engine={engine} made={made} playing={live && guideOn !== null} view={view} covered={covered || !!guiding} attention={attention} />}
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} onReplay={replayJourney} />
 

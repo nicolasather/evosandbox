@@ -1,5 +1,6 @@
 'use client';
 
+import { FootNote } from '@/components/story/Traces';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
@@ -374,6 +375,7 @@ export function ExhibitPanel({
             </div>
           )}
           {refs.length === 0 && !sourceRequired && unavailable === 0 && <p>—</p>}
+          {open && <FootNote />}
         </section>
 
         <section className="sec sec-routes">

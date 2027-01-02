@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Engine } from '@/lib/engine';
 import { useDevOverrides } from '@/lib/dev/overrides';
+import { useStoryFree } from '@/lib/story/free';
 import { ALL_UNLOCKED, FEATURES, featureOf, unlockedFor, type Feature, type FeatureId, type Progress } from './registry';
 import { unlockMemory } from './store';
 
@@ -47,7 +48,8 @@ export function useUnlocks(engine: Engine, version: number, enabled: boolean): U
   // Developer Beta only: the override widens what is OPEN, never what is earned. Outside an
   // authorised beta `dev.unlockAll` is always false, so `open === earned`.
   const dev = useDevOverrides();
-  const open: ReadonlySet<FeatureId> = dev.unlockAll ? ALL_UNLOCKED : earned;
+  const free = useStoryFree(); // the owner plays the story without making anything, on a preview only
+  const open: ReadonlySet<FeatureId> = dev.unlockAll || free ? ALL_UNLOCKED : earned;
 
   const [queue, setQueue] = useState<FeatureId[]>([]);
   const prev = useRef<Set<FeatureId>>(new Set());

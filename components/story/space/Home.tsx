@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable react-hooks/preserve-manual-memoization -- the callbacks are kept by hand: they are dependencies of effects that run a scene */
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import kipData from '@/data/story/home-kip.json';
@@ -108,7 +109,7 @@ export function Home({ world, stage, first, scale, onLeave }: { world: WorldId; 
       'vox-in': () => { const el = actors.current.vox; if (!el) return; el.dataset.dark = ''; el.style.opacity = '1'; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm ? 1 : 500 }); [0, 480, 960].forEach(t => window.setTimeout(() => { if (live) play('tick', { vol: 0.5, rate: 0.7 }); }, t)); },
       again: () => { for (let i = 0; i < 3; i++) window.setTimeout(() => { if (live) play('tick', { vol: 0.5, rate: 0.7 }); }, 2600 + i * 420); },
       land: async () => { setPhase('land'); await hold(14000); if (live) setPhase('story'); },
-      fall: () => { const g = stage.current; if (g) g.fast = 0; move('vex', [{ transform: ALOFT, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translateY(0) scale(1.2,.74)', offset: 0.5, easing: 'ease-out' }, { transform: 'translateY(-26px)', offset: 0.72, easing: 'ease-in' }, { transform: 'none' }], 900); window.setTimeout(() => { if (live) { play('thud', { vol: 0.9 }); stage.current?.knock(); } }, calm ? 0 : 450); },
+      fall: () => { stage.current?.hurry(0); move('vex', [{ transform: ALOFT, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translateY(0) scale(1.2,.74)', offset: 0.5, easing: 'ease-out' }, { transform: 'translateY(-26px)', offset: 0.72, easing: 'ease-in' }, { transform: 'none' }], 900); window.setTimeout(() => { if (live) { play('thud', { vol: 0.9 }); stage.current?.knock(); } }, calm ? 0 : 450); },
       turns: () => { const el = actors.current.vox; if (el) delete el.dataset.dark; },
       hug: () => { move('vex', [{ transform: 'none' }, { transform: 'translateX(120px)', offset: 0.4 }, { transform: 'translate(120px,-40px)', offset: 0.55 }, { transform: 'translateX(120px)', offset: 0.7 }, { transform: 'translate(120px,-26px)', offset: 0.85 }, { transform: 'translateX(120px)' }], 1900); move('vox', [{ transform: 'none' }, { transform: 'none', offset: 0.4 }, { transform: 'translateY(-40px)', offset: 0.55 }, { transform: 'none', offset: 0.7 }, { transform: 'translateY(-26px)', offset: 0.85 }, { transform: 'none' }], 1900); },
       objects: async () => { move('vex', [{ transform: 'translateX(120px)' }, { transform: 'none' }], 900); await objects(); },
@@ -158,8 +159,8 @@ export function Home({ world, stage, first, scale, onLeave }: { world: WorldId; 
   };
   /* Vex is held, the street turns faster and faster, and he grows heavy */
   const grip = useRef(0), heavy = useRef<HTMLElement>(null);
-  const letGo = useCallback(() => { cancelAnimationFrame(grip.current); grip.current = 0; const g = stage.current; if (g) g.fast = 0; if (heavy.current) heavy.current.style.transform = 'scaleX(0)'; }, [stage]);
-  const holdOn = () => { if (grip.current) return; unlockAudio(); const from = performance.now(); const go2 = (t: number) => { const q = Math.min(1, (t - from) / (calm ? 300 : 1500)), g = stage.current; if (g) g.fast = q * q * 9; if (heavy.current) heavy.current.style.transform = `scaleX(${q.toFixed(3)})`; if (q >= 1) { letGo(); gate.current?.(); } else grip.current = requestAnimationFrame(go2); }; grip.current = requestAnimationFrame(go2); };
+  const letGo = useCallback(() => { cancelAnimationFrame(grip.current); grip.current = 0; stage.current?.hurry(0); if (heavy.current) heavy.current.style.transform = 'scaleX(0)'; }, [stage]);
+  const holdOn = () => { if (grip.current) return; unlockAudio(); const from = performance.now(); const go2 = (t: number) => { const q = Math.min(1, (t - from) / (calm ? 300 : 1500)); stage.current?.hurry(q * q * 9); if (heavy.current) heavy.current.style.transform = `scaleX(${q.toFixed(3)})`; if (q >= 1) { letGo(); gate.current?.(); } else grip.current = requestAnimationFrame(go2); }; grip.current = requestAnimationFrame(go2); };
   useEffect(() => { if (phase !== 'land') return; const off = (e: Event) => { if (e.type !== 'keyup' || [' ', 'Enter'].includes((e as KeyboardEvent).key)) letGo(); }; for (const n of ['pointerup', 'pointercancel', 'keyup', 'blur']) window.addEventListener(n, off); return () => { letGo(); for (const n of ['pointerup', 'pointercancel', 'keyup', 'blur']) window.removeEventListener(n, off); }; }, [letGo, phase]);
   useEffect(() => { box.current?.querySelector<HTMLElement>('[data-first]')?.focus({ preventScroll: true }); }, [phase, open]);
   const keys = useRef<(e: KeyboardEvent) => void>(() => {}); useEffect(() => { keys.current = e => {

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import s from './games.module.css';
 
 /* The room every small game of the story is played in: the game, its name, the best result so far. Escape leaves at once. */
-export function GameFrame({ name, best, onClose, children }: { name: string; best: number; onClose: () => void; children: ReactNode }) {
+export function GameFrame({ name, best, run, onClose, children }: { name: string; /** stars, or the longest run where `run` is given */ best: number; /** right answers in a row */ run?: number; onClose: () => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
@@ -20,7 +20,7 @@ export function GameFrame({ name, best, onClose, children }: { name: string; bes
     <div className={s.room} role="dialog" aria-modal="true" aria-label={name} ref={box} tabIndex={-1}>
       <header className={s.head}>
         <h2>{name}</h2>
-        {best > 0 && <p aria-label={`Best: ${best} of 3 stars`}><span>Best</span><Stars n={best} /></p>}
+        {run !== undefined ? <><strong className={s.run} aria-label={`${run} in a row`} key={run}>{run}</strong>{Math.max(best, run) > 0 && <p><span>Best</span>{Math.max(best, run)}</p>}</> : best > 0 && <p aria-label={`Best: ${best} of 3 stars`}><span>Best</span><Stars n={best} /></p>}
         <button type="button" className={s.leave} onClick={onClose}>Leave</button>
       </header>
       {children}

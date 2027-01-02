@@ -1,5 +1,6 @@
 'use client';
 
+import { BeforeYou } from '@/components/story/Traces';
 import { useEffect, useRef } from 'react';
 import type { Engine } from '@/lib/engine';
 import { ERA_IDS, FEATURES, unlockedFor, type Feature } from '@/lib/unlocks/registry';
@@ -117,6 +118,7 @@ export function MilestonesPanel({
         <section aria-label="Path of unlocks">
           <h3 className="ms-h mono">The road, in order</h3>
           <ol className="ms-road">
+            <BeforeYou />
             <li className="is-done">
               <span className="ms-dot" aria-hidden="true" />
               <span className="ms-label">Workbench <em className="mono">start</em></span>

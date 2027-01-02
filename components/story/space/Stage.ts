@@ -80,7 +80,8 @@ export class Stage {
     this.dirty = true;
   };
   /** seconds that go by on top of every second: the city turns faster */
-  fast = 0;
+  private fast = 0;
+  hurry(by: number) { this.fast = by; }
   knock(at?: V3) { if (at) this.Q = at; this.K = 0; }
   play(ms: number, step: (k: number) => void, end: () => void) { this.run = { t: 0, ms: this.calm ? 1 : ms, step, end }; }
   /** jump to the end of what is running */

@@ -178,7 +178,7 @@ export function TopBar({
         {(online ? [...VIEWS, ONLINE] : VIEWS).filter(v => v.id === 'online' || !v.feature || has(v.feature)).map(v => (
           <button
             key={v.id}
-            className={'tab' + (v.feature && fresh(v.feature) ? ' unlock-fresh' : '')}
+            data-view={v.id} className={'tab' + (v.feature && fresh(v.feature) ? ' unlock-fresh' : '')}
             data-new={(v.feature && fresh(v.feature)) || undefined}
             role="tab"
             aria-selected={view === v.id}

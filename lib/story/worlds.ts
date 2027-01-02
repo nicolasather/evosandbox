@@ -1,6 +1,5 @@
 import data from '@/data/story/worlds.json';
 import { deployEnvironment } from '../dev/env';
-import type { StorySave } from './store';
 
 /* The three worlds: where they are, when one may enter, and where their places lie on them. */
 export interface Place { id: string; name: string; first: string; closer: string; star: boolean; draw: string }
@@ -9,19 +8,11 @@ export const WORLDS = data.worlds as unknown as readonly World[];
 
 /** The story is being built: the live site shows nothing of it until a whole stretch is done. */
 export const STORY_SHOWN = deployEnvironment() !== 'production' && process.env.NODE_ENV !== 'test';
-/** Worlds that can be entered so far. The others can be seen and flown to. */
-export const BUILT: ReadonlySet<string> = new Set(['kip', 'vex', 'orra']);
-
 /** In the galaxy, light-years from the Sun; the middle of the galaxy lies at z = -26,000. Kip's world is beside Jupiter: at that size, the Sun. */
 export const AT: Record<World['id'], readonly [number, number, number]> = { kip: [0, 0, 0], vex: [-15500, 60, -6500], orra: [8200, -90, -43500] };
 
-export type Way = 'strange' | 'open' | 'seen';
-/** More finds than the gate asks for open it by themselves, however few clues there are. */
+/** More finds than a gate asks for open it by themselves, however few clues there are. */
 export const MERCY = 200;
-export function wayTo(w: World, finds: number, clues: number, s: Pick<StorySave, 'visited'>): Way {
-  if (s.visited.includes(w.id)) return 'seen';
-  return finds >= w.finds && (clues >= w.clues || finds >= w.finds + MERCY) ? 'open' : 'strange';
-}
 
 type V3 = readonly [number, number, number];
 const on = (a: number, b: number): V3 => [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)], hull = (a: number, z: number): V3 => [Math.sin(a) * 0.8, Math.cos(a) * 0.8, z];

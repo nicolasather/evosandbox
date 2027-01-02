@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bringClimate, clockAt, place, type Climate } from '@/lib/life/climate';
 import { alsoIn, BELTS, beltOf, CHAINS, chainOf, clearsUp, CREATURES, eatersIn, foodIn, LEVELS, lightEater, links, oneWay, sizeOf, weightOf, without, yearsOf, type Chain, type Level } from '@/lib/life/food';
@@ -64,6 +65,7 @@ export function FoodChain({ first, onVisit, onBody }: { first?: string; onVisit:
   const go = (n: string, p?: readonly [number, number]) => { const q = chainOf(n); setId(q.id); setGone(new Set()); setPick(k => (k && q.who.some(w => w[0] === k) ? k : null)); const at = p ?? q.p, h = cl.current?.at(at[0], at[1]); setSpot(q.belt === 'past' || !h ? null : { p: at, country: h.country, tz: h.tz }); globe.current?.show(q.id, at); };
   const latest = useRef(go); useEffect(() => { latest.current = go; });
   useEffect(() => { let off = false, g: Globe | null = null; void bringClimate().then(k => { if (off) return; cl.current = k; g = globe.current = createGlobe(box.current!, k, { pick: (la, lo) => latest.current(k.at(la, lo).chain, [la, lo]), lost: () => setReady('none') }); setReady(g ? 'go' : 'none'); latest.current(first && CHAINS.some(q => q.id === first) ? first : 'annam'); }, () => { if (!off) setReady('none'); }); return () => { off = true; g?.dispose(); globe.current = null; }; }, [first]);
+  useSight('deepsea', id === 'deep' && ready !== 'wait');
   const belt = beltOf(c), list = CHAINS.filter(q => beltOf(q) === belt), way = oneWay(c, pick ?? undefined), after = without(c, gone), time = spot && clockAt(spot.tz, now), names = [...after.starve].map(q => CREATURES.get(q)!.n.toLowerCase());
   return (
     <div className={`${css.room} ${own.page}`} data-testid="food-chain" data-chain={id} data-card={pick ? '' : undefined}>

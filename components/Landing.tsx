@@ -1,5 +1,7 @@
 'use client';
 
+import { EmptyChair } from '@/components/story/Traces';
+import { useSight } from '@/lib/story/live';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { heroStone, svg as glyphSvg } from '@/lib/glyphs';
 import { TitleCrew } from './cinematic/TitleCrew';
@@ -98,6 +100,8 @@ export function Landing({
   const [phase, setPhase] = useState<Phase>('idle');
   /** The line of text riding the tunnel right now (one at a time). */
   const [cap, setCap] = useState<{ n: number; text: string } | null>(null);
+  /** something on the wall of the tunnel, for a moment (lib/story) */
+  const [wall, setWall] = useState(false); useSight('tunnel', wall);
   const phaseRef = useRef<Phase>('idle');
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -234,6 +238,7 @@ export function Landing({
     fx.tunnel(tunnel, TUNNEL_OBJECTS.filter(o => !lite || o.lite));
     TUNNEL_LINES.forEach(([at, text], n) => later(() => setCap({ n, text }), Math.round(tunnel * at)));
     later(() => setCap(null), Math.round(tunnel * 0.97));
+    later(() => setWall(true), Math.min(7000, tunnel * 0.7)); later(() => setWall(false), Math.min(7000, tunnel * 0.7) + 820);
     stopSound.current = sound.tunnel(tunnel / 1000);
   }, [settle, go, enterWorld, later]);
 
@@ -382,6 +387,7 @@ export function Landing({
 
       <div className="landing-stage">
         <div className="landing-title">
+          {!gone && phase === 'idle' && <EmptyChair />}
           <h1 className="landing-q" ref={titleRef}>
             <span className="q-1">How did we</span>
             <span className="q-2">get here<i className="q-mark">?</i></span>

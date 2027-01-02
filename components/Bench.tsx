@@ -180,7 +180,7 @@ function OutcomeCard({
 }
 
 export function Bench({
-  engine, active, result, onCombine, onBegin, onOpen, onUse, next, stages = ALL_STAGES,
+  engine, active, result, onCombine, onBegin, onOpen, onUse, next, stages = ALL_STAGES, onGames,
 }: {
   engine: Engine;
   /** The workspace view is showing (the bench sleeps otherwise). */
@@ -192,6 +192,8 @@ export function Bench({
   onUse: (id: string) => void;
   /** The recipe for a stuck player: when it is up, and whether something else has the screen. Left out: never shown. */
   next?: NextMove & { visible: boolean };
+  /** the door to the small games, once the first of them is open */
+  onGames?: () => void;
   /** Which parts of the workspace are on screen yet. Left out: all of them. */
   stages?: Stages;
   /** The first-time guide is speaking. */
@@ -239,9 +241,10 @@ export function Bench({
       {next && <StuckHint step={step} visible={active && next.visible} onUse={onUse} onDismiss={next.dismiss} />}
 
       <div id="bench-foot" data-wb-avoid data-empty={!stages.has('trail') && !stages.has('scenes') ? '' : undefined} data-path={path ? undefined : 'off'}>
-      {(stages.has('trail') || stages.has('scenes') || stages.has('reach')) && <div id="bench-bar">
+      {(stages.has('trail') || stages.has('scenes') || stages.has('reach') || onGames) && <div id="bench-bar">
         {stages.has('trail') ? <button type="button" className="chip path-toggle" aria-expanded={path} aria-controls="trail" onClick={() => setPath(!path)}>{path ? 'Hide your path' : 'Show your path'}</button> : <span />}
         <div className="bar-right">
+          {onGames && <button type="button" id="games-btn" className="chip" onClick={onGames}>Games</button>}
           {stages.has('scenes') && <ScenePicker era={engine.currentEra().id} />}
           {stages.has('reach') && <span className="reach mono stage-in" title="Undiscovered entries that things you already hold can make">
             <b className="num">{reach}</b> within reach

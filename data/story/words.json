@@ -1,0 +1,11 @@
+{
+ "_note": "Words of the story's own screens (the Journal, the list of scenes, the owner's desk), in one place so that they can be translated in one go.",
+ "scenes": { "1": "The log that moved", "2": "Vex", "3": "Orra", "3.5": "How did you get here?", "4": "What Kip asked", "4.5": "The table knocks", "5": "Something knocks back", "6": "Kip’s home", "7": "What Vex asked", "8": "Six sides", "9": "Vex’s home", "10": "What Orra asked", "11": "The first page", "12": "Orra’s home", "13": "Three homes", "14": "The tune", "15": "The quarrel", "15.5": "The wall", "16": "The other side of the table" },
+ "desk": {
+  "title": "Story desk", "fold": "Fold away", "next": "Next scene", "play": "Play it now", "over": "The whole story has been seen. Ending chosen:", "none": "none yet",
+  "elsewhere": "Scenes at the bench only play by themselves in the Workspace tab.", "scenes": "Scenes", "clues": "Clues", "games": "Games",
+  "again": "Choose another ending", "tale": "Side story:", "show": "Show", "start": "Play", "picture": "Picture", "seen": "Seen", "find": "Find it", "from": "Players get it at find",
+  "stars": "Stars", "traces": "last traces", "restart": "Start the story again", "leave": "Back to the normal game",
+  "parts": { "kip": "Kip", "vex": "Vex", "orra": "Orra", "creator": "The last stretch" }, "endings": { "stay": "Stay", "home": "Go home", "choose": "You choose" }
+ }
+}

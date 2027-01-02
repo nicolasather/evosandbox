@@ -674,7 +674,7 @@
    "kind": "game",
    "what": "bones",
    "name": "Whose bones?",
-   "way": "Open Explore. The animals. Play “Whose bones?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “Whose bones?”. Five right answers in a row.",
    "hint": "Ask the bones again.",
    "who": "kip",
    "say": "I know her cousin."
@@ -751,7 +751,7 @@
    "kind": "game",
    "what": "bigger",
    "name": "Which is bigger?",
-   "way": "Open Explore. The smallest and the largest. Play “Which is bigger?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “Which is bigger?”. Five right answers in a row.",
    "hint": "How thick is ice?",
    "who": "kip",
    "say": "Grandma knocked through that."
@@ -828,7 +828,7 @@
    "kind": "game",
    "what": "joke",
    "name": "Real or joke?",
-   "way": "Open World news. Play “Real or joke?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “Real or joke?”. Five right answers in a row.",
    "hint": "The news is being odd!",
    "who": "vex",
    "say": "That one is true."
@@ -872,7 +872,7 @@
    "kind": "game",
    "what": "when",
    "name": "When is this?",
-   "way": "Open the Timeline. Play “When is this?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “When is this?”. Five right answers in a row.",
    "hint": "Guess some more years!",
    "who": "vex",
    "say": "Wait. I know that street!"
@@ -1004,7 +1004,7 @@
    "kind": "game",
    "what": "famous",
    "name": "Who is more famous?",
-   "way": "Open the Archive. Play “Who is more famous?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “Who is more famous?”. Five right answers in a row.",
    "hint": "One card has no name.",
    "who": "orra",
    "say": "Nobody wrote her down."
@@ -1070,7 +1070,7 @@
    "kind": "game",
    "what": "hello",
    "name": "Where do they say this?",
-   "way": "Open Explore. Languages. Play “Where do they say this?”. Five right answers in a row.",
+   "way": "Open Games on the workbench. Play “Where do they say this?”. Five right answers in a row.",
    "hint": "Listen to the greetings.",
    "who": "orra",
    "say": "That is how we greet."

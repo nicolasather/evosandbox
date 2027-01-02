@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { kardashev, scaleAt, stateAt, wattsOf, yearAt, yearText } from '@/lib/kardashev';
@@ -315,6 +316,7 @@ export function EarthView({ engine, version, onOpen, explore = true, openExplore
   /* where people live: from the first of them on, on the Earth, and not while something else is being shown */
   const crowdYear = ahead !== null && ahead >= 2 ? yearAt(model, ahead).year : y, mayCrowd = load === 'ready' && deep === null && !visit && !world && !lab && !zoo && !space && !paper, crowded = crowd && mayCrowd;
   const pressCrowd = () => { setTouched(true); setCrowd(o => !o); if (!crowd) { ownEarth.current = false; earthHost().scene?.goTo('earth', 1.9); } };
+  useSight('jupiter', load === 'ready' && world?.id === 'jupiter'); useSight('snow', load === 'ready' && deep !== null && deep > -717e6 && deep < -635e6);
   const doors = load === 'ready' && !visit && !world && !lab && !zoo && !space && !paper;
   return (
     <section className={`view on ${css.root}`} id="kardashev-view" role="tabpanel" aria-label="Earth" data-past={past || ahead !== null ? '' : undefined} data-visit={visit ? phase : undefined} data-space={space || undefined} data-doors={doors && (explore || road !== '') ? (road ? 'run' : '') : undefined} data-unexplored={!explore || undefined} data-crowd={crowded || undefined}>
@@ -325,7 +327,7 @@ export function EarthView({ engine, version, onOpen, explore = true, openExplore
 
       {sky && load === 'ready' && <GalaxyView k={now} lights={Math.min(1, Math.max(0, (now - 0.55) * 5))} shown={space} playing={road !== ''} onHandle={gotStars} onFail={noStars} onPlayPress={pressPlay} onHome={comeHome} onScale={q => setAhead(o => (o === null || Math.abs(o - q) > 0.0012 || q >= 3 ? q : o))} onPlay={on => setRoad(on ? 'out' : '')}
         onSpan={t => { if (view.current && view.current.textContent !== t) view.current.textContent = t; }} beside={() => [words.current?.firstElementChild as HTMLElement | null, document.querySelector<HTMLElement>('[data-testid=earth-story][data-on]:not([data-shut])')]} guest={signals?.guest}>
-        {signals && explore && road === '' && <StoryMarks eye={signals} finds={live.found.size} clues={0} scale={now} onOpen={() => stars.current?.hold(true)} onClose={() => stars.current?.hold(false)} />}
+        {signals && explore && road === '' && <StoryMarks eye={signals} finds={live.found.size} scale={now} onOpen={() => stars.current?.hold(true)} onClose={() => stars.current?.hold(false)} />}
       </GalaxyView>}
       {wait && <p className={css.going} role={wait === 'failed' ? 'alert' : 'status'}>{wait === 'failed' ? 'The stars could not be drawn just now. Wait a moment and go out again.' : 'Loading the stars'}</p>}
 

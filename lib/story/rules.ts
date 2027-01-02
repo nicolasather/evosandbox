@@ -25,10 +25,11 @@ export function upcoming(s: StorySave): Beat | null {
 export function dueBeat(s: StorySave, w: Where): Beat | null {
   const b = upcoming(s); if (!b || HOME[b.n]) return null;
   // the two who walk on by themselves (components/characters): the story only takes note
-  if (b.n === 2) return w.crew.includes('vex') ? b : null;
-  if (b.n === 3) return w.crew.includes('orra') ? b : null;
+  if (b.n === 2) return w.free || w.crew.includes('vex') ? b : null;
+  if (b.n === 3) return w.free || w.crew.includes('orra') ? b : null;
   const dark = w.now - s.lastDark >= (w.free ? 4000 : DARK_GAP);
-  if (!dark) return null;
+  // the table knocks right after Kip has asked
+  if (!dark && b.n !== 4.5) return null;
   if (w.free) return b;
   if (w.finds < b.finds) return null;
   const visit = b.n === 7 || b.n === 10 || b.n === 13, gap = visit ? VISIT_GAP : b.n === 1 || b.n === 3.5 || b.n === 4.5 ? 0 : FINDS_GAP;
@@ -49,8 +50,8 @@ export type Road = 'far' | 'short' | 'open' | 'seen';
 /** the road to a home: `short` = enough was made, but not enough was found yet */
 export function road(s: StorySave, w: Where, k: WorldId): Road {
   if (s.visited.includes(k)) return 'seen';
-  if (s.quest[k] === undefined) return 'far';
   if (w.free) return 'open';
+  if (s.quest[k] === undefined) return 'far';
   const g = GATES[k], from = Math.max(g.finds, s.quest[k]);
   if (w.finds < g.finds) return 'far';
   return found(s, k) >= g.clues || w.finds >= from + MERCY ? 'open' : 'short';

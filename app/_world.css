@@ -169,6 +169,7 @@
 .sec-world .lead{color:var(--bone)}
 
 /* how far it is to the next thing that opens (components/NextDoor.tsx), and the same line in the journal */
+.jr-tabs{display:flex;gap:8px;margin:0 0 20px}.jr-tabs .chip[aria-selected="true"]{background:var(--ochre);color:#201509;border-color:var(--ochre)}
 .next-door,.jr-next{display:grid;gap:6px;justify-items:center;text-align:center}
 .next-door{position:absolute;top:14px;left:50%;translate:-50% 0;z-index:4;pointer-events:none;width:max-content;max-width:calc(100% - 32px);
   padding:9px 18px 10px;background:color-mix(in srgb,var(--ink-1) 88%,transparent);border:1px solid var(--ochre)}

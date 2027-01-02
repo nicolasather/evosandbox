@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Engine } from '@/lib/engine';
@@ -173,6 +174,7 @@ export function NewsTickerView({ events, active, room, year = 0, bench = null, a
     return () => window.removeEventListener('keydown', onKey, true);
   }, [open]);
 
+  useSight('ticker', on && !alarm && !open);
   if (!on) return null;
   return (
     <div className={css.ticker} data-open={open || undefined} data-alarm={alarm?.k} role="region" aria-label="World news" data-testid="news-ticker" data-wb-avoid="off"

@@ -1,4 +1,5 @@
 'use client';
+import { useSight } from '@/lib/story/live';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BEASTS } from '@/lib/life/animals';
 import { MORE, pair } from '@/lib/life/more';
@@ -27,6 +28,7 @@ export function AnimalHall({ first, onFamily, onInside, onClose }: { first?: str
   const [at, setAt] = useState(() => Math.max(0, BEASTS.findIndex(b => b.id === first))), b = BEASTS[at];
   const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'no3d'>('loading'), [pick, setPick] = useState<number | null>(null), [person, setPerson] = useState(false), [clip, setClip] = useState<string | null>(null), [, setTouched] = useState(false), [sub, setSub] = useState<Subject | null>(null), more = MORE[b.id];
 
+  useSight('monarch', b.id === 'monarch' && sub === 'life');
   const ask = useCallback((i: number | null) => { setPick(i); setPerson(false); hall.current?.person(false); hall.current?.look(i); }, []);
   const asked = useRef(ask); useEffect(() => { asked.current = ask; });
   useEffect(() => {

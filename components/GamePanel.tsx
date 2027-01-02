@@ -1,5 +1,6 @@
 'use client';
 
+import { OtherGame } from '@/components/story/Traces';
 import { useEffect, useRef, useState } from 'react';
 import type { Engine } from '@/lib/engine';
 import { asideSince, bringBack, fileName, gameAsText, openFile, type FileResult } from '@/lib/save/file';
@@ -41,6 +42,7 @@ export function GamePanel({ open, engine, onClose }: { open: boolean; engine: En
           {aside && <button type="button" className={css.but} disabled={busy} onClick={() => { setBusy(true); void bringBack().then(done); }}>Bring back the game from before</button>}
           <input ref={pick} type="file" accept=".json,application/json" hidden aria-label="A saved game" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setBusy(true); setBad(null); void f.text().then(openFile).then(done); }} />
         </div>
+        <OtherGame />
         {bad && <p className={css.bad} role="alert"><b>{bad.title}</b>{bad.cause} {bad.fix}</p>}
         <div className="confirm-row" style={{ marginTop: 18 }}><button ref={close} type="button" className="chip" onClick={onClose}>Close</button></div>
       </div>

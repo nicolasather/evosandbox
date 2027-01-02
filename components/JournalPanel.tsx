@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Glyph } from './Glyph';
 import type { Engine } from '@/lib/engine';
 import { nextDoor } from '@/lib/unlocks/next';
+import { STORY_SHOWN } from '@/lib/story/worlds';
+import { storyBegun, StoryPages } from './story/StoryPages';
 
 const num = (n: number) => n.toLocaleString('en-US');
 
@@ -29,7 +31,7 @@ function lastDays(engine: Engine) {
    ========================================================================== */
 
 export function JournalPanel({ open, engine, onClose }: { open: boolean; engine: Engine; onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null), [tab, setTab] = useState<'story' | 'game'>('story');
 
   useEffect(() => {
     if (!open) return;
@@ -44,6 +46,7 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
   }, [open, onClose]);
 
   if (!open) return null;
+  const tale = STORY_SHOWN && storyBegun();
   const j = engine.journal();
   const s = engine.stats();
   const made = engine.made, raw = engine.db.primitives.length;
@@ -70,6 +73,8 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
     >
       <div className="confirm-box journal-box">
         <p className="mono confirm-k" id="journal-t">Journal</p>
+        {tale && <div className="jr-tabs" role="tablist" aria-label="Journal">{([['story', 'The story'], ['game', 'Your game']] as const).map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className="chip" onClick={() => setTab(k)}>{n}</button>)}</div>}
+        {tale && tab === 'story' ? <StoryPages onLeave={onClose} /> : <>
         <dl className="jr-figures">
           {figures.map(([k, v, note]) => <div key={k}><dt>{k}</dt><dd className="num">{typeof v === 'number' ? num(v) : v}</dd>{note && <small>{note}</small>}</div>)}
         </dl>
@@ -89,6 +94,7 @@ export function JournalPanel({ open, engine, onClose }: { open: boolean; engine:
           <span className="jr-k mono">DEEPEST REACHED</span>
           <span className="jr-v"><Glyph node={s.deepest} />{s.deepest.n}</span>
         </div>
+        </>}
         <div className="confirm-row" style={{ marginTop: 18 }}>
           <button ref={closeRef} type="button" className="chip" onClick={onClose}>Close</button>
         </div>

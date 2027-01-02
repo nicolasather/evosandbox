@@ -1,10 +1,12 @@
 'use client';
 
+import { useSight } from '@/lib/story/live';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { play, unlockAudio } from '@/lib/craft/audio';
 import { story, type WorldId } from '@/lib/story/store';
-import { BUILT, COLOUR, HAND, HAND_LINES, knocked, SPOTS, STARS, VIEW, wayTo, WORLDS } from '@/lib/story/worlds';
+import { road } from '@/lib/story/rules';
+import { COLOUR, HAND, HAND_LINES, knocked, SPOTS, STARS, VIEW, WORLDS } from '@/lib/story/worlds';
 import kipData from '@/data/story/home-kip.json';
 import vexData from '@/data/story/home-vex.json';
 import orraData from '@/data/story/home-orra.json';
@@ -29,7 +31,7 @@ export function Hex({ go, small, children, ...rest }: { go?: boolean; small?: bo
 export interface SpaceProps {
   /** 0 to 2: Kip's, Vex's, Orra's */
   at: number;
-  finds: number; clues: number;
+  finds: number; /** nothing has to be made first */ free?: boolean;
   /** the player's own place on the scale */
   scale: number;
   onClose: () => void;
@@ -39,13 +41,14 @@ export interface SpaceProps {
   onFps?: (fps: number, sharp: number, what: string) => void;
 }
 
-export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: SpaceProps) {
+export function Space({ at, finds, free = false, scale, onClose, onSeen, onFps }: SpaceProps) {
   const w = WORLDS[at], spots = SPOTS[w.id], save = useSyncExternalStore(story.subscribe, story.get, story.server);
-  const way = BUILT.has(w.id) ? wayTo(w, finds, clues, save) : 'strange';
+  const far = road(save, { finds, free, now: 0, crew: [] }, w.id), way = far === 'open' || far === 'seen' ? far : 'strange';
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), stage = useRef<Stage | null>(null);
   const veil = useRef<HTMLDivElement>(null), bar = useRef<HTMLElement>(null), pins = useRef<(HTMLButtonElement | null)[]>([]), art = useRef<HTMLDivElement>(null), rings = useRef<HTMLDivElement>(null), sky = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>('fly'), [sel, setSel] = useState(-1), [say, setSay] = useState(''), [closer, setCloser] = useState(false), [lost, setLost] = useState(false);
-  const now = useRef({ mode, sel, onClose, onSeen, onFps }); useEffect(() => { now.current = { mode, sel, onClose, onSeen, onFps }; });
+  const now = useRef({ mode, sel, onClose, onSeen, onFps, way, finds }); useEffect(() => { now.current = { mode, sel, onClose, onSeen, onFps, way, finds }; });
+  useSight('signal', mode === 'orbit' && w.id === 'orra');
   const timers = useRef<number[]>([]);
   const later = useCallback((f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); }, []);
   const clear = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; }, []);
@@ -62,7 +65,7 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
     g.Z = 1; g.F = 1; g.show('orbit', at);
     if (fresh) { [g.yaw, g.pit, g.dst] = VIEW[w.id]; g.yawTo = g.yaw; g.pitTo = g.pit; } g.dstTo = VIEW[w.id][2];
     const beat = () => { g.knock(spots[0]); later(beat, 5200); }; later(beat, 500);
-    later(() => { if (BUILT.has(w.id)) { g.prepare('enter', at); g.prepare('home', at); } }, 1200);
+    later(() => { if (now.current.way !== 'strange') { g.prepare('enter', at); g.prepare('home', at); } }, 1200);
   }, [at, clear, later, put, spots, w.id]);
 
   const fly = useCallback(() => {
@@ -98,7 +101,7 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
   }, [at, spots, w.places]);
   const around = useCallback(() => { setSel(-1); const g = stage.current; if (g) { g.dstTo = 3.3; g.idle = 0; } }, []);
   const inside = useCallback(() => fade(1500, () => { const g = stage.current; if (!g) return; clear(); g.drifts = false; g.K = -1; setSel(-1); put('home'); g.show('home', at); }), [at, clear, fade, put]);
-  const leaveHome = useCallback(() => fade(1300, () => { story.visit(w.id); world('home'); }), [fade, w.id, world]);
+  const leaveHome = useCallback(() => fade(1300, () => { story.visit(w.id); story.beat({ kip: 6, vex: 9, orra: 12 }[w.id], now.current.finds, true); world('home'); }), [fade, w.id, world]);
 
   const zoom = useCallback((k: number) => {
     const g = stage.current; if (!g) return; const m = now.current.mode; g.idle = 0; g.dstTo = Math.max(at === 1 ? 1.9 : 1.55, Math.min(m === 'world' ? 11 : 9, g.dstTo * k)); if (m === 'world' && g.dstTo >= 10.9) orbit(false);
@@ -112,12 +115,12 @@ export function Space({ at, finds, clues, scale, onClose, onSeen, onFps }: Space
   }, [spots]);
   const knock3 = useCallback((wait: number, also?: () => void) => { KNOCKS.forEach(t => later(() => { if (now.current.mode === 'ask') ring(); }, wait + t)); if (also) later(also, wait + 1700); }, [later, ring]);
   const show3 = useCallback(() => { clear(); const again = (wait: number) => { knock3(wait); later(() => again(0), wait + 7000); }; again(500); }, [clear, knock3, later]);
+  const [shown, setShown] = useState(false);
   const ask = useCallback(() => {
     const g = stage.current; if (!g) return; clear(); g.K = -1; g.drifts = false; g.look(spots[0]); g.dstTo = VIEW[w.id][2] - 1.4; taps.current = []; missed.current = 0; solved.current = false; setSay(''); setShown(false); put('ask'); if (w.id === 'kip') later(show3, 500);
   }, [clear, later, put, show3, spots, w.id]);
   const won = useCallback((t: string) => { solved.current = true; clear(); setSay(t); story.answer(w.id); stage.current?.knock(spots[0]); later(() => play('chime', { vol: 0.6 }), 250); }, [clear, later, spots, w.id]);
   /* the two other riddles say when they were missed and when they were done (./Riddles) */
-  const [shown, setShown] = useState(false);
   const oops = useCallback(() => { missed.current++; if (missed.current < 3) setSay(RIDDLE[w.id].miss); else { setSay('There. Watch how it goes.'); setShown(true); } }, [w.id]);
   const did = useCallback(() => won(RIDDLE[w.id].won ?? ''), [w.id, won]);
   const tap = useCallback((x?: number, y?: number) => {

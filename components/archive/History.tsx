@@ -1,5 +1,6 @@
 'use client';
 
+import { useSight } from '@/lib/story/live';
 import { useId, useMemo, useState } from 'react';
 import { Glyph } from '../Glyph';
 import { byDay, calendarSpan, climb, dayDate, dayKey, monthGrid, monthOf, shares, type Climb, type Share } from '@/lib/archive-days';
@@ -91,6 +92,7 @@ export function History({ engine, steps, onOpen }: { engine: Engine; /** the new
   const parts = useMemo(() => shares(days), [days]);
   const dated = useMemo(() => [...days.keys()].filter(Boolean).sort(), [days]);
   const [today] = useState(() => dayKey(Date.now()));
+  useSight('calendar', true, () => document.querySelector('[data-tenth]')?.getBoundingClientRect());
   const [picked, setPicked] = useState<string | null>(null), [start, setStart] = useState(0), [turned, setTurned] = useState<number | null>(null);
   // the calendar opens on the real day, whatever day that has become
   const chosen = picked ?? today;
@@ -128,7 +130,7 @@ export function History({ engine, steps, onOpen }: { engine: Engine; /** the new
                     return (
                       <td key={i}>
                         {n > 0 || now ? (
-                          <button type="button" aria-pressed={key === chosen} aria-current={now ? 'date' : undefined} aria-label={`${long(key)}: ${finds(n)}`} data-much={n ? Math.ceil((n / most) * 4) : 0} onClick={() => choose(key)}>
+                          <button type="button" data-tenth={d === 10 || undefined} aria-pressed={key === chosen} aria-current={now ? 'date' : undefined} aria-label={`${long(key)}: ${finds(n)}`} data-much={n ? Math.ceil((n / most) * 4) : 0} onClick={() => choose(key)}>
                             <span>{d}</span>{n > 0 && <b className="num">{n > 999 ? '999+' : n}</b>}
                           </button>
                         ) : d ? <span className={css.empty}>{d}</span> : null}

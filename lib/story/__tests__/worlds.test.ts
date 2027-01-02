@@ -1,22 +1,14 @@
 /** @jest-environment jsdom */
-import { HAND, knocked, MERCY, SPOTS, STARS, wayTo, WORLDS } from '../worlds';
+import { HAND, knocked, SPOTS, STARS, WORLDS } from '../worlds';
 import { readStory, story, STORY_KEY } from '../store';
 import kip from '@/data/story/home-kip.json';
 import { getClip } from '@/lib/characters/clips';
 
 describe('the three worlds', () => {
-  const k = WORLDS[0];
   it('each has a home and five places, and nine traces make the hand', () => {
     expect(WORLDS.map(w => [w.id, w.finds, w.clues])).toEqual([['kip', 1500, 10], ['vex', 4000, 11], ['orra', 8000, 14]]);
     for (const w of WORLDS) { expect(w.places).toHaveLength(5); expect(SPOTS[w.id]).toHaveLength(6); }
     expect(STARS).toHaveLength(9); expect(HAND).toHaveLength(9);
-  });
-  it('the way opens with finds and clues together, or by itself a little later, never before', () => {
-    expect(wayTo(k, 1499, 14, { visited: [] })).toBe('strange');
-    expect(wayTo(k, 1500, 9, { visited: [] })).toBe('strange');
-    expect(wayTo(k, 1500, 10, { visited: [] })).toBe('open');
-    expect(wayTo(k, 1500 + MERCY, 0, { visited: [] })).toBe('open');
-    expect(wayTo(k, 10, 0, { visited: ['kip'] })).toBe('seen');
   });
   it('hears long, short, short and nothing else', () => {
     const ok = (a: number[]) => knocked(a, kip.puzzle.gaps, kip.puzzle.slack);
