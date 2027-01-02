@@ -71,3 +71,4 @@
 .fx[data-kind='six'] { width: 58px; margin: -29px 0 0 -29px; animation: glow .9s both; } .fx[data-kind='six'] svg { display: block; fill: #bfefff33; stroke: #bfefff; stroke-width: 3; filter: drop-shadow(0 0 6px #bfefff); }
 .doors[data-at='when'], .doors[data-at='bones'] { bottom: calc(var(--news-h, 0px) + 92px); }
 .doors[data-at='hello'] { right: calc(31vw + 24px); }
+.again button, .hintset button { min-height: 36px; padding: 6px 12px; border: 2px solid #8a6d42; background: #241a11; color: #f3e6cd; font: 500 15px/1.2 var(--fs-ui); letter-spacing: 0; text-transform: none; cursor: pointer; } .again button:hover, .hintset button:hover { background: #3f2c18; border-color: #f0b766; }
