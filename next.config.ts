@@ -75,6 +75,8 @@ const nextConfig: NextConfig = {
     // the whole game is loaded to build the server pages: one worker keeps the build inside 8 GB. The odd spelling of
     // --max_old-space-size in the build script is on purpose: Next drops the usual spelling for its workers.
     cpus: 1,
+    // the compiler alone took 7.4 GB with source maps and 5.8 GB without them; the build machine has 8 GB and stopped it (2 January 2027)
+    turbopackSourceMaps: false, turbopackInputSourceMaps: false,
     optimizePackageImports: ['framer-motion']
   },
   // the packed data is served as plain files: the server functions never read it, so it is not copied into them
