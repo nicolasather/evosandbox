@@ -78,11 +78,11 @@ export function Home({ stage, first, scale, onLeave }: { stage: React.RefObject<
       'vex-in': () => { move('vex', [{ transform: 'translateY(-900px)', easing: 'cubic-bezier(.5,.1,.9,.6)' }, { transform: 'translateY(0) scale(1.15,.8)', offset: 0.6, easing: 'ease-out' }, { transform: 'translateY(-40px)', offset: 0.8, easing: 'ease-in' }, { transform: 'none' }], 900); },
       knocks: () => { const el = actors.current.tock; if (el) { el.dataset.dark = ''; el.style.opacity = '1'; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm ? 1 : 500 }); } [500, 1200, 1550].forEach(t => window.setTimeout(() => { if (live) ring(...onIce()); }, t)); },
       'tock-turns': () => { const el = actors.current.tock; if (el) delete el.dataset.dark; },
-      hug: () => move('kip', [{ transform: 'none' }, { transform: 'translateX(118px)' }], 700),
+      hug: () => move('kip', [{ transform: 'none' }, { transform: 'translateX(74px)' }], 700),
       answer: async () => { knocks.current = 0; setPhase('answer'); await hold(20000); if (!live) return; for (let i = knocks.current; i < 3; i++) { ring(...onIce()); await wait(450, false); if (!live) return; } setPhase('story'); lights('all'); play('chime', { vol: 0.5 }); await wait(5200); },
-      objects: async () => { move('kip', [{ transform: 'translateX(118px)' }, { transform: 'none' }], 900); setBubble(null); setPhase('objects'); await hold(); setOpen(null); setPhase('story'); },
+      objects: async () => { move('kip', [{ transform: 'translateX(74px)' }, { transform: 'none' }], 900); setBubble(null); setPhase('objects'); await hold(); setOpen(null); setPhase('story'); },
       'orra-in': () => move('orra', [{ transform: 'translate(-620px,-160px) rotate(10deg)' }, { transform: 'translate(-120px,20px) rotate(-5deg)', offset: 0.6 }, { transform: 'none' }], 1900, 'ease-out'),
-      hammer: () => { const h = room.current?.querySelector<HTMLElement>('[data-hammer]'); h?.animate([{ transform: 'none' }, { transform: 'translate(-60px,-90px) rotate(-30deg)', offset: 0.5 }, { transform: 'translate(-232px,-10px) scale(.72)' }], { duration: calm ? 1 : 1100, easing: 'ease-in-out', fill: 'forwards' }); },
+      hammer: () => { const h = room.current?.querySelector<HTMLElement>('[data-hammer]'); h?.animate([{ transform: 'none' }, { transform: 'translate(-180px,-250px) rotate(-40deg)', offset: 0.5 }, { transform: 'translate(-322px,8px) scale(.72)' }], { duration: calm ? 1 : 1100, easing: 'ease-in-out', fill: 'forwards' }); },
       leave: async () => { move('kip', [{ transform: 'none' }, { transform: 'translate(0,-60px)', offset: 0.2 }, { transform: 'translate(-60px,-900px)' }], 2600, 'ease-in'); act('kip', 'walk-hurry'); await wait(1300); for (const t of [0, 700, 350]) { if (!live) return; await wait(t, false); if (live) ring(...onIce()); } await wait(700); },
     };
     void (async () => {

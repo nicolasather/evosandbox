@@ -23,7 +23,7 @@ export function kipFront(): string {
   let giant = '<g class="giant" opacity=".9"><path d="M0 360c60-54 190-78 300-50 70 18 120 40 172 30 26-6 40-34 66-38-6 30-4 52 14 82-40-4-62-16-92-14-90 8-150 50-260 48C110 416 40 396 0 360z" fill="#03161d" stroke="#2b7c86" stroke-width="2"/><path d="M180 410c-6 30-34 54-66 62 4-26 14-50 30-68z" fill="#03161d" stroke="#2b7c86" stroke-width="2"/>';
   for (let i = 0; i < 12; i++) giant += `<circle cx="${60 + i * 34}" cy="${(372 - Math.sin((i / 11) * 3.1) * 26).toFixed(1)}" r="4" fill="#ffe2a8"/>`;
   giant += '<circle cx="44" cy="352" r="5" fill="#fff2c8"/></g>';
-  return giant + FAR_LIGHTS.map(([x, y], i) => `<circle class="win far" data-w="${i}" data-lit="0" cx="${x}" cy="${y}" r="3.4"/>`).join('')
+  return giant + FAR_LIGHTS.map(([x, y], i) => `<circle class="win far" data-w="${i}" data-lit="0" cx="${x}" cy="${y}" r="${(4.5 + (i % 3) * 1.4).toFixed(1)}"/>`).join('')
     + HOUSES.map(([x, y, s], i) => shell(x, y, s, i % 3 === 0, i)).join('')
     + '<path d="M0 900V690c120-34 260-14 420 0s240-20 420-6 260 26 380-4 240-44 380-36v256z" fill="#041319"/><path d="M0 690c120-34 260-14 420 0s240-20 420-6 260 26 380-4 240-44 380-36" fill="none" stroke="#2f7f88" stroke-width="2" opacity=".7"/>'
     + shell(1400, 772, 190, true, 9)
@@ -34,7 +34,7 @@ export function kipFront(): string {
 
 /** Grandmother's shawl, in the 100-unit box of a crew rig. It hangs from her body and so goes through her tint with her: these blues come out as
     the reds of the draft (#9c4f43, #3a1614, #d98a78, #b8614f). */
-export const SHAWL = '<g transform="translate(22 52) scale(.47)"><path d="M4 8q56 22 112 0l-6 16q-50 18-100 0z" fill="#0a69d7" stroke="#002355" stroke-width="3"/><path d="M16 15q44 15 88 0" fill="none" stroke="#32a5ff" stroke-width="2" stroke-dasharray="5 4"/><path d="M86 22l10 26 12-4-8-26z" fill="#147dff" stroke="#002355" stroke-width="3"/></g>';
+export const SHAWL = '<g transform="translate(23 60) scale(.45)"><path d="M4 8q56 22 112 0l-6 16q-50 18-100 0z" fill="#0a69d7" stroke="#002355" stroke-width="3"/><path d="M16 15q44 15 88 0" fill="none" stroke="#32a5ff" stroke-width="2" stroke-dasharray="5 4"/><path d="M86 22l10 26 12-4-8-26z" fill="#147dff" stroke="#002355" stroke-width="3"/></g>';
 export const HAMMER = '<svg viewBox="0 0 60 90"><path d="M30 88V22" stroke="#c98d4f" stroke-width="7" stroke-linecap="round"/><path d="M8 6h38l8 9-8 9H8z" fill="#8fa9ad" stroke="#1b2a30" stroke-width="3"/><path d="M10 9h34" stroke="#e8fbff" stroke-width="3"/></svg>';
 /** the three things in the house, drawn large while one is asked about */
 export const THINGS: Readonly<Record<string, string>> = {

@@ -74,15 +74,15 @@
 .home { position: absolute; inset: 0; overflow: hidden; }
 .room { position: absolute; left: 50%; bottom: 0; width: 1600px; height: 900px; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
 .front { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.front :global(.win) { fill: #0b3a42; transition: fill .5s; } .front :global(.win[data-lit='1']) { fill: #ffb45a; } .front :global(.win.far) { opacity: 0; transition: opacity .6s, fill .5s; } .front :global(.win.far[data-lit='1']) { opacity: 1; filter: drop-shadow(0 0 7px #ffa847) drop-shadow(0 0 16px #ffa847); } .front :global(.win[data-flash]) { fill: #fff3d6; }
-.front :global(.giant) { animation: swim 46s linear infinite; } @keyframes swim { from { transform: translate(-620px, 0); } to { transform: translate(1900px, -60px); } }
+.front :global(.win) { fill: #0b3a42; transition: fill .5s; } .front :global(.win[data-lit='1']) { fill: #ffb45a; } .front :global(.win.far) { opacity: 0; transition: opacity .6s, fill .5s; } .front :global(.win.far[data-lit='1']) { opacity: 1; filter: drop-shadow(0 0 5px #ffd79a) drop-shadow(0 0 14px #ffa847) drop-shadow(0 0 26px #ffa847); } .front :global(.win[data-flash]) { fill: #fff3d6; }
+.front :global(.giant) { animation: swim 46s linear -12s infinite; } @keyframes swim { from { transform: translate(1640px, -50px); } to { transform: translate(-640px, 10px); } }
 .front :global(.kelp) { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite alternate; } @keyframes sway { from { transform: skewX(-5deg); } to { transform: skewX(6deg); } }
 .actor { position: absolute; transform-origin: 50% 100%; pointer-events: none; }
 .actor > div { filter: brightness(.94) drop-shadow(0 0 2px #7fe6e0) drop-shadow(0 14px 8px #0009); }
 .actor[data-who='tock'] > div { filter: saturate(.45) brightness(1.02) hue-rotate(150deg) drop-shadow(0 0 2px #7fe6e0) drop-shadow(0 14px 8px #0009); transition: filter 1.1s; }
 .actor[data-who='tock'][data-dark] > div { filter: saturate(.3) brightness(.16) hue-rotate(150deg) drop-shadow(0 0 2px #3f8f96) drop-shadow(0 14px 8px #0009); }
 .actor[data-who='orra'] { animation: float 6s ease-in-out infinite alternate; } @keyframes float { to { translate: 0 -16px; } }
-.hammer { position: absolute; left: 905px; top: 668px; width: 62px; height: 93px; pointer-events: none; } .hammer svg { width: 100%; height: 100%; overflow: visible; }
+.hammer { position: absolute; left: 1222px; top: 676px; width: 62px; height: 93px; pointer-events: none; } .hammer svg { width: 100%; height: 100%; overflow: visible; }
 .thing { position: absolute; width: 60px; height: 60px; margin: -30px; padding: 0; border: 0; background: none; cursor: pointer; } .thing svg { width: 100%; height: 100%; overflow: visible; }
 .thing polygon { fill: #0b0d14b0; stroke: #ffdca6; stroke-width: 2; transition: fill .2s; } .thing circle { fill: #ffdca6; animation: beat 2.4s ease-in-out infinite; }
 .thing:hover polygon { fill: #ffdca655; } .thing[data-done] { opacity: .5; } .thing:focus-visible, .who:focus-visible { outline: 2px solid #fff6e0; }

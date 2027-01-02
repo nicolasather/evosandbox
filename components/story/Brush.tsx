@@ -158,7 +158,7 @@ export function BrushGame({ items, best, onEnd, onClose }: { items: readonly Bru
     const rub = (i: number, left: number) => {
       const x = ((i % COLS) + 0.5) * CELL * K, y = (Math.floor(i / COLS) + 0.5) * CELL * K, k = dab.width / 2;
       const layer = dirt.hard[i] && left === 0 ? cg : sg;
-      layer.drawImage(dab, x - k, y - k); stale = true;
+      const q = k * (0.95 + rnd() * 0.5), jx = (rnd() - 0.5) * CELL * K * 0.7, jy = (rnd() - 0.5) * CELL * K * 0.7; layer.drawImage(dab, x + jx - q, y + jy - q, q * 2, q * 2); stale = true;
       if (!calm && rnd() < 0.3 && crumbs.length < 260) crumbs.push({ x: x / K, y: y / K, vx: (rnd() - 0.5) * 150 + lean * 260, vy: -40 - rnd() * 130, r: 0.8 + rnd() * 2.4, life: 0.5 + rnd() * 0.5, c: layer === cg ? '#5b4634' : '#a98660' });
     };
     const at = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * PATCH.w, y: ((e.clientY - r.top) / r.height) * PATCH.h }; };

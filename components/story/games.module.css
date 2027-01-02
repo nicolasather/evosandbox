@@ -56,6 +56,9 @@
 .try h1 { margin: 0; font: 400 44px/1.1 var(--fs-display); }
 .try div { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 
+.stars3 { position: fixed; inset: 0; z-index: 800; background: #050506; }
+.stars3 > .leave { position: absolute; right: 18px; top: 16px; z-index: 5; }
+
 @media (max-width: 620px) {
   .picks { height: 96px; }
   .pick { width: 92px; height: 92px; padding: 10px; }

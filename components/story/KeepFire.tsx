@@ -43,13 +43,17 @@ function rock(edge: [number, number][], rnd: () => number, lit: boolean): HTMLCa
   const whole = () => { g.beginPath(); g.rect(0, 0, W, H); g.moveTo(edge[0][0], 800); for (const [x, y] of edge) g.lineTo(x, y); g.lineTo(edge[edge.length - 1][0], 800); g.closePath(); };
   whole(); g.fillStyle = lit ? '#a24f20' : '#0d0908'; g.fill('evenodd');
   g.save(); whole(); g.clip('evenodd');
-  for (let ring = 0; ring < 5; ring++) for (let i = 0; i < edge.length - 1; i++) {
-    const [ax, ay] = edge[i], [bx, by] = edge[i + 1], out = (x: number, y: number, k: number): [number, number] => [FX + (x - FX) * k, 742 + (y - 742) * k];
-    const k0 = 1 + ring * 0.13, k1 = k0 + 0.13 + (rnd() - 0.5) * 0.06, q = [out(ax, ay, k0), out(bx, by, k0), out(bx, by, k1), out(ax, ay, k1)];
-    const facing = 0.35 + rnd() * 0.65, near = Math.max(0, 1 - ring * 0.2);
-    g.beginPath(); q.forEach(([x, y], n) => (n ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath();
-    g.fillStyle = lit ? `rgba(${Math.round(255 * facing)},${Math.round(150 * facing * near + 20)},${Math.round(70 * facing * near)},${0.3 + near * 0.5})` : `rgba(${30 + facing * 16},${22 + facing * 11},${19 + facing * 9},.8)`; g.fill();
-    g.strokeStyle = lit ? 'rgba(60,22,8,.75)' : 'rgba(0,0,0,.8)'; g.lineWidth = 1.4; g.stroke();
+  // broken rock, not masonry: the corners are shared and pushed about, and every second face is split in two
+  const N = edge.length, RINGS = 5, at = (ring: number, i: number) => corners[ring * N + i];
+  const corners: [number, number][] = []; for (let ring = 0; ring <= RINGS; ring++) edge.forEach(([x, y], i) => { const k = ring ? 1 + ring * 0.15 + (rnd() - 0.5) * 0.13 : 1, a = ring && i && i < N - 1 ? (rnd() - 0.5) * 0.06 : 0, dx = (x - FX) * k, dy = (y - 742) * k; corners.push([FX + dx * Math.cos(a) - dy * Math.sin(a), 742 + dx * Math.sin(a) + dy * Math.cos(a)]); });
+  for (let ring = 0; ring < RINGS; ring++) for (let i = 0; i < N - 1; i++) {
+    const q = [at(ring, i), at(ring, i + 1), at(ring + 1, i + 1), at(ring + 1, i)], near = Math.max(0, 1 - ring * 0.2), cut = rnd();
+    const parts = cut < 0.3 ? [[q[0], q[1], q[2]], [q[0], q[2], q[3]]] : cut < 0.6 ? [[q[0], q[1], q[3]], [q[1], q[2], q[3]]] : [q];
+    for (const part of parts) {
+      const facing = 0.5 + rnd() * 0.42; g.beginPath(); part.forEach(([x, y], n) => (n ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath();
+      g.fillStyle = lit ? `rgba(${Math.round(226 * facing)},${Math.round(118 * facing * near + 26)},${Math.round(58 * facing * near + 8)},${0.5 + near * 0.4})` : `rgba(${30 + facing * 16},${22 + facing * 11},${19 + facing * 9},.8)`; g.fill();
+      g.strokeStyle = lit ? 'rgba(60,22,8,.5)' : 'rgba(0,0,0,.55)'; g.lineWidth = 1; g.stroke();
+    }
     for (let h = 0; h < 9; h++) { const u = rnd(), w = rnd(), x = q[0][0] + (q[1][0] - q[0][0]) * u + (q[3][0] - q[0][0]) * w, y = q[0][1] + (q[1][1] - q[0][1]) * u + (q[3][1] - q[0][1]) * w; g.strokeStyle = lit ? `rgba(40,14,4,${0.2 + rnd() * 0.3})` : `rgba(120,98,82,${0.05 + rnd() * 0.1})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 10 + rnd() * 16, y + 6 + rnd() * 12); g.stroke(); }
   }
   g.restore();
@@ -132,7 +136,7 @@ export function KeepFire({ best, onEnd, onClose }: { best: number; onEnd: (stars
     const edge = mouth(fixed), dark = rock(edge, seeded(5), false), lit = rock(edge, seeded(5), true), far = hills(fixed, 560, 90), near = hills(fixed, 640, 46);
     const stars = Array.from({ length: 230 }, () => ({ x: fixed() * W, y: fixed() * 560, r: 0.5 + fixed() * fixed() * 1.9, k: fixed() * 6 }));
     const tufts: Tuft[] = Array.from({ length: 150 }, () => ({ x: 170 + fixed() * 1260, y: 724 + fixed() * 26, h: 26 + fixed() * 52, k: fixed() * 6, w: 1.4 + fixed() * 1.8 })).filter(t => Math.abs(t.x - FX) > 150);
-    const hot = spark('rgba(255,236,170,1)'), warm = spark('rgba(255,138,40,1)'), red = spark('rgba(196,44,12,1)'), smoke = spark('rgba(150,140,140,1)');
+    const hot = spark('rgba(255,206,110,1)'), warm = spark('rgba(255,138,40,1)'), red = spark('rgba(196,44,12,1)'), smoke = spark('rgba(150,140,140,1)');
     const flames: Flame[] = [], embers: Ember[] = [], puffs: Flame[] = [];
     const up = { left: 0, right: 0 };
     let raf = 0, before = performance.now(), born = before, bend = 0, flick = 1, crack = 0, blew = -1, told = false, view2 = { k: 1, x: 0, y: 0 }, ended = 0, lastFire = FULL;
@@ -222,7 +226,7 @@ export function KeepFire({ best, onEnd, onClose }: { best: number; onEnd: (stars
       const want = calm ? 2 : power > 0.02 ? 1 + Math.round(power * 3) : 0;
       if (flames.length < 170) for (let i = 0; i < want; i++) { const r = (rnd() + rnd() - 1) * 52 * (0.45 + 0.55 * power), all = (0.42 + rnd() * 0.5) * (0.5 + 0.6 * power); flames.push({ x: FX + r, y: FY + 8 - Math.abs(r) * 0.1, vx: -r * 0.9, vy: -(150 + rnd() * 190) * (0.5 + 0.62 * power), life: all, all, size: (34 + rnd() * 34) * (0.45 + 0.6 * power) }); }
       const push = held ? 0 : blow * dir * 950; g.globalCompositeOperation = 'lighter';
-      for (let i = flames.length - 1; i >= 0; i--) { const f = flames[i]; f.life -= dt; if (f.life <= 0) { flames.splice(i, 1); continue; } f.vx += (push + Math.sin(now / 130 + f.y / 34) * 130) * dt; f.x += f.vx * dt; f.y += f.vy * dt; const k = f.life / f.all, z = f.size * (0.35 + 0.75 * k); g.globalAlpha = Math.min(1, k * 1.5) * 0.52; g.drawImage(k > 0.66 ? hot : k > 0.3 ? warm : red, f.x - z, f.y - z * 1.35, z * 2, z * 2.7); }
+      for (let i = flames.length - 1; i >= 0; i--) { const f = flames[i]; f.life -= dt; if (f.life <= 0) { flames.splice(i, 1); continue; } f.vx += (push + Math.sin(now / 130 + f.y / 34) * 130) * dt; f.x += f.vx * dt; f.y += f.vy * dt; const k = f.life / f.all, z = f.size * (0.35 + 0.75 * k); g.globalAlpha = Math.min(1, k * 1.5) * (k > 0.66 ? 0.2 : 0.34); g.drawImage(k > 0.66 ? hot : k > 0.3 ? warm : red, f.x - z, f.y - z * 1.35, z * 2, z * 2.7); }
       if (!calm && power > 0.1 && rnd() < dt * 9 * power) embers.push({ x: FX + (rnd() - 0.5) * 70, y: FY - 40, vx: (rnd() - 0.5) * 50, vy: -90 - rnd() * 150, life: 0.8 + rnd() * 1.1 });
       g.fillStyle = '#ffb45a'; for (let i = embers.length - 1; i >= 0; i--) { const q = embers[i]; q.life -= dt; if (q.life <= 0) { embers.splice(i, 1); continue; } q.vx += push * 0.6 * dt + Math.sin(now / 200 + i) * 3; q.x += q.vx * dt; q.y += q.vy * dt; g.globalAlpha = Math.min(1, q.life * 1.6); g.beginPath(); g.arc(q.x, q.y, 1.9, 0, 7); g.fill(); }
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;

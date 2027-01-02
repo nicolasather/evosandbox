@@ -62,7 +62,7 @@ vec3 gal(vec2 u,vec2 c,float z){vec2 p=c+(u-c*exp(-z*1.2))*exp(-z*5.4)+c*(exp(-z
  g+=vec3(1.,.38,.5)*pow(n(q*46.+2.),12.)*ar*env*16.;g+=vec3(1.,.82,.58)*(exp(-r*r*150.)*2.1+exp(-r*11.)*.9);g+=col*pow(n(q*190.),9.)*(ar+.25)*env*9.;
  float fa=smoothstep(.75,.2,z);vec2 st=u*rt(z*.5);float sp=pow(n(vec2(atan(st.y,st.x)*46.,length(st)*1.6-z*26.)),9.)*smoothstep(.1,.5,z)*smoothstep(1.,.75,z)*smoothstep(.02,.5,length(u));
  return c0+g*fa+vec3(.03,.035,.07)*fa+mix(col,vec3(.75,.9,1.),.6)*sp*2.2;}
-float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float h3(vec3 p){p=fract(p*vec3(.3183,.3679,.4142)+vec3(.1,.37,.71));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}
 float f3(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p=p*2.03+1.7;a*=.5;}return s;}
 float r3(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){float v=1.-abs(2.*n3(p)-1.);s+=a*v*v*v;p=p*2.1+3.1;a*=.5;}return s;}
