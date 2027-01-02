@@ -19,3 +19,9 @@ export const neverChanges = () => () => {};
 /* THE LEADERBOARD AND "only N% have more". Nothing is sent until the player presses "Join". The wording on /privacy and /terms was
    approved by the owner (01/01/2027); a change to what is sent needs new wording and a new approval. */
 export const BOARD_ON: boolean = true;
+
+/* THE DAILY ITEM. It sends and keeps something new, so it waits for the owner's word on the text for /privacy and /terms; until then it is there on
+   previews only. */
+export const DAILY_ON: boolean = process.env.NEXT_PUBLIC_DEPLOY_ENV !== 'production';
+/** finds from which it is there */
+export const DAILY_FROM = 55;

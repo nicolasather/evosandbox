@@ -9,7 +9,12 @@ import { Ranks, useExample } from './Lobby';
 import { RaceBoard } from './RaceBoard';
 import { Stakes } from './Stakes';
 import { Leaderboard } from './Board';
-import { BOARD_ON } from '@/lib/online/flag';
+import { DailyHud, DailyPage, DailyStrip } from './Daily';
+import { BOARD_ON, DAILY_FROM, DAILY_ON } from '@/lib/online/flag';
+import { DailyRun } from '@/lib/online/daily';
+import { retention } from '@/lib/retention/store';
+import { storyFree } from '@/lib/story/free';
+import { story } from '@/lib/story/store';
 import { WarmUp } from './WarmUp';
 import { useRetention } from '../retention/hooks';
 import { crewStore } from '@/lib/characters/store';
@@ -133,6 +138,10 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const me = useMemo<Card>(() => ({ k, w: kept.w, d: kept.d, l: kept.l, p: kept.p }), [k, kept]);
   const [race] = useState(() => new RaceClient(() => fetchGuide(engine.db), undefined, undefined, () => { const r = record.get(); return { k: liveK(engine).state.k, w: r.w, d: r.d, l: r.l, p: r.p }; }));
   const r = useSyncExternalStore(race.subscribe, race.get, race.get);
+  // the item of the day
+  const dailyOn = DAILY_ON && (engine.made >= DAILY_FROM || storyFree());
+  const [daily] = useState(() => new DailyRun(() => fetchGuide(engine.db), day => story.add('days', day), () => retention.get().avatar));
+  const d = useSyncExternalStore(daily.subscribe, daily.get, daily.get), days = useSyncExternalStore(story.subscribe, story.get, story.server).days.length, [dayOpen, setDayOpen] = useState(false);
   const [now, setNow] = useState(0);
   const [code, setCode] = useState('');
   const [copied, setCopied] = useState(false);
@@ -146,6 +155,8 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const choose = (id: Rung['id']) => { setRung(id); try { window.localStorage.setItem(LENGTH_KEY, id); } catch { /* for this visit */ } };
   /** the first hint whose pieces are all on the shelf: they are lit there */
   const ready = useMemo(() => r.hints.find(h => h.pieces.every(p => r.have.includes(p)))?.pieces ?? [], [r.hints, r.have]);
+  useEffect(() => { if (active && dailyOn && r.phase === 'lobby') void daily.look(); }, [active, daily, dailyOn, r.phase]);
+  const dayOn = dailyOn && r.phase === 'lobby' && (d.phase === 'playing' || (dayOpen && d.phase !== 'closed')), making = dayOn && d.phase === 'playing';
   const racing = r.phase === 'racing', seeking = r.phase === 'waiting' || r.phase === 'asking';
   useEffect(() => {
     if (!racing && !seeking) return;
@@ -179,15 +190,15 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
   const item = (id: string) => { const n = engine.get(id); return n && <Glyph node={n} />; };
 
   const toGo = r.startAt - now;
-  const example = useExample(engine, rung, active && r.phase === 'lobby');
+  const example = useExample(engine, rung, active && r.phase === 'lobby' && !dayOn);
   const counting = racing && (now === 0 || toGo > 0);
   // the scene behind is dimmed on this tab; set on <html>, not asked with :has(), which restyles the whole page at every change of a class
   useEffect(() => {
-    const root = document.documentElement.classList, onBench = racing && !counting;
+    const root = document.documentElement.classList, onBench = (racing && !counting) || making;
     root.toggle('online-page', active && !onBench);
     root.toggle('online-race', active && onBench);
     return () => root.remove('online-page', 'online-race');
-  }, [active, racing, counting]);
+  }, [active, racing, counting, making]);
   const copy = () => { navigator.clipboard?.writeText(r.code ?? '').then(() => setCopied(true), () => {}); };
   const joinRoom = (e: FormEvent) => { e.preventDefault(); void race.join(code); };
 
@@ -206,13 +217,25 @@ export function OnlineView({ engine, active }: { engine: Engine; active: boolean
     );
   }
 
+  if (making) return (
+    <div className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
+      {active && <RaceBoard key={`day-${d.startAt}`} db={engine.db} race={daily} have={d.have} next={d.next} hinted={[]} hud={<DailyHud run={daily} d={d} item={item} name={name} />} />}
+    </div>
+  );
+  if (dayOn) return (
+    <section className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
+      <DailyPage engine={engine} run={daily} d={d} days={days} made={storyFree() ? 1e9 : engine.made} item={item} name={name} onBack={() => setDayOpen(false)} />
+    </section>
+  );
+
   const looking = r.phase === 'waiting' && !r.code || (r.phase === 'asking' && r.seeking), room = r.phase === 'waiting' && !!r.code;
   const lobby = !looking && !room && !counting && r.phase !== 'done';
   const c: Crowd | null = r.crowd, mine = c?.players.find(p => p.no === c.seat), opens = c?.opensAt == null ? null : Math.max(0, Math.ceil((c.opensAt - now) / 1000));
   const them = r.phase === 'done' || counting ? r.them : null;
   return (
     <section className={cn('view', active && 'on')} id="v-online" role="tabpanel" aria-label="Online">
-      <div className="on-page" data-phase={looking ? 'looking' : room ? 'room' : counting ? 'meet' : r.phase === 'done' ? 'done' : 'lobby'}>
+      <div className="on-page" data-phase={looking ? 'looking' : room ? 'room' : counting ? 'meet' : r.phase === 'done' ? 'done' : 'lobby'} data-daily={(lobby && dailyOn && d.phase !== 'closed') || undefined}>
+        {lobby && dailyOn && <DailyStrip d={d} days={days} item={item} name={name} onOpen={() => setDayOpen(true)} />}
         {lobby && <Ranks engine={engine} points={me.p} worth={winOf(rung)} />}
         {looking && <header className="on-top"><h2>{c ? 'Looking for players' : 'Looking for an opponent'}</h2>{c && <p className="on-lead num">{opens === null ? `${c.players.length} here. It starts with ${FEWEST}` : `${c.players.length} here. It starts in ${opens}`}</p>}</header>}
         {room && <header className="on-top"><h2>{c ? 'The room code' : 'Your room code'}</h2></header>}

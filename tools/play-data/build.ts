@@ -28,6 +28,7 @@ async function main() {
   const { staticProgressionData } = await import('../../lib/civprog/static');
   const { recipeArrays, recipeIndex } = await import('../../lib/recipe-index');
   const { fitPaths, packPaths, packReferee } = await import('../../lib/online/table');
+  const { FROM, TO } = await import('../../lib/online/daily');
   const { FIRST_ERAS } = await import('../../lib/play/load');
 
   const first = new Set(playDb.eras.slice(0, FIRST_ERAS).map(e => e.id as string));
@@ -57,7 +58,9 @@ async function main() {
   // online races: the shortest known way to everything, for the players and for the referee
   const recipes = recipeIndex(playDb), paths = fitPaths(recipes, playDb.primitives, new Uint8Array(gunzipSync(readFileSync(join(ROOT, 'data', 'online', 'paths.bin.gz')))));
   if (paths.lost) console.warn(`online: ${paths.lost} items lost their way since the table of paths was worked out. They are not raced for; tools/online/paths/README.md says how to work it out again.`);
-  files['paths.bin'] = packPaths(paths); files['referee.bin'] = packReferee(recipes, playDb.primitives, paths);
+  // the item of each day, by name: an item that has left the game, or has become a longer way, is passed over by the players and the referee alike
+  const daily = (JSON.parse(readFileSync(join(ROOT, 'data', 'online', 'daily.json'), 'utf8')) as string[]).map(id => { const i = recipes.at.get(id) ?? -1; return i >= 0 && paths.num[i] >= FROM && paths.num[i] <= TO ? i : -1; });
+  files['paths.bin'] = packPaths(paths, daily); files['referee.bin'] = packReferee(recipes, playDb.primitives, paths, daily);
   const hash = createHash('sha256');
   for (const [name, body] of Object.entries(files)) hash.update(name).update(body);
   const version = hash.digest('hex').slice(0, 12);

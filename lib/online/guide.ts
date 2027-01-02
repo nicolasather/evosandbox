@@ -19,12 +19,14 @@ export interface Guide {
   spare: (target: number, shelf: readonly number[], plan: readonly Step[] | null, keep: ReadonlySet<number>) => number;
   /** crafts from the four pieces, as the table has it */
   num: (i: number) => number;
+  /** the items of the days, in their order */
+  daily: readonly number[];
 }
 
 export function guideOf(db: Db, v: string, paths: Uint8Array): Guide {
-  const t = recipeIndex(db), { way, num, plans } = openPaths(paths), finder = new PathFinder(t, way, num, plans);
+  const t = recipeIndex(db), { way, num, plans, daily } = openPaths(paths), finder = new PathFinder(t, way, num, plans);
   return {
-    v, start: db.primitives.map(id => t.at.get(id)!), id: i => t.ids[i], at: id => t.at.get(id) ?? -1, num: i => num[i],
+    v, daily, start: db.primitives.map(id => t.at.get(id)!), id: i => t.ids[i], at: id => t.at.get(id) ?? -1, num: i => num[i],
     make: pieces => { const row = t.find(pieces.map(i => t.ids[i])); return row < 0 ? -1 : t.makes[row]; },
     pieces: row => Array.from(t.piece.subarray(t.start[row], t.start[row + 1])),
     plan: (target, have, from, tries) => finder.plan(target, have, from, tries),

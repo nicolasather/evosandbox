@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { StaticPage, DocLink } from '@/components/StaticPage';
+import { DAILY_ON } from '@/lib/online/flag';
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -33,7 +34,7 @@ export default function PrivacyPage() {
           own computer when you ask for it, and reads such a file back. The file goes nowhere else.
         </p>
         <p>
-          The Online tab and the leaderboard are the exceptions to &ldquo;not sent to a server&rdquo;. What it sends is described below.
+          {DAILY_ON ? 'The Online tab, its leaderboard and its item of the day are' : 'The Online tab and the leaderboard are'} the exceptions to &ldquo;not sent to a server&rdquo;. What {DAILY_ON ? 'they send' : 'it sends'} is described below.
         </p>
       </section>
 
@@ -92,6 +93,29 @@ export default function PrivacyPage() {
         </p>
       </section>
 
+      {DAILY_ON && (
+        <section>
+          <h2>The item of the day</h2>
+          <p>
+            Once a day the Online tab offers one item, the same for everybody. Nothing is sent until you press
+            &ldquo;Play&rdquo; on it. Your browser then makes a random id, keeps it, and sends it so that the clock can
+            start. When you finish or give up, it sends the crafts you made, so that they can be checked, and the picture
+            you picked among your achievements, if you picked one. The crafts are not kept.
+          </p>
+          <p>
+            For each day you play, the server keeps one row: the id, the day, when you began, how long you took, how many
+            crafts you made, your score and that picture. There is no name. Other players see four letters made from the
+            id, the picture, the score, the time and the number of crafts. Only your first try of a day is kept.
+          </p>
+          <p>
+            A row is deleted once it is more than 30 days old, when somebody next plays. &ldquo;Remove my daily
+            results&rdquo; deletes all of yours at once. If you clear this site&rsquo;s data first, the id is lost and the
+            rows stay until they are 30 days old. They are stored with Supabase in Mumbai, India, like the race records,
+            and the person who runs this site can read them.
+          </p>
+        </section>
+      )}
+
       <section>
         <h2>What is counted</h2>
         <p>
@@ -113,7 +137,7 @@ export default function PrivacyPage() {
           <li>No tracking pixels or advertising identifiers.</li>
           {!GOOGLE && <li>No cookies.</li>}
           <li>We never ask for your name, address or anything else that says who you are.</li>
-          <li>Nothing about what you find or make in your own game, apart from what the Online tab and the leaderboard send (above).</li>
+          <li>Nothing about what you find or make in your own game, apart from what the Online tab{DAILY_ON ? ', the leaderboard and the item of the day' : ' and the leaderboard'} send (above).</li>
         </ul>
       </section>
 

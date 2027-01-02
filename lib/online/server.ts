@@ -2,6 +2,7 @@
    Runs in the Supabase edge function; tools/online/dev-server.ts runs the same code on this computer. */
 import { LADDER, rungById, SHELF, USUAL } from './ladder';
 import { FACES } from './faces';
+import { itemOfDay } from './daily';
 import { headStart } from './path';
 import { cleanCard } from './record';
 import type { Book } from './table';
@@ -10,7 +11,7 @@ export type Rpc = (fn: string, args: Record<string, unknown>) => Promise<unknown
 /** The book of a version of the catalogue; null when there is none under that name. */
 export type Books = (v: string) => Promise<Book | null>;
 
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, VERSION = /^[0-9a-f]{12}$/;
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, VERSION = /^[0-9a-f]{12}$/, DAY = /^20\d\d-(0\d|1[0-2])-([0-2]\d|3[01])$/;
 const bad = { status: 400, body: { error: 'bad_request' } }, old = { status: 200, body: { error: 'old' } };
 
 export interface Goal { t: number; n: number; rung: string; s: number; kit: number[] }
@@ -92,6 +93,16 @@ export async function referee(text: string, rpc: Rpc, books: Books): Promise<{ s
         ? ask('online_board', { p_id: q.id, p_finds: finds, p_points: points }) : bad;
     }
     case 'unboard': return typeof q.id === 'string' && UUID.test(q.id) ? ask('online_unboard', { p_id: q.id }) : bad;
+    // the item of the day (supabase/online/0010_daily.sql): the clock is the database's, the crafts are checked here
+    case 'day_start': { const b = await book(q.v); return !b ? old : typeof q.id === 'string' && UUID.test(q.id) ? ask('online_daily_start', { p_id: q.id }) : bad; }
+    case 'day_view': return typeof q.id === 'string' && UUID.test(q.id) && typeof q.day === 'string' && DAY.test(q.day) ? ask('online_daily_view', { p_id: q.id, p_day: q.day }) : bad;
+    case 'day_forget': return typeof q.id === 'string' && UUID.test(q.id) ? ask('online_daily_forget', { p_id: q.id }) : bad;
+    case 'day_done': {
+      if (typeof q.id !== 'string' || !UUID.test(q.id) || typeof q.day !== 'string' || !DAY.test(q.day)) return bad;
+      const b = await book(q.v); if (!b) return old;
+      const t = itemOfDay(b.daily, q.day), p_made = Array.isArray(q.moves) ? q.moves.filter(x => Array.isArray(x) && x.length > 2).length : 0, true_ = t >= 0 && provesGoal(b, { t, kit: [] }, q.moves);
+      return ask('online_daily_done', { p_id: q.id, p_day: q.day, p_made, p_over: true_ ? Math.max(0, p_made - b.num[t]) : null, p_face: typeof q.face === 'string' && /^[a-z0-9:_-]{1,60}$/.test(q.face) ? q.face : null });
+    }
     case 'pace': return seated && Number.isInteger(q.ms) && (q.ms as number) >= 100 && (q.ms as number) <= 3000 ? ask(of('pace'), { ...seat, p_ms: q.ms }) : bad;
     case 'again': {
       if (!seated) return bad; const b = await book(q.v); if (!b) return old;

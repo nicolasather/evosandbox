@@ -47,7 +47,7 @@ export function StoryLayer({ engine, made, playing, view, covered, attention }: 
   const free = useStoryFree(), act = useAct(), [scene, setScene] = useState<Scene | null>(null), save = useSyncExternalStore(story.subscribe, story.get, story.server);
   useEffect(() => { live.report(made); }, [made]);
   const now = useRef({ made, playing, view, covered, attention, scene, act, free }); useEffect(() => { now.current = { made, playing, view, covered, attention, scene, act, free }; });
-  const clock = useRef({ calm: 0, spoke: 0, chat: 0, flashed: '', opened: 0 });
+  const clock = useRef({ calm: 0, spoke: 0, chat: 0, flashed: '', opened: 0, tale: false });
   const page = useCallback(() => firstPage(engine), [engine]);
 
   const play = useCallback((n: number) => {
@@ -84,6 +84,9 @@ export function StoryLayer({ engine, made, playing, view, covered, attention }: 
         play(b.n); return;
       }
       if (!loud || (t - k.spoke < BREATH && !c.free) || t - k.spoke < 1500) return;
+      // five days of the item of the day: a tale
+      if (k.tale) { k.tale = false; stageUi.open({ k: 'tale', i: Math.min(s.tales, TALES.length - 1) }); return; }
+      if (s.tales < TALES.length && s.days.length >= TALES[s.tales].days) { k.tale = true; const g = GAME_LINES.tale; say(g.who, g.say); return; }
       // the roads
       for (const o of WORLDS) {
         const id = o.id, r = road(s, w, id); if (c.free || s.quest[id] === undefined || s.visited.includes(id)) continue;
@@ -122,7 +125,7 @@ export function StoryLayer({ engine, made, playing, view, covered, attention }: 
     {act?.k === 'world' && <Space at={WORLDS.findIndex(o => o.id === act.id)} finds={made} free={free} scale={1} onClose={close} />}
     {act?.k === 'creator' && <Creator again={act.again} onDone={() => { const first = !act.again; close(); setScene(null); if (first) { after(16, true); window.setTimeout(() => setScene({ k: 'line', who: 'kip', text: 'You did that.' }), 1200); } }} />}
     {beat && (beat.kind === 'C' ? <Talk key={beat.n} rows={beat.rows} done={beat.done ?? 'Go on'} marked={save.beats.includes(8)} onDone={() => { const n = beat.n; close(); if (free) after(n, true); }} /> : <Meet key={beat.n} rows={beat.rows.filter(r => r.cue !== 'nudge' || !!readProbe()?.bodies.length)} paper={Object.values(page()).filter(Boolean).join(' + ')} onFail={close} onDone={() => { const n = beat.n; close(); if (free) after(n, false); }} />)}
-    {tale && <Talk key={tale.title} rows={tale.rows} done="Good night" marked={save.beats.includes(8)} onDone={close} />}
+    {tale && <Talk key={tale.title} rows={tale.rows} done="Good night" marked={save.beats.includes(8)} onDone={() => { const i = TALES.indexOf(tale); close(); if (i === story.get().tales && story.get().days.length >= TALES[i].days) story.set({ tales: i + 1 }); }} />}
     {act?.k === 'show' && <Meet key={act.id} rows={rowsOf(act.id)} item={clueOf(act.id)!.what} onDone={() => { const id = act.id; close(); story.set({ said: [...story.get().said, id] }); foundClue(id); }} />}
     {free && playing && <FreePanel busy={!!scene || (!!act && act.k !== 'menu')} view={view} />}
   </>;

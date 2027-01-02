@@ -21,7 +21,7 @@ const CARD_MS = 2200;
 
 type Made = Extract<CombineResult, { status: 'new' | 'known' }> & { key: number; closer: boolean; out: string | null };
 
-export function RaceBoard({ db, race, have, next, hinted, hud }: { db: Db; race: RaceClient; /** what is on the shelf */ have: readonly string[]; /** what goes when there is no room left */ next: string | null; /** the pieces of the hint that can be followed now */ hinted: readonly string[]; hud: ReactNode }) {
+export function RaceBoard({ db, race, have, next, hinted, hud }: { db: Db; race: Pick<RaceClient, 'combine'> & { state: { have: readonly string[] } }; /** what is on the shelf */ have: readonly string[]; /** what goes when there is no room left */ next: string | null; /** the pieces of the hint that can be followed now */ hinted: readonly string[]; hud: ReactNode }) {
   const [engine] = useState(() => raceEngine(db, race.state.have));
   useSyncExternalStore(engine.subscribe, engine.getVersion, engine.getVersion);
   // the race says what is on the shelf: what went from it leaves the bench too

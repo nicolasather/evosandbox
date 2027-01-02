@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { StaticPage, DocLink } from '@/components/StaticPage';
+import { DAILY_ON } from '@/lib/online/flag';
 
 export const metadata: Metadata = {
   title: 'Terms of use',
@@ -67,6 +68,12 @@ export default function TermsPage() {
           The leaderboard shows numbers that players&rsquo; browsers send. They are not proved and may be wrong. A row may
           be removed, and the board may be emptied or closed, at any time.
         </p>
+        {DAILY_ON && (
+          <p>
+            The item of the day changes at 00:00 UTC. Only your first try of a day is ranked. Results are checked, but the
+            board is for fun: there is no prize, and a result may be removed, or the board closed, at any time.
+          </p>
+        )}
       </section>
 
       <p className="pt-[34px]"><DocLink href="/">← Back to the sandbox</DocLink></p>

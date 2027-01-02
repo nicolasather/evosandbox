@@ -79,11 +79,12 @@ export function fitPaths(t: RecipeIndex, start: readonly string[], bytes: Uint8A
 }
 
 /** What the players' browsers get. */
-export const packPaths = (p: Paths): Uint8Array => addPlans(new Packer(), p.plans).numbers('way', p.way).numbers('num', snug(p.num)).finish();
-export function openPaths(bytes: Uint8Array): Omit<Paths, 'left'> { const f = new Packed(bytes); return { way: f.numbers<Uint8Array>('way'), num: Uint16Array.from(f.numbers('num')), plans: readPlans(f) }; }
+/** `daily`: the items of the days, in their order (lib/online/daily.ts). */
+export const packPaths = (p: Paths, daily: readonly number[] = []): Uint8Array => addPlans(new Packer(), p.plans).numbers('way', p.way).numbers('num', snug(p.num)).json('daily', daily).finish();
+export function openPaths(bytes: Uint8Array): Omit<Paths, 'left'> & { daily: readonly number[] } { const f = new Packed(bytes); return { daily: f.json<number[]>('daily'), way: f.numbers<Uint8Array>('way'), num: Uint16Array.from(f.numbers('num')), plans: readPlans(f) }; }
 
 /** What the referee gets: the numbers, the pieces of the best ways, and the marks of all recipes. */
-export function packReferee(t: RecipeIndex, start: readonly string[], p: Paths): Uint8Array {
+export function packReferee(t: RecipeIndex, start: readonly string[], p: Paths, daily: readonly number[] = []): Uint8Array {
   const pieces: number[] = [], many = new Uint8Array(t.items), marks = new Uint32Array(t.count);
   for (let i = 0; i < t.items; i++) if (p.way[i] !== 255) { const row = t.first[i] + p.way[i]; many[i] = t.size(row); for (let q = t.start[row]; q < t.start[row + 1]; q++) pieces.push(i - t.piece[q]); }
   for (let r = 0; r < t.count; r++) marks[r] = recipeMark(Array.from(t.piece.subarray(t.start[r], t.start[r + 1])), t.makes[r]);
@@ -91,13 +92,15 @@ export function packReferee(t: RecipeIndex, start: readonly string[], p: Paths):
   // the steps from one mark to the next, seven bits to a byte
   const steps = new Uint8Array(t.count * 5); let at = 0;
   for (let r = 0; r < marks.length; r++) { let v = marks[r] - (r ? marks[r - 1] : 0); while (v > 127) { steps[at++] = (v % 128) | 128; v = Math.floor(v / 128); } steps[at++] = v; }
-  return new Packer().json('start', start.map(id => t.at.get(id))).numbers('num', snug(p.num)).numbers('left', p.left).numbers('many', many).bytes('pieces', writeSmall(pieces)).numbers('count', Uint32Array.of(t.count)).bytes('marks', steps.slice(0, at)).finish();
+  return new Packer().json('start', start.map(id => t.at.get(id))).json('daily', daily).numbers('num', snug(p.num)).numbers('left', p.left).numbers('many', many).bytes('pieces', writeSmall(pieces)).numbers('count', Uint32Array.of(t.count)).bytes('marks', steps.slice(0, at)).finish();
 }
 
 /** The referee's book, opened. */
 export class Book implements Table {
   readonly start: readonly number[];
   readonly num: Uint16Array;
+  /** the items of the days; none in a book from before there was one */
+  readonly daily: readonly number[];
   private readonly left: Uint8Array;
   private readonly from: Uint32Array;
   private readonly back: Int32Array;
@@ -107,7 +110,7 @@ export class Book implements Table {
 
   constructor(bytes: Uint8Array) {
     const f = new Packed(bytes), many = f.numbers<Uint8Array>('many'), count = f.numbers('count')[0], steps = f.numbers<Uint8Array>('marks');
-    this.start = f.json<number[]>('start'); this.num = Uint16Array.from(f.numbers('num')); this.left = f.numbers<Uint8Array>('left');
+    this.start = f.json<number[]>('start'); this.daily = f.has('daily') ? f.json<number[]>('daily') : []; this.num = Uint16Array.from(f.numbers('num')); this.left = f.numbers<Uint8Array>('left');
     this.from = new Uint32Array(many.length + 1); for (let i = 0; i < many.length; i++) this.from[i + 1] = this.from[i] + many[i];
     this.back = readSmall(f.numbers<Uint8Array>('pieces'), this.from[many.length]);
     this.marks = new Uint32Array(count); let at = 0, sum = 0;
