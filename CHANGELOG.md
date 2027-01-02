@@ -1,3 +1,10 @@
+## The way home: the story, fourteen small games, the item of the day (2027-01-02)
+- Kip, Vex and Orra ask for help one after another: nineteen scenes, sixty clues in the game's own places, three worlds one can fly to and enter, and somebody at the other side of the table. Nothing has to be done: each way opens by itself after a while.
+- Help comes in four steps and never says what a thing means. "Where?" in the Journal asks for the next step.
+- Fourteen small games, on the workbench under Games and as square buttons in the views they belong to.
+- Daily: the same item for everybody, the first try counts. Every five days the crew tells a story.
+- All words of the story stand in `data/story/`, to be translated in one go.
+
 ## Pictures in place of coins (2027-01-02)
 - There are no coins any more, nowhere. Every achievement is a picture: a shadow until it is earned, then it can stand for the player in the Online tab. What was earned before is a picture at once, told in one line.
 - The Collection button is called Achievements. Goals are part of it. The 150 looks (icons, effects, skins, decorations, themes) are free, all of them, from the start.
