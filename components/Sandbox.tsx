@@ -470,7 +470,7 @@ export function Sandbox({ inputActive = true }: { inputActive?: boolean } = {}) 
               onContextMenu={openContextMenu}
               onInspect={openExhibit}
             />
-            {s.entered && <NextDoor made={made} />}
+            {s.entered && !free && <NextDoor made={made} />}
           </section>}
 
           {view === 'graph' && <GraphView

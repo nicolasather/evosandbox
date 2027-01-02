@@ -21,7 +21,8 @@ export function FreePanel({ busy, view }: { busy: boolean; view: string }) {
   const save = useSyncExternalStore(story.subscribe, story.get, story.server), [open, setOpen] = useState(true), [tab, setTab] = useState<Tab>('scenes'), next = upcoming(save);
   const play = (n: number) => { if (WORLD[n]) stageUi.open({ k: 'world', id: WORLD[n] }); else if (n === 16) stageUi.open({ k: 'creator', again: false }); else stageUi.open({ k: 'beat', n }); };
   const seen = (n: number) => save.beats.includes(n) || (WORLD[n] ? save.visited.includes(WORLD[n]) : false);
-  if (!open) return createPortal(<button type="button" className={s.tab} onClick={() => setOpen(true)}>{W.title}</button>, document.body);
+  // it makes way for whatever is shown, and comes back after it
+  if (!open || busy) return createPortal(<button type="button" className={s.tab} disabled={busy} data-away={busy || undefined} onClick={() => setOpen(true)}>{W.title}</button>, document.body);
   return createPortal(<aside className={s.desk} aria-label={W.title} data-wb-avoid="off">
     <header><b>{W.title}</b><button type="button" onClick={() => setOpen(false)}>{W.fold}</button></header>
     {next ? <div className={s.next}><p>{W.next}<b>{SCENE[next.n]}</b></p><button type="button" disabled={busy} onClick={() => play(next.n)}>{W.play}</button></div> : <p className={s.next}><b>{W.over} {save.ending ? W.endings[save.ending] : W.none}.</b></p>}

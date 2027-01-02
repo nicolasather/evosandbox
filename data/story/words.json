@@ -5,7 +5,7 @@
   "title": "Story desk", "fold": "Fold away", "next": "Next scene", "play": "Play it now", "over": "The whole story has been seen. Ending chosen:", "none": "none yet",
   "elsewhere": "Scenes at the bench only play by themselves in the Workspace tab.", "scenes": "Scenes", "clues": "Clues", "games": "Games",
   "again": "Choose another ending", "tale": "Side story:", "show": "Show", "start": "Play", "picture": "Picture", "seen": "Seen", "find": "Find it", "from": "Players get it at find",
-  "stars": "Stars", "traces": "last traces", "restart": "Start the story again", "leave": "Back to the normal game",
+  "stars": "Stars", "traces": "last traces", "restart": "Start again", "leave": "Back to the game",
   "parts": { "kip": "Kip", "vex": "Vex", "orra": "Orra", "creator": "The last stretch" }, "endings": { "stay": "Stay", "home": "Go home", "choose": "You choose" }
  }
 }

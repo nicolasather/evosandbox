@@ -106,9 +106,9 @@
 /* the two other riddles stand to the right of the words */
 .riddle { position: absolute; right: clamp(16px, 6vw, 110px); top: 50%; transform: translateY(-50%); animation: in .5s both; }
 .throw { display: block; width: min(54vw, 76vh, 620px); height: min(54vw, 76vh, 620px); cursor: grab; touch-action: none; outline: none; border-radius: 50%; } .throw:active { cursor: grabbing; } .throw:focus-visible { outline: 2px solid #fff6e0; }
-.song { display: grid; gap: 30px; } .song > div { display: grid; grid-template-columns: repeat(4, clamp(84px, 11.5vw, 150px)); gap: 10px; } .song .laid { gap: 0; background: #0b0d14c0; }
+.song { display: grid; gap: 30px; } .song > div { display: grid; grid-template-columns: repeat(4, clamp(84px, 11.5vw, 150px)); gap: 10px; } .song .laid { grid-template-columns: repeat(4, 1fr); gap: 0; background: #0b0d14c0; }
 .song span { aspect-ratio: 6 / 5; box-shadow: inset 0 0 0 1px #ffdca655; } .song span[data-gone] { box-shadow: none; }
-.song button { aspect-ratio: 6 / 5; padding: 0; border: 0; background: #1a1016e0; cursor: pointer; transition: background .2s, transform .15s; } .song button:hover:not(:disabled) { background: #4a2a22; transform: translateY(-4px); } .song button:focus-visible { outline: 2px solid #fff6e0; } .song .laid button { cursor: default; background: #2a181ae0; }
+.song button { aspect-ratio: 6 / 5; padding: 0; border: 2px solid #c99a5c; background: #1a1016f2; cursor: pointer; transition: background .2s, transform .15s; } .song button:hover:not(:disabled) { background: #4a2a22; transform: translateY(-4px); } .song button:focus-visible { outline: 2px solid #fff6e0; } .song .laid button { border-color: transparent; cursor: default; background: #2a181ae0; }
 .song svg { width: 100%; height: 100%; overflow: visible; } .song path { fill: none; stroke: #ffd28a; stroke-width: 5; } .song circle { fill: #fff0c8; } .laid[data-bad] { animation: shake .4s; } @keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
 
 /* the three marks in the galaxy */
@@ -146,9 +146,10 @@
 .sitter { position: absolute; transition: opacity 1.4s; } .sitter[data-gone] { opacity: 0; }
 .says { position: absolute; z-index: 2; margin: 0; max-width: 380px; width: max-content; padding: 14px 34px; transform: translate(-50%, -100%); background: #0b0d14eb; font-size: 21px; line-height: 1.35; text-align: center; text-wrap: balance; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); animation: in .2s both; } .says b { display: block; color: #ffdca6; font-size: 15px; }
 .deep { position: absolute; left: 50%; top: 33%; width: min(760px, 88vw); margin: 0; transform: translate(-50%, -50%); font: 400 clamp(26px, 3.4vw, 46px)/1.2 var(--fs-display); color: #f4fbff; text-align: center; text-wrap: balance; text-shadow: 0 2px 24px #000, 0 0 4px #000; animation: in .8s both; }
-.pick { position: absolute; left: 50%; top: 30%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: min(900px, 92vw); transform: translate(-50%, -50%); animation: rise .5s both; }
+.pick { position: absolute; left: 50%; top: 87%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: min(46vw, 900px); min-width: min(600px, 92vw); transform: translate(-50%, -50%); animation: rise .5s both; }
 .leaveit { position: absolute; left: 50%; top: 31%; display: grid; justify-items: center; gap: 18px; width: min(820px, 94vw); transform: translate(-50%, -50%); animation: rise .5s both; } .leaveit > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .tile { width: 96px; height: 96px; padding: 10px; border: 0; background: #14172199; box-shadow: inset 0 0 0 1.5px #ffdca655; cursor: pointer; transition: background .15s, box-shadow .15s; } .tile svg { width: 100%; height: 100%; } .tile[data-small] { width: 58px; height: 58px; padding: 9px; } .tile[data-small] path { fill: none; stroke: #f3ead9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .tile:hover { background: #2b2f40; } .tile[aria-pressed='true'] { background: #5a3d1c; box-shadow: inset 0 0 0 3px #f0b766; } .tile:focus-visible { outline: 2px solid #fff6e0; }
 .title { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; margin: 0; padding: 20px; background: #000; color: #f3ead9; font: 400 clamp(38px, 6.4vw, 92px)/1.05 var(--fs-display); text-align: center; text-wrap: balance; animation: in 1.6s both; }
 @media (prefers-reduced-motion: reduce) { .pull, .deep, .title, .pick, .leaveit { animation: none; } .waves circle { animation: still .9s both; } }
+.go[data-off] { color: #6d4a1b !important; opacity: .7; }

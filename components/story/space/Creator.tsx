@@ -25,7 +25,7 @@ type Said = { who: string; say?: string; clip?: string; ms?: number };
 const TABLE = 'M330 690H1270M420 690V860M1180 690V860M690 690q-26-54 24-76q52-16 76 22q14 34-12 54z', LOG = 'M0 0h170a24 24 0 0 1 0 48H0a24 24 0 0 1 0-48zM170 0a24 24 0 0 0 0 48M26 14h98M44 32h70';
 const CORNERS = [[330, 690], [520, 690], [1270, 690], [420, 860], [1180, 860], [714, 614], [790, 636]] as const;
 const LINKS = [[0, 1], [1, 8], [8, 7], [2, 3], [2, 4], [2, 5], [8, 6], [2, 0], [2, 8]] as const, TIPS = HAND.map(([x, y]) => [(x - 60) * 2.5, (y - 150) * -2.5] as const);
-const CREW: Record<CharacterId, { x: number; y: number; size: number }> = { kip: { x: 400, y: 690, size: 210 }, vex: { x: 575, y: 690, size: 190 }, orra: { x: 330, y: 560, size: 190 } };
+const CREW: Record<CharacterId, { x: number; y: number; size: number }> = { kip: { x: 400, y: 690, size: 210 }, vex: { x: 575, y: 690, size: 190 }, orra: { x: 170, y: 520, size: 190 } };
 const NAMES: Record<string, string> = { kip: 'Kip', vex: 'Vex', orra: 'Orra' };
 type Step = 'play' | 'ask' | 'choose' | 'what' | 'push' | 'title';
 
@@ -74,7 +74,7 @@ export function Creator({ onDone, again = false }: { onDone: () => void; /** it 
   const go = () => { const r = run.current; if (!r) return; setStep('play'); void tell(r, data.then.filter(x => x.say).map(x => ({ ...x, ms: Math.min(900, x.ms) }))).then(() => { if (r.live) setStep('choose'); }); };
   const choose = (id: EndingId) => {
     const r = run.current; if (!r) return; unlockAudio(); play('chime', { vol: 0.5 }); story.set({ ending: id }); setStep('play');
-    void (async () => { await tell(r, data.endings.find(e => e.id === id)!.say); if (!r.live) return; if (again) { end.current(); return; } setGone(true); slide({ hx: 1130, lx: 1010 }, 900); await r.wait(1800); await tell(r, data.gift.filter(x => x.who === 'creator')); if (r.live) setStep('what'); })();
+    void (async () => { await tell(r, data.endings.find(e => e.id === id)!.say); if (!r.live) return; if (again) { end.current(); return; } setGone(true); slide({ hx: 1130, lx: 1010 }, 900); await r.wait(1800); await tell(r, data.gift.filter(x => x.who === 'creator')); if (r.live) { slide({ hy: -330 }, 900); setStep('what'); } })();
   };
   const push = useCallback(() => {
     const r = run.current; if (!r || !gift) return; setStep('play'); story.set({ gift, waiting: false }); slide({ hx: 900, hy: 265, lx: 812 }, 1400);
@@ -107,7 +107,7 @@ export function Creator({ onDone, again = false }: { onDone: () => void; /** it 
       {step === 'what' && <div className={s.leaveit}>
         <div>{GIFTS.map((id, i) => <button key={id} type="button" className={s.tile} data-first={i === 0 ? '' : undefined} aria-pressed={gift?.item === id} aria-label={playDb.nodes.find(n => n.id === id)?.n ?? id} onClick={() => { play('click', { vol: 0.5 }); setGift(g => ({ item: id, mark: g?.mark ?? 0 })); }} dangerouslySetInnerHTML={glyph(id)} />)}</div>
         <div>{MARKS.map((m, i) => <button key={m.name} type="button" className={s.tile} data-small="" aria-pressed={gift ? gift.mark === i : false} aria-label={m.name} onClick={() => { play('click', { vol: 0.5, rate: 1.3 }); setGift(g => ({ item: g?.item ?? 'stone', mark: i })); }}><svg viewBox="0 0 40 40" aria-hidden="true"><path d={m.d} /></svg></button>)}</div>
-        <Hex go aria-disabled={!gift} data-off={gift ? undefined : ''} onClick={() => { if (!gift) return; pos.current.lx = 1010; setStep('push'); }}>Leave this</Hex></div>}
+        <Hex go aria-disabled={!gift} data-off={gift ? undefined : ''} onClick={() => { if (!gift) return; slide({ hx: 1130, hy: 265, lx: 1010 }, 700); setStep('push'); }}>Leave this</Hex></div>}
       {step === 'push' && <div className={s.pick}><Hex data-first="" onClick={push}>Push it across</Hex></div>}
       {step === 'title' && <p className={s.title} role="status">How did they get here?</p>}
     </div>, document.body);

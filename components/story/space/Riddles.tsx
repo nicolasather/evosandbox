@@ -12,7 +12,7 @@ interface Props { onWon: () => void; onMiss: () => void; /** three misses: it go
 
 /** the turning city seen along its axis; lengths are parts of its radius */
 export function paintRing(g: CanvasRenderingContext2D, S: number, turn: number) {
-  const R = S * 0.9; g.clearRect(0, 0, S * 2, S * 2); g.fillStyle = '#0b0708e8'; g.beginPath(); g.arc(S, S, R + 14, 0, 7); g.fill();
+  const R = S * 0.9; g.clearRect(0, 0, S * 2, S * 2); g.fillStyle = '#0b0708'; g.beginPath(); g.arc(S, S, R + 14, 0, 7); g.fill();
   g.save(); g.translate(S, S); g.rotate(turn);
   for (let i = 0; i < 40; i++) {
     g.rotate(Math.PI / 20); g.fillStyle = i % 7 === 0 ? '#234a28' : i % 3 ? '#3a2018' : '#54301f'; g.fillRect(-R * 0.072, R * (0.86 + (i % 4) * 0.022), R * 0.144, R * 0.14);
