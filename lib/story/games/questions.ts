@@ -7,6 +7,7 @@ import { CREATURES, lookAt } from '@/lib/life/food';
 import { THINGS } from '@/lib/scale/things';
 import { STORIES, type Tongue } from '@/lib/language/all';
 import type { Engine } from '@/lib/engine';
+import { storyFree } from '../free';
 import { itemOf, recipeIndex } from '@/lib/recipe-index';
 
 /* THE QUESTIONS OF THE EIGHT GAMES WITHOUT A CLOCK. One function for each: how many were right so far → the next question. They get harder
@@ -36,10 +37,10 @@ export function jokeQuestion(n: number, r: Rnd, used: ReadonlySet<string>): Ques
 
 /** pairs the player could have made: both pieces and the thing are had */
 export function reverseQuestion(n: number, r: Rnd, used: ReadonlySet<string>, engine: Engine): Question | null {
-  const db = engine.db, ix = recipeIndex(db), have = mix([...engine.found].slice(-1500), r);
+  const db = engine.db, ix = recipeIndex(db), had = engine.found.size < 20 && storyFree() ? new Set([...engine.found, ...db.nodes.slice(0, 900).map(x => x.id)]) : engine.found, have = mix([...had].slice(-1500), r);
   for (const id of have) {
     if (used.has(id)) continue; const at = ix.places([id])?.[0]; if (at === undefined) continue;
-    const pair = ix.recipesOf(at).find(p => p.length === 2 && p[0] !== p[1] && p.every(q => engine.found.has(q))); if (!pair) continue;
+    const pair = ix.recipesOf(at).find(p => p.length === 2 && p[0] !== p[1] && p.every(q => had.has(q))); if (!pair) continue;
     const [a, b] = r() < 0.5 ? pair : [pair[1], pair[0]], need = itemOf(db, b)!, wrong: string[] = [], alike = n >= 5;
     for (const o of have) { const q = itemOf(db, o); if (!q || o === a || o === b || o === id || wrong.includes(o) || (q.cat === need.cat) !== alike || ix.find([a, o]) >= 0) continue; wrong.push(o); if (wrong.length === 2) break; }
     for (const o of have) { if (wrong.length === 2) break; if (o !== a && o !== b && o !== id && !wrong.includes(o) && ix.find([a, o]) < 0) wrong.push(o); }
