@@ -23,7 +23,7 @@ import s from './story.module.css';
    place exactly where it stood, play what is written, and are put away again. Nothing of it takes the pointer. */
 const ALL: CharacterId[] = ['kip', 'vex', 'orra'];
 interface Spot { x: number; y: number }
-interface Fx { id: number; kind: 'ring' | 'far' | 'note' | 'page' | 'mark'; x: number; y: number; n?: number }
+interface Fx { id: number; kind: 'ring' | 'far' | 'note' | 'page' | 'mark' | 'six'; x: number; y: number; n?: number }
 const note = (n: number) => play('chime', { vol: 0.4, rate: 0.7 * 2 ** (TUNE8[n] / 12) });
 
 /** tell the page that somebody knocks: the button of the Earth tab answers in the same beat */
@@ -80,6 +80,7 @@ export function Meet({ rows, item, paper, onDone, onFail }: { rows: readonly Row
       const q = SHOWS[id], c = q.who, x = pos.current[c].x; setShow(id);
       if (q.glow === 'knocks') { if (q.how === 'ring') [0, 700, 1050].forEach(t => r.later(() => { pop('ring', x, pos.current[c].y - size, 0); play('ring', { vol: 0.5 }); }, t)); else r.later(() => knocks(x, false), 300); }
       if (q.glow === 'notes') [0, 1, 2, 3].forEach(i => r.later(() => { note(i + (id === 'O4' ? 4 : 0)); pop('note', i < 2 && id === 'V15' ? pos.current.kip.x : x, floor - size, i, 1600); }, 300 + i * 420));
+      if (id === 'C2') ALL.forEach((k, i) => r.later(() => { pop('six', pos.current[k].x, floor - size / 2, 0, 5200); play('chime', { vol: 0.3, rate: 1 + i * 0.25 }); }, 500 + i * 350));
       if (q.how === 'climb') { r.later(() => go(c, x, 900, 0, floor - 130), 300); r.later(() => { go(c, x, 500); play('scrape', { vol: 0.3 }); }, 1700); } else if (q.how === 'round') { go(c, x + 90, 500, 50); r.later(() => go(c, x - 90, 700, 70), 520); r.later(() => go(c, x, 500, 50), 1250); } else if (q.how === 'drift') { go(c, x + (x > (left + right) / 2 ? -190 : 190), 2300, 0, floor - 120); }
       if (q.how === 'drop') r.later(() => play('thud', { vol: 0.5 }), 700);
       if (q.how === 'carve') for (let i = 0; i < 9; i++) r.later(() => play('scrape', { vol: 0.25, rate: 1.4 }), i * 230);
@@ -105,7 +106,7 @@ export function Meet({ rows, item, paper, onDone, onFail }: { rows: readonly Row
     <div className={s.meet}>
       {cast.map(c => <div key={c} ref={el => { els.current[c] = el; }} className={s.one} style={{ left: at.out[c].x - at.size / 2, top: at.floor - at.size, width: at.size, height: at.size }}><CharacterRig id={c} size={at.size} /></div>)}
       {q && <div ref={prop} className={s.prop}>{node && <i data-how={q.how}><Glyph node={node} /></i>}{q.glow === 'hex' ? <b data-glow="hex"><svg viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" /></svg></b> : q.glow && glowArt(q.glow) && <b data-glow={q.glow}>{glowArt(q.glow)}</b>}</div>}
-      {fx.map(f => <i key={f.id} className={s.fx} data-kind={f.kind} style={{ left: f.x, top: f.y, ['--n' as string]: f.n ?? 0 }}>{f.kind === 'note' ? <svg viewBox="0 0 24 24"><path d="M9 19V5l10-2v13M9 19a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4zM19 16a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4z" /></svg> : f.kind === 'page' ? <span>{paper}</span> : f.kind === 'mark' ? <svg viewBox="0 0 40 40"><path d={MARKS[f.n ?? 0].d} /></svg> : null}</i>)}
+      {fx.map(f => <i key={f.id} className={s.fx} data-kind={f.kind} style={{ left: f.x, top: f.y, ['--n' as string]: f.n ?? 0 }}>{f.kind === 'note' ? <svg viewBox="0 0 24 24"><path d="M9 19V5l10-2v13M9 19a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4zM19 16a3 2.4 0 1 1-3-2.4 3 2.4 0 0 1 3 2.4z" /></svg> : f.kind === 'page' ? <span>{paper}</span> : f.kind === 'six' ? <svg viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" /></svg> : f.kind === 'mark' ? <svg viewBox="0 0 40 40"><path d={MARKS[f.n ?? 0].d} /></svg> : null}</i>)}
       {bubble && <p ref={bub} className={s.bubble} data-who={bubble.who} role="status">{bubble.text}</p>}
     </div>, document.body);
 }
